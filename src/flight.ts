@@ -92,6 +92,7 @@ export function stepFlight(
   dt: number,
   terrain: number,
   mode: CameraMode,
+  lookPitchRest = -4,
 ): void {
   const hover = mode === "hover";
   const minAgl = hover ? 6 : 14;
@@ -115,7 +116,7 @@ export function stepFlight(
   state.roll = damp(state.roll, bankTarget, 6.4, dt);
 
   state.lookYaw = damp(state.lookYaw + input.lookDx, 0, 1.8, dt);
-  state.lookPitch = damp(state.lookPitch + input.lookDy, hover ? -12 : -4, 1.8, dt);
+  state.lookPitch = damp(state.lookPitch + input.lookDy, hover ? -12 : lookPitchRest, 1.8, dt);
   state.lookYaw = clamp(state.lookYaw, -70, 70);
   state.lookPitch = clamp(state.lookPitch, -35, 28);
 
@@ -170,15 +171,15 @@ export function cameraPose(state: FlightState, mode: CameraMode): {
       lookAlt: state.alt,
     };
   }
-  const backDist = 140 + state.speed * 0.08;
+  const backDist = 210 + state.speed * 0.05;
   const back = offsetLngLat(state.lng, state.lat, heading + 180, backDist);
-  const look = offsetLngLat(state.lng, state.lat, heading, 220);
+  const look = offsetLngLat(state.lng, state.lat, heading, 460);
   return {
     camLng: back.lng,
     camLat: back.lat,
-    camAlt: state.alt + 36 + Math.abs(state.roll) * 6,
+    camAlt: state.alt + 52 + Math.abs(state.roll) * 6,
     lookLng: look.lng,
     lookLat: look.lat,
-    lookAlt: state.alt - 18 + state.lookPitch * 1.1,
+    lookAlt: state.alt - 8 + state.lookPitch * 1.4,
   };
 }

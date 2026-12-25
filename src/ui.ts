@@ -35,6 +35,7 @@ export class GameUI {
   onSaveKey: (key: string) => void = () => {};
   onWorld: (mode: WorldMode) => void = () => {};
   onLookLock: () => void = () => {};
+  onEnableGoogle: () => void = () => {};
 
   private stampKey = "";
 
@@ -83,7 +84,7 @@ export class GameUI {
     setText("#stat-hdg", `${Math.round(model.heading).toString().padStart(3, "0")}°`);
     setText("#stat-place", model.place);
     setText("#stat-beacons", `${model.collected}/${model.total}`);
-    setText("#stat-stamps", `${model.stamps}/15`);
+    setText("#stat-stamps", `${model.stamps}/${DESTINATIONS.length}`);
     const fact = this.root.querySelector("#fact") as HTMLElement;
     fact.hidden = !model.fact;
     fact.textContent = model.fact;
@@ -145,6 +146,7 @@ export class GameUI {
     this.root.querySelector("#btn-hud")!.addEventListener("click", () => this.onHud());
     this.root.querySelector("#btn-settings")!.addEventListener("click", () => this.onSettings());
     this.root.querySelector("#btn-look")!.addEventListener("click", () => this.onLookLock());
+    this.root.querySelector("#enable-google")!.addEventListener("click", () => this.onEnableGoogle());
     this.root.querySelector("#settings-close")!.addEventListener("click", () => this.closeSettings());
     this.root.querySelector("#save-settings")!.addEventListener("click", () => {
       const key = (this.root.querySelector("#google-key") as HTMLInputElement).value.trim();
@@ -254,7 +256,7 @@ function template(): string {
     <aside class="passport panel">
       <div class="panel-head">
         <h2>World Passport</h2>
-        <span id="stat-stamps">0/15</span>
+        <span id="stat-stamps">0/${DESTINATIONS.length}</span>
       </div>
       <div id="passport-list" class="passport-list"></div>
     </aside>
@@ -294,14 +296,16 @@ function template(): string {
         </label>
         <label>World
           <select id="world-mode">
-            <option value="atlas">3D Satellite + Terrain + Buildings</option>
-            <option value="google">Google Photorealistic 3D Tiles</option>
+            <option value="atlas">Satellite, terrain, and city buildings</option>
+            <option value="google">Google Photorealistic 3D — real houses, roofs, and streets</option>
           </select>
         </label>
         <label>Google Maps Platform API key
-          <input id="google-key" type="password" placeholder="Optional" />
+          <input id="google-key" type="password" placeholder="Paste a key to unlock real 3D places" />
         </label>
-        <p class="note">Google 3D Tiles requires a Google Maps Platform key with Map Tiles API enabled. The default 3D Satellite + Terrain + Buildings mode works immediately with no key.</p>
+        <button type="button" id="enable-google" class="enable-google">Use photorealistic 3D now</button>
+        <p class="note">The default world is a full 3D flight over satellite imagery, elevation, and city buildings, with no key required. Paste a Google Maps Platform key and choose Use photorealistic 3D now to replace generic building boxes with Google Photorealistic 3D Tiles: real houses, roofs, trees, and neighborhoods. Enable the Map Tiles API on that key.</p>
+        <p class="note">Ultra adds stronger bloom, SMAA, and denser clouds. High keeps the cinematic grade with lighter anti-aliasing. Balanced keeps the color grade and atmosphere on phones and slower GPUs.</p>
         <div class="modal-actions">
           <button type="button" id="settings-close">Close</button>
           <button type="button" id="save-settings">Save</button>

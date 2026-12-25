@@ -5,7 +5,7 @@ import { DESTINATIONS, TIMES, defaultQuality, type CameraMode, type Destination,
 import { GameAudio } from "./audio";
 import { cameraPose, haversine, bearingTo, lerp, stepFlight, type FlightState } from "./flight";
 import { InputController } from "./input";
-import { atlasStyle } from "./mapStyle";
+import { atlasStyle, nightWindowImage } from "./mapStyle";
 import { PostPipeline } from "./postfx";
 import { AtlasScene } from "./scene3d";
 import { searchPlaces, type SearchHit } from "./search";
@@ -26,7 +26,8 @@ const bootFill = document.getElementById("boot-fill")!;
 const bootStatus = document.getElementById("boot-status")!;
 const bootStart = document.getElementById("boot-start") as HTMLButtonElement;
 
-const start = DESTINATIONS.find((d) => d.id === "golden-gate") ?? DESTINATIONS[0];
+const params = new URLSearchParams(location.search);
+const start = DESTINATIONS.find((d) => d.id === params.get("dest")) ?? DESTINATIONS.find((d) => d.id === "gettysburg") ?? DESTINATIONS[0];
 const flight: FlightState = {
   lng: start.lng,
   lat: start.lat,
@@ -37,12 +38,16 @@ const flight: FlightState = {
   speed: 40,
   yawRate: 0,
   lookYaw: 0,
-  lookPitch: -4,
+  lookPitch: start.lookPitch,
   orbit: start.heading,
 };
 
 let cameraMode: CameraMode = save.camera;
 let timeOfDay: TimeOfDay = save.time;
+const timeParam = params.get("time");
+if (timeParam === "sunrise" || timeParam === "golden" || timeParam === "midday" || timeParam === "twilight" || timeParam === "night") {
+  timeOfDay = timeParam;
+}
 let quality: Quality = save.quality;
 let worldMode: WorldMode = save.world === "google" && save.googleKey ? "google" : "atlas";
 let hudOn = save.hud;
@@ -51,6 +56,7 @@ let currentDest: Destination | null = start;
 let placeName = start.name;
 let fact = "";
 let factUntil = 0;
+let lookPitchRest = start.lookPitch;
 let flyingTo: {
   dest?: Destination;
   fromLng: number;
@@ -69,9 +75,18 @@ const ui = new GameUI(hudEl);
 const input = new InputController(viewEl);
 if (!localStorage.getItem("atlas-drift-v1")) save.quality = defaultQuality();
 quality = save.quality;
+const qualityParam = params.get("quality");
+if (qualityParam === "ultra" || qualityParam === "high" || qualityParam === "balanced") quality = qualityParam;
+
+function mapPixelRatio(q: Quality): number {
+  if (q === "ultra") return Math.min(devicePixelRatio, 2);
+  if (q === "high") return Math.min(devicePixelRatio, 1.5);
+  return 1;
+}
 
 const scene = new AtlasScene();
 scene.setQuality(quality);
+scene.setLook(TIMES[timeOfDay]);
 
 const map = new maplibregl.Map({
   container: mapEl,
@@ -85,8 +100,14 @@ const map = new maplibregl.Map({
   canvasContextAttributes: { antialias: true, preserveDrawingBuffer: true },
   fadeDuration: 180,
   centerClampedToGround: false,
+  pixelRatio: mapPixelRatio(quality),
 });
-(window as unknown as { __map: typeof map }).__map = map;
+
+map.on("styleimagemissing", (event) => {
+  if (event.id === "night-windows" && !map.hasImage("night-windows")) {
+    map.addImage("night-windows", nightWindowImage(), { pixelRatio: 2 });
+  }
+});
 
 const post = new PostPipeline(viewEl, map.getCanvas());
 post.setQuality(quality);
@@ -131,8 +152,10 @@ function applyTime(next: TimeOfDay): void {
   if (worldMode === "atlas") {
     map.setStyle(atlasStyle(next));
     map.once("style.load", () => {
+      if (!map.hasImage("night-windows")) map.addImage("night-windows", nightWindowImage(), { pixelRatio: 2 });
       map.addLayer(scene.layer);
-      map.setTerrain({ source: "terrain", exaggeration: 1.12 });
+      map.setTerrain({ source: "terrain", exaggeration: 1.18 });
+      scene.setLook(TIMES[next]);
       refreshBeacons();
     });
   }
@@ -152,6 +175,8 @@ function flyTo(lng: number, lat: number, alt: number, heading: number, dest?: De
     startedAt: performance.now(),
   };
   currentDest = dest ?? nearestDest(lng, lat);
+  lookPitchRest = dest?.lookPitch ?? -6;
+  flight.lookPitch = lookPitchRest;
   placeName = name ?? dest?.name ?? "Open flight";
   refreshBeacons();
   audio.whoosh();
@@ -178,7 +203,6 @@ function nearestDest(lng: number, lat: number): Destination | null {
 }
 
 function terrainAt(lng: number, lat: number): number {
-  if (worldMode === "google") return 0;
   return map.queryTerrainElevation([lng, lat]) ?? 0;
 }
 
@@ -245,7 +269,10 @@ ui.onTime = (time) => applyTime(time);
 ui.onQuality = (q) => {
   quality = q;
   scene.setQuality(q);
+  scene.setLook(TIMES[timeOfDay]);
   post.setQuality(q);
+  map.setPixelRatio(mapPixelRatio(q));
+  map.resize();
   persist();
 };
 ui.onPhoto = () => {
@@ -290,11 +317,23 @@ ui.onSaveKey = (key) => {
   save.googleKey = key;
   persist();
 };
+ui.onEnableGoogle = () => {
+  const key = (document.getElementById("google-key") as HTMLInputElement | null)?.value.trim() ?? "";
+  if (!key) {
+    fact = "Paste a Google Maps Platform key first. It unlocks photorealistic 3D houses, roofs, trees, and streets.";
+    factUntil = performance.now() + 6000;
+    return;
+  }
+  save.googleKey = key;
+  persist();
+  ui.closeSettings();
+  void ui.onWorld("google");
+};
 ui.onWorld = async (mode) => {
   try {
     if (mode === "google") {
       if (!save.googleKey) {
-        fact = "Add a Google Maps Platform key in Settings to use Photorealistic 3D Tiles.";
+        fact = "Add a Google Maps Platform key in Settings to fly through real photorealistic houses and streets.";
         factUntil = performance.now() + 6000;
         enableAtlas();
         return;
@@ -351,7 +390,7 @@ function tick(now: number): void {
     } else {
       const ground = terrainAt(flight.lng, flight.lat);
       if (flight.alt < ground + 40) flight.alt = ground + 80;
-      stepFlight(flight, sample, dt, ground, cameraMode);
+      stepFlight(flight, sample, dt, ground, cameraMode, lookPitchRest);
     }
 
     collectNearby();
@@ -370,7 +409,7 @@ function tick(now: number): void {
       } catch {
         map.jumpTo({ center: [flight.lng, flight.lat], zoom: 14.2, pitch: 72, bearing: flight.heading });
       }
-      scene.update(flight, cameraMode, sample.boost, t, { lng: flight.lng, lat: flight.lat });
+      scene.update(flight, cameraMode, sample.boost, t, { lng: flight.lng, lat: flight.lat }, (lng, lat) => terrainAt(lng, lat));
     } else {
       google?.update(flight, cameraMode, TIMES[timeOfDay].sky);
     }
@@ -411,8 +450,10 @@ function tick(now: number): void {
 }
 
 map.on("load", () => {
+  if (!map.hasImage("night-windows")) map.addImage("night-windows", nightWindowImage(), { pixelRatio: 2 });
   map.addLayer(scene.layer);
-  map.setTerrain({ source: "terrain", exaggeration: 1.12 });
+  map.setTerrain({ source: "terrain", exaggeration: 1.18 });
+  scene.setLook(TIMES[timeOfDay]);
   refreshBeacons();
   bootFill.style.width = "100%";
   bootStatus.textContent = "Ready when you are.";

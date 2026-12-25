@@ -37,8 +37,10 @@ export class GoogleWorld {
       powerPreference: "high-performance",
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMapping = THREE.NoToneMapping;
     this.scene.background = new THREE.Color("#87b4dc");
+    this.camera.near = 1;
+    this.camera.far = 8e6;
     this.scene.add(this.sun, this.hemi, new THREE.AmbientLight(0xffffff, 0.25));
     this.camera.up.set(0, 0, 1);
   }
@@ -50,7 +52,7 @@ export class GoogleWorld {
     const tiles = new TilesRenderer();
     const draco = new DRACOLoader();
     draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
-    tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: apiKey, autoRefreshToken: true }));
+    tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: apiKey, autoRefreshToken: true, useRecommendedSettings: true }));
     tiles.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader: draco }));
     tiles.registerPlugin(new TileCompressionPlugin());
     tiles.registerPlugin(new UpdateOnChangePlugin());
@@ -61,7 +63,7 @@ export class GoogleWorld {
     this.tiles = tiles;
 
     await new Promise<void>((resolve, reject) => {
-      const timer = window.setTimeout(() => reject(new Error("Google 3D Tiles timed out")), 18000);
+      const timer = window.setTimeout(() => reject(new Error("Google Photorealistic 3D Tiles timed out. Check that the Map Tiles API is enabled for this key.")), 25000);
       tiles.addEventListener("load-root-tileset", () => {
         window.clearTimeout(timer);
         this.ready = true;
@@ -69,7 +71,7 @@ export class GoogleWorld {
       });
       tiles.addEventListener("load-error", (event) => {
         window.clearTimeout(timer);
-        const message = (event as { error?: Error }).error?.message || "Google 3D Tiles failed to load";
+        const message = (event as { error?: Error }).error?.message || "Google Photorealistic 3D Tiles failed to load. Enable the Map Tiles API and allow this site on the key.";
         this.error = message;
         reject(new Error(message));
       });
