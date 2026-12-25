@@ -43,11 +43,12 @@ export class GameView {
     this.sun.shadow.bias = -0.0004;
     this.sun.shadow.mapSize.set(2048, 2048);
     this.sun.shadow.camera.near = 2;
-    this.sun.shadow.camera.far = 280;
-    this.sun.shadow.camera.left = -90;
-    this.sun.shadow.camera.right = 90;
-    this.sun.shadow.camera.top = 90;
-    this.sun.shadow.camera.bottom = -90;
+    this.sun.shadow.camera.far = 340;
+    this.sun.shadow.camera.left = -120;
+    this.sun.shadow.camera.right = 120;
+    this.sun.shadow.camera.top = 120;
+    this.sun.shadow.camera.bottom = -120;
+    this.sun.shadow.normalBias = 0.04;
     this.scene.add(this.world.group);
 
     this.sky = new THREE.Mesh(

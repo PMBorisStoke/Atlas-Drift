@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-function canvasTex(draw: (ctx: CanvasRenderingContext2D, size: number) => void, size = 256, repeat = 8): THREE.CanvasTexture {
+function canvasTex(draw: (ctx: CanvasRenderingContext2D, size: number) => void, size = 256, repeat = 4): THREE.CanvasTexture {
   const c = document.createElement("canvas");
   c.width = size;
   c.height = size;
@@ -10,75 +10,69 @@ function canvasTex(draw: (ctx: CanvasRenderingContext2D, size: number) => void, 
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(repeat, repeat);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   tex.needsUpdate = true;
   return tex;
 }
 
-function noise(ctx: CanvasRenderingContext2D, size: number, alpha: number, color: string): void {
+function grain(ctx: CanvasRenderingContext2D, size: number, amount: number): void {
   const img = ctx.getImageData(0, 0, size, size);
   for (let i = 0; i < img.data.length; i += 4) {
-    const n = (Math.random() - 0.5) * 28;
+    const n = (Math.random() - 0.5) * amount;
     img.data[i] = Math.max(0, Math.min(255, img.data[i] + n));
     img.data[i + 1] = Math.max(0, Math.min(255, img.data[i + 1] + n));
     img.data[i + 2] = Math.max(0, Math.min(255, img.data[i + 2] + n));
   }
   ctx.putImageData(img, 0, 0);
-  ctx.fillStyle = color;
-  ctx.globalAlpha = alpha;
-  for (let i = 0; i < 80; i++) {
-    ctx.fillRect(Math.random() * size, Math.random() * size, 2 + Math.random() * 6, 2 + Math.random() * 6);
-  }
-  ctx.globalAlpha = 1;
 }
 
 export function grassTexture(): THREE.CanvasTexture {
   return canvasTex((ctx, size) => {
-    ctx.fillStyle = "#6a9a48";
+    ctx.fillStyle = "#6f9a4e";
     ctx.fillRect(0, 0, size, size);
-    for (let i = 0; i < 900; i++) {
-      ctx.strokeStyle = `rgba(${70 + Math.random() * 50},${110 + Math.random() * 60},${40 + Math.random() * 30},0.55)`;
-      const x = Math.random() * size;
-      const y = Math.random() * size;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + (Math.random() - 0.5) * 4, y - 4 - Math.random() * 6);
-      ctx.stroke();
-    }
-    noise(ctx, size, 0.08, "rgba(90,70,30,0.4)");
-  }, 256, 18);
+    grain(ctx, size, 18);
+  }, 256, 22);
 }
 
 export function dirtTexture(): THREE.CanvasTexture {
   return canvasTex((ctx, size) => {
-    ctx.fillStyle = "#6d5a3c";
+    ctx.fillStyle = "#8d7350";
     ctx.fillRect(0, 0, size, size);
-    noise(ctx, size, 0.18, "rgba(40,30,18,0.5)");
-  }, 256, 10);
+    grain(ctx, size, 16);
+  }, 256, 12);
 }
 
 export function asphaltTexture(): THREE.CanvasTexture {
   return canvasTex((ctx, size) => {
-    ctx.fillStyle = "#6e737c";
+    ctx.fillStyle = "#4a4e55";
     ctx.fillRect(0, 0, size, size);
-    noise(ctx, size, 0.12, "rgba(20,20,22,0.5)");
-    ctx.strokeStyle = "rgba(220,210,170,0.55)";
-    ctx.setLineDash([18, 16]);
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(size / 2, 0);
-    ctx.lineTo(size / 2, size);
-    ctx.stroke();
-  }, 128, 1);
+    grain(ctx, size, 14);
+  }, 256, 8);
 }
 
-export function sidewalkTexture(): THREE.CanvasTexture {
+export function brickWalkTexture(): THREE.CanvasTexture {
   return canvasTex((ctx, size) => {
-    ctx.fillStyle = "#d2cdc3";
+    ctx.fillStyle = "#8d4a3a";
     ctx.fillRect(0, 0, size, size);
-    ctx.strokeStyle = "rgba(90,86,80,0.45)";
+    const bh = 16;
+    const bw = 32;
+    for (let y = 0; y < size; y += bh) {
+      for (let x = (y / bh) % 2 === 0 ? 0 : -bw / 2; x < size; x += bw) {
+        ctx.fillStyle = `rgb(${150 + Math.random() * 28},${78 + Math.random() * 16},${62 + Math.random() * 12})`;
+        ctx.fillRect(x + 1, y + 1, bw - 2, bh - 2);
+      }
+    }
+  }, 256, 6);
+}
+
+export function concreteWalkTexture(): THREE.CanvasTexture {
+  return canvasTex((ctx, size) => {
+    ctx.fillStyle = "#c8c2b6";
+    ctx.fillRect(0, 0, size, size);
+    grain(ctx, size, 10);
+    ctx.strokeStyle = "rgba(90,86,78,0.28)";
     ctx.lineWidth = 2;
-    for (let i = 0; i <= size; i += 32) {
+    for (let i = 0; i <= size; i += 64) {
       ctx.beginPath();
       ctx.moveTo(i, 0);
       ctx.lineTo(i, size);
@@ -86,110 +80,64 @@ export function sidewalkTexture(): THREE.CanvasTexture {
       ctx.lineTo(size, i);
       ctx.stroke();
     }
-  }, 128, 4);
+  }, 256, 5);
 }
 
 export function waterTexture(): THREE.CanvasTexture {
   return canvasTex((ctx, size) => {
-    const g = ctx.createLinearGradient(0, 0, size, size);
-    g.addColorStop(0, "#1d5f78");
-    g.addColorStop(1, "#2f86a0");
-    ctx.fillStyle = g;
+    ctx.fillStyle = "#3d7f96";
     ctx.fillRect(0, 0, size, size);
-    ctx.strokeStyle = "rgba(220,240,255,0.18)";
-    for (let y = 8; y < size; y += 14) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.bezierCurveTo(size * 0.3, y + 4, size * 0.6, y - 4, size, y);
-      ctx.stroke();
-    }
-  }, 256, 6);
+    grain(ctx, size, 8);
+  }, 256, 4);
 }
 
 export function roofTexture(kind: "shingle" | "slate"): THREE.CanvasTexture {
   return canvasTex((ctx, size) => {
-    ctx.fillStyle = kind === "slate" ? "#6d7682" : "#8a5a42";
+    ctx.fillStyle = kind === "slate" ? "#5c6570" : "#6e4a3a";
     ctx.fillRect(0, 0, size, size);
-    const h = 10;
+    const h = 12;
     for (let y = 0; y < size; y += h) {
-      for (let x = (y / h) % 2 === 0 ? 0 : 8; x < size; x += 16) {
-        ctx.fillStyle = kind === "slate" ? `rgb(${70 + Math.random() * 20},${78 + Math.random() * 18},${88 + Math.random() * 16})` : `rgb(${90 + Math.random() * 30},${60 + Math.random() * 20},${48 + Math.random() * 16})`;
-        ctx.fillRect(x, y, 15, h - 1);
-      }
+      ctx.fillStyle = kind === "slate" ? "#6a7380" : "#7d5644";
+      ctx.fillRect(0, y, size, h - 2);
     }
+    grain(ctx, size, 10);
   }, 256, 3);
 }
 
-export type WallKind = "brick" | "clapboard" | "stone" | "stucco";
+export type WallKind = "brick" | "clapboard" | "stone" | "stucco" | "painted";
 
-export function wallTexture(kind: WallKind, night: boolean): THREE.CanvasTexture {
+export function wallTexture(kind: WallKind): THREE.CanvasTexture {
   return canvasTex((ctx, size) => {
-    if (kind === "brick") {
-      ctx.fillStyle = "#b85a45";
+    if (kind === "brick" || kind === "painted") {
+      ctx.fillStyle = kind === "painted" ? "#a85a48" : "#9c4e3c";
       ctx.fillRect(0, 0, size, size);
       const bh = 14;
-      const bw = 28;
+      const bw = 30;
       for (let y = 0; y < size; y += bh) {
         for (let x = (y / bh) % 2 === 0 ? 0 : -bw / 2; x < size; x += bw) {
-          ctx.fillStyle = `rgb(${168 + Math.random() * 36},${78 + Math.random() * 22},${58 + Math.random() * 16})`;
+          const lift = kind === "painted" ? 18 : 0;
+          ctx.fillStyle = `rgb(${148 + lift + Math.random() * 22},${72 + Math.random() * 14},${58 + Math.random() * 10})`;
           ctx.fillRect(x + 1, y + 1, bw - 2, bh - 2);
         }
       }
     } else if (kind === "clapboard") {
-      ctx.fillStyle = "#efe6d6";
-      ctx.fillRect(0, 0, size, size);
-      for (let y = 0; y < size; y += 12) {
-        ctx.fillStyle = y % 24 === 0 ? "#e4d8c6" : "#f3eadc";
-        ctx.fillRect(0, y, size, 11);
-        ctx.fillStyle = "rgba(80,70,60,0.18)";
-        ctx.fillRect(0, y + 10, size, 2);
+      for (let y = 0; y < size; y += 10) {
+        ctx.fillStyle = y % 20 === 0 ? "#efe4d2" : "#f6eee2";
+        ctx.fillRect(0, y, size, 9);
+        ctx.fillStyle = "rgba(120,100,80,0.16)";
+        ctx.fillRect(0, y + 8, size, 2);
       }
     } else if (kind === "stone") {
-      ctx.fillStyle = "#8d8680";
+      ctx.fillStyle = "#9a9288";
       ctx.fillRect(0, 0, size, size);
-      for (let i = 0; i < 40; i++) {
-        ctx.fillStyle = `rgb(${120 + Math.random() * 40},${114 + Math.random() * 36},${104 + Math.random() * 30})`;
-        ctx.fillRect(Math.random() * size, Math.random() * size, 18 + Math.random() * 28, 12 + Math.random() * 18);
+      for (let i = 0; i < 36; i++) {
+        ctx.fillStyle = `rgb(${140 + Math.random() * 30},${132 + Math.random() * 26},${120 + Math.random() * 22})`;
+        ctx.fillRect(Math.random() * size, Math.random() * size, 22 + Math.random() * 26, 14 + Math.random() * 16);
       }
     } else {
-      ctx.fillStyle = "#cbbba4";
+      ctx.fillStyle = "#d8cbb6";
       ctx.fillRect(0, 0, size, size);
-      noise(ctx, size, 0.1, "rgba(90,80,70,0.35)");
+      grain(ctx, size, 12);
     }
-
-    const cols = 4;
-    const rows = 4;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x = 18 + c * 58;
-        const y = 16 + r * 58;
-        ctx.fillStyle = "#3b2a22";
-        ctx.fillRect(x - 3, y - 3, 34, 42);
-        ctx.fillStyle = night ? "#f0c27a" : "#7ea0b8";
-        ctx.fillRect(x, y, 28, 36);
-        ctx.strokeStyle = "#efe6d6";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(x, y, 28, 36);
-        ctx.beginPath();
-        ctx.moveTo(x + 14, y);
-        ctx.lineTo(x + 14, y + 36);
-        ctx.moveTo(x, y + 18);
-        ctx.lineTo(x + 28, y + 18);
-        ctx.stroke();
-      }
-    }
-  }, 256, 1);
-}
-
-export function doorTexture(): THREE.CanvasTexture {
-  return canvasTex((ctx, size) => {
-    ctx.fillStyle = "#5a3424";
-    ctx.fillRect(0, 0, size, size);
-    ctx.fillStyle = "#6d412c";
-    ctx.fillRect(18, 12, size - 36, size - 24);
-    ctx.fillStyle = "#d4b06a";
-    ctx.beginPath();
-    ctx.arc(size - 48, size / 2, 5, 0, Math.PI * 2);
-    ctx.fill();
-  }, 128, 1);
+  }, 256, 2);
 }
