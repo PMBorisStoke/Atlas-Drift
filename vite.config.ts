@@ -17,6 +17,6 @@ export default defineConfig({
     chunkSizeWarningLimit: 1600,
   },
   optimizeDeps: {
-    include: ["maplibre-gl", "three"],
+    include: ["three"],
   },
 });

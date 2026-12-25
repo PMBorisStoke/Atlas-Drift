@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
     <meta name="theme-color" content="#07090d" />
-    <meta name="description" content="Atlas Drift — a cinematic 3D flight over real-world satellite, terrain, and cities." />
+    <meta name="description" content="Atlas Drift — a crisp 3D walk through Gettysburg, Pennsylvania." />
     <title>Atlas Drift</title>
     <meta property="og:title" content="Atlas Drift" />
     <meta property="og:image" content="/og.jpg" />
@@ -19,18 +19,16 @@
   </head>
   <body>
     <div id="app">
-      <div id="map" aria-hidden="true"></div>
-      <canvas id="google-canvas" hidden></canvas>
       <canvas id="view"></canvas>
       <div id="hud"></div>
       <div id="boot">
         <div class="boot-card">
-          <p class="eyebrow">Real-world flight</p>
+          <p class="eyebrow">Real-world walking</p>
           <h1>Atlas Drift</h1>
-          <p class="boot-copy">Start over Gettysburg, then fly anywhere on Earth.</p>
+          <p class="boot-copy">Stand on Lincoln Square, then walk Gettysburg’s streets and battlefield.</p>
           <div class="boot-bar"><span id="boot-fill"></span></div>
           <p id="boot-status">Charting the world…</p>
-          <button id="boot-start" type="button" hidden>Begin flight</button>
+          <button id="boot-start" type="button" hidden>Begin walking</button>
         </div>
       </div>
     </div>

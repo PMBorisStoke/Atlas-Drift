@@ -1,4 +1,4 @@
-import type { FlightInput } from "./flight";
+import type { WalkInput } from "./walk";
 
 export class InputController {
   readonly keys = new Set<string>();
@@ -8,11 +8,12 @@ export class InputController {
   pointerLocked = false;
   stickX = 0;
   stickY = 0;
-  climbBtn = 0;
-  boostBtn = false;
+  sprintBtn = false;
+  menuOpen = false;
   private lastX = 0;
   private lastY = 0;
   private canvas: HTMLElement;
+  private lookScale = 0.14;
 
   constructor(canvas: HTMLElement) {
     this.canvas = canvas;
@@ -21,32 +22,33 @@ export class InputController {
     canvas.addEventListener("pointerdown", this.onPointerDown);
     window.addEventListener("pointermove", this.onPointerMove);
     window.addEventListener("pointerup", this.onPointerUp);
+    window.addEventListener("pointercancel", this.onPointerUp);
+    canvas.addEventListener("dblclick", () => this.requestLookLock());
     document.addEventListener("pointerlockchange", () => {
       this.pointerLocked = document.pointerLockElement === canvas;
     });
   }
 
-  sample(): FlightInput {
+  sample(): WalkInput {
     const k = this.keys;
-    const throttle = (k.has("KeyW") || k.has("ArrowUp") ? 1 : 0) + (k.has("KeyS") || k.has("ArrowDown") ? -0.55 : 0) + this.stickY;
-    const yaw = (k.has("KeyD") || k.has("ArrowRight") ? 1 : 0) + (k.has("KeyA") || k.has("ArrowLeft") ? -1 : 0) + this.stickX;
-    const climb =
-      (k.has("KeyE") || k.has("Space") ? 1 : 0) +
-      (k.has("KeyQ") || k.has("ShiftLeft") || k.has("ShiftRight") ? -1 : 0) +
-      this.climbBtn;
-    const boost = k.has("KeyF") || this.boostBtn;
-    const lookDx = this.lookDx;
-    const lookDy = this.lookDy;
+    const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
+    const forward = typing || this.menuOpen
+      ? 0
+      : (k.has("KeyW") || k.has("ArrowUp") ? 1 : 0) + (k.has("KeyS") || k.has("ArrowDown") ? -1 : 0) + this.stickY;
+    const strafe = typing || this.menuOpen
+      ? 0
+      : (k.has("KeyD") || k.has("ArrowRight") ? 1 : 0) + (k.has("KeyA") || k.has("ArrowLeft") ? -1 : 0) + this.stickX;
+    const sprint = k.has("ShiftLeft") || k.has("ShiftRight") || this.sprintBtn;
+    const lookDx = this.menuOpen ? 0 : this.lookDx;
+    const lookDy = this.menuOpen ? 0 : this.lookDy;
     this.lookDx = 0;
     this.lookDy = 0;
     return {
-      throttle: Math.max(-1, Math.min(1.2, throttle || 0.72)),
-      strafe: 0,
-      yaw: Math.max(-1, Math.min(1, yaw)),
-      climb: Math.max(-1, Math.min(1, climb)),
-      boost,
+      forward: Math.max(-1, Math.min(1, forward)),
+      strafe: Math.max(-1, Math.min(1, strafe)),
+      sprint,
       lookDx,
-      lookDy,
+      lookDy: -lookDy,
     };
   }
 
@@ -65,8 +67,12 @@ export class InputController {
     this.keys.delete(e.code);
   };
 
+  private blocked(target: EventTarget | null): boolean {
+    return Boolean((target as HTMLElement | null)?.closest?.("button, input, select, .drawer, .menu-btn, .stick, .sprint"));
+  }
+
   private onPointerDown = (e: PointerEvent) => {
-    if ((e.target as HTMLElement).closest("button, input, .panel, .modal, .stick")) return;
+    if (this.blocked(e.target) || this.menuOpen) return;
     this.dragging = true;
     this.lastX = e.clientX;
     this.lastY = e.clientY;
@@ -74,14 +80,15 @@ export class InputController {
   };
 
   private onPointerMove = (e: PointerEvent) => {
+    if (this.menuOpen) return;
     if (this.pointerLocked) {
-      this.lookDx += e.movementX * 0.08;
-      this.lookDy += e.movementY * 0.06;
+      this.lookDx += e.movementX * this.lookScale;
+      this.lookDy += e.movementY * this.lookScale * 0.82;
       return;
     }
     if (!this.dragging) return;
-    this.lookDx += (e.clientX - this.lastX) * 0.08;
-    this.lookDy += (e.clientY - this.lastY) * 0.06;
+    this.lookDx += (e.clientX - this.lastX) * this.lookScale;
+    this.lookDy += (e.clientY - this.lastY) * this.lookScale * 0.82;
     this.lastX = e.clientX;
     this.lastY = e.clientY;
   };

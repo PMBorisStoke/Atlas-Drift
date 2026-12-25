@@ -1,37 +1,31 @@
-import type { CameraMode, Quality, TimeOfDay, WorldMode } from "./data";
+import type { Quality } from "./data";
 import { defaultQuality } from "./data";
+import type { TimeMode } from "./solar";
 
-const KEY = "atlas-drift-v1";
+const KEY = "atlas-drift-v2";
 
 export interface SaveState {
-  collected: Record<string, string[]>;
-  stamps: string[];
   muted: boolean;
-  time: TimeOfDay;
+  time: TimeMode;
   quality: Quality;
-  camera: CameraMode;
-  googleKey: string;
-  world: WorldMode;
-  hud: boolean;
 }
 
 const fallback = (): SaveState => ({
-  collected: {},
-  stamps: [],
   muted: false,
-  time: "golden",
+  time: "live",
   quality: defaultQuality(),
-  camera: "glider",
-  googleKey: "",
-  world: "atlas",
-  hud: true,
 });
 
 export function loadSave(): SaveState {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return fallback();
-    return { ...fallback(), ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw) as Partial<SaveState>;
+    const next = { ...fallback(), ...parsed };
+    if (next.time !== "live" && next.time !== "sunrise" && next.time !== "golden" && next.time !== "midday" && next.time !== "twilight" && next.time !== "night") {
+      next.time = "live";
+    }
+    return next;
   } catch {
     return fallback();
   }
