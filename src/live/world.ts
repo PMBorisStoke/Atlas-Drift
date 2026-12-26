@@ -6,12 +6,12 @@ import { Buildings } from "../world/buildings";
 import { Fences } from "../world/fences";
 import { Solids } from "../world/solids";
 import { seasonAt, Trees, type Season } from "../world/trees";
-import { bakeTile, nearestRoad, TILE, type TileBake } from "./bake";
+import { bakeTile, nearestRoad, TILE, type HeightFn, type TileBake } from "./bake";
 import { inside } from "./geom";
 import { fetchDem, sampleDem, type Dem } from "./elevation";
 import { inUS, metresPerDeg, toLatLon, zoneAt, type Origin } from "./frame";
 import { loadOsm, type OsmMap } from "./osm";
-import { loadLidar } from "./ept";
+import { loadLidar, prefetchLidar } from "./ept";
 import { LiveTerrain } from "./terrain";
 
 const REACH = matchMedia("(pointer: coarse)").matches ? 650 : 1100;
@@ -19,7 +19,7 @@ const NEEDED = 140;
 const IRON = finish(Mat.Plain, "#1c2321");
 const WOOD = finish(Mat.Wood, "#7a5a3c");
 
-interface Slot { i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void>; bake?: TileBake }
+interface Slot { i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void>; bake?: TileBake; lidar?: Promise<void>; height?: HeightFn; box?: [number, number, number, number] }
 
 /** Streams 512 m tiles of any US place from USGS elevation and OpenStreetMap. */
 export class LiveWorld implements Ground {
@@ -60,6 +60,7 @@ export class LiveWorld implements Ground {
     this.clear();
     this.visible = true;
     const elev = sampleDem(await fetchDem(lon - 0.002, lat - 0.002, lon + 0.002, lat + 0.002, 8, 8), lat, lon);
+    prefetchLidar();
     this.origin = { lat, lon, elev };
     this.zone = zoneAt(lat, lon);
     const m = metresPerDeg(lat);
@@ -213,10 +214,50 @@ export class LiveWorld implements Ground {
       };
     }
     if (!this.osm) throw new Error("Map data missing");
+    const slot = this.slot(i, j);
+    slot.height = height;
+    slot.box = [west, south, east, north];
+    this.add(bakeTile(i, j, height, this.osm, null, regionAt(this.origin.lat, this.origin.lon)));
+    slot.lidar = this.upgrade(i, j);
+  }
+
+  /** Waits until nearby tiles have taken their lidar measurements, or fallen back. */
+  async measure(x: number, z: number): Promise<void> {
+    const jobs: Promise<void>[] = [];
+    const i0 = Math.floor((x - NEEDED) / TILE), i1 = Math.floor((x + NEEDED) / TILE);
+    const j0 = Math.floor((z - NEEDED) / TILE), j1 = Math.floor((z + NEEDED) / TILE);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const s = this.slot(i, j);
+      if (s.lidar) jobs.push(s.lidar);
+    }
+    await Promise.all(jobs);
+  }
+
+  private async upgrade(i: number, j: number): Promise<void> {
+    const slot = this.slot(i, j);
+    if (!slot.height || !slot.box || !this.osm) return;
+    const [west, south, east, north] = slot.box;
     const lidar = await loadLidar(west, south, east, north, this.origin);
-    if (lidar) { this.lidarTiles++; this.survey = `Lidar-measured from ${lidar.project}`; }
-    else if (!this.lidarTiles) this.survey = "Map and elevation fallback";
-    this.add(bakeTile(i, j, height, this.osm, lidar));
+    if (this.slot(i, j) !== slot || !slot.height) return;
+    if (!lidar) { if (!this.lidarTiles) this.survey = "Map and elevation fallback"; return; }
+    this.lidarTiles++;
+    this.survey = `Lidar-measured from ${lidar.project}`;
+    slot.bake = bakeTile(i, j, slot.height, this.osm, lidar, regionAt(this.origin.lat, this.origin.lon));
+    this.redraw();
+  }
+
+  private redraw(): void {
+    this.buildings = new Buildings(false);
+    this.trees = new Trees();
+    this.fences = new Fences(this.solids, (x, z) => this.terrain.heightAt(x, z));
+    this.streets = new THREE.Group();
+    this.water = new THREE.Group();
+    this.furniture = new THREE.Group();
+    this.posts = [];
+    this.group.clear();
+    this.group.add(this.terrain.group, this.streets, this.water, this.buildings.group, this.trees.group, this.fences.group, this.furniture);
+    if (this.season) this.trees.setSeason(this.season, this.renderer);
+    for (const slot of this.slots.values()) if (slot.bake) this.add(slot.bake);
   }
 
   private add(tile: TileBake): void {
@@ -270,6 +311,14 @@ export class LiveWorld implements Ground {
     this.group.add(this.terrain.group, this.streets, this.water, this.buildings.group, this.trees.group, this.fences.group, this.furniture);
     if (this.season) this.trees.setSeason(this.season, this.renderer);
   }
+}
+
+function regionAt(lat: number, lon: number): string {
+  if (lat > 31 && lat < 37.2 && lon > -109.2 && lon < -103) return "southwest";
+  if (lat > 41.6 && lat < 42.1 && lon > -87.75 && lon < -87.5) return "chicago";
+  if (lat > 41.85 && lat < 41.93 && lon > -87.85 && lon < -87.75) return "oakpark";
+  if (lat > 37.7 && lat < 37.84 && lon > -122.53 && lon < -122.35) return "bay";
+  return "";
 }
 
 function lamp(m: MeshBuilder, x: number, y: number, z: number): void {

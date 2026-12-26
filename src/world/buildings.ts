@@ -14,6 +14,7 @@ export interface Part {
   id: string; p: number[]; y: number; t: "flat" | "shed" | "gable" | "hip"; a: number; e: number; r: number; f: number[];
   /** ground floor level; `y` is the lowest ground around the walls */ g?: number; ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
   /** Set for towns outside Gettysburg, where the square's own bounds do not apply. */ town?: boolean;
+  /** OpenStreetMap material, colour, roof colour, and whether the ground floor is a shop. */ mat?: string; col?: string; roofc?: string; shop?: boolean; region?: string;
 }
 
 export interface Solid {
@@ -186,22 +187,53 @@ const DOORS = ["#5a2321", "#27403a", "#1f2a3a", "#6a4a2c", "#2c2c2c", "#7b2d26"]
 const SHOPS = ["#2d4438", "#33302c", "#5a2622", "#26364a", "#e5e0d0", "#4d3b28"];
 const pick = <T,>(list: T[], h: number): T => list[Math.floor(h * list.length) % list.length];
 
+/** Wall finish from OSM material and colour tags, with regional defaults when the tags are absent. */
+function materialOf(part: Part): { brick: boolean; wall: Finish } | null {
+  if (part.town === undefined) return null;
+  const mat = (part.mat ?? "").toLowerCase();
+  const colour = colourOf(part.col) ?? regionalColour(part.region, mat);
+  if (/brick/.test(mat)) return { brick: true, wall: finish(Mat.Brick, colour ?? "#8a5546") };
+  if (/sandstone|limestone|stone/.test(mat)) return { brick: false, wall: finish(Mat.Concrete, colour ?? "#c4b8a4") };
+  if (/adobe|stucco|plaster|mud/.test(mat) || part.region === "southwest") return { brick: false, wall: finish(Mat.Plaster, colour ?? "#c4a882") };
+  if (/glass|metal/.test(mat)) return { brick: false, wall: finish(Mat.Plain, colour ?? "#8ea0a8") };
+  if (/wood|timber|clapboard|weatherboard/.test(mat) || part.region === "bay" || part.region === "oakpark") return { brick: false, wall: finish(Mat.Clapboard, colour ?? "#d9d2bd") };
+  if (colour) return { brick: false, wall: finish(Mat.Plaster, colour) };
+  if (part.region === "chicago") return { brick: true, wall: finish(Mat.Brick, "#8d5a4a") };
+  return null;
+}
+
+function colourOf(raw?: string): string | null {
+  if (!raw) return null;
+  const named: Record<string, string> = { white: "#ece8dc", beige: "#d9cbb0", brown: "#7a5640", red: "#8a4538", grey: "#9a9892", gray: "#9a9892", black: "#3a3a38", yellow: "#d8c48a", tan: "#cbb892", cream: "#efe6d2" };
+  if (named[raw.toLowerCase()]) return named[raw.toLowerCase()];
+  return /^#[0-9a-f]{6}$/i.test(raw) ? raw : null;
+}
+
+function regionalColour(region: string | undefined, mat: string): string | null {
+  if (region === "southwest") return "#c4a882";
+  if (region === "chicago") return /stone|limestone/.test(mat) ? "#cfc6b6" : "#8d5a4a";
+  if (region === "bay") return "#d5cfc3";
+  if (region === "oakpark") return "#e4e0d4";
+  return null;
+}
+
 function style(s: Solid): Look {
   const h = (k: number) => hash(s.seed, k);
   const big = s.area > 650;
   const shed = s.area < 50 && s.part.e - (s.part.g ?? s.part.y) < 4;
-  const brick = big || h(1) < (s.town ? 0.68 : 0.36);
+  const tagged = materialOf(s.part);
+  const brick = tagged ? tagged.brick : big || h(1) < (s.town ? 0.68 : 0.36);
   const trim = finish(Mat.Plain, brick ? pick(TRIMS, h(2)) : "#eeebe2");
   const painted = brick && !big && h(9) < 0.16;
   return {
-    wall: brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : h(4) < 0.12 ? finish(Mat.Plaster, "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3))),
+    wall: tagged?.wall ?? (brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : h(4) < 0.12 ? finish(Mat.Plaster, "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3)))),
     trim, door: finish(Mat.Plain, shed ? "#dedacd" : pick(DOORS, h(5))),
     shutter: !big && !shed && h(6) < 0.45 ? finish(Mat.Plain, pick(["#1f2f28", "#20242a", "#3a1e1c", "#2a3b4a"], h(7))) : undefined,
     cornice: s.town && brick && s.part.t !== "gable" ? 0.55 : 0,
     corniceFinish: trim, lintel: brick ? pick(["stone", "arch", "hood"] as const, h(8)) : "wood", lintelFinish: brick ? finish(Mat.Concrete, "#b9b0a0") : trim,
     panes: pick([{ across: 2, up: 1, down: 1 }, { across: 2, up: 2, down: 2 }, { across: 3, up: 2, down: 2 }], h(10)),
     winW: big ? 1.3 : 0.92, winH: big ? 1.8 : 1.62,
-    shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: h(12) < 0.35 ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
+    shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: s.part.shop || h(12) < 0.35 ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
   };
 }
 

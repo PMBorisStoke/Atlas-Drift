@@ -145,6 +145,7 @@ async function start(): Promise<void> {
         world.settle(walker.x, walker.z);
         walker.apply(view.camera);
         refreshTime(0);
+        await world.measure(walker.x, walker.z);
         for (let i = 0; i < 50; i++) { world.update(walker.x, walker.z); await new Promise((r) => setTimeout(r, 20)); }
         world.settle(walker.x, walker.z);
         walker.apply(view.camera);

@@ -23,6 +23,9 @@ interface Project { name: string; url: string; bbox: [number, number, number, nu
 const grids = new Map<string, Promise<LidarGrid | null>>();
 let index: Promise<Project[]> | null = null;
 
+/** Starts the public lidar project index so the first tile does not wait on it. */
+export function prefetchLidar(): void { void covering(0, 0).catch(() => undefined); }
+
 /** Streams USGS 3DEP EPT nodes for one tile and keeps a 1 m surface grid, not the raw cloud. */
 export function loadLidar(west: number, south: number, east: number, north: number, origin: Origin): Promise<LidarGrid | null> {
   const key = [west, south, east, north, origin.lat, origin.lon].map((v) => v.toFixed(5)).join(",");

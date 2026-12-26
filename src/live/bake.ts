@@ -42,7 +42,7 @@ export interface TileBake {
 export type HeightFn = (x: number, z: number) => number;
 
 /** Builds one 512 m tile: graded ground, streets with curbs, buildings, trees and fences. */
-export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap, lidar: LidarGrid | null = null): TileBake {
+export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap, lidar: LidarGrid | null = null, region = ""): TileBake {
   const x0 = i * TILE, z0 = j * TILE;
   const cols = TILE / STEP + 1;
   const raw = new Float32Array(cols * cols);
@@ -63,7 +63,7 @@ export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap, lidar
   const streets = meshStreets(x0, z0, osm, dem, (x, z) => sample(h, cols, x0, z0, x, z));
   const water = meshWater(x0, z0, kind, n, dem);
   const ground = (x: number, z: number) => sample(h, cols, x0, z0, x, z);
-  const buildings = makeBuildings(osm, x0, z0, ground, lidar);
+  const buildings = makeBuildings(osm, x0, z0, ground, lidar, region);
   const trees = makeTrees(osm, x0, z0, kind, n, ground, lidar);
   const fences = makeFences(osm, x0, z0);
   const lamps = osm.lamps.filter(([x, z]) => x >= x0 && x < x0 + TILE && z >= z0 && z < z0 + TILE);
@@ -286,7 +286,7 @@ function meshWater(x0: number, z0: number, kind: Uint8Array, n: number, dem: Hei
   return mesh;
 }
 
-function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn, lidar: LidarGrid | null): Part[] {
+function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn, lidar: LidarGrid | null, region: string): Part[] {
   const out: Part[] = [];
   for (const b of osm.buildings) {
     const ring = clockwise(cleanRing(b.ring));
@@ -321,10 +321,21 @@ function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn, li
       id: b.id, p: ring.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]),
       y: skirt - 0.35, g: Math.min(floor, roof.e - 2.1), t: roof.t, a: roof.a, e: roof.e, r: roof.r, f,
       ax: roof.ax, m: roof.m, town: urban, name: b.tags.name, c: b.tags.building,
+      mat: b.tags["building:material"], col: b.tags["building:colour"] ?? b.tags["building:color"],
+      rc: roofHex(b.tags["roof:colour"] ?? b.tags["roof:color"]),
+      shop: !!(b.tags.shop || b.tags.amenity === "restaurant" || b.tags.amenity === "cafe"), region,
     });
     void topG;
   }
   return out;
+}
+
+function roofHex(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const named: Record<string, string> = { white: "ece8dc", grey: "8d8b86", gray: "8d8b86", brown: "6b5344", red: "7a3b32", black: "3a3a38", green: "4d5c45" };
+  const key = raw.trim().toLowerCase();
+  if (named[key]) return named[key];
+  return /^#?[0-9a-f]{6}$/i.test(key) ? key.replace(/^#/, "") : undefined;
 }
 
 function heightOf(tags: Record<string, string>, ring: XY[]): number {

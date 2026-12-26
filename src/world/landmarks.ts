@@ -127,7 +127,7 @@ export const LANDMARKS: Record<string, Hero> = {
   w710678007: { ...house(finish(Mat.Clapboard, "#eceae2"), { winW: 0.75, winH: 1.2 }), build: (m) => chimney(m, -85.2, 1821.8, 45, 47.2, 0.7, 0.9, B("#8b5546")) }, // Lydia Leister's: Meade's headquarters
   w779833686: { look: { wall: RED, base: FIELD, trim: WHITE, door: WHITE, lintel: "none", cornice: 0 }, roof: SHAKE, fill: barn(RED, FIELD), build: (m) => vents(m, [-783.5, 2211.5], [-801.8, 2231.3], 55.8, [0.14, 0.5, 0.86], 1.25) }, // Codori
   w779833687: { look: { wall: RED, base: FIELD, trim: WHITE, door: P("#7a3b38"), lintel: "none" }, roof: SHAKE, fill: barn(RED, FIELD) },
-  w779244442: { look: { wall: B("#7f4a3c"), base: FIELD, trim: P("#d5cfc0"), door: P("#8a8577"), lintel: "none", cornice: 0 }, roof: SHAKE, fill: barn(B("#7f4a3c"), FIELD, 3.6) }, // Trostle
+  w779244442: { look: { wall: finish(Mat.Clapboard, "#f2f0e8"), base: FIELD, trim: P("#d5cfc0"), door: P("#8a8577"), lintel: "none", cornice: 0 }, roof: SHAKE, fill: barn(finish(Mat.Clapboard, "#f2f0e8"), FIELD, 3.6) }, // Trostle: white boards, from the 2024 Wikimedia photo
   w779244444: house(finish(Mat.Clapboard, "#e6e2d5")),
   w453157380: house(B("#96584a"), { lintel: "stone", lintelFinish: P("#c9c2b3") }), // Sherfy
   w710894139: { look: { wall: finish(Mat.Clapboard, "#a63f33"), base: FIELD, trim: WHITE, door: WHITE, lintel: "none" }, roof: SHAKE, fill: barn(finish(Mat.Clapboard, "#a63f33"), FIELD) },
