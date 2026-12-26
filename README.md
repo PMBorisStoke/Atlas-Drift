@@ -26,7 +26,9 @@ Everything else is behind the one ☰ button: address search, places, time of da
 - **Measured:** terrain, building footprints, heights and roof shapes, trees, boulders (Little Round Top and Devil's Den) and the main monuments' positions and overall sizes (USGS lidar); curbs at Lincoln Square and the grave rows (state aerial photo); streets, paths, fences and field walls (OpenStreetMap); addresses (Adams County parcels, site address only).
 - **Drawn from photographs:** the fronts of about 25 buildings round Lincoln Square (`src/world/heroes.ts`) and the monuments' details (`src/world/monuments.ts`).
 - **Regimental monuments** (`src/world/markers.ts`): about 320 with their real names and places. About 200 were matched to the survey, which gives their size; the others stand at listed coordinates at a typical size. Their shapes are simplified.
-- **Landmark buildings** (`src/world/landmarks.ts`): outline, floor and roof measured; materials and window layout typical.
+- **Landmark buildings** (`farms.ts`, `seminary.ts`, `gatehouse.ts`, `visitor.ts`, `town.ts`, `mcpherson.ts` in `src/world`): size measured, drawn from photographs or measured drawings named in each file, with the parts no photograph shows marked there as assumed.
+- **Statues and state memorials** (`src/world/markers.ts`): 24 redrawn from photographs and published sizes; the roughly 320 regimental stones keep simplified shapes.
+- **A landmark is not done until it has been compared side by side with a real photograph or measured drawing.** List what has no reference.
 - **Assumed:** windows, doors and colours of every other building, and the height and make of each fence.
 
 Nothing is traced or derived from Google Maps, Street View or 3D Tiles; their terms do not allow it.
