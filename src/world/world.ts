@@ -48,6 +48,19 @@ export class World implements Ground {
 
   constructor(private scene: THREE.Scene, private renderer: THREE.WebGLRenderer) {}
 
+  /** Hides the baked Gettysburg groups while a live US tile world is on screen. */
+  setVisible(v: boolean): void {
+    this.terrain.group.visible = v;
+    this.streets.group.visible = v;
+    this.buildings.group.visible = v;
+    this.trees.group.visible = v;
+    this.rocks.group.visible = v;
+    this.fences.group.visible = v;
+    this.markers.group.visible = v;
+    this.monuments.group.visible = v;
+    if (this.props) this.props.group.visible = v;
+  }
+
   /** Fetches the coarse world and everything around the starting point. */
   async load(base: string, x: number, z: number, progress: (f: number) => void): Promise<void> {
     this.data = `${base}data/`;

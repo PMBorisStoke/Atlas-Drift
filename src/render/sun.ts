@@ -22,12 +22,19 @@ function toVector(ra: number, dec: number, lst: number, lat: number): THREE.Vect
   return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
 }
 
-/** Sun and moon as seen from Gettysburg. Low-precision almanac formulas: sun ~0.01°, moon ~0.3°. */
+let here = { lat: ORIGIN.lat, lon: ORIGIN.lon };
+
+/** Where the walker is standing, so the sun, moon and clock follow that place. */
+export function setSkyPlace(lat: number, lon: number): void {
+  here = { lat, lon };
+}
+
+/** Sun and moon as seen from the current place. Low-precision almanac formulas: sun ~0.01°, moon ~0.3°. */
 export function skyAt(date: Date): SkyState {
   const n = date.getTime() / 86400000 + 2440587.5 - 2451545.0;
-  const lat = ORIGIN.lat * DEG;
+  const lat = here.lat * DEG;
   const eps = (23.439 - 4e-7 * n) * DEG;
-  const lst = ((280.46062 + 360.98564737 * n + ORIGIN.lon) % 360) * DEG;
+  const lst = ((280.46062 + 360.98564737 * n + here.lon) % 360) * DEG;
 
   const g = (357.528 + 0.9856003 * n) * DEG;
   const L = 280.46 + 0.9856474 * n;
@@ -46,14 +53,20 @@ export function skyAt(date: Date): SkyState {
   return { sun, moon, sunElevation: Math.asin(sun.y) / DEG, moonLit: (1 - Math.cos(phase)) / 2, sidereal: lst };
 }
 
-/** Clock in Gettysburg, wherever the player is. */
-export function localClock(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(date);
+let zone = "America/New_York";
+
+export function setClockZone(next: string): void {
+  zone = next;
 }
 
-/** Today's date in Gettysburg at the given local hour. */
+/** Clock at the walker's current place. */
+export function localClock(date: Date): string {
+  return new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "2-digit" }).format(date);
+}
+
+/** Today's date at the current place, at the given local hour. */
 export function atLocalHour(now: Date, hour: number): Date {
-  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(now);
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(now);
   const get = (t: string) => Number(parts.find((p) => p.type === t)!.value);
   return new Date(now.getTime() + (hour - get("hour") - get("minute") / 60) * 3600000);
 }

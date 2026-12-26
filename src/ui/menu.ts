@@ -1,4 +1,6 @@
-export interface Place { id: string; name: string; note: string; x: number; z: number; heading: number; pitch: number }
+import { searchUS } from "../live/geocode";
+
+export interface Place { id: string; name: string; note: string; x: number; z: number; heading: number; pitch: number; lat?: number; lon?: number }
 
 /** Every address by street: number, x, z, compass heading, and so on. Fetched the first time someone searches. */
 type Addresses = Record<string, number[]>;
@@ -52,17 +54,18 @@ export class Menu {
     this.panel.className = "menu";
     this.panel.inert = true;
     this.panel.innerHTML = `
-      <h2>Gettysburg</h2>
-      <form role="search"><input id="find" type="search" placeholder="Address or place" aria-label="Go to an address or place" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></form>
+      <h2>Atlas Drift</h2>
+      <form role="search"><input id="find" type="search" placeholder="Address, town or coordinates" aria-label="Go to an address, town or coordinates" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></form>
       <nav id="found" aria-label="Search results" aria-live="polite" hidden></nav>
       <nav id="places" aria-label="Places">${areas.map(([area, list]) => `<details><summary>${area}</summary>` + list.map((p) => `<button type="button" data-place="${p.id}"><b>${p.name}</b><span>${p.note}</span></button>`).join("") + "</details>").join("")}</nav>
       <h3 id="tod">Time of day</h3>
       <p class="clock" aria-live="polite"></p>
-      <label class="check"><input type="checkbox" id="live"> Follow the real time in Gettysburg</label>
+      <label class="check"><input type="checkbox" id="live"> Follow the real time here</label>
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
       <details class="about"><summary>Where this comes from</summary>
-        <p>Shapes and heights: USGS 3D Elevation Program lidar. Ground colour, curbs and grave rows: Pennsylvania state aerial photography. Streets, footprints and fences: © OpenStreetMap contributors (ODbL), Overture Maps. Addresses: Adams County parcels through PASDA. Regimental monument names and places: Wikipedia's list of monuments of the Gettysburg Battlefield (CC BY-SA 4.0).</p>
-        <p>No photograph is shown here. Fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service.</p>
+        <p>Gettysburg: shapes and heights from USGS 3D Elevation Program lidar; ground colour, curbs and grave rows from Pennsylvania state aerial photography; streets, footprints and fences from © OpenStreetMap contributors (ODbL) and Overture Maps; addresses from Adams County parcels through PASDA; regimental monument names from Wikipedia's list of monuments of the Gettysburg Battlefield (CC BY-SA 4.0).</p>
+        <p>Elsewhere in the United States the ground is the USGS 3D Elevation Program bare-earth model from The National Map. Streets, buildings, water, parks, trees, fences and lamps come from © OpenStreetMap contributors, ODbL. Search uses the U.S. Census Bureau geocoder and OpenStreetMap Nominatim.</p>
+        <p>No photograph is shown here. Gettysburg fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service.</p>
       </details>`;
     this.clock = this.panel.querySelector(".clock")!;
     this.where = document.createElement("output");
@@ -87,30 +90,43 @@ export class Menu {
     hour.addEventListener("input", () => { live.checked = false; this.settings.hour = Number(hour.value); changed(); });
   }
 
-  /** Finds addresses in the built area, and places by name. */
+  /** Finds Gettysburg places and addresses, then anywhere in the United States. */
   private search(): void {
     const box = this.panel.querySelector<HTMLInputElement>("#find")!, found = this.panel.querySelector<HTMLElement>("#found")!, list = this.panel.querySelector<HTMLElement>("#places")!;
-    let hits: Place[] = [], turn = 0;
-    const show = async (): Promise<void> => {
-      const mine = ++turn, words = plain(box.value);
-      list.hidden = words.length > 0; found.hidden = !words.length;
-      if (!words.length) { hits = []; return; }
-      let book: Addresses = {}, note = "";
-      try {
-        book = await (this.books ??= fetch(this.addresses).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Addresses>; }));
-      } catch { this.books = null; note = "Addresses could not load. Check the connection and try again."; }
-      if (mine !== turn) return; // typed on meanwhile
-      hits = this.match(words, book);
-      found.replaceChildren(...hits.map((p) => {
+    let hits: Place[] = [], turn = 0, wait = 0;
+    const paint = (rows: Place[], note: string) => {
+      found.replaceChildren(...rows.map((p) => {
         const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");
         b.type = "button"; n.textContent = p.name; s.textContent = p.note; b.append(n, s);
         b.addEventListener("click", () => go(p));
         return b;
       }));
-      if (!hits.length) { const p = document.createElement("p"); p.textContent = note || "Not found in the area built so far, which is Gettysburg and its battlefield."; found.append(p); }
+      if (!rows.length) { const p = document.createElement("p"); p.textContent = note; found.append(p); }
+    };
+    const show = async (): Promise<void> => {
+      const mine = ++turn, words = plain(box.value), raw = box.value.trim();
+      list.hidden = words.length > 0; found.hidden = !words.length;
+      if (!words.length) { hits = []; return; }
+      let book: Addresses = {}, note = "";
+      try {
+        book = await (this.books ??= fetch(this.addresses).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Addresses>; }));
+      } catch { this.books = null; note = "Gettysburg addresses could not load. Check the connection and try again."; }
+      if (mine !== turn) return;
+      hits = this.match(words, book);
+      paint(hits, hits.length ? "" : "Looking across the United States…");
+      try {
+        const far = await searchUS(raw);
+        if (mine !== turn) return;
+        const extra = far.map((h, i): Place => ({ id: `us-${i}`, name: h.name, note: h.note, x: 0, z: 0, heading: 0, pitch: 3, lat: h.lat, lon: h.lon }));
+        hits = [...hits, ...extra].slice(0, 8);
+        paint(hits, note || "No matching place in the United States.");
+      } catch {
+        if (mine !== turn) return;
+        if (!hits.length) paint([], note || "Search could not reach the map services. Check the connection and try again.");
+      }
     };
     const go = (p: Place) => { box.value = ""; box.blur(); void show(); this.toggle(false); this.onPlace(p); };
-    box.addEventListener("input", () => void show());
+    box.addEventListener("input", () => { clearTimeout(wait); wait = window.setTimeout(() => void show(), 280); });
     box.form!.addEventListener("submit", (e) => { e.preventDefault(); void show().then(() => { if (hits[0]) go(hits[0]); }); });
   }
 
@@ -160,8 +176,8 @@ export class Menu {
     setTimeout(() => el.remove(), 5000);
   }
 
-  setClock(text: string, hour: number, live: boolean): void {
-    this.clock.textContent = live ? `${text} in Gettysburg now` : text;
+  setClock(text: string, hour: number, live: boolean, place = "here"): void {
+    this.clock.textContent = live ? `${text} in ${place} now` : text;
     if (live) this.panel.querySelector<HTMLInputElement>("#hour")!.value = String(hour);
   }
 }

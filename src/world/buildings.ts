@@ -13,6 +13,7 @@ export interface Part {
   /** `f` holds three numbers per wall: faces a street, height of the neighbour it touches, highest ground at its foot. */
   id: string; p: number[]; y: number; t: "flat" | "shed" | "gable" | "hip"; a: number; e: number; r: number; f: number[];
   /** ground floor level; `y` is the lowest ground around the walls */ g?: number; ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
+  /** Set for towns outside Gettysburg, where the square's own bounds do not apply. */ town?: boolean;
 }
 
 export interface Solid {
@@ -32,11 +33,14 @@ export class Buildings {
   private wall = surfaceMaterial();
   private glass = glassMaterial();
 
+  /** Gettysburg uses photo-drawn fronts; other towns keep the measured footprints only. */
+  constructor(private readonly heroes = true) {}
+
   addTile(parts: Part[]): Solid[] {
     // Where the real massing is known from photos it replaces the shapes fitted to the lidar.
     const known = new Set<string>();
     const list = parts.flatMap((p) => {
-      const own = KNOWN[p.id]?.parts;
+      const own = this.heroes ? KNOWN[p.id]?.parts : undefined;
       if (!own) return [p];
       if (known.has(p.id)) return [];
       known.add(p.id);
@@ -159,7 +163,7 @@ function solid(part: Part): Solid {
   let seed = 0;
   for (const c of part.id) seed = (seed * 31 + c.charCodeAt(0)) | 0;
   cx /= ring.length; cz /= ring.length;
-  return { part, ring, planes, seed, cx, cz, area: Math.abs(area) / 2, town: Math.abs(cx) < 330 && cz > -330 && cz < 420, hero: KNOWN[part.id] };
+  return { part, ring, planes, seed, cx, cz, area: Math.abs(area) / 2, town: part.town ?? (Math.abs(cx) < 330 && cz > -330 && cz < 420), hero: part.town === undefined ? KNOWN[part.id] : undefined };
 }
 
 const top = (s: Solid, x: number, z: number) => Math.min(...s.planes.map((p) => p[0] * x + p[1] * z + p[2]));
@@ -334,7 +338,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     const garage = Math.abs(up) < 0.4 && len > 2.8 && s.area > 16 && hash(s.seed, 40) < 0.7 && seed < 0.4;
     return [{ y0: y, y1: body, open: garage ? [{ at: len / 2, sill: Math.max(0, up), w: Math.min(len - 0.7, len > 5.4 ? 4.8 : 2.5), h: Math.min(2.1, body - y - 0.25), kind: "garage" }] : len > 2 && seed > 0.7 && up > -0.4 && up < 0.5 ? [{ at: len / 2, sill: Math.max(0, up), w: 0.9, h: 2, kind: "door" }] : [] }];
   }
-  const shop = !s.hero && s.town && front && s.area > 55 && Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170;
+  const shop = !s.hero && s.town && front && s.area > 55 && (s.part.town ? true : Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170);
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
   const pitch = s.area > 650 ? 3.4 : 2.35;

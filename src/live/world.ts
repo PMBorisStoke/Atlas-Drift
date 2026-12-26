@@ -1,0 +1,276 @@
+import * as THREE from "three";
+import { surfaceMaterial } from "../render/materials";
+import { finish, Mat, MeshBuilder, type V3 } from "../render/mesh";
+import type { Ground } from "../player/walker";
+import { Buildings } from "../world/buildings";
+import { Fences } from "../world/fences";
+import { Solids } from "../world/solids";
+import { seasonAt, Trees, type Season } from "../world/trees";
+import { bakeTile, nearestRoad, TILE, type TileBake } from "./bake";
+import { inside } from "./geom";
+import { fetchDem, sampleDem, type Dem } from "./elevation";
+import { inUS, metresPerDeg, toLatLon, zoneAt, type Origin } from "./frame";
+import { loadOsm, type OsmMap } from "./osm";
+import { LiveTerrain } from "./terrain";
+
+const REACH = matchMedia("(pointer: coarse)").matches ? 650 : 1100;
+const NEEDED = 140;
+const IRON = finish(Mat.Plain, "#1c2321");
+const WOOD = finish(Mat.Wood, "#7a5a3c");
+
+interface Slot { i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void>; bake?: TileBake }
+
+/** Streams 512 m tiles of any US place from USGS elevation and OpenStreetMap. */
+export class LiveWorld implements Ground {
+  readonly group = new THREE.Group();
+  origin: Origin = { lat: 39.8309, lon: -77.2311, elev: 0 };
+  zone = "America/New_York";
+  tilesReady = 0;
+  private terrain = new LiveTerrain();
+  private buildings = new Buildings(false);
+  private trees = new Trees();
+  private solids = new Solids();
+  private fences = new Fences(this.solids, (x, z) => this.terrain.heightAt(x, z));
+  private streets = new THREE.Group();
+  private water = new THREE.Group();
+  private furniture = new THREE.Group();
+  private slots = new Map<string, Slot>();
+  private osm: OsmMap | null = null;
+  private osmBox = { s: 0, w: 0, n: 0, e: 0 };
+  private dem: Dem | null = null;
+  private season: Season | null = null;
+  private posts: { x: number; z: number; r: number }[] = [];
+
+  constructor(scene: THREE.Scene, private renderer: THREE.WebGLRenderer) {
+    this.group.add(this.terrain.group, this.streets, this.water, this.buildings.group, this.trees.group, this.fences.group, this.furniture);
+    this.group.visible = false;
+    scene.add(this.group);
+  }
+
+  get visible(): boolean { return this.group.visible; }
+  set visible(v: boolean) { this.group.visible = v; }
+
+  latLon(x: number, z: number): [number, number] { return toLatLon(x, z, this.origin); }
+
+  async jump(lat: number, lon: number): Promise<{ x: number; z: number; heading: number }> {
+    if (!inUS(lat, lon)) throw new Error("That place is outside the United States.");
+    this.clear();
+    this.visible = true;
+    const elev = sampleDem(await fetchDem(lon - 0.002, lat - 0.002, lon + 0.002, lat + 0.002, 8, 8), lat, lon);
+    this.origin = { lat, lon, elev };
+    this.zone = zoneAt(lat, lon);
+    const m = metresPerDeg(lat);
+    const dLat = 2200 / m.lat, dLon = 2200 / m.lon;
+    this.dem = await fetchDem(lon - dLon, lat - dLat, lon + dLon, lat + dLat, 96, 96);
+    const cols = 96, rows = 96, stepX = 4400 / (cols - 1);
+    const h = new Float32Array(cols * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = -2200 + i * stepX, z = -2200 + j * stepX;
+      const [la, lo] = toLatLon(x, z, this.origin);
+      h[j * cols + i] = sampleDem(this.dem, la, lo) - elev - 1.6;
+    }
+    this.terrain.setCoarse(-2200, -2200, stepX, cols, rows, h);
+    await this.ensureOsm(0, 0, 900);
+    await this.ready(0, 0);
+    const road = this.osm ? nearestRoad(this.osm, 0, 0) : null;
+    let x = road?.x ?? 0, z = road?.z ?? 0;
+    if (this.osm) {
+      for (const b of this.osm.buildings) {
+        if (!inside(b.ring, x, z)) continue;
+        const alt = nearestRoad(this.osm, x + 8, z + 8) ?? nearestRoad(this.osm, x - 8, z - 8);
+        if (alt) { x = alt.x; z = alt.z; }
+        break;
+      }
+    }
+    return { x, z, heading: road?.heading ?? 0 };
+  }
+
+  async ready(x: number, z: number): Promise<void> {
+    await this.ensureOsm(x, z, 700);
+    const need: Promise<void>[] = [];
+    const i0 = Math.floor((x - NEEDED) / TILE), i1 = Math.floor((x + NEEDED) / TILE);
+    const j0 = Math.floor((z - NEEDED) / TILE), j1 = Math.floor((z + NEEDED) / TILE);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) need.push(this.fetchTile(i, j));
+    await Promise.all(need);
+  }
+
+  update(x: number, z: number): void {
+    this.terrain.update(x, z);
+    this.buildings.update(x, z, 1);
+    this.trees.update(x, z);
+    this.fences.update(x, z);
+    this.stream(x, z);
+    void this.ensureOsm(x, z, 800).catch(() => {});
+  }
+
+  settle(x: number, z: number): void {
+    this.terrain.update(x, z);
+    for (let i = 0; i < 40; i++) this.buildings.update(x, z, 8);
+    this.trees.update(x, z, true);
+    this.fences.update(x, z, 20);
+  }
+
+  heightAt(x: number, z: number, from: number): number {
+    const s = this.streetAt(x, z);
+    const y = Number.isNaN(s) ? this.terrain.heightAt(x, z) : s;
+    const f = this.solids.heightAt(x, z, from);
+    return f > y ? f : y;
+  }
+
+  resolve(p: { x: number; z: number }, radius: number, y: number): void {
+    this.buildings.resolve(p, radius);
+    this.solids.resolve(p, radius, y);
+    this.trees.resolve(p, radius);
+    for (const q of this.posts) {
+      const dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz), need = radius + q.r;
+      if (d < need && d > 1e-4) { p.x = q.x + (dx / d) * need; p.z = q.z + (dz / d) * need; }
+    }
+    this.buildings.resolve(p, radius);
+  }
+
+  setDate(date: Date): void {
+    const s = seasonAt(date);
+    if (s === this.season) return;
+    this.season = s;
+    this.trees.setSeason(s, this.renderer);
+  }
+
+  private streetAt(x: number, z: number): number {
+    const i = Math.floor(x / TILE), j = Math.floor(z / TILE);
+    const t = this.slots.get(`${i},${j}`)?.bake;
+    if (!t) return NaN;
+    const n = TILE;
+    const ix = Math.floor(x - t.x0), jz = Math.floor(z - t.z0);
+    if (ix < 0 || jz < 0 || ix >= n || jz >= n) return NaN;
+    const k = jz * n + ix, kind = t.kind[k];
+    if (kind === 1 || kind === 3) return t.streetY[k];
+    if (kind === 2) {
+      let s = 0, c = 0;
+      for (const [di, dj] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const a = ix + di, b = jz + dj;
+        if (a < 0 || b < 0 || a >= n || b >= n) continue;
+        const q = b * n + a;
+        if (t.kind[q] === 1 || t.kind[q] === 3) { s += t.streetY[q]; c++; }
+      }
+      return (c ? s / c : this.terrain.heightAt(x, z)) + 0.15;
+    }
+    return NaN;
+  }
+
+  private stream(x: number, z: number): void {
+    if (performance.now() < this.pause) return;
+    if ([...this.slots.values()].filter((s) => s.state === "loading").length >= 2) return;
+    let best: Slot | null = null, near = REACH;
+    const i0 = Math.floor((x - REACH) / TILE), i1 = Math.floor((x + REACH) / TILE);
+    const j0 = Math.floor((z - REACH) / TILE), j1 = Math.floor((z + REACH) / TILE);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const s = this.slot(i, j);
+      if (s.state !== "none") continue;
+      const d = Math.hypot(Math.max(0, Math.abs(x - (i + 0.5) * TILE) - TILE / 2), Math.max(0, Math.abs(z - (j + 0.5) * TILE) - TILE / 2));
+      if (d < near) { near = d; best = s; }
+    }
+    if (best) this.fetchTile(best.i, best.j).catch(() => { this.pause = performance.now() + 4000; });
+  }
+  private pause = 0;
+
+  private slot(i: number, j: number): Slot {
+    const k = `${i},${j}`;
+    let s = this.slots.get(k);
+    if (!s) { s = { i, j, state: "none" }; this.slots.set(k, s); }
+    return s;
+  }
+
+  private fetchTile(i: number, j: number): Promise<void> {
+    const s = this.slot(i, j);
+    if (s.wait) return s.wait;
+    s.state = "loading";
+    s.wait = this.build(i, j).then(() => { s.state = "ready"; this.tilesReady++; }, (e) => { s.state = "none"; s.wait = undefined; throw e; });
+    return s.wait;
+  }
+
+  private async build(i: number, j: number): Promise<void> {
+    const x = (i + 0.5) * TILE, z = (j + 0.5) * TILE;
+    await this.ensureOsm(x, z, 420);
+    const [latA, lonA] = toLatLon(i * TILE - 8, (j + 1) * TILE + 8, this.origin);
+    const [latB, lonB] = toLatLon((i + 1) * TILE + 8, j * TILE - 8, this.origin);
+    const west = Math.min(lonA, lonB), east = Math.max(lonA, lonB), south = Math.min(latA, latB), north = Math.max(latA, latB);
+    const elev = this.origin.elev;
+    let height: (px: number, pz: number) => number;
+    try {
+      const dem = await fetchDem(west, south, east, north, TILE / 2 + 9, TILE / 2 + 9);
+      height = (px, pz) => {
+        const [la, lo] = toLatLon(px, pz, this.origin);
+        return sampleDem(dem, la, lo) - elev;
+      };
+    } catch {
+      if (!this.dem) throw new Error("Elevation missing");
+      height = (px, pz) => {
+        const [la, lo] = toLatLon(px, pz, this.origin);
+        return sampleDem(this.dem!, la, lo) - elev;
+      };
+    }
+    if (!this.osm) throw new Error("Map data missing");
+    this.add(bakeTile(i, j, height, this.osm));
+  }
+
+  private add(tile: TileBake): void {
+    this.slot(tile.i, tile.j).bake = tile;
+    this.terrain.add(tile);
+    this.streets.add(tile.streets);
+    if (tile.water) this.water.add(tile.water);
+    this.buildings.addTile(tile.buildings);
+    this.trees.add(tile.trees);
+    this.fences.addTile(tile.fences);
+    if (!tile.lamps.length && !tile.benches.length) return;
+    const m = new MeshBuilder();
+    for (const [x, z] of tile.lamps) {
+      lamp(m, x, this.heightAt(x, z, 1e6), z);
+      this.posts.push({ x, z, r: 0.12 });
+    }
+    for (const [x, z] of tile.benches) bench(m, x, this.heightAt(x, z, 1e6), z);
+    if (!m.empty) {
+      const mesh = new THREE.Mesh(m.geometry(), surfaceMaterial());
+      mesh.castShadow = mesh.receiveShadow = true;
+      this.furniture.add(mesh);
+    }
+  }
+
+  private async ensureOsm(x: number, z: number, pad: number): Promise<void> {
+    const [lat, lon] = toLatLon(x, z, this.origin);
+    const m = metresPerDeg(lat);
+    const dLat = pad / m.lat, dLon = pad / m.lon;
+    if (this.osm && lat - dLat >= this.osmBox.s && lat + dLat <= this.osmBox.n && lon - dLon >= this.osmBox.w && lon + dLon <= this.osmBox.e) return;
+    const pad2 = pad + 500;
+    this.osmBox = { s: lat - pad2 / m.lat, w: lon - pad2 / m.lon, n: lat + pad2 / m.lat, e: lon + pad2 / m.lon };
+    this.osm = await loadOsm(this.osmBox.s, this.osmBox.w, this.osmBox.n, this.osmBox.e, this.origin);
+  }
+
+  private clear(): void {
+    this.slots.clear();
+    this.tilesReady = 0;
+    this.osm = null;
+    this.posts = [];
+    this.terrain = new LiveTerrain();
+    this.buildings = new Buildings(false);
+    this.trees = new Trees();
+    this.solids = new Solids();
+    this.fences = new Fences(this.solids, (x, z) => this.terrain.heightAt(x, z));
+    this.streets = new THREE.Group();
+    this.water = new THREE.Group();
+    this.furniture = new THREE.Group();
+    this.group.clear();
+    this.group.add(this.terrain.group, this.streets, this.water, this.buildings.group, this.trees.group, this.fences.group, this.furniture);
+    if (this.season) this.trees.setSeason(this.season, this.renderer);
+  }
+}
+
+function lamp(m: MeshBuilder, x: number, y: number, z: number): void {
+  m.lathe([x, y, z], [[0.11, 0], [0.11, 0.12], [0.055, 0.28], [0.045, 3.3], [0.1, 3.42], [0.07, 3.7], [0, 3.9]], IRON, 8);
+}
+
+function bench(m: MeshBuilder, x: number, y: number, z: number): void {
+  const r: V3 = [1, 0, 0], d: V3 = [0, 0, 1];
+  m.box([x, y + 0.42, z], r, d, 1.6, 0.04, 0.4, WOOD);
+  m.box([x, y, z + 0.16], r, d, 0.06, 0.42, 0.06, IRON);
+  m.box([x, y, z - 0.16], r, d, 0.06, 0.42, 0.06, IRON);
+}

@@ -56,4 +56,10 @@ export const PLACES: [area: string, places: Place[]][] = [
     at("louisiana", "Louisiana Memorial", "The Spirit Triumphant", -2130, 3098, -2118.5, 3101.4, 8),
     at("mississippi", "Mississippi Memorial", "A last stand with a clubbed rifle", -2133, 3160, -2121.4, 3163.5, 9),
   ]],
+  ["Across the United States", [
+    { id: "chicago", name: "Downtown Chicago", note: "A city block on South Dearborn Street", x: 0, z: 0, heading: 0, pitch: 4, lat: 41.87855, lon: -87.62955 },
+    { id: "santafe", name: "Santa Fe Plaza", note: "A historic town square in New Mexico", x: 0, z: 0, heading: 0, pitch: 5, lat: 35.68655, lon: -105.9378 },
+    { id: "oakpark", name: "Oak Park", note: "A suburban street west of Chicago", x: 0, z: 0, heading: 0, pitch: 3, lat: 41.88715, lon: -87.80055 },
+    { id: "hyde", name: "Hyde Street, San Francisco", note: "A steep hill above the bay", x: 0, z: 0, heading: 8, pitch: 8, lat: 37.79915, lon: -122.41855 },
+  ]],
 ];

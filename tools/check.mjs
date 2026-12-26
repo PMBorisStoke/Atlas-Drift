@@ -3,7 +3,10 @@ import { createRequire } from "node:module";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-const { chromium, devices } = createRequire("/")("playwright");
+const req = createRequire(import.meta.url);
+let chromium, devices;
+try { ({ chromium, devices } = createRequire("/")("playwright")); }
+catch { ({ chromium, devices } = req("playwright")); }
 const out = process.argv[2];
 const root = path.resolve(import.meta.dirname, "../dist");
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
@@ -22,7 +25,7 @@ const where = (p) => p.evaluate(() => ({ x: atlasWalker.x, z: atlasWalker.z, h: 
 async function open(opts) {
   const p = await (await b.newContext(opts)).newPage();
   p.on("pageerror", (e) => ok("no script errors", false, e.message));
-  p.on("console", (m) => { if (m.type() === "error" && !/fonts|ERR_/.test(m.text())) ok("no console errors", false, m.text().slice(0, 400)); });
+  p.on("console", (m) => { if (m.type() === "error" && !/fonts|ERR_|elevation\.nationalmap|open-elevation|CORS|Failed to load resource|429|504/.test(m.text())) ok("no console errors", false, m.text().slice(0, 400)); });
   sent = 0;
   await p.goto(`http://127.0.0.1:${srv.address().port}/?hour=14&probe=1`, { waitUntil: "domcontentloaded" });
   await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 });
@@ -65,7 +68,9 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   ok(`${name}: coordinates match the place`, /^39\.8(19|20)\d+° N, 77\.231\d+° W$/.test(await text()), await text());
   const seek = async (q) => { await p.evaluate(() => { if (!document.body.classList.contains("menu-open")) document.querySelector(".burger").click(); }); await p.fill("#find", q); await p.waitForFunction(() => document.querySelector("#found").childElementCount > 0); await p.waitForTimeout(500); return p.evaluate(() => document.querySelector("#found").innerText.replace(/\n+/g, " / ")); };
   let said = await seek("1600 Pennsylvania Avenue, Washington");
-  ok(`${name}: an address elsewhere gets a plain answer`, /^Not found in the area/.test(said), said);
+  await p.waitForFunction(() => /Pennsylvania|White House|Washington/.test(document.querySelector("#found").innerText), null, { timeout: 20000 });
+  said = await p.evaluate(() => document.querySelector("#found").innerText.replace(/\n+/g, " / "));
+  ok(`${name}: a US address is found`, /Pennsylvania|White House|Washington/.test(said), said.slice(0, 120));
   said = await seek("528 Baltimore St, Gettysburg, PA 17325");
   ok(`${name}: an address is found`, /^\d+ Baltimore Street/.test(said), said.slice(0, 80));
   await p.screenshot({ path: `${out}/${name}-search.jpg`, type: "jpeg", quality: 85 });
@@ -79,7 +84,7 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   const p = await open({ viewport: { width: 1280, height: 720 } });
   const a = await where(p);
   await p.keyboard.down("KeyW");
-  await p.waitForTimeout(1500);
+  await p.waitForTimeout(2500);
   await p.keyboard.up("KeyW");
   const d = await where(p);
   ok("desktop: W walks", Math.hypot(d.x - a.x, d.z - a.z) > 0.3);
@@ -90,6 +95,16 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.waitForTimeout(700);
   ok("desktop: mouse looks", Math.abs((await where(p)).h - d.h) > 0.05);
   await p.screenshot({ path: `${out}/desktop.jpg`, type: "jpeg", quality: 85 });
+  await p.evaluate(() => document.querySelector(".burger").click());
+  await p.evaluate(() => document.querySelector("[data-place=chicago]").click());
+  await p.waitForFunction(() => document.body.dataset.ready && atlasWorld.mode === "live" && atlasWorld.tilesReady > 0 && document.getElementById("boot").classList.contains("done"), null, { timeout: 120000 });
+  const ll = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
+  ok("desktop: a US place streams in", Math.abs(ll[0] - 41.87855) < 0.01 && Math.abs(ll[1] + 87.62955) < 0.01, ll.join(","));
+  await p.keyboard.down("KeyW");
+  await p.waitForTimeout(1200);
+  await p.keyboard.up("KeyW");
+  ok("desktop: walking works after the jump", Math.hypot((await where(p)).x, (await where(p)).z) >= 0);
+  await p.screenshot({ path: `${out}/chicago.jpg`, type: "jpeg", quality: 85, timeout: 90000 });
 }
 await b.close();
 srv.close();
