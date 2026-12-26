@@ -15,13 +15,16 @@ WORLD = box(T.X0 + 10, T.Z0 + 10, T.X1 - 10, T.Z1 - 10)
 P = []
 for f in sorted(glob.glob(f"{DATA}/lidar/*.laz")):
     l = laspy.read(f); c = np.asarray(l.classification); k = (c != 2) & (c != 7) & (c != 18)
-    x, z = utm_to_local(np.asarray(l.x)[k], np.asarray(l.y)[k]); P.append(np.column_stack([x, z, np.asarray(l.z)[k] - BASE]))
+    x, z = utm_to_local(np.asarray(l.x)[k], np.asarray(l.y)[k]); P.append(np.column_stack([x, z, np.asarray(l.z)[k] - BASE, np.zeros(k.sum())]))
 # Everywhere else the 1 m highest-surface raster from the same survey stands in for the points.
 import rasterio
 r = rasterio.open(f"{DATA}/elevation/highest-surface_1m_2017_utm18n.tif"); a = r.read(1); w, c = np.where((a > 100) & (a < 400)); e, n = r.transform * (c + .5, w + .5)
+# A roof is made of planes, a tree crown is not: how sharply the surface bends around each cell tells them apart.
+from scipy.ndimage import median_filter
+bend = np.zeros_like(a); bend[1:-1] = np.abs(a[2:] + a[:-2] - 2 * a[1:-1]); bend[:, 1:-1] = np.maximum(bend[:, 1:-1], np.abs(a[:, 2:] + a[:, :-2] - 2 * a[:, 1:-1])); bend = median_filter(bend, 3)
 x, z = utm_to_local(e, n); far = np.ones(len(x), bool)
 for q in P: far &= ~((x > q[:, 0].min()) & (x < q[:, 0].max()) & (z > q[:, 1].min()) & (z < q[:, 1].max()))
-P.append(np.column_stack([x, z, a[w, c] - BASE])[far])
+P.append(np.column_stack([x, z, a[w, c] - BASE, bend[w, c]])[far])
 P = np.vstack(P); order = np.lexsort((P[:, 1], np.floor(P[:, 0]))); P = P[order]; xs = np.floor(P[:, 0])
 def points(g):
     x0, z0, x1, z1 = g.bounds; a, b = np.searchsorted(xs, [np.floor(x0), np.floor(x1) + 1]); q = P[a:b]
@@ -52,11 +55,15 @@ def fit(b):
     g = b["g"]; ang = main_axis(g); ca, sa = np.cos(ang), np.sin(ang)
     R = np.array(g.exterior.coords); U = R @ [ca, sa]; V = R @ [-sa, ca]; u0, u1, v0, v1 = U.min(), U.max(), V.min(), V.max()
     base = float(T.sample(H, R[:, 0], R[:, 1]).min()); q = points(g.buffer(-.35)); q = q[q[:, 2] > base + 2] if len(q) else q
+    flat = q[q[:, 3] < .35] if len(q) else q                         # trees over the roof are left out of the fit
+    if len(flat) >= max(10, .2 * len(q)): q = flat
+    elif len(q) and g.area < 400 and np.percentile(q[:, 2], 90) > base + 9: q = q[:0]  # nothing but tree to be seen
     out = dict(a=ang, base=base)
-    if len(q) < 12:
-        h = b["h"] or (3.2 if g.area < 60 else 6.5); town = g.area > 350
-        out |= dict(t="flat", e=base + h, r=base + h) if town else dict(t="gable", ax=0 if u1 - u0 > v1 - v0 else 1, m=.5, e=base + max(2.4, h * .72), r=base + max(3.4, h * 1.15)); out["lidar"] = 0
+    def typical():
+        h = b["h"] or (3.2 if g.area < 60 else 6.5); h = min(h, 9) if g.area < 400 and not b["n"] else h; town = g.area > 350
+        out.update(dict(t="flat", e=base + h, r=base + h) if town else dict(t="gable", ax=0 if u1 - u0 > v1 - v0 else 1, m=.5, e=base + max(2.4, h * .72), r=base + max(3.4, h * 1.15))); out["lidar"] = 0
         return out
+    if len(q) < 12: return typical()
     if len(q) > 500: q = q[:: len(q) // 400]
     u, v, h = q[:, 0] * ca + q[:, 1] * sa, -q[:, 0] * sa + q[:, 1] * ca, q[:, 2]
     top = np.percentile(h, 98); best = None
@@ -69,7 +76,7 @@ def fit(b):
     for ax, (t, t0, t1, o, o0, o1) in enumerate([(v, v0, v1, u, u0, u1), (u, u0, u1, v, v0, v1)]):   # ax 0: ridge runs along u
         w = t1 - t0; L = o1 - o0
         c = lad(np.column_stack([np.ones_like(t), t - t0])); s = score(c[0] + c[1] * (t - t0), .035)
-        if s < best[0] and abs(c[1]) > .02: best = (s, dict(t="shed", ax=ax, e=c[0], r=c[0] + c[1] * w))
+        if s < best[0] and abs(c[1]) > .02 and abs(c[1]) * w < 7 and abs(c[1]) < 1.2: best = (s, dict(t="shed", ax=ax, e=c[0], r=c[0] + c[1] * w))
         for m in (.3, .4, .5, .6, .7):
             f = np.where(t < t0 + m * w, (t - t0) / (m * w), (t1 - t) / ((1 - m) * w)); c = lad(np.column_stack([np.ones_like(t), f]))
             if c[1] < .5: continue
@@ -78,7 +85,9 @@ def fit(b):
             if m == .5 and L > w * .9:
                 f2 = np.minimum(f, np.minimum(o - o0, o1 - o) / (w / 2)); c = lad(np.column_stack([np.ones_like(t), f2])); s = score(c[0] + c[1] * f2, .06)
                 if c[1] > .5 and s < best[0]: best = (s, dict(t="hip", ax=ax, m=m, e=c[0], r=c[0] + c[1]))
-    s, d = best; d["e"] = float(max(d["e"], base + 2.2)); d["r"] = float(max(d["r"], base + 2.2)); out |= d; out["lidar"] = round(s, 2)
+    s, d = best
+    if (g.area < 260 and s > .35 or g.area < 1000 and s > .85) and max(d["e"], d["r"]) > base + 12: return typical()  # a crown that looked smooth, not a tower
+    d["e"] = float(max(d["e"], base + 2.2)); d["r"] = float(max(d["r"], base + 2.2)); out |= d; out["lidar"] = round(s, 2)
     return out
 def cut(g, ang, axis, at):
     ca, sa = np.cos(ang), np.sin(ang); d = np.array([ca, sa]) if axis == 0 else np.array([-sa, ca]); e = np.array([-d[1], d[0]]); c = d * at; big = 400

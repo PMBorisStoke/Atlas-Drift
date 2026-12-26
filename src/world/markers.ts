@@ -13,7 +13,7 @@ export type Marker = [name: string, id: string, x: number, z: number, h: number,
 const R: V3 = [1, 0, 0], F: V3 = [0, 0, 1];
 const STONES = ["#bcb7ab", "#c7c2b5", "#a9a59b", "#b3a896", "#9d9a93"];
 const BRONZE = finish(Mat.Plain, "#3d392e"), PALE = finish(Mat.Plain, "#d6d1c5"), LIGHT = finish(Mat.Ashlar, "#d3cbb8");
-const IRON = finish(Mat.Plain, "#2c322e"), STEEL = finish(Mat.Plain, "#2e2f30"), GREY = finish(Mat.Plain, "#a9a69d"), PINK = finish(Mat.Plain, "#a98578"), PAVED = finish(Mat.Concrete, "#c3bdb0");
+const IRON = finish(Mat.Plain, "#2c322e"), STEEL = finish(Mat.Plain, "#2e2f30"), GREY = finish(Mat.Plain, "#a9a69d"), PAVED = finish(Mat.Concrete, "#c3bdb0");
 const BACK = "#b5b0a3", FORE = "#4b473e";
 
 const oblong = (w: number, d: number) => (k: number): V2[] => rect(-w / 2 - k, -d / 2 - k, w / 2 + k, d / 2 + k);
@@ -68,11 +68,19 @@ const general = (pose: Pose = { hat: "slouch", beard: true }) => (s: Site, name:
   s.put(m); s.words([name.toUpperCase()], 0, y * 0.6, b * 0.63 + 0.03, b, Math.min(0.4, y * 0.2), "#aaa598", FORE); s.block(square(b), -1, h);
 };
 
-const horseman = (gait: Gait, pose: Pose) => (s: Site, name: string, h: number): void => {
-  const m = new MeshBuilder(), k = Math.min(1.75, h * 0.24 + 0.05), y = Math.max(0.5, h - 2.62 * k), w = 1.0 * k, d = 1.7 * k, g = finish(Mat.Ashlar, "#b4aea1"), box = (e: number): V2[] => rect(-w * 0.62 - e, -d * 0.72 - e, w * 0.62 + e, d * 0.72 + e);
-  tiers(m, box, [[0.55, -0.4], [0.55, y * 0.1], [0.36, y * 0.1], [0.36, y * 0.2], [0.14, y * 0.24], [0, y * 0.3], [0, y * 0.88], [0.12, y * 0.92], [0.12, y]], g);
-  m.add(mounted(BRONZE, pose, gait), [0, y, -0.1], 0, k);
-  s.put(m); s.words([name.toUpperCase()], 0, y * 0.58, d * 0.72 + 0.03, w, Math.min(0.42, y * 0.2), "#aaa598", FORE); s.block(box(0.5), -1, h);
+/** What a rider stands on: height of the pedestal, size of the bronze (2.65 m at 1), stone, and rough or dressed. */
+type Base = { y: number; k: number; tone: string; rough?: boolean; steps?: number };
+const horseman = (gait: Gait, pose: Pose, b: Base) => (s: Site, name: string): void => {
+  const { y, k, steps = 1 } = b, m = new MeshBuilder(), w = 0.62 * k, d = 1.22 * k, g = finish(b.rough ? Mat.Rock : Mat.Plain, b.tone), box = (e: number): V2[] => rect(-w - e, -d - e, w + e, d + e), foot = steps * 0.28;
+  const row: [number, number][] = [];
+  for (let i = steps; i > 0; i--) row.push([0.12 + i * 0.3, i === steps ? -0.4 : (steps - i) * 0.28], [0.12 + i * 0.3, (steps - i + 1) * 0.28]);
+  if (b.rough) row.push([0.2, foot], [0.04, y - 0.12], [0.1, y - 0.12], [0.1, y]);
+  else row.push([0.22, foot], [0.2, foot + 0.3], [0.08, foot + 0.36], [0, y - 0.4], [0.14, y - 0.26], [0.14, y]);
+  tiers(m, box, row, g);
+  m.box([0, y, 0], R, F, 1.15 * k, 0.08, 2.1 * k, BRONZE);
+  m.add(mounted(BRONZE, pose, gait), [0, y + 0.08, -0.1], 0, k);
+  for (const x of [-1, 1]) m.box([x * (w + 0.1), y * 0.42, 0], R, F, 0.12, y * 0.24, d * 1.1, BRONZE);
+  s.put(m); s.words([name.toUpperCase()], 0, y * 0.58, d + 0.14, w * 1.5, Math.min(0.36, y * 0.16), b.tone, FORE); s.block(box(0.12 + steps * 0.3), -1, y + 2.6 * k);
 };
 
 const soldier = (f: Finish, extra?: Pose["extra"], p: Pose = {}) => man(f, { hat: "slouch", coat: "short", ...p, extra });
@@ -87,6 +95,13 @@ const tilt = (o: MeshBuilder, a: number): MeshBuilder => {
   const c = Math.cos(a), s = Math.sin(a);
   for (const v of [o.pos, o.nor]) for (let i = 0; i < v.length; i += 3) { const y = v[i + 1], z = v[i + 2]; v[i + 1] = y * c - z * s; v[i + 2] = y * s + z * c; }
   return o;
+};
+
+/** A bronze on a natural boulder. */
+const boulder = (y: number, r: number, k: number, pose: Pose) => (s: Site): void => {
+  const m = new MeshBuilder(), g = finish(Mat.Rock, "#948770"), ring = (e: number): V2[] => ngon(1, 13).map(([x, z], i) => [(x * r + x * e) * (0.88 + 0.24 * hash(i, 3, 5)), (z * r + z * e) * (0.72 + 0.2 * hash(i, 7, 2))]);
+  tiers(m, ring, [[0.15, -0.5], [0.1, y * 0.3], [-r * 0.06, y * 0.66], [-r * 0.2, y * 0.88], [-r * 0.48, y - 0.04], [-r * 0.8, y + 0.02]], g);
+  m.box([0, y - 0.12, 0], R, F, 0.62 * k, 0.16, 0.6 * k, BRONZE); m.add(man(BRONZE, pose), [0, y + 0.04, 0], 0, k); s.put(m); s.block(ring(0), -1, y + 1.8 * k);
 };
 
 const LANDMARKS: Record<string, (s: Site, name: string, h: number, w: number, d: number) => void> = {
@@ -134,11 +149,16 @@ const LANDMARKS: Record<string, (s: Site, name: string, h: number, w: number, d:
   highwater(s) {
     const m = new MeshBuilder(), g = finish(Mat.Ashlar, "#b7b1a5");
     tiers(m, (e) => rect(-3 - e, -1.9 - e, 3 + e, 1.9 + e), [[0.2, -0.3], [0.2, 0.18], [0, 0.18], [0, 0.4]], g);
-    tiers(m, (e) => rect(-1.15 - e, -0.7 - e, 1.15 + e, 0.7 + e), [[0.15, 0.4], [0.1, 0.8], [0, 0.85], [0, 1.6]], g);
-    for (const x of [-1, 1]) { const o = new MeshBuilder(); o.box([0, 0, 0], R, F, 0.98, 1.3, 0.16, BRONZE); m.add(o, [x * 0.5, 1.6, 0.05], x * 0.16); }
+    const dark = finish(Mat.Rock, "#77766f");
+    tiers(m, (e) => rect(-1.9 - e, -1.2 - e, 1.9 + e, 1.2 + e), [[0, 0.4], [0, 0.95]], dark); tiers(m, (e) => rect(-1.25 - e, -0.8 - e, 1.25 + e, 0.8 + e), [[0.15, 0.95], [0.12, 1.15], [-0.15, 1.75], [-0.12, 1.85]], PALE);
+    for (const x of [-1, 1]) { // the two leaves, swelling from the spine, tilted back on the pedestal
+      const o = new MeshBuilder(), n = 5, q = (i: number, y: number, z = 0): V3 => { const u = i / n; return [x * u * 1.0, y, 0.1 + 0.13 * Math.sin(Math.min(1, u * 1.6) * Math.PI * 0.55) - u * 0.05 - z]; };
+      for (let i = 0; i < n; i++) { const [a, b] = x > 0 ? [i, i + 1] : [i + 1, i]; o.quad(q(a, 0), q(b, 0), q(b, 1.25), q(a, 1.25), BRONZE); o.quad(q(a, 1.25), q(b, 1.25), q(b, 1.25, 0.2), q(a, 1.25, 0.2), BRONZE); }
+      o.box([x * 0.52, -0.03, -0.02], R, F, 1.06, 1.31, 0.16, BRONZE); m.add(tilt(o, -0.5), [0, 1.85, 0.35]);
+    }
     for (const x of [-1, 1]) for (let l = 0; l < 3; l++) for (let i = 0; i < 3 - l; i++) for (let j = 0; j < 3 - l; j++) ball(m, [x * 2.2 + (i - (2 - l) / 2) * 0.22, 0.52 + l * 0.17, 1.2 + (j - (2 - l) / 2) * 0.22], 0.11, 0.11, 0.11, STEEL, 6, 4);
     s.put(m); for (const x of [-1, 1]) { s.put(cannon(IRON, STEEL), [x * 4.4, 0, 0.2]); s.block(rect(x * 4.4 - 0.95, -0.8, x * 4.4 + 0.95, 1.2), -1, 1.4); }
-    s.words(["HIGH WATER MARK", "OF THE REBELLION"], 0, 1.2, 0.73, 2, 0.5, "#a9a497", FORE); s.block(rect(-1.3, -0.9, 1.3, 0.9), -1, 3); s.floor(rect(-3.2, -2.1, 3.2, 2.1), 0.4);
+    s.words(["HIGH WATER MARK OF THE REBELLION"], 0, 0.67, 1.225, 3, 0.2, "#77766f", "#dad8d0"); s.block(rect(-1.9, -1.2, 1.9, 1.2), -1, 3); s.floor(rect(-3.2, -2.1, 3.2, 2.1), 0.4);
   },
   // 1893: a 28 m column in the National Cemetery, with a figure for the mourning state.
   newyork(s) {
@@ -162,29 +182,171 @@ const LANDMARKS: Record<string, (s: Site, name: string, h: number, w: number, d:
     tiers(m, square, [[7, -0.5], [7, 0.55], [6.6, 0.55]], g); tiers(m, square, [[2.6, 0.55], [2.6, 1.1], [2.1, 1.2], [2.0, 4.2], [2.2, 4.5], [1.45, 4.7], [0.95, T - 1.6], [0.02, T]], g);
     s.put(m); s.words(["UNITED STATES", "REGULARS"], 0, 2.7, 2.1, 2.8, 0.9, "#beb8aa", FORE); s.floor(square(7), 0.55); s.block(square(2.6), 0, 20);
   },
-  arkansas: slab("ARKANSAS", "#a9a8a4", 7.2, 3.6), tennessee: shafts("TENNESSEE", 3, 4.9), scarolina: wings2("SOUTH CAROLINA"), georgia: stele("GEORGIA", 4.6), florida: stele("FLORIDA", 3.8), texas: stele("TEXAS", 2.6, PINK), delaware: slab("DELAWARE", "#b8b2a6", 3.4, 2.4), indiana: shafts("INDIANA", 2, 4),
-  // 1888: a Celtic cross 5.9 m tall (19 ft 6 in, published) with an Irish wolfhound at its foot.
-  irish(s) {
-    const m = new MeshBuilder(), g = finish(Mat.Ashlar, "#b6b0a4"), dark = finish(Mat.Plain, "#4a5a48");
-    tiers(m, oblong(2.7, 1.9), [[0, -0.3], [0, 0.45], [-0.2, 0.45], [-0.35, 1.5]], g);
-    tiers(m, oblong(0.95, 0.5), [[0.06, 1.5], [0, 1.7], [-0.09, 5.9]], dark); m.box([0, 4.45, 0], R, F, 2.1, 0.6, 0.38, dark);
-    for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2, b = ((i + 1) / 20) * Math.PI * 2; rod(m, [Math.cos(a) * 0.78, 4.75 + Math.sin(a) * 0.78, 0], [Math.cos(b) * 0.78, 4.75 + Math.sin(b) * 0.78, 0], 0.09, 0.09, dark, 5); }
-    loft(m, [[-0.75, 0.62, 1.15, 0.05], [-0.6, 0.66, 1.15, 0.16], [0, 0.66, 1.15, 0.17], [0.5, 0.68, 1.15, 0.16], [0.75, 0.66, 1.2, 0.1], [0.98, 0.58, 1.3, 0.05]], dark, 8);
-    s.put(m); s.words(["IRISH BRIGADE"], 0, 1.0, 0.79, 1.7, 0.3, "#a8a296", FORE); s.block(oblong(2.7, 1.9)(0), -1, 5);
+  // A low wall of white granite 20 ft wide and 8 ft high (published), its front carved with figures, on wide steps with cubes at the ends.
+  arkansas(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#dcdad4"), cut = finish(Mat.Plain, "#cdcbc4");
+    tiers(m, oblong(6.1, 1.2), [[1.1, -0.4], [1.1, 0.16], [0.75, 0.16], [0.75, 0.34], [0.4, 0.34], [0.4, 0.54], [-0.28, 0.54]], f);
+    m.box([0, 0.54, -0.1], R, F, 5.3, 1.72, 0.7, f); m.box([0, 2.26, -0.1], R, F, 1.5, 0.2, 0.7, f);
+    for (const x of [-1, 1]) { m.box([x * 3.05, 0.34, 0.35], R, F, 0.75, 0.72, 0.75, f); m.box([x * 2.5, 0.54, 0.38], R, F, 0.5, 0.3, 0.5, f); }
+    for (let i = 0; i < 9; i++) m.add(tilt(soldier(cut, i % 3 ? undefined : (o, q) => rifle(o, q)), 0.12 + 0.1 * hash(i, 3, 7)), [-2.2 + i * 0.55, 0.62, 0.17], (hash(i, 5, 1) - 0.5) * 1.4, 0.72 + 0.12 * hash(i, 1, 9));
+    s.put(m); s.words(["ARKANSAS"], 0, 2.28, 0.262, 1.2, 0.2, "#d3d1ca", FORE); s.block(oblong(6.1, 1.2)(0.75), -1, 2.5);
   },
-  // 1933: a woman urging two soldiers on.
-  alabama: group("ALABAMA", 0.9, (m) => { m.add(robed(BRONZE, { right: [[-0.34, 1.35, 0.1], [-0.6, 1.5, 0.3]] }), [0, 0, -0.1], 0, 1.5); m.add(tilt(soldier(BRONZE, (o, f) => rifle(o, f)), 0.2), [0.95, 0, 0.1], 0.5, 1.3); m.add(tilt(soldier(BRONZE), 0.6), [-0.95, 0, 0], -0.4, 1.2); }),
-  // 1971, Donald De Lue: the Spirit Triumphant over a fallen gunner.
-  louisiana: group("LOUISIANA", 1, (m) => { m.add(tilt(man(BRONZE), -1.5), [0, 0.25, 1.1], Math.PI / 2, 1.15); const o = robed(BRONZE, { right: [[-0.3, 1.5, 0.15], [-0.42, 1.85, 0.4]] }); m.add(tilt(o, 0.85), [0.15, 0.55, -0.75], Math.PI / 2, 1.35); }),
-  mississippi: group("MISSISSIPPI", 1.3, (m) => { m.add(tilt(soldier(BRONZE, (o, f) => rifle(o, f, [-0.1, 1.5, -0.2], [0.3, 2.2, -0.6]), { right: [[-0.3, 1.6, 0], [-0.05, 1.75, -0.1]], left: [[0.32, 1.65, 0], [0.12, 1.95, -0.25]] }), 0.12), [0, 0.2, 0], 0, 1.4); m.add(tilt(soldier(BRONZE), -1.45), [0.6, 0.15, 0.9], 1.4, 1.2); }),
-  soldiers_csa: group("CONFEDERACY", 2.2, (m) => { m.add(tilt(soldier(BRONZE, (o, f) => flag(o, f, 0.2, 0.1, 0.3, 2.4), { right: [[-0.36, 1.5, 0.2], [-0.5, 1.75, 0.4]] }), 0.15), [0, 0, 0], 0, 1.3); }),
-  maryland: group("MARYLAND", 0.9, (m) => { m.add(tilt(man(BRONZE, { hat: "kepi", left: [[0.35, 1.3, 0.1], [0.5, 1.15, 0.05]] }), 0.1), [-0.32, 0, 0], 0.15, 1.45); m.add(tilt(soldier(BRONZE, undefined, { right: [[-0.35, 1.3, 0.1], [-0.5, 1.2, 0.05]] }), 0.18), [0.42, 0, 0.05], -0.2, 1.42); }),
-  friend: group("FRIEND TO FRIEND", 1, (m) => { m.add(tilt(man(BRONZE, { hat: "slouch" }), 0.45), [-0.5, 0, 0], Math.PI / 2, 1.15); m.add(tilt(man(BRONZE, { beard: true }), -1.0), [0.9, 0, 0.1], -Math.PI / 2, 1.2); }),
-  meade: horseman("stand", { beard: true, right: [[-0.33, 1.1, -0.02], [-0.33, 0.95, 0.2]] }), hancock: horseman("walk", { hat: "slouch", beard: true, right: [[-0.35, 1.35, 0.2], [-0.42, 1.4, 0.5]] }), howard: horseman("stand", { hat: "slouch", beard: true }),
-  slocum: horseman("walk", { beard: true, right: [[-0.3, 1.1, 0], [-0.3, 0.9, 0.2]] }), sedgwick: horseman("stand", { hat: "slouch", beard: true }), reynolds: horseman("rear", { hat: "slouch", beard: true }),
+  // One slab of polished brown granite with soldiers etched in gold and three stars on top; the base is 16 ft long, for the 16th state.
+  tennessee(s) {
+    const m = new MeshBuilder(), brown = finish(Mat.Plain, "#4b3a35"), gold = finish(Mat.Plain, "#c39a3c");
+    tiers(m, oblong(4.9, 1.7), [[0.04, -0.4], [0.04, 0.18], [0, 0.18], [0, 0.4]], GREY);
+    m.box([0, 0.4, 0], R, F, 2.8, 2.25, 0.42, brown);
+    for (const x of [-0.7, 0, 0.7]) upright(m, star(x, 2.78, 0.15), -0.04, 0.04, GREY);
+    const flat = new MeshBuilder();
+    for (const [x, t, k] of [[-0.75, 0.9, 0.72], [-0.42, 0.7, 0.78], [-0.12, 1.1, 0.7]]) flat.add(tilt(soldier(gold, (o, f) => (x < -0.7 ? flag(o, f, 0.1, 0.1, -0.3, 2.5) : rifle(o, f)), { right: [[-0.32, 1.2, 0.15], [-0.1, 1.3, 0.4]] }), 0.2), [x, 0, 0], t, k);
+    for (let i = 2; i < flat.pos.length; i += 3) flat.pos[i] *= 0.02;
+    m.add(flat, [0, 0.5, 0.225]);
+    s.put(m); s.words(["TENNESSEE"], 0.8, 2.36, 0.222, 1.0, 0.2, "#4b3a35", "#d0a848"); s.words(["VALOR AND COURAGE WERE", "VIRTUES OF THE THREE", "TENNESSEE REGIMENTS"], 0.85, 1.92, 0.222, 0.9, 0.36, "#4b3a35", "#d0a848");
+    s.words(["THE VOLUNTEER STATE"], 0, 2.36, 0.222, 1.9, 0.2, "#4b3a35", "#d0a848", Math.PI);
+    s.block(oblong(4.9, 1.7)(0), -1, 0.6); s.block(oblong(2.8, 0.42)(0.1), 0, 3);
+  },
+  // Pale grey granite: a tall centre stone with the outline of the state, between two low walls listing the regiments.
+  scarolina(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#c6c4be"), cut = finish(Mat.Plain, "#9b9a95");
+    m.box([0, -0.3, 0.9], R, F, 8, 0.36, 3.6, PAVED);
+    tiers(m, oblong(5.6, 0.8), [[0.18, 0.06], [0.18, 0.4], [0, 0.4]], f);
+    m.box([0, 0.4, 0], R, F, 1.45, 3.4, 0.7, f); m.box([0, 3.8, 0], R, F, 1.25, 0.32, 0.6, f);
+    for (const x of [-1, 1]) { m.box([x * 1.75, 0.4, 0], R, F, 2.05, 1.05, 0.6, f); disc(m, x * 2.45, 1.05, 0.33, 0.2, cut); }
+    upright(m, [[-0.5, 3.32], [-0.38, 3.08], [-0.16, 2.92], [0.06, 2.62], [0.22, 2.66], [0.5, 3.12], [0.24, 3.32], [0.02, 3.42], [-0.32, 3.44]], 0.3, 0.365, cut); disc(m, 0.02, 3.14, 0.39, 0.15, f);
+    s.put(m); s.words(["SOUTH CAROLINA"], 0, 3.96, 0.31, 1.15, 0.2, "#bdbbb5", FORE);
+    s.words(["THAT MEN OF HONOR", "MIGHT FOREVER KNOW", "THE RESPONSIBILITIES", "OF FREEDOM"], 0, 2.05, 0.36, 1.1, 0.7, "#bdbbb5", FORE); s.block(oblong(5.6, 0.8)(0.18), -1, 4);
+  },
+  georgia: (s) => {
+    const m = new MeshBuilder(); tiers(m, oblong(1.25, 0.6), [[0.55, -0.4], [0.55, 0.18], [0.3, 0.18], [0.3, 0.42], [0, 0.42], [-0.05, 4.65], [-0.15, 4.8]], GREY); disc(m, 0, 3.85, 0.33, 0.34, finish(Mat.Plain, "#8f8d86"));
+    s.put(m); s.words(["GEORGIA"], 0, 3.2, 0.3, 0.98, 0.24, "#a19e95", FORE); s.block(oblong(1.25, 0.6)(0.55), -1, 4.8);
+  },
+  // A tall stone with the state seal behind two lower ones, the right-hand one in front.
+  florida(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#a5a297"), tan = finish(Mat.Plain, "#b4ab98"), cut = finish(Mat.Plain, "#85827a");
+    tiers(m, oblong(3, 1.3), [[0.1, -0.4], [0.1, 0.2], [-0.08, 0.2], [-0.08, 0.4]], f);
+    m.box([-0.15, 0.4, -0.1], R, F, 1.15, 3.6, 0.5, f); m.box([0.85, 0.4, 0.18], R, F, 1.1, 1.65, 0.45, tan); m.box([-0.95, 0.4, -0.22], R, F, 0.5, 1.75, 0.4, f);
+    disc(m, -0.15, 3.3, 0.17, 0.3, cut);
+    s.put(m); s.words(["FLORIDA"], -0.15, 3.78, 0.16, 0.9, 0.22, "#a5a297", FORE);
+    s.words(["FLORIDIANS OF PERRY'S", "BRIGADE", "2ND 5TH AND 8TH", "FLORIDA INFANTRY"], 0.85, 1.4, 0.41, 0.95, 0.75, "#b4ab98", FORE); s.block(oblong(3, 1.3)(0.1), -1, 4);
+  },
+  // Red granite with a cut-back top and a wreathed star, the pattern Texas uses on all its battlefields.
+  texas(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#b98f78"), cut = finish(Mat.Plain, "#7d6052");
+    m.box([0, -0.3, 0], R, F, 1.35, 0.6, 0.8, f); upright(m, mirrored([[0.46, 0.3], [0.46, 2.36], [0.36, 2.42], [0.3, 2.54], [0, 2.6]]), -0.2, 0.2, f);
+    upright(m, star(0, 2.24, 0.1), 0.18, 0.23, cut); for (let i = 1; i < 12; i++) { const a = Math.PI / 2 + (i * Math.PI) / 6; disc(m, Math.cos(a) * 0.16, 2.24 + Math.sin(a) * 0.16, 0.22, 0.03, cut); }
+    s.put(m); s.words(["TEXAS"], 0, 1.94, 0.215, 0.5, 0.13, "#b98f78", FORE); s.words(["TEXAS TROOPS AT", "GETTYSBURG WERE", "1ST TEXAS INF", "4TH TEXAS INF", "5TH TEXAS INF"], 0, 1.4, 0.215, 0.76, 0.8, "#b98f78", FORE); s.block(oblong(1.35, 0.8)(0), -1, 2.6);
+  },
+  // An arched granite frame round a 5 by 6 ft bronze relief of the charge.
+  delaware(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#c3c0b9"), wall = finish(Mat.Fieldstone, "#b0a58f");
+    m.box([0, -0.3, 0], R, F, 2.6, 1.32, 1.0, f); m.box([0, 1.02, 0], R, F, 2.7, 0.08, 1.1, f);
+    upright(m, mirrored([[1.22, 1.1], [1.22, 2.95], ...arc(0, 2.95, 1.22, 0.42, 0.26, Math.PI / 2, 6)]), -0.4, 0.4, f);
+    const rim = [...arc(0, 2.86, 1.45, 0.62, 0, Math.PI, 14)], low = [...arc(0, 2.7, 1.45, 0.62, 0, Math.PI, 14)];
+    for (let i = 0; i < 14; i++) upright(m, [low[i], rim[i], rim[i + 1], low[i + 1]], -0.52, 0.52, f);
+    upright(m, mirrored([[0.92, 1.35], [0.92, 2.62], ...arc(0, 2.62, 0.92, 0.26, 0.26, Math.PI / 2, 5)]), 0.36, 0.42, BRONZE);
+    const lift: Pose = { right: [[-0.32, 1.2, 0.15], [-0.1, 1.3, 0.4]] };
+    for (let i = 0; i < 10; i++) m.add(tilt(soldier(BRONZE, i % 2 ? (o, q) => rifle(o, q) : i === 4 ? (o, q) => flag(o, q, -0.1, 0, 0.1, 2.3) : undefined, lift), 0.25), [-0.72 + (i % 5) * 0.34, i < 5 ? 1.95 : 1.42, 0.37], i % 2 ? 1.2 : 0.8, i < 5 ? 0.34 : 0.42);
+    for (const x of [-1, 1]) m.box([x * 3.1, -0.4, -0.2], R, F, 3.6, 1.15, 0.5, wall);
+    s.put(m); s.words(["DELAWARE"], 0, 0.66, 0.52, 2.1, 0.3, "#c3c0b9", FORE); s.block(oblong(2.7, 1.1)(0), -1, 3.4); for (const x of [-1, 1]) s.block(rect(x * 3.1 - 1.8, -0.45, x * 3.1 + 1.8, 0.05), -1, 0.8);
+  },
+  // Two square pillars of Indiana limestone with slanted tops and a small stone with the state seal between them.
+  indiana(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#bebcb4"), cut = finish(Mat.Plain, "#97958e");
+    tiers(m, oblong(2.2, 1.0), [[0.75, -0.4], [0.75, 0.14], [0.5, 0.14], [0.5, 0.28], [0.25, 0.28], [0.25, 0.44], [-0.1, 0.44]], f);
+    for (const x of [-1, 1]) { upright(m, x > 0 ? [[0.18, 0.44], [0.78, 0.44], [0.75, 3.98], [0.18, 4.12]] : [[-0.78, 0.44], [-0.18, 0.44], [-0.18, 3.98], [-0.75, 4.12]], -0.3, 0.3, f); m.box([x * 0.65, 0.44, 0], R, F, 0.7, 0.75, 0.75, f); }
+    m.box([0, 0.44, 0.06], R, F, 0.62, 0.95, 0.75, f); disc(m, 0, 1.12, 0.47, 0.21, cut);
+    s.put(m); s.words(["INDIANA"], 0, 0.36, 0.76, 0.8, 0.13, "#bebcb4", FORE); s.block(oblong(2.2, 1)(0.5), -1, 4);
+  },
+  // 1888: a Celtic cross 5.9 m tall (19 ft 6 in, published), the front cased in bronze, with an Irish wolfhound at its foot.
+  irish(s) {
+    const m = new MeshBuilder(), g = finish(Mat.Rock, "#a58a7e"), red = finish(Mat.Plain, "#a3705c"), dark = finish(Mat.Plain, "#6b4434");
+    tiers(m, oblong(2.4, 2.1), [[0.35, -0.4], [0.35, 0.35], [0.12, 0.35], [0, 1.4], [0.14, 1.45], [0.14, 1.65], [-0.1, 1.75]], g);
+    tiers(m, oblong(0.9, 0.62), [[0.1, 1.75], [0.04, 2.0], [-0.13, 5.94]], red);
+    m.box([0, 4.75, 0], R, F, 1.7, 0.52, 0.42, red);
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, b = ((i + 1) / 24) * Math.PI * 2, q = (t: number, r: number): V2 => [Math.cos(t) * r, 5.01 + Math.sin(t) * r]; upright(m, [q(a, 0.5), q(a, 0.7), q(b, 0.7), q(b, 0.5)], -0.15, 0.15, red); }
+    m.box([0, 2.05, 0.3], R, F, 0.6, 2.5, 0.05, dark); for (const y of [2.5, 3.1, 3.7, 4.25]) disc(m, 0, y, 0.36, 0.2, dark); disc(m, 0, 5.01, 0.26, 0.22, dark);
+    loft(m, [[-0.95, 1.82, 0.72, 0.05], [-0.7, 1.9, 0.72, 0.17], [-0.1, 1.9, 0.72, 0.19], [0.45, 1.93, 0.72, 0.18], [0.75, 1.87, 0.78, 0.11], [1.05, 1.8, 0.86, 0.05]], dark, 8);
+    s.put(m); s.words(["IRISH BRIGADE"], 0, 0.95, 1.12, 1.7, 0.26, "#a58a7e", FORE); s.block(oblong(2.4, 2.1)(0.35), -1, 5);
+  },
+  // 1933: a woman pointing two soldiers onward, before a white marble slab, on three curved steps.
+  alabama(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#dcdad3"), step = finish(Mat.Ashlar, "#bdb8ad");
+    const round = (e: number): V2[] => arc(0, -0.6, 2.7 + e, 2.4 + e, -0.12, Math.PI + 0.12, 18);
+    tiers(m, round, [[0.7, -0.4], [0.7, 0.18], [0.35, 0.18], [0.35, 0.36], [0, 0.36], [0, 0.54]], step);
+    m.box([0, 0.54, -0.1], R, F, 3.1, 0.42, 1.7, f);
+    upright(m, mirrored([[1.25, 0.96], [1.12, 2.7], [0.98, 2.95], [0.86, 3.1], [0.82, 3.6], [0.72, 3.82], [0, 3.86]]), -0.75, -0.35, f);
+    m.box([0, 0.96, 0.05], R, F, 2.1, 0.2, 0.9, BRONZE);
+    m.add(robed(BRONZE, { left: [[0.42, 1.48, 0.1], [0.72, 1.55, 0.16]], right: [[-0.3, 1.2, 0.1], [-0.42, 1.0, 0.25]] }), [0, 1.16, -0.05], 0, 1.12);
+    m.add(tilt(soldier(BRONZE, (o, q) => rifle(o, q, [-0.05, 0.75, 0.3], [0.5, 1.2, 0.5])), 0.2), [0.68, 0.75, 0.15], 0.35, 1.02); m.add(tilt(man(BRONZE, { hat: "none", coat: "short", right: [[-0.3, 1.2, 0.15], [0.05, 1.3, 0.3]] }), 0.15), [-0.68, 0.75, 0.15], 0.5, 1.02);
+    for (let i = 0; i < 9; i++) ball(m, [-1.0 + i * 0.25, 1.25 + 0.5 * hash(i, 2, 2), -0.2], 0.2, 0.32, 0.12, BRONZE, 6, 4);
+    s.put(m); s.words(["ALABAMIANS!"], 0, 3.42, -0.33, 1.35, 0.24, "#dcdad3", FORE); s.words(["YOUR NAMES ARE INSCRIBED ON", "FAME'S IMMORTAL SCROLL"], 0, 0.76, 0.77, 2.7, 0.32, "#dcdad3", FORE);
+    s.floor(round(0), 0.54); s.block(oblong(3.1, 1.7)(0), -1, 3.8);
+  },
+  // 1971, Donald De Lue: a spirit sounding a trumpet over a fallen gunner.
+  louisiana(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#aaa08a"), up: Pose = { hat: "none", left: [[0.24, 1.7, 0.02], [0.2, 2.02, 0.04]], right: [[-0.26, 1.42, 0.3], [-0.06, 1.62, 0.5]], extra: (o, q) => { rod(o, [0, 1.62, 0.14], [0, 1.66, 0.85], 0.014, 0.018, q, 6); rod(o, [0, 1.66, 0.85], [0, 1.67, 1.02], 0.02, 0.085, q, 8); } };
+    tiers(m, oblong(2.4, 1.5), [[0.25, -0.4], [0.25, 0.14], [0, 0.14], [0, 0.95]], f);
+    m.add(tilt(man(BRONZE, { hat: "none", coat: "short" }), -1.45), [0.95, 1.1, 0.42], Math.PI / 2, 1.05);
+    m.box([0.05, 0.95, -0.2], R, F, 0.7, 0.45, 0.55, BRONZE);
+    m.add(tilt(robed(BRONZE, up), 0.22), [0.15, 1.35, -0.2], -Math.PI / 2, 1.4);
+    loft(m, [[0.1, 2.5, -0.2, 0.2, 0.3], [0.5, 2.2, -0.2, 0.13, 0.3], [0.95, 2.0, -0.15, 0.07, 0.26], [1.35, 1.95, -0.1, 0.02, 0.1]], BRONZE, 12, 0.08, 6);
+    s.put(m); s.words(["LOUISIANA"], 0, 0.55, 0.77, 1.5, 0.26, "#aaa08a", FORE); s.block(oblong(2.4, 1.5)(0.25), -1, 3.5);
+  },
+  mississippi: group("MISSISSIPPI", 1.45, 2.1, 1.7, finish(Mat.Plain, "#a07a6c"), "#a07a6c", (m) => {
+    m.box([0, 0, 0], R, F, 2.0, 0.16, 1.4, BRONZE);
+    m.add(tilt(soldier(BRONZE, (o, f) => { rod(o, [-0.12, 1.62, 0.18], [0.62, 1.72, -0.28], 0.024, 0.016, f, 5); o.box([0.68, 1.62, -0.32], R, F, 0.24, 0.16, 0.05, f); }, { right: [[-0.34, 1.35, 0.2], [-0.12, 1.6, 0.2]], left: [[0.38, 1.4, -0.05], [0.3, 1.68, -0.08]] }), 0.14), [0.3, 0.16, 0], -0.7, 1.42);
+    m.add(tilt(soldier(BRONZE), -1.3), [0.75, 0.3, 0.42], Math.PI / 2 - 0.1, 1.1);
+    rod(m, [0.5, 0.3, -0.3], [-1.3, 1.0, -0.1], 0.025, 0.02, BRONZE, 5);
+    loft(m, [[-0.1, 0.55, -0.2, 0.05, 0.1], [-0.6, 0.72, -0.15, 0.2, 0.08], [-1.1, 0.8, -0.1, 0.26, 0.05], [-1.35, 0.9, -0.05, 0.05, 0.03]], BRONZE, 10, 0.12, 5);
+  }),
+  soldiers_csa: group("CONFEDERACY", 2.2, 2.2, 2.0, GREY, "#a9a69d", (m) => { m.add(tilt(soldier(BRONZE, (o, f) => flag(o, f, 0.2, 0.1, 0.3, 2.4), { right: [[-0.36, 1.5, 0.2], [-0.5, 1.75, 0.4]] }), 0.15), [0, 0, 0], 0, 1.3); }),
+  // Two wounded Marylanders, one from each army, helping each other off the field.
+  maryland(s) {
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#bab8b1");
+    tiers(m, oblong(2.2, 1.7), [[0.35, -0.4], [0.35, 0.16], [0.08, 0.16], [0, 1.15], [0.1, 1.24], [0.1, 1.34]], f); m.box([0, 1.34, 0], R, F, 1.4, 0.12, 0.9, BRONZE); disc(m, 0, 0.55, 0.93, 0.24, BRONZE);
+    m.add(tilt(man(BRONZE, { hat: "kepi", coat: "short", left: [[0.35, 1.3, 0.1], [0.5, 1.15, 0.05]] }), 0.1), [-0.32, 1.46, 0], 0.15, 1.2); m.add(tilt(soldier(BRONZE, undefined, { hat: "none", right: [[-0.35, 1.3, 0.1], [-0.5, 1.2, 0.05]] }), 0.18), [0.34, 1.46, 0.05], -0.2, 1.18);
+    s.put(m); s.words(["MARYLAND"], 0, 0.98, 0.9, 1.7, 0.24, "#bab8b1", FORE); s.block(oblong(2.2, 1.7)(0.35), -1, 3.6);
+  },
+  // Captain Bingham holding the dying General Armistead, on grey granite before a curved white wall of names.
+  friend(s) {
+    const m = new MeshBuilder(), g = finish(Mat.Plain, "#8f8f8d"), pale = finish(Mat.Plain, "#d8d7d3");
+    tiers(m, oblong(2.5, 1.2), [[0.4, -0.4], [0.4, 0.14], [0.06, 0.14], [0, 1.2], [0.08, 1.2], [0.08, 1.34]], g); m.box([0, 1.34, 0], R, F, 1.9, 0.1, 0.7, BRONZE);
+    m.add(tilt(man(BRONZE, { hat: "kepi", beard: true, right: [[-0.3, 1.2, 0.2], [-0.1, 1.05, 0.4]], left: [[0.3, 1.2, 0.2], [0.1, 1.05, 0.4]] }), 0.35), [-0.4, 0.85, -0.25], 0.35, 0.95);
+    m.add(tilt(man(BRONZE, { hat: "none", beard: true, right: [[-0.32, 1.25, 0.2], [-0.2, 1.3, 0.45]] }), -1.2), [1.0, 1.52, 0.14], Math.PI / 2, 1.05);
+    for (let i = 0; i < 16; i++) { // the wall's height and reach are judged from the photograph
+      const q = (t: number, r: number): V2 => [Math.cos(t) * r, 1.6 - Math.sin(t) * r], a = 0.15 + i * 0.178, b = a + 0.178, run = [q(a, 5), q(a, 5.35), q(b, 5.35), q(b, 5)];
+      skin(m, run, -0.5, run, 1.15, pale); m.poly(run, [], () => 1.15, pale); s.block(run, -1, 1.2);
+    }
+    s.put(m); s.words(["FRIEND TO FRIEND", "A BROTHERHOOD UNDIVIDED"], 0, 0.72, 0.625, 1.9, 0.5, "#8f8f8d", "#d2b56c"); s.block(oblong(2.5, 1.2)(0.4), -1, 2.4);
+  },
+  meade: horseman("stand", { hat: "none", beard: true, right: [[-0.31, 1.12, 0.02], [-0.3, 0.9, 0.2]] }, { y: 3.1, k: 1.42, tone: "#bda889", rough: true }),
+  hancock: horseman("walk", { hat: "slouch", beard: true, right: [[-0.35, 1.35, 0.2], [-0.42, 1.4, 0.5]] }, { y: 2.9, k: 1.32, tone: "#b9b4a8", steps: 2 }),
+  howard: horseman("stand", { hat: "slouch", beard: true }, { y: 3.0, k: 1.32, tone: "#cdc6bd", steps: 2 }),
+  slocum: horseman("stand", { hat: "none", right: [[-0.3, 1.1, 0], [-0.3, 0.88, 0.16]] }, { y: 4.9, k: 1.72, tone: "#c4bfb0", steps: 3 }),
+  sedgwick: horseman("stand", { hat: "slouch" }, { y: 2.4, k: 1.5, tone: "#cbb296", steps: 1 }),
+  reynolds: horseman("walk", { hat: "slouch", beard: true }, { y: 4.0, k: 1.52, tone: "#cdb3a4", steps: 3 }),
+  // Buford: a nine-foot bronze on 6 ft 6 in of rough granite (published), with four gun barrels of his batteries at the foot.
+  buford(s) {
+    const m = new MeshBuilder(), g = finish(Mat.Rock, "#a8a294");
+    tiers(m, square, [[0.95, -0.4], [0.92, 0.35], [0.72, 0.4], [0.52, 1.85], [0.46, 1.98]], g); m.box([0, 1.0, 0.6], R, F, 0.5, 0.6, 0.12, BRONZE);
+    m.add(man(BRONZE, { hat: "slouch", right: [[-0.32, 1.15, 0.02], [-0.14, 1.02, 0.22]], extra: (o, f) => rod(o, [0.3, 0.92, 0.12], [0.34, 0.04, 0.16], 0.016, 0.01, f, 5) }), [0, 1.98, 0], 0, 1.5);
+    for (const a of [0.5, 1.5, 2.5, 3.5]) {
+      const o = new MeshBuilder(); o.box([0, -0.3, 1.9], R, F, 0.55, 0.75, 0.75, g); loft(o, [[0, 0.52, 1.25, 0.03], [0, 0.54, 1.32, 0.13], [0, 0.55, 1.9, 0.13], [0, 0.57, 2.95, 0.085], [0, 0.57, 3.0, 0.1], [0, 0.57, 3.0, 0.02]], STEEL, 10);
+      m.add(o, [0, 0, 0], a * Math.PI * 0.5); s.block([[-0.3, 1.3], [0.3, 1.3], [0.3, 2.9], [-0.3, 2.9]].map(([x, z]): V2 => [x * Math.cos(a * Math.PI * 0.5) + z * Math.sin(a * Math.PI * 0.5), z * Math.cos(a * Math.PI * 0.5) - x * Math.sin(a * Math.PI * 0.5)]), -1, 0.7);
+    }
+    s.put(m); s.words(["BUFORD"], 0, 1.62, 0.6, 0.6, 0.16, "#a8a294", FORE); s.block(square(0.92), -1, 4.5);
+  },
   // Longstreet stands on the ground itself, reining in under the trees of Pitzer Woods (1998).
   longstreet(s) { const m = new MeshBuilder(); m.add(mounted(BRONZE, { hat: "slouch", beard: true }, "walk"), [0, 0, 0], 0, 1.12); s.put(m); s.block(rect(-0.8, -1.6, 0.8, 1.7), -1, 3); },
-  wells: general({ hat: "none" }), corby: general({ beard: true, right: [[-0.32, 1.45, 0.15], [-0.35, 1.75, 0.3]] }), burns: general({ hat: "none", left: [[0.3, 1.1, 0.05], [0.12, 1.0, 0.2]], extra: (m, f) => rifle(m, f, [-0.3, 0.7, 0.1], [0.3, 1.3, 0.3]) }),
+  wells: general({ hat: "none" }), corby: boulder(1.15, 1.9, 1.32, { hat: "none", beard: true, right: [[-0.32, 1.45, 0.12], [-0.34, 1.78, 0.2]], left: [[0.27, 1.2, 0.12], [0.05, 1.28, 0.2]] }),
+  burns: boulder(1.15, 0.8, 1.02, { hat: "none", extra: (m, f) => rod(m, [-0.3, 0.85, -0.25], [-0.3, 0.75, 0.75], 0.024, 0.014, f, 5) }), "20thmaine"(s) {
+    // A squat grey stone with a hipped cap and the Maltese cross of the Fifth Corps, up on a boulder.
+    const m = new MeshBuilder(), f = finish(Mat.Plain, "#a5a5a1"), rock = finish(Mat.Rock, "#9a958a");
+    tiers(m, (e) => [[-1.9 - e, -0.7], [-1.2, -1.5 - e], [0.9, -1.4 - e], [1.9 + e, -0.5], [1.7 + e, 0.8], [0.4, 1.4 + e], [-1.3, 1.2 + e]], [[0.35, -0.8], [0.3, 0.4], [0, 1.0], [-0.35, 1.2]], rock);
+    tiers(m, oblong(1.0, 0.85), [[0.16, 1.15], [0.16, 1.36], [0.04, 1.42], [0, 2.4], [0.09, 2.44], [0.09, 2.58], [-0.4, 2.78]], f);
+    for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2, q = (t: number, r: number): V2 => [Math.cos(a + t) * r, 1.9 + Math.sin(a + t) * r]; upright(m, [q(0, 0.01), q(-0.42, 0.13), q(0, 0.1), q(0.42, 0.13)], 0.4, 0.445, finish(Mat.Plain, "#c9c8c4")); }
+    s.put(m); s.words(["20TH MAINE", "REG'T"], 0, 2.2, 0.44, 0.8, 0.26, "#a5a5a1", FORE); s.block(rect(-1.9, -1.4, 1.9, 1.3), -1, 2.7);
+  },
 };
 
 /** The steel towers the War Department put up in 1895, with stairs that can be climbed. */
@@ -219,21 +381,29 @@ function tower(s: Site, _name: string, h: number, w: number): void {
   s.put(m);
 }
 
-function plinth(m: MeshBuilder, w: number, d: number, h: number, f: Finish = finish(Mat.Ashlar, "#b3ada1")): void { tiers(m, oblong(w, d), [[0.3, -0.3], [0.3, 0.2], [0, 0.2], [0, h]], f); }
-function group(name: string, y: number, build: (m: MeshBuilder) => void) {
-  return (s: Site): void => { const m = new MeshBuilder(), o = new MeshBuilder(); plinth(m, 2.8, 2.4, y); build(o); m.add(o, [0, y, 0]); s.put(m); s.words([name], 0, y * 0.6, 1.23, 2.1, Math.min(0.42, y * 0.5), "#a6a194", FORE); s.block(oblong(2.8, 2.4)(0.2), -1, y + 2.4); };
+/** An upright shape, drawn as an outline in x and y round a point inside it, standing between two depths. */
+function upright(m: MeshBuilder, p: V2[], back: number, front: number, f: Finish): void {
+  const c: V2 = [p.reduce((a, q) => a + q[0], 0) / p.length, p.reduce((a, q) => a + q[1], 0) / p.length];
+  p.forEach((a, i) => {
+    const b = p[(i + 1) % p.length];
+    m.tri([...c, front] as V3, [...a, front] as V3, [...b, front] as V3, f); m.tri([...c, back] as V3, [...b, back] as V3, [...a, back] as V3, f);
+    m.quad([...a, front] as V3, [...a, back] as V3, [...b, back] as V3, [...b, front] as V3, f);
+  });
 }
-function slab(name: string, tone: string, w: number, h: number) {
-  return (s: Site): void => { const m = new MeshBuilder(); plinth(m, w + 0.8, 1.5, 0.5); tiers(m, oblong(w, 0.7), [[0, 0.5], [0, h], [-0.1, h + 0.08]], finish(Mat.Plain, tone)); s.put(m); s.words([name], 0, h * 0.68, 0.372, w * 0.6, h * 0.2, tone, "#34322d"); s.block(oblong(w + 0.8, 1.5)(0), -1, h); };
-}
-function shafts(name: string, n: number, h: number) {
-  return (s: Site): void => { const m = new MeshBuilder(); plinth(m, 5, 2, 0.45); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * (4 / n), t = h - (n === 3 && i !== 1 ? 0.7 : 0), o = new MeshBuilder(); tiers(o, oblong(n === 3 ? 1.05 : 0.7, 0.6), [[0, 0.45], [-0.04, t], [-0.16, t + 0.1]], GREY); m.add(o, [x, 0, 0]); } if (n === 2) m.box([0, 0.45, 0], R, F, 1.4, 1.1, 0.5, GREY); s.put(m); s.words([name], 0, n === 3 ? 2.6 : 1.1, n === 3 ? 0.31 : 0.265, n === 3 ? 0.9 : 1.2, 0.26, "#a19e95", FORE); s.block(oblong(5, 2)(0), -1, h); };
-}
-function wings2(name: string) {
-  return (s: Site): void => { const m = new MeshBuilder(); plinth(m, 5.8, 1.6, 0.4); tiers(m, oblong(1.9, 0.75), [[0, 0.4], [0, 4.2], [-0.15, 4.5]], PINK); for (const x of [-1, 1]) m.box([x * 1.95, 0.4, 0], R, F, 1.9, 1.5, 0.6, PINK); s.put(m); s.words([name], 0, 2.9, 0.395, 1.6, 0.36, "#a07e72", "#2d2723"); s.block(oblong(5.8, 1.6)(0), -1, 4.5); };
-}
-function stele(name: string, h: number, f: Finish = GREY) {
-  return (s: Site): void => { const m = new MeshBuilder(); plinth(m, 1.9, 1.3, 0.35, f); tiers(m, oblong(1.25, 0.6), [[0, 0.35], [-0.05, h - 0.12], [-0.15, h]], f); s.put(m); s.words([name], 0, h * 0.7, 0.29, 0.98, 0.24, f === PINK ? "#a07e72" : "#a19e95", FORE); s.block(oblong(1.9, 1.3)(0), -1, h); };
+/** Half an outline, from the foot up the right-hand side to the top, mirrored. */
+const mirrored = (half: V2[]): V2[] => [...half, ...half.filter((q) => q[0] > 1e-3).reverse().map(([x, y]): V2 => [-x, y])];
+const star = (x: number, y: number, r: number): V2[] => Array.from({ length: 10 }, (_, i): V2 => { const a = Math.PI / 2 + (i * Math.PI) / 5, l = i % 2 ? r * 0.42 : r; return [x + Math.cos(a) * l, y + Math.sin(a) * l]; });
+const arc = (x: number, y: number, r: number, h: number, from: number, to: number, n: number): V2[] => Array.from({ length: n + 1 }, (_, i): V2 => { const a = from + ((to - from) * i) / n; return [x + Math.cos(a) * r, y + Math.sin(a) * h]; });
+const disc = (m: MeshBuilder, x: number, y: number, z: number, r: number, f: Finish) => upright(m, arc(x, y, r, r, 0, Math.PI * 1.9, 19), z - 0.05, z, f);
+
+/** A bronze group on a pedestal: its height, half-widths, stone, and how far it tapers. */
+function group(name: string, y: number, w: number, d: number, f: Finish, back: string, build: (m: MeshBuilder) => void) {
+  return (s: Site): void => {
+    const m = new MeshBuilder(), o = new MeshBuilder();
+    tiers(m, oblong(w, d), [[0.3, -0.4], [0.3, 0.16], [0.06, 0.16], [0, y - 0.1], [0.05, y - 0.1], [0.05, y]], f);
+    build(o); m.add(o, [0, y, 0]); s.put(m);
+    s.words([name], 0, y * 0.7, d / 2 + 0.07, w * 0.8, Math.min(0.3, y * 0.3), back, FORE); s.block(oblong(w, d)(0.3), -1, y + 2.4);
+  };
 }
 
 const SEEN = matchMedia("(pointer: coarse)").matches ? 230 : 320, CELL = 96;
@@ -268,7 +438,7 @@ export class Markers {
       const all = new MeshBuilder(), at = new THREE.Group();
       for (const [name, id, px, pz, h, wide, deep, face] of w.list) {
         const s = new Site(px, this.ground(px, pz), pz, face, this.solids, all);
-        (LANDMARKS[id] ?? (id ? general() : stone))(s, name, h, wide, deep);
+        (LANDMARKS[name === "20th Maine Infantry" ? "20thmaine" : id] ?? (id ? general() : stone))(s, name, h, wide, deep);
       }
       const mesh = new THREE.Mesh(all.geometry(), this.material);
       mesh.castShadow = mesh.receiveShadow = true;
