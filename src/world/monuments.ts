@@ -170,7 +170,7 @@ function pennsylvania(s: Site): void {
       // Wreath and glyph bars above each general.
       const c = d * 4.45;
       const ring: MeshBuilder = new MeshBuilder();
-      archivolt(ring, 0, 0.12, 0.36, 0.6, 0, PALE, 0, Math.PI * 2, 14); b.add(ring, [c, 11.2, face]);
+      archivolt(ring, 0, 0.14, 0.42, 0.62, 0, PALE, 0, Math.PI * 2, 14); for (let q = -3; q < 4; q++) ring.box([q * 0.1, -0.3 + Math.abs(q) * 0.03, 0], R, F, 0.06, 0.6 - Math.abs(q) * 0.06, 0.06, SHADE); b.add(ring, [c, 11.2, face]);
       for (const q of [-0.36, 0, 0.36]) { b.box([c + q, 9.3, face], R, F, 0.16, 1.15, 0.05, SHADE); b.box([c + q, 8.2, face], R, F, 0.16, 0.8, 0.05, SHADE); }
       b.add(man(BRONZE, GENERALS[k * 2 + (d + 1) / 2]), [c, D + 2.67 + 0.12, face + 0.62], 0, 1.48);
       b.box([c, D + 2.67, face + 0.6], R, F, 1.1, 0.14, 0.9, BRONZE);
@@ -192,8 +192,8 @@ function pennsylvania(s: Site): void {
       b.quad([x0, 14.5, 6.2], [x1, 14.5, 6.2], [x1, h(x1), 6.2], [x0, h(x0), 6.2], PALE); b.quad([x1, 14.5, 4.4], [x0, 14.5, 4.4], [x0, h(x0), 4.4], [x1, h(x1), 4.4], PALE);
     }
     s.words(["PENNSYLVANIA"], 0, 12.78, face + 1.17, 5.2, 0.6, "#cdc8bb", "#8b8578", (k * Math.PI) / 2);
-    const names = [["MEADE", "REYNOLDS"], ["HANCOCK", "GREGG"], ["HAYS", "GEARY"], ["BIRNEY", "GIBBON"]][k];
-    for (const d of [0, 1]) s.words([names[d]], (d * 2 - 1) * 4.7, 13.35, 6.43, 2.3, 0.5, "#cbc6b9", "#8b8578", (k * Math.PI) / 2);
+    const names = [[["MEADE"], ["REYNOLDS"]], [["BIRNEY", "GEARY"], ["HUMPHREYS", "HAYS"]], [["HANCOCK"], ["GREGG"]], [["CRAWFORD", "ROWLEY"], ["PLEASONTON", "GIBBON"]]][k];
+    for (const d of [0, 1]) s.words(names[d], (d * 2 - 1) * 4.7, 13.45, 6.43, 2.4, names[d].length > 1 ? 0.95 : 0.55, "#cbc6b9", "#8b8578", (k * Math.PI) / 2);
   });
   tiers(m, square, [[5.3, top], [6.35, top], [6.35, 12.85], [6.42, 12.9], [6.42, 14.0], [6.6, 14.05], [6.7, 14.25], [6.95, 14.3], [6.95, 14.5], [7.02, 14.62], [5.2, 14.62]], SMOOTH, true);
   for (const [i, j] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
@@ -222,10 +222,10 @@ function pennsylvania(s: Site): void {
 }
 
 const GENERALS: Pose[] = [
-  { hat: "slouch", beard: true, left: [[0.3, 1.13, -0.03], [0.27, 0.92, 0.12]] }, { beard: true, right: [[-0.31, 1.18, 0.02], [-0.18, 1.14, 0.2]] }, // front: Lincoln stands on the right
-  { hat: "slouch", beard: true, right: [[-0.33, 1.2, 0], [-0.16, 1.05, 0.2]] }, { hat: "slouch", beard: true },
-  { hat: "slouch", left: [[0.34, 1.17, -0.04], [0.2, 1.02, 0.14]] }, { hat: "slouch", beard: true, right: [[-0.33, 1.2, 0.1], [-0.42, 1.2, 0.36]] },
-  { hat: "slouch", beard: true }, { beard: true, left: [[0.33, 1.16, 0], [0.12, 1.1, 0.2]] },
+  { beard: true, right: [[-0.31, 1.18, 0.02], [-0.42, 1.1, 0.34]] }, { left: [[0.31, 1.18, 0.02], [0.16, 1.14, 0.2]] }, // front: Lincoln, Curtin
+  { hat: "slouch", beard: true, right: [[-0.33, 1.2, 0], [-0.16, 1.05, 0.2]] }, { hat: "slouch", beard: true }, // south: Birney, Pleasonton
+  { hat: "slouch", beard: true, left: [[0.34, 1.17, -0.04], [0.2, 1.02, 0.14]] }, { hat: "slouch", beard: true, right: [[-0.33, 1.2, 0.1], [-0.42, 1.2, 0.36]] }, // east: Hancock, Gregg
+  { beard: true, hat: "slouch" }, { hat: "slouch", beard: true, left: [[0.33, 1.16, 0], [0.12, 1.1, 0.2]] }, // north: Reynolds, Meade
 ];
 
 function column(m: MeshBuilder, x: number, y: number, z: number, top: number): void {
@@ -237,18 +237,28 @@ function column(m: MeshBuilder, x: number, y: number, z: number, top: number): v
   m.box([x, top - 0.18, z], R, F, 1.0, 0.18, 0.95, PALE);
 }
 
-/** The battle scene over each arch, as low figures. */
+/** The scene over each arch in low relief: infantry in front, then cavalry, signal corps and artillery round the sides. */
 function relief(m: MeshBuilder, z: number, k: number): void {
   let q = (k + 1) * 7919;
   const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
-  m.box([0, 13.3, z - 0.02], R, F, 5.5, 0.12, 0.2, PALE);
-  for (let i = 0; i < 15; i++) {
-    const x = -2.4 + i * 0.34 + (rnd() - 0.5) * 0.12, h = 0.95 + rnd() * 0.3, lean = (rnd() - 0.5) * 0.35, y = 13.42;
-    if (i % 5 === 2) { ball(m, [x, y + 0.62, z], 0.42, 0.22, 0.12, PALE, 7, 4); ball(m, [x + 0.42, y + 0.92, z], 0.12, 0.2, 0.08, PALE, 6, 3); for (const e of [-0.28, -0.12, 0.16, 0.3]) rod(m, [x + e, y + 0.5, z], [x + e * 1.35, y, z], 0.045, 0.03, PALE, 4); }
-    loft(m, [[x, y, z, 0.09, 0.04], [x + lean * 0.5, y + h * 0.45, z, 0.1, 0.09], [x + lean, y + h * 0.8, z, 0.12, 0.09], [x + lean, y + h * 0.84, z, 0.03]], PALE, 6);
-    ball(m, [x + lean, y + h * 0.95, z], 0.075, 0.1, 0.07, PALE, 6, 3);
-    rod(m, [x + lean, y + h * 0.72, z + 0.06], [x + lean + 0.35 * (k % 2 ? -1 : 1), y + h * (0.6 + rnd() * 0.5), z + 0.05], 0.03, 0.02, PALE, 4);
-  }
+  const soldier = (x: number, y: number, h: number, lean: number, aim: number) => {
+    loft(m, [[x - 0.08, y, z, 0.05, 0.05], [x - 0.03, y + h * 0.42, z, 0.08, 0.08], [x + lean * 0.4, y + h * 0.5, z, 0.13, 0.11], [x + lean, y + h * 0.8, z, 0.15, 0.12], [x + lean, y + h * 0.84, z, 0.04]], SHADE, 6);
+    rod(m, [x + 0.12, y, z], [x + 0.03, y + h * 0.45, z], 0.05, 0.07, SHADE, 5);
+    ball(m, [x + lean, y + h * 0.94, z], 0.09, 0.12, 0.09, SHADE, 6, 4);
+    if (aim) rod(m, [x + lean - 0.1 * aim, y + h * 0.7, z + 0.1], [x + lean + 0.62 * aim, y + h * 0.84, z + 0.1], 0.03, 0.02, SHADE, 4);
+  };
+  const horse = (x: number, y: number, s: number) => {
+    ball(m, [x, y + 0.72 * s, z], 0.46 * s, 0.22 * s, 0.14, SHADE, 8, 5); rod(m, [x + 0.36 * s, y + 0.8 * s, z], [x + 0.62 * s, y + 1.12 * s, z], 0.13 * s, 0.09 * s, SHADE, 6); ball(m, [x + 0.7 * s, y + 1.1 * s, z], 0.17 * s, 0.09 * s, 0.09, SHADE, 6, 4);
+    for (const [a, b] of [[-0.36, -0.62], [-0.26, -0.2], [0.24, 0.42], [0.34, 0.72]]) rod(m, [x + a * s, y + 0.62 * s, z], [x + b * s, y + 0.06, z], 0.07 * s, 0.035 * s, SHADE, 5);
+    loft(m, [[x, y + 0.85 * s, z, 0.1, 0.1], [x + 0.05, y + 1.35 * s, z, 0.13, 0.1], [x + 0.05, y + 1.4 * s, z, 0.03]], SHADE, 6); ball(m, [x + 0.08, y + 1.52 * s, z], 0.085, 0.11, 0.085, SHADE, 6, 4);
+    rod(m, [x + 0.1, y + 1.25 * s, z + 0.08], [x + 0.5, y + 1.62 * s, z + 0.06], 0.03, 0.012, SHADE, 4);
+  };
+  m.box([0, 13.2, z - 0.02], R, F, 5.6, 0.1, 0.2, PALE);
+  const y = 13.3;
+  if (k === 0) { for (let i = 0; i < 11; i++) soldier(-0.6 + i * 0.29, y + 0.25 + (i % 2) * 0.12 + rnd() * 0.08, 1.35 + rnd() * 0.12, 0.05, -1); for (let i = 0; i < 4; i++) rod(m, [-2.6 + i * 0.5, y + 0.2, z], [-2.3 + i * 0.45, y + 0.75, z], 0.05, 0.04, SHADE, 4); for (const h of [0.35, 0.6]) rod(m, [-2.7, y + h, z], [-0.9, y + h - 0.1, z], 0.04, 0.04, SHADE, 4); }
+  if (k === 1) for (let i = 0; i < 6; i++) horse(-2.15 + i * 0.78, y + (i % 2) * 0.35, 1 - (i % 2) * 0.12);
+  if (k === 2) { soldier(-0.7, y, 1.75, 0, 0); soldier(0.85, y, 1.65, 0, 1); rod(m, [-0.5, y + 1.2, z + 0.08], [-0.1, y + 2.0, z + 0.06], 0.025, 0.02, SHADE, 4); }
+  if (k === 3) { horse(-1.9, y, 0.95); horse(-1.0, y + 0.2, 0.95); for (const x of [0.6, 1.5]) { const w = new MeshBuilder(); archivolt(w, 0, 0.12, 0.3, 0.42, 0, SHADE, 0, Math.PI * 2, 12); m.add(w, [x, y + 0.45, z - 0.04]); } rod(m, [0.3, y + 0.5, z + 0.06], [1.7, y + 0.95, z + 0.06], 0.11, 0.08, SHADE, 7); for (const x of [0.1, 1.95, 2.35]) soldier(x, y, 1.4, 0.1, x > 2 ? -1 : 1); }
 }
 
 /** Dedicated 1869, beside the ground where Lincoln spoke. Liberty looks out over the graves. */
@@ -422,6 +432,41 @@ function battery(s: Site): void {
   s.put(m);
 }
 
+/**
+ * The Soldiers' National Cemetery: arcs of granite curbing cut with the names of the dead, state by state,
+ * and small numbered cubes for the unknown. Radii, breaks and spacing are measured from the aerial photo.
+ */
+function graves(m: MeshBuilder, ground: (x: number, z: number) => number): void {
+  const cx = -9.1, cz = 1234.6, CURB = finish(Mat.Plain, "#a9a69d"), CUBE = finish(Mat.Plain, "#d9d6cc");
+  const at = (deg: number, r: number): V2 => { const a = (deg * Math.PI) / 180; return [cx + r * Math.sin(a), cz - r * Math.cos(a)]; };
+  const curb = (r: number, a0: number, a1: number) => {
+    const n = Math.max(1, Math.round(((a1 - a0) * Math.PI * r) / 180 / 2.2)), w = 0.17, h = 0.2;
+    let last: V3[] | null = null;
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + ((a1 - a0) * i) / n, [ix, iz] = at(a, r - w), [ox, oz] = at(a, r + w), y = ground(...at(a, r));
+      const c: V3[] = [[ix, y - 0.1, iz], [ix, y + h, iz], [ox, y + h, oz], [ox, y - 0.1, oz]];
+      if (last) for (let k = 0; k < 3; k++) m.quad(last[k], last[k + 1], c[k + 1], c[k], CURB);
+      if (i === 0) m.quad(c[0], c[3], c[2], c[1], CURB); if (i === n) m.quad(c[1], c[2], c[3], c[0], CURB);
+      last = c;
+    }
+  };
+  const cubes = (r: number, a0: number, a1: number) => {
+    const step = (0.61 / r) * (180 / Math.PI);
+    for (let a = a0; a < a1; a += step) { const [x, z] = at(a, r), t = (a * Math.PI) / 180; m.box([x, ground(x, z) - 0.05, z], [Math.cos(t), 0, Math.sin(t)], [-Math.sin(t), 0, Math.cos(t)], 0.24, 0.23, 0.24, CUBE, "u"); }
+  };
+  const ARC: V2[] = [[228.8, 233.7], [236.6, 246.4], [249.5, 264], [266.9, 303.4], [306.6, 360.4], [363.8, 372.6], [375.3, 381.9]];
+  for (const r of [73.9, 77.6, 81.3, 84.9, 88.5, 92.2]) for (const [a, b] of ARC) curb(r, a, b);
+  curb(70.2, 266.9, 303.4); curb(70.2, 306.6, 360.4); for (const r of [63, 66.6]) curb(r, 363.8, 372);
+  for (const r of [63, 66.6, 70.2, 73.9, 77.6, 81.3, 84.9, 88.5, 92.2]) { cubes(r, 204.8, 225.8); cubes(r, 384.8, 383.6 + 21 * (0.98 + (63 - r) * 0.004)); }
+  const inner: [number, V2[]][] = [[42.1, [[197, 224.3], [240, 246.8], [264, 282], [287.7, 301.8]]], [45.8, [[198, 224.3], [230.2, 234.8], [240, 250.5], [276, 282], [287.7, 302.1], [308.1, 325.5], [330.8, 342], [358.5, 362.1]]],
+    [49.4, [[201, 224.3], [229.5, 234.8], [239.7, 250.8], [268.5, 282], [287.4, 302.3], [307.5, 325.7], [330.8, 352.8], [358, 362.3], [367.5, 371.6]]], [53.1, [[203, 224.6], [229.5, 234.5], [239.7, 246.8], [267.8, 282], [287.4, 302.4], [307.2, 325.8], [330.8, 353.3], [357.8, 362.4], [367, 371.6]]]];
+  for (const [r, arcs] of inner) { for (const [a, b] of arcs) curb(r, a, b); cubes(r, r > 48 ? 390 : 385.8, 409); }
+  for (const a of [210.3, 232.5, 246, 275.3, 294.8, 316.5, 336.3, 349.8, 360.3, 369.3, 378.5]) { // the states' marker stones
+    const [x, z] = at(a, 41), t = (a * Math.PI) / 180;
+    m.box([x, ground(x, z) - 0.05, z], [Math.cos(t), 0, Math.sin(t)], [-Math.sin(t), 0, Math.cos(t)], 0.75, 0.5, 0.4, CURB, "u");
+  }
+}
+
 export class Monuments {
   readonly group = new THREE.Group();
   private material = surfaceMaterial();
@@ -434,6 +479,7 @@ export class Monuments {
     };
     add(-347.97, 2584.38, 237, pennsylvania, 42.72, 3000);
     add(-9.1, 1234.6, 305, soldiers, 59.91, 1500);
+    add(-9.1, 1234.6, 180, (s) => { const g = new MeshBuilder(); graves(g, ground); s.m.add(g, [0, 0, 0]); }, 0, 420);
     add(-506.4, 4403.6, 180, castle, 69.05, 1500);
     add(-482.2, 4303.6, 280, penn91);
     add(-462.2, 4213.4, 280, penn155);

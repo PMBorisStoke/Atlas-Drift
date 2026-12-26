@@ -1,7 +1,7 @@
 """Cuts the baked world into 512 m tiles, so a visitor only downloads what is around them.
 base.bin has a coarse version of everywhere; trees.bin every tree; t/<column>_<row>.bin the detail.
 usage: tiles.py <work dir> <public/data dir>"""
-import sys, os, json, pickle, glob, numpy as np
+import sys, os, json, pickle, glob, shapely, numpy as np
 import terrain_grid as T
 from pack import write
 from square import MONUMENTS
@@ -15,6 +15,15 @@ for v, f in pickle.load(open(f"{W}/rocks.pkl", "rb")): rocks.setdefault(key(v[:,
 for c in g["chunks"]: ground.setdefault(key(c[1], c[2]), []).append(c)
 for b in blds:
     p = np.array(b["p"]).reshape(-1, 2) / 100; b.pop("q", None); b.pop("c", None); b.pop("name", None); builds.setdefault(key(*p.mean(0)), []).append(b)
+fences = {}
+for kind, lines in json.load(open(f"{W}/fences.json")).items():   # cut at tile edges; [kind, x, z, x, z, ...] in decimetres
+    for l in lines:
+        l = shapely.LineString(l); x0, z0, x1, z1 = l.bounds
+        for i in range(key(x0, z0)[0], key(x1, z0)[0] + 1):
+            for j in range(key(x0, z0)[1], key(x0, z1)[1] + 1):
+                bit = l.intersection(shapely.box(T.X0 + i * TILE, T.Z0 + j * TILE, T.X0 + (i + 1) * TILE, T.Z0 + (j + 1) * TILE))
+                for c in getattr(bit, "geoms", [bit]):
+                    if c.geom_type == "LineString" and c.length > .5: fences.setdefault((i, j), []).append([kind] + np.round(np.array(c.coords) * 10).astype(int).ravel().tolist())
 def colour(at):
     c = nat["colour"][at]; return {k: (q(c[..., n], .25), "grid") for n, k in enumerate("rgb")} | {"w": (q(nat["woods"][at], 7), "grid")}
 q = lambda v, k: np.round(np.asarray(v) * k).astype(np.int32)
@@ -28,7 +37,7 @@ for j in range(-(-(h.shape[0] - 1) // N)):
         if rs := rocks.get((i, j)):  # boulders: corners in centimetres from the tile's middle, then faces
             c = (T.X0 + (i + .5) * TILE, 0, T.Z0 + (j + .5) * TILE)
             arrays |= {"rv": (np.concatenate([q(v - c, 100) for v, _ in rs]).T, "delta"), "rn": np.array([(len(v), len(f)) for v, f in rs], np.uint8), "rf": np.concatenate([f for _, f in rs]).astype(np.uint8)}
-        sizes[f"{i}_{j}"] = write(f"{OUT}/t/{i}_{j}.bin", {"ground": rows, "buildings": builds.get((i, j), [])}, arrays)
+        sizes[f"{i}_{j}"] = write(f"{OUT}/t/{i}_{j}.bin", {"ground": rows, "buildings": builds.get((i, j), []), "fences": fences.get((i, j), [])}, arrays)
 A = nat["trees"]
 R = np.array([v.mean(0) for rs in rocks.values() for v, _ in rs])                       # tall boulders and monuments are not trees
 A = A[(np.hypot(A[:, :1] - np.array(MONUMENTS)[:, 0], A[:, 1:2] - np.array(MONUMENTS)[:, 1]).min(1) > 6) & ((A[:, 2] > 4.5) | (np.hypot(A[:, :1] - R[:, 0], A[:, 1:2] - R[:, 2]).min(1) > 2.2))]

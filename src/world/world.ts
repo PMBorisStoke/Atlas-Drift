@@ -10,6 +10,7 @@ import { Buildings, type Part } from "./buildings";
 import { Streets } from "./ground";
 import { bakeLamps, FarShade } from "./light";
 import { loadPack, type Pack } from "./pack";
+import { Fences, type FenceLine } from "./fences";
 import { Monuments } from "./monuments";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
@@ -39,6 +40,7 @@ export class World implements Ground {
   props!: Props;
   private solids = new Solids();
   private rocks = new Rocks(this.solids);
+  private fences = new Fences(this.solids, (x, z) => this.terrain.heightAt(x, z));
   private monuments = new Monuments(this.solids, (x, z) => this.heightAt(x, z, 1e6));
   private shade: FarShade | null = null;
   private tiles: Tile[] = [];
@@ -70,7 +72,7 @@ export class World implements Ground {
     for (const [tx, tz, h, r, kind] of sq.trees) trees.push({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever" });
     this.trees = new Trees(trees);
     bakeLamps(sq.lamps.map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
-    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.monuments.group);
+    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group, this.monuments.group);
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
     void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(() => {
       this.props = new Props(sq, (px, pz) => this.heightAt(px, pz, 1e6));
@@ -98,10 +100,11 @@ export class World implements Ground {
   private fetchTile(t: Tile): Promise<void> {
     if (t.wait) return t.wait;
     t.state = "loading";
-    t.wait = loadPack<{ ground: never[]; buildings: Part[] }>(`${this.data}t/${t.i}_${t.j}.bin`).then((p) => {
+    t.wait = loadPack<{ ground: never[]; buildings: Part[]; fences?: FenceLine[] }>(`${this.data}t/${t.i}_${t.j}.bin`).then((p) => {
       this.terrain.addTile(t.i, t.j, p as unknown as Pack);
       this.addColour(t, p as unknown as Pack);
       this.streets.addTile(p);
+      this.fences.addTile(p.meta.fences);
       this.rocks.addTile(p as unknown as Pack, t.x, t.z);
       const solids = this.buildings.addTile(p.meta.buildings);
       this.shade?.addTile(t.i, t.j, solids);
@@ -192,6 +195,7 @@ export class World implements Ground {
     this.terrain.update(x, z, 1e9);
     this.buildings.update(x, z, 1e9);
     this.monuments.update(x, z, this.has, true);
+    this.fences.update(x, z, 1e9);
     this.streets.update(x, z);
     this.trees.update(x, z, true);
     this.shade?.update(x, z, this.dir);
@@ -203,6 +207,7 @@ export class World implements Ground {
     this.stream(x, z);
     this.streets.update(x, z);
     this.monuments.update(x, z, this.has);
+    this.fences.update(x, z);
     this.trees.update(x, z);
     this.shade?.update(x, z, this.dir);
   }

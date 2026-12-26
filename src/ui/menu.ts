@@ -48,7 +48,8 @@ export class Menu {
       <label class="check"><input type="checkbox" id="live"> Follow the real time in Gettysburg</label>
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
       <details><summary>Where this comes from</summary>
-        <p>Shapes and heights: USGS 3D Elevation Program lidar. Streets and footprints: © OpenStreetMap contributors (ODbL), Overture Maps. Building fronts checked against photographs by KartaView contributors (CC BY-SA 4.0), Carol M. Highsmith (Library of Congress) and the National Park Service.</p>
+        <p>Shapes and heights: USGS 3D Elevation Program lidar. Ground colour, curbs and grave rows: Pennsylvania state aerial photography. Streets, footprints and fences: © OpenStreetMap contributors (ODbL), Overture Maps.</p>
+        <p>No photograph is shown here. Fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service.</p>
       </details>`;
     this.clock = this.panel.querySelector(".clock")!;
     hud.append(this.panel, this.button);
