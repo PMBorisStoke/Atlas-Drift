@@ -42,6 +42,29 @@ export class Plan {
   /** Turned work: columns, domes, urns. Profile is [radius, height above the floor]. */
   lathe(u: number, v: number, profile: V2[], f: Finish, seg = 16): void { this.m.lathe(this.at(u, v, 0), profile, f, this.near ? seg : Math.min(seg, 10)); }
 
+  /** Another frame on the same site: its own origin (given in this one) and turned by `by` degrees. */
+  turn(u: number, v: number, by: number): Plan { const o = this.at(u, v, 0); return new Plan(o[0], o[2], this.yaw + by, this.floor, this.m, this.g, this.near, this.look, this.cover); }
+  /** The frame of a wall running from a to b with the outside on the right hand of someone walking it on a map: use its "+v" face. */
+  side(a: V2, b: V2): Plan { return this.turn(a[0], a[1], (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI); }
+  /** A free quad, both faces, corners as [u, v, height]. */
+  sheet(a: V3, b: V3, c: V3, d: V3, f: Finish): void { this.both(this.at(...a), this.at(...b), this.at(...c), this.at(...d), f); }
+  /** A level deck over a polygon. */
+  deck(ring: V2[], h: number, f: Finish): void { this.m.poly(ring.map(([u, v]) => { const q = this.at(u, v, 0); return [q[0], q[2]]; }), [], () => this.floor + h, f); }
+
+  /** A hipped roof over a rectangle, its ridge along the longer side. */
+  hip(u0: number, u1: number, v0: number, v1: number, eave: number, top: number, f: Finish): void {
+    const w = u1 - u0, d = v1 - v0, k = Math.min(w, d) / 2, long = w > d, um = (u0 + u1) / 2, vm = (v0 + v1) / 2;
+    const A = long ? this.at(u0 + k, vm, top) : this.at(um, v0 + k, top), B = long ? this.at(u1 - k, vm, top) : this.at(um, v1 - k, top);
+    const [nw, ne, se, sw] = [this.at(u0, v0, eave), this.at(u1, v0, eave), this.at(u1, v1, eave), this.at(u0, v1, eave)];
+    if (long) { this.m.quad(sw, se, B, A, f); this.m.quad(ne, nw, A, B, f); this.m.tri(nw, sw, A, f); this.m.tri(se, ne, B, f); }
+    else { this.m.quad(se, ne, A, B, f); this.m.quad(nw, sw, B, A, f); this.m.tri(ne, nw, A, f); this.m.tri(sw, se, B, f); }
+  }
+
+  /** The inside of a passage running along `v`, under a line of [u, height]. */
+  tunnel(line: V2[], v0: number, v1: number, f: Finish): void {
+    for (let i = 1; i < line.length; i++) { const [a, b] = [line[i - 1], line[i]]; this.both(this.at(a[0], v0, a[1]), this.at(a[0], v1, a[1]), this.at(b[0], v1, b[1]), this.at(b[0], v0, b[1]), f); }
+  }
+
   /** A slice of a disc standing on a wall face; angles run from the right hand side seen from outside. */
   disc(way: Way, d: number, at: number, y: number, r: number, f: Finish, a0 = 0, a1 = Math.PI * 2): void {
     const isU = way[1] === "u", k = way === "+v" || way === "-u" ? 1 : -1, n = Math.max(1, Math.round((a1 - a0) / 0.32));

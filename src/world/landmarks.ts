@@ -2,6 +2,8 @@ import { finish, Mat, MeshBuilder, type Finish, type V2, type V3 } from "../rend
 import type { Band, Opening } from "./facade";
 import { chimney, type Hero } from "./heroes";
 import { SEMINARY } from "./seminary";
+import { GATEHOUSE } from "./gatehouse";
+import { SALOON, VISITOR_CENTER } from "./visitor";
 import { FARMS } from "./farms";
 import { MCPHERSON } from "./mcpherson";
 import { sign } from "./signs";
@@ -62,72 +64,11 @@ function cupola(m: MeshBuilder, x: number, z: number, y: number, w: number, h: n
 
 const house = (wall: Finish, more: Partial<Hero["look"]> = {}, roof: Finish = SHAKE): Hero => ({ look: { wall, trim: WHITE, door: P("#5a2a24"), lintel: "wood", panes: SIX, cornice: 0, awning: undefined, ...more }, roof });
 
-// The visitor center: a stone drum for the Cyclorama, a crescent of galleries round it, and two long halls.
-const C: V2 = [433.5, 2146.5], round = (r: number, t: number): V2 => [C[0] + Math.sin(t) * r, C[1] - Math.cos(t) * r];
-const T0 = -0.171, T1 = -2.56, SEG = 6, arc = (i: number) => T0 + ((T1 - T0) * i) / SEG;
-const VC_STONE = finish(Mat.Fieldstone, "#a39783"), VC_WOOD = finish(Mat.Clapboard, "#7b6759");
 const slab = (pts: V2[], g: number, e: number, y = 20.6) => ({ p: cm(...pts.flat()), y, g, t: "flat" as const, e, r: e });
-const long = (nw: V2, ne: V2, se: V2, sw: V2, e: number, r: number) => ({ p: cm(...nw, ...ne, ...se, ...sw), y: 20.6, g: 24.3, t: "gable" as const, e, r, ax: 1, a: Math.atan2(ne[1] - nw[1], ne[0] - nw[0]) });
-
-const GATE = { a: [142.9, 1122] as V2, b: [147.9, 1129] as V2, y: 55.4 };
-const around = (c: V2, half: number, u: V2): number[] => { const v: V2 = [-u[1], u[0]]; return cm(...[[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([i, j]) => [c[0] + (u[0] * i + v[0] * j) * half, c[1] + (u[1] * i + v[1] * j) * half])); };
-const GU: V2 = [0.581, 0.814];
 
 export const LANDMARKS: Record<string, Hero> = {
-  r15013271: {
-    parts: [
-      slab(Array.from({ length: 12 }, (_, i) => round(23.4, (i / 12) * Math.PI * 2)), 24.3, 44),
-      ...Array.from({ length: SEG }, (_, i) => slab([round(47.6, arc(i)), round(23, arc(i)), round(23, arc(i + 1)), round(47.6, arc(i + 1))].reverse(), 21.4, 29)),
-      long([456.3, 2101.2], [470.5, 2100.8], [473.7, 2152.5], [459.2, 2153.3], 32.6, 36.2),
-      slab([[470.5, 2101], [474.6, 2101], [476.2, 2153], [473.7, 2153]], 24.3, 30.8),
-      long([432, 2209.2], [424.5, 2196.8], [482.5, 2159.2], [489.2, 2171.2], 34.2, 38.3),
-      slab([[427.5, 2113.5], [457, 2113.5], [459.2, 2153], [476, 2153], [481, 2160], [427, 2195], [416.5, 2176], [419, 2165]], 24.3, 31),
-      slab([[429.3, 2181.3], [450, 2168], [457, 2178], [436.3, 2190]], 24.3, 35.6),
-    ],
-    look: { wall: VC_WOOD, base: VC_STONE, trim: P("#5c5a55"), door: P("#3a3a3a"), lintel: "none", panes: { across: 2, up: 1, down: 1 }, cornice: 0, winW: 1.5, winH: 1.9 },
-    roof: SEAM, parapet: 0.25,
-    fill: (len, y, top, ground) => {
-      const bands: Band[] = [], stone = Math.min(top, y + (top - y > 15 ? 8.6 : 3.8)), n = Math.max(1, Math.round(len / 4.2)), up = ground - y;
-      if (up < -0.5) bands.push({ y0: ground, y1: y, open: [], wall: VC_STONE });
-      const glass = len > 18 && top - y < 13;
-      bands.push({ y0: y, y1: stone, wall: VC_STONE, open: spread(len, n, (at, i) => up > 1.4 ? null : glass && i % 3 === 1 ? { at, sill: 0.1, w: 3.2, h: 3, kind: "shop" } : { at, sill: Math.max(1, up + 0.2), w: 1.2, h: 1.8 - Math.max(0, up - 0.8), kind: "window", shutters: false }), course: 0.2 });
-      if (top - stone > 0.4) bands.push({ y0: stone, y1: top, wall: VC_WOOD, open: top - stone > 3 && len < 16 && top > 43 ? [] : top - stone > 2.6 ? spread(len, n, (at) => ({ at, sill: 0.7, w: 1.3, h: 1.3, kind: "window", shutters: false })) : [] });
-      return bands;
-    },
-    build: (m) => {
-      const up = (p: V2, y: number): V3 => [p[0], y, p[1]];
-      for (let i = 0; i < 12; i++) { // the drum's faceted cone and its lantern
-        const a = round(24.6, (i / 12) * Math.PI * 2), b = round(24.6, ((i + 1) / 12) * Math.PI * 2), c = round(1.7, (i / 12) * Math.PI * 2), d = round(1.7, ((i + 1) / 12) * Math.PI * 2);
-        m.quad(up(b, 44), up(a, 44), up(c, 50), up(d, 50), SEAM); m.quad(up(a, 43.7), up(b, 43.7), up(b, 44), up(a, 44), P("#4d5258")); m.quad(up(c, 49.6), up(d, 49.6), up(d, 53), up(c, 53), P("#4d5258")); m.tri(up(d, 53), up(c, 53), up(C, 54), SEAM); m.tri(up(a, 43.7), up(C, 43.7), up(b, 43.7), VC_WOOD);
-      }
-      for (let i = 0; i < SEG; i++) { // the crescent leans up against the drum
-        const a = round(48.6, arc(i)), b = round(48.6, arc(i + 1)), c = round(24.4, arc(i)), d = round(24.4, arc(i + 1));
-        m.quad(up(a, 29.15), up(b, 29.15), up(d, 37.6), up(c, 37.6), SEAM); m.quad(up(b, 28.8), up(a, 28.8), up(a, 29.15), up(b, 29.15), P("#4d5258"));
-      }
-      for (const [t, s] of [[T0, 1], [T1, -1]]) { const a = up(round(47.6, t), 28.9), b = up(round(24, t), 28.9), c = up(round(24, t), 37.4); if (s > 0) m.tri(b, a, c, VC_WOOD); else m.tri(a, b, c, VC_WOOD); }
-    },
-  },
-  w1122659184: { look: { wall: BARN, base: VC_STONE, trim: P("#5c5a55"), door: P("#3a3a3a"), lintel: "none", cornice: 0 }, roof: SEAM },
-  // 1855: the brick gateway Elizabeth Thorn kept while the battle was fought around it.
-  w778778066: {
-    ...house(B("#91503f"), { lintel: "arch", lintelFinish: P("#d9d2c2"), panes: SIX, winW: 0.8 }, finish(Mat.Seam, "#8d918f")),
-    parts: [GATE.a, GATE.b].map((c) => ({ p: around(c, 2.15, GU), y: GATE.y - 0.3, g: GATE.y, t: "flat" as const, e: GATE.y + 7.6, r: GATE.y + 7.6 })), parapet: 0,
-    build: (m) => {
-      const v: V3 = [-GU[1], 0, GU[0]], u: V3 = [GU[0], 0, GU[1]], y = GATE.y, brick = B("#91503f"), mid: V2 = [(GATE.a[0] + GATE.b[0]) / 2, (GATE.a[1] + GATE.b[1]) / 2], half = 2.2;
-      const at = (a: number, h: number, d: number): V3 => [mid[0] + u[0] * a + v[0] * d, y + h, mid[1] + u[2] * a + v[2] * d], n = 12, spring = 3.6, r = half;
-      for (let i = 0; i < n; i++) { // the arch between the towers, and its underside
-        const a = (i / n) * Math.PI, b = ((i + 1) / n) * Math.PI, p = (t: number): V2 => [-Math.cos(t) * r, spring + Math.sin(t) * r * 0.95];
-        const [a0, h0] = p(a), [a1, h1] = p(b);
-        m.quad(at(a1, h1, 1.3), at(a0, h0, 1.3), at(a0, 6.9, 1.3), at(a1, 6.9, 1.3), brick, [a0, h0]); m.quad(at(a0, h0, -1.3), at(a1, h1, -1.3), at(a1, 6.9, -1.3), at(a0, 6.9, -1.3), brick, [a0, h0]);
-        m.quad(at(a0, h0, 1.3), at(a1, h1, 1.3), at(a1, h1, -1.3), at(a0, h0, -1.3), brick);
-      }
-      m.box(at(0, 6.85, 0), u, v, 4.6, 0.3, 3, WHITE);
-      for (const c of [GATE.a, GATE.b]) { m.box([c[0], y + 7.3, c[1]], u, v, 5, 0.4, 5, WHITE); pyramid(m, [c[0], y + 7.7, c[1]], u, v, 2.5, 0.9, finish(Mat.Seam, "#8d918f")); }
-      for (const d of [1, -1]) sign(m, ["EVERGREEN CEMETERY"], at(0, 6.25, 1.34 * d), [u[0] * d, 0, u[2] * d], 3.4, 0.4, "#8a4c3c", "#e8e2d2");
-    },
-  },
   w779833686: { look: { wall: RED, base: FIELD, trim: WHITE, door: WHITE, lintel: "none", cornice: 0 }, roof: SHAKE, fill: barn(RED, FIELD), build: (m) => vents(m, [-783.5, 2211.5], [-801.8, 2231.3], 55.8, [0.14, 0.5, 0.86], 1.25) }, // Codori
-  ...FARMS, w711547748: SEMINARY, w711545174: MCPHERSON,
+  ...FARMS, r15013271: VISITOR_CENTER, w1122659184: SALOON, w778778066: GATEHOUSE, w711547748: SEMINARY, w711545174: MCPHERSON,
   w369365253: house(B("#8f5040"), { winW: 0.8, winH: 1.4, door: P("#e0dccf"), lintel: "stone", lintelFinish: P("#c9c2b3") }), // where Jennie Wade died
   w817733974: { // Dobbin House, 1776
     ...house(finish(Mat.Fieldstone, "#8d7259"), { door: P("#6b1f22"), shutter: WHITE, winH: 1.55 }),
