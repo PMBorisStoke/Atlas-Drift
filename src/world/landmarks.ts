@@ -1,11 +1,12 @@
 import { finish, Mat, MeshBuilder, type Finish, type V2, type V3 } from "../render/mesh";
 import type { Band, Opening } from "./facade";
 import { chimney, type Hero } from "./heroes";
+import { MCPHERSON } from "./mcpherson";
 import { sign } from "./signs";
 
 /**
  * Well-known buildings away from the square. Outlines, floor levels and roof heights are measured from the
- * lidar. The Codori barn and Dobbin House follow photographs; other materials and colours are general knowledge still to be
+ * lidar. The McPherson barn follows its measured drawings; the Codori barn and Dobbin House follow photographs; other materials and colours are general knowledge still to be
  * checked against pictures. Window positions are typical, not surveyed.
  */
 const P = (hex: string) => finish(Mat.Plain, hex), B = (hex: string) => finish(Mat.Brick, hex);
@@ -140,8 +141,7 @@ export const LANDMARKS: Record<string, Hero> = {
     build: (m) => { cupola(m, -1136.8, -136.2, 58.8, 4, 8.2, WHITE, finish(Mat.Seam, "#7fa090")); for (const z of [-149, -143.5, -128.5, -123]) for (const s of [-1, 1]) chimney(m, -1136.8 + s * 4.6 - (z + 136) * 0.177, z, 56, 61, 1.1, 0.8, B("#8f5341")); },
   },
   w711547735: house(FIELD), // Mary Thompson's: Lee's headquarters
-  w711545174: { look: { wall: FIELD, base: FIELD, trim: WHITE, door: P("#e2dfd5"), lintel: "none", cornice: 0 }, roof: SHAKE, fill: barn(finish(Mat.Clapboard, "#e7e4da"), FIELD),
-    parts: [{ p: cm(-1736, -685.7, -1717.9, -675.2, -1728.4, -657.3, -1746.4, -667.7), y: 40.7, g: 41.8, t: "gable", e: 46.4, r: 52, ax: 1, a: 0.5257 }] }, // McPherson
+  w711545174: MCPHERSON,
   w369365253: house(B("#8f5040"), { winW: 0.8, winH: 1.4, door: P("#e0dccf"), lintel: "stone", lintelFinish: P("#c9c2b3") }), // where Jennie Wade died
   w817733974: { // Dobbin House, 1776
     ...house(finish(Mat.Fieldstone, "#8d7259"), { door: P("#6b1f22"), shutter: WHITE, winH: 1.55 }),

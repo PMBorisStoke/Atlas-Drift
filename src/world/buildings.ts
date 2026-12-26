@@ -110,7 +110,7 @@ export class Buildings {
   private bake(list: Solid[], near: boolean): THREE.Group {
     const m = new MeshBuilder();
     const g = new GlassBuilder();
-    for (const s of list) { build(s, m, g, near); if (s.first) s.hero!.build!(m, g, near); }
+    for (const s of list) { if (!s.hero?.bare) build(s, m, g, near); if (s.first) s.hero!.build!(m, g, near); }
     const out = new THREE.Group();
     const a = new THREE.Mesh(m.geometry(), this.wall);
     a.castShadow = a.receiveShadow = true;

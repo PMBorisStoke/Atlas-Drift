@@ -32,6 +32,8 @@ export interface Hero {
   look?: Partial<Look>;
   roof?: Finish;
   parapet?: number;
+  /** `build` draws all of it; the parts only stop walkers. */
+  bare?: boolean;
   /** One spec per side, or a function when a side has several stretches. */
   walls?: Partial<Record<Side, Wall | ((w: WallInfo) => Wall | undefined)>>;
   /** Lays out a wall's openings where no photo was measured: length, floor level, top, ground outside, facing the street. */
