@@ -18,7 +18,8 @@ const p = await b.newPage({ viewport: { width: +W, height: +H } });
 p.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/GPU stall|fonts/.test(m.text())) console.log(m.type(), m.text().slice(0, 1500)); });
 p.on("pageerror", (e) => console.log("pageerror", e.message));
 await p.goto(`http://127.0.0.1:${srv.address().port}/?still=1&q=${q}`, { waitUntil: "domcontentloaded" });
-await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 240000 });
+const ok = await p.waitForFunction(() => document.body.dataset.ready ?? (/could not load/.test(document.getElementById("boot").textContent) ? "failed" : ""), null, { timeout: 80000 }).then((h) => h.jsonValue(), () => "timeout");
+if (ok !== "1") { console.log("page did not start:", ok); await b.close(); process.exit(1); }
 await p.addStyleTag({ content: "#boot{display:none!important}" });
 for (let i = 0; i < shots.length; i++) {
   const [x, z, dir, pitch, hour, y] = shots[i].split(",").map(Number);

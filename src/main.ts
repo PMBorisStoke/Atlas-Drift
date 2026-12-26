@@ -21,7 +21,7 @@ if (params.has("q")) settings.quality = params.get("q") as Quality;
 if (params.has("hour")) settings.hour = Number(params.get("hour"));
 
 const view = new View(canvas);
-const world = new World(view.scene, phone);
+const world = new World(view.scene, view.renderer);
 const walker = new Walker(world);
 const input = new Input(canvas, hud);
 const menu = new Menu(hud, PLACES, settings);
@@ -36,6 +36,7 @@ function refreshTime(now: number): void {
   const text = localClock(date);
   const m = text.match(/(\d+):(\d+)\s*(AM|PM)/i)!;
   menu.setClock(text, (Number(m[1]) % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0) + Number(m[2]) / 60, settings.hour === null);
+  world.setDate(date);
   view.setTime(date, now / 1000);
 }
 
@@ -63,7 +64,7 @@ function frame(now: number): void {
   walker.step(input.sample(dt), dt);
   walker.apply(view.camera);
   if (now - clockAt > 30000) refreshTime(now);
-  world.update(walker.x, walker.z, now / 1000, view.camera);
+  world.update(walker.x, walker.z);
   if (raw < 0.25) view.adapt(raw);
   view.render(now / 1000);
 }
@@ -102,7 +103,7 @@ async function start(): Promise<void> {
         walker.apply(view.camera);
         if (y !== undefined) view.camera.position.y = y;
         refreshTime(0);
-        world.update(x, z, 0, view.camera);
+        world.update(x, z);
         view.render(0);
         view.render(0);
       },

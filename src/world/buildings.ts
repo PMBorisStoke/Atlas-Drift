@@ -11,7 +11,7 @@ export interface Part {
   ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
 }
 
-interface Solid {
+export interface Solid {
   part: Part; ring: V2[]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero;
 }
 
@@ -38,6 +38,50 @@ export class Buildings {
       const z = list.reduce((a, s) => a + s.cz, 0) / list.length;
       this.chunks.push({ x, z, r: Math.max(...list.map((s) => Math.hypot(s.cx - x, s.cz - z) + Math.sqrt(s.area))), solids: list });
     }
+  }
+
+  /** Visits roof heights on a grid. */
+  each(s: Solid, step: number, put: (x: number, z: number, y: number) => void): void {
+    const xs = s.ring.map((p) => p[0]), zs = s.ring.map((p) => p[1]);
+    for (let x = Math.ceil(Math.min(...xs) / step) * step; x <= Math.max(...xs); x += step)
+      for (let z = Math.ceil(Math.min(...zs) / step) * step; z <= Math.max(...zs); z += step) if (inside(s.ring, x, z)) put(x, z, top(s, x, z));
+  }
+
+  /** Slides a circle along walls. */
+  resolve(p: { x: number; z: number }, radius: number): void {
+    for (const s of this.near(p.x, p.z)) {
+      const n = s.ring.length;
+      let best = Infinity, bx = 0, bz = 0;
+      for (let i = 0; i < n; i++) {
+        const a = s.ring[i], b = s.ring[(i + 1) % n];
+        const dx = b[0] - a[0], dz = b[1] - a[1];
+        const t = clamp(((p.x - a[0]) * dx + (p.z - a[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1);
+        const qx = a[0] + dx * t, qz = a[1] + dz * t, d = Math.hypot(p.x - qx, p.z - qz);
+        if (d < best) { best = d; bx = qx; bz = qz; }
+      }
+      const within = inside(s.ring, p.x, p.z);
+      if (!within && best >= radius) continue;
+      const k = (within ? -1 : 1) / (best || 1e-6);
+      const ux = (p.x - bx) * k, uz = (p.z - bz) * k;
+      p.x = bx + ux * radius; p.z = bz + uz * radius;
+    }
+  }
+
+  private grid: Map<string, Solid[]> | null = null;
+  private near(x: number, z: number): Solid[] {
+    if (!this.grid) {
+      this.grid = new Map();
+      for (const s of this.solids) {
+        const xs = s.ring.map((p) => p[0]), zs = s.ring.map((p) => p[1]);
+        for (let i = Math.floor((Math.min(...xs) - 1) / 16); i <= Math.floor((Math.max(...xs) + 1) / 16); i++)
+          for (let j = Math.floor((Math.min(...zs) - 1) / 16); j <= Math.floor((Math.max(...zs) + 1) / 16); j++) {
+            const k = `${i},${j}`;
+            const c = this.grid.get(k);
+            if (c) c.push(s); else this.grid.set(k, [s]);
+          }
+      }
+    }
+    return this.grid.get(`${Math.floor(x / 16)},${Math.floor(z / 16)}`) ?? [];
   }
 
   update(x: number, z: number, budget: number): void {
@@ -67,7 +111,7 @@ export class Buildings {
     out.add(a);
     if (g.idx.length) {
       const b = new THREE.Mesh(g.geometry(), this.glass);
-      b.receiveShadow = true;
+      b.castShadow = b.receiveShadow = true;
       out.add(b);
     }
     return out;
@@ -104,6 +148,15 @@ function solid(part: Part): Solid {
 }
 
 const top = (s: Solid, x: number, z: number) => Math.min(...s.planes.map((p) => p[0] * x + p[1] * z + p[2]));
+
+function inside(ring: V2[], x: number, z: number): boolean {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, az] = ring[i], [bx, bz] = ring[j];
+    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) hit = !hit;
+  }
+  return hit;
+}
 
 function clip(poly: V2[], a: number, b: number, c: number): V2[] { // keep a·x + b·z + c <= 0
   const out: V2[] = [];

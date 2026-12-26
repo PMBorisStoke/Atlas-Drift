@@ -19,7 +19,7 @@ export class Terrain {
   readonly h: Float32Array;
   /** 1 where baked streets replace the terrain, 2 where they lie on top and the terrain ducks under. */
   private cover: Uint8Array | null = null;
-  private tint: (x: number, z: number, out: number[]) => void = (_x, _z, out) => { [out[0], out[1], out[2]] = rgb("#6f8a45"); out[3] = Mat.Grass; };
+  tint: (x: number, z: number, out: number[]) => void = (_x, _z, out) => { [out[0], out[1], out[2]] = rgb("#6f8a45"); out[3] = Mat.Grass; };
   private chunks: { cx: number; cz: number; mesh: THREE.Mesh; lod: number; geo: (THREE.BufferGeometry | null)[] }[] = [];
   private mat = surfaceMaterial({ ground: true });
 
@@ -64,6 +64,12 @@ export class Terrain {
         this.group.add(mesh);
         this.chunks.push({ cx: this.meta.x0 + (i + 0.5) * span, cz: this.meta.z0 + (j + 0.5) * span, mesh, lod: -1, geo: [null, null, null, null] });
       }
+  }
+
+  /** Repaints the ground, for a change of season. */
+  setTint(tint: Terrain["tint"]): void {
+    this.tint = tint;
+    for (const c of this.chunks) { c.geo.forEach((g) => g?.dispose()); c.geo = [null, null, null, null]; c.lod = -1; c.mesh.visible = false; }
   }
 
   /** Builds at most `budget` chunk meshes per call so walking never hitches. */
