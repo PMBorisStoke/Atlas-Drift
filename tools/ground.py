@@ -23,7 +23,7 @@ def feats(name):
     for f in json.load(open(f"{DATA}/vectors/{name}.geojson"))["features"]: yield f["properties"], local(shape(f["geometry"]))
 
 WORLD = box(T.X0 + 4, T.Z0 + 4, T.X1 - 4, T.Z1 - 4); BOX = box(-S.BOX, -S.BOX, S.BOX, S.BOX); B = S.BOX
-buildings = unary_union([g.buffer(0) for p, g in feats("building") if g.intersects(WORLD) and not p.get("is_underground")])
+buildings = unary_union([g.buffer(0) for p, g in feats("building") if g.intersects(WORLD) and not p.get("is_underground") and not any(g.contains(Point(m)) for m in S.MONUMENTS)])
 
 # ---- the traced square
 def rnd(p, r=.45): return p.buffer(-r).buffer(2 * r).buffer(-r)     # soften the traced corners, keep the line
@@ -140,7 +140,7 @@ def raised(area, faces, kinds, hfun, w=.16):
                     left = Point(mid.x - dz / k * .08, mid.y + dx / k * .08)
                     wall(l, "curb", -.05, hfun, -1 if area.contains(left) else 1)
 
-print("square"); bay = road_sq.intersection(plaza).difference(Point(-1.5, -.5).buffer(27.6, 48)).difference(box(-9, -40, 7, 40)).difference(box(-40, -7, 40, 6))
+print("square"); bay = road_sq.intersection(plaza).difference(Point(-1.5, -1.4).buffer(27.6, 48)).difference(box(-9, -40, 7, 40)).difference(box(-40, -7.9, 40, 5.1))
 flat(road_sq.difference(bay), "road", 0); flat(bay, "bay", 0)
 raised(walk_sq.union(unary_union(planters)), road_sq, [(brick_sq, "brick"), (conc_sq, "walk")], lift)
 flat(back, "lot", CURB)

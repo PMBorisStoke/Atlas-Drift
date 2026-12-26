@@ -25,13 +25,11 @@ function print(lines: string[], ratio: number, back: string, fore: string): [num
   ink.textAlign = "center";
   ink.textBaseline = "middle";
   const each = h / lines.length;
-  lines.forEach((t, i) => {
-    let s = each * 0.66;
-    ink.font = `600 ${s}px Georgia, serif`;
-    const over = ink.measureText(t).width / (w * 0.9);
-    if (over > 1) { s /= over; ink.font = `600 ${s}px Georgia, serif`; }
-    ink.fillText(t, x + w / 2, y + each * (i + 0.52));
-  });
+  const s = each * 0.66;
+  ink.font = `600 ${s}px Georgia, serif`;
+  const over = Math.max(1, ...lines.map((t) => ink.measureText(t).width / (w * 0.9)));
+  ink.font = `600 ${s / over}px Georgia, serif`;
+  lines.forEach((t, i) => ink.fillText(t, x + w / 2, y + each * (i + 0.52)));
   const uv: [number, number, number, number] = [x / SIZE, 1 - (y + h) / SIZE, (x + w) / SIZE, 1 - y / SIZE];
   placed.set(key, uv);
   x += w + 4;

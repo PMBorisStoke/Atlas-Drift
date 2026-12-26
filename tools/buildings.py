@@ -30,7 +30,7 @@ def points(g):
 B = []
 for f in json.load(open(f"{DATA}/vectors/building.geojson"))["features"]:
     p = f["properties"]; g = local(shape(f["geometry"])).buffer(0)
-    if p.get("is_underground") or not WORLD.contains(g.centroid): continue
+    if p.get("is_underground") or not WORLD.contains(g.centroid) or any(g.contains(shapely.Point(m)) for m in S.MONUMENTS): continue
     for q in getattr(g, "geoms", [g]):
         q = shapely.simplify(q, .12)
         if q.geom_type != "Polygon" or q.area < 12: continue

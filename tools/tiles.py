@@ -4,12 +4,14 @@ usage: tiles.py <work dir> <public/data dir>"""
 import sys, os, json, pickle, glob, numpy as np
 import terrain_grid as T
 from pack import write
+from square import MONUMENTS
 W, OUT = sys.argv[1], sys.argv[2]
 TILE = 512; N = TILE // T.STEP
 h = np.load(f"{W}/terrain.npy"); g = pickle.load(open(f"{W}/ground.pkl", "rb")); nat = np.load(f"{W}/nature.npz"); blds = json.load(open(f"{W}/buildings.json")); sq = json.load(open(f"{W}/square.json"))
 os.makedirs(f"{OUT}/t", exist_ok=True); [os.remove(f) for f in glob.glob(f"{OUT}/t/*.bin")]
 key = lambda x, z: (int((x - T.X0) // TILE), int((z - T.Z0) // TILE))
-ground, builds = {}, {}
+ground, builds, rocks = {}, {}, {}
+for v, f in pickle.load(open(f"{W}/rocks.pkl", "rb")): rocks.setdefault(key(v[:, 0].mean(), v[:, 2].mean()), []).append((v, f))
 for c in g["chunks"]: ground.setdefault(key(c[1], c[2]), []).append(c)
 for b in blds:
     p = np.array(b["p"]).reshape(-1, 2) / 100; b.pop("q", None); b.pop("c", None); b.pop("name", None); builds.setdefault(key(*p.mean(0)), []).append(b)
@@ -23,8 +25,14 @@ for j in range(-(-(h.shape[0] - 1) // N)):
         for name, ox, oz, p, a, ix in cs: rows.append([name, ox, oz, v0, len(p), i0, len(ix)]); v0 += len(p); i0 += len(ix)
         arrays = {"h": (hh, "grid"), "cover": g["cover"][j * N:(j + 1) * N, i * N:(i + 1) * N].copy(), **colour(np.s_[j * N // 4:(j + 1) * N // 4, i * N // 4:(i + 1) * N // 4])}
         if cs: arrays |= {"p": (np.concatenate([c[3] for c in cs]).T, "delta"), "a": np.concatenate([c[4] for c in cs]).astype(np.uint8).T.copy(), "i": (np.concatenate([c[5] + r[3] for c, r in zip(cs, rows)]), "index")}
+        if rs := rocks.get((i, j)):  # boulders: corners in centimetres from the tile's middle, then faces
+            c = (T.X0 + (i + .5) * TILE, 0, T.Z0 + (j + .5) * TILE)
+            arrays |= {"rv": (np.concatenate([q(v - c, 100) for v, _ in rs]).T, "delta"), "rn": np.array([(len(v), len(f)) for v, f in rs], np.uint8), "rf": np.concatenate([f for _, f in rs]).astype(np.uint8)}
         sizes[f"{i}_{j}"] = write(f"{OUT}/t/{i}_{j}.bin", {"ground": rows, "buildings": builds.get((i, j), [])}, arrays)
-A = nat["trees"]; A = A[np.lexsort((A[:, 0], np.floor(A[:, 1] / 16)))]; H = h / 50
+A = nat["trees"]
+R = np.array([v.mean(0) for rs in rocks.values() for v, _ in rs])                       # tall boulders and monuments are not trees
+A = A[(np.hypot(A[:, :1] - np.array(MONUMENTS)[:, 0], A[:, 1:2] - np.array(MONUMENTS)[:, 1]).min(1) > 6) & ((A[:, 2] > 4.5) | (np.hypot(A[:, :1] - R[:, 0], A[:, 1:2] - R[:, 2]).min(1) > 2.2))]
+A = A[np.lexsort((A[:, 0], np.floor(A[:, 1] / 16)))]; H = h / 50
 y = T.sample(H, A[:, 0], A[:, 1])
 t = write(f"{OUT}/trees.bin", {}, {"v": (np.stack([q(A[:, 0], 5), q(A[:, 1], 5), q(y, 10), q(A[:, 2], 5), q(A[:, 3], 10), q(A[:, 4], 1)]), "delta")})
 b = write(f"{OUT}/base.bin", {"x0": T.X0, "z0": T.Z0, "step": T.STEP, "scale": .02, "cols": h.shape[1], "rows": h.shape[0], "tile": TILE, "square": sq},

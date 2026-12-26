@@ -30,7 +30,7 @@ export class Props {
     m.lathe([fx, fy, fz], [[0.42, 0], [0.42, 0.35], [0.42, 0.35], [0.3, 0.42], [0.11, 0.5], [0.1, 0.5], [0.045, 17.4], [0.045, 17.4], [0.1, 17.45], [0.12, 17.55], [0.08, 17.66], [0, 17.7]], finish(Mat.Plain, "#d9dadb"), 14);
     this.posts.push({ x: fx, z: fz, r: 0.45 });
     // Benches face the circle, along the plaza side of the walks.
-    for (const [x, z] of [[-26.5, -28.3], [-32.3, -20.6], [22.3, -28.6], [29, -21.5], [24.4, 24.2], [18.8, 28.6], [-30.6, 21], [-23.4, 27.4]] as const) {
+    for (const [x, z] of [[-26.5, -29.2], [-32.3, -21.5], [22.3, -29.5], [29, -22.4], [24.4, 23.3], [18.8, 27.7], [-30.6, 20.1], [-23.4, 26.5]] as const) {
       const a = Math.atan2(-x, -z);
       bench(m, [x, height(x, z), z], a);
       this.posts.push({ x, z, r: 0.5 });

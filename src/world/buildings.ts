@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { inside, pushOut } from "./solids";
 import { clamp, hash } from "../geo";
 import { glassMaterial, surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, rgb, type Finish, type V2, type V3 } from "../render/mesh";
@@ -17,6 +18,8 @@ export interface Solid {
 }
 
 const CHUNK = 128;
+/** Past this the haze has swallowed all but the largest roofs. */
+const HAZE = 2000;
 const NEAR = matchMedia("(pointer: coarse)").matches ? 55 : 85;
 
 export class Buildings {
@@ -64,22 +67,7 @@ export class Buildings {
 
   /** Slides a circle along walls. */
   resolve(p: { x: number; z: number }, radius: number): void {
-    for (const s of this.near(p.x, p.z)) {
-      const n = s.ring.length;
-      let best = Infinity, bx = 0, bz = 0;
-      for (let i = 0; i < n; i++) {
-        const a = s.ring[i], b = s.ring[(i + 1) % n];
-        const dx = b[0] - a[0], dz = b[1] - a[1];
-        const t = clamp(((p.x - a[0]) * dx + (p.z - a[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1);
-        const qx = a[0] + dx * t, qz = a[1] + dz * t, d = Math.hypot(p.x - qx, p.z - qz);
-        if (d < best) { best = d; bx = qx; bz = qz; }
-      }
-      const within = inside(s.ring, p.x, p.z);
-      if (!within && best >= radius) continue;
-      const k = (within ? -1 : 1) / (best || 1e-6);
-      const ux = (p.x - bx) * k, uz = (p.z - bz) * k;
-      p.x = bx + ux * radius; p.z = bz + uz * radius;
-    }
+    for (const s of this.near(p.x, p.z)) pushOut(s.ring, p, radius);
   }
 
   private grid: Map<string, Solid[]> | null = null;
@@ -107,7 +95,7 @@ export class Buildings {
       else if (!near && !c.far && budget-- > 0) this.group.add((c.far = this.bake(c.solids, false)));
       const useNear = near ? !!c.near : !c.far && !!c.near;
       if (c.near) c.near.visible = useNear;
-      if (c.far) c.far.visible = !useNear;
+      if (c.far) c.far.visible = !useNear && d < HAZE;
       if (c.near && d > NEAR * 3) { // give memory back once well away
         c.near.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
         this.group.remove(c.near);
@@ -165,15 +153,6 @@ function solid(part: Part): Solid {
 }
 
 const top = (s: Solid, x: number, z: number) => Math.min(...s.planes.map((p) => p[0] * x + p[1] * z + p[2]));
-
-function inside(ring: V2[], x: number, z: number): boolean {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [ax, az] = ring[i], [bx, bz] = ring[j];
-    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) hit = !hit;
-  }
-  return hit;
-}
 
 function clip(poly: V2[], a: number, b: number, c: number): V2[] { // keep a·x + b·z + c <= 0
   const out: V2[] = [];

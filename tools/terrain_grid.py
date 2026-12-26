@@ -1,5 +1,6 @@
 """The 2 m height grid shared by every bake step."""
 import numpy as np, rasterio
+from square import PADS
 from scipy import ndimage as ndi
 from frame import local_to_utm, BASE
 X0, Z0, X1, Z1, STEP = -1240, -620, 900, 4928, 2
@@ -12,7 +13,9 @@ def load(data):
     a = ndi.gaussian_filter(a, 0.6)
     gx, gz = np.meshgrid(np.arange(X0, X1 + 1, STEP), np.arange(Z0, Z1 + 1, STEP))
     c, w = ~r.transform * local_to_utm(gx, gz)
-    return ndi.map_coordinates(a, [w - .5, c - .5], order=1, mode="nearest") - BASE
+    h = ndi.map_coordinates(a, [w - .5, c - .5], order=1, mode="nearest") - BASE
+    for x, z, r, y in PADS: k = np.hypot(gx - x, gz - z) < r; h[k] = np.minimum(h[k], y)
+    return h
 
 def sample(h, x, z):
     """Height on the drawn triangles (split from lower-left to upper-right, as in terrain.ts)."""

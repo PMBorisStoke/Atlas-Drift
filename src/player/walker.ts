@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { clamp, damp } from "../geo";
+import { STEP } from "../world/solids";
 
 export interface Ground {
   /** Height of the surface under a point; `from` is the walker's current height so bridges and steps resolve. */
@@ -12,7 +13,6 @@ export const EYE = 1.68;
 const WALK = 2.6;
 const RUN = 6.8;
 const RADIUS = 0.32;
-const STEP = 0.55;
 
 export class Walker {
   x = 0;
@@ -33,7 +33,7 @@ export class Walker {
 
   place(x: number, z: number, headingDeg: number, pitchDeg = 0): void {
     const p = { x, z };
-    this.world.resolve(p, RADIUS, 0);
+    this.world.resolve(p, RADIUS, this.world.heightAt(x, z, 1e6));
     this.x = p.x;
     this.z = p.z;
     this.heading = (headingDeg * Math.PI) / 180;

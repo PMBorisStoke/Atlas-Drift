@@ -76,3 +76,22 @@ TREES = [(-8.5, -42.3, 7, 2.2, "street"), (-33.2, -13, 7, 2.6, "street"), (-31, 
 
 # Curbed extents paved in brick; everything else in the box's sidewalks is concrete.
 BRICK = [(-46, -70, 46, 66), (-122, -10.4, -95, -6.5), (40, -13, 53, -8)]
+
+# The aerial photo lies 0.9 m south of the lidar, which the terrain and the buildings come from
+# (measured on lidar brightness edges), so everything traced above moves north to meet them.
+NORTH = .9
+def _z(z): return z if abs(z) >= BOX else z - NORTH
+def _ring(p): return [(x, _z(z)) for x, z in p]
+NW, NE, SE, SW, SSE, SSW = map(_ring, (NW, NE, SE, SW, SSE, SSW))
+YELLOW, PLANTERS = [_ring(p) for p in YELLOW], [_ring(p) for p in PLANTERS]
+CIRCLE, FLAGPOLE, LAMPS = (CIRCLE[0], _z(CIRCLE[1]), CIRCLE[2]), (FLAGPOLE[0], _z(FLAGPOLE[1])), _ring(LAMPS)
+RING, PATH = (RING[0], _z(RING[1]), *RING[2:]), (PATH[0], _z(PATH[1]), PATH[2], _z(PATH[3]))
+STALLS, TREES, PLATES = ([(p[0], _z(p[1]), *p[2:]) for p in s] for s in (STALLS, TREES, PLATES))
+BEDS = [(b[0], b[1], _z(b[2]), *b[3:]) for b in BEDS]
+CROSSINGS = [(a, _z(b), c, _z(d), k) for a, b, c, d, k in CROSSINGS]
+BRICK = [(a, _z(b), c, _z(d)) for a, b, c, d in BRICK]
+
+# Monuments that the map lists as buildings; src/world/monuments.ts models them.
+MONUMENTS = [(-348, 2584.4), (-506.4, 4403.6), (-9.1, 1234.6), (-482.2, 4303.6), (-462.2, 4213.4)]
+# The bare-earth survey leaves a hump under two of them: x, z, radius, height to keep below.
+PADS = [(-9.1, 1234.6, 4.6, 59.85), (-348, 2584.4, 14, 42.7)]

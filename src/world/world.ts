@@ -10,15 +10,18 @@ import { Buildings, type Part } from "./buildings";
 import { Streets } from "./ground";
 import { bakeLamps, FarShade } from "./light";
 import { loadPack, type Pack } from "./pack";
+import { Monuments } from "./monuments";
 import { Props, type SquareData } from "./props";
+import { Rocks } from "./rocks";
+import { Solids } from "./solids";
 import { Terrain } from "./terrain";
 import { seasonAt, Trees, type Season, type Tree } from "./trees";
 
 export const PLACES: Place[] = [
-  { id: "square", name: "Lincoln Square", note: "The center of town", x: 14.5, z: 29.6, heading: 325, pitch: 3 },
-  { id: "penn", name: "Pennsylvania State Memorial", note: "The largest monument on the field", x: -330, z: 2590, heading: 300, pitch: 8 },
-  { id: "cemetery", name: "Soldiers' National Monument", note: "The cemetery Lincoln dedicated", x: -14, z: 1262, heading: 330, pitch: 8 },
-  { id: "lrt", name: "Little Round Top", note: "The view over the battlefield", x: -447, z: 4290, heading: 285, pitch: -2 },
+  { id: "square", name: "Lincoln Square", note: "The center of town", x: -18.5, z: 29, heading: 36, pitch: 4 },
+  { id: "penn", name: "Pennsylvania State Memorial", note: "The largest monument on the field", x: -391, z: 2587, heading: 86, pitch: 13 },
+  { id: "cemetery", name: "Soldiers' National Monument", note: "The cemetery Lincoln dedicated", x: -29.5, z: 1220.5, heading: 125, pitch: 11 },
+  { id: "lrt", name: "Little Round Top", note: "The view over the battlefield", x: -473.2, z: 4266.4, heading: 304, pitch: 3 },
 ];
 
 interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; square: SquareData & { trees: [number, number, number, number, string][] } }
@@ -34,6 +37,9 @@ export class World implements Ground {
   buildings = new Buildings();
   trees!: Trees;
   props!: Props;
+  private solids = new Solids();
+  private rocks = new Rocks(this.solids);
+  private monuments = new Monuments(this.solids, (x, z) => this.heightAt(x, z, 1e6));
   private shade: FarShade | null = null;
   private tiles: Tile[] = [];
   private colour!: { cols: number; rows: number; r: Uint8Array; g: Uint8Array; b: Uint8Array; w: Uint8Array };
@@ -64,7 +70,7 @@ export class World implements Ground {
     for (const [tx, tz, h, r, kind] of sq.trees) trees.push({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever" });
     this.trees = new Trees(trees);
     bakeLamps(sq.lamps.map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
-    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group);
+    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.monuments.group);
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
     void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(() => {
       this.props = new Props(sq, (px, pz) => this.heightAt(px, pz, 1e6));
@@ -73,6 +79,9 @@ export class World implements Ground {
     });
     progress(1);
   }
+
+  /** Whether the detailed ground at a point has arrived. */
+  private has = (x: number, z: number) => this.tiles.some((t) => t.state === "ready" && this.gap(t, x, z) === 0);
 
   private later: { q: Tile; ok: () => void }[] = [];
 
@@ -93,6 +102,7 @@ export class World implements Ground {
       this.terrain.addTile(t.i, t.j, p as unknown as Pack);
       this.addColour(t, p as unknown as Pack);
       this.streets.addTile(p);
+      this.rocks.addTile(p as unknown as Pack, t.x, t.z);
       const solids = this.buildings.addTile(p.meta.buildings);
       this.shade?.addTile(t.i, t.j, solids);
       t.state = "ready";
@@ -148,12 +158,14 @@ export class World implements Ground {
   }
 
   heightAt(x: number, z: number, from: number): number {
-    const s = this.streets.heightAt(x, z, from);
-    return Number.isNaN(s) ? this.terrain.heightAt(x, z) : s;
+    const s = this.streets.heightAt(x, z, from), y = Number.isNaN(s) ? this.terrain.heightAt(x, z) : s;
+    const f = this.solids.heightAt(x, z, from);
+    return f > y ? f : y;
   }
 
-  resolve(p: { x: number; z: number }, radius: number): void {
+  resolve(p: { x: number; z: number }, radius: number, y: number): void {
     this.buildings.resolve(p, radius);
+    this.solids.resolve(p, radius, y);
     this.trees.resolve(p, radius);
     for (const q of this.props?.posts ?? []) {
       const dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz), need = radius + q.r;
@@ -179,6 +191,8 @@ export class World implements Ground {
     this.here = { x, z };
     this.terrain.update(x, z, 1e9);
     this.buildings.update(x, z, 1e9);
+    this.monuments.update(x, z, this.has, true);
+    this.streets.update(x, z);
     this.trees.update(x, z, true);
     this.shade?.update(x, z, this.dir);
   }
@@ -187,6 +201,8 @@ export class World implements Ground {
     this.here = { x, z };
     if (this.terrain.update(x, z, 1)) this.buildings.update(x, z, 1);
     this.stream(x, z);
+    this.streets.update(x, z);
+    this.monuments.update(x, z, this.has);
     this.trees.update(x, z);
     this.shade?.update(x, z, this.dir);
   }

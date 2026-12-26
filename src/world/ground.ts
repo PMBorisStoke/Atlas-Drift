@@ -59,6 +59,14 @@ export class Streets {
     }
   }
 
+  /** Distant roads are already in the ground's own colour, so only nearby ones are drawn. */
+  update(x: number, z: number): void {
+    for (const m of this.group.children) {
+      const c = (m as THREE.Mesh).geometry.boundingSphere!.center;
+      m.visible = Math.hypot(m.position.x + c.x / 100 - x, m.position.z + c.z / 100 - z) < (m.renderOrder ? 260 : 900);
+    }
+  }
+
   /** Highest street surface at a point that is not above `from`, or NaN off the streets. */
   heightAt(x: number, z: number, from: number): number {
     const c = this.chunks.get(`${Math.floor(x / SIZE)},${Math.floor(z / SIZE)}`);
