@@ -16,7 +16,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
 export class View {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
-  readonly camera = new THREE.PerspectiveCamera(65, 1, 0.08, 6000);
+  readonly camera = new THREE.PerspectiveCamera(65, 1, 0.18, 7000);
   readonly sun = new THREE.DirectionalLight(0xffffff, 3);
   state: SkyState = skyAt(new Date());
   atmosphere: Atmosphere = atmosphereAt(this.state.sunElevation);

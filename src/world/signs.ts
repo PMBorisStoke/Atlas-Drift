@@ -3,7 +3,7 @@ import { dressed } from "../render/materials";
 import type { MeshBuilder, V3 } from "../render/mesh";
 
 /** Lettering for shop and street signs, drawn once into a shared sheet. */
-const SIZE = 1024;
+const SIZE = 2048;
 const canvas = document.createElement("canvas");
 canvas.width = canvas.height = SIZE;
 const ink = canvas.getContext("2d")!;
@@ -17,7 +17,8 @@ function print(lines: string[], ratio: number, back: string, fore: string): [num
   const key = `${lines.join("|")}|${back}|${ratio.toFixed(2)}`;
   const had = placed.get(key);
   if (had) return had;
-  const w = Math.round(ratio > 1 ? 256 : 256 * ratio), h = Math.round(w / ratio);
+  const wide = lines.join().length > 24 ? 224 : 176;
+  const w = Math.round(ratio > 1 ? wide : 256 * ratio), h = Math.round(w / ratio);
   if (x + w > SIZE) { x = 0; y += row + 4; row = 0; }
   ink.fillStyle = back;
   ink.fillRect(x, y, w, h);

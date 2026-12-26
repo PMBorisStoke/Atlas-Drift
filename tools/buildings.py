@@ -8,7 +8,7 @@ from frame import ll_to_local, utm_to_local, BASE
 import terrain_grid as T, square as S
 
 DATA, OUT = sys.argv[1], sys.argv[2]
-H = T.load(DATA)
+H = np.load(f"{OUT}/terrain.npy") / 50            # after ground.py has graded the land to the streets
 local = lambda g: shapely.transform(g, lambda a: np.column_stack(ll_to_local(a[:, 0], a[:, 1])))
 WORLD = box(T.X0 + 10, T.Z0 + 10, T.X1 - 10, T.Z1 - 10)
 
@@ -117,6 +117,22 @@ def roof_at(b, x, z):
     if b["t"] == "hip": f = np.minimum(f, np.minimum(o - O0.min(), O0.max() - o) / (w / 2))
     return b["e"] + (b["r"] - b["e"]) * f
 
+# Two halves of one pitched roof were fitted separately; where they share a ridge it gets one height.
+def ridge(b):
+    c = np.array(b["g"].exterior.coords)[:-1]; h = np.array([float(roof_at(b, x, z)) for x, z in c]); return c[h > h.max() - .35]
+halves = {}
+for b in B:
+    if b["t"] == "shed": halves.setdefault(b["id"], []).append(b)
+met = 0
+for bs in halves.values():
+    for i, a in enumerate(bs):
+        for b in bs[i + 1:]:
+            p, q = ridge(a), ridge(b); same = sum(np.hypot(*(q - v).T).min() < .5 for v in p); top = [max(k["e"], k["r"]) for k in (a, b)]
+            if same < 2 or not .02 < abs(top[0] - top[1]) < 3: continue
+            w = [k["g"].area for k in (a, b)]; y = float(np.average(top, weights=w)); met += 1
+            for k in (a, b): k["e" if k["e"] > k["r"] else "r"] = y
+print("ridges joined:", met)
+
 # ---- which walls face a street, which touch a neighbour
 roads = []
 for f in json.load(open(f"{DATA}/vectors/segment.geojson"))["features"]:
@@ -136,6 +152,29 @@ for b in B:
         blocked = any(B[j] is not b and B[j]["g"].intersects(LineString([m + n * 1.2, m + n * min(dist, 24)])) for j in tree.query(ray)) if road else True
         E.append([1 if road and not blocked else 0, round(party, 2)])
     b["edges"] = E
+# ---- where the ground meets each wall, and one floor level for the whole building
+def land(p, q):
+    d = q - p; L = np.hypot(*d); n = np.array([d[1], -d[0]]) / max(L, .01); t = np.linspace(.04, .96, max(3, int(L / 1.5)))[:, None]; m = p + d * t + n * .5
+    return T.sample(H, m[:, 0], m[:, 1])
+whole = {}
+for b in B:
+    c = np.array(b["g"].exterior.coords); b["land"] = [land(p, q) for p, q in zip(c[:-1], c[1:])]
+    for (front, party), l, p, q in zip(b["edges"], b["land"], c[:-1], c[1:]):
+        if party < b["base"] + 1: whole.setdefault(b["id"], []).append((np.hypot(*(q - p)), front, float(l.mean()), float(l.max())))
+for b in B:
+    w = whole.get(b["id"]) or [(1, 0, b["base"], b["base"])]; f = [e for e in w if e[1]] or w; L = np.array([e[0] for e in f]); g = float((L * [e[2] for e in f]).sum() / L.sum())
+    b["floor"] = min(max(g, b["base"]), b["base"] + 3.2, b["e"] - 2.1)
+
+# An eave can't sit at knee height above the lawn. Where the survey caught too little of a roof it is raised to clear the ground;
+# a footprint with no roof anywhere near that height, and no name on the map, isn't a building.
+kept = []
+for b in B:
+    c = np.array(b["g"].exterior.coords); L = np.hypot(*np.diff(c, axis=0).T); k = np.array([e[1] < b["base"] + 1 for e in b["edges"]])
+    need = float((L[k] * [l.mean() for l, o in zip(b["land"], k) if o]).sum() / L[k].sum()) + 2.1 - b["e"] if k.any() and L[k].sum() > 1 else 0
+    if need > 1.8 and not str(b["id"]).startswith("w"): print("no roof there:", b["id"], c.mean(0).round()); continue
+    if need > 0: b["e"] += need; b["r"] += need
+    b["floor"] = min(b["floor"], b["e"] - 2.1); kept.append(b)
+B = kept
 
 # ---- roof colour, from the 2021 photo; the darker half is dropped because it is usually shade
 o = rasterio.open(f"{DATA}/imagery/town-to-round-tops_pema2021_50cm.tif"); img = o.read()
@@ -151,7 +190,7 @@ for b in B: b["rc"] = roof_colour(b["g"])
 out = []
 for b in B:
     c = np.array(b["g"].exterior.coords)[:-1]
-    o = dict(id=str(b["id"]).split("@")[0], p=np.round(c * 100).astype(int).ravel().tolist(), y=round(b["base"], 2), t=b["t"], a=round(float(b["a"]), 4), e=round(b["e"], 2), r=round(b["r"], 2), f=[v for e in b["edges"] for v in (e[0], round(e[1], 1))])
+    o = dict(id=str(b["id"]).split("@")[0], p=np.round(c * 100).astype(int).ravel().tolist(), y=round(b["base"], 2), t=b["t"], a=round(float(b["a"]), 4), e=round(b["e"], 2), r=round(b["r"], 2), g=round(b["floor"], 2), f=[v for e, l in zip(b["edges"], b["land"]) for v in (e[0], round(e[1], 1), round(float(l.max()), 1))])
     for k in ("ax", "m", "n", "name", "rc"):
         if b.get(k) is not None: o[k] = b[k]
     if b["cls"]: o["c"] = b["cls"]

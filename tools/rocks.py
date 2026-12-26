@@ -8,14 +8,17 @@ import terrain_grid as T
 from frame import utm_to_local, BASE
 DATA, W = sys.argv[1], sys.argv[2]
 H = np.load(f"{W}/terrain.npy") / 50
-S = .25; AREA = (-640, 4190, -400, 4440)
+S = .25
+AREAS = {"little-round-top_2025": (-640, 4190, -400, 4440), "devils-den_2025": (-1125, 4235, -790, 4530)}   # file in lidar/, then x, z, x, z
 KEEP = [(-507.2, 4403.2, 6), (-482.3, 4303.6, 1.6), (-462.2, 4213.1, 1.3), (-474.9, 4238.1, 1.6), (-508.4, 4383, 1.3)]  # built by hand: monuments
-x0, z0, x1, z1 = AREA; cols, rows = int((x1 - x0) / S), int((z1 - z0) / S)
 
-def points(year, lo, hi):
-    r = laspy.read(f"{DATA}/lidar/little-round-top_{year}.laz"); x, z = utm_to_local(np.array(r.x), np.array(r.y))
-    k = (x > x0) & (x < x1) & (z > max(z0, lo)) & (z < min(z1, hi)) & ~np.isin(np.array(r.classification), (7, 18)) & (np.array(r.number_of_returns) < 3)
-    x, z = x[k], z[k]; y = np.array(r.z)[k] - BASE; h = y - T.sample(H, x, z); k = (h > -.5) & (h < 5); return np.stack([x[k], y[k], z[k], h[k]], 1)
+def points(name):
+    out = []
+    with laspy.open(f"{DATA}/lidar/{name}.laz") as f:
+        for r in f.chunk_iterator(4_000_000):
+            x, z = utm_to_local(np.array(r.x), np.array(r.y)); k = (x > x0) & (x < x1) & (z > z0) & (z < z1) & ~np.isin(np.array(r.classification), (7, 18)) & (np.array(r.number_of_returns) < 3)
+            x, z = x[k], z[k]; y = np.array(r.z)[k] - BASE; h = y - T.sample(H, x, z); k = (h > -.5) & (h < 7); out.append(np.stack([x[k], y[k], z[k], h[k]], 1))
+    return np.concatenate(out)
 
 def smooth(p, r):
     """How far the returns around each point stray from a flat facet, in metres."""
@@ -24,13 +27,13 @@ def smooth(p, r):
     e = np.linalg.eigvalsh(np.einsum("nki,nkj->nij", q, q) / 10); return np.where(ok, np.sqrt(np.maximum(e[:, 0], 0)), 9)
 
 out = []
-for year, lo, hi, r in (("2025", -9e9, 9e9, .8),):
-    p = points(year, lo, hi); rough = smooth(p, r); core = (rough < .085) & (p[:, 3] > .3)
+for name, (x0, z0, x1, z1) in AREAS.items():
+    cols, rows = int((x1 - x0) / S), int((z1 - z0) / S)
+    p = points(name); rough = smooth(p, .8); core = (rough < .085) & (p[:, 3] > .3)
     ij = lambda q: (((q[:, 2] - z0) / S).astype(int), ((q[:, 0] - x0) / S).astype(int))
     g = np.zeros((rows, cols)); np.maximum.at(g, ij(p[core]), p[core, 3])
     top = np.zeros((rows, cols)); np.maximum.at(top, ij(p), p[:, 3])
-    fill = 3 if year == "2025" else 7
-    f = ndi.grey_closing(g, fill); mask = ndi.binary_opening(f > .3, iterations=1)
+    f = ndi.grey_closing(g, 3); mask = ndi.binary_opening(f > .3, iterations=1)
     veg = ndi.uniform_filter((top > f + .6).astype(float), 5) > .3; mask &= ~veg
     for x, z, rr in KEEP: jj, ii = np.ogrid[:rows, :cols]; mask &= np.hypot(ii * S + x0 - x, jj * S + z0 - z) > rr
     # One seed per summit, so jumbled piles and long walls become separate stones.
@@ -59,11 +62,3 @@ for year, lo, hi, r in (("2025", -9e9, 9e9, .8),):
             if e[1] > -.9: tris.append(t)
         out.append((v[: ], np.array(tris)))
 pickle.dump(out, open(f"{W}/rocks.pkl", "wb")); print(len(out), "stones,", sum(len(v) for v, _ in out), "corners,", sum(len(t) for _, t in out), "faces")
-if len(sys.argv) > 3:
-    from PIL import Image, ImageDraw
-    im = Image.new("RGB", (cols * 2, rows * 2)); d = ImageDraw.Draw(im)
-    for v, t in out:
-        for a in t:
-            q = v[a]; n = np.cross(q[1] - q[0], q[2] - q[0]); n = n / np.linalg.norm(n)
-            if n[1] > .1: d.polygon([((X - x0) / S * 2, (Z - z0) / S * 2) for X, _, Z in q], fill=tuple([int(60 + 150 * max(0, n @ (-.5, .7, -.5)))] * 3))
-    im.crop((560, 0, 1840, 2000)).save(sys.argv[3])

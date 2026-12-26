@@ -4,11 +4,15 @@ import { Mat, rgb } from "../render/mesh";
 import { surfaceMaterial } from "../render/materials";
 import type { Pack } from "./pack";
 
-interface Meta { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number }
+interface Meta { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number }
 
 const CELLS = 64; // per chunk side, so 128 m chunks
-const LODS = [1, 2, 4, 8];
-const RANGE = [190, 420, 1000, Infinity];
+const LODS = [1, 2, 4];
+const RANGE = [190, 420, Infinity];
+/** Beyond this a whole tile is one mesh, which keeps the number of draws low. */
+const FAR = 1000;
+
+interface Chunk { cx: number; cz: number; cells: number; steps: number[]; mesh: THREE.Mesh; lod: number; geo: (THREE.BufferGeometry | null)[]; parts?: Chunk[] }
 
 /** Bare-earth surface from the USGS survey. Chunks swap detail by distance; skirts hide the seams. */
 export class Terrain {
@@ -21,8 +25,14 @@ export class Terrain {
   private cover: Uint8Array;
   private stale: THREE.BufferGeometry[] = [];
   tint: (x: number, z: number, out: number[]) => void = (_x, _z, out) => { [out[0], out[1], out[2]] = rgb("#6f8a45"); out[3] = Mat.Grass; };
-  private chunks: { cx: number; cz: number; mesh: THREE.Mesh; lod: number; geo: (THREE.BufferGeometry | null)[] }[] = [];
-  private mat = surfaceMaterial();
+  private tiles: Chunk[] = [];
+  /** Coarser ground is pushed back a little, so distant grass cannot cut through the roads on it. */
+  private mats = new Map([1, 2, 4, 8].map((s) => {
+    const m = surfaceMaterial();
+    m.polygonOffset = s > 1; m.polygonOffsetFactor = s * 0.8; m.polygonOffsetUnits = s * 6;
+    return [s, m];
+  }));
+  private last = { x: 1e9, z: 1e9, done: false };
 
   /** Starts from the coarse grid of the whole area; tiles sharpen it as they arrive. */
   constructor(pack: Pack<Meta>) {
@@ -36,17 +46,23 @@ export class Terrain {
       const v = Math.min(r - 1.001, j / k), j0 = Math.floor(v), q = v - j0;
       for (let i = 0; i < this.cols; i++) {
         const u = Math.min(c - 1.001, i / k), i0 = Math.floor(u), p = u - i0, a = j0 * c + i0;
-        this.h[j * this.cols + i] = ((src[a] * (1 - p) + src[a + 1] * p) * (1 - q) + (src[a + c] * (1 - p) + src[a + c + 1] * p) * q) * this.meta.scale;
+        this.h[j * this.cols + i] = ((src[a] * (1 - p) + src[a + 1] * p) * (1 - q) + (src[a + c] * (1 - p) + src[a + c + 1] * p) * q) * this.meta.coarse;
       }
     }
-    const span = CELLS * this.meta.step;
-    for (let j = 0; j < Math.floor((this.rows - 1) / CELLS); j++)
-      for (let i = 0; i < Math.floor((this.cols - 1) / CELLS); i++) {
-        const mesh = new THREE.Mesh(undefined, this.mat);
-        mesh.receiveShadow = true;
-        mesh.visible = false;
-        this.group.add(mesh);
-        this.chunks.push({ cx: this.meta.x0 + (i + 0.5) * span, cz: this.meta.z0 + (j + 0.5) * span, mesh, lod: -1, geo: [null, null, null, null] });
+    const tile = this.meta.tile, per = tile / (CELLS * this.meta.step), side = tile / per;
+    const make = (cx: number, cz: number, cells: number, steps: number[]): Chunk => {
+      const mesh = new THREE.Mesh(undefined, this.mats.get(1));
+      mesh.receiveShadow = true;
+      mesh.visible = false;
+      this.group.add(mesh);
+      return { cx, cz, cells, steps, mesh, lod: -1, geo: steps.map(() => null) };
+    };
+    for (let z = this.meta.z0; z < this.meta.z0 + (this.rows - 1) * this.meta.step - 1; z += tile)
+      for (let x = this.meta.x0; x < this.meta.x0 + (this.cols - 1) * this.meta.step - 1; x += tile) {
+        const t = make(x + tile / 2, z + tile / 2, CELLS * per, [8]);
+        t.parts = [];
+        for (let j = 0; j < per; j++) for (let i = 0; i < per; i++) t.parts.push(make(x + (i + 0.5) * side, z + (j + 0.5) * side, CELLS, LODS));
+        this.tiles.push(t);
       }
   }
 
@@ -61,14 +77,18 @@ export class Terrain {
         this.cover[k] = pack.arrays.cover[j * cols + i];
       }
     const x = this.meta.x0 + ti * this.meta.tile, z = this.meta.z0 + tj * this.meta.tile, t = this.meta.tile;
-    for (const c of this.chunks) if (c.cx > x - 100 && c.cz > z - 100 && c.cx < x + t + 100 && c.cz < z + t + 100) this.reset(c);
+    for (const q of this.tiles) if (Math.abs(q.cx - x - t / 2) < t * 1.1 && Math.abs(q.cz - z - t / 2) < t * 1.1) {
+      this.reset(q);
+      for (const c of q.parts!) if (c.cx > x - 100 && c.cz > z - 100 && c.cx < x + t + 100 && c.cz < z + t + 100) this.reset(c);
+    }
   }
 
-  private reset(c: Terrain["chunks"][number]): void {
+  private reset(c: Chunk): void {
     c.geo.forEach((g, i) => { if (g && i !== c.lod) g.dispose(); });
     if (c.lod >= 0) this.stale.push(c.mesh.geometry); // stays on screen until its replacement is built
-    c.geo = [null, null, null, null];
+    c.geo = c.steps.map(() => null);
     c.lod = -1;
+    this.last.done = false;
   }
 
   heightAt(x: number, z: number): number {
@@ -95,38 +115,59 @@ export class Terrain {
   /** Repaints the ground, for a change of season. */
   setTint(tint: Terrain["tint"]): void {
     this.tint = tint;
-    for (const c of this.chunks) this.reset(c);
+    for (const t of this.tiles) { this.reset(t); t.parts!.forEach((c) => this.reset(c)); }
   }
 
   /** Builds at most `budget` chunk meshes per call so walking never hitches. */
   update(x: number, z: number, budget = 2): boolean {
+    if (this.last.done && Math.hypot(x - this.last.x, z - this.last.z) < 4) return true;
+    this.last = { x, z, done: false };
     let left = budget;
-    const span = CELLS * this.meta.step;
-    const order = this.chunks
-      .map((c) => ({ c, d: Math.max(0, Math.hypot(c.cx - x, c.cz - z) - span * 0.7) }))
-      .sort((a, b) => a.d - b.d);
-    for (const { c, d } of order) {
-      let want = RANGE.findIndex((r) => d < r);
-      if (c.lod >= 0 && want > c.lod && d < RANGE[c.lod] * 1.12) want = c.lod;
-      if (want === c.lod) continue;
+    const h = this.meta.tile / 2, span = CELLS * this.meta.step;
+    const gap = (t: Chunk) => Math.hypot(Math.max(0, Math.abs(x - t.cx) - h), Math.max(0, Math.abs(z - t.cz) - h));
+    for (const { t, d } of this.tiles.map((t) => ({ t, d: gap(t) })).sort((a, b) => a.d - b.d)) {
+      const far = d > (t.mesh.visible ? FAR : FAR * 1.1);
+      if (far) {
+        if (!this.show(t, 0, () => left-- > 0)) return false;
+        for (const c of t.parts!) c.mesh.visible = false;
+        continue;
+      }
+      let whole = true;
+      for (const c of t.parts!) {
+        const e = Math.max(0, Math.hypot(c.cx - x, c.cz - z) - span * 0.7);
+        let want = RANGE.findIndex((r) => e < r);
+        if (c.lod >= 0 && want > c.lod && e < RANGE[c.lod] * 1.12) want = c.lod;
+        if (!this.show(c, want, () => left-- > 0)) { whole = false; break; }
+      }
+      if (!whole) { if (t.mesh.visible) for (const c of t.parts!) c.mesh.visible = false; return false; }
+      t.mesh.visible = false;
+    }
+    this.last.done = true;
+    return true;
+  }
+
+  /** Puts a chunk on screen at one level of detail; false when there is no time left to build it. */
+  private show(c: Chunk, want: number, allowed: () => boolean): boolean {
+    if (want !== c.lod) {
       if (!c.geo[want]) {
-        if (left-- <= 0) return false;
-        c.geo[want] = this.chunk(c.cx, c.cz, LODS[want]);
+        if (!allowed()) return false;
+        c.geo[want] = this.chunk(c.cx, c.cz, c.steps[want], c.cells);
       }
       const old = this.stale.indexOf(c.mesh.geometry);
       if (old >= 0) this.stale.splice(old, 1)[0].dispose();
       c.mesh.geometry = c.geo[want]!;
+      c.mesh.material = this.mats.get(c.steps[want])!;
       c.lod = want;
-      c.mesh.visible = c.geo[want]!.index!.count > 0;
     }
+    c.mesh.visible = c.geo[want]!.index!.count > 0;
     return true;
   }
 
-  private chunk(cx: number, cz: number, s: number): THREE.BufferGeometry {
+  private chunk(cx: number, cz: number, s: number, cells: number): THREE.BufferGeometry {
     const { x0, z0, step } = this.meta;
-    const n = CELLS / s;
-    const i0 = Math.round((cx - x0) / step) - CELLS / 2;
-    const j0 = Math.round((cz - z0) / step) - CELLS / 2;
+    const n = cells / s;
+    const i0 = Math.round((cx - x0) / step) - cells / 2;
+    const j0 = Math.round((cz - z0) / step) - cells / 2;
     const side = n + 1;
     const count = side * side + side * 4;
     const pos = new Float32Array(count * 3);
@@ -143,7 +184,7 @@ export class Terrain {
       const x = x0 + gi * step;
       const z = z0 + gj * step;
       const under = this.cover[clamp(gj, 0, this.rows - 1) * this.cols + clamp(gi, 0, this.cols - 1)];
-      pos.set([x, at(gi, gj) - drop - (under === 2 ? 0.14 + 0.08 * (s - 1) : 0), z], k * 3);
+      pos.set([x, at(gi, gj) - drop - (under === 2 ? 0.12 * (s - 1) : 0), z], k * 3);
       const dx = (at(gi - 1, gj) - at(gi + 1, gj)) / (2 * step);
       const dz = (at(gi, gj - 1) - at(gi, gj + 1)) / (2 * step);
       const l = 127 / Math.hypot(dx, 1, dz);

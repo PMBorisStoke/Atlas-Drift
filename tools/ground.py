@@ -50,7 +50,8 @@ back = block_u.difference(walk_sq).difference(unary_union(planters))
 
 # ---- streets beyond the box, from OpenStreetMap centre lines
 WIDTH = dict(motorway=9, trunk=10.5, primary=10.4, secondary=9.6, tertiary=8.6, residential=8.2, unclassified=6.2, service=4.2, living_street=6, track=3, bridleway=1.8, path=1.6, footway=1.7, steps=1.8, unknown=4)
-def is_town(g): return g.centroid.y < 1010
+TOWN = box(-1300, -1150, 930, 1010)
+def is_town(g): return TOWN.contains(g.centroid)
 town, avenue, foot, dirt = [], [], [], []
 for p, g in feats("segment"):
     if p.get("subtype") != "road" or g.geom_type != "LineString" or not g.intersects(WORLD): continue
@@ -62,7 +63,7 @@ clip = lambda gs: unary_union(gs).intersection(WORLD).difference(BOX)
 lots = clip([g.buffer(0) for p, g in feats("infrastructure") if p.get("class") == "parking" and "Polygon" in g.geom_type]).difference(buildings)
 town = clip(town); town = town.buffer(3).buffer(-3).difference(BOX)             # rounded corners at junctions
 avenue = clip(avenue).difference(town.buffer(.01)).difference(buildings)
-walk = town.buffer(2.5, join_style=2).difference(town).difference(avenue).difference(BOX).difference(buildings.buffer(-.2)).intersection(box(-1300, -640, 930, 1000))
+walk = town.buffer(2.5, join_style=2).difference(town).difference(avenue).difference(BOX).difference(buildings.buffer(-.2)).intersection(TOWN)
 foot = clip(foot).difference(unary_union([town, avenue, walk, lots, buildings])); dirt = clip(dirt).difference(unary_union([town, avenue, walk]))
 lots = lots.difference(unary_union([town, avenue, walk, foot]))
 town, avenue, walk, foot, dirt, lots = (shapely.make_valid(shapely.simplify(g, .06)) for g in (town, avenue, walk, foot, dirt, lots))
@@ -72,7 +73,10 @@ ramps = [(x, z) for x, z, *_ in S.PLATES]
 def lift(x, z):
     d = np.min([np.hypot(x - a, z - b) for a, b in ramps], 0); t = np.clip((d - .9) / 1.1, 0, 1)
     return CURB * (.12 + .88 * t * t * (3 - 2 * t))
-def ground(x, z, src=Hs): return T.sample(src, x, z)
+def ground(x, z, src=None):
+    """Street level. Outside the square it is the 8 m lattice the triangles are cut on, so surfaces, edges and terrain agree exactly."""
+    if src is not None: return T.sample(src, x, z)
+    return T.sample(Hs, x, z) if CELL == 4 else T.sample(Hs[::CELL // T.STEP, ::CELL // T.STEP], x, z, CELL)
 
 # ---- triangulation on a grid fine enough to follow the grade; the terrain mesh ducks under these surfaces
 class Out:
@@ -91,7 +95,7 @@ def polys(g):
         if p.geom_type == "Polygon" and p.area > .003: yield p
         elif p.geom_type in ("MultiPolygon", "GeometryCollection"): yield from polys(p)
 def flat(g, kind, off, sheet="ground", cell=None, src=None):
-    src = Hs if src is None else src; cell = cell or CELL; V, F, n = [], [], 0
+    cell = cell or CELL; V, F, n = [], [], 0
     for P in polys(g):
         x0, z0, x1, z1 = P.bounds; pp = prep(P)
         i0, i1, j0, j1 = int((x0 - T.X0) // cell), int((x1 - T.X0) // cell), int((z0 - T.Z0) // cell), int((z1 - T.Z0) // cell)
@@ -188,8 +192,18 @@ for p, g in feats("segment"):
 
 # ---- cover raster on the terrain grid: 1 = replaced by streets (cut out), 2 = street lies on top
 xs, zs = np.meshgrid(np.arange(T.X0, T.X1 + 1, T.STEP), np.arange(T.Z0, T.Z1 + 1, T.STEP))
-over = unary_union([town, walk, avenue, lots, foot, dirt]).buffer(1.0)
-cover = np.where(shapely.contains_xy(over, xs, zs), 2, 0); cover[(abs(xs) <= B) & (abs(zs) <= B)] = 1
+low = unary_union([town, avenue, lots, foot, dirt]); over = low.union(walk); REACH = 2.9    # a terrain triangle is at most 2.83 m across
+def within(g): shapely.prepare(g); return shapely.contains_xy(g, xs, zs)
+square = (abs(xs) <= B) & (abs(zs) <= B); on = within(over); near = within(over.buffer(REACH, 4)); lane = within(low.buffer(REACH - .3, 4))
+cover = np.where(on, 2, 0); cover[square] = 1
+# The land is graded to meet the street: just under it, level with its edges, and back to the survey 6 m out.
+level = ground(xs, zs); graded = np.where(on, level - .10, np.where(lane, level - .02, level + .10))
+out, at = ndi.distance_transform_edt(~near, return_indices=True); fade = np.clip(1 - out / 3, 0, 1)
+land = H + (np.where(near, graded, (graded - level)[tuple(at)] + level) - H) * fade; land[square] = H[square]
+ring_ = np.maximum(abs(xs), abs(zs)); rim = (ring_ > B - 2.1) & (ring_ < B + 2.9); land[rim] = np.minimum(np.minimum(H, level), Hs)[rim] - np.where(near, .25, .14)[rim]       # where the hand-surveyed square meets the rest
+for x, z, r, y in T.PADS: k = np.hypot(xs - x, zs - z) < r; land[k] = np.minimum(land[k], y)
+np.save(f"{OUT}/terrain.npy", np.round(land * 50).astype(np.int32))      # 2 cm steps
+print("graded", int(near.sum()), "points; moved more than 0.5 m:", int((np.abs(land - H)[near] > .5).sum()))
 
 chunks = []                                           # one record per sheet and 128 m chunk
 for name, o in sheets.items():

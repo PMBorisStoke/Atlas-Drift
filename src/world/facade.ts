@@ -282,6 +282,15 @@ export class WallPen {
     }
   }
 
+  /** Steps from the ground up to a door. */
+  stoop(at: number, w: number, sill: number, ground: number): void {
+    const rise = sill - ground;
+    if (rise < 0.2 || rise > 2.2) return;
+    const n = Math.max(1, Math.round(rise / 0.19)), f = finish(Mat.Concrete, "#aca598");
+    this.block(at - w / 2 - 0.2, ground - 0.6, at + w / 2 + 0.2, sill - 0.02, 0, 0.8, f);
+    for (let i = 1; i < n; i++) this.block(at - w / 2 - 0.1, ground - 0.6, at + w / 2 + 0.1, sill - 0.02 - (rise * i) / n, 0.8 + (i - 1) * 0.28, 0.8 + i * 0.28, f);
+  }
+
   /** Lettering on the wall. */
   sign(lines: string[], x: number, y: number, w: number, h: number, back: string, fore: string, turn = false, z = 0.26): void {
     sign(this.m, lines, this.p(x, y, z), this.r, w, h, back, fore, turn);

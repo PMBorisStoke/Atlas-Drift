@@ -61,6 +61,18 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   ok(`${name}: a waypoint takes you there`, (await where(p)).z > 1000);
   await p.waitForTimeout(1200);
   await p.screenshot({ path: `${out}/${name}-jump.jpg`, type: "jpeg", quality: 85 });
+  const text = () => p.evaluate(() => document.querySelector(".where").textContent);
+  ok(`${name}: coordinates match the place`, /^39\.8(19|20)\d+° N, 77\.231\d+° W$/.test(await text()), await text());
+  const seek = async (q) => { await p.evaluate(() => { if (!document.body.classList.contains("menu-open")) document.querySelector(".burger").click(); }); await p.fill("#find", q); await p.waitForFunction(() => document.querySelector("#found").childElementCount > 0); await p.waitForTimeout(500); return p.evaluate(() => document.querySelector("#found").innerText.replace(/\n+/g, " / ")); };
+  let said = await seek("1600 Pennsylvania Avenue, Washington");
+  ok(`${name}: an address elsewhere gets a plain answer`, /^Not found in the area/.test(said), said);
+  said = await seek("528 Baltimore St, Gettysburg, PA 17325");
+  ok(`${name}: an address is found`, /^\d+ Baltimore Street/.test(said), said.slice(0, 80));
+  await p.screenshot({ path: `${out}/${name}-search.jpg`, type: "jpeg", quality: 85 });
+  await p.press("#find", "Enter");
+  await p.waitForFunction(() => !document.body.classList.contains("menu-open") && document.getElementById("boot").classList.contains("done") && atlasWalker.z < 1000 && atlasWalker.z > 100, null, { timeout: 30000 });
+  await p.waitForTimeout(900);
+  await p.screenshot({ path: `${out}/${name}-address.jpg`, type: "jpeg", quality: 85 });
   await p.context().close();
 }
 {

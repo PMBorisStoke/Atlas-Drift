@@ -1,5 +1,11 @@
 export interface Place { id: string; name: string; note: string; x: number; z: number; heading: number; pitch: number }
 
+/** Every address by street: number, x, z, compass heading, and so on. Fetched the first time someone searches. */
+type Addresses = Record<string, number[]>;
+
+const SHORT: Record<string, string> = { street: "st", avenue: "ave", road: "rd", drive: "dr", lane: "ln", court: "ct", place: "pl", square: "sq", highway: "hwy", alley: "aly", circle: "cir", terrace: "ter", boulevard: "blvd", extension: "ext", north: "n", south: "s", east: "e", west: "w", first: "1st", second: "2nd", third: "3rd", fourth: "4th", fifth: "5th", sixth: "6th", seventh: "7th", eighth: "8th" };
+const plain = (s: string) => s.toLowerCase().replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map((w) => SHORT[w] ?? w);
+
 export interface Settings { hour: number | null }
 
 const KEY = "atlas-drift-v3";
@@ -26,8 +32,13 @@ export class Menu {
   private button: HTMLButtonElement;
   private panel: HTMLElement;
   private clock: HTMLElement;
+  private where: HTMLElement;
+  private places: Place[];
 
-  constructor(hud: HTMLElement, places: Place[], private settings: Settings) {
+  private books: Promise<Addresses> | null = null;
+
+  constructor(hud: HTMLElement, areas: [string, Place[]][], private settings: Settings, private addresses: string) {
+    const places = (this.places = areas.flatMap((a) => a[1]));
     this.button = document.createElement("button");
     this.button.className = "burger";
     this.button.type = "button";
@@ -42,17 +53,23 @@ export class Menu {
     this.panel.inert = true;
     this.panel.innerHTML = `
       <h2>Gettysburg</h2>
-      <nav aria-label="Places">${places.map((p) => `<button type="button" data-place="${p.id}"><b>${p.name}</b><span>${p.note}</span></button>`).join("")}</nav>
+      <form role="search"><input id="find" type="search" placeholder="Address or place" aria-label="Go to an address or place" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></form>
+      <nav id="found" aria-label="Search results" aria-live="polite" hidden></nav>
+      <nav id="places" aria-label="Places">${areas.map(([area, list]) => `<details><summary>${area}</summary>` + list.map((p) => `<button type="button" data-place="${p.id}"><b>${p.name}</b><span>${p.note}</span></button>`).join("") + "</details>").join("")}</nav>
       <h3 id="tod">Time of day</h3>
       <p class="clock" aria-live="polite"></p>
       <label class="check"><input type="checkbox" id="live"> Follow the real time in Gettysburg</label>
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
-      <details><summary>Where this comes from</summary>
-        <p>Shapes and heights: USGS 3D Elevation Program lidar. Ground colour, curbs and grave rows: Pennsylvania state aerial photography. Streets, footprints and fences: © OpenStreetMap contributors (ODbL), Overture Maps.</p>
+      <details class="about"><summary>Where this comes from</summary>
+        <p>Shapes and heights: USGS 3D Elevation Program lidar. Ground colour, curbs and grave rows: Pennsylvania state aerial photography. Streets, footprints and fences: © OpenStreetMap contributors (ODbL), Overture Maps. Addresses: Adams County parcels through PASDA. Regimental monument names and places: Wikipedia's list of monuments of the Gettysburg Battlefield (CC BY-SA 4.0).</p>
         <p>No photograph is shown here. Fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service.</p>
       </details>`;
     this.clock = this.panel.querySelector(".clock")!;
-    hud.append(this.panel, this.button);
+    this.where = document.createElement("output");
+    this.where.className = "where";
+    this.where.setAttribute("aria-label", "Coordinates");
+    hud.append(this.where, this.panel, this.button);
+    this.search();
 
     this.button.addEventListener("click", () => this.toggle(!this.open));
     addEventListener("keydown", (e) => { if (e.key === "Escape") this.toggle(!this.open); });
@@ -68,6 +85,59 @@ export class Menu {
     const changed = () => { save(this.settings); this.onChange(this.settings); };
     live.addEventListener("change", () => { this.settings.hour = live.checked ? null : Number(hour.value); changed(); });
     hour.addEventListener("input", () => { live.checked = false; this.settings.hour = Number(hour.value); changed(); });
+  }
+
+  /** Finds addresses in the built area, and places by name. */
+  private search(): void {
+    const box = this.panel.querySelector<HTMLInputElement>("#find")!, found = this.panel.querySelector<HTMLElement>("#found")!, list = this.panel.querySelector<HTMLElement>("#places")!;
+    let hits: Place[] = [], turn = 0;
+    const show = async (): Promise<void> => {
+      const mine = ++turn, words = plain(box.value);
+      list.hidden = words.length > 0; found.hidden = !words.length;
+      if (!words.length) { hits = []; return; }
+      let book: Addresses = {}, note = "";
+      try {
+        book = await (this.books ??= fetch(this.addresses).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Addresses>; }));
+      } catch { this.books = null; note = "Addresses could not load. Check the connection and try again."; }
+      if (mine !== turn) return; // typed on meanwhile
+      hits = this.match(words, book);
+      found.replaceChildren(...hits.map((p) => {
+        const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");
+        b.type = "button"; n.textContent = p.name; s.textContent = p.note; b.append(n, s);
+        b.addEventListener("click", () => go(p));
+        return b;
+      }));
+      if (!hits.length) { const p = document.createElement("p"); p.textContent = note || "Not found in the area built so far, which is Gettysburg and its battlefield."; found.append(p); }
+    };
+    const go = (p: Place) => { box.value = ""; box.blur(); void show(); this.toggle(false); this.onPlace(p); };
+    box.addEventListener("input", () => void show());
+    box.form!.addEventListener("submit", (e) => { e.preventDefault(); void show().then(() => { if (hits[0]) go(hits[0]); }); });
+  }
+
+  private match(words: string[], book: Addresses): Place[] {
+    const named = this.places.filter((p) => { const n = plain(p.name); return words.every((w) => n.some((k) => k.startsWith(w))); });
+    const number = /^\d+$/.test(words[0]) ? Number(words[0]) : null;
+    // A town, state or zip typed after the street is fine; it is dropped.
+    const rest = (number === null ? words : words.slice(1)).join(" ").replace(/( gettysburg| cumberland township| straban township)?( pa| pennsylvania)?( 173\d\d)?$/, "").split(" ").filter(Boolean);
+    if (!rest.length || rest.join("").length < 2) return named.slice(0, 7);
+    const streets = Object.keys(book).map((name) => ({ name, k: plain(name) }))
+      .filter(({ k }) => rest.every((w, i) => (i === rest.length - 1 ? k.some((q) => q.startsWith(w)) : k.includes(w))))
+      .sort((a, b) => a.k.length - b.k.length || a.name.localeCompare(b.name));
+    const out: Place[] = [];
+    for (const { name } of streets) {
+      const v = book[name], n = v.length / 4;
+      let best = number === null ? n >> 1 : 0;
+      if (number !== null) for (let i = 1; i < n; i++) if (Math.abs(v[i * 4] - number) < Math.abs(v[best * 4] - number)) best = i;
+      const [found, x, z, heading] = v.slice(best * 4, best * 4 + 4), exact = found === number;
+      out.push({ id: "address", name: number === null ? name : `${found} ${name}`, note: number === null ? "Street" : exact ? "Address" : `Closest to ${number} on this street`, x, z, heading, pitch: 3 });
+    }
+    if (number !== null) out.sort((a, b) => Number(b.note === "Address") - Number(a.note === "Address"));
+    return [...named, ...out].slice(0, 7);
+  }
+
+  setWhere([lat, lon]: [number, number]): void {
+    const text = `${Math.abs(lat).toFixed(5)}° ${lat < 0 ? "S" : "N"}, ${Math.abs(lon).toFixed(5)}° ${lon < 0 ? "W" : "E"}`;
+    if (this.where.textContent !== text) this.where.textContent = text;
   }
 
   toggle(open: boolean): void {

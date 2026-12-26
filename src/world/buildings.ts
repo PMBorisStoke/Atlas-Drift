@@ -5,18 +5,21 @@ import { glassMaterial, surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, rgb, type Finish, type V2, type V3 } from "../render/mesh";
 import { GlassBuilder, WallPen, type Band, type Look, type Opening } from "./facade";
 import { bandsOf, dressWall, HEROES, wallOf, type Hero } from "./heroes";
+import { LANDMARKS } from "./landmarks";
 import { signMesh } from "./signs";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
 export interface Part {
+  /** `f` holds three numbers per wall: faces a street, height of the neighbour it touches, highest ground at its foot. */
   id: string; p: number[]; y: number; t: "flat" | "shed" | "gable" | "hip"; a: number; e: number; r: number; f: number[];
-  ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
+  /** ground floor level; `y` is the lowest ground around the walls */ g?: number; ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
 }
 
 export interface Solid {
   part: Part; ring: V2[]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero; /** carries the building's extra pieces */ first?: boolean;
 }
 
+const KNOWN: Record<string, Hero> = { ...HEROES, ...LANDMARKS };
 const CHUNK = 128;
 /** Past this the haze has swallowed all but the largest roofs. */
 const HAZE = 2000;
@@ -33,11 +36,11 @@ export class Buildings {
     // Where the real massing is known from photos it replaces the shapes fitted to the lidar.
     const known = new Set<string>();
     const list = parts.flatMap((p) => {
-      const own = HEROES[p.id]?.parts;
+      const own = KNOWN[p.id]?.parts;
       if (!own) return [p];
       if (known.has(p.id)) return [];
       known.add(p.id);
-      return own.map((q): Part => ({ ...q, id: p.id, a: 0, f: q.p.map(() => 0), rc: p.rc }));
+      return own.map((q): Part => ({ a: 0, ...q, id: p.id, f: q.p.flatMap((_, i) => (i % 2 ? [] : [facing(parts, p.id, q.p, i), 0, q.g ?? q.y])), rc: p.rc }));
     });
     const fresh = list.map(solid);
     const drawn = new Set<string>();
@@ -123,6 +126,13 @@ export class Buildings {
   }
 }
 
+/** Whether wall `i` of a redrawn outline runs along a mapped wall that faces a street. */
+function facing(parts: Part[], id: string, p: number[], i: number): number {
+  const wall = (q: number[], k: number) => { const n = q.length, a = [q[k], q[k + 1]], b = [q[(k + 2) % n], q[(k + 3) % n]], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, u: (b[0] - a[0]) / l, v: (b[1] - a[1]) / l }; };
+  const w = wall(p, i);
+  return parts.some((o) => o.id === id && o.p.some((_, k) => { if (k % 2 || o.f[(k / 2) * 3] !== 1) return false; const e = wall(o.p, k); return e.u * w.u + e.v * w.v > 0.9 && Math.abs((e.x - w.x) * w.v - (e.z - w.z) * w.u) < 450 && Math.hypot(e.x - w.x, e.z - w.z) < 1200; })) ? 1 : 0;
+}
+
 /** Every roof here is the lower envelope of a few planes: y = min(a·x + b·z + c). */
 function solid(part: Part): Solid {
   const ring: V2[] = [];
@@ -149,7 +159,7 @@ function solid(part: Part): Solid {
   let seed = 0;
   for (const c of part.id) seed = (seed * 31 + c.charCodeAt(0)) | 0;
   cx /= ring.length; cz /= ring.length;
-  return { part, ring, planes, seed, cx, cz, area: Math.abs(area) / 2, town: Math.abs(cx) < 330 && cz > -330 && cz < 420, hero: HEROES[part.id] };
+  return { part, ring, planes, seed, cx, cz, area: Math.abs(area) / 2, town: Math.abs(cx) < 330 && cz > -330 && cz < 420, hero: KNOWN[part.id] };
 }
 
 const top = (s: Solid, x: number, z: number) => Math.min(...s.planes.map((p) => p[0] * x + p[1] * z + p[2]));
@@ -175,7 +185,7 @@ const pick = <T,>(list: T[], h: number): T => list[Math.floor(h * list.length) %
 function style(s: Solid): Look {
   const h = (k: number) => hash(s.seed, k);
   const big = s.area > 650;
-  const shed = s.area < 50 && s.part.e - s.part.y < 4;
+  const shed = s.area < 50 && s.part.e - (s.part.g ?? s.part.y) < 4;
   const brick = big || h(1) < (s.town ? 0.68 : 0.36);
   const trim = finish(Mat.Plain, brick ? pick(TRIMS, h(2)) : "#eeebe2");
   const painted = brick && !big && h(9) < 0.16;
@@ -195,7 +205,8 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
   const { part, ring } = s;
   const look = { ...style(s), ...s.hero?.look };
   const n = ring.length;
-  const h = part.e - part.y;
+  const floor = part.g ?? part.y;
+  const h = part.e - floor;
   const flat = part.t === "flat" || (part.t === "shed" && Math.abs(part.r - part.e) < 1.6);
   const shedSize = s.area < 50 && h < 4;
   const parapet = flat && !shedSize ? s.hero?.parapet ?? 0.3 : 0;
@@ -208,12 +219,12 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     const dx = q[0] - p[0], dz = q[1] - p[1];
     const len = Math.hypot(dx, dz);
     if (len < 0.06) continue;
-    const party = part.f[i * 2 + 1];
+    const party = part.f[i * 3 + 1], ground = part.f[i * 3 + 2];
     const nrm: V3 = [dz / len, 0, -dx / len];
     const right: V3 = [-dx / len, 0, -dz / len];
-    const info = { part, len, normal: nrm, base: part.y, top: part.e, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] as V2 };
+    const info = { part, len, normal: nrm, base: floor, top: part.e, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] as V2 };
     const spec = wallOf(s.hero, info);
-    const front = part.f[i * 2] === 1 || !!spec;
+    const front = part.f[i * 3] === 1 || !!spec;
     const seed = hash(s.seed, Math.round(p[0] * 10), Math.round(p[1] * 10));
     const pen = new WallPen(m, g, [q[0], 0, q[1]], right, nrm, len, near, seed, look);
     // Roofline above this wall: a few straight pieces
@@ -235,12 +246,13 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     if ((from > part.y + 1 && !spec) || len < 1.6) pen.rect(0, from, len, body, look.wall);
     else {
       info.top = body;
-      const bands = spec ? bandsOf(spec, info) : layout(s, look, len, front, h, body, seed, shedSize);
+      const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground);
       pen.rect(0, y0, len, bands[0]?.y0 ?? body, look.base ?? look.wall);
       for (const b of bands) pen.band(b, look);
+      if (!spec && near) for (const b of bands) for (const o of b.open) if (o.kind === "door") pen.stoop(o.at, o.w, b.y0 + o.sill, ground);
       const last = bands.length ? bands[bands.length - 1].y1 : body;
       pen.rect(0, last, len, body, look.wall);
-      if (!spec && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
+      if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
       if (spec) dressWall(spec, info, pen);
     }
     for (let k = 0; k < line.length - 1; k++) { // gable triangle or sloping top
@@ -267,7 +279,7 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
   const outline = overhang ? ring.map((p, i) => {
     const a = ring[(i + n - 1) % n], b = ring[(i + 1) % n];
     const k = (u: V2, v: V2, party: number): V3 => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1; return [(v[1] - u[1]) / l, -(v[0] - u[0]) / l, party > part.y + 2 ? 0 : overhang]; };
-    const n0 = k(a, p, part.f[((i + n - 1) % n) * 2 + 1]), n1 = k(p, b, part.f[i * 2 + 1]);
+    const n0 = k(a, p, part.f[((i + n - 1) % n) * 3 + 1]), n1 = k(p, b, part.f[i * 3 + 1]);
     const det = n0[0] * n1[1] - n0[1] * n1[0];
     if (Math.abs(det) < 0.15) return [p[0] + n1[0] * n1[2], p[1] + n1[1] * n1[2]] as V2;
     return [p[0] + (n0[2] * n1[1] - n1[2] * n0[1]) / det, p[1] + (n1[2] * n0[0] - n0[2] * n1[0]) / det] as V2;
@@ -314,40 +326,54 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
 const greenish = (c: V3) => c[1] > c[0] * 1.25 && c[1] > c[2] * 1.05;
 
 /** Windows and doors for buildings without a facade of their own yet, sized from the real wall. */
-function layout(s: Solid, look: Look, len: number, front: boolean, h: number, body: number, seed: number, shedSize: boolean): Band[] {
-  const y = s.part.y;
+function layout(s: Solid, look: Look, len: number, front: boolean, h: number, body: number, seed: number, shedSize: boolean, ground: number): Band[] {
+  const y = s.part.g ?? s.part.y;
+  /** How far the ground at this wall stands above the floor inside; negative where the land falls away. */
+  const up = ground - y;
   if (shedSize) {
-    const garage = len > 2.8 && s.area > 16 && hash(s.seed, 40) < 0.7 && seed < 0.4;
-    return [{ y0: y, y1: body, open: garage ? [{ at: len / 2, sill: 0, w: Math.min(len - 0.7, len > 5.4 ? 4.8 : 2.5), h: Math.min(2.1, body - y - 0.25), kind: "garage" }] : len > 2 && seed > 0.7 ? [{ at: len / 2, sill: 0, w: 0.9, h: 2, kind: "door" }] : [] }];
+    const garage = Math.abs(up) < 0.4 && len > 2.8 && s.area > 16 && hash(s.seed, 40) < 0.7 && seed < 0.4;
+    return [{ y0: y, y1: body, open: garage ? [{ at: len / 2, sill: Math.max(0, up), w: Math.min(len - 0.7, len > 5.4 ? 4.8 : 2.5), h: Math.min(2.1, body - y - 0.25), kind: "garage" }] : len > 2 && seed > 0.7 && up > -0.4 && up < 0.5 ? [{ at: len / 2, sill: Math.max(0, up), w: 0.9, h: 2, kind: "door" }] : [] }];
   }
-  const shop = s.town && front && s.area > 55 && Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170;
+  const shop = !s.hero && s.town && front && s.area > 55 && Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170;
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
   const pitch = s.area > 650 ? 3.4 : 2.35;
   const count = Math.max(1, Math.floor((len - 0.7) / pitch));
   const bands: Band[] = [];
-  const sparse = !front && !s.part.f.some((v, i) => i % 2 === 0 && v === 1) ? 0.15 : front ? 0 : 0.4;
+  const sparse = !front && !s.part.f.some((v, i) => i % 3 === 0 && v === 1) ? 0.15 : front ? 0 : 0.4;
+  if (up < -1.9) { // the slope leaves a full storey of the basement in the open
+    const open: Opening[] = [], tall = -up;
+    for (let k = 0; k < count; k++) {
+      const at = (len * (k + 0.5)) / count;
+      if (k === 0 && tall > 2.2) open.push({ at, sill: 0.05, w: 0.95, h: 2.02, kind: "door" });
+      else if (hash(s.seed, k, 51) > 0.35) open.push({ at, sill: 0.8, w: look.winW, h: Math.min(1.3, tall - 1.05), kind: "window", shutters: false });
+    }
+    bands.push({ y0: ground, y1: y, open });
+  }
+  const sunk = up > 0.12, walkout = up < -1.4;
   for (let f = 0; f < floors; f++) {
     const y0 = f === 0 ? y : y + first + ((body - y - first) * (f - 1)) / (floors - 1);
     const y1 = f === 0 ? y + first : y + first + ((body - y - first) * f) / (floors - 1);
     const open: Opening[] = [];
     const bandH = y1 - y0;
-    if (f === 0 && shop && len > 3.4) {
+    if (f === 0 && shop && len > 3.4 && up < 0.6) {
+      const lift = Math.max(0, up - 0.05);
       const units = Math.max(1, Math.round(len / 7));
       const u = len / units;
       for (let k = 0; k < units; k++) {
         const c = u * k + u / 2;
         const side = (u - 1.5) / 2 - 0.35;
-        open.push({ at: c, sill: 0.12, w: 1.05, h: 2.75, kind: "door", glass: 1 });
-        if (side > 0.8) for (const d of [-1, 1]) open.push({ at: c + d * (0.72 + side / 2), sill: 0.55, w: side, h: Math.min(2.45, bandH - 1), kind: "shop" });
+        open.push({ at: c, sill: 0.12 + lift, w: 1.05, h: 2.75 - lift, kind: "door", glass: 1 });
+        if (side > 0.8) for (const d of [-1, 1]) open.push({ at: c + d * (0.72 + side / 2), sill: 0.55 + lift, w: side, h: Math.min(2.45, bandH - 1) - lift, kind: "shop" });
       }
     } else for (let k = 0; k < count; k++) {
       const at = (len * (k + 0.5)) / count;
-      const isDoor = f === 0 && front && k === Math.floor(count * (hash(s.seed, 21) < 0.5 ? 0 : 0.5));
-      if (isDoor) { open.push({ at, sill: 0.35, w: 1, h: Math.min(2.6, bandH - 0.5), kind: "door" }); continue; }
+      const isDoor = f === 0 && front && !walkout && bandH - up > 2.1 && k === Math.floor(count * (hash(s.seed, 21) < 0.5 ? 0 : 0.5));
+      if (isDoor) { const sill = sunk ? up + 0.12 : 0.35; open.push({ at, sill, w: 1, h: Math.min(2.6, bandH - sill - 0.12), kind: "door" }); continue; }
       if (hash(s.seed, Math.round(at * 10) + Math.round(seed * 997), front ? 1 : f) < sparse) continue;
       const wh = Math.min(look.winH, bandH - 1.05);
-      if (wh > 0.6) open.push({ at, sill: Math.min(0.85, bandH * 0.28), w: look.winW, h: wh, kind: "window" });
+      const sill = Math.min(0.85, bandH * 0.28), raise = f === 0 ? Math.max(0, up + 0.2 - sill) : 0; // never below the lawn
+      if (wh - raise > 0.45) open.push({ at, sill: sill + raise, w: look.winW, h: wh - raise, kind: "window" });
     }
     bands.push({ y0, y1, open });
   }

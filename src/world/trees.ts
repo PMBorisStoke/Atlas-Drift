@@ -148,13 +148,19 @@ export class Trees {
   private atlas: THREE.WebGLRenderTarget | null = null;
   private season: Season | null = null;
 
-  constructor(readonly list: Tree[]) {
-    list.forEach((t, i) => {
-      const k = `${Math.floor(t.x / 32)},${Math.floor(t.z / 32)}`;
+  readonly list: Tree[] = [];
+  private card: { quad: THREE.BufferGeometry; mat: THREE.Material } | null = null;
+
+  /** Takes in another area's trees. */
+  add(list: Tree[]): void {
+    list.forEach((t) => {
+      const i = this.list.push(t) - 1, k = `${Math.floor(t.x / 32)},${Math.floor(t.z / 32)}`;
       const c = this.cells.get(k);
       if (c) c.push(i);
       else this.cells.set(k, [i]);
     });
+    if (this.card) this.plant(list);
+    this.centre.value.x = 1e9;
   }
 
   /** Builds the models for a season and photographs them for the distant copies. */
@@ -238,9 +244,16 @@ export class Trees {
           vec3 normal; { vec3 f=normalize(vNormal); vec3 up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); vec3 sd=normalize(cross(up,f));
           normal=normalize(f*.55+sd*vQ.x*.9+up*(vQ.y*.6+.35)); } vec3 nonPerturbedNormal=normal;`);
     });
+    this.card = { quad, mat: m };
+    this.plant(this.list);
+  }
+
+  /** Flat pictures of trees, which stand in for the models further off. */
+  private plant(trees: Tree[]): void {
+    const { quad, mat } = this.card!;
     const bins = new Map<string, Tree[]>();
-    for (const t of this.list) {
-      const k = `${Math.floor(t.x / 256)},${Math.floor(t.z / 256)}`;
+    for (const t of trees) {
+      const k = `${Math.floor(t.x / 512)},${Math.floor(t.z / 512)}`;
       if (!bins.has(k)) bins.set(k, []);
       bins.get(k)!.push(t);
     }
@@ -259,7 +272,7 @@ export class Trees {
       g.setAttribute("kind", new THREE.InstancedBufferAttribute(kind, 4));
       g.instanceCount = list.length;
       g.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
-      this.group.add(new THREE.Mesh(g, m));
+      this.group.add(new THREE.Mesh(g, mat));
     }
   }
 

@@ -1,0 +1,45 @@
+# Larger monuments and statues: id | name | latitude | longitude (Wikipedia, CC BY-SA 4.0; places.geojson). Placed by tools/markers.py.
+virginia | Virginia Memorial | 39.814163 | -77.25034
+ncarolina | North Carolina Memorial | 39.818351 | -77.24722
+tennessee | Tennessee Memorial | 39.817682 | -77.247896
+florida | Florida Memorial | 39.810098 | -77.254044
+alabama | Alabama Memorial | 39.786535 | -77.254269
+arkansas | Arkansas Memorial | 39.792652 | -77.255106
+georgia | Georgia Memorial | 39.798862 | -77.255989
+louisiana | Louisiana Memorial | 39.802958 | -77.255825
+mississippi | Mississippi Memorial | 39.80242 | -77.255873
+scarolina | South Carolina Memorial | 39.797858 | -77.255924
+texas | Texas Memorial | 39.790007 | -77.254293
+soldiers_csa | Soldiers and Sailors of the Confederacy | 39.784969 | -77.254039
+longstreet | General Longstreet | 39.805726 | -77.256549
+meade | General Meade | 39.813881 | -77.23481
+hancock | General Hancock | 39.82132 | -77.228877
+howard | General Howard | 39.821948 | -77.228877
+slocum | General Slocum | 39.819128 | -77.224588
+sedgwick | General Sedgwick | 39.796224 | -77.233863
+reynolds | General Reynolds | 39.837899 | -77.251284
+buford | General Buford | 39.83795 | -77.25164
+burns | John Burns | 39.83595 | -77.25273
+doubleday | General Doubleday | 39.83303 | -77.25075
+wadsworth | General Wadsworth | 39.83829 | -77.24769
+robinson | General Robinson | 39.843464 | -77.241886
+barlow | General Barlow | 39.84545 | -77.22642
+greene | General Greene | 39.819865 | -77.220127
+geary | General Geary | 39.817226 | -77.219926
+hays | General Hays | 39.816829 | -77.234547
+webb | General Webb | 39.81296 | -77.23537
+gibbon | General Gibbon | 39.81102 | -77.2354
+stannard | General Stannard | 39.80945 | -77.23636
+humphreys | General Humphreys | 39.8082 | -77.243889
+crawford | General Crawford | 39.795737 | -77.23881
+wells | General Wells | 39.78504 | -77.245761
+corby | Father Corby | 39.80345 | -77.23438
+reynolds2 | General Reynolds, National Cemetery | 39.8213 | -77.23033
+peace | Eternal Light Peace Memorial | 39.8484 | -77.2434
+regulars | United States Regulars | 39.811217 | -77.235683
+indiana | Indiana Memorial | 39.814138 | -77.216287
+newyork | New York Memorial | 39.8200 | -77.2307
+highwater | High Water Mark | 39.81255 | -77.23555
+friend | Friend to Friend Masonic Memorial | 39.8211 | -77.2318
+maryland | Maryland Memorial | 39.81625 | -77.23235
+delaware | Delaware Memorial | 39.8161 | -77.23247

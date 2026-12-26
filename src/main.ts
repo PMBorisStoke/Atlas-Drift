@@ -4,7 +4,8 @@ import { View } from "./render/view";
 import { Input } from "./player/input";
 import { Walker } from "./player/walker";
 import { loadSettings, Menu } from "./ui/menu";
-import { World, PLACES } from "./world/world";
+import { PLACES } from "./places";
+import { World } from "./world/world";
 
 const base = import.meta.env.BASE_URL;
 const params = new URLSearchParams(location.search);
@@ -21,7 +22,7 @@ const view = new View(canvas);
 const world = new World(view.scene, view.renderer);
 const walker = new Walker(world);
 const input = new Input(canvas, hud);
-const menu = new Menu(hud, PLACES, settings);
+const menu = new Menu(hud, PLACES, settings, `${base}data/addresses.json`);
 view.onSky = (s, a) => world.setSky(s, a, view.shadeDirection);
 
 let clockAt = -1e9;
@@ -61,6 +62,7 @@ addEventListener("resize", () => view.resize());
 
 let busy = false;
 let last = 0;
+let whereAt = 0;
 function frame(now: number): void {
   requestAnimationFrame(frame);
   if (document.hidden || busy) { last = now; return; }
@@ -71,6 +73,7 @@ function frame(now: number): void {
   walker.apply(view.camera);
   if (now - clockAt > 30000) refreshTime(now);
   world.update(walker.x, walker.z);
+  if (now - whereAt > 250) { whereAt = now; menu.setWhere(world.latLon(walker.x, walker.z)); }
   if (raw < 0.25) view.adapt(raw);
   view.render(now / 1000);
 }
@@ -87,7 +90,7 @@ function hint(): void {
 }
 
 async function start(): Promise<void> {
-  const place = PLACES.find((p) => p.id === params.get("at")) ?? PLACES[0];
+  const all = PLACES.flatMap((a) => a[1]), place = all.find((p) => p.id === params.get("at")) ?? all[0];
   const n = (k: string, d: number) => (params.has(k) ? Number(params.get(k)) : d);
   const x = n("x", place.x), z = n("z", place.z);
   await world.load(base, x, z, (f) => { bar.style.transform = `scaleX(${f})`; });

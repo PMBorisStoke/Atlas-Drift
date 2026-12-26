@@ -1,20 +1,25 @@
 """Cuts the baked world into 512 m tiles, so a visitor only downloads what is around them.
-base.bin has a coarse version of everywhere; trees.bin every tree; t/<column>_<row>.bin the detail.
+base.bin has a coarse version of everywhere; w/ the trees by square kilometre; t/<column>_<row>.bin the detail.
 usage: tiles.py <work dir> <public/data dir>"""
 import sys, os, json, pickle, glob, shapely, numpy as np
 import terrain_grid as T
 from pack import write
+from frame import ll_series
 from square import MONUMENTS
 W, OUT = sys.argv[1], sys.argv[2]
 TILE = 512; N = TILE // T.STEP
 h = np.load(f"{W}/terrain.npy"); g = pickle.load(open(f"{W}/ground.pkl", "rb")); nat = np.load(f"{W}/nature.npz"); blds = json.load(open(f"{W}/buildings.json")); sq = json.load(open(f"{W}/square.json"))
-os.makedirs(f"{OUT}/t", exist_ok=True); [os.remove(f) for f in glob.glob(f"{OUT}/t/*.bin")]
+for d in "tw": os.makedirs(f"{OUT}/{d}", exist_ok=True); [os.remove(f) for f in glob.glob(f"{OUT}/{d}/*.bin")]
 key = lambda x, z: (int((x - T.X0) // TILE), int((z - T.Z0) // TILE))
 ground, builds, rocks = {}, {}, {}
 for v, f in pickle.load(open(f"{W}/rocks.pkl", "rb")): rocks.setdefault(key(v[:, 0].mean(), v[:, 2].mean()), []).append((v, f))
 for c in g["chunks"]: ground.setdefault(key(c[1], c[2]), []).append(c)
+SKIP = {"e4b063e3-f5bd-4616-9989-7d8633ec6059", "w711733733", "d2446036-d4fb-405c-82c9-ccd402d4b492", "w711037074", "w776492922", "w711733739"}   # monuments the maps call buildings: Virginia, Peace Light, New York and the towers
 for b in blds:
+    if b["id"] in SKIP: continue
     p = np.array(b["p"]).reshape(-1, 2) / 100; b.pop("q", None); b.pop("c", None); b.pop("name", None); builds.setdefault(key(*p.mean(0)), []).append(b)
+marks = {}; M = json.load(open(f"{W}/markers.json"))
+for k in M: marks.setdefault(key(k[2], k[3]), []).append(k)
 fences = {}
 for kind, lines in json.load(open(f"{W}/fences.json")).items():   # cut at tile edges; [kind, x, z, x, z, ...] in decimetres
     for l in lines:
@@ -37,13 +42,15 @@ for j in range(-(-(h.shape[0] - 1) // N)):
         if rs := rocks.get((i, j)):  # boulders: corners in centimetres from the tile's middle, then faces
             c = (T.X0 + (i + .5) * TILE, 0, T.Z0 + (j + .5) * TILE)
             arrays |= {"rv": (np.concatenate([q(v - c, 100) for v, _ in rs]).T, "delta"), "rn": np.array([(len(v), len(f)) for v, f in rs], np.uint8), "rf": np.concatenate([f for _, f in rs]).astype(np.uint8)}
-        sizes[f"{i}_{j}"] = write(f"{OUT}/t/{i}_{j}.bin", {"ground": rows, "buildings": builds.get((i, j), []), "fences": fences.get((i, j), [])}, arrays)
-A = nat["trees"]
+        sizes[f"{i}_{j}"] = write(f"{OUT}/t/{i}_{j}.bin", {"ground": rows, "buildings": builds.get((i, j), []), "fences": fences.get((i, j), []), "markers": marks.get((i, j), [])}, arrays)
+A = nat["trees"]; MONUMENTS = MONUMENTS + [(k[2], k[3]) for k in M if k[1]]
 R = np.array([v.mean(0) for rs in rocks.values() for v, _ in rs])                       # tall boulders and monuments are not trees
 A = A[(np.hypot(A[:, :1] - np.array(MONUMENTS)[:, 0], A[:, 1:2] - np.array(MONUMENTS)[:, 1]).min(1) > 6) & ((A[:, 2] > 4.5) | (np.hypot(A[:, :1] - R[:, 0], A[:, 1:2] - R[:, 2]).min(1) > 2.2))]
 A = A[np.lexsort((A[:, 0], np.floor(A[:, 1] / 16)))]; H = h / 50
 y = T.sample(H, A[:, 0], A[:, 1])
-t = write(f"{OUT}/trees.bin", {}, {"v": (np.stack([q(A[:, 0], 5), q(A[:, 1], 5), q(y, 10), q(A[:, 2], 5), q(A[:, 3], 10), q(A[:, 4], 1)]), "delta")})
-b = write(f"{OUT}/base.bin", {"x0": T.X0, "z0": T.Z0, "step": T.STEP, "scale": .02, "cols": h.shape[1], "rows": h.shape[0], "tile": TILE, "square": sq},
-    {"h": (h[::8, ::8], "grid"), **colour(np.s_[::2, ::2])})
-s = sorted(sizes.values()); print(f"base {b // 1024} KB, trees {t // 1024} KB, {len(s)} tiles {sum(s) // 1024} KB, median {s[len(s) // 2] // 1024} KB, largest {s[-1] // 1024} KB; square", {k: v // 1024 for k, v in sizes.items() if k in ("1_0", "2_0", "1_1", "2_1")})
+WOOD = 1024; area = np.floor((A[:, :2] - (T.X0, T.Z0)) / WOOD).astype(int); woods = np.unique(area, axis=0).tolist(); t = []
+for a in woods:
+    k = (area == a).all(1); B = A[k]; t.append(write(f"{OUT}/w/{a[0]}_{a[1]}.bin", {}, {"v": (np.stack([q(B[:, 0], 5), q(B[:, 1], 5), q(y[k], 10), q(B[:, 2], 5), q(B[:, 3], 10), q(B[:, 4], 1)]), "delta")}))
+b = write(f"{OUT}/base.bin", {"x0": T.X0, "z0": T.Z0, "step": T.STEP, "scale": .02, "cols": h.shape[1], "rows": h.shape[0], "tile": TILE, "square": sq, "woods": woods, "coarse": .1, "geo": ll_series(T.X0, T.Z0, T.X1, T.Z1)},
+    {"h": (np.round(h[::8, ::8] / 5), "grid"), **colour(np.s_[::4, ::4])})   # 16 m heights to 10 cm, 32 m colours
+s = sorted(sizes.values()); print(f"base {b // 1024} KB, trees {sum(t) // 1024} KB in {len(t)}, largest {max(t) // 1024}, {len(s)} tiles {sum(s) // 1024} KB, median {s[len(s) // 2] // 1024} KB, largest {s[-1] // 1024} KB")

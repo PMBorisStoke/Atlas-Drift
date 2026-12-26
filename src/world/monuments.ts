@@ -20,12 +20,11 @@ const BOULDER = finish(Mat.Rock, "#8d8880"), PAVED = finish(Mat.Concrete, "#c3bd
 const R: V3 = [1, 0, 0], F: V3 = [0, 0, 1];
 
 /** A monument's own frame: x right, z out of its front, turned to face a compass bearing. */
-class Site {
-  readonly m = new MeshBuilder();
+export class Site {
   private c: number;
   private s: number;
   readonly turn: number;
-  constructor(readonly x: number, readonly y: number, readonly z: number, bearing: number, private solids: Solids) {
+  constructor(readonly x: number, readonly y: number, readonly z: number, bearing: number, private solids: Solids, readonly m = new MeshBuilder()) {
     this.turn = Math.PI - (bearing * Math.PI) / 180;
     this.c = Math.cos(this.turn); this.s = Math.sin(this.turn);
   }
@@ -53,12 +52,12 @@ class Site {
   }
 }
 
-const rect = (x0: number, z0: number, x1: number, z1: number): V2[] => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
-const square = (h: number): V2[] => rect(-h, -h, h, h);
-const ngon = (r: number, n: number, rot = 0): V2[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + rot; return [Math.cos(a) * r, Math.sin(a) * r]; });
+export const rect = (x0: number, z0: number, x1: number, z1: number): V2[] => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+export const square = (h: number): V2[] => rect(-h, -h, h, h);
+export const ngon = (r: number, n: number, rot = 0): V2[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + rot; return [Math.cos(a) * r, Math.sin(a) * r]; });
 
 /** Walls between two outlines of equal length: a prism, batter or moulding. */
-function skin(m: MeshBuilder, a: V2[], y0: number, b: V2[], y1: number, f: Finish): void {
+export function skin(m: MeshBuilder, a: V2[], y0: number, b: V2[], y1: number, f: Finish): void {
   let run = 0;
   const flip = area(a) > 0;
   for (let i = 0; i < a.length; i++) {
@@ -69,10 +68,10 @@ function skin(m: MeshBuilder, a: V2[], y0: number, b: V2[], y1: number, f: Finis
   }
 }
 const area = (p: V2[]) => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0);
-const grow = (p: V2[], d: number): V2[] => p.map(([x, z]) => { const l = Math.hypot(x, z) || 1; return [x + (x / l) * d, z + (z / l) * d]; });
+export const grow = (p: V2[], d: number): V2[] => p.map(([x, z]) => { const l = Math.hypot(x, z) || 1; return [x + (x / l) * d, z + (z / l) * d]; });
 
 /** Stacked tiers of one outline: [scale or half-width, y] pairs, capped on top. */
-function tiers(m: MeshBuilder, shape: (r: number) => V2[], steps: V2[], f: Finish, cap = true): void {
+export function tiers(m: MeshBuilder, shape: (r: number) => V2[], steps: V2[], f: Finish, cap = true): void {
   for (let i = 0; i < steps.length - 1; i++) {
     const [r0, y0] = steps[i], [r1, y1] = steps[i + 1];
     if (y0 === y1) { // a ledge
@@ -106,7 +105,7 @@ function vault(m: MeshBuilder, z0: number, z1: number, y0: number, r: number, sp
   }
 }
 /** A raised band around an arch, from radius r0 to r1. */
-function archivolt(m: MeshBuilder, z: number, d: number, r0: number, r1: number, cy: number, f: Finish, a0 = 0, a1 = Math.PI, n = 16): void {
+export function archivolt(m: MeshBuilder, z: number, d: number, r0: number, r1: number, cy: number, f: Finish, a0 = 0, a1 = Math.PI, n = 16): void {
   for (let i = 0; i < n; i++) {
     const a = a1 - ((a1 - a0) * i) / n, b = a1 - ((a1 - a0) * (i + 1)) / n;
     const p = (t: number, r: number, k: number): V3 => [Math.cos(t) * r, cy + Math.sin(t) * r, z + k];
@@ -117,7 +116,7 @@ function archivolt(m: MeshBuilder, z: number, d: number, r0: number, r1: number,
 }
 
 /** Runs a builder for each of the four sides. */
-function sides(m: MeshBuilder, make: (s: MeshBuilder, k: number) => void): void {
+export function sides(m: MeshBuilder, make: (s: MeshBuilder, k: number) => void): void {
   for (let k = 0; k < 4; k++) { const s = new MeshBuilder(); make(s, k); m.add(s, [0, 0, 0], (k * Math.PI) / 2); }
 }
 

@@ -17,3 +17,11 @@ def local_to_utm(x, z):
 
 def ll_to_local(lon, lat):
     x, y = _ll.transform(lon, lat); return np.asarray(x), -np.asarray(y)
+
+_ll_i = Transformer.from_crs(LOCAL, "EPSG:4326", always_xy=True)
+
+def ll_series(x0, z0, x1, z1):
+    """Latitude and longitude as short polynomials in x and z (km), good to a few centimetres over the area, so the game needs no map library."""
+    x, z = (v.ravel() for v in np.meshgrid(np.linspace(x0, x1, 40), np.linspace(z0, z1, 40))); lon, lat = _ll_i.transform(x, -z); u, v = x / 1000, z / 1000
+    A = np.column_stack([u * 0 + 1, u, v, u * u, u * v, v * v]); out = [np.linalg.lstsq(A, w, rcond=None)[0] for w in (lat, lon)]
+    assert all(np.abs(A @ c - w).max() < 1e-6 for c, w in zip(out, (lat, lon))); return [[float(f"{k:.12g}") for k in c] for c in out]

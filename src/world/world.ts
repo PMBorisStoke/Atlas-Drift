@@ -5,12 +5,12 @@ import type { SkyState } from "../render/sun";
 import { shared } from "../render/materials";
 import { Mat } from "../render/mesh";
 import type { Ground } from "../player/walker";
-import type { Place } from "../ui/menu";
 import { Buildings, type Part } from "./buildings";
 import { Streets } from "./ground";
 import { bakeLamps, FarShade } from "./light";
 import { loadPack, type Pack } from "./pack";
 import { Fences, type FenceLine } from "./fences";
+import { Markers, type Marker } from "./markers";
 import { Monuments } from "./monuments";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
@@ -18,29 +18,25 @@ import { Solids } from "./solids";
 import { Terrain } from "./terrain";
 import { seasonAt, Trees, type Season, type Tree } from "./trees";
 
-export const PLACES: Place[] = [
-  { id: "square", name: "Lincoln Square", note: "The center of town", x: -18.5, z: 29, heading: 36, pitch: 4 },
-  { id: "penn", name: "Pennsylvania State Memorial", note: "The largest monument on the field", x: -391, z: 2587, heading: 86, pitch: 13 },
-  { id: "cemetery", name: "Soldiers' National Monument", note: "The cemetery Lincoln dedicated", x: -29.5, z: 1220.5, heading: 125, pitch: 11 },
-  { id: "lrt", name: "Little Round Top", note: "The view over the battlefield", x: -473.2, z: 4266.4, heading: 304, pitch: 3 },
-];
-
-interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; square: SquareData & { trees: [number, number, number, number, string][] } }
+interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number; geo: [number[], number[]]; woods: [number, number][]; square: SquareData & { trees: [number, number, number, number, string][] } }
 interface Tile { x: number; z: number; i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void> }
 
 /** How far away detail is fetched, in metres from the walker to the tile's edge. */
 const REACH = matchMedia("(pointer: coarse)").matches ? 650 : 1100;
 const NEEDED = 130;
+/** Trees come in squares of this size. */
+const WOOD = 1024;
 
 export class World implements Ground {
   terrain!: Terrain;
   streets = new Streets();
   buildings = new Buildings();
-  trees!: Trees;
+  trees = new Trees();
   props!: Props;
   private solids = new Solids();
   private rocks = new Rocks(this.solids);
   private fences = new Fences(this.solids, (x, z) => this.terrain.heightAt(x, z));
+  private markers = new Markers(this.solids, (x, z) => this.heightAt(x, z, 1e6));
   private monuments = new Monuments(this.solids, (x, z) => this.heightAt(x, z, 1e6));
   private shade: FarShade | null = null;
   private tiles: Tile[] = [];
@@ -57,22 +53,23 @@ export class World implements Ground {
     this.data = `${base}data/`;
     let done = 0;
     const count = <T,>(p: Promise<T>, share: number) => p.then((v) => { progress((done += share)); return v; });
-    const [b, t] = await Promise.all([count(loadPack<Base>(`${this.data}base.bin`), 0.3), count(loadPack(`${this.data}trees.bin`), 0.2)]);
+    const b = await count(loadPack<Base>(`${this.data}base.bin`), 0.4);
     const m = b.meta;
+    this.geo = m.geo;
     this.terrain = new Terrain(b);
     this.spreadColour(b);
     for (let j = 0; j * m.tile < (m.rows - 1) * m.step; j++)
       for (let i = 0; i * m.tile < (m.cols - 1) * m.step; i++) this.tiles.push({ i, j, x: m.x0 + (i + 0.5) * m.tile, z: m.z0 + (j + 0.5) * m.tile, state: "none" });
-    await this.ready(x, z);
+    const woods = m.woods.map(([a, c]) => ({ a, c, d: Math.hypot(Math.max(0, m.x0 + a * WOOD - x, x - m.x0 - (a + 1) * WOOD), Math.max(0, m.z0 + c * WOOD - z, z - m.z0 - (c + 1) * WOOD)) })).sort((p, q) => p.d - q.d);
+    const near = woods.filter((w) => w.d < 260);
+    const [, ...first] = await Promise.all([this.ready(x, z), ...near.map((w) => this.wood(w.a, w.c))]);
     progress(0.9);
-    const v = t.arrays.v, n = v.length / 6;
-    const trees: Tree[] = Array.from({ length: n }, (_, i) => ({ x: v[i] / 5, z: v[n + i] / 5, y: v[2 * n + i] / 10 - 0.08, h: v[3 * n + i] / 5, r: v[4 * n + i] / 10, ever: v[5 * n + i] === 1 }));
     const sq = m.square;
     const inTown = this.tiles.filter((q) => Math.abs(q.x) < 600 && Math.abs(q.z) < 600);
-    for (const [tx, tz, h, r, kind] of sq.trees) trees.push({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever" });
-    this.trees = new Trees(trees);
+    first.push(sq.trees.map(([tx, tz, h, r, kind]) => ({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever" })));
+    first.forEach((list) => this.trees.add(list));
     bakeLamps(sq.lamps.map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
-    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group, this.monuments.group);
+    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group, this.markers.group, this.monuments.group);
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
     void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(() => {
       this.props = new Props(sq, (px, pz) => this.heightAt(px, pz, 1e6));
@@ -80,6 +77,31 @@ export class World implements Ground {
       this.scene.add(this.props.group);
     });
     progress(1);
+    void this.fillWoods(woods.slice(near.length));
+  }
+
+  private async wood(a: number, c: number): Promise<Tree[]> {
+    const v = (await loadPack(`${this.data}w/${a}_${c}.bin`)).arrays.v, n = v.length / 6;
+    return Array.from({ length: n }, (_, i) => ({ x: v[i] / 5, z: v[n + i] / 5, y: v[2 * n + i] / 10 - 0.08, h: v[3 * n + i] / 5, r: v[4 * n + i] / 10, ever: v[5 * n + i] === 1 }));
+  }
+
+  /** Brings in the more distant trees one area at a time once the visitor is walking. */
+  private async fillWoods(rest: { a: number; c: number }[]): Promise<void> {
+    for (const w of rest) for (let tries = 0; tries < 5; tries++) {
+      try {
+        const list = await this.wood(w.a, w.c);
+        this.trees.add(list);
+        this.shade?.addTrees(list);
+        break;
+      } catch { await new Promise((ok) => setTimeout(ok, 4000)); }
+    }
+  }
+
+  private geo: [number[], number[]] = [[], []];
+  /** Latitude and longitude of a point in the world. */
+  latLon(x: number, z: number): [number, number] {
+    const u = x / 1000, v = z / 1000;
+    return this.geo.map((c) => c[0] + c[1] * u + c[2] * v + c[3] * u * u + c[4] * u * v + c[5] * v * v) as [number, number];
   }
 
   /** Whether the detailed ground at a point has arrived. */
@@ -100,11 +122,12 @@ export class World implements Ground {
   private fetchTile(t: Tile): Promise<void> {
     if (t.wait) return t.wait;
     t.state = "loading";
-    t.wait = loadPack<{ ground: never[]; buildings: Part[]; fences?: FenceLine[] }>(`${this.data}t/${t.i}_${t.j}.bin`).then((p) => {
+    t.wait = loadPack<{ ground: never[]; buildings: Part[]; fences?: FenceLine[]; markers?: Marker[] }>(`${this.data}t/${t.i}_${t.j}.bin`).then((p) => {
       this.terrain.addTile(t.i, t.j, p as unknown as Pack);
       this.addColour(t, p as unknown as Pack);
       this.streets.addTile(p);
       this.fences.addTile(p.meta.fences);
+      this.markers.addTile(p.meta.markers);
       this.rocks.addTile(p as unknown as Pack, t.x, t.z);
       const solids = this.buildings.addTile(p.meta.buildings);
       this.shade?.addTile(t.i, t.j, solids);
@@ -123,11 +146,18 @@ export class World implements Ground {
   }
   private pause = 0;
 
-  /** Ground colour from the aerial photo: 16 m everywhere at first, 8 m where tiles have arrived. */
+  /** Ground colour from the aerial photo: 32 m everywhere at first, 8 m where tiles have arrived. */
   private spreadColour(b: Pack<Base>): void {
     const [rows, cols] = b.shapes.r;
-    const R = rows * 2, C = cols * 2;
-    const up = (s: ArrayLike<number>) => { const o = new Uint8Array(R * C); for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) o[j * C + i] = s[(j >> 1) * cols + (i >> 1)]; return o; };
+    const R = Math.ceil((b.meta.rows - 1) / 4) + 1, C = Math.ceil((b.meta.cols - 1) / 4) + 1;
+    const up = (s: ArrayLike<number>) => {
+      const o = new Uint8Array(R * C);
+      for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) {
+        const v = Math.min(rows - 1.001, j / 4), u = Math.min(cols - 1.001, i / 4), k = Math.floor(v) * cols + Math.floor(u), p = u % 1, q = v % 1;
+        o[j * C + i] = (s[k] * (1 - p) + s[k + 1] * p) * (1 - q) + (s[k + cols] * (1 - p) + s[k + cols + 1] * p) * q;
+      }
+      return o;
+    };
     const a = b.arrays;
     this.colour = { cols: C, rows: R, r: up(a.r), g: up(a.g), b: up(a.b), w: up(a.w) };
   }
@@ -196,6 +226,7 @@ export class World implements Ground {
     this.buildings.update(x, z, 1e9);
     this.monuments.update(x, z, this.has, true);
     this.fences.update(x, z, 1e9);
+    this.markers.update(x, z, 1e9);
     this.streets.update(x, z);
     this.trees.update(x, z, true);
     this.shade?.update(x, z, this.dir);
@@ -208,6 +239,7 @@ export class World implements Ground {
     this.streets.update(x, z);
     this.monuments.update(x, z, this.has);
     this.fences.update(x, z);
+    this.markers.update(x, z);
     this.trees.update(x, z);
     this.shade?.update(x, z, this.dir);
   }

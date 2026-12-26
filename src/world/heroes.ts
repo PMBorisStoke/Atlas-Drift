@@ -28,12 +28,14 @@ type Side = "N" | "E" | "S" | "W" | "C"; // C = a chamfered corner
 
 export interface Hero {
   /** Replaces the fitted volumes where the real massing is known better. */
-  parts?: Pick<Part, "p" | "y" | "t" | "e" | "r" | "ax" | "m">[];
+  parts?: (Pick<Part, "p" | "y" | "t" | "e" | "r" | "ax" | "m"> & { a?: number; g?: number })[];
   look?: Partial<Look>;
   roof?: Finish;
   parapet?: number;
   /** One spec per side, or a function when a side has several stretches. */
   walls?: Partial<Record<Side, Wall | ((w: WallInfo) => Wall | undefined)>>;
+  /** Lays out a wall's openings where no photo was measured: length, floor level, top, ground outside, facing the street. */
+  fill?: (len: number, y: number, top: number, ground: number, front: boolean) => Band[];
   build?: (m: MeshBuilder, g: GlassBuilder, near: boolean) => void;
 }
 
@@ -91,7 +93,7 @@ export function dressWall(s: Wall, w: WallInfo, pen: WallPen): void {
 }
 
 /** A gabled roof dormer: `o` is the middle of its sill, `n` the way it faces. */
-function dormer(m: MeshBuilder, g: GlassBuilder, o: V3, n: V3, w: number, h: number, deep: number, wall: Finish, roof: Finish): void {
+export function dormer(m: MeshBuilder, g: GlassBuilder, o: V3, n: V3, w: number, h: number, deep: number, wall: Finish, roof: Finish): void {
   const r: V3 = [n[2], 0, -n[0]];
   const p = (x: number, y: number, z: number): V3 => [o[0] + r[0] * x + n[0] * z, o[1] + y, o[2] + r[2] * x + n[2] * z];
   m.box(p(0, 0, -deep / 2), r, n, w, h, deep, wall, "ub");
@@ -110,7 +112,7 @@ function cornerReturn(p: WallPen, side: number, g: number): void {
   p.block(x, g + 10.55, x + 0.9, g + 11.0, 0, 0.3, p.look.trim);
 }
 
-function chimney(m: MeshBuilder, x: number, z: number, y0: number, y1: number, w: number, d: number, f: Finish): void {
+export function chimney(m: MeshBuilder, x: number, z: number, y0: number, y1: number, w: number, d: number, f: Finish): void {
   m.box([x, y0, z], [1, 0, 0], [0, 0, 1], w, y1 - y0, d, f, "u");
   m.box([x, y1, z], [1, 0, 0], [0, 0, 1], w + 0.16, 0.14, d + 0.16, STONE);
 }
