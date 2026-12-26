@@ -1,5 +1,5 @@
 /** Uncompressed 32-bit float GeoTIFF from the USGS 3DEP ImageServer, tiled or stripped. */
-export function readFloatTiff(buf: ArrayBuffer): { w: number; h: number; v: Float32Array } {
+export function readFloatTiff(buf: ArrayBuffer): { w: number; h: number; v: Float32Array; west?: number; south?: number; east?: number; north?: number } {
   const b = new DataView(buf);
   const le = b.getUint16(0, false) === 0x4949;
   const u16 = (o: number) => b.getUint16(o, le);
@@ -35,7 +35,20 @@ export function readFloatTiff(buf: ArrayBuffer): { w: number; h: number; v: Floa
       for (let j = 0; j < rows && y0 + j < h; j++) for (let i = 0; i < w; i++) read(offs[s] + (j * w + i) * 4, (y0 + j) * w + i);
     }
   }
+  const scale = doubles(b, le, tags.get(33550));
+  const tie = doubles(b, le, tags.get(33922));
+  if (scale && tie && scale[0] > 0 && scale[1] > 0) {
+    const west = tie[3], north = tie[4];
+    return { w, h, v, west, north, east: west + w * scale[0], south: north - h * scale[1] };
+  }
   return { w, h, v };
+}
+
+function doubles(b: DataView, le: boolean, tag: { type: number; count: number; value: number } | undefined): number[] | null {
+  if (!tag || tag.type !== 12 || tag.count < 1) return null;
+  const out: number[] = [];
+  for (let i = 0; i < tag.count; i++) out.push(b.getFloat64(tag.value + i * 8, le));
+  return out;
 }
 
 function values(b: DataView, le: boolean, tag: { type: number; count: number; value: number }): number[] {

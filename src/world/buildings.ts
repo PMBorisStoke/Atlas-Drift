@@ -251,7 +251,10 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     else {
       info.top = body;
       const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground);
-      pen.rect(0, y0, len, bands[0]?.y0 ?? body, look.base ?? look.wall);
+      const plinth = part.town !== undefined && floor - part.y > 0.75;
+      const plinthTop = plinth ? Math.min(floor, bands[0]?.y0 ?? body) : (bands[0]?.y0 ?? body);
+      pen.rect(0, y0, len, plinthTop, plinth ? finish(Mat.Concrete, "#9a958c") : look.base ?? look.wall);
+      if (plinthTop < (bands[0]?.y0 ?? body) - 0.02) pen.rect(0, plinthTop, len, bands[0]?.y0 ?? body, look.wall);
       for (const b of bands) pen.band(b, look);
       if (!spec && near) for (const b of bands) for (const o of b.open) if (o.kind === "door") pen.stoop(o.at, o.w, b.y0 + o.sill, ground);
       const last = bands.length ? bands[bands.length - 1].y1 : body;

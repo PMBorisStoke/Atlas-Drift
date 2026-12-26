@@ -8,6 +8,8 @@ export interface Dem {
   west: number; south: number; east: number; north: number;
   cols: number; rows: number;
   h: Float32Array;
+  /** True when bounds are pixel edges from the GeoTIFF, so samples sit at pixel centres. */
+  cell?: boolean;
 }
 
 /** Bare-earth heights in metres from USGS 3DEP. Rows run north to south, as the ImageServer returns them. */
@@ -27,20 +29,20 @@ export async function fetchDem(west: number, south: number, east: number, north:
       try {
         q.set("size", `${size[0]},${size[1]}`);
         const t = readFloatTiff(await getBuf(`${ROOT}?${q}`));
-        return finish(west, south, east, north, t.w, t.h, t.v);
+        return finish(t.west ?? west, t.south ?? south, t.east ?? east, t.north ?? north, t.w, t.h, t.v, t.west !== undefined);
       } catch { /* try a coarser USGS grid before leaving 3DEP */ }
     }
     usgsDown = true;
   }
-  return finish(west, south, east, north, cols, rows, await fallbackDem(west, south, east, north, cols, rows));
+  return finish(west, south, east, north, cols, rows, await fallbackDem(west, south, east, north, cols, rows), false);
 }
 
-function finish(west: number, south: number, east: number, north: number, cols: number, rows: number, h: Float32Array): Dem {
+function finish(west: number, south: number, east: number, north: number, cols: number, rows: number, h: Float32Array, cell = false): Dem {
   let fill = 0, n = 0;
   for (const y of h) if (y > -400 && y < 9000) { fill += y; n++; }
   fill = n ? fill / n : 0;
   for (let i = 0; i < h.length; i++) if (!(h[i] > -400 && h[i] < 9000)) h[i] = fill;
-  return { west, south, east, north, cols, rows, h };
+  return { west, south, east, north, cols, rows, h, cell };
 }
 
 /** Open-Elevation (SRTM) if the USGS ImageServer is down. Coarser, but CORS-friendly. */
@@ -74,8 +76,8 @@ async function fallbackDem(west: number, south: number, east: number, north: num
 }
 
 export function sampleDem(d: Dem, lat: number, lon: number): number {
-  const u = ((lon - d.west) / (d.east - d.west)) * (d.cols - 1);
-  const v = ((d.north - lat) / (d.north - d.south)) * (d.rows - 1);
+  const u = d.cell ? ((lon - d.west) / (d.east - d.west)) * d.cols - 0.5 : ((lon - d.west) / (d.east - d.west)) * (d.cols - 1);
+  const v = d.cell ? ((d.north - lat) / (d.north - d.south)) * d.rows - 0.5 : ((d.north - lat) / (d.north - d.south)) * (d.rows - 1);
   const i = Math.max(0, Math.min(d.cols - 2, Math.floor(u)));
   const j = Math.max(0, Math.min(d.rows - 2, Math.floor(v)));
   const p = Math.max(0, Math.min(1, u - i)), q = Math.max(0, Math.min(1, v - j));

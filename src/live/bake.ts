@@ -297,6 +297,16 @@ function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn, li
     for (const [x, z] of ring) samples.push(ground(x, z));
     const base = Math.min(...samples), topG = Math.max(...samples);
     const floor = Math.min(Math.max(median(samples), base), base + 3.2);
+    let skirt = base;
+    for (let i = 0; i < ring.length; i++) {
+      const p = ring[i], q = ring[(i + 1) % ring.length];
+      const dx = q[0] - p[0], dz = q[1] - p[1], len = Math.hypot(dx, dz) || 1;
+      let nx = dz / len, nz = -dx / len;
+      if (inside(ring, (p[0] + q[0]) / 2 + nx, (p[1] + q[1]) / 2 + nz)) { nx = -nx; nz = -nz; }
+      for (const t of [0, 0.5, 1]) for (const d of [0.6, 2, 4, 7, 11]) {
+        skirt = Math.min(skirt, ground(p[0] + dx * t + nx * d, p[1] + dz * t + nz * d));
+      }
+    }
     const fitted = lidar ? fitRoof(ring, lidar, ground, floor) : null;
     const h = fitted?.h ?? heightOf(b.tags, ring);
     const roof = fitted ?? roofOf(b.tags, ring, floor, h);
@@ -309,7 +319,7 @@ function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn, li
     const urban = /commercial|retail|office|apartments|hotel|civic|public|train_station|supermarket/.test(b.tags.building) || h > 14;
     out.push({
       id: b.id, p: ring.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]),
-      y: base, g: Math.min(floor, roof.e - 2.1), t: roof.t, a: roof.a, e: roof.e, r: roof.r, f,
+      y: skirt - 0.35, g: Math.min(floor, roof.e - 2.1), t: roof.t, a: roof.a, e: roof.e, r: roof.r, f,
       ax: roof.ax, m: roof.m, town: urban, name: b.tags.name, c: b.tags.building,
     });
     void topG;

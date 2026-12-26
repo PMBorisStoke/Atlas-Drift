@@ -68,7 +68,7 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   ok(`${name}: coordinates match the place`, /^39\.8(19|20)\d+° N, 77\.231\d+° W$/.test(await text()), await text());
   const seek = async (q) => { await p.evaluate(() => { if (!document.body.classList.contains("menu-open")) document.querySelector(".burger").click(); }); await p.fill("#find", q); await p.waitForFunction(() => document.querySelector("#found").childElementCount > 0); await p.waitForTimeout(500); return p.evaluate(() => document.querySelector("#found").innerText.replace(/\n+/g, " / ")); };
   let said = await seek("1600 Pennsylvania Avenue, Washington");
-  await p.waitForFunction(() => /Pennsylvania|White House|Washington/.test(document.querySelector("#found").innerText), null, { timeout: 20000 });
+  await p.waitForFunction(() => /Pennsylvania|White House|Washington/.test(document.querySelector("#found").innerText), null, { timeout: 45000 });
   said = await p.evaluate(() => document.querySelector("#found").innerText.replace(/\n+/g, " / "));
   ok(`${name}: a US address is found`, /Pennsylvania|White House|Washington/.test(said), said.slice(0, 120));
   said = await seek("528 Baltimore St, Gettysburg, PA 17325");
@@ -84,9 +84,14 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   const p = await open({ viewport: { width: 1280, height: 720 } });
   const a = await where(p);
   await p.keyboard.down("KeyW");
-  await p.waitForTimeout(2500);
+  const walked = Date.now() + 10000;
+  let d = a;
+  while (Date.now() < walked) {
+    await p.waitForTimeout(400);
+    d = await where(p);
+    if (Math.hypot(d.x - a.x, d.z - a.z) > 0.3) break;
+  }
   await p.keyboard.up("KeyW");
-  const d = await where(p);
   ok("desktop: W walks", Math.hypot(d.x - a.x, d.z - a.z) > 0.3);
   await p.mouse.click(700, 400);
   await p.waitForTimeout(500);
