@@ -70,9 +70,9 @@ LAMPS = [(-7.2, -7.2), (6.1, -7.9), (-8.1, 5.3), (6.75, 5.7),                   
 
 # Street trees: x, z, height, crown radius, kind.  Seen as bare crowns in the photos.
 TREES = [(-8.5, -42.3, 7, 2.2, "street"), (-33.2, -13, 7, 2.6, "street"), (-31, -29.6, 7, 2.6, "street"), (5.6, -31.4, 6, 1.8, "street"), (4.9, -41, 6, 1.6, "street"),
-         (25, -31.2, 7, 2.6, "street"), (39.8, -9, 7, 2.2, "street"), (28.3, 3.0, 7.5, 2.6, "street"), (28.4, 23.6, 8, 3.2, "street"),
+         (25, -31.2, 7, 2.6, "street"), (39.8, -9, 7, 2.2, "street"), (28.8, 5.6, 7.5, 2.6, "street"), (28.4, 23.6, 8, 3.2, "street"),
          (30.6, 26.3, 8, 3.0, "street"), (-27.6, 26.2, 9, 4.0, "ever"), (-31, 19.4, 8, 3.4, "street"), (-8.6, 37, 7, 2.4, "street"),
-         (-11.2, 25.2, 7, 2.6, "street"), (5.4, 39.5, 6.5, 2, "street"), (-5.3, 1.6, 4.4, 2.3, "street"), (2.1, -3.6, 4, 2, "street"), (2.2, 2.4, 3, 1.4, "street"), (-43, -7.6, 6.5, 2, "street")]
+         (-9.4, 30.4, 7, 2.6, "street"), (5.4, 39.5, 6.5, 2, "street"), (-5.3, 1.6, 4.4, 2.3, "street"), (2.1, -3.6, 4, 2, "street"), (2.2, 2.4, 3, 1.4, "street"), (-43, -7.6, 6.5, 2, "street")]
 
 # Curbed extents paved in brick; everything else in the box's sidewalks is concrete.
 BRICK = [(-46, -70, 46, 66), (-122, -10.4, -95, -6.5), (40, -13, 53, -8)]
