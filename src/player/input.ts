@@ -19,7 +19,6 @@ export class Input {
   private move = { x: 0, y: 0, run: false };
   private stick: HTMLElement;
   private knob: HTMLElement;
-  onFirstTouch: () => void = () => {};
 
   constructor(private el: HTMLElement, hud: HTMLElement) {
     this.stick = document.createElement("div");
@@ -47,7 +46,9 @@ export class Input {
 
   setEnabled(on: boolean): void {
     this.enabled = on;
-    if (!on) this.release();
+    if (on) return;
+    this.release();
+    if (document.pointerLockElement === this.el) document.exitPointerLock();
   }
 
   private release(): void {
@@ -58,8 +59,9 @@ export class Input {
   }
 
   private down(e: PointerEvent): void {
-    this.onFirstTouch();
-    if (!this.enabled) return;
+    if (!this.enabled || document.pointerLockElement === this.el) return;
+    // Mouselook: a click hands the mouse to the view until Escape. Dragging still works where that is refused.
+    if (e.pointerType === "mouse") { try { void Promise.resolve(this.el.requestPointerLock()).catch(() => {}); } catch { /* not allowed here */ } }
     try { this.el.setPointerCapture(e.pointerId); } catch { /* the pointer may already be gone */ }
     if (e.pointerType === "touch" && e.clientX < innerWidth * 0.45 && this.walkId < 0) {
       this.walkId = e.pointerId;
@@ -75,6 +77,11 @@ export class Input {
   }
 
   private drag(e: PointerEvent): void {
+    if (document.pointerLockElement === this.el) {
+      this.yaw += clamp(e.movementX, -200, 200) * 0.0022;
+      this.pitch -= clamp(e.movementY, -200, 200) * 0.0022;
+      return;
+    }
     if (e.pointerId === this.walkId) {
       let dx = e.clientX - this.start.x;
       let dy = e.clientY - this.start.y;

@@ -1,10 +1,10 @@
-// Renders stills of the built game: node tools/shot.mjs out.jpg W H q "x,z,dir,pitch,hour[,y]" ...
+// Renders stills of the built game: node tools/shot.mjs out.jpg W H "x,z,dir,pitch,hour[,y]" ...
 import { createRequire } from "node:module";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 const { chromium } = createRequire("/")("playwright");
-const [out, W, H, q, ...shots] = process.argv.slice(2);
+const [out, W, H, ...shots] = process.argv.slice(2);
 const root = path.resolve(import.meta.dirname, "../dist");
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".svg": "image/svg+xml" };
 const srv = http.createServer((r, s) => {
@@ -17,13 +17,13 @@ const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-un
 const p = await b.newPage({ viewport: { width: +W, height: +H } });
 p.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/GPU stall|fonts/.test(m.text())) console.log(m.type(), m.text().slice(0, 1500)); });
 p.on("pageerror", (e) => console.log("pageerror", e.message));
-await p.goto(`http://127.0.0.1:${srv.address().port}/?still=1&q=${q}`, { waitUntil: "domcontentloaded" });
+await p.goto(`http://127.0.0.1:${srv.address().port}/?still=1`, { waitUntil: "domcontentloaded" });
 const ok = await p.waitForFunction(() => document.body.dataset.ready ?? (/could not load/.test(document.getElementById("boot").textContent) ? "failed" : ""), null, { timeout: 80000 }).then((h) => h.jsonValue(), () => "timeout");
 if (ok !== "1") { console.log("page did not start:", ok); await b.close(); process.exit(1); }
 await p.addStyleTag({ content: "#boot{display:none!important}" });
 for (let i = 0; i < shots.length; i++) {
   const [x, z, dir, pitch, hour, y] = shots[i].split(",").map(Number);
-  const url = await p.evaluate(([a]) => { atlas.shot(...a); return { d: document.getElementById("view").toDataURL("image/jpeg", 0.9), i: atlas.view.renderer.info.render }; }, [[x, z, dir, pitch, hour, y]]);
+  const url = await p.evaluate(async ([a]) => { await atlas.shot(...a); return { d: document.getElementById("view").toDataURL("image/jpeg", 0.9), i: atlas.view.renderer.info.render }; }, [[x, z, dir, pitch, hour, y]]);
   const f = shots.length > 1 ? out.replace(/(\.\w+)$/, `${i}$1`) : out;
   fs.writeFileSync(f, Buffer.from(url.d.split(",")[1], "base64"));
   console.log(f, "calls", url.i.calls, "tris", url.i.triangles);

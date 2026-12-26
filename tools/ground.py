@@ -1,12 +1,11 @@
 """Bakes every street surface: roadway, curbs, sidewalks, paint, lots and lawns, as triangles that follow the terrain.
-usage: ground.py <data dir> <out dir>"""
-import sys, json, numpy as np, shapely, mapbox_earcut as earcut
+usage: ground.py <data dir> <work dir>"""
+import sys, json, pickle, numpy as np, shapely, mapbox_earcut as earcut
 from shapely.geometry import Polygon, LineString, Point, box, shape
 from shapely.ops import unary_union, substring
 from shapely.prepared import prep
 from scipy import ndimage as ndi
 from frame import ll_to_local
-from pack import write
 import square as S, terrain_grid as T
 
 DATA, OUT = sys.argv[1], sys.argv[2]
@@ -15,9 +14,9 @@ Hs = ndi.gaussian_filter(H, 1.0)                     # streets are graded: take 
 CURB, CHUNK, CELL = .15, 128, 4
 
 ASPHALT, CONCRETE, PAVERS, GRASS, PLAIN, LEAVES, ASHLAR, GRAVEL = 8, 6, 7, 11, 16, 12, 4, 14
-COL = dict(road=("#5b5d60", ASPHALT), lot=("#66676a", ASPHALT), bay=("#54565a", ASPHALT), walk=("#a9a59b", CONCRETE), brick=("#9a5a45", PAVERS), curb=("#b4b0a6", CONCRETE),
+COL = dict(road=("#7b7b79", ASPHALT), lot=("#737371", ASPHALT), bay=("#636463", ASPHALT), walk=("#a9a59b", CONCRETE), brick=("#9a5a45", PAVERS), curb=("#b4b0a6", CONCRETE),
            grass=("#5f7f3a", GRASS), bed=("#5a4636", LEAVES), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN), plate=("#d9b52f", PLAIN),
-           stone=("#b9b3a7", CONCRETE), avenue=("#6d6c69", ASPHALT), track=("#a08f74", GRAVEL), ring=("#b98a7c", PAVERS))
+           stone=("#b9b3a7", CONCRETE), avenue=("#7d7a75", ASPHALT), track=("#a08f74", GRAVEL), ring=("#b98a7c", PAVERS))
 
 def local(g): return shapely.transform(g, lambda a: np.column_stack(ll_to_local(a[:, 0], a[:, 1])))
 def feats(name):
@@ -192,22 +191,20 @@ xs, zs = np.meshgrid(np.arange(T.X0, T.X1 + 1, T.STEP), np.arange(T.Z0, T.Z1 + 1
 over = unary_union([town, walk, avenue, lots, foot, dirt]).buffer(1.0)
 cover = np.where(shapely.contains_xy(over, xs, zs), 2, 0); cover[(abs(xs) <= B) & (abs(zs) <= B)] = 1
 
-arrays, meta = {}, {"chunk": CHUNK, "sheets": {}}
+chunks = []                                           # one record per sheet and 128 m chunk
 for name, o in sheets.items():
     V, F, A = np.vstack(o.v), np.vstack(o.t), np.vstack(o.f)
     # split by chunk of the triangle centre, then weld identical corners
     cen = V[F].mean(1); cid = (np.floor(cen[:, 0] / CHUNK).astype(int) + 500) * 1000 + np.floor(cen[:, 2] / CHUNK).astype(int) + 500
-    pos, att, ind, table = [], [], [], []; nv = ni = 0
     for c in np.unique(cid):
         f = F[cid == c]; ox, oz = (c // 1000 - 500 + .5) * CHUNK, (c % 1000 - 500 + .5) * CHUNK
         p = np.round((V[f.ravel()] - [ox, 0, oz]) * 100).astype(np.int16); fn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]])
         side = np.repeat((np.abs(fn[:, 1]) < .3 * np.linalg.norm(fn, axis=1) + 1e-12).astype(int) * (1 + np.arange(len(f)) // 2), 3)   # keep vertical faces unwelded
-        key = np.column_stack([p, A[f.ravel()], side]); u, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.ravel().reshape(-1, 3)
-        inv = inv[(inv[:, 0] != inv[:, 1]) & (inv[:, 1] != inv[:, 2]) & (inv[:, 0] != inv[:, 2])]
-        pos.append(u[:, :3]); att.append(u[:, 3:8]); ind.append(inv.astype(np.uint32)); table.append([int(ox), int(oz), nv, len(u), ni, inv.size]); nv += len(u); ni += inv.size
-    P, C, I = np.vstack(pos).astype(np.int16), np.vstack(att).astype(np.uint8), np.vstack(ind).astype(np.uint32)
-    print(name, "verts", nv, "tris", ni // 3); meta["sheets"][name] = table
-    arrays |= {f"{name}_p": P.T.copy(), f"{name}_a": C.T.copy(), f"{name}_i": I.ravel()}
-arrays["cover"] = cover.astype(np.uint8)
-write(f"{OUT}/ground.bin", meta, arrays)
+        u, inv = np.unique(np.column_stack([p, A[f.ravel()], side]), axis=0, return_inverse=True); inv = inv.ravel().reshape(-1, 3)
+        inv = inv[(inv[:, 0] != inv[:, 1]) & (inv[:, 1] != inv[:, 2]) & (inv[:, 0] != inv[:, 2])].ravel()
+        first, back = np.unique(inv, return_index=True); order = first[np.argsort(back)]                  # vertices in order of first use
+        new = np.zeros(len(u), int); new[order] = np.arange(len(order))
+        chunks.append((name, int(ox), int(oz), u[order, :3], u[order, 3:8], new[inv]))
+print("tris", {n: sum(len(c[5]) // 3 for c in chunks if c[0] == n) for n in sheets})
+pickle.dump({"chunks": chunks, "cover": cover.astype(np.uint8)}, open(f"{OUT}/ground.pkl", "wb"))
 json.dump({"lamps": S.LAMPS, "trees": S.TREES, "flagpole": S.FLAGPOLE}, open(f"{OUT}/square.json", "w"))

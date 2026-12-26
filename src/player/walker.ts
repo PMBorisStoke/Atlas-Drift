@@ -22,7 +22,6 @@ export class Walker {
   heading = 0;
   pitch = 0;
   speed = 0;
-  /** Metres walked, for footstep sounds. */
   travelled = 0;
   private vx = 0;
   private vz = 0;
@@ -33,12 +32,14 @@ export class Walker {
   constructor(private world: Ground) {}
 
   place(x: number, z: number, headingDeg: number, pitchDeg = 0): void {
-    this.x = x;
-    this.z = z;
+    const p = { x, z };
+    this.world.resolve(p, RADIUS, 0);
+    this.x = p.x;
+    this.z = p.z;
     this.heading = (headingDeg * Math.PI) / 180;
     this.pitch = (pitchDeg * Math.PI) / 180;
     this.vx = this.vz = this.speed = this.yaw = this.tilt = 0;
-    this.y = this.world.heightAt(x, z, 1e6);
+    this.y = this.world.heightAt(p.x, p.z, 1e6);
   }
 
   step(input: { x: number; y: number; run: boolean; yaw: number; pitch: number }, dt: number): void {

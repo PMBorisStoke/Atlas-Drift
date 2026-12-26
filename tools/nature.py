@@ -1,11 +1,10 @@
 """Trees from lidar and ground colour from the 2021 photo.
-usage: nature.py <data dir> <out dir> [preview.jpg]"""
+usage: nature.py <data dir> <work dir> [preview.jpg]"""
 import sys, json, numpy as np, rasterio, shapely
 from scipy import ndimage as ndi
 from shapely.geometry import shape, Polygon
 from frame import local_to_utm, ll_to_local, BASE
 import terrain_grid as T, square as S
-from pack import write
 DATA, OUT = sys.argv[1], sys.argv[2]
 def raster(path, x, z, order=1, band=1):
     r = rasterio.open(path); a = r.read(band).astype(np.float32); c, w = ~r.transform * local_to_utm(x, z); return ndi.map_coordinates(a, [w - .5, c - .5], order=order, mode="nearest")
@@ -45,10 +44,7 @@ A = np.array(trees); print(len(A), "trees", "evergreen", int(A[:, 4].sum()), "he
 g2 = np.stack([ndi.median_filter(img[..., i][::2, ::2], 5) for i in range(3)], -1); g2 = np.stack([ndi.gaussian_filter(g2[..., i], 1) for i in range(3)], -1)
 rows, cols = H.shape; col = np.zeros((rows, cols, 3)); a, b = min(rows, g2.shape[0]), min(cols, g2.shape[1]); col[:a, :b] = g2[:a, :b]; col[a:] = col[a - 1]; col[:, b:] = col[:, b - 1:b]
 wood = ndi.gaussian_filter((ndi.uniform_filter((h > 4).astype(np.float32), 9) > .5).astype(np.float32), 2)[::2, ::2]; W = np.zeros((rows, cols)); W[:min(rows, wood.shape[0]), :min(cols, wood.shape[1])] = wood[:rows, :cols]
-q = lambda v: np.round(v).astype(np.int32)
-six = q(col[::2, ::2] / 4)                                                # 6 bits is plenty under a texture
-write(f"{OUT}/nature.bin", {}, {"x": q(A[:, 0] * 10).astype(np.int16), "z": q(A[:, 1] * 5).astype(np.int16), "h": q(A[:, 2] * 5).astype(np.uint8), "r": q(A[:, 3] * 20).astype(np.uint8), "k": A[:, 4].astype(np.uint8),
-      "cr": (six[..., 0], "grid"), "cg": (six[..., 1], "grid"), "cb": (six[..., 2], "grid"), "w": (q(W[::2, ::2] * 15), "grid")})
+np.savez(f"{OUT}/nature.npz", trees=A, colour=col[::4, ::4], woods=W[::4, ::4])          # 8 m is plenty for tint
 if len(sys.argv) > 3:
     from PIL import Image, ImageDraw
     im = Image.fromarray(np.clip(img[1000:2400, 200:1700], 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)

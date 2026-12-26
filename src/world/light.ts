@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { shared } from "../render/materials";
 import type { Terrain } from "./terrain";
 import type { Buildings } from "./buildings";
+import type { Solid } from "./buildings";
 import type { Tree } from "./trees";
 
 /** Pools of lamplight on a 1 m grid: brightness and the direction it comes from, for any number of lamps. */
@@ -15,7 +16,7 @@ export function bakeLamps(lamps: { x: number; z: number; power: number }[]): voi
       for (let i = Math.max(0, Math.floor(l.x - x0 - R)); i < Math.min(n, l.x - x0 + R); i++) {
         const u = l.x - (x0 + i + 0.5), v = l.z - (z0 + j + 0.5), d2 = u * u + v * v;
         const fade = Math.max(0, 1 - Math.sqrt(d2) / R);
-        const p = (l.power * 13 * fade) / (d2 + 13);
+        const p = (l.power * 8 * fade) / (d2 + 13);
         const k = j * n + i, len = Math.sqrt(d2 + 9);
         e[k] += p; dx[k] += (u / len) * p; dz[k] += (v / len) * p;
       }
@@ -49,24 +50,44 @@ export class FarShade {
   private at = { x: 1e9, z: 1e9 };
   private dir = new THREE.Vector3();
 
-  constructor(private t: Terrain, b: Buildings, trees: Tree[], treeDensity: number) {
+  constructor(private t: Terrain, private b: Buildings, private trees: Tree[], private treeDensity: number) {
     this.base = t.h.slice();
-    const { x0, z0, step } = t.meta;
-    const put = (x: number, z: number, y: number) => {
-      const i = Math.round((x - x0) / step), j = Math.round((z - z0) / step);
-      if (i < 0 || j < 0 || i >= t.cols || j >= t.rows) return;
-      const k = j * t.cols + i;
-      if (y > this.base[k]) this.base[k] = y;
-    };
-    for (const s of b.solids) b.each(s, step, put);
-    for (const q of trees) {
-      const r = q.r * 0.8;
-      for (let x = -r; x <= r; x += step) for (let z = -r; z <= r; z += step) if (x * x + z * z <= r * r) put(q.x + x, q.z + z, q.y + q.h * treeDensity);
-    }
+    this.addTrees(() => true);
+    this.addSolids(b.solids);
     this.tex = new THREE.DataTexture(this.data, SIZE, SIZE, THREE.RedFormat, THREE.HalfFloatType);
     this.tex.magFilter = this.tex.minFilter = THREE.LinearFilter;
     shared.uShade.value = this.tex;
     shared.uShadeOn.value = 1;
+  }
+
+  private put = (x: number, z: number, y: number): void => {
+    const { meta: { x0, z0, step }, cols, rows } = this.t;
+    const i = Math.round((x - x0) / step), j = Math.round((z - z0) / step);
+    if (i < 0 || j < 0 || i >= cols || j >= rows) return;
+    const k = j * cols + i;
+    if (y > this.base[k]) this.base[k] = y;
+  };
+
+  private addTrees(want: (t: Tree) => boolean): void {
+    const { step } = this.t.meta;
+    for (const q of this.trees) if (want(q)) {
+      const r = q.r * 0.8;
+      for (let x = -r; x <= r; x += step) for (let z = -r; z <= r; z += step) if (x * x + z * z <= r * r) this.put(q.x + x, q.z + z, q.y + q.h * this.treeDensity);
+    }
+  }
+
+  private addSolids(list: Solid[]): void {
+    for (const s of list) this.b.each(s, this.t.meta.step, this.put);
+  }
+
+  /** Takes in a tile's sharper ground and its buildings. */
+  addTile(ti: number, tj: number, solids: Solid[]): void {
+    const { meta: { x0, z0, step, tile }, cols, rows, h } = this.t;
+    const n = tile / step, x = x0 + ti * tile, z = z0 + tj * tile;
+    for (let j = tj * n; j < Math.min(rows, (tj + 1) * n); j++) this.base.set(h.subarray(j * cols + ti * n, j * cols + Math.min(cols, (ti + 1) * n)), j * cols + ti * n);
+    this.addTrees((q) => q.x > x - 6 && q.z > z - 6 && q.x < x + tile + 6 && q.z < z + tile + 6);
+    this.addSolids(solids);
+    this.at.x = 1e9;
   }
 
   update(x: number, z: number, dir: THREE.Vector3): void {

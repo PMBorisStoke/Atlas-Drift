@@ -1,15 +1,17 @@
 import * as THREE from "three";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { shared } from "./materials";
 import { atmosphereAt, Sky, type Atmosphere } from "./sky";
 import { skyAt, type SkyState } from "./sun";
 
-export type Quality = "light" | "standard" | "high";
+const PHONE = matchMedia("(pointer: coarse)").matches;
+const AMBIENT = 4.4;
+const NEAR_SHADE = PHONE ? 42 : 64;
 
-const NEAR_SHADE = 70;
+// Colours stay exactly as painted up to three quarters of full brightness, then roll off softly.
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+  /vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/,
+  "vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; vec3 over = max( color - 0.7, 0.0 ); return min( color, 0.7 ) + 0.3 * over / ( over + 0.3 ); }",
+);
 
 export class View {
   readonly renderer: THREE.WebGLRenderer;
@@ -19,22 +21,20 @@ export class View {
   state: SkyState = skyAt(new Date());
   atmosphere: Atmosphere = atmosphereAt(this.state.sunElevation);
   private sky: Sky;
-  private composer: EffectComposer | null = null;
-  private quality: Quality = "standard";
+  private hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1);
   private lightDir = new THREE.Vector3();
   private scale = 1;
-  private maxRatio = 1;
   private slow = 0;
   private fast = 0;
   onSky: (state: SkyState, a: Atmosphere) => void = () => {};
 
   constructor(private canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMapping = THREE.CustomToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    this.sky = new Sky(this.renderer);
-    this.scene.add(this.sky.mesh, this.sun, this.sun.target);
+    this.sky = new Sky();
+    this.scene.add(this.sky.mesh, this.sun, this.sun.target, this.hemi);
     this.sun.castShadow = true;
     const s = this.sun.shadow;
     s.camera.left = s.camera.bottom = -NEAR_SHADE;
@@ -43,40 +43,17 @@ export class View {
     s.camera.far = 420;
     s.bias = -0.0003;
     s.normalBias = 0.035;
-    this.setQuality("standard");
-  }
-
-  setQuality(q: Quality): void {
-    this.quality = q;
-    this.maxRatio = q === "light" ? 1.25 : q === "standard" ? 2 : 2;
-    this.scale = 1;
-    const size = q === "light" ? 1536 : q === "standard" ? 2048 : 4096;
-    if (this.sun.shadow.mapSize.x !== size) {
-      this.sun.shadow.mapSize.set(size, size);
-      this.sun.shadow.map?.dispose();
-      this.sun.shadow.map = null;
-    }
-    this.composer?.dispose();
-    this.composer = null;
-    if (q === "high") {
-      const t = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
-      const c = new EffectComposer(this.renderer, t);
-      c.addPass(new RenderPass(this.scene, this.camera));
-      c.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.16, 0.55, 1.0));
-      c.addPass(new OutputPass());
-      this.composer = c;
-    }
+    s.mapSize.setScalar(PHONE ? 2048 : 4096);
+    shared.uShadeFrom.value.set(NEAR_SHADE * 0.72, NEAR_SHADE * 0.95);
     this.resize();
   }
 
   resize(): void {
     const w = this.canvas.clientWidth || innerWidth;
     const h = this.canvas.clientHeight || innerHeight;
-    const ratio = Math.min(devicePixelRatio || 1, this.maxRatio) * this.scale;
+    const ratio = Math.min(devicePixelRatio || 1, 2) * this.scale;
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
-    this.composer?.setPixelRatio(ratio);
-    this.composer?.setSize(w, h);
     this.camera.aspect = w / Math.max(1, h);
     // Phones held upright need a taller view, or streets feel like tunnels.
     this.camera.fov = this.camera.aspect < 1 ? 74 : 62;
@@ -87,8 +64,11 @@ export class View {
     const s = (this.state = skyAt(date));
     const a = (this.atmosphere = atmosphereAt(s.sunElevation));
     this.sky.update(s, a, time);
-    this.scene.environment = this.sky.environment();
-    this.scene.environmentIntensity = a.ambient * (a.night > 0.5 ? 1.5 : 1);
+    // Light from the open sky, mostly neutral once it has bounced off everything else.
+    const l = a.zenith.r * 0.25 + a.zenith.g * 0.6 + a.zenith.b * 0.15 + a.horizon.g * 0.35;
+    this.hemi.color.copy(a.zenith).lerp(a.horizon, 0.5).lerp(new THREE.Color(l, l, l), 0.6);
+    this.hemi.groundColor.copy(this.hemi.color).multiply(new THREE.Color(0.5, 0.45, 0.38));
+    this.hemi.intensity = a.ambient * AMBIENT;
     this.renderer.toneMappingExposure = a.exposure;
     // Once the sun is down the same lamp becomes the moon.
     if (s.sunElevation > -1.5) {
@@ -103,6 +83,7 @@ export class View {
     if (this.lightDir.y < 0.03) this.lightDir.y = 0.03;
     this.lightDir.normalize();
     shared.uSunDir.value.copy(this.lightDir);
+    shared.uZenith.value.copy(a.zenith);
     shared.uFogNear.value.copy(a.horizon).multiplyScalar(0.94);
     shared.uFogSun.value.copy(a.horizon).lerp(a.glow, 0.7);
     shared.uFogDensity.value = a.night > 0.5 ? 0.00075 : 0.00042;
@@ -135,8 +116,7 @@ export class View {
     this.sky.time = time;
     shared.uTime.value = time;
     this.aimSun();
-    if (this.composer) this.composer.render();
-    else this.renderer.render(this.scene, this.camera);
+    this.renderer.render(this.scene, this.camera);
   }
 
   /** Trades resolution for smoothness when a phone cannot keep up, and gives it back when it can. */

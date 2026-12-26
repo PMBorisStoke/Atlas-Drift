@@ -83,6 +83,11 @@ export class WallPen {
   band(b: Band, look: Look): void {
     const wall = b.wall ?? look.wall;
     const open = b.open.filter((q) => q.at - q.w / 2 > 0.05 && q.at + q.w / 2 < this.len - 0.05).sort((a, c) => a.at - c.at);
+    if (!this.near) {
+      this.rect(0, b.y0, this.len, b.y1, wall);
+      for (const q of open) this.sketch(q, b, look);
+      return;
+    }
     let x = 0;
     for (const q of open) {
       const l = q.at - q.w / 2;
@@ -98,6 +103,15 @@ export class WallPen {
     }
     this.rect(x, b.y0, this.len, b.y1, wall);
     if (b.course) this.block(0, b.y1 - b.course, this.len, b.y1, 0, 0.06, look.lintelFinish ?? look.trim);
+  }
+
+  /** Far away, an opening is just its frame colour and a pane just proud of the wall. */
+  private sketch(q: Opening, b: Band, look: Look): void {
+    const l = q.at - q.w / 2, r = q.at + q.w / 2, s = b.y0 + q.sill, t = Math.min(s + q.h, b.y1 - 0.02);
+    if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, look.door, 0.02);
+    const e = q.kind === "shop" ? 0.12 : 0.09;
+    this.rect(l - e, s - e, r + e, t + e * 1.6, q.kind === "shop" ? look.shop ?? look.trim : look.trim, 0.02);
+    this.g.pane(this.p(l, s, 0.04), this.r, this.n, r - l, t - s, hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1, q.glass ?? (q.kind === "shop" ? 1 : 0));
   }
 
   private opening(q: Opening, l: number, r: number, s: number, t: number, look: Look, wall: Finish): void {

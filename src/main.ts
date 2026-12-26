@@ -1,7 +1,6 @@
 import "./style.css";
-import { loadTextures } from "./render/materials";
 import { atLocalHour, localClock } from "./render/sun";
-import { View, type Quality } from "./render/view";
+import { View } from "./render/view";
 import { Input } from "./player/input";
 import { Walker } from "./player/walker";
 import { loadSettings, Menu } from "./ui/menu";
@@ -15,9 +14,7 @@ const boot = document.getElementById("boot")!;
 const bar = boot.querySelector<HTMLElement>(".bar i")!;
 
 const phone = matchMedia("(pointer: coarse)").matches;
-const guess: Quality = phone ? "standard" : "high";
-const settings = loadSettings(guess);
-if (params.has("q")) settings.quality = params.get("q") as Quality;
+const settings = loadSettings();
 if (params.has("hour")) settings.hour = Number(params.get("hour"));
 
 const view = new View(canvas);
@@ -26,7 +23,6 @@ const walker = new Walker(world);
 const input = new Input(canvas, hud);
 const menu = new Menu(hud, PLACES, settings);
 view.onSky = (s, a) => world.setSky(s, a, view.shadeDirection);
-view.setQuality(settings.quality);
 
 let clockAt = -1e9;
 function refreshTime(now: number): void {
@@ -41,23 +37,33 @@ function refreshTime(now: number): void {
 }
 
 let queued = 0;
-menu.onChange = (s) => {
+menu.onChange = () => {
   cancelAnimationFrame(queued);
   queued = requestAnimationFrame((t) => refreshTime(t));
-  if (s.quality !== quality) view.setQuality((quality = s.quality));
 };
-let quality = settings.quality;
 menu.onToggle = (open) => input.setEnabled(!open);
-menu.onPlace = (p) => {
-  walker.place(p.x, p.z, p.heading, p.pitch);
-  world.settle(p.x, p.z);
+menu.onPlace = async (p) => {
+  boot.querySelector("p")!.textContent = p.name;
+  boot.classList.add("travel");
+  boot.classList.remove("done");
+  busy = true;
+  try {
+    await Promise.all([world.ready(p.x, p.z), new Promise((r) => setTimeout(r, 250))]);
+    walker.place(p.x, p.z, p.heading, p.pitch);
+    world.settle(p.x, p.z);
+  } catch {
+    menu.say("That place could not load. Check the connection and try again.");
+  }
+  busy = false;
+  boot.classList.add("done");
 };
 addEventListener("resize", () => view.resize());
 
+let busy = false;
 let last = 0;
 function frame(now: number): void {
   requestAnimationFrame(frame);
-  if (document.hidden) return;
+  if (document.hidden || busy) { last = now; return; }
   const raw = (now - last) / 1000;
   last = now;
   const dt = Math.min(raw, 0.05);
@@ -72,7 +78,7 @@ function frame(now: number): void {
 function hint(): void {
   const el = document.createElement("div");
   el.id = "hint";
-  el.textContent = phone ? "Left thumb walks, right thumb looks" : "W A S D to walk, drag to look, Shift to run";
+  el.textContent = phone ? "Left thumb walks, right thumb looks" : "Click to look around with the mouse. W A S D to walk, Shift to run";
   hud.append(el);
   const gone = () => { el.style.opacity = "0"; setTimeout(() => el.remove(), 900); removeEventListener("pointerdown", gone); removeEventListener("keydown", gone); };
   setTimeout(gone, 7000);
@@ -81,23 +87,21 @@ function hint(): void {
 }
 
 async function start(): Promise<void> {
-  const parts = [0, 0];
-  const show = () => { bar.style.transform = `scaleX(${parts[0] * 0.35 + parts[1] * 0.65})`; };
-  await Promise.all([
-    loadTextures(base, (f) => { parts[0] = f; show(); }),
-    world.load(base, (f) => { parts[1] = f; show(); }),
-  ]);
   const place = PLACES.find((p) => p.id === params.get("at")) ?? PLACES[0];
   const n = (k: string, d: number) => (params.has(k) ? Number(params.get(k)) : d);
-  walker.place(n("x", place.x), n("z", place.z), n("dir", place.heading), n("pitch", place.pitch));
+  const x = n("x", place.x), z = n("z", place.z);
+  await world.load(base, x, z, (f) => { bar.style.transform = `scaleX(${f})`; });
+  walker.place(x, z, n("dir", place.heading), n("pitch", place.pitch));
   refreshTime(0);
   world.settle(walker.x, walker.z);
   if (params.has("still")) {
     // Used by tools/shot.mjs: draw exactly when asked.
     (window as unknown as Record<string, unknown>).atlas = {
       view, world, walker,
-      shot: (x: number, z: number, dir: number, pitch: number, hour: number | null, y?: number) => {
+      shot: async (x: number, z: number, dir: number, pitch: number, hour: number | null, y?: number) => {
         settings.hour = hour;
+        await world.ready(x, z);
+        for (let i = 0; i < 40; i++) { world.update(x, z); await new Promise((r) => setTimeout(r, 15)); }
         walker.place(x, z, dir, pitch);
         world.settle(x, z);
         walker.apply(view.camera);

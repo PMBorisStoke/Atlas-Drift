@@ -18,24 +18,22 @@ export async function loadPack<M>(url: string): Promise<Pack<M>> {
   for (const [name, a] of Object.entries<{ type: keyof typeof TYPES; enc: string; shape: number[]; off: number; len: number }>(head.arrays)) {
     const at = 4 + n + a.off;
     out.shapes[name] = a.shape;
-    if (a.enc === "grid") {
-      const [rows, cols] = a.shape;
-      const size = rows * cols;
-      const lo = new Uint8Array(raw, at, size);
-      const hi = new Uint8Array(raw, at + size, size);
-      const v = new Uint16Array(size);
-      for (let j = 0, i = 0; j < rows; j++)
-        for (let k = 0; k < cols; k++, i++) {
-          const left = k ? v[i - 1] : 0;
-          const up = j ? v[i - cols] : 0;
-          const diag = k && j ? v[i - cols - 1] : 0;
-          v[i] = lo[i] + (hi[i] << 8) + left + up - diag;
-        }
-      out.arrays[name] = v;
-    } else {
+    if (a.enc === "raw") {
       const T = TYPES[a.type];
       out.arrays[name] = new T(raw, at, a.len / T.BYTES_PER_ELEMENT);
+      continue;
     }
+    const [rows, cols] = a.shape;
+    const size = rows * cols;
+    const lo = new Uint8Array(raw, at, size);
+    const hi = new Int8Array(raw, at + size, size);
+    const v = a.enc === "index" ? new Uint32Array(size) : new Int16Array(size);
+    if (a.enc === "grid")
+      for (let j = 0, i = 0; j < rows; j++)
+        for (let k = 0; k < cols; k++, i++) v[i] = lo[i] + hi[i] * 256 + (k ? v[i - 1] : 0) + (j ? v[i - cols] : 0) - (k && j ? v[i - cols - 1] : 0);
+    else if (a.enc === "delta") for (let i = 0; i < size; i++) v[i] = lo[i] + hi[i] * 256 + (i % cols ? v[i - 1] : 0);
+    else for (let i = 0, top = 0; i < size; i++) { v[i] = top - (lo[i] + hi[i] * 256); if (v[i] === top) top++; }
+    out.arrays[name] = v;
   }
   return out;
 }

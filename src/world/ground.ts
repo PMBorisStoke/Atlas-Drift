@@ -2,70 +2,66 @@ import * as THREE from "three";
 import { surfaceMaterial } from "../render/materials";
 import type { Pack } from "./pack";
 
-type Row = [number, number, number, number, number, number]; // origin x, z, first vertex, count, first index, count
-interface Meta { chunk: number; sheets: Record<string, Row[]> }
+type Row = [string, number, number, number, number, number, number]; // sheet, origin x, z, first vertex, count, first index, count
 
+const SIZE = 128;
 const CELL = 4;
 
 /** Streets, curbs, sidewalks, lots and paint baked by tools/ground.py, plus exact footing on them. */
 export class Streets {
   readonly group = new THREE.Group();
-  readonly cover: Uint8Array;
   private chunks = new Map<string, { ox: number; oz: number; pos: Int16Array; idx: Uint32Array; cells: Map<number, number[]> | null }>();
-  private size: number;
+  private mats: Record<string, THREE.Material> = { ground: surfaceMaterial(), paint: surfaceMaterial() };
 
-  constructor(pack: Pack<Meta>) {
-    this.size = pack.meta.chunk;
-    this.cover = pack.arrays.cover as Uint8Array;
-    const mats: Record<string, THREE.MeshStandardMaterial> = { ground: surfaceMaterial({ ground: true }), paint: surfaceMaterial({ ground: true }) };
-    mats.paint.polygonOffset = true;
-    mats.paint.polygonOffsetFactor = -2;
-    mats.paint.polygonOffsetUnits = -4;
-    for (const [name, rows] of Object.entries(pack.meta.sheets)) {
-      const P = pack.arrays[`${name}_p`] as Int16Array;
-      const A = pack.arrays[`${name}_a`] as Uint8Array;
-      const I = pack.arrays[`${name}_i`] as Uint32Array;
-      const n = P.length / 3;
-      for (const [ox, oz, v0, vn, i0, ni] of rows) {
-        const pos = new Int16Array(vn * 4);
-        const uv = new Float32Array(vn * 2);
-        const tint = new Uint8Array(vn * 4);
-        const layer = new Uint8Array(vn);
-        for (let i = 0; i < vn; i++) {
-          const s = v0 + i;
-          pos[i * 4] = P[s];
-          pos[i * 4 + 1] = P[n + s];
-          pos[i * 4 + 2] = P[2 * n + s];
-          uv[i * 2] = ox + P[s] / 100;
-          uv[i * 2 + 1] = oz + P[2 * n + s] / 100;
-          for (let k = 0; k < 4; k++) tint[i * 4 + k] = A[k * n + s];
-          layer[i] = A[4 * n + s];
-        }
-        const idx = I.slice(i0, i0 + ni);
-        const g = new THREE.BufferGeometry();
-        g.setAttribute("position", new THREE.BufferAttribute(pos, 4));
-        g.setAttribute("normal", new THREE.BufferAttribute(normals(pos, idx, uv), 4, true));
-        g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-        g.setAttribute("tint", new THREE.BufferAttribute(tint, 4, true));
-        g.setAttribute("layer", new THREE.BufferAttribute(layer, 1));
-        g.setIndex(new THREE.BufferAttribute(vn > 65535 ? idx : new Uint16Array(idx), 1));
-        g.computeBoundingSphere();
-        const m = new THREE.Mesh(g, mats[name]);
-        m.scale.setScalar(0.01);
-        m.position.set(ox, 0, oz);
-        m.receiveShadow = true;
-        m.renderOrder = name === "paint" ? 1 : 0;
-        m.matrixAutoUpdate = false;
-        m.updateMatrix();
-        this.group.add(m);
-        if (name === "ground") this.chunks.set(`${Math.floor(ox / this.size)},${Math.floor(oz / this.size)}`, { ox, oz, pos, idx, cells: null });
+  constructor() {
+    this.mats.paint.polygonOffset = true;
+    this.mats.paint.polygonOffsetFactor = -2;
+    this.mats.paint.polygonOffsetUnits = -4;
+  }
+
+  addTile(pack: Pack<{ ground: Row[] }>): void {
+    const { p: P, a: A, i: I } = pack.arrays;
+    if (!P) return;
+    const n = P.length / 3;
+    for (const [name, ox, oz, v0, vn, i0, ni] of pack.meta.ground) {
+      const pos = new Int16Array(vn * 4);
+      const uv = new Float32Array(vn * 2);
+      const tint = new Uint8Array(vn * 4);
+      const layer = new Uint8Array(vn);
+      for (let i = 0; i < vn; i++) {
+        const s = v0 + i;
+        pos[i * 4] = P[s];
+        pos[i * 4 + 1] = P[n + s];
+        pos[i * 4 + 2] = P[2 * n + s];
+        uv[i * 2] = ox + P[s] / 100;
+        uv[i * 2 + 1] = oz + P[2 * n + s] / 100;
+        for (let k = 0; k < 4; k++) tint[i * 4 + k] = A[k * n + s];
+        layer[i] = A[4 * n + s];
       }
+      const idx = Uint32Array.from(I.subarray(i0, i0 + ni), (v) => v - v0);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 4));
+      g.setAttribute("normal", new THREE.BufferAttribute(normals(pos, idx, uv), 4, true));
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      g.setAttribute("tint", new THREE.BufferAttribute(tint, 4, true));
+      g.setAttribute("layer", new THREE.BufferAttribute(layer, 1));
+      g.setIndex(new THREE.BufferAttribute(vn > 65535 ? idx : new Uint16Array(idx), 1));
+      g.computeBoundingSphere();
+      const m = new THREE.Mesh(g, this.mats[name]);
+      m.scale.setScalar(0.01);
+      m.position.set(ox, 0, oz);
+      m.receiveShadow = true;
+      m.renderOrder = name === "paint" ? 1 : 0;
+      m.matrixAutoUpdate = false;
+      m.updateMatrix();
+      this.group.add(m);
+      if (name === "ground") this.chunks.set(`${Math.floor(ox / SIZE)},${Math.floor(oz / SIZE)}`, { ox, oz, pos, idx, cells: null });
     }
   }
 
   /** Highest street surface at a point that is not above `from`, or NaN off the streets. */
   heightAt(x: number, z: number, from: number): number {
-    const c = this.chunks.get(`${Math.floor(x / this.size)},${Math.floor(z / this.size)}`);
+    const c = this.chunks.get(`${Math.floor(x / SIZE)},${Math.floor(z / SIZE)}`);
     if (!c) return NaN;
     c.cells ??= index(c.pos, c.idx);
     const px = (x - c.ox) * 100;

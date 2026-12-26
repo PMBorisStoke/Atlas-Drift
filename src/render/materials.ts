@@ -1,26 +1,25 @@
 import * as THREE from "three";
-import layerInfo from "../../public/tex/layers.json";
 
 /** Uniforms shared by every material, so one write updates the whole world. */
 export const shared = {
-  uAlbedo: { value: null as THREE.DataArrayTexture | null },
-  uDetail: { value: null as THREE.DataArrayTexture | null },
-  uTile: { value: layerInfo.map((l) => l[1] as number) },
   uTime: { value: 0 },
   uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+  uZenith: { value: new THREE.Color() },
   uFogNear: { value: new THREE.Color() },
   uFogSun: { value: new THREE.Color() },
   uFogDensity: { value: 0.0006 },
   /** 0 by day, 1 once the street lamps and windows are on. */
   uNight: { value: 0 },
-  /** Lamp irradiance baked on a grid: r = strength, g/b = direction to the lamps, a = lamp height. */
+  /** Lamplight baked on a grid: r = strength, g/b = direction to the lamps. */
   uLampMap: { value: null as THREE.Texture | null },
   uLampRect: { value: new THREE.Vector4(0, 0, 1, 1) },
-  uLampColor: { value: new THREE.Color("#ffc27a") },
-  /** Height of the sun's shadow edge over the whole map, for shade beyond the near shadow map. */
+  uLampColor: { value: new THREE.Color("#ffdfb8") },
+  /** Height of the sun's shadow edge around the player, for shade beyond the near shadow map. */
   uShade: { value: null as THREE.Texture | null },
   uShadeRect: { value: new THREE.Vector4(0, 0, 1, 1) },
   uShadeOn: { value: 0 },
+  /** Distance over which the sharp shadow map hands over to the coarse one. */
+  uShadeFrom: { value: new THREE.Vector2(48, 66) },
 };
 
 const blank = new THREE.DataTexture(new Uint8Array([0, 128, 128, 0]), 1, 1);
@@ -28,44 +27,10 @@ blank.needsUpdate = true;
 shared.uLampMap.value = blank;
 shared.uShade.value = blank;
 
-export async function loadTextures(base: string, onProgress: (f: number) => void): Promise<void> {
-  const size = 512;
-  const n = layerInfo.length;
-  const albedo = new Uint8Array(size * size * 4 * n);
-  const detail = new Uint8Array(size * size * 4 * n);
-  let done = 0;
-  const one = async (prefix: string, layer: number, into: Uint8Array) => {
-    const blob = await (await fetch(`${base}tex/${prefix}_${layer}.webp`)).blob();
-    const bmp = await createImageBitmap(blob, { colorSpaceConversion: "none", premultiplyAlpha: "none" });
-    const c = document.createElement("canvas");
-    c.width = c.height = size;
-    const ctx = c.getContext("2d", { willReadFrequently: true })!;
-    ctx.drawImage(bmp, 0, 0);
-    into.set(ctx.getImageData(0, 0, size, size).data, layer * size * size * 4);
-    bmp.close();
-    onProgress(++done / (n * 2));
-  };
-  const jobs: Promise<void>[] = [];
-  for (let i = 0; i < n; i++) jobs.push(one("a", i, albedo), one("n", i, detail));
-  await Promise.all(jobs);
-  const make = (data: Uint8Array) => {
-    const t = new THREE.DataArrayTexture(data as Uint8Array<ArrayBuffer>, size, size, n);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.minFilter = THREE.LinearMipmapLinearFilter;
-    t.magFilter = THREE.LinearFilter;
-    t.generateMipmaps = true;
-    t.anisotropy = 8;
-    t.needsUpdate = true;
-    return t;
-  };
-  shared.uAlbedo.value = make(albedo);
-  shared.uDetail.value = make(detail);
-}
-
 const COMMON = /* glsl */ `
-uniform vec3 uSunDir; uniform vec3 uFogNear; uniform vec3 uFogSun; uniform float uFogDensity;
+uniform vec3 uSunDir,uFogNear,uFogSun,uZenith; uniform float uFogDensity;
 uniform float uNight; uniform sampler2D uLampMap; uniform vec4 uLampRect; uniform vec3 uLampColor;
-uniform sampler2D uShade; uniform vec4 uShadeRect; uniform float uShadeOn;
+uniform sampler2D uShade; uniform vec4 uShadeRect; uniform float uShadeOn; uniform vec2 uShadeFrom;
 varying vec3 vWorld;
 float hash12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
@@ -78,11 +43,11 @@ vec3 lampLight(vec3 p, vec3 n){
   vec2 d=l.gb*2.-1.;
   vec3 dir=normalize(vec3(d.x,.75,d.y));
   float lam=max(dot(n,dir)*.75+.25,0.);
-  return uLampColor*(l.r*l.r*4.*lam*uNight);
+  return uLampColor*(l.r*l.r*4.*lam*uNight*exp(-max(p.y-cameraPosition.y-3.,0.)*.12));
 }
 float farShade(vec3 p){
   if(uShadeOn<.5) return 1.;
-  float far=smoothstep(48.,66.,distance(p,cameraPosition));
+  float far=smoothstep(uShadeFrom.x,uShadeFrom.y,distance(p,cameraPosition));
   if(far<=0.) return 1.;
   vec2 uv=(p.xz+uSunDir.xz*1.6-uShadeRect.xy)/uShadeRect.zw;
   if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return 1.;
@@ -98,12 +63,55 @@ const FOG = /* glsl */ `
   gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(uFogNear,uFogSun,s),f); }
 `;
 
-/** Beyond the near shadow map the whole-map shade height takes over. */
+/** Beyond the near shadow map the coarse shade height takes over. */
 const LIGHTS = (() => {
   const src = THREE.ShaderChunk.lights_fragment_begin;
   const at = src.indexOf("RE_Direct( directLight", src.indexOf("NUM_DIR_LIGHTS > 0"));
   return `${src.slice(0, at)}directLight.color*=farShade(vWorld);\n${src.slice(at)}`;
 })();
+
+/**
+ * Every surface is drawn by these few lines instead of image files: brick courses, clapboards, paving
+ * and slates at their real size in metres. Patterns melt into their average colour before they can shimmer.
+ */
+const PATTERN = /* glsl */ `
+float line(float x,float w,float f){ // a stripe of half-width w at every whole x; f = size of a pixel in x
+  float d=.5-abs(fract(x)-.5); return mix(1.-smoothstep(w-f*.5,w+f*.5+1e-4,d),2.*w,clamp(f*2.-.35,0.,1.)); }
+float near(float f){ return 1.-clamp(f*2.-.3,0.,1.); } // 1 while single bricks are visible
+vec3 pattern(int L,vec2 m,vec3 c){
+  vec2 f=fwidth(m)+1e-5; vec2 q,g; float o,t;
+  float big=vnoise(m*.31)*.55+vnoise(m*.083+7.)*.45;
+  if(L<=1){ // brick, painted brick
+    q=m/vec2(.215,.0752); g=f/vec2(.215,.0752); o=floor(q.y); q.x+=.5*mod(o,2.);
+    t=hash12(vec2(floor(q.x),o)); float mor=max(line(q.y,.075,g.y),line(q.x,.026,g.x));
+    if(L==0) return mix(c*(1.+(t-.5)*.42*near(g.y))*(.93+.14*big),c*.45+vec3(.17,.155,.135),mor*.62);
+    return c*(1.-.13*mor)*(.95+.1*big); }
+  if(L==2){ q.y=m.y/.115; g.y=f.y/.115; t=fract(q.y); // clapboard: each board shades the one below
+    return c*mix(.93,(.9+.12*t)*(1.-.42*(1.-smoothstep(.0,.13+g.y,1.-t))),near(g.y)); }
+  if(L==4||L==5){ // cut stone, rubble
+    vec2 s=L==4?vec2(.92,.44):vec2(.52,.27); q=m/s; g=f/s; if(L==5) q+=(vec2(vnoise(m*2.3),vnoise(m*2.3+9.))-.5)*.7;
+    o=floor(q.y); q.x+=.5*mod(o,2.)+hash12(vec2(o,3.))*.3; t=hash12(vec2(floor(q.x),o));
+    float mor=max(line(q.y,.02,g.y),line(q.x,.01,g.x)); float k=L==4?.12:.42;
+    return c*(1.+(t-.5)*k*near(g.y))*(1.-mor*(L==4?.34:.5))*(.94+.12*big); }
+  if(L==6){ q=m/1.52; g=f/1.52; t=hash12(floor(q)); // concrete walks, scored in slabs
+    return c*(1.+(t-.5)*.08*near(max(g.x,g.y)))*(1.-.3*max(line(q.x,.007,g.x),line(q.y,.007,g.y)))*(.92+.16*big); }
+  if(L==7){ q=m/vec2(.2,.1); g=f/vec2(.2,.1); o=floor(q.y); q.x+=.5*mod(o,2.); t=hash12(vec2(floor(q.x),o)); // brick paving
+    return c*(1.+(t-.5)*.38*near(g.y))*(1.-.36*max(line(q.y,.05,g.y),line(q.x,.025,g.x)))*(.92+.16*big); }
+  if(L==8){ t=vnoise(m*31.)*near(max(f.x,f.y)*31.); return c*(.95+.06*t)*(.88+.24*big); } // asphalt
+  if(L==9){ q=m/vec2(.27,.2); g=f/vec2(.27,.2); o=floor(q.y); q.x+=.5*mod(o,2.); t=hash12(vec2(floor(q.x),o)); // shingles and slate
+    return c*(1.+(t-.5)*.3*near(g.y))*(1.-.32*max(line(q.y,.06,g.y),line(q.x,.03,g.x)))*(.93+.14*big); }
+  if(L==10){ return c*(1.-.36*line(m.x/.42,.055,f.x/.42)+.12*line(m.x/.42+.08,.05,f.x/.42)); } // standing seam
+  if(L==11||L==12){ // grass, leaf litter
+    float p=max(f.x,f.y); float a=vnoise(m*1.3)*near(p*1.3),b=vnoise(m*vec2(17.,11.))*near(p*17.);
+    float e=vnoise(m*.027+3.);
+    if(L==11) return c*(.8+.26*big+.1*a+.12*b)*mix(vec3(1.09,1.02,.84),vec3(.92,1.,.95),e);
+    return c*(.72+.3*big+.16*a+.36*b); }
+  if(L==13){ o=floor(m.y/.14); return c*(.88+.2*hash12(vec2(o,1.))*near(f.y/.14))*(1.-.4*line(m.y/.14,.04,f.y/.14)); } // boards
+  if(L==14){ return c*(.86+.18*big+.18*vnoise(m*23.)*near(max(f.x,f.y)*23.)); } // gravel
+  if(L==15){ return c*(.68+.5*big+.22*vnoise(m*5.)*near(max(f.x,f.y)*5.)); } // boulders
+  return c*(.96+.08*big);
+}
+`;
 
 type Shader = Parameters<THREE.Material["onBeforeCompile"]>[0];
 
@@ -125,8 +133,8 @@ function patchCommon(s: Shader): void {
 }
 
 /** The one opaque material used for streets, buildings, terrain and monuments. */
-export function surfaceMaterial(opts: { ground?: boolean; doubleSide?: boolean } = {}): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide });
+export function surfaceMaterial(): THREE.MeshLambertMaterial {
+  const m = new THREE.MeshLambertMaterial();
   m.onBeforeCompile = (s) => {
     patchCommon(s);
     s.vertexShader = s.vertexShader
@@ -135,53 +143,24 @@ export function surfaceMaterial(opts: { ground?: boolean; doubleSide?: boolean }
         varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;`)
       .replace("#include <uv_vertex>", `vTint=vec4(tint.rgb*tint.rgb,tint.a*tint.a); vMet=uv; vLayer=layer;`);
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", `#include <common>
-        uniform mediump sampler2DArray uAlbedo; uniform mediump sampler2DArray uDetail; uniform float uTile[${layerInfo.length}];
-        varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;
-        vec3 gN; float gR;`)
-      .replace("#include <map_fragment>", `
-        int L=int(vLayer+.5);
-        vec2 st=vMet/uTile[L];
-        vec3 a=texture(uAlbedo,vec3(st,vLayer)).rgb;
-        vec3 dt=texture(uDetail,vec3(st,vLayer)).rgb;
-        ${opts.ground ? `
-        // A second, rotated, larger sample breaks up the repeat on big open ground.
-        if(L==11||L==12||L==8||L==14||L==15){
-          vec2 s2=mat2(.8,.6,-.6,.8)*st*.37;
-          float k=smoothstep(.35,.65,vnoise(vMet*.35));
-          a=mix(a,texture(uAlbedo,vec3(s2,vLayer)).rgb,k*.75);
-          dt=mix(dt,texture(uDetail,vec3(s2,vLayer)).rgb,k*.75);
-        }` : ""}
-        a=a*a*4.;
-        float macro=vnoise(vMet*.23)*.6+vnoise(vMet*.061+7.)*.4;
-        diffuseColor.rgb=vTint.rgb*a*(.86+.28*macro);
-        ${opts.ground ? "if(L==11){ diffuseColor.rgb*=mix(vec3(1.12,1.02,.8),vec3(.88,1.,.92),smoothstep(.3,.7,vnoise(vMet*.09+31.))); }" : ""}
-        gR=dt.b; gN=vec3(dt.rg*2.-1.,0.); gN.z=sqrt(max(1.-dot(gN.xy,gN.xy),.05));`)
-      .replace("#include <roughnessmap_fragment>", `float roughnessFactor=clamp(gR,.25,1.);`)
-      .replace("#include <normal_fragment_maps>", `
-        { vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(vMet),s1=dFdy(vMet);
-          vec3 q1p=cross(q1,normal),q0p=cross(normal,q0);
-          vec3 T=q1p*s0.x+q0p*s1.x, B=q1p*s0.y+q0p*s1.y;
-          float det=max(dot(T,T),dot(B,B)); float sc=det==0.?0.:inversesqrt(det);
-          float fade=1.-smoothstep(25.,90.,length(vViewPosition));
-          normal=normalize(T*(gN.x*sc*fade)+B*(gN.y*sc*fade)+normal*gN.z); }`)
+      .replace("//more", `varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;\n${PATTERN}`)
+      .replace("#include <map_fragment>", `diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb);`)
       .replace("#include <aomap_fragment>", `
-        reflectedLight.indirectDiffuse*=vTint.a; reflectedLight.indirectSpecular*=vTint.a;
-        { vec3 wn=inverseTransformDirection(normal,viewMatrix);
-          reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,wn)*mix(.5,1.,vTint.a); }`);
+        reflectedLight.indirectDiffuse*=vTint.a;
+        reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,inverseTransformDirection(normal,viewMatrix))*mix(.5,1.,vTint.a);`);
   };
-  m.customProgramCacheKey = () => `surface${opts.ground ? "G" : ""}`;
+  m.customProgramCacheKey = () => "surface";
   return m;
 }
 
 /**
- * Window glass. Reflects the sky by day and shows a small furnished room behind the pane by
- * intersecting a box in the shader, so windows have depth without any extra geometry.
+ * Window glass. Mirrors the sky by day and shows a small room behind the pane by intersecting a box in
+ * the shader, so windows have depth without any extra geometry.
  * attribute win: x,y = position on the pane in metres from its lower left, z = pane width, w = pane height
- * attribute room: x = seed, y = kind (0 house, 1 shop, 2 dark), z,w = unused
+ * attribute room: x = seed, y = kind (0 house, 1 shop, 2 never lit)
  */
-export function glassMaterial(): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ color: 0x0b0e10, roughness: 0.07, metalness: 0, envMapIntensity: 1.25 });
+export function glassMaterial(): THREE.MeshLambertMaterial {
+  const m = new THREE.MeshLambertMaterial({ color: 0x0b0e10 });
   m.onBeforeCompile = (s) => {
     patchCommon(s);
     s.vertexShader = s.vertexShader
@@ -191,7 +170,7 @@ export function glassMaterial(): THREE.MeshStandardMaterial {
     s.fragmentShader = s.fragmentShader
       .replace("//more", `
         varying vec4 vWin; flat varying vec2 vRoom; varying vec3 vWN;
-        vec3 roomColor(out float lit){
+        vec3 glass(){
           vec3 N=normalize(vWN), R=normalize(cross(vec3(0,1,0),N));
           vec3 v=normalize(vWorld-cameraPosition);
           vec3 d=vec3(dot(v,R),v.y,-dot(v,N));
@@ -202,46 +181,38 @@ export function glassMaterial(): THREE.MeshStandardMaterial {
           vec3 t3=(mix(lo,hi,step(0.,d))-o)/(d+sign(d)*1e-4+1e-6);
           float t=min(t3.x,min(t3.y,t3.z)); vec3 h=o+d*t;
           float s1=hash12(vec2(vRoom.x,1.7)), s2=hash12(vec2(vRoom.x,5.1)), s3=hash12(vec2(vRoom.x,9.4));
-          vec3 wall=mix(vec3(.55,.48,.38),mix(vec3(.42,.5,.48),vec3(.6,.55,.5),s2),s1);
-          vec3 c=wall;
+          vec3 wall=mix(vec3(.55,.48,.38),mix(vec3(.42,.5,.48),vec3(.6,.55,.5),s2),s1), c=wall;
           if(t==t3.y) c=d.y>0.?vec3(.75):mix(vec3(.2,.12,.07),vec3(.25,.2,.17),s3);
-          else if(t==t3.z){ // back wall: shelves in shops, a picture or doorway in houses
-            vec2 q=h.xy;
-            if(shop>.5){ float sh=step(.12,fract(q.y*1.7)); float item=hash12(floor(vec2(q.x*4.,q.y*1.7))+vRoom.x);
-              c=mix(vec3(.12,.08,.05),mix(wall,vec3(item,hash12(vec2(item,2.)),hash12(vec2(item,3.)))*.7,step(.3,item)),sh); }
-            else { vec2 e=abs(q-vec2(vWin.z*s2,vWin.w*.62)); if(e.x<.35&&e.y<.28) c=e.x>.3||e.y>.23?vec3(.15,.1,.06):vec3(.3,.36,.34)*(.6+s3); }
-          }
-          float fall=1.-.55*h.z/depth;
-          // Curtains and blinds: closer to the glass, so no parallax.
+          else if(t==t3.z&&shop>.5) c=wall*mix(.35,.55+.45*hash12(floor(vec2(h.x*3.,h.y*1.7))+vRoom.x),step(.1,fract(h.y*1.7)));
+          c*=1.-.55*h.z/depth;
+          // Curtains and blinds sit against the glass.
           float cur=0.; vec3 cc=mix(vec3(.72,.7,.64),vec3(.62,.58,.5),s2);
           if(shop<.5){
-            float side=mix(.14,.3,s1); float f=vWin.x/vWin.z;
-            float ed=min(f,1.-f); if(s3<.72&&ed<side) cur=.92*(.8+.2*sin(f*vWin.z*42.));
-            if(s2>.45&&vWin.y>vWin.w*(1.-.55*s1)){ cur=.95; cc=vec3(.74,.72,.66)*(.9+.1*step(.5,fract(vWin.y*14.))); }
+            float e=vWin.x/vWin.z; if(s3<.72&&min(e,1.-e)<mix(.14,.3,s1)) cur=.9;
+            if(s2>.45&&vWin.y>vWin.w*(1.-.55*s1)) cur=.95;
           }
-          float on=step(mix(.55,.18,shop),hash12(vec2(vRoom.x,uNight>.5?3.3:8.8)));
-          if(vRoom.y>1.5) on=0.;
-          lit=on;
+          float on=step(mix(.55,.18,shop),hash12(vec2(vRoom.x,3.3)))*step(vRoom.y,1.5);
           vec3 lamp=mix(vec3(1.,.72,.42),vec3(1.,.84,.62),shop);
-          vec3 day=c*fall*.10, night=c*fall*lamp*on*1.5+c*.006;
-          vec3 inside=mix(day,night,uNight);
-          vec3 cloth=mix(cc*.24,cc*(lamp*on*.8+.02),uNight);
-          return mix(inside,cloth,cur);
+          vec3 inside=mix(mix(c*.1,cc*.24,cur),mix(c*(lamp*on*1.4+.006),cc*(lamp*on*.8+.02),cur),uNight);
+          // Reflection: sky above, a soft dark line of rooftops below. Old panes are never quite flat.
+          vec3 r=reflect(v,normalize(N+(vec3(vnoise(vWin.xy*2.+vRoom.x*9.),vnoise(vWin.xy*2.+vRoom.x*17.),.5)-.5)*.05));
+          vec3 sky=mix(uFogNear,uZenith,pow(max(r.y,0.),.5));
+          sky=mix(uFogNear*mix(.22,.5,uNight),sky,smoothstep(.1,.24,r.y+.09*vnoise(r.xz*5.)));
+          sky+=uFogSun*pow(max(dot(r,uSunDir),0.),220.)*5.*(1.-uNight);
+          float fr=.1+.9*pow(1.-max(-dot(v,N),0.),4.);
+          return mix(inside,sky,fr);
         }`)
-      .replace("#include <emissivemap_fragment>", `float lit; totalEmissiveRadiance+=roomColor(lit);`)
-      .replace("#include <normal_fragment_maps>", `
-        { // Old glass is never perfectly flat, so reflections wobble a little from pane to pane.
-          vec2 w=vec2(vnoise(vWin.xy*2.3+vRoom.x*9.),vnoise(vWin.xy*2.3+vRoom.x*17.))-.5;
-          normal=normalize(normal+(viewMatrix*vec4(w.x,w.y*.6,w.x,0.)).xyz*.045); }`);
+      .replace("#include <emissivemap_fragment>", `totalEmissiveRadiance+=glass();`);
   };
   m.customProgramCacheKey = () => "glass";
   return m;
 }
 
-/** Instanced or plain material with ordinary attributes that still gets our fog, lamps and far shade. */
+/** An ordinary material that still gets our fog, lamps and far shade. */
 export function dressed<T extends THREE.Material>(m: T, key: string, extra?: (s: Shader) => void): T {
   m.onBeforeCompile = (s) => {
     patchCommon(s);
+    s.fragmentShader = s.fragmentShader.replace("#include <aomap_fragment>", `reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,vec3(0.,.6,0.))*.7;`);
     extra?.(s);
   };
   m.customProgramCacheKey = () => key;

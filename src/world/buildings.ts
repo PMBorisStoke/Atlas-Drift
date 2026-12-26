@@ -15,20 +15,21 @@ export interface Solid {
   part: Part; ring: V2[]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero;
 }
 
-const CHUNK = 96;
-const NEAR = 105;
+const CHUNK = 128;
+const NEAR = matchMedia("(pointer: coarse)").matches ? 55 : 85;
 
 export class Buildings {
   readonly group = new THREE.Group();
-  readonly solids: Solid[];
+  readonly solids: Solid[] = [];
   private chunks: { x: number; z: number; r: number; solids: Solid[]; far?: THREE.Group; near?: THREE.Group }[] = [];
   private wall = surfaceMaterial();
   private glass = glassMaterial();
 
-  constructor(parts: Part[]) {
-    this.solids = parts.map(solid);
+  addTile(parts: Part[]): Solid[] {
+    const fresh = parts.map(solid);
     const map = new Map<string, Solid[]>();
-    for (const s of this.solids) {
+    for (const s of fresh) {
+      this.solids.push(s);
       const k = `${Math.floor(s.cx / CHUNK)},${Math.floor(s.cz / CHUNK)}`;
       if (!map.has(k)) map.set(k, []);
       map.get(k)!.push(s);
@@ -38,6 +39,8 @@ export class Buildings {
       const z = list.reduce((a, s) => a + s.cz, 0) / list.length;
       this.chunks.push({ x, z, r: Math.max(...list.map((s) => Math.hypot(s.cx - x, s.cz - z) + Math.sqrt(s.area))), solids: list });
     }
+    this.grid = null;
+    return fresh;
   }
 
   /** Visits roof heights on a grid. */
@@ -169,7 +172,7 @@ function clip(poly: V2[], a: number, b: number, c: number): V2[] { // keep a·x 
   return out;
 }
 
-const BRICKS = ["#8a4636", "#7d3f33", "#94503d", "#a05a45", "#74382e", "#8f4b3f"];
+const BRICKS = ["#8a5546", "#7d4f43", "#945f4c", "#9c6a55", "#744a40", "#8b594c"];
 const SIDING = ["#e4e0d4", "#efece2", "#d9d2bd", "#c3cbc8", "#a9b6b4", "#d8c9a4", "#b7b9ae", "#8d9ba0"];
 const TRIMS = ["#ece8dc", "#e7e2d2", "#3c4a41", "#5b2f2a", "#dcd6c6"];
 const DOORS = ["#5a2321", "#27403a", "#1f2a3a", "#6a4a2c", "#2c2c2c", "#7b2d26"];

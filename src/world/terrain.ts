@@ -4,7 +4,7 @@ import { Mat, rgb } from "../render/mesh";
 import { surfaceMaterial } from "../render/materials";
 import type { Pack } from "./pack";
 
-interface Meta { x0: number; z0: number; step: number; scale: number }
+interface Meta { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number }
 
 const CELLS = 64; // per chunk side, so 128 m chunks
 const LODS = [1, 2, 4, 8];
@@ -18,17 +18,57 @@ export class Terrain {
   readonly meta: Meta;
   readonly h: Float32Array;
   /** 1 where baked streets replace the terrain, 2 where they lie on top and the terrain ducks under. */
-  private cover: Uint8Array | null = null;
+  private cover: Uint8Array;
+  private stale: THREE.BufferGeometry[] = [];
   tint: (x: number, z: number, out: number[]) => void = (_x, _z, out) => { [out[0], out[1], out[2]] = rgb("#6f8a45"); out[3] = Mat.Grass; };
   private chunks: { cx: number; cz: number; mesh: THREE.Mesh; lod: number; geo: (THREE.BufferGeometry | null)[] }[] = [];
-  private mat = surfaceMaterial({ ground: true });
+  private mat = surfaceMaterial();
 
+  /** Starts from the coarse grid of the whole area; tiles sharpen it as they arrive. */
   constructor(pack: Pack<Meta>) {
     this.meta = pack.meta;
-    [this.rows, this.cols] = pack.shapes.h;
-    const src = pack.arrays.h;
-    this.h = new Float32Array(src.length);
-    for (let i = 0; i < src.length; i++) this.h[i] = src[i] * this.meta.scale;
+    this.cols = pack.meta.cols;
+    this.rows = pack.meta.rows;
+    this.h = new Float32Array(this.cols * this.rows);
+    this.cover = new Uint8Array(this.cols * this.rows);
+    const src = pack.arrays.h, [r, c] = pack.shapes.h, k = 8;
+    for (let j = 0; j < this.rows; j++) {
+      const v = Math.min(r - 1.001, j / k), j0 = Math.floor(v), q = v - j0;
+      for (let i = 0; i < this.cols; i++) {
+        const u = Math.min(c - 1.001, i / k), i0 = Math.floor(u), p = u - i0, a = j0 * c + i0;
+        this.h[j * this.cols + i] = ((src[a] * (1 - p) + src[a + 1] * p) * (1 - q) + (src[a + c] * (1 - p) + src[a + c + 1] * p) * q) * this.meta.scale;
+      }
+    }
+    const span = CELLS * this.meta.step;
+    for (let j = 0; j < Math.floor((this.rows - 1) / CELLS); j++)
+      for (let i = 0; i < Math.floor((this.cols - 1) / CELLS); i++) {
+        const mesh = new THREE.Mesh(undefined, this.mat);
+        mesh.receiveShadow = true;
+        mesh.visible = false;
+        this.group.add(mesh);
+        this.chunks.push({ cx: this.meta.x0 + (i + 0.5) * span, cz: this.meta.z0 + (j + 0.5) * span, mesh, lod: -1, geo: [null, null, null, null] });
+      }
+  }
+
+  /** Puts a tile's full-detail heights in place. */
+  addTile(ti: number, tj: number, pack: Pack): void {
+    const n = this.meta.tile / this.meta.step;
+    const [rows, cols] = pack.shapes.h;
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const k = (tj * n + j) * this.cols + ti * n + i;
+        this.h[k] = pack.arrays.h[j * cols + i] * this.meta.scale;
+        this.cover[k] = pack.arrays.cover[j * cols + i];
+      }
+    const x = this.meta.x0 + ti * this.meta.tile, z = this.meta.z0 + tj * this.meta.tile, t = this.meta.tile;
+    for (const c of this.chunks) if (c.cx > x - 100 && c.cz > z - 100 && c.cx < x + t + 100 && c.cz < z + t + 100) this.reset(c);
+  }
+
+  private reset(c: Terrain["chunks"][number]): void {
+    c.geo.forEach((g, i) => { if (g && i !== c.lod) g.dispose(); });
+    if (c.lod >= 0) this.stale.push(c.mesh.geometry); // stays on screen until its replacement is built
+    c.geo = [null, null, null, null];
+    c.lod = -1;
   }
 
   heightAt(x: number, z: number): number {
@@ -52,24 +92,10 @@ export class Terrain {
     return x > x0 + margin && z > z0 + margin && x < x0 + (this.cols - 1) * step - margin && z < z0 + (this.rows - 1) * step - margin;
   }
 
-  build(opts: { cover?: Uint8Array; tint?: Terrain["tint"] } = {}): void {
-    if (opts.cover) this.cover = opts.cover;
-    if (opts.tint) this.tint = opts.tint;
-    const span = CELLS * this.meta.step;
-    for (let j = 0; j < Math.floor((this.rows - 1) / CELLS); j++)
-      for (let i = 0; i < Math.floor((this.cols - 1) / CELLS); i++) {
-        const mesh = new THREE.Mesh(undefined, this.mat);
-        mesh.receiveShadow = true;
-        mesh.visible = false;
-        this.group.add(mesh);
-        this.chunks.push({ cx: this.meta.x0 + (i + 0.5) * span, cz: this.meta.z0 + (j + 0.5) * span, mesh, lod: -1, geo: [null, null, null, null] });
-      }
-  }
-
   /** Repaints the ground, for a change of season. */
   setTint(tint: Terrain["tint"]): void {
     this.tint = tint;
-    for (const c of this.chunks) { c.geo.forEach((g) => g?.dispose()); c.geo = [null, null, null, null]; c.lod = -1; c.mesh.visible = false; }
+    for (const c of this.chunks) this.reset(c);
   }
 
   /** Builds at most `budget` chunk meshes per call so walking never hitches. */
@@ -87,6 +113,8 @@ export class Terrain {
         if (left-- <= 0) return false;
         c.geo[want] = this.chunk(c.cx, c.cz, LODS[want]);
       }
+      const old = this.stale.indexOf(c.mesh.geometry);
+      if (old >= 0) this.stale.splice(old, 1)[0].dispose();
       c.mesh.geometry = c.geo[want]!;
       c.lod = want;
       c.mesh.visible = c.geo[want]!.index!.count > 0;
@@ -114,7 +142,7 @@ export class Terrain {
       const gj = j0 + j * s;
       const x = x0 + gi * step;
       const z = z0 + gj * step;
-      const under = this.cover?.[gj * this.cols + gi] ?? 0;
+      const under = this.cover[clamp(gj, 0, this.rows - 1) * this.cols + clamp(gi, 0, this.cols - 1)];
       pos.set([x, at(gi, gj) - drop - (under === 2 ? 0.14 + 0.08 * (s - 1) : 0), z], k * 3);
       const dx = (at(gi - 1, gj) - at(gi + 1, gj)) / (2 * step);
       const dz = (at(gi, gj - 1) - at(gi, gj + 1)) / (2 * step);
