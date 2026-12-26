@@ -151,4 +151,7 @@ const PENNSYLVANIA_HALL = redrawn(-270, -452.5, -1, 29.8, look(finish(Mat.Painte
   p.lathe(M, cv, [[3.11, 22.25], [3.2, 22.25], [3.2, 22.33], [3.11, 22.33]], NIGHT, 24); p.post(M, cv, 21.3, 27.5, 0.09, WHITE);
 });
 
-export const TOWN: Record<string, Hero> = { w453171438: STATION, w776604892: COURTHOUSE, w369365253: WADE, w817733974: DOBBIN, w451729114: SHRIVER, w451707951: FARNSWORTH, w777729852: PENNSYLVANIA_HALL };
+/** White-painted brick beside the station, seen in the station photographs; its window layout is not measured. */
+const MAJESTIC: Hero = { look: look(finish(Mat.PaintedBrick, "#e9e7e1"), { lintel: "stone", lintelFinish: P("#dcdad2"), cornice: 0.5, panes: TWO }) };
+
+export const TOWN: Record<string, Hero> = { w785779503: MAJESTIC, w453171438: STATION, w776604892: COURTHOUSE, w369365253: WADE, w817733974: DOBBIN, w451729114: SHRIVER, w451707951: FARNSWORTH, w777729852: PENNSYLVANIA_HALL };
