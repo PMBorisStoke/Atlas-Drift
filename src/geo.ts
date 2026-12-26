@@ -1,62 +1,40 @@
+/**
+ * World frame: metres, x = east, y = up, z = south. The origin is the centre of Lincoln Square.
+ * tools/ uses the same transverse Mercator (see tools/frame.py), so everything lines up to the centimetre.
+ */
+export const ORIGIN = { lat: 39.8309, lon: -77.2311 };
+
 const DEG = Math.PI / 180;
+const A = 6378137;
+const F = 1 / 298.257223563;
+const E2 = F * (2 - F);
 
-export interface LocalOrigin {
-  lng: number;
-  lat: number;
-  metersPerDegLng: number;
+const phi0 = ORIGIN.lat * DEG;
+const w0 = 1 - E2 * Math.sin(phi0) ** 2;
+const M = (A * (1 - E2)) / Math.pow(w0, 1.5);
+const P = (A / Math.sqrt(w0)) * Math.cos(phi0);
+
+/** Local tangent approximation, good to a few centimetres over the few kilometres we cover. */
+export function toLocal(lat: number, lon: number): { x: number; z: number } {
+  const dLat = (lat - ORIGIN.lat) * DEG;
+  const dLon = (lon - ORIGIN.lon) * DEG;
+  const x = P * dLon * (1 - Math.tan(phi0) * dLat);
+  const north = M * dLat + 0.5 * P * Math.sin(phi0) * dLon * dLon;
+  return { x, z: -north };
 }
 
-export function makeOrigin(lng: number, lat: number): LocalOrigin {
-  return { lng, lat, metersPerDegLng: 111320 * Math.max(0.2, Math.cos(lat * DEG)) };
+/** Repeatable pseudo-random number in [0,1) from integers. */
+export function hash(a: number, b = 0, c = 0): number {
+  let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 2147483647)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
 }
 
-export function toLocal(origin: LocalOrigin, lng: number, lat: number): { x: number; z: number } {
-  return {
-    x: (lng - origin.lng) * origin.metersPerDegLng,
-    z: -(lat - origin.lat) * 111320,
-  };
-}
-
-export function toLngLat(origin: LocalOrigin, x: number, z: number): { lng: number; lat: number } {
-  return {
-    lng: origin.lng + x / origin.metersPerDegLng,
-    lat: origin.lat - z / 111320,
-  };
-}
-
-export function lngLatToTile(lng: number, lat: number, z: number): { x: number; y: number } {
-  const n = 2 ** z;
-  const x = Math.floor(((lng + 180) / 360) * n);
-  const latRad = lat * DEG;
-  const y = Math.floor(((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n);
-  return { x: Math.max(0, Math.min(n - 1, x)), y: Math.max(0, Math.min(n - 1, y)) };
-}
-
-export function tileBounds(x: number, y: number, z: number): { west: number; south: number; east: number; north: number } {
-  const n = 2 ** z;
-  const west = (x / n) * 360 - 180;
-  const east = ((x + 1) / n) * 360 - 180;
-  const north = (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * 180) / Math.PI;
-  const south = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 1)) / n))) * 180) / Math.PI;
-  return { west, south, east, north };
-}
-
-export function hashId(id: number): number {
-  let x = id | 0;
-  x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
-  x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
-  return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
-}
-
-export function pointInPoly(x: number, z: number, pts: Array<{ x: number; z: number }>): boolean {
-  let inside = false;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const xi = pts[i].x;
-    const zi = pts[i].z;
-    const xj = pts[j].x;
-    const zj = pts[j].z;
-    const hit = zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi + 1e-12) + xi;
-    if (hit) inside = !inside;
-  }
-  return inside;
-}
+export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const smooth = (a: number, b: number, v: number) => {
+  const t = clamp((v - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+export const damp = (a: number, b: number, rate: number, dt: number) => lerp(a, b, 1 - Math.exp(-rate * dt));

@@ -1,212 +1,122 @@
 import "./style.css";
-import { DESTINATIONS, defaultQuality, type Destination, type Quality } from "./data";
-import { GameAudio } from "./audio";
-import { GameView } from "./gameView";
-import { InputController } from "./input";
-import { searchPlaces, type SearchHit } from "./search";
-import { lookForMode, type TimeMode } from "./solar";
-import { loadSave, writeSave, type SaveState } from "./storage";
-import { GameUI } from "./ui";
-import { EYE_HEIGHT, haversine, stepWalk, type WalkState } from "./walk";
-import type { TimeLook } from "./data";
+import { loadTextures } from "./render/materials";
+import { atLocalHour, localClock } from "./render/sun";
+import { View, type Quality } from "./render/view";
+import { Input } from "./player/input";
+import { Walker } from "./player/walker";
+import { loadSettings, Menu } from "./ui/menu";
+import { World, PLACES } from "./world/world";
 
-const save: SaveState = loadSave();
-const audio = new GameAudio();
-audio.muted = save.muted;
-
-const viewEl = document.getElementById("view") as HTMLCanvasElement;
-const hudEl = document.getElementById("hud")!;
-const boot = document.getElementById("boot")!;
-const bootFill = document.getElementById("boot-fill")!;
-const bootStatus = document.getElementById("boot-status")!;
-const bootStart = document.getElementById("boot-start") as HTMLButtonElement;
-
+const base = import.meta.env.BASE_URL;
 const params = new URLSearchParams(location.search);
-const start = DESTINATIONS.find((d) => d.id === params.get("dest")) ?? DESTINATIONS.find((d) => d.id === "gettysburg") ?? DESTINATIONS[0];
+const canvas = document.getElementById("view") as HTMLCanvasElement;
+const hud = document.getElementById("hud")!;
+const boot = document.getElementById("boot")!;
+const bar = boot.querySelector<HTMLElement>(".bar i")!;
 
-const walk: WalkState = {
-  lng: start.lng,
-  lat: start.lat,
-  alt: EYE_HEIGHT,
-  heading: start.heading,
-  lookPitch: start.lookPitch,
-  speed: 0,
-  ground: 0,
-};
+const phone = matchMedia("(pointer: coarse)").matches;
+const guess: Quality = phone ? "standard" : "high";
+const settings = loadSettings(guess);
+if (params.has("q")) settings.quality = params.get("q") as Quality;
+if (params.has("hour")) settings.hour = Number(params.get("hour"));
 
-let timeMode: TimeMode = save.time;
-const timeParam = params.get("time");
-if (timeParam === "live" || timeParam === "sunrise" || timeParam === "golden" || timeParam === "midday" || timeParam === "twilight" || timeParam === "night") {
-  timeMode = timeParam;
-}
-let quality: Quality = save.quality;
-if (!localStorage.getItem("atlas-drift-v2")) save.quality = defaultQuality();
-quality = save.quality;
-const qualityParam = params.get("quality");
-if (qualityParam === "ultra" || qualityParam === "high" || qualityParam === "balanced") quality = qualityParam;
+const view = new View(canvas);
+const world = new World(view.scene, phone);
+const walker = new Walker(world);
+const input = new Input(canvas, hud);
+const menu = new Menu(hud, PLACES, settings);
+view.onSky = (s, a) => world.setSky(s, a, view.shadeDirection);
+view.setQuality(settings.quality);
 
-let placeName = start.name;
-let look: TimeLook = lookForMode(timeMode, walk.lat, walk.lng);
-let lastSolarAt = 0;
-let lastSolarLng = walk.lng;
-let lastSolarLat = walk.lat;
-let last = performance.now();
-let started = false;
-let loading = false;
-
-const ui = new GameUI(hudEl);
-const input = new InputController(viewEl);
-const view = new GameView(viewEl);
-view.setQuality(quality);
-view.applyLook(look);
-
-function persist(): void {
-  save.time = timeMode;
-  save.quality = quality;
-  writeSave(save);
+let clockAt = -1e9;
+function refreshTime(now: number): void {
+  clockAt = now;
+  const real = new Date();
+  const date = settings.hour === null ? real : atLocalHour(real, settings.hour);
+  const text = localClock(date);
+  const m = text.match(/(\d+):(\d+)\s*(AM|PM)/i)!;
+  menu.setClock(text, (Number(m[1]) % 12) + (m[3].toUpperCase() === "PM" ? 12 : 0) + Number(m[2]) / 60, settings.hour === null);
+  view.setTime(date, now / 1000);
 }
 
-function refreshLook(): void {
-  look = lookForMode(timeMode, walk.lat, walk.lng);
-  lastSolarAt = performance.now();
-  lastSolarLng = walk.lng;
-  lastSolarLat = walk.lat;
-  view.applyLook(look);
-}
-
-function maybeRefreshLiveLook(): void {
-  if (timeMode !== "live") return;
-  const moved = haversine(walk.lng, walk.lat, lastSolarLng, lastSolarLat) > 25000;
-  if (moved || performance.now() - lastSolarAt > 60000) refreshLook();
-}
-
-async function loadWorld(lng: number, lat: number): Promise<void> {
-  loading = true;
-  bootStatus.textContent = "Building the 3D world…";
-  await view.world.load(lng, lat, quality, (s) => {
-    bootStatus.textContent = s;
-  });
-  const ground = view.world.heightAt(walk.lng, walk.lat);
-  walk.ground = ground;
-  walk.alt = ground + EYE_HEIGHT;
-  view.applyLook(look);
-  loading = false;
-}
-
-async function teleport(lng: number, lat: number, heading: number, dest?: Destination, name?: string, lookPitch?: number): Promise<void> {
-  walk.lng = lng;
-  walk.lat = lat;
-  walk.heading = heading;
-  walk.lookPitch = lookPitch ?? dest?.lookPitch ?? -4;
-  walk.speed = 0;
-  placeName = name ?? dest?.name ?? "Open ground";
-  refreshLook();
-  audio.whoosh();
-  boot.style.display = "grid";
-  bootStart.hidden = true;
-  await loadWorld(lng, lat);
-  boot.style.display = "none";
-}
-
-ui.onSearch = async (q) => {
-  try {
-    ui.setHits(await searchPlaces(q));
-  } catch {
-    ui.setHits([]);
-  }
+let queued = 0;
+menu.onChange = (s) => {
+  cancelAnimationFrame(queued);
+  queued = requestAnimationFrame((t) => refreshTime(t));
+  if (s.quality !== quality) view.setQuality((quality = s.quality));
 };
-ui.onPickHit = (hit: SearchHit) => {
-  ui.setHits([]);
-  void teleport(hit.lng, hit.lat, walk.heading, undefined, hit.name);
+let quality = settings.quality;
+menu.onToggle = (open) => input.setEnabled(!open);
+menu.onPlace = (p) => {
+  walker.place(p.x, p.z, p.heading, p.pitch);
+  world.settle(p.x, p.z);
 };
-ui.onFly = (dest) => {
-  void teleport(dest.lng, dest.lat, dest.heading, dest, dest.name, dest.lookPitch);
-};
-ui.onTime = (time) => {
-  timeMode = time;
-  persist();
-  refreshLook();
-};
-ui.onQuality = (q) => {
-  quality = q;
-  view.setQuality(q);
-  persist();
-  void loadWorld(walk.lng, walk.lat);
-};
-ui.onMenu = (open) => {
-  input.menuOpen = open;
-};
+addEventListener("resize", () => view.resize());
 
-window.addEventListener("resize", () => view.resize());
-
-function tick(now: number): void {
-  const dt = Math.min(0.05, (now - last) / 1000);
+let last = 0;
+function frame(now: number): void {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const raw = (now - last) / 1000;
   last = now;
-  const t = now / 1000;
-
-  if (started && !loading) {
-    const sample = input.sample();
-    sample.forward = Math.max(-1, Math.min(1, sample.forward + ui.stick.y));
-    sample.strafe = Math.max(-1, Math.min(1, sample.strafe + ui.stick.x));
-    sample.sprint = sample.sprint || ui.stick.sprint;
-
-    const prevLng = walk.lng;
-    const prevLat = walk.lat;
-    const ground = view.world.heightAt(walk.lng, walk.lat);
-    stepWalk(walk, sample, dt, ground);
-    if (view.world.blocked(walk.lng, walk.lat)) {
-      walk.lng = prevLng;
-      walk.lat = prevLat;
-      walk.speed = 0;
-    }
-    maybeRefreshLiveLook();
-
-    const dist = haversine(walk.lng, walk.lat, view.world.loadedLng, view.world.loadedLat);
-    if (dist > 520) void loadWorld(walk.lng, walk.lat);
-
-    view.setPose(walk);
-    view.update(t);
-    view.render();
-
-    ui.update(
-      {
-        place: placeName,
-        time: timeMode,
-        timeLabel: look.label,
-        menuOpen: ui.menuOpen,
-      },
-      save,
-    );
-  }
-
-  requestAnimationFrame(tick);
+  const dt = Math.min(raw, 0.05);
+  walker.step(input.sample(dt), dt);
+  walker.apply(view.camera);
+  if (now - clockAt > 30000) refreshTime(now);
+  world.update(walker.x, walker.z, now / 1000, view.camera);
+  if (raw < 0.25) view.adapt(raw);
+  view.render(now / 1000);
 }
 
-bootStart.addEventListener("click", () => {
-  audio.unlock();
-  started = true;
-  boot.style.display = "none";
-  refreshLook();
-});
+function hint(): void {
+  const el = document.createElement("div");
+  el.id = "hint";
+  el.textContent = phone ? "Left thumb walks, right thumb looks" : "W A S D to walk, drag to look, Shift to run";
+  hud.append(el);
+  const gone = () => { el.style.opacity = "0"; setTimeout(() => el.remove(), 900); removeEventListener("pointerdown", gone); removeEventListener("keydown", gone); };
+  setTimeout(gone, 7000);
+  addEventListener("pointerdown", gone);
+  addEventListener("keydown", gone);
+}
 
-requestAnimationFrame(tick);
-
-void (async () => {
-  try {
-    bootFill.style.width = "28%";
-    await loadWorld(start.lng, start.lat);
-    bootFill.style.width = "100%";
-    bootStatus.textContent = "Ready when you are.";
-    bootStart.hidden = false;
-  } catch (err) {
-    console.error(err);
-    bootStatus.textContent = err instanceof Error ? err.message : "The world could not be built.";
+async function start(): Promise<void> {
+  const parts = [0, 0];
+  const show = () => { bar.style.transform = `scaleX(${parts[0] * 0.35 + parts[1] * 0.65})`; };
+  await Promise.all([
+    loadTextures(base, (f) => { parts[0] = f; show(); }),
+    world.load(base, (f) => { parts[1] = f; show(); }),
+  ]);
+  const place = PLACES.find((p) => p.id === params.get("at")) ?? PLACES[0];
+  const n = (k: string, d: number) => (params.has(k) ? Number(params.get(k)) : d);
+  walker.place(n("x", place.x), n("z", place.z), n("dir", place.heading), n("pitch", place.pitch));
+  refreshTime(0);
+  world.settle(walker.x, walker.z);
+  if (params.has("still")) {
+    // Used by tools/shot.mjs: draw exactly when asked.
+    (window as unknown as Record<string, unknown>).atlas = {
+      view, world, walker,
+      shot: (x: number, z: number, dir: number, pitch: number, hour: number | null, y?: number) => {
+        settings.hour = hour;
+        walker.place(x, z, dir, pitch);
+        world.settle(x, z);
+        walker.apply(view.camera);
+        if (y !== undefined) view.camera.position.y = y;
+        refreshTime(0);
+        world.update(x, z, 0, view.camera);
+        view.render(0);
+        view.render(0);
+      },
+    };
+  } else {
+    input.setEnabled(true);
+    last = performance.now();
+    requestAnimationFrame(frame);
+    hint();
   }
-})();
-
-const bootTimer = window.setInterval(() => {
-  const w = parseFloat(bootFill.style.width) || 8;
-  if (w < 92) bootFill.style.width = `${Math.min(92, w + 6)}%`;
-  else window.clearInterval(bootTimer);
-}, 280);
-
+  boot.classList.add("done");
+  document.body.dataset.ready = "1";
+}
+start().catch((e) => {
+  console.error(e);
+  boot.querySelector("p")!.textContent = "The world could not load. Check the connection and reload the page.";
+});

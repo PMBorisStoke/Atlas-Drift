@@ -1,0 +1,22 @@
+"""The 2 m height grid shared by every bake step."""
+import numpy as np, rasterio
+from scipy import ndimage as ndi
+from frame import local_to_utm, BASE
+X0, Z0, X1, Z1, STEP = -1240, -620, 900, 4928, 2
+
+def load(data):
+    r = rasterio.open(f"{data}/elevation/bare-earth_1m_2025_utm18n.tif"); a = r.read(1).astype(np.float64)
+    bad = a < 0
+    if bad.any():
+        i = ndi.distance_transform_edt(bad, return_distances=False, return_indices=True); a = a[tuple(i)]
+    a = ndi.gaussian_filter(a, 0.6)
+    gx, gz = np.meshgrid(np.arange(X0, X1 + 1, STEP), np.arange(Z0, Z1 + 1, STEP))
+    c, w = ~r.transform * local_to_utm(gx, gz)
+    return ndi.map_coordinates(a, [w - .5, c - .5], order=1, mode="nearest") - BASE
+
+def sample(h, x, z):
+    """Height on the drawn triangles (split from lower-left to upper-right, as in terrain.ts)."""
+    fx, fz = (np.asarray(x) - X0) / STEP, (np.asarray(z) - Z0) / STEP
+    i, j = np.clip(np.floor(fx).astype(int), 0, h.shape[1] - 2), np.clip(np.floor(fz).astype(int), 0, h.shape[0] - 2); u, v = fx - i, fz - j
+    a, b, c, d = h[j, i], h[j, i + 1], h[j + 1, i], h[j + 1, i + 1]
+    return np.where(u + v <= 1, a + (b - a) * u + (c - a) * v, d + (c - d) * (1 - u) + (b - d) * (1 - v))
