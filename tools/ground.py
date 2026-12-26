@@ -156,6 +156,12 @@ for p in planters:
     q = shapely.geometry.polygon.orient(p, 1); wall(q.exterior, "stone", CURB - .02, CURB + .42, 1 if not p.contains(Point(0, 0)) else 1)
     wall(shapely.geometry.polygon.orient(p.buffer(-.38, join_style=2), 1).exterior, "stone", CURB + .3, CURB + .42, -1)
 
+for g, top in ((back, CURB), (walk_sq, CURB), (road_sq, 0)):       # close the open edge of the square down into the grass
+    for p in polys(g):
+        c = np.array(shapely.geometry.polygon.orient(p, 1).exterior.coords)
+        for a, b in zip(c[:-1], c[1:]):
+            if any(abs(abs(a[k]) - B) < .05 and abs(a[k] - b[k]) < .05 for k in (0, 1)): wall(LineString([a, b]), "lot", -.9, top, 1)
+
 CELL = 8
 print("town"); c02 = lambda x, z: CURB + 0 * x
 flat(town, "road", .02)
