@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { hash } from "../geo";
 import { dressed, surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, type V3 } from "../render/mesh";
 
@@ -22,8 +21,8 @@ export class Props {
     const at: number[] = [];
     for (const [x, z] of data.lamps) {
       const y = height(x, z);
-      m.add(post, [x, y, z], hash(Math.round(x * 9), Math.round(z * 9)) * 6);
-      at.push(x, y + 3.72, z);
+      m.add(post, [x, y, z], 0);
+      at.push(x, y + 3.78, z);
       this.posts.push({ x, z, r: 0.12 });
     }
     const [fx, fz] = data.flagpole;
@@ -40,11 +39,11 @@ export class Props {
     mesh.castShadow = mesh.receiveShadow = true;
     this.group.add(mesh);
 
-    const ball = new THREE.InstancedMesh(new THREE.LatheGeometry([[0.0, 0], [0.12, 0], [0.17, 0.1], [0.19, 0.22], [0.16, 0.36], [0.08, 0.46], [0, 0.49]].map(([a, b]) => new THREE.Vector2(a, b)), 14), this.globe, at.length / 3);
+    const pane = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17, 0.1, 0.42, 4), this.globe, at.length / 3);
     const mat = new THREE.Matrix4();
-    for (let i = 0; i < at.length / 3; i++) ball.setMatrixAt(i, mat.makeTranslation(at[i * 3], at[i * 3 + 1] - 0.22, at[i * 3 + 2]));
-    ball.computeBoundingSphere();
-    this.group.add(ball);
+    for (let i = 0; i < at.length / 3; i++) pane.setMatrixAt(i, mat.makeTranslation(at[i * 3], at[i * 3 + 1], at[i * 3 + 2]));
+    pane.computeBoundingSphere();
+    this.group.add(pane);
 
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(at, 3));
@@ -57,7 +56,7 @@ export class Props {
     this.glow = new THREE.Points(g, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), size: 3.4, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
     this.group.add(this.glow);
 
-    this.flag = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.55, 14, 4).translate(1.5, 0, 0), dressed(new THREE.MeshLambertMaterial({ map: stars(), side: THREE.DoubleSide }), "flag", (s) => {
+    this.flag = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.55, 14, 4).translate(1.5, 0, 0), dressed(new THREE.MeshLambertMaterial({ map: stars(), emissiveMap: stars(), emissive: "#000", side: THREE.DoubleSide }), "flag", (s) => {
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
         .replace("#include <begin_vertex>", `vec3 transformed=position; { float k=position.x/3.; transformed.z+=sin(position.x*3.2-uTime*4.2+position.y)*.2*k; transformed.y-=k*k*.35+sin(position.x*2.-uTime*3.)*.05*k; }`);
     }));
@@ -69,15 +68,23 @@ export class Props {
 
   setNight(n: number): void {
     this.globe.color.set("#ffdca6").multiplyScalar(0.55 + n * 2.2).lerp(new THREE.Color("#e9e7df"), 1 - n);
+    (this.flag.material as THREE.MeshLambertMaterial).emissive.setScalar(n * 0.3); // floodlit after dark
     this.glow.visible = n > 0.02;
     (this.glow.material as THREE.PointsMaterial).opacity = n;
   }
 }
 
+/** The square's black lanterns: fluted base, slim post, four-sided glass with a finial. */
 function lampPost(): MeshBuilder {
   const m = new MeshBuilder();
-  m.lathe([0, 0, 0], [[0.2, 0], [0.2, 0.12], [0.2, 0.12], [0.15, 0.2], [0.13, 0.5], [0.15, 0.55], [0.1, 0.62], [0.075, 0.8], [0.055, 3.1], [0.055, 3.1], [0.09, 3.16], [0.09, 3.22], [0.05, 3.28], [0.1, 3.42], [0.13, 3.5], [0.02, 3.52]], IRON, 10);
-  m.lathe([0, 3.96, 0], [[0.11, 0], [0.1, 0.05], [0.03, 0.12], [0, 0.2]], IRON, 8);
+  m.lathe([0, 0, 0], [[0.21, 0], [0.21, 0.12], [0.21, 0.12], [0.15, 0.2], [0.13, 0.75], [0.16, 0.82], [0.09, 0.9], [0.07, 1.0], [0.05, 3.2], [0.05, 3.2], [0.09, 3.28], [0.05, 3.36], [0.05, 3.5], [0.11, 3.57]], IRON, 8);
+  m.lathe([0, 3.99, 0], [[0.25, 0], [0.25, 0.03], [0.25, 0.03], [0.1, 0.17], [0.1, 0.17], [0.09, 0.24], [0.02, 0.28], [0.035, 0.34], [0, 0.42]], IRON, 4);
+  for (let i = 0; i < 4; i++) { // corner bars of the lantern
+    const a = (i * Math.PI) / 2, c = Math.cos(a), s = Math.sin(a), w = 0.014;
+    const p = (r: number, y: number, k: number): V3 => [c * r - s * k, y, -s * r - c * k];
+    m.quad(p(0.115, 3.57, -w), p(0.185, 4, -w), p(0.185, 4, w), p(0.115, 3.57, w), IRON);
+    m.quad(p(0.115, 3.57, w), p(0.185, 4, w), p(0.185, 4, -w), p(0.115, 3.57, -w), IRON);
+  }
   return m;
 }
 

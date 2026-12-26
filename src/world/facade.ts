@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { hash } from "../geo";
+import { sign } from "./signs";
 import { finish, Mat, MeshBuilder, type Finish, type V3 } from "../render/mesh";
 
 export interface Panes { across: number; up: number; down: number }
@@ -32,7 +33,7 @@ export interface Opening {
   glass?: number; // 0 home, 1 shop, 2 never lit
 }
 
-export interface Band { y0: number; y1: number; open: Opening[]; wall?: Finish; /** projecting string course at the top of the band */ course?: number }
+export interface Band { y0: number; y1: number; open: Opening[]; wall?: Finish; /** projecting string course at the top of the band */ course?: number; courseFinish?: Finish }
 
 /** Glass panes with the extra attributes the interior shader needs. */
 export class GlassBuilder {
@@ -46,6 +47,13 @@ export class GlassBuilder {
       this.room.push(seed, kind);
     }
     this.idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  /** A pane cut to any outline, given as points on the wall. */
+  shape(pts: [number, number][], at: (x: number, y: number) => V3, n: V3, seed: number, kind: number): void {
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+    const b = this.pos.length / 3;
+    for (const [x, y] of pts) { this.pos.push(...at(x, y)); this.nor.push(...n); this.win.push(x - x0, y - y0, w, h); this.room.push(seed, kind); }
+    for (let i = 1; i < pts.length - 1; i++) this.idx.push(b, b + i, b + i + 1);
   }
   geometry(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
@@ -64,7 +72,7 @@ const METAL = finish(Mat.Plain, "#24272a");
 
 /** Draws one straight wall. `o` is its lower-left corner seen from outside, `r` runs right, `n` faces out. */
 export class WallPen {
-  constructor(private m: MeshBuilder, private g: GlassBuilder, readonly o: V3, readonly r: V3, readonly n: V3, readonly len: number, private near: boolean, private seed: number) {}
+  constructor(readonly m: MeshBuilder, private g: GlassBuilder, readonly o: V3, readonly r: V3, readonly n: V3, readonly len: number, private near: boolean, private seed: number, readonly look: Look) {}
 
   p(x: number, y: number, z = 0): V3 {
     return [this.o[0] + this.r[0] * x + this.n[0] * z, y, this.o[2] + this.r[2] * x + this.n[2] * z];
@@ -102,7 +110,7 @@ export class WallPen {
       x = r;
     }
     this.rect(x, b.y0, this.len, b.y1, wall);
-    if (b.course) this.block(0, b.y1 - b.course, this.len, b.y1, 0, 0.06, look.lintelFinish ?? look.trim);
+    if (b.course) this.block(0, b.y1 - b.course, this.len, b.y1, 0, b.courseFinish ? 0.22 : 0.06, b.courseFinish ?? look.lintelFinish ?? look.trim);
   }
 
   /** Far away, an opening is just its frame colour and a pane just proud of the wall. */
@@ -234,8 +242,8 @@ export class WallPen {
     }
   }
 
-  awning(x0: number, x1: number, y: number, out: number, f: Finish): void {
-    const lo = y - 0.75;
+  awning(x0: number, x1: number, y: number, out: number, f: Finish, drop = 0.75): void {
+    const lo = y - drop;
     const m = this.m;
     const a = this.p(x0, y, 0.03), b = this.p(x1, y, 0.03), c = this.p(x1, lo, out), d = this.p(x0, lo, out);
     m.quad(d, c, b, a, f);
@@ -245,6 +253,46 @@ export class WallPen {
     m.quad(d, c, c2, d2, f);
     m.tri(this.p(x0, lo, 0.03), d, a, f); m.tri(a, d, this.p(x0, lo, 0.03), f);
     m.tri(c, this.p(x1, lo, 0.03), b, f); m.tri(b, this.p(x1, lo, 0.03), c, f);
+  }
+
+  /**
+   * An opening laid on the wall instead of cut into it, for arches and fanlights. `rise` is the height of the
+   * curved head above the straight sides; `fill` a door colour, "glass", or null for a fanlight; `bars` divides it.
+   */
+  overlay(x: number, y: number, w: number, h: number, rise: number, fill: Finish | "glass" | null, frame: Finish, bars: number, z = 0): void {
+    const outline = (e: number): [number, number][] => {
+      const a = w / 2 + e, out: [number, number][] = [[x - a, y - e * 0.6], [x + a, y - e * 0.6]];
+      if (!rise) return [...out, [x + a, y + h + e], [x - a, y + h + e]];
+      for (let i = 0; i <= 12; i++) { const t = (i / 12) * Math.PI; out.push([x + Math.cos(t) * a, y + h + Math.sin(t) * (rise + e)]); }
+      return out;
+    };
+    const fan = (pts: [number, number][], d: number, f: Finish) => {
+      const b = this.m.pos.length / 3;
+      for (const [u, v] of pts) this.m.vert(this.p(u, v, d), this.n, u, v, f);
+      for (let i = 1; i < pts.length - 1; i++) this.m.idx.push(b, b + i, b + i + 1);
+    };
+    fan(outline(0.12), z + 0.03, frame);
+    if (fill === "glass" || fill === null) this.g.shape(outline(0), (u, v) => this.p(u, v, z + 0.045), this.n, x * 7.3 + y, 0);
+    else fan(outline(0), z + 0.045, fill);
+    if (!this.near) return;
+    if (fill === "glass" && h > 1.2) this.rect(x - w / 2, y + h * 0.5 - 0.025, x + w / 2, y + h * 0.5 + 0.025, frame, z + 0.06);
+    for (let i = 1; i < bars; i++) {
+      const u = -w / 2 + (w * i) / bars, top = rise * Math.sqrt(1 - Math.pow((2 * u) / w, 2));
+      this.rect(x + u - 0.02, y, x + u + 0.02, y + h + top, frame, z + 0.06);
+    }
+  }
+
+  /** Lettering on the wall. */
+  sign(lines: string[], x: number, y: number, w: number, h: number, back: string, fore: string, turn = false, z = 0.26): void {
+    sign(this.m, lines, this.p(x, y, z), this.r, w, h, back, fore, turn);
+  }
+
+  /** A tall sign standing out from the wall, lettered on both faces. */
+  blade(text: string, x: number, y: number, w: number, h: number, back: string, fore: string): void {
+    this.block(x - 0.08, y, x + 0.08, y + h, 0.15, 0.15 + w, { mat: Mat.Plain, color: [0.02, 0.05, 0.035] }, "");
+    const c = this.p(x, y + h / 2, 0.15 + w / 2), r = this.r, n = this.n;
+    sign(this.m, [text], [c[0] + r[0] * 0.09, c[1], c[2] + r[2] * 0.09], [-n[0], 0, -n[2]], w, h, back, fore, true);
+    sign(this.m, [text], [c[0] - r[0] * 0.09, c[1], c[2] - r[2] * 0.09], [n[0], 0, n[2]], w, h, back, fore, true);
   }
 
   /** A downlight or bracket lamp body. */

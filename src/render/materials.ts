@@ -144,7 +144,7 @@ export function surfaceMaterial(): THREE.MeshLambertMaterial {
       .replace("#include <uv_vertex>", `vTint=vec4(tint.rgb*tint.rgb,tint.a*tint.a); vMet=uv; vLayer=layer;`);
     s.fragmentShader = s.fragmentShader
       .replace("//more", `varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;\n${PATTERN}`)
-      .replace("#include <map_fragment>", `diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb);`)
+      .replace("#include <map_fragment>", `diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.84);`)
       .replace("#include <aomap_fragment>", `
         reflectedLight.indirectDiffuse*=vTint.a;
         reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,inverseTransformDirection(normal,viewMatrix))*mix(.5,1.,vTint.a);`);

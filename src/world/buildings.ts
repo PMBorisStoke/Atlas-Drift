@@ -3,7 +3,8 @@ import { clamp, hash } from "../geo";
 import { glassMaterial, surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, rgb, type Finish, type V2, type V3 } from "../render/mesh";
 import { GlassBuilder, WallPen, type Band, type Look, type Opening } from "./facade";
-import { HEROES, type Hero } from "./heroes";
+import { bandsOf, dressWall, HEROES, wallOf, type Hero } from "./heroes";
+import { signMesh } from "./signs";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
 export interface Part {
@@ -12,7 +13,7 @@ export interface Part {
 }
 
 export interface Solid {
-  part: Part; ring: V2[]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero;
+  part: Part; ring: V2[]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero; /** carries the building's extra pieces */ first?: boolean;
 }
 
 const CHUNK = 128;
@@ -26,7 +27,18 @@ export class Buildings {
   private glass = glassMaterial();
 
   addTile(parts: Part[]): Solid[] {
-    const fresh = parts.map(solid);
+    // Where the real massing is known from photos it replaces the shapes fitted to the lidar.
+    const known = new Set<string>();
+    const list = parts.flatMap((p) => {
+      const own = HEROES[p.id]?.parts;
+      if (!own) return [p];
+      if (known.has(p.id)) return [];
+      known.add(p.id);
+      return own.map((q): Part => ({ ...q, id: p.id, a: 0, f: q.p.map(() => 0), rc: p.rc }));
+    });
+    const fresh = list.map(solid);
+    const drawn = new Set<string>();
+    for (const s of fresh) if (s.hero?.build && !drawn.has(s.part.id)) { s.first = true; drawn.add(s.part.id); }
     const map = new Map<string, Solid[]>();
     for (const s of fresh) {
       this.solids.push(s);
@@ -107,11 +119,13 @@ export class Buildings {
   private bake(list: Solid[], near: boolean): THREE.Group {
     const m = new MeshBuilder();
     const g = new GlassBuilder();
-    for (const s of list) build(s, m, g, near);
+    for (const s of list) { build(s, m, g, near); if (s.first) s.hero!.build!(m, g, near); }
     const out = new THREE.Group();
     const a = new THREE.Mesh(m.geometry(), this.wall);
     a.castShadow = a.receiveShadow = true;
     out.add(a);
+    const words = near ? signMesh(m) : null;
+    if (words) out.add(words);
     if (g.idx.length) {
       const b = new THREE.Mesh(g.geometry(), this.glass);
       b.castShadow = b.receiveShadow = true;
@@ -215,12 +229,14 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     const dx = q[0] - p[0], dz = q[1] - p[1];
     const len = Math.hypot(dx, dz);
     if (len < 0.06) continue;
-    const front = part.f[i * 2] === 1;
     const party = part.f[i * 2 + 1];
     const nrm: V3 = [dz / len, 0, -dx / len];
     const right: V3 = [-dx / len, 0, -dz / len];
+    const info = { part, len, normal: nrm, base: part.y, top: part.e, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] as V2 };
+    const spec = wallOf(s.hero, info);
+    const front = part.f[i * 2] === 1 || !!spec;
     const seed = hash(s.seed, Math.round(p[0] * 10), Math.round(p[1] * 10));
-    const pen = new WallPen(m, g, [q[0], 0, q[1]], right, nrm, len, near, seed);
+    const pen = new WallPen(m, g, [q[0], 0, q[1]], right, nrm, len, near, seed, look);
     // Roofline above this wall: a few straight pieces
     const cuts = [0, len];
     for (let a = 0; a < s.planes.length; a++)
@@ -237,15 +253,16 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     if (open && party > Math.max(...line.map((v) => v[1])) - 0.05) continue; // hidden by the neighbour
     const from = Math.max(y0, party > part.y + 1 ? party - 0.4 : y0);
     const body = low;
-    if (from > part.y + 1 || len < 1.6) pen.rect(0, from, len, body, look.wall);
+    if ((from > part.y + 1 && !spec) || len < 1.6) pen.rect(0, from, len, body, look.wall);
     else {
-      const bands = s.hero?.bands?.({ part, len, front, normal: nrm, base: part.y, top: body, i, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] }) ?? layout(s, look, len, front, h, body, seed, shedSize);
+      info.top = body;
+      const bands = spec ? bandsOf(spec, info) : layout(s, look, len, front, h, body, seed, shedSize);
       pen.rect(0, y0, len, bands[0]?.y0 ?? body, look.base ?? look.wall);
       for (const b of bands) pen.band(b, look);
       const last = bands.length ? bands[bands.length - 1].y1 : body;
       pen.rect(0, last, len, body, look.wall);
-      if (front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
-      s.hero?.extra?.(pen, { part, len, front, normal: nrm, base: part.y, top: body, i, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] }, near);
+      if (!spec && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
+      if (spec) dressWall(spec, info, pen);
     }
     for (let k = 0; k < line.length - 1; k++) { // gable triangle or sloping top
       const [a, ya] = line[k], [b, yb] = line[k + 1];
@@ -254,7 +271,7 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
       else if (ya > low + 0.02) m.tri(pen.p(a, low), pen.p(b, low), pen.p(a, ya), look.wall, [a, low]);
       else if (yb > low + 0.02) m.tri(pen.p(a, low), pen.p(b, low), pen.p(b, yb), look.wall, [a, low]);
     }
-    if (look.cornice && front && from === y0) pen.cornice(low, look.cornice, look.corniceFinish ?? look.trim);
+    if (look.cornice && front && from === y0) pen.cornice(low, spec?.cornice ? 0.7 : look.cornice, spec?.cornice ?? look.corniceFinish ?? look.trim);
     else if (parapet) {
       const cap = look.lintelFinish ?? look.trim;
       for (let k = 0; k < line.length - 1; k++) {
