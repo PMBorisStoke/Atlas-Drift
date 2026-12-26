@@ -118,6 +118,7 @@ async function start(): Promise<void> {
     requestAnimationFrame(frame);
     hint();
   }
+  if (params.has("probe")) (window as unknown as Record<string, unknown>).atlasWalker = walker; // for tools/check.mjs
   boot.classList.add("done");
   document.body.dataset.ready = "1";
 }

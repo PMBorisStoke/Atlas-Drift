@@ -15,7 +15,7 @@ import { Terrain } from "./terrain";
 import { seasonAt, Trees, type Season, type Tree } from "./trees";
 
 export const PLACES: Place[] = [
-  { id: "square", name: "Lincoln Square", note: "The centre of town", x: 14.5, z: 29.6, heading: 325, pitch: 3 },
+  { id: "square", name: "Lincoln Square", note: "The center of town", x: 14.5, z: 29.6, heading: 325, pitch: 3 },
   { id: "penn", name: "Pennsylvania State Memorial", note: "The largest monument on the field", x: -330, z: 2590, heading: 300, pitch: 8 },
   { id: "cemetery", name: "Soldiers' National Monument", note: "The cemetery Lincoln dedicated", x: -14, z: 1262, heading: 330, pitch: 8 },
   { id: "lrt", name: "Little Round Top", note: "The view over the battlefield", x: -447, z: 4290, heading: 285, pitch: -2 },
