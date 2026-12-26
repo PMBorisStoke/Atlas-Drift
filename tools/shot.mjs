@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-const { chromium } = createRequire("/")("playwright");
+const { chromium } = createRequire(import.meta.url)("playwright");
 const [out, W, H, ...shots] = process.argv.slice(2);
 const root = path.resolve(import.meta.dirname, "../dist");
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".svg": "image/svg+xml" };
@@ -17,7 +17,8 @@ const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-un
 const p = await b.newPage({ viewport: { width: +W, height: +H } });
 p.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/GPU stall|fonts/.test(m.text())) console.log(m.type(), m.text().slice(0, 1500)); });
 p.on("pageerror", (e) => console.log("pageerror", e.message));
-await p.goto(`http://127.0.0.1:${srv.address().port}/?still=1`, { waitUntil: "domcontentloaded" });
+const town = process.env.TOWN ? `&town=${process.env.TOWN}` : "";
+await p.goto(`http://127.0.0.1:${srv.address().port}/?still=1${town}`, { waitUntil: "domcontentloaded" });
 const ok = await p.waitForFunction(() => document.body.dataset.ready ?? (/could not load/.test(document.getElementById("boot").textContent) ? "failed" : ""), null, { timeout: 80000 }).then((h) => h.jsonValue(), () => "timeout");
 if (ok !== "1") { console.log("page did not start:", ok); await b.close(); process.exit(1); }
 await p.addStyleTag({ content: "#boot{display:none!important}" });

@@ -20,6 +20,14 @@ export interface Solid {
 }
 
 const KNOWN: Record<string, Hero> = { ...HEROES, ...LANDMARKS };
+export let GETTYSBURG = true;
+export let LOOK: "gettysburg" | "adobe" | "clapboard" | "brick" | "mixed" = "gettysburg";
+export function setBuildingLook(gettysburg: boolean, look: typeof LOOK = "mixed"): void {
+  GETTYSBURG = gettysburg;
+  LOOK = gettysburg ? "gettysburg" : look;
+  if (!gettysburg) for (const k of Object.keys(KNOWN)) delete KNOWN[k];
+  else Object.assign(KNOWN, HEROES, LANDMARKS);
+}
 const CHUNK = 128;
 /** Past this the haze has swallowed all but the largest roofs. */
 const HAZE = 2000;
@@ -159,7 +167,8 @@ function solid(part: Part): Solid {
   let seed = 0;
   for (const c of part.id) seed = (seed * 31 + c.charCodeAt(0)) | 0;
   cx /= ring.length; cz /= ring.length;
-  return { part, ring, planes, seed, cx, cz, area: Math.abs(area) / 2, town: Math.abs(cx) < 330 && cz > -330 && cz < 420, hero: KNOWN[part.id] };
+  const town = GETTYSBURG ? Math.abs(cx) < 330 && cz > -330 && cz < 420 : ["commercial", "retail", "apartments", "industrial", "school", "church", "yes"].includes(part.c ?? "") || Math.abs(area) / 2 > 280;
+  return { part, ring, planes, seed, cx, cz, area: Math.abs(area) / 2, town, hero: KNOWN[part.id] };
 }
 
 const top = (s: Solid, x: number, z: number) => Math.min(...s.planes.map((p) => p[0] * x + p[1] * z + p[2]));
@@ -186,11 +195,13 @@ function style(s: Solid): Look {
   const h = (k: number) => hash(s.seed, k);
   const big = s.area > 650;
   const shed = s.area < 50 && s.part.e - (s.part.g ?? s.part.y) < 4;
-  const brick = big || h(1) < (s.town ? 0.68 : 0.36);
+  const adobe = LOOK === "adobe";
+  const brick = !adobe && (LOOK === "brick" || big || h(1) < (s.town ? 0.68 : 0.36));
   const trim = finish(Mat.Plain, brick ? pick(TRIMS, h(2)) : "#eeebe2");
   const painted = brick && !big && h(9) < 0.16;
+  const plaster = adobe ? pick(["#c4a882", "#d2b48c", "#cbb892", "#b8956a", "#d8c4a0"], h(3)) : "#d5ccb8";
   return {
-    wall: brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : h(4) < 0.12 ? finish(Mat.Plaster, "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3))),
+    wall: adobe ? finish(Mat.Plaster, plaster) : brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : LOOK === "clapboard" || h(4) < 0.12 ? finish(LOOK === "clapboard" ? Mat.Clapboard : Mat.Plaster, LOOK === "clapboard" ? pick(SIDING, h(3)) : "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3))),
     trim, door: finish(Mat.Plain, shed ? "#dedacd" : pick(DOORS, h(5))),
     shutter: !big && !shed && h(6) < 0.45 ? finish(Mat.Plain, pick(["#1f2f28", "#20242a", "#3a1e1c", "#2a3b4a"], h(7))) : undefined,
     cornice: s.town && brick && s.part.t !== "gable" ? 0.55 : 0,
@@ -334,7 +345,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     const garage = Math.abs(up) < 0.4 && len > 2.8 && s.area > 16 && hash(s.seed, 40) < 0.7 && seed < 0.4;
     return [{ y0: y, y1: body, open: garage ? [{ at: len / 2, sill: Math.max(0, up), w: Math.min(len - 0.7, len > 5.4 ? 4.8 : 2.5), h: Math.min(2.1, body - y - 0.25), kind: "garage" }] : len > 2 && seed > 0.7 && up > -0.4 && up < 0.5 ? [{ at: len / 2, sill: Math.max(0, up), w: 0.9, h: 2, kind: "door" }] : [] }];
   }
-  const shop = !s.hero && s.town && front && s.area > 55 && Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170;
+  const shop = !s.hero && s.town && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : true);
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
   const pitch = s.area > 650 ? 3.4 : 2.35;

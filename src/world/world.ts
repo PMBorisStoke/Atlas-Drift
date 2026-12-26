@@ -12,13 +12,14 @@ import { loadPack, type Pack } from "./pack";
 import { Fences, type FenceLine } from "./fences";
 import { Markers, type Marker } from "./markers";
 import { Monuments } from "./monuments";
+import { Furniture, type FurnitureData } from "./furniture";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
 import { Solids } from "./solids";
 import { Terrain } from "./terrain";
 import { seasonAt, Trees, type Season, type Tree } from "./trees";
 
-interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number; geo: [number[], number[]]; woods: [number, number][]; square: SquareData & { trees: [number, number, number, number, string][] } }
+interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number; geo: [number[], number[]]; woods: [number, number][]; square: SquareData & { trees: [number, number, number, number, string][]; furniture?: FurnitureData }; kind?: string }
 interface Tile { x: number; z: number; i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void> }
 
 /** How far away detail is fetched, in metres from the walker to the tile's edge. */
@@ -33,11 +34,13 @@ export class World implements Ground {
   buildings = new Buildings();
   trees = new Trees();
   props!: Props;
+  furniture: Furniture | null = null;
+  gettysburg = true;
   private solids = new Solids();
   private rocks = new Rocks(this.solids);
   private fences = new Fences(this.solids, (x, z) => this.terrain.heightAt(x, z));
   private markers = new Markers(this.solids, (x, z) => this.heightAt(x, z, 1e6));
-  private monuments = new Monuments(this.solids, (x, z) => this.heightAt(x, z, 1e6));
+  private monuments: Monuments | null = null;
   private shade: FarShade | null = null;
   private tiles: Tile[] = [];
   private colour!: { cols: number; rows: number; r: Uint8Array; g: Uint8Array; b: Uint8Array; w: Uint8Array };
@@ -49,8 +52,10 @@ export class World implements Ground {
   constructor(private scene: THREE.Scene, private renderer: THREE.WebGLRenderer) {}
 
   /** Fetches the coarse world and everything around the starting point. */
-  async load(base: string, x: number, z: number, progress: (f: number) => void): Promise<void> {
-    this.data = `${base}data/`;
+  async load(base: string, x: number, z: number, progress: (f: number) => void, data = "data/", gettysburg = true): Promise<void> {
+    this.gettysburg = gettysburg;
+    this.data = `${base}${data}`;
+    if (gettysburg) this.monuments = new Monuments(this.solids, (px, pz) => this.heightAt(px, pz, 1e6));
     let done = 0;
     const count = <T,>(p: Promise<T>, share: number) => p.then((v) => { progress((done += share)); return v; });
     const b = await count(loadPack<Base>(`${this.data}base.bin`), 0.4);
@@ -65,16 +70,22 @@ export class World implements Ground {
     const [, ...first] = await Promise.all([this.ready(x, z), ...near.map((w) => this.wood(w.a, w.c))]);
     progress(0.9);
     const sq = m.square;
-    const inTown = this.tiles.filter((q) => Math.abs(q.x) < 600 && Math.abs(q.z) < 600);
-    first.push(sq.trees.map(([tx, tz, h, r, kind]) => ({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever" })));
+    const inTown = gettysburg ? this.tiles.filter((q) => Math.abs(q.x) < 600 && Math.abs(q.z) < 600) : this.tiles;
+    if (gettysburg) first.push(sq.trees.map(([tx, tz, h, r, kind]) => ({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever" })));
     first.forEach((list) => this.trees.add(list));
-    bakeLamps(sq.lamps.map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
-    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group, this.markers.group, this.monuments.group);
+    bakeLamps((sq.lamps ?? []).map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
+    this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group);
+    if (gettysburg) this.scene.add(this.markers.group, this.monuments!.group);
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
     void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(() => {
-      this.props = new Props(sq, (px, pz) => this.heightAt(px, pz, 1e6));
-      this.props.setNight(shared.uNight.value);
-      this.scene.add(this.props.group);
+      if (gettysburg) {
+        this.props = new Props(sq, (px, pz) => this.heightAt(px, pz, 1e6));
+        this.props.setNight(shared.uNight.value);
+        this.scene.add(this.props.group);
+      } else {
+        this.furniture = new Furniture(sq.furniture ?? { lamps: sq.lamps }, (px, pz) => this.heightAt(px, pz, 1e6));
+        this.scene.add(this.furniture.group);
+      }
     });
     progress(1);
     void this.fillWoods(woods.slice(near.length));
@@ -102,6 +113,18 @@ export class World implements Ground {
   latLon(x: number, z: number): [number, number] {
     const u = x / 1000, v = z / 1000;
     return this.geo.map((c) => c[0] + c[1] * u + c[2] * v + c[3] * u * u + c[4] * u * v + c[5] * v * v) as [number, number];
+  }
+
+  /** Nearest street within `reach` metres, or the same point if the tap is already walkable ground. */
+  snapWalk(x: number, z: number, reach = 14): { x: number; z: number } {
+    if (!Number.isNaN(this.streets.heightAt(x, z, 1e6))) return { x, z };
+    let best = { x, z }, near = reach;
+    for (let r = 2; r <= reach; r += 2)
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+        if (!Number.isNaN(this.streets.heightAt(px, pz, 1e6)) && r < near) { near = r; best = { x: px, z: pz }; }
+      }
+    return best;
   }
 
   /** Whether the detailed ground at a point has arrived. */
@@ -200,7 +223,7 @@ export class World implements Ground {
     this.buildings.resolve(p, radius);
     this.solids.resolve(p, radius, y);
     this.trees.resolve(p, radius);
-    for (const q of this.props?.posts ?? []) {
+    for (const q of this.props?.posts ?? this.furniture?.posts ?? []) {
       const dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz), need = radius + q.r;
       if (d < need && d > 1e-4) { p.x = q.x + (dx / d) * need; p.z = q.z + (dz / d) * need; }
     }
@@ -224,9 +247,9 @@ export class World implements Ground {
     this.here = { x, z };
     this.terrain.update(x, z, 1e9);
     this.buildings.update(x, z, 1e9);
-    this.monuments.update(x, z, this.has, true);
+    this.monuments?.update(x, z, this.has, true);
     this.fences.update(x, z, 1e9);
-    this.markers.update(x, z, 1e9);
+    if (this.gettysburg) this.markers.update(x, z, 1e9);
     this.streets.update(x, z);
     this.trees.update(x, z, true);
     this.shade?.update(x, z, this.dir);
@@ -237,9 +260,9 @@ export class World implements Ground {
     if (this.terrain.update(x, z, 1)) this.buildings.update(x, z, 1);
     this.stream(x, z);
     this.streets.update(x, z);
-    this.monuments.update(x, z, this.has);
+    this.monuments?.update(x, z, this.has);
     this.fences.update(x, z);
-    this.markers.update(x, z);
+    if (this.gettysburg) this.markers.update(x, z);
     this.trees.update(x, z);
     this.shade?.update(x, z, this.dir);
   }
@@ -247,6 +270,7 @@ export class World implements Ground {
   setSky(_s: SkyState, a: Atmosphere, dir: THREE.Vector3): void {
     this.dir.copy(dir);
     this.props?.setNight(a.night);
+    this.furniture?.setNight(a.night);
     this.shade?.update(this.here.x, this.here.z, dir);
   }
 }

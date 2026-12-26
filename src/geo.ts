@@ -9,17 +9,36 @@ const A = 6378137;
 const F = 1 / 298.257223563;
 const E2 = F * (2 - F);
 
-const phi0 = ORIGIN.lat * DEG;
-const w0 = 1 - E2 * Math.sin(phi0) ** 2;
-const M = (A * (1 - E2)) / Math.pow(w0, 1.5);
-const P = (A / Math.sqrt(w0)) * Math.cos(phi0);
+let phi0 = ORIGIN.lat * DEG;
+let w0 = 1 - E2 * Math.sin(phi0) ** 2;
+let M = (A * (1 - E2)) / Math.pow(w0, 1.5);
+let P = (A / Math.sqrt(w0)) * Math.cos(phi0);
+
+/** Point the local frame at another town. Gettysburg stays the default. */
+export function setOrigin(lat: number, lon: number): void {
+  ORIGIN.lat = lat;
+  ORIGIN.lon = lon;
+  phi0 = lat * DEG;
+  w0 = 1 - E2 * Math.sin(phi0) ** 2;
+  M = (A * (1 - E2)) / Math.pow(w0, 1.5);
+  P = (A / Math.sqrt(w0)) * Math.cos(phi0);
+}
 
 /** Local tangent approximation, good to a few centimetres over the few kilometres we cover. */
 export function toLocal(lat: number, lon: number): { x: number; z: number } {
-  const dLat = (lat - ORIGIN.lat) * DEG;
-  const dLon = (lon - ORIGIN.lon) * DEG;
-  const x = P * dLon * (1 - Math.tan(phi0) * dLat);
-  const north = M * dLat + 0.5 * P * Math.sin(phi0) * dLon * dLon;
+  return localAt(lat, lon, ORIGIN.lat, ORIGIN.lon);
+}
+
+/** Same frame as `toLocal`, for a town that is not the one currently loaded. */
+export function localAt(lat: number, lon: number, originLat: number, originLon: number): { x: number; z: number } {
+  const phi = originLat * DEG;
+  const w = 1 - E2 * Math.sin(phi) ** 2;
+  const m = (A * (1 - E2)) / Math.pow(w, 1.5);
+  const p = (A / Math.sqrt(w)) * Math.cos(phi);
+  const dLat = (lat - originLat) * DEG;
+  const dLon = (lon - originLon) * DEG;
+  const x = p * dLon * (1 - Math.tan(phi) * dLat);
+  const north = m * dLat + 0.5 * p * Math.sin(phi) * dLon * dLon;
   return { x, z: -north };
 }
 

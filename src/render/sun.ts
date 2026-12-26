@@ -22,7 +22,13 @@ function toVector(ra: number, dec: number, lst: number, lat: number): THREE.Vect
   return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
 }
 
-/** Sun and moon as seen from Gettysburg. Low-precision almanac formulas: sun ~0.01°, moon ~0.3°. */
+let ZONE = "America/New_York";
+
+export function setZone(tz: string): void {
+  ZONE = tz;
+}
+
+/** Sun and moon as seen from the current town. Low-precision almanac formulas: sun ~0.01°, moon ~0.3°. */
 export function skyAt(date: Date): SkyState {
   const n = date.getTime() / 86400000 + 2440587.5 - 2451545.0;
   const lat = ORIGIN.lat * DEG;
@@ -46,14 +52,14 @@ export function skyAt(date: Date): SkyState {
   return { sun, moon, sunElevation: Math.asin(sun.y) / DEG, moonLit: (1 - Math.cos(phase)) / 2, sidereal: lst };
 }
 
-/** Clock in Gettysburg, wherever the player is. */
+/** Clock in the town being walked. */
 export function localClock(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(date);
+  return new Intl.DateTimeFormat("en-US", { timeZone: ZONE, hour: "numeric", minute: "2-digit" }).format(date);
 }
 
-/** Today's date in Gettysburg at the given local hour. */
+/** Today's date in the town at the given local hour. */
 export function atLocalHour(now: Date, hour: number): Date {
-  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(now);
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: ZONE, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(now);
   const get = (t: string) => Number(parts.find((p) => p.type === t)!.value);
   return new Date(now.getTime() + (hour - get("hour") - get("minute") / 60) * 3600000);
 }
