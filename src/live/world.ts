@@ -11,6 +11,7 @@ import { inside } from "./geom";
 import { fetchDem, sampleDem, type Dem } from "./elevation";
 import { inUS, metresPerDeg, toLatLon, zoneAt, type Origin } from "./frame";
 import { loadOsm, type OsmMap } from "./osm";
+import { loadLidar } from "./ept";
 import { LiveTerrain } from "./terrain";
 
 const REACH = matchMedia("(pointer: coarse)").matches ? 650 : 1100;
@@ -26,6 +27,8 @@ export class LiveWorld implements Ground {
   origin: Origin = { lat: 39.8309, lon: -77.2311, elev: 0 };
   zone = "America/New_York";
   tilesReady = 0;
+  lidarTiles = 0;
+  survey = "Map and elevation";
   private terrain = new LiveTerrain();
   private buildings = new Buildings(false);
   private trees = new Trees();
@@ -197,7 +200,7 @@ export class LiveWorld implements Ground {
     const elev = this.origin.elev;
     let height: (px: number, pz: number) => number;
     try {
-      const dem = await fetchDem(west, south, east, north, TILE / 2 + 9, TILE / 2 + 9);
+      const dem = await fetchDem(west, south, east, north, TILE + 1, TILE + 1);
       height = (px, pz) => {
         const [la, lo] = toLatLon(px, pz, this.origin);
         return sampleDem(dem, la, lo) - elev;
@@ -210,7 +213,10 @@ export class LiveWorld implements Ground {
       };
     }
     if (!this.osm) throw new Error("Map data missing");
-    this.add(bakeTile(i, j, height, this.osm));
+    const lidar = await loadLidar(west, south, east, north, this.origin);
+    if (lidar) { this.lidarTiles++; this.survey = `Lidar-measured from ${lidar.project}`; }
+    else if (!this.lidarTiles) this.survey = "Map and elevation fallback";
+    this.add(bakeTile(i, j, height, this.osm, lidar));
   }
 
   private add(tile: TileBake): void {
@@ -248,6 +254,8 @@ export class LiveWorld implements Ground {
   private clear(): void {
     this.slots.clear();
     this.tilesReady = 0;
+    this.lidarTiles = 0;
+    this.survey = "Map and elevation";
     this.osm = null;
     this.posts = [];
     this.terrain = new LiveTerrain();

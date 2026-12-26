@@ -22,10 +22,14 @@ export async function fetchDem(west: number, south: number, east: number, north:
     interpolation: "RSP_BilinearInterpolation",
     f: "image",
   });
-  if (!usgsDown) try {
-    const t = readFloatTiff(await getBuf(`${ROOT}?${q}`));
-    return finish(west, south, east, north, t.w, t.h, t.v);
-  } catch {
+  if (!usgsDown) {
+    for (const size of [[cols, rows], [Math.min(cols, 265), Math.min(rows, 265)]]) {
+      try {
+        q.set("size", `${size[0]},${size[1]}`);
+        const t = readFloatTiff(await getBuf(`${ROOT}?${q}`));
+        return finish(west, south, east, north, t.w, t.h, t.v);
+      } catch { /* try a coarser USGS grid before leaving 3DEP */ }
+    }
     usgsDown = true;
   }
   return finish(west, south, east, north, cols, rows, await fallbackDem(west, south, east, north, cols, rows));

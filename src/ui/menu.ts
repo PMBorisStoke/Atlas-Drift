@@ -55,6 +55,7 @@ export class Menu {
     this.panel.inert = true;
     this.panel.innerHTML = `
       <h2>Atlas Drift</h2>
+      <p class="survey" id="survey">Gettysburg survey lidar</p>
       <form role="search"><input id="find" type="search" placeholder="Address, town or coordinates" aria-label="Go to an address, town or coordinates" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></form>
       <nav id="found" aria-label="Search results" aria-live="polite" hidden></nav>
       <nav id="places" aria-label="Places">${areas.map(([area, list]) => `<details><summary>${area}</summary>` + list.map((p) => `<button type="button" data-place="${p.id}"><b>${p.name}</b><span>${p.note}</span></button>`).join("") + "</details>").join("")}</nav>
@@ -64,7 +65,7 @@ export class Menu {
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
       <details class="about"><summary>Where this comes from</summary>
         <p>Gettysburg: shapes and heights from USGS 3D Elevation Program lidar; ground colour, curbs and grave rows from Pennsylvania state aerial photography; streets, footprints and fences from © OpenStreetMap contributors (ODbL) and Overture Maps; addresses from Adams County parcels through PASDA; regimental monument names from Wikipedia's list of monuments of the Gettysburg Battlefield (CC BY-SA 4.0).</p>
-        <p>Elsewhere in the United States the ground is the USGS 3D Elevation Program bare-earth model from The National Map. Streets, buildings, water, parks, trees, fences and lamps come from © OpenStreetMap contributors, ODbL. Search uses the U.S. Census Bureau geocoder and OpenStreetMap Nominatim.</p>
+        <p>Elsewhere in the United States the ground is the USGS 3D Elevation Program bare-earth model from The National Map, sampled at about 1 m where that survey exists. Building heights, roof shapes and trees are measured from USGS 3DEP lidar point clouds on the AWS Open Data Entwine tiles, which are U.S. public domain. Streets, footprints, water, parks, fences and lamps come from © OpenStreetMap contributors, ODbL. Search uses the U.S. Census Bureau geocoder and OpenStreetMap Nominatim. Where lidar is missing, heights fall back to map tags and typical values.</p>
         <p>No photograph is shown here. Gettysburg fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service.</p>
       </details>`;
     this.clock = this.panel.querySelector(".clock")!;
@@ -174,6 +175,11 @@ export class Menu {
     el.textContent = text;
     this.panel.parentElement!.append(el);
     setTimeout(() => el.remove(), 5000);
+  }
+
+  setSurvey(text: string): void {
+    const el = this.panel.querySelector("#survey");
+    if (el && el.textContent !== text) el.textContent = text;
   }
 
   setClock(text: string, hour: number, live: boolean, place = "here"): void {

@@ -9,7 +9,7 @@ try { ({ chromium, devices } = createRequire("/")("playwright")); }
 catch { ({ chromium, devices } = req("playwright")); }
 const out = process.argv[2];
 const root = path.resolve(import.meta.dirname, "../dist");
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".wasm": "application/wasm" };
 let sent = 0;
 const srv = http.createServer((r, s) => {
   const f = path.join(root, decodeURIComponent(new URL(r.url, "http://x").pathname).replace(/\/$/, "/index.html"));
@@ -97,7 +97,7 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.screenshot({ path: `${out}/desktop.jpg`, type: "jpeg", quality: 85 });
   await p.evaluate(() => document.querySelector(".burger").click());
   await p.evaluate(() => document.querySelector("[data-place=chicago]").click());
-  await p.waitForFunction(() => document.body.dataset.ready && atlasWorld.mode === "live" && atlasWorld.tilesReady > 0 && document.getElementById("boot").classList.contains("done"), null, { timeout: 120000 });
+  await p.waitForFunction(() => document.body.dataset.ready && atlasWorld.mode === "live" && atlasWorld.tilesReady > 0 && document.getElementById("boot").classList.contains("done"), null, { timeout: 240000 });
   const ll = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
   ok("desktop: a US place streams in", Math.abs(ll[0] - 41.87855) < 0.01 && Math.abs(ll[1] + 87.62955) < 0.01, ll.join(","));
   await p.keyboard.down("KeyW");

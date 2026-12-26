@@ -10,7 +10,7 @@ try { ({ chromium } = createRequire("/")("playwright")); }
 catch { ({ chromium } = req("playwright")); }
 const [out, W, H, ...shots] = process.argv.slice(2);
 const root = path.resolve(import.meta.dirname, "../dist");
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".svg": "image/svg+xml", ".wasm": "application/wasm" };
 const srv = http.createServer((r, s) => {
   const f = path.join(root, decodeURIComponent(new URL(r.url, "http://x").pathname).replace(/\/$/, "/index.html"));
   if (!fs.existsSync(f)) { s.writeHead(404).end(); return; }

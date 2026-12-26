@@ -6,6 +6,8 @@ import type { FenceLine } from "../world/fences";
 import type { Tree } from "../world/trees";
 import { bounds, clockwise, distToSeg, hash2, inside, type XY } from "./geom";
 import type { OsmMap } from "./osm";
+import type { LidarGrid } from "./ept";
+import { fitRoof, lidarTrees } from "./measure";
 
 export const TILE = 512;
 export const STEP = 2;
@@ -40,7 +42,7 @@ export interface TileBake {
 export type HeightFn = (x: number, z: number) => number;
 
 /** Builds one 512 m tile: graded ground, streets with curbs, buildings, trees and fences. */
-export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap): TileBake {
+export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap, lidar: LidarGrid | null = null): TileBake {
   const x0 = i * TILE, z0 = j * TILE;
   const cols = TILE / STEP + 1;
   const raw = new Float32Array(cols * cols);
@@ -60,8 +62,9 @@ export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap): Tile
 
   const streets = meshStreets(x0, z0, osm, dem, (x, z) => sample(h, cols, x0, z0, x, z));
   const water = meshWater(x0, z0, kind, n, dem);
-  const buildings = makeBuildings(osm, x0, z0, (x, z) => sample(h, cols, x0, z0, x, z));
-  const trees = makeTrees(osm, x0, z0, kind, n, (x, z) => sample(h, cols, x0, z0, x, z));
+  const ground = (x: number, z: number) => sample(h, cols, x0, z0, x, z);
+  const buildings = makeBuildings(osm, x0, z0, ground, lidar);
+  const trees = makeTrees(osm, x0, z0, kind, n, ground, lidar);
   const fences = makeFences(osm, x0, z0);
   const lamps = osm.lamps.filter(([x, z]) => x >= x0 && x < x0 + TILE && z >= z0 && z < z0 + TILE);
   const benches = osm.benches.filter(([x, z]) => x >= x0 && x < x0 + TILE && z >= z0 && z < z0 + TILE);
@@ -283,7 +286,7 @@ function meshWater(x0: number, z0: number, kind: Uint8Array, n: number, dem: Hei
   return mesh;
 }
 
-function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn): Part[] {
+function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn, lidar: LidarGrid | null): Part[] {
   const out: Part[] = [];
   for (const b of osm.buildings) {
     const ring = clockwise(cleanRing(b.ring));
@@ -294,8 +297,9 @@ function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn): P
     for (const [x, z] of ring) samples.push(ground(x, z));
     const base = Math.min(...samples), topG = Math.max(...samples);
     const floor = Math.min(Math.max(median(samples), base), base + 3.2);
-    const h = heightOf(b.tags, ring);
-    const roof = roofOf(b.tags, ring, floor, h);
+    const fitted = lidar ? fitRoof(ring, lidar, ground, floor) : null;
+    const h = fitted?.h ?? heightOf(b.tags, ring);
+    const roof = fitted ?? roofOf(b.tags, ring, floor, h);
     const f: number[] = [];
     for (let i = 0; i < ring.length; i++) {
       const p = ring[i], q = ring[(i + 1) % ring.length];
@@ -344,7 +348,7 @@ function roofOf(tags: Record<string, string>, ring: XY[], floor: number, h: numb
   return { t: "gable", a, e, r: floor + Math.max(h, wall + 1.4), ax: 0, m: 0.5 };
 }
 
-function makeTrees(osm: OsmMap, x0: number, z0: number, kind: Uint8Array, n: number, ground: HeightFn): Tree[] {
+function makeTrees(osm: OsmMap, x0: number, z0: number, kind: Uint8Array, n: number, ground: HeightFn, lidar: LidarGrid | null): Tree[] {
   const trees: Tree[] = [];
   const taken = new Set<string>();
   const add = (x: number, z: number, h: number, r: number, ever: boolean) => {
@@ -356,6 +360,13 @@ function makeTrees(osm: OsmMap, x0: number, z0: number, kind: Uint8Array, n: num
     taken.add(key);
     trees.push({ x, y: ground(x, z) + 0.04, z, h, r, ever });
   };
+  if (lidar) {
+    for (const t of lidarTrees(lidar, ground, (x, z) => {
+      const i = Math.floor((x - x0) / CELL), j = Math.floor((z - z0) / CELL);
+      return i >= 0 && j >= 0 && i < n && j < n && (kind[j * n + i] === 1 || kind[j * n + i] === 2 || kind[j * n + i] === 4 || kind[j * n + i] === 0 && false);
+    })) add(t.x, t.z, t.h, t.r, t.ever);
+    if (trees.length > 12) return trees;
+  }
   for (const [x, z] of osm.trees) add(x, z, 9 + hash2(x, z) * 6, 2.6 + hash2(z, x) * 1.8, hash2(x + 3, z) < 0.18);
   for (let j = 0; j < n; j += 7) for (let i = 0; i < n; i += 7) {
     if (kind[j * n + i] !== 6) continue;

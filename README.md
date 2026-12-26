@@ -33,8 +33,9 @@ Everything else is behind the one ☰ button: search, places, time of day, and c
 
 **Elsewhere in the United States**
 
-- **Ground:** USGS 3D Elevation Program bare-earth heights from The National Map, graded to sit under every street.
-- **Streets, buildings, water, parks, woods, fences, trees and lamps:** OpenStreetMap. Building heights and roof shapes are used when tagged; otherwise they follow the building type and footprint.
+- **Ground:** USGS 3D Elevation Program bare-earth heights from The National Map, sampled at about 1 m where that survey exists, graded to sit under every street.
+- **Buildings and trees:** where USGS 3DEP lidar covers the tile, heights, roof pitch and ridge direction, and tree positions, heights and crowns are measured from the public Entwine point clouds on AWS Open Data. Only a 1 m surface grid is kept; the raw cloud is discarded.
+- **Streets, footprints, water, parks, woods, fences and lamps:** OpenStreetMap. Where lidar is missing, building heights and roof shapes use map tags or typical values.
 - **Search:** U.S. Census Bureau geocoder for street addresses, and OpenStreetMap Nominatim for towns and landmarks.
 
 Nothing is traced or derived from Google Maps, Street View or 3D Tiles, Apple Look Around, Bing Streetside or Yelp; their terms do not allow it.

@@ -62,6 +62,7 @@ async function travel(p: Place): Promise<void> {
       walker.place(p.x, p.z, p.heading, p.pitch);
     }
     world.settle(walker.x, walker.z);
+    menu.setSurvey(world.survey);
     refreshTime(performance.now());
   } catch {
     menu.say("That place could not load. Check the connection and try again.");
@@ -120,6 +121,7 @@ async function start(): Promise<void> {
   }
   refreshTime(0);
   world.settle(walker.x, walker.z);
+  menu.setSurvey(world.survey);
   if (params.has("still")) {
     (window as unknown as Record<string, unknown>).atlas = {
       view, world, walker,
