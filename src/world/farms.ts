@@ -1,7 +1,7 @@
 import { finish, Mat, type Finish, type V2 } from "../render/mesh";
 import type { Look } from "./facade";
 import type { Hero } from "./heroes";
-import { redrawn, type Block, type Hole, type Plan } from "./kit";
+import { redrawn, type Block, type Hole } from "./kit";
 
 /**
  * The battlefield farms. Outlines and roof lines are read off the 2017 lidar; openings, colours and materials were

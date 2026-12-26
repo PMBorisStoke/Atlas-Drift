@@ -1,4 +1,4 @@
-import { finish, Mat, type Finish, type V2 } from "../render/mesh";
+import { finish, Mat, type V2 } from "../render/mesh";
 import type { Hero } from "./heroes";
 import { redrawn, type Hole, type Plan } from "./kit";
 
