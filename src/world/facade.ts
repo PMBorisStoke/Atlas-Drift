@@ -1,0 +1,240 @@
+import * as THREE from "three";
+import { hash } from "../geo";
+import { finish, Mat, MeshBuilder, type Finish, type V3 } from "../render/mesh";
+
+export interface Panes { across: number; up: number; down: number }
+
+export interface Look {
+  wall: Finish;
+  trim: Finish;
+  base?: Finish;
+  door: Finish;
+  shutter?: Finish;
+  /** Cornice height in metres; 0 for a plain eave. */
+  cornice: number;
+  corniceFinish?: Finish;
+  lintel: "stone" | "arch" | "hood" | "wood" | "none";
+  lintelFinish?: Finish;
+  panes: Panes;
+  winW: number;
+  winH: number;
+  /** Shopfront joinery; absent means the ground floor has ordinary windows. */
+  shop?: Finish;
+  awning?: Finish;
+}
+
+export interface Opening {
+  /** Centre along the wall, sill height above the floor band, size. */
+  at: number; sill: number; w: number; h: number;
+  kind: "window" | "door" | "shop" | "arch" | "garage";
+  panes?: Panes;
+  shutters?: boolean;
+  glass?: number; // 0 home, 1 shop, 2 never lit
+}
+
+export interface Band { y0: number; y1: number; open: Opening[]; wall?: Finish; /** projecting string course at the top of the band */ course?: number }
+
+/** Glass panes with the extra attributes the interior shader needs. */
+export class GlassBuilder {
+  pos: number[] = []; nor: number[] = []; win: number[] = []; room: number[] = []; idx: number[] = [];
+  pane(o: V3, r: V3, n: V3, w: number, h: number, seed: number, kind: number): void {
+    const b = this.pos.length / 3;
+    for (const [x, y] of [[0, 0], [w, 0], [w, h], [0, h]]) {
+      this.pos.push(o[0] + r[0] * x, o[1] + y, o[2] + r[2] * x);
+      this.nor.push(n[0], n[1], n[2]);
+      this.win.push(x, y, w, h);
+      this.room.push(seed, kind);
+    }
+    this.idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  geometry(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(this.pos), 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(this.nor), 3));
+    g.setAttribute("win", new THREE.BufferAttribute(new Float32Array(this.win), 4));
+    g.setAttribute("room", new THREE.BufferAttribute(new Float32Array(this.room), 2));
+    g.setIndex(this.pos.length / 3 > 65535 ? new THREE.BufferAttribute(new Uint32Array(this.idx), 1) : new THREE.BufferAttribute(new Uint16Array(this.idx), 1));
+    g.computeBoundingSphere();
+    return g;
+  }
+}
+
+const SASH = finish(Mat.Plain, "#e9e6dd");
+const METAL = finish(Mat.Plain, "#24272a");
+
+/** Draws one straight wall. `o` is its lower-left corner seen from outside, `r` runs right, `n` faces out. */
+export class WallPen {
+  constructor(private m: MeshBuilder, private g: GlassBuilder, readonly o: V3, readonly r: V3, readonly n: V3, readonly len: number, private near: boolean, private seed: number) {}
+
+  p(x: number, y: number, z = 0): V3 {
+    return [this.o[0] + this.r[0] * x + this.n[0] * z, y, this.o[2] + this.r[2] * x + this.n[2] * z];
+  }
+
+  rect(x0: number, y0: number, x1: number, y1: number, f: Finish, z = 0): void {
+    if (x1 - x0 < 0.005 || y1 - y0 < 0.005) return;
+    this.m.quad(this.p(x0, y0, z), this.p(x1, y0, z), this.p(x1, y1, z), this.p(x0, y1, z), f, [x0, y0]);
+  }
+
+  /** A block standing proud of the wall from z0 to z1. */
+  block(x0: number, y0: number, x1: number, y1: number, z0: number, z1: number, f: Finish, skip = "b"): void {
+    this.m.box(this.p((x0 + x1) / 2, y0, (z0 + z1) / 2), this.r, this.n, x1 - x0, y1 - y0, z1 - z0, f, skip);
+  }
+
+  band(b: Band, look: Look): void {
+    const wall = b.wall ?? look.wall;
+    const open = b.open.filter((q) => q.at - q.w / 2 > 0.05 && q.at + q.w / 2 < this.len - 0.05).sort((a, c) => a.at - c.at);
+    let x = 0;
+    for (const q of open) {
+      const l = q.at - q.w / 2;
+      const r = q.at + q.w / 2;
+      const s = b.y0 + q.sill;
+      const t = Math.min(s + q.h, b.y1 - 0.02);
+      if (l < x) continue;
+      this.rect(x, b.y0, l, b.y1, wall);
+      this.rect(l, b.y0, r, s, q.kind === "shop" ? look.shop ?? wall : wall);
+      this.rect(l, t, r, b.y1, wall);
+      this.opening(q, l, r, s, t, look, wall);
+      x = r;
+    }
+    this.rect(x, b.y0, this.len, b.y1, wall);
+    if (b.course) this.block(0, b.y1 - b.course, this.len, b.y1, 0, 0.06, look.lintelFinish ?? look.trim);
+  }
+
+  private opening(q: Opening, l: number, r: number, s: number, t: number, look: Look, wall: Finish): void {
+    const { near } = this;
+    const deep = q.kind === "shop" ? 0.16 : wall.mat === Mat.Clapboard ? 0.07 : 0.13;
+    const w = r - l;
+    const h = t - s;
+    const seed = hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1;
+    const m = this.m;
+    // Reveals
+    const side = q.kind === "shop" ? look.shop ?? look.trim : wall;
+    m.quad(this.p(l, s), this.p(l, s, -deep), this.p(l, t, -deep), this.p(l, t), side);
+    m.quad(this.p(r, s, -deep), this.p(r, s), this.p(r, t), this.p(r, t, -deep), side);
+    m.quad(this.p(l, t, -deep), this.p(r, t, -deep), this.p(r, t), this.p(l, t), side);
+    if (s > 0) m.quad(this.p(l, s), this.p(r, s), this.p(r, s, -deep), this.p(l, s, -deep), look.trim);
+    const fr = q.kind === "shop" ? look.shop ?? look.trim : look.trim;
+
+    if (q.kind === "garage") {
+      this.rect(l, s, r, t, look.door, -deep);
+      if (near) for (let i = 1; i < 4; i++) this.rect(l + 0.05, s + (h * i) / 4 - 0.015, r - 0.05, s + (h * i) / 4 + 0.015, finish(Mat.Plain, "#8d8b85"), -deep + 0.008);
+      return;
+    }
+    if (q.kind === "door") {
+      const lightH = h > 2.5 ? h - 2.2 : 0;
+      const top = t - lightH;
+      this.rect(l, s, r, top, look.door, -deep);
+      if (lightH) this.g.pane(this.p(l + 0.05, top + 0.06, -deep), this.r, this.n, w - 0.1, lightH - 0.1, seed, q.glass ?? 0);
+      if (near) {
+        this.frame(l, s, r, t, 0.07, fr, -deep, 0.05);
+        if (lightH) this.block(l, top - 0.03, r, top + 0.05, -deep, -deep + 0.06, fr);
+        const dark: Finish = { mat: Mat.Plain, color: [look.door.color[0] * 0.72, look.door.color[1] * 0.72, look.door.color[2] * 0.72] };
+        const leaf = w > 1.35 ? 2 : 1;
+        for (let k = 0; k < leaf; k++) {
+          const a = l + 0.07 + ((w - 0.14) * k) / leaf;
+          const b = l + 0.07 + ((w - 0.14) * (k + 1)) / leaf;
+          const mid = (a + b) / 2;
+          for (const [y0, y1] of [[0.18, 0.78], [0.95, 1.95]])
+            for (const [x0, x1] of [[a + 0.09, mid - 0.04], [mid + 0.04, b - 0.09]]) this.rect(x0, s + y0, x1, Math.min(top - 0.1, s + y1), dark, -deep + 0.006);
+          this.block(b - 0.1, s + 0.98, b - 0.05, s + 1.06, -deep, -deep + 0.06, finish(Mat.Plain, "#b08d3e"));
+        }
+      }
+      if (look.lintel !== "none") this.lintel(l, r, t, look);
+      return;
+    }
+    if (q.kind === "shop") {
+      this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, q.glass ?? 1);
+      this.frame(l, s, r, t, 0.08, fr, -deep, 0.06);
+      const tr = t - Math.min(0.55, h * 0.2);
+      this.block(l, tr - 0.03, r, tr + 0.03, -deep, -deep + 0.05, fr);
+      const n = Math.max(1, Math.round(w / 1.9));
+      for (let i = 1; i < n; i++) this.block(l + (w * i) / n - 0.025, s, l + (w * i) / n + 0.025, t, -deep, -deep + 0.05, fr);
+      return;
+    }
+    // Sash window
+    this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, q.glass ?? 0);
+    if (near) {
+      this.frame(l, s, r, t, 0.055, SASH, -deep, 0.045);
+      const pn = q.panes ?? look.panes;
+      const mid = s + (h * pn.down) / (pn.up + pn.down);
+      const z = -deep + 0.012;
+      this.rect(l, mid - 0.025, r, mid + 0.025, SASH, z + 0.012);
+      for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.011, s, l + (w * i) / pn.across + 0.011, t, SASH, z);
+      for (let i = 1; i < pn.down; i++) this.rect(l, s + ((mid - s) * i) / pn.down - 0.011, r, s + ((mid - s) * i) / pn.down + 0.011, SASH, z);
+      for (let i = 1; i < pn.up; i++) this.rect(l, mid + ((t - mid) * i) / pn.up - 0.011, r, mid + ((t - mid) * i) / pn.up + 0.011, SASH, z);
+      this.block(l - 0.08, s - 0.09, r + 0.08, s, 0, 0.09, look.lintelFinish ?? look.trim);
+      if (look.shutter && q.shutters !== false) {
+        const sw = Math.min(0.5, w * 0.48);
+        for (const x0 of [l - sw - 0.03, r + 0.03]) if (x0 > 0 && x0 + sw < this.len) {
+          this.block(x0, s, x0 + sw, t, 0.005, 0.045, look.shutter);
+          const d: Finish = { mat: Mat.Plain, color: [look.shutter.color[0] * 0.6, look.shutter.color[1] * 0.6, look.shutter.color[2] * 0.6] };
+          for (const [a, b] of [[0.06, 0.47], [0.53, 0.94]]) this.rect(x0 + 0.05, s + h * a, x0 + sw - 0.05, s + h * b, d, 0.05);
+        }
+      }
+    } else this.frame(l, s, r, t, 0.06, SASH, -deep, 0.02);
+    if (look.lintel !== "none") this.lintel(l, r, t, look);
+  }
+
+  private frame(l: number, s: number, r: number, t: number, w: number, f: Finish, z: number, d: number): void {
+    if (!this.near) {
+      this.rect(l, t - w, r, t, f, z + d); this.rect(l, s, r, s + w, f, z + d);
+      return;
+    }
+    this.block(l, s, l + w, t, z, z + d, f, "blu");
+    this.block(r - w, s, r, t, z, z + d, f, "bru");
+    this.block(l + w, t - w, r - w, t, z, z + d, f, "blrt");
+    this.block(l + w, s, r - w, s + w, z, z + d, f, "blru");
+  }
+
+  private lintel(l: number, r: number, t: number, look: Look): void {
+    const f = look.lintelFinish ?? look.trim;
+    if (!this.near && look.lintel !== "stone") return;
+    if (look.lintel === "stone") this.block(l - 0.12, t, r + 0.12, t + 0.24, 0, 0.025, f);
+    else if (look.lintel === "wood") this.block(l - 0.07, t, r + 0.07, t + 0.12, 0, 0.035, look.trim);
+    else if (look.lintel === "hood") {
+      this.block(l - 0.1, t, r + 0.1, t + 0.2, 0, 0.05, f);
+      this.block(l - 0.16, t + 0.2, r + 0.16, t + 0.3, 0, 0.13, f);
+    } else {
+      const n = 6;
+      const w = r - l + 0.2;
+      for (let i = 0; i < n; i++) {
+        const a = i / n;
+        const b = (i + 1) / n;
+        const y = (k: number) => t - 0.02 + Math.sin(k * Math.PI) * 0.13;
+        this.m.quad(this.p(l - 0.1 + w * a, y(a), 0.03), this.p(l - 0.1 + w * b, y(b), 0.03), this.p(l - 0.1 + w * b, y(b) + 0.2, 0.03), this.p(l - 0.1 + w * a, y(a) + 0.2, 0.03), f);
+      }
+    }
+  }
+
+  /** Bracketed cornice along the top of a wall. */
+  cornice(y: number, h: number, f: Finish, x0 = -0.05, x1 = this.len + 0.05): void {
+    this.block(x0, y - h, x1, y - h * 0.62, 0, 0.1, f);
+    this.block(x0, y - h * 0.62, x1, y - h * 0.2, 0, 0.2, f);
+    this.block(x0 - 0.1, y - h * 0.2, x1 + 0.1, y + 0.04, 0, 0.42, f);
+    if (this.near && h > 0.4) {
+      const n = Math.max(2, Math.round((x1 - x0) / 0.8));
+      for (let i = 0; i <= n; i++) {
+        const x = x0 + 0.12 + ((x1 - x0 - 0.24) * i) / n;
+        this.block(x - 0.06, y - h * 0.72, x + 0.06, y - h * 0.2, 0.2, 0.36, f);
+      }
+    }
+  }
+
+  awning(x0: number, x1: number, y: number, out: number, f: Finish): void {
+    const lo = y - 0.75;
+    const m = this.m;
+    const a = this.p(x0, y, 0.03), b = this.p(x1, y, 0.03), c = this.p(x1, lo, out), d = this.p(x0, lo, out);
+    m.quad(d, c, b, a, f);
+    m.quad(a, b, c, d, f);
+    const c2 = this.p(x1, lo - 0.22, out), d2 = this.p(x0, lo - 0.22, out);
+    m.quad(d2, c2, c, d, f);
+    m.quad(d, c, c2, d2, f);
+    m.tri(this.p(x0, lo, 0.03), d, a, f); m.tri(a, d, this.p(x0, lo, 0.03), f);
+    m.tri(c, this.p(x1, lo, 0.03), b, f); m.tri(b, this.p(x1, lo, 0.03), c, f);
+  }
+
+  /** A downlight or bracket lamp body. */
+  fitting(x: number, y: number): void {
+    this.block(x - 0.06, y, x + 0.06, y + 0.3, 0.02, 0.16, METAL);
+  }
+}

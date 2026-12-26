@@ -118,7 +118,7 @@ function patchCommon(s: Shader): void {
         vWorld=(modelMatrix*vec4(transformed,1.)).xyz;
       #endif`);
   s.fragmentShader = s.fragmentShader
-    .replace("#include <common>", `#include <common>\n${COMMON}`)
+    .replace("#include <common>", `#include <common>\n${COMMON}\n//more`)
     .replace("#include <lights_fragment_begin>", LIGHTS)
     .replace("#include <fog_fragment>", "")
     .replace("#include <opaque_fragment>", `#include <opaque_fragment>\n${FOG}`);
@@ -189,7 +189,7 @@ export function glassMaterial(): THREE.MeshStandardMaterial {
         attribute vec4 win; attribute vec2 room; varying vec4 vWin; flat varying vec2 vRoom; varying vec3 vWN;`)
       .replace("#include <uv_vertex>", `vWin=win; vRoom=room; vWN=mat3(modelMatrix)*normal;`);
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", `#include <common>
+      .replace("//more", `
         varying vec4 vWin; flat varying vec2 vRoom; varying vec3 vWN;
         vec3 roomColor(out float lit){
           vec3 N=normalize(vWN), R=normalize(cross(vec3(0,1,0),N));
