@@ -113,6 +113,7 @@ function frame(now: number): void {
   walker.apply(view.camera);
   if (now - clockAt > 30000) refreshTime(now);
   world.update(walker.x, walker.z);
+  menu.setHeading(walker.heading);
   if (now - whereAt > 250) { whereAt = now; menu.setWhere(world.latLon(walker.x, walker.z)); }
   if (raw < 0.25) view.adapt(raw);
   view.render(now / 1000);

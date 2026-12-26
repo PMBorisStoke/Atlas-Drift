@@ -8,6 +8,7 @@ import { bounds, clockwise, distToSeg, hash2, inside, type XY } from "./geom";
 import type { OsmMap } from "./osm";
 import type { LidarGrid } from "./ept";
 import { fitRoof, lidarTrees } from "./measure";
+import { meshRoads } from "./roads";
 
 export const TILE = 512;
 export const STEP = 2;
@@ -37,6 +38,7 @@ export interface TileBake {
   fences: FenceLine[];
   lamps: [number, number][];
   benches: [number, number][];
+  junctions: { x: number; z: number; names: string[] }[];
 }
 
 export type HeightFn = (x: number, z: number) => number;
@@ -60,7 +62,8 @@ export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap, lidar
   const cover = new Uint8Array(cols * cols);
   grade(h, cover, cols, x0, z0, kind, streetY, n);
 
-  const streets = meshStreets(x0, z0, osm, dem, (x, z) => sample(h, cols, x0, z0, x, z));
+  const built = meshRoads(x0, z0, TILE, osm, dem);
+  const streets = built.group;
   const water = meshWater(x0, z0, kind, n, dem);
   const ground = (x: number, z: number) => sample(h, cols, x0, z0, x, z);
   const buildings = makeBuildings(osm, x0, z0, ground, lidar, region);
@@ -68,7 +71,8 @@ export function bakeTile(i: number, j: number, dem: HeightFn, osm: OsmMap, lidar
   const fences = makeFences(osm, x0, z0);
   const lamps = osm.lamps.filter(([x, z]) => x >= x0 && x < x0 + TILE && z >= z0 && z < z0 + TILE);
   const benches = osm.benches.filter(([x, z]) => x >= x0 && x < x0 + TILE && z >= z0 && z < z0 + TILE);
-  return { i, j, x0, z0, h, cover, kind, streetY, cols, streets, water, buildings, trees, fences, lamps, benches };
+  const junctions = built.junctions.filter((q) => q.x >= x0 && q.x < x0 + TILE && q.z >= z0 && q.z < z0 + TILE).map((q) => ({ x: q.x, z: q.z, names: q.names }));
+  return { i, j, x0, z0, h, cover, kind, streetY, cols, streets, water, buildings, trees, fences, lamps, benches, junctions };
 }
 
 function stampAreas(kind: Uint8Array, n: number, x0: number, z0: number, osm: OsmMap): void {
@@ -89,8 +93,9 @@ function stampRoads(kind: Uint8Array, streetY: Float32Array, n: number, x0: numb
         if (distToSeg(x, z, ax, az, bx, bz) > half) continue;
         const k = j * n + i;
         if (kind[k] === 4 && !r.bridge) continue;
+        if (r.bridge || r.layer > 0) continue;
         kind[k] = paint;
-        streetY[k] = r.bridge ? dem(x, z) + 4.5 : dem(x, z);
+        streetY[k] = dem(x, z);
       }
     }
   }
@@ -291,8 +296,8 @@ function makeBuildings(osm: OsmMap, x0: number, z0: number, ground: HeightFn, li
   for (const b of osm.buildings) {
     const ring = clockwise(cleanRing(b.ring));
     if (ring.length < 3 || Math.abs(ringArea(ring)) < 12) continue;
-    const cx = ring.reduce((s, p) => s + p[0], 0) / ring.length, cz = ring.reduce((s, p) => s + p[1], 0) / ring.length;
-    if (cx < x0 || cx >= x0 + TILE || cz < z0 || cz >= z0 + TILE) continue;
+    const [minx, minz, maxx, maxz] = bounds(ring);
+    if (maxx < x0 || minx >= x0 + TILE || maxz < z0 || minz >= z0 + TILE) continue;
     const samples: number[] = [];
     for (const [x, z] of ring) samples.push(ground(x, z));
     const base = Math.min(...samples), topG = Math.max(...samples);

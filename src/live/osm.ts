@@ -2,10 +2,11 @@ import { request } from "./net";
 import { readCache, writeCache } from "./cache";
 import { toLocal, type Origin } from "./frame";
 
-export interface Road { id: string; kind: string; width: number; walk: boolean; bridge: boolean; pts: [number, number][] }
+export interface Road { id: string; kind: string; name: string; width: number; walk: boolean; bridge: boolean; layer: number; pts: [number, number][] }
 export interface Building { id: string; tags: Record<string, string>; ring: [number, number][] }
 export interface Area { kind: "water" | "park" | "wood"; ring: [number, number][] }
 export interface Fence { kind: "rail" | "stone" | "iron"; pts: [number, number][] }
+export interface Mark { kind: "stop" | "signal" | "crossing" | "hydrant" | "mailbox"; x: number; z: number }
 export interface OsmMap {
   roads: Road[];
   buildings: Building[];
@@ -14,6 +15,7 @@ export interface OsmMap {
   trees: [number, number][];
   lamps: [number, number][];
   benches: [number, number][];
+  marks: Mark[];
 }
 
 const WIDTH: Record<string, number> = {
@@ -49,6 +51,7 @@ interface Raw {
   trees: [number, number][];
   lamps: [number, number][];
   benches: [number, number][];
+  marks: { kind: Mark["kind"]; ll: [number, number] }[];
 }
 
 async function fetchOsm(south: number, west: number, north: number, east: number): Promise<Raw> {
@@ -76,6 +79,9 @@ async function downloadOsm(south: number, west: number, north: number, east: num
   node["natural"="tree"](${south},${west},${north},${east});
   node["highway"="street_lamp"](${south},${west},${north},${east});
   node["amenity"="bench"](${south},${west},${north},${east});
+  node["highway"~"^(stop|traffic_signals|crossing|give_way)$"](${south},${west},${north},${east});
+  node["emergency"="fire_hydrant"](${south},${west},${north},${east});
+  node["amenity"="post_box"](${south},${west},${north},${east});
 );
 out geom;`;
   const body = `data=${encodeURIComponent(q)}`;
@@ -83,7 +89,7 @@ out geom;`;
     return await Promise.any(OVERPASS.map(async (url) => {
       const res = await request(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body }, 1);
       const json = await res.json() as { elements?: OverEl[]; remark?: string };
-      if (json.remark && !json.elements?.length) throw new Error(json.remark);
+      if (json.remark) throw new Error(json.remark);
       if (!json.elements?.length) throw new Error("empty");
       return fromOverpass(json.elements);
     }));
@@ -107,6 +113,11 @@ function fromOverpass(els: OverEl[]): Raw {
       if (tags.natural === "tree") raw.trees.push([e.lat, e.lon]);
       else if (tags.highway === "street_lamp") raw.lamps.push([e.lat, e.lon]);
       else if (tags.amenity === "bench") raw.benches.push([e.lat, e.lon]);
+      else if (tags.highway === "stop" || tags.highway === "give_way") raw.marks.push({ kind: "stop", ll: [e.lat, e.lon] });
+      else if (tags.highway === "traffic_signals") raw.marks.push({ kind: "signal", ll: [e.lat, e.lon] });
+      else if (tags.highway === "crossing") raw.marks.push({ kind: "crossing", ll: [e.lat, e.lon] });
+      else if (tags.emergency === "fire_hydrant") raw.marks.push({ kind: "hydrant", ll: [e.lat, e.lon] });
+      else if (tags.amenity === "post_box") raw.marks.push({ kind: "mailbox", ll: [e.lat, e.lon] });
       continue;
     }
     const rings = ringsOf(e);
@@ -138,7 +149,7 @@ async function fromMapApiSplit(south: number, west: number, north: number, east:
   for (let s = south; s < north; s += step) for (let w = west; w < east; w += step) {
     const part = await fromMapApi(s, w, Math.min(north, s + step), Math.min(east, w + step));
     raw.roads.push(...part.roads); raw.buildings.push(...part.buildings); raw.areas.push(...part.areas);
-    raw.fences.push(...part.fences); raw.trees.push(...part.trees); raw.lamps.push(...part.lamps); raw.benches.push(...part.benches);
+    raw.fences.push(...part.fences); raw.trees.push(...part.trees); raw.lamps.push(...part.lamps); raw.benches.push(...part.benches); raw.marks.push(...part.marks);
   }
   return raw;
 }
@@ -163,6 +174,11 @@ async function fromMapApi(south: number, west: number, north: number, east: numb
     if (tags.natural === "tree") raw.trees.push(ll);
     else if (tags.highway === "street_lamp") raw.lamps.push(ll);
     else if (tags.amenity === "bench") raw.benches.push(ll);
+    else if (tags.highway === "stop" || tags.highway === "give_way") raw.marks.push({ kind: "stop", ll });
+    else if (tags.highway === "traffic_signals") raw.marks.push({ kind: "signal", ll });
+    else if (tags.highway === "crossing") raw.marks.push({ kind: "crossing", ll });
+    else if (tags.emergency === "fire_hydrant") raw.marks.push({ kind: "hydrant", ll });
+    else if (tags.amenity === "post_box") raw.marks.push({ kind: "mailbox", ll });
   }
   for (const [id, w] of ways) {
     if (w.tags.building && w.tags.building !== "no" && w.tags.building !== "roof" && w.ll.length >= 4) raw.buildings.push({ id: `w${id}`, tags: w.tags, ll: w.ll });
@@ -188,7 +204,7 @@ async function fromMapApi(south: number, west: number, north: number, east: numb
 }
 
 function empty(): Raw {
-  return { roads: [], buildings: [], areas: [], fences: [], trees: [], lamps: [], benches: [] };
+  return { roads: [], buildings: [], areas: [], fences: [], trees: [], lamps: [], benches: [], marks: [] };
 }
 
 function areaKind(tags: Record<string, string>): Area["kind"] | null {
@@ -209,8 +225,8 @@ function project(raw: Raw, o: Origin): OsmMap {
   const xy = ([lat, lon]: [number, number]): [number, number] => { const p = toLocal(lat, lon, o); return [p.x, p.z]; };
   return {
     roads: raw.roads.filter((r) => r.tags.highway !== "proposed" && r.tags.highway !== "construction" && r.tags.tunnel !== "yes").map((r) => ({
-      id: r.id, kind: r.tags.highway, width: roadWidth(r.tags), walk: WALKS.has(r.tags.highway) && r.tags.bridge !== "yes",
-      bridge: r.tags.bridge === "yes", pts: r.ll.map(xy),
+      id: r.id, kind: r.tags.highway, name: r.tags.name ?? "", width: roadWidth(r.tags), walk: WALKS.has(r.tags.highway) && r.tags.bridge !== "yes",
+      bridge: r.tags.bridge === "yes", layer: Number(r.tags.layer ?? (r.tags.bridge === "yes" ? 1 : 0)) || 0, pts: r.ll.map(xy),
     })),
     buildings: raw.buildings.map((b) => ({ id: b.id, tags: b.tags, ring: close(b.ll.map(xy)) })),
     areas: raw.areas.map((a) => ({ kind: a.kind, ring: close(a.ll.map(xy)) })),
@@ -218,6 +234,7 @@ function project(raw: Raw, o: Origin): OsmMap {
     trees: raw.trees.map(xy),
     lamps: raw.lamps.map(xy),
     benches: raw.benches.map(xy),
+    marks: (raw.marks ?? []).map((m) => { const p = xy(m.ll); return { kind: m.kind, x: p[0], z: p[1] }; }),
   };
 }
 

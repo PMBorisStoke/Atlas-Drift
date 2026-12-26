@@ -35,7 +35,7 @@ Everything else is behind the one ☰ button: search, places, time of day, and c
 
 - **Ground:** USGS 3D Elevation Program bare-earth heights from The National Map, sampled at about 1 m where that survey exists, graded to sit under every street.
 - **Buildings and trees:** where USGS 3DEP lidar covers the tile, heights, roof pitch and ridge direction, and tree positions, heights and crowns are measured from the public Entwine point clouds on AWS Open Data. Only a 1 m surface grid is kept; the raw cloud is discarded.
-- **Streets, footprints, water, parks, woods, fences and lamps:** OpenStreetMap. Where lidar is missing, building heights and roof shapes use map tags or typical values.
+- **Streets, footprints, water, parks, woods, fences, lamps, signs and crossings:** OpenStreetMap. Where a building outline is missing, footprints come from FEMA / Oak Ridge National Laboratory USA Structures (CC BY 4.0), with Microsoft US Building Footprints (ODbL) as the fallback. Where lidar is missing, building heights and roof shapes use map tags or typical values.
 - **Search:** U.S. Census Bureau geocoder for street addresses, and OpenStreetMap Nominatim for towns and landmarks.
 
 Nothing is traced or derived from Google Maps, Street View or 3D Tiles, Apple Look Around, Bing Streetside or Yelp; their terms do not allow it.
@@ -52,4 +52,4 @@ There are no image textures. A small shader draws brick, stone, bark and grass, 
 
 The list in `tools/lists/regiments.txt` comes from Wikipedia's [list of monuments of the Gettysburg Battlefield](https://en.wikipedia.org/wiki/List_of_monuments_of_the_Gettysburg_Battlefield) (CC BY-SA 4.0). The parcel file names owners; only the address and outline are read, and nothing else is stored.
 
-Licences: USGS 3DEP is a U.S. public domain work. OpenStreetMap data is ODbL. Census geocoder results are U.S. government work. Nominatim is OpenStreetMap data under ODbL.
+Licences: USGS 3DEP is a U.S. public domain work. OpenStreetMap data is ODbL. FEMA / ORNL USA Structures is CC BY 4.0. Microsoft US Building Footprints are ODbL. Census geocoder results are U.S. government work. Nominatim is OpenStreetMap data under ODbL.

@@ -11,6 +11,8 @@ import { inside } from "./geom";
 import { fetchDem, sampleDem, type Dem } from "./elevation";
 import { inUS, metresPerDeg, toLatLon, toLocal, zoneAt, type Origin } from "./frame";
 import { loadOsm, type OsmMap } from "./osm";
+import { loadFootprints, mergeFootprints } from "./footprints";
+import { sign, signMesh } from "../world/signs";
 import { loadLidar, prefetchLidar } from "./ept";
 import { LiveTerrain } from "./terrain";
 
@@ -43,6 +45,9 @@ export class LiveWorld implements Ground {
   private dem: Dem | null = null;
   private season: Season | null = null;
   private posts: { x: number; z: number; r: number }[] = [];
+  private drawn = new Set<string>();
+  signs = 0;
+  buildingsShown = 0;
 
   constructor(scene: THREE.Scene, private renderer: THREE.WebGLRenderer) {
     this.group.add(this.terrain.group, this.streets, this.water, this.buildings.group, this.trees.group, this.fences.group, this.furniture);
@@ -286,6 +291,9 @@ export class LiveWorld implements Ground {
   }
 
   private redraw(): void {
+    this.drawn.clear();
+    this.signs = 0;
+    this.buildingsShown = 0;
     this.buildings = new Buildings(false);
     this.trees = new Trees();
     this.fences = new Fences(this.solids, (x, z) => this.terrain.heightAt(x, z));
@@ -304,21 +312,43 @@ export class LiveWorld implements Ground {
     this.terrain.add(tile);
     this.streets.add(tile.streets);
     if (tile.water) this.water.add(tile.water);
-    this.buildings.addTile(tile.buildings);
+    const fresh = tile.buildings.filter((b) => !this.drawn.has(b.id));
+    for (const b of fresh) this.drawn.add(b.id);
+    this.buildings.addTile(fresh);
+    this.buildingsShown = this.drawn.size;
     this.trees.add(tile.trees);
     this.fences.addTile(tile.fences);
-    if (!tile.lamps.length && !tile.benches.length) return;
     const m = new MeshBuilder();
     for (const [x, z] of tile.lamps) {
       lamp(m, x, this.heightAt(x, z, 1e6), z);
       this.posts.push({ x, z, r: 0.12 });
     }
     for (const [x, z] of tile.benches) bench(m, x, this.heightAt(x, z, 1e6), z);
+    const x0 = tile.x0, z0 = tile.z0;
+    for (const mark of this.osm?.marks ?? []) {
+      if (mark.x < x0 || mark.z < z0 || mark.x >= x0 + TILE || mark.z >= z0 + TILE) continue;
+      const y = this.heightAt(mark.x, mark.z, 1e6);
+      if (mark.kind === "stop") stopSign(m, mark.x, y, mark.z);
+      else if (mark.kind === "signal") signal(m, mark.x, y, mark.z);
+      else if (mark.kind === "hydrant") hydrant(m, mark.x, y, mark.z);
+      else if (mark.kind === "mailbox") mailbox(m, mark.x, y, mark.z);
+    }
+    for (const j of tile.junctions) {
+      const names = j.names.filter(Boolean).slice(0, 2);
+      if (!names.length) continue;
+      if (tile.junctions.some((q) => q !== j && Math.hypot(q.x - j.x, q.z - j.z) < 16 && (q.x < j.x || q.z < j.z))) continue;
+      const y = this.heightAt(j.x, j.z, 1e6);
+      streetSign(m, j.x + 3.2, y, j.z + 3.2, names);
+      this.signs++;
+      if (j.names.length >= 2 && !this.osm?.marks.some((q) => q.kind === "hydrant" && Math.hypot(q.x - j.x, q.z - j.z) < 18)) hydrant(m, j.x + 4.4, y, j.z - 2.2);
+    }
     if (!m.empty) {
       const mesh = new THREE.Mesh(m.geometry(), surfaceMaterial());
       mesh.castShadow = mesh.receiveShadow = true;
       this.furniture.add(mesh);
     }
+    const labels = signMesh(m);
+    if (labels) this.furniture.add(labels);
   }
 
   private async ensureOsm(x: number, z: number, pad: number): Promise<void> {
@@ -329,6 +359,28 @@ export class LiveWorld implements Ground {
     const pad2 = pad + 500;
     this.osmBox = { s: lat - pad2 / m.lat, w: lon - pad2 / m.lon, n: lat + pad2 / m.lat, e: lon + pad2 / m.lon };
     this.osm = await loadOsm(this.osmBox.s, this.osmBox.w, this.osmBox.n, this.osmBox.e, this.origin);
+    void this.fillFootprints(this.osmBox);
+  }
+
+  private async fillFootprints(box: { s: number; w: number; n: number; e: number }): Promise<void> {
+    try {
+      const extra = await loadFootprints(box.s, box.w, box.n, box.e, this.origin);
+      if (this.osmBox !== box || !this.osm) return;
+      const merged = mergeFootprints(this.osm, extra);
+      if (merged === this.osm) return;
+      this.osm = merged;
+      this.rebake();
+    } catch { /* OSM buildings stay if the open footprint service is down */ }
+  }
+
+  private rebake(): void {
+    if (!this.osm) return;
+    for (const slot of this.slots.values()) {
+      if (slot.state !== "ready" || !slot.height) continue;
+      slot.bake = bakeTile(slot.i, slot.j, slot.height, this.osm, null, regionAt(this.origin.lat, this.origin.lon));
+      if (slot.box) slot.lidar = this.refine(slot.i, slot.j).then(() => this.upgrade(slot.i, slot.j));
+    }
+    this.redraw();
   }
 
   private clear(): void {
@@ -338,6 +390,9 @@ export class LiveWorld implements Ground {
     this.survey = "Map and elevation";
     this.osm = null;
     this.posts = [];
+    this.drawn.clear();
+    this.signs = 0;
+    this.buildingsShown = 0;
     this.terrain = new LiveTerrain();
     this.buildings = new Buildings(false);
     this.trees = new Trees();
@@ -362,6 +417,41 @@ function regionAt(lat: number, lon: number): string {
 
 function lamp(m: MeshBuilder, x: number, y: number, z: number): void {
   m.lathe([x, y, z], [[0.11, 0], [0.11, 0.12], [0.055, 0.28], [0.045, 3.3], [0.1, 3.42], [0.07, 3.7], [0, 3.9]], IRON, 8);
+}
+
+function streetSign(m: MeshBuilder, x: number, y: number, z: number, names: string[]): void {
+  m.lathe([x, y, z], [[0.04, 0], [0.04, 2.5], [0, 2.55]], IRON, 6);
+  const blade = (text: string, alongX: boolean, lift: number) => {
+    const r: [number, number, number] = alongX ? [1, 0, 0] : [0, 0, 1];
+    const w = Math.min(3.2, 0.7 + text.length * 0.16);
+    sign(m, [text], [x, y + lift, z], r, w, 0.42, "#1f6b3a", "#f4f1e6");
+    sign(m, [text], [x, y + lift, z], [-r[0], 0, -r[2]], w, 0.42, "#1f6b3a", "#f4f1e6");
+  };
+  blade(names[0], true, 2.55);
+  if (names[1]) blade(names[1], false, 2.12);
+}
+
+
+function stopSign(m: MeshBuilder, x: number, y: number, z: number): void {
+  m.lathe([x, y, z], [[0.035, 0], [0.035, 2.1], [0, 2.15]], IRON, 6);
+  sign(m, ["STOP"], [x, y + 2.35, z], [1, 0, 0], 0.7, 0.7, "#b42318", "#ffffff");
+}
+
+function signal(m: MeshBuilder, x: number, y: number, z: number): void {
+  m.lathe([x, y, z], [[0.06, 0], [0.05, 3.4], [0, 3.5]], IRON, 6);
+  m.box([x, y + 3.7, z], [1, 0, 0], [0, 0, 1], 0.28, 0.8, 0.22, finish(Mat.Plain, "#1a1d1c"));
+  m.box([x, y + 3.95, z + 0.12], [1, 0, 0], [0, 0, 1], 0.12, 0.12, 0.04, finish(Mat.Plain, "#c4332a"));
+  m.box([x, y + 3.7, z + 0.12], [1, 0, 0], [0, 0, 1], 0.12, 0.12, 0.04, finish(Mat.Plain, "#d2a12a"));
+  m.box([x, y + 3.45, z + 0.12], [1, 0, 0], [0, 0, 1], 0.12, 0.12, 0.04, finish(Mat.Plain, "#2f8a45"));
+}
+
+function hydrant(m: MeshBuilder, x: number, y: number, z: number): void {
+  m.lathe([x, y, z], [[0.16, 0], [0.16, 0.12], [0.11, 0.18], [0.11, 0.62], [0.16, 0.7], [0.08, 0.82], [0, 0.9]], finish(Mat.Plain, "#b4332a"), 8);
+}
+
+function mailbox(m: MeshBuilder, x: number, y: number, z: number): void {
+  m.box([x, y, z], [1, 0, 0], [0, 0, 1], 0.08, 1.05, 0.08, IRON);
+  m.box([x, y + 1.05, z], [1, 0, 0], [0, 0, 1], 0.46, 0.28, 0.28, finish(Mat.Plain, "#2c4d78"));
 }
 
 function bench(m: MeshBuilder, x: number, y: number, z: number): void {

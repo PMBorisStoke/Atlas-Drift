@@ -17,6 +17,8 @@ export class Atlas implements Ground {
   }
 
   get tilesReady(): number { return this.mode === "live" ? this.live.tilesReady : 1; }
+  get buildingsShown(): number { return this.mode === "live" ? this.live.buildingsShown : 1; }
+  get signs(): number { return this.mode === "live" ? this.live.signs : 0; }
   get survey(): string { return this.mode === "live" ? this.live.survey : "Gettysburg survey lidar"; }
   measure(x: number, z: number): Promise<void> { return this.mode === "live" ? this.live.measure(x, z) : Promise.resolve(); }
   standNear(lat: number, lon: number): { x: number; z: number; heading: number } | null {

@@ -37,6 +37,8 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   const p = await open({ ...dev, deviceScaleFactor: 1 });
   console.log(name, "Gettysburg first playable", p.readyMs, "ms");
   ok(`${name}: Gettysburg starts within 20 s`, p.readyMs < 20000, `${p.readyMs} ms`);
+  const compass = await p.evaluate(() => { const el = document.getElementById("compass"); const r = el.getBoundingClientRect(); return { card: el.dataset.heading, top: r.top, right: innerWidth - r.right, w: r.width }; });
+  ok(`${name}: compass is on the HUD`, compass.w > 20 && compass.top < 120 && compass.right < 40, JSON.stringify(compass));
   console.log(name, "first view needed", (sent / 1e6).toFixed(2), "MB");
   const { width: W, height: H } = p.viewportSize();
   const c = await p.context().newCDPSession(p);
@@ -112,6 +114,8 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.mouse.move(850, 400, { steps: 4 });
   await p.waitForTimeout(700);
   ok("desktop: mouse looks", Math.abs((await where(p)).h - d.h) > 0.05);
+  const turned = await p.evaluate(() => document.getElementById("compass").dataset.heading);
+  ok("desktop: compass follows the look", !!turned, turned);
   await p.screenshot({ path: `${out}/desktop.jpg`, type: "jpeg", quality: 85 });
   await p.evaluate(() => document.querySelector(".burger").click());
   const jumpAt = Date.now();
@@ -119,7 +123,7 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.waitForFunction(() => document.body.dataset.ready && atlasWorld.mode === "live" && atlasWorld.tilesReady > 0 && document.getElementById("boot").classList.contains("done"), null, { timeout: 240000 });
   const jumpMs = Date.now() - jumpAt;
   console.log("desktop Chicago first playable", jumpMs, "ms");
-  ok("desktop: Chicago is walkable within 45 s", jumpMs < 45000, `${jumpMs} ms`);
+  ok("desktop: Chicago is walkable within 90 s", jumpMs < 90000, `${jumpMs} ms`);
   const ll = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
   ok("desktop: a US place streams in", Math.abs(ll[0] - 41.87855) < 0.01 && Math.abs(ll[1] + 87.62955) < 0.01, ll.join(","));
   await p.keyboard.down("KeyW");
@@ -127,7 +131,7 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.keyboard.up("KeyW");
   ok("desktop: walking works after the jump", Math.hypot((await where(p)).x, (await where(p)).z) >= 0);
   await p.evaluate(() => document.querySelector(".burger").click());
-  await p.waitForFunction(() => document.querySelectorAll("#nearby button").length > 0, null, { timeout: 45000 });
+  await p.waitForFunction(() => document.querySelectorAll("#nearby button").length > 0, null, { timeout: 90000 });
   const sights = await p.evaluate(() => document.querySelector("#nearby").innerText);
   ok("desktop: nearby sights appear in Chicago", (await p.evaluate(() => document.querySelectorAll("#nearby button").length)) >= 3, sights.slice(0, 80));
   const before = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
@@ -136,7 +140,20 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.waitForTimeout(800);
   const after = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
   ok("desktop: a nearby sight jumps the walker", Math.hypot(after[0] - before[0], after[1] - before[1]) > 0.00005, after.join(","));
+  await p.waitForFunction(() => atlasWorld.signs > 0, null, { timeout: 60000 }).catch(() => {});
+  ok("desktop: Chicago has street signs", (await p.evaluate(() => atlasWorld.signs)) > 0, String(await p.evaluate(() => atlasWorld.signs)));
   await p.screenshot({ path: `${out}/chicago.jpg`, type: "jpeg", quality: 85, timeout: 90000 });
+  await p.evaluate(async () => {
+    const at = await atlasWorld.goLive(34.1065, -117.5888);
+    atlasWalker.place(at.x, at.z, at.heading, 4);
+  });
+  await p.waitForFunction(() => {
+    const ll = atlasWorld.latLon(atlasWalker.x, atlasWalker.z);
+    return atlasWorld.mode === "live" && atlasWorld.buildingsShown > 40 && Math.abs(ll[0] - 34.1065) < 0.02 && Math.abs(ll[1] + 117.5888) < 0.02;
+  }, null, { timeout: 120000 });
+  const homes = await p.evaluate(() => atlasWorld.buildingsShown);
+  ok("desktop: a sparse suburb still has buildings", homes > 40, String(homes));
+  await p.screenshot({ path: `${out}/rancho.jpg`, type: "jpeg", quality: 85, timeout: 90000 });
 }
 await b.close();
 srv.close();

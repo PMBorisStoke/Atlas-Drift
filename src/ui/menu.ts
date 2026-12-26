@@ -35,6 +35,7 @@ export class Menu {
   private panel: HTMLElement;
   private clock: HTMLElement;
   private where: HTMLElement;
+  private compass: HTMLElement;
   private places: Place[];
 
   private books: Promise<Addresses> | null = null;
@@ -65,14 +66,19 @@ export class Menu {
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
       <details class="about"><summary>Where this comes from</summary>
         <p>Gettysburg: shapes and heights from USGS 3D Elevation Program lidar; ground colour, curbs and grave rows from Pennsylvania state aerial photography; streets, footprints and fences from © OpenStreetMap contributors (ODbL) and Overture Maps; addresses from Adams County parcels through PASDA; regimental monument names from Wikipedia's list of monuments of the Gettysburg Battlefield (CC BY-SA 4.0).</p>
-        <p>Elsewhere in the United States the ground is the USGS 3D Elevation Program bare-earth model from The National Map, sampled at about 1 m where that survey exists. Building heights, roof shapes and trees are measured from USGS 3DEP lidar point clouds on the AWS Open Data Entwine tiles, which are U.S. public domain. Streets, footprints, water, parks, fences and lamps come from © OpenStreetMap contributors, ODbL. Nearby sights come from Wikipedia geosearch and OpenStreetMap. Search uses the U.S. Census Bureau geocoder and OpenStreetMap Nominatim. Where lidar is missing, heights fall back to map tags and typical values.</p>
+        <p>Elsewhere in the United States the ground is the USGS 3D Elevation Program bare-earth model from The National Map, sampled at about 1 m where that survey exists. Building heights, roof shapes and trees are measured from USGS 3DEP lidar point clouds on the AWS Open Data Entwine tiles, which are U.S. public domain. Streets, mapped footprints, water, parks, fences, lamps, signs and crossings come from © OpenStreetMap contributors, ODbL. Where OpenStreetMap has no building outline, footprints come from FEMA and Oak Ridge National Laboratory USA Structures (CC BY 4.0), or from Microsoft US Building Footprints (ODbL) if that service is unavailable. Nearby sights come from Wikipedia geosearch and OpenStreetMap. Search uses the U.S. Census Bureau geocoder and OpenStreetMap Nominatim. Where lidar is missing, heights fall back to map tags and typical values.</p>
         <p>No photograph is shown here. Gettysburg fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service. Chicago, Santa Fe, Oak Park and Hyde Street facades were checked against Wikimedia Commons pictures by Jeremy Atherton (CC BY-SA 2.5), Frank Schulenburg (CC BY-SA 4.0), Tony Hisgett (CC BY 2.0) and blmurch (CC BY 2.0). Gettysburg farm barns were checked against Wikimedia Commons pictures by Veggies (CC BY 4.0 and CC BY-SA 4.0). Library of Congress HABS and HAER surveys are public domain.</p>
       </details>`;
     this.clock = this.panel.querySelector(".clock")!;
     this.where = document.createElement("output");
     this.where.className = "where";
     this.where.setAttribute("aria-label", "Coordinates");
-    hud.append(this.where, this.panel, this.button);
+    this.compass = document.createElement("div");
+    this.compass.id = "compass";
+    this.compass.className = "compass";
+    this.compass.setAttribute("aria-label", "Compass");
+    this.compass.innerHTML = `<i></i><b>N</b><span>N</span>`;
+    hud.append(this.where, this.compass, this.panel, this.button);
     this.search();
 
     this.button.addEventListener("click", () => this.toggle(!this.open));
@@ -150,6 +156,16 @@ export class Menu {
     }
     if (number !== null) out.sort((a, b) => Number(b.note === "Address") - Number(a.note === "Address"));
     return [...named, ...out].slice(0, 7);
+  }
+
+  setHeading(heading: number): void {
+    const deg = ((heading * 180) / Math.PI + 360) % 360;
+    const dial = this.compass.querySelector("i");
+    if (dial) dial.style.transform = `rotate(${-deg}deg)`;
+    const card = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
+    const label = this.compass.querySelector("span");
+    if (label && label.textContent !== card) label.textContent = card;
+    this.compass.dataset.heading = card;
   }
 
   setWhere([lat, lon]: [number, number]): void {
