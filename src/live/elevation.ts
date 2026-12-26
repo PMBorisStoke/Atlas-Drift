@@ -1,8 +1,9 @@
 import { getBuf } from "./net";
+import { cachedBuf } from "./cache";
 import { readFloatTiff } from "./tiff";
 
 const ROOT = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage";
-let usgsDown = false;
+let usgsFails = 0;
 
 export interface Dem {
   west: number; south: number; east: number; north: number;
@@ -24,16 +25,19 @@ export async function fetchDem(west: number, south: number, east: number, north:
     interpolation: "RSP_BilinearInterpolation",
     f: "image",
   });
-  if (!usgsDown) {
+  if (usgsFails < 3) {
     for (const size of [[cols, rows], [Math.min(cols, 265), Math.min(rows, 265)]]) {
       try {
         q.set("size", `${size[0]},${size[1]}`);
-        const t = readFloatTiff(await getBuf(`${ROOT}?${q}`));
+        const url = `${ROOT}?${q}`;
+        const t = readFloatTiff(await cachedBuf(url, () => getBuf(url)));
+        usgsFails = 0;
         return finish(t.west ?? west, t.south ?? south, t.east ?? east, t.north ?? north, t.w, t.h, t.v, t.west !== undefined);
       } catch { /* try a coarser USGS grid before leaving 3DEP */ }
     }
-    usgsDown = true;
+    usgsFails++;
   }
+  if (cols > 128 || rows > 128) throw new Error("USGS elevation tile unavailable");
   return finish(west, south, east, north, cols, rows, await fallbackDem(west, south, east, north, cols, rows), false);
 }
 

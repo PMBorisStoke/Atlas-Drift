@@ -1,4 +1,5 @@
 import { request } from "./net";
+import { readCache, writeCache } from "./cache";
 import { toLocal, type Origin } from "./frame";
 
 export interface Road { id: string; kind: string; width: number; walk: boolean; bridge: boolean; pts: [number, number][] }
@@ -51,6 +52,15 @@ interface Raw {
 }
 
 async function fetchOsm(south: number, west: number, north: number, east: number): Promise<Raw> {
+  const key = `osm:${[south, west, north, east].map((v) => v.toFixed(5)).join(",")}`;
+  const hit = await readCache(key);
+  if (hit) return JSON.parse(new TextDecoder().decode(hit)) as Raw;
+  const raw = await downloadOsm(south, west, north, east);
+  writeCache(key, new TextEncoder().encode(JSON.stringify(raw)).buffer);
+  return raw;
+}
+
+async function downloadOsm(south: number, west: number, north: number, east: number): Promise<Raw> {
   const q = `[out:json][timeout:40];
 (
   way["highway"](${south},${west},${north},${east});
@@ -68,19 +78,18 @@ async function fetchOsm(south: number, west: number, north: number, east: number
   node["amenity"="bench"](${south},${west},${north},${east});
 );
 out geom;`;
-  let last: unknown;
-  for (const url of OVERPASS) {
-    try {
-      const res = await request(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: `data=${encodeURIComponent(q)}` }, 2);
+  const body = `data=${encodeURIComponent(q)}`;
+  try {
+    return await Promise.any(OVERPASS.map(async (url) => {
+      const res = await request(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body }, 1);
       const json = await res.json() as { elements?: OverEl[]; remark?: string };
       if (json.remark && !json.elements?.length) throw new Error(json.remark);
-      if (json.elements?.length) return fromOverpass(json.elements);
-    } catch (e) { last = e; }
-  }
-  try {
-    return await fromMapApiSplit(south, west, north, east);
+      if (!json.elements?.length) throw new Error("empty");
+      return fromOverpass(json.elements);
+    }));
   } catch (e) {
-    throw last instanceof Error ? last : e;
+    try { return await fromMapApiSplit(south, west, north, east); }
+    catch { throw e instanceof Error ? e : new Error("Map data missing"); }
   }
 }
 

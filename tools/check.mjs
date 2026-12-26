@@ -27,12 +27,16 @@ async function open(opts) {
   p.on("pageerror", (e) => ok("no script errors", false, e.message));
   p.on("console", (m) => { if (m.type() === "error" && !/fonts|ERR_|elevation\.nationalmap|open-elevation|CORS|Failed to load resource|429|504/.test(m.text())) ok("no console errors", false, m.text().slice(0, 400)); });
   sent = 0;
+  const t0 = Date.now();
   await p.goto(`http://127.0.0.1:${srv.address().port}/?hour=14&probe=1`, { waitUntil: "domcontentloaded" });
   await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 });
+  p.readyMs = Date.now() - t0;
   return p;
 }
 for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", devices["iPhone 13 landscape"]]]) {
   const p = await open({ ...dev, deviceScaleFactor: 1 });
+  console.log(name, "Gettysburg first playable", p.readyMs, "ms");
+  ok(`${name}: Gettysburg starts within 20 s`, p.readyMs < 20000, `${p.readyMs} ms`);
   console.log(name, "first view needed", (sent / 1e6).toFixed(2), "MB");
   const { width: W, height: H } = p.viewportSize();
   const c = await p.context().newCDPSession(p);
@@ -78,6 +82,15 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.waitForFunction(() => !document.body.classList.contains("menu-open") && document.getElementById("boot").classList.contains("done") && atlasWalker.z < 1000 && atlasWalker.z > 100, null, { timeout: 30000 });
   await p.waitForTimeout(900);
   await p.screenshot({ path: `${out}/${name}-address.jpg`, type: "jpeg", quality: 85 });
+  if (name === "portrait") {
+    await p.evaluate(() => { if (!document.body.classList.contains("menu-open")) document.querySelector(".burger").click(); });
+    const jumpAt = Date.now();
+    await p.evaluate(() => document.querySelector("[data-place=chicago]").click());
+    await p.waitForFunction(() => atlasWorld.mode === "live" && atlasWorld.tilesReady > 0 && document.getElementById("boot").classList.contains("done"), null, { timeout: 180000 });
+    const jumpMs = Date.now() - jumpAt;
+    console.log("portrait Chicago first playable", jumpMs, "ms");
+    ok("portrait: Chicago is walkable within 45 s", jumpMs < 45000, `${jumpMs} ms`);
+  }
   await p.context().close();
 }
 {
@@ -101,8 +114,12 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   ok("desktop: mouse looks", Math.abs((await where(p)).h - d.h) > 0.05);
   await p.screenshot({ path: `${out}/desktop.jpg`, type: "jpeg", quality: 85 });
   await p.evaluate(() => document.querySelector(".burger").click());
+  const jumpAt = Date.now();
   await p.evaluate(() => document.querySelector("[data-place=chicago]").click());
   await p.waitForFunction(() => document.body.dataset.ready && atlasWorld.mode === "live" && atlasWorld.tilesReady > 0 && document.getElementById("boot").classList.contains("done"), null, { timeout: 240000 });
+  const jumpMs = Date.now() - jumpAt;
+  console.log("desktop Chicago first playable", jumpMs, "ms");
+  ok("desktop: Chicago is walkable within 45 s", jumpMs < 45000, `${jumpMs} ms`);
   const ll = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
   ok("desktop: a US place streams in", Math.abs(ll[0] - 41.87855) < 0.01 && Math.abs(ll[1] + 87.62955) < 0.01, ll.join(","));
   await p.keyboard.down("KeyW");

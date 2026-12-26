@@ -75,13 +75,12 @@ export class LiveWorld implements Ground {
     if (!inUS(lat, lon)) throw new Error("That place is outside the United States.");
     this.clear();
     this.visible = true;
-    const elev = sampleDem(await fetchDem(lon - 0.002, lat - 0.002, lon + 0.002, lat + 0.002, 8, 8), lat, lon);
-    prefetchLidar();
-    this.origin = { lat, lon, elev };
-    this.zone = zoneAt(lat, lon);
     const m = metresPerDeg(lat);
     const dLat = 2200 / m.lat, dLon = 2200 / m.lon;
     this.dem = await fetchDem(lon - dLon, lat - dLat, lon + dLon, lat + dLat, 96, 96);
+    const elev = sampleDem(this.dem, lat, lon);
+    this.origin = { lat, lon, elev };
+    this.zone = zoneAt(lat, lon);
     const cols = 96, rows = 96, stepX = 4400 / (cols - 1);
     const h = new Float32Array(cols * rows);
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
@@ -90,8 +89,7 @@ export class LiveWorld implements Ground {
       h[j * cols + i] = sampleDem(this.dem, la, lo) - elev - 1.6;
     }
     this.terrain.setCoarse(-2200, -2200, stepX, cols, rows, h);
-    await this.ensureOsm(0, 0, 900);
-    await this.ready(0, 0);
+    await this.ensureOsm(0, 0, 560);
     const road = this.osm ? nearestRoad(this.osm, 0, 0) : null;
     let x = road?.x ?? 0, z = road?.z ?? 0;
     if (this.osm) {
@@ -102,7 +100,43 @@ export class LiveWorld implements Ground {
         break;
       }
     }
+    await this.fetchTile(Math.floor(x / TILE), Math.floor(z / TILE));
+    prefetchLidar();
+    this.stream(x, z);
     return { x, z, heading: road?.heading ?? 0 };
+  }
+
+  private demSize(): number { return matchMedia("(pointer: coarse)").matches ? 257 : TILE + 1; }
+
+  private tileBox(i: number, j: number): [number, number, number, number] {
+    const [latA, lonA] = toLatLon(i * TILE - 8, (j + 1) * TILE + 8, this.origin);
+    const [latB, lonB] = toLatLon((i + 1) * TILE + 8, j * TILE - 8, this.origin);
+    return [Math.min(lonA, lonB), Math.min(latA, latB), Math.max(lonA, lonB), Math.max(latA, latB)];
+  }
+
+  private fine: Promise<void> = Promise.resolve();
+  private refine(i: number, j: number): Promise<void> {
+    const run = this.fine.then(() => this.lift(i, j), () => this.lift(i, j));
+    this.fine = run.then(() => undefined, () => undefined);
+    return run;
+  }
+
+  private async lift(i: number, j: number): Promise<void> {
+    const slot = this.slot(i, j);
+    if (!slot.box || !this.osm) return;
+    const [west, south, east, north] = slot.box;
+    const elev = this.origin.elev;
+    try {
+      const n = this.demSize();
+      const dem = await fetchDem(west, south, east, north, n, n);
+      if (this.slot(i, j) !== slot) return;
+      slot.height = (px, pz) => {
+        const [la, lo] = toLatLon(px, pz, this.origin);
+        return sampleDem(dem, la, lo) - elev;
+      };
+      slot.bake = bakeTile(i, j, slot.height, this.osm, null, regionAt(this.origin.lat, this.origin.lon));
+      this.redraw();
+    } catch { /* the coarse grid already drawn stays in place */ }
   }
 
   async ready(x: number, z: number): Promise<void> {
@@ -211,30 +245,19 @@ export class LiveWorld implements Ground {
   private async build(i: number, j: number): Promise<void> {
     const x = (i + 0.5) * TILE, z = (j + 0.5) * TILE;
     await this.ensureOsm(x, z, 420);
-    const [latA, lonA] = toLatLon(i * TILE - 8, (j + 1) * TILE + 8, this.origin);
-    const [latB, lonB] = toLatLon((i + 1) * TILE + 8, j * TILE - 8, this.origin);
-    const west = Math.min(lonA, lonB), east = Math.max(lonA, lonB), south = Math.min(latA, latB), north = Math.max(latA, latB);
+    const [west, south, east, north] = this.tileBox(i, j);
     const elev = this.origin.elev;
-    let height: (px: number, pz: number) => number;
-    try {
-      const dem = await fetchDem(west, south, east, north, TILE + 1, TILE + 1);
-      height = (px, pz) => {
-        const [la, lo] = toLatLon(px, pz, this.origin);
-        return sampleDem(dem, la, lo) - elev;
-      };
-    } catch {
-      if (!this.dem) throw new Error("Elevation missing");
-      height = (px, pz) => {
-        const [la, lo] = toLatLon(px, pz, this.origin);
-        return sampleDem(this.dem!, la, lo) - elev;
-      };
-    }
+    if (!this.dem) throw new Error("Elevation missing");
+    const height = (px: number, pz: number) => {
+      const [la, lo] = toLatLon(px, pz, this.origin);
+      return sampleDem(this.dem!, la, lo) - elev;
+    };
     if (!this.osm) throw new Error("Map data missing");
     const slot = this.slot(i, j);
     slot.height = height;
     slot.box = [west, south, east, north];
     this.add(bakeTile(i, j, height, this.osm, null, regionAt(this.origin.lat, this.origin.lon)));
-    slot.lidar = this.upgrade(i, j);
+    slot.lidar = this.refine(i, j).then(() => this.upgrade(i, j));
   }
 
   /** Waits until nearby tiles have taken their lidar measurements, or fallen back. */

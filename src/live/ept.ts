@@ -1,4 +1,5 @@
 import { getJSON, request } from "./net";
+import { cachedBuf } from "./cache";
 import { toLatLon, toLocal, type Origin } from "./frame";
 
 const EPT = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public";
@@ -46,7 +47,8 @@ async function buildGrid(west: number, south: number, east: number, north: numbe
   const box = { x0: Math.min(sw[0], ne[0]), y0: Math.min(sw[1], ne[1]), x1: Math.max(sw[0], ne[0]), y1: Math.max(sw[1], ne[1]) };
   const nodes = await overlappingNodes(project.name, meta, box);
   if (!nodes.length) return null;
-  const step = 1;
+  const phone = matchMedia("(pointer: coarse)").matches;
+  const step = phone ? 2 : 1;
   const a = toLocal(north, west, origin), b = toLocal(south, east, origin);
   const x0 = Math.min(a.x, b.x), z0 = Math.min(a.z, b.z);
   const cols = Math.ceil(Math.abs(b.x - a.x) / step) + 1, rows = Math.ceil(Math.abs(b.z - a.z) / step) + 1;
@@ -54,13 +56,13 @@ async function buildGrid(west: number, south: number, east: number, north: numbe
   const cls = new Uint8Array(cols * rows);
   const scale = Object.fromEntries(meta.schema.map((s) => [s.name, s]));
   const lp = await laz();
-  const bufs: Uint8Array[] = [];
-  for (let i = 0; i < nodes.length; i += 6) {
-    const batch = await Promise.all(nodes.slice(i, i + 6).map(async (node) => new Uint8Array(await (await request(`${EPT}/${project.name}/ept-data/${node}.laz`)).arrayBuffer())));
-    bufs.push(...batch);
-  }
-  for (const buf of bufs) {
-    decode(lp, buf, (x, y, z, c) => {
+  const batchSize = phone ? 3 : 4;
+  for (let n = 0; n < nodes.length; n += batchSize) {
+    const batch = await Promise.all(nodes.slice(n, n + batchSize).map(async (node) => {
+      const url = `${EPT}/${project.name}/ept-data/${node}.laz`;
+      return new Uint8Array(await cachedBuf(url, async () => (await request(url)).arrayBuffer()));
+    }));
+    for (const buf of batch) decode(lp, buf, (x, y, z, c) => {
       const [lon, lat] = fromMerc(x, y);
       const p = toLocal(lat, lon, origin);
       const i = Math.round((p.x - x0) / step), j = Math.round((p.z - z0) / step);
@@ -69,6 +71,7 @@ async function buildGrid(west: number, south: number, east: number, north: numbe
       const local = z - origin.elev;
       if (local > dsm[k]) { dsm[k] = local; cls[k] = c; }
     }, scale);
+    await new Promise((ok) => setTimeout(ok, 0));
   }
   let hits = 0;
   for (const v of dsm) if (v > -1e8) hits++;
@@ -158,7 +161,7 @@ async function overlappingNodes(name: string, meta: EptMeta, box: { x0: number; 
     if (n === -1) await load(key);
     if ((hier[key] ?? 0) > 0) out.push(key);
     const width = (meta.bounds[3] - meta.bounds[0]) / 2 ** d;
-    if (width < 90) return;
+    if (width < (matchMedia("(pointer: coarse)").matches ? 160 : 90)) return;
     for (let dx = 0; dx < 2; dx++) for (let dy = 0; dy < 2; dy++) for (let dz = 0; dz < 2; dz++) {
       const child = `${d + 1}-${x * 2 + dx}-${y * 2 + dy}-${z * 2 + dz}`;
       if (hier[child] === undefined && hier[key] !== -1) continue;

@@ -75,7 +75,12 @@ export class World implements Ground {
       for (let i = 0; i * m.tile < (m.cols - 1) * m.step; i++) this.tiles.push({ i, j, x: m.x0 + (i + 0.5) * m.tile, z: m.z0 + (j + 0.5) * m.tile, state: "none" });
     const woods = m.woods.map(([a, c]) => ({ a, c, d: Math.hypot(Math.max(0, m.x0 + a * WOOD - x, x - m.x0 - (a + 1) * WOOD), Math.max(0, m.z0 + c * WOOD - z, z - m.z0 - (c + 1) * WOOD)) })).sort((p, q) => p.d - q.d);
     const near = woods.filter((w) => w.d < 260);
-    const [, ...first] = await Promise.all([this.ready(x, z), ...near.map((w) => this.wood(w.a, w.c))]);
+    const here = this.tiles.filter((t) => this.gap(t, x, z) === 0);
+    await Promise.all(here.map((t) => this.fetchTile(t)));
+    progress(0.75);
+    void this.ready(x, z);
+    const first: Tree[][] = [];
+    void Promise.all(near.map((w) => this.wood(w.a, w.c))).then((lists) => lists.forEach((list) => { this.trees.add(list); this.shade?.addTrees(list); }));
     progress(0.9);
     const sq = m.square;
     const inTown = this.tiles.filter((q) => Math.abs(q.x) < 600 && Math.abs(q.z) < 600);
