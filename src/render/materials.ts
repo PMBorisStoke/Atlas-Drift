@@ -83,23 +83,23 @@ vec3 pattern(int L,vec2 m,vec3 c){
   float big=vnoise(m*.31)*.55+vnoise(m*.083+7.)*.45;
   if(L<=1){ // brick, painted brick
     q=m/vec2(.215,.0752); g=f/vec2(.215,.0752); o=floor(q.y); q.x+=.5*mod(o,2.);
-    t=hash12(vec2(floor(q.x),o)); float mor=max(line(q.y,.075,g.y),line(q.x,.026,g.x));
+    t=hash12(vec2(floor(q.x),o)); float mor=max(line(q.y,.075,g.y),line(q.x,.026,max(g.x,g.y)));
     if(L==0) return mix(c*(1.+(t-.5)*.42*near(g.y))*(.93+.14*big),c*.45+vec3(.17,.155,.135),mor*.62);
     return c*(1.-.13*mor)*(.95+.1*big); }
   if(L==2){ q.y=m.y/.115; g.y=f.y/.115; t=fract(q.y); // clapboard: each board shades the one below
     return c*mix(.93,(.9+.12*t)*(1.-.42*(1.-smoothstep(.0,.13+g.y,1.-t))),near(g.y)); }
   if(L==4||L==5){ // cut stone, rubble
-    vec2 s=L==4?vec2(.92,.44):vec2(.52,.27); q=m/s; g=f/s; if(L==5) q+=(vec2(vnoise(m*2.3),vnoise(m*2.3+9.))-.5)*.7;
+    vec2 s=L==4?vec2(.92,.44):vec2(.44,.21); q=m/s; g=f/s; if(L==5) q+=(vec2(vnoise(m*2.3),vnoise(m*2.3+9.))-.5)*.7;
     o=floor(q.y); q.x+=.5*mod(o,2.)+hash12(vec2(o,3.))*.3; t=hash12(vec2(floor(q.x),o));
-    float mor=max(line(q.y,.02,g.y),line(q.x,.01,g.x)); float k=L==4?.12:.42;
+    float mor=max(line(q.y,.02,g.y),line(q.x,.01,max(g.x,g.y))); float k=L==4?.12:.42;
     return c*(1.+(t-.5)*k*near(g.y))*(1.-mor*(L==4?.34:.5))*(.94+.12*big); }
   if(L==6){ q=m/1.52; g=f/1.52; t=hash12(floor(q)); // concrete walks, scored in slabs
     return c*(1.+(t-.5)*.08*near(max(g.x,g.y)))*(1.-.3*max(line(q.x,.007,g.x),line(q.y,.007,g.y)))*(.92+.16*big); }
   if(L==7){ q=m/vec2(.2,.1); g=f/vec2(.2,.1); o=floor(q.y); q.x+=.5*mod(o,2.); t=hash12(vec2(floor(q.x),o)); // brick paving
-    return c*(1.+(t-.5)*.38*near(g.y))*(1.-.36*max(line(q.y,.05,g.y),line(q.x,.025,g.x)))*(.92+.16*big); }
+    return c*(1.+(t-.5)*.38*near(g.y))*(1.-.36*max(line(q.y,.05,g.y),line(q.x,.025,max(g.x,g.y))))*(.92+.16*big); }
   if(L==8){ t=vnoise(m*31.)*near(max(f.x,f.y)*31.); return c*(.95+.06*t)*(.88+.24*big); } // asphalt
   if(L==9){ q=m/vec2(.27,.2); g=f/vec2(.27,.2); o=floor(q.y); q.x+=.5*mod(o,2.); t=hash12(vec2(floor(q.x),o)); // shingles and slate
-    return c*(1.+(t-.5)*.3*near(g.y))*(1.-.32*max(line(q.y,.06,g.y),line(q.x,.03,g.x)))*(.93+.14*big); }
+    return c*(1.+(t-.5)*.3*near(g.y))*(1.-.32*max(line(q.y,.06,g.y),line(q.x,.03,max(g.x,g.y))))*(.93+.14*big); }
   if(L==10){ return c*(1.-.36*line(m.x/.42,.055,f.x/.42)+.12*line(m.x/.42+.08,.05,f.x/.42)); } // standing seam
   if(L==11||L==12){ // grass, leaf litter
     float p=max(f.x,f.y); float a=vnoise(m*1.3)*near(p*1.3),b=vnoise(m*vec2(17.,11.))*near(p*17.);

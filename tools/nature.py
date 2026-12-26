@@ -19,7 +19,7 @@ h[mask] = 0; h = np.clip(h, 0, 45)
 med = ndi.median_filter(h, 3); solid = ndi.uniform_filter((h > 2).astype(np.float32), 5); h = np.where((h > med + 6) & (solid < .3), med, h)       # wires, poles
 sm = ndi.gaussian_filter(h, .8)
 img = np.stack([raster(f"{DATA}/imagery/town-to-round-tops_pema2021_50cm.tif", gx, gz, 1, i) for i in (1, 2, 3)], -1)
-blur = np.stack([ndi.uniform_filter(img[..., i], 3) for i in range(3)], -1); s = blur.sum(-1) + 1; green = (blur[..., 1] - (blur[..., 0] + blur[..., 2]) / 2) / s * 3
+blur = np.stack([ndi.uniform_filter(img[..., i], 3) for i in range(3)], -1); s = blur.sum(-1) + 1; green = (blur[..., 1] - blur[..., 0]) / s * 3      # needles are green against red; bare twigs over a lawn are not
 trees = []; taken = np.zeros(h.shape, bool)
 # tallest first; each crown claims ground in proportion to its height
 pk = (sm == ndi.maximum_filter(sm, 5)) & (sm > 3.2) & (solid > .28); r, c = np.where(pk); o = np.argsort(-sm[r, c]); r, c = r[o], c[o]
@@ -38,7 +38,7 @@ for j, i in zip(r, c):
     rad = min(rad, .2 * ht + 1.6); 
     if rad < 1.5 and ht > 9: continue                             # a pole, not a tree
     taken[y0:y1, x0:x1] |= d < max(1.8, rad * .82)
-    trees.append((x, z, ht, rad, 1 if green[j, i] > .035 and blur[j, i].mean() < 125 else 0))
+    trees.append((x, z, ht, rad, 1 if green[j, i] > .15 and blur[j, i].mean() < 100 else 0))
 A = np.array(trees); print(len(A), "trees", "evergreen", int(A[:, 4].sum()), "height median", np.median(A[:, 2]))
 # ground colour on the terrain grid, with crown shade and cars smoothed away
 g2 = np.stack([ndi.median_filter(img[..., i][::2, ::2], 5) for i in range(3)], -1); g2 = np.stack([ndi.gaussian_filter(g2[..., i], 1) for i in range(3)], -1)

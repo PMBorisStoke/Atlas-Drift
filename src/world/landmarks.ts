@@ -1,6 +1,8 @@
 import { finish, Mat, MeshBuilder, type Finish, type V2, type V3 } from "../render/mesh";
 import type { Band, Opening } from "./facade";
 import { chimney, type Hero } from "./heroes";
+import { SEMINARY } from "./seminary";
+import { FARMS } from "./farms";
 import { MCPHERSON } from "./mcpherson";
 import { sign } from "./signs";
 
@@ -124,24 +126,8 @@ export const LANDMARKS: Record<string, Hero> = {
       for (const d of [1, -1]) sign(m, ["EVERGREEN CEMETERY"], at(0, 6.25, 1.34 * d), [u[0] * d, 0, u[2] * d], 3.4, 0.4, "#8a4c3c", "#e8e2d2");
     },
   },
-  w710678007: { ...house(finish(Mat.Clapboard, "#eceae2"), { winW: 0.75, winH: 1.2 }), build: (m) => chimney(m, -85.2, 1821.8, 45, 47.2, 0.7, 0.9, B("#8b5546")) }, // Lydia Leister's: Meade's headquarters
   w779833686: { look: { wall: RED, base: FIELD, trim: WHITE, door: WHITE, lintel: "none", cornice: 0 }, roof: SHAKE, fill: barn(RED, FIELD), build: (m) => vents(m, [-783.5, 2211.5], [-801.8, 2231.3], 55.8, [0.14, 0.5, 0.86], 1.25) }, // Codori
-  w779833687: { look: { wall: RED, base: FIELD, trim: WHITE, door: P("#7a3b38"), lintel: "none" }, roof: SHAKE, fill: barn(RED, FIELD) },
-  w779244442: { look: { wall: B("#7f4a3c"), base: FIELD, trim: P("#d5cfc0"), door: P("#8a8577"), lintel: "none", cornice: 0 }, roof: SHAKE, fill: barn(B("#7f4a3c"), FIELD, 3.6) }, // Trostle
-  w779244444: house(finish(Mat.Clapboard, "#e6e2d5")),
-  w453157380: house(B("#96584a"), { lintel: "stone", lintelFinish: P("#c9c2b3") }), // Sherfy
-  w710894139: { look: { wall: finish(Mat.Clapboard, "#a63f33"), base: FIELD, trim: WHITE, door: WHITE, lintel: "none" }, roof: SHAKE, fill: barn(finish(Mat.Clapboard, "#a63f33"), FIELD) },
-  w451797629: house(finish(Mat.Clapboard, "#eceae2")), // Klingel
-  w453156093: house(FIELD), w451707950: house(finish(Mat.Clapboard, "#f0eee6")), // Rose, Bryan
-  w453139006: { look: { wall: finish(Mat.Clapboard, "#eceae2"), base: FIELD, trim: WHITE, door: P("#d8d4c8"), lintel: "none" }, roof: SHAKE, fill: barn(finish(Mat.Clapboard, "#eceae2"), FIELD) },
-  w710675406: house(finish(Mat.Clapboard, "#eceae2")),
-  w711547748: { // Schmucker Hall, the Seminary Ridge Museum
-    ...house(B("#a0604b"), { lintel: "stone", lintelFinish: P("#b9ad98"), winW: 0.95, winH: 1.75 }, finish(Mat.Slate, "#4b5057")),
-    parts: [{ p: cm(-1148.7, -151.1, -1130.8, -154.3, -1124.8, -121.2, -1142.7, -118), y: 42.9, g: 43.6, t: "gable", e: 56.4, r: 60, ax: 1, a: -0.177 }],
-    build: (m) => { cupola(m, -1136.8, -136.2, 58.8, 4, 8.2, WHITE, finish(Mat.Seam, "#7fa090")); for (const z of [-149, -143.5, -128.5, -123]) for (const s of [-1, 1]) chimney(m, -1136.8 + s * 4.6 - (z + 136) * 0.177, z, 56, 61, 1.1, 0.8, B("#8f5341")); },
-  },
-  w711547735: house(FIELD), // Mary Thompson's: Lee's headquarters
-  w711545174: MCPHERSON,
+  ...FARMS, w711547748: SEMINARY, w711545174: MCPHERSON,
   w369365253: house(B("#8f5040"), { winW: 0.8, winH: 1.4, door: P("#e0dccf"), lintel: "stone", lintelFinish: P("#c9c2b3") }), // where Jennie Wade died
   w817733974: { // Dobbin House, 1776
     ...house(finish(Mat.Fieldstone, "#8d7259"), { door: P("#6b1f22"), shutter: WHITE, winH: 1.55 }),

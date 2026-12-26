@@ -114,7 +114,7 @@ export class WallPen {
   }
 
   /** Far away, an opening is just its frame colour and a pane just proud of the wall. */
-  private sketch(q: Opening, b: Band, look: Look): void {
+  sketch(q: Opening, b: Band, look: Look): void {
     const l = q.at - q.w / 2, r = q.at + q.w / 2, s = b.y0 + q.sill, t = Math.min(s + q.h, b.y1 - 0.02);
     if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, look.door, 0.02);
     const e = q.kind === "shop" ? 0.12 : 0.09;
@@ -122,7 +122,7 @@ export class WallPen {
     this.g.pane(this.p(l, s, 0.04), this.r, this.n, r - l, t - s, hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1, q.glass ?? (q.kind === "shop" ? 1 : 0));
   }
 
-  private opening(q: Opening, l: number, r: number, s: number, t: number, look: Look, wall: Finish): void {
+  opening(q: Opening, l: number, r: number, s: number, t: number, look: Look, wall: Finish): void {
     const { near } = this;
     const deep = q.kind === "shop" ? 0.16 : wall.mat === Mat.Clapboard ? 0.07 : 0.13;
     const w = r - l;
