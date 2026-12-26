@@ -5,6 +5,7 @@ import { Input } from "./player/input";
 import { Walker } from "./player/walker";
 import { loadSettings, Menu, type Place } from "./ui/menu";
 import { PLACES } from "./places";
+import { nearbySights } from "./live/nearby";
 import { Atlas } from "./atlas";
 
 const base = import.meta.env.BASE_URL;
@@ -45,7 +46,26 @@ menu.onChange = () => {
   cancelAnimationFrame(queued);
   queued = requestAnimationFrame((t) => refreshTime(t));
 };
-menu.onToggle = (open) => input.setEnabled(!open);
+menu.onToggle = (open) => { input.setEnabled(!open); if (open) void refreshNearby(); };
+
+let nearKey = "";
+async function refreshNearby(): Promise<void> {
+  if (world.mode !== "live") { menu.setNearby(null); nearKey = ""; return; }
+  const [lat, lon] = world.latLon(walker.x, walker.z);
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  if (key === nearKey) return;
+  nearKey = key;
+  menu.setNearby([], "Looking for nearby sights…");
+  try {
+    const rows = await nearbySights(lat, lon);
+    if (nearKey !== key) return;
+    menu.setNearby(rows.map((s) => ({ name: s.name, note: `${s.note} · ${s.dist < 1000 ? Math.round(s.dist) + " m" : (s.dist / 1000).toFixed(1) + " km"}`, lat: s.lat, lon: s.lon })));
+  } catch {
+    if (nearKey !== key) return;
+    nearKey = "";
+    menu.setNearby([], "Nearby sights could not load. Check the connection and try again.");
+  }
+}
 
 async function travel(p: Place): Promise<void> {
   boot.querySelector("p")!.textContent = p.name;
@@ -54,8 +74,13 @@ async function travel(p: Place): Promise<void> {
   busy = true;
   try {
     if (p.lat !== undefined && p.lon !== undefined) {
-      const at = await world.goLive(p.lat, p.lon);
-      walker.place(at.x, at.z, p.heading || at.heading, p.pitch);
+      const local = p.face ? world.standNear(p.lat, p.lon) : null;
+      if (local) walker.place(local.x, local.z, local.heading, p.pitch);
+      else {
+        const at = await world.goLive(p.lat, p.lon);
+        const heading = p.face ? ((Math.atan2(-at.x, at.z) * 180) / Math.PI + 360) % 360 : (p.heading || at.heading);
+        walker.place(at.x, at.z, heading, p.pitch);
+      }
     } else {
       await world.goGettysburg(p.x, p.z);
       await Promise.all([world.ready(p.x, p.z), new Promise((r) => setTimeout(r, 250))]);
@@ -63,6 +88,7 @@ async function travel(p: Place): Promise<void> {
     }
     world.settle(walker.x, walker.z);
     menu.setSurvey(world.survey);
+    void refreshNearby();
     refreshTime(performance.now());
   } catch {
     menu.say("That place could not load. Check the connection and try again.");
@@ -122,6 +148,7 @@ async function start(): Promise<void> {
   refreshTime(0);
   world.settle(walker.x, walker.z);
   menu.setSurvey(world.survey);
+  void refreshNearby();
   if (params.has("still")) {
     (window as unknown as Record<string, unknown>).atlas = {
       view, world, walker,

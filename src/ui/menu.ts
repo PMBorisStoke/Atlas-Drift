@@ -1,6 +1,6 @@
 import { searchUS } from "../live/geocode";
 
-export interface Place { id: string; name: string; note: string; x: number; z: number; heading: number; pitch: number; lat?: number; lon?: number }
+export interface Place { id: string; name: string; note: string; x: number; z: number; heading: number; pitch: number; lat?: number; lon?: number; face?: boolean }
 
 /** Every address by street: number, x, z, compass heading, and so on. Fetched the first time someone searches. */
 type Addresses = Record<string, number[]>;
@@ -58,14 +58,14 @@ export class Menu {
       <p class="survey" id="survey">Gettysburg survey lidar</p>
       <form role="search"><input id="find" type="search" placeholder="Address, town or coordinates" aria-label="Go to an address, town or coordinates" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></form>
       <nav id="found" aria-label="Search results" aria-live="polite" hidden></nav>
-      <nav id="places" aria-label="Places">${areas.map(([area, list]) => `<details><summary>${area}</summary>` + list.map((p) => `<button type="button" data-place="${p.id}"><b>${p.name}</b><span>${p.note}</span></button>`).join("") + "</details>").join("")}</nav>
+      <nav id="places" aria-label="Places"><details id="nearby" hidden><summary>Nearby</summary><div id="nearlist"><p>Looking for nearby sights…</p></div></details>${areas.map(([area, list]) => `<details><summary>${area}</summary>` + list.map((p) => `<button type="button" data-place="${p.id}"><b>${p.name}</b><span>${p.note}</span></button>`).join("") + "</details>").join("")}</nav>
       <h3 id="tod">Time of day</h3>
       <p class="clock" aria-live="polite"></p>
       <label class="check"><input type="checkbox" id="live"> Follow the real time here</label>
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
       <details class="about"><summary>Where this comes from</summary>
         <p>Gettysburg: shapes and heights from USGS 3D Elevation Program lidar; ground colour, curbs and grave rows from Pennsylvania state aerial photography; streets, footprints and fences from © OpenStreetMap contributors (ODbL) and Overture Maps; addresses from Adams County parcels through PASDA; regimental monument names from Wikipedia's list of monuments of the Gettysburg Battlefield (CC BY-SA 4.0).</p>
-        <p>Elsewhere in the United States the ground is the USGS 3D Elevation Program bare-earth model from The National Map, sampled at about 1 m where that survey exists. Building heights, roof shapes and trees are measured from USGS 3DEP lidar point clouds on the AWS Open Data Entwine tiles, which are U.S. public domain. Streets, footprints, water, parks, fences and lamps come from © OpenStreetMap contributors, ODbL. Search uses the U.S. Census Bureau geocoder and OpenStreetMap Nominatim. Where lidar is missing, heights fall back to map tags and typical values.</p>
+        <p>Elsewhere in the United States the ground is the USGS 3D Elevation Program bare-earth model from The National Map, sampled at about 1 m where that survey exists. Building heights, roof shapes and trees are measured from USGS 3DEP lidar point clouds on the AWS Open Data Entwine tiles, which are U.S. public domain. Streets, footprints, water, parks, fences and lamps come from © OpenStreetMap contributors, ODbL. Nearby sights come from Wikipedia geosearch and OpenStreetMap. Search uses the U.S. Census Bureau geocoder and OpenStreetMap Nominatim. Where lidar is missing, heights fall back to map tags and typical values.</p>
         <p>No photograph is shown here. Gettysburg fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service. Chicago, Santa Fe, Oak Park and Hyde Street facades were checked against Wikimedia Commons pictures by Jeremy Atherton (CC BY-SA 2.5), Frank Schulenburg (CC BY-SA 4.0), Tony Hisgett (CC BY 2.0) and blmurch (CC BY 2.0). Gettysburg farm barns were checked against Wikimedia Commons pictures by Veggies (CC BY 4.0 and CC BY-SA 4.0). Library of Congress HABS and HAER surveys are public domain.</p>
       </details>`;
     this.clock = this.panel.querySelector(".clock")!;
@@ -175,6 +175,24 @@ export class Menu {
     el.textContent = text;
     this.panel.parentElement!.append(el);
     setTimeout(() => el.remove(), 5000);
+  }
+
+  /** Shows or hides the Nearby list. Pass null in Gettysburg. */
+  setNearby(rows: { name: string; note: string; lat: number; lon: number }[] | null, message = ""): void {
+    const box = this.panel.querySelector<HTMLDetailsElement>("#nearby")!;
+    const list = this.panel.querySelector<HTMLElement>("#nearlist")!;
+    box.hidden = rows === null;
+    if (rows === null) return;
+    if (!rows.length) { list.innerHTML = `<p>${message || "No nearby sights found."}</p>`; return; }
+    list.replaceChildren(...rows.map((row, i) => {
+      const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");
+      b.type = "button"; b.dataset.near = String(i); n.textContent = row.name; s.textContent = row.note; b.append(n, s);
+      b.addEventListener("click", () => {
+        this.toggle(false);
+        this.onPlace({ id: `near-${i}`, name: row.name, note: row.note, x: 0, z: 0, heading: 0, pitch: 4, lat: row.lat, lon: row.lon, face: true });
+      });
+      return b;
+    }));
   }
 
   setSurvey(text: string): void {

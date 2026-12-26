@@ -109,6 +109,16 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.waitForTimeout(1200);
   await p.keyboard.up("KeyW");
   ok("desktop: walking works after the jump", Math.hypot((await where(p)).x, (await where(p)).z) >= 0);
+  await p.evaluate(() => document.querySelector(".burger").click());
+  await p.waitForFunction(() => document.querySelectorAll("#nearby button").length > 0, null, { timeout: 45000 });
+  const sights = await p.evaluate(() => document.querySelector("#nearby").innerText);
+  ok("desktop: nearby sights appear in Chicago", (await p.evaluate(() => document.querySelectorAll("#nearby button").length)) >= 3, sights.slice(0, 80));
+  const before = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
+  await p.evaluate(() => document.querySelector("#nearby button").click());
+  await p.waitForFunction(() => document.getElementById("boot").classList.contains("done") && !document.body.classList.contains("menu-open"), null, { timeout: 180000 });
+  await p.waitForTimeout(800);
+  const after = await p.evaluate(() => atlasWorld.latLon(atlasWalker.x, atlasWalker.z));
+  ok("desktop: a nearby sight jumps the walker", Math.hypot(after[0] - before[0], after[1] - before[1]) > 0.00005, after.join(","));
   await p.screenshot({ path: `${out}/chicago.jpg`, type: "jpeg", quality: 85, timeout: 90000 });
 }
 await b.close();

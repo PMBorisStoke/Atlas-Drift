@@ -9,7 +9,7 @@ import { seasonAt, Trees, type Season } from "../world/trees";
 import { bakeTile, nearestRoad, TILE, type HeightFn, type TileBake } from "./bake";
 import { inside } from "./geom";
 import { fetchDem, sampleDem, type Dem } from "./elevation";
-import { inUS, metresPerDeg, toLatLon, zoneAt, type Origin } from "./frame";
+import { inUS, metresPerDeg, toLatLon, toLocal, zoneAt, type Origin } from "./frame";
 import { loadOsm, type OsmMap } from "./osm";
 import { loadLidar, prefetchLidar } from "./ept";
 import { LiveTerrain } from "./terrain";
@@ -54,6 +54,22 @@ export class LiveWorld implements Ground {
   set visible(v: boolean) { this.group.visible = v; }
 
   latLon(x: number, z: number): [number, number] { return toLatLon(x, z, this.origin); }
+
+  /** A street spot near a sight, facing it. Null when the sight is outside the loaded map. */
+  standNear(lat: number, lon: number): { x: number; z: number; heading: number } | null {
+    if (!this.osm) return null;
+    const p = toLocal(lat, lon, this.origin);
+    if (Math.hypot(p.x, p.z) > 800) return null;
+    const road = nearestRoad(this.osm, p.x, p.z);
+    let x = road?.x ?? p.x + 12, z = road?.z ?? p.z + 12;
+    for (const b of this.osm.buildings) {
+      if (!inside(b.ring, x, z)) continue;
+      const alt = nearestRoad(this.osm, x + 10, z) ?? nearestRoad(this.osm, x - 10, z);
+      if (alt) { x = alt.x; z = alt.z; }
+      break;
+    }
+    return { x, z, heading: ((Math.atan2(p.x - x, z - p.z) * 180) / Math.PI + 360) % 360 };
+  }
 
   async jump(lat: number, lon: number): Promise<{ x: number; z: number; heading: number }> {
     if (!inUS(lat, lon)) throw new Error("That place is outside the United States.");
