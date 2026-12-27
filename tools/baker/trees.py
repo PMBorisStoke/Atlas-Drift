@@ -11,7 +11,7 @@ from shapely.geometry import Polygon
 import grid
 
 
-def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None):
+def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0, lon=0.0):
     gx, gz = np.meshgrid(np.arange(grid.X0, grid.X1), np.arange(grid.Z0, grid.Z1))
     if P is not None and len(P):
         dsm = np.full(gx.shape, -1e9, np.float32)
@@ -63,7 +63,19 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None):
         if rad < 1.5 and ht > 9:
             continue
         taken[y0:y1, x0:x1] |= d < max(1.8, rad * 0.82)
-        trees.append((x, z, ht, rad, 1 if ht > 8 and rad < 0.18 * ht + 1.2 else 0))
+        kind = 1 if ht > 8 and rad < 0.18 * ht + 1.2 else 0
+        if palm_region(lat, lon) and ht < 16 and rad < 3.6 and kind == 0:
+            kind = 2
+        trees.append((x, z, min(ht, 22), max(rad, 0.2 * min(ht, 22) + 1.2), kind))
+    for x, z, species, leaf in parsed.get("trees") or []:
+        if town is not None and not town.is_empty and town.buffer(1.2).contains(shapely.Point(x, z)):
+            continue
+        ht, rad = 8.0, 3.0
+        kind = species_kind(species, leaf, lat, lon, x, z)
+        trees.append((x, z, ht, rad, kind))
+    if cache and bbox and len(trees) < 40:
+        extra = canopy_trees(cache, bbox, H, buildings, town, lat, lon)
+        trees.extend(extra)
     A = np.array(trees) if trees else np.zeros((0, 5))
     print(len(A), "trees")
 
@@ -92,8 +104,60 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None):
     paint(parsed.get("woods"), (52, 78, 42))
     paint(parsed.get("water"), (48, 78, 92))
     paint(parsed.get("lots"), (118, 114, 106))
+    if lat < 37.2 and lon < -109:
+        # Dry southwest towns should not keep a lawn default where NLCD missed.
+        dry = np.all(np.abs(col - (92, 118, 62)) < 1.5, axis=2)
+        col[dry] = (138, 124, 78)
     wood = ndi.gaussian_filter((ndi.uniform_filter((h > 4).astype(np.float32), 9) > 0.5).astype(np.float32), 2)
     W = np.zeros((rows, cols))
     W[: min(rows, wood.shape[0]), : min(cols, wood.shape[1])] = wood[:rows, :cols]
     np.savez(f"{out_dir}/nature.npz", trees=A, colour=col[::4, ::4], woods=W[::4, ::4])
     return A
+
+
+def palm_region(lat, lon):
+    return (lat > 32 and lat < 36.8 and lon < -114) or (lat > 25 and lat < 31.2 and lon > -87.8) or (lat < 37.2 and lon < -109 and lon > -117.5)
+
+
+def species_kind(species, leaf, lat, lon, x, z):
+    s = f"{species} {leaf}".lower()
+    if any(k in s for k in ("palm", "washingtonia", "phoenix")):
+        return 2
+    if any(k in s for k in ("pine", "fir", "spruce", "cedar", "cypress", "needle", "evergreen")):
+        return 1
+    if palm_region(lat, lon) and (abs(int(x * 3 + z * 7)) % 10) < 4:
+        return 2
+    if lat > 42 and lon < -116:
+        return 1
+    return 0
+
+
+def canopy_trees(cache, bbox, H, buildings, town, lat, lon):
+    try:
+        import look as appearance
+        img = appearance.load_canopy(cache, *bbox)
+    except Exception:
+        img = None
+    if img is None:
+        return []
+    west, south, east, north = bbox
+    out = []
+    h, w = img.shape[:2]
+    step = 10
+    for x in np.arange(grid.X0 + 8, grid.X1 - 8, step):
+        for z in np.arange(grid.Z0 + 8, grid.Z1 - 8, step):
+            lon_p, lat_p = __import__("frame").local_to_ll(x, z)
+            u = int(np.clip((float(lon_p) - west) / max(east - west, 1e-9) * (w - 1), 0, w - 1))
+            v = int(np.clip((north - float(lat_p)) / max(north - south, 1e-9) * (h - 1), 0, h - 1))
+            pix = img[v, u]
+            canopy = int(pix) if np.isscalar(pix) or getattr(pix, "ndim", 1) == 0 else (0 if np.all(pix[:3] > 248) else int(max(0, 255 - int(pix[0]))))
+            if canopy < 18:
+                continue
+            if town is not None and not town.is_empty and town.buffer(1.4).contains(shapely.Point(x, z)):
+                continue
+            ht = 7 + min(8, canopy / 12)
+            rad = max(2.2, 0.24 * ht + 1.2)
+            out.append((float(x), float(z), ht, rad, species_kind("", "", lat, lon, x, z)))
+            if len(out) > 800:
+                return out
+    return out

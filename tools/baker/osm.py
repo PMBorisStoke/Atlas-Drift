@@ -47,7 +47,7 @@ def parse(osm: dict, world) -> dict:
         return g if not g.is_empty else None
 
     roads, buildings, fences, lots, parks, water, woods = [], [], [], [], [], [], []
-    marks, lamps, benches, addresses = [], [], [], []
+    marks, lamps, benches, addresses, trees = [], [], [], [], []
 
     for w in ways:
         t = w.get("tags") or {}
@@ -85,7 +85,7 @@ def parse(osm: dict, world) -> dict:
                 continue
             kind = "stone" if t.get("barrier") in ("wall", "retaining_wall", "city_wall") or t.get("wall") else "iron" if t.get("material") in ("metal", "iron") else "rail"
             fences.append((kind, g))
-        if t.get("amenity") == "parking" or t.get("leisure") in ("park", "garden", "pitch") or t.get("landuse") or t.get("natural") in ("water", "wood"):
+        if t.get("amenity") == "parking" or t.get("leisure") in ("park", "garden", "pitch") or t.get("landuse") or t.get("natural"):
             g = to_poly(pts)
             if g is None:
                 continue
@@ -93,16 +93,16 @@ def parse(osm: dict, world) -> dict:
                 if t.get("parking") in ("underground", "multi-storey", "rooftop", "sheds", "carports"):
                     continue
                 lots.append(g)
-        if t.get("amenity") == "fuel" and not t.get("building"):
-            g = to_poly(pts)
-            if g is not None and g.intersects(world):
-                buildings.append(building_from_tags(f"w{w['id']}", g, {**t, "building": t.get("building") or "roof"}))
             elif t.get("natural") == "water" or t.get("water"):
                 water.append(g)
             elif t.get("natural") == "wood" or t.get("landuse") in ("forest",):
                 woods.append(g)
-            else:
+            elif t.get("leisure") or t.get("landuse") or t.get("natural"):
                 parks.append(g)
+        if t.get("amenity") == "fuel" and not t.get("building"):
+            g = to_poly(pts)
+            if g is not None and g.intersects(world):
+                buildings.append(building_from_tags(f"w{w['id']}", g, {**t, "building": t.get("building") or "roof"}))
         if t.get("addr:housenumber") and t.get("addr:street") and not t.get("building"):
             g = to_poly(pts) or to_line(pts)
             if g is not None:
@@ -165,6 +165,8 @@ def parse(osm: dict, world) -> dict:
             marks.append({"kind": "mailbox", "x": x, "z": z})
         if t.get("amenity") == "bench":
             benches.append((x, z))
+        if t.get("natural") == "tree":
+            trees.append((x, z, t.get("species") or t.get("genus") or "", t.get("leaf_type") or ""))
         if t.get("addr:housenumber") and t.get("addr:street"):
             addresses.append((t["addr:street"], t["addr:housenumber"], x, z))
 
@@ -173,7 +175,7 @@ def parse(osm: dict, world) -> dict:
         r.pop("tags", None)
 
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
-                marks=marks, lamps=lamps, benches=benches, addresses=addresses)
+                marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees)
 
 
 def tagged_sides(t):

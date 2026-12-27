@@ -4,7 +4,7 @@ import { dressed } from "../render/materials";
 import { rgb, type V3 } from "../render/mesh";
 
 export type Season = "summer" | "autumn" | "winter";
-export interface Tree { x: number; y: number; z: number; h: number; r: number; ever: boolean }
+export interface Tree { x: number; y: number; z: number; h: number; r: number; ever: boolean; kind?: number }
 
 export function seasonAt(d: Date): Season {
   const n = (d.getMonth() + 1) * 100 + d.getDate();
@@ -140,6 +140,22 @@ function conifer(seed: number): THREE.BufferGeometry {
   return m.geometry();
 }
 
+function palm(seed: number): THREE.BufferGeometry {
+  const r = rng(seed), m = new Model();
+  const bark = rgb(["#8a7358", "#7a654c", "#93785c"][seed % 3]);
+  m.tube(v3(0, -0.02, 0), v3(0.01, 0.62, 0), 0.034, 0.022, 6, bark);
+  const leaf = rgb(["#3f6a38", "#4a7840", "#355e34"][seed % 3]);
+  for (let i = 0; i < 11; i++) {
+    const a = (i / 11) * Math.PI * 2 + r() * 0.2;
+    const reach = 0.28 + r() * 0.06;
+    const tip = v3(Math.cos(a) * reach, 0.58 - r() * 0.1, Math.sin(a) * reach);
+    m.twig(v3(0.01, 0.62, 0), tip, 0.028, a, leaf);
+    m.blob(v3(Math.cos(a) * reach * 0.55, 0.64, Math.sin(a) * reach * 0.55), 0.12, 0.05, seed * 20 + i, leaf);
+  }
+  m.blob(v3(0.01, 0.66, 0), 0.14, 0.07, seed, leaf);
+  return m.geometry();
+}
+
 export class Trees {
   readonly group = new THREE.Group();
   private near: THREE.InstancedMesh[] = [];
@@ -169,7 +185,7 @@ export class Trees {
     this.season = season;
     this.group.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose?.(); });
     this.group.clear();
-    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season)).concat([0, 1, 2].map((v) => conifer(31 + v * 5)));
+    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3)));
     this.photograph(models, season, renderer);
     const mat = dressed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), "tree", (s) => {
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
@@ -220,7 +236,7 @@ export class Trees {
   }
 
   private buildFar(): void {
-    const n = VARIANTS * 2;
+    const n = VARIANTS * 3;
     const quad = new THREE.BufferGeometry();
     quad.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
     quad.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
@@ -310,12 +326,15 @@ export class Trees {
   /** Trunks are solid, and so are the skirts of evergreens, whose branches reach the ground. */
   resolve(p: { x: number; z: number }, radius: number): void {
     this.around(p.x, p.z, 6, (t) => {
-      const need = radius + (t.ever ? t.r * 0.85 : clamp(t.h * 0.016, 0.1, 0.45));
+      const need = radius + ((t.kind ?? (t.ever ? 1 : 0)) === 1 ? t.r * 0.85 : clamp(t.h * 0.016, 0.1, 0.45));
       const dx = p.x - t.x, dz = p.z - t.z, d = Math.hypot(dx, dz);
       if (d < need && d > 1e-4) { p.x = t.x + (dx / d) * need; p.z = t.z + (dz / d) * need; }
     });
   }
 }
 
-const variant = (t: Tree) => Math.floor(hash(Math.round(t.x * 7), Math.round(t.z * 7), 3) * VARIANTS) + (t.ever ? VARIANTS : 0);
+const variant = (t: Tree) => {
+  const kind = t.kind ?? (t.ever ? 1 : 0);
+  return Math.floor(hash(Math.round(t.x * 7), Math.round(t.z * 7), 3) * VARIANTS) + (kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
+};
 const tone = (t: Tree) => 0.82 + 0.34 * hash(Math.round(t.x * 5), Math.round(t.z * 5), 8);

@@ -85,7 +85,7 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
     land, town, walk, named = roads.bake(H, parsed, blds_u, work)
     H2 = land  # graded
     bld = buildings.fit_all(parsed, H2, P, work)
-    trees.bake(H2, P, bld, parsed, town, work, cache=cache, bbox=(west, south, east, north))
+    trees.bake(H2, P, bld, parsed, town, work, cache=cache, bbox=(west, south, east, north), lat=lat0, lon=lon0)
 
     fences = {}
     gaps = shapely.unary_union([r["geom"].buffer(1.4 if r["kind"] in ("footway", "path", "steps") else 3.4, cap_style=2) for r in parsed["roads"]]) if parsed["roads"] else shapely.Polygon()

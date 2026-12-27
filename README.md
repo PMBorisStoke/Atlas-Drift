@@ -41,7 +41,7 @@ There are no image textures. A small shader draws brick, stone, bark and grass, 
 
 - `tools/bake.sh <survey data> <work folder>` turns the Gettysburg source files into `public/data`. A new Gettysburg rebuild needs its own source data and an origin in `tools/frame.py`; the terrain extent is in `tools/terrain_grid.py`, and the hand-made parts are `heroes.ts`, `landmarks.ts`, `markers.ts`, `monuments.ts`, `src/places.ts` and `tools/square.py`.
 - `python3 tools/baker/bake.py --catalog tools/baker/catalog.json --work /tmp/atlas-bake` bakes any U.S. bounding box from USGS 3DEP elevation and lidar, OpenStreetMap, FEMA or Microsoft footprints, USGS NAIP colour samples, and KartaView or Wikimedia Commons facade cues when those open sources cover the town. Each town lands in `public/data/towns/<id>/`. `python3 tools/baker/validate.py` checks the baked walls.
-- The drop-in map is a drawn OpenStreetMap street map, not satellite imagery. Tap anywhere in the United States; baked towns stay marked, and other spots build live.
+- The drop-in map is a drawn OpenStreetMap street map, not satellite imagery. Tap anywhere in the United States; baked towns stay marked, and other spots build live from OpenStreetMap, FEMA heights, NLCD land cover and tree canopy, USGS imagery colour samples, and KartaView or Wikimedia Commons facade cues when those sources answer. Imagery is sampled for colour only and is never displayed.
 - `node tools/live-test.mjs` checks the live builder's geometry helpers.
 - `src/world` builds the scene, `src/player` handles walking and input, `src/ui` is the menu, `src/render` holds the renderer and materials.
 - `node tools/check.mjs <folder for screenshots>` plays the built site as a phone (both ways up) and a computer. It needs Playwright.
