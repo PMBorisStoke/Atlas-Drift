@@ -12,6 +12,8 @@ WIDTH = dict(motorway=14, trunk=12, primary=11, secondary=10, tertiary=9, reside
              steps=1.8, bridleway=1.8, corridor=2)
 WALKS = {"primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "pedestrian"}
 DRIVE = {"motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service"}
+SIDEWALK_W = {"primary": 2.6, "secondary": 2.4, "tertiary": 2.3, "residential": 2.1, "unclassified": 1.9,
+              "living_street": 1.8, "pedestrian": 0.0, "service": 0.0}
 
 
 def parse(osm: dict, world) -> dict:
@@ -53,13 +55,19 @@ def parse(osm: dict, world) -> dict:
             if g is None or not g.intersects(world):
                 continue
             kind = t["highway"]
-            width = float(t["width"].split()[0]) if t.get("width", "").replace(".", "", 1).replace("-", "", 1).isdigit() else WIDTH.get(kind, 5)
+            width = parse_len(t.get("width")) or WIDTH.get(kind, 5)
             if t.get("lanes") and str(t["lanes"]).isdigit():
                 width = max(width, int(t["lanes"]) * 3.2)
             layer_s = str(t.get("layer", "0"))
+            sidewalk = t.get("sidewalk")
+            walk = kind in WALKS or sidewalk in ("both", "left", "right", "yes")
+            if sidewalk in ("no", "none", "separate"):
+                walk = sidewalk == "separate" or kind in WALKS
+            sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width")) or SIDEWALK_W.get(kind, 1.8 if walk else 0)
             roads.append({
                 "id": f"w{w['id']}", "kind": kind, "name": t.get("name") or "", "width": width,
-                "walk": kind in WALKS or t.get("sidewalk") in ("both", "left", "right", "yes"),
+                "walk": walk, "sidewalk": sw if walk else 0,
+                "footway": t.get("footway") or "",
                 "bridge": t.get("bridge") in ("yes", "true", "1") or t.get("man_made") == "bridge",
                 "layer": int(layer_s) if layer_s.lstrip("-").isdigit() else 0,
                 "geom": g, "oneway": t.get("oneway") in ("yes", "true", "1"),
@@ -68,15 +76,7 @@ def parse(osm: dict, world) -> dict:
             g = to_poly(pts)
             if g is None or not g.intersects(world):
                 continue
-            h = None
-            if t.get("height"):
-                try:
-                    h = float(str(t["height"]).split()[0].replace("m", ""))
-                except ValueError:
-                    h = None
-            n = int(t["building:levels"]) if str(t.get("building:levels", "")).isdigit() else None
-            buildings.append({"id": f"w{w['id']}", "g": g, "h": h, "n": n, "cls": t.get("building") or "yes",
-                              "name": t.get("name"), "colour": t.get("building:colour") or t.get("roof:colour")})
+            buildings.append(building_from_tags(f"w{w['id']}", g, t))
             if t.get("addr:housenumber") and t.get("addr:street"):
                 addresses.append((t["addr:street"], t["addr:housenumber"], g.centroid.x, g.centroid.y))
         if t.get("barrier") in ("fence", "wall", "retaining_wall", "city_wall") or t.get("barrier") == "hedge":
@@ -107,24 +107,32 @@ def parse(osm: dict, world) -> dict:
         t = rel.get("tags") or {}
         if not t.get("building") or t.get("type") not in ("multipolygon", "building"):
             continue
-        outers = []
+        outers, inners = [], []
         for m in rel.get("members") or []:
-            if m.get("type") != "way" or m.get("role") not in ("outer", ""):
+            if m.get("type") != "way":
                 continue
             w = next((x for x in ways if x["id"] == m["ref"]), None)
             if not w:
                 continue
+            role = m.get("role") or "outer"
             g = to_poly(ring_ll(w))
-            if g is not None:
-                outers.append(g)
+            if g is None:
+                line = to_line(ring_ll(w))
+                if line is not None and line.is_ring:
+                    g = Polygon(line).buffer(0)
+            if g is None or g.is_empty:
+                continue
+            (inners if role == "inner" else outers).append(g)
         if not outers:
             continue
         g = shapely.unary_union(outers).buffer(0)
+        if inners:
+            g = g.difference(shapely.unary_union(inners).buffer(0)).buffer(0)
         if g.is_empty or not g.intersects(world):
             continue
         for q in getattr(g, "geoms", [g]):
             if q.geom_type == "Polygon":
-                buildings.append({"id": f"r{rel['id']}", "g": q, "h": None, "n": None, "cls": t.get("building") or "yes", "name": t.get("name"), "colour": None})
+                buildings.append(building_from_tags(f"r{rel['id']}", q, t))
 
     for n in nodes.values():
         t = n.get("tags") or {}
@@ -191,7 +199,9 @@ def merge_footprints(parsed: dict, footprints: dict, world) -> None:
             if road_u is not None and road_u.contains(c):
                 continue
             h = float(height) if isinstance(height, (int, float)) and height > 2 else None
-            parsed["buildings"].append({"id": f"f{i}", "g": g, "h": h, "n": None, "cls": kind, "name": None, "colour": None})
+            parsed["buildings"].append({"id": f"f{i}", "g": g, "h": h, "n": None, "cls": kind, "name": None, "colour": None,
+                                        "roof_colour": None, "roof_shape": None, "roof_height": None, "material": None,
+                                        "architecture": None, "shop": None, "amenity": None})
             have.append(g)
             added += 1
         if tree is not None and added and added % 40 == 0:
@@ -199,6 +209,40 @@ def merge_footprints(parsed: dict, footprints: dict, world) -> None:
     if have:
         parsed["_btree"] = STRtree([b["g"] for b in parsed["buildings"]])
     print("footprints added", added, "from", footprints.get("source"))
+
+
+def parse_len(v):
+    if v is None:
+        return None
+    s = str(v).strip().lower().replace("m", "").replace("ft", "").split(";")[0].split()[0]
+    try:
+        n = float(s)
+    except ValueError:
+        return None
+    if "ft" in str(v).lower() or "'" in str(v):
+        n *= 0.3048
+    return n if n > 0 else None
+
+
+def building_from_tags(ident, g, t):
+    h = parse_len(t.get("height") or t.get("building:height"))
+    n = int(t["building:levels"]) if str(t.get("building:levels", "")).replace(".", "", 1).isdigit() else None
+    roof_h = parse_len(t.get("roof:height"))
+    shop = t.get("shop")
+    amenity = t.get("amenity")
+    cls = t.get("building") or "yes"
+    if shop and cls in ("yes", "retail", "commercial"):
+        cls = "retail"
+    if amenity in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") and cls == "yes":
+        cls = "commercial"
+    return {"id": ident, "g": g, "h": h, "n": n, "cls": cls, "name": t.get("name"),
+            "colour": t.get("building:colour"), "roof_colour": t.get("roof:colour"),
+            "roof_shape": (t.get("roof:shape") or "").replace("-", "_"),
+            "roof_height": roof_h, "roof_dir": t.get("roof:direction") or t.get("roof:orientation"),
+            "material": t.get("building:material") or t.get("building:facade:material"),
+            "roof_material": t.get("roof:material"),
+            "architecture": t.get("building:architecture") or t.get("architecture"),
+            "shop": shop, "amenity": amenity}
 
 
 def kind_of(occ: str, prim: str) -> str:

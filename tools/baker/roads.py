@@ -15,6 +15,7 @@ import grid
 from osm import DRIVE
 
 CURB, CHUNK, CELL = 0.15, 128, 8
+ROAD_Z, WALK_Z, PAINT_Z = 0.04, 0.04 + CURB, 0.055
 ASPHALT, CONCRETE, PAVERS, GRASS, PLAIN, GRAVEL = 8, 6, 7, 11, 16, 14
 COL = dict(road=("#7b7b79", ASPHALT), lot=("#737371", ASPHALT), walk=("#a9a59b", CONCRETE), curb=("#b4b0a6", CONCRETE),
            grass=("#5f7f3a", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN),
@@ -46,24 +47,31 @@ def bake(H, parsed, buildings_union, out_dir):
     WORLD = box(grid.X0 + 4, grid.Z0 + 4, grid.X1 - 4, grid.Z1 - 4)
     Hs = ndi.gaussian_filter(H, 1.0)
 
-    drive, walks, dirt, bridges = [], [], [], []
+    drive, walks, dirt, bridges, sidewalks = [], [], [], [], []
     named = []
+    drive_lines = []
     for r in parsed["roads"]:
         g = r["geom"]
         if not g.intersects(WORLD):
             continue
-        buf = g.buffer(r["width"] / 2, cap_style=2, join_style=2)
+        half = r["width"] / 2
+        buf = g.buffer(half, cap_style=2, join_style=1)
         if r["bridge"] or r["layer"] > 0:
             bridges.append((r, buf))
             continue
         if r["kind"] in ("footway", "steps", "path", "cycleway", "pedestrian") and r["kind"] != "pedestrian":
-            walks.append(buf)
+            walks.append((r, buf))
             continue
         if r["kind"] in ("track", "bridleway"):
             dirt.append(buf)
             continue
         if r["kind"] in DRIVE or r["kind"] in ("pedestrian", "living_street"):
             drive.append(buf)
+            drive_lines.append(r)
+            sw = float(r.get("sidewalk") or 0)
+            if r.get("walk") and sw > 0.4:
+                # Inner edge sits on this segment's half-width; outer edge is half-width + sidewalk.
+                sidewalks.append(g.buffer(half + sw, cap_style=2, join_style=1).difference(buf))
             if r["name"]:
                 named.append(r)
         else:
@@ -71,14 +79,41 @@ def bake(H, parsed, buildings_union, out_dir):
 
     town = unary_union(drive).intersection(WORLD) if drive else Polygon()
     if not town.is_empty:
-        town = town.buffer(2.6, join_style=2).buffer(-2.6)  # round the junction mouths
+        town = town.buffer(1.8, join_style=1).buffer(-1.8)  # round junction mouths without mitre spikes
         town = shapely.make_valid(shapely.simplify(town, 0.06))
     walk = Polygon()
+    if sidewalks:
+        walk = unary_union(sidewalks).intersection(WORLD)
     if not town.is_empty:
-        walk = town.buffer(2.35, join_style=2).difference(town).difference(buildings_union.buffer(-0.15) if not buildings_union.is_empty else Polygon())
-        walk = walk.intersection(WORLD)
-        walk = shapely.make_valid(shapely.simplify(walk, 0.06))
-    foot = unary_union(walks).intersection(WORLD).difference(town).difference(walk) if walks else Polygon()
+        # Fill corner gaps so sidewalks wrap the rounded junction instead of cutting the roadway.
+        apron = town.buffer(2.35, join_style=1).difference(town)
+        walk = walk.union(apron) if not walk.is_empty else apron
+        walk = walk.buffer(0.28, join_style=1).buffer(-0.18, join_style=1)
+        walk = walk.difference(town).difference(buildings_union.buffer(-0.15) if not buildings_union.is_empty else Polygon())
+        walk = shapely.make_valid(shapely.simplify(walk, 0.05))
+    drive_u = unary_union([r["geom"].buffer(r["width"] / 2 + 1.1, cap_style=2) for r in drive_lines]) if drive_lines else Polygon()
+    # Fill leftover grass wedges where two sidewalks meet at a junction.
+    if drive_lines and not town.is_empty:
+        joins = []
+        ends = []
+        for r in drive_lines:
+            ends.append(r["geom"].coords[0])
+            ends.append(r["geom"].coords[-1])
+        for i, a in enumerate(ends):
+            for b in ends[i + 1:]:
+                if (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 < 2.4 ** 2:
+                    joins.append(Point(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)).buffer(3.4, 12))
+                    break
+        if joins:
+            walk = walk.union(unary_union(joins).difference(town)) if not walk.is_empty else unary_union(joins).difference(town)
+    kept_walks = []
+    for r, buf in walks:
+        # Mapped sidewalks that sit on the generated pavement clash at crooked angles; keep true paths.
+        mapped_sidewalk = r.get("footway") == "sidewalk" or r["kind"] == "footway" and not r.get("name")
+        if mapped_sidewalk and not drive_u.is_empty and r["geom"].distance(drive_u) < 3.4:
+            continue
+        kept_walks.append(buf)
+    foot = unary_union(kept_walks).intersection(WORLD).difference(town).difference(walk) if kept_walks else Polygon()
     lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
     dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
     parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
@@ -190,21 +225,21 @@ def bake(H, parsed, buildings_union, out_dir):
 
     print("roads")
     if town is not None and not town.is_empty:
-        flat(town, "road", 0.02)
+        flat(town, "road", ROAD_Z)
         if walk is not None and not walk.is_empty:
-            raised(walk, town, [(walk, "walk")], lambda x, z: 0.02 + CURB)
-            skirt(walk, "walk", 0.02 + CURB)
+            raised(walk, town, [(walk, "walk")], lambda x, z: WALK_Z)
+            skirt(walk, "walk", WALK_Z)
     if foot is not None and not foot.is_empty:
-        flat(foot, "walk", 0.045)
-        skirt(foot, "walk", 0.045)
+        flat(foot, "walk", ROAD_Z + 0.01)
+        skirt(foot, "walk", ROAD_Z + 0.01)
     if lots is not None and not lots.is_empty:
-        flat(lots, "lot", 0.03)
-        skirt(lots, "lot", 0.03)
+        flat(lots, "lot", ROAD_Z - 0.005)
+        skirt(lots, "lot", ROAD_Z - 0.005)
     if dirt_u is not None and not dirt_u.is_empty:
-        flat(dirt_u, "track", 0.03)
-        skirt(dirt_u, "track", 0.03)
+        flat(dirt_u, "track", ROAD_Z - 0.005)
+        skirt(dirt_u, "track", ROAD_Z - 0.005)
     if parks is not None and not parks.is_empty:
-        flat(parks, "grass", 0.01)
+        flat(parks, "grass", 0.012)
 
     # Bridges sit above the ground and do not pull the terrain up.
     for r, buf in bridges:
@@ -227,7 +262,7 @@ def bake(H, parsed, buildings_union, out_dir):
                 if l.geom_type == "LineString" and l.length > 16:
                     for s in (-0.12, 0.12):
                         try:
-                            flat(l.offset_curve(s).buffer(0.055, cap_style=2).intersection(town), "yellow", 0.03, "paint")
+                            flat(l.offset_curve(s).buffer(0.055, cap_style=2).intersection(town), "yellow", PAINT_Z, "paint")
                         except Exception:
                             pass
     for m in parsed["marks"]:
@@ -251,7 +286,7 @@ def bake(H, parsed, buildings_union, out_dir):
             cx, cz = s.x + dx / L * i * 0.55, s.y + dz / L * i * 0.55
             bar = LineString([(cx - nx * half, cz - nz * half), (cx + nx * half, cz + nz * half)]).buffer(0.18, cap_style=2)
             if not town.is_empty:
-                flat(bar.intersection(town), "white", 0.035, "paint")
+                flat(bar.intersection(town), "white", PAINT_Z, "paint")
 
     # Cover raster: streets replace or sit on the terrain.
     xs, zs = grid.mesh()
@@ -268,7 +303,7 @@ def bake(H, parsed, buildings_union, out_dir):
     lane = within(low.buffer(REACH - 0.3, 4) if not low.is_empty else low)
     cover = np.where(on, 2, 0).astype(np.uint8)
     level = grid.sample(grade, xs, zs)
-    graded = np.where(on, level - 0.10, np.where(lane, level - 0.02, level + 0.10))
+    graded = np.where(on, level - 0.12, np.where(lane, level - 0.03, level + 0.10))
     dist, at = ndi.distance_transform_edt(~near, return_indices=True)
     fade = np.clip(1 - dist / 3, 0, 1)
     land = H + (np.where(near, graded, (graded - level)[tuple(at)] + level) - H) * fade

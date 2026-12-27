@@ -1,6 +1,6 @@
 # Atlas Drift
 
-Walk around the real Gettysburg, Pennsylvania, at eye level, in a browser on a phone or a computer. The town and the battlefield are there to walk through, about 4.6 by 8.2 km, with 41 places in the menu from Lincoln Square to Devil's Den and an address search for anywhere in between. The same walking view also opens a few other baked towns from the ☰ menu: Rancho Cucamonga, Hyde Street in San Francisco, Santa Fe Plaza, and Cedar City.
+Walk around the real Gettysburg, Pennsylvania, at eye level, in a browser on a phone or a computer. The town and the battlefield are there to walk through, about 4.6 by 8.2 km, with 41 places in the menu from Lincoln Square to Devil's Den and an address search for anywhere in between. The same walking view also opens a few other baked towns from the ☰ menu: Rancho Cucamonga, Hyde Street in San Francisco, Santa Fe Plaza, and Cedar City. The browse map is a drawn street map; tap a town outline to drop in.
 
 The sun follows the real time in Gettysburg unless you set the clock yourself.
 
@@ -40,7 +40,8 @@ Nothing is traced or derived from Google Maps, Street View or 3D Tiles; their te
 There are no image textures. A small shader draws brick, stone, bark and grass, and the world streams in 512 m tiles, so the first view is about 1.4 MB.
 
 - `tools/bake.sh <survey data> <work folder>` turns the Gettysburg source files into `public/data`. A new Gettysburg rebuild needs its own source data and an origin in `tools/frame.py`; the terrain extent is in `tools/terrain_grid.py`, and the hand-made parts are `heroes.ts`, `landmarks.ts`, `markers.ts`, `monuments.ts`, `src/places.ts` and `tools/square.py`.
-- `python3 tools/baker/bake.py --catalog tools/baker/catalog.json --work /tmp/atlas-bake` bakes any U.S. bounding box from USGS 3DEP elevation and lidar, OpenStreetMap, and FEMA or Microsoft footprints. Each town lands in `public/data/towns/<id>/`.
+- `python3 tools/baker/bake.py --catalog tools/baker/catalog.json --work /tmp/atlas-bake` bakes any U.S. bounding box from USGS 3DEP elevation and lidar, OpenStreetMap, FEMA or Microsoft footprints, USGS NAIP colour samples, and KartaView or Wikimedia Commons facade cues when those open sources cover the town. Each town lands in `public/data/towns/<id>/`. `python3 tools/baker/validate.py` checks the baked walls.
+- The drop-in map is a drawn OpenStreetMap street map, not satellite imagery.
 - `src/world` builds the scene, `src/player` handles walking and input, `src/ui` is the menu, `src/render` holds the renderer and materials.
 - `node tools/check.mjs <folder for screenshots>` plays the built site as a phone (both ways up) and a computer. It needs Playwright.
 
