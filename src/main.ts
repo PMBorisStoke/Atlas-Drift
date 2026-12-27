@@ -157,7 +157,7 @@ async function start(): Promise<void> {
   const n = (k: string, d: number) => (params.has(k) ? Number(params.get(k)) : d);
   const x = n("x", place.x), z = n("z", place.z);
   await world.load(base, x, z, (f) => { bar.style.transform = `scaleX(${f})`; }, dest.path, dest.kind === "gettysburg");
-  const spot = params.has("x") || params.has("z") ? world.snapWalk(x, z) : { x, z };
+  const spot = world.snapWalk(x, z);
   walker.place(spot.x, spot.z, n("dir", place.heading), n("pitch", place.pitch));
   refreshTime(0);
   world.settle(walker.x, walker.z);
@@ -168,8 +168,9 @@ async function start(): Promise<void> {
         settings.hour = hour;
         await world.ready(x, z);
         for (let i = 0; i < 40; i++) { world.update(x, z); await new Promise((r) => setTimeout(r, 15)); }
-        walker.place(x, z, dir, pitch);
-        world.settle(x, z);
+        const spot = world.snapWalk(x, z);
+        walker.place(spot.x, spot.z, dir, pitch);
+        world.settle(spot.x, spot.z);
         walker.apply(view.camera);
         if (y !== undefined) view.camera.position.y = y;
         refreshTime(0);

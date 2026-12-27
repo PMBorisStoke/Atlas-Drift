@@ -22,7 +22,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools/baker"))
 
-import buildings, fetch, frame, furniture, grid, lidar, osm, roads, terrain, tiles, trees  # noqa: E402
+import buildings, fetch, frame, furniture, grid, lidar, look, osm, roads, terrain, tiles, trees  # noqa: E402
 
 
 def snap(v, step=512):
@@ -68,6 +68,7 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
     fps = fetch.fetch_footprints(west, south, east, north, cache)
     osm.merge_footprints(parsed, fps, WORLD)
     print("osm buildings", len(parsed["buildings"]), "roads", len(parsed["roads"]))
+    look.enrich(parsed, cache, west, south, east, north, spec.get("look") or "mixed")
 
     H, dem_src = terrain.load(cache, west - 0.001, south - 0.001, east + 0.001, north + 0.001)
     # Choose BASE so stored heights stay small, then rebuild the frame.
@@ -84,7 +85,7 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
     land, town, walk, named = roads.bake(H, parsed, blds_u, work)
     H2 = land  # graded
     bld = buildings.fit_all(parsed, H2, P, work)
-    trees.bake(H2, P, bld, parsed, town, work)
+    trees.bake(H2, P, bld, parsed, town, work, cache=cache, bbox=(west, south, east, north))
 
     fences = {}
     gaps = shapely.unary_union([r["geom"].buffer(1.4 if r["kind"] in ("footway", "path", "steps") else 3.4, cap_style=2) for r in parsed["roads"]]) if parsed["roads"] else shapely.Polygon()

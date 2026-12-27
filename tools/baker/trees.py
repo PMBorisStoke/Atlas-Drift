@@ -11,7 +11,7 @@ from shapely.geometry import Polygon
 import grid
 
 
-def bake(H, P, buildings, parsed, town, out_dir):
+def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None):
     gx, gz = np.meshgrid(np.arange(grid.X0, grid.X1), np.arange(grid.Z0, grid.Z1))
     if P is not None and len(P):
         dsm = np.full(gx.shape, -1e9, np.float32)
@@ -71,6 +71,14 @@ def bake(H, P, buildings, parsed, town, out_dir):
     col = np.zeros((rows, cols, 3))
     col[:] = (92, 118, 62)  # default lawn
     xs, zs = grid.mesh()
+    if cache and bbox:
+        try:
+            import look as appearance
+            tint = appearance.ground_tint(cache, *bbox, xs, zs)
+            if tint is not None:
+                col[:] = tint
+        except Exception as e:
+            print("ground tint skipped:", e)
     def paint(geoms, rgb):
         if not geoms:
             return
@@ -83,6 +91,7 @@ def bake(H, P, buildings, parsed, town, out_dir):
     paint(parsed.get("parks"), (78, 122, 58))
     paint(parsed.get("woods"), (52, 78, 42))
     paint(parsed.get("water"), (48, 78, 92))
+    paint(parsed.get("lots"), (118, 114, 106))
     wood = ndi.gaussian_filter((ndi.uniform_filter((h > 4).astype(np.float32), 9) > 0.5).astype(np.float32), 2)
     W = np.zeros((rows, cols))
     W[: min(rows, wood.shape[0]), : min(cols, wood.shape[1])] = wood[:rows, :cols]

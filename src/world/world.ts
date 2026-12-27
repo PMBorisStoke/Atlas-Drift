@@ -116,13 +116,23 @@ export class World implements Ground {
   }
 
   /** Nearest street within `reach` metres, or the same point if the tap is already walkable ground. */
-  snapWalk(x: number, z: number, reach = 14): { x: number; z: number } {
-    if (!Number.isNaN(this.streets.heightAt(x, z, 1e6))) return { x, z };
+  snapWalk(x: number, z: number, reach = 48): { x: number; z: number } {
+    const open = (px: number, pz: number) => !Number.isNaN(this.streets.heightAt(px, pz, 1e6)) && !this.buildings.solids.some((s) => {
+      const xs = s.ring.map((p) => p[0]), zs = s.ring.map((p) => p[1]);
+      if (px < Math.min(...xs) - 0.4 || px > Math.max(...xs) + 0.4 || pz < Math.min(...zs) - 0.4 || pz > Math.max(...zs) + 0.4) return false;
+      let c = false;
+      for (let i = 0, j = s.ring.length - 1; i < s.ring.length; j = i++) {
+        const [ax, az] = s.ring[i], [bx, bz] = s.ring[j];
+        if (az > pz !== bz > pz && px < ((bx - ax) * (pz - az)) / (bz - az) + ax) c = !c;
+      }
+      return c;
+    });
+    if (open(x, z)) return { x, z };
     let best = { x, z }, near = reach;
     for (let r = 2; r <= reach; r += 2)
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * Math.PI * 2, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
-        if (!Number.isNaN(this.streets.heightAt(px, pz, 1e6)) && r < near) { near = r; best = { x: px, z: pz }; }
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+        if (open(px, pz) && r < near) { near = r; best = { x: px, z: pz }; }
       }
     return best;
   }

@@ -19,7 +19,7 @@
     "lon": -122.4184,
     "tz": "America/Los_Angeles",
     "look": "clapboard",
-    "start": {"x": 0, "z": 8, "heading": 8, "pitch": 6}
+    "start": {"x": 14.5, "z": 47.2, "heading": 261, "pitch": 5}
   },
   {
     "id": "santafe",
@@ -30,7 +30,7 @@
     "lon": -105.9378,
     "tz": "America/Denver",
     "look": "adobe",
-    "start": {"x": 8, "z": 52, "heading": 338, "pitch": 4}
+    "start": {"x": -1.2, "z": 170.2, "heading": 168, "pitch": 4}
   },
   {
     "id": "cedar",

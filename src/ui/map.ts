@@ -1,4 +1,4 @@
-/** A slippy aerial map of the United States, drawn from USGS imagery with optional OSM street labels. */
+/** A slippy cartographic map of the United States, drawn from OSM-based illustrated tiles. */
 
 export interface MapTown {
   id: string;
@@ -13,8 +13,9 @@ export interface MapPin {
 }
 
 const TILE = 256;
-const USGS = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile";
-const OSM = "https://tile.openstreetmap.org";
+/** OpenStreetMap Carto: drawn street map, no satellite photography. */
+const OSM_LABELS = "https://tile.openstreetmap.org";
+const OSM_PLAIN = "https://tile.openstreetmap.org";
 
 export class AerialMap {
   open = false;
@@ -23,7 +24,7 @@ export class AerialMap {
   private root: HTMLElement;
   private canvas: HTMLCanvasElement;
   private note: HTMLElement;
-  private labels = false;
+  private labels = true;
   private lat = 39.83;
   private lon = -77.23;
   private zoom = 5;
@@ -41,11 +42,11 @@ export class AerialMap {
     this.root.className = "map";
     this.root.hidden = true;
     this.root.innerHTML = `
-      <canvas aria-label="Aerial map of the United States"></canvas>
+      <canvas aria-label="Illustrated map of the United States"></canvas>
       <div class="map-bar">
         <button type="button" data-map="close">Walk</button>
-        <button type="button" data-map="labels">Street names</button>
-        <span>USGS imagery · tap a baked town to drop in</span>
+        <button type="button" data-map="labels" class="on">Street names</button>
+        <span>Illustrated map · tap a baked town to drop in</span>
       </div>
       <p class="map-note" hidden></p>`;
     this.canvas = this.root.querySelector("canvas")!;
@@ -118,7 +119,7 @@ export class AerialMap {
     const dpr = this.canvas.width / Math.max(1, this.canvas.clientWidth);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
-    ctx.fillStyle = "#1a2c30";
+    ctx.fillStyle = "#e8e0d0";
     ctx.fillRect(0, 0, w, h);
     const z = Math.round(this.zoom);
     const scale = 2 ** (this.zoom - z);
@@ -127,22 +128,25 @@ export class AerialMap {
     const x0 = Math.floor(originX / TILE), y0 = Math.floor(originY / TILE);
     const x1 = Math.floor((originX + w / scale) / TILE), y1 = Math.floor((originY + h / scale) / TILE);
     const n = 2 ** z;
+    const base = this.labels ? OSM_LABELS : OSM_PLAIN;
+    ctx.save();
+    ctx.filter = this.labels ? "saturate(0.82) sepia(0.16) brightness(1.04)" : "saturate(0.55) sepia(0.22) brightness(1.08)";
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
       if (ty < 0 || ty >= n) continue;
       const wx = ((tx % n) + n) % n;
-      this.blit(ctx, `${USGS}/${z}/${ty}/${wx}`, (tx * TILE - originX) * scale, (ty * TILE - originY) * scale, TILE * scale);
-      if (this.labels) this.blit(ctx, `${OSM}/${z}/${wx}/${ty}.png`, (tx * TILE - originX) * scale, (ty * TILE - originY) * scale, TILE * scale, 0.55);
+      this.blit(ctx, `${base}/${z}/${wx}/${ty}.png`, (tx * TILE - originX) * scale, (ty * TILE - originY) * scale, TILE * scale);
     }
+    ctx.restore();
       ctx.lineWidth = 3;
     for (const town of this.towns) {
       const [west, south, east, north] = town.bbox;
       const a = this.screen(west, north, z, scale, originX, originY);
       const b = this.screen(east, south, z, scale, originX, originY);
-      ctx.strokeStyle = "#e2b25c";
-      ctx.fillStyle = "rgb(226 178 92 / .16)";
+      ctx.strokeStyle = "#8a5a22";
+      ctx.fillStyle = "rgb(196 132 48 / .18)";
       ctx.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
       ctx.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
-      ctx.fillStyle = "#f3eee2";
+      ctx.fillStyle = "#3a2a18";
       ctx.font = "600 13px Figtree, sans-serif";
       ctx.fillText(town.name, a[0] + 6, a[1] + 16);
     }
@@ -151,8 +155,8 @@ export class AerialMap {
       ctx.save();
       ctx.translate(px, py);
       ctx.rotate((this.pin.heading * Math.PI) / 180);
-      ctx.fillStyle = "#e2b25c";
-      ctx.strokeStyle = "#1d2a2e";
+      ctx.fillStyle = "#c48430";
+      ctx.strokeStyle = "#3a2a18";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, -14);
@@ -255,7 +259,6 @@ export class AerialMap {
     const [lon, lat] = this.at(e.clientX, e.clientY);
     const next = clamp(this.zoom + (e.deltaY > 0 ? -1 : 1), 3, 18);
     this.zoom = next;
-    // Keep the point under the cursor fixed.
     const r = this.canvas.getBoundingClientRect();
     const z = Math.round(this.zoom);
     const scale = 2 ** (this.zoom - z);

@@ -13,10 +13,12 @@ export interface Part {
   /** `f` holds three numbers per wall: faces a street, height of the neighbour it touches, highest ground at its foot. */
   id: string; p: number[]; y: number; t: "flat" | "shed" | "gable" | "hip"; a: number; e: number; r: number; f: number[];
   /** ground floor level; `y` is the lowest ground around the walls */ g?: number; ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
+  /** courtyard rings, clockwise, each a flat `[x, z, …]` in centimetres */ h?: number[][];
+  /** wall colour sampled at bake time */ wc?: string; mat?: string; shop?: number;
 }
 
 export interface Solid {
-  part: Part; ring: V2[]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero; /** carries the building's extra pieces */ first?: boolean;
+  part: Part; ring: V2[]; holes: V2[][]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero; /** carries the building's extra pieces */ first?: boolean;
 }
 
 const KNOWN: Record<string, Hero> = { ...HEROES, ...LANDMARKS };
@@ -141,10 +143,50 @@ function facing(parts: Part[], id: string, p: number[], i: number): number {
   return parts.some((o) => o.id === id && o.p.some((_, k) => { if (k % 2 || o.f[(k / 2) * 3] !== 1) return false; const e = wall(o.p, k); return e.u * w.u + e.v * w.v > 0.9 && Math.abs((e.x - w.x) * w.v - (e.z - w.z) * w.u) < 450 && Math.hypot(e.x - w.x, e.z - w.z) < 1200; })) ? 1 : 0;
 }
 
+function ringOf(p: number[]): V2[] {
+  const ring: V2[] = [];
+  for (let i = 0; i < p.length; i += 2) ring.push([p[i] / 100, p[i + 1] / 100]);
+  return ring;
+}
+
+function signedArea(ring: V2[]): number {
+  let area = 0;
+  ring.forEach(([x, z], i) => { const [a, b] = ring[(i + 1) % ring.length]; area += x * b - a * z; });
+  return area / 2;
+}
+
+/** Outer rings stay counter-clockwise so extruded walls keep outward normals; holes stay clockwise. */
+function orientRing(ring: V2[], f: number[] | undefined, ccw: boolean): { ring: V2[]; f?: number[] } {
+  if (ring.length < 3) return { ring, f };
+  const wantPositive = ccw;
+  if ((signedArea(ring) > 0) === wantPositive) return { ring, f };
+  const reversed = ring.slice().reverse();
+  if (!f || f.length < ring.length * 3) return { ring: reversed, f };
+  const edges: number[][] = [];
+  for (let i = 0; i < ring.length; i++) edges.push([f[i * 3], f[i * 3 + 1], f[i * 3 + 2]]);
+  edges.reverse();
+  const nf: number[] = [];
+  for (const e of edges) nf.push(e[0], e[1], e[2]);
+  return { ring: reversed, f: nf };
+}
+
 /** Every roof here is the lower envelope of a few planes: y = min(a·x + b·z + c). */
 function solid(part: Part): Solid {
-  const ring: V2[] = [];
-  for (let i = 0; i < part.p.length; i += 2) ring.push([part.p[i] / 100, part.p[i + 1] / 100]);
+  const oriented = orientRing(ringOf(part.p), part.f, true);
+  const ring = oriented.ring;
+  if (oriented.f) part = { ...part, f: oriented.f };
+  const holes: V2[][] = [];
+  const holeF: number[] = [];
+  let fOff = ring.length * 3;
+  for (const hp of part.h ?? []) {
+    const raw = ringOf(hp);
+    const slice = part.f.length >= fOff + raw.length * 3 ? part.f.slice(fOff, fOff + raw.length * 3) : undefined;
+    const o = orientRing(raw, slice, false);
+    holes.push(o.ring);
+    if (o.f) holeF.push(...o.f);
+    fOff += raw.length * 3;
+  }
+  if (holeF.length) part = { ...part, f: [...part.f.slice(0, ring.length * 3), ...holeF] };
   const ca = Math.cos(part.a), sa = Math.sin(part.a);
   const U = ring.map(([x, z]) => x * ca + z * sa);
   const V = ring.map(([x, z]) => -x * sa + z * ca);
@@ -168,7 +210,7 @@ function solid(part: Part): Solid {
   for (const c of part.id) seed = (seed * 31 + c.charCodeAt(0)) | 0;
   cx /= ring.length; cz /= ring.length;
   const town = GETTYSBURG ? Math.abs(cx) < 330 && cz > -330 && cz < 420 : ["commercial", "retail", "apartments", "industrial", "school", "church", "yes"].includes(part.c ?? "") || Math.abs(area) / 2 > 280;
-  return { part, ring, planes, seed, cx, cz, area: Math.abs(area) / 2, town, hero: KNOWN[part.id] };
+  return { part, ring, holes, planes, seed, cx, cz, area: Math.abs(area) / 2, town, hero: KNOWN[part.id] };
 }
 
 const top = (s: Solid, x: number, z: number) => Math.min(...s.planes.map((p) => p[0] * x + p[1] * z + p[2]));
@@ -196,49 +238,47 @@ function style(s: Solid): Look {
   const big = s.area > 650;
   const shed = s.area < 50 && s.part.e - (s.part.g ?? s.part.y) < 4;
   const adobe = LOOK === "adobe";
-  const brick = !adobe && (LOOK === "brick" || big || h(1) < (s.town ? 0.68 : 0.36));
+  const brick = !adobe && (LOOK === "brick" || big || h(1) < (s.town ? 0.68 : 0.36) || (!GETTYSBURG && s.part.mat === "brick"));
   const trim = finish(Mat.Plain, brick ? pick(TRIMS, h(2)) : "#eeebe2");
   const painted = brick && !big && h(9) < 0.16;
   const plaster = adobe ? pick(["#c4a882", "#d2b48c", "#cbb892", "#b8956a", "#d8c4a0"], h(3)) : "#d5ccb8";
+  const sampled = !GETTYSBURG && s.part.wc && usableWall(`#${s.part.wc}`) ? `#${s.part.wc}` : "";
+  const wall = GETTYSBURG
+    ? (adobe ? finish(Mat.Plaster, plaster) : brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : LOOK === "clapboard" || h(4) < 0.12 ? finish(LOOK === "clapboard" ? Mat.Clapboard : Mat.Plaster, LOOK === "clapboard" ? pick(SIDING, h(3)) : "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3))))
+    : adobe || s.part.mat === "stucco" || s.part.mat === "adobe" ? finish(Mat.Plaster, sampled || plaster)
+    : brick ? finish(painted || sampled ? Mat.PaintedBrick : Mat.Brick, sampled || (painted ? pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3)) : pick(LOOK === "mixed" && s.town ? ["#8a4034", "#7a3b32", "#945044", "#6e3830"] : BRICKS, h(3))))
+    : LOOK === "clapboard" || s.part.mat === "wood" ? finish(Mat.Clapboard, sampled || pick(SIDING, h(3)))
+    : finish(h(4) < 0.35 ? Mat.Plaster : Mat.Clapboard, sampled || (h(4) < 0.35 ? pick(["#d8cfc0", "#cfc3ae", "#e2d6c4", "#cbbba4"], h(3)) : pick(SIDING, h(3))));
   return {
-    wall: adobe ? finish(Mat.Plaster, plaster) : brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : LOOK === "clapboard" || h(4) < 0.12 ? finish(LOOK === "clapboard" ? Mat.Clapboard : Mat.Plaster, LOOK === "clapboard" ? pick(SIDING, h(3)) : "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3))),
+    wall,
     trim, door: finish(Mat.Plain, shed ? "#dedacd" : pick(DOORS, h(5))),
     shutter: !big && !shed && h(6) < 0.45 ? finish(Mat.Plain, pick(["#1f2f28", "#20242a", "#3a1e1c", "#2a3b4a"], h(7))) : undefined,
-    cornice: s.town && brick && s.part.t !== "gable" ? 0.55 : 0,
-    corniceFinish: trim, lintel: brick ? pick(["stone", "arch", "hood"] as const, h(8)) : "wood", lintelFinish: brick ? finish(Mat.Concrete, "#b9b0a0") : trim,
+    cornice: GETTYSBURG ? (s.town && brick && s.part.t !== "gable" ? 0.55 : 0) : adobe && s.part.t === "flat" ? 0.32 : s.town && s.part.t !== "gable" ? 0.5 : 0,
+    corniceFinish: trim, lintel: brick ? pick(["stone", "arch", "hood"] as const, h(8)) : adobe ? "none" : "wood", lintelFinish: brick ? finish(Mat.Concrete, "#b9b0a0") : trim,
     panes: pick([{ across: 2, up: 1, down: 1 }, { across: 2, up: 2, down: 2 }, { across: 3, up: 2, down: 2 }], h(10)),
-    winW: big ? 1.3 : 0.92, winH: big ? 1.8 : 1.62,
-    shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: h(12) < 0.35 ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
+    winW: big ? 1.3 : LOOK === "clapboard" ? 1.08 : 0.92, winH: big ? 1.8 : LOOK === "clapboard" ? 1.78 : 1.62,
+    shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (s.town || !!s.part.shop) && h(12) < 0.5) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
   };
 }
 
-function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
-  const { part, ring } = s;
-  const look = { ...style(s), ...s.hero?.look };
+function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuilder, near: boolean, look: Look, floor: number, h: number, parapet: number, shedSize: boolean, hole: boolean): void {
+  const { part } = s;
   const n = ring.length;
-  const floor = part.g ?? part.y;
-  const h = part.e - floor;
-  const flat = part.t === "flat" || (part.t === "shed" && Math.abs(part.r - part.e) < 1.6);
-  const shedSize = s.area < 50 && h < 4;
-  const parapet = flat && !shedSize ? s.hero?.parapet ?? 0.3 : 0;
-  const overhang = flat ? 0 : s.town ? 0.22 : 0.38;
-  const roofCol = rgb(`#${part.rc ?? "6b6b6b"}`);
-  const roof: Finish = s.hero?.roof ?? { mat: flat ? Mat.Plain : greenish(roofCol) ? Mat.Seam : Mat.Slate, color: roofCol.map((v) => clamp(v * 0.62, 0.012, 0.5)) as V3 };
-
+  const skirt = GETTYSBURG ? 0.6 : 1.5;
   for (let i = 0; i < n; i++) {
     const p = ring[i], q = ring[(i + 1) % n];
     const dx = q[0] - p[0], dz = q[1] - p[1];
     const len = Math.hypot(dx, dz);
     if (len < 0.06) continue;
-    const party = part.f[i * 3 + 1], ground = part.f[i * 3 + 2];
+    const fi = (f0 + i) * 3;
+    const party = part.f[fi + 1] ?? 0, ground = part.f[fi + 2] ?? part.y;
     const nrm: V3 = [dz / len, 0, -dx / len];
     const right: V3 = [-dx / len, 0, -dz / len];
     const info = { part, len, normal: nrm, base: floor, top: part.e, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] as V2 };
-    const spec = wallOf(s.hero, info);
-    const front = part.f[i * 3] === 1 || !!spec;
+    const spec = hole ? undefined : wallOf(s.hero, info);
+    const front = !hole && (part.f[fi] === 1 || !!spec);
     const seed = hash(s.seed, Math.round(p[0] * 10), Math.round(p[1] * 10));
     const pen = new WallPen(m, g, [q[0], 0, q[1]], right, nrm, len, near, seed, look);
-    // Roofline above this wall: a few straight pieces
     const cuts = [0, len];
     for (let a = 0; a < s.planes.length; a++)
       for (let b = a + 1; b < s.planes.length; b++) {
@@ -249,10 +289,13 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     cuts.sort((a, b) => a - b);
     const line = cuts.map((c) => [c, top(s, q[0] + right[0] * c, q[1] + right[2] * c) + parapet] as V2);
     const low = Math.min(...line.map((v) => v[1]));
-    const y0 = part.y - 0.6;
-    const open = party > low - 0.4;
-    if (open && party > Math.max(...line.map((v) => v[1])) - 0.05) continue; // hidden by the neighbour
-    const from = Math.max(y0, party > part.y + 1 ? party - 0.4 : y0);
+    const y0 = part.y - skirt;
+    // Party height 0 means "no neighbour" in Gettysburg, where eaves sit above zero. Baked towns
+    // subtract median elevation, so a missing neighbour must be tested against this building's base.
+    const neighbour = party > part.y + 1;
+    const open = neighbour && party > low - 0.4;
+    if (open && party > Math.max(...line.map((v) => v[1])) - 0.05 && (GETTYSBURG || !front)) continue;
+    const from = Math.max(y0, neighbour ? party - 0.4 : y0);
     const body = low;
     if ((from > part.y + 1 && !spec) || len < 1.6) pen.rect(0, from, len, body, look.wall);
     else {
@@ -266,7 +309,7 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
       if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
       if (spec) dressWall(spec, info, pen);
     }
-    for (let k = 0; k < line.length - 1; k++) { // gable triangle or sloping top
+    for (let k = 0; k < line.length - 1; k++) {
       const [a, ya] = line[k], [b, yb] = line[k + 1];
       if (b - a < 0.02) continue;
       if (ya > low + 0.02 && yb > low + 0.02) m.quad(pen.p(a, low), pen.p(b, low), pen.p(b, yb), pen.p(a, ya), look.wall, [a, low]);
@@ -284,6 +327,27 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
         m.quad(pen.p(b, yb - parapet, -t), pen.p(a, ya - parapet, -t), pen.p(a, ya + 0.06, -t), pen.p(b, yb + 0.06, -t), look.wall);
       }
     }
+  }
+}
+
+function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
+  const { part, ring } = s;
+  const look = { ...style(s), ...s.hero?.look };
+  const n = ring.length;
+  const floor = part.g ?? part.y;
+  const h = part.e - floor;
+  const flat = part.t === "flat" || (part.t === "shed" && Math.abs(part.r - part.e) < 1.6);
+  const shedSize = s.area < 50 && h < 4;
+  const parapet = flat && !shedSize ? s.hero?.parapet ?? (LOOK === "adobe" ? 0.42 : 0.3) : 0;
+  const overhang = flat ? 0 : s.town ? 0.22 : 0.38;
+  const roofCol = rgb(`#${part.rc ?? (LOOK === "adobe" ? "c4a882" : "6b6b6b")}`);
+  const roof: Finish = s.hero?.roof ?? { mat: flat ? Mat.Plain : greenish(roofCol) ? Mat.Seam : Mat.Slate, color: roofCol.map((v) => clamp(v * 0.62, 0.012, 0.5)) as V3 };
+
+  wallLoop(s, ring, 0, m, g, near, look, floor, h, parapet, shedSize, false);
+  let f0 = n;
+  for (const hole of s.holes) {
+    wallLoop(s, hole, f0, m, g, near, look, floor, h, parapet, shedSize, true);
+    f0 += hole.length;
   }
 
   // Roof planes, carried out past the walls to make the eaves
@@ -304,12 +368,14 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     const fall = Math.hypot(pl[0], pl[1]);
     const down: V2 = fall > 0.01 ? [-pl[0] / fall, -pl[1] / fall] : [0, 1];
     const lift = overhang ? 0.05 : 0;
-    const tris = THREE.ShapeUtils.triangulateShape(poly.map((v) => new THREE.Vector2(v[0], v[1])), []);
+    const punch = !overhang && s.holes.length > 0 && poly.length === ring.length;
+    const tris = THREE.ShapeUtils.triangulateShape(poly.map((v) => new THREE.Vector2(v[0], v[1])), punch ? s.holes.map((hole) => hole.map((v) => new THREE.Vector2(v[0], v[1]))) : []);
     for (const [dy, f, sign] of overhang ? [[lift, roof, 1], [lift - 0.13, look.trim, -1]] as [number, Finish, number][] : [[lift, roof, 1]] as [number, Finish, number][]) {
       const base = m.pos.length / 3;
-      for (const [x, z] of poly) m.vert([x, pl[0] * x + pl[1] * z + pl[2] + dy, z], [nn[0] * sign, nn[1] * sign, nn[2] * sign], x * -down[1] + z * down[0], -(x * down[0] + z * down[1]) * nl, f);
+      const roofPts = punch ? [...poly, ...s.holes.flat()] : poly;
+      for (const [x, z] of roofPts) m.vert([x, pl[0] * x + pl[1] * z + pl[2] + dy, z], [nn[0] * sign, nn[1] * sign, nn[2] * sign], x * -down[1] + z * down[0], -(x * down[0] + z * down[1]) * nl, f);
       for (const t of tris) {
-        const [A, B, C] = t.map((k) => poly[k]);
+        const [A, B, C] = t.map((k) => roofPts[k]);
         const up = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]) < 0;
         if (up === sign > 0) m.idx.push(base + t[0], base + t[1], base + t[2]);
         else m.idx.push(base + t[0], base + t[2], base + t[1]);
@@ -335,6 +401,11 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
 }
 
 const greenish = (c: V3) => c[1] > c[0] * 1.25 && c[1] > c[2] * 1.05;
+const usableWall = (hex: string) => {
+  const c = rgb(hex);
+  const lum = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11;
+  return lum > 0.12 && lum < 0.86;
+};
 
 /** Windows and doors for buildings without a facade of their own yet, sized from the real wall. */
 function layout(s: Solid, look: Look, len: number, front: boolean, h: number, body: number, seed: number, shedSize: boolean, ground: number): Band[] {
@@ -345,7 +416,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     const garage = Math.abs(up) < 0.4 && len > 2.8 && s.area > 16 && hash(s.seed, 40) < 0.7 && seed < 0.4;
     return [{ y0: y, y1: body, open: garage ? [{ at: len / 2, sill: Math.max(0, up), w: Math.min(len - 0.7, len > 5.4 ? 4.8 : 2.5), h: Math.min(2.1, body - y - 0.25), kind: "garage" }] : len > 2 && seed > 0.7 && up > -0.4 && up < 0.5 ? [{ at: len / 2, sill: Math.max(0, up), w: 0.9, h: 2, kind: "door" }] : [] }];
   }
-  const shop = !s.hero && s.town && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : true);
+  const shop = !s.hero && (s.town || !!s.part.shop) && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : true);
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
   const pitch = s.area > 650 ? 3.4 : 2.35;

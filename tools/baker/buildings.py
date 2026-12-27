@@ -22,8 +22,13 @@ def fit_all(parsed, H, P, out_dir):
         for q in getattr(g, "geoms", [g]):
             if q.geom_type != "Polygon" or q.area < 12:
                 continue
-            B.append(dict(g=shapely.geometry.polygon.orient(q, 1), id=b["id"], name=b.get("name"), cls=b.get("cls") or "",
-                          h=b.get("h"), n=b.get("n"), rc=hex_colour(b.get("colour"))))
+            q = shapely.geometry.polygon.orient(q, 1)
+            B.append(dict(g=q, id=b["id"], name=b.get("name"), cls=b.get("cls") or "",
+                          h=b.get("h"), n=b.get("n"), rc=hex_colour(b.get("roof_colour") or b.get("colour")),
+                          wc=hex_colour(b.get("wall_colour") or b.get("colour")),
+                          roof_shape=b.get("roof_shape"), roof_height=b.get("roof_height"),
+                          material=b.get("material"), architecture=b.get("architecture"),
+                          shop=1 if b.get("shop") or b.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank") else 0))
     tree = STRtree([b["g"] for b in B]) if B else None
     keep = []
     for i, b in enumerate(B):
@@ -75,9 +80,19 @@ def fit_all(parsed, H, P, out_dir):
 
         def typical():
             h = b["h"] or ((b["n"] or 0) * 3.1) or (3.2 if g.area < 60 else 6.5)
-            h = min(h, 9) if g.area < 400 and not b["n"] else h
+            h = min(h, 9) if g.area < 400 and not b["n"] and not b["h"] else h
             town = g.area > 350 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church")
-            out.update(dict(t="flat", e=base + h, r=base + h) if town else dict(t="gable", ax=0 if u1 - u0 > v1 - v0 else 1, m=0.5, e=base + max(2.4, h * 0.72), r=base + max(3.4, h * 1.15)))
+            shape = (b.get("roof_shape") or "").lower()
+            rise = b.get("roof_height") or max(1.4, h * 0.28)
+            ax = 0 if u1 - u0 > v1 - v0 else 1
+            if shape in ("flat", "skillion") or (not shape and town):
+                out.update(dict(t="flat" if shape != "skillion" else "shed", e=base + h, r=base + h + (rise if shape == "skillion" else 0), ax=ax))
+            elif shape in ("hip", "hipped", "pyramidal", "half_hipped"):
+                out.update(dict(t="hip", ax=ax, m=0.5, e=base + max(2.4, h - rise), r=base + h))
+            elif shape in ("gabled", "gable", "gambrel", "mansard", "round", "saltbox"):
+                out.update(dict(t="gable", ax=ax, m=0.35 if shape == "saltbox" else 0.5, e=base + max(2.4, h - rise), r=base + h))
+            else:
+                out.update(dict(t="flat", e=base + h, r=base + h) if town else dict(t="gable", ax=ax, m=0.5, e=base + max(2.4, h * 0.72), r=base + max(3.4, h * 1.15)))
             out["lidar"] = 0
             return out
 
@@ -168,8 +183,10 @@ def fit_all(parsed, H, P, out_dir):
             for t in (0.12, 0.5, 0.88):
                 m = p + d * t + n * 0.55
                 hs = [float(roof_at(B[j], m[0], m[1])) for j in (tree.query(Point(m)) if tree is not None else []) if B[j] is not b and B[j]["g"].contains(Point(m))]
-                hid.append(max(hs, default=0))
-            party = float(np.median(hid))
+                hid.append(max(hs) if hs else None)
+            known = [v for v in hid if v is not None]
+            # 0 means "no neighbour" only while eaves sit above zero. Store a value at or below the base otherwise.
+            party = float(np.median(known)) if known else float(min(0.0, b["base"] - 1))
             m = (p + q) / 2
             ray = LineString([m + n * 0.6, m + n * 24])
             road = [r for r in (rt.query(ray) if rt is not None else []) if roads[r].intersects(ray)]
@@ -190,6 +207,13 @@ def fit_all(parsed, H, P, out_dir):
     for b in B:
         c = np.array(b["g"].exterior.coords)
         b["land"] = [land(p, q) for p, q in zip(c[:-1], c[1:])]
+        # Lowest ground under the footprint and a 1.5 m skirt, so walls never float on a slope.
+        xs = np.linspace(b["g"].bounds[0], b["g"].bounds[2], max(3, int((b["g"].bounds[2] - b["g"].bounds[0]) / 1.5)))
+        zs = np.linspace(b["g"].bounds[1], b["g"].bounds[3], max(3, int((b["g"].bounds[3] - b["g"].bounds[1]) / 1.5)))
+        xx, zz = np.meshgrid(xs, zs)
+        inside = shapely.contains_xy(b["g"].buffer(1.2), xx, zz)
+        if inside.any():
+            b["base"] = float(min(b["base"], grid.sample(H, xx[inside], zz[inside]).min()))
         for (front, party), l, p, q in zip(b["edges"], b["land"], c[:-1], c[1:]):
             if party < b["base"] + 1:
                 whole.setdefault(b["id"], []).append((np.hypot(*(q - p)), front, float(l.mean()), float(l.max())))
@@ -222,9 +246,29 @@ def fit_all(parsed, H, P, out_dir):
         o = dict(id=str(b["id"]), p=np.round(c * 100).astype(int).ravel().tolist(), y=round(b["base"], 2), t=b["t"],
                  a=round(float(b["a"]), 4), e=round(b["e"], 2), r=round(b["r"], 2), g=round(b["floor"], 2),
                  f=[v for e, l in zip(b["edges"], b["land"]) for v in (e[0], round(e[1], 1), round(float(l.max()), 1))])
-        for k in ("ax", "m", "n", "name", "rc"):
+        holes = []
+        for inn in b["g"].interiors:
+            ring = shapely.geometry.polygon.orient(Polygon(inn), -1)
+            hc = np.array(ring.exterior.coords)[:-1]
+            if len(hc) < 3:
+                continue
+            holes.append(np.round(hc * 100).astype(int).ravel().tolist())
+            for p, q in zip(hc, np.vstack([hc[1:], hc[:1]])):
+                d = q - p
+                L = np.hypot(*d) or 1
+                nrm = np.array([d[1], -d[0]]) / L
+                m = (p + q) / 2 + nrm * 0.4
+                gnd = float(grid.sample(H, m[0], m[1]))
+                o["f"].extend([0, round(float(min(0.0, b["base"] - 1)), 1), round(gnd, 1)])
+        if holes:
+            o["h"] = holes
+        for k in ("ax", "m", "n", "name", "rc", "wc"):
             if b.get(k) is not None:
                 o[k] = b[k]
+        if b.get("material"):
+            o["mat"] = str(b["material"])
+        if b.get("shop"):
+            o["shop"] = 1
         if b["cls"]:
             o["c"] = b["cls"]
         out.append(o)
@@ -245,10 +289,13 @@ def hex_colour(c):
     if not c:
         return None
     named = {"red": "8a3a32", "brown": "6b4a32", "grey": "8a8a86", "gray": "8a8a86", "white": "d8d4cc",
-             "black": "2a2a2a", "green": "4a6a48", "blue": "3a4a6a", "beige": "cbbfa8", "tan": "c4b496"}
+             "black": "2a2a2a", "green": "4a6a48", "blue": "3a4a6a", "beige": "cbbfa8", "tan": "c4b496",
+             "cream": "e4d8c0", "yellow": "d2c07a", "orange": "c4783a", "pink": "c48a8a", "silver": "b0b0aa"}
     s = str(c).strip().lower()
     if s in named:
         return named[s]
     if s.startswith("#") and len(s) == 7:
         return s[1:]
+    if len(s) == 6 and all(ch in "0123456789abcdef" for ch in s):
+        return s
     return None

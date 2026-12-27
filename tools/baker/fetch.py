@@ -254,7 +254,7 @@ def fetch_lidar(west: float, south: float, east: float, north: float, cache: str
             print("lidar", os.path.basename(path), os.path.getsize(path) // 1024, "KB")
         except Exception as e:
             print("lidar download failed", url, e)
-        if len(paths) >= 4:
+        if len(paths) >= 2:
             break
     if paths:
         return paths
