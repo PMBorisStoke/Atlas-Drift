@@ -17,8 +17,8 @@ from osm import DRIVE
 CURB, CHUNK, CELL = 0.15, 128, 8
 ROAD_Z, WALK_Z, PAINT_Z = 0.04, 0.04 + CURB, 0.055
 ASPHALT, CONCRETE, PAVERS, GRASS, PLAIN, GRAVEL = 8, 6, 7, 11, 16, 14
-COL = dict(road=("#7b7b79", ASPHALT), lot=("#737371", ASPHALT), walk=("#a9a59b", CONCRETE), curb=("#b4b0a6", CONCRETE),
-           grass=("#5f7f3a", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN),
+COL = dict(road=("#7b7b79", ASPHALT), lot=("#5e5e5c", ASPHALT), walk=("#a9a59b", CONCRETE), curb=("#b4b0a6", CONCRETE),
+           grass=("#5f7f3a", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN), blue=("#3a6ea5", PLAIN),
            avenue=("#7d7a75", ASPHALT), track=("#a08f74", GRAVEL), bridge=("#8a8680", CONCRETE))
 
 
@@ -66,8 +66,13 @@ def bake(H, parsed, buildings_union, out_dir):
             dirt.append(buf)
             continue
         if r["kind"] in DRIVE or r["kind"] in ("pedestrian", "living_street"):
-            drive.append(buf)
-            drive_lines.append(r)
+            if r.get("service") == "parking_aisle":
+                # Parking aisles stay driveable but also guide stall orientation.
+                drive.append(buf)
+                drive_lines.append(r)
+            else:
+                drive.append(buf)
+                drive_lines.append(r)
             sw = float(r.get("sidewalk") or 0)
             if r.get("walk") and sw > 0.4:
                 # Inner edge sits on this segment's half-width; outer edge is half-width + sidewalk.
@@ -233,8 +238,11 @@ def bake(H, parsed, buildings_union, out_dir):
         flat(foot, "walk", ROAD_Z + 0.01)
         skirt(foot, "walk", ROAD_Z + 0.01)
     if lots is not None and not lots.is_empty:
-        flat(lots, "lot", ROAD_Z - 0.005)
+        lot_edge = lots.boundary.buffer(0.18, cap_style=2, join_style=2).intersection(lots)
+        flat(lots.difference(lot_edge), "lot", ROAD_Z - 0.005)
+        flat(lot_edge, "curb", ROAD_Z + 0.01)
         skirt(lots, "lot", ROAD_Z - 0.005)
+        paint_lots(parsed, lots, buildings_union, town, flat)
     if dirt_u is not None and not dirt_u.is_empty:
         flat(dirt_u, "track", ROAD_Z - 0.005)
         skirt(dirt_u, "track", ROAD_Z - 0.005)
@@ -334,6 +342,95 @@ def bake(H, parsed, buildings_union, out_dir):
     print("tris", {n: sum(len(c[5]) // 3 for c in chunks if c[0] == n) for n in sheets})
     pickle.dump({"chunks": chunks, "cover": cover}, open(f"{out_dir}/ground.pkl", "wb"))
     return land, town, walk, named
+
+
+def paint_lots(parsed, lots, buildings_union, town, flat):
+    """White stall dividers, yellow bay edges, and a few blue accessible stalls, clipped to each lot."""
+    aisles = [r["geom"] for r in parsed["roads"] if r.get("service") == "parking_aisle" or (r["kind"] == "service" and r.get("service") == "parking_aisle")]
+    aisle_u = unary_union([g.buffer(2.6, cap_style=2) for g in aisles]) if aisles else Polygon()
+    buildings = buildings_union if buildings_union is not None and not buildings_union.is_empty else Polygon()
+    for lot in polys(lots):
+        inner = lot.buffer(-0.55)
+        if inner.is_empty or inner.area < 40:
+            continue
+        axis = lot_axis(lot, aisles)
+        ca, sa = np.cos(axis), np.sin(axis)
+        # Work in lot-local metres: u along the primary axis, v across it.
+        minx, minz, maxx, maxz = inner.bounds
+        corners = np.array([[minx, minz], [minx, maxz], [maxx, minz], [maxx, maxz]])
+        U = corners @ [ca, sa]
+        V = corners @ [-sa, ca]
+        u0, u1, v0, v1 = U.min(), U.max(), V.min(), V.max()
+        stall_w, stall_d, aisle_w = 2.7, 5.2, 6.2
+        v = v0 + 0.4
+        row = 0
+        ada_left = 2
+        while v + stall_d < v1 - 0.3:
+            u = u0 + 0.4
+            while u + stall_w < u1 - 0.3:
+                poly = stall_poly(u, v, stall_w, stall_d, ca, sa)
+                clipped = poly.intersection(inner).difference(buildings.buffer(0.4) if not buildings.is_empty else Polygon())
+                if not aisle_u.is_empty:
+                    clipped = clipped.difference(aisle_u)
+                if not town.is_empty:
+                    clipped = clipped.difference(town)
+                if clipped.is_empty or clipped.area < stall_w * stall_d * 0.45:
+                    u += stall_w
+                    continue
+                # Divider on the leading edge of the stall.
+                a = local_pt(u, v, ca, sa)
+                b = local_pt(u, v + stall_d, ca, sa)
+                line = LineString([a, b]).buffer(0.055, cap_style=2).intersection(inner)
+                kind = "white"
+                if ada_left and row == 0 and u < u0 + stall_w * 3:
+                    kind = "blue"
+                    ada_left -= 1
+                    pad = stall_poly(u + 0.15, v + 0.15, stall_w - 0.3, stall_d - 0.3, ca, sa).intersection(inner)
+                    if not pad.is_empty:
+                        flat(pad, "blue", PAINT_Z, "paint")
+                if not line.is_empty:
+                    flat(line, kind, PAINT_Z, "paint")
+                u += stall_w
+            # Closing divider of the last stall in the row.
+            a = local_pt(min(u, u1 - 0.3), v, ca, sa)
+            b = local_pt(min(u, u1 - 0.3), v + stall_d, ca, sa)
+            line = LineString([a, b]).buffer(0.055, cap_style=2).intersection(inner)
+            if not line.is_empty:
+                flat(line, "white", PAINT_Z, "paint")
+            # Bay edge along the aisle.
+            a = local_pt(u0 + 0.4, v + stall_d, ca, sa)
+            b = local_pt(u1 - 0.4, v + stall_d, ca, sa)
+            edge = LineString([a, b]).buffer(0.05, cap_style=2).intersection(inner)
+            if not edge.is_empty:
+                flat(edge, "yellow", PAINT_Z, "paint")
+            v += stall_d
+            row += 1
+            if row % 2 == 0:
+                v += aisle_w  # drive aisle between double-loaded rows
+            else:
+                v += 0.35
+
+
+def lot_axis(lot, aisles):
+    if aisles:
+        near = min(aisles, key=lambda g: g.distance(lot.centroid))
+        if near.distance(lot) < 18 and near.length > 4:
+            a, b = near.coords[0], near.coords[-1]
+            return float(np.arctan2(b[1] - a[1], b[0] - a[0]))
+    rect = lot.minimum_rotated_rectangle
+    c = np.array(rect.exterior.coords)
+    d = np.diff(c, axis=0)
+    i = int(np.argmax(np.hypot(*d.T)))
+    return float(np.arctan2(d[i, 1], d[i, 0]))
+
+
+def local_pt(u, v, ca, sa):
+    return (u * ca - v * sa, u * sa + v * ca)
+
+
+def stall_poly(u, v, w, d, ca, sa):
+    pts = [local_pt(u, v, ca, sa), local_pt(u + w, v, ca, sa), local_pt(u + w, v + d, ca, sa), local_pt(u, v + d, ca, sa)]
+    return Polygon(pts)
 
 
 def road_grade(H, roads, town):

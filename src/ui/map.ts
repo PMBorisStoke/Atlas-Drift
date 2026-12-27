@@ -46,7 +46,7 @@ export class AerialMap {
       <div class="map-bar">
         <button type="button" data-map="close">Walk</button>
         <button type="button" data-map="labels" class="on">Street names</button>
-        <span>Illustrated map · tap a baked town to drop in</span>
+        <span>Illustrated map · tap anywhere in the U.S. to drop in</span>
       </div>
       <p class="map-note" hidden></p>`;
     this.canvas = this.root.querySelector("canvas")!;
@@ -149,6 +149,9 @@ export class AerialMap {
       ctx.fillStyle = "#3a2a18";
       ctx.font = "600 13px Figtree, sans-serif";
       ctx.fillText(town.name, a[0] + 6, a[1] + 16);
+      ctx.fillStyle = "#8a5a22";
+      ctx.font = "600 10px Figtree, sans-serif";
+      ctx.fillText("BAKED", a[0] + 6, a[1] + 30);
     }
     if (this.pin) {
       const [px, py] = this.screen(this.pin.lon, this.pin.lat, z, scale, originX, originY);

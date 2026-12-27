@@ -108,10 +108,12 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       relation["building"]({south},{west},{north},{east});
       way["barrier"]({south},{west},{north},{east});
       way["amenity"="parking"]({south},{west},{north},{east});
+      way["amenity"="fuel"]({south},{west},{north},{east});
       way["leisure"~"park|garden|pitch"]({south},{west},{north},{east});
       way["natural"~"water|wood"]({south},{west},{north},{east});
       way["landuse"]({south},{west},{north},{east});
-      node["highway"~"crossing|stop|traffic_signals|street_lamp"]({south},{west},{north},{east});
+      node["highway"~"crossing|stop|traffic_signals|street_lamp|give_way"]({south},{west},{north},{east});
+      node["traffic_sign"]({south},{west},{north},{east});
       node["amenity"~"bench"]({south},{west},{north},{east});
       node["emergency"="fire_hydrant"]({south},{west},{north},{east});
       node["amenity"=" post_box"]({south},{west},{north},{east});

@@ -2,6 +2,7 @@ import "./style.css";
 import { loadDestinations, GETTYSBURG, type Destination } from "./destinations";
 import { localAt, setOrigin } from "./geo";
 import { AerialMap } from "./ui/map";
+import { LoadBar } from "./ui/load";
 import { atLocalHour, localClock, setZone } from "./render/sun";
 import { View } from "./render/view";
 import { Input } from "./player/input";
@@ -9,13 +10,14 @@ import { Walker } from "./player/walker";
 import { loadSettings, Menu } from "./ui/menu";
 import { setBuildingLook } from "./world/buildings";
 import { World } from "./world/world";
+import { buildLive, inUsa, lookOf, tzOf, type BuiltWorld } from "./live/build";
 
 const base = import.meta.env.BASE_URL;
 const params = new URLSearchParams(location.search);
 const canvas = document.getElementById("view") as HTMLCanvasElement;
 const hud = document.getElementById("hud")!;
 const boot = document.getElementById("boot")!;
-const bar = boot.querySelector<HTMLElement>(".bar i")!;
+const loadBar = new LoadBar(boot);
 
 const phone = matchMedia("(pointer: coarse)").matches;
 const settings = loadSettings();
@@ -32,6 +34,7 @@ let towns: Destination[] = [GETTYSBURG];
 let menu: Menu;
 const aerial = new AerialMap(hud);
 let clockAt = -1e9;
+let liveDrop: { lat: number; lon: number } | null = null;
 function refreshTime(now: number): void {
   clockAt = now;
   const real = new Date();
@@ -59,52 +62,63 @@ function wireMenu(): void {
   aerial.onClose = () => input.setEnabled(true);
   aerial.onDrop = (lat, lon) => {
     const hit = towns.find((t) => t.bbox && lon >= t.bbox[0] && lon <= t.bbox[2] && lat >= t.bbox[1] && lat <= t.bbox[3]);
-    if (!hit) {
-      aerial.say("That area is not baked yet. Walkable towns are outlined on the map.");
+    if (hit) {
+      const p = localAt(lat, lon, hit.lat, hit.lon);
+      if (hit.id !== dest.id || liveDrop) {
+        const q = new URLSearchParams();
+        if (hit.id !== "gettysburg") q.set("town", hit.id);
+        q.set("x", p.x.toFixed(1));
+        q.set("z", p.z.toFixed(1));
+        location.search = q.toString();
+        return;
+      }
+      aerial.hide();
+      busy = true;
+      loadBar.show(hit.region);
+      loadBar.set("Loading nearby streets", 0.2);
+      void world.ready(p.x, p.z).then(async () => {
+        loadBar.set("Finalizing scene", 0.85);
+        const spot = world.snapWalk(p.x, p.z);
+        walker.place(spot.x, spot.z, (walker.heading * 180) / Math.PI, 3);
+        world.settle(spot.x, spot.z);
+        await loadBar.finish();
+        busy = false;
+      }).catch(() => {
+        busy = false;
+        menu.say("That spot could not load. Check the connection and try again.");
+      });
       return;
     }
-    const p = localAt(lat, lon, hit.lat, hit.lon);
-    if (hit.id !== dest.id) {
-      const q = new URLSearchParams();
-      if (hit.id !== "gettysburg") q.set("town", hit.id);
-      q.set("x", p.x.toFixed(1));
-      q.set("z", p.z.toFixed(1));
-      location.search = q.toString();
+    if (!inUsa(lat, lon)) {
+      aerial.say("Drop in anywhere in the United States.");
       return;
     }
-    aerial.hide();
-    busy = true;
-    void world.ready(p.x, p.z).then(() => {
-      const spot = world.snapWalk(p.x, p.z);
-      walker.place(spot.x, spot.z, (walker.heading * 180) / Math.PI, 3);
-      world.settle(spot.x, spot.z);
-      busy = false;
-    }).catch(() => {
-      busy = false;
-      menu.say("That spot could not load. Check the connection and try again.");
-    });
+    const q = new URLSearchParams();
+    q.set("live", `${lat.toFixed(5)},${lon.toFixed(5)}`);
+    location.search = q.toString();
   };
   menu.onTown = (id) => {
     const q = new URLSearchParams(location.search);
+    q.delete("live");
     if (id === "gettysburg") q.delete("town");
     else q.set("town", id);
     q.delete("at"); q.delete("x"); q.delete("z");
     location.search = q.toString();
   };
   menu.onPlace = async (p) => {
-    boot.querySelector("p")!.textContent = p.name;
-    boot.classList.add("travel");
-    boot.classList.remove("done");
+    loadBar.show(p.name);
+    loadBar.set("Loading nearby streets", 0.25);
     busy = true;
     try {
       await Promise.all([world.ready(p.x, p.z), new Promise((r) => setTimeout(r, 250))]);
+      loadBar.set("Finalizing scene", 0.9);
       walker.place(p.x, p.z, p.heading, p.pitch);
       world.settle(p.x, p.z);
+      await loadBar.finish();
     } catch {
       menu.say("That place could not load. Check the connection and try again.");
     }
     busy = false;
-    boot.classList.add("done");
   };
 }
 addEventListener("resize", () => view.resize());
@@ -112,6 +126,7 @@ addEventListener("resize", () => view.resize());
 let busy = false;
 let last = 0;
 let whereAt = 0;
+let recenterAt = 0;
 function frame(now: number): void {
   requestAnimationFrame(frame);
   if (document.hidden || busy) { last = now; return; }
@@ -126,6 +141,19 @@ function frame(now: number): void {
     whereAt = now;
     menu.setWhere(world.latLon(walker.x, walker.z));
     menu.setHeading(walker.heading);
+  }
+  if (liveDrop && now - recenterAt > 1200) {
+    const m = world.terrain.meta;
+    const edge = 90;
+    const x0 = m.x0 + 20, x1 = m.x0 + (world.terrain.cols - 1) * m.step - 30;
+    const z0 = m.z0 + 20, z1 = m.z0 + (world.terrain.rows - 1) * m.step - 60;
+    if (walker.x < x0 + edge || walker.x > x1 - edge || walker.z < z0 + edge || walker.z > z1 - edge) {
+      recenterAt = now;
+      const [lat, lon] = world.latLon(walker.x, walker.z);
+      const q = new URLSearchParams();
+      q.set("live", `${lat.toFixed(5)},${lon.toFixed(5)}`);
+      location.search = q.toString();
+    }
   }
   if (raw < 0.25) view.adapt(raw);
   view.render(now / 1000);
@@ -142,23 +170,47 @@ function hint(): void {
   addEventListener("keydown", gone);
 }
 
+function liveDestination(built: BuiltWorld): Destination {
+  return {
+    id: "live", name: built.name, region: built.region, lat: built.lat, lon: built.lon, tz: built.tz,
+    path: "", kind: "town", look: built.look, bbox: [built.lon - 0.01, built.lat - 0.01, built.lon + 0.01, built.lat + 0.01],
+    start: { ...built.start, pitch: 3 },
+    places: [["Places", [{ id: "start", name: "Drop-in", note: built.region, ...built.start, pitch: 3 }]]],
+  };
+}
+
 async function start(): Promise<void> {
   towns = await loadDestinations(base);
-  dest = towns.find((t) => t.id === params.get("town")) ?? GETTYSBURG;
+  const liveParam = params.get("live");
+  let built: BuiltWorld | null = null;
+  if (liveParam) {
+    const [lat, lon] = liveParam.split(",").map(Number);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inUsa(lat, lon)) throw new Error("bad live drop");
+    liveDrop = { lat, lon };
+    loadBar.show("United States");
+    built = await buildLive(lat, lon, (label, frac) => loadBar.set(label, frac));
+    dest = liveDestination(built);
+  } else {
+    dest = towns.find((t) => t.id === params.get("town")) ?? GETTYSBURG;
+    loadBar.show(dest.region);
+    loadBar.set("Loading town files", 0.08);
+  }
   setOrigin(dest.lat, dest.lon);
   setZone(dest.tz);
-  setBuildingLook(dest.kind === "gettysburg", dest.look ?? "mixed");
+  setBuildingLook(dest.kind === "gettysburg", dest.look ?? lookOf(dest.lat, dest.lon));
   boot.querySelector("p")!.textContent = dest.region;
   document.title = `Atlas Drift · ${dest.name}`;
-  menu = new Menu(hud, dest.places, settings, `${base}${dest.path}addresses.json`, dest.name, towns.map((t) => ({ id: t.id, name: t.name, region: t.region })), dest.kind === "gettysburg");
+  menu = new Menu(hud, dest.places, settings, dest.path ? `${base}${dest.path}addresses.json` : "", dest.name, towns.map((t) => ({ id: t.id, name: t.name, region: t.region })), dest.kind === "gettysburg");
   wireMenu();
 
   const all = dest.places.flatMap((a) => a[1]), place = all.find((p) => p.id === params.get("at")) ?? all[0] ?? { ...dest.start, id: "start", name: dest.name, note: dest.region };
   const n = (k: string, d: number) => (params.has(k) ? Number(params.get(k)) : d);
-  const x = n("x", place.x), z = n("z", place.z);
-  await world.load(base, x, z, (f) => { bar.style.transform = `scaleX(${f})`; }, dest.path, dest.kind === "gettysburg");
+  const x = n("x", built ? built.start.x : place.x), z = n("z", built ? built.start.z : place.z);
+  if (!built) loadBar.set("Streaming tiles", 0.35);
+  await world.load(base, x, z, (f) => { if (!built) loadBar.set(f < 0.5 ? "Loading town files" : f < 0.95 ? "Streaming tiles" : "Finalizing scene", 0.2 + f * 0.7); }, dest.path || "data/", dest.kind === "gettysburg", built ? { base: built.basePack as never, tiles: built.tiles as never, woods: built.woods } : undefined);
+  loadBar.set("Finalizing scene", 0.96);
   const spot = world.snapWalk(x, z);
-  walker.place(spot.x, spot.z, n("dir", place.heading), n("pitch", place.pitch));
+  walker.place(spot.x, spot.z, n("dir", built ? built.start.heading : place.heading), n("pitch", place.pitch));
   refreshTime(0);
   world.settle(walker.x, walker.z);
   if (params.has("still")) {
@@ -186,8 +238,7 @@ async function start(): Promise<void> {
     hint();
   }
   if (params.has("probe")) (window as unknown as Record<string, unknown>).atlasWalker = walker;
-  boot.classList.add("done");
-  document.body.dataset.ready = "1";
+  await loadBar.finish();
 }
 start().catch((e) => {
   console.error(e);
