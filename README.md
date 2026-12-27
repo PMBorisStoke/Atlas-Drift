@@ -12,6 +12,8 @@ npm run dev        # http://127.0.0.1:4173
 npm run build      # static site in dist/. GitHub Pages uses base /Atlas-Drift/
 ```
 
+Pushes to `main` publish `dist/` to the `gh-pages` branch for https://pmborisstoke.github.io/Atlas-Drift/.
+
 ## Controls
 
 | | Walk | Look |
