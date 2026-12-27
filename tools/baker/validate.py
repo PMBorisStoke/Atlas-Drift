@@ -48,7 +48,7 @@ def furniture_of(folder):
 
 
 def check_town(folder):
-    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad")}
+    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road")}
     buildings = 0
     tiles = sorted(glob.glob(os.path.join(folder, "t", "*.bin")))
     if not tiles:
@@ -119,6 +119,29 @@ def check_town(folder):
             for x, z in posts:
                 if any(point_in_ring(x, z, ring["outer"] if isinstance(ring, dict) else ring) for ring in rings):
                     issues["onroad"] += 1
+    walks = furn.get("walk") or []
+    if rings and not walks:
+        issues["walk_on_road"] += 1
+    if rings and walks:
+        try:
+            from shapely.geometry import Polygon
+            from shapely.ops import unary_union
+            drive_polys = []
+            for ring in rings:
+                if isinstance(ring, dict):
+                    drive_polys.append(Polygon(ring["outer"], ring.get("holes") or []).buffer(0))
+                else:
+                    drive_polys.append(Polygon(ring).buffer(0))
+            drive = unary_union(drive_polys).buffer(-0.12)
+            for ring in walks:
+                poly = Polygon(ring["outer"], ring.get("holes") or []).buffer(0) if isinstance(ring, dict) else Polygon(ring).buffer(0)
+                if poly.is_empty:
+                    continue
+                hit = poly.intersection(drive)
+                if not hit.is_empty and hit.area > 0.35:
+                    issues["walk_on_road"] += 1
+        except Exception:
+            issues["walk_on_road"] += 1
     return buildings, issues, len(posts)
 
 

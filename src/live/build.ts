@@ -8,7 +8,7 @@ import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
 import { fetchFootprints, mergeFootprints } from "./footprints";
 import { liveKey, readCache, writeCache } from "./cache";
 import {
-  bufferLine, centroid, closestOnLine, densify, lineLength, offsetPolyline, orient, pointInRing,
+  bufferLine, carriagewayHit, centroid, clipOffsetRibbon, closestOnLine, densify, lineLength, offsetPolyline, orient, pointInRing,
   primaryAxis, rgb8, signedArea, type XY,
 } from "./geom";
 
@@ -130,7 +130,7 @@ function rasterRoads(parsed: LiveParsed, elev: { h: Float32Array; cols: number; 
   };
   for (const r of parsed.roads) {
     const driveable = DRIVE.has(r.kind) || r.kind === "pedestrian";
-    const path = r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps";
+    const path = (r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps") && r.footway !== "crossing";
     if (!driveable && !path) continue;
     for (let i = 0; i < r.line.length - 1; i++) {
       segs.push({ road: r, a: r.line[i], b: r.line[i + 1] });
@@ -366,7 +366,13 @@ function placeFurniture(parsed: LiveParsed, roads: RoadField): FurnitureData {
   const drive: number[][][] = [];
   // Compact carriageway rings from buffered roads, used by validation and debugging.
   for (const r of driveRoads) for (const ring of bufferLine(r.line, r.width / 2)) drive.push(ring.map(([x, z]) => [round2(x), round2(z)]));
-  return { junctions, marks, lamps, benches, drive };
+  const walk: number[][][] = [];
+  for (const r of parsed.roads) {
+    if ((DRIVE.has(r.kind) || r.kind === "pedestrian") && r.walkLeft) {
+      for (const ring of bufferLine(r.line, r.width / 2 + r.sidewalkLeft / 2)) walk.push(ring.map(([x, z]) => [round2(x), round2(z)]));
+    }
+  }
+  return { junctions, marks, lamps, benches, drive, walk };
 }
 
 function headingOf(dx: number, dz: number): number {
@@ -479,15 +485,133 @@ function packWorld(
   };
 }
 
+function driveRoadsOf(parsed: LiveParsed): LiveRoad[] {
+  return parsed.roads.filter((r) => DRIVE.has(r.kind) || r.kind === "pedestrian");
+}
+
 function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
+  const drives = driveRoadsOf(parsed);
+  const blocked = (x: number, z: number) => carriagewayHit(x, z, drives, 0.04);
+  const corners: { inner: XY; outer: XY }[] = [];
+  const generated: XY[][] = [];
   for (const r of parsed.roads) {
     if (DRIVE.has(r.kind) || r.kind === "pedestrian") {
       emitStrip(sheet, r.line, -r.width / 2, r.width / 2, elev, x0, z0, ROAD_Z, COL.road, LAYER.asphalt);
-      if (r.walkLeft && r.sidewalkLeft > 0.4) emitStrip(sheet, r.line, r.width / 2, r.width / 2 + r.sidewalkLeft, elev, x0, z0, WALK_Z, COL.walk, LAYER.concrete);
-      if (r.walkRight && r.sidewalkRight > 0.4) emitStrip(sheet, r.line, -(r.width / 2 + r.sidewalkRight), -r.width / 2, elev, x0, z0, WALK_Z, COL.walk, LAYER.concrete);
-    } else if (r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps") {
-      emitStrip(sheet, r.line, -r.width / 2, r.width / 2, elev, x0, z0, ROAD_Z + 0.01, COL.walk, LAYER.concrete);
+      if (r.walkLeft && r.sidewalkLeft > 0.4) emitClippedSidewalk(sheet, r.line, r.width / 2, r.width / 2 + r.sidewalkLeft, blocked, elev, x0, z0, corners, generated);
+      if (r.walkRight && r.sidewalkRight > 0.4) emitClippedSidewalk(sheet, r.line, -(r.width / 2), -(r.width / 2 + r.sidewalkRight), blocked, elev, x0, z0, corners, generated);
     }
+  }
+  for (const r of parsed.roads) {
+    if (r.footway === "crossing") {
+      emitCrosswalk(sheet, r, drives, elev, x0, z0);
+      continue;
+    }
+    if (!(r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps")) continue;
+    const mappedSidewalk = r.footway === "sidewalk" || (r.kind === "footway" && !r.name);
+    if (mappedSidewalk && generated.some((line) => r.line.some((p) => closestOnLine(p[0], p[1], line).d < 1.6))) continue;
+    for (const run of clipOffsetRibbon(r.line, -r.width / 2, r.width / 2, blocked, 0.5)) {
+      emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, ROAD_Z + 0.01, COL.walk, LAYER.concrete, blocked);
+      corners.push({ inner: run.inner[0], outer: run.outer[0] }, { inner: run.inner[run.inner.length - 1], outer: run.outer[run.outer.length - 1] });
+    }
+  }
+  emitCornerJoins(sheet, corners, blocked, elev, x0, z0);
+}
+
+function emitClippedSidewalk(
+  sheet: Sheet, line: XY[], dInner: number, dOuter: number, blocked: (x: number, z: number) => boolean,
+  elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number,
+  corners: { inner: XY; outer: XY }[], generated: XY[][],
+): void {
+  for (const run of clipOffsetRibbon(line, dInner, dOuter, blocked, 0.5)) {
+    emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, WALK_Z, COL.walk, LAYER.concrete, blocked);
+    const mid = run.inner.map((p, i) => [(p[0] + run.outer[i][0]) / 2, (p[1] + run.outer[i][1]) / 2] as XY);
+    generated.push(mid);
+    corners.push(
+      { inner: run.inner[0], outer: run.outer[0] },
+      { inner: run.inner[run.inner.length - 1], outer: run.outer[run.outer.length - 1] },
+    );
+  }
+}
+
+function emitRibbonRun(
+  sheet: Sheet, inner: XY[], outer: XY[], elev: { h: Float32Array; cols: number; rows: number },
+  x0: number, z0: number, lift: number, col: [number, number, number], layer: number,
+  blocked: (x: number, z: number) => boolean,
+): void {
+  const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + lift;
+  for (let i = 0; i < inner.length - 1; i++) {
+    const p0 = inner[i], p1 = outer[i], p2 = inner[i + 1], p3 = outer[i + 1];
+    const mx = (p0[0] + p1[0] + p2[0] + p3[0]) / 4, mz = (p0[1] + p1[1] + p2[1] + p3[1]) / 4;
+    if (blocked(mx, mz) || blocked(p0[0], p0[1]) || blocked(p1[0], p1[1]) || blocked(p2[0], p2[1]) || blocked(p3[0], p3[1])) continue;
+    upTri(sheet, p0, y(p0), p1, y(p1), p2, y(p2), col, layer);
+    upTri(sheet, p1, y(p1), p3, y(p3), p2, y(p2), col, layer);
+  }
+}
+
+function emitCornerJoins(
+  sheet: Sheet, ends: { inner: XY; outer: XY }[], blocked: (x: number, z: number) => boolean,
+  elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number,
+): void {
+  const used = new Set<number>();
+  const mid = (e: { inner: XY; outer: XY }): XY => [(e.inner[0] + e.outer[0]) / 2, (e.inner[1] + e.outer[1]) / 2];
+  for (let i = 0; i < ends.length; i++) {
+    if (used.has(i)) continue;
+    let best = -1, bestD = 6.4;
+    const a = mid(ends[i]);
+    for (let j = i + 1; j < ends.length; j++) {
+      if (used.has(j)) continue;
+      const b = mid(ends[j]);
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (d < 0.45 || d > bestD) continue;
+      if (!cornerClear(ends[i], ends[j], blocked)) continue;
+      best = j; bestD = d;
+    }
+    if (best < 0) continue;
+    used.add(i); used.add(best);
+    emitCornerPatch(sheet, ends[i], ends[best], blocked, elev, x0, z0);
+  }
+}
+
+function cornerClear(a: { inner: XY; outer: XY }, b: { inner: XY; outer: XY }, blocked: (x: number, z: number) => boolean): boolean {
+  const samples: XY[] = [
+    a.inner, a.outer, b.inner, b.outer,
+    [(a.inner[0] + b.inner[0]) / 2, (a.inner[1] + b.inner[1]) / 2],
+    [(a.outer[0] + b.outer[0]) / 2, (a.outer[1] + b.outer[1]) / 2],
+    [(a.inner[0] + a.outer[0] + b.inner[0] + b.outer[0]) / 4, (a.inner[1] + a.outer[1] + b.inner[1] + b.outer[1]) / 4],
+  ];
+  return samples.every((p) => !blocked(p[0], p[1]));
+}
+
+function emitCornerPatch(
+  sheet: Sheet, a: { inner: XY; outer: XY }, b: { inner: XY; outer: XY }, blocked: (x: number, z: number) => boolean,
+  elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number,
+): void {
+  // Join the nearer edges so the patch follows the corner instead of spanning the roadway.
+  const pairs: [XY, XY][] = [[a.inner, b.inner], [a.inner, b.outer], [a.outer, b.inner], [a.outer, b.outer]];
+  pairs.sort((p, q) => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) - Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]));
+  const nearA = pairs[0][0], nearB = pairs[0][1];
+  const farA = nearA === a.inner ? a.outer : a.inner;
+  const farB = nearB === b.inner ? b.outer : b.inner;
+  if (!cornerClear({ inner: nearA, outer: farA }, { inner: nearB, outer: farB }, blocked)) return;
+  const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + WALK_Z;
+  upTri(sheet, farA, y(farA), nearA, y(nearA), farB, y(farB), COL.walk, LAYER.concrete);
+  upTri(sheet, nearA, y(nearA), nearB, y(nearB), farB, y(farB), COL.walk, LAYER.concrete);
+}
+
+function emitCrosswalk(sheet: Sheet, crossing: LiveRoad, drives: LiveRoad[], elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
+  if (!drives.length || crossing.line.length < 2) return;
+  const mid = crossing.line[Math.floor(crossing.line.length / 2)];
+  let near = drives[0], hit = closestOnLine(mid[0], mid[1], near.line);
+  for (const r of drives) {
+    const h = closestOnLine(mid[0], mid[1], r.line);
+    if (h.d < hit.d) { near = r; hit = h; }
+  }
+  const nx = -hit.tz, nz = hit.tx;
+  const half = Math.max(1.2, near.width / 2 - 0.25);
+  for (let i = -3; i <= 3; i++) {
+    const cx = hit.x + hit.tx * i * 0.55, cz = hit.z + hit.tz * i * 0.55;
+    const a: XY = [cx - nx * half, cz - nz * half], b: XY = [cx + nx * half, cz + nz * half];
+    emitStrip(sheet, [a, b], -0.16, 0.16, elev, x0, z0, PAINT_Z, COL.white, LAYER.plain);
   }
 }
 

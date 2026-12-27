@@ -41,6 +41,27 @@ const dense = geom.densify(line, 2);
 ok("densify keeps ends", dense[0][0] === 0 && dense[dense.length - 1][0] === 20 && dense.length > 2);
 const off = geom.offsetPolyline(dense, 2);
 ok("offset stays parallel", off.every((p) => Math.abs(p[1] - 2) < 0.05), JSON.stringify(off[1]));
+const clipped = geom.clipPolyline([[0, 0], [20, 0]], (x) => x > 8 && x < 12);
+ok("clip splits a blocked run", clipped.length === 2, String(clipped.length));
+ok("clip stays off the blocked span", clipped.every((run) => run.every((p) => p[0] <= 8.05 || p[0] >= 11.95)));
+
+// Sidewalk ribbons must stop at the curb of a crossing carriageway, including the full strip width.
+const through = { line: [[-20, 0], [20, 0]], width: 8 };
+const stem = { line: [[0, -20], [0, 0]], width: 7 };
+const roads = [through, stem];
+const blocked = (x, z) => geom.carriagewayHit(x, z, roads, 0.04);
+const nearWalk = geom.clipOffsetRibbon(through.line, -4, -6.2, blocked, 0.4);
+ok("cross street splits the sidewalk", nearWalk.length === 2, String(nearWalk.length));
+const ribbonHits = nearWalk.flatMap((run) => run.inner.flatMap((p, i) => {
+  const q = run.outer[i];
+  return [p, q, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]];
+})).filter((p) => blocked(p[0], p[1]));
+ok("clipped sidewalk stays off the carriageway", ribbonHits.length === 0, String(ribbonHits.length));
+const farWalk = geom.clipOffsetRibbon(through.line, 4, 6.2, blocked, 0.4);
+ok("far sidewalk stays continuous past a T stem", farWalk.length === 1, String(farWalk.length));
+const mapped = geom.clipOffsetRibbon([[8, -16], [8, 16]], -0.9, 0.9, blocked, 0.4);
+ok("mapped footway is cut at both curbs", mapped.length === 2, String(mapped.length));
+ok("mapped footway stays off asphalt", mapped.every((run) => run.inner.every((p, i) => !blocked(p[0], p[1]) && !blocked(run.outer[i][0], run.outer[i][1]))));
 
 ok("untagged residential is unknown", walks.taggedSides({}) === "unknown");
 ok("sidewalk=no", walks.taggedSides({ sidewalk: "no" }) === "none");

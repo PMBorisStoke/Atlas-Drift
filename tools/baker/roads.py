@@ -146,11 +146,23 @@ def bake(H, parsed, buildings_union, out_dir):
     kept_walks = []
     for r, buf in walks:
         # Mapped sidewalks that sit on the generated pavement clash at crooked angles; keep true paths.
+        if r.get("footway") == "crossing":
+            continue
         mapped_sidewalk = r.get("footway") == "sidewalk" or r["kind"] == "footway" and not r.get("name")
         if mapped_sidewalk and not walk.is_empty and r["geom"].distance(walk) < 1.6:
             continue
         kept_walks.append(buf)
     foot = unary_union(kept_walks).intersection(WORLD).difference(town).difference(walk) if kept_walks else Polygon()
+    carriage = unary_union(drive).intersection(WORLD) if drive else Polygon()
+    if not carriage.is_empty or not town.is_empty:
+        # Keep concrete off every carriageway and the rounded junction mouths.
+        block = carriage.buffer(0.03) if not carriage.is_empty else Polygon()
+        if not town.is_empty:
+            block = block.union(town) if not block.is_empty else town
+        if walk is not None and not walk.is_empty:
+            walk = shapely.make_valid(walk.difference(block))
+        if foot is not None and not foot.is_empty:
+            foot = shapely.make_valid(foot.difference(block))
     lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
     dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
     parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
@@ -327,6 +339,25 @@ def bake(H, parsed, buildings_union, out_dir):
             bar = LineString([(cx - nx * half, cz - nz * half), (cx + nx * half, cz + nz * half)]).buffer(0.18, cap_style=2)
             if not town.is_empty:
                 flat(bar.intersection(town), "white", PAINT_Z, "paint")
+    for r in parsed["roads"]:
+        if r.get("footway") != "crossing" or not r["geom"].intersects(WORLD):
+            continue
+        p = r["geom"].interpolate(0.5, normalized=True)
+        near = min((q for q in parsed["roads"] if q["kind"] in DRIVE), key=lambda q: q["geom"].distance(p), default=None)
+        if not near:
+            continue
+        s = near["geom"].interpolate(near["geom"].project(p))
+        a = near["geom"].interpolate(max(0, near["geom"].project(p) - 1.2))
+        b = near["geom"].interpolate(min(near["geom"].length, near["geom"].project(p) + 1.2))
+        dx, dz = b.x - a.x, b.y - a.y
+        L = np.hypot(dx, dz) or 1
+        nx, nz = -dz / L, dx / L
+        half = near["width"] / 2 - 0.3
+        for i in range(-3, 4):
+            cx, cz = s.x + dx / L * i * 0.55, s.y + dz / L * i * 0.55
+            bar = LineString([(cx - nx * half, cz - nz * half), (cx + nx * half, cz + nz * half)]).buffer(0.18, cap_style=2)
+            if not town.is_empty:
+                flat(bar.intersection(town), "white", PAINT_Z, "paint")
 
     # Cover raster: streets replace or sit on the terrain.
     xs, zs = grid.mesh()
@@ -373,7 +404,10 @@ def bake(H, parsed, buildings_union, out_dir):
             chunks.append((name, int(ox), int(oz), u[order, :3], u[order, 3:8], new[inv]))
     print("tris", {n: sum(len(c[5]) // 3 for c in chunks if c[0] == n) for n in sheets})
     pickle.dump({"chunks": chunks, "cover": cover}, open(f"{out_dir}/ground.pkl", "wb"))
-    return land, town, walk, named
+    walks_all = walk if walk is not None else Polygon()
+    if foot is not None and not foot.is_empty:
+        walks_all = walks_all.union(foot) if not walks_all.is_empty else foot
+    return land, town, walks_all, named
 
 
 def paint_lots(parsed, lots, buildings_union, town, flat):

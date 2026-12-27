@@ -16,6 +16,7 @@ export interface FurnitureData {
   lamps?: ([number, number] | { x: number; z: number })[];
   benches?: ([number, number] | { x: number; z: number })[];
   drive?: number[][][];
+  walk?: number[][][];
 }
 
 const xz = (p: [number, number] | { x: number; z: number }): [number, number] => Array.isArray(p) ? p : [p.x, p.z];
