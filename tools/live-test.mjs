@@ -6,12 +6,21 @@ import path from "node:path";
 import ts from "typescript";
 
 const root = path.resolve(import.meta.dirname, "..");
-const src = fs.readFileSync(path.join(root, "src/live/geom.ts"), "utf8");
-const { outputText } = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
-const tmp = path.join(root, "tools/.geom-test.mjs");
-fs.writeFileSync(tmp, outputText);
-const geom = await import(pathToFileURL(tmp).href);
-fs.unlinkSync(tmp);
+
+function loadTs(rel, tmpName) {
+  const src = fs.readFileSync(path.join(root, rel), "utf8");
+  const { outputText } = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
+  const tmp = path.join(root, "tools", tmpName);
+  fs.writeFileSync(tmp, outputText);
+  return tmp;
+}
+
+const geomTmp = loadTs("src/live/geom.ts", ".geom-test.mjs");
+const walkTmp = loadTs("src/live/sidewalk.ts", ".sidewalk-test.mjs");
+const geom = await import(pathToFileURL(geomTmp).href);
+const walks = await import(pathToFileURL(walkTmp).href);
+fs.unlinkSync(geomTmp);
+fs.unlinkSync(walkTmp);
 
 const fail = [];
 const ok = (name, good, note = "") => { console.log(good ? "ok  " : "FAIL", name, note); if (!good) fail.push(name); };
@@ -27,6 +36,41 @@ const hit = geom.closestOnLine(10, 3, line);
 ok("closest on road", Math.abs(hit.x - 10) < 1e-6 && Math.abs(hit.d - 3) < 1e-6);
 const buf = geom.bufferLine(line, 4);
 ok("road buffer rings", buf.length >= 2);
+
+const dense = geom.densify(line, 2);
+ok("densify keeps ends", dense[0][0] === 0 && dense[dense.length - 1][0] === 20 && dense.length > 2);
+const off = geom.offsetPolyline(dense, 2);
+ok("offset stays parallel", off.every((p) => Math.abs(p[1] - 2) < 0.05), JSON.stringify(off[1]));
+const clipped = geom.clipPolyline([[0, 0], [20, 0]], (x) => x > 8 && x < 12);
+ok("clip splits a blocked run", clipped.length === 2, String(clipped.length));
+ok("clip stays off the blocked span", clipped.every((run) => run.every((p) => p[0] <= 8.05 || p[0] >= 11.95)));
+
+// Sidewalk ribbons must stop at the curb of a crossing carriageway, including the full strip width.
+const through = { line: [[-20, 0], [20, 0]], width: 8 };
+const stem = { line: [[0, -20], [0, 0]], width: 7 };
+const roads = [through, stem];
+const blocked = (x, z) => geom.carriagewayHit(x, z, roads, 0.04);
+const nearWalk = geom.clipOffsetRibbon(through.line, -4, -6.2, blocked, 0.4);
+ok("cross street splits the sidewalk", nearWalk.length === 2, String(nearWalk.length));
+const ribbonHits = nearWalk.flatMap((run) => run.inner.flatMap((p, i) => {
+  const q = run.outer[i];
+  return [p, q, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]];
+})).filter((p) => blocked(p[0], p[1]));
+ok("clipped sidewalk stays off the carriageway", ribbonHits.length === 0, String(ribbonHits.length));
+const farWalk = geom.clipOffsetRibbon(through.line, 4, 6.2, blocked, 0.4);
+ok("far sidewalk stays continuous past a T stem", farWalk.length === 1, String(farWalk.length));
+const mapped = geom.clipOffsetRibbon([[8, -16], [8, 16]], -0.9, 0.9, blocked, 0.4);
+ok("mapped footway is cut at both curbs", mapped.length === 2, String(mapped.length));
+ok("mapped footway stays off asphalt", mapped.every((run) => run.inner.every((p, i) => !blocked(p[0], p[1]) && !blocked(run.outer[i][0], run.outer[i][1]))));
+
+ok("untagged residential is unknown", walks.taggedSides({}) === "unknown");
+ok("sidewalk=no", walks.taggedSides({ sidewalk: "no" }) === "none");
+ok("sidewalk=both", walks.taggedSides({ sidewalk: "both" }).left && walks.taggedSides({ sidewalk: "both" }).right);
+ok("sidewalk:left only", walks.taggedSides({ "sidewalk:left": "yes", "sidewalk:right": "no" }).left && !walks.taggedSides({ "sidewalk:left": "yes", "sidewalk:right": "no" }).right);
+ok("untagged residential stays bare", !walks.inferSides("residential", { left: false, right: false }, null, 0).left);
+ok("mapped sidewalk evidence", walks.inferSides("residential", { left: true, right: false }, null, 0).left);
+ok("urban tertiary with evidence", walks.inferSides("tertiary", { left: false, right: false }, null, 3).left);
+ok("urban tertiary without evidence stays bare", !walks.inferSides("tertiary", { left: false, right: false }, null, 1).left);
 
 // A pole on the centreline must be movable past half-width + 0.35 m.
 const half = 4.1, sw = 2.1;

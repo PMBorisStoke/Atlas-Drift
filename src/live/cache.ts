@@ -2,7 +2,7 @@
 
 const DB = "atlas-drift-live";
 const STORE = "tiles";
-const VER = 1;
+const VER = 4;
 
 export interface CachedLive {
   key: string;
@@ -13,7 +13,11 @@ export interface CachedLive {
 function openDb(): Promise<IDBDatabase> {
   return new Promise((ok, bad) => {
     const req = indexedDB.open(DB, VER);
-    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE, { keyPath: "key" }); };
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "key" });
+      else req.transaction?.objectStore(STORE).clear();
+    };
     req.onsuccess = () => ok(req.result);
     req.onerror = () => bad(req.error);
   });

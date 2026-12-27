@@ -15,7 +15,7 @@ from shapely.strtree import STRtree
 from osm import DRIVE
 
 
-def bake(parsed, named, out_dir, town=None):
+def bake(parsed, named, out_dir, town=None, walk=None):
     roads = [r for r in parsed["roads"] if r["kind"] in DRIVE and r["geom"].length > 4]
     tree = STRtree([r["geom"] for r in roads]) if roads else None
     drive = town
@@ -88,9 +88,18 @@ def bake(parsed, named, out_dir, town=None):
                     "holes": [np.round(np.array(h.coords), 2).tolist() for h in g.interiors],
                 })
 
+    walk_rings = []
+    if walk is not None and not getattr(walk, "is_empty", True):
+        for g in getattr(walk, "geoms", [walk]):
+            if g.geom_type == "Polygon" and g.area > 1:
+                walk_rings.append({
+                    "outer": np.round(np.array(g.exterior.coords), 2).tolist(),
+                    "holes": [np.round(np.array(h.coords), 2).tolist() for h in g.interiors],
+                })
+
     furniture = {
         "junctions": junctions, "marks": marks, "lamps": lamps, "benches": benches,
-        "drive": drive_rings,
+        "drive": drive_rings, "walk": walk_rings,
     }
     json.dump(furniture, open(f"{out_dir}/furniture.json", "w"))
     print("junctions", len(junctions), "marks", len(marks), "lamps", len(lamps))

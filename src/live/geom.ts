@@ -110,6 +110,154 @@ export function primaryAxis(ring: XY[]): number {
   return best;
 }
 
+/** Keep vertices about `step` metres apart so offset ribbons stay smooth. */
+export function densify(line: XY[], step = 1.5): XY[] {
+  if (line.length < 2) return line.slice();
+  const out: XY[] = [line[0]];
+  for (let i = 0; i < line.length - 1; i++) {
+    const a = line[i], b = line[i + 1];
+    const L = dist(a, b);
+    const n = Math.max(1, Math.ceil(L / step));
+    for (let s = 1; s <= n; s++) {
+      const t = s / n;
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+  }
+  return out;
+}
+
+/** Offset a polyline to the left of travel by `dist` metres (negative = right). */
+export function offsetPolyline(line: XY[], distOff: number): XY[] {
+  if (line.length < 2) return line.slice();
+  const out: XY[] = [];
+  for (let i = 0; i < line.length; i++) {
+    const prev = line[Math.max(0, i - 1)], next = line[Math.min(line.length - 1, i + 1)];
+    let dx = next[0] - prev[0], dz = next[1] - prev[1];
+    if (i > 0 && i < line.length - 1) {
+      const d1x = line[i][0] - line[i - 1][0], d1z = line[i][1] - line[i - 1][1];
+      const d2x = line[i + 1][0] - line[i][0], d2z = line[i + 1][1] - line[i][1];
+      const l1 = Math.hypot(d1x, d1z) || 1, l2 = Math.hypot(d2x, d2z) || 1;
+      const n1x = -d1z / l1, n1z = d1x / l1, n2x = -d2z / l2, n2z = d2x / l2;
+      let mx = n1x + n2x, mz = n1z + n2z;
+      const ml = Math.hypot(mx, mz);
+      if (ml < 0.15) { mx = n1x; mz = n1z; }
+      else { mx /= ml; mz /= ml; }
+      const scale = distOff / Math.max(0.28, mx * n1x + mz * n1z);
+      const lim = Math.abs(distOff) * 2.4;
+      const s = Math.max(-lim, Math.min(lim, scale));
+      out.push([line[i][0] + mx * s, line[i][1] + mz * s]);
+      continue;
+    }
+    const L = Math.hypot(dx, dz) || 1;
+    out.push([line[i][0] + (-dz / L) * distOff, line[i][1] + (dx / L) * distOff]);
+  }
+  return out;
+}
+
+export interface Carriageway {
+  line: XY[];
+  width: number;
+}
+
+/** True when a point lies on a drivable carriageway, inset so the curb itself stays clear. */
+export function carriagewayHit(x: number, z: number, roads: Carriageway[], inset = 0.05): boolean {
+  for (const r of roads) {
+    if (r.line.length < 2) continue;
+    if (closestOnLine(x, z, r.line).d < r.width / 2 - inset) return true;
+  }
+  return false;
+}
+
+function sectionClear(inner: XY, outer: XY, blocked: (x: number, z: number) => boolean): boolean {
+  for (let s = 0; s <= 4; s++) {
+    const t = s / 4;
+    if (blocked(inner[0] + (outer[0] - inner[0]) * t, inner[1] + (outer[1] - inner[1]) * t)) return false;
+  }
+  return true;
+}
+
+function lerp(a: XY, b: XY, t: number): XY {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+/**
+ * Clip a sidewalk ribbon to the stations whose full width stays off blocked ground.
+ * `d0` and `d1` are offsets from `line`, same convention as a road-side strip.
+ */
+export function clipOffsetRibbon(
+  line: XY[], d0: number, d1: number, blocked: (x: number, z: number) => boolean, step = 0.5,
+): { inner: XY[]; outer: XY[] }[] {
+  if (line.length < 2) return [];
+  const pts = densify(line, step);
+  const a = offsetPolyline(pts, d0), b = offsetPolyline(pts, d1);
+  const clear = pts.map((_, i) => sectionClear(a[i], b[i], blocked));
+  const cut = (i: number, j: number): { inner: XY; outer: XY } => {
+    let lo = 0, hi = 1;
+    const iClear = clear[i];
+    for (let n = 0; n < 12; n++) {
+      const m = (lo + hi) / 2;
+      const ok = sectionClear(lerp(a[i], a[j], m), lerp(b[i], b[j], m), blocked);
+      if (ok === iClear) lo = m; else hi = m;
+    }
+    const t = iClear ? lo : hi;
+    return { inner: lerp(a[i], a[j], t), outer: lerp(b[i], b[j], t) };
+  };
+  const runs: { inner: XY[]; outer: XY[] }[] = [];
+  let inner: XY[] = [], outer: XY[] = [];
+  const flush = () => {
+    if (inner.length >= 2) runs.push({ inner, outer });
+    inner = []; outer = [];
+  };
+  for (let i = 0; i < pts.length; i++) {
+    if (clear[i]) {
+      if (!inner.length && i > 0) {
+        const c = cut(i - 1, i);
+        inner.push(c.inner); outer.push(c.outer);
+      }
+      inner.push(a[i]); outer.push(b[i]);
+    } else if (inner.length) {
+      const c = cut(i - 1, i);
+      inner.push(c.inner); outer.push(c.outer);
+      flush();
+    }
+  }
+  flush();
+  return runs;
+}
+
+/** Split a polyline into runs that stay off blocked ground, cutting at the curb. */
+export function clipPolyline(line: XY[], blocked: (x: number, z: number) => boolean, step = 0.55): XY[][] {
+  if (line.length < 2) return [];
+  const pts = densify(line, step);
+  const runs: XY[][] = [];
+  let cur: XY[] = [];
+  const flush = () => { if (cur.length >= 2) runs.push(cur); cur = []; };
+  const cut = (a: XY, b: XY): XY => {
+    let lo = 0, hi = 1;
+    const aHit = blocked(a[0], a[1]);
+    for (let i = 0; i < 12; i++) {
+      const m = (lo + hi) / 2;
+      const p: XY = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m];
+      if (blocked(p[0], p[1]) === aHit) lo = m; else hi = m;
+    }
+    const t = aHit ? hi : lo;
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  };
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    const hit = blocked(p[0], p[1]);
+    if (!hit) {
+      if (!cur.length && i > 0) cur.push(cut(pts[i - 1], p));
+      cur.push(p);
+    } else if (cur.length) {
+      cur.push(cut(cur[cur.length - 1], p));
+      flush();
+    }
+  }
+  flush();
+  return runs;
+}
+
 export function rgb8(hex: string): [number, number, number] {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const lin = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));

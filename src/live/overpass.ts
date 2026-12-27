@@ -16,6 +16,7 @@ export interface OsmEl {
   nodes?: number[];
   tags?: Record<string, string>;
   members?: { type: string; ref: number; role: string }[];
+  geometry?: { lat: number; lon: number }[];
 }
 
 export async function fetchOsm(south: number, west: number, north: number, east: number, onTry?: (msg: string) => void): Promise<OsmDump> {

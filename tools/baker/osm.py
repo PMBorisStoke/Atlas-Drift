@@ -14,6 +14,8 @@ WALKS = {"primary", "secondary", "tertiary", "residential", "unclassified", "liv
 DRIVE = {"motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service"}
 SIDEWALK_W = {"primary": 2.6, "secondary": 2.4, "tertiary": 2.3, "residential": 2.1, "unclassified": 1.9,
               "living_street": 1.8, "pedestrian": 0.0, "service": 0.0}
+NO_WALK = {"no", "none"}
+URBAN = {"primary", "secondary", "tertiary"}
 
 
 def parse(osm: dict, world) -> dict:
@@ -59,14 +61,11 @@ def parse(osm: dict, world) -> dict:
             if t.get("lanes") and str(t["lanes"]).isdigit():
                 width = max(width, int(t["lanes"]) * 3.2)
             layer_s = str(t.get("layer", "0"))
-            sidewalk = t.get("sidewalk")
-            walk = kind in WALKS or sidewalk in ("both", "left", "right", "yes")
-            if sidewalk in ("no", "none", "separate"):
-                walk = sidewalk == "separate" or kind in WALKS
-            sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width")) or SIDEWALK_W.get(kind, 1.8 if walk else 0)
+            sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(kind, 1.8)
             roads.append({
                 "id": f"w{w['id']}", "kind": kind, "name": t.get("name") or "", "width": width,
-                "walk": walk, "sidewalk": sw if walk else 0,
+                "walk": False, "sidewalk": 0, "walk_left": False, "walk_right": False,
+                "sidewalk_left": 0, "sidewalk_right": 0, "tags": t,
                 "footway": t.get("footway") or "",
                 "bridge": t.get("bridge") in ("yes", "true", "1") or t.get("man_made") == "bridge",
                 "layer": int(layer_s) if layer_s.lstrip("-").isdigit() else 0,
@@ -169,8 +168,125 @@ def parse(osm: dict, world) -> dict:
         if t.get("addr:housenumber") and t.get("addr:street"):
             addresses.append((t["addr:street"], t["addr:housenumber"], x, z))
 
+    apply_sidewalks(roads)
+    for r in roads:
+        r.pop("tags", None)
+
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
                 marks=marks, lamps=lamps, benches=benches, addresses=addresses)
+
+
+def tagged_sides(t):
+    sidewalk, both = t.get("sidewalk"), t.get("sidewalk:both")
+    left_tag, right_tag = t.get("sidewalk:left"), t.get("sidewalk:right")
+    if sidewalk == "separate" or both == "separate":
+        return "separate"
+    if sidewalk in NO_WALK and not left_tag and not right_tag and not both:
+        return "none"
+    left = right = False
+    known = False
+    if sidewalk in ("both", "yes"):
+        left = right = True
+        known = True
+    elif sidewalk == "left":
+        left, known = True, True
+    elif sidewalk == "right":
+        right, known = True, True
+    elif sidewalk in NO_WALK:
+        known = True
+    if both:
+        known = True
+        if both not in NO_WALK and both != "separate":
+            left = right = True
+        elif both in NO_WALK:
+            left = right = False
+    if left_tag:
+        known, left = True, left_tag not in NO_WALK
+    if right_tag:
+        known, right = True, right_tag not in NO_WALK
+    if not known:
+        return "unknown"
+    if not left and not right:
+        return "none"
+    return {"left": left, "right": right}
+
+
+def apply_sidewalks(roads):
+    mapped = [r for r in roads if r["kind"] == "footway" and (r.get("footway") == "sidewalk" or (not r.get("name") and r.get("footway") != "crossing"))]
+    named = {}
+    for r in roads:
+        tag = tagged_sides(r.get("tags") or {})
+        if tag in ("unknown", "separate", "none") or not r.get("name"):
+            continue
+        prev = named.get(r["name"], {"left": False, "right": False})
+        named[r["name"]] = {"left": prev["left"] or tag["left"], "right": prev["right"] or tag["right"]}
+    evidence = [r for r in roads if tagged_sides(r.get("tags") or {}) not in ("unknown", "none", "separate")]
+    for r in roads:
+        if r["kind"] not in DRIVE and r["kind"] != "pedestrian":
+            continue
+        t = r.get("tags") or {}
+        sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(r["kind"], 1.8)
+        tag = tagged_sides(t)
+        if tag in ("none", "separate"):
+            left = right = False
+        elif tag != "unknown":
+            left, right = tag["left"], tag["right"]
+        else:
+            mapped_sides = mapped_sides_of(r, mapped)
+            named_sides = named.get(r["name"]) if r.get("name") else None
+            urban_hits = urban_evidence(r, evidence, mapped)
+            if mapped_sides["left"] or mapped_sides["right"]:
+                left, right = mapped_sides["left"], mapped_sides["right"]
+            elif named_sides and (named_sides["left"] or named_sides["right"]):
+                left, right = named_sides["left"], named_sides["right"]
+            elif r["kind"] in URBAN and urban_hits >= 3:
+                left = right = True
+            else:
+                left = right = False
+        r["walk_left"], r["walk_right"] = left, right
+        r["sidewalk_left"] = sw if left else 0
+        r["sidewalk_right"] = sw if right else 0
+        r["walk"] = left or right
+        r["sidewalk"] = sw if r["walk"] else 0
+
+
+def mapped_sides_of(road, mapped):
+    geom = road["geom"]
+    left = right = n = 0
+    length = geom.length or 1
+    samples = max(2, int(length / 8))
+    for i in range(samples):
+        p = geom.interpolate((i + 0.5) / samples, normalized=True)
+        q = geom.interpolate(min(1, (i + 0.6) / samples), normalized=True)
+        dx, dz = q.x - p.x, q.y - p.y
+        L = float(np.hypot(dx, dz) or 1)
+        nx, nz = -dz / L, dx / L
+        n += 1
+        for m in mapped:
+            d = m["geom"].distance(p)
+            if d > road["width"] / 2 + 6.5 or d < road["width"] / 2 - 0.4:
+                continue
+            c = m["geom"].interpolate(m["geom"].project(p))
+            side = (c.x - p.x) * nx + (c.y - p.y) * nz
+            if side > 0.4:
+                left += 1
+            elif side < -0.4:
+                right += 1
+    return {"left": n > 0 and left / n >= 0.35, "right": n > 0 and right / n >= 0.35}
+
+
+def urban_evidence(road, tagged, mapped):
+    mid = road["geom"].interpolate(0.5, normalized=True)
+    n = 0
+    for r in tagged:
+        if r is road:
+            continue
+        if r["geom"].distance(mid) < 120:
+            n += 1
+    for r in mapped:
+        if r["geom"].distance(mid) < 120:
+            n += 1
+    return n
 
 
 def merge_footprints(parsed: dict, footprints: dict, world) -> None:
