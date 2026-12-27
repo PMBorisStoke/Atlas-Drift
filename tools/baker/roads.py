@@ -43,6 +43,31 @@ class Out:
         self.v, self.t, self.f = [], [], []
 
 
+def side_strip(line, inner, outer, side):
+    """Sidewalk ribbon parallel to one side of the carriageway."""
+    try:
+        a = line.parallel_offset(inner, side, join_style=1)
+        b = line.parallel_offset(outer, side, join_style=1)
+    except Exception:
+        return Polygon()
+    parts = []
+    for ia in getattr(a, "geoms", [a]):
+        if ia.is_empty or ia.geom_type != "LineString":
+            continue
+        nearest = min((ib for ib in getattr(b, "geoms", [b]) if ib.geom_type == "LineString" and not ib.is_empty),
+                      key=lambda ib: ia.distance(ib), default=None)
+        if nearest is None:
+            continue
+        coords = list(ia.coords) + list(nearest.coords)[::-1]
+        if len(coords) >= 4:
+            poly = Polygon(coords).buffer(0)
+            if not poly.is_empty:
+                parts.append(poly)
+    if not parts:
+        return Polygon()
+    return unary_union(parts)
+
+
 def bake(H, parsed, buildings_union, out_dir):
     WORLD = box(grid.X0 + 4, grid.Z0 + 4, grid.X1 - 4, grid.Z1 - 4)
     Hs = ndi.gaussian_filter(H, 1.0)
@@ -73,9 +98,14 @@ def bake(H, parsed, buildings_union, out_dir):
             else:
                 drive.append(buf)
                 drive_lines.append(r)
-            sw = float(r.get("sidewalk") or 0)
-            if r.get("walk") and sw > 0.4:
-                # Inner edge sits on this segment's half-width; outer edge is half-width + sidewalk.
+            sw_l = float(r.get("sidewalk_left") or (r.get("sidewalk") if r.get("walk_left") else 0) or 0)
+            sw_r = float(r.get("sidewalk_right") or (r.get("sidewalk") if r.get("walk_right") else 0) or 0)
+            if r.get("walk_left") and sw_l > 0.4:
+                sidewalks.append(side_strip(g, half, half + sw_l, "left"))
+            if r.get("walk_right") and sw_r > 0.4:
+                sidewalks.append(side_strip(g, half, half + sw_r, "right"))
+            if r.get("walk") and not r.get("walk_left") and not r.get("walk_right") and float(r.get("sidewalk") or 0) > 0.4:
+                sw = float(r.get("sidewalk") or 0)
                 sidewalks.append(g.buffer(half + sw, cap_style=2, join_style=1).difference(buf))
             if r["name"]:
                 named.append(r)
@@ -88,20 +118,22 @@ def bake(H, parsed, buildings_union, out_dir):
         town = shapely.make_valid(shapely.simplify(town, 0.06))
     walk = Polygon()
     if sidewalks:
-        walk = unary_union(sidewalks).intersection(WORLD)
-    if not town.is_empty:
-        # Fill corner gaps so sidewalks wrap the rounded junction instead of cutting the roadway.
-        apron = town.buffer(2.35, join_style=1).difference(town)
-        walk = walk.union(apron) if not walk.is_empty else apron
-        walk = walk.buffer(0.28, join_style=1).buffer(-0.18, join_style=1)
-        walk = walk.difference(town).difference(buildings_union.buffer(-0.15) if not buildings_union.is_empty else Polygon())
-        walk = shapely.make_valid(shapely.simplify(walk, 0.05))
+        walk = unary_union([s for s in sidewalks if s is not None and not s.is_empty]).intersection(WORLD)
+        if not town.is_empty and not walk.is_empty:
+            # Wrap junctions only where a sidewalk already exists; do not invent walks on bare roads.
+            apron = walk.buffer(2.35, join_style=1).difference(town)
+            walk = walk.union(apron)
+            walk = walk.buffer(0.28, join_style=1).buffer(-0.18, join_style=1)
+            walk = walk.difference(town).difference(buildings_union.buffer(-0.15) if not buildings_union.is_empty else Polygon())
+            walk = shapely.make_valid(shapely.simplify(walk, 0.05))
     drive_u = unary_union([r["geom"].buffer(r["width"] / 2 + 1.1, cap_style=2) for r in drive_lines]) if drive_lines else Polygon()
     # Fill leftover grass wedges where two sidewalks meet at a junction.
-    if drive_lines and not town.is_empty:
+    if drive_lines and not town.is_empty and not walk.is_empty:
         joins = []
         ends = []
         for r in drive_lines:
+            if not r.get("walk"):
+                continue
             ends.append(r["geom"].coords[0])
             ends.append(r["geom"].coords[-1])
         for i, a in enumerate(ends):
@@ -110,12 +142,12 @@ def bake(H, parsed, buildings_union, out_dir):
                     joins.append(Point(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)).buffer(3.4, 12))
                     break
         if joins:
-            walk = walk.union(unary_union(joins).difference(town)) if not walk.is_empty else unary_union(joins).difference(town)
+            walk = walk.union(unary_union(joins).difference(town))
     kept_walks = []
     for r, buf in walks:
         # Mapped sidewalks that sit on the generated pavement clash at crooked angles; keep true paths.
         mapped_sidewalk = r.get("footway") == "sidewalk" or r["kind"] == "footway" and not r.get("name")
-        if mapped_sidewalk and not drive_u.is_empty and r["geom"].distance(drive_u) < 3.4:
+        if mapped_sidewalk and not walk.is_empty and r["geom"].distance(walk) < 1.6:
             continue
         kept_walks.append(buf)
     foot = unary_union(kept_walks).intersection(WORLD).difference(town).difference(walk) if kept_walks else Polygon()

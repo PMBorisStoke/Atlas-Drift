@@ -110,6 +110,50 @@ export function primaryAxis(ring: XY[]): number {
   return best;
 }
 
+/** Keep vertices about `step` metres apart so offset ribbons stay smooth. */
+export function densify(line: XY[], step = 1.5): XY[] {
+  if (line.length < 2) return line.slice();
+  const out: XY[] = [line[0]];
+  for (let i = 0; i < line.length - 1; i++) {
+    const a = line[i], b = line[i + 1];
+    const L = dist(a, b);
+    const n = Math.max(1, Math.ceil(L / step));
+    for (let s = 1; s <= n; s++) {
+      const t = s / n;
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+  }
+  return out;
+}
+
+/** Offset a polyline to the left of travel by `dist` metres (negative = right). */
+export function offsetPolyline(line: XY[], distOff: number): XY[] {
+  if (line.length < 2) return line.slice();
+  const out: XY[] = [];
+  for (let i = 0; i < line.length; i++) {
+    const prev = line[Math.max(0, i - 1)], next = line[Math.min(line.length - 1, i + 1)];
+    let dx = next[0] - prev[0], dz = next[1] - prev[1];
+    if (i > 0 && i < line.length - 1) {
+      const d1x = line[i][0] - line[i - 1][0], d1z = line[i][1] - line[i - 1][1];
+      const d2x = line[i + 1][0] - line[i][0], d2z = line[i + 1][1] - line[i][1];
+      const l1 = Math.hypot(d1x, d1z) || 1, l2 = Math.hypot(d2x, d2z) || 1;
+      const n1x = -d1z / l1, n1z = d1x / l1, n2x = -d2z / l2, n2z = d2x / l2;
+      let mx = n1x + n2x, mz = n1z + n2z;
+      const ml = Math.hypot(mx, mz);
+      if (ml < 0.15) { mx = n1x; mz = n1z; }
+      else { mx /= ml; mz /= ml; }
+      const scale = distOff / Math.max(0.28, mx * n1x + mz * n1z);
+      const lim = Math.abs(distOff) * 2.4;
+      const s = Math.max(-lim, Math.min(lim, scale));
+      out.push([line[i][0] + mx * s, line[i][1] + mz * s]);
+      continue;
+    }
+    const L = Math.hypot(dx, dz) || 1;
+    out.push([line[i][0] + (-dz / L) * distOff, line[i][1] + (dx / L) * distOff]);
+  }
+  return out;
+}
+
 export function rgb8(hex: string): [number, number, number] {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const lin = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));

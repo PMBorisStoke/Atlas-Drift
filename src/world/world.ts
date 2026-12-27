@@ -218,7 +218,7 @@ export class World implements Ground {
       const u = clamp((x - x0) / step / 4, 0, cols - 1.01), v = clamp((z - z0) / step / 4, 0, rows - 1.01);
       const i = Math.floor(u), j = Math.floor(v), p = u - i, q = v - j, k = j * cols + i;
       s[0] = s[1] = s[2] = s[3] = 0;
-      for (const [o, f] of [[k, (1 - p) * (1 - q)], [k + 1, p * (1 - q)], [k + cols, (1 - p) * q], [k + cols + 1, p * q]]) { s[0] += lin[cr[o]] * f; s[1] += lin[cg[o]] * f; s[2] += lin[cb[o]] * f; s[3] += (w[o] / 7) * f; }
+      for (const [o, f] of [[k, (1 - p) * (1 - q)], [k + 1, p * (1 - q)], [k + cols, (1 - p) * q], [k + cols + 1, p * q]]) { s[0] += lin[Math.min(64, cr[o])] * f; s[1] += lin[Math.min(64, cg[o])] * f; s[2] += lin[Math.min(64, cb[o])] * f; s[3] += (w[o] / 7) * f; }
       const [r, g, b, wood] = s;
       if (wood > 0.5) { out[0] = 0.15 + r * 0.25; out[1] = 0.112 + g * 0.25; out[2] = 0.072 + b * 0.2; out[3] = Mat.Leaves; return; }
       const m = 0.4 + ((r + g + b) / 3 / 0.15) * 0.6;

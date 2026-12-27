@@ -5,9 +5,10 @@ import type { FurnitureData } from "../world/furniture";
 import { fetchOsm } from "./overpass";
 import { fetchElevation } from "./elevation";
 import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
+import { fetchFootprints, mergeFootprints } from "./footprints";
 import { liveKey, readCache, writeCache } from "./cache";
 import {
-  bufferLine, centroid, closestOnLine, lineLength, orient, pointInRing,
+  bufferLine, centroid, closestOnLine, densify, lineLength, offsetPolyline, orient, pointInRing,
   primaryAxis, rgb8, signedArea, type XY,
 } from "./geom";
 
@@ -55,11 +56,16 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
   const parsed = parseOsm(osm, lat, lon);
 
   const x0 = -HALF, z0 = -HALF, x1 = HALF, z1 = HALF;
-  stage("Fetching elevation", 0.34);
-  const elev = await fetchElevation(lat, lon, x0, z0, x1, z1, STEP, (x, z) => {
-    const north = -z, east = x;
-    return [lat + north / 110540, lon + east / (111320 * Math.cos((lat * Math.PI) / 180))];
-  }, (d, t) => stage(`Fetching elevation (${d}/${t})`, 0.34 + 0.16 * (d / t)));
+  stage("Fetching elevation and footprints", 0.34);
+  const [elev, footprints] = await Promise.all([
+    fetchElevation(lat, lon, x0, z0, x1, z1, STEP, (x, z) => {
+      const north = -z, east = x;
+      return [lat + north / 110540, lon + east / (111320 * Math.cos((lat * Math.PI) / 180))];
+    }, (d, t) => stage(`Fetching elevation (${d}/${t})`, 0.34 + 0.12 * (d / t))),
+    fetchFootprints(lat - dLat, lon - dLon, lat + dLat, lon + dLon, (msg) => stage(msg, 0.4)),
+  ]);
+  const added = mergeFootprints(parsed, footprints, lat, lon);
+  if (added) stage(`Placing ${parsed.buildings.length} buildings`, 0.5);
 
   stage("Building terrain and roads", 0.54);
   const roads = rasterRoads(parsed, elev, x0, z0);
@@ -123,7 +129,9 @@ function rasterRoads(parsed: LiveParsed, elev: { h: Float32Array; cols: number; 
     }
   };
   for (const r of parsed.roads) {
-    if (!DRIVE.has(r.kind) && r.kind !== "pedestrian") continue;
+    const driveable = DRIVE.has(r.kind) || r.kind === "pedestrian";
+    const path = r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps";
+    if (!driveable && !path) continue;
     for (let i = 0; i < r.line.length - 1; i++) {
       segs.push({ road: r, a: r.line[i], b: r.line[i + 1] });
       const steps = Math.max(1, Math.ceil(Math.hypot(r.line[i + 1][0] - r.line[i][0], r.line[i + 1][1] - r.line[i][1]) / 1.2));
@@ -131,12 +139,14 @@ function rasterRoads(parsed: LiveParsed, elev: { h: Float32Array; cols: number; 
         const t = s / steps;
         const x = r.line[i][0] + (r.line[i + 1][0] - r.line[i][0]) * t;
         const z = r.line[i][1] + (r.line[i + 1][1] - r.line[i][1]) * t;
-        paint(drive, x, z, r.width / 2);
-        if (r.walk && r.sidewalk > 0.4) paint(walk, x, z, r.width / 2 + r.sidewalk);
+        if (driveable) {
+          paint(drive, x, z, r.width / 2);
+          if (r.walkLeft && r.sidewalkLeft > 0.4) paint(walk, x, z, r.width / 2 + r.sidewalkLeft);
+          if (r.walkRight && r.sidewalkRight > 0.4) paint(walk, x, z, r.width / 2 + r.sidewalkRight);
+        } else paint(walk, x, z, r.width / 2);
       }
     }
-    // Round junction mouths.
-    for (const p of [r.line[0], r.line[r.line.length - 1]]) paint(drive, p[0], p[1], r.width / 2 + 0.6);
+    if (driveable) for (const p of [r.line[0], r.line[r.line.length - 1]]) paint(drive, p[0], p[1], r.width / 2 + 0.6);
   }
   for (let i = 0; i < walk.length; i++) if (drive[i]) walk[i] = 0;
   return { drive, walk, cols, rows, x0, z0, segs };
@@ -394,8 +404,7 @@ function packWorld(
 ): BuiltWorld {
   const x0 = -HALF, z0 = -HALF;
   const ground = new Sheet();
-  emitMask(ground, roads.drive, elev, x0, z0, ROAD_Z, COL.road, LAYER.asphalt);
-  emitMask(ground, roads.walk, elev, x0, z0, WALK_Z, COL.walk, LAYER.concrete);
+  emitRibbons(ground, parsed, elev, x0, z0);
   // lots already triangulated
   const cover = new Uint8Array(elev.cols * elev.rows);
   for (let i = 0; i < cover.length; i++) cover[i] = roads.drive[i] || roads.walk[i] || lots.mask[i] ? 2 : 0;
@@ -470,15 +479,34 @@ function packWorld(
   };
 }
 
-function emitMask(sheet: Sheet, mask: Uint8Array, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, lift: number, col: [number, number, number], layer: number): void {
-  for (let j = 0; j < elev.rows - 1; j++) for (let i = 0; i < elev.cols - 1; i++) {
-    const k = j * elev.cols + i;
-    if (!(mask[k] || mask[k + 1] || mask[k + elev.cols] || mask[k + elev.cols + 1])) continue;
-    const x = x0 + i * STEP, z = z0 + j * STEP;
-    const y = (ii: number, jj: number) => elev.h[jj * elev.cols + ii] + lift;
-    sheet.tri(x, y(i, j), z, x, y(i, j + 1), z + STEP, x + STEP, y(i + 1, j), z, col, layer);
-    sheet.tri(x + STEP, y(i + 1, j), z, x, y(i, j + 1), z + STEP, x + STEP, y(i + 1, j + 1), z + STEP, col, layer);
+function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
+  for (const r of parsed.roads) {
+    if (DRIVE.has(r.kind) || r.kind === "pedestrian") {
+      emitStrip(sheet, r.line, -r.width / 2, r.width / 2, elev, x0, z0, ROAD_Z, COL.road, LAYER.asphalt);
+      if (r.walkLeft && r.sidewalkLeft > 0.4) emitStrip(sheet, r.line, r.width / 2, r.width / 2 + r.sidewalkLeft, elev, x0, z0, WALK_Z, COL.walk, LAYER.concrete);
+      if (r.walkRight && r.sidewalkRight > 0.4) emitStrip(sheet, r.line, -(r.width / 2 + r.sidewalkRight), -r.width / 2, elev, x0, z0, WALK_Z, COL.walk, LAYER.concrete);
+    } else if (r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps") {
+      emitStrip(sheet, r.line, -r.width / 2, r.width / 2, elev, x0, z0, ROAD_Z + 0.01, COL.walk, LAYER.concrete);
+    }
   }
+}
+
+function emitStrip(sheet: Sheet, line: XY[], d0: number, d1: number, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, lift: number, col: [number, number, number], layer: number): void {
+  if (line.length < 2) return;
+  const pts = densify(line, 1.4);
+  const a = offsetPolyline(pts, d0), b = offsetPolyline(pts, d1);
+  const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + lift;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = a[i], p1 = b[i], p2 = a[i + 1], p3 = b[i + 1];
+    upTri(sheet, p0, y(p0), p1, y(p1), p2, y(p2), col, layer);
+    upTri(sheet, p1, y(p1), p3, y(p3), p2, y(p2), col, layer);
+  }
+}
+
+function upTri(sheet: Sheet, a: XY, ay: number, b: XY, by: number, c: XY, cy: number, col: [number, number, number], layer: number): void {
+  const ny = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]);
+  if (ny >= 0) sheet.tri(a[0], ay, a[1], b[0], by, b[1], c[0], cy, c[1], col, layer);
+  else sheet.tri(a[0], ay, a[1], c[0], cy, c[1], b[0], by, b[1], col, layer);
 }
 
 function chunkSheet(a: Sheet, b: Sheet, tx0: number, tz0: number, tile: number): { ox: number; oz: number; pos: Int16Array; attr: Uint8Array; idx: Uint32Array } {
@@ -520,7 +548,8 @@ function downsample(h: Float32Array, cols: number, rows: number, step: number, s
 }
 function solidColour(n: number): { r: Uint8Array; g: Uint8Array; b: Uint8Array; w: Uint8Array } {
   const r = new Uint8Array(n * n), g = new Uint8Array(n * n), b = new Uint8Array(n * n), w = new Uint8Array(n * n);
-  r.fill(92); g.fill(118); b.fill(62);
+  // Terrain tint maps store colour/4, matching the baked-town packs (0–64).
+  r.fill(Math.round(92 * 0.25)); g.fill(Math.round(118 * 0.25)); b.fill(Math.round(62 * 0.25));
   return { r, g, b, w };
 }
 function concatI16(parts: Int16Array[]): Int16Array {
