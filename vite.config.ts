@@ -1,7 +1,8 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "./",
+  // Relative locally; GitHub Pages project site is /Atlas-Drift/.
+  base: process.env.GITHUB_PAGES === "1" ? "/Atlas-Drift/" : "./",
   server: {
     host: "127.0.0.1",
     port: 4173,

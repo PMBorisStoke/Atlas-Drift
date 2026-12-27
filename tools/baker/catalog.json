@@ -1,0 +1,46 @@
+[
+  {
+    "id": "rancho",
+    "name": "Rancho Cucamonga",
+    "region": "Rancho Cucamonga, California",
+    "bbox": [-117.5788, 34.1036, -117.5704, 34.1104],
+    "lat": 34.1070,
+    "lon": -117.5746,
+    "tz": "America/Los_Angeles",
+    "look": "mixed",
+    "start": {"x": -473.4, "z": -326.5, "heading": 90, "pitch": 3}
+  },
+  {
+    "id": "hyde",
+    "name": "Hyde Street",
+    "region": "Russian Hill, San Francisco",
+    "bbox": [-122.4216, 37.7994, -122.4152, 37.8048],
+    "lat": 37.8021,
+    "lon": -122.4184,
+    "tz": "America/Los_Angeles",
+    "look": "clapboard",
+    "start": {"x": 0, "z": 8, "heading": 8, "pitch": 6}
+  },
+  {
+    "id": "santafe",
+    "name": "Santa Fe Plaza",
+    "region": "Santa Fe, New Mexico",
+    "bbox": [-105.9416, 35.6844, -105.9340, 35.6902],
+    "lat": 35.6870,
+    "lon": -105.9378,
+    "tz": "America/Denver",
+    "look": "adobe",
+    "start": {"x": 8, "z": 52, "heading": 338, "pitch": 4}
+  },
+  {
+    "id": "cedar",
+    "name": "Cedar City",
+    "region": "Cedar City, Utah",
+    "bbox": [-113.0668, 37.6748, -113.0576, 37.6812],
+    "lat": 37.6780,
+    "lon": -113.0622,
+    "tz": "America/Denver",
+    "look": "mixed",
+    "start": {"x": 487.3, "z": -138.8, "heading": 179, "pitch": 3}
+  }
+]

@@ -1,0 +1,254 @@
+"""Footprints with one floor level, foundations into the slope, and roofs fitted to lidar."""
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import shapely
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.strtree import STRtree
+
+import grid
+from osm import DRIVE
+
+
+def fit_all(parsed, H, P, out_dir):
+    WORLD = box(grid.X0 + 8, grid.Z0 + 8, grid.X1 - 8, grid.Z1 - 8)
+    B = []
+    for b in parsed["buildings"]:
+        g = shapely.simplify(b["g"].buffer(0), 0.12)
+        if g.is_empty or not WORLD.contains(g.centroid):
+            continue
+        for q in getattr(g, "geoms", [g]):
+            if q.geom_type != "Polygon" or q.area < 12:
+                continue
+            B.append(dict(g=shapely.geometry.polygon.orient(q, 1), id=b["id"], name=b.get("name"), cls=b.get("cls") or "",
+                          h=b.get("h"), n=b.get("n"), rc=hex_colour(b.get("colour"))))
+    tree = STRtree([b["g"] for b in B]) if B else None
+    keep = []
+    for i, b in enumerate(B):
+        dup = False
+        if tree is not None:
+            for j in tree.query(b["g"]):
+                if j != i and B[j]["g"].intersection(b["g"]).area > 0.5 * b["g"].area and (B[j]["g"].area, j) > (b["g"].area, i):
+                    dup = True
+                    break
+        if not dup:
+            keep.append(b)
+    B = keep
+    print(len(B), "buildings")
+
+    pts = index_points(P)
+
+    def points(g):
+        if pts is None:
+            return np.zeros((0, 4))
+        x0, z0, x1, z1 = g.bounds
+        a, b = np.searchsorted(pts["xs"], [np.floor(x0), np.floor(x1) + 1])
+        q = pts["P"][a:b]
+        return q[shapely.contains_xy(g, q[:, 0], q[:, 1])]
+
+    def main_axis(g):
+        c = np.array(g.exterior.coords)
+        d = np.diff(c, axis=0)
+        L = np.hypot(*d.T)
+        a = np.arctan2(d[:, 1], d[:, 0]) * 4
+        return np.arctan2((L * np.sin(a)).sum(), (L * np.cos(a)).sum()) / 4
+
+    def fit(b):
+        g = b["g"]
+        ang = main_axis(g)
+        ca, sa = np.cos(ang), np.sin(ang)
+        R = np.array(g.exterior.coords)
+        U = R @ [ca, sa]
+        V = R @ [-sa, ca]
+        u0, u1, v0, v1 = U.min(), U.max(), V.min(), V.max()
+        base = float(grid.sample(H, R[:, 0], R[:, 1]).min())
+        q = points(g.buffer(-0.35))
+        q = q[q[:, 2] > base + 2] if len(q) else q
+        # Trees over the roof: skip returns classified as vegetation when we have classes.
+        if len(q) and q.shape[1] > 3:
+            roofish = q[(q[:, 3] != 3) & (q[:, 3] != 4) & (q[:, 3] != 5)]
+            if len(roofish) >= max(10, 0.2 * len(q)):
+                q = roofish
+        out = dict(a=ang, base=base)
+
+        def typical():
+            h = b["h"] or ((b["n"] or 0) * 3.1) or (3.2 if g.area < 60 else 6.5)
+            h = min(h, 9) if g.area < 400 and not b["n"] else h
+            town = g.area > 350 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church")
+            out.update(dict(t="flat", e=base + h, r=base + h) if town else dict(t="gable", ax=0 if u1 - u0 > v1 - v0 else 1, m=0.5, e=base + max(2.4, h * 0.72), r=base + max(3.4, h * 1.15)))
+            out["lidar"] = 0
+            return out
+
+        if len(q) < 12:
+            return typical()
+        if len(q) > 500:
+            q = q[:: len(q) // 400]
+        u, v, h = q[:, 0] * ca + q[:, 1] * sa, -q[:, 0] * sa + q[:, 1] * ca, q[:, 2]
+        best = None
+
+        def score(pred, cost):
+            return np.minimum(np.abs(h - pred), 1.2).mean() + cost
+
+        def lad(A):
+            w = np.ones(len(h))
+            for _ in range(5):
+                c = np.linalg.lstsq(A * w[:, None], h * w, rcond=None)[0]
+                w = 1 / np.sqrt(np.maximum(np.abs(h - A @ c), 0.06))
+            return c
+
+        med = np.median(h)
+        best = (score(med, 0), dict(t="flat", e=med, r=med))
+        for ax, (t, t0, t1, o, o0, o1) in enumerate([(v, v0, v1, u, u0, u1), (u, u0, u1, v, v0, v1)]):
+            w = t1 - t0
+            L = o1 - o0
+            c = lad(np.column_stack([np.ones_like(t), t - t0]))
+            s = score(c[0] + c[1] * (t - t0), 0.035)
+            if s < best[0] and abs(c[1]) > 0.02 and abs(c[1]) * w < 7 and abs(c[1]) < 1.2:
+                best = (s, dict(t="shed", ax=ax, e=c[0], r=c[0] + c[1] * w))
+            for m in (0.3, 0.4, 0.5, 0.6, 0.7):
+                f = np.where(t < t0 + m * w, (t - t0) / (m * w), (t1 - t) / ((1 - m) * w))
+                c = lad(np.column_stack([np.ones_like(t), f]))
+                if c[1] < 0.5:
+                    continue
+                s = score(c[0] + c[1] * f, 0.05 + 0.01 * (m != 0.5))
+                if s < best[0]:
+                    best = (s, dict(t="gable", ax=ax, m=m, e=c[0], r=c[0] + c[1]))
+                if m == 0.5 and L > w * 0.9:
+                    f2 = np.minimum(f, np.minimum(o - o0, o1 - o) / (w / 2))
+                    c = lad(np.column_stack([np.ones_like(t), f2]))
+                    s = score(c[0] + c[1] * f2, 0.06)
+                    if c[1] > 0.5 and s < best[0]:
+                        best = (s, dict(t="hip", ax=ax, m=m, e=c[0], r=c[0] + c[1]))
+        s, d = best
+        if (g.area < 260 and s > 0.35 or g.area < 1000 and s > 0.85) and max(d["e"], d["r"]) > base + 12:
+            return typical()
+        d["e"] = float(max(d["e"], base + 2.2))
+        d["r"] = float(max(d["r"], base + 2.2))
+        out |= d
+        out["lidar"] = round(float(s), 2)
+        return out
+
+    for b in B:
+        b.update(fit(b))
+
+    roads = [r["geom"] for r in parsed["roads"] if r["kind"] in DRIVE or r["kind"] in ("residential", "unclassified", "tertiary", "secondary", "primary")]
+    rt = STRtree(roads) if roads else None
+    tree = STRtree([b["g"] for b in B]) if B else None
+
+    def roof_at(b, x, z):
+        ca, sa = np.cos(b["a"]), np.sin(b["a"])
+        R = np.array(b["g"].exterior.coords)
+        U = R @ [ca, sa]
+        V = R @ [-sa, ca]
+        u, v = x * ca + z * sa, -x * sa + z * ca
+        t, T0, o, O0 = (v, V, u, U) if b.get("ax", 0) == 0 else (u, U, v, V)
+        if b["t"] == "flat":
+            return np.full(np.shape(x), b["e"])
+        t0, w = T0.min(), np.ptp(T0)
+        if b["t"] == "shed":
+            return b["e"] + (b["r"] - b["e"]) * (t - t0) / max(w, 0.1)
+        f = np.where(t < t0 + b["m"] * w, (t - t0) / (b["m"] * w), (t0 + w - t) / ((1 - b["m"]) * w))
+        if b["t"] == "hip":
+            f = np.minimum(f, np.minimum(o - O0.min(), O0.max() - o) / (w / 2))
+        return b["e"] + (b["r"] - b["e"]) * f
+
+    for b in B:
+        c = np.array(b["g"].exterior.coords)
+        E = []
+        for p, q in zip(c[:-1], c[1:]):
+            d = q - p
+            L = np.hypot(*d)
+            if L < 0.05:
+                E.append([0, 0])
+                continue
+            n = np.array([d[1], -d[0]]) / L
+            hid = []
+            for t in (0.12, 0.5, 0.88):
+                m = p + d * t + n * 0.55
+                hs = [float(roof_at(B[j], m[0], m[1])) for j in (tree.query(Point(m)) if tree is not None else []) if B[j] is not b and B[j]["g"].contains(Point(m))]
+                hid.append(max(hs, default=0))
+            party = float(np.median(hid))
+            m = (p + q) / 2
+            ray = LineString([m + n * 0.6, m + n * 24])
+            road = [r for r in (rt.query(ray) if rt is not None else []) if roads[r].intersects(ray)]
+            dist = min((LineString([m, m + n * 24]).intersection(roads[r]).distance(Point(m)) for r in road), default=99)
+            blocked = any(B[j] is not b and B[j]["g"].intersects(LineString([m + n * 1.2, m + n * min(dist, 24)])) for j in tree.query(ray)) if road and tree is not None else True
+            E.append([1 if road and not blocked else 0, round(party, 2)])
+        b["edges"] = E
+
+    def land(p, q):
+        d = q - p
+        L = np.hypot(*d)
+        n = np.array([d[1], -d[0]]) / max(L, 0.01)
+        t = np.linspace(0.04, 0.96, max(3, int(L / 1.5)))[:, None]
+        m = p + d * t + n * 0.5
+        return grid.sample(H, m[:, 0], m[:, 1])
+
+    whole = {}
+    for b in B:
+        c = np.array(b["g"].exterior.coords)
+        b["land"] = [land(p, q) for p, q in zip(c[:-1], c[1:])]
+        for (front, party), l, p, q in zip(b["edges"], b["land"], c[:-1], c[1:]):
+            if party < b["base"] + 1:
+                whole.setdefault(b["id"], []).append((np.hypot(*(q - p)), front, float(l.mean()), float(l.max())))
+    for b in B:
+        w = whole.get(b["id"]) or [(1, 0, b["base"], b["base"])]
+        f = [e for e in w if e[1]] or w
+        L = np.array([e[0] for e in f])
+        g = float((L * [e[2] for e in f]).sum() / L.sum())
+        # One floor for the whole building, never floating more than a short step above the lowest corner.
+        b["floor"] = min(max(g, b["base"]), b["base"] + 3.2, b["e"] - 2.1)
+
+    kept = []
+    for b in B:
+        c = np.array(b["g"].exterior.coords)
+        L = np.hypot(*np.diff(c, axis=0).T)
+        k = np.array([e[1] < b["base"] + 1 for e in b["edges"]])
+        need = float((L[k] * [l.mean() for l, o in zip(b["land"], k) if o]).sum() / L[k].sum()) + 2.1 - b["e"] if k.any() and L[k].sum() > 1 else 0
+        if need > 1.8 and not str(b["id"]).startswith("w"):
+            continue
+        if need > 0:
+            b["e"] += need
+            b["r"] += need
+        b["floor"] = min(b["floor"], b["e"] - 2.1)
+        kept.append(b)
+    B = kept
+
+    out = []
+    for b in B:
+        c = np.array(b["g"].exterior.coords)[:-1]
+        o = dict(id=str(b["id"]), p=np.round(c * 100).astype(int).ravel().tolist(), y=round(b["base"], 2), t=b["t"],
+                 a=round(float(b["a"]), 4), e=round(b["e"], 2), r=round(b["r"], 2), g=round(b["floor"], 2),
+                 f=[v for e, l in zip(b["edges"], b["land"]) for v in (e[0], round(e[1], 1), round(float(l.max()), 1))])
+        for k in ("ax", "m", "n", "name", "rc"):
+            if b.get(k) is not None:
+                o[k] = b[k]
+        if b["cls"]:
+            o["c"] = b["cls"]
+        out.append(o)
+    open(f"{out_dir}/buildings.json", "w").write("[\n" + ",\n".join(json.dumps(o, separators=(",", ":")) for o in out) + "\n]")
+    print("kept", len(out), "lidar-fitted", sum(1 for b in B if b.get("lidar")))
+    return out
+
+
+def index_points(P):
+    if P is None or len(P) == 0:
+        return None
+    order = np.lexsort((P[:, 1], np.floor(P[:, 0])))
+    P = P[order]
+    return {"P": P, "xs": np.floor(P[:, 0])}
+
+
+def hex_colour(c):
+    if not c:
+        return None
+    named = {"red": "8a3a32", "brown": "6b4a32", "grey": "8a8a86", "gray": "8a8a86", "white": "d8d4cc",
+             "black": "2a2a2a", "green": "4a6a48", "blue": "3a4a6a", "beige": "cbbfa8", "tan": "c4b496"}
+    s = str(c).strip().lower()
+    if s in named:
+        return named[s]
+    if s.startswith("#") and len(s) == 7:
+        return s[1:]
+    return None
