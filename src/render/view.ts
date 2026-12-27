@@ -1,0 +1,135 @@
+import * as THREE from "three";
+import { shared } from "./materials";
+import { atmosphereAt, Sky, type Atmosphere } from "./sky";
+import { skyAt, type SkyState } from "./sun";
+
+const PHONE = matchMedia("(pointer: coarse)").matches;
+const AMBIENT = 4.4;
+const NEAR_SHADE = PHONE ? 42 : 64;
+
+// Colours stay exactly as painted up to three quarters of full brightness, then roll off softly.
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+  /vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/,
+  "vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; vec3 over = max( color - 0.7, 0.0 ); return min( color, 0.7 ) + 0.3 * over / ( over + 0.3 ); }",
+);
+
+export class View {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly scene = new THREE.Scene();
+  readonly camera = new THREE.PerspectiveCamera(65, 1, 0.18, 7000);
+  readonly sun = new THREE.DirectionalLight(0xffffff, 3);
+  state: SkyState = skyAt(new Date());
+  atmosphere: Atmosphere = atmosphereAt(this.state.sunElevation);
+  private sky: Sky;
+  private hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1);
+  private lightDir = new THREE.Vector3();
+  private scale = 1;
+  private slow = 0;
+  private fast = 0;
+  onSky: (state: SkyState, a: Atmosphere) => void = () => {};
+
+  constructor(private canvas: HTMLCanvasElement) {
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    this.renderer.toneMapping = THREE.CustomToneMapping;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.sky = new Sky();
+    this.scene.add(this.sky.mesh, this.sun, this.sun.target, this.hemi);
+    this.sun.castShadow = true;
+    const s = this.sun.shadow;
+    s.camera.left = s.camera.bottom = -NEAR_SHADE;
+    s.camera.right = s.camera.top = NEAR_SHADE;
+    s.camera.near = 1;
+    s.camera.far = 420;
+    s.bias = -0.0003;
+    s.normalBias = 0.035;
+    s.mapSize.setScalar(PHONE ? 2048 : 4096);
+    shared.uShadeFrom.value.set(NEAR_SHADE * 0.72, NEAR_SHADE * 0.95);
+    this.resize();
+  }
+
+  resize(): void {
+    const w = this.canvas.clientWidth || innerWidth;
+    const h = this.canvas.clientHeight || innerHeight;
+    const ratio = Math.min(devicePixelRatio || 1, 2) * this.scale;
+    this.renderer.setPixelRatio(ratio);
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / Math.max(1, h);
+    // Phones held upright need a taller view, or streets feel like tunnels.
+    this.camera.fov = this.camera.aspect < 1 ? 74 : 62;
+    this.camera.updateProjectionMatrix();
+  }
+
+  setTime(date: Date, time: number): void {
+    const s = (this.state = skyAt(date));
+    const a = (this.atmosphere = atmosphereAt(s.sunElevation));
+    this.sky.update(s, a, time);
+    // Light from the open sky, mostly neutral once it has bounced off everything else.
+    const l = a.zenith.r * 0.25 + a.zenith.g * 0.6 + a.zenith.b * 0.15 + a.horizon.g * 0.35;
+    this.hemi.color.copy(a.zenith).lerp(a.horizon, 0.5).lerp(new THREE.Color(l, l, l), 0.6);
+    this.hemi.groundColor.copy(this.hemi.color).multiply(new THREE.Color(0.5, 0.45, 0.38));
+    this.hemi.intensity = a.ambient * AMBIENT;
+    this.renderer.toneMappingExposure = a.exposure;
+    // Once the sun is down the same lamp becomes the moon.
+    if (s.sunElevation > -1.5) {
+      this.lightDir.copy(s.sun);
+      this.sun.color.copy(a.sun);
+      this.sun.intensity = a.sunIntensity;
+    } else {
+      this.lightDir.copy(s.moon.y > 0.05 ? s.moon : new THREE.Vector3(0.35, 0.8, 0.45));
+      this.sun.color.set("#a9bfec");
+      this.sun.intensity = 0.08 + 0.4 * s.moonLit * Math.max(0, Math.min(1, s.moon.y * 4));
+    }
+    if (this.lightDir.y < 0.03) this.lightDir.y = 0.03;
+    this.lightDir.normalize();
+    shared.uSunDir.value.copy(this.lightDir);
+    shared.uZenith.value.copy(a.zenith);
+    shared.uFogNear.value.copy(a.horizon).multiplyScalar(0.94);
+    shared.uFogSun.value.copy(a.horizon).lerp(a.glow, 0.7);
+    shared.uFogDensity.value = a.night > 0.5 ? 0.00075 : 0.00042;
+    shared.uNight.value = a.night;
+    this.onSky(s, a);
+  }
+
+  get shadeDirection(): THREE.Vector3 {
+    return this.lightDir;
+  }
+
+  /** Keeps the sharp shadow map around the player, snapped to whole texels so edges do not crawl. */
+  private aimSun(): void {
+    const texel = (NEAR_SHADE * 2) / this.sun.shadow.mapSize.x;
+    const f = new THREE.Vector3();
+    this.camera.getWorldDirection(f);
+    const c = this.camera.position.clone().addScaledVector(f.setY(0).normalize(), NEAR_SHADE * 0.55);
+    const z = this.lightDir;
+    const x = new THREE.Vector3(0, 1, 0).cross(z).normalize();
+    const y = new THREE.Vector3().crossVectors(z, x);
+    const a = Math.round(c.dot(x) / texel) * texel;
+    const b = Math.round(c.dot(y) / texel) * texel;
+    const d = Math.round(c.dot(z));
+    this.sun.target.position.set(0, 0, 0).addScaledVector(x, a).addScaledVector(y, b).addScaledVector(z, d);
+    this.sun.position.copy(this.sun.target.position).addScaledVector(z, 200);
+    this.sun.target.updateMatrixWorld();
+  }
+
+  render(time: number): void {
+    this.sky.time = time;
+    shared.uTime.value = time;
+    this.aimSun();
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Trades resolution for smoothness when a phone cannot keep up, and gives it back when it can. */
+  adapt(dt: number): void {
+    if (dt > 1 / 40) { this.slow += dt; this.fast = 0; } else if (dt < 1 / 55) { this.fast += dt; this.slow = Math.max(0, this.slow - dt); }
+    if (this.slow > 1.2 && this.scale > 0.55) {
+      this.scale = Math.max(0.55, this.scale * 0.85);
+      this.slow = 0;
+      this.resize();
+    } else if (this.fast > 12 && this.scale < 1) {
+      this.scale = Math.min(1, this.scale * 1.08);
+      this.fast = 0;
+      this.resize();
+    }
+  }
+}

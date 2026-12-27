@@ -1,0 +1,339 @@
+"""Road surfaces, clean junctions, curbs, sidewalks, paint, and terrain graded under the streets."""
+from __future__ import annotations
+
+import pickle
+
+import mapbox_earcut as earcut
+import numpy as np
+import shapely
+from scipy import ndimage as ndi
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
+from shapely.prepared import prep
+
+import grid
+from osm import DRIVE
+
+CURB, CHUNK, CELL = 0.15, 128, 8
+ASPHALT, CONCRETE, PAVERS, GRASS, PLAIN, GRAVEL = 8, 6, 7, 11, 16, 14
+COL = dict(road=("#7b7b79", ASPHALT), lot=("#737371", ASPHALT), walk=("#a9a59b", CONCRETE), curb=("#b4b0a6", CONCRETE),
+           grass=("#5f7f3a", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN),
+           avenue=("#7d7a75", ASPHALT), track=("#a08f74", GRAVEL), bridge=("#8a8680", CONCRETE))
+
+
+def rgb8(hexc):
+    c = np.array([int(hexc[i:i + 2], 16) for i in (1, 3, 5)]) / 255
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return np.round(np.sqrt(c) * 255).astype(int)
+
+
+def polys(g):
+    if g is None or g.is_empty:
+        return
+    for p in getattr(g, "geoms", [g]):
+        if p.geom_type == "Polygon" and p.area > 0.003:
+            yield p
+        elif p.geom_type in ("MultiPolygon", "GeometryCollection"):
+            yield from polys(p)
+
+
+class Out:
+    def __init__(self):
+        self.v, self.t, self.f = [], [], []
+
+
+def bake(H, parsed, buildings_union, out_dir):
+    WORLD = box(grid.X0 + 4, grid.Z0 + 4, grid.X1 - 4, grid.Z1 - 4)
+    Hs = ndi.gaussian_filter(H, 1.0)
+
+    drive, walks, dirt, bridges = [], [], [], []
+    named = []
+    for r in parsed["roads"]:
+        g = r["geom"]
+        if not g.intersects(WORLD):
+            continue
+        buf = g.buffer(r["width"] / 2, cap_style=2, join_style=2)
+        if r["bridge"] or r["layer"] > 0:
+            bridges.append((r, buf))
+            continue
+        if r["kind"] in ("footway", "steps", "path", "cycleway", "pedestrian") and r["kind"] != "pedestrian":
+            walks.append(buf)
+            continue
+        if r["kind"] in ("track", "bridleway"):
+            dirt.append(buf)
+            continue
+        if r["kind"] in DRIVE or r["kind"] in ("pedestrian", "living_street"):
+            drive.append(buf)
+            if r["name"]:
+                named.append(r)
+        else:
+            dirt.append(buf)
+
+    town = unary_union(drive).intersection(WORLD) if drive else Polygon()
+    if not town.is_empty:
+        town = town.buffer(2.6, join_style=2).buffer(-2.6)  # round the junction mouths
+        town = shapely.make_valid(shapely.simplify(town, 0.06))
+    walk = Polygon()
+    if not town.is_empty:
+        walk = town.buffer(2.35, join_style=2).difference(town).difference(buildings_union.buffer(-0.15) if not buildings_union.is_empty else Polygon())
+        walk = walk.intersection(WORLD)
+        walk = shapely.make_valid(shapely.simplify(walk, 0.06))
+    foot = unary_union(walks).intersection(WORLD).difference(town).difference(walk) if walks else Polygon()
+    lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
+    dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
+    parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
+
+    # Smooth each road's grade so the surface follows the hill without tearing.
+    grade = Hs.copy()
+    if not town.is_empty:
+        grade = road_grade(Hs, parsed["roads"], town)
+
+    sheets = {"ground": Out(), "paint": Out()}
+
+    def ground(x, z, src=None):
+        src = grade if src is None else src
+        return grid.sample(src, x, z)
+
+    def emit(sheet, verts, tris, kind, ao=1.0):
+        o = sheets[sheet]
+        n = sum(len(a) for a in o.v)
+        c, layer = COL[kind]
+        k = rgb8(c)
+        o.v.append(np.asarray(verts, float))
+        o.t.append(np.asarray(tris) + n)
+        o.f.append(np.tile([*k, int(255 * np.sqrt(ao)), layer], (len(verts), 1)))
+
+    def flat(g, kind, off, sheet="ground", cell=None, src=None):
+        cell = cell or CELL
+        V, F, n = [], [], 0
+        for P in polys(g):
+            x0, z0, x1, z1 = P.bounds
+            pp = prep(P)
+            i0, i1 = int((x0 - grid.X0) // cell), int((x1 - grid.X0) // cell)
+            j0, j1 = int((z0 - grid.Z0) // cell), int((z1 - grid.Z0) // cell)
+            for j in range(j0, j1 + 1):
+                row = P.intersection(box(x0 - 1, grid.Z0 + j * cell, x1 + 1, grid.Z0 + (j + 1) * cell))
+                if row.is_empty:
+                    continue
+                rx0, _, rx1, _ = row.bounds
+                for i in range(max(i0, int((rx0 - grid.X0) // cell)), min(i1, int((rx1 - grid.X0) // cell)) + 1):
+                    a, b = grid.X0 + i * cell, grid.Z0 + j * cell
+                    for tri in ([(a, b), (a, b + cell), (a + cell, b)], [(a + cell, b), (a, b + cell), (a + cell, b + cell)]):
+                        t = Polygon(tri)
+                        if pp.contains(t):
+                            V += tri
+                            F.append([n, n + 1, n + 2])
+                            n += 3
+                            continue
+                        for q in polys(row.intersection(t)):
+                            rings = [np.array(q.exterior.coords)[:-1]] + [np.array(h.coords)[:-1] for h in q.interiors]
+                            pts = np.vstack(rings)
+                            idx = earcut.triangulate_float64(pts, np.cumsum([len(r) for r in rings]).astype(np.uint32)).reshape(-1, 3)
+                            V += [tuple(p) for p in pts]
+                            F += (idx + n).tolist()
+                            n += len(pts)
+        if not V:
+            return
+        V = np.array(V)
+        F = np.array(F)
+        y = ground(V[:, 0], V[:, 1], src) + (off(V[:, 0], V[:, 1]) if callable(off) else off)
+        a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+        ar = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (b[:, 1] - a[:, 1])
+        F[ar > 0] = F[ar > 0][:, [0, 2, 1]]
+        emit(sheet, np.column_stack([V[:, 0], y, V[:, 1]]), F, kind)
+
+    def densify(line, d):
+        return np.array(line.segmentize(d).coords)
+
+    def wall(line, kind, lo, hi, outward, src=None):
+        p = densify(line, 4.0)
+        g = ground(p[:, 0], p[:, 1], src)
+        a = g + (lo(p[:, 0], p[:, 1]) if callable(lo) else lo)
+        b = g + (hi(p[:, 0], p[:, 1]) if callable(hi) else hi)
+        V, F = [], []
+        for i in range(len(p) - 1):
+            n = len(V)
+            V += [(p[i, 0], a[i], p[i, 1]), (p[i + 1, 0], a[i + 1], p[i + 1, 1]), (p[i + 1, 0], b[i + 1], p[i + 1, 1]), (p[i, 0], b[i], p[i, 1])]
+            F += [[n, n + 1, n + 2], [n, n + 2, n + 3]] if outward > 0 else [[n, n + 2, n + 1], [n, n + 3, n + 2]]
+        if V:
+            emit("ground", V, F, kind)
+
+    def raised(area, faces, kinds, hfun):
+        if area.is_empty:
+            return
+        if area is None or area.is_empty or area.boundary is None:
+            return
+        edge = area.boundary.intersection(faces.buffer(0.03))
+        stone = edge.buffer(0.16, cap_style=2, join_style=2).intersection(area)
+        flat(stone, "curb", hfun)
+        for g, k in kinds:
+            flat(g.difference(stone), k, hfun)
+        for p in polys(area):
+            q = shapely.geometry.polygon.orient(p, 1)
+            for r in [q.exterior, *q.interiors]:
+                m = r.intersection(faces.buffer(0.03))
+                m = shapely.line_merge(m) if m.geom_type != "LineString" else m
+                for l in getattr(m, "geoms", [m]):
+                    if l.geom_type == "LineString" and l.length > 0.05:
+                        mid = l.interpolate(0.5 * l.length)
+                        q0 = l.interpolate(min(l.length, 0.5 * l.length + 0.02))
+                        dx, dz = q0.x - mid.x, q0.y - mid.y
+                        k = np.hypot(dx, dz) or 1
+                        left = Point(mid.x - dz / k * 0.08, mid.y + dx / k * 0.08)
+                        wall(l, "curb", -0.05, hfun, -1 if area.contains(left) else 1)
+
+    def skirt(g, kind, top):
+        for p in polys(g):
+            q = shapely.geometry.polygon.orient(p, 1)
+            for r in [q.exterior, *q.interiors]:
+                wall(r, kind, -0.3, top, 1)
+
+    print("roads")
+    if town is not None and not town.is_empty:
+        flat(town, "road", 0.02)
+        if walk is not None and not walk.is_empty:
+            raised(walk, town, [(walk, "walk")], lambda x, z: 0.02 + CURB)
+            skirt(walk, "walk", 0.02 + CURB)
+    if foot is not None and not foot.is_empty:
+        flat(foot, "walk", 0.045)
+        skirt(foot, "walk", 0.045)
+    if lots is not None and not lots.is_empty:
+        flat(lots, "lot", 0.03)
+        skirt(lots, "lot", 0.03)
+    if dirt_u is not None and not dirt_u.is_empty:
+        flat(dirt_u, "track", 0.03)
+        skirt(dirt_u, "track", 0.03)
+    if parks is not None and not parks.is_empty:
+        flat(parks, "grass", 0.01)
+
+    # Bridges sit above the ground and do not pull the terrain up.
+    for r, buf in bridges:
+        deck = buf.intersection(WORLD)
+        if deck.is_empty:
+            continue
+        # Lift to the higher of the two banks, plus a small clearance.
+        zs = [float(grid.sample(Hs, *np.array(r["geom"].coords[0]))), float(grid.sample(Hs, *np.array(r["geom"].coords[-1])))]
+        lift = max(zs) + 0.55
+        flat(deck, "bridge", 0.0, src=np.full_like(Hs, lift) if Hs.size else Hs)
+        # The constant-height sample above is wrong if src is a grid; emit a flat deck instead.
+        # Re-draw as a true constant deck:
+        # (flat() already sampled src; using a constant grid works.)
+
+    print("paint")
+    for r in parsed["roads"]:
+        if r["kind"] in ("primary", "secondary") and r["geom"].intersects(WORLD) and not r["bridge"]:
+            g = r["geom"].intersection(WORLD)
+            for l in getattr(g, "geoms", [g]):
+                if l.geom_type == "LineString" and l.length > 16:
+                    for s in (-0.12, 0.12):
+                        try:
+                            flat(l.offset_curve(s).buffer(0.055, cap_style=2).intersection(town), "yellow", 0.03, "paint")
+                        except Exception:
+                            pass
+    for m in parsed["marks"]:
+        if m["kind"] != "crossing":
+            continue
+        # Zebra bars across the nearest road.
+        p = Point(m["x"], m["z"])
+        near = min(parsed["roads"], key=lambda r: r["geom"].distance(p), default=None)
+        if not near:
+            continue
+        s = near["geom"].interpolate(near["geom"].project(p))
+        # Direction of the road, then bars across it.
+        d = 1.2
+        a = near["geom"].interpolate(max(0, near["geom"].project(p) - d))
+        b = near["geom"].interpolate(min(near["geom"].length, near["geom"].project(p) + d))
+        dx, dz = b.x - a.x, b.y - a.y
+        L = np.hypot(dx, dz) or 1
+        nx, nz = -dz / L, dx / L
+        half = near["width"] / 2 - 0.3
+        for i in range(-3, 4):
+            cx, cz = s.x + dx / L * i * 0.55, s.y + dz / L * i * 0.55
+            bar = LineString([(cx - nx * half, cz - nz * half), (cx + nx * half, cz + nz * half)]).buffer(0.18, cap_style=2)
+            if not town.is_empty:
+                flat(bar.intersection(town), "white", 0.035, "paint")
+
+    # Cover raster: streets replace or sit on the terrain.
+    xs, zs = grid.mesh()
+    low = unary_union([g for g in (town, lots, foot, dirt_u) if g is not None and not g.is_empty]) if True else Polygon()
+    over = low.union(walk) if not walk.is_empty else low
+    REACH = 2.9
+    def within(g):
+        if g is None or g.is_empty:
+            return np.zeros(xs.shape, bool)
+        shapely.prepare(g)
+        return shapely.contains_xy(g, xs, zs)
+    on = within(over)
+    near = within(over.buffer(REACH, 4) if not over.is_empty else over)
+    lane = within(low.buffer(REACH - 0.3, 4) if not low.is_empty else low)
+    cover = np.where(on, 2, 0).astype(np.uint8)
+    level = grid.sample(grade, xs, zs)
+    graded = np.where(on, level - 0.10, np.where(lane, level - 0.02, level + 0.10))
+    dist, at = ndi.distance_transform_edt(~near, return_indices=True)
+    fade = np.clip(1 - dist / 3, 0, 1)
+    land = H + (np.where(near, graded, (graded - level)[tuple(at)] + level) - H) * fade
+    np.save(f"{out_dir}/terrain.npy", np.round(land * 50).astype(np.int32))
+    print("graded", int(near.sum()), "points")
+
+    chunks = []
+    for name, o in sheets.items():
+        if not o.v:
+            continue
+        V, F, A = np.vstack(o.v), np.vstack(o.t), np.vstack(o.f)
+        cen = V[F].mean(1)
+        cid = (np.floor(cen[:, 0] / CHUNK).astype(int) + 500) * 1000 + np.floor(cen[:, 2] / CHUNK).astype(int) + 500
+        for c in np.unique(cid):
+            f = F[cid == c]
+            ox, oz = (c // 1000 - 500 + 0.5) * CHUNK, (c % 1000 - 500 + 0.5) * CHUNK
+            p = np.round((V[f.ravel()] - [ox, 0, oz]) * 100).astype(np.int16)
+            fn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]])
+            side = np.repeat((np.abs(fn[:, 1]) < 0.3 * np.linalg.norm(fn, axis=1) + 1e-12).astype(int) * (1 + np.arange(len(f)) // 2), 3)
+            u, inv = np.unique(np.column_stack([p, A[f.ravel()], side]), axis=0, return_inverse=True)
+            inv = inv.ravel().reshape(-1, 3)
+            inv = inv[(inv[:, 0] != inv[:, 1]) & (inv[:, 1] != inv[:, 2]) & (inv[:, 0] != inv[:, 2])].ravel()
+            first, back = np.unique(inv, return_index=True)
+            order = first[np.argsort(back)]
+            new = np.zeros(len(u), int)
+            new[order] = np.arange(len(order))
+            chunks.append((name, int(ox), int(oz), u[order, :3], u[order, 3:8], new[inv]))
+    print("tris", {n: sum(len(c[5]) // 3 for c in chunks if c[0] == n) for n in sheets})
+    pickle.dump({"chunks": chunks, "cover": cover}, open(f"{out_dir}/ground.pkl", "wb"))
+    return land, town, walk, named
+
+
+def road_grade(H, roads, town):
+    """Pull the height grid toward a smoothed centre-line profile so grades stay continuous through junctions."""
+    acc = H.copy()
+    wsum = np.zeros_like(H)
+    hsum = np.zeros_like(H)
+    xs, zs = grid.mesh()
+    for r in roads:
+        if r["bridge"] or r["kind"] not in DRIVE:
+            continue
+        g = r["geom"]
+        if g.length < 2:
+            continue
+        n = max(2, int(g.length / 4))
+        pts = np.array([g.interpolate(i / n, normalized=True).coords[0] for i in range(n + 1)])
+        ys = grid.sample(H, pts[:, 0], pts[:, 1])
+        # Smooth the profile along the street.
+        if len(ys) >= 5:
+            k = np.ones(5) / 5
+            ys = np.convolve(ys, k, mode="same")
+            ys[0], ys[-1] = grid.sample(H, pts[0, 0], pts[0, 1]), grid.sample(H, pts[-1, 0], pts[-1, 1])
+        rad = r["width"] / 2 + 1.2
+        for (x, z), y in zip(pts, ys):
+            i0 = max(0, int((x - rad - grid.X0) / grid.STEP))
+            i1 = min(H.shape[1] - 1, int((x + rad - grid.X0) / grid.STEP) + 1)
+            j0 = max(0, int((z - rad - grid.Z0) / grid.STEP))
+            j1 = min(H.shape[0] - 1, int((z + rad - grid.Z0) / grid.STEP) + 1)
+            for j in range(j0, j1 + 1):
+                for i in range(i0, i1 + 1):
+                    d = np.hypot(grid.X0 + i * grid.STEP - x, grid.Z0 + j * grid.STEP - z)
+                    if d <= rad:
+                        w = 1 - d / rad
+                        hsum[j, i] += y * w
+                        wsum[j, i] += w
+    m = wsum > 0.05
+    acc[m] = hsum[m] / wsum[m]
+    return ndi.gaussian_filter(acc, 0.7)

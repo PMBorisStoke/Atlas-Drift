@@ -1,20 +1,45 @@
 # Atlas Drift
 
-A cinematic browser flight over real-world satellite imagery, 3D terrain, and cities. The flight starts over Gettysburg, Pennsylvania, and the search bar can take you anywhere on Earth.
+Walk around the real Gettysburg, Pennsylvania, at eye level, in a browser on a phone or a computer. The town and the battlefield are there to walk through, about 4.6 by 8.2 km, with 41 places in the menu from Lincoln Square to Devil's Den and an address search for anywhere in between. The same walking view also opens a few other baked towns from the ☰ menu: Rancho Cucamonga, Hyde Street in San Francisco, Santa Fe Plaza, and Cedar City.
 
-## Play
+The sun follows the real time in Gettysburg unless you set the clock yourself.
+
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://127.0.0.1:4173
+npm run build      # static site in dist/. GitHub Pages uses base /Atlas-Drift/
 ```
-
-Open `http://127.0.0.1:4173`.
-
-Default mode needs no API key. Optional Google Photorealistic 3D Tiles can be enabled in Settings with a Google Maps Platform key that has the Map Tiles API turned on. That mode replaces the default city buildings with real houses, roofs, trees, and neighborhoods.
 
 ## Controls
 
-- Desktop: `W/A/S/D` or arrows to fly, `E`/`Space` climb, `Q`/`Shift` dive, `F` boost, mouse drag to look, `H` hide HUD
-- Camera modes: Glider, Drone, Orbit, Hover
-- Mobile: left thumbstick, swipe to look, on-screen climb / dive / boost
+| | Walk | Look |
+|---|---|---|
+| Phone | Touch the left side and drag: the joystick appears under your thumb | Drag on the right side |
+| Computer | `W` `A` `S` `D` or arrows, `Shift` to hurry | Click, then move the mouse; `Esc` lets go |
+
+Everything else is behind the one ☰ button: address search, places, time of day, and credits. Your coordinates are in the corner.
+
+## What is measured and what is not
+
+- **Measured:** terrain, building footprints, heights and roof shapes, trees, boulders (Little Round Top and Devil's Den) and the main monuments' positions and overall sizes (USGS lidar); curbs at Lincoln Square and the grave rows (state aerial photo); streets, paths, fences and field walls (OpenStreetMap); addresses (Adams County parcels, site address only).
+- **Drawn from photographs:** the fronts of about 25 buildings round Lincoln Square (`src/world/heroes.ts`) and the monuments' details (`src/world/monuments.ts`).
+- **Regimental monuments** (`src/world/markers.ts`): about 320 with their real names and places. About 200 were matched to the survey, which gives their size; the others stand at listed coordinates at a typical size. Their shapes are simplified.
+- **Landmark buildings** (`farms.ts`, `codori.ts`, `seminary.ts`, `gatehouse.ts`, `visitor.ts`, `town.ts`, `mcpherson.ts` in `src/world`): size measured, drawn from photographs or measured drawings named in each file, with the parts no photograph shows marked there as assumed.
+- **Statues and state memorials** (`src/world/markers.ts`): 39 redrawn from photographs and published sizes; the roughly 320 regimental stones keep simplified shapes.
+- **A landmark is not done until it has been compared side by side with a real photograph or measured drawing.** List what has no reference. Still without one: Reynolds in the National Cemetery, Stannard's pose, the Regulars monument, the observation tower's details.
+- **Assumed:** windows, doors and colours of every other building, and the height and make of each fence.
+
+Nothing is traced or derived from Google Maps, Street View or 3D Tiles; their terms do not allow it.
+
+## How it is built
+
+There are no image textures. A small shader draws brick, stone, bark and grass, and the world streams in 512 m tiles, so the first view is about 1.4 MB.
+
+- `tools/bake.sh <survey data> <work folder>` turns the Gettysburg source files into `public/data`. A new Gettysburg rebuild needs its own source data and an origin in `tools/frame.py`; the terrain extent is in `tools/terrain_grid.py`, and the hand-made parts are `heroes.ts`, `landmarks.ts`, `markers.ts`, `monuments.ts`, `src/places.ts` and `tools/square.py`.
+- `python3 tools/baker/bake.py --catalog tools/baker/catalog.json --work /tmp/atlas-bake` bakes any U.S. bounding box from USGS 3DEP elevation and lidar, OpenStreetMap, and FEMA or Microsoft footprints. Each town lands in `public/data/towns/<id>/`.
+- `src/world` builds the scene, `src/player` handles walking and input, `src/ui` is the menu, `src/render` holds the renderer and materials.
+- `node tools/check.mjs <folder for screenshots>` plays the built site as a phone (both ways up) and a computer. It needs Playwright.
+
+The list in `tools/lists/regiments.txt` comes from Wikipedia's [list of monuments of the Gettysburg Battlefield](https://en.wikipedia.org/wiki/List_of_monuments_of_the_Gettysburg_Battlefield) (CC BY-SA 4.0). The parcel file names owners; only the address and outline are read, and nothing else is stored.
