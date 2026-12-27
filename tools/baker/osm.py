@@ -71,6 +71,7 @@ def parse(osm: dict, world) -> dict:
                 "bridge": t.get("bridge") in ("yes", "true", "1") or t.get("man_made") == "bridge",
                 "layer": int(layer_s) if layer_s.lstrip("-").isdigit() else 0,
                 "geom": g, "oneway": t.get("oneway") in ("yes", "true", "1"),
+                "service": t.get("service") or "",
             })
         if t.get("building") and t.get("building") != "no":
             g = to_poly(pts)
@@ -90,7 +91,13 @@ def parse(osm: dict, world) -> dict:
             if g is None:
                 continue
             if t.get("amenity") == "parking":
+                if t.get("parking") in ("underground", "multi-storey", "rooftop", "sheds", "carports"):
+                    continue
                 lots.append(g)
+        if t.get("amenity") == "fuel" and not t.get("building"):
+            g = to_poly(pts)
+            if g is not None and g.intersects(world):
+                buildings.append(building_from_tags(f"w{w['id']}", g, {**t, "building": t.get("building") or "roof"}))
             elif t.get("natural") == "water" or t.get("water"):
                 water.append(g)
             elif t.get("natural") == "wood" or t.get("landuse") in ("forest",):
@@ -151,6 +158,8 @@ def parse(osm: dict, world) -> dict:
             marks.append({"kind": "signal", "x": x, "z": z})
         elif hw == "street_lamp":
             lamps.append((x, z))
+        elif t.get("traffic_sign") or hw == "give_way":
+            marks.append({"kind": "stop" if "stop" in str(t.get("traffic_sign") or hw) else "sign", "x": x, "z": z})
         if t.get("emergency") == "fire_hydrant":
             marks.append({"kind": "hydrant", "x": x, "z": z})
         if t.get("amenity") == "post_box":
@@ -231,18 +240,27 @@ def building_from_tags(ident, g, t):
     shop = t.get("shop")
     amenity = t.get("amenity")
     cls = t.get("building") or "yes"
+    if t.get("building") == "roof" or amenity == "fuel":
+        cls = "roof" if t.get("building") == "roof" else cls
     if shop and cls in ("yes", "retail", "commercial"):
         cls = "retail"
-    if amenity in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") and cls == "yes":
+    if amenity in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") and cls in ("yes", "commercial"):
         cls = "commercial"
-    return {"id": ident, "g": g, "h": h, "n": n, "cls": cls, "name": t.get("name"),
-            "colour": t.get("building:colour"), "roof_colour": t.get("roof:colour"),
+    if amenity in ("place_of_worship",) or cls in ("church", "cathedral", "chapel"):
+        cls = "church"
+    if amenity == "school" or cls == "school":
+        cls = "school"
+    if cls in ("warehouse", "industrial"):
+        cls = "industrial" if cls == "industrial" else "warehouse"
+    return {"id": ident, "g": g, "h": h, "n": n, "cls": cls, "name": t.get("name") or t.get("brand"),
+            "brand": t.get("brand"), "colour": t.get("building:colour"), "roof_colour": t.get("roof:colour"),
             "roof_shape": (t.get("roof:shape") or "").replace("-", "_"),
             "roof_height": roof_h, "roof_dir": t.get("roof:direction") or t.get("roof:orientation"),
             "material": t.get("building:material") or t.get("building:facade:material"),
             "roof_material": t.get("roof:material"),
             "architecture": t.get("building:architecture") or t.get("architecture"),
-            "shop": shop, "amenity": amenity}
+            "shop": shop, "amenity": amenity, "office": t.get("office"), "cuisine": t.get("cuisine"),
+            "housenumber": t.get("addr:housenumber"), "street": t.get("addr:street")}
 
 
 def kind_of(occ: str, prim: str) -> str:

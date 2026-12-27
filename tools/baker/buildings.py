@@ -28,7 +28,8 @@ def fit_all(parsed, H, P, out_dir):
                           wc=hex_colour(b.get("wall_colour") or b.get("colour")),
                           roof_shape=b.get("roof_shape"), roof_height=b.get("roof_height"),
                           material=b.get("material"), architecture=b.get("architecture"),
-                          shop=1 if b.get("shop") or b.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank") else 0))
+                          shop=1 if b.get("shop") or b.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") else 0,
+                          brand=b.get("brand"), amenity=b.get("amenity"), office=b.get("office"), cuisine=b.get("cuisine")))
     tree = STRtree([b["g"] for b in B]) if B else None
     keep = []
     for i, b in enumerate(B):
@@ -149,7 +150,9 @@ def fit_all(parsed, H, P, out_dir):
         b.update(fit(b))
 
     roads = [r["geom"] for r in parsed["roads"] if r["kind"] in DRIVE or r["kind"] in ("residential", "unclassified", "tertiary", "secondary", "primary")]
+    lots = [g for g in parsed.get("lots") or [] if g is not None and not g.is_empty]
     rt = STRtree(roads) if roads else None
+    lt = STRtree(lots) if lots else None
     tree = STRtree([b["g"] for b in B]) if B else None
 
     def roof_at(b, x, z):
@@ -188,11 +191,15 @@ def fit_all(parsed, H, P, out_dir):
             # 0 means "no neighbour" only while eaves sit above zero. Store a value at or below the base otherwise.
             party = float(np.median(known)) if known else float(min(0.0, b["base"] - 1))
             m = (p + q) / 2
-            ray = LineString([m + n * 0.6, m + n * 24])
+            ray = LineString([m + n * 0.6, m + n * 28])
             road = [r for r in (rt.query(ray) if rt is not None else []) if roads[r].intersects(ray)]
-            dist = min((LineString([m, m + n * 24]).intersection(roads[r]).distance(Point(m)) for r in road), default=99)
-            blocked = any(B[j] is not b and B[j]["g"].intersects(LineString([m + n * 1.2, m + n * min(dist, 24)])) for j in tree.query(ray)) if road and tree is not None else True
-            E.append([1 if road and not blocked else 0, round(party, 2)])
+            lot_hit = [j for j in (lt.query(ray) if lt is not None else []) if lots[j].intersects(ray)]
+            dist_r = min((LineString([m, m + n * 28]).intersection(roads[r]).distance(Point(m)) for r in road), default=99)
+            dist_l = min((lots[j].distance(Point(m)) for j in lot_hit), default=99)
+            dist = min(dist_r, dist_l)
+            faces = (road or lot_hit) and dist < 28
+            blocked = any(B[j] is not b and B[j]["g"].intersects(LineString([m + n * 1.2, m + n * min(dist, 28)])) for j in tree.query(ray)) if faces and tree is not None else True
+            E.append([1 if faces and not blocked else 0, round(party, 2)])
         b["edges"] = E
 
     def land(p, q):
@@ -262,7 +269,7 @@ def fit_all(parsed, H, P, out_dir):
                 o["f"].extend([0, round(float(min(0.0, b["base"] - 1)), 1), round(gnd, 1)])
         if holes:
             o["h"] = holes
-        for k in ("ax", "m", "n", "name", "rc", "wc"):
+        for k in ("ax", "m", "n", "name", "rc", "wc", "brand", "amenity", "office", "cuisine"):
             if b.get(k) is not None:
                 o[k] = b[k]
         if b.get("material"):

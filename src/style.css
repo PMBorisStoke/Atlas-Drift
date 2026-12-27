@@ -68,9 +68,15 @@ summary { min-height: 40px; display: flex; align-items: center; cursor: pointer;
 #boot { position: fixed; inset: 0; background: var(--deep); display: grid; place-content: center; text-align: center; transition: opacity .6s; }
 #boot h1 { margin: 0; font: 400 clamp(38px, 9vw, 64px)/1.05 "Libre Caslon Text", Georgia, serif; }
 #boot p { margin: 10px 0 24px; color: #b9c6c4; }
+#boot .stage { margin: -12px 0 10px; font-size: 14px; color: #d7c49a; min-height: 1.3em; }
+#boot .pct { margin: 10px 0 0; font-size: 12px; letter-spacing: .04em; color: #b9c6c4; font-variant-numeric: tabular-nums; }
 #boot .bar { width: min(280px, 70vw); height: 4px; margin: auto; border-radius: 2px; background: rgb(255 255 255 / .14); overflow: hidden; }
 #boot .bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--brass); transition: transform .25s; }
-#boot.done { opacity: 0; pointer-events: none; }
+#boot.done { opacity: 0; pointer-events: none; transition: opacity .7s ease; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-#boot.travel h1, #boot.travel .bar { display: none; }
+#boot.travel h1 { display: none; }
 #boot.travel p { font: 400 clamp(26px, 6vw, 40px)/1.1 "Libre Caslon Text", Georgia, serif; color: var(--paper); margin: 0; padding: 0 24px; }
+@media (max-width: 520px) {
+  #boot .bar { width: min(240px, 78vw); }
+  #boot .stage, #boot .pct { padding: 0 16px; }
+}

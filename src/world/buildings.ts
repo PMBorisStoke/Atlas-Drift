@@ -15,6 +15,7 @@ export interface Part {
   /** ground floor level; `y` is the lowest ground around the walls */ g?: number; ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
   /** courtyard rings, clockwise, each a flat `[x, z, …]` in centimetres */ h?: number[][];
   /** wall colour sampled at bake time */ wc?: string; mat?: string; shop?: number;
+  brand?: string; amenity?: string; office?: string; cuisine?: string;
 }
 
 export interface Solid {
@@ -209,7 +210,7 @@ function solid(part: Part): Solid {
   let seed = 0;
   for (const c of part.id) seed = (seed * 31 + c.charCodeAt(0)) | 0;
   cx /= ring.length; cz /= ring.length;
-  const town = GETTYSBURG ? Math.abs(cx) < 330 && cz > -330 && cz < 420 : ["commercial", "retail", "apartments", "industrial", "school", "church", "yes"].includes(part.c ?? "") || Math.abs(area) / 2 > 280;
+  const town = GETTYSBURG ? Math.abs(cx) < 330 && cz > -330 && cz < 420 : ["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "office", "roof", "yes"].includes(part.c ?? "") || !!part.shop || ["restaurant", "cafe", "fast_food", "bank", "pharmacy", "fuel"].includes(part.amenity ?? "") || Math.abs(area) / 2 > 280;
   return { part, ring, holes, planes, seed, cx, cz, area: Math.abs(area) / 2, town, hero: KNOWN[part.id] };
 }
 
@@ -233,9 +234,21 @@ const DOORS = ["#5a2321", "#27403a", "#1f2a3a", "#6a4a2c", "#2c2c2c", "#7b2d26"]
 const SHOPS = ["#2d4438", "#33302c", "#5a2622", "#26364a", "#e5e0d0", "#4d3b28"];
 const pick = <T,>(list: T[], h: number): T => list[Math.floor(h * list.length) % list.length];
 
+function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "warehouse" | "plain" {
+  const c = s.part.c ?? "", a = s.part.amenity ?? "";
+  if (c === "roof" || a === "fuel") return "fuel";
+  if (c === "church" || a === "place_of_worship") return "church";
+  if (c === "warehouse" || c === "industrial") return "warehouse";
+  if (s.part.shop || ["retail", "commercial"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a) || s.part.office) return "shop";
+  if (["apartments", "office"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
+  if (["house", "detached", "residential", "bungalow", "semidetached_house"].includes(c) || (!s.town && s.area < 280)) return "house";
+  return "plain";
+}
+
 function style(s: Solid): Look {
   const h = (k: number) => hash(s.seed, k);
-  const big = s.area > 650;
+  const kind = archetype(s);
+  const big = s.area > 650 || kind === "block" || kind === "warehouse";
   const shed = s.area < 50 && s.part.e - (s.part.g ?? s.part.y) < 4;
   const adobe = LOOK === "adobe";
   const brick = !adobe && (LOOK === "brick" || big || h(1) < (s.town ? 0.68 : 0.36) || (!GETTYSBURG && s.part.mat === "brick"));
@@ -257,7 +270,7 @@ function style(s: Solid): Look {
     corniceFinish: trim, lintel: brick ? pick(["stone", "arch", "hood"] as const, h(8)) : adobe ? "none" : "wood", lintelFinish: brick ? finish(Mat.Concrete, "#b9b0a0") : trim,
     panes: pick([{ across: 2, up: 1, down: 1 }, { across: 2, up: 2, down: 2 }, { across: 3, up: 2, down: 2 }], h(10)),
     winW: big ? 1.3 : LOOK === "clapboard" ? 1.08 : 0.92, winH: big ? 1.8 : LOOK === "clapboard" ? 1.78 : 1.62,
-    shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (s.town || !!s.part.shop) && h(12) < 0.5) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
+    shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (kind === "shop" || s.town || !!s.part.shop) && h(12) < 0.62) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
   };
 }
 
@@ -307,6 +320,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
       const last = bands.length ? bands[bands.length - 1].y1 : body;
       pen.rect(0, last, len, body, look.wall);
       if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
+      if (!GETTYSBURG && !spec && !s.hero && front && near) dressFront(s, pen, len, floor, body, look);
       if (spec) dressWall(spec, info, pen);
     }
     for (let k = 0; k < line.length - 1; k++) {
@@ -412,11 +426,30 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   const y = s.part.g ?? s.part.y;
   /** How far the ground at this wall stands above the floor inside; negative where the land falls away. */
   const up = ground - y;
+  const kind = GETTYSBURG ? "plain" : archetype(s);
   if (shedSize) {
     const garage = Math.abs(up) < 0.4 && len > 2.8 && s.area > 16 && hash(s.seed, 40) < 0.7 && seed < 0.4;
     return [{ y0: y, y1: body, open: garage ? [{ at: len / 2, sill: Math.max(0, up), w: Math.min(len - 0.7, len > 5.4 ? 4.8 : 2.5), h: Math.min(2.1, body - y - 0.25), kind: "garage" }] : len > 2 && seed > 0.7 && up > -0.4 && up < 0.5 ? [{ at: len / 2, sill: Math.max(0, up), w: 0.9, h: 2, kind: "door" }] : [] }];
   }
-  const shop = !s.hero && (s.town || !!s.part.shop) && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : true);
+  if (!GETTYSBURG && kind === "warehouse" && front) {
+    const bays = Math.max(1, Math.floor((len - 1.2) / 4.2));
+    return [{ y0: y, y1: body, open: Array.from({ length: bays }, (_, k) => ({ at: ((k + 0.5) * len) / bays, sill: 0.08, w: Math.min(3.4, len / bays - 0.5), h: Math.min(3.4, body - y - 0.3), kind: "garage" as const })) }];
+  }
+  if (!GETTYSBURG && kind === "church" && front) {
+    return [{ y0: y, y1: body, open: [
+      { at: len / 2, sill: 0.1, w: Math.min(1.6, len * 0.28), h: Math.min(2.8, body - y - 0.8), kind: "door" },
+      { at: len * 0.22, sill: 1.1, w: 0.7, h: Math.min(2.4, body - y - 1.6), kind: "arch" },
+      { at: len * 0.78, sill: 1.1, w: 0.7, h: Math.min(2.4, body - y - 1.6), kind: "arch" },
+    ] }];
+  }
+  if (!GETTYSBURG && kind === "house" && front && len > 4) {
+    const doorAt = len * (hash(s.seed, 21) < 0.5 ? 0.38 : 0.62);
+    const open: Opening[] = [{ at: doorAt, sill: 0.12, w: 1.05, h: 2.15, kind: "door" }];
+    if (len > 7) open.push({ at: len * 0.82, sill: 0.05, w: Math.min(2.6, len * 0.28), h: 2.15, kind: "garage" });
+    for (const at of [len * 0.18, len * 0.5]) if (Math.abs(at - doorAt) > 1.3) open.push({ at, sill: 0.85, w: look.winW, h: look.winH, kind: "window", shutters: true });
+    return [{ y0: y, y1: body, open }];
+  }
+  const shop = !s.hero && (kind === "shop" || s.town || !!s.part.shop) && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : kind !== "house" && kind !== "church" && kind !== "warehouse");
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
   const pitch = s.area > 650 ? 3.4 : 2.35;
@@ -460,4 +493,30 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     bands.push({ y0, y1, open });
   }
   return bands;
+}
+
+/** Fascia sign, porch, canopy posts and steeple cues that make a front read as the real use. */
+function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: number, look: Look): void {
+  const kind = archetype(s);
+  const label = (s.part.brand || s.part.name || "").trim();
+  if (kind === "shop" && label && len > 4) {
+    const band = Math.min(0.72, Math.max(0.42, (body - floor) * 0.12));
+    pen.block(0.15, body - band - 0.08, len - 0.15, body - 0.06, 0.02, 0.16, look.shop ?? look.trim);
+    pen.sign([label.toUpperCase().slice(0, 22)], len / 2, body - band / 2 - 0.06, Math.min(len - 0.6, 0.22 * label.length + 1.1), band * 0.72, "#1d2a2e", "#f3eee2", false, 0.18);
+  }
+  if (kind === "house" && len > 4.2) {
+    pen.block(len * 0.28, floor, len * 0.72, floor + 0.12, 0, 1.35, look.trim);
+    pen.block(len * 0.3, floor + 2.25, len * 0.7, floor + 2.38, 0, 1.4, look.trim);
+    for (const x of [len * 0.32, len * 0.68]) pen.block(x - 0.06, floor, x + 0.06, floor + 2.28, 1.15, 1.28, look.trim);
+  }
+  if (kind === "church") {
+    pen.block(len / 2 - 0.35, body, len / 2 + 0.35, body + 2.4, -0.2, 0.5, look.wall);
+    pen.block(len / 2 - 0.08, body + 2.4, len / 2 + 0.08, body + 3.3, 0.05, 0.18, look.trim);
+  }
+  if (kind === "fuel") {
+    for (const x of [1.1, len - 1.1]) pen.block(x - 0.12, floor, x + 0.12, body, 0.4, 0.64, finish(Mat.Plain, "#d8d4cc"));
+  }
+  if (kind === "block") {
+    pen.block(0, floor, len, floor + 0.55, 0, 0.08, look.lintelFinish ?? look.trim);
+  }
 }

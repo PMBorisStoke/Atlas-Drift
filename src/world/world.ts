@@ -48,17 +48,19 @@ export class World implements Ground {
   private dir = new THREE.Vector3(0, 1, 0);
   private here = { x: 0, z: 0 };
   private data = "";
+  memory: { tiles: Record<string, Pack>; woods: Record<string, Pack> } | null = null;
 
   constructor(private scene: THREE.Scene, private renderer: THREE.WebGLRenderer) {}
 
   /** Fetches the coarse world and everything around the starting point. */
-  async load(base: string, x: number, z: number, progress: (f: number) => void, data = "data/", gettysburg = true): Promise<void> {
+  async load(base: string, x: number, z: number, progress: (f: number) => void, data = "data/", gettysburg = true, memory?: { base: Pack; tiles: Record<string, Pack>; woods: Record<string, Pack> }): Promise<void> {
     this.gettysburg = gettysburg;
     this.data = `${base}${data}`;
+    this.memory = memory ? { tiles: memory.tiles, woods: memory.woods } : null;
     if (gettysburg) this.monuments = new Monuments(this.solids, (px, pz) => this.heightAt(px, pz, 1e6));
     let done = 0;
     const count = <T,>(p: Promise<T>, share: number) => p.then((v) => { progress((done += share)); return v; });
-    const b = await count(loadPack<Base>(`${this.data}base.bin`), 0.4);
+    const b = await count(memory ? Promise.resolve(memory.base as unknown as Pack<Base>) : loadPack<Base>(`${this.data}base.bin`), 0.4);
     const m = b.meta;
     this.geo = m.geo;
     this.terrain = new Terrain(b);
@@ -92,7 +94,8 @@ export class World implements Ground {
   }
 
   private async wood(a: number, c: number): Promise<Tree[]> {
-    const v = (await loadPack(`${this.data}w/${a}_${c}.bin`)).arrays.v, n = v.length / 6;
+    const pack = this.memory?.woods[`${a}_${c}`] ?? await loadPack(`${this.data}w/${a}_${c}.bin`);
+    const v = pack.arrays.v, n = v.length / 6;
     return Array.from({ length: n }, (_, i) => ({ x: v[i] / 5, z: v[n + i] / 5, y: v[2 * n + i] / 10 - 0.08, h: v[3 * n + i] / 5, r: v[4 * n + i] / 10, ever: v[5 * n + i] === 1 }));
   }
 
@@ -155,7 +158,10 @@ export class World implements Ground {
   private fetchTile(t: Tile): Promise<void> {
     if (t.wait) return t.wait;
     t.state = "loading";
-    t.wait = loadPack<{ ground: never[]; buildings: Part[]; fences?: FenceLine[]; markers?: Marker[] }>(`${this.data}t/${t.i}_${t.j}.bin`).then((p) => {
+    const pending = this.memory?.tiles[`${t.i}_${t.j}`]
+      ? Promise.resolve(this.memory.tiles[`${t.i}_${t.j}`] as Pack<{ ground: never[]; buildings: Part[]; fences?: FenceLine[]; markers?: Marker[] }>)
+      : loadPack<{ ground: never[]; buildings: Part[]; fences?: FenceLine[]; markers?: Marker[] }>(`${this.data}t/${t.i}_${t.j}.bin`);
+    t.wait = pending.then((p) => {
       this.terrain.addTile(t.i, t.j, p as unknown as Pack);
       this.addColour(t, p as unknown as Pack);
       this.streets.addTile(p);

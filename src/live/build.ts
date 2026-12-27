@@ -1,0 +1,595 @@
+import * as THREE from "three";
+import type { Pack } from "../world/pack";
+import type { Part } from "../world/buildings";
+import type { FurnitureData } from "../world/furniture";
+import { fetchOsm } from "./overpass";
+import { fetchElevation } from "./elevation";
+import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
+import { liveKey, readCache, writeCache } from "./cache";
+import {
+  bufferLine, centroid, closestOnLine, lineLength, orient, pointInRing,
+  primaryAxis, rgb8, signedArea, type XY,
+} from "./geom";
+
+export type Stage = (label: string, frac: number) => void;
+
+export interface BuiltWorld {
+  lat: number; lon: number; base: number; look: "adobe" | "clapboard" | "brick" | "mixed";
+  tz: string; name: string; region: string;
+  basePack: Pack<BaseMeta>;
+  tiles: Record<string, Pack<TileMeta>>;
+  woods: Record<string, Pack>;
+  furniture: FurnitureData;
+  start: { x: number; z: number; heading: number };
+}
+
+interface BaseMeta {
+  x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number;
+  geo: [number[], number[]]; woods: [number, number][];
+  square: { lamps: [number, number][]; trees: []; flagpole: [number, number]; furniture: FurnitureData };
+  kind: string; lat: number; lon: number; base: number;
+}
+interface TileMeta { ground: [string, number, number, number, number, number, number][]; buildings: Part[]; fences: []; markers: [] }
+
+const TILE = 512, STEP = 2, HALF = 512;
+const ROAD_Z = 0.04, WALK_Z = 0.19, PAINT_Z = 0.055;
+const COL = {
+  road: rgb8("#7b7b79"), lot: rgb8("#5e5e5c"), walk: rgb8("#a9a59b"), curb: rgb8("#b4b0a6"),
+  grass: rgb8("#5f7f3a"), white: rgb8("#dcdcd6"), yellow: rgb8("#d6a93a"), blue: rgb8("#3a6ea5"),
+};
+const LAYER = { asphalt: 8, concrete: 6, grass: 11, plain: 16 };
+
+export async function buildLive(lat: number, lon: number, stage: Stage): Promise<BuiltWorld> {
+  const key = liveKey(lat, lon);
+  stage("Checking saved tiles", 0.04);
+  const hit = await readCache(key);
+  if (hit?.built) {
+    stage("Loaded from this device", 1);
+    return revive(hit.built as BuiltWorld);
+  }
+
+  const dLat = HALF / 110540, dLon = HALF / (111320 * Math.cos((lat * Math.PI) / 180));
+  stage("Fetching map data", 0.08);
+  const osm = await fetchOsm(lat - dLat, lon - dLon, lat + dLat, lon + dLon, (msg) => stage(msg, 0.16));
+  stage("Reading streets and buildings", 0.28);
+  const parsed = parseOsm(osm, lat, lon);
+
+  const x0 = -HALF, z0 = -HALF, x1 = HALF, z1 = HALF;
+  stage("Fetching elevation", 0.34);
+  const elev = await fetchElevation(lat, lon, x0, z0, x1, z1, STEP, (x, z) => {
+    const north = -z, east = x;
+    return [lat + north / 110540, lon + east / (111320 * Math.cos((lat * Math.PI) / 180))];
+  }, (d, t) => stage(`Fetching elevation (${d}/${t})`, 0.34 + 0.16 * (d / t)));
+
+  stage("Building terrain and roads", 0.54);
+  const roads = rasterRoads(parsed, elev, x0, z0);
+  stage("Painting parking lots", 0.66);
+  const lots = rasterLots(parsed, elev, x0, z0, roads.drive);
+  stage("Building buildings", 0.74);
+  const parts = fitBuildings(parsed, elev, x0, z0, roads);
+  stage("Placing signs, lamps and trees", 0.84);
+  const furniture = placeFurniture(parsed, roads);
+  const trees = placeTrees(parsed, elev, x0, z0, roads, parts);
+  stage("Finalizing scene", 0.92);
+  const built = packWorld(lat, lon, elev, parsed, roads, lots, parts, furniture, trees);
+  await writeCache(key, built);
+  stage("Ready", 1);
+  return built;
+}
+
+function revive(b: BuiltWorld): BuiltWorld {
+  const conv = (p: Pack<unknown>): Pack => {
+    const arrays: Pack["arrays"] = {};
+    for (const [k, v] of Object.entries(p.arrays)) {
+      const src = v as unknown as ArrayBuffer | ArrayBufferView | number[];
+      if (ArrayBuffer.isView(src)) arrays[k] = src as Pack["arrays"][string];
+      else if (Array.isArray(src)) arrays[k] = typedLike(k, src);
+      else arrays[k] = typedLike(k, Array.from(new Uint8Array(src as ArrayBuffer)));
+    }
+    return { ...p, arrays } as Pack;
+  };
+  return {
+    ...b,
+    basePack: conv(b.basePack as Pack<unknown>) as unknown as Pack<BaseMeta>,
+    tiles: Object.fromEntries(Object.entries(b.tiles).map(([k, v]) => [k, conv(v as Pack<unknown>) as unknown as Pack<TileMeta>])),
+    woods: Object.fromEntries(Object.entries(b.woods).map(([k, v]) => [k, conv(v as Pack<unknown>)])),
+  };
+}
+
+function typedLike(name: string, src: number[]): Pack["arrays"][string] {
+  if (name === "h") return Int32Array.from(src);
+  if (name === "p") return Int16Array.from(src);
+  if (name === "i") return Uint32Array.from(src);
+  if (name === "cover" || name === "a" || name === "r" || name === "g" || name === "b" || name === "w") return Uint8Array.from(src);
+  if (name === "v") return Int16Array.from(src);
+  return Float32Array.from(src);
+}
+
+interface RoadField {
+  drive: Uint8Array; walk: Uint8Array; cols: number; rows: number; x0: number; z0: number;
+  segs: { road: LiveRoad; a: XY; b: XY }[];
+}
+
+function rasterRoads(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): RoadField {
+  const cols = elev.cols, rows = elev.rows;
+  const drive = new Uint8Array(cols * rows), walk = new Uint8Array(cols * rows);
+  const segs: RoadField["segs"] = [];
+  const paint = (mask: Uint8Array, x: number, z: number, r: number) => {
+    const i0 = Math.max(0, Math.floor((x - r - x0) / STEP)), i1 = Math.min(cols - 1, Math.ceil((x + r - x0) / STEP));
+    const j0 = Math.max(0, Math.floor((z - r - z0) / STEP)), j1 = Math.min(rows - 1, Math.ceil((z + r - z0) / STEP));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const px = x0 + i * STEP, pz = z0 + j * STEP;
+      if ((px - x) ** 2 + (pz - z) ** 2 <= r * r) mask[j * cols + i] = 1;
+    }
+  };
+  for (const r of parsed.roads) {
+    if (!DRIVE.has(r.kind) && r.kind !== "pedestrian") continue;
+    for (let i = 0; i < r.line.length - 1; i++) {
+      segs.push({ road: r, a: r.line[i], b: r.line[i + 1] });
+      const steps = Math.max(1, Math.ceil(Math.hypot(r.line[i + 1][0] - r.line[i][0], r.line[i + 1][1] - r.line[i][1]) / 1.2));
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        const x = r.line[i][0] + (r.line[i + 1][0] - r.line[i][0]) * t;
+        const z = r.line[i][1] + (r.line[i + 1][1] - r.line[i][1]) * t;
+        paint(drive, x, z, r.width / 2);
+        if (r.walk && r.sidewalk > 0.4) paint(walk, x, z, r.width / 2 + r.sidewalk);
+      }
+    }
+    // Round junction mouths.
+    for (const p of [r.line[0], r.line[r.line.length - 1]]) paint(drive, p[0], p[1], r.width / 2 + 0.6);
+  }
+  for (let i = 0; i < walk.length; i++) if (drive[i]) walk[i] = 0;
+  return { drive, walk, cols, rows, x0, z0, segs };
+}
+
+function onMask(mask: Uint8Array, cols: number, rows: number, x0: number, z0: number, x: number, z: number): boolean {
+  const i = Math.round((x - x0) / STEP), j = Math.round((z - z0) / STEP);
+  if (i < 0 || j < 0 || i >= cols || j >= rows) return false;
+  return mask[j * cols + i] === 1;
+}
+
+function heightAt(elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, x: number, z: number): number {
+  const fx = (x - x0) / STEP, fz = (z - z0) / STEP;
+  const i = Math.max(0, Math.min(elev.cols - 2, Math.floor(fx))), j = Math.max(0, Math.min(elev.rows - 2, Math.floor(fz)));
+  const u = fx - i, v = fz - j;
+  const a = elev.h[j * elev.cols + i], b = elev.h[j * elev.cols + i + 1], c = elev.h[(j + 1) * elev.cols + i], d = elev.h[(j + 1) * elev.cols + i + 1];
+  return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
+}
+
+class Sheet {
+  v: number[] = []; t: number[] = []; f: number[] = [];
+  tri(ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number, col: [number, number, number], layer: number): void {
+    const n = this.v.length / 3;
+    this.v.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+    this.t.push(n, n + 1, n + 2);
+    for (let k = 0; k < 3; k++) this.f.push(col[0], col[1], col[2], 255, layer);
+  }
+}
+
+function rasterLots(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, drive: Uint8Array): { lots: Sheet; paint: Sheet; mask: Uint8Array } {
+  const lots = new Sheet(), paint = new Sheet();
+  const mask = new Uint8Array(elev.cols * elev.rows);
+  const bld = parsed.buildings.map((b) => b.ring);
+  for (const ring of parsed.lots) {
+    fillPoly(lots, ring, elev, x0, z0, ROAD_Z - 0.005, COL.lot, LAYER.asphalt, (x, z) => !onMask(drive, elev.cols, elev.rows, x0, z0, x, z) && !bld.some((r) => pointInRing(x, z, r)));
+    const [bx0, bz0, bx1, bz1] = boundsOf(ring);
+    for (let j = Math.max(0, Math.floor((bz0 - z0) / STEP)); j <= Math.min(elev.rows - 1, Math.ceil((bz1 - z0) / STEP)); j++)
+      for (let i = Math.max(0, Math.floor((bx0 - x0) / STEP)); i <= Math.min(elev.cols - 1, Math.ceil((bx1 - x0) / STEP)); i++)
+        if (pointInRing(x0 + i * STEP, z0 + j * STEP, ring)) mask[j * elev.cols + i] = 1;
+    paintStalls(paint, ring, parsed, elev, x0, z0, drive, bld);
+  }
+  return { lots, paint, mask };
+}
+
+function paintStalls(paint: Sheet, ring: XY[], parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, drive: Uint8Array, bld: XY[][]): void {
+  const aisles = parsed.roads.filter((r) => r.service === "parking_aisle");
+  let axis = primaryAxis(ring);
+  if (aisles.length) {
+    const c = centroid(ring);
+    const near = aisles.map((r) => ({ r, d: closestOnLine(c[0], c[1], r.line).d })).sort((a, b) => a.d - b.d)[0];
+    if (near && near.d < 18) axis = Math.atan2(near.r.line[near.r.line.length - 1][1] - near.r.line[0][1], near.r.line[near.r.line.length - 1][0] - near.r.line[0][0]);
+  }
+  const ca = Math.cos(axis), sa = Math.sin(axis);
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+  for (const [x, z] of ring) {
+    const u = x * ca + z * sa, v = -x * sa + z * ca;
+    u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+  }
+  const stallW = 2.7, stallD = 5.2, aisle = 6.2;
+  let v = v0 + 0.5, row = 0, ada = 2;
+  const inside = (x: number, z: number) => pointInRing(x, z, ring) && !onMask(drive, elev.cols, elev.rows, x0, z0, x, z) && !bld.some((r) => pointInRing(x, z, r));
+  while (v + stallD < v1 - 0.4) {
+    for (let u = u0 + 0.5; u + stallW < u1 - 0.4; u += stallW) {
+      const a = local(u, v, ca, sa), b = local(u, v + stallD, ca, sa);
+      if (inside(a[0], a[1]) && inside(b[0], b[1])) {
+        stripe(paint, a, b, 0.06, elev, x0, z0, ada && row === 0 ? COL.blue : COL.white);
+        if (ada && row === 0) ada--;
+      }
+    }
+    const e0 = local(u0 + 0.5, v + stallD, ca, sa), e1 = local(u1 - 0.5, v + stallD, ca, sa);
+    stripe(paint, e0, e1, 0.05, elev, x0, z0, COL.yellow);
+    v += stallD + (row % 2 === 0 ? 0.35 : aisle);
+    row++;
+  }
+}
+
+function local(u: number, v: number, ca: number, sa: number): XY {
+  return [u * ca - v * sa, u * sa + v * ca];
+}
+
+function stripe(sheet: Sheet, a: XY, b: XY, half: number, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, col: [number, number, number]): void {
+  const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+  const nx = (-dz / L) * half, nz = (dx / L) * half;
+  const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + PAINT_Z;
+  const p0: XY = [a[0] + nx, a[1] + nz], p1: XY = [b[0] + nx, b[1] + nz], p2: XY = [b[0] - nx, b[1] - nz], p3: XY = [a[0] - nx, a[1] - nz];
+  sheet.tri(p0[0], y(p0), p0[1], p1[0], y(p1), p1[1], p2[0], y(p2), p2[1], col, LAYER.plain);
+  sheet.tri(p0[0], y(p0), p0[1], p2[0], y(p2), p2[1], p3[0], y(p3), p3[1], col, LAYER.plain);
+}
+
+function fillPoly(sheet: Sheet, ring: XY[], elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, lift: number, col: [number, number, number], layer: number, keep: (x: number, z: number) => boolean): void {
+  const tris = THREE.ShapeUtils.triangulateShape(ring.map((p) => new THREE.Vector2(p[0], p[1])), []);
+  for (const t of tris) {
+    const [a, b, c] = t.map((i) => ring[i]);
+    const mx = (a[0] + b[0] + c[0]) / 3, mz = (a[1] + b[1] + c[1]) / 3;
+    if (!keep(mx, mz)) continue;
+    sheet.tri(a[0], heightAt(elev, x0, z0, a[0], a[1]) + lift, a[1], b[0], heightAt(elev, x0, z0, b[0], b[1]) + lift, b[1], c[0], heightAt(elev, x0, z0, c[0], c[1]) + lift, c[1], col, layer);
+  }
+}
+
+function boundsOf(ring: XY[]): [number, number, number, number] {
+  let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+  for (const [x, z] of ring) { x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x); z1 = Math.max(z1, z); }
+  return [x0, z0, x1, z1];
+}
+
+function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, roads: RoadField): Part[] {
+  const out: Part[] = [];
+  for (const b of parsed.buildings) {
+    const ring = orient(b.ring, true);
+    if (ring.length < 3 || Math.abs(signedArea(ring)) < 12) continue;
+    const c = centroid(ring);
+    if (Math.abs(c[0]) > HALF - 8 || Math.abs(c[1]) > HALF - 8) continue;
+    let base = Infinity;
+    for (const [x, z] of ring) base = Math.min(base, heightAt(elev, x0, z0, x, z));
+    const h = b.h || ((b.n || 0) * 3.1) || (ringArea(ring) < 60 ? 3.2 : 6.5);
+    const town = ["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "roof"].includes(b.cls) || !!b.shop;
+    const shape = (b.roofShape || "").toLowerCase();
+    const gable = !town && shape !== "flat" || ["gable", "gabled", "hip", "hipped"].includes(shape);
+    const e = base + (gable ? Math.max(2.4, h * 0.72) : h);
+    const r = base + (gable ? Math.max(3.4, h * 1.15) : h);
+    const f: number[] = [];
+    for (let i = 0; i < ring.length; i++) {
+      const p = ring[i], q = ring[(i + 1) % ring.length];
+      const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2;
+      const dx = q[0] - p[0], dz = q[1] - p[1], L = Math.hypot(dx, dz) || 1;
+      const nx = dz / L, nz = -dx / L;
+      let front = 0;
+      for (let d = 2; d <= 26; d += 2) {
+        const x = mx + nx * d, z = mz + nz * d;
+        if (onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)) { front = 1; break; }
+        if (parsed.lots.some((lot) => pointInRing(x, z, lot))) { front = 1; break; }
+      }
+      const ground = heightAt(elev, x0, z0, mx + nx * 0.5, mz + nz * 0.5);
+      f.push(front, Math.min(0, base - 1), ground);
+    }
+    const part: Part = {
+      id: b.id, p: ring.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]),
+      y: round2(base), t: gable ? (shape.startsWith("hip") ? "hip" : "gable") : "flat",
+      a: primaryAxis(ring), e: round2(e), r: round2(r), g: round2(Math.min(base + 0.2, e - 2.1)), f,
+      c: b.cls, name: b.name, brand: b.brand, amenity: b.amenity, shop: b.shop || b.amenity ? 1 : 0,
+      mat: b.material, wc: hex(b.colour), rc: hex(b.roofColour), n: b.n ?? undefined, office: b.office, cuisine: b.cuisine,
+    };
+    if (b.holes.length) part.h = b.holes.map((hole) => orient(hole, false).flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]));
+    out.push(part);
+  }
+  return out;
+}
+
+function ringArea(ring: XY[]): number {
+  return Math.abs(signedArea(ring));
+}
+const round2 = (v: number) => Math.round(v * 100) / 100;
+function hex(c?: string): string | undefined {
+  if (!c) return undefined;
+  const named: Record<string, string> = { red: "8a3a32", brown: "6b4a32", grey: "8a8a86", gray: "8a8a86", white: "d8d4cc", black: "2a2a2a", beige: "cbbfa8", tan: "c4b496" };
+  const s = c.trim().toLowerCase();
+  if (named[s]) return named[s];
+  if (s.startsWith("#") && s.length === 7) return s.slice(1);
+  return undefined;
+}
+
+function placeFurniture(parsed: LiveParsed, roads: RoadField): FurnitureData {
+  const driveRoads = parsed.roads.filter((r) => DRIVE.has(r.kind) && lineLength(r.line) > 4);
+  const clear = (x: number, z: number) => !onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
+    && driveRoads.every((r) => closestOnLine(x, z, r.line).d >= r.width / 2 + 0.18);
+  const place = (x: number, z: number, face = false): { x: number; z: number; heading: number } | null => {
+    if (!driveRoads.length) return { x, z, heading: 0 };
+    let best = driveRoads[0], hit = closestOnLine(x, z, best.line);
+    for (const r of driveRoads) {
+      const h = closestOnLine(x, z, r.line);
+      if (h.d < hit.d) { best = r; hit = h; }
+    }
+    const nx = -hit.tz, nz = hit.tx;
+    const half = best.width / 2, sw = best.sidewalk || 1.8;
+    const dist = Math.min(Math.max(half + 0.9, half + 0.35), half + Math.max(sw, 1.6) - 0.3);
+    const sideDot = (x - hit.x) * nx + (z - hit.z) * nz;
+    const side = sideDot > 0.35 ? 1 : -1;
+    const heading = face ? headingOf(-hit.tx, -hit.tz) : headingOf(hit.tx, hit.tz);
+    for (const extra of [0, 0.4, 0.8, 1.3, 1.9, 2.6, 3.4]) {
+      for (const s of [side, -side]) {
+        const px = hit.x + nx * s * (dist + extra), pz = hit.z + nz * s * (dist + extra);
+        if (clear(px, pz)) return { x: round2(px), z: round2(pz), heading };
+      }
+    }
+    return null;
+  };
+
+  const junctions: NonNullable<FurnitureData["junctions"]> = [];
+  const seen = new Set<string>();
+  for (const r of driveRoads) {
+    for (const end of [r.line[0], r.line[r.line.length - 1]]) {
+      const hits = driveRoads.filter((o) => closestOnLine(end[0], end[1], o.line).d < 1.2);
+      const names = [...new Set(hits.map((h) => h.name).filter(Boolean))];
+      if (hits.length < 2 || !names.length) continue;
+      const key = `${end[0].toFixed(1)},${end[1].toFixed(1)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const placed = place(end[0], end[1]);
+      if (!placed) continue;
+      junctions.push({
+        ...placed, names: names.slice(0, 2),
+        blades: hits.filter((h) => h.name).slice(0, 2).map((h) => {
+          const d = closestOnLine(end[0], end[1], h.line);
+          return { name: h.name, dir: [d.tx, d.tz] as [number, number] };
+        }),
+      });
+    }
+  }
+  const marks = parsed.marks.flatMap((m) => {
+    if (m.kind === "crossing") return [m];
+    const p = place(m.x, m.z, m.kind === "stop" || m.kind === "signal");
+    return p ? [{ ...m, ...p }] : [];
+  });
+  const lamps = parsed.lamps.flatMap(([x, z]) => { const p = place(x, z); return p ? [[p.x, p.z] as [number, number]] : []; });
+  if (lamps.length < 3) for (const j of junctions) lamps.push([j.x, j.z]);
+  const benches = parsed.benches.flatMap(([x, z]) => { const p = place(x, z); return p ? [[p.x, p.z] as [number, number]] : []; });
+  const drive: number[][][] = [];
+  // Compact carriageway rings from buffered roads, used by validation and debugging.
+  for (const r of driveRoads) for (const ring of bufferLine(r.line, r.width / 2)) drive.push(ring.map(([x, z]) => [round2(x), round2(z)]));
+  return { junctions, marks, lamps, benches, drive };
+}
+
+function headingOf(dx: number, dz: number): number {
+  return Math.round((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360;
+}
+
+function placeTrees(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, roads: RoadField, parts: Part[]): { x: number; z: number; y: number; h: number; r: number; ever: boolean }[] {
+  const trees = parsed.trees.map(([x, z]) => ({ x, z, y: heightAt(elev, x0, z0, x, z), h: 8, r: 3.2, ever: false }));
+  const blocked = (x: number, z: number) => onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
+    || onMask(roads.walk, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
+    || parts.some((p) => pointInRing(x, z, ringOf(p)));
+  for (const park of parsed.parks) {
+    const [a, b, c, d] = boundsOf(park);
+    for (let x = a + 4; x < c; x += 9) for (let z = b + 4; z < d; z += 9) {
+      if (!pointInRing(x, z, park) || blocked(x, z)) continue;
+      trees.push({ x, z, y: heightAt(elev, x0, z0, x, z), h: 7 + ((x * 13 + z * 7) % 5), r: 2.8, ever: false });
+    }
+  }
+  return trees.filter((t) => !blocked(t.x, t.z) && Math.abs(t.x) < HALF - 4 && Math.abs(t.z) < HALF - 4);
+}
+
+function ringOf(p: Part): XY[] {
+  const r: XY[] = [];
+  for (let i = 0; i < p.p.length; i += 2) r.push([p.p[i] / 100, p.p[i + 1] / 100]);
+  return r;
+}
+
+function packWorld(
+  lat: number, lon: number,
+  elev: { h: Float32Array; cols: number; rows: number; base: number },
+  parsed: LiveParsed, roads: RoadField,
+  lots: { lots: Sheet; paint: Sheet; mask: Uint8Array },
+  parts: Part[], furniture: FurnitureData,
+  trees: { x: number; z: number; y: number; h: number; r: number; ever: boolean }[],
+): BuiltWorld {
+  const x0 = -HALF, z0 = -HALF;
+  const ground = new Sheet();
+  emitMask(ground, roads.drive, elev, x0, z0, ROAD_Z, COL.road, LAYER.asphalt);
+  emitMask(ground, roads.walk, elev, x0, z0, WALK_Z, COL.walk, LAYER.concrete);
+  // lots already triangulated
+  const cover = new Uint8Array(elev.cols * elev.rows);
+  for (let i = 0; i < cover.length; i++) cover[i] = roads.drive[i] || roads.walk[i] || lots.mask[i] ? 2 : 0;
+
+  const tiles: Record<string, Pack<TileMeta>> = {};
+  for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
+    const tx0 = x0 + i * TILE, tz0 = z0 + j * TILE;
+    const hh = sliceGrid(elev.h, elev.cols, i * (TILE / STEP), j * (TILE / STEP), TILE / STEP + 1, TILE / STEP + 1, 50);
+    const cv = sliceGridU8(cover, elev.cols, i * (TILE / STEP), j * (TILE / STEP), TILE / STEP + 1, TILE / STEP + 1);
+    const col = solidColour(TILE / STEP / 4 + 1);
+    const rows: TileMeta["ground"] = [];
+    const arrays: Record<string, Int16Array | Uint8Array | Uint32Array | Int32Array> = { h: hh, cover: cv, ...col };
+    let v0 = 0, i0 = 0;
+    const ps: Int16Array[] = [], as: Uint8Array[] = [], ix: Uint32Array[] = [];
+    for (let cj = 0; cj < TILE / 128; cj++) for (let ci = 0; ci < TILE / 128; ci++) {
+      const cx0 = tx0 + ci * 128, cz0 = tz0 + cj * 128;
+      for (const [name, a, b] of [["ground", ground, lots.lots], ["paint", lots.paint, new Sheet()]] as const) {
+        const sheet = chunkSheet(a, b, cx0, cz0, 128);
+        if (!sheet.idx.length) continue;
+        rows.push([name, sheet.ox, sheet.oz, v0, sheet.pos.length / 3, i0, sheet.idx.length]);
+        ps.push(sheet.pos); as.push(sheet.attr); ix.push(sheet.idx.map((v) => v + v0));
+        v0 += sheet.pos.length / 3; i0 += sheet.idx.length;
+      }
+    }
+    if (ps.length) {
+      arrays.p = planar16(concatI16(ps), 3);
+      arrays.a = planar8(concatU8(as), 5);
+      arrays.i = concatU32(ix);
+    }
+    const buildings = parts.filter((p) => {
+      const c = centroid(ringOf(p));
+      return c[0] >= tx0 && c[0] < tx0 + TILE && c[1] >= tz0 && c[1] < tz0 + TILE;
+    });
+    tiles[`${i}_${j}`] = packOf({ ground: rows, buildings, fences: [], markers: [] }, arrays, {
+      h: [TILE / STEP + 1, TILE / STEP + 1], cover: [TILE / STEP + 1, TILE / STEP + 1],
+      r: [TILE / STEP / 4 + 1, TILE / STEP / 4 + 1], g: [TILE / STEP / 4 + 1, TILE / STEP / 4 + 1],
+      b: [TILE / STEP / 4 + 1, TILE / STEP / 4 + 1], w: [TILE / STEP / 4 + 1, TILE / STEP / 4 + 1],
+      ...(arrays.p ? { p: [3, arrays.p.length / 3], a: [5, arrays.a.length / 5], i: [1, arrays.i.length] } : {}),
+    });
+  }
+
+  const coarseH = downsample(elev.h, elev.cols, elev.rows, 8, 10);
+  const coarseC = solidColour(Math.ceil(elev.cols / 4));
+  const look = lookOf(lat, lon);
+  const start = pickStart(parsed);
+  const furnitureLamps = (furniture.lamps ?? []).map((p) => Array.isArray(p) ? p : [p.x, p.z] as [number, number]);
+  const woods: Record<string, Pack> = {};
+  const woodKey = "0_0";
+  const tv = new Int16Array(trees.length * 6);
+  trees.forEach((t, i) => {
+    tv[i] = Math.round(t.x * 5); tv[trees.length + i] = Math.round(t.z * 5); tv[2 * trees.length + i] = Math.round(t.y * 10);
+    tv[3 * trees.length + i] = Math.round(t.h * 5); tv[4 * trees.length + i] = Math.round(t.r * 10); tv[5 * trees.length + i] = t.ever ? 1 : 0;
+  });
+  woods[woodKey] = packOf({}, { v: tv }, { v: [6, trees.length] });
+
+  const geo = geoPoly(lat, lon, x0, z0, HALF, HALF);
+  const basePack = packOf({
+    x0, z0, step: STEP, scale: 0.02, cols: elev.cols, rows: elev.rows, tile: TILE, coarse: 0.1,
+    geo, woods: [[0, 0]], kind: "live", lat, lon, base: elev.base,
+    square: { lamps: furnitureLamps.slice(0, 80), trees: [], flagpole: [0, 0], furniture },
+  }, { h: coarseH, ...coarseC }, {
+    h: [Math.ceil(elev.rows / 8), Math.ceil(elev.cols / 8)],
+    r: [Math.ceil(elev.rows / 4), Math.ceil(elev.cols / 4)],
+    g: [Math.ceil(elev.rows / 4), Math.ceil(elev.cols / 4)],
+    b: [Math.ceil(elev.rows / 4), Math.ceil(elev.cols / 4)],
+    w: [Math.ceil(elev.rows / 4), Math.ceil(elev.cols / 4)],
+  }) as Pack<BaseMeta>;
+
+  return {
+    lat, lon, base: elev.base, look, tz: tzOf(lon), name: "Live drop-in", region: `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`,
+    basePack, tiles, woods, furniture, start,
+  };
+}
+
+function emitMask(sheet: Sheet, mask: Uint8Array, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, lift: number, col: [number, number, number], layer: number): void {
+  for (let j = 0; j < elev.rows - 1; j++) for (let i = 0; i < elev.cols - 1; i++) {
+    const k = j * elev.cols + i;
+    if (!(mask[k] || mask[k + 1] || mask[k + elev.cols] || mask[k + elev.cols + 1])) continue;
+    const x = x0 + i * STEP, z = z0 + j * STEP;
+    const y = (ii: number, jj: number) => elev.h[jj * elev.cols + ii] + lift;
+    sheet.tri(x, y(i, j), z, x, y(i, j + 1), z + STEP, x + STEP, y(i + 1, j), z, col, layer);
+    sheet.tri(x + STEP, y(i + 1, j), z, x, y(i, j + 1), z + STEP, x + STEP, y(i + 1, j + 1), z + STEP, col, layer);
+  }
+}
+
+function chunkSheet(a: Sheet, b: Sheet, tx0: number, tz0: number, tile: number): { ox: number; oz: number; pos: Int16Array; attr: Uint8Array; idx: Uint32Array } {
+  const ox = tx0 + tile / 2, oz = tz0 + tile / 2;
+  const pos: number[] = [], attr: number[] = [], idx: number[] = [];
+  const take = (s: Sheet) => {
+    for (let t = 0; t < s.t.length; t += 3) {
+      const ids = [s.t[t], s.t[t + 1], s.t[t + 2]];
+      const cx = ids.reduce((n, i) => n + s.v[i * 3], 0) / 3;
+      const cz = ids.reduce((n, i) => n + s.v[i * 3 + 2], 0) / 3;
+      if (cx < tx0 || cz < tz0 || cx >= tx0 + tile || cz >= tz0 + tile) continue;
+      const base = pos.length / 3;
+      for (const i of ids) {
+        pos.push(Math.round((s.v[i * 3] - ox) * 100), Math.round(s.v[i * 3 + 1] * 100), Math.round((s.v[i * 3 + 2] - oz) * 100));
+        attr.push(s.f[i * 5], s.f[i * 5 + 1], s.f[i * 5 + 2], s.f[i * 5 + 3], s.f[i * 5 + 4]);
+      }
+      idx.push(base, base + 1, base + 2);
+    }
+  };
+  take(a); take(b);
+  return { ox, oz, pos: Int16Array.from(pos), attr: Uint8Array.from(attr), idx: Uint32Array.from(idx) };
+}
+
+function sliceGrid(h: Float32Array, cols: number, i0: number, j0: number, w: number, ht: number, scale: number): Int32Array {
+  const out = new Int32Array(w * ht);
+  for (let j = 0; j < ht; j++) for (let i = 0; i < w; i++) out[j * w + i] = Math.round(h[(j0 + j) * cols + (i0 + i)] * scale);
+  return out;
+}
+function sliceGridU8(h: Uint8Array, cols: number, i0: number, j0: number, w: number, ht: number): Uint8Array {
+  const out = new Uint8Array(w * ht);
+  for (let j = 0; j < ht; j++) for (let i = 0; i < w; i++) out[j * w + i] = h[(j0 + j) * cols + (i0 + i)];
+  return out;
+}
+function downsample(h: Float32Array, cols: number, rows: number, step: number, scale: number): Int32Array {
+  const C = Math.ceil(cols / step), R = Math.ceil(rows / step);
+  const out = new Int32Array(C * R);
+  for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) out[j * C + i] = Math.round(h[Math.min(rows - 1, j * step) * cols + Math.min(cols - 1, i * step)] * scale);
+  return out;
+}
+function solidColour(n: number): { r: Uint8Array; g: Uint8Array; b: Uint8Array; w: Uint8Array } {
+  const r = new Uint8Array(n * n), g = new Uint8Array(n * n), b = new Uint8Array(n * n), w = new Uint8Array(n * n);
+  r.fill(92); g.fill(118); b.fill(62);
+  return { r, g, b, w };
+}
+function concatI16(parts: Int16Array[]): Int16Array {
+  const n = parts.reduce((a, p) => a + p.length, 0), o = new Int16Array(n);
+  let k = 0; for (const p of parts) { o.set(p, k); k += p.length; } return o;
+}
+function concatU8(parts: Uint8Array[]): Uint8Array {
+  const n = parts.reduce((a, p) => a + p.length, 0), o = new Uint8Array(n);
+  let k = 0; for (const p of parts) { o.set(p, k); k += p.length; } return o;
+}
+function concatU32(parts: Uint32Array[]): Uint32Array {
+  const n = parts.reduce((a, p) => a + p.length, 0), o = new Uint32Array(n);
+  let k = 0; for (const p of parts) { o.set(p, k); k += p.length; } return o;
+}
+function planar16(src: Int16Array, rows: number): Int16Array {
+  const n = src.length / rows, o = new Int16Array(src.length);
+  for (let i = 0; i < n; i++) for (let r = 0; r < rows; r++) o[r * n + i] = src[i * rows + r];
+  return o;
+}
+function planar8(src: Uint8Array, rows: number): Uint8Array {
+  const n = src.length / rows, o = new Uint8Array(src.length);
+  for (let i = 0; i < n; i++) for (let r = 0; r < rows; r++) o[r * n + i] = src[i * rows + r];
+  return o;
+}
+
+function packOf<M>(meta: M, arrays: Record<string, Float32Array | Uint32Array | Int16Array | Uint16Array | Uint8Array | Int8Array | Int32Array>, shapes: Record<string, number[]>): Pack<M> {
+  return { meta, arrays, shapes };
+}
+
+function geoPoly(lat: number, lon: number, x0: number, z0: number, x1: number, z1: number): [number[], number[]] {
+  // Linear local frame is enough for a 1 km live patch.
+  const dLat = 1 / 110540, dLon = 1 / (111320 * Math.cos((lat * Math.PI) / 180));
+  void x0; void z0; void x1; void z1;
+  return [
+    [lat, 0, -dLat * 1000, 0, 0, 0],
+    [lon, dLon * 1000, 0, 0, 0, 0],
+  ];
+}
+
+function pickStart(parsed: LiveParsed): { x: number; z: number; heading: number } {
+  const named = parsed.roads.filter((r) => r.name && DRIVE.has(r.kind));
+  const r = named.sort((a, b) => closestOnLine(0, 0, a.line).d - closestOnLine(0, 0, b.line).d)[0] ?? parsed.roads[0];
+  if (!r) return { x: 0, z: 0, heading: 0 };
+  const mid = r.line[Math.floor(r.line.length / 2)];
+  const hit = closestOnLine(mid[0], mid[1], r.line);
+  return { x: hit.x, z: hit.z, heading: headingOf(hit.tx, hit.tz) };
+}
+
+export function lookOf(lat: number, lon: number): BuiltWorld["look"] {
+  if (lat < 38 && lon < -102) return "adobe";
+  if (lon > -80 && lat > 38) return "brick";
+  if (lon < -120 && lat > 36) return "clapboard";
+  return "mixed";
+}
+
+export function tzOf(lon: number): string {
+  if (lon < -130) return "America/Anchorage";
+  if (lon < -115) return "America/Los_Angeles";
+  if (lon < -100) return "America/Denver";
+  if (lon < -85) return "America/Chicago";
+  return "America/New_York";
+}
+
+export function inUsa(lat: number, lon: number): boolean {
+  if (lat > 49.4 || lat < 24.4 || lon > -66.8 || lon < -124.8) {
+    // Alaska and Hawaii
+    if (lat > 51 && lat < 72 && lon < -129 && lon > -170) return true;
+    if (lat > 18.8 && lat < 22.4 && lon < -154.7 && lon > -160.3) return true;
+    return false;
+  }
+  return true;
+}
