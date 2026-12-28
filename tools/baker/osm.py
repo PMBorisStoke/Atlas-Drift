@@ -234,9 +234,9 @@ def spring_kind(t):
     name = t.get("name") or ""
     if (t.get("natural") == "geyser" or t.get("geyser")) and not (("spring" in name.lower() or "pool" in name.lower()) and "geyser" not in name.lower()):
         return "geyser"
-    if t.get("natural") in ("hot_spring", "thermal") or t.get("water") == "hot_spring":
+    if t.get("natural") in ("hot_spring", "thermal") or t.get("water") == "hot_spring" or t.get("spring:type") == "hot":
         return "hot_spring"
-    if t.get("natural") == "water" and any(word in name.lower() for word in ("spring", "prismatic", "geyser")):
+    if t.get("natural") == "water" and (any(word in name.lower() for word in ("spring", "prismatic", "geyser")) or t.get("spring:type") == "hot"):
         return "hot_spring"
     return None
 
@@ -256,8 +256,10 @@ def landmark_of(t):
         kind = "fountain"
     if not kind:
         return None
-    h = parse_len(t.get("height")) or (8 if kind == "obelisk" else 2.2 if kind == "fountain" else 3.4 if kind == "statue" else 4.2)
-    return {"kind": kind, "h": h, "name": t.get("name"), "form": art or t.get("memorial") or t.get("monument")}
+    named = (t.get("name") or "").lower()
+    h = parse_len(t.get("height")) or (16 if "flamingo" in named else 10 if "cloud gate" in named else 8 if kind == "obelisk" else 2.2 if kind == "fountain" else 3.4 if kind == "statue" else 4.2)
+    raw = t.get("colour") or t.get("artwork:colour")
+    return {"kind": kind, "h": h, "name": t.get("name"), "form": art or t.get("memorial") or t.get("monument"), "material": t.get("material"), "colour": raw}
 
 
 def tagged_sides(t):

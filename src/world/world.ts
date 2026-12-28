@@ -95,6 +95,7 @@ export class World implements Ground {
         if (sq.furniture?.thermal?.length) {
           await applyLiveGeyserPlans(sq.furniture.thermal);
           this.thermal = new Thermal(sq.furniture.thermal, (px, pz) => this.heightAt(px, pz, 1e6));
+          if (new URLSearchParams(location.search).has("erupt")) this.thermal.eruptNow();
           this.scene.add(this.thermal.group);
         }
       }

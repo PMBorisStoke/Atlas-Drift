@@ -40,7 +40,7 @@ export interface LiveParsed {
   trees: { x: number; z: number; h?: number; species?: string; leaf?: string }[];
   fences: { kind: "rail" | "stone" | "iron"; line: XY[] }[];
   cover: { kind: CoverKind; ring: XY[] }[];
-  landmarks: { kind: string; x: number; z: number; h: number; name?: string; form?: string }[];
+  landmarks: { kind: string; x: number; z: number; h: number; name?: string; form?: string; material?: string; colour?: string }[];
   waters: { kind: string; line: XY[]; width: number }[];
   falls: { x: number; z: number; h: number | null; name?: string }[];
   springs: { kind: "hot_spring" | "geyser"; x: number; z: number; name?: string; r?: number }[];
@@ -221,7 +221,7 @@ function signMark(raw: string, x: number, z: number, tags: Record<string, string
   return { kind: "sign", x, z, text: raw.slice(0, 18) };
 }
 
-function landmarkOf(t: Record<string, string>): { kind: string; h: number; name?: string; form?: string } | null {
+function landmarkOf(t: Record<string, string>): { kind: string; h: number; name?: string; form?: string; material?: string; colour?: string } | null {
   const art = t.artwork_type || "";
   let kind = "";
   if (t.tourism === "artwork" || art) kind = art === "statue" || art === "sculpture" ? "statue" : "sculpture";
@@ -230,14 +230,17 @@ function landmarkOf(t: Record<string, string>): { kind: string; h: number; name?
   else if (t.amenity === "fountain") kind = "fountain";
   else if (t.man_made === "tower" && /obelisk|monument/i.test(t.name || "")) kind = "obelisk";
   if (!kind) return null;
-  const h = parseLen(t.height) || (kind === "obelisk" ? 8 : kind === "fountain" ? 2.2 : kind === "statue" ? 3.4 : 4.2);
-  return { kind, h, name: t.name, form: art || t.memorial || t.monument || undefined };
+  const named = (t.name || "").toLowerCase();
+  const h = parseLen(t.height) || (named.includes("flamingo") ? 16 : named.includes("cloud gate") ? 10 : kind === "obelisk" ? 8 : kind === "fountain" ? 2.2 : kind === "statue" ? 3.4 : 4.2);
+  const raw = t.colour || t["artwork:colour"];
+  const hex = colourHex(raw);
+  return { kind, h, name: t.name, form: art || t.memorial || t.monument || undefined, material: t.material, colour: hex ? `#${hex}` : raw };
 }
 
 function springKind(t: Record<string, string>): "hot_spring" | "geyser" | null {
   if ((t.natural === "geyser" || t.geyser) && !(/\b(spring|pool)\b/i.test(t.name || "") && !/geyser/i.test(t.name || ""))) return "geyser";
-  if (t.natural === "hot_spring" || t.natural === "thermal" || t.water === "hot_spring") return "hot_spring";
-  if (t.natural === "water" && /spring|prismatic|geyser/i.test(t.name || "")) return "hot_spring";
+  if (t.natural === "hot_spring" || t.natural === "thermal" || t.water === "hot_spring" || t["spring:type"] === "hot") return "hot_spring";
+  if (t.natural === "water" && (/spring|prismatic|geyser/i.test(t.name || "") || t["spring:type"] === "hot")) return "hot_spring";
   return null;
 }
 

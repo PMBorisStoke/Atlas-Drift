@@ -32,6 +32,14 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     if town is not None and not town.is_empty:
         shapely.prepare(town)
         mask |= shapely.contains_xy(town.buffer(1.2), gx, gz)
+    paths = [r["geom"].buffer(max(2.2, (r.get("width") or 1.6) / 2 + 2.0)) for r in parsed.get("roads") or [] if r.get("kind") in ("path", "footway", "cycleway", "bridleway", "steps") or r.get("boardwalk")]
+    if paths:
+        walk = shapely.unary_union(paths)
+        shapely.prepare(walk)
+        mask |= shapely.contains_xy(walk, gx, gz)
+    for lm in parsed.get("landmarks") or []:
+        keep = 11.0 if lm.get("kind") == "fountain" else 4.2 if lm.get("kind") in ("statue", "sculpture", "monument", "memorial") else 2.4
+        mask |= (gx - lm["x"]) ** 2 + (gz - lm["z"]) ** 2 < keep ** 2
     h[mask] = 0
     h = np.clip(h, 0, 45)
     med = ndi.median_filter(h, 3)
@@ -81,6 +89,10 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
         trees.append((x, z, min(ht, 22), max(rad, 0.2 * min(ht, 22) + 1.2), kind))
     for x, z, species, leaf in parsed.get("trees") or []:
         if town is not None and not town.is_empty and town.buffer(1.2).contains(shapely.Point(x, z)):
+            continue
+        if any(r.get("kind") in ("path", "footway", "cycleway", "bridleway", "steps") and r["geom"].distance(shapely.Point(x, z)) < 3.2 for r in parsed.get("roads") or []):
+            continue
+        if any((lm["x"] - x) ** 2 + (lm["z"] - z) ** 2 < (11.0 if lm.get("kind") == "fountain" else 4.2 if lm.get("kind") in ("statue", "sculpture", "monument", "memorial") else 2.4) ** 2 for lm in parsed.get("landmarks") or []):
             continue
         ht, rad = (5.4, 2.4) if southwest(lat, lon) else (8.0, 3.0)
         kind = species_kind(species, leaf, lat, lon, x, z)

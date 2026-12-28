@@ -218,6 +218,9 @@ async function start(): Promise<void> {
       view, world, walker,
       shot: async (x: number, z: number, dir: number, pitch: number, hour: number | null, y?: number) => {
         settings.hour = hour;
+        // Still captures do not stream tiles, and furniture waits for every live tile.
+        for (const [tx, tz] of [[-256, -256], [256, -256], [-256, 256], [256, 256], [x, z]] as const) await world.ready(tx, tz);
+        for (let i = 0; i < 80 && !world.furniture; i++) { world.update(x, z); await new Promise((r) => setTimeout(r, 40)); }
         await world.ready(x, z);
         for (let i = 0; i < 40; i++) { world.update(x, z); await new Promise((r) => setTimeout(r, 15)); }
         const spot = world.snapWalk(x, z);
