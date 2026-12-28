@@ -17,7 +17,7 @@ export interface LiveRoad {
   walkLeft: boolean; walkRight: boolean; sidewalkLeft: number; sidewalkRight: number;
   service: string; oneway: boolean; line: XY[]; footway: string;
   lanes: number; markings: boolean; kerb: boolean;
-  bridge: boolean; layer: number;
+  bridge: boolean; boardwalk: boolean; layer: number;
   surface: string; maxspeed: string; ref: string;
 }
 export interface LiveBuilding {
@@ -86,6 +86,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
         lanes, markings: t.lane_markings !== "no" && (lanes >= 2 || ["primary", "secondary", "tertiary"].includes(kind)),
         kerb: t.kerb !== "no" && t.kerb !== "none",
         bridge: t.bridge === "yes" || t.bridge === "true" || t.bridge === "boardwalk",
+        boardwalk: t.bridge === "boardwalk" || t.surface === "wood" || t.surface === "boardwalk" || t.footway === "boardwalk",
         layer: Number.isFinite(Number(t.layer)) ? Number(t.layer) : 0,
         surface: t.surface || "", maxspeed: t.maxspeed || "", ref: t.ref || "",
       };
@@ -226,7 +227,7 @@ function landmarkOf(t: Record<string, string>): { kind: string; h: number; name?
 }
 
 function springKind(t: Record<string, string>): "hot_spring" | "geyser" | null {
-  if (t.natural === "geyser" || t.geyser) return "geyser";
+  if ((t.natural === "geyser" || t.geyser) && !(/\b(spring|pool)\b/i.test(t.name || "") && !/geyser/i.test(t.name || ""))) return "geyser";
   if (t.natural === "hot_spring" || t.natural === "thermal" || t.water === "hot_spring") return "hot_spring";
   if (t.natural === "water" && /spring|prismatic|geyser/i.test(t.name || "")) return "hot_spring";
   return null;
@@ -304,7 +305,8 @@ function urbanEvidence(road: LiveRoad, tagged: LiveRoad[], mapped: LiveRoad[]): 
 function parseLen(v?: string): number | null {
   if (!v) return null;
   const n = parseFloat(v);
-  return Number.isFinite(n) && n > 0 ? n : null;
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return /ft|feet|'/i.test(v) ? n * 0.3048 : n;
 }
 
 function buildingFrom(id: string, ring: XY[], holes: XY[][], t: Record<string, string>): LiveBuilding {

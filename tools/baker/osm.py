@@ -69,6 +69,7 @@ def parse(osm: dict, world) -> dict:
                 "sidewalk_left": 0, "sidewalk_right": 0, "tags": t,
                 "footway": t.get("footway") or "",
                 "bridge": t.get("bridge") in ("yes", "true", "1", "boardwalk") or t.get("man_made") == "bridge",
+                "boardwalk": t.get("bridge") == "boardwalk" or t.get("surface") in ("wood", "boardwalk") or t.get("footway") == "boardwalk",
                 "layer": int(layer_s) if layer_s.lstrip("-").isdigit() else 0,
                 "geom": g, "oneway": t.get("oneway") in ("yes", "true", "1"),
                 "service": t.get("service") or "",
@@ -78,6 +79,18 @@ def parse(osm: dict, world) -> dict:
             g = to_line(pts)
             if g is not None and g.intersects(world):
                 waters.append({"kind": t["waterway"], "geom": g, "width": parse_len(t.get("width")) or (12 if t["waterway"] == "river" else 8 if t["waterway"] == "canal" else 3.2)})
+        if t.get("waterway") == "waterfall":
+            g = to_line(pts)
+            if g is not None and g.intersects(world):
+                mid = g.interpolate(0.5, normalized=True)
+                falls.append({"x": float(mid.x), "z": float(mid.y), "h": parse_len(t.get("height")), "name": t.get("name")})
+        spring = spring_kind(t)
+        if spring:
+            g = to_poly(pts) or to_line(pts)
+            if g is not None and g.intersects(world):
+                c = g.centroid
+                radius = max(2.2, min(70.0, (g.area / 3.1416) ** 0.5)) if g.geom_type == "Polygon" else None
+                springs.append({"kind": spring, "x": float(c.x), "z": float(c.y), "name": t.get("name"), **({"r": radius} if radius else {})})
         lm = landmark_of(t)
         if lm and not t.get("building"):
             g = to_poly(pts) or to_line(pts)
@@ -179,8 +192,9 @@ def parse(osm: dict, world) -> dict:
             landmarks.append({**lm, "x": x, "z": z})
         if t.get("waterway") == "waterfall":
             falls.append({"x": x, "z": z, "h": parse_len(t.get("height")), "name": t.get("name")})
-        if t.get("natural") in ("geyser", "hot_spring"):
-            springs.append({"kind": t["natural"], "x": x, "z": z, "name": t.get("name")})
+        spring = spring_kind(t)
+        if spring:
+            springs.append({"kind": spring, "x": x, "z": z, "name": t.get("name")})
         shop_name = (t.get("name") or t.get("brand") or "").strip()
         if shop_name and (t.get("shop") or t.get("amenity") in ("restaurant", "cafe", "fast_food", "bank", "pharmacy")):
             shops.append({"x": x, "z": z, "name": shop_name})
@@ -202,6 +216,17 @@ def parse(osm: dict, world) -> dict:
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
                 marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees,
                 landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops)
+
+
+def spring_kind(t):
+    name = t.get("name") or ""
+    if (t.get("natural") == "geyser" or t.get("geyser")) and not (("spring" in name.lower() or "pool" in name.lower()) and "geyser" not in name.lower()):
+        return "geyser"
+    if t.get("natural") in ("hot_spring", "thermal") or t.get("water") == "hot_spring":
+        return "hot_spring"
+    if t.get("natural") == "water" and any(word in name.lower() for word in ("spring", "prismatic", "geyser")):
+        return "hot_spring"
+    return None
 
 
 def landmark_of(t):

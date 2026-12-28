@@ -4,9 +4,10 @@ import { finish, Mat, MeshBuilder } from "../render/mesh";
 import type { ThermalSpot } from "./furniture";
 
 const STONE = finish(Mat.Rock, "#c4b49a");
-const POOL = finish(Mat.Plain, "#3f8f86");
+const POOL = finish(Mat.Plain, "#2f7f8c");
 const RIM = finish(Mat.Plain, "#d08a3a");
-const WATER = finish(Mat.Plain, "#d7eef2");
+const WATER = finish(Mat.Plain, "#e7f6f8");
+const FOAM = finish(Mat.Plain, "#f4fbfc");
 
 /** Pools, geyser cones, steam and eruptions. Eruption phase uses real clock time. */
 export class Thermal {
@@ -19,16 +20,15 @@ export class Thermal {
     for (const spot of spots) {
       const y = height(spot.x, spot.z);
       if (spot.kind === "waterfall") {
-        const drop = Math.max(4, Math.min(460, spot.h));
-        m.box([spot.x, y - drop / 2, spot.z], [1, 0, 0], [0, 0, 1], Math.min(18, 4 + drop * 0.08), drop, 0.45, WATER);
-        this.steam.push(mist(spot.x, y - drop + 1.2, spot.z, 18, 2.4));
+        this.addFall(m, spot, height);
         continue;
       }
       const radius = spot.r ?? (spot.kind === "geyser" ? 2.4 : 4.2);
-      const cone = spot.kind === "geyser" ? 1.35 : 0.28;
-      m.lathe([spot.x, y, spot.z], [[radius, 0], [radius * 0.78, cone * 0.7], [radius * 0.42, cone]], spot.kind === "geyser" ? STONE : RIM, 16);
-      m.lathe([spot.x, y + cone * 0.55, spot.z], [[radius * 0.34, 0], [radius * 0.34, 0.05]], POOL, 16);
-      this.steam.push(mist(spot.x, y + cone + 0.4, spot.z, spot.kind === "geyser" ? 14 : 18, spot.kind === "geyser" ? 2.2 : 3.2));
+      const cone = spot.kind === "geyser" ? 1.35 : 0.22;
+      const rim = spot.kind === "geyser" ? STONE : RIM;
+      m.lathe([spot.x, y, spot.z], [[radius, 0], [radius * 0.92, cone * 0.45], [radius * (spot.kind === "geyser" ? 0.42 : 0.86), cone]], rim, 16);
+      m.lathe([spot.x, y + cone * 0.35, spot.z], [[radius * 0.78, 0], [radius * 0.78, 0.05]], POOL, 16);
+      this.steam.push(mist(spot.x, y + cone + 0.4, spot.z, spot.kind === "geyser" ? 14 : 22, spot.kind === "geyser" ? 2.2 : Math.min(8, radius * 0.35)));
       if (spot.kind === "geyser") {
         const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.7, 1, 8), surfaceMaterial());
         jet.position.set(spot.x, y, spot.z);
@@ -59,6 +59,45 @@ export class Thermal {
       mat.opacity = 0.28 + 0.08 * Math.sin(t);
     }
   }
+
+  private addFall(m: MeshBuilder, spot: ThermalSpot, height: (x: number, z: number) => number): void {
+    const top = spot.top ?? [spot.x, spot.z];
+    const base = spot.base ?? [spot.x, spot.z];
+    const yTop = height(top[0], top[1]);
+    const yBase = height(base[0], base[1]);
+    const terrainDrop = Math.max(0, yTop - yBase);
+    const tagged = spot.h || 0;
+    const drop = Math.max(4, Math.min(460, terrainDrop > 6 ? terrainDrop : (tagged || 8)));
+    const dx = base[0] - top[0], dz = base[1] - top[1];
+    const len = Math.hypot(dx, dz);
+    const along: [number, number] = len > 1 ? [dx / len, dz / len] : [0, 1];
+    const side: [number, number] = [-along[1], along[0]];
+    const width = Math.min(32, 6 + drop * 0.05);
+    const steps = Math.max(6, Math.min(28, Math.round(Math.max(len, drop) / 8)));
+    const path: [number, number, number][] = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const x = top[0] + dx * t + along[0] * 3.4;
+      const z = top[1] + dz * t + along[1] * 3.4;
+      const ground = height(x, z);
+      const y = terrainDrop > 6 ? ground + 0.4 : yTop - drop * t;
+      path.push([x, y, z]);
+    }
+    for (let i = 0; i < path.length - 1; i++) {
+      const a = path[i], b = path[i + 1];
+      const hw = width / 2;
+      const a0: [number, number, number] = [a[0] - side[0] * hw, a[1], a[2] - side[1] * hw];
+      const a1: [number, number, number] = [a[0] + side[0] * hw, a[1], a[2] + side[1] * hw];
+      const b0: [number, number, number] = [b[0] - side[0] * hw, b[1], b[2] - side[1] * hw];
+      const b1: [number, number, number] = [b[0] + side[0] * hw, b[1], b[2] + side[1] * hw];
+      const finish = i % 3 === 1 ? FOAM : WATER;
+      m.quad(a0, a1, b1, b0, finish);
+      m.quad(a1, a0, b0, b1, finish);
+    }
+    const lip = path[0], foot = path[path.length - 1];
+    this.steam.push(mist(foot[0], foot[1] + 1.4, foot[2], 22, 5.2));
+    this.steam.push(mist(lip[0], lip[1] + 0.6, lip[2], 8, 2.2));
+  }
 }
 
 function erupting(spot: ThermalSpot, now: number): boolean {
@@ -83,7 +122,7 @@ function mist(x: number, y: number, z: number, n: number, spread: number): THREE
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: "#e7f2f4", size: 0.55, transparent: true, opacity: 0.32, depthWrite: false }));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: "#e7f2f4", size: 0.7, transparent: true, opacity: 0.34, depthWrite: false }));
   pts.position.set(0, 0, 0);
   return pts;
 }

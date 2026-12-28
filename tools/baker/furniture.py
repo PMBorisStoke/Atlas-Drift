@@ -122,9 +122,19 @@ def bake(parsed, named, out_dir, town=None, walk=None):
                     "holes": [np.round(np.array(h.coords), 2).tolist() for h in g.interiors],
                 })
 
+    thermal = []
+    for s in parsed.get("springs") or []:
+        thermal.append({
+            "kind": s["kind"], "x": round(s["x"], 2), "z": round(s["z"], 2),
+            "h": 8 if s["kind"] == "geyser" else 1.2, "name": s.get("name"),
+            **({"r": round(s["r"], 2)} if s.get("r") else {}),
+        })
+    for f in parsed.get("falls") or []:
+        thermal.append({"kind": "waterfall", "x": round(f["x"], 2), "z": round(f["z"], 2), "h": f.get("h") or 8, "name": f.get("name")})
+
     furniture = {
         "junctions": junctions, "marks": marks, "lamps": lamps, "benches": benches,
-        "landmarks": landmarks, "shops": shops,
+        "landmarks": landmarks, "shops": shops, "thermal": thermal,
         "drive": drive_rings, "walk": walk_rings,
     }
     json.dump(furniture, open(f"{out_dir}/furniture.json", "w"))

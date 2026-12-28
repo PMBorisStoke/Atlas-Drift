@@ -14,6 +14,7 @@ import { Markers, type Marker } from "./markers";
 import { Monuments } from "./monuments";
 import { Furniture, type FurnitureData } from "./furniture";
 import { Thermal } from "./thermal";
+import { applyLiveGeyserPlans } from "../live/geysers";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
 import { Solids } from "./solids";
@@ -82,7 +83,7 @@ export class World implements Ground {
     this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group);
     if (gettysburg) this.scene.add(this.markers.group, this.monuments!.group);
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
-    void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(() => {
+    void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(async () => {
       if (gettysburg) {
         this.props = new Props(sq, (px, pz) => this.heightAt(px, pz, 1e6));
         this.props.setNight(shared.uNight.value);
@@ -91,6 +92,7 @@ export class World implements Ground {
         this.furniture = new Furniture(sq.furniture ?? { lamps: sq.lamps }, (px, pz) => this.heightAt(px, pz, 1e6));
         this.scene.add(this.furniture.group);
         if (sq.furniture?.thermal?.length) {
+          await applyLiveGeyserPlans(sq.furniture.thermal);
           this.thermal = new Thermal(sq.furniture.thermal, (px, pz) => this.heightAt(px, pz, 1e6));
           this.scene.add(this.thermal.group);
         }

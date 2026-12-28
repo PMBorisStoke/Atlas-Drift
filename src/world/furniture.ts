@@ -27,6 +27,7 @@ export interface ThermalSpot {
   x: number; z: number; h: number; r?: number; name?: string;
   interval?: number | null; duration?: number | null; height?: number | null;
   next?: number | null; source?: string;
+  top?: [number, number]; base?: [number, number];
 }
 
 const xz = (p: [number, number] | { x: number; z: number }): [number, number] => Array.isArray(p) ? p : [p.x, p.z];

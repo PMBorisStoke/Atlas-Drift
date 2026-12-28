@@ -509,7 +509,8 @@ async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: F
   }
   for (const f of parsed.falls) {
     const drop = f.h ?? fallDrop(parsed, elev, x0, z0, f.x, f.z);
-    thermal.push({ kind: "waterfall", x: f.x, z: f.z, h: drop, name: f.name, height: drop });
+    const ends = fallEnds(parsed, elev, x0, z0, f.x, f.z);
+    thermal.push({ kind: "waterfall", x: f.x, z: f.z, h: drop, name: f.name, height: drop, top: ends.top, base: ends.base });
   }
   const lamps = parsed.lamps.flatMap(([x, z]) => { const p = place(x, z); return p ? [[p.x, p.z] as [number, number]] : []; });
   if (lamps.length < 3) for (const j of junctions) lamps.push([j.x, j.z]);
@@ -526,6 +527,35 @@ async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: F
   return { junctions, marks, lamps, benches, drive, walk, landmarks, shops, thermal };
 }
 
+function fallEnds(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, x: number, z: number): { top: [number, number]; base: [number, number] } {
+  let top: [number, number] = [x, z], base: [number, number] = [x, z];
+  let hi = heightAt(elev, x0, z0, x, z), lo = hi;
+  const water = parsed.waters
+    .map((w) => ({ w, hit: closestOnLine(x, z, w.line) }))
+    .filter((row) => row.hit.d < 30)
+    .sort((a, b) => a.hit.d - b.hit.d)[0];
+  if (water) {
+    for (const p of densify(water.w.line, 4)) {
+      if (Math.hypot(p[0] - x, p[1] - z) > 70) continue;
+      const y = heightAt(elev, x0, z0, p[0], p[1]);
+      if (y > hi) { hi = y; top = [p[0], p[1]]; }
+      if (y < lo) { lo = y; base = [p[0], p[1]]; }
+    }
+  }
+  if (hi - lo < 6) {
+    for (let a = 0; a < 16; a++) {
+      const ang = (a / 16) * Math.PI * 2;
+      for (const d of [10, 22, 40, 64]) {
+        const px = x + Math.cos(ang) * d, pz = z + Math.sin(ang) * d;
+        const y = heightAt(elev, x0, z0, px, pz);
+        if (y > hi) { hi = y; top = [px, pz]; }
+        if (y < lo) { lo = y; base = [px, pz]; }
+      }
+    }
+  }
+  return { top, base };
+}
+
 function fallDrop(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, x: number, z: number): number {
   let best = 8;
   for (const w of parsed.waters) {
@@ -540,7 +570,7 @@ function fallDrop(parsed: LiveParsed, elev: { h: Float32Array; cols: number; row
     }
     best = Math.max(best, hi - lo);
   }
-  return Math.max(4, Math.min(90, best));
+  return Math.max(4, Math.min(460, best));
 }
 
 function headingOf(dx: number, dz: number): number {
@@ -852,7 +882,7 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
 
 function trailPaint(r: LiveRoad): { col: [number, number, number]; layer: number } {
   const s = (r.surface || "").toLowerCase();
-  if (r.bridge || s === "wood" || s === "boardwalk") return { col: COL.board, layer: LAYER.wood };
+  if (r.boardwalk || s === "wood" || s === "boardwalk") return { col: COL.board, layer: LAYER.wood };
   if (["asphalt", "concrete", "paved", "paving_stones", "sett"].includes(s)) return { col: COL.walk, layer: LAYER.concrete };
   if (["gravel", "fine_gravel", "compacted", "pebblestone", "rock"].includes(s)) return { col: COL.gravel, layer: LAYER.gravel };
   if (r.kind === "path" || ["dirt", "earth", "ground", "mud", "grass", "sand"].includes(s)) return { col: COL.dirt, layer: LAYER.gravel };

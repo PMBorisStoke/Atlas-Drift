@@ -124,7 +124,9 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       nwr["tourism"="artwork"]({south},{west},{north},{east});
       nwr["historic"~"memorial|monument"]({south},{west},{north},{east});
       nwr["amenity"="fountain"]({south},{west},{north},{east});
-      way["waterway"~"river|stream|canal"]({south},{west},{north},{east});
+      way["waterway"~"river|stream|canal|waterfall"]({south},{west},{north},{east});
+      node["waterway"="waterfall"]({south},{west},{north},{east});
+      nwr["natural"~"hot_spring|geyser"]({south},{west},{north},{east});
     );
     out body;
     >;
