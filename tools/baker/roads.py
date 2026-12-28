@@ -84,6 +84,18 @@ def bake(H, parsed, buildings_union, out_dir):
     WORLD = box(grid.X0 + 4, grid.Z0 + 4, grid.X1 - 4, grid.Z1 - 4)
     Hs = ndi.gaussian_filter(H, 1.0)
 
+    suburb = {"residential", "unclassified", "living_street", "tertiary", "secondary", "primary"}
+    if buildings_union is not None and not buildings_union.is_empty:
+        for r in parsed["roads"]:
+            if r["kind"] not in suburb or r.get("walk") or r.get("bridge"):
+                continue
+            if r["geom"].distance(buildings_union) < 18:
+                sw = float(r.get("sidewalk") or 2.0)
+                r["walk_left"] = r["walk_right"] = r["walk"] = True
+                r["sidewalk_left"] = r["sidewalk_right"] = r["sidewalk"] = sw
+    mapped_walks = [r["geom"].buffer(max(0.9, r["width"] / 2), cap_style=2) for r in parsed["roads"] if r["kind"] == "footway" and (r.get("footway") == "sidewalk" or (not r.get("name") and r.get("footway") != "crossing"))]
+    mapped_u = unary_union(mapped_walks) if mapped_walks else Polygon()
+
     drive, walks, dirt, bridges, sidewalks = [], [], [], [], []
     named = []
     drive_lines = []
@@ -119,6 +131,10 @@ def bake(H, parsed, buildings_union, out_dir):
             if r.get("walk") and not r.get("walk_left") and not r.get("walk_right") and float(r.get("sidewalk") or 0) > 0.4:
                 sw = float(r.get("sidewalk") or 0)
                 sidewalks.append(g.buffer(half + sw, cap_style=2, join_style=1).difference(buf))
+            if r.get("separate") and not mapped_u.is_empty:
+                gap = g.buffer(half + 4.6, cap_style=2, join_style=1).difference(buf).intersection(mapped_u.buffer(1.4))
+                if not gap.is_empty:
+                    sidewalks.append(gap)
             if r["name"]:
                 named.append(r)
         else:
@@ -184,6 +200,9 @@ def bake(H, parsed, buildings_union, out_dir):
         if foot is not None and not foot.is_empty:
             foot = shapely.make_valid(foot.difference(block))
     lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
+    drives_home = house_drives(parsed, buildings_union, town)
+    if not drives_home.is_empty:
+        lots = drives_home if lots.is_empty else lots.union(drives_home)
     dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
     parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
 
@@ -297,6 +316,9 @@ def bake(H, parsed, buildings_union, out_dir):
         flat(town, "road", ROAD_Z)
         if walk is not None and not walk.is_empty:
             raised(walk, town, [(walk, "walk")], lambda x, z: WALK_Z)
+        else:
+            curb = town.boundary.buffer(0.16, cap_style=2, join_style=2)
+            flat(curb, "curb", WALK_Z)
             skirt(walk, "walk", WALK_Z)
     if foot is not None and not foot.is_empty:
         flat(foot, "walk", ROAD_Z + 0.01)
@@ -313,6 +335,10 @@ def bake(H, parsed, buildings_union, out_dir):
         if not river.is_empty:
             flat(river, "water", 0.03)
     if lots is not None and not lots.is_empty:
+        lots = shapely.make_valid(lots)
+        if lots.boundary is None or lots.is_empty:
+            lots = Polygon()
+    if lots is not None and not lots.is_empty and lots.boundary is not None:
         lot_edge = lots.boundary.buffer(0.18, cap_style=2, join_style=2).intersection(lots)
         flat(lots.difference(lot_edge), "lot", ROAD_Z - 0.005)
         flat(lot_edge, "curb", ROAD_Z + 0.01)
@@ -536,6 +562,39 @@ def local_pt(u, v, ca, sa):
 def stall_poly(u, v, w, d, ca, sa):
     pts = [local_pt(u, v, ca, sa), local_pt(u + w, v, ca, sa), local_pt(u + w, v + d, ca, sa), local_pt(u, v + d, ca, sa)]
     return Polygon(pts)
+
+
+def house_drives(parsed, buildings_union, town):
+    """Short paved drives from house fronts to the curb."""
+    roads = [r for r in parsed["roads"] if r["kind"] in DRIVE and r.get("service") != "driveway" and not r.get("bridge")]
+    if not roads or town is None or town.is_empty:
+        return Polygon()
+    house = {"house", "detached", "residential", "bungalow", "semidetached_house", "yes"}
+    parts = []
+    for b in parsed.get("buildings") or []:
+        g = b.get("g")
+        if g is None or g.area > 520 or g.area < 40 or b.get("cls") not in house:
+            continue
+        c = g.centroid
+        near = min(roads, key=lambda r: r["geom"].distance(c))
+        d = near["geom"].distance(c)
+        if d < near["width"] / 2 + 2.2 or d > 26:
+            continue
+        hit = near["geom"].interpolate(near["geom"].project(c))
+        dx, dz = c.x - hit.x, c.y - hit.y
+        L = (dx * dx + dz * dz) ** 0.5 or 1
+        curb = Point(hit.x + dx / L * (near["width"] / 2 + 0.1), hit.y + dz / L * (near["width"] / 2 + 0.1))
+        edge = g.exterior.interpolate(g.exterior.project(Point(c.x - dz / L * 2.2, c.y + dx / L * 2.2)))
+        line = LineString([(curb.x, curb.y), (edge.x, edge.y)])
+        if line.length < 1.6:
+            continue
+        parts.append(line.buffer(1.45, cap_style=2).difference(town).difference(g.buffer(-0.2)))
+    if not parts:
+        return Polygon()
+    drive = unary_union(parts)
+    if buildings_union is not None and not buildings_union.is_empty:
+        drive = drive.difference(buildings_union.buffer(-0.15))
+    return drive.intersection(box(grid.X0 + 4, grid.Z0 + 4, grid.X1 - 4, grid.Z1 - 4))
 
 
 def road_grade(H, roads, town):

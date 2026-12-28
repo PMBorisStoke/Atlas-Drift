@@ -3,10 +3,12 @@ import type { OsmDump, OsmEl } from "./overpass";
 import { centroid, closestOnLine, orient, signedArea, type XY } from "./geom";
 import { inferSides, sidewalkWidth, taggedSides } from "./sidewalk";
 import { osmCover, type CoverKind } from "./cover";
+import { roadWidth } from "./width";
 
+export { roadWidth } from "./width";
 export const WIDTH: Record<string, number> = {
-  motorway: 14, trunk: 12, primary: 11, secondary: 10, tertiary: 9, residential: 8.2, unclassified: 6.6,
-  living_street: 6, service: 4.4, pedestrian: 6.5, footway: 1.8, path: 1.6, cycleway: 2.2, track: 3,
+  motorway: 13.2, trunk: 11.2, primary: 10.4, secondary: 9.2, tertiary: 7.6, residential: 7.3, unclassified: 6.4,
+  living_street: 5.4, service: 4.2, pedestrian: 6.2, footway: 1.8, path: 1.6, cycleway: 2.2, track: 3,
   steps: 1.8, bridleway: 1.8,
 };
 export const DRIVE = new Set(["motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service"]);
@@ -16,7 +18,7 @@ export interface LiveRoad {
   kind: string; name: string; width: number; walk: boolean; sidewalk: number;
   walkLeft: boolean; walkRight: boolean; sidewalkLeft: number; sidewalkRight: number;
   service: string; oneway: boolean; line: XY[]; footway: string;
-  lanes: number; markings: boolean; kerb: boolean;
+  lanes: number; markings: boolean; kerb: boolean; separate?: boolean;
   bridge: boolean; boardwalk: boolean; layer: number;
   surface: string; maxspeed: string; ref: string;
 }
@@ -74,10 +76,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
       const line = lineOf(w);
       if (line.length < 2) continue;
       const kind = t.highway;
-      let width = parseLen(t.width) || WIDTH[kind] || 5;
-      if (t.lanes && /^\d+$/.test(t.lanes)) width = Math.max(width, Number(t.lanes) * 3.2);
-      width = Math.min(width, kind === "motorway" || kind === "trunk" ? 16 : 14);
-      if (t.service === "driveway") width = Math.min(width, 3.1);
+      const width = roadWidth(kind, t);
       const lanes = t.lanes && /^\d+$/.test(t.lanes) ? Number(t.lanes) : 0;
       const road: LiveRoad = {
         kind, name: t.name || "", width, walk: false, sidewalk: 0,
@@ -253,6 +252,7 @@ function applySidewalks(pending: { road: LiveRoad; tags: Record<string, string> 
     const width = sidewalkWidth(road.kind, tags["sidewalk:width"] || tags["sidewalk:both:width"] || tags["sidewalk:left:width"] || tags["sidewalk:right:width"]);
     const tag = taggedSides(tags);
     let left = false, right = false;
+    road.separate = tag === "separate";
     if (tag === "none" || tag === "separate") {
       left = right = false;
     } else if (tag !== "unknown") {

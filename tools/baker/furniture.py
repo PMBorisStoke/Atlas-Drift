@@ -92,10 +92,14 @@ def bake(parsed, named, out_dir, town=None, walk=None):
         placed = place_off_road(x, z, roads, tree, drive)
         if placed is None:
             continue
+        if any((placed[0] - j["x"]) ** 2 + (placed[1] - j["z"]) ** 2 < 2.2 ** 2 for j in junctions):
+            continue
         lamps.append((round(placed[0], 2), round(placed[1], 2)))
     if len(lamps) < 3:
         for j in junctions:
-            lamps.append((j["x"], j["z"]))
+            placed = place_off_road(j["x"] + 3.2, j["z"] + 1.4, roads, tree, drive)
+            if placed and all((placed[0] - q["x"]) ** 2 + (placed[1] - q["z"]) ** 2 > 2.2 ** 2 for q in junctions):
+                lamps.append((round(placed[0], 2), round(placed[1], 2)))
 
     benches = []
     for x, z in parsed["benches"]:

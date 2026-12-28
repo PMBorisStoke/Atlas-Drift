@@ -43,7 +43,7 @@ export class Furniture {
     const m = new MeshBuilder();
     for (const j of data.junctions ?? []) {
       const y = height(j.x, j.z);
-      m.lathe([j.x, y, j.z], [[0.04, 0], [0.04, 2.55], [0.03, 2.7]], IRON, 6);
+      m.lathe([j.x, y, j.z], [[0.028, 0], [0.028, 2.48], [0.022, 2.62], [0.04, 2.66], [0, 2.72]], IRON, 6);
       this.posts.push({ x: j.x, z: j.z, r: 0.08 });
       const blades = j.blades?.length ? j.blades : (j.names ?? []).filter(Boolean).map((name, i) => ({ name, dir: (i ? [0, 1] : [1, 0]) as [number, number] }));
       blades.slice(0, 2).forEach((b, i) => {

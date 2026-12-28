@@ -17,10 +17,13 @@ function loadTs(rel, tmpName) {
 
 const geomTmp = loadTs("src/live/geom.ts", ".geom-test.mjs");
 const walkTmp = loadTs("src/live/sidewalk.ts", ".sidewalk-test.mjs");
+const widthTmp = loadTs("src/live/width.ts", ".width-test.mjs");
 const geom = await import(pathToFileURL(geomTmp).href);
 const walks = await import(pathToFileURL(walkTmp).href);
+const widths = await import(pathToFileURL(widthTmp).href);
 fs.unlinkSync(geomTmp);
 fs.unlinkSync(walkTmp);
+fs.unlinkSync(widthTmp);
 
 const fail = [];
 const ok = (name, good, note = "") => { console.log(good ? "ok  " : "FAIL", name, note); if (!good) fail.push(name); };
@@ -71,6 +74,10 @@ ok("untagged residential stays bare", !walks.inferSides("residential", { left: f
 ok("mapped sidewalk evidence", walks.inferSides("residential", { left: true, right: false }, null, 0).left);
 ok("urban tertiary with evidence", walks.inferSides("tertiary", { left: false, right: false }, null, 3).left);
 ok("urban tertiary without evidence stays bare", !walks.inferSides("tertiary", { left: false, right: false }, null, 1).left);
+ok("one-lane tertiary stays near a lane", widths.roadWidth("tertiary", { lanes: "1", oneway: "yes" }) < 6.2, String(widths.roadWidth("tertiary", { lanes: "1", oneway: "yes" })));
+ok("two-lane residential is a street, not an avenue", widths.roadWidth("residential", { lanes: "2" }) < 8.2, String(widths.roadWidth("residential", { lanes: "2" })));
+ok("five-lane primary stays within its cap", widths.roadWidth("primary", { lanes: "5" }) <= 13.2, String(widths.roadWidth("primary", { lanes: "5" })));
+ok("untagged residential uses the class width", Math.abs(widths.roadWidth("residential", {}) - 7.3) < 0.01);
 
 // A pole on the centreline must be movable past half-width + 0.35 m.
 const half = 4.1, sw = 2.1;

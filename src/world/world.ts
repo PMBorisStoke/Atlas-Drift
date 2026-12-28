@@ -20,6 +20,7 @@ import { Rocks } from "./rocks";
 import { Solids } from "./solids";
 import { Terrain } from "./terrain";
 import { seasonAt, Trees, type Season, type Tree } from "./trees";
+import { mildWinter } from "../live/region";
 
 interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number; geo: [number[], number[]]; woods: [number, number][]; square: SquareData & { trees: [number, number, number, number, string][]; furniture?: FurnitureData }; kind?: string }
 interface Tile { x: number; z: number; i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void> }
@@ -268,7 +269,8 @@ export class World implements Ground {
     const s = seasonAt(date);
     if (s === this.season) return;
     this.season = s;
-    this.trees.setSeason(s, this.renderer);
+    const [lat, lon] = this.latLon(0, 0);
+    this.trees.setSeason(s, this.renderer, !this.gettysburg && mildWinter(lat, lon));
     this.terrain.setTint(this.ground(s));
     this.shade = new FarShade(this.terrain, this.buildings, this.trees.list, s === "winter" ? 0.45 : 0.85);
   }

@@ -82,11 +82,11 @@ const BALL = (() => {
   return { pos, idx };
 })();
 
-function broadleaf(seed: number, season: Season): THREE.BufferGeometry {
+function broadleaf(seed: number, season: Season, mild = false): THREE.BufferGeometry {
   const r = rng(seed), m = new Model();
   const bark = rgb(["#6f6258", "#7b7068", "#665a50"][seed % 3]), fine = rgb(["#7d6f66", "#887a72", "#75675f"][seed % 3]);
-  const leaf = season === "autumn" ? ["#b5642a", "#c58a35", "#9a4a2a"] : ["#5d7f3a", "#6c8d42", "#527336"];
-  const bare = season === "winter";
+  const leaf = season === "autumn" && !mild ? ["#b5642a", "#c58a35", "#9a4a2a"] : ["#5d7f3a", "#6c8d42", "#527336"];
+  const bare = season === "winter" && !mild;
   const ends: THREE.Vector3[] = [];
   const grow = (a: THREE.Vector3, dir: THREE.Vector3, len: number, rad: number, level: number) => {
     const steps = level === 0 ? 5 : 2;
@@ -194,6 +194,21 @@ function pinon(seed: number): THREE.BufferGeometry {
   return m.geometry();
 }
 
+function liveOak(seed: number): THREE.BufferGeometry {
+  const r = rng(seed), m = new Model();
+  const bark = rgb(["#6a5a48", "#5e5040", "#746454"][seed % 3]);
+  const green = rgb(["#3f6234", "#4a6e38", "#355830"][seed % 3]);
+  m.tube(v3(0, -0.02, 0), v3(0.01, 0.28, 0), 0.034, 0.022, 6, bark);
+  m.tube(v3(0.01, 0.2, 0), v3(-0.16, 0.36, 0.06), 0.016, 0.01, 5, bark);
+  m.tube(v3(0.01, 0.22, 0), v3(0.17, 0.38, -0.05), 0.015, 0.01, 5, bark);
+  m.blob(v3(0, 0.5, 0), 0.34, 0.16, seed, green);
+  m.blob(v3(-0.18, 0.44, 0.08), 0.2, 0.13, seed + 2, green);
+  m.blob(v3(0.19, 0.46, -0.06), 0.19, 0.12, seed + 5, green);
+  m.blob(v3(0.02, 0.58, 0.02), 0.16, 0.11, seed + 8, green);
+  void r;
+  return m.geometry();
+}
+
 export class Trees {
   readonly group = new THREE.Group();
   private near: THREE.InstancedMesh[] = [];
@@ -201,6 +216,7 @@ export class Trees {
   private centre = { value: new THREE.Vector4(1e9, 0, 1e9, NEAR) };
   private atlas: THREE.WebGLRenderTarget | null = null;
   private season: Season | null = null;
+  private mild = false;
 
   readonly list: Tree[] = [];
   private card: { quad: THREE.BufferGeometry; mat: THREE.Material } | null = null;
@@ -218,12 +234,13 @@ export class Trees {
   }
 
   /** Builds the models for a season and photographs them for the distant copies. */
-  setSeason(season: Season, renderer: THREE.WebGLRenderer): void {
-    if (season === this.season) return;
+  setSeason(season: Season, renderer: THREE.WebGLRenderer, mild = false): void {
+    if (season === this.season && mild === this.mild) return;
     this.season = season;
+    this.mild = mild;
     this.group.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose?.(); });
     this.group.clear();
-    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4)));
+    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season, mild)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4))).concat([0, 1, 2].map((v) => liveOak(73 + v * 6)));
     this.photograph(models, season, renderer);
     const mat = dressed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), "tree", (s) => {
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
@@ -274,7 +291,7 @@ export class Trees {
   }
 
   private buildFar(): void {
-    const n = VARIANTS * 4;
+    const n = VARIANTS * 5;
     const quad = new THREE.BufferGeometry();
     quad.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
     quad.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
@@ -373,6 +390,6 @@ export class Trees {
 
 const variant = (t: Tree) => {
   const kind = t.kind ?? (t.ever ? 1 : 0);
-  return Math.floor(hash(Math.round(t.x * 7), Math.round(t.z * 7), 3) * VARIANTS) + (kind === 3 ? VARIANTS * 3 : kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
+  return Math.floor(hash(Math.round(t.x * 7), Math.round(t.z * 7), 3) * VARIANTS) + (kind === 4 ? VARIANTS * 4 : kind === 3 ? VARIANTS * 3 : kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
 };
 const tone = (t: Tree) => 0.82 + 0.34 * hash(Math.round(t.x * 5), Math.round(t.z * 5), 8);

@@ -263,7 +263,7 @@
       -122.4152,
       37.8048
     ],
-    "survey": "lidar+3DEP 1 m"
+    "survey": "elevation+3DEP 1 m"
   },
   {
     "id": "rancho",
@@ -529,6 +529,6 @@
       -105.934,
       35.6902
     ],
-    "survey": "lidar+3DEP 1 m"
+    "survey": "lidar+3DEP ImageServer"
   }
 ]

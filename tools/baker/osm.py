@@ -7,9 +7,13 @@ from shapely.geometry import LineString, Point, Polygon, box
 
 from frame import ll_to_local
 
-WIDTH = dict(motorway=14, trunk=12, primary=11, secondary=10, tertiary=9, residential=8.2, unclassified=6.6,
-             living_street=6, service=4.4, pedestrian=6.5, footway=1.8, path=1.6, cycleway=2.2, track=3,
+WIDTH = dict(motorway=13.2, trunk=11.2, primary=10.4, secondary=9.2, tertiary=7.6, residential=7.3, unclassified=6.4,
+             living_street=5.4, service=4.2, pedestrian=6.2, footway=1.8, path=1.6, cycleway=2.2, track=3,
              steps=1.8, bridleway=1.8, corridor=2)
+CAP = dict(motorway=16, trunk=14, primary=13.2, secondary=11.4, tertiary=9.4, residential=8.4, unclassified=7.4,
+           living_street=6.2, service=5.2, pedestrian=7.2)
+FLOOR = dict(motorway=9.5, trunk=8, primary=6.6, secondary=6.2, tertiary=5.4, residential=5.2, unclassified=4.8,
+             living_street=4, service=3.1, pedestrian=3.2)
 WALKS = {"primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "pedestrian"}
 DRIVE = {"motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service"}
 SIDEWALK_W = {"primary": 2.6, "secondary": 2.4, "tertiary": 2.3, "residential": 2.1, "unclassified": 1.9,
@@ -58,9 +62,7 @@ def parse(osm: dict, world) -> dict:
             if g is None or not g.intersects(world):
                 continue
             kind = t["highway"]
-            width = parse_len(t.get("width")) or WIDTH.get(kind, 5)
-            if t.get("lanes") and str(t["lanes"]).isdigit():
-                width = max(width, int(t["lanes"]) * 3.2)
+            width = road_width(kind, t)
             layer_s = str(t.get("layer", "0"))
             sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(kind, 1.8)
             roads.append({
@@ -320,6 +322,7 @@ def apply_sidewalks(roads):
         r["sidewalk_right"] = sw if right else 0
         r["walk"] = left or right
         r["sidewalk"] = sw if r["walk"] else 0
+        r["separate"] = tag == "separate"
 
 
 def mapped_sides_of(road, mapped):
@@ -406,6 +409,22 @@ def merge_footprints(parsed: dict, footprints: dict, world) -> None:
     if have:
         parsed["_btree"] = STRtree([b["g"] for b in parsed["buildings"]])
     print("footprints added", added, "from", footprints.get("source"))
+
+
+def road_width(kind, tags):
+    if tags.get("service") == "driveway":
+        return 3.1
+    tagged = parse_len(tags.get("width"))
+    if tagged and tagged > 22 and "ft" not in str(tags.get("width") or "").lower():
+        tagged *= 0.3048
+    lanes_s = str(tags.get("lanes") or "")
+    lanes = int(float(lanes_s)) if lanes_s.replace(".", "", 1).isdigit() else 0
+    oneway = tags.get("oneway") in ("yes", "1", "-1")
+    width = tagged or WIDTH.get(kind, 5)
+    if not tagged and lanes > 0:
+        n = 2 if (not oneway and lanes == 1 and kind not in ("service", "living_street")) else lanes
+        width = n * 3.15 + (0.65 if oneway else 0.95)
+    return max(FLOOR.get(kind, 2.4), min(CAP.get(kind, 12), width))
 
 
 def parse_len(v):

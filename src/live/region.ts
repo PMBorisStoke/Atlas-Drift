@@ -42,7 +42,7 @@ const STYLES: Record<RegionId, RegionStyle> = {
     id: "socal", look: "mixed", wallMats: ["stucco", "stucco", "wood"],
     wallCols: ["efe6d4", "e4d3b4", "d9c4a0", "cbb892", "c5c0a8", "d8cfc0", "c4b496", "b7c0b4", "d2b8a0", "e8dcc8"],
     roofCols: ["8a4a38", "6e5344", "7a5a48", "5c534c", "9a5a40", "6a5a4c"],
-    roofShape: "hip", porch: 0.18, shutters: 0.12, evergreen: 0.22, palm: 0.14, treeH: [5, 12],
+    roofShape: "hip", porch: 0.18, shutters: 0.12, evergreen: 0.06, palm: 0.22, treeH: [5, 12],
   },
   norcal: {
     id: "norcal", look: "clapboard", wallMats: ["wood", "stucco", "wood"],
@@ -78,7 +78,7 @@ const STYLES: Record<RegionId, RegionStyle> = {
     id: "texas", look: "mixed", wallMats: ["stucco", "stone", "brick", "wood"],
     wallCols: ["d8cfc0", "cfc3ae", "cbbfa8", "e2d6c4", "b9b0a0", "d9d2bd"],
     roofCols: ["6b5a4c", "5c534c", "7a5a48", "6a4038"],
-    roofShape: "hip", porch: 0.4, shutters: 0.22, evergreen: 0.38, palm: 0.03, treeH: [6, 14],
+    roofShape: "hip", porch: 0.4, shutters: 0.22, evergreen: 0.08, palm: 0.03, treeH: [6, 14],
   },
   midwest: {
     id: "midwest", look: "brick", wallMats: ["brick", "wood", "brick"],
@@ -120,4 +120,10 @@ const STYLES: Record<RegionId, RegionStyle> = {
 
 export function lookOfRegion(lat: number, lon: number): RegionStyle["look"] {
   return regionOf(lat, lon).look;
+}
+
+/** Warm winters keep broadleaf crowns in leaf. */
+export function mildWinter(lat: number, lon: number): boolean {
+  const id = regionOf(lat, lon).id;
+  return id === "socal" || id === "desert" || id === "florida" || id === "texas" || id === "southeast";
 }

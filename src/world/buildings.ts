@@ -314,7 +314,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     cuts.sort((a, b) => a - b);
     const line = cuts.map((c) => [c, top(s, q[0] + right[0] * c, q[1] + right[2] * c) + parapet] as V2);
     const low = Math.min(...line.map((v) => v[1]));
-    const y0 = part.y - skirt;
+    const y0 = GETTYSBURG ? part.y - skirt : Math.min(part.y, ground) - 0.4;
     // Party height 0 means "no neighbour" in Gettysburg, where eaves sit above zero. Baked towns
     // subtract median elevation, so a missing neighbour must be tested against this building's base.
     const neighbour = party > part.y + 1;
@@ -474,6 +474,34 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
           const at = (len * (k + 0.5)) / count;
           open.push({ at, sill: f === 0 ? 0.9 : 0.75, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.05), kind: "window", shutters: !!look.shutter && front });
         }
+      }
+      bands.push({ y0, y1, open });
+    }
+    return bands;
+  }
+  const tall = !GETTYSBURG && (kind === "block" || (s.part.n ?? 0) >= 4 || body - y > 13 || ["office", "hotel", "apartments", "commercial"].includes(s.part.c ?? ""));
+  if (tall && len > 2.4) {
+    const floors = Math.max(2, Math.round((body - y) / 3.35));
+    const bands: Band[] = [];
+    for (let f = 0; f < floors; f++) {
+      const y0 = y + ((body - y) * f) / floors;
+      const y1 = y + ((body - y) * (f + 1)) / floors;
+      const open: Opening[] = [];
+      const bandH = y1 - y0;
+      if (f === 0 && front && len > 4) {
+        open.push({ at: len / 2, sill: 0.08, w: Math.min(2.4, len * 0.28), h: Math.min(2.8, bandH - 0.35), kind: "door", glass: 1 });
+        const pane = Math.min(2.6, (len - 3.2) / 2);
+        if (pane > 0.9) {
+          open.push({ at: len * 0.22, sill: 0.35, w: pane, h: Math.min(2.3, bandH - 0.7), kind: "shop" });
+          open.push({ at: len * 0.78, sill: 0.35, w: pane, h: Math.min(2.3, bandH - 0.7), kind: "shop" });
+        }
+      } else {
+        const curtain = (s.part.n ?? 0) >= 8 || body - y > 28;
+        const pitch = curtain ? 1.85 : 2.7;
+        const count = Math.max(1, Math.floor((len - 0.5) / pitch));
+        const w = curtain ? Math.min(1.55, pitch - 0.28) : Math.min(2.15, pitch - 0.35);
+        const h = Math.min(curtain ? 2.15 : 1.45, bandH - 0.7);
+        for (let k = 0; k < count; k++) open.push({ at: (len * (k + 0.5)) / count, sill: curtain ? 0.45 : 0.85, w, h, kind: "window", glass: 2 });
       }
       bands.push({ y0, y1, open });
     }
