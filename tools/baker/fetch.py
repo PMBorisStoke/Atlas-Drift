@@ -121,6 +121,10 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       node["amenity"="post_box"]({south},{west},{north},{east});
       node["addr:housenumber"]({south},{west},{north},{east});
       way["addr:housenumber"]({south},{west},{north},{east});
+      nwr["tourism"="artwork"]({south},{west},{north},{east});
+      nwr["historic"~"memorial|monument"]({south},{west},{north},{east});
+      nwr["amenity"="fountain"]({south},{west},{north},{east});
+      way["waterway"~"river|stream|canal"]({south},{west},{north},{east});
     );
     out body;
     >;

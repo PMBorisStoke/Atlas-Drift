@@ -36,6 +36,15 @@ export async function fetchOsm(south: number, west: number, north: number, east:
   node["natural"="tree"](${south},${west},${north},${east});
   node["amenity"="bench"](${south},${west},${north},${east});
   node["emergency"="fire_hydrant"](${south},${west},${north},${east});
+  nwr["tourism"="artwork"](${south},${west},${north},${east});
+  nwr["historic"~"memorial|monument"](${south},${west},${north},${east});
+  nwr["amenity"="fountain"](${south},${west},${north},${east});
+  nwr["man_made"="obelisk"](${south},${west},${north},${east});
+  way["waterway"~"river|stream|canal|waterfall"](${south},${west},${north},${east});
+  node["waterway"="waterfall"](${south},${west},${north},${east});
+  nwr["natural"~"hot_spring|geyser"](${south},${west},${north},${east});
+  node["shop"](${south},${west},${north},${east});
+  node["amenity"~"restaurant|cafe|fast_food|bank|pharmacy"](${south},${west},${north},${east});
 );
 out body;
 >;

@@ -2,7 +2,7 @@
 
 const DB = "atlas-drift-live";
 const STORE = "tiles";
-const VER = 20;
+const VER = 21;
 
 export interface CachedLive {
   key: string;

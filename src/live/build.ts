@@ -5,6 +5,7 @@ import type { FurnitureData } from "../world/furniture";
 import { fetchOsm } from "./overpass";
 import { fetchElevation } from "./elevation";
 import { applyOvertureHeights, fetchOvertureHeights } from "./heights";
+import { geyserKey, loadGeyserPlans, typicalOf } from "./geysers";
 import { fetchCanopyHeight, type CanopyHeightMap } from "./canopyh";
 import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
 import { fetchFootprints, mergeFootprints } from "./footprints";
@@ -44,8 +45,9 @@ const ROAD_Z = 0.08, WALK_Z = 0.22, PAINT_Z = 0.13;
 const COL = {
   road: rgb8("#7b7b79"), lot: rgb8("#5e5e5c"), walk: rgb8("#a9a59b"), curb: rgb8("#b4b0a6"),
   grass: rgb8("#5f7f3a"), white: rgb8("#dcdcd6"), yellow: rgb8("#d6a93a"), blue: rgb8("#3a6ea5"),
+  dirt: rgb8("#8d7352"), gravel: rgb8("#a08f74"), board: rgb8("#8a6a45"), water: rgb8("#3d6d7c"),
 };
-const LAYER = { asphalt: 8, concrete: 6, grass: 11, plain: 16 };
+const LAYER = { asphalt: 8, concrete: 6, grass: 11, plain: 16, gravel: 14, wood: 13 };
 
 export async function buildLive(lat: number, lon: number, stage: Stage): Promise<BuiltWorld> {
   const key = liveKey(lat, lon);
@@ -98,7 +100,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
   stage("Building buildings", 0.72);
   const parts = fitBuildings(parsed, elev, x0, z0, roads, lat, lon);
   stage("Placing signs, lamps and trees", 0.82);
-  const furniture = placeFurniture(parsed, roads);
+  const furniture = await placeFurniture(parsed, roads, elev, x0, z0);
   const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH);
   const fences = packFences(parsed);
   stage("Finalizing scene", 0.92);
@@ -417,7 +419,7 @@ function hex(c?: string): string | undefined {
   return undefined;
 }
 
-function placeFurniture(parsed: LiveParsed, roads: RoadField): FurnitureData {
+async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): Promise<FurnitureData> {
   const driveRoads = parsed.roads.filter((r) => DRIVE.has(r.kind) && lineLength(r.line) > 4);
   const clear = (x: number, z: number) => !onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
     && driveRoads.every((r) => closestOnLine(x, z, r.line).d >= r.width / 2 + 0.18);
@@ -466,9 +468,49 @@ function placeFurniture(parsed: LiveParsed, roads: RoadField): FurnitureData {
   }
   const marks = parsed.marks.flatMap((m) => {
     if (m.kind === "crossing") return [m];
-    const p = place(m.x, m.z, m.kind === "stop" || m.kind === "signal");
+    const p = place(m.x, m.z, m.kind === "stop" || m.kind === "signal" || m.kind === "yield" || m.kind === "speed");
     return p ? [{ ...m, ...p }] : [];
   });
+  for (const road of parsed.roads) {
+    if (!road.maxspeed || road.line.length < 2) continue;
+    const mid = road.line[Math.floor(road.line.length / 2)];
+    const p = place(mid[0], mid[1], true);
+    if (!p) continue;
+    if (marks.some((m) => m.kind === "speed" && Math.hypot(m.x - p.x, m.z - p.z) < 28)) continue;
+    marks.push({ kind: "speed", text: road.maxspeed.replace(/[^\d.]/g, "") || road.maxspeed, ...p });
+  }
+  for (const road of parsed.roads) {
+    if (!road.ref || !["motorway", "trunk", "primary"].includes(road.kind) || road.line.length < 2) continue;
+    const mid = road.line[Math.min(road.line.length - 1, Math.max(1, Math.floor(road.line.length * 0.2)))];
+    const p = place(mid[0], mid[1], true);
+    if (!p) continue;
+    if (marks.some((m) => m.kind === "route" && m.text === road.ref && Math.hypot(m.x - p.x, m.z - p.z) < 80)) continue;
+    marks.push({ kind: "route", text: road.ref, ...p });
+  }
+  const shops = parsed.shops.flatMap((s) => {
+    if (parsed.buildings.some((b) => (b.name || b.brand) === s.name && Math.hypot(centroid(b.ring)[0] - s.x, centroid(b.ring)[1] - s.z) < 18)) return [];
+    const p = place(s.x, s.z);
+    return p ? [{ x: p.x, z: p.z, name: s.name, heading: p.heading }] : [];
+  });
+  const landmarks = parsed.landmarks.map((lm) => ({ ...lm }));
+  const geyserNames = parsed.springs.filter((s) => s.kind === "geyser").map((s) => s.name || "");
+  const plans = geyserNames.length ? await loadGeyserPlans(geyserNames) : new Map();
+  const thermal: NonNullable<FurnitureData["thermal"]> = [];
+  for (const s of parsed.springs) {
+    const plan = s.kind === "geyser" ? plans.get(geyserKey(s.name)) ?? { ...typicalOf(s.name), next: null, source: "typical" } : null;
+    thermal.push({
+      kind: s.kind, x: s.x, z: s.z, h: plan?.height ?? (s.kind === "geyser" ? 8 : 1.2), r: s.r, name: s.name,
+      interval: plan && "interval" in plan ? plan.interval : null,
+      duration: plan && "duration" in plan ? plan.duration : null,
+      height: plan && "height" in plan ? plan.height : null,
+      next: plan && "next" in plan ? plan.next : null,
+      source: plan && "source" in plan ? plan.source : undefined,
+    });
+  }
+  for (const f of parsed.falls) {
+    const drop = f.h ?? fallDrop(parsed, elev, x0, z0, f.x, f.z);
+    thermal.push({ kind: "waterfall", x: f.x, z: f.z, h: drop, name: f.name, height: drop });
+  }
   const lamps = parsed.lamps.flatMap(([x, z]) => { const p = place(x, z); return p ? [[p.x, p.z] as [number, number]] : []; });
   if (lamps.length < 3) for (const j of junctions) lamps.push([j.x, j.z]);
   const benches = parsed.benches.flatMap(([x, z]) => { const p = place(x, z); return p ? [[p.x, p.z] as [number, number]] : []; });
@@ -481,7 +523,24 @@ function placeFurniture(parsed: LiveParsed, roads: RoadField): FurnitureData {
       for (const ring of bufferLine(r.line, r.width / 2 + r.sidewalkLeft / 2)) walk.push(ring.map(([x, z]) => [round2(x), round2(z)]));
     }
   }
-  return { junctions, marks, lamps, benches, drive, walk };
+  return { junctions, marks, lamps, benches, drive, walk, landmarks, shops, thermal };
+}
+
+function fallDrop(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, x: number, z: number): number {
+  let best = 8;
+  for (const w of parsed.waters) {
+    const hit = closestOnLine(x, z, w.line);
+    if (hit.d > 18) continue;
+    const y0 = heightAt(elev, x0, z0, x, z);
+    let lo = y0, hi = y0;
+    for (const p of w.line) {
+      if (Math.hypot(p[0] - x, p[1] - z) > 40) continue;
+      const y = heightAt(elev, x0, z0, p[0], p[1]);
+      lo = Math.min(lo, y); hi = Math.max(hi, y);
+    }
+    best = Math.max(best, hi - lo);
+  }
+  return Math.max(4, Math.min(90, best));
 }
 
 function headingOf(dx: number, dz: number): number {
@@ -779,12 +838,26 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
     if (!(r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps")) continue;
     const mappedSidewalk = r.footway === "sidewalk" || (r.kind === "footway" && !r.name);
     if (mappedSidewalk && generated.some((line) => r.line.some((p) => closestOnLine(p[0], p[1], line).d < 1.6))) continue;
+    const trail = trailPaint(r);
     for (const run of clipOffsetRibbon(r.line, -r.width / 2, r.width / 2, blocked, 0.5)) {
-      emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, ROAD_Z + 0.01, COL.walk, LAYER.concrete, blocked);
+      emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, ROAD_Z + 0.01, trail.col, trail.layer, blocked);
       corners.push({ inner: run.inner[0], outer: run.outer[0] }, { inner: run.inner[run.inner.length - 1], outer: run.outer[run.outer.length - 1] });
     }
   }
   emitCornerJoins(sheet, corners, blocked, elev, x0, z0);
+  for (const w of parsed.waters) {
+    emitStrip(sheet, w.line, -w.width / 2, w.width / 2, elev, x0, z0, 0.04, COL.water, LAYER.plain);
+  }
+}
+
+function trailPaint(r: LiveRoad): { col: [number, number, number]; layer: number } {
+  const s = (r.surface || "").toLowerCase();
+  if (r.bridge || s === "wood" || s === "boardwalk") return { col: COL.board, layer: LAYER.wood };
+  if (["asphalt", "concrete", "paved", "paving_stones", "sett"].includes(s)) return { col: COL.walk, layer: LAYER.concrete };
+  if (["gravel", "fine_gravel", "compacted", "pebblestone", "rock"].includes(s)) return { col: COL.gravel, layer: LAYER.gravel };
+  if (r.kind === "path" || ["dirt", "earth", "ground", "mud", "grass", "sand"].includes(s)) return { col: COL.dirt, layer: LAYER.gravel };
+  if (r.kind === "footway" && r.footway !== "sidewalk") return { col: COL.dirt, layer: LAYER.gravel };
+  return { col: COL.walk, layer: LAYER.concrete };
 }
 
 function emitClippedSidewalk(
@@ -1102,7 +1175,13 @@ function geoPoly(lat: number, lon: number, x0: number, z0: number, x1: number, z
 
 function pickStart(parsed: LiveParsed): { x: number; z: number; heading: number } {
   const named = parsed.roads.filter((r) => r.name && DRIVE.has(r.kind) && r.kind !== "service");
-  const r = named.sort((a, b) => closestOnLine(0, 0, a.line).d - closestOnLine(0, 0, b.line).d)[0] ?? parsed.roads[0];
+  const drives = parsed.roads.filter((r) => DRIVE.has(r.kind) && r.kind !== "service");
+  const nearDrive = drives.some((r) => closestOnLine(0, 0, r.line).d < 90);
+  const trails = parsed.roads.filter((r) => r.kind === "path" || r.kind === "footway" || r.kind === "bridleway");
+  const r = (nearDrive ? named.sort((a, b) => closestOnLine(0, 0, a.line).d - closestOnLine(0, 0, b.line).d)[0] : null)
+    ?? (nearDrive ? drives[0] : null)
+    ?? trails.sort((a, b) => closestOnLine(0, 0, a.line).d - closestOnLine(0, 0, b.line).d)[0]
+    ?? parsed.roads[0];
   if (!r) return { x: 0, z: 0, heading: 0 };
   // Stand on the street, inset from a dead end, so the drop looks along the road.
   const pts = densify(r.line, 4);

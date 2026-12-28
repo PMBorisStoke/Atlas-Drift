@@ -19,7 +19,17 @@ ROAD_Z, WALK_Z, PAINT_Z = 0.04, 0.04 + CURB, 0.055
 ASPHALT, CONCRETE, PAVERS, GRASS, PLAIN, GRAVEL = 8, 6, 7, 11, 16, 14
 COL = dict(road=("#7b7b79", ASPHALT), lot=("#5e5e5c", ASPHALT), walk=("#a9a59b", CONCRETE), curb=("#b4b0a6", CONCRETE),
            grass=("#5f7f3a", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN), blue=("#3a6ea5", PLAIN),
-           avenue=("#7d7a75", ASPHALT), track=("#a08f74", GRAVEL), bridge=("#8a8680", CONCRETE))
+           avenue=("#7d7a75", ASPHALT), track=("#a08f74", GRAVEL), bridge=("#8a8680", CONCRETE),
+           water=("#3d6d7c", PLAIN))
+
+
+def trail_dirt(r):
+    s = str(r.get("surface") or "").lower()
+    if r.get("bridge") or s in ("wood", "boardwalk", "asphalt", "concrete", "paved", "paving_stones"):
+        return False
+    if s in ("gravel", "fine_gravel", "compacted", "dirt", "earth", "ground", "mud", "grass", "sand"):
+        return True
+    return r.get("kind") == "path" or (r.get("kind") == "footway" and r.get("footway") != "sidewalk")
 
 
 def rgb8(hexc):
@@ -151,8 +161,12 @@ def bake(H, parsed, buildings_union, out_dir):
         mapped_sidewalk = r.get("footway") == "sidewalk" or r["kind"] == "footway" and not r.get("name")
         if mapped_sidewalk and not walk.is_empty and r["geom"].distance(walk) < 1.6:
             continue
-        kept_walks.append(buf)
-    foot = unary_union(kept_walks).intersection(WORLD).difference(town).difference(walk) if kept_walks else Polygon()
+        kept_walks.append((r, buf))
+    paved_walks, dirt_walks = [], []
+    for r, buf in kept_walks:
+        (dirt_walks if trail_dirt(r) else paved_walks).append(buf)
+    foot = unary_union(paved_walks).intersection(WORLD).difference(town).difference(walk) if paved_walks else Polygon()
+    trail = unary_union(dirt_walks).intersection(WORLD).difference(town).difference(walk) if dirt_walks else Polygon()
     carriage = unary_union(drive).intersection(WORLD) if drive else Polygon()
     if not carriage.is_empty or not town.is_empty:
         # Keep concrete off every carriageway and the rounded junction mouths.
@@ -281,6 +295,14 @@ def bake(H, parsed, buildings_union, out_dir):
     if foot is not None and not foot.is_empty:
         flat(foot, "walk", ROAD_Z + 0.01)
         skirt(foot, "walk", ROAD_Z + 0.01)
+    if trail is not None and not trail.is_empty:
+        flat(trail, "track", ROAD_Z + 0.01)
+        skirt(trail, "track", ROAD_Z + 0.01)
+    waters = parsed.get("waters") or []
+    if waters:
+        river = unary_union([w["geom"].buffer(w["width"] / 2, cap_style=2) for w in waters]).intersection(WORLD)
+        if not river.is_empty:
+            flat(river, "water", 0.03)
     if lots is not None and not lots.is_empty:
         lot_edge = lots.boundary.buffer(0.18, cap_style=2, join_style=2).intersection(lots)
         flat(lots.difference(lot_edge), "lot", ROAD_Z - 0.005)

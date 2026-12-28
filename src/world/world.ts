@@ -13,6 +13,7 @@ import { Fences, type FenceLine } from "./fences";
 import { Markers, type Marker } from "./markers";
 import { Monuments } from "./monuments";
 import { Furniture, type FurnitureData } from "./furniture";
+import { Thermal } from "./thermal";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
 import { Solids } from "./solids";
@@ -35,6 +36,7 @@ export class World implements Ground {
   trees = new Trees();
   props!: Props;
   furniture: Furniture | null = null;
+  thermal: Thermal | null = null;
   gettysburg = true;
   private solids = new Solids();
   private rocks = new Rocks(this.solids);
@@ -88,6 +90,10 @@ export class World implements Ground {
       } else {
         this.furniture = new Furniture(sq.furniture ?? { lamps: sq.lamps }, (px, pz) => this.heightAt(px, pz, 1e6));
         this.scene.add(this.furniture.group);
+        if (sq.furniture?.thermal?.length) {
+          this.thermal = new Thermal(sq.furniture.thermal, (px, pz) => this.heightAt(px, pz, 1e6));
+          this.scene.add(this.thermal.group);
+        }
       }
     });
     progress(1);
@@ -287,6 +293,7 @@ export class World implements Ground {
     this.fences.update(x, z);
     if (this.gettysburg) this.markers.update(x, z);
     this.trees.update(x, z);
+    this.thermal?.update();
     this.shade?.update(x, z, this.dir);
   }
 

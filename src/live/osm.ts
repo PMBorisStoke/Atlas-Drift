@@ -1,6 +1,6 @@
 import { localAt } from "../geo";
 import type { OsmDump, OsmEl } from "./overpass";
-import { closestOnLine, orient, type XY } from "./geom";
+import { centroid, closestOnLine, orient, signedArea, type XY } from "./geom";
 import { inferSides, sidewalkWidth, taggedSides } from "./sidewalk";
 import { osmCover, type CoverKind } from "./cover";
 
@@ -18,6 +18,7 @@ export interface LiveRoad {
   service: string; oneway: boolean; line: XY[]; footway: string;
   lanes: number; markings: boolean; kerb: boolean;
   bridge: boolean; layer: number;
+  surface: string; maxspeed: string; ref: string;
 }
 export interface LiveBuilding {
   id: string; ring: XY[]; holes: XY[][]; h: number | null; n: number | null; cls: string; name?: string; brand?: string;
@@ -28,12 +29,17 @@ export interface LiveParsed {
   buildings: LiveBuilding[];
   lots: XY[][];
   parks: XY[][];
-  marks: { kind: string; x: number; z: number }[];
+  marks: { kind: string; x: number; z: number; text?: string }[];
   lamps: [number, number][];
   benches: [number, number][];
   trees: { x: number; z: number; h?: number; species?: string; leaf?: string }[];
   fences: { kind: "rail" | "stone" | "iron"; line: XY[] }[];
   cover: { kind: CoverKind; ring: XY[] }[];
+  landmarks: { kind: string; x: number; z: number; h: number; name?: string; form?: string }[];
+  waters: { kind: string; line: XY[]; width: number }[];
+  falls: { x: number; z: number; h: number | null; name?: string }[];
+  springs: { kind: "hot_spring" | "geyser"; x: number; z: number; name?: string; r?: number }[];
+  shops: { x: number; z: number; name: string }[];
 }
 
 export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed {
@@ -57,6 +63,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
   const roads: LiveRoad[] = [], buildings: LiveBuilding[] = [], lots: XY[][] = [], parks: XY[][] = [];
   const marks: LiveParsed["marks"] = [], lamps: [number, number][] = [], benches: [number, number][] = [];
   const trees: LiveParsed["trees"] = [], fences: LiveParsed["fences"] = [], cover: LiveParsed["cover"] = [];
+  const landmarks: LiveParsed["landmarks"] = [], waters: LiveParsed["waters"] = [], falls: LiveParsed["falls"] = [];
+  const springs: LiveParsed["springs"] = [], shops: LiveParsed["shops"] = [];
   const pending: { road: LiveRoad; tags: Record<string, string> }[] = [];
 
   for (const w of dump.elements) {
@@ -77,11 +85,39 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
         service: t.service || "", oneway: t.oneway === "yes", line, footway: t.footway || "",
         lanes, markings: t.lane_markings !== "no" && (lanes >= 2 || ["primary", "secondary", "tertiary"].includes(kind)),
         kerb: t.kerb !== "no" && t.kerb !== "none",
-        bridge: t.bridge === "yes" || t.bridge === "true",
+        bridge: t.bridge === "yes" || t.bridge === "true" || t.bridge === "boardwalk",
         layer: Number.isFinite(Number(t.layer)) ? Number(t.layer) : 0,
+        surface: t.surface || "", maxspeed: t.maxspeed || "", ref: t.ref || "",
       };
       roads.push(road);
       pending.push({ road, tags: t });
+    }
+    if (t.waterway === "river" || t.waterway === "stream" || t.waterway === "canal") {
+      const line = lineOf(w);
+      if (line.length >= 2) {
+        const width = parseLen(t.width) || (t.waterway === "river" ? 12 : t.waterway === "canal" ? 8 : 3.2);
+        waters.push({ kind: t.waterway, line, width });
+      }
+    }
+    if (t.waterway === "waterfall") {
+      const line = lineOf(w);
+      const mid = line[Math.floor(line.length / 2)];
+      if (mid) falls.push({ x: mid[0], z: mid[1], h: parseLen(t.height), name: t.name });
+    }
+    const spring = springKind(t);
+    if (spring) {
+      const ring = ringOf(w);
+      const c = ring ? centroid(ring) : lineOf(w)[0];
+      if (c) {
+        const r = ring ? Math.max(2.2, Math.min(70, Math.sqrt(Math.abs(signedArea(ring)) / Math.PI))) : undefined;
+        springs.push({ kind: spring, x: c[0], z: c[1], name: t.name, r });
+      }
+    }
+    const landmark = landmarkOf(t);
+    if (landmark && !t.building) {
+      const ring = ringOf(w);
+      const c = ring ? centroid(ring) : null;
+      if (c) landmarks.push({ ...landmark, x: c[0], z: c[1] });
     }
     if (t.building && t.building !== "no") {
       const ring = ringOf(w);
@@ -139,8 +175,18 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     if (hw === "crossing" || t.crossing) marks.push({ kind: "crossing", x, z });
     else if (hw === "stop" || hw === "give_way" || (t.traffic_sign && /stop/i.test(t.traffic_sign))) marks.push({ kind: "stop", x, z });
     else if (hw === "traffic_signals") marks.push({ kind: "signal", x, z });
-    else if (t.traffic_sign) marks.push({ kind: "sign", x, z });
+    else if (t.traffic_sign) marks.push(signMark(t.traffic_sign, x, z, t));
+    if (t.maxspeed && hw !== "stop") marks.push({ kind: "speed", x, z, text: speedText(t.maxspeed) });
     if (hw === "street_lamp") lamps.push([x, z]);
+    const landmark = landmarkOf(t);
+    if (landmark) landmarks.push({ ...landmark, x, z });
+    if (t.waterway === "waterfall") falls.push({ x, z, h: parseLen(t.height), name: t.name });
+    const spring = springKind(t);
+    if (spring) springs.push({ kind: spring, x, z, name: t.name });
+    const shopName = (t.name || t.brand || "").trim();
+    if (shopName && (t.shop || t.amenity === "restaurant" || t.amenity === "cafe" || t.amenity === "fast_food" || t.amenity === "bank" || t.amenity === "pharmacy")) {
+      shops.push({ x, z, name: shopName });
+    }
     if (t.emergency === "fire_hydrant") marks.push({ kind: "hydrant", x, z });
     if (t.amenity === "bench") benches.push([x, z]);
     if (t.natural === "tree") {
@@ -149,7 +195,41 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     }
   }
 
-  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover };
+  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover, landmarks, waters, falls, springs, shops };
+}
+
+function speedText(raw: string): string {
+  const n = parseFloat(raw);
+  if (!Number.isFinite(n)) return raw.toUpperCase().slice(0, 8);
+  return String(Math.round(n));
+}
+
+function signMark(raw: string, x: number, z: number, tags: Record<string, string>): LiveParsed["marks"][number] {
+  const s = raw.toLowerCase();
+  if (s.includes("stop")) return { kind: "stop", x, z };
+  if (s.includes("give_way") || s.includes("yield")) return { kind: "yield", x, z };
+  if (s.includes("maxspeed") || tags.maxspeed) return { kind: "speed", x, z, text: speedText(tags.maxspeed || raw) };
+  return { kind: "sign", x, z, text: raw.slice(0, 18) };
+}
+
+function landmarkOf(t: Record<string, string>): { kind: string; h: number; name?: string; form?: string } | null {
+  const art = t.artwork_type || "";
+  let kind = "";
+  if (t.tourism === "artwork" || art) kind = art === "statue" || art === "sculpture" ? "statue" : "sculpture";
+  else if (t.historic === "memorial") kind = "memorial";
+  else if (t.historic === "monument" || t.man_made === "obelisk") kind = t.man_made === "obelisk" ? "obelisk" : "monument";
+  else if (t.amenity === "fountain") kind = "fountain";
+  else if (t.man_made === "tower" && /obelisk|monument/i.test(t.name || "")) kind = "obelisk";
+  if (!kind) return null;
+  const h = parseLen(t.height) || (kind === "obelisk" ? 8 : kind === "fountain" ? 2.2 : kind === "statue" ? 3.4 : 4.2);
+  return { kind, h, name: t.name, form: art || t.memorial || t.monument || undefined };
+}
+
+function springKind(t: Record<string, string>): "hot_spring" | "geyser" | null {
+  if (t.natural === "geyser" || t.geyser) return "geyser";
+  if (t.natural === "hot_spring" || t.natural === "thermal" || t.water === "hot_spring") return "hot_spring";
+  if (t.natural === "water" && /spring|prismatic|geyser/i.test(t.name || "")) return "hot_spring";
+  return null;
 }
 
 function applySidewalks(pending: { road: LiveRoad; tags: Record<string, string> }[], roads: LiveRoad[]): void {

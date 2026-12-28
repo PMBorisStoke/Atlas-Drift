@@ -48,6 +48,7 @@ def parse(osm: dict, world) -> dict:
 
     roads, buildings, fences, lots, parks, water, woods = [], [], [], [], [], [], []
     marks, lamps, benches, addresses, trees = [], [], [], [], []
+    landmarks, waters, falls, springs, shops = [], [], [], [], []
 
     for w in ways:
         t = w.get("tags") or {}
@@ -67,11 +68,21 @@ def parse(osm: dict, world) -> dict:
                 "walk": False, "sidewalk": 0, "walk_left": False, "walk_right": False,
                 "sidewalk_left": 0, "sidewalk_right": 0, "tags": t,
                 "footway": t.get("footway") or "",
-                "bridge": t.get("bridge") in ("yes", "true", "1") or t.get("man_made") == "bridge",
+                "bridge": t.get("bridge") in ("yes", "true", "1", "boardwalk") or t.get("man_made") == "bridge",
                 "layer": int(layer_s) if layer_s.lstrip("-").isdigit() else 0,
                 "geom": g, "oneway": t.get("oneway") in ("yes", "true", "1"),
                 "service": t.get("service") or "",
+                "surface": t.get("surface") or "", "maxspeed": t.get("maxspeed") or "", "ref": t.get("ref") or "",
             })
+        if t.get("waterway") in ("river", "stream", "canal"):
+            g = to_line(pts)
+            if g is not None and g.intersects(world):
+                waters.append({"kind": t["waterway"], "geom": g, "width": parse_len(t.get("width")) or (12 if t["waterway"] == "river" else 8 if t["waterway"] == "canal" else 3.2)})
+        lm = landmark_of(t)
+        if lm and not t.get("building"):
+            g = to_poly(pts) or to_line(pts)
+            if g is not None and g.intersects(world):
+                landmarks.append({**lm, "x": float(g.centroid.x), "z": float(g.centroid.y)})
         if t.get("building") and t.get("building") != "no":
             g = to_poly(pts)
             if g is None or not g.intersects(world):
@@ -158,7 +169,21 @@ def parse(osm: dict, world) -> dict:
         elif hw == "street_lamp":
             lamps.append((x, z))
         elif t.get("traffic_sign") or hw == "give_way":
-            marks.append({"kind": "stop" if "stop" in str(t.get("traffic_sign") or hw) else "sign", "x": x, "z": z})
+            raw = str(t.get("traffic_sign") or hw)
+            kind = "stop" if "stop" in raw else "yield" if "give_way" in raw or "yield" in raw else "sign"
+            marks.append({"kind": kind, "x": x, "z": z, "text": raw})
+        if t.get("maxspeed"):
+            marks.append({"kind": "speed", "x": x, "z": z, "text": str(t.get("maxspeed"))})
+        lm = landmark_of(t)
+        if lm:
+            landmarks.append({**lm, "x": x, "z": z})
+        if t.get("waterway") == "waterfall":
+            falls.append({"x": x, "z": z, "h": parse_len(t.get("height")), "name": t.get("name")})
+        if t.get("natural") in ("geyser", "hot_spring"):
+            springs.append({"kind": t["natural"], "x": x, "z": z, "name": t.get("name")})
+        shop_name = (t.get("name") or t.get("brand") or "").strip()
+        if shop_name and (t.get("shop") or t.get("amenity") in ("restaurant", "cafe", "fast_food", "bank", "pharmacy")):
+            shops.append({"x": x, "z": z, "name": shop_name})
         if t.get("emergency") == "fire_hydrant":
             marks.append({"kind": "hydrant", "x": x, "z": z})
         if t.get("amenity") == "post_box":
@@ -175,7 +200,27 @@ def parse(osm: dict, world) -> dict:
         r.pop("tags", None)
 
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
-                marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees)
+                marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees,
+                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops)
+
+
+def landmark_of(t):
+    art = t.get("artwork_type") or ""
+    kind = ""
+    if t.get("tourism") == "artwork" or art:
+        kind = "statue" if art in ("statue", "sculpture") else "sculpture"
+    elif t.get("historic") == "memorial":
+        kind = "memorial"
+    elif t.get("man_made") == "obelisk":
+        kind = "obelisk"
+    elif t.get("historic") == "monument":
+        kind = "monument"
+    elif t.get("amenity") == "fountain":
+        kind = "fountain"
+    if not kind:
+        return None
+    h = parse_len(t.get("height")) or (8 if kind == "obelisk" else 2.2 if kind == "fountain" else 3.4 if kind == "statue" else 4.2)
+    return {"kind": kind, "h": h, "name": t.get("name"), "form": art or t.get("memorial") or t.get("monument")}
 
 
 def tagged_sides(t):
