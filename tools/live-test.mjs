@@ -76,7 +76,9 @@ ok("urban tertiary with evidence", walks.inferSides("tertiary", { left: false, r
 ok("urban tertiary without evidence stays bare", !walks.inferSides("tertiary", { left: false, right: false }, null, 1).left);
 ok("one-lane tertiary stays near a lane", widths.roadWidth("tertiary", { lanes: "1", oneway: "yes" }) < 6.2, String(widths.roadWidth("tertiary", { lanes: "1", oneway: "yes" })));
 ok("two-lane residential is a street, not an avenue", widths.roadWidth("residential", { lanes: "2" }) < 8.2, String(widths.roadWidth("residential", { lanes: "2" })));
-ok("five-lane primary stays within its cap", widths.roadWidth("primary", { lanes: "5" }) <= 13.2, String(widths.roadWidth("primary", { lanes: "5" })));
+ok("five-lane primary stays within its cap", widths.roadWidth("primary", { lanes: "5" }) <= 12.6, String(widths.roadWidth("primary", { lanes: "5" })));
+ok("three-lane secondary stays a city street", widths.roadWidth("secondary", { lanes: "3" }) <= 10.6, String(widths.roadWidth("secondary", { lanes: "3" })));
+ok("bare width past the class cap is read as feet", widths.roadWidth("residential", { width: "24" }) < 8, String(widths.roadWidth("residential", { width: "24" })));
 ok("untagged residential uses the class width", Math.abs(widths.roadWidth("residential", {}) - 7.3) < 0.01);
 
 // A pole on the centreline must be movable past half-width + 0.35 m.

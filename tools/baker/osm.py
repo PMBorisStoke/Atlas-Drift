@@ -7,17 +7,17 @@ from shapely.geometry import LineString, Point, Polygon, box
 
 from frame import ll_to_local
 
-WIDTH = dict(motorway=13.2, trunk=11.2, primary=10.4, secondary=9.2, tertiary=7.6, residential=7.3, unclassified=6.4,
+WIDTH = dict(motorway=12.6, trunk=10.8, primary=10.2, secondary=9.0, tertiary=7.4, residential=7.3, unclassified=6.4,
              living_street=5.4, service=4.2, pedestrian=6.2, footway=1.8, path=1.6, cycleway=2.2, track=3,
              steps=1.8, bridleway=1.8, corridor=2)
-CAP = dict(motorway=16, trunk=14, primary=13.2, secondary=11.4, tertiary=9.4, residential=8.4, unclassified=7.4,
+CAP = dict(motorway=15.2, trunk=13.2, primary=12.6, secondary=10.6, tertiary=9.0, residential=7.8, unclassified=7.2,
            living_street=6.2, service=5.2, pedestrian=7.2)
 FLOOR = dict(motorway=9.5, trunk=8, primary=6.6, secondary=6.2, tertiary=5.4, residential=5.2, unclassified=4.8,
              living_street=4, service=3.1, pedestrian=3.2)
 WALKS = {"primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "pedestrian"}
 DRIVE = {"motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service"}
-SIDEWALK_W = {"primary": 2.6, "secondary": 2.4, "tertiary": 2.3, "residential": 2.1, "unclassified": 1.9,
-              "living_street": 1.8, "pedestrian": 0.0, "service": 0.0}
+SIDEWALK_W = {"primary": 2.4, "secondary": 2.2, "tertiary": 2.0, "residential": 1.8, "unclassified": 1.7,
+              "living_street": 1.6, "pedestrian": 0.0, "service": 0.0}
 NO_WALK = {"no", "none"}
 URBAN = {"primary", "secondary", "tertiary"}
 
@@ -64,7 +64,7 @@ def parse(osm: dict, world) -> dict:
             kind = t["highway"]
             width = road_width(kind, t)
             layer_s = str(t.get("layer", "0"))
-            sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(kind, 1.8)
+            sw = min(3.2, parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(kind, 1.6))
             roads.append({
                 "id": f"w{w['id']}", "kind": kind, "name": t.get("name") or "", "width": width,
                 "walk": False, "sidewalk": 0, "walk_left": False, "walk_right": False,
@@ -299,7 +299,8 @@ def apply_sidewalks(roads):
         if r["kind"] not in DRIVE and r["kind"] != "pedestrian":
             continue
         t = r.get("tags") or {}
-        sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(r["kind"], 1.8)
+        sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(r["kind"], 1.6)
+        sw = min(3.2, sw)
         tag = tagged_sides(t)
         if tag in ("none", "separate"):
             left = right = False
@@ -415,7 +416,11 @@ def road_width(kind, tags):
     if tags.get("service") == "driveway":
         return 3.1
     tagged = parse_len(tags.get("width"))
-    if tagged and tagged > 22 and "ft" not in str(tags.get("width") or "").lower():
+    cap = CAP.get(kind, 12)
+    raw = str(tags.get("width") or "")
+    if tagged and tagged > 22 and "ft" not in raw.lower():
+        tagged *= 0.3048
+    elif tagged and "ft" not in raw.lower() and "m" not in raw.lower() and tagged > cap + 1.5:
         tagged *= 0.3048
     lanes_s = str(tags.get("lanes") or "")
     lanes = int(float(lanes_s)) if lanes_s.replace(".", "", 1).isdigit() else 0
@@ -423,8 +428,8 @@ def road_width(kind, tags):
     width = tagged or WIDTH.get(kind, 5)
     if not tagged and lanes > 0:
         n = 2 if (not oneway and lanes == 1 and kind not in ("service", "living_street")) else lanes
-        width = n * 3.15 + (0.65 if oneway else 0.95)
-    return max(FLOOR.get(kind, 2.4), min(CAP.get(kind, 12), width))
+        width = n * 3.05 + (0.55 if oneway else 0.85)
+    return max(FLOOR.get(kind, 2.4), min(cap, width))
 
 
 def parse_len(v):

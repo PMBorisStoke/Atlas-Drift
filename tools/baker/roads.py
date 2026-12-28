@@ -90,7 +90,7 @@ def bake(H, parsed, buildings_union, out_dir):
             if r["kind"] not in suburb or r.get("walk") or r.get("bridge"):
                 continue
             if r["geom"].distance(buildings_union) < 18:
-                sw = float(r.get("sidewalk") or 2.0)
+                sw = min(2.2, float(r.get("sidewalk") or 1.8))
                 r["walk_left"] = r["walk_right"] = r["walk"] = True
                 r["sidewalk_left"] = r["sidewalk_right"] = r["sidewalk"] = sw
     mapped_walks = [r["geom"].buffer(max(0.9, r["width"] / 2), cap_style=2) for r in parsed["roads"] if r["kind"] == "footway" and (r.get("footway") == "sidewalk" or (not r.get("name") and r.get("footway") != "crossing"))]
@@ -149,7 +149,7 @@ def bake(H, parsed, buildings_union, out_dir):
         walk = unary_union([s for s in sidewalks if s is not None and not s.is_empty]).intersection(WORLD)
         if not town.is_empty and not walk.is_empty:
             # Wrap junctions only where a sidewalk already exists; do not invent walks on bare roads.
-            apron = walk.buffer(2.35, join_style=1).difference(town)
+            apron = walk.buffer(1.15, join_style=1).difference(town)
             walk = walk.union(apron)
             walk = walk.buffer(0.28, join_style=1).buffer(-0.18, join_style=1)
             walk = walk.difference(town).difference(buildings_union.buffer(-0.15) if not buildings_union.is_empty else Polygon())
@@ -167,7 +167,7 @@ def bake(H, parsed, buildings_union, out_dir):
         for i, a in enumerate(ends):
             for b in ends[i + 1:]:
                 if (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 < 2.4 ** 2:
-                    joins.append(Point(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)).buffer(3.4, 12))
+                    joins.append(Point(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)).buffer(2.2, 12))
                     break
         if joins:
             walk = walk.union(unary_union(joins).difference(town))
@@ -202,7 +202,9 @@ def bake(H, parsed, buildings_union, out_dir):
     lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
     drives_home = house_drives(parsed, buildings_union, town)
     if not drives_home.is_empty:
-        lots = drives_home if lots.is_empty else lots.union(drives_home)
+        walk = drives_home if walk is None or walk.is_empty else walk.union(drives_home)
+        if not town.is_empty:
+            walk = walk.difference(town)
     dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
     parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
 
@@ -569,26 +571,25 @@ def house_drives(parsed, buildings_union, town):
     roads = [r for r in parsed["roads"] if r["kind"] in DRIVE and r.get("service") != "driveway" and not r.get("bridge")]
     if not roads or town is None or town.is_empty:
         return Polygon()
-    house = {"house", "detached", "residential", "bungalow", "semidetached_house", "yes"}
+    house = {"house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes"}
     parts = []
     for b in parsed.get("buildings") or []:
         g = b.get("g")
-        if g is None or g.area > 520 or g.area < 40 or b.get("cls") not in house:
+        if g is None or g.area > 900 or g.area < 36 or b.get("cls") not in house:
             continue
         c = g.centroid
-        near = min(roads, key=lambda r: r["geom"].distance(c))
-        d = near["geom"].distance(c)
-        if d < near["width"] / 2 + 2.2 or d > 26:
+        front = min(roads, key=lambda r: g.exterior.distance(r["geom"]))
+        if g.exterior.distance(front["geom"]) < 1.2 or g.exterior.distance(front["geom"]) > 36:
             continue
-        hit = near["geom"].interpolate(near["geom"].project(c))
-        dx, dz = c.x - hit.x, c.y - hit.y
+        hit = front["geom"].interpolate(front["geom"].project(g.exterior.interpolate(g.exterior.project(front["geom"].interpolate(front["geom"].project(c))))))
+        edge = g.exterior.interpolate(g.exterior.project(hit))
+        dx, dz = edge.x - hit.x, edge.y - hit.y
         L = (dx * dx + dz * dz) ** 0.5 or 1
-        curb = Point(hit.x + dx / L * (near["width"] / 2 + 0.1), hit.y + dz / L * (near["width"] / 2 + 0.1))
-        edge = g.exterior.interpolate(g.exterior.project(Point(c.x - dz / L * 2.2, c.y + dx / L * 2.2)))
+        curb = Point(hit.x + dx / L * (front["width"] / 2 + 0.05), hit.y + dz / L * (front["width"] / 2 + 0.05))
         line = LineString([(curb.x, curb.y), (edge.x, edge.y)])
-        if line.length < 1.6:
+        if line.length < 1.2:
             continue
-        parts.append(line.buffer(1.45, cap_style=2).difference(town).difference(g.buffer(-0.2)))
+        parts.append(line.buffer(1.7, cap_style=2).difference(town).difference(g.buffer(-0.15)))
     if not parts:
         return Polygon()
     drive = unary_union(parts)

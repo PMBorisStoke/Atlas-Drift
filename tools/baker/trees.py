@@ -107,9 +107,10 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
                 col[:] = tint
         except Exception as e:
             print("ground tint skipped:", e)
-    lawn = np.all(np.abs(col - (92, 118, 62)) < 18, axis=2) | (col[:, :, 1] > col[:, :, 0] + 8)
-    col[lawn & (grit > 0.8)] = col[lawn & (grit > 0.8)] * 0.45 + np.array((146, 128, 88)) * 0.55
-    col[lawn & (grit > 0.66) & (grit <= 0.8)] = col[lawn & (grit > 0.66) & (grit <= 0.8)] * 0.5 + np.array((128, 108, 74)) * 0.5
+    lawn = np.all(np.abs(col - (92, 118, 62)) < 28, axis=2) | (col[:, :, 1] > col[:, :, 0] + 4)
+    col[lawn & (grit > 0.78)] = col[lawn & (grit > 0.78)] * 0.25 + np.array((168, 146, 104)) * 0.75
+    col[lawn & (grit > 0.58) & (grit <= 0.78)] = col[lawn & (grit > 0.58) & (grit <= 0.78)] * 0.3 + np.array((142, 116, 76)) * 0.7
+    col[lawn & (grit > 0.4) & (grit <= 0.58)] = col[lawn & (grit > 0.4) & (grit <= 0.58)] * 0.45 + np.array((112, 122, 70)) * 0.55
     def paint(geoms, rgb):
         if not geoms:
             return

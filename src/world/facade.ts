@@ -27,7 +27,7 @@ export interface Look {
 export interface Opening {
   /** Centre along the wall, sill height above the floor band, size. */
   at: number; sill: number; w: number; h: number;
-  kind: "window" | "door" | "shop" | "arch" | "garage";
+  kind: "window" | "door" | "shop" | "arch" | "garage" | "curtain";
   panes?: Panes;
   shutters?: boolean;
   glass?: number; // 0 home, 1 shop, 2 never lit
@@ -117,25 +117,25 @@ export class WallPen {
   sketch(q: Opening, b: Band, look: Look): void {
     const l = q.at - q.w / 2, r = q.at + q.w / 2, s = b.y0 + q.sill, t = Math.min(s + q.h, b.y1 - 0.02);
     if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, look.door, 0.02);
-    const e = q.kind === "shop" ? 0.12 : 0.09;
-    this.rect(l - e, s - e, r + e, t + e * 1.6, q.kind === "shop" ? look.shop ?? look.trim : look.trim, 0.02);
+    const e = q.kind === "shop" || q.kind === "curtain" ? 0.12 : 0.09;
+    this.rect(l - e, s - e, r + e, t + e * 1.6, q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim, 0.02);
     this.g.pane(this.p(l, s, 0.04), this.r, this.n, r - l, t - s, hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1, q.glass ?? (q.kind === "shop" ? 1 : 0));
   }
 
   opening(q: Opening, l: number, r: number, s: number, t: number, look: Look, wall: Finish): void {
     const { near } = this;
-    const deep = q.kind === "shop" ? 0.16 : wall.mat === Mat.Clapboard ? 0.07 : 0.13;
+    const deep = q.kind === "shop" || q.kind === "curtain" ? 0.16 : wall.mat === Mat.Clapboard ? 0.07 : 0.13;
     const w = r - l;
     const h = t - s;
     const seed = hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1;
     const m = this.m;
     // Reveals
-    const side = q.kind === "shop" ? look.shop ?? look.trim : wall;
+    const side = q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : wall;
     m.quad(this.p(l, s), this.p(l, s, -deep), this.p(l, t, -deep), this.p(l, t), side);
     m.quad(this.p(r, s, -deep), this.p(r, s), this.p(r, t), this.p(r, t, -deep), side);
     m.quad(this.p(l, t, -deep), this.p(r, t, -deep), this.p(r, t), this.p(l, t), side);
     if (s > 0) m.quad(this.p(l, s), this.p(r, s), this.p(r, s, -deep), this.p(l, s, -deep), look.trim);
-    const fr = q.kind === "shop" ? look.shop ?? look.trim : look.trim;
+    const fr = q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim;
 
     if (q.kind === "garage") {
       this.rect(l, s, r, t, look.door, -deep);
@@ -164,13 +164,19 @@ export class WallPen {
       if (look.lintel !== "none") this.lintel(l, r, t, look);
       return;
     }
-    if (q.kind === "shop") {
-      this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, q.glass ?? 1);
-      this.frame(l, s, r, t, 0.08, fr, -deep, 0.06);
-      const tr = t - Math.min(0.55, h * 0.2);
-      this.block(l, tr - 0.03, r, tr + 0.03, -deep, -deep + 0.05, fr);
-      const n = Math.max(1, Math.round(w / 1.9));
-      for (let i = 1; i < n; i++) this.block(l + (w * i) / n - 0.025, s, l + (w * i) / n + 0.025, t, -deep, -deep + 0.05, fr);
+    if (q.kind === "shop" || q.kind === "curtain") {
+      this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, q.glass ?? (q.kind === "curtain" ? 2 : 1));
+      this.frame(l, s, r, t, q.kind === "curtain" ? 0.045 : 0.08, fr, -deep, 0.06);
+      if (q.kind === "curtain") {
+        const n = Math.max(1, Math.round(w / 1.45));
+        for (let i = 1; i < n; i++) this.block(l + (w * i) / n - 0.02, s, l + (w * i) / n + 0.02, t, -deep, -deep + 0.04, fr);
+        if (h > 2.2) this.block(l, s + h * 0.62 - 0.02, r, s + h * 0.62 + 0.02, -deep, -deep + 0.04, fr);
+      } else {
+        const tr = t - Math.min(0.55, h * 0.2);
+        this.block(l, tr - 0.03, r, tr + 0.03, -deep, -deep + 0.05, fr);
+        const n = Math.max(1, Math.round(w / 1.9));
+        for (let i = 1; i < n; i++) this.block(l + (w * i) / n - 0.025, s, l + (w * i) / n + 0.025, t, -deep, -deep + 0.05, fr);
+      }
       return;
     }
     // Sash window

@@ -245,8 +245,10 @@ function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "
   if (c === "church" || a === "place_of_worship") return "church";
   if (c === "warehouse" || c === "industrial") return "warehouse";
   if (s.part.shop || ["retail", "commercial"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a) || s.part.office) return "shop";
-  if (["apartments", "office"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
-  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(c) || (!s.town && s.area < 460 && (s.part.n ?? 0) < 3)) return "house";
+  const rise = s.part.e - (s.part.g ?? s.part.y);
+  if (["apartments", "office", "hotel"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
+  if (!GETTYSBURG && (rise >= 11 || (s.part.t === "flat" && s.area >= 220 && rise >= 7.5))) return "block";
+  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(c) || (!s.town && s.area < 460 && (s.part.n ?? 0) < 3 && (GETTYSBURG || rise < 9.5))) return "house";
   return "plain";
 }
 
@@ -489,19 +491,22 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
       const open: Opening[] = [];
       const bandH = y1 - y0;
       if (f === 0 && front && len > 4) {
-        open.push({ at: len / 2, sill: 0.08, w: Math.min(2.4, len * 0.28), h: Math.min(2.8, bandH - 0.35), kind: "door", glass: 1 });
-        const pane = Math.min(2.6, (len - 3.2) / 2);
+        open.push({ at: len / 2, sill: 0.06, w: Math.min(3.2, len * 0.32), h: Math.min(3.1, bandH - 0.28), kind: "door", glass: 1 });
+        const pane = Math.min(3.4, (len - 4.2) / 2);
         if (pane > 0.9) {
-          open.push({ at: len * 0.22, sill: 0.35, w: pane, h: Math.min(2.3, bandH - 0.7), kind: "shop" });
-          open.push({ at: len * 0.78, sill: 0.35, w: pane, h: Math.min(2.3, bandH - 0.7), kind: "shop" });
+          open.push({ at: len * 0.2, sill: 0.18, w: pane, h: Math.min(2.7, bandH - 0.45), kind: "shop" });
+          open.push({ at: len * 0.8, sill: 0.18, w: pane, h: Math.min(2.7, bandH - 0.45), kind: "shop" });
         }
       } else {
-        const curtain = (s.part.n ?? 0) >= 8 || body - y > 28;
-        const pitch = curtain ? 1.85 : 2.7;
-        const count = Math.max(1, Math.floor((len - 0.5) / pitch));
-        const w = curtain ? Math.min(1.55, pitch - 0.28) : Math.min(2.15, pitch - 0.35);
-        const h = Math.min(curtain ? 2.15 : 1.45, bandH - 0.7);
-        for (let k = 0; k < count; k++) open.push({ at: (len * (k + 0.5)) / count, sill: curtain ? 0.45 : 0.85, w, h, kind: "window", glass: 2 });
+        const curtain = (s.part.n ?? 0) >= 6 || body - y > 18;
+        if (curtain) {
+          const pier = 0.42;
+          const w = Math.max(1.6, len - pier * 2);
+          open.push({ at: len / 2, sill: 0.28, w, h: Math.min(bandH - 0.55, 2.85), kind: "curtain", glass: 2 });
+        } else {
+          const w = Math.max(1.8, len - 0.7);
+          open.push({ at: len / 2, sill: 0.95, w, h: Math.min(1.55, bandH - 1.25), kind: "curtain", glass: 2 });
+        }
       }
       bands.push({ y0, y1, open });
     }
