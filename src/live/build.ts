@@ -4,6 +4,8 @@ import type { Part } from "../world/buildings";
 import type { FurnitureData } from "../world/furniture";
 import { fetchOsm } from "./overpass";
 import { fetchElevation } from "./elevation";
+import { applyOvertureHeights, fetchOvertureHeights } from "./heights";
+import { fetchCanopyHeight, type CanopyHeightMap } from "./canopyh";
 import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
 import { fetchFootprints, mergeFootprints } from "./footprints";
 import { liveKey, readCache, writeCache } from "./cache";
@@ -63,7 +65,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
 
   const x0 = -HALF, z0 = -HALF, x1 = HALF, z1 = HALF;
   stage("Fetching elevation, footprints and land cover", 0.32);
-  const [elev, footprints, coverMaps, aerial, facades] = await Promise.all([
+  const [elev, footprints, coverMaps, aerial, facades, overture, canopyH] = await Promise.all([
     fetchElevation(lat, lon, x0, z0, x1, z1, STEP, (x, z) => {
       const northing = -z, easting = x;
       return [lat + northing / 110540, lon + easting / (111320 * Math.cos((lat * Math.PI) / 180))];
@@ -72,9 +74,19 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
     fetchCover(west, south, east, north).catch(() => ({ land: null, canopy: null, landSrc: null, canopySrc: null })),
     fetchAerial(west, south, east, north).catch(() => null),
     fetchFacadeCues(lat, lon).catch(() => ({ cues: [], src: [] })),
+    withTimeout(fetchOvertureHeights(west, south, east, north), 16000, []).then((hits) => {
+      if (hits.length) stage(`Reading building heights (${hits.length})`, 0.44);
+      return hits;
+    }),
+    withTimeout(fetchCanopyHeight(west, south, east, north), 16000, null).then((map) => {
+      if (map) stage("Reading canopy height", 0.46);
+      return map;
+    }),
   ]);
   const added = mergeFootprints(parsed, footprints, lat, lon);
   if (added) stage(`Placing ${parsed.buildings.length} buildings`, 0.48);
+  const heightened = applyOvertureHeights(parsed, overture, lat, lon);
+  if (heightened) stage(`Applying measured building heights (${heightened})`, 0.5);
   if (aerial) applyRoofColours(parsed.buildings, aerial.img, lat, lon);
   applyFacadeCues(parsed.buildings, facades.cues, lat, lon);
   applyRegionalDefaults(parsed, lat, lon);
@@ -87,13 +99,20 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
   const parts = fitBuildings(parsed, elev, x0, z0, roads, lat, lon);
   stage("Placing signs, lamps and trees", 0.82);
   const furniture = placeFurniture(parsed, roads);
-  const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon);
+  const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH);
   const fences = packFences(parsed);
   stage("Finalizing scene", 0.92);
   const built = packWorld(lat, lon, elev, parsed, roads, lots, parts, furniture, trees, fences, coverMaps, aerial?.img ?? null);
   await writeCache(key, built);
   stage("Ready", 1);
   return built;
+}
+
+function withTimeout<T>(job: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((ok) => {
+    const t = setTimeout(() => ok(fallback), ms);
+    job.then((v) => { clearTimeout(t); ok(v); }, () => { clearTimeout(t); ok(fallback); });
+  });
 }
 
 function revive(b: BuiltWorld): BuiltWorld {
@@ -472,34 +491,45 @@ function headingOf(dx: number, dz: number): number {
 function placeTrees(
   parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number,
   roads: RoadField, parts: Part[], maps: CoverMaps, lat: number, lon: number,
+  canopyH: CanopyHeightMap | null = null,
 ): { x: number; z: number; y: number; h: number; r: number; kind: number }[] {
   const region = regionOf(lat, lon);
   const trees: { x: number; z: number; y: number; h: number; r: number; kind: number }[] = [];
   const blocked = (x: number, z: number) => onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
     || parts.some((p) => pointInRing(x, z, ringOf(p)));
   const ll = (x: number, z: number): [number, number] => [lat - z / 110540, lon + x / (111320 * Math.cos((lat * Math.PI) / 180))];
-  const push = (x: number, z: number, h: number, kind: number) => {
-    const ht = Math.max(3.2, Math.min(region.treeH[1] + 2, h));
+  const measured = (x: number, z: number): number | null => {
+    if (!canopyH) return null;
+    const [la, lo] = ll(x, z);
+    const h = canopyH.sample(la, lo);
+    return h != null && h >= 2.5 ? h : null;
+  };
+  const push = (x: number, z: number, h: number, kind: number, measuredH = false) => {
+    const cap = measuredH ? Math.max(region.treeH[1] + 4, 28) : region.treeH[1] + 2;
+    const ht = Math.max(3.2, Math.min(cap, h));
     const rad = kind === 2 ? Math.max(2.2, Math.min(3.8, ht * 0.28)) : Math.max(2.1, Math.min(ht * 0.38, ht * 0.22 + 1.8));
     trees.push({ x, z, y: heightAt(elev, x0, z0, x, z), h: ht, r: rad, kind });
   };
   for (const t of parsed.trees) {
     if (blocked(t.x, t.z)) continue;
-    push(t.x, t.z, t.h || 8, speciesKind(t.species, t.leaf, region, t.x, t.z));
+    const ch = measured(t.x, t.z);
+    push(t.x, t.z, t.h || ch || 8, speciesKind(t.species, t.leaf, region, t.x, t.z), !t.h && ch != null);
   }
   const taken = (x: number, z: number) => trees.some((t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 36);
-  if (maps.canopy) {
+  if (maps.canopy || canopyH) {
     const cells: [number, number][] = [];
     for (let x = -HALF + 8; x < HALF - 8; x += 10) for (let z = -HALF + 8; z < HALF - 8; z += 10) cells.push([x, z]);
     cells.sort((a, b) => (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1]));
     for (const [x, z] of cells) {
       const [la, lo] = ll(x, z);
-      const canopy = coverAt(maps, la, lo).canopy;
-      if (canopy < 7 || blocked(x, z) || taken(x, z)) continue;
+      const canopy = maps.canopy ? coverAt(maps, la, lo).canopy : 0;
+      const ch = measured(x, z);
+      if ((ch == null && canopy < 7) || blocked(x, z) || taken(x, z)) continue;
       const jitter = ((Math.round(x * 3) * 13 + Math.round(z * 5) * 7) % 10) / 10;
-      if (jitter * 100 > canopy + 22) continue;
-      const h = region.treeH[0] + (region.treeH[1] - region.treeH[0]) * Math.min(1, canopy / 80);
-      push(x + jitter * 2 - 1, z + jitter * 1.4 - 0.7, h, speciesKind(undefined, undefined, region, x, z));
+      if (ch == null && jitter * 100 > canopy + 22) continue;
+      if (ch != null && ch < 3 && jitter > 0.35) continue;
+      const h = ch ?? (region.treeH[0] + (region.treeH[1] - region.treeH[0]) * Math.min(1, canopy / 80));
+      push(x + jitter * 2 - 1, z + jitter * 1.4 - 0.7, h, speciesKind(undefined, undefined, region, x, z), ch != null);
       if (trees.length > 1700) break;
     }
     // Street and parkway trees sit just off the carriageway where canopy supports them.
@@ -514,8 +544,9 @@ function placeTrees(
           const x = p[0] + nx * side * (road.width / 2 + 1.7), z = p[1] + nz * side * (road.width / 2 + 1.7);
           if (blocked(x, z) || taken(x, z)) continue;
           const [la, lo] = ll(x, z);
-          if (coverAt(maps, la, lo).canopy < 5) continue;
-          push(x, z, region.treeH[0] + 1.4, speciesKind(undefined, undefined, region, x, z, true));
+          const ch = measured(x, z);
+          if (ch == null && (!maps.canopy || coverAt(maps, la, lo).canopy < 5)) continue;
+          push(x, z, ch ?? (region.treeH[0] + 1.4), speciesKind(undefined, undefined, region, x, z, true), ch != null);
         }
       }
       if (trees.length > 1800) break;
@@ -530,7 +561,7 @@ function placeTrees(
     }
   }
   // Yard trees beside houses when canopy or nearby trees support them.
-  if (maps.canopy) {
+  if (maps.canopy || canopyH) {
     for (const p of parts) {
       if (!["house", "detached", "residential", "bungalow", "yes", ""].includes(p.c ?? "yes") && (p.c ?? "yes") !== "yes") continue;
       if (ringArea(ringOf(p)) > 480) continue;
@@ -555,8 +586,9 @@ function placeTrees(
       for (const [x, z] of spots) {
         if (blocked(x, z) || taken(x, z) || pointInRing(x, z, ring)) continue;
         const [la, lo] = ll(x, z);
-        if (coverAt(maps, la, lo).canopy < 5) continue;
-        push(x, z, region.treeH[0] + 0.8, speciesKind(undefined, undefined, region, x, z));
+        const ch = measured(x, z);
+        if (ch == null && (!maps.canopy || coverAt(maps, la, lo).canopy < 5)) continue;
+        push(x, z, ch ?? (region.treeH[0] + 0.8), speciesKind(undefined, undefined, region, x, z), ch != null);
         break;
       }
       if (trees.length > 2000) break;
