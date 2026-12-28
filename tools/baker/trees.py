@@ -64,13 +64,17 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
             continue
         taken[y0:y1, x0:x1] |= d < max(1.8, rad * 0.82)
         kind = 1 if ht > 8 and rad < 0.18 * ht + 1.2 else 0
-        if palm_region(lat, lon) and ht < 16 and rad < 3.6 and kind == 0:
+        if southwest(lat, lon):
+            kind = 3
+            ht = 3.4 + min(3.4, ht * 0.28)
+            rad = max(2.0, min(3.6, rad * 0.85 + 0.8))
+        elif palm_region(lat, lon) and kind == 0 and ht < 14 and rad < 3.2 and (abs(int(x * 5 + z * 3)) % 10) < 2:
             kind = 2
         trees.append((x, z, min(ht, 22), max(rad, 0.2 * min(ht, 22) + 1.2), kind))
     for x, z, species, leaf in parsed.get("trees") or []:
         if town is not None and not town.is_empty and town.buffer(1.2).contains(shapely.Point(x, z)):
             continue
-        ht, rad = 8.0, 3.0
+        ht, rad = (5.4, 2.4) if southwest(lat, lon) else (8.0, 3.0)
         kind = species_kind(species, leaf, lat, lon, x, z)
         trees.append((x, z, ht, rad, kind))
     if cache and bbox and len(trees) < 40:
@@ -119,13 +123,19 @@ def palm_region(lat, lon):
     return (lat > 32 and lat < 36.8 and lon < -114) or (lat > 25 and lat < 31.2 and lon > -87.8) or (lat < 37.2 and lon < -109 and lon > -117.5)
 
 
+def southwest(lat, lon):
+    return lat < 37.5 and -109.2 <= lon <= -103
+
+
 def species_kind(species, leaf, lat, lon, x, z):
     s = f"{species} {leaf}".lower()
     if any(k in s for k in ("palm", "washingtonia", "phoenix")):
-        return 2
+        return 2 if palm_region(lat, lon) else 0
+    if southwest(lat, lon) or any(k in s for k in ("juniper", "pinon", "pinyon", "piñon")):
+        return 3
     if any(k in s for k in ("pine", "fir", "spruce", "cedar", "cypress", "needle", "evergreen")):
         return 1
-    if palm_region(lat, lon) and (abs(int(x * 3 + z * 7)) % 10) < 4:
+    if palm_region(lat, lon) and (abs(int(x * 3 + z * 7)) % 10) < 2:
         return 2
     if lat > 42 and lon < -116:
         return 1
@@ -155,7 +165,7 @@ def canopy_trees(cache, bbox, H, buildings, town, lat, lon):
                 continue
             if town is not None and not town.is_empty and town.buffer(1.4).contains(shapely.Point(x, z)):
                 continue
-            ht = 7 + min(8, canopy / 12)
+            ht = (4.2 + min(2.6, canopy / 28)) if southwest(lat, lon) else 7 + min(8, canopy / 12)
             rad = max(2.2, 0.24 * ht + 1.2)
             out.append((float(x), float(z), ht, rad, species_kind("", "", lat, lon, x, z)))
             if len(out) > 800:

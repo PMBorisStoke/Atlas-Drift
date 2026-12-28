@@ -35,6 +35,9 @@ export function sampleRoof(img: Raster, ring: XY[], lat0: number, lon0: number):
   if (mid) samples.push(mid);
   const med = medianRgb(samples);
   if (!med || lum(med) < 30) return undefined;
+  // Skip samples that read as lawn, asphalt or wall rather than a roof.
+  if (med[1] > med[0] + 12 && med[1] > med[2] + 8) return undefined;
+  if (lum(med) < 70 && Math.abs(med[0] - med[1]) < 14 && Math.abs(med[1] - med[2]) < 14) return undefined;
   return hexOf(med);
 }
 

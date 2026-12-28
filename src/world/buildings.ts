@@ -213,7 +213,9 @@ function solid(part: Part): Solid {
   let seed = 0;
   for (const c of part.id) seed = (seed * 31 + c.charCodeAt(0)) | 0;
   cx /= ring.length; cz /= ring.length;
-  const town = GETTYSBURG ? Math.abs(cx) < 330 && cz > -330 && cz < 420 : ["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "office", "roof", "yes"].includes(part.c ?? "") || !!part.shop || ["restaurant", "cafe", "fast_food", "bank", "pharmacy", "fuel"].includes(part.amenity ?? "") || Math.abs(area) / 2 > 280;
+  const footprint = Math.abs(area) / 2;
+  const houseCls = ["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(part.c ?? "");
+  const town = GETTYSBURG ? Math.abs(cx) < 330 && cz > -330 && cz < 420 : !houseCls && (["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "office", "roof"].includes(part.c ?? "") || !!part.shop || ["restaurant", "cafe", "fast_food", "bank", "pharmacy", "fuel"].includes(part.amenity ?? "") || ((part.c ?? "yes") === "yes" && footprint > 460) || footprint > 560);
   return { part, ring, holes, planes, seed, cx, cz, area: Math.abs(area) / 2, town, hero: KNOWN[part.id] };
 }
 
@@ -244,7 +246,7 @@ function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "
   if (c === "warehouse" || c === "industrial") return "warehouse";
   if (s.part.shop || ["retail", "commercial"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a) || s.part.office) return "shop";
   if (["apartments", "office"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
-  if (["house", "detached", "residential", "bungalow", "semidetached_house"].includes(c) || (!s.town && s.area < 280)) return "house";
+  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(c) || (!s.town && s.area < 460 && (s.part.n ?? 0) < 3)) return "house";
   return "plain";
 }
 
@@ -452,12 +454,30 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
       { at: len * 0.78, sill: 1.1, w: 0.7, h: Math.min(2.4, body - y - 1.6), kind: "arch" },
     ] }];
   }
-  if (!GETTYSBURG && kind === "house" && front && len > 4) {
-    const doorAt = len * (hash(s.seed, 21) < 0.5 ? 0.38 : 0.62);
-    const open: Opening[] = [{ at: doorAt, sill: 0.12, w: 1.05, h: 2.15, kind: "door" }];
-    if (len > 7) open.push({ at: len * 0.82, sill: 0.05, w: Math.min(2.6, len * 0.28), h: 2.15, kind: "garage" });
-    for (const at of [len * 0.18, len * 0.5]) if (Math.abs(at - doorAt) > 1.3) open.push({ at, sill: 0.85, w: look.winW, h: look.winH, kind: "window", shutters: true });
-    return [{ y0: y, y1: body, open }];
+  if (!GETTYSBURG && kind === "house" && len > 3.2) {
+    const region = regionOf(SITE.lat, SITE.lon);
+    const tract = region.id === "socal" || region.id === "florida" || region.id === "desert";
+    const floors = Math.max(1, Math.min(2, Math.round((body - y) / 3.15)));
+    const bands: Band[] = [];
+    for (let f = 0; f < floors; f++) {
+      const y0 = y + ((body - y) * f) / floors;
+      const y1 = y + ((body - y) * (f + 1)) / floors;
+      const open: Opening[] = [];
+      if (f === 0 && front && len > 4) {
+        const doorAt = len * (hash(s.seed, 21) < 0.5 ? 0.32 : 0.42);
+        open.push({ at: doorAt, sill: 0.12, w: 1.05, h: 2.15, kind: "door" });
+        if (len > (tract ? 6.2 : 7.4)) open.push({ at: len * 0.76, sill: 0.05, w: Math.min(tract ? 4.6 : 2.6, len * (tract ? 0.38 : 0.28)), h: 2.15, kind: "garage" });
+        for (const at of [len * 0.16, len * 0.52]) if (Math.abs(at - doorAt) > 1.35 && Math.abs(at - len * 0.76) > 1.6) open.push({ at, sill: 0.9, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.15), kind: "window", shutters: !!look.shutter });
+      } else {
+        const count = Math.max(1, Math.min(front ? 4 : 3, Math.floor((len - 1.1) / 3.1)));
+        for (let k = 0; k < count; k++) {
+          const at = (len * (k + 0.5)) / count;
+          open.push({ at, sill: f === 0 ? 0.9 : 0.75, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.05), kind: "window", shutters: !!look.shutter && front });
+        }
+      }
+      bands.push({ y0, y1, open });
+    }
+    return bands;
   }
   const shop = !s.hero && (kind === "shop" || s.town || !!s.part.shop) && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : kind !== "house" && kind !== "church" && kind !== "warehouse");
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));

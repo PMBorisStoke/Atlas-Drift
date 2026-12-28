@@ -27,8 +27,9 @@ const NLCD: { rgb: [number, number, number]; kind: CoverKind; ground: [number, n
   { rgb: [209, 222, 248], kind: "snow", ground: [220, 224, 228], mat: 16 },
   { rgb: [221, 201, 201], kind: "developed", ground: [118, 128, 78], mat: 11 },
   { rgb: [216, 147, 130], kind: "developed", ground: [112, 122, 74], mat: 11 },
-  { rgb: [237, 0, 0], kind: "developed", ground: [96, 96, 92], mat: 8 },
-  { rgb: [170, 0, 0], kind: "developed", ground: [88, 88, 86], mat: 8 },
+  // Medium/high developed is yards, dirt and plaza — asphalt is drawn only on mapped roads and lots.
+  { rgb: [237, 0, 0], kind: "developed", ground: [118, 122, 82], mat: 11 },
+  { rgb: [170, 0, 0], kind: "developed", ground: [146, 140, 116], mat: 11 },
   { rgb: [179, 172, 159], kind: "barren", ground: [168, 150, 118], mat: 14 },
   { rgb: [104, 171, 99], kind: "forest", ground: [52, 78, 42], mat: 12 },
   { rgb: [28, 99, 48], kind: "forest", ground: [46, 72, 40], mat: 12 },
@@ -93,6 +94,11 @@ export function coverAt(maps: CoverMaps, lat: number, lon: number, osm?: CoverKi
   if (kind === "developed" && canopy < 20 && nlcd.kind === "developed") {
     ground = nlcd.ground;
     mat = nlcd.mat;
+  }
+  // Residential OSM polygons stay yard-coloured even when NLCD calls the 30 m cell paved.
+  if (osm === "developed" && nlcd.kind === "developed" && nlcd.mat !== 11) {
+    ground = canopy >= 12 ? [108, 120, 74] : [118, 122, 82];
+    mat = 11;
   }
   return { kind, canopy, rgb: ground, mat };
 }

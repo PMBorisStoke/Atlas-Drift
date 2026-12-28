@@ -143,16 +143,54 @@ function conifer(seed: number): THREE.BufferGeometry {
 function palm(seed: number): THREE.BufferGeometry {
   const r = rng(seed), m = new Model();
   const bark = rgb(["#8a7358", "#7a654c", "#93785c"][seed % 3]);
-  m.tube(v3(0, -0.02, 0), v3(0.01, 0.62, 0), 0.034, 0.022, 6, bark);
-  const leaf = rgb(["#3f6a38", "#4a7840", "#355e34"][seed % 3]);
-  for (let i = 0; i < 11; i++) {
-    const a = (i / 11) * Math.PI * 2 + r() * 0.2;
-    const reach = 0.28 + r() * 0.06;
-    const tip = v3(Math.cos(a) * reach, 0.58 - r() * 0.1, Math.sin(a) * reach);
-    m.twig(v3(0.01, 0.62, 0), tip, 0.028, a, leaf);
-    m.blob(v3(Math.cos(a) * reach * 0.55, 0.64, Math.sin(a) * reach * 0.55), 0.12, 0.05, seed * 20 + i, leaf);
+  const ring = rgb(["#6b5640", "#5f4c38", "#756048"][seed % 3]);
+  const lean = (seed % 5) * 0.006 - 0.012;
+  for (let i = 0; i < 9; i++) {
+    const y0 = -0.02 + i * 0.068, y1 = y0 + 0.07;
+    const rad = 0.03 - i * 0.0011;
+    m.tube(v3(lean * i, y0, 0), v3(lean * (i + 1), y1, 0), rad, rad - 0.0008, 7, i % 2 ? ring : bark);
   }
-  m.blob(v3(0.01, 0.66, 0), 0.14, 0.07, seed, leaf);
+  const crown = v3(lean * 9, 0.61, 0);
+  m.tube(crown, v3(crown.x, 0.66, 0), 0.02, 0.012, 6, rgb("#6a7a3c"));
+  const leaf = rgb(["#3d6a36", "#4a7840", "#355e34"][seed % 3]);
+  const rachis = rgb(["#6a7a3a", "#5c7034", "#738448"][seed % 3]);
+  const fronds = 14 + (seed % 3);
+  for (let i = 0; i < fronds; i++) {
+    const a = (i / fronds) * Math.PI * 2 + r() * 0.18;
+    const reach = 0.32 + r() * 0.1;
+    const droop = 0.14 + r() * 0.12;
+    let prev = crown.clone();
+    for (let s = 1; s <= 6; s++) {
+      const t = s / 6;
+      const p = v3(crown.x + Math.cos(a) * reach * t, crown.y + 0.07 * Math.sin(t * Math.PI) - droop * t * t, crown.z + Math.sin(a) * reach * t);
+      m.tube(prev, p, 0.007 * (1.1 - t * 0.5), 0.0045 * (1.05 - t * 0.45), 4, rachis);
+      if (s >= 2) {
+        const span = 0.09 * (1.08 - t * 0.35);
+        for (const sgn of [-1, 1]) {
+          const tip = v3(p.x + Math.cos(a + sgn * 1.15) * span, p.y - 0.02 - t * 0.04, p.z + Math.sin(a + sgn * 1.15) * span);
+          m.twig(p, tip, 0.012, a + sgn * 0.8, leaf);
+          const mid = p.clone().lerp(tip, 0.55);
+          m.twig(mid, tip.clone().add(v3(Math.cos(a) * 0.02, -0.03, Math.sin(a) * 0.02)), 0.008, a, leaf);
+        }
+      }
+      prev = p;
+    }
+  }
+  return m.geometry();
+}
+
+function pinon(seed: number): THREE.BufferGeometry {
+  const r = rng(seed), m = new Model();
+  const bark = rgb(["#6a5848", "#5c4c3e", "#746252"][seed % 3]);
+  const green = rgb(["#4a5c3a", "#3f5538", "#556644"][seed % 3]);
+  m.tube(v3(0, -0.02, 0), v3(0.01, 0.28, 0), 0.03, 0.02, 6, bark);
+  m.tube(v3(0.01, 0.18, 0), v3(-0.08, 0.4, 0.05), 0.016, 0.01, 5, bark);
+  m.tube(v3(0.01, 0.2, 0), v3(0.09, 0.42, -0.04), 0.015, 0.01, 5, bark);
+  m.blob(v3(0, 0.48, 0), 0.22, 0.16, seed, green);
+  m.blob(v3(-0.1, 0.42, 0.06), 0.14, 0.12, seed + 3, green);
+  m.blob(v3(0.11, 0.44, -0.05), 0.13, 0.11, seed + 7, green);
+  m.blob(v3(0.02, 0.58, 0.02), 0.12, 0.1, seed + 11, green);
+  void r;
   return m.geometry();
 }
 
@@ -185,7 +223,7 @@ export class Trees {
     this.season = season;
     this.group.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose?.(); });
     this.group.clear();
-    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3)));
+    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4)));
     this.photograph(models, season, renderer);
     const mat = dressed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), "tree", (s) => {
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
@@ -236,7 +274,7 @@ export class Trees {
   }
 
   private buildFar(): void {
-    const n = VARIANTS * 3;
+    const n = VARIANTS * 4;
     const quad = new THREE.BufferGeometry();
     quad.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
     quad.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
@@ -335,6 +373,6 @@ export class Trees {
 
 const variant = (t: Tree) => {
   const kind = t.kind ?? (t.ever ? 1 : 0);
-  return Math.floor(hash(Math.round(t.x * 7), Math.round(t.z * 7), 3) * VARIANTS) + (kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
+  return Math.floor(hash(Math.round(t.x * 7), Math.round(t.z * 7), 3) * VARIANTS) + (kind === 3 ? VARIANTS * 3 : kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
 };
 const tone = (t: Tree) => 0.82 + 0.34 * hash(Math.round(t.x * 5), Math.round(t.z * 5), 8);

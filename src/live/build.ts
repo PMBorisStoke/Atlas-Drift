@@ -38,7 +38,7 @@ interface BaseMeta {
 interface TileMeta { ground: [string, number, number, number, number, number, number][]; buildings: Part[]; fences: FenceLine[]; markers: [] }
 
 const TILE = 512, STEP = 2, HALF = 512;
-const ROAD_Z = 0.08, WALK_Z = 0.22, PAINT_Z = 0.1;
+const ROAD_Z = 0.08, WALK_Z = 0.22, PAINT_Z = 0.13;
 const COL = {
   road: rgb8("#7b7b79"), lot: rgb8("#5e5e5c"), walk: rgb8("#a9a59b"), curb: rgb8("#b4b0a6"),
   grass: rgb8("#5f7f3a"), white: rgb8("#dcdcd6"), yellow: rgb8("#d6a93a"), blue: rgb8("#3a6ea5"),
@@ -280,9 +280,11 @@ function applyRegionalDefaults(parsed: LiveParsed, lat: number, lon: number): vo
     if (!b.material) b.material = region.wallMats[Math.abs(hashId(b.id)) % region.wallMats.length];
     if (!b.colour) b.colour = `#${region.wallCols[Math.abs(hashId(b.id + "w")) % region.wallCols.length]}`;
     if (!b.roofColour) b.roofColour = `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
+    else if ((b.colour && similarHex(b.roofColour, b.colour)) || greenishHex(b.roofColour)) b.roofColour = `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
     if (!b.roofShape) {
-      const town = ["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "roof"].includes(b.cls);
-      b.roofShape = town && region.roofShape !== "gable" ? "flat" : region.roofShape;
+      const area = ringArea(b.ring);
+      const h = b.h || ((b.n || 0) * 3.1) || 0;
+      b.roofShape = wantsFlatRoof(b.cls, area, h, b.n, !!b.shop || !!b.office) ? "flat" : region.roofShape;
     }
   }
 }
@@ -291,6 +293,20 @@ function hashId(s: string): number {
   let n = 0;
   for (const c of s) n = (n * 31 + c.charCodeAt(0)) | 0;
   return n;
+}
+
+function similarHex(a: string, b: string): boolean {
+  const pa = hex(a), pb = hex(b);
+  if (!pa || !pb) return false;
+  const d = [0, 2, 4].map((i) => parseInt(pa.slice(i, i + 2), 16) - parseInt(pb.slice(i, i + 2), 16));
+  return d[0] * d[0] + d[1] * d[1] + d[2] * d[2] < 38 * 38;
+}
+
+function greenishHex(c: string): boolean {
+  const p = hex(c);
+  if (!p) return false;
+  const r = parseInt(p.slice(0, 2), 16), g = parseInt(p.slice(2, 4), 16), b = parseInt(p.slice(4, 6), 16);
+  return g > r + 8 && g > b + 4;
 }
 
 function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, roads: RoadField, lat: number, lon: number): Part[] {
@@ -305,12 +321,18 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
     for (const [x, z] of ring) base = Math.min(base, heightAt(elev, x0, z0, x, z));
     const area = ringArea(ring);
     const h = b.h || ((b.n || 0) * 3.1) || typicalHeight(b.cls, area, region);
-    const town = ["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "roof"].includes(b.cls) || !!b.shop;
+    const town = wantsFlatRoof(b.cls, area, h, b.n, !!b.shop || !!b.office);
     const shape = (b.roofShape || "").toLowerCase();
-    const pitched = ["gable", "gabled", "hip", "hipped", "pyramidal"].includes(shape) || (!town && shape !== "flat" && shape !== "skillion");
-    const hip = shape.startsWith("hip") || shape === "pyramidal" || (!shape && region.roofShape === "hip" && !town);
-    const e = base + (pitched ? Math.max(2.4, h * 0.72) : h);
-    const r = base + (pitched ? Math.max(3.4, h * (hip ? 1.08 : 1.18)) : h);
+    const taggedPitch = ["gable", "gabled", "hip", "hipped", "pyramidal"].includes(shape);
+    const houseCls = ["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(b.cls) || ((b.cls === "yes" || !b.cls) && area < 460 && h < 10.5 && (b.n ?? 0) < 3);
+    const houseLike = (houseCls && area < 520 && h < 10.5) || (!town && area < 420 && h < 9.6);
+    const pitched = houseLike && shape !== "flat" && shape !== "skillion" && (taggedPitch || !shape || shape === region.roofShape || region.roofShape !== "flat");
+    const hip = pitched && (shape.startsWith("hip") || shape === "pyramidal" || (!taggedPitch && region.roofShape === "hip" && !(region.id === "socal" && Math.abs(hashId(b.id)) % 5 === 0)));
+    const shortSpan = shortSpanOf(ring);
+    const riseCap = Math.max(houseLike ? 2.2 : 1.5, Math.min(houseLike ? 3.4 : 3.4, shortSpan * (houseLike ? 0.36 : 0.22)));
+    const wallH = pitched ? Math.max(2.6, houseLike ? h : h * 0.78) : h;
+    const e = base + wallH;
+    const r = base + (pitched ? wallH + riseCap : h);
     const f: number[] = [];
     for (let i = 0; i < ring.length; i++) {
       const p = ring[i], q = ring[(i + 1) % ring.length];
@@ -349,9 +371,22 @@ function typicalHeight(cls: string, area: number, region: RegionStyle): number {
   if (cls === "industrial" || cls === "warehouse") return 8.4;
   if (cls === "church") return 11;
   if (area < 70) return region.roofShape === "flat" ? 3.4 : 4.2;
-  if (region.id === "socal" || region.id === "desert" || region.id === "florida") return 4.6;
+  if (region.id === "socal" || region.id === "desert" || region.id === "florida") return area > 210 ? 6.4 : area > 145 ? 5.5 : 4.7;
   if (region.id === "chicago") return 8.8;
   return 6.4;
+}
+
+function wantsFlatRoof(cls: string, area: number, h: number, n: number | null, shop: boolean): boolean {
+  if (["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "roof", "office", "hotel"].includes(cls) || shop) return true;
+  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(cls) && area < 520 && h < 10.5) return false;
+  if ((cls === "yes" || cls === "" || !cls) && area < 460 && h < 10.5 && (n ?? 0) < 3) return false;
+  if ((n ?? 0) >= 3 || h >= 8.4 || area >= 280) return true;
+  return false;
+}
+
+function shortSpanOf(ring: XY[]): number {
+  const [x0, z0, x1, z1] = boundsOf(ring);
+  return Math.max(4, Math.min(x1 - x0, z1 - z0));
 }
 const round2 = (v: number) => Math.round(v * 100) / 100;
 function hex(c?: string): string | undefined {
@@ -441,7 +476,6 @@ function placeTrees(
   const region = regionOf(lat, lon);
   const trees: { x: number; z: number; y: number; h: number; r: number; kind: number }[] = [];
   const blocked = (x: number, z: number) => onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
-    || onMask(roads.walk, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
     || parts.some((p) => pointInRing(x, z, ringOf(p)));
   const ll = (x: number, z: number): [number, number] => [lat - z / 110540, lon + x / (111320 * Math.cos((lat * Math.PI) / 180))];
   const push = (x: number, z: number, h: number, kind: number) => {
@@ -455,15 +489,36 @@ function placeTrees(
   }
   const taken = (x: number, z: number) => trees.some((t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 36);
   if (maps.canopy) {
-    for (let x = -HALF + 8; x < HALF - 8; x += 10) for (let z = -HALF + 8; z < HALF - 8; z += 10) {
+    const cells: [number, number][] = [];
+    for (let x = -HALF + 8; x < HALF - 8; x += 10) for (let z = -HALF + 8; z < HALF - 8; z += 10) cells.push([x, z]);
+    cells.sort((a, b) => (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1]));
+    for (const [x, z] of cells) {
       const [la, lo] = ll(x, z);
       const canopy = coverAt(maps, la, lo).canopy;
-      if (canopy < 18 || blocked(x, z) || taken(x, z)) continue;
+      if (canopy < 7 || blocked(x, z) || taken(x, z)) continue;
       const jitter = ((Math.round(x * 3) * 13 + Math.round(z * 5) * 7) % 10) / 10;
-      if (jitter * 100 > canopy + 8) continue;
+      if (jitter * 100 > canopy + 22) continue;
       const h = region.treeH[0] + (region.treeH[1] - region.treeH[0]) * Math.min(1, canopy / 80);
       push(x + jitter * 2 - 1, z + jitter * 1.4 - 0.7, h, speciesKind(undefined, undefined, region, x, z));
-      if (trees.length > 1600) break;
+      if (trees.length > 1700) break;
+    }
+    // Street and parkway trees sit just off the carriageway where canopy supports them.
+    for (const road of parsed.roads) {
+      if (!DRIVE.has(road.kind) || road.bridge || road.layer !== 0 || road.service === "driveway") continue;
+      const pts = densify(road.line, 14);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i], q = pts[Math.min(pts.length - 1, i + 1)];
+        const dx = q[0] - p[0], dz = q[1] - p[1], L = Math.hypot(dx, dz) || 1;
+        const nx = -dz / L, nz = dx / L;
+        for (const side of [-1, 1]) {
+          const x = p[0] + nx * side * (road.width / 2 + 1.7), z = p[1] + nz * side * (road.width / 2 + 1.7);
+          if (blocked(x, z) || taken(x, z)) continue;
+          const [la, lo] = ll(x, z);
+          if (coverAt(maps, la, lo).canopy < 5) continue;
+          push(x, z, region.treeH[0] + 1.4, speciesKind(undefined, undefined, region, x, z, true));
+        }
+      }
+      if (trees.length > 1800) break;
     }
   } else {
     for (const park of parsed.parks) {
@@ -474,17 +529,53 @@ function placeTrees(
       }
     }
   }
+  // Yard trees beside houses when canopy or nearby trees support them.
+  if (maps.canopy) {
+    for (const p of parts) {
+      if (!["house", "detached", "residential", "bungalow", "yes", ""].includes(p.c ?? "yes") && (p.c ?? "yes") !== "yes") continue;
+      if (ringArea(ringOf(p)) > 480) continue;
+      const ring = ringOf(p);
+      const c = centroid(ring);
+      let roadHit: ReturnType<typeof closestOnLine> | null = null;
+      for (const road of parsed.roads) {
+        if (!DRIVE.has(road.kind)) continue;
+        const hit = closestOnLine(c[0], c[1], road.line);
+        if (!roadHit || hit.d < roadHit.d) roadHit = hit;
+      }
+      const spots: XY[] = [];
+      if (roadHit && roadHit.d < 36) {
+        const dx = c[0] - roadHit.x, dz = c[1] - roadHit.z, L = Math.hypot(dx, dz) || 1;
+        spots.push([c[0] - (dx / L) * 7.2, c[1] - (dz / L) * 7.2]);
+        spots.push([c[0] - (dx / L) * 7.2 - (dz / L) * 5.5, c[1] - (dz / L) * 7.2 + (dx / L) * 5.5]);
+      }
+      for (let k = 0; k < 4; k++) {
+        const a = (k / 4) * Math.PI * 2 + (Math.abs(hashId(p.id)) % 7) * 0.2;
+        spots.push([c[0] + Math.cos(a) * 8.4, c[1] + Math.sin(a) * 8.4]);
+      }
+      for (const [x, z] of spots) {
+        if (blocked(x, z) || taken(x, z) || pointInRing(x, z, ring)) continue;
+        const [la, lo] = ll(x, z);
+        if (coverAt(maps, la, lo).canopy < 5) continue;
+        push(x, z, region.treeH[0] + 0.8, speciesKind(undefined, undefined, region, x, z));
+        break;
+      }
+      if (trees.length > 2000) break;
+    }
+  }
   return trees.filter((t) => !blocked(t.x, t.z) && Math.abs(t.x) < HALF - 4 && Math.abs(t.z) < HALF - 4);
 }
 
-function speciesKind(species: string | undefined, leaf: string | undefined, region: RegionStyle, x: number, z: number): number {
+function speciesKind(species: string | undefined, leaf: string | undefined, region: RegionStyle, x: number, z: number, street = false): number {
   const s = `${species ?? ""} ${leaf ?? ""}`.toLowerCase();
-  if (/palm|washingtonia|phoenix|syagrus/.test(s)) return 2;
-  if (/needle|evergreen|pine|fir|spruce|cedar|cypress|juniper/.test(s) || leaf === "needleleaved") return 1;
-  if (leaf === "broadleaved" || /oak|maple|elm|ash/.test(s)) return 0;
+  if (/palm|washingtonia|phoenix|syagrus/.test(s)) return region.palm > 0 || region.id === "socal" || region.id === "florida" || region.id === "desert" ? 2 : 0;
+  if (/juniper|piñon|pinon|pinyon/.test(s)) return 3;
+  if (/needle|evergreen|pine|fir|spruce|cedar|cypress/.test(s) || leaf === "needleleaved") return region.id === "southwest" ? 3 : 1;
+  if (leaf === "broadleaved" || /oak|maple|elm|ash|crape|crepe|liquidambar/.test(s)) return 0;
   const u = Math.abs(Math.sin(x * 12.9898 + z * 78.233)) % 1;
-  if (u < region.palm) return 2;
-  if (u < region.palm + region.evergreen) return 1;
+  const palmShare = street ? Math.min(0.28, region.palm * 1.4) : region.palm * 0.55;
+  if (region.palm > 0 && u < palmShare) return 2;
+  if (region.id === "southwest") return u < 0.72 ? 3 : 0;
+  if (u < palmShare + region.evergreen) return 1;
   return 0;
 }
 
@@ -528,7 +619,17 @@ function packWorld(
       const k = jj * elev.cols + ii;
       if (roads.drive[k] || roads.walk[k] || lots.mask[k]) hit = 1;
     }
-    cover[j * elev.cols + i] = hit ? 2 : 0;
+    const k0 = j * elev.cols + i;
+    let punch = roads.drive[k0] || roads.walk[k0] ? 1 : 0;
+    if (!punch) {
+      for (let dj = -1; dj <= 1 && !punch; dj++) for (let di = -1; di <= 1 && !punch; di++) {
+        const ii = i + di, jj = j + dj;
+        if (ii < 0 || jj < 0 || ii >= elev.cols || jj >= elev.rows) continue;
+        const k = jj * elev.cols + ii;
+        if (roads.drive[k] || roads.walk[k]) punch = 1;
+      }
+    }
+    cover[k0] = punch ? 1 : hit ? 2 : 0;
   }
   const colour = colourGrid(lat, lon, elev, x0, z0, parsed, maps, aerial);
 
@@ -637,7 +738,7 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
   for (const r of parsed.roads) {
     if (r.footway === "crossing") {
       const mid = r.line[Math.floor(r.line.length / 2)];
-      if (lineLength(r.line) < 28 && drawnCross.every((p) => Math.hypot(p[0] - mid[0], p[1] - mid[1]) > 7)) {
+      if (lineLength(r.line) < 22 && drawnCross.every((p) => Math.hypot(p[0] - mid[0], p[1] - mid[1]) > 11)) {
         emitCrosswalk(sheet, r, drives, elev, x0, z0);
         drawnCross.push(mid);
       }
@@ -761,19 +862,54 @@ function emitCurb(
 
 function emitCrosswalk(sheet: Sheet, crossing: LiveRoad, drives: LiveRoad[], elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
   if (!drives.length || crossing.line.length < 2) return;
+  const a0 = crossing.line[0], a1 = crossing.line[crossing.line.length - 1];
+  const cdx = a1[0] - a0[0], cdz = a1[1] - a0[1], cL = Math.hypot(cdx, cdz) || 1;
+  const ctx = cdx / cL, ctz = cdz / cL;
   const mid = crossing.line[Math.floor(crossing.line.length / 2)];
-  let near = drives[0], hit = closestOnLine(mid[0], mid[1], near.line);
+  let best: { road: LiveRoad; hit: ReturnType<typeof closestOnLine>; score: number; align: number } | null = null;
   for (const r of drives) {
-    const h = closestOnLine(mid[0], mid[1], r.line);
-    if (h.d < hit.d) { near = r; hit = h; }
+    const hit = closestOnLine(mid[0], mid[1], r.line);
+    if (hit.d > r.width / 2 + 2.4) continue;
+    const align = Math.abs(hit.tx * ctx + hit.tz * ctz);
+    const score = hit.d + align * 10;
+    if (!best || score < best.score) best = { road: r, hit, score, align };
   }
-  const nx = -hit.tz, nz = hit.tx;
-  if (hit.d > 10) return;
-  const half = Math.max(1.2, Math.min(8, near.width / 2 - 0.25));
-  for (let i = -3; i <= 3; i++) {
-    const cx = hit.x + hit.tx * i * 0.55, cz = hit.z + hit.tz * i * 0.55;
-    const a: XY = [cx - nx * half, cz - nz * half], b: XY = [cx + nx * half, cz + nz * half];
-    emitStrip(sheet, [a, b], -0.16, 0.16, elev, x0, z0, PAINT_Z, COL.white, LAYER.plain);
+  if (!best || best.align > 0.62) return;
+  const { road: near, hit } = best;
+  if (near.kind === "service" || near.kind === "pedestrian" || near.width < 5) return;
+  // Keep the zebra on the approach, clear of the crossing street, so intersection paint does not pile up.
+  let cx0 = hit.x, cz0 = hit.z, tx = hit.tx, tz = hit.tz;
+  const others = drives.filter((r) => r !== near);
+  const insideJunction = (x: number, z: number) => others.some((r) => closestOnLine(x, z, r.line).d < r.width / 2 + 0.6);
+  if (insideJunction(cx0, cz0)) {
+    let placed = false;
+    for (const dir of [1, -1]) {
+      for (let step = 2; step <= 16; step += 1) {
+        const x = hit.x + hit.tx * dir * step, z = hit.z + hit.tz * dir * step;
+        const on = closestOnLine(x, z, near.line);
+        if (on.d > 1.2) break;
+        if (!insideJunction(on.x, on.z)) {
+          cx0 = on.x; cz0 = on.z; tx = on.tx; tz = on.tz;
+          placed = true;
+          break;
+        }
+      }
+      if (placed) break;
+    }
+    if (!placed) return;
+  }
+  const nx = -tz, nz = tx;
+  // Zebra bars run with traffic and are spaced across the carriageway.
+  const halfDepth = 1.55;
+  const usable = Math.max(3.2, near.width - 0.8);
+  const bars = Math.max(4, Math.min(9, Math.round(usable / 0.85)));
+  const gap = usable / bars;
+  for (let i = 0; i < bars; i++) {
+    const off = (i - (bars - 1) / 2) * gap;
+    const cx = cx0 + nx * off, cz = cz0 + nz * off;
+    const a: XY = [cx - tx * halfDepth, cz - tz * halfDepth];
+    const b: XY = [cx + tx * halfDepth, cz + tz * halfDepth];
+    emitStrip(sheet, [a, b], -0.18, 0.18, elev, x0, z0, PAINT_Z, COL.white, LAYER.plain);
   }
 }
 
@@ -847,7 +983,7 @@ function colourGrid(
     let rgb = sample.rgb;
     if (aerial) {
       const photo = sampleGround(aerial, la, lo);
-      if (photo) {
+      if (photo && !asphaltSample(photo) && photo[0] * 0.3 + photo[1] * 0.59 + photo[2] * 0.11 > 96) {
         // Pull photo colour toward the classified cover so the ground stays illustrated, not photographic.
         rgb = [
           Math.round(photo[0] * 0.28 + sample.rgb[0] * 0.72),
@@ -861,6 +997,11 @@ function colourGrid(
     w[k] = sample.kind === "forest" || sample.canopy >= 50 ? 6 : sample.kind === "shrub" || sample.kind === "barren" ? 2 : sample.kind === "water" ? 5 : 0;
   }
   return { r, g, b, w, n };
+}
+
+function asphaltSample(rgb: [number, number, number]): boolean {
+  const lum = rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11;
+  return lum < 118 && Math.abs(rgb[0] - rgb[1]) < 16 && Math.abs(rgb[1] - rgb[2]) < 16;
 }
 
 function osmCoverAt(parsed: LiveParsed, x: number, z: number): CoverKind | null {
@@ -928,12 +1069,23 @@ function geoPoly(lat: number, lon: number, x0: number, z0: number, x1: number, z
 }
 
 function pickStart(parsed: LiveParsed): { x: number; z: number; heading: number } {
-  const named = parsed.roads.filter((r) => r.name && DRIVE.has(r.kind));
+  const named = parsed.roads.filter((r) => r.name && DRIVE.has(r.kind) && r.kind !== "service");
   const r = named.sort((a, b) => closestOnLine(0, 0, a.line).d - closestOnLine(0, 0, b.line).d)[0] ?? parsed.roads[0];
   if (!r) return { x: 0, z: 0, heading: 0 };
-  const mid = r.line[Math.floor(r.line.length / 2)];
-  const hit = closestOnLine(mid[0], mid[1], r.line);
-  return { x: hit.x, z: hit.z, heading: headingOf(hit.tx, hit.tz) };
+  // Stand on the street, inset from a dead end, so the drop looks along the road.
+  const pts = densify(r.line, 4);
+  let best = closestOnLine(0, 0, r.line), bestScore = Infinity;
+  let along = 0;
+  const total = lineLength(r.line);
+  for (let i = 0; i < pts.length; i++) {
+    if (i) along += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const inset = Math.min(along, total - along);
+    if (inset < 22) continue;
+    const hit = closestOnLine(pts[i][0], pts[i][1], r.line);
+    const score = Math.hypot(hit.x, hit.z) + (inset < 36 ? 8 : 0);
+    if (score < bestScore) { bestScore = score; best = hit; }
+  }
+  return { x: best.x, z: best.z, heading: headingOf(best.tx, best.tz) };
 }
 
 export function lookOf(lat: number, lon: number): BuiltWorld["look"] {

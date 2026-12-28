@@ -40,15 +40,15 @@ export function regionOf(lat: number, lon: number): RegionStyle {
 const STYLES: Record<RegionId, RegionStyle> = {
   socal: {
     id: "socal", look: "mixed", wallMats: ["stucco", "stucco", "wood"],
-    wallCols: ["d8cbb4", "cfc0a4", "e2d6c2", "c4b496", "b7c0b4", "d2c4ae"],
-    roofCols: ["8a4a38", "6e5344", "7a5a48", "5c534c", "9a5a40"],
-    roofShape: "hip", porch: 0.18, shutters: 0.12, evergreen: 0.35, palm: 0.42, treeH: [6, 14],
+    wallCols: ["efe6d4", "e4d3b4", "d9c4a0", "cbb892", "c5c0a8", "d8cfc0", "c4b496", "b7c0b4", "d2b8a0", "e8dcc8"],
+    roofCols: ["8a4a38", "6e5344", "7a5a48", "5c534c", "9a5a40", "6a5a4c"],
+    roofShape: "hip", porch: 0.18, shutters: 0.12, evergreen: 0.22, palm: 0.14, treeH: [5, 12],
   },
   norcal: {
     id: "norcal", look: "clapboard", wallMats: ["wood", "stucco", "wood"],
     wallCols: ["e4e0d4", "d9d2bd", "c3cbc8", "cbbfa8", "b7b9ae", "d8c9a4"],
     roofCols: ["5c534c", "4a4540", "6b5a4c", "6a4038"],
-    roofShape: "gable", porch: 0.45, shutters: 0.28, evergreen: 0.4, palm: 0.08, treeH: [7, 16],
+    roofShape: "gable", porch: 0.45, shutters: 0.28, evergreen: 0.4, palm: 0.04, treeH: [7, 16],
   },
   pnw: {
     id: "pnw", look: "clapboard", wallMats: ["wood", "wood", "stucco"],
@@ -60,13 +60,13 @@ const STYLES: Record<RegionId, RegionStyle> = {
     id: "desert", look: "adobe", wallMats: ["stucco", "stucco", "adobe"],
     wallCols: ["d2b48c", "c4a882", "cbb892", "e0d0b0", "b8956a"],
     roofCols: ["8a6a4a", "6e5344", "a08968", "7a5a48"],
-    roofShape: "flat", porch: 0.08, shutters: 0.05, evergreen: 0.15, palm: 0.28, treeH: [4, 10],
+    roofShape: "flat", porch: 0.08, shutters: 0.05, evergreen: 0.12, palm: 0.18, treeH: [4, 10],
   },
   southwest: {
     id: "southwest", look: "adobe", wallMats: ["adobe", "stucco", "adobe"],
     wallCols: ["c4a882", "d2b48c", "cbb892", "b8956a", "d8c4a0"],
     roofCols: ["b08968", "a07858", "8a6a4a"],
-    roofShape: "flat", porch: 0.12, shutters: 0.04, evergreen: 0.22, palm: 0.02, treeH: [4, 11],
+    roofShape: "flat", porch: 0.12, shutters: 0.04, evergreen: 0.08, palm: 0, treeH: [3, 7],
   },
   mountain: {
     id: "mountain", look: "mixed", wallMats: ["wood", "stucco", "stone"],
@@ -78,7 +78,7 @@ const STYLES: Record<RegionId, RegionStyle> = {
     id: "texas", look: "mixed", wallMats: ["stucco", "stone", "brick", "wood"],
     wallCols: ["d8cfc0", "cfc3ae", "cbbfa8", "e2d6c4", "b9b0a0", "d9d2bd"],
     roofCols: ["6b5a4c", "5c534c", "7a5a48", "6a4038"],
-    roofShape: "hip", porch: 0.4, shutters: 0.22, evergreen: 0.38, palm: 0.06, treeH: [6, 14],
+    roofShape: "hip", porch: 0.4, shutters: 0.22, evergreen: 0.38, palm: 0.03, treeH: [6, 14],
   },
   midwest: {
     id: "midwest", look: "brick", wallMats: ["brick", "wood", "brick"],
@@ -108,7 +108,7 @@ const STYLES: Record<RegionId, RegionStyle> = {
     id: "florida", look: "mixed", wallMats: ["stucco", "stucco", "wood"],
     wallCols: ["e8e0d0", "d8cfc0", "cfc3ae", "e2d6c4", "d2c4ae"],
     roofCols: ["8a8d8c", "6e5344", "7a5a48", "a3533a"],
-    roofShape: "hip", porch: 0.22, shutters: 0.3, evergreen: 0.3, palm: 0.55, treeH: [6, 14],
+    roofShape: "hip", porch: 0.22, shutters: 0.3, evergreen: 0.28, palm: 0.42, treeH: [6, 14],
   },
   plains: {
     id: "plains", look: "mixed", wallMats: ["wood", "brick", "stucco"],

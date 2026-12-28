@@ -237,8 +237,13 @@ def sample_facades(cache, west, south, east, north):
         band = arr[int(h * 0.28):int(h * 0.72), int(w * 0.18):int(w * 0.82)]
         if band.size == 0:
             continue
-        rgb = np.median(band.reshape(-1, 3), axis=0)
-        if float(np.asarray(rgb) @ [0.3, 0.59, 0.11]) < 70:
+        pix = band.reshape(-1, 3).astype(np.float32)
+        lum = pix @ [0.3, 0.59, 0.11]
+        keep = pix[(lum >= 55) & (lum <= 220) & ~((pix[:, 2] > pix[:, 0] + 18) & (pix[:, 2] > pix[:, 1] + 8)) & ~((pix[:, 1] > pix[:, 0] + 16) & (pix[:, 1] > pix[:, 2] + 10))]
+        if len(keep) < 12:
+            continue
+        rgb = np.median(keep, axis=0)
+        if float(np.asarray(rgb) @ [0.3, 0.59, 0.11]) < 55:
             continue
         cues.append({"lat": ph["lat"], "lon": ph["lon"], "hex": quantize(rgb), "src": ph.get("src")})
     json.dump(cues, open(path, "w"))
@@ -278,16 +283,17 @@ def commons_photos(lat, lon):
     try:
         r = fetch.get(COMMONS, params={
             "action": "query", "format": "json", "generator": "geosearch",
-            "ggscoord": f"{lat}|{lon}", "ggsradius": 800, "ggslimit": 12, "ggsnamespace": 6,
-            "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 320,
+            "ggscoord": f"{lat}|{lon}", "ggsradius": 1000, "ggslimit": 20, "ggsnamespace": 6,
+            "prop": "imageinfo|coordinates", "iiprop": "url", "iiurlwidth": 320,
         }, timeout=30)
         pages = (r.json().get("query") or {}).get("pages") or {}
         out = []
         for p in pages.values():
             info = (p.get("imageinfo") or [{}])[0]
             url = info.get("thumburl") or info.get("url")
+            c = (p.get("coordinates") or [{}])[0]
             if url:
-                out.append({"lat": lat, "lon": lon, "thumb": url, "src": "wikimedia"})
+                out.append({"lat": float(c.get("lat") or lat), "lon": float(c.get("lon") or lon), "thumb": url, "src": "wikimedia"})
         if out:
             print("Wikimedia Commons photos", len(out))
         return out
@@ -297,19 +303,21 @@ def commons_photos(lat, lon):
 
 
 def apply_facades(parsed, cues):
-    for b in parsed["buildings"]:
-        if b.get("wall_colour") and b.get("colour"):
-            continue
-        c = b["g"].centroid
-        lon, lat = frame.local_to_ll(c.x, c.y)
-        best, dist = None, 55
-        for cue in cues:
+    taken = set()
+    for cue in cues:
+        best, dist, best_i = None, 32, -1
+        for i, b in enumerate(parsed["buildings"]):
+            if i in taken or (b.get("wall_colour") and b.get("colour")):
+                continue
+            c = b["g"].centroid
+            lon, lat = frame.local_to_ll(c.x, c.y)
             d = math.hypot((cue["lon"] - float(lon)) * 85000, (cue["lat"] - float(lat)) * 111000)
             if d < dist:
-                best, dist = cue, d
-        if best and not b.get("colour"):
-            b["wall_colour"] = best["hex"]
-            b["colour"] = best["hex"]
+                best, dist, best_i = b, d, i
+        if best is not None and not best.get("colour"):
+            best["wall_colour"] = cue["hex"]
+            best["colour"] = cue["hex"]
+            taken.add(best_i)
 
 
 def regional_defaults(parsed, look):
@@ -338,16 +346,31 @@ def regional_defaults(parsed, look):
                 b["roof_colour"] = roofs.get(look, roofs["mixed"])
         if not b.get("wall_colour") and not b.get("colour"):
             mat = (b.get("material") or "").lower()
+            palettes = {
+                "adobe": ["c4a882", "d2b48c", "cbb892", "b8956a", "d8c4a0"],
+                "clapboard": ["e4e0d4", "d9d2bd", "c3cbc8", "cbbfa8", "efece2"],
+                "brick": ["8a5546", "7d4f43", "945f4c", "d9d2bd"],
+                "mixed": ["efe6d4", "e4d3b4", "d9c4a0", "cbb892", "c5c0a8", "d8cfc0", "d2b8a0", "e8dcc8"],
+            }
+            pick = palettes.get(look, palettes["mixed"])
+            tone = pick[stable_index(b.get("id"), len(pick))]
             if "brick" in mat:
                 b["wall_colour"] = "8a5546"
                 b["material"] = b.get("material") or "brick"
             elif "wood" in mat:
                 b["wall_colour"] = "d9d2bd"
             elif look == "adobe" or "adobe" in mat or "stucco" in mat:
-                b["wall_colour"] = walls["adobe"]
+                b["wall_colour"] = palettes["adobe"][stable_index(b.get("id"), len(palettes["adobe"]))]
                 b["material"] = b.get("material") or "stucco"
             else:
-                b["wall_colour"] = walls.get(look, walls["mixed"])
+                b["wall_colour"] = tone
+
+
+def stable_index(ident, n):
+    h = 0
+    for c in str(ident or ""):
+        h = (h * 31 + ord(c)) & 0xFFFFFFFF
+    return h % max(1, n)
 
 
 def quantize(rgb, step=12):
@@ -369,7 +392,10 @@ def ground_tint(cache, west, south, east, north, xs, zs):
     cover = load_nlcd(cache, west, south, east, north)
     if cover is not None:
         classified = classify_nlcd(cover, west, south, east, north, lon, lat)
-        mix = rgb * 0.28 + classified * 0.72
+        lum = rgb[..., 0] * 0.3 + rgb[..., 1] * 0.59 + rgb[..., 2] * 0.11
+        asphalt = (lum < 118) & (np.abs(rgb[..., 0] - rgb[..., 1]) < 16) & (np.abs(rgb[..., 1] - rgb[..., 2]) < 16)
+        photo = np.where(asphalt[..., None], classified, rgb)
+        mix = photo * 0.28 + classified * 0.72
         return mix
     # If NLCD is missing, keep photo colour pulled toward the sampled ground, not a universal lawn.
     return rgb * 0.55 + np.array([110, 112, 78], np.float32) * 0.45
@@ -380,8 +406,8 @@ NLCD_LEGEND = [
     ((209, 222, 248), (220, 224, 228)),
     ((221, 201, 201), (118, 128, 78)),
     ((216, 147, 130), (112, 122, 74)),
-    ((237, 0, 0), (96, 96, 92)),
-    ((170, 0, 0), (88, 88, 86)),
+    ((237, 0, 0), (118, 122, 82)),
+    ((170, 0, 0), (146, 140, 116)),
     ((179, 172, 159), (168, 150, 118)),
     ((104, 171, 99), (52, 78, 42)),
     ((28, 99, 48), (46, 72, 40)),

@@ -46,6 +46,7 @@ const spots = [
   ["live-chicago", "/?live=41.88270,-87.62330&hour=14&still=1"],
   ["live-austin", "/?live=30.26720,-97.74310&hour=14&still=1"],
   ["live-seattle", "/?live=47.60620,-122.33210&hour=14&still=1"],
+  ["live-sf-hyde", "/?live=37.80210,-122.41840&hour=14&still=1"],
   ["live-midwest-rural", "/?live=42.04920,-93.45300&hour=14&still=1"],
   ["live-new-england", "/?live=43.20810,-71.53760&hour=14&still=1"],
   ["town-rancho", "/?town=rancho&hour=14&still=1"],
