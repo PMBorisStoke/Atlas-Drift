@@ -106,6 +106,8 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       way["highway"]({south},{west},{north},{east});
       way["building"]({south},{west},{north},{east});
       relation["building"]({south},{west},{north},{east});
+      way["building:part"]({south},{west},{north},{east});
+      relation["building:part"]({south},{west},{north},{east});
       way["barrier"]({south},{west},{north},{east});
       way["amenity"="parking"]({south},{west},{north},{east});
       way["amenity"="fuel"]({south},{west},{north},{east});

@@ -14,6 +14,7 @@ import { coverAt, fetchCover, type CoverKind, type CoverMaps } from "./cover";
 import { applyRoofColours, fetchAerial, sampleGround } from "./imagery";
 import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
+import { colourHex, inferMissing, surroundings } from "./attrs";
 import type { FenceLine } from "../world/fences";
 import {
   bufferLine, carriagewayHit, centroid, clipOffsetRibbon, closestOnLine, densify, lineLength, offsetPolyline, orient, pointInRing,
@@ -76,7 +77,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
     fetchCover(west, south, east, north).catch(() => ({ land: null, canopy: null, landSrc: null, canopySrc: null })),
     fetchAerial(west, south, east, north).catch(() => null),
     fetchFacadeCues(lat, lon).catch(() => ({ cues: [], src: [] })),
-    withTimeout(fetchOvertureHeights(west, south, east, north), 16000, []).then((hits) => {
+    withTimeout(fetchOvertureHeights(west, south, east, north), 22000, []).then((hits) => {
       if (hits.length) stage(`Reading building heights (${hits.length})`, 0.44);
       return hits;
     }),
@@ -299,17 +300,16 @@ function boundsOf(ring: XY[]): [number, number, number, number] {
 
 function applyRegionalDefaults(parsed: LiveParsed, lat: number, lon: number): void {
   const region = regionOf(lat, lon);
-  for (const b of parsed.buildings) {
-    if (!b.material) b.material = region.wallMats[Math.abs(hashId(b.id)) % region.wallMats.length];
+  parsed.buildings.forEach((b, i) => {
+    const area = ringArea(b.ring);
+    const near = surroundings(parsed.buildings, i);
+    inferMissing(b, area, near, region.wallMats[Math.abs(hashId(b.id)) % region.wallMats.length], region.roofShape);
     if (!b.colour) b.colour = `#${region.wallCols[Math.abs(hashId(b.id + "w")) % region.wallCols.length]}`;
-    if (!b.roofColour) b.roofColour = `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
-    else if ((b.colour && similarHex(b.roofColour, b.colour)) || greenishHex(b.roofColour)) b.roofColour = `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
-    if (!b.roofShape) {
-      const area = ringArea(b.ring);
-      const h = b.h || ((b.n || 0) * 3.1) || 0;
-      b.roofShape = wantsFlatRoof(b.cls, area, h, b.n, !!b.shop || !!b.office) ? "flat" : region.roofShape;
-    }
-  }
+    if (!b.roofColour) {
+      const mat = (b.roofMaterial || "").toLowerCase();
+      b.roofColour = mat.includes("tile") || mat.includes("clay") ? "#a3533a" : mat.includes("metal") ? "#8a8d8c" : `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
+    } else if ((b.colour && similarHex(b.roofColour, b.colour)) || greenishHex(b.roofColour)) b.roofColour = `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
+  });
 }
 
 function hashId(s: string): number {
@@ -343,19 +343,22 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
     let base = Infinity;
     for (const [x, z] of ring) base = Math.min(base, heightAt(elev, x0, z0, x, z));
     const area = ringArea(ring);
-    const h = b.h || ((b.n || 0) * 3.1) || typicalHeight(b.cls, area, region);
+    const roofExtra = (b.roofLevels || 0) * 1.6;
+    const rawH = b.h || ((b.n || 0) * 3.1 + roofExtra) || typicalHeight(b.cls, area, region);
+    const minH = b.minH && b.minH > 0.4 ? b.minH : 0;
+    const h = minH && rawH > minH + 1.4 ? rawH : rawH + minH;
     const town = wantsFlatRoof(b.cls, area, h, b.n, !!b.shop || !!b.office);
     const shape = (b.roofShape || "").toLowerCase();
-    const taggedPitch = ["gable", "gabled", "hip", "hipped", "pyramidal"].includes(shape);
+    const taggedPitch = ["gable", "gabled", "hip", "hipped", "pyramidal", "half_hipped", "gambrel", "mansard"].includes(shape);
     const houseCls = ["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(b.cls) || ((b.cls === "yes" || !b.cls) && area < 460 && h < 10.5 && (b.n ?? 0) < 3);
     const houseLike = (houseCls && area < 520 && h < 10.5) || (!town && area < 420 && h < 9.6);
-    const pitched = houseLike && shape !== "flat" && shape !== "skillion" && (taggedPitch || !shape || shape === region.roofShape || region.roofShape !== "flat");
-    const hip = pitched && (shape.startsWith("hip") || shape === "pyramidal" || (!taggedPitch && region.roofShape === "hip" && !(region.id === "socal" && Math.abs(hashId(b.id)) % 5 === 0)));
+    const pitched = (taggedPitch || (houseLike && shape !== "flat" && shape !== "skillion" && (!shape || shape === region.roofShape || region.roofShape !== "flat"))) && shape !== "flat" && shape !== "skillion";
+    const hip = pitched && (shape.startsWith("hip") || shape === "pyramidal" || shape === "half_hipped" || (!taggedPitch && region.roofShape === "hip" && !(region.id === "socal" && Math.abs(hashId(b.id)) % 5 === 0)));
     const shortSpan = shortSpanOf(ring);
-    const riseCap = Math.max(houseLike ? 2.2 : 1.5, Math.min(houseLike ? 3.4 : 3.4, shortSpan * (houseLike ? 0.36 : 0.22)));
-    const wallH = pitched ? Math.max(2.6, houseLike ? h : h * 0.78) : h;
+    const riseCap = b.roofHeight && b.roofHeight > 0.6 ? b.roofHeight : Math.max(houseLike ? 2.2 : 1.5, Math.min(houseLike ? 3.4 : 3.4, shortSpan * (houseLike ? 0.36 : 0.22)));
+    const wallH = pitched ? Math.max(minH + 2.6, houseLike ? h - riseCap : h * 0.78) : h;
     const e = base + wallH;
-    const r = base + (pitched ? wallH + riseCap : h);
+    const r = base + (pitched ? Math.max(wallH + 0.8, h) : h);
     const f: number[] = [];
     for (let i = 0; i < ring.length; i++) {
       const p = ring[i], q = ring[(i + 1) % ring.length];
@@ -375,9 +378,11 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
       id: b.id, p: ring.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]),
       y: round2(base), t: pitched ? (hip ? "hip" : "gable") : "flat",
       a: primaryAxis(ring), e: round2(e), r: round2(r), g: round2(Math.min(base + 0.2, e - 2.1)), f,
-      c: b.cls, name: b.name, brand: b.brand, amenity: b.amenity, shop: b.shop || b.amenity ? 1 : 0,
+      c: b.cls, name: b.name, brand: b.brand, amenity: b.amenity, shop: b.shop || b.amenity || b.storefront ? 1 : 0,
       mat: b.material, wc: hex(b.colour), rc: hex(b.roofColour), n: b.n ?? undefined, office: b.office, cuisine: b.cuisine,
+      rm: b.roofMaterial, win: b.win, sf: b.storefront ? 1 : 0, mh: minH || undefined,
     };
+    if (minH) part.g = round2(base + minH);
     if (b.holes.length) part.h = b.holes.map((hole) => orient(hole, false).flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]));
     out.push(part);
   }
@@ -389,9 +394,10 @@ function ringArea(ring: XY[]): number {
 }
 
 function typicalHeight(cls: string, area: number, region: RegionStyle): number {
-  if (cls === "apartments" || cls === "office") return region.id === "chicago" ? 12.4 : 9.6;
+  if (cls === "apartments" || cls === "office" || cls === "hotel") return region.id === "chicago" ? 12.4 : 9.6;
   if (cls === "commercial" || cls === "retail") return 7.2;
   if (cls === "industrial" || cls === "warehouse") return 8.4;
+  if (cls === "shed" || cls === "garage" || cls === "garages") return 3.4;
   if (cls === "church") return 11;
   if (area < 70) return region.roofShape === "flat" ? 3.4 : 4.2;
   if (region.id === "socal" || region.id === "desert" || region.id === "florida") return area > 210 ? 6.4 : area > 145 ? 5.5 : 4.7;
@@ -401,6 +407,7 @@ function typicalHeight(cls: string, area: number, region: RegionStyle): number {
 
 function wantsFlatRoof(cls: string, area: number, h: number, n: number | null, shop: boolean): boolean {
   if (["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "roof", "office", "hotel"].includes(cls) || shop) return true;
+  if (["shed", "garage", "garages"].includes(cls)) return false;
   if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(cls) && area < 520 && h < 10.5) return false;
   if ((cls === "yes" || cls === "" || !cls) && area < 460 && h < 10.5 && (n ?? 0) < 3) return false;
   if ((n ?? 0) >= 3 || h >= 8.4 || area >= 280) return true;
@@ -413,12 +420,7 @@ function shortSpanOf(ring: XY[]): number {
 }
 const round2 = (v: number) => Math.round(v * 100) / 100;
 function hex(c?: string): string | undefined {
-  if (!c) return undefined;
-  const named: Record<string, string> = { red: "8a3a32", brown: "6b4a32", grey: "8a8a86", gray: "8a8a86", white: "d8d4cc", black: "2a2a2a", beige: "cbbfa8", tan: "c4b496" };
-  const s = c.trim().toLowerCase();
-  if (named[s]) return named[s];
-  if (s.startsWith("#") && s.length === 7) return s.slice(1);
-  return undefined;
+  return colourHex(c);
 }
 
 async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): Promise<FurnitureData> {

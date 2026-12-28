@@ -18,12 +18,15 @@ function loadTs(rel, tmpName) {
 const geomTmp = loadTs("src/live/geom.ts", ".geom-test.mjs");
 const walkTmp = loadTs("src/live/sidewalk.ts", ".sidewalk-test.mjs");
 const widthTmp = loadTs("src/live/width.ts", ".width-test.mjs");
+const attrsTmp = loadTs("src/live/attrs.ts", ".attrs-test.mjs");
 const geom = await import(pathToFileURL(geomTmp).href);
 const walks = await import(pathToFileURL(walkTmp).href);
 const widths = await import(pathToFileURL(widthTmp).href);
+const attrs = await import(pathToFileURL(attrsTmp).href);
 fs.unlinkSync(geomTmp);
 fs.unlinkSync(walkTmp);
 fs.unlinkSync(widthTmp);
+fs.unlinkSync(attrsTmp);
 
 const fail = [];
 const ok = (name, good, note = "") => { console.log(good ? "ok  " : "FAIL", name, note); if (!good) fail.push(name); };
@@ -80,6 +83,22 @@ ok("five-lane primary stays within its cap", widths.roadWidth("primary", { lanes
 ok("three-lane secondary stays a city street", widths.roadWidth("secondary", { lanes: "3" }) <= 10.6, String(widths.roadWidth("secondary", { lanes: "3" })));
 ok("bare width past the class cap is read as feet", widths.roadWidth("residential", { width: "24" }) < 8, String(widths.roadWidth("residential", { width: "24" })));
 ok("untagged residential uses the class width", Math.abs(widths.roadWidth("residential", {}) - 7.3) < 0.01);
+ok("osm brick material is kept", attrs.materialOf({ "building:material": "brick" }) === "brick");
+ok("named wall colour becomes hex", attrs.colourHex("red") === "8a3a32");
+ok("shop tag makes a retail building", attrs.classFromOsm({ building: "yes", shop: "bakery" }) === "retail");
+ok("overture glass office class", attrs.classFromOverture("office", "commercial") === "office");
+const house = { id: "h", cls: "yes", h: null, n: null };
+attrs.inferMissing(house, 140, { commercial: 0, industrial: 0, houses: 4 }, "stucco", "hip");
+ok("small untyped building infers a house", house.cls === "house" && house.material === "stucco" && house.win === "sash", JSON.stringify(house));
+const shop = { id: "s", cls: "yes", h: 8, n: 2, shop: "clothes" };
+attrs.inferMissing(shop, 220, { commercial: 3, industrial: 0, houses: 0 }, "brick", "flat");
+ok("shop surroundings infer a storefront", shop.cls === "retail" && shop.storefront === true && shop.win === "shop", JSON.stringify(shop));
+const tower = { id: "t", cls: "office", h: 42, n: 12 };
+attrs.inferMissing(tower, 900, { commercial: 4, industrial: 0, houses: 0 }, "brick", "flat");
+ok("office tower infers glass curtain wall", tower.material === "glass" && tower.win === "curtain" && tower.roofShape === "flat", JSON.stringify(tower));
+const row = { id: "r", cls: "yes", h: 10.2, n: 3 };
+attrs.inferMissing(row, 160, { commercial: 0, industrial: 0, houses: 5 }, "wood", "gable");
+ok("three-storey row house stays a house", row.cls === "house", JSON.stringify(row));
 
 // A pole on the centreline must be movable past half-width + 0.35 m.
 const half = 4.1, sw = 2.1;

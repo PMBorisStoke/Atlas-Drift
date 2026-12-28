@@ -1,9 +1,10 @@
 import { localAt } from "../geo";
 import type { OsmDump, OsmEl } from "./overpass";
-import { centroid, closestOnLine, orient, signedArea, type XY } from "./geom";
+import { centroid, closestOnLine, orient, pointInRing, signedArea, type XY } from "./geom";
 import { inferSides, sidewalkWidth, taggedSides } from "./sidewalk";
 import { osmCover, type CoverKind } from "./cover";
 import { roadWidth } from "./width";
+import { classFromOsm, colourHex, materialOf, parseLevels, roofMaterialOf } from "./attrs";
 
 export { roadWidth } from "./width";
 export const WIDTH: Record<string, number> = {
@@ -25,6 +26,8 @@ export interface LiveRoad {
 export interface LiveBuilding {
   id: string; ring: XY[]; holes: XY[][]; h: number | null; n: number | null; cls: string; name?: string; brand?: string;
   colour?: string; roofColour?: string; roofShape?: string; material?: string; shop?: string; amenity?: string; office?: string; cuisine?: string;
+  roofMaterial?: string; roofLevels?: number | null; roofHeight?: number | null; minH?: number | null; subtype?: string;
+  win?: string; storefront?: boolean; part?: boolean;
 }
 export interface LiveParsed {
   roads: LiveRoad[];
@@ -122,6 +125,9 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     if (t.building && t.building !== "no") {
       const ring = ringOf(w);
       if (ring) buildings.push(buildingFrom(`w${w.id}`, ring, [], t));
+    } else if (t["building:part"] && t["building:part"] !== "no") {
+      const ring = ringOf(w);
+      if (ring) buildings.push(buildingFrom(`p${w.id}`, ring, [], t, true));
     } else if (t.amenity === "fuel") {
       const ring = ringOf(w);
       if (ring) buildings.push(buildingFrom(`w${w.id}`, ring, [], { ...t, building: "roof" }));
@@ -152,7 +158,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
   for (const rel of dump.elements) {
     if (rel.type !== "relation") continue;
     const t = rel.tags ?? {};
-    if (!t.building || t.building === "no") continue;
+    const isPart = !!(t["building:part"] && t["building:part"] !== "no" && (!t.building || t.building === "no"));
+    if ((!t.building || t.building === "no") && !isPart) continue;
     const outers: XY[][] = [], inners: XY[][] = [];
     for (const m of rel.members ?? []) {
       if (m.type !== "way") continue;
@@ -162,9 +169,11 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
       if (!ring) continue;
       (m.role === "inner" ? inners : outers).push(ring);
     }
-    for (const ring of outers) buildings.push(buildingFrom(`r${rel.id}`, ring, inners, t));
+    for (const ring of outers) buildings.push(buildingFrom(isPart ? `q${rel.id}` : `r${rel.id}`, ring, inners, t, isPart));
   }
 
+  attachPois(buildings, nodes, xy);
+  replaceOutlinesWithParts(buildings);
   applySidewalks(pending, roads);
 
   for (const n of nodes.values()) {
@@ -309,19 +318,80 @@ function parseLen(v?: string): number | null {
   return /ft|feet|'/i.test(v) ? n * 0.3048 : n;
 }
 
-function buildingFrom(id: string, ring: XY[], holes: XY[][], t: Record<string, string>): LiveBuilding {
-  let cls = t.building || "yes";
-  if (t.shop && ["yes", "retail", "commercial"].includes(cls)) cls = "retail";
-  if (["restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy"].includes(t.amenity ?? "") && cls === "yes") cls = "commercial";
-  if (t.amenity === "place_of_worship" || ["church", "cathedral", "chapel"].includes(cls)) cls = "church";
-  if (t.amenity === "school" || cls === "school") cls = "school";
-  if (cls === "warehouse" || cls === "industrial") cls = cls;
-  if (t.building === "roof" || t.amenity === "fuel") cls = t.building === "roof" ? "roof" : cls;
+function buildingFrom(id: string, ring: XY[], holes: XY[][], t: Record<string, string>, part = false): LiveBuilding {
+  const colour = colourHex(t["building:colour"] || t["building:facade:colour"] || t["facade:colour"]);
+  const roofColour = colourHex(t["roof:colour"]);
   return {
     id, ring, holes, h: parseLen(t.height || t["building:height"]),
-    n: t["building:levels"] && /^\d+(\.\d+)?$/.test(t["building:levels"]) ? Number(t["building:levels"]) : null,
-    cls, name: t.name || t.brand, brand: t.brand, colour: t["building:colour"], roofColour: t["roof:colour"],
-    roofShape: (t["roof:shape"] || "").replace("-", "_"), material: t["building:material"],
-    shop: t.shop, amenity: t.amenity, office: t.office, cuisine: t.cuisine,
+    n: parseLevels(t["building:levels"]),
+    cls: classFromOsm(t), name: t.name || t.brand, brand: t.brand,
+    colour: colour ? `#${colour}` : t["building:colour"] || t["building:facade:colour"],
+    roofColour: roofColour ? `#${roofColour}` : t["roof:colour"],
+    roofShape: (t["roof:shape"] || "").replace(/-/g, "_"), material: materialOf(t),
+    roofMaterial: roofMaterialOf(t), roofLevels: parseLevels(t["roof:levels"]), roofHeight: parseLen(t["roof:height"]),
+    minH: parseLen(t.min_height) ?? (parseLevels(t["building:min_level"]) != null ? (parseLevels(t["building:min_level"]) || 0) * 3 : null),
+    shop: t.shop, amenity: t.amenity, office: t.office, cuisine: t.cuisine, part,
+    storefront: !!(t.shop || ["restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy"].includes(t.amenity ?? "")),
   };
+}
+
+function attachPois(buildings: LiveBuilding[], nodes: Map<number, OsmEl>, xy: (lat: number, lon: number) => XY): void {
+  for (const n of nodes.values()) {
+    const t = n.tags ?? {};
+    if (!t || n.lat == null || n.lon == null) continue;
+    if (!(t.shop || t.office || ["restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy"].includes(t.amenity ?? ""))) continue;
+    const [x, z] = xy(n.lat, n.lon);
+    let best: LiveBuilding | null = null, dist = 14;
+    for (const b of buildings) {
+      if (b.part) continue;
+      const c = centroid(b.ring);
+      const d = Math.hypot(c[0] - x, c[1] - z);
+      if (d < dist && (pointInRing(x, z, b.ring) || d < 8)) { best = b; dist = d; }
+    }
+    if (!best) continue;
+    if (t.shop && !best.shop) best.shop = t.shop;
+    if (t.amenity && !best.amenity) best.amenity = t.amenity;
+    if (t.office && !best.office) best.office = t.office;
+    if (t.cuisine && !best.cuisine) best.cuisine = t.cuisine;
+    if ((t.name || t.brand) && !best.name) best.name = t.name || t.brand;
+    if (t.brand && !best.brand) best.brand = t.brand;
+    best.storefront = true;
+    if (best.cls === "yes") best.cls = t.office ? "office" : t.shop ? "retail" : "commercial";
+  }
+}
+
+function replaceOutlinesWithParts(buildings: LiveBuilding[]): void {
+  const parts = buildings.filter((b) => b.part);
+  if (!parts.length) return;
+  const drop = new Set<LiveBuilding>();
+  for (const outline of buildings) {
+    if (outline.part) continue;
+    const kids = parts.filter((p) => {
+      const c = centroid(p.ring);
+      return pointInRing(c[0], c[1], outline.ring) || pointInRing(centroid(outline.ring)[0], centroid(outline.ring)[1], p.ring);
+    });
+    if (!kids.length) continue;
+    const cover = kids.reduce((a, p) => a + Math.abs(signedArea(p.ring)), 0);
+    if (cover < Math.abs(signedArea(outline.ring)) * 0.35 && kids.length < 2) continue;
+    drop.add(outline);
+    for (const p of kids) {
+      if (!p.cls || p.cls === "yes") p.cls = outline.cls;
+      if (!p.material) p.material = outline.material;
+      if (!p.colour) p.colour = outline.colour;
+      if (!p.roofColour) p.roofColour = outline.roofColour;
+      if (!p.roofMaterial) p.roofMaterial = outline.roofMaterial;
+      if (!p.roofShape) p.roofShape = outline.roofShape;
+      if (!p.shop) p.shop = outline.shop;
+      if (!p.amenity) p.amenity = outline.amenity;
+      if (!p.office) p.office = outline.office;
+      if (!p.name) p.name = outline.name;
+      if (!p.brand) p.brand = outline.brand;
+      if (outline.storefront) p.storefront = true;
+      if (!p.n && outline.n) p.n = outline.n;
+    }
+  }
+  if (!drop.size) return;
+  const kept = buildings.filter((b) => !drop.has(b));
+  buildings.length = 0;
+  buildings.push(...kept);
 }

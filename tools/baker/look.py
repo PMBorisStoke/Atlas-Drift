@@ -31,10 +31,10 @@ def enrich(parsed, cache, west, south, east, north, look="mixed"):
         print("NAIP sampled", src, img.size)
     else:
         print("NAIP unavailable; using OSM / regional palettes")
-    heights = load_overture_heights(cache, west, south, east, north)
-    if heights:
-        apply_heights(parsed, heights)
-        print("Overture heights", len(heights))
+    overture = load_overture(cache, west, south, east, north)
+    if overture:
+        apply_overture(parsed, overture)
+        print("Overture buildings", len(overture.get("buildings") or []), "parts", len(overture.get("parts") or []))
     try:
         fps = fetch.fetch_footprints(west, south, east, north, cache)
         apply_fema_heights(parsed, fps)
@@ -130,58 +130,114 @@ def shapely_point(x, z):
     return Point(x, z)
 
 
-def load_overture_heights(cache, west, south, east, north):
-    path = os.path.join(cache, "overture_heights.json")
+def load_overture(cache, west, south, east, north):
+    path = os.path.join(cache, "overture_attrs.json")
     if os.path.exists(path) and os.path.getsize(path) > 2:
         return json.load(open(path))
-    # Public GeoJSON extracts are not hosted as a simple bbox API; try the Overture Maps API if present.
-    urls = [
-        f"https://api.overturemaps.org/collections/building/items?bbox={west},{south},{east},{north}&limit=2000",
-    ]
-    feats = []
-    for url in urls:
-        try:
-            r = fetch.SESSION.get(url, timeout=12)
-            if r.status_code != 200:
-                print("Overture lookup failed:", r.status_code)
-                continue
-            js = r.json()
-            feats = js.get("features") or js.get("buildings") or []
-            if feats:
-                break
-        except Exception as e:
-            print("Overture lookup failed:", e)
-    out = []
-    for f in feats:
-        props = f.get("properties") or f
-        h = props.get("height") or props.get("num_floors")
-        geom = f.get("geometry") or {}
-        coords = None
-        if geom.get("type") == "Polygon":
-            ring = geom["coordinates"][0]
-            coords = (sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
-        if coords and isinstance(h, (int, float)) and h > 1:
-            height = float(h) if h > 4 else float(h) * 3.1
-            out.append({"lon": coords[0], "lat": coords[1], "h": height})
-    json.dump(out, open(path, "w"))
-    return out
+    script = os.path.join(os.path.dirname(__file__), "overture.mjs")
+    try:
+        import subprocess
+        subprocess.run(["node", script, str(west), str(south), str(east), str(north), path], check=True, timeout=90)
+        if os.path.exists(path):
+            return json.load(open(path))
+    except Exception as e:
+        print("Overture lookup failed:", e)
+    return None
 
 
-def apply_heights(parsed, heights):
-    if not heights:
-        return
+def apply_overture(parsed, overture):
+    hits = overture.get("buildings") or []
+    parts = overture.get("parts") or []
     for b in parsed["buildings"]:
-        if b.get("h"):
+        best = nearest_hit(b, hits)
+        if not best:
             continue
-        c = b["g"].centroid
-        lon, lat = frame.local_to_ll(c.x, c.y)
-        best, dist = None, 18
-        for h in heights:
-            d = math.hypot((h["lon"] - float(lon)) * 85000, (h["lat"] - float(lat)) * 111000)
-            if d < dist:
-                best, dist = h, d
-        if best:
-            b["h"] = best["h"]
+        if not b.get("h") and isinstance(best.get("h"), (int, float)) and best["h"] > 2:
+            b["h"] = float(best["h"])
+        if not b.get("n") and best.get("n"):
+            b["n"] = best["n"]
+        for src, dst in (("roof_shape", "roof_shape"), ("roof_material", "roof_material"), ("material", "material"), ("cls", "cls"), ("subtype", "subtype")):
+            if best.get(src) and (not b.get(dst) or (dst == "cls" and b.get("cls") in (None, "yes"))):
+                b[dst] = best[src] if dst != "cls" else overture_class(best.get("cls"), best.get("subtype")) or b.get("cls")
+        if best.get("colour") and not b.get("colour"):
+            b["colour"] = best["colour"]
+            b["wall_colour"] = str(best["colour"]).lstrip("#")
+        if best.get("roof_colour") and not b.get("roof_colour"):
+            b["roof_colour"] = str(best["roof_colour"]).lstrip("#")
+        if best.get("roof_height") and not b.get("roof_height"):
+            b["roof_height"] = best["roof_height"]
+        if best.get("min_h") and not b.get("min_h"):
+            b["min_h"] = best["min_h"]
+    if parts:
+        apply_overture_parts(parsed, parts)
+
+
+def nearest_hit(b, hits):
+    c = b["g"].centroid
+    lon, lat = frame.local_to_ll(c.x, c.y)
+    best, dist = None, 16
+    for h in hits:
+        d = math.hypot((h["lon"] - float(lon)) * 85000, (h["lat"] - float(lat)) * 111000)
+        if d < dist:
+            best, dist = h, d
+    return best
+
+
+def overture_class(cls, subtype):
+    c = (cls or "").lower()
+    s = (subtype or "").lower()
+    if c in ("house", "detached", "bungalow"):
+        return "house"
+    if c in ("apartments", "dormitory"):
+        return "apartments"
+    if c in ("retail", "supermarket"):
+        return "retail"
+    if c in ("office", "commercial", "hotel", "warehouse", "industrial", "school"):
+        return c
+    if s == "residential":
+        return "house"
+    if s in ("commercial", "industrial", "education"):
+        return "school" if s == "education" else s
+    return c or None
+
+
+def apply_overture_parts(parsed, parts):
+    from shapely.geometry import Polygon
+    extra = []
+    drop = set()
+    for b in parsed["buildings"]:
+        if b.get("part"):
+            continue
+        kids = []
+        for p in parts:
+            ring = p.get("ring") or []
+            if len(ring) < 3:
+                continue
+            lon = [q[0] for q in ring]
+            lat = [q[1] for q in ring]
+            x, z = frame.ll_to_local(np.array(lon), np.array(lat))
+            g = Polygon(np.column_stack([x, z])).buffer(0)
+            if g.is_empty:
+                continue
+            if b["g"].contains(g.centroid) or g.contains(b["g"].centroid):
+                kids.append((p, g))
+        if not kids:
+            continue
+        cover = sum(g.area for _, g in kids)
+        if cover < b["g"].area * 0.35 and len(kids) < 2:
+            continue
+        drop.add(id(b))
+        for i, (p, g) in enumerate(kids):
+            extra.append({
+                **{k: b.get(k) for k in ("cls", "name", "brand", "colour", "roof_colour", "roof_shape", "material", "roof_material", "shop", "amenity", "office", "cuisine", "storefront", "n")},
+                "id": f"{b['id']}p{i}", "g": g, "h": p.get("h") or b.get("h"), "part": True,
+                "min_h": p.get("min_h") or 0, "material": p.get("material") or b.get("material"),
+                "colour": p.get("colour") or b.get("colour"), "roof_shape": p.get("roof_shape") or b.get("roof_shape"),
+                "roof_colour": (str(p.get("roof_colour")).lstrip("#") if p.get("roof_colour") else b.get("roof_colour")),
+                "roof_material": p.get("roof_material") or b.get("roof_material"),
+            })
+    if drop:
+        parsed["buildings"] = [b for b in parsed["buildings"] if id(b) not in drop] + extra
 
 
 def apply_fema_heights(parsed, footprints):
@@ -220,7 +276,7 @@ def sample_facades(cache, west, south, east, north):
     path = os.path.join(cache, "facades.json")
     if os.path.exists(path) and os.path.getsize(path) > 2:
         return json.load(open(path))
-    photos = kartaview_photos(south, west, north, east) or commons_photos((south + north) / 2, (west + east) / 2)
+    photos = panoramax_photos(south, west, north, east) or kartaview_photos(south, west, north, east) or commons_photos((south + north) / 2, (west + east) / 2)
     cues = []
     for ph in photos[:40]:
         url = ph.get("thumb") or ph.get("url") or ph.get("fileurlTh") or ph.get("imageThUrl")
@@ -231,23 +287,76 @@ def sample_facades(cache, west, south, east, north):
             im = Image.open(io.BytesIO(r.content)).convert("RGB")
         except Exception:
             continue
-        arr = np.asarray(im)
-        h, w = arr.shape[:2]
-        # Facades sit in the middle band of a street-level frame; sky and road are ignored.
-        band = arr[int(h * 0.28):int(h * 0.72), int(w * 0.18):int(w * 0.82)]
-        if band.size == 0:
+        cue = read_facade(im)
+        if not cue:
             continue
-        pix = band.reshape(-1, 3).astype(np.float32)
-        lum = pix @ [0.3, 0.59, 0.11]
-        keep = pix[(lum >= 55) & (lum <= 220) & ~((pix[:, 2] > pix[:, 0] + 18) & (pix[:, 2] > pix[:, 1] + 8)) & ~((pix[:, 1] > pix[:, 0] + 16) & (pix[:, 1] > pix[:, 2] + 10))]
-        if len(keep) < 12:
-            continue
-        rgb = np.median(keep, axis=0)
-        if float(np.asarray(rgb) @ [0.3, 0.59, 0.11]) < 55:
-            continue
-        cues.append({"lat": ph["lat"], "lon": ph["lon"], "hex": quantize(rgb), "src": ph.get("src")})
+        cues.append({"lat": ph["lat"], "lon": ph["lon"], "src": ph.get("src"), **cue})
     json.dump(cues, open(path, "w"))
     return cues
+
+
+def panoramax_photos(south, west, north, east):
+    for api in ("https://api.panoramax.xyz/api", "https://panoramax.openstreetmap.fr/api"):
+        try:
+            r = fetch.SESSION.get(f"{api}/search", params={"bbox": f"{west},{south},{east},{north}", "limit": 18}, timeout=20)
+            if r.status_code != 200:
+                print("Panoramax failed:", r.status_code, api)
+                continue
+            out = []
+            for f in (r.json().get("features") or [])[:16]:
+                coords = (f.get("geometry") or {}).get("coordinates") or []
+                assets = f.get("assets") or {}
+                url = (assets.get("sd") or {}).get("href") or (assets.get("thumb") or {}).get("href")
+                if len(coords) >= 2 and url:
+                    out.append({"lat": float(coords[1]), "lon": float(coords[0]), "thumb": url, "src": "panoramax"})
+            if out:
+                print("Panoramax photos", len(out))
+                return out
+        except Exception as e:
+            print("Panoramax failed:", e)
+    return []
+
+
+def read_facade(im):
+    arr = np.asarray(im)
+    h, w = arr.shape[:2]
+    band = arr[int(h * 0.28):int(h * 0.72), int(w * 0.18):int(w * 0.82)]
+    if band.size == 0:
+        return None
+    pix = band.reshape(-1, 3).astype(np.float32)
+    lum = pix @ [0.3, 0.59, 0.11]
+    keep = pix[(lum >= 55) & (lum <= 220) & ~((pix[:, 2] > pix[:, 0] + 18) & (pix[:, 2] > pix[:, 1] + 8)) & ~((pix[:, 1] > pix[:, 0] + 16) & (pix[:, 1] > pix[:, 2] + 10))]
+    if len(keep) < 12:
+        return None
+    rgb = np.median(keep, axis=0)
+    if float(np.asarray(rgb) @ [0.3, 0.59, 0.11]) < 55:
+        return None
+    brick = np.mean((keep[:, 0] > keep[:, 1] + 12) & (keep[:, 0] > keep[:, 2] + 8) & (lum[:len(keep)] < 170)) if len(keep) else 0
+    # Use the kept pixels directly for material shares.
+    kl = keep @ [0.3, 0.59, 0.11]
+    brick = float(np.mean((keep[:, 0] > keep[:, 1] + 12) & (keep[:, 0] > keep[:, 2] + 8) & (kl < 170)))
+    glass = float(np.mean((keep[:, 2] > keep[:, 0] + 6) & (np.abs(keep[:, 1] - keep[:, 2]) < 18) & (kl > 90) & (kl < 190)))
+    wood = float(np.mean((keep[:, 0] > keep[:, 2] + 10) & (keep[:, 1] > keep[:, 2]) & (kl > 70) & (kl < 160)))
+    metal = float(np.mean((np.abs(keep[:, 0] - keep[:, 1]) < 10) & (np.abs(keep[:, 1] - keep[:, 2]) < 10) & (kl > 100) & (kl < 190)))
+    material = "brick" if brick > 0.28 else "glass" if glass > 0.34 else "wood" if wood > 0.30 else "metal" if metal > 0.42 else "stucco"
+    mid = arr[int(h * 0.34):int(h * 0.58), int(w * 0.18):int(w * 0.82)]
+    dark = 0
+    cols = 0
+    if mid.size:
+        ml = mid.astype(np.float32) @ [0.3, 0.59, 0.11]
+        for x in range(0, ml.shape[1], 4):
+            cols += 1
+            if float(np.mean(ml[:, x] < 70)) > 0.28:
+                dark += 1
+    rhythm = dark / cols if cols else 0
+    win = "curtain" if material == "glass" or rhythm > 0.42 else "ribbon" if rhythm > 0.22 else "sash"
+    ground = arr[int(h * 0.58):int(h * 0.78), int(w * 0.2):int(w * 0.8)]
+    storefront = False
+    if ground.size:
+        gp = ground.reshape(-1, 3).astype(np.float32)
+        gl = gp @ [0.3, 0.59, 0.11]
+        storefront = float(np.mean((gl > 70) & (gl < 170) & (gp[:, 2] + 4 >= gp[:, 0]))) > 0.28
+    return {"hex": quantize(rgb), "material": material, "win": win, "storefront": storefront}
 
 
 def kartaview_photos(south, west, north, east):
@@ -314,10 +423,18 @@ def apply_facades(parsed, cues):
             d = math.hypot((cue["lon"] - float(lon)) * 85000, (cue["lat"] - float(lat)) * 111000)
             if d < dist:
                 best, dist, best_i = b, d, i
-        if best is not None and not best.get("colour"):
+        if best is None:
+            continue
+        taken.add(best_i)
+        if not best.get("colour"):
             best["wall_colour"] = cue["hex"]
             best["colour"] = cue["hex"]
-            taken.add(best_i)
+        if cue.get("material") and not best.get("material"):
+            best["material"] = cue["material"]
+        if cue.get("win") and not best.get("win"):
+            best["win"] = cue["win"]
+        if cue.get("storefront") and not best.get("storefront") and not best.get("shop"):
+            best["storefront"] = True
 
 
 def regional_defaults(parsed, look):
@@ -334,6 +451,7 @@ def regional_defaults(parsed, look):
         "mixed": "cbbfa8",
     }
     for b in parsed["buildings"]:
+        infer_building(b, look)
         if not b.get("roof_colour"):
             mat = (b.get("roof_material") or "").lower()
             if "tile" in mat or "clay" in mat:
@@ -364,6 +482,44 @@ def regional_defaults(parsed, look):
                 b["material"] = b.get("material") or "stucco"
             else:
                 b["wall_colour"] = tone
+
+
+def infer_building(b, look):
+    area = float(b["g"].area) if b.get("g") is not None else 0
+    h = b.get("h") or ((b.get("n") or 0) * 3.1) or 0
+    cls = b.get("cls") or "yes"
+    if cls in (None, "yes"):
+        if b.get("shop") or b.get("amenity") or b.get("office"):
+            cls = "office" if b.get("office") else "retail" if b.get("shop") else "commercial"
+        elif (b.get("n") or 0) >= 4 or h >= 13 or ((b.get("n") or 0) >= 3 and area > 320):
+            cls = "apartments"
+        elif area >= 700 and h >= 7:
+            cls = "commercial"
+        elif area < 70:
+            cls = "shed"
+        else:
+            cls = "house"
+        b["cls"] = cls
+    if not b.get("material"):
+        if cls in ("industrial", "warehouse"):
+            b["material"] = "metal" if h >= 8 or area > 600 else "concrete"
+        elif cls in ("office", "hotel") or (h >= 18 and cls not in ("house", "residential")):
+            b["material"] = "glass"
+        elif cls in ("commercial", "retail"):
+            b["material"] = "glass" if h >= 12 else "brick" if look != "adobe" else "stucco"
+        elif cls == "apartments":
+            b["material"] = "concrete" if h >= 16 else ("brick" if look == "brick" else "stucco" if look == "adobe" else "wood")
+        elif cls in ("church", "school"):
+            b["material"] = "stucco" if look == "adobe" else "brick"
+        elif cls in ("shed", "garage", "garages", "roof"):
+            b["material"] = "metal"
+        else:
+            b["material"] = "stucco" if look == "adobe" else "wood" if look == "clapboard" else "brick" if look == "brick" else "stucco"
+    if not b.get("roof_shape"):
+        b["roof_shape"] = "flat" if cls in ("commercial", "retail", "apartments", "industrial", "warehouse", "office", "hotel", "school") or (b.get("n") or 0) >= 3 or h >= 9.5 else "gabled" if cls == "church" else "hip" if look == "adobe" else "gable"
+    if not b.get("win"):
+        mat = (b.get("material") or "").lower()
+        b["win"] = "curtain" if "glass" in mat or cls == "office" or h >= 18 else "ribbon" if cls in ("apartments", "hotel") or h >= 11 else "shop" if b.get("shop") or b.get("storefront") else "sparse" if cls in ("industrial", "warehouse") else "sash"
 
 
 def stable_index(ident, n):

@@ -25,6 +25,8 @@ export async function fetchOsm(south: number, west: number, north: number, east:
   way["highway"](${south},${west},${north},${east});
   way["building"](${south},${west},${north},${east});
   relation["building"](${south},${west},${north},${east});
+  way["building:part"](${south},${west},${north},${east});
+  relation["building:part"](${south},${west},${north},${east});
   way["amenity"="parking"](${south},${west},${north},${east});
   way["amenity"="fuel"](${south},${west},${north},${east});
   way["leisure"~"park|garden|pitch"](${south},${west},${north},${east});
