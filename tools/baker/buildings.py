@@ -8,7 +8,7 @@ import shapely
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 
-import grid
+import frame, grid
 from osm import DRIVE
 
 
@@ -82,18 +82,21 @@ def fit_all(parsed, H, P, out_dir):
         def typical():
             h = b["h"] or ((b["n"] or 0) * 3.1) or (3.2 if g.area < 60 else 6.5)
             h = min(h, 9) if g.area < 400 and not b["n"] and not b["h"] else h
-            town = g.area > 350 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church")
+            town = g.area > 220 or (b["n"] or 0) >= 3 or h >= 8.4 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church", "office")
             shape = (b.get("roof_shape") or "").lower()
-            rise = b.get("roof_height") or max(1.4, h * 0.28)
+            span = max(4.0, min(u1 - u0, v1 - v0))
+            rise = b.get("roof_height") or max(1.4, min(2.8, span * 0.28))
             ax = 0 if u1 - u0 > v1 - v0 else 1
-            if shape in ("flat", "skillion") or (not shape and town):
+            house = (not town) and g.area < 280 and h < 9
+            if shape in ("flat", "skillion") or (not shape and town) or (town and not house and shape in ("hip", "hipped", "pyramidal", "gable", "gabled")):
                 out.update(dict(t="flat" if shape != "skillion" else "shed", e=base + h, r=base + h + (rise if shape == "skillion" else 0), ax=ax))
             elif shape in ("hip", "hipped", "pyramidal", "half_hipped"):
                 out.update(dict(t="hip", ax=ax, m=0.5, e=base + max(2.4, h - rise), r=base + h))
             elif shape in ("gabled", "gable", "gambrel", "mansard", "round", "saltbox"):
                 out.update(dict(t="gable", ax=ax, m=0.35 if shape == "saltbox" else 0.5, e=base + max(2.4, h - rise), r=base + h))
             else:
-                out.update(dict(t="flat", e=base + h, r=base + h) if town else dict(t="gable", ax=ax, m=0.5, e=base + max(2.4, h * 0.72), r=base + max(3.4, h * 1.15)))
+                hip = 32 < frame.LAT0 < 36.8 and frame.LON0 < -114
+                out.update(dict(t="flat", e=base + h, r=base + h) if town else dict(t="hip" if hip else "gable", ax=ax, m=0.5, e=base + h, r=base + h + rise))
             out["lidar"] = 0
             return out
 
@@ -142,6 +145,8 @@ def fit_all(parsed, H, P, out_dir):
             return typical()
         d["e"] = float(max(d["e"], base + 2.2))
         d["r"] = float(max(d["r"], base + 2.2))
+        if (g.area > 220 or d["r"] > base + 8.4) and d.get("t") in ("hip", "gable") and d["r"] - d["e"] > 3.2:
+            d = dict(t="flat", e=float(max(d["e"], d["r"] - 0.4)), r=float(max(d["e"], d["r"] - 0.4)))
         out |= d
         out["lidar"] = round(float(s), 2)
         return out

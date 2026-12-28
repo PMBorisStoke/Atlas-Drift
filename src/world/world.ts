@@ -64,6 +64,7 @@ export class World implements Ground {
     const m = b.meta;
     this.geo = m.geo;
     this.terrain = new Terrain(b);
+    this.terrain.roadDuck = gettysburg ? 0 : 0.48;
     this.spreadColour(b);
     for (let j = 0; j * m.tile < (m.rows - 1) * m.step; j++)
       for (let i = 0; i * m.tile < (m.cols - 1) * m.step; i++) this.tiles.push({ i, j, x: m.x0 + (i + 0.5) * m.tile, z: m.z0 + (j + 0.5) * m.tile, state: "none" });
@@ -73,7 +74,7 @@ export class World implements Ground {
     progress(0.9);
     const sq = m.square;
     const inTown = gettysburg ? this.tiles.filter((q) => Math.abs(q.x) < 600 && Math.abs(q.z) < 600) : this.tiles;
-    if (gettysburg) first.push(sq.trees.map(([tx, tz, h, r, kind]) => ({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever" })));
+    if (gettysburg) first.push(sq.trees.map(([tx, tz, h, r, kind]) => ({ x: tx, z: tz, y: this.terrain.heightAt(tx, tz) + 0.08, h, r, ever: kind === "ever", kind: kind === "ever" ? 1 : 0 })));
     first.forEach((list) => this.trees.add(list));
     bakeLamps((sq.lamps ?? []).map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
     this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group);
@@ -96,7 +97,7 @@ export class World implements Ground {
   private async wood(a: number, c: number): Promise<Tree[]> {
     const pack = this.memory?.woods[`${a}_${c}`] ?? await loadPack(`${this.data}w/${a}_${c}.bin`);
     const v = pack.arrays.v, n = v.length / 6;
-    return Array.from({ length: n }, (_, i) => ({ x: v[i] / 5, z: v[n + i] / 5, y: v[2 * n + i] / 10 - 0.08, h: v[3 * n + i] / 5, r: v[4 * n + i] / 10, ever: v[5 * n + i] === 1 }));
+    return Array.from({ length: n }, (_, i) => ({ x: v[i] / 5, z: v[n + i] / 5, y: v[2 * n + i] / 10 - 0.08, h: v[3 * n + i] / 5, r: v[4 * n + i] / 10, ever: v[5 * n + i] === 1, kind: v[5 * n + i] }));
   }
 
   /** Brings in the more distant trees one area at a time once the visitor is walking. */
@@ -220,6 +221,12 @@ export class World implements Ground {
       s[0] = s[1] = s[2] = s[3] = 0;
       for (const [o, f] of [[k, (1 - p) * (1 - q)], [k + 1, p * (1 - q)], [k + cols, (1 - p) * q], [k + cols + 1, p * q]]) { s[0] += lin[Math.min(64, cr[o])] * f; s[1] += lin[Math.min(64, cg[o])] * f; s[2] += lin[Math.min(64, cb[o])] * f; s[3] += (w[o] / 7) * f; }
       const [r, g, b, wood] = s;
+      if (!this.gettysburg) {
+        out[0] = r; out[1] = g; out[2] = b;
+        out[3] = wood > 0.7 ? Mat.Leaves : wood > 0.35 ? Mat.Gravel : Mat.Grass;
+        if (season === "winter" && wood < 0.35 && g > r * 0.9) { out[0] *= 0.92; out[1] *= 0.88; out[2] *= 0.9; }
+        return;
+      }
       if (wood > 0.5) { out[0] = 0.15 + r * 0.25; out[1] = 0.112 + g * 0.25; out[2] = 0.072 + b * 0.2; out[3] = Mat.Leaves; return; }
       const m = 0.4 + ((r + g + b) / 3 / 0.15) * 0.6;
       out[0] = r + (0.125 * m - r) * green;

@@ -326,17 +326,21 @@ def bake(H, parsed, buildings_union, out_dir):
         if not near:
             continue
         s = near["geom"].interpolate(near["geom"].project(p))
-        # Direction of the road, then bars across it.
+        # Continental bars run with traffic and stay inside the carriageway.
         d = 1.2
         a = near["geom"].interpolate(max(0, near["geom"].project(p) - d))
         b = near["geom"].interpolate(min(near["geom"].length, near["geom"].project(p) + d))
         dx, dz = b.x - a.x, b.y - a.y
         L = np.hypot(dx, dz) or 1
-        nx, nz = -dz / L, dx / L
-        half = near["width"] / 2 - 0.3
-        for i in range(-3, 4):
-            cx, cz = s.x + dx / L * i * 0.55, s.y + dz / L * i * 0.55
-            bar = LineString([(cx - nx * half, cz - nz * half), (cx + nx * half, cz + nz * half)]).buffer(0.18, cap_style=2)
+        tx, tz = dx / L, dz / L
+        nx, nz = -tz, tx
+        usable = max(3.2, near["width"] - 0.8)
+        bars = max(4, min(9, int(round(usable / 0.85))))
+        gap = usable / bars
+        for i in range(bars):
+            off = (i - (bars - 1) / 2) * gap
+            cx, cz = s.x + nx * off, s.y + nz * off
+            bar = LineString([(cx - tx * 1.55, cz - tz * 1.55), (cx + tx * 1.55, cz + tz * 1.55)]).buffer(0.16, cap_style=2)
             if not town.is_empty:
                 flat(bar.intersection(town), "white", PAINT_Z, "paint")
     for r in parsed["roads"]:
@@ -351,11 +355,15 @@ def bake(H, parsed, buildings_union, out_dir):
         b = near["geom"].interpolate(min(near["geom"].length, near["geom"].project(p) + 1.2))
         dx, dz = b.x - a.x, b.y - a.y
         L = np.hypot(dx, dz) or 1
-        nx, nz = -dz / L, dx / L
-        half = near["width"] / 2 - 0.3
-        for i in range(-3, 4):
-            cx, cz = s.x + dx / L * i * 0.55, s.y + dz / L * i * 0.55
-            bar = LineString([(cx - nx * half, cz - nz * half), (cx + nx * half, cz + nz * half)]).buffer(0.18, cap_style=2)
+        tx, tz = dx / L, dz / L
+        nx, nz = -tz, tx
+        usable = max(3.2, near["width"] - 0.8)
+        bars = max(4, min(9, int(round(usable / 0.85))))
+        gap = usable / bars
+        for i in range(bars):
+            off = (i - (bars - 1) / 2) * gap
+            cx, cz = s.x + nx * off, s.y + nz * off
+            bar = LineString([(cx - tx * 1.55, cz - tz * 1.55), (cx + tx * 1.55, cz + tz * 1.55)]).buffer(0.16, cap_style=2)
             if not town.is_empty:
                 flat(bar.intersection(town), "white", PAINT_Z, "paint")
 
@@ -372,7 +380,7 @@ def bake(H, parsed, buildings_union, out_dir):
     on = within(over)
     near = within(over.buffer(REACH, 4) if not over.is_empty else over)
     lane = within(low.buffer(REACH - 0.3, 4) if not low.is_empty else low)
-    cover = np.where(on, 2, 0).astype(np.uint8)
+    cover = np.where(on, 1, 0).astype(np.uint8)
     level = grid.sample(grade, xs, zs)
     graded = np.where(on, level - 0.12, np.where(lane, level - 0.03, level + 0.10))
     dist, at = ndi.distance_transform_edt(~near, return_indices=True)

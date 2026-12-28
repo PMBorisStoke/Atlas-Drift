@@ -9,6 +9,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5",
     "three": "^0.188.0"
   },
   "devDependencies": {

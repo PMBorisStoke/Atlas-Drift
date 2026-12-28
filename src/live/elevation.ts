@@ -1,14 +1,76 @@
-/** AWS Terrain Tiles (Terrarium) sampled onto a local height grid. */
+/** Live terrain: USGS 3DEP ImageServer where it answers, otherwise AWS Terrarium tiles. */
+
+import { fetchTiff, readFloatTiff, sampleGrid } from "./tiff";
 
 const TILE = 256;
 const SRC = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium";
+const DEP = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage";
+
+export interface ElevGrid {
+  h: Float32Array;
+  cols: number;
+  rows: number;
+  base: number;
+  src: string;
+}
 
 export async function fetchElevation(
   lat0: number, lon0: number,
   x0: number, z0: number, x1: number, z1: number, step: number,
   toLl: (x: number, z: number) => [number, number],
   onTile?: (done: number, total: number) => void,
-): Promise<{ h: Float32Array; cols: number; rows: number; base: number }> {
+): Promise<ElevGrid> {
+  const cols = Math.round((x1 - x0) / step) + 1;
+  const rows = Math.round((z1 - z0) / step) + 1;
+  const corners = [toLl(x0, z0), toLl(x1, z0), toLl(x0, z1), toLl(x1, z1)];
+  let west = 180, east = -180, south = 90, north = -90;
+  for (const [lat, lon] of corners) { west = Math.min(west, lon); east = Math.max(east, lon); south = Math.min(south, lat); north = Math.max(north, lat); }
+
+  const terrarium = fetchTerrarium(x0, z0, x1, z1, step, toLl, onTile);
+  const dep = fetch3dep(west, south, east, north, cols, rows, x0, z0, step, toLl);
+  const fine = await Promise.race([
+    dep,
+    new Promise<null>((ok) => setTimeout(() => ok(null), 24000)),
+  ]);
+  if (fine) {
+    void terrarium.catch(() => null);
+    void lat0; void lon0;
+    return fine;
+  }
+  return terrarium;
+}
+
+async function fetch3dep(
+  west: number, south: number, east: number, north: number,
+  cols: number, rows: number, x0: number, z0: number, step: number,
+  toLl: (x: number, z: number) => [number, number],
+): Promise<ElevGrid | null> {
+  const url = `${DEP}?bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${cols},${rows}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image`;
+  const buf = await fetchTiff(url, 24000);
+  if (!buf) return null;
+  const grid = readFloatTiff(buf, west, south, east, north);
+  if (!grid) return null;
+  const h = new Float32Array(cols * rows);
+  let sum = 0, n = 0, missing = 0;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const [lat, lon] = toLl(x0 + i * step, z0 + j * step);
+    const v = sampleGrid(grid, lat, lon);
+    if (v == null || !Number.isFinite(v) || v < -400 || v > 9000) { h[j * cols + i] = NaN; missing++; }
+    else { h[j * cols + i] = v; sum += v; n++; }
+  }
+  if (n < cols * rows * 0.85) return null;
+  const base = sum / n;
+  fillMissing(h, cols, rows, base);
+  for (let i = 0; i < h.length; i++) h[i] -= base;
+  void missing;
+  return { h, cols, rows, base, src: "USGS 3DEP elevation" };
+}
+
+async function fetchTerrarium(
+  x0: number, z0: number, x1: number, z1: number, step: number,
+  toLl: (x: number, z: number) => [number, number],
+  onTile?: (done: number, total: number) => void,
+): Promise<ElevGrid> {
   const cols = Math.round((x1 - x0) / step) + 1;
   const rows = Math.round((z1 - z0) / step) + 1;
   const z = 14;
@@ -36,8 +98,22 @@ export async function fetchElevation(
   }
   const base = n ? sum / n : 0;
   for (let i = 0; i < h.length; i++) h[i] = (Number.isFinite(h[i]) ? h[i] : base) - base;
-  void lat0; void lon0;
-  return { h, cols, rows, base };
+  return { h, cols, rows, base, src: "AWS Terrain Tiles" };
+}
+
+function fillMissing(h: Float32Array, cols: number, rows: number, fallback: number): void {
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const k = j * cols + i;
+    if (Number.isFinite(h[k])) continue;
+    let sum = 0, n = 0;
+    for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) {
+      const x = i + di, y = j + dj;
+      if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+      const v = h[y * cols + x];
+      if (Number.isFinite(v)) { sum += v; n++; }
+    }
+    h[k] = n ? sum / n : fallback;
+  }
 }
 
 function tileXY(lon: number, lat: number, z: number): [number, number] {

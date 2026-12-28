@@ -67,7 +67,12 @@ export function mergeFootprints(parsed: LiveParsed, hit: FootprintHit, lat0: num
     for (const ring of rings) {
       if (ring.length < 3 || Math.abs(signedArea(ring)) < 12) continue;
       const c = centroid(ring);
-      if (parsed.buildings.some((b) => overlaps(b.ring, ring, c))) continue;
+      const match = parsed.buildings.find((b) => overlaps(b.ring, ring, c));
+      if (match) {
+        if (!match.h && height) match.h = height;
+        if ((!match.cls || match.cls === "yes") && cls !== "yes") match.cls = cls;
+        continue;
+      }
       if (parsed.roads.some((r) => r.line.length > 1 && distToRoad(c, r.line) < r.width / 2 + 0.4)) continue;
       parsed.buildings.push({
         id: `f${hit.source[0]}${i}`, ring: orient(ring, true), holes: [], h: height, n: null, cls,

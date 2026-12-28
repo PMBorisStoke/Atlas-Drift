@@ -4,7 +4,7 @@
     "name": "Cedar City",
     "region": "Cedar City, Utah",
     "lat": 37.678,
-    "lon": -113.0622,
+    "lon": -113.06219999999999,
     "tz": "America/Denver",
     "path": "data/towns/cedar/",
     "start": {
@@ -136,8 +136,8 @@
     "id": "hyde",
     "name": "Hyde Street",
     "region": "Russian Hill, San Francisco",
-    "lat": 37.8021,
-    "lon": -122.4184,
+    "lat": 37.802099999999996,
+    "lon": -122.41839999999999,
     "tz": "America/Los_Angeles",
     "path": "data/towns/hyde/",
     "start": {
@@ -402,7 +402,7 @@
     "id": "santafe",
     "name": "Santa Fe Plaza",
     "region": "Santa Fe, New Mexico",
-    "lat": 35.687,
+    "lat": 35.68729999999999,
     "lon": -105.9378,
     "tz": "America/Denver",
     "path": "data/towns/santafe/",
@@ -427,7 +427,7 @@
         "name": "Johnson Street",
         "note": "Street",
         "x": -385.4,
-        "z": -234.9,
+        "z": -201.6,
         "heading": 283,
         "pitch": 3
       },
@@ -436,7 +436,7 @@
         "name": "East Water Street",
         "note": "Street",
         "x": -113.8,
-        "z": 75.8,
+        "z": 109.1,
         "heading": 112,
         "pitch": 3
       },
@@ -445,7 +445,7 @@
         "name": "Castillo Place",
         "note": "Street",
         "x": 362.3,
-        "z": -174.1,
+        "z": -140.8,
         "heading": 290,
         "pitch": 3
       },
@@ -454,7 +454,7 @@
         "name": "McKenzie Street",
         "note": "Street",
         "x": -409.2,
-        "z": -326.1,
+        "z": -292.8,
         "heading": 268,
         "pitch": 3
       },
@@ -463,7 +463,7 @@
         "name": "East Canyon Road",
         "note": "Street",
         "x": 399.6,
-        "z": 396.1,
+        "z": 429.4,
         "heading": 132,
         "pitch": 3
       },
@@ -472,7 +472,7 @@
         "name": "Staab Street",
         "note": "Street",
         "x": -418.0,
-        "z": -391.8,
+        "z": -358.5,
         "heading": 275,
         "pitch": 3
       },
@@ -481,7 +481,7 @@
         "name": "Paseo de Peralta",
         "note": "Street",
         "x": 372.4,
-        "z": -222.0,
+        "z": -188.7,
         "heading": 149,
         "pitch": 3
       },
@@ -490,7 +490,7 @@
         "name": "Don Gaspar Avenue",
         "note": "Street",
         "x": -168.9,
-        "z": 11.2,
+        "z": 44.5,
         "heading": 194,
         "pitch": 3
       },
@@ -499,7 +499,7 @@
         "name": "Catron Street",
         "note": "Street",
         "x": -277.5,
-        "z": -463.4,
+        "z": -430.1,
         "heading": 275,
         "pitch": 3
       },
@@ -508,7 +508,7 @@
         "name": "East Marcy Street",
         "note": "Street",
         "x": 149.2,
-        "z": -202.6,
+        "z": -169.3,
         "heading": 112,
         "pitch": 3
       },
@@ -517,7 +517,7 @@
         "name": "Old Santa Fe Trail",
         "note": "Street",
         "x": -1.2,
-        "z": 170.2,
+        "z": 203.5,
         "heading": 168,
         "pitch": 3
       }

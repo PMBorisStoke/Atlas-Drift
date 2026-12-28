@@ -12,6 +12,9 @@ from PIL import Image
 import fetch, frame
 
 NAIP = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage"
+USGS_IMAGERY = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export"
+NLCD_WMS = "https://www.mrlc.gov/geoserver/mrlc_display/NLCD_2021_Land_Cover_L48/wms"
+CANOPY_WMS = "https://www.mrlc.gov/geoserver/ows"
 KARTA = [
     "https://api.kartaview.org/2.0/photo/",
 ]
@@ -32,6 +35,11 @@ def enrich(parsed, cache, west, south, east, north, look="mixed"):
     if heights:
         apply_heights(parsed, heights)
         print("Overture heights", len(heights))
+    try:
+        fps = fetch.fetch_footprints(west, south, east, north, cache)
+        apply_fema_heights(parsed, fps)
+    except Exception as e:
+        print("FEMA height match skipped:", e)
     facades = sample_facades(cache, west, south, east, north)
     if facades:
         apply_facades(parsed, facades)
@@ -48,17 +56,23 @@ def load_naip(cache, west, south, east, north):
     cols = max(64, min(1400, int((east - west) * 111320 * math.cos(math.radians((south + north) / 2)) / 0.6)))
     rows = max(64, min(1400, int((north - south) * 110540 / 0.6)))
     try:
-        r = fetch.get(NAIP, params={
-            "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
-            "size": f"{cols},{rows}", "format": "jpg", "f": "image",
-        }, timeout=90)
+        try:
+            r = fetch.get(NAIP, params={
+                "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
+                "size": f"{cols},{rows}", "format": "jpg", "f": "image",
+            }, timeout=40)
+        except Exception:
+            r = fetch.get(USGS_IMAGERY, params={
+                "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
+                "size": f"{cols},{rows}", "format": "jpg", "f": "image",
+            }, timeout=40)
         if r.content[:3] != b"\xff\xd8\xff" and r.content[:8] != b"\x89PNG\r\n\x1a\n":
             print("NAIP response was not an image")
             return None, None
         os.makedirs(cache, exist_ok=True)
         open(path, "wb").write(r.content)
         json.dump({"west": west, "south": south, "east": east, "north": north, "cols": cols, "rows": rows}, open(meta, "w"))
-        return Image.open(io.BytesIO(r.content)).convert("RGB"), "USGS NAIP"
+        return Image.open(io.BytesIO(r.content)).convert("RGB"), "USGS NAIP/Imagery"
     except Exception as e:
         print("NAIP fetch failed:", e)
         return None, None
@@ -170,6 +184,38 @@ def apply_heights(parsed, heights):
             b["h"] = best["h"]
 
 
+def apply_fema_heights(parsed, footprints):
+    """Copy FEMA HEIGHT onto overlapping OSM buildings that have no height yet."""
+    feats = footprints.get("features") or []
+    if not feats:
+        return
+    pts = []
+    for f in feats:
+        props = f.get("properties") or {}
+        h = props.get("HEIGHT")
+        geom = f.get("geometry") or {}
+        if not isinstance(h, (int, float)) or h <= 2:
+            continue
+        coords = None
+        if geom.get("type") == "Polygon" and geom.get("coordinates"):
+            ring = geom["coordinates"][0]
+            coords = (sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
+        if coords:
+            pts.append((coords[0], coords[1], float(h) if h < 80 else float(h) * 0.3048))
+    for b in parsed["buildings"]:
+        if b.get("h"):
+            continue
+        c = b["g"].centroid
+        lon, lat = frame.local_to_ll(c.x, c.y)
+        best, dist = None, 16
+        for plon, plat, ht in pts:
+            d = math.hypot((plon - float(lon)) * 85000, (plat - float(lat)) * 111000)
+            if d < dist:
+                best, dist = ht, d
+        if best:
+            b["h"] = best
+
+
 def sample_facades(cache, west, south, east, north):
     path = os.path.join(cache, "facades.json")
     if os.path.exists(path) and os.path.getsize(path) > 2:
@@ -191,8 +237,13 @@ def sample_facades(cache, west, south, east, north):
         band = arr[int(h * 0.28):int(h * 0.72), int(w * 0.18):int(w * 0.82)]
         if band.size == 0:
             continue
-        rgb = np.median(band.reshape(-1, 3), axis=0)
-        if float(np.asarray(rgb) @ [0.3, 0.59, 0.11]) < 70:
+        pix = band.reshape(-1, 3).astype(np.float32)
+        lum = pix @ [0.3, 0.59, 0.11]
+        keep = pix[(lum >= 55) & (lum <= 220) & ~((pix[:, 2] > pix[:, 0] + 18) & (pix[:, 2] > pix[:, 1] + 8)) & ~((pix[:, 1] > pix[:, 0] + 16) & (pix[:, 1] > pix[:, 2] + 10))]
+        if len(keep) < 12:
+            continue
+        rgb = np.median(keep, axis=0)
+        if float(np.asarray(rgb) @ [0.3, 0.59, 0.11]) < 55:
             continue
         cues.append({"lat": ph["lat"], "lon": ph["lon"], "hex": quantize(rgb), "src": ph.get("src")})
     json.dump(cues, open(path, "w"))
@@ -232,16 +283,17 @@ def commons_photos(lat, lon):
     try:
         r = fetch.get(COMMONS, params={
             "action": "query", "format": "json", "generator": "geosearch",
-            "ggscoord": f"{lat}|{lon}", "ggsradius": 800, "ggslimit": 12, "ggsnamespace": 6,
-            "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 320,
+            "ggscoord": f"{lat}|{lon}", "ggsradius": 1000, "ggslimit": 20, "ggsnamespace": 6,
+            "prop": "imageinfo|coordinates", "iiprop": "url", "iiurlwidth": 320,
         }, timeout=30)
         pages = (r.json().get("query") or {}).get("pages") or {}
         out = []
         for p in pages.values():
             info = (p.get("imageinfo") or [{}])[0]
             url = info.get("thumburl") or info.get("url")
+            c = (p.get("coordinates") or [{}])[0]
             if url:
-                out.append({"lat": lat, "lon": lon, "thumb": url, "src": "wikimedia"})
+                out.append({"lat": float(c.get("lat") or lat), "lon": float(c.get("lon") or lon), "thumb": url, "src": "wikimedia"})
         if out:
             print("Wikimedia Commons photos", len(out))
         return out
@@ -251,19 +303,21 @@ def commons_photos(lat, lon):
 
 
 def apply_facades(parsed, cues):
-    for b in parsed["buildings"]:
-        if b.get("wall_colour") and b.get("colour"):
-            continue
-        c = b["g"].centroid
-        lon, lat = frame.local_to_ll(c.x, c.y)
-        best, dist = None, 55
-        for cue in cues:
+    taken = set()
+    for cue in cues:
+        best, dist, best_i = None, 32, -1
+        for i, b in enumerate(parsed["buildings"]):
+            if i in taken or (b.get("wall_colour") and b.get("colour")):
+                continue
+            c = b["g"].centroid
+            lon, lat = frame.local_to_ll(c.x, c.y)
             d = math.hypot((cue["lon"] - float(lon)) * 85000, (cue["lat"] - float(lat)) * 111000)
             if d < dist:
-                best, dist = cue, d
-        if best and not b.get("colour"):
-            b["wall_colour"] = best["hex"]
-            b["colour"] = best["hex"]
+                best, dist, best_i = b, d, i
+        if best is not None and not best.get("colour"):
+            best["wall_colour"] = cue["hex"]
+            best["colour"] = cue["hex"]
+            taken.add(best_i)
 
 
 def regional_defaults(parsed, look):
@@ -292,16 +346,31 @@ def regional_defaults(parsed, look):
                 b["roof_colour"] = roofs.get(look, roofs["mixed"])
         if not b.get("wall_colour") and not b.get("colour"):
             mat = (b.get("material") or "").lower()
+            palettes = {
+                "adobe": ["c4a882", "d2b48c", "cbb892", "b8956a", "d8c4a0"],
+                "clapboard": ["e4e0d4", "d9d2bd", "c3cbc8", "cbbfa8", "efece2"],
+                "brick": ["8a5546", "7d4f43", "945f4c", "d9d2bd"],
+                "mixed": ["efe6d4", "e4d3b4", "d9c4a0", "cbb892", "c5c0a8", "d8cfc0", "d2b8a0", "e8dcc8"],
+            }
+            pick = palettes.get(look, palettes["mixed"])
+            tone = pick[stable_index(b.get("id"), len(pick))]
             if "brick" in mat:
                 b["wall_colour"] = "8a5546"
                 b["material"] = b.get("material") or "brick"
             elif "wood" in mat:
                 b["wall_colour"] = "d9d2bd"
             elif look == "adobe" or "adobe" in mat or "stucco" in mat:
-                b["wall_colour"] = walls["adobe"]
+                b["wall_colour"] = palettes["adobe"][stable_index(b.get("id"), len(palettes["adobe"]))]
                 b["material"] = b.get("material") or "stucco"
             else:
-                b["wall_colour"] = walls.get(look, walls["mixed"])
+                b["wall_colour"] = tone
+
+
+def stable_index(ident, n):
+    h = 0
+    for c in str(ident or ""):
+        h = (h * 31 + ord(c)) & 0xFFFFFFFF
+    return h % max(1, n)
 
 
 def quantize(rgb, step=12):
@@ -320,7 +389,87 @@ def ground_tint(cache, west, south, east, north, xs, zs):
     u = np.clip(((lon - west) / max(east - west, 1e-9) * (w - 1)).astype(int), 0, w - 1)
     v = np.clip(((north - lat) / max(north - south, 1e-9) * (h - 1)).astype(int), 0, h - 1)
     rgb = px[v, u].astype(np.float32)
-    # Keep the game's illustrated palette: pull photo samples toward lawn / dirt, never paste the photo.
-    lawn = np.array([92, 118, 62], np.float32)
-    mix = rgb * 0.35 + lawn * 0.65
-    return mix
+    cover = load_nlcd(cache, west, south, east, north)
+    if cover is not None:
+        classified = classify_nlcd(cover, west, south, east, north, lon, lat)
+        lum = rgb[..., 0] * 0.3 + rgb[..., 1] * 0.59 + rgb[..., 2] * 0.11
+        asphalt = (lum < 118) & (np.abs(rgb[..., 0] - rgb[..., 1]) < 16) & (np.abs(rgb[..., 1] - rgb[..., 2]) < 16)
+        photo = np.where(asphalt[..., None], classified, rgb)
+        mix = photo * 0.28 + classified * 0.72
+        return mix
+    # If NLCD is missing, keep photo colour pulled toward the sampled ground, not a universal lawn.
+    return rgb * 0.55 + np.array([110, 112, 78], np.float32) * 0.45
+
+
+NLCD_LEGEND = [
+    ((70, 107, 159), (48, 78, 92)),
+    ((209, 222, 248), (220, 224, 228)),
+    ((221, 201, 201), (118, 128, 78)),
+    ((216, 147, 130), (112, 122, 74)),
+    ((237, 0, 0), (118, 122, 82)),
+    ((170, 0, 0), (146, 140, 116)),
+    ((179, 172, 159), (168, 150, 118)),
+    ((104, 171, 99), (52, 78, 42)),
+    ((28, 99, 48), (46, 72, 40)),
+    ((181, 201, 142), (62, 86, 48)),
+    ((204, 186, 124), (138, 124, 78)),
+    ((226, 226, 193), (132, 138, 86)),
+    ((219, 216, 61), (142, 148, 72)),
+    ((171, 112, 40), (138, 112, 62)),
+    ((186, 216, 234), (62, 86, 70)),
+    ((112, 163, 186), (70, 96, 88)),
+]
+
+
+def load_nlcd(cache, west, south, east, north):
+    path = os.path.join(cache, "nlcd.png")
+    if os.path.exists(path) and os.path.getsize(path) > 80:
+        return np.asarray(Image.open(path).convert("RGB"))
+    try:
+        r = fetch.get(NLCD_WMS, params={
+            "service": "WMS", "version": "1.1.1", "request": "GetMap",
+            "layers": "NLCD_2021_Land_Cover_L48", "styles": "",
+            "bbox": f"{west},{south},{east},{north}", "width": 192, "height": 192,
+            "srs": "EPSG:4326", "format": "image/png",
+        }, timeout=40)
+        os.makedirs(cache, exist_ok=True)
+        open(path, "wb").write(r.content)
+        return np.asarray(Image.open(io.BytesIO(r.content)).convert("RGB"))
+    except Exception as e:
+        print("NLCD fetch failed:", e)
+        return None
+
+
+def classify_nlcd(img, west, south, east, north, lon, lat):
+    h, w = img.shape[:2]
+    u = np.clip(((lon - west) / max(east - west, 1e-9) * (w - 1)).astype(int), 0, w - 1)
+    v = np.clip(((north - lat) / max(north - south, 1e-9) * (h - 1)).astype(int), 0, h - 1)
+    src = img[v, u].astype(np.float32)
+    out = np.zeros_like(src)
+    legend = np.array([c[0] for c in NLCD_LEGEND], np.float32)
+    ground = np.array([c[1] for c in NLCD_LEGEND], np.float32)
+    flat = src.reshape(-1, 3)
+    d = ((flat[:, None, :] - legend[None, :, :]) ** 2).sum(-1)
+    idx = d.argmin(1)
+    out = ground[idx].reshape(src.shape)
+    return out
+
+
+def load_canopy(cache, west, south, east, north):
+    path = os.path.join(cache, "canopy.png")
+    if os.path.exists(path) and os.path.getsize(path) > 80:
+        im = Image.open(path)
+        return np.asarray(im)
+    try:
+        r = fetch.get(CANOPY_WMS, params={
+            "service": "WMS", "version": "1.1.1", "request": "GetMap",
+            "layers": "mrlc_display:nlcd_tcc_conus_2021_v2021-4", "styles": "",
+            "bbox": f"{west},{south},{east},{north}", "width": 192, "height": 192,
+            "srs": "EPSG:4326", "format": "image/png",
+        }, timeout=40)
+        os.makedirs(cache, exist_ok=True)
+        open(path, "wb").write(r.content)
+        return np.asarray(Image.open(io.BytesIO(r.content)))
+    except Exception as e:
+        print("canopy fetch failed:", e)
+        return None

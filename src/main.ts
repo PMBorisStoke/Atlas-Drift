@@ -197,7 +197,7 @@ async function start(): Promise<void> {
   }
   setOrigin(dest.lat, dest.lon);
   setZone(dest.tz);
-  setBuildingLook(dest.kind === "gettysburg", dest.look ?? lookOf(dest.lat, dest.lon));
+  setBuildingLook(dest.kind === "gettysburg", dest.look ?? lookOf(dest.lat, dest.lon), dest.lat, dest.lon);
   boot.querySelector("p")!.textContent = dest.region;
   document.title = `Atlas Drift · ${dest.name}`;
   menu = new Menu(hud, dest.places, settings, dest.path ? `${base}${dest.path}addresses.json` : "", dest.name, towns.map((t) => ({ id: t.id, name: t.name, region: t.region })), dest.kind === "gettysburg");

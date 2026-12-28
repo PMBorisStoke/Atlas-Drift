@@ -2,6 +2,7 @@ import { localAt } from "../geo";
 import type { OsmDump, OsmEl } from "./overpass";
 import { closestOnLine, orient, type XY } from "./geom";
 import { inferSides, sidewalkWidth, taggedSides } from "./sidewalk";
+import { osmCover, type CoverKind } from "./cover";
 
 export const WIDTH: Record<string, number> = {
   motorway: 14, trunk: 12, primary: 11, secondary: 10, tertiary: 9, residential: 8.2, unclassified: 6.6,
@@ -15,6 +16,8 @@ export interface LiveRoad {
   kind: string; name: string; width: number; walk: boolean; sidewalk: number;
   walkLeft: boolean; walkRight: boolean; sidewalkLeft: number; sidewalkRight: number;
   service: string; oneway: boolean; line: XY[]; footway: string;
+  lanes: number; markings: boolean; kerb: boolean;
+  bridge: boolean; layer: number;
 }
 export interface LiveBuilding {
   id: string; ring: XY[]; holes: XY[][]; h: number | null; n: number | null; cls: string; name?: string; brand?: string;
@@ -28,7 +31,9 @@ export interface LiveParsed {
   marks: { kind: string; x: number; z: number }[];
   lamps: [number, number][];
   benches: [number, number][];
-  trees: [number, number][];
+  trees: { x: number; z: number; h?: number; species?: string; leaf?: string }[];
+  fences: { kind: "rail" | "stone" | "iron"; line: XY[] }[];
+  cover: { kind: CoverKind; ring: XY[] }[];
 }
 
 export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed {
@@ -50,7 +55,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
   };
 
   const roads: LiveRoad[] = [], buildings: LiveBuilding[] = [], lots: XY[][] = [], parks: XY[][] = [];
-  const marks: LiveParsed["marks"] = [], lamps: [number, number][] = [], benches: [number, number][] = [], trees: [number, number][] = [];
+  const marks: LiveParsed["marks"] = [], lamps: [number, number][] = [], benches: [number, number][] = [];
+  const trees: LiveParsed["trees"] = [], fences: LiveParsed["fences"] = [], cover: LiveParsed["cover"] = [];
   const pending: { road: LiveRoad; tags: Record<string, string> }[] = [];
 
   for (const w of dump.elements) {
@@ -62,10 +68,17 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
       const kind = t.highway;
       let width = parseLen(t.width) || WIDTH[kind] || 5;
       if (t.lanes && /^\d+$/.test(t.lanes)) width = Math.max(width, Number(t.lanes) * 3.2);
+      width = Math.min(width, kind === "motorway" || kind === "trunk" ? 16 : 14);
+      if (t.service === "driveway") width = Math.min(width, 3.1);
+      const lanes = t.lanes && /^\d+$/.test(t.lanes) ? Number(t.lanes) : 0;
       const road: LiveRoad = {
         kind, name: t.name || "", width, walk: false, sidewalk: 0,
         walkLeft: false, walkRight: false, sidewalkLeft: 0, sidewalkRight: 0,
         service: t.service || "", oneway: t.oneway === "yes", line, footway: t.footway || "",
+        lanes, markings: t.lane_markings !== "no" && (lanes >= 2 || ["primary", "secondary", "tertiary"].includes(kind)),
+        kerb: t.kerb !== "no" && t.kerb !== "none",
+        bridge: t.bridge === "yes" || t.bridge === "true",
+        layer: Number.isFinite(Number(t.layer)) ? Number(t.layer) : 0,
       };
       roads.push(road);
       pending.push({ road, tags: t });
@@ -81,9 +94,21 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
       if (["underground", "multi-storey", "rooftop", "sheds", "carports"].includes(t.parking ?? "")) continue;
       const ring = ringOf(w);
       if (ring) lots.push(ring);
-    } else if (t.leisure || t.landuse || t.natural === "wood") {
+    } else if (t.leisure || t.landuse || t.natural) {
       const ring = ringOf(w);
-      if (ring) parks.push(ring);
+      if (ring) {
+        const kind = osmCover(t);
+        if (kind) cover.push({ kind, ring });
+        if (t.leisure || t.landuse === "forest" || t.natural === "wood" || t.landuse === "grass") parks.push(ring);
+      }
+    }
+    if (t.barrier && ["fence", "wall", "retaining_wall", "city_wall", "hedge"].includes(t.barrier)) {
+      const line = lineOf(w);
+      if (line.length >= 2) {
+        const kind = t.barrier === "wall" || t.barrier === "retaining_wall" || t.barrier === "city_wall" ? "stone"
+          : t.material === "metal" || t.material === "iron" || t.barrier === "fence" && t.fence_type === "bars" ? "iron" : "rail";
+        fences.push({ kind, line });
+      }
     }
   }
 
@@ -118,10 +143,13 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     if (hw === "street_lamp") lamps.push([x, z]);
     if (t.emergency === "fire_hydrant") marks.push({ kind: "hydrant", x, z });
     if (t.amenity === "bench") benches.push([x, z]);
-    if (t.natural === "tree") trees.push([x, z]);
+    if (t.natural === "tree") {
+      const h = parseLen(t.height);
+      trees.push({ x, z, h: h ?? undefined, species: t.species || t.genus || t["species:en"], leaf: t.leaf_type || t.leaf_cycle });
+    }
   }
 
-  return { roads, buildings, lots, parks, marks, lamps, benches, trees };
+  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover };
 }
 
 function applySidewalks(pending: { road: LiveRoad; tags: Record<string, string> }[], roads: LiveRoad[]): void {

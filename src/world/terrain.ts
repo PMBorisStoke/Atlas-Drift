@@ -25,6 +25,8 @@ export class Terrain {
   private cover: Uint8Array;
   private stale: THREE.BufferGeometry[] = [];
   tint: (x: number, z: number, out: number[]) => void = (_x, _z, out) => { [out[0], out[1], out[2]] = rgb("#6f8a45"); out[3] = Mat.Grass; };
+  /** Extra drop under streets. Gettysburg stays at 0 so its baked roads keep their original fit. */
+  roadDuck = 0;
   private tiles: Chunk[] = [];
   /** Coarser ground is pushed back a little, so distant grass cannot cut through the roads on it. */
   private mats = new Map([1, 2, 4, 8].map((s) => {
@@ -184,7 +186,10 @@ export class Terrain {
       const x = x0 + gi * step;
       const z = z0 + gj * step;
       const under = this.cover[clamp(gj, 0, this.rows - 1) * this.cols + clamp(gi, 0, this.cols - 1)];
-      pos.set([x, at(gi, gj) - drop - (under === 2 ? 0.12 * (s - 1) : 0), z], k * 3);
+      // Live streets punch cover=1. Duck those vertices too when roadDuck is on, so mixed
+      // edge and coarse-LOD quads cannot climb through a steep carriageway. Gettysburg keeps roadDuck 0.
+      const duck = under === 2 || (under === 1 && this.roadDuck > 0) ? this.roadDuck + 0.12 * (s - 1) : 0;
+      pos.set([x, at(gi, gj) - drop - duck, z], k * 3);
       const dx = (at(gi - 1, gj) - at(gi + 1, gj)) / (2 * step);
       const dz = (at(gi, gj - 1) - at(gi, gj + 1)) / (2 * step);
       const l = 127 / Math.hypot(dx, 1, dz);
