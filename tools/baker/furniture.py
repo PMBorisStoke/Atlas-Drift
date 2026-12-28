@@ -60,17 +60,46 @@ def bake(parsed, named, out_dir, town=None, walk=None):
         placed = place_off_road(m["x"], m["z"], roads, tree, drive, face_traffic=m["kind"] in ("stop", "signal"))
         if placed is None:
             continue
-        marks.append({**m, "x": round(placed[0], 2), "z": round(placed[1], 2), "heading": placed[2]})
+        text = m.get("text")
+        if m.get("kind") == "speed" and text:
+            text = "".join(ch for ch in str(text) if ch.isdigit() or ch == ".") or text
+        marks.append({**m, "x": round(placed[0], 2), "z": round(placed[1], 2), "heading": placed[2], **({"text": text} if text else {})})
+
+    for r in roads:
+        if r.get("maxspeed"):
+            mid = r["geom"].interpolate(0.5, normalized=True)
+            placed = place_off_road(mid.x, mid.y, roads, tree, drive, face_traffic=True)
+            if placed and not any(m.get("kind") == "speed" and (m["x"] - placed[0]) ** 2 + (m["z"] - placed[1]) ** 2 < 28 ** 2 for m in marks):
+                marks.append({"kind": "speed", "x": round(placed[0], 2), "z": round(placed[1], 2), "heading": placed[2], "text": "".join(ch for ch in str(r["maxspeed"]) if ch.isdigit() or ch == ".") or str(r["maxspeed"])})
+        if r.get("ref") and r["kind"] in ("motorway", "trunk", "primary"):
+            mid = r["geom"].interpolate(0.2, normalized=True)
+            placed = place_off_road(mid.x, mid.y, roads, tree, drive, face_traffic=True)
+            if placed:
+                marks.append({"kind": "route", "x": round(placed[0], 2), "z": round(placed[1], 2), "heading": placed[2], "text": r["ref"]})
+
+    landmarks = [{**lm, "x": round(lm["x"], 2), "z": round(lm["z"], 2)} for lm in parsed.get("landmarks") or []]
+    shops = []
+    named_buildings = [(b.get("name") or b.get("brand"), b["g"].centroid) for b in parsed.get("buildings") or [] if (b.get("name") or b.get("brand")) and b.get("g") is not None]
+    for s in parsed.get("shops") or []:
+        if any(name == s["name"] and (c.x - s["x"]) ** 2 + (c.y - s["z"]) ** 2 < 18 ** 2 for name, c in named_buildings):
+            continue
+        placed = place_off_road(s["x"], s["z"], roads, tree, drive)
+        if placed:
+            shops.append({"x": round(placed[0], 2), "z": round(placed[1], 2), "name": s["name"], "heading": placed[2]})
 
     lamps = []
     for x, z in parsed["lamps"]:
         placed = place_off_road(x, z, roads, tree, drive)
         if placed is None:
             continue
+        if any((placed[0] - j["x"]) ** 2 + (placed[1] - j["z"]) ** 2 < 2.2 ** 2 for j in junctions):
+            continue
         lamps.append((round(placed[0], 2), round(placed[1], 2)))
     if len(lamps) < 3:
         for j in junctions:
-            lamps.append((j["x"], j["z"]))
+            placed = place_off_road(j["x"] + 3.2, j["z"] + 1.4, roads, tree, drive)
+            if placed and all((placed[0] - q["x"]) ** 2 + (placed[1] - q["z"]) ** 2 > 2.2 ** 2 for q in junctions):
+                lamps.append((round(placed[0], 2), round(placed[1], 2)))
 
     benches = []
     for x, z in parsed["benches"]:
@@ -97,8 +126,19 @@ def bake(parsed, named, out_dir, town=None, walk=None):
                     "holes": [np.round(np.array(h.coords), 2).tolist() for h in g.interiors],
                 })
 
+    thermal = []
+    for s in parsed.get("springs") or []:
+        thermal.append({
+            "kind": s["kind"], "x": round(s["x"], 2), "z": round(s["z"], 2),
+            "h": 8 if s["kind"] == "geyser" else 1.2, "name": s.get("name"),
+            **({"r": round(s["r"], 2)} if s.get("r") else {}),
+        })
+    for f in parsed.get("falls") or []:
+        thermal.append({"kind": "waterfall", "x": round(f["x"], 2), "z": round(f["z"], 2), "h": f.get("h") or 8, "name": f.get("name")})
+
     furniture = {
         "junctions": junctions, "marks": marks, "lamps": lamps, "benches": benches,
+        "landmarks": landmarks, "shops": shops, "thermal": thermal,
         "drive": drive_rings, "walk": walk_rings,
     }
     json.dump(furniture, open(f"{out_dir}/furniture.json", "w"))

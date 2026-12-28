@@ -106,6 +106,8 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       way["highway"]({south},{west},{north},{east});
       way["building"]({south},{west},{north},{east});
       relation["building"]({south},{west},{north},{east});
+      way["building:part"]({south},{west},{north},{east});
+      relation["building:part"]({south},{west},{north},{east});
       way["barrier"]({south},{west},{north},{east});
       way["amenity"="parking"]({south},{west},{north},{east});
       way["amenity"="fuel"]({south},{west},{north},{east});
@@ -121,6 +123,12 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       node["amenity"="post_box"]({south},{west},{north},{east});
       node["addr:housenumber"]({south},{west},{north},{east});
       way["addr:housenumber"]({south},{west},{north},{east});
+      nwr["tourism"="artwork"]({south},{west},{north},{east});
+      nwr["historic"~"memorial|monument"]({south},{west},{north},{east});
+      nwr["amenity"="fountain"]({south},{west},{north},{east});
+      way["waterway"~"river|stream|canal|waterfall"]({south},{west},{north},{east});
+      node["waterway"="waterfall"]({south},{west},{north},{east});
+      nwr["natural"~"hot_spring|geyser"]({south},{west},{north},{east});
     );
     out body;
     >;

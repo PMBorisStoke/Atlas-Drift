@@ -7,13 +7,17 @@ from shapely.geometry import LineString, Point, Polygon, box
 
 from frame import ll_to_local
 
-WIDTH = dict(motorway=14, trunk=12, primary=11, secondary=10, tertiary=9, residential=8.2, unclassified=6.6,
-             living_street=6, service=4.4, pedestrian=6.5, footway=1.8, path=1.6, cycleway=2.2, track=3,
+WIDTH = dict(motorway=12.6, trunk=10.8, primary=10.2, secondary=9.0, tertiary=7.4, residential=7.3, unclassified=6.4,
+             living_street=5.4, service=4.2, pedestrian=6.2, footway=1.8, path=1.6, cycleway=2.2, track=3,
              steps=1.8, bridleway=1.8, corridor=2)
+CAP = dict(motorway=15.2, trunk=13.2, primary=12.6, secondary=10.6, tertiary=9.0, residential=7.8, unclassified=7.2,
+           living_street=6.2, service=5.2, pedestrian=7.2)
+FLOOR = dict(motorway=9.5, trunk=8, primary=6.6, secondary=6.2, tertiary=5.4, residential=5.2, unclassified=4.8,
+             living_street=4, service=3.1, pedestrian=3.2)
 WALKS = {"primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "pedestrian"}
 DRIVE = {"motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service"}
-SIDEWALK_W = {"primary": 2.6, "secondary": 2.4, "tertiary": 2.3, "residential": 2.1, "unclassified": 1.9,
-              "living_street": 1.8, "pedestrian": 0.0, "service": 0.0}
+SIDEWALK_W = {"primary": 2.4, "secondary": 2.2, "tertiary": 2.0, "residential": 1.8, "unclassified": 1.7,
+              "living_street": 1.6, "pedestrian": 0.0, "service": 0.0}
 NO_WALK = {"no", "none"}
 URBAN = {"primary", "secondary", "tertiary"}
 
@@ -48,6 +52,7 @@ def parse(osm: dict, world) -> dict:
 
     roads, buildings, fences, lots, parks, water, woods = [], [], [], [], [], [], []
     marks, lamps, benches, addresses, trees = [], [], [], [], []
+    landmarks, waters, falls, springs, shops = [], [], [], [], []
 
     for w in ways:
         t = w.get("tags") or {}
@@ -57,21 +62,42 @@ def parse(osm: dict, world) -> dict:
             if g is None or not g.intersects(world):
                 continue
             kind = t["highway"]
-            width = parse_len(t.get("width")) or WIDTH.get(kind, 5)
-            if t.get("lanes") and str(t["lanes"]).isdigit():
-                width = max(width, int(t["lanes"]) * 3.2)
+            width = road_width(kind, t)
             layer_s = str(t.get("layer", "0"))
-            sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(kind, 1.8)
+            sw = min(3.2, parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(kind, 1.6))
             roads.append({
                 "id": f"w{w['id']}", "kind": kind, "name": t.get("name") or "", "width": width,
                 "walk": False, "sidewalk": 0, "walk_left": False, "walk_right": False,
                 "sidewalk_left": 0, "sidewalk_right": 0, "tags": t,
                 "footway": t.get("footway") or "",
-                "bridge": t.get("bridge") in ("yes", "true", "1") or t.get("man_made") == "bridge",
+                "bridge": t.get("bridge") in ("yes", "true", "1", "boardwalk") or t.get("man_made") == "bridge",
+                "boardwalk": t.get("bridge") == "boardwalk" or t.get("surface") in ("wood", "boardwalk") or t.get("footway") == "boardwalk",
                 "layer": int(layer_s) if layer_s.lstrip("-").isdigit() else 0,
                 "geom": g, "oneway": t.get("oneway") in ("yes", "true", "1"),
                 "service": t.get("service") or "",
+                "surface": t.get("surface") or "", "maxspeed": t.get("maxspeed") or "", "ref": t.get("ref") or "",
             })
+        if t.get("waterway") in ("river", "stream", "canal"):
+            g = to_line(pts)
+            if g is not None and g.intersects(world):
+                waters.append({"kind": t["waterway"], "geom": g, "width": parse_len(t.get("width")) or (12 if t["waterway"] == "river" else 8 if t["waterway"] == "canal" else 3.2)})
+        if t.get("waterway") == "waterfall":
+            g = to_line(pts)
+            if g is not None and g.intersects(world):
+                mid = g.interpolate(0.5, normalized=True)
+                falls.append({"x": float(mid.x), "z": float(mid.y), "h": parse_len(t.get("height")), "name": t.get("name")})
+        spring = spring_kind(t)
+        if spring:
+            g = to_poly(pts) or to_line(pts)
+            if g is not None and g.intersects(world):
+                c = g.centroid
+                radius = max(2.2, min(70.0, (g.area / 3.1416) ** 0.5)) if g.geom_type == "Polygon" else None
+                springs.append({"kind": spring, "x": float(c.x), "z": float(c.y), "name": t.get("name"), **({"r": radius} if radius else {})})
+        lm = landmark_of(t)
+        if lm and not t.get("building"):
+            g = to_poly(pts) or to_line(pts)
+            if g is not None and g.intersects(world):
+                landmarks.append({**lm, "x": float(g.centroid.x), "z": float(g.centroid.y)})
         if t.get("building") and t.get("building") != "no":
             g = to_poly(pts)
             if g is None or not g.intersects(world):
@@ -79,6 +105,11 @@ def parse(osm: dict, world) -> dict:
             buildings.append(building_from_tags(f"w{w['id']}", g, t))
             if t.get("addr:housenumber") and t.get("addr:street"):
                 addresses.append((t["addr:street"], t["addr:housenumber"], g.centroid.x, g.centroid.y))
+        elif t.get("building:part") and t.get("building:part") != "no":
+            g = to_poly(pts)
+            if g is None or not g.intersects(world):
+                continue
+            buildings.append(building_from_tags(f"p{w['id']}", g, t, part=True))
         if t.get("barrier") in ("fence", "wall", "retaining_wall", "city_wall") or t.get("barrier") == "hedge":
             g = to_line(pts)
             if g is None:
@@ -111,7 +142,10 @@ def parse(osm: dict, world) -> dict:
 
     for rel in rels:
         t = rel.get("tags") or {}
-        if not t.get("building") or t.get("type") not in ("multipolygon", "building"):
+        is_part = bool(t.get("building:part") and t.get("building:part") != "no" and (not t.get("building") or t.get("building") == "no"))
+        if (not t.get("building") or t.get("building") == "no") and not is_part:
+            continue
+        if t.get("type") not in ("multipolygon", "building", None) and not is_part:
             continue
         outers, inners = [], []
         for m in rel.get("members") or []:
@@ -138,7 +172,7 @@ def parse(osm: dict, world) -> dict:
             continue
         for q in getattr(g, "geoms", [g]):
             if q.geom_type == "Polygon":
-                buildings.append(building_from_tags(f"r{rel['id']}", q, t))
+                buildings.append(building_from_tags(f"{'q' if is_part else 'r'}{rel['id']}", q, t, part=is_part))
 
     for n in nodes.values():
         t = n.get("tags") or {}
@@ -158,7 +192,22 @@ def parse(osm: dict, world) -> dict:
         elif hw == "street_lamp":
             lamps.append((x, z))
         elif t.get("traffic_sign") or hw == "give_way":
-            marks.append({"kind": "stop" if "stop" in str(t.get("traffic_sign") or hw) else "sign", "x": x, "z": z})
+            raw = str(t.get("traffic_sign") or hw)
+            kind = "stop" if "stop" in raw else "yield" if "give_way" in raw or "yield" in raw else "sign"
+            marks.append({"kind": kind, "x": x, "z": z, "text": raw})
+        if t.get("maxspeed"):
+            marks.append({"kind": "speed", "x": x, "z": z, "text": str(t.get("maxspeed"))})
+        lm = landmark_of(t)
+        if lm:
+            landmarks.append({**lm, "x": x, "z": z})
+        if t.get("waterway") == "waterfall":
+            falls.append({"x": x, "z": z, "h": parse_len(t.get("height")), "name": t.get("name")})
+        spring = spring_kind(t)
+        if spring:
+            springs.append({"kind": spring, "x": x, "z": z, "name": t.get("name")})
+        shop_name = (t.get("name") or t.get("brand") or "").strip()
+        if shop_name and (t.get("shop") or t.get("amenity") in ("restaurant", "cafe", "fast_food", "bank", "pharmacy")):
+            shops.append({"x": x, "z": z, "name": shop_name})
         if t.get("emergency") == "fire_hydrant":
             marks.append({"kind": "hydrant", "x": x, "z": z})
         if t.get("amenity") == "post_box":
@@ -170,12 +219,47 @@ def parse(osm: dict, world) -> dict:
         if t.get("addr:housenumber") and t.get("addr:street"):
             addresses.append((t["addr:street"], t["addr:housenumber"], x, z))
 
+    attach_pois(buildings, nodes)
+    replace_outlines_with_parts(buildings)
     apply_sidewalks(roads)
     for r in roads:
         r.pop("tags", None)
 
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
-                marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees)
+                marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees,
+                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops)
+
+
+def spring_kind(t):
+    name = t.get("name") or ""
+    if (t.get("natural") == "geyser" or t.get("geyser")) and not (("spring" in name.lower() or "pool" in name.lower()) and "geyser" not in name.lower()):
+        return "geyser"
+    if t.get("natural") in ("hot_spring", "thermal") or t.get("water") == "hot_spring" or t.get("spring:type") == "hot":
+        return "hot_spring"
+    if t.get("natural") == "water" and (any(word in name.lower() for word in ("spring", "prismatic", "geyser")) or t.get("spring:type") == "hot"):
+        return "hot_spring"
+    return None
+
+
+def landmark_of(t):
+    art = t.get("artwork_type") or ""
+    kind = ""
+    if t.get("tourism") == "artwork" or art:
+        kind = "statue" if art in ("statue", "sculpture") else "sculpture"
+    elif t.get("historic") == "memorial":
+        kind = "memorial"
+    elif t.get("man_made") == "obelisk":
+        kind = "obelisk"
+    elif t.get("historic") == "monument":
+        kind = "monument"
+    elif t.get("amenity") == "fountain":
+        kind = "fountain"
+    if not kind:
+        return None
+    named = (t.get("name") or "").lower()
+    h = parse_len(t.get("height")) or (16 if "flamingo" in named else 10 if "cloud gate" in named else 8 if kind == "obelisk" else 2.2 if kind == "fountain" else 3.4 if kind == "statue" else 4.2)
+    raw = t.get("colour") or t.get("artwork:colour")
+    return {"kind": kind, "h": h, "name": t.get("name"), "form": art or t.get("memorial") or t.get("monument"), "material": t.get("material"), "colour": raw}
 
 
 def tagged_sides(t):
@@ -227,7 +311,8 @@ def apply_sidewalks(roads):
         if r["kind"] not in DRIVE and r["kind"] != "pedestrian":
             continue
         t = r.get("tags") or {}
-        sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(r["kind"], 1.8)
+        sw = parse_len(t.get("sidewalk:width") or t.get("sidewalk:both:width") or t.get("sidewalk:left:width") or t.get("sidewalk:right:width")) or SIDEWALK_W.get(r["kind"], 1.6)
+        sw = min(3.2, sw)
         tag = tagged_sides(t)
         if tag in ("none", "separate"):
             left = right = False
@@ -250,6 +335,7 @@ def apply_sidewalks(roads):
         r["sidewalk_right"] = sw if right else 0
         r["walk"] = left or right
         r["sidewalk"] = sw if r["walk"] else 0
+        r["separate"] = tag == "separate"
 
 
 def mapped_sides_of(road, mapped):
@@ -321,7 +407,13 @@ def merge_footprints(parsed: dict, footprints: dict, world) -> None:
             c = g.centroid
             if tree is not None:
                 hits = tree.query(g)
-                if any(have[j].intersection(g).area > 0.35 * min(have[j].area, g.area) or have[j].contains(c) for j in hits):
+                matched = [j for j in hits if have[j].intersection(g).area > 0.35 * min(have[j].area, g.area) or have[j].contains(c)]
+                if matched:
+                    b = parsed["buildings"][matched[0]]
+                    if not b.get("h") and isinstance(height, (int, float)) and height > 2:
+                        b["h"] = float(height)
+                    if (not b.get("cls") or b.get("cls") == "yes") and kind != "yes":
+                        b["cls"] = kind
                     continue
             if road_u is not None and road_u.contains(c):
                 continue
@@ -338,6 +430,26 @@ def merge_footprints(parsed: dict, footprints: dict, world) -> None:
     print("footprints added", added, "from", footprints.get("source"))
 
 
+def road_width(kind, tags):
+    if tags.get("service") == "driveway":
+        return 3.1
+    tagged = parse_len(tags.get("width"))
+    cap = CAP.get(kind, 12)
+    raw = str(tags.get("width") or "")
+    if tagged and tagged > 22 and "ft" not in raw.lower():
+        tagged *= 0.3048
+    elif tagged and "ft" not in raw.lower() and "m" not in raw.lower() and tagged > cap + 1.5:
+        tagged *= 0.3048
+    lanes_s = str(tags.get("lanes") or "")
+    lanes = int(float(lanes_s)) if lanes_s.replace(".", "", 1).isdigit() else 0
+    oneway = tags.get("oneway") in ("yes", "1", "-1")
+    width = tagged or WIDTH.get(kind, 5)
+    if not tagged and lanes > 0:
+        n = 2 if (not oneway and lanes == 1 and kind not in ("service", "living_street")) else lanes
+        width = n * 3.05 + (0.55 if oneway else 0.85)
+    return max(FLOOR.get(kind, 2.4), min(cap, width))
+
+
 def parse_len(v):
     if v is None:
         return None
@@ -351,34 +463,100 @@ def parse_len(v):
     return n if n > 0 else None
 
 
-def building_from_tags(ident, g, t):
+def building_from_tags(ident, g, t, part=False):
     h = parse_len(t.get("height") or t.get("building:height"))
-    n = int(t["building:levels"]) if str(t.get("building:levels", "")).replace(".", "", 1).isdigit() else None
+    n = int(float(t["building:levels"])) if str(t.get("building:levels", "")).replace(".", "", 1).isdigit() else None
     roof_h = parse_len(t.get("roof:height"))
+    roof_levels = int(float(t["roof:levels"])) if str(t.get("roof:levels", "")).replace(".", "", 1).isdigit() else None
+    min_h = parse_len(t.get("min_height"))
+    if min_h is None and str(t.get("building:min_level", "")).replace(".", "", 1).isdigit():
+        min_h = float(t["building:min_level"]) * 3
     shop = t.get("shop")
     amenity = t.get("amenity")
-    cls = t.get("building") or "yes"
+    cls = t.get("building") if t.get("building") and t.get("building") != "yes" else (t.get("building:part") if t.get("building:part") and t.get("building:part") != "yes" else (t.get("building") or "yes"))
     if t.get("building") == "roof" or amenity == "fuel":
         cls = "roof" if t.get("building") == "roof" else cls
-    if shop and cls in ("yes", "retail", "commercial"):
+    if shop and cls in ("yes", "retail", "commercial", "kiosk"):
         cls = "retail"
     if amenity in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") and cls in ("yes", "commercial"):
         cls = "commercial"
-    if amenity in ("place_of_worship",) or cls in ("church", "cathedral", "chapel"):
+    if amenity in ("place_of_worship",) or cls in ("church", "cathedral", "chapel", "mosque", "temple", "synagogue"):
         cls = "church"
-    if amenity == "school" or cls == "school":
+    if amenity in ("school", "university", "college") or cls in ("school", "university", "kindergarten"):
         cls = "school"
-    if cls in ("warehouse", "industrial"):
-        cls = "industrial" if cls == "industrial" else "warehouse"
+    if t.get("office") and cls in ("yes", "commercial"):
+        cls = "office"
+    if t.get("tourism") in ("hotel", "motel") or cls == "hotel":
+        cls = "hotel"
+    if cls in ("warehouse", "industrial", "manufacture", "factory"):
+        cls = "industrial" if cls != "warehouse" else "warehouse"
+    if cls in ("apartments", "dormitory"):
+        cls = "apartments"
     return {"id": ident, "g": g, "h": h, "n": n, "cls": cls, "name": t.get("name") or t.get("brand"),
-            "brand": t.get("brand"), "colour": t.get("building:colour"), "roof_colour": t.get("roof:colour"),
+            "brand": t.get("brand"), "colour": t.get("building:colour") or t.get("building:facade:colour") or t.get("facade:colour"),
+            "roof_colour": t.get("roof:colour"),
             "roof_shape": (t.get("roof:shape") or "").replace("-", "_"),
-            "roof_height": roof_h, "roof_dir": t.get("roof:direction") or t.get("roof:orientation"),
-            "material": t.get("building:material") or t.get("building:facade:material"),
+            "roof_height": roof_h, "roof_levels": roof_levels, "roof_dir": t.get("roof:direction") or t.get("roof:orientation"),
+            "material": t.get("building:material") or t.get("building:facade:material") or t.get("facade:material"),
             "roof_material": t.get("roof:material"),
             "architecture": t.get("building:architecture") or t.get("architecture"),
             "shop": shop, "amenity": amenity, "office": t.get("office"), "cuisine": t.get("cuisine"),
-            "housenumber": t.get("addr:housenumber"), "street": t.get("addr:street")}
+            "housenumber": t.get("addr:housenumber"), "street": t.get("addr:street"),
+            "min_h": min_h, "part": part, "storefront": bool(shop or amenity in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy"))}
+
+
+def attach_pois(buildings, nodes):
+    for n in nodes.values():
+        t = n.get("tags") or {}
+        if not (t.get("shop") or t.get("office") or t.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy")):
+            continue
+        x, z = ll_to_local(n["lon"], n["lat"])
+        best, dist = None, 14
+        for b in buildings:
+            if b.get("part"):
+                continue
+            c = b["g"].centroid
+            d = ((c.x - float(x)) ** 2 + (c.y - float(z)) ** 2) ** 0.5
+            if d < dist and (b["g"].contains(Point(float(x), float(z))) or d < 8):
+                best, dist = b, d
+        if not best:
+            continue
+        if t.get("shop") and not best.get("shop"):
+            best["shop"] = t.get("shop")
+        if t.get("amenity") and not best.get("amenity"):
+            best["amenity"] = t.get("amenity")
+        if t.get("office") and not best.get("office"):
+            best["office"] = t.get("office")
+        if (t.get("name") or t.get("brand")) and not best.get("name"):
+            best["name"] = t.get("name") or t.get("brand")
+        best["storefront"] = True
+        if best.get("cls") in (None, "yes"):
+            best["cls"] = "office" if t.get("office") else "retail" if t.get("shop") else "commercial"
+
+
+def replace_outlines_with_parts(buildings):
+    parts = [b for b in buildings if b.get("part")]
+    if not parts:
+        return
+    drop = set()
+    for outline in buildings:
+        if outline.get("part"):
+            continue
+        kids = [p for p in parts if outline["g"].contains(p["g"].centroid) or p["g"].contains(outline["g"].centroid)]
+        if not kids:
+            continue
+        cover = sum(p["g"].area for p in kids)
+        if cover < outline["g"].area * 0.35 and len(kids) < 2:
+            continue
+        drop.add(id(outline))
+        for p in kids:
+            for key in ("cls", "material", "colour", "roof_colour", "roof_material", "roof_shape", "shop", "amenity", "office", "name", "brand", "n"):
+                if not p.get(key) and outline.get(key):
+                    p[key] = outline[key]
+            if outline.get("storefront"):
+                p["storefront"] = True
+    if drop:
+        buildings[:] = [b for b in buildings if id(b) not in drop]
 
 
 def kind_of(occ: str, prim: str) -> str:

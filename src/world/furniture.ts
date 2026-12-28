@@ -12,11 +12,22 @@ const WOOD = finish(Mat.Wood, "#7a5a3c");
 
 export interface FurnitureData {
   junctions?: { x: number; z: number; names: string[]; heading?: number; blades?: { name: string; dir: [number, number] }[] }[];
-  marks?: { kind: string; x: number; z: number; heading?: number }[];
+  marks?: { kind: string; x: number; z: number; heading?: number; text?: string }[];
   lamps?: ([number, number] | { x: number; z: number })[];
   benches?: ([number, number] | { x: number; z: number })[];
+  landmarks?: { kind: string; x: number; z: number; h: number; name?: string; form?: string; material?: string; colour?: string }[];
+  shops?: { x: number; z: number; name: string; heading?: number }[];
+  thermal?: ThermalSpot[];
   drive?: number[][][];
   walk?: number[][][];
+}
+
+export interface ThermalSpot {
+  kind: "hot_spring" | "geyser" | "waterfall";
+  x: number; z: number; h: number; r?: number; name?: string;
+  interval?: number | null; duration?: number | null; height?: number | null;
+  next?: number | null; source?: string;
+  top?: [number, number]; base?: [number, number];
 }
 
 const xz = (p: [number, number] | { x: number; z: number }): [number, number] => Array.isArray(p) ? p : [p.x, p.z];
@@ -27,12 +38,13 @@ const dirOf = (deg = 0): V3 => [Math.sin(rad(deg)), 0, -Math.cos(rad(deg))];
 export class Furniture {
   readonly group = new THREE.Group();
   readonly posts: { x: number; z: number; r: number }[] = [];
+  readonly landmarks: { kind: string; x: number; z: number; name?: string }[] = [];
 
   constructor(data: FurnitureData, height: (x: number, z: number) => number) {
     const m = new MeshBuilder();
     for (const j of data.junctions ?? []) {
       const y = height(j.x, j.z);
-      m.lathe([j.x, y, j.z], [[0.04, 0], [0.04, 2.55], [0.03, 2.7]], IRON, 6);
+      m.lathe([j.x, y, j.z], [[0.028, 0], [0.028, 2.48], [0.022, 2.62], [0.04, 2.66], [0, 2.72]], IRON, 6);
       this.posts.push({ x: j.x, z: j.z, r: 0.08 });
       const blades = j.blades?.length ? j.blades : (j.names ?? []).filter(Boolean).map((name, i) => ({ name, dir: (i ? [0, 1] : [1, 0]) as [number, number] }));
       blades.slice(0, 2).forEach((b, i) => {
@@ -44,10 +56,26 @@ export class Furniture {
       const y = height(mk.x, mk.z);
       const face = dirOf(mk.heading ?? 0);
       const right: V3 = [-face[2], 0, face[0]];
-      if (mk.kind === "stop" || mk.kind === "sign") {
+      if (mk.kind === "stop") {
         m.lathe([mk.x, y, mk.z], [[0.035, 0], [0.035, 2.1]], IRON, 6);
         octagon(m, [mk.x, y + 2.25, mk.z], 0.32, RED, face);
         sign(m, ["STOP"], [mk.x + face[0] * 0.02, y + 2.25, mk.z + face[2] * 0.02], right, 0.42, 0.18, "#b42318", "#ffffff");
+        this.posts.push({ x: mk.x, z: mk.z, r: 0.08 });
+      } else if (mk.kind === "yield") {
+        m.lathe([mk.x, y, mk.z], [[0.035, 0], [0.035, 2.1]], IRON, 6);
+        sign(m, ["YIELD"], [mk.x + face[0] * 0.02, y + 2.2, mk.z + face[2] * 0.02], right, 0.55, 0.42, "#f4f1ea", "#b42318");
+        this.posts.push({ x: mk.x, z: mk.z, r: 0.08 });
+      } else if (mk.kind === "speed") {
+        m.lathe([mk.x, y, mk.z], [[0.035, 0], [0.035, 2.15]], IRON, 6);
+        sign(m, ["SPEED", "LIMIT", (mk.text || "").replace(/[^\d.]/g, "") || mk.text || ""], [mk.x + face[0] * 0.02, y + 2.15, mk.z + face[2] * 0.02], right, 0.48, 0.62, "#f7f4ee", "#1a1a1a");
+        this.posts.push({ x: mk.x, z: mk.z, r: 0.08 });
+      } else if (mk.kind === "route") {
+        m.lathe([mk.x, y, mk.z], [[0.035, 0], [0.035, 2.2]], IRON, 6);
+        sign(m, [mk.text || ""], [mk.x + face[0] * 0.02, y + 2.2, mk.z + face[2] * 0.02], right, 0.62, 0.42, "#1f4f8a", "#f7f4ee");
+        this.posts.push({ x: mk.x, z: mk.z, r: 0.08 });
+      } else if (mk.kind === "sign") {
+        m.lathe([mk.x, y, mk.z], [[0.035, 0], [0.035, 2.1]], IRON, 6);
+        sign(m, [(mk.text || "SIGN").toUpperCase().slice(0, 12)], [mk.x + face[0] * 0.02, y + 2.15, mk.z + face[2] * 0.02], right, 0.55, 0.28, "#f4f1ea", "#1a1a1a");
         this.posts.push({ x: mk.x, z: mk.z, r: 0.08 });
       } else if (mk.kind === "signal") {
         m.lathe([mk.x, y, mk.z], [[0.06, 0], [0.06, 3.4]], IRON, 6);
@@ -70,6 +98,18 @@ export class Furniture {
       m.lathe([x, y, z], [[0.08, 0], [0.06, 0.2], [0.045, 3.4], [0.12, 3.5], [0.08, 3.7], [0, 3.78]], IRON, 8);
       this.posts.push({ x, z, r: 0.1 });
     }
+    for (const shop of data.shops ?? []) {
+      const y = height(shop.x, shop.z);
+      const face = dirOf(shop.heading ?? 0);
+      const right: V3 = [-face[2], 0, face[0]];
+      sign(m, [shop.name.toUpperCase().slice(0, 18)], [shop.x, y + 2.55, shop.z], right, Math.min(2.4, 0.16 * shop.name.length + 0.6), 0.32, "#1d2a2e", "#f3eee2");
+    }
+    for (const mark of data.landmarks ?? []) {
+      const y = height(mark.x, mark.z);
+      drawLandmark(m, mark, y);
+      this.landmarks.push({ kind: mark.kind, x: mark.x, z: mark.z, name: mark.name });
+      this.posts.push({ x: mark.x, z: mark.z, r: mark.kind === "fountain" ? 2.4 : /flamingo/i.test(mark.name || "") ? 3.2 : 0.7 });
+    }
     for (const bench of data.benches ?? []) {
       const [x, z] = xz(bench);
       const y = height(x, z);
@@ -84,6 +124,90 @@ export class Furniture {
   }
 
   setNight(_n: number): void {}
+}
+
+function drawLandmark(m: MeshBuilder, mark: { kind: string; x: number; z: number; h: number; name?: string; form?: string; material?: string; colour?: string }, y: number): void {
+  const tint = landmarkColour(mark.colour);
+  const stone = finish(Mat.Ashlar, tint || "#b7b1a4");
+  const body = landmarkFinish({ ...mark, colour: tint });
+  const water = finish(Mat.Plain, "#4f9eb0");
+  const h = Math.max(1.4, Math.min(18, mark.h));
+  const name = (mark.name || "").toLowerCase();
+  if (mark.kind === "fountain") {
+    m.lathe([mark.x, y, mark.z], [[2.15, 0], [2.15, 0.42], [1.78, 0.5], [0.32, 0.56], [0.26, 1.18], [0.72, 1.28], [0.64, 1.4], [0, 1.46]], stone, 16);
+    m.lathe([mark.x, y + 0.5, mark.z], [[1.72, 0], [1.72, 0.12], [0.16, 0.12]], finish(Mat.Plain, "#3f97ad"), 18);
+    m.lathe([mark.x, y + 1.3, mark.z], [[0.54, 0], [0.54, 0.1], [0.08, 0.1]], finish(Mat.Plain, "#4aa6b8"), 12);
+    m.lathe([mark.x, y + 1.46, mark.z], [[0.1, 0], [0.16, 0.5], [0.07, 1.05], [0.18, 1.28], [0.04, 1.55]], finish(Mat.Plain, "#d5f4f8"), 8);
+    return;
+  }
+  if (name.includes("flamingo")) {
+    const red = finish(Mat.Plain, tint || "#e23b2f");
+    // Calder's Flamingo: about 16 m of vermilion steel plate. OSM tags artwork_type=sculpture and material=steel.
+    const tall = Math.max(14, Math.min(17, mark.h || 16));
+    const p = (dx: number, dy: number, dz: number): V3 => [mark.x + dx, y + dy, mark.z + dz];
+    // Open stabile: two splayed plate legs, a high arch, and the long boom.
+    steelPlate(m, p(-5.2, 0.1, 2.4), p(-1.6, tall * 0.78, 0.6), 1.15, 0.28, red);
+    steelPlate(m, p(4.6, 0.1, -2.2), p(0.4, tall * 0.7, -0.4), 1.05, 0.26, red);
+    steelPlate(m, p(-1.8, tall * 0.74, 0.5), p(1.2, tall * 0.98, -0.2), 1.3, 0.26, red);
+    steelPlate(m, p(0.6, tall * 0.92, -0.3), p(7.4, tall * 0.62, -2.6), 0.85, 0.24, red);
+    steelPlate(m, p(-1.4, tall * 0.8, 0.4), p(-6.6, tall * 0.52, 2.8), 0.9, 0.24, red);
+    steelPlate(m, p(1.4, tall * 0.55, -0.8), p(3.8, tall * 0.18, -3.4), 0.7, 0.22, red);
+    return;
+  }
+  if (name.includes("cloud gate")) {
+    m.lathe([mark.x, y, mark.z], [[4.6, 0.2], [5.1, 2.2], [4.4, 4.6], [2.2, 6.2], [0, 6.6]], finish(Mat.Plain, "#c5ced4"), 16);
+    return;
+  }
+  if (mark.kind === "obelisk") {
+    m.box([mark.x, y + 0.25, mark.z], [1, 0, 0], [0, 0, 1], 1.3, 0.5, 1.3, stone);
+    m.lathe([mark.x, y + 0.5, mark.z], [[0.42, 0], [0.28, h - 1.1], [0, h - 0.4]], stone, 4);
+    return;
+  }
+  if (mark.kind === "statue" || mark.kind === "sculpture") {
+    m.box([mark.x, y + 0.35, mark.z], [1, 0, 0], [0, 0, 1], 1.1, 0.7, 1.1, stone);
+    m.lathe([mark.x, y + 0.7, mark.z], [[0.22, 0], [0.28, h * 0.42], [0.16, h * 0.62], [0.2, h * 0.78], [0, h]], body, 8);
+    return;
+  }
+  m.box([mark.x, y + 0.28, mark.z], [1, 0, 0], [0, 0, 1], 1.6, 0.56, 1.1, stone);
+  m.box([mark.x, y + 0.56 + h * 0.38, mark.z], [1, 0, 0], [0, 0, 1], 1.15, h * 0.76, 0.28, body);
+  if (mark.name) sign(m, [mark.name.toUpperCase().slice(0, 22)], [mark.x, y + 0.7, mark.z + 0.18], [1, 0, 0], Math.min(1.4, 0.08 * mark.name.length + 0.4), 0.18, "#cfc8ba", "#3a342c");
+}
+
+function steelPlate(m: MeshBuilder, a: V3, b: V3, width: number, thick: number, f: ReturnType<typeof finish>): void {
+  const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+  const len = Math.hypot(dx, dy, dz) || 1;
+  const dir: V3 = [dx / len, dy / len, dz / len];
+  let side: V3 = [-dir[2], 0, dir[0]];
+  const sl = Math.hypot(side[0], side[2]) || 1;
+  side = [side[0] / sl, 0, side[2] / sl];
+  const n: V3 = [dir[1] * side[2] - dir[2] * side[1], dir[2] * side[0] - dir[0] * side[2], dir[0] * side[1] - dir[1] * side[0]];
+  const hw = width / 2, ht = thick / 2;
+  const corner = (p: V3, sw: number, sn: number): V3 => [p[0] + side[0] * sw + n[0] * sn, p[1] + side[1] * sw + n[1] * sn, p[2] + side[2] * sw + n[2] * sn];
+  const a0 = corner(a, -hw, -ht), a1 = corner(a, hw, -ht), a2 = corner(a, hw, ht), a3 = corner(a, -hw, ht);
+  const b0 = corner(b, -hw, -ht), b1 = corner(b, hw, -ht), b2 = corner(b, hw, ht), b3 = corner(b, -hw, ht);
+  m.quad(a0, a1, b1, b0, f);
+  m.quad(a3, b3, b2, a2, f);
+  m.quad(a1, a2, b2, b1, f);
+  m.quad(a0, b0, b3, a3, f);
+  m.quad(a0, a3, a2, a1, f);
+  m.quad(b0, b1, b2, b3, f);
+}
+
+function landmarkColour(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const named: Record<string, string> = { red: "#c4453a", vermilion: "#e23b2f", brown: "#6b4a32", gray: "#8a8a86", grey: "#8a8a86", white: "#d8d4cc", black: "#2a2a2a", yellow: "#d2c07a", orange: "#c4783a", blue: "#3a4a6a", green: "#4a6a48", silver: "#b0b0aa" };
+  const s = raw.trim().toLowerCase();
+  if (named[s]) return named[s];
+  if (/^#[0-9a-f]{6}$/i.test(s)) return s;
+  if (/^[0-9a-f]{6}$/i.test(s)) return `#${s}`;
+  return undefined;
+}
+
+function landmarkFinish(mark: { material?: string; colour?: string; kind: string }) {
+  const mat = (mark.material || "").toLowerCase();
+  const colour = mark.colour || (mat.includes("steel") || mat.includes("metal") ? "#b7c0c6" : mat.includes("bronze") ? "#8a6232" : mat.includes("stone") ? "#b7b1a4" : "#8a6232");
+  if (mat.includes("stone")) return finish(Mat.Ashlar, colour);
+  return finish(Mat.Plain, colour);
 }
 
 function octagon(m: MeshBuilder, c: V3, r: number, f: ReturnType<typeof finish>, face: V3): void {

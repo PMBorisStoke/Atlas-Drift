@@ -35,15 +35,15 @@ export function taggedSides(t: Record<string, string>): TaggedSides {
 export function sidewalkWidth(kind: string, tagged?: string): number {
   if (tagged) {
     const n = parseFloat(tagged);
-    if (Number.isFinite(n) && n > 0.4) return n;
+    if (Number.isFinite(n) && n > 0.4) return Math.min(3.2, n);
   }
-  if (kind === "primary") return 2.6;
-  if (kind === "secondary") return 2.4;
-  if (kind === "tertiary") return 2.3;
-  if (kind === "residential") return 2.1;
-  if (kind === "unclassified") return 1.9;
-  if (kind === "living_street") return 1.8;
-  return 1.8;
+  if (kind === "primary") return 2.4;
+  if (kind === "secondary") return 2.2;
+  if (kind === "tertiary") return 2.0;
+  if (kind === "residential") return 1.8;
+  if (kind === "unclassified") return 1.7;
+  if (kind === "living_street") return 1.6;
+  return 1.6;
 }
 
 /**

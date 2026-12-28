@@ -1,12 +1,15 @@
 import { localAt } from "../geo";
 import type { OsmDump, OsmEl } from "./overpass";
-import { closestOnLine, orient, type XY } from "./geom";
+import { centroid, closestOnLine, orient, pointInRing, signedArea, type XY } from "./geom";
 import { inferSides, sidewalkWidth, taggedSides } from "./sidewalk";
 import { osmCover, type CoverKind } from "./cover";
+import { roadWidth } from "./width";
+import { classFromOsm, colourHex, materialOf, parseLevels, roofMaterialOf } from "./attrs";
 
+export { roadWidth } from "./width";
 export const WIDTH: Record<string, number> = {
-  motorway: 14, trunk: 12, primary: 11, secondary: 10, tertiary: 9, residential: 8.2, unclassified: 6.6,
-  living_street: 6, service: 4.4, pedestrian: 6.5, footway: 1.8, path: 1.6, cycleway: 2.2, track: 3,
+  motorway: 13.2, trunk: 11.2, primary: 10.4, secondary: 9.2, tertiary: 7.6, residential: 7.3, unclassified: 6.4,
+  living_street: 5.4, service: 4.2, pedestrian: 6.2, footway: 1.8, path: 1.6, cycleway: 2.2, track: 3,
   steps: 1.8, bridleway: 1.8,
 };
 export const DRIVE = new Set(["motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "service"]);
@@ -16,24 +19,32 @@ export interface LiveRoad {
   kind: string; name: string; width: number; walk: boolean; sidewalk: number;
   walkLeft: boolean; walkRight: boolean; sidewalkLeft: number; sidewalkRight: number;
   service: string; oneway: boolean; line: XY[]; footway: string;
-  lanes: number; markings: boolean; kerb: boolean;
-  bridge: boolean; layer: number;
+  lanes: number; markings: boolean; kerb: boolean; separate?: boolean;
+  bridge: boolean; boardwalk: boolean; layer: number;
+  surface: string; maxspeed: string; ref: string;
 }
 export interface LiveBuilding {
   id: string; ring: XY[]; holes: XY[][]; h: number | null; n: number | null; cls: string; name?: string; brand?: string;
   colour?: string; roofColour?: string; roofShape?: string; material?: string; shop?: string; amenity?: string; office?: string; cuisine?: string;
+  roofMaterial?: string; roofLevels?: number | null; roofHeight?: number | null; minH?: number | null; subtype?: string;
+  win?: string; storefront?: boolean; part?: boolean;
 }
 export interface LiveParsed {
   roads: LiveRoad[];
   buildings: LiveBuilding[];
   lots: XY[][];
   parks: XY[][];
-  marks: { kind: string; x: number; z: number }[];
+  marks: { kind: string; x: number; z: number; text?: string }[];
   lamps: [number, number][];
   benches: [number, number][];
   trees: { x: number; z: number; h?: number; species?: string; leaf?: string }[];
   fences: { kind: "rail" | "stone" | "iron"; line: XY[] }[];
   cover: { kind: CoverKind; ring: XY[] }[];
+  landmarks: { kind: string; x: number; z: number; h: number; name?: string; form?: string; material?: string; colour?: string }[];
+  waters: { kind: string; line: XY[]; width: number }[];
+  falls: { x: number; z: number; h: number | null; name?: string }[];
+  springs: { kind: "hot_spring" | "geyser"; x: number; z: number; name?: string; r?: number }[];
+  shops: { x: number; z: number; name: string }[];
 }
 
 export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed {
@@ -57,6 +68,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
   const roads: LiveRoad[] = [], buildings: LiveBuilding[] = [], lots: XY[][] = [], parks: XY[][] = [];
   const marks: LiveParsed["marks"] = [], lamps: [number, number][] = [], benches: [number, number][] = [];
   const trees: LiveParsed["trees"] = [], fences: LiveParsed["fences"] = [], cover: LiveParsed["cover"] = [];
+  const landmarks: LiveParsed["landmarks"] = [], waters: LiveParsed["waters"] = [], falls: LiveParsed["falls"] = [];
+  const springs: LiveParsed["springs"] = [], shops: LiveParsed["shops"] = [];
   const pending: { road: LiveRoad; tags: Record<string, string> }[] = [];
 
   for (const w of dump.elements) {
@@ -66,10 +79,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
       const line = lineOf(w);
       if (line.length < 2) continue;
       const kind = t.highway;
-      let width = parseLen(t.width) || WIDTH[kind] || 5;
-      if (t.lanes && /^\d+$/.test(t.lanes)) width = Math.max(width, Number(t.lanes) * 3.2);
-      width = Math.min(width, kind === "motorway" || kind === "trunk" ? 16 : 14);
-      if (t.service === "driveway") width = Math.min(width, 3.1);
+      const width = roadWidth(kind, t);
       const lanes = t.lanes && /^\d+$/.test(t.lanes) ? Number(t.lanes) : 0;
       const road: LiveRoad = {
         kind, name: t.name || "", width, walk: false, sidewalk: 0,
@@ -77,15 +87,47 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
         service: t.service || "", oneway: t.oneway === "yes", line, footway: t.footway || "",
         lanes, markings: t.lane_markings !== "no" && (lanes >= 2 || ["primary", "secondary", "tertiary"].includes(kind)),
         kerb: t.kerb !== "no" && t.kerb !== "none",
-        bridge: t.bridge === "yes" || t.bridge === "true",
+        bridge: t.bridge === "yes" || t.bridge === "true" || t.bridge === "boardwalk",
+        boardwalk: t.bridge === "boardwalk" || t.surface === "wood" || t.surface === "boardwalk" || t.footway === "boardwalk",
         layer: Number.isFinite(Number(t.layer)) ? Number(t.layer) : 0,
+        surface: t.surface || "", maxspeed: t.maxspeed || "", ref: t.ref || "",
       };
       roads.push(road);
       pending.push({ road, tags: t });
     }
+    if (t.waterway === "river" || t.waterway === "stream" || t.waterway === "canal") {
+      const line = lineOf(w);
+      if (line.length >= 2) {
+        const width = parseLen(t.width) || (t.waterway === "river" ? 12 : t.waterway === "canal" ? 8 : 3.2);
+        waters.push({ kind: t.waterway, line, width });
+      }
+    }
+    if (t.waterway === "waterfall") {
+      const line = lineOf(w);
+      const mid = line[Math.floor(line.length / 2)];
+      if (mid) falls.push({ x: mid[0], z: mid[1], h: parseLen(t.height), name: t.name });
+    }
+    const spring = springKind(t);
+    if (spring) {
+      const ring = ringOf(w);
+      const c = ring ? centroid(ring) : lineOf(w)[0];
+      if (c) {
+        const r = ring ? Math.max(2.2, Math.min(70, Math.sqrt(Math.abs(signedArea(ring)) / Math.PI))) : undefined;
+        springs.push({ kind: spring, x: c[0], z: c[1], name: t.name, r });
+      }
+    }
+    const landmark = landmarkOf(t);
+    if (landmark && !t.building) {
+      const ring = ringOf(w);
+      const c = ring ? centroid(ring) : null;
+      if (c) landmarks.push({ ...landmark, x: c[0], z: c[1] });
+    }
     if (t.building && t.building !== "no") {
       const ring = ringOf(w);
       if (ring) buildings.push(buildingFrom(`w${w.id}`, ring, [], t));
+    } else if (t["building:part"] && t["building:part"] !== "no") {
+      const ring = ringOf(w);
+      if (ring) buildings.push(buildingFrom(`p${w.id}`, ring, [], t, true));
     } else if (t.amenity === "fuel") {
       const ring = ringOf(w);
       if (ring) buildings.push(buildingFrom(`w${w.id}`, ring, [], { ...t, building: "roof" }));
@@ -116,7 +158,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
   for (const rel of dump.elements) {
     if (rel.type !== "relation") continue;
     const t = rel.tags ?? {};
-    if (!t.building || t.building === "no") continue;
+    const isPart = !!(t["building:part"] && t["building:part"] !== "no" && (!t.building || t.building === "no"));
+    if ((!t.building || t.building === "no") && !isPart) continue;
     const outers: XY[][] = [], inners: XY[][] = [];
     for (const m of rel.members ?? []) {
       if (m.type !== "way") continue;
@@ -126,9 +169,11 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
       if (!ring) continue;
       (m.role === "inner" ? inners : outers).push(ring);
     }
-    for (const ring of outers) buildings.push(buildingFrom(`r${rel.id}`, ring, inners, t));
+    for (const ring of outers) buildings.push(buildingFrom(isPart ? `q${rel.id}` : `r${rel.id}`, ring, inners, t, isPart));
   }
 
+  attachPois(buildings, nodes, xy);
+  replaceOutlinesWithParts(buildings);
   applySidewalks(pending, roads);
 
   for (const n of nodes.values()) {
@@ -139,8 +184,18 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     if (hw === "crossing" || t.crossing) marks.push({ kind: "crossing", x, z });
     else if (hw === "stop" || hw === "give_way" || (t.traffic_sign && /stop/i.test(t.traffic_sign))) marks.push({ kind: "stop", x, z });
     else if (hw === "traffic_signals") marks.push({ kind: "signal", x, z });
-    else if (t.traffic_sign) marks.push({ kind: "sign", x, z });
+    else if (t.traffic_sign) marks.push(signMark(t.traffic_sign, x, z, t));
+    if (t.maxspeed && hw !== "stop") marks.push({ kind: "speed", x, z, text: speedText(t.maxspeed) });
     if (hw === "street_lamp") lamps.push([x, z]);
+    const landmark = landmarkOf(t);
+    if (landmark) landmarks.push({ ...landmark, x, z });
+    if (t.waterway === "waterfall") falls.push({ x, z, h: parseLen(t.height), name: t.name });
+    const spring = springKind(t);
+    if (spring) springs.push({ kind: spring, x, z, name: t.name });
+    const shopName = (t.name || t.brand || "").trim();
+    if (shopName && (t.shop || t.amenity === "restaurant" || t.amenity === "cafe" || t.amenity === "fast_food" || t.amenity === "bank" || t.amenity === "pharmacy")) {
+      shops.push({ x, z, name: shopName });
+    }
     if (t.emergency === "fire_hydrant") marks.push({ kind: "hydrant", x, z });
     if (t.amenity === "bench") benches.push([x, z]);
     if (t.natural === "tree") {
@@ -149,7 +204,44 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     }
   }
 
-  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover };
+  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover, landmarks, waters, falls, springs, shops };
+}
+
+function speedText(raw: string): string {
+  const n = parseFloat(raw);
+  if (!Number.isFinite(n)) return raw.toUpperCase().slice(0, 8);
+  return String(Math.round(n));
+}
+
+function signMark(raw: string, x: number, z: number, tags: Record<string, string>): LiveParsed["marks"][number] {
+  const s = raw.toLowerCase();
+  if (s.includes("stop")) return { kind: "stop", x, z };
+  if (s.includes("give_way") || s.includes("yield")) return { kind: "yield", x, z };
+  if (s.includes("maxspeed") || tags.maxspeed) return { kind: "speed", x, z, text: speedText(tags.maxspeed || raw) };
+  return { kind: "sign", x, z, text: raw.slice(0, 18) };
+}
+
+function landmarkOf(t: Record<string, string>): { kind: string; h: number; name?: string; form?: string; material?: string; colour?: string } | null {
+  const art = t.artwork_type || "";
+  let kind = "";
+  if (t.tourism === "artwork" || art) kind = art === "statue" || art === "sculpture" ? "statue" : "sculpture";
+  else if (t.historic === "memorial") kind = "memorial";
+  else if (t.historic === "monument" || t.man_made === "obelisk") kind = t.man_made === "obelisk" ? "obelisk" : "monument";
+  else if (t.amenity === "fountain") kind = "fountain";
+  else if (t.man_made === "tower" && /obelisk|monument/i.test(t.name || "")) kind = "obelisk";
+  if (!kind) return null;
+  const named = (t.name || "").toLowerCase();
+  const h = parseLen(t.height) || (named.includes("flamingo") ? 16 : named.includes("cloud gate") ? 10 : kind === "obelisk" ? 8 : kind === "fountain" ? 2.2 : kind === "statue" ? 3.4 : 4.2);
+  const raw = t.colour || t["artwork:colour"];
+  const hex = colourHex(raw);
+  return { kind, h, name: t.name, form: art || t.memorial || t.monument || undefined, material: t.material, colour: hex ? `#${hex}` : raw };
+}
+
+function springKind(t: Record<string, string>): "hot_spring" | "geyser" | null {
+  if ((t.natural === "geyser" || t.geyser) && !(/\b(spring|pool)\b/i.test(t.name || "") && !/geyser/i.test(t.name || ""))) return "geyser";
+  if (t.natural === "hot_spring" || t.natural === "thermal" || t.water === "hot_spring" || t["spring:type"] === "hot") return "hot_spring";
+  if (t.natural === "water" && (/spring|prismatic|geyser/i.test(t.name || "") || t["spring:type"] === "hot")) return "hot_spring";
+  return null;
 }
 
 function applySidewalks(pending: { road: LiveRoad; tags: Record<string, string> }[], roads: LiveRoad[]): void {
@@ -172,6 +264,7 @@ function applySidewalks(pending: { road: LiveRoad; tags: Record<string, string> 
     const width = sidewalkWidth(road.kind, tags["sidewalk:width"] || tags["sidewalk:both:width"] || tags["sidewalk:left:width"] || tags["sidewalk:right:width"]);
     const tag = taggedSides(tags);
     let left = false, right = false;
+    road.separate = tag === "separate";
     if (tag === "none" || tag === "separate") {
       left = right = false;
     } else if (tag !== "unknown") {
@@ -224,22 +317,84 @@ function urbanEvidence(road: LiveRoad, tagged: LiveRoad[], mapped: LiveRoad[]): 
 function parseLen(v?: string): number | null {
   if (!v) return null;
   const n = parseFloat(v);
-  return Number.isFinite(n) && n > 0 ? n : null;
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return /ft|feet|'/i.test(v) ? n * 0.3048 : n;
 }
 
-function buildingFrom(id: string, ring: XY[], holes: XY[][], t: Record<string, string>): LiveBuilding {
-  let cls = t.building || "yes";
-  if (t.shop && ["yes", "retail", "commercial"].includes(cls)) cls = "retail";
-  if (["restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy"].includes(t.amenity ?? "") && cls === "yes") cls = "commercial";
-  if (t.amenity === "place_of_worship" || ["church", "cathedral", "chapel"].includes(cls)) cls = "church";
-  if (t.amenity === "school" || cls === "school") cls = "school";
-  if (cls === "warehouse" || cls === "industrial") cls = cls;
-  if (t.building === "roof" || t.amenity === "fuel") cls = t.building === "roof" ? "roof" : cls;
+function buildingFrom(id: string, ring: XY[], holes: XY[][], t: Record<string, string>, part = false): LiveBuilding {
+  const colour = colourHex(t["building:colour"] || t["building:facade:colour"] || t["facade:colour"]);
+  const roofColour = colourHex(t["roof:colour"]);
   return {
     id, ring, holes, h: parseLen(t.height || t["building:height"]),
-    n: t["building:levels"] && /^\d+(\.\d+)?$/.test(t["building:levels"]) ? Number(t["building:levels"]) : null,
-    cls, name: t.name || t.brand, brand: t.brand, colour: t["building:colour"], roofColour: t["roof:colour"],
-    roofShape: (t["roof:shape"] || "").replace("-", "_"), material: t["building:material"],
-    shop: t.shop, amenity: t.amenity, office: t.office, cuisine: t.cuisine,
+    n: parseLevels(t["building:levels"]),
+    cls: classFromOsm(t), name: t.name || t.brand, brand: t.brand,
+    colour: colour ? `#${colour}` : t["building:colour"] || t["building:facade:colour"],
+    roofColour: roofColour ? `#${roofColour}` : t["roof:colour"],
+    roofShape: (t["roof:shape"] || "").replace(/-/g, "_"), material: materialOf(t),
+    roofMaterial: roofMaterialOf(t), roofLevels: parseLevels(t["roof:levels"]), roofHeight: parseLen(t["roof:height"]),
+    minH: parseLen(t.min_height) ?? (parseLevels(t["building:min_level"]) != null ? (parseLevels(t["building:min_level"]) || 0) * 3 : null),
+    shop: t.shop, amenity: t.amenity, office: t.office, cuisine: t.cuisine, part,
+    storefront: !!(t.shop || ["restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy"].includes(t.amenity ?? "")),
   };
+}
+
+function attachPois(buildings: LiveBuilding[], nodes: Map<number, OsmEl>, xy: (lat: number, lon: number) => XY): void {
+  for (const n of nodes.values()) {
+    const t = n.tags ?? {};
+    if (!t || n.lat == null || n.lon == null) continue;
+    if (!(t.shop || t.office || ["restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy"].includes(t.amenity ?? ""))) continue;
+    const [x, z] = xy(n.lat, n.lon);
+    let best: LiveBuilding | null = null, dist = 14;
+    for (const b of buildings) {
+      if (b.part) continue;
+      const c = centroid(b.ring);
+      const d = Math.hypot(c[0] - x, c[1] - z);
+      if (d < dist && (pointInRing(x, z, b.ring) || d < 8)) { best = b; dist = d; }
+    }
+    if (!best) continue;
+    if (t.shop && !best.shop) best.shop = t.shop;
+    if (t.amenity && !best.amenity) best.amenity = t.amenity;
+    if (t.office && !best.office) best.office = t.office;
+    if (t.cuisine && !best.cuisine) best.cuisine = t.cuisine;
+    if ((t.name || t.brand) && !best.name) best.name = t.name || t.brand;
+    if (t.brand && !best.brand) best.brand = t.brand;
+    best.storefront = true;
+    if (best.cls === "yes") best.cls = t.office ? "office" : t.shop ? "retail" : "commercial";
+  }
+}
+
+function replaceOutlinesWithParts(buildings: LiveBuilding[]): void {
+  const parts = buildings.filter((b) => b.part);
+  if (!parts.length) return;
+  const drop = new Set<LiveBuilding>();
+  for (const outline of buildings) {
+    if (outline.part) continue;
+    const kids = parts.filter((p) => {
+      const c = centroid(p.ring);
+      return pointInRing(c[0], c[1], outline.ring) || pointInRing(centroid(outline.ring)[0], centroid(outline.ring)[1], p.ring);
+    });
+    if (!kids.length) continue;
+    const cover = kids.reduce((a, p) => a + Math.abs(signedArea(p.ring)), 0);
+    if (cover < Math.abs(signedArea(outline.ring)) * 0.35 && kids.length < 2) continue;
+    drop.add(outline);
+    for (const p of kids) {
+      if (!p.cls || p.cls === "yes") p.cls = outline.cls;
+      if (!p.material) p.material = outline.material;
+      if (!p.colour) p.colour = outline.colour;
+      if (!p.roofColour) p.roofColour = outline.roofColour;
+      if (!p.roofMaterial) p.roofMaterial = outline.roofMaterial;
+      if (!p.roofShape) p.roofShape = outline.roofShape;
+      if (!p.shop) p.shop = outline.shop;
+      if (!p.amenity) p.amenity = outline.amenity;
+      if (!p.office) p.office = outline.office;
+      if (!p.name) p.name = outline.name;
+      if (!p.brand) p.brand = outline.brand;
+      if (outline.storefront) p.storefront = true;
+      if (!p.n && outline.n) p.n = outline.n;
+    }
+  }
+  if (!drop.size) return;
+  const kept = buildings.filter((b) => !drop.has(b));
+  buildings.length = 0;
+  buildings.push(...kept);
 }

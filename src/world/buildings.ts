@@ -17,6 +17,7 @@ export interface Part {
   /** courtyard rings, clockwise, each a flat `[x, z, …]` in centimetres */ h?: number[][];
   /** wall colour sampled at bake time */ wc?: string; mat?: string; shop?: number;
   brand?: string; amenity?: string; office?: string; cuisine?: string;
+  /** roof material, window pattern, storefront, and part base height above ground */ rm?: string; win?: string; sf?: number; mh?: number;
 }
 
 export interface Solid {
@@ -244,9 +245,11 @@ function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "
   if (c === "roof" || a === "fuel") return "fuel";
   if (c === "church" || a === "place_of_worship") return "church";
   if (c === "warehouse" || c === "industrial") return "warehouse";
-  if (s.part.shop || ["retail", "commercial"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a) || s.part.office) return "shop";
-  if (["apartments", "office"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
-  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(c) || (!s.town && s.area < 460 && (s.part.n ?? 0) < 3)) return "house";
+  if (s.part.shop || s.part.sf || ["retail", "commercial"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a) || s.part.office) return "shop";
+  const rise = s.part.e - (s.part.g ?? s.part.y);
+  if (["apartments", "office", "hotel"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
+  if (!GETTYSBURG && (rise >= 11 || (s.part.t === "flat" && s.area >= 220 && rise >= 7.5) || s.part.win === "curtain")) return "block";
+  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "shed", "garage"].includes(c) || (!s.town && s.area < 460 && (s.part.n ?? 0) < 3 && (GETTYSBURG || rise < 9.5))) return "house";
   return "plain";
 }
 
@@ -259,16 +262,22 @@ function style(s: Solid): Look {
   const adobe = LOOK === "adobe" || region?.id === "southwest" || region?.id === "desert";
   const mat = (s.part.mat || "").toLowerCase();
   const brickLook = String(LOOK) === "brick";
-  const brick = !adobe && (mat.includes("brick") || (!mat && (brickLook || (region?.wallMats[0] === "brick" && h(1) < 0.62) || big && brickLook)));
-  const stone = mat.includes("stone") || mat.includes("lime") || region?.wallMats.includes("stone") && h(14) < 0.22;
-  const wood = mat.includes("wood") || mat.includes("clap") || (!brick && !adobe && !stone && (LOOK === "clapboard" || region?.wallMats[0] === "wood"));
+  const glass = mat.includes("glass");
+  const metal = mat.includes("metal") || mat.includes("steel") || mat.includes("tin");
+  const concrete = mat.includes("concrete") || mat.includes("cement");
+  const brick = !adobe && !glass && !metal && (mat.includes("brick") || (!mat && (brickLook || (region?.wallMats[0] === "brick" && h(1) < 0.62) || big && brickLook)));
+  const stone = !glass && !metal && (mat.includes("stone") || mat.includes("lime") || (!mat && region?.wallMats.includes("stone") && h(14) < 0.22));
+  const wood = !glass && !metal && !concrete && (mat.includes("wood") || mat.includes("clap") || mat.includes("timber") || (!brick && !adobe && !stone && !mat && (LOOK === "clapboard" || region?.wallMats[0] === "wood")));
   const trim = finish(Mat.Plain, brick ? pick(TRIMS, h(2)) : "#eeebe2");
   const painted = brick && !big && h(9) < 0.16;
   const plaster = adobe ? pick(region?.wallCols.map((c) => `#${c}`) ?? ["#c4a882", "#d2b48c", "#cbb892", "#b8956a", "#d8c4a0"], h(3)) : pick((region?.wallCols ?? ["d8cfc0"]).map((c) => `#${c}`), h(3));
   const sampled = !GETTYSBURG && s.part.wc && usableWall(`#${s.part.wc}`) ? `#${s.part.wc}` : "";
   const wall = GETTYSBURG
     ? (adobe ? finish(Mat.Plaster, plaster) : brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : LOOK === "clapboard" || h(4) < 0.12 ? finish(LOOK === "clapboard" ? Mat.Clapboard : Mat.Plaster, LOOK === "clapboard" ? pick(SIDING, h(3)) : "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3))))
-    : adobe || mat.includes("stucco") || mat.includes("adobe") ? finish(Mat.Plaster, sampled || plaster)
+    : glass ? finish(Mat.Plain, sampled || "#8aa0aa")
+    : metal ? finish(Mat.Seam, sampled || "#8a8d8c")
+    : concrete ? finish(Mat.Concrete, sampled || "#b0aaa0")
+    : adobe || mat.includes("stucco") || mat.includes("adobe") || mat.includes("plaster") ? finish(Mat.Plaster, sampled || plaster)
     : stone ? finish(Mat.Ashlar, sampled || plaster)
     : brick ? finish(painted || sampled ? Mat.PaintedBrick : Mat.Brick, sampled || (painted ? pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3)) : pick(region?.id === "chicago" ? ["#8a4034", "#7a3b32", "#945044", "#6e3830"] : BRICKS, h(3))))
     : wood ? finish(Mat.Clapboard, sampled || pick(SIDING, h(3)))
@@ -314,7 +323,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     cuts.sort((a, b) => a - b);
     const line = cuts.map((c) => [c, top(s, q[0] + right[0] * c, q[1] + right[2] * c) + parapet] as V2);
     const low = Math.min(...line.map((v) => v[1]));
-    const y0 = part.y - skirt;
+    const y0 = GETTYSBURG ? part.y - skirt : part.mh ? (part.g ?? part.y) : Math.min(part.y, ground) - 0.4;
     // Party height 0 means "no neighbour" in Gettysburg, where eaves sit above zero. Baked towns
     // subtract median elevation, so a missing neighbour must be tested against this building's base.
     const neighbour = party > part.y + 1;
@@ -367,7 +376,13 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
   const parapet = flat && !shedSize ? s.hero?.parapet ?? (LOOK === "adobe" ? 0.42 : 0.3) : 0;
   const overhang = flat ? 0 : s.town ? 0.22 : 0.38;
   const roofCol = rgb(`#${part.rc ?? (LOOK === "adobe" ? "c4a882" : "6b6b6b")}`);
-  const roof: Finish = s.hero?.roof ?? { mat: flat ? Mat.Plain : greenish(roofCol) ? Mat.Seam : Mat.Slate, color: roofCol.map((v) => clamp(v * 0.62, 0.012, 0.5)) as V3 };
+  const roofMat = (part.rm || "").toLowerCase();
+  const roofLayer = roofMat.includes("metal") || roofMat.includes("steel") ? Mat.Seam
+    : roofMat.includes("concrete") ? Mat.Concrete
+    : roofMat.includes("wood") || roofMat.includes("thatch") ? Mat.Wood
+    : roofMat.includes("glass") ? Mat.Plain
+    : flat ? Mat.Plain : greenish(roofCol) ? Mat.Seam : Mat.Slate;
+  const roof: Finish = s.hero?.roof ?? { mat: roofLayer, color: roofCol.map((v) => clamp(v * 0.62, 0.012, 0.5)) as V3 };
 
   wallLoop(s, ring, 0, m, g, near, look, floor, h, parapet, shedSize, false);
   let f0 = n;
@@ -479,7 +494,38 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     }
     return bands;
   }
-  const shop = !s.hero && (kind === "shop" || s.town || !!s.part.shop) && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : kind !== "house" && kind !== "church" && kind !== "warehouse");
+  const tall = !GETTYSBURG && (kind === "block" || (s.part.n ?? 0) >= 4 || body - y > 13 || ["office", "hotel", "apartments", "commercial"].includes(s.part.c ?? ""));
+  if (tall && len > 2.4) {
+    const floors = Math.max(2, Math.round((body - y) / 3.35));
+    const bands: Band[] = [];
+    for (let f = 0; f < floors; f++) {
+      const y0 = y + ((body - y) * f) / floors;
+      const y1 = y + ((body - y) * (f + 1)) / floors;
+      const open: Opening[] = [];
+      const bandH = y1 - y0;
+      if (f === 0 && front && len > 4) {
+        open.push({ at: len / 2, sill: 0.06, w: Math.min(3.2, len * 0.32), h: Math.min(3.1, bandH - 0.28), kind: "door", glass: 1 });
+        const pane = Math.min(3.4, (len - 4.2) / 2);
+        if (pane > 0.9) {
+          open.push({ at: len * 0.2, sill: 0.18, w: pane, h: Math.min(2.7, bandH - 0.45), kind: "shop" });
+          open.push({ at: len * 0.8, sill: 0.18, w: pane, h: Math.min(2.7, bandH - 0.45), kind: "shop" });
+        }
+      } else {
+        const curtain = s.part.win === "curtain" || (s.part.mat || "").includes("glass") || (s.part.n ?? 0) >= 6 || body - y > 18;
+        if (curtain) {
+          const pier = 0.42;
+          const w = Math.max(1.6, len - pier * 2);
+          open.push({ at: len / 2, sill: 0.28, w, h: Math.min(bandH - 0.55, 2.85), kind: "curtain", glass: 2 });
+        } else {
+          const w = Math.max(1.8, len - 0.7);
+          open.push({ at: len / 2, sill: 0.95, w, h: Math.min(1.55, bandH - 1.25), kind: "curtain", glass: 2 });
+        }
+      }
+      bands.push({ y0, y1, open });
+    }
+    return bands;
+  }
+  const shop = !s.hero && (kind === "shop" || !!s.part.sf || !!s.part.shop) && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : kind !== "house" && kind !== "church" && kind !== "warehouse");
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
   const pitch = s.area > 650 ? 3.4 : 2.35;

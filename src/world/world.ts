@@ -13,11 +13,14 @@ import { Fences, type FenceLine } from "./fences";
 import { Markers, type Marker } from "./markers";
 import { Monuments } from "./monuments";
 import { Furniture, type FurnitureData } from "./furniture";
+import { Thermal } from "./thermal";
+import { applyLiveGeyserPlans } from "../live/geysers";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
 import { Solids } from "./solids";
 import { Terrain } from "./terrain";
 import { seasonAt, Trees, type Season, type Tree } from "./trees";
+import { mildWinter } from "../live/region";
 
 interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number; geo: [number[], number[]]; woods: [number, number][]; square: SquareData & { trees: [number, number, number, number, string][]; furniture?: FurnitureData }; kind?: string }
 interface Tile { x: number; z: number; i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void> }
@@ -35,6 +38,7 @@ export class World implements Ground {
   trees = new Trees();
   props!: Props;
   furniture: Furniture | null = null;
+  thermal: Thermal | null = null;
   gettysburg = true;
   private solids = new Solids();
   private rocks = new Rocks(this.solids);
@@ -80,7 +84,7 @@ export class World implements Ground {
     this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group);
     if (gettysburg) this.scene.add(this.markers.group, this.monuments!.group);
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
-    void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(() => {
+    void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(async () => {
       if (gettysburg) {
         this.props = new Props(sq, (px, pz) => this.heightAt(px, pz, 1e6));
         this.props.setNight(shared.uNight.value);
@@ -88,6 +92,12 @@ export class World implements Ground {
       } else {
         this.furniture = new Furniture(sq.furniture ?? { lamps: sq.lamps }, (px, pz) => this.heightAt(px, pz, 1e6));
         this.scene.add(this.furniture.group);
+        if (sq.furniture?.thermal?.length) {
+          await applyLiveGeyserPlans(sq.furniture.thermal);
+          this.thermal = new Thermal(sq.furniture.thermal, (px, pz) => this.heightAt(px, pz, 1e6));
+          if (new URLSearchParams(location.search).has("erupt")) this.thermal.eruptNow();
+          this.scene.add(this.thermal.group);
+        }
       }
     });
     progress(1);
@@ -260,7 +270,8 @@ export class World implements Ground {
     const s = seasonAt(date);
     if (s === this.season) return;
     this.season = s;
-    this.trees.setSeason(s, this.renderer);
+    const [lat, lon] = this.latLon(0, 0);
+    this.trees.setSeason(s, this.renderer, !this.gettysburg && mildWinter(lat, lon));
     this.terrain.setTint(this.ground(s));
     this.shade = new FarShade(this.terrain, this.buildings, this.trees.list, s === "winter" ? 0.45 : 0.85);
   }
@@ -287,6 +298,7 @@ export class World implements Ground {
     this.fences.update(x, z);
     if (this.gettysburg) this.markers.update(x, z);
     this.trees.update(x, z);
+    this.thermal?.update();
     this.shade?.update(x, z, this.dir);
   }
 

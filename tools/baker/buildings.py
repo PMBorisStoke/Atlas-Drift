@@ -28,8 +28,10 @@ def fit_all(parsed, H, P, out_dir):
                           wc=hex_colour(b.get("wall_colour") or b.get("colour")),
                           roof_shape=b.get("roof_shape"), roof_height=b.get("roof_height"),
                           material=b.get("material"), architecture=b.get("architecture"),
-                          shop=1 if b.get("shop") or b.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") else 0,
-                          brand=b.get("brand"), amenity=b.get("amenity"), office=b.get("office"), cuisine=b.get("cuisine")))
+                          shop=1 if b.get("shop") or b.get("storefront") or b.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") else 0,
+                          brand=b.get("brand"), amenity=b.get("amenity"), office=b.get("office"), cuisine=b.get("cuisine"),
+                          roof_material=b.get("roof_material"), win=b.get("win"), storefront=b.get("storefront"), min_h=b.get("min_h"),
+                          roof_levels=b.get("roof_levels")))
     tree = STRtree([b["g"] for b in B]) if B else None
     keep = []
     for i, b in enumerate(B):
@@ -80,9 +82,11 @@ def fit_all(parsed, H, P, out_dir):
         out = dict(a=ang, base=base)
 
         def typical():
-            h = b["h"] or ((b["n"] or 0) * 3.1) or (3.2 if g.area < 60 else 6.5)
+            h = b["h"] or ((b["n"] or 0) * 3.1 + (b.get("roof_levels") or 0) * 1.6) or (3.2 if g.area < 60 else 6.5)
+            if b.get("min_h"):
+                h = h + b["min_h"] if not b["h"] or b["h"] <= b["min_h"] + 1.2 else h
             h = min(h, 9) if g.area < 400 and not b["n"] and not b["h"] else h
-            town = g.area > 220 or (b["n"] or 0) >= 3 or h >= 8.4 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church", "office")
+            town = g.area > 220 or (b["n"] or 0) >= 3 or h >= 8.4 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church", "office", "hotel")
             shape = (b.get("roof_shape") or "").lower()
             span = max(4.0, min(u1 - u0, v1 - v0))
             rise = b.get("roof_height") or max(1.4, min(2.8, span * 0.28))
@@ -148,6 +152,12 @@ def fit_all(parsed, H, P, out_dir):
         if (g.area > 220 or d["r"] > base + 8.4) and d.get("t") in ("hip", "gable") and d["r"] - d["e"] > 3.2:
             d = dict(t="flat", e=float(max(d["e"], d["r"] - 0.4)), r=float(max(d["e"], d["r"] - 0.4)))
         out |= d
+        shape = (b.get("roof_shape") or "").lower()
+        if shape in ("flat", "skillion", "gabled", "gable", "hip", "hipped", "pyramidal", "half_hipped"):
+            tagged = typical()
+            out.update({k: tagged[k] for k in ("t", "e", "r", "ax", "m") if k in tagged})
+            out["e"] = float(max(out["e"], base + 2.2))
+            out["r"] = float(max(out["r"], out["e"]))
         out["lidar"] = round(float(s), 2)
         return out
 
@@ -279,8 +289,16 @@ def fit_all(parsed, H, P, out_dir):
                 o[k] = b[k]
         if b.get("material"):
             o["mat"] = str(b["material"])
-        if b.get("shop"):
+        if b.get("roof_material"):
+            o["rm"] = str(b["roof_material"])
+        if b.get("win"):
+            o["win"] = str(b["win"])
+        if b.get("min_h"):
+            o["mh"] = round(float(b["min_h"]), 2)
+            o["g"] = round(b["floor"] + float(b["min_h"]), 2)
+        if b.get("shop") or b.get("storefront"):
             o["shop"] = 1
+            o["sf"] = 1
         if b["cls"]:
             o["c"] = b["cls"]
         out.append(o)

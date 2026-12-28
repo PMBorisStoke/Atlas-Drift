@@ -26,11 +26,20 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
         h = np.zeros(gx.shape, np.float32)
 
     polys = [Polygon(np.array(b["p"]).reshape(-1, 2) / 100) for b in buildings]
+    bpoly = shapely.unary_union(polys) if polys else None
     tr = Affine(1, 0, grid.X0 - 0.5, 0, 1, grid.Z0 - 0.5)
     mask = rasterize([(p.buffer(1.6), 1) for p in polys], h.shape, transform=tr).astype(bool) if polys else np.zeros(h.shape, bool)
     if town is not None and not town.is_empty:
         shapely.prepare(town)
         mask |= shapely.contains_xy(town.buffer(1.2), gx, gz)
+    paths = [r["geom"].buffer(max(2.2, (r.get("width") or 1.6) / 2 + 2.0)) for r in parsed.get("roads") or [] if r.get("kind") in ("path", "footway", "cycleway", "bridleway", "steps") or r.get("boardwalk")]
+    if paths:
+        walk = shapely.unary_union(paths)
+        shapely.prepare(walk)
+        mask |= shapely.contains_xy(walk, gx, gz)
+    for lm in parsed.get("landmarks") or []:
+        keep = 11.0 if lm.get("kind") == "fountain" else 4.2 if lm.get("kind") in ("statue", "sculpture", "monument", "memorial") else 2.4
+        mask |= (gx - lm["x"]) ** 2 + (gz - lm["z"]) ** 2 < keep ** 2
     h[mask] = 0
     h = np.clip(h, 0, 45)
     med = ndi.median_filter(h, 3)
@@ -59,7 +68,8 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
                 rad = q + 0.2
             else:
                 break
-        rad = min(rad, 0.2 * ht + 1.6)
+        rad = min(rad, 0.2 * ht + 1.6, 3.6)
+        ht = min(ht, 16)
         if rad < 1.5 and ht > 9:
             continue
         taken[y0:y1, x0:x1] |= d < max(1.8, rad * 0.82)
@@ -68,11 +78,21 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
             kind = 3
             ht = 3.4 + min(3.4, ht * 0.28)
             rad = max(2.0, min(3.6, rad * 0.85 + 0.8))
-        elif palm_region(lat, lon) and kind == 0 and ht < 14 and rad < 3.2 and (abs(int(x * 5 + z * 3)) % 10) < 2:
-            kind = 2
+        elif palm_region(lat, lon):
+            kind = 2 if (abs(int(x * 5 + z * 3)) % 10) < 3 else 4
+        elif warm_broadleaf(lat, lon):
+            kind = 4 if kind == 0 or (abs(int(x + z)) % 5) else 0
+        elif kind == 1 and bpoly is not None and not bpoly.is_empty and bpoly.distance(shapely.Point(x, z)) < 90:
+            kind = 4 if warm_broadleaf(lat, lon) or palm_region(lat, lon) else 0
+        elif kind == 1 and not forest_town(lat, lon):
+            kind = 0
         trees.append((x, z, min(ht, 22), max(rad, 0.2 * min(ht, 22) + 1.2), kind))
     for x, z, species, leaf in parsed.get("trees") or []:
         if town is not None and not town.is_empty and town.buffer(1.2).contains(shapely.Point(x, z)):
+            continue
+        if any(r.get("kind") in ("path", "footway", "cycleway", "bridleway", "steps") and r["geom"].distance(shapely.Point(x, z)) < 3.2 for r in parsed.get("roads") or []):
+            continue
+        if any((lm["x"] - x) ** 2 + (lm["z"] - z) ** 2 < (11.0 if lm.get("kind") == "fountain" else 4.2 if lm.get("kind") in ("statue", "sculpture", "monument", "memorial") else 2.4) ** 2 for lm in parsed.get("landmarks") or []):
             continue
         ht, rad = (5.4, 2.4) if southwest(lat, lon) else (8.0, 3.0)
         kind = species_kind(species, leaf, lat, lon, x, z)
@@ -86,6 +106,10 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     rows, cols = H.shape
     col = np.zeros((rows, cols, 3))
     col[:] = (92, 118, 62)  # default lawn
+    yy, xx = np.mgrid[0:rows, 0:cols]
+    grit = ((xx * 13 + yy * 7) % 17) / 17
+    col[grit > 0.78] = (138, 124, 86)
+    col[(grit > 0.62) & (grit <= 0.78)] = (124, 112, 78)
     xs, zs = grid.mesh()
     if cache and bbox:
         try:
@@ -95,6 +119,10 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
                 col[:] = tint
         except Exception as e:
             print("ground tint skipped:", e)
+    lawn = np.all(np.abs(col - (92, 118, 62)) < 28, axis=2) | (col[:, :, 1] > col[:, :, 0] + 4)
+    col[lawn & (grit > 0.78)] = col[lawn & (grit > 0.78)] * 0.25 + np.array((168, 146, 104)) * 0.75
+    col[lawn & (grit > 0.58) & (grit <= 0.78)] = col[lawn & (grit > 0.58) & (grit <= 0.78)] * 0.3 + np.array((142, 116, 76)) * 0.7
+    col[lawn & (grit > 0.4) & (grit <= 0.58)] = col[lawn & (grit > 0.4) & (grit <= 0.58)] * 0.45 + np.array((112, 122, 70)) * 0.55
     def paint(geoms, rgb):
         if not geoms:
             return
@@ -123,6 +151,14 @@ def palm_region(lat, lon):
     return (lat > 32 and lat < 36.8 and lon < -114) or (lat > 25 and lat < 31.2 and lon > -87.8) or (lat < 37.2 and lon < -109 and lon > -117.5)
 
 
+def warm_broadleaf(lat, lon):
+    return (lon > -106.8 and lon < -93 and lat < 36.7) or (lon >= -95 and lat < 36.8)
+
+
+def forest_town(lat, lon):
+    return lat >= 42 and lon < -116
+
+
 def southwest(lat, lon):
     return lat < 37.5 and -109.2 <= lon <= -103
 
@@ -133,10 +169,14 @@ def species_kind(species, leaf, lat, lon, x, z):
         return 2 if palm_region(lat, lon) else 0
     if southwest(lat, lon) or any(k in s for k in ("juniper", "pinon", "pinyon", "piñon")):
         return 3
-    if any(k in s for k in ("pine", "fir", "spruce", "cedar", "cypress", "needle", "evergreen")):
+    if any(k in s for k in ("live oak", "magnolia", "ficus", "eucalyptus", "olive", "camphor")):
+        return 4
+    if any(k in s for k in ("pine", "fir", "spruce", "cedar", "cypress", "needle")):
         return 1
-    if palm_region(lat, lon) and (abs(int(x * 3 + z * 7)) % 10) < 2:
-        return 2
+    if palm_region(lat, lon):
+        return 2 if (abs(int(x * 3 + z * 7)) % 10) < 3 else 4
+    if warm_broadleaf(lat, lon):
+        return 4
     if lat > 42 and lon < -116:
         return 1
     return 0
