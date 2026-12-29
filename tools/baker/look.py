@@ -33,7 +33,7 @@ def enrich(parsed, cache, west, south, east, north, look="mixed"):
         print("NAIP unavailable; using OSM / regional palettes")
     overture = load_overture(cache, west, south, east, north)
     if overture:
-        apply_overture(parsed, overture)
+        apply_overture(parsed, overture, look)
         print("Overture buildings", len(overture.get("buildings") or []), "parts", len(overture.get("parts") or []))
     try:
         fps = fetch.fetch_footprints(west, south, east, north, cache)
@@ -42,7 +42,7 @@ def enrich(parsed, cache, west, south, east, north, look="mixed"):
         print("FEMA height match skipped:", e)
     facades = sample_facades(cache, west, south, east, north)
     if facades:
-        apply_facades(parsed, facades)
+        apply_facades(parsed, facades, look)
         print("street-level facade cues", len(facades))
     regional_defaults(parsed, look)
     return parsed
@@ -145,7 +145,7 @@ def load_overture(cache, west, south, east, north):
     return None
 
 
-def apply_overture(parsed, overture):
+def apply_overture(parsed, overture, look="mixed"):
     hits = overture.get("buildings") or []
     parts = overture.get("parts") or []
     for b in parsed["buildings"]:
@@ -158,6 +158,8 @@ def apply_overture(parsed, overture):
             b["n"] = best["n"]
         for src, dst in (("roof_shape", "roof_shape"), ("roof_material", "roof_material"), ("material", "material"), ("cls", "cls"), ("subtype", "subtype")):
             if best.get(src) and (not b.get(dst) or (dst == "cls" and b.get("cls") in (None, "yes"))):
+                if dst == "material" and look == "adobe" and "glass" in str(best.get("material") or "").lower() and not b.get("material"):
+                    continue
                 b[dst] = best[src] if dst != "cls" else overture_class(best.get("cls"), best.get("subtype")) or b.get("cls")
         if best.get("colour") and not b.get("colour"):
             b["colour"] = best["colour"]
@@ -411,7 +413,7 @@ def commons_photos(lat, lon):
         return []
 
 
-def apply_facades(parsed, cues):
+def apply_facades(parsed, cues, look="mixed"):
     taken = set()
     for cue in cues:
         best, dist, best_i = None, 32, -1
@@ -430,9 +432,11 @@ def apply_facades(parsed, cues):
             best["wall_colour"] = cue["hex"]
             best["colour"] = cue["hex"]
         if cue.get("material") and not best.get("material"):
-            best["material"] = cue["material"]
+            if not (look == "adobe" and cue.get("material") == "glass"):
+                best["material"] = cue["material"]
         if cue.get("win") and not best.get("win"):
-            best["win"] = cue["win"]
+            if not (look == "adobe" and cue.get("win") == "curtain" and cue.get("material") != "glass"):
+                best["win"] = cue["win"]
         if cue.get("storefront") and not best.get("storefront") and not best.get("shop"):
             best["storefront"] = True
 
@@ -452,6 +456,11 @@ def regional_defaults(parsed, look):
     }
     for b in parsed["buildings"]:
         infer_building(b, look)
+        tagged = str(b.get("osm_material") or "").lower()
+        if look == "adobe" and "glass" in str(b.get("material") or "").lower() and "glass" not in tagged:
+            b["material"] = "adobe"
+            if b.get("win") in ("curtain", "ribbon"):
+                b["win"] = "sash"
         if not b.get("roof_colour"):
             mat = (b.get("roof_material") or "").lower()
             if "tile" in mat or "clay" in mat:
@@ -503,6 +512,8 @@ def infer_building(b, look):
     if not b.get("material"):
         if cls in ("industrial", "warehouse"):
             b["material"] = "metal" if h >= 8 or area > 600 else "concrete"
+        elif look == "adobe":
+            b["material"] = "metal" if cls in ("shed", "garage", "garages", "roof") else "adobe"
         elif cls in ("office", "hotel") or (h >= 18 and cls not in ("house", "residential")):
             b["material"] = "glass"
         elif cls in ("commercial", "retail"):
@@ -519,7 +530,10 @@ def infer_building(b, look):
         b["roof_shape"] = "flat" if cls in ("commercial", "retail", "apartments", "industrial", "warehouse", "office", "hotel", "school") or (b.get("n") or 0) >= 3 or h >= 9.5 else "gabled" if cls == "church" else "hip" if look == "adobe" else "gable"
     if not b.get("win"):
         mat = (b.get("material") or "").lower()
-        b["win"] = "curtain" if "glass" in mat or cls == "office" or h >= 18 else "ribbon" if cls in ("apartments", "hotel") or h >= 11 else "shop" if b.get("shop") or b.get("storefront") else "sparse" if cls in ("industrial", "warehouse") else "sash"
+        if look == "adobe" and "glass" not in mat:
+            b["win"] = "shop" if b.get("shop") or b.get("storefront") else "sparse" if cls in ("industrial", "warehouse") else "sash"
+        else:
+            b["win"] = "curtain" if "glass" in mat or cls == "office" or h >= 18 else "ribbon" if cls in ("apartments", "hotel") or h >= 11 else "shop" if b.get("shop") or b.get("storefront") else "sparse" if cls in ("industrial", "warehouse") else "sash"
 
 
 def stable_index(ident, n):

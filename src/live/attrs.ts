@@ -117,7 +117,7 @@ export function civicClass(cls: string): boolean {
 }
 
 /** Fill only missing fields. Surroundings decide untyped buildings. */
-export function inferMissing(b: BuildingAttrs, area: number, near: { commercial: number; industrial: number; houses: number }, regionMat: string, regionRoof: string): void {
+export function inferMissing(b: BuildingAttrs, area: number, near: { commercial: number; industrial: number; houses: number }, regionMat: string, regionRoof: string, adobe = false): void {
   const h = b.h || ((b.n || 0) * 3.1) || 0;
   if (!b.cls || b.cls === "yes") {
     if (b.shop || b.amenity || b.office) b.cls = b.office ? "office" : b.shop ? "retail" : "commercial";
@@ -128,22 +128,29 @@ export function inferMissing(b: BuildingAttrs, area: number, near: { commercial:
     else if (area < 70) b.cls = "shed";
     else b.cls = "house";
   }
-  if (!b.material) b.material = inferMaterial(b, area, h, regionMat);
+  if (!b.material) b.material = inferMaterial(b, area, h, regionMat, adobe);
   if (!b.roofShape) b.roofShape = inferRoof(b, area, h, regionRoof);
-  if (!b.win) b.win = inferWindows(b, h);
+  if (!b.win) b.win = inferWindows(b, h, adobe);
   if (b.storefront == null) b.storefront = isStorefront(b);
 }
 
-export function inferMaterial(b: BuildingAttrs, area: number, h: number, regionMat: string): string {
+export function inferMaterial(b: BuildingAttrs, area: number, h: number, regionMat: string, adobe = false): string {
   const cls = b.cls || "yes";
   if (b.material) return b.material;
   if (cls === "industrial" || cls === "warehouse") return h >= 8 || area > 600 ? "metal" : "concrete";
+  if (adobe) return plasterWall(cls, regionMat);
   if (cls === "office" || cls === "hotel" || (h >= 18 && !houseClass(cls))) return "glass";
   if (cls === "commercial" || cls === "retail") return h >= 12 ? "glass" : regionMat === "wood" ? "brick" : regionMat === "stucco" ? "stucco" : "brick";
   if (cls === "apartments") return h >= 16 ? "concrete" : regionMat === "wood" ? "brick" : regionMat;
   if (cls === "church" || cls === "school") return regionMat === "wood" ? "brick" : regionMat === "stucco" ? "stucco" : "stone";
   if (cls === "shed" || cls === "garage" || cls === "garages" || cls === "roof") return "metal";
   return regionMat;
+}
+
+function plasterWall(cls: string, regionMat: string): string {
+  if (cls === "shed" || cls === "garage" || cls === "garages" || cls === "roof") return "metal";
+  if (cls === "industrial" || cls === "warehouse") return "stucco";
+  return regionMat === "adobe" ? "adobe" : "stucco";
 }
 
 export function inferRoof(b: BuildingAttrs, area: number, h: number, regionRoof: string): string {
@@ -155,9 +162,15 @@ export function inferRoof(b: BuildingAttrs, area: number, h: number, regionRoof:
   return regionRoof;
 }
 
-export function inferWindows(b: BuildingAttrs, h: number): string {
+export function inferWindows(b: BuildingAttrs, h: number, adobe = false): string {
   const mat = (b.material || "").toLowerCase();
-  if (mat.includes("glass") || b.cls === "office" || h >= 18) return "curtain";
+  if (mat.includes("glass")) return "curtain";
+  if (adobe) {
+    if (isStorefront(b)) return "shop";
+    if (b.cls === "industrial" || b.cls === "warehouse") return "sparse";
+    return "sash";
+  }
+  if (b.cls === "office" || h >= 18) return "curtain";
   if (b.cls === "apartments" || b.cls === "hotel" || h >= 11) return "ribbon";
   if (isStorefront(b)) return "shop";
   if (b.cls === "industrial" || b.cls === "warehouse") return "sparse";

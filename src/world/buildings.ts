@@ -248,7 +248,7 @@ function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "
   if (s.part.shop || s.part.sf || ["retail", "commercial"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a) || s.part.office) return "shop";
   const rise = s.part.e - (s.part.g ?? s.part.y);
   if (["apartments", "office", "hotel"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
-  if (!GETTYSBURG && (rise >= 11 || (s.part.t === "flat" && s.area >= 220 && rise >= 7.5) || s.part.win === "curtain")) return "block";
+  if (!GETTYSBURG && (rise >= 11 || (s.part.t === "flat" && s.area >= 220 && rise >= 7.5) || s.part.win === "curtain") && !(LOOK === "adobe" && !(s.part.mat || "").includes("glass"))) return "block";
   if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "shed", "garage"].includes(c) || (!s.town && s.area < 460 && (s.part.n ?? 0) < 3 && (GETTYSBURG || rise < 9.5))) return "house";
   return "plain";
 }
@@ -277,7 +277,7 @@ function style(s: Solid): Look {
     : glass ? finish(Mat.Plain, sampled || "#8aa0aa")
     : metal ? finish(Mat.Seam, sampled || "#8a8d8c")
     : concrete ? finish(Mat.Concrete, sampled || "#b0aaa0")
-    : adobe || mat.includes("stucco") || mat.includes("adobe") || mat.includes("plaster") ? finish(Mat.Plaster, sampled || plaster)
+    : adobe && !glass || mat.includes("stucco") || mat.includes("adobe") || mat.includes("plaster") ? finish(Mat.Plaster, sampled || plaster)
     : stone ? finish(Mat.Ashlar, sampled || plaster)
     : brick ? finish(painted || sampled ? Mat.PaintedBrick : Mat.Brick, sampled || (painted ? pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3)) : pick(region?.id === "chicago" ? ["#8a4034", "#7a3b32", "#945044", "#6e3830"] : BRICKS, h(3))))
     : wood ? finish(Mat.Clapboard, sampled || pick(SIDING, h(3)))
@@ -494,8 +494,10 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     }
     return bands;
   }
+  const adobeLook = !GETTYSBURG && (LOOK === "adobe" || regionOf(SITE.lat, SITE.lon).look === "adobe");
+  const taggedGlass = (s.part.mat || "").includes("glass");
   const tall = !GETTYSBURG && (kind === "block" || (s.part.n ?? 0) >= 4 || body - y > 13 || ["office", "hotel", "apartments", "commercial"].includes(s.part.c ?? ""));
-  if (tall && len > 2.4) {
+  if (tall && len > 2.4 && !(adobeLook && !taggedGlass)) {
     const floors = Math.max(2, Math.round((body - y) / 3.35));
     const bands: Band[] = [];
     for (let f = 0; f < floors; f++) {
@@ -511,7 +513,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
           open.push({ at: len * 0.8, sill: 0.18, w: pane, h: Math.min(2.7, bandH - 0.45), kind: "shop" });
         }
       } else {
-        const curtain = s.part.win === "curtain" || (s.part.mat || "").includes("glass") || (s.part.n ?? 0) >= 6 || body - y > 18;
+        const curtain = taggedGlass || (s.part.n ?? 0) >= 6 || body - y > 18;
         if (curtain) {
           const pier = 0.42;
           const w = Math.max(1.6, len - pier * 2);

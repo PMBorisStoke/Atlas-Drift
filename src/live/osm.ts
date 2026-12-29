@@ -27,7 +27,7 @@ export interface LiveBuilding {
   id: string; ring: XY[]; holes: XY[][]; h: number | null; n: number | null; cls: string; name?: string; brand?: string;
   colour?: string; roofColour?: string; roofShape?: string; material?: string; shop?: string; amenity?: string; office?: string; cuisine?: string;
   roofMaterial?: string; roofLevels?: number | null; roofHeight?: number | null; minH?: number | null; subtype?: string;
-  win?: string; storefront?: boolean; part?: boolean;
+  win?: string; storefront?: boolean; part?: boolean; taggedGlass?: boolean;
 }
 export interface LiveParsed {
   roads: LiveRoad[];
@@ -331,6 +331,7 @@ function buildingFrom(id: string, ring: XY[], holes: XY[][], t: Record<string, s
     colour: colour ? `#${colour}` : t["building:colour"] || t["building:facade:colour"],
     roofColour: roofColour ? `#${roofColour}` : t["roof:colour"],
     roofShape: (t["roof:shape"] || "").replace(/-/g, "_"), material: materialOf(t),
+    taggedGlass: (materialOf(t) || "").toLowerCase().includes("glass"),
     roofMaterial: roofMaterialOf(t), roofLevels: parseLevels(t["roof:levels"]), roofHeight: parseLen(t["roof:height"]),
     minH: parseLen(t.min_height) ?? (parseLevels(t["building:min_level"]) != null ? (parseLevels(t["building:min_level"]) || 0) * 3 : null),
     shop: t.shop, amenity: t.amenity, office: t.office, cuisine: t.cuisine, part,
@@ -380,6 +381,7 @@ function replaceOutlinesWithParts(buildings: LiveBuilding[]): void {
     for (const p of kids) {
       if (!p.cls || p.cls === "yes") p.cls = outline.cls;
       if (!p.material) p.material = outline.material;
+      if (outline.taggedGlass) p.taggedGlass = true;
       if (!p.colour) p.colour = outline.colour;
       if (!p.roofColour) p.roofColour = outline.roofColour;
       if (!p.roofMaterial) p.roofMaterial = outline.roofMaterial;

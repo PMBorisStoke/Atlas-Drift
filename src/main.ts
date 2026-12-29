@@ -223,7 +223,7 @@ async function start(): Promise<void> {
         for (let i = 0; i < 80 && !world.furniture; i++) { world.update(x, z); await new Promise((r) => setTimeout(r, 40)); }
         await world.ready(x, z);
         for (let i = 0; i < 40; i++) { world.update(x, z); await new Promise((r) => setTimeout(r, 15)); }
-        const spot = world.snapWalk(x, z);
+        const spot = y !== undefined ? { x, z } : world.snapWalk(x, z);
         walker.place(spot.x, spot.z, dir, pitch);
         world.settle(spot.x, spot.z);
         walker.apply(view.camera);
