@@ -22,6 +22,7 @@ const attrsTmp = loadTs("src/live/attrs.ts", ".attrs-test.mjs");
 const suburbTmp = loadTs("src/live/suburb.ts", ".suburb-test.mjs");
 const shopTmp = loadTs("src/world/shopsign.ts", ".shopsign-test.mjs");
 const placeKindTmp = loadTs("src/live/placekind.ts", ".placekind-test.mjs");
+const occupancyTmp = loadTs("src/live/occupancy.ts", ".occupancy-test.mjs");
 const geom = await import(pathToFileURL(geomTmp).href);
 const walks = await import(pathToFileURL(walkTmp).href);
 const widths = await import(pathToFileURL(widthTmp).href);
@@ -37,6 +38,8 @@ const shopsign = await import(pathToFileURL(shopTmp).href);
 fs.unlinkSync(shopTmp);
 const placekind = await import(pathToFileURL(placeKindTmp).href);
 fs.unlinkSync(placeKindTmp);
+const occupancy = await import(pathToFileURL(occupancyTmp).href);
+fs.unlinkSync(occupancyTmp);
 
 const fail = [];
 const ok = (name, good, note = "") => { console.log(good ? "ok  " : "FAIL", name, note); if (!good) fail.push(name); };
@@ -161,6 +164,10 @@ ok("overture pharmacy maps to a chemist storefront", placekind.placeKind("pharma
 ok("low-confidence overture place is skipped", !placekind.highConfidencePlace({ name: "Corner Shop", confidence: 0.4 }));
 ok("high-confidence named place is kept", placekind.highConfidencePlace({ name: "Corner Shop", confidence: 0.82 }));
 ok("closed overture place is skipped", !placekind.highConfidencePlace({ name: "Old Shop", confidence: 0.9, status: "permanently_closed" }));
+ok("FEMA single family is a house", occupancy.occupancyLook("Residential", "Single Family Dwelling").cls === "house");
+ok("FEMA multi family is apartments", occupancy.occupancyLook("Residential", "Multi - Family Dwelling").cls === "apartments");
+ok("FEMA retail is a storefront", occupancy.occupancyLook("Commercial", "Retail Trade").cls === "retail" && occupancy.occupancyLook("Commercial", "Retail Trade").storefront === true);
+ok("FEMA school stays education", occupancy.occupancyLook("Education", "Pre-K - 12 Schools").cls === "school");
 
 await checkGeneratedCuldesac();
 await checkShopSigns();

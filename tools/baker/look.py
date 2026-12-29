@@ -12,6 +12,7 @@ from PIL import Image
 import fetch, frame
 
 NAIP = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage"
+USDA_NAIP = "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage"
 USGS_IMAGERY = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export"
 NLCD_WMS = "https://www.mrlc.gov/geoserver/mrlc_display/NLCD_2021_Land_Cover_L48/wms"
 CANOPY_WMS = "https://www.mrlc.gov/geoserver/ows"
@@ -64,16 +65,17 @@ def load_naip(cache, west, south, east, north):
     cols = max(64, min(1400, int((east - west) * 111320 * math.cos(math.radians((south + north) / 2)) / 0.6)))
     rows = max(64, min(1400, int((north - south) * 110540 / 0.6)))
     try:
+        params = {
+            "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
+            "size": f"{cols},{rows}", "format": "jpg", "f": "image",
+        }
         try:
-            r = fetch.get(NAIP, params={
-                "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
-                "size": f"{cols},{rows}", "format": "jpg", "f": "image",
-            }, timeout=40)
+            r = fetch.get(USDA_NAIP, params=params, timeout=25)
         except Exception:
-            r = fetch.get(USGS_IMAGERY, params={
-                "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
-                "size": f"{cols},{rows}", "format": "jpg", "f": "image",
-            }, timeout=40)
+            try:
+                r = fetch.get(NAIP, params=params, timeout=40)
+            except Exception:
+                r = fetch.get(USGS_IMAGERY, params=params, timeout=40)
         if r.content[:3] != b"\xff\xd8\xff" and r.content[:8] != b"\x89PNG\r\n\x1a\n":
             print("NAIP response was not an image")
             return None, None
@@ -513,7 +515,7 @@ def sample_facades(cache, west, south, east, north):
     path = os.path.join(cache, "facades.json")
     if os.path.exists(path) and os.path.getsize(path) > 2:
         return json.load(open(path))
-    photos = panoramax_photos(south, west, north, east) or kartaview_photos(south, west, north, east) or commons_photos((south + north) / 2, (west + east) / 2)
+    photos = panoramax_photos(south, west, north, east) or kartaview_photos(south, west, north, east) or commons_photos((south + north) / 2, (west + east) / 2) or opentrailview_photos((south + north) / 2, (west + east) / 2)
     cues = []
     for ph in photos[:40]:
         url = ph.get("thumb") or ph.get("url") or ph.get("fileurlTh") or ph.get("imageThUrl")
@@ -623,6 +625,30 @@ def kartaview_photos(south, west, north, east):
         except Exception as e:
             print("KartaView failed:", e)
     return []
+
+
+def opentrailview_photos(lat, lon):
+    try:
+        r = fetch.SESSION.get(f"https://www.opentrailview.org/panorama/nearby/{lon}/{lat}/8", timeout=12)
+        if r.status_code != 200:
+            print("OpenTrailView failed:", r.status_code)
+            return []
+        out = []
+        for p in (r.json() or [])[:6]:
+            plat = float(p.get("lat") or 0)
+            plon = float(p.get("lon") or 0)
+            ident = p.get("id")
+            if not ident or not plat or not plon:
+                continue
+            if math.hypot((plon - lon) * 85000, (plat - lat) * 111000) > 450:
+                continue
+            out.append({"lat": plat, "lon": plon, "thumb": f"https://www.opentrailview.org/panorama/{ident}.r320.jpg", "src": "opentrailview"})
+        if out:
+            print("OpenTrailView photos", len(out))
+        return out
+    except Exception as e:
+        print("OpenTrailView failed:", e)
+        return []
 
 
 def commons_photos(lat, lon):
@@ -803,8 +829,24 @@ def ground_tint(cache, west, south, east, north, xs, zs):
         photo = np.where(asphalt[..., None], classified, rgb)
         mix = photo * 0.28 + classified * 0.72
         return mix
-    # If NLCD is missing, keep photo colour pulled toward the sampled ground, not a universal lawn.
-    return rgb * 0.55 + np.array([110, 112, 78], np.float32) * 0.45
+    # If NLCD is missing, keep a stylized cousin of the sample, not a photo texture.
+    return stylized_ground(rgb)
+
+
+def stylized_ground(rgb):
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    lum = r * 0.3 + g * 0.59 + b * 0.11
+    out = np.stack([r, g, b], axis=-1).astype(np.float32)
+    paved = (np.abs(r - g) < 16) & (np.abs(g - b) < 16) & (lum < 120)
+    lawn = (g > r + 8) & (g > b + 4) & (lum > 55)
+    dry = (g > r + 2) & (lum > 90) & (lum < 160) & ~lawn
+    dirt = (r > g + 6) & (r > b) & (lum > 70) & (lum < 175)
+    out[paved] = (118, 118, 114)
+    out[lawn & (lum > 120)] = (92, 128, 58)
+    out[lawn & (lum <= 120)] = (62, 104, 42)
+    out[dry] = (132, 128, 72)
+    out[dirt] = (138, 112, 72)
+    return out
 
 
 NLCD_LEGEND = [

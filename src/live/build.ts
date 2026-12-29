@@ -13,7 +13,7 @@ import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
 import { fetchFootprints, mergeFootprints } from "./footprints";
 import { liveKey, readCache, writeCache } from "./cache";
 import { coverAt, fetchCover, type CoverKind, type CoverMaps } from "./cover";
-import { applyRoofColours, fetchAerial, sampleGround } from "./imagery";
+import { applyRoofColours, canopyHint, fetchAerial, sampleGround, stylizedGround } from "./imagery";
 import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
@@ -124,7 +124,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage, token = 
   gradeDrives(parsed, parts, elev, x0, z0);
   stage("Placing signs, lamps and trees", 0.82);
   const furniture = await placeFurniture(parsed, roads, elev, x0, z0, parts);
-  const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH);
+  const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH, aerial?.img ?? null);
   const fences = packFences(parsed);
   stage("Finalizing scene", 0.92);
   const built = packWorld(lat, lon, elev, parsed, roads, lots, parts, furniture, trees, fences, coverMaps, aerial?.img ?? null);
@@ -828,6 +828,7 @@ function placeTrees(
   parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number,
   roads: RoadField, parts: Part[], maps: CoverMaps, lat: number, lon: number,
   canopyH: CanopyHeightMap | null = null,
+  aerial: import("./raster").Raster | null = null,
 ): { x: number; z: number; y: number; h: number; r: number; kind: number }[] {
   const region = regionOf(lat, lon);
   const trees: { x: number; z: number; y: number; h: number; r: number; kind: number }[] = [];
@@ -868,13 +869,13 @@ function placeTrees(
     push(t.x, t.z, t.h || ch || 8, speciesKind(t.species, t.leaf, region, t.x, t.z), !t.h && ch != null);
   }
   const taken = (x: number, z: number) => trees.some((t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 36);
-  if (maps.canopy || canopyH) {
+  if (maps.canopy || canopyH || aerial) {
     const cells: [number, number][] = [];
     for (let x = -HALF + 8; x < HALF - 8; x += 10) for (let z = -HALF + 8; z < HALF - 8; z += 10) cells.push([x, z]);
     cells.sort((a, b) => (a[0] * a[0] + a[1] * a[1]) - (b[0] * b[0] + b[1] * b[1]));
     for (const [x, z] of cells) {
       const [la, lo] = ll(x, z);
-      const canopy = maps.canopy ? coverAt(maps, la, lo).canopy : 0;
+      const canopy = maps.canopy ? coverAt(maps, la, lo).canopy : (aerial ? canopyHint(aerial, la, lo) : 0);
       const ch = measured(x, z);
       if ((ch == null && canopy < 7) || blocked(x, z) || taken(x, z)) continue;
       const jitter = ((Math.round(x * 3) * 13 + Math.round(z * 5) * 7) % 10) / 10;
@@ -897,7 +898,7 @@ function placeTrees(
           if (blocked(x, z) || taken(x, z)) continue;
           const [la, lo] = ll(x, z);
           const ch = measured(x, z);
-          if (ch == null && (!maps.canopy || coverAt(maps, la, lo).canopy < 5)) continue;
+          if (ch == null && coverCanopy(maps, aerial, la, lo) < 5) continue;
           push(x, z, ch ?? (region.treeH[0] + 1.4), speciesKind(undefined, undefined, region, x, z, true), ch != null);
         }
       }
@@ -913,7 +914,7 @@ function placeTrees(
     }
   }
   // Yard trees beside houses when canopy or nearby trees support them.
-  if (maps.canopy || canopyH) {
+  if (maps.canopy || canopyH || aerial) {
     for (const p of parts) {
       if (!["house", "detached", "residential", "bungalow", "yes", ""].includes(p.c ?? "yes") && (p.c ?? "yes") !== "yes") continue;
       if (ringArea(ringOf(p)) > 480) continue;
@@ -939,7 +940,7 @@ function placeTrees(
         if (blocked(x, z) || taken(x, z) || pointInRing(x, z, ring)) continue;
         const [la, lo] = ll(x, z);
         const ch = measured(x, z);
-        if (ch == null && (!maps.canopy || coverAt(maps, la, lo).canopy < 5)) continue;
+        if (ch == null && coverCanopy(maps, aerial, la, lo) < 5) continue;
         push(x, z, ch ?? (region.treeH[0] + 0.8), speciesKind(undefined, undefined, region, x, z), ch != null);
         break;
       }
@@ -947,6 +948,11 @@ function placeTrees(
     }
   }
   return trees.filter((t) => !blocked(t.x, t.z) && Math.abs(t.x) < HALF - 4 && Math.abs(t.z) < HALF - 4);
+}
+
+function coverCanopy(maps: CoverMaps, aerial: import("./raster").Raster | null, lat: number, lon: number): number {
+  if (maps.canopy) return coverAt(maps, lat, lon).canopy;
+  return aerial ? canopyHint(aerial, lat, lon) : 0;
 }
 
 function speciesKind(species: string | undefined, leaf: string | undefined, region: RegionStyle, x: number, z: number, street = false): number {
@@ -2068,19 +2074,14 @@ function colourGrid(
     });
     if (aerial) {
       const photo = sampleGround(aerial, la, lo);
-      if (photo && !asphaltSample(photo)) {
-        const lum = photo[0] * 0.3 + photo[1] * 0.59 + photo[2] * 0.11;
-        const lawn = photo[1] > photo[0] + 6 && photo[1] > photo[2] + 2;
-        const dirt = photo[0] > photo[1] + 4 && photo[0] > photo[2] && lum > 70 && lum < 170;
-        const gravel = Math.abs(photo[0] - photo[1]) < 18 && Math.abs(photo[1] - photo[2]) < 18 && lum > 90 && lum < 175;
-        if (lawn || dirt || gravel || lum > 96) {
-          const pull = yard ? 0.62 : 0.34;
-          rgb = [
-            Math.round(photo[0] * pull + sample.rgb[0] * (1 - pull)),
-            Math.round(photo[1] * pull + sample.rgb[1] * (1 - pull)),
-            Math.round(photo[2] * pull + sample.rgb[2] * (1 - pull)),
-          ];
-        }
+      const styled = photo && !asphaltSample(photo) ? stylizedGround(photo) : null;
+      if (styled) {
+        const pull = yard ? 0.72 : 0.4;
+        rgb = [
+          Math.round(styled[0] * pull + sample.rgb[0] * (1 - pull)),
+          Math.round(styled[1] * pull + sample.rgb[1] * (1 - pull)),
+          Math.round(styled[2] * pull + sample.rgb[2] * (1 - pull)),
+        ];
       }
     }
     const slope = slopeAt(elev, x0, z0, x, z);
@@ -2099,15 +2100,20 @@ function colourGrid(
       sinter = true;
     }
     if (yard && sample.kind !== "water" && sample.kind !== "forest") {
-      const patch = Math.abs(Math.sin(x * 0.27 + z * 0.19) * Math.cos(x * 0.16 - z * 0.23));
-      const grit = Math.abs(Math.sin(x * 0.41 - z * 0.33 + 0.8));
-      const bed = Math.abs(Math.sin(x * 0.53 + z * 0.47));
-      if (bed > 0.78) rgb = [38, 86, 32];
-      else if (patch > 0.58) rgb = [196, 170, 118];
-      else if (patch > 0.42 || grit > 0.72) rgb = [132, 94, 54];
-      else if (patch < 0.22) rgb = [40, 104, 34];
-      else if (grit > 0.4) rgb = [112, 128, 48];
-      else rgb = [78, 122, 40];
+      const photo = aerial ? sampleGround(aerial, la, lo) : null;
+      const styled = photo && !asphaltSample(photo) ? stylizedGround(photo) : null;
+      if (styled) rgb = styled;
+      else {
+        const patch = Math.abs(Math.sin(x * 0.27 + z * 0.19) * Math.cos(x * 0.16 - z * 0.23));
+        const grit = Math.abs(Math.sin(x * 0.41 - z * 0.33 + 0.8));
+        const bed = Math.abs(Math.sin(x * 0.53 + z * 0.47));
+        if (bed > 0.78) rgb = [38, 86, 32];
+        else if (patch > 0.58) rgb = [196, 170, 118];
+        else if (patch > 0.42 || grit > 0.72) rgb = [132, 94, 54];
+        else if (patch < 0.22) rgb = [40, 104, 34];
+        else if (grit > 0.4) rgb = [112, 128, 48];
+        else rgb = [78, 122, 40];
+      }
     }
     const k = j * n + i;
     r[k] = Math.round(rgb[0] * 0.25); g[k] = Math.round(rgb[1] * 0.25); b[k] = Math.round(rgb[2] * 0.25);

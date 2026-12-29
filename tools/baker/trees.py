@@ -204,14 +204,23 @@ def species_kind(species, leaf, lat, lon, x, z):
 
 
 def canopy_trees(cache, bbox, H, buildings, town, lat, lon):
+    img = None
+    appearance = None
     try:
         import look as appearance
         img = appearance.load_canopy(cache, *bbox)
     except Exception:
         img = None
-    if img is None:
-        return []
     west, south, east, north = bbox
+    naip = None
+    if img is None:
+        try:
+            naip, _ = appearance.load_naip(cache, *bbox) if appearance else (None, None)
+        except Exception:
+            naip = None
+        if naip is None:
+            return []
+        img = np.asarray(naip)
     out = []
     h, w = img.shape[:2]
     step = 10
@@ -221,7 +230,16 @@ def canopy_trees(cache, bbox, H, buildings, town, lat, lon):
             u = int(np.clip((float(lon_p) - west) / max(east - west, 1e-9) * (w - 1), 0, w - 1))
             v = int(np.clip((north - float(lat_p)) / max(north - south, 1e-9) * (h - 1), 0, h - 1))
             pix = img[v, u]
-            canopy = int(pix) if np.isscalar(pix) or getattr(pix, "ndim", 1) == 0 else (0 if np.all(pix[:3] > 248) else int(max(0, 255 - int(pix[0]))))
+            if naip is not None:
+                rgb = np.asarray(pix, dtype=np.float32).reshape(-1)[:3]
+                lum = float(rgb @ [0.3, 0.59, 0.11])
+                canopy = 0
+                if 28 < lum < 190 and rgb[1] > rgb[0] + 8 and rgb[1] > rgb[2] + 4:
+                    ndvi = (rgb[1] - rgb[0]) / max(1.0, rgb[1] + rgb[0])
+                    if ndvi >= 0.08:
+                        canopy = int(max(0, min(100, ndvi * 220 + (rgb[1] - rgb[2]) * 0.4)))
+            else:
+                canopy = int(pix) if np.isscalar(pix) or getattr(pix, "ndim", 1) == 0 else (0 if np.all(pix[:3] > 248) else int(max(0, 255 - int(pix[0]))))
             if canopy < 18:
                 continue
             if town is not None and not town.is_empty and town.buffer(1.4).contains(shapely.Point(x, z)):
