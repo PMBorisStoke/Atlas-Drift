@@ -18,6 +18,7 @@ export interface FurnitureData {
   benches?: ([number, number] | { x: number; z: number })[];
   landmarks?: { kind: string; x: number; z: number; h: number; name?: string; form?: string; material?: string; colour?: string }[];
   shops?: ShopSign[];
+  steps?: { line: [number, number][]; width?: number; count?: number; handrail?: boolean }[];
   thermal?: ThermalSpot[];
   drive?: number[][][];
   walk?: number[][][];

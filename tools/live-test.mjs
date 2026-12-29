@@ -156,6 +156,7 @@ ok("long shop names wrap on a word boundary", shopsign.shopSignLines("Sunright T
 
 await checkGeneratedCuldesac();
 await checkShopSigns();
+await checkStairs();
 
 if (fail.length) {
   console.error(fail.length, "failed");
@@ -374,6 +375,40 @@ async function checkShopSigns() {
       ok(`${label} shop signs stay mounted and untruncated`, report.shops > 0 && report.issues.shop_float === 0 && report.issues.shop_trunc === 0 && report.issues.missing === 0, JSON.stringify(report));
       ok(`${label} retail buildings use storefront bays and no garage doors`, report.issues.retail_garage === 0 && report.issues.shop_bay === 0, JSON.stringify(report.issues));
     }
+  } finally {
+    await browser.close();
+    srv.close();
+  }
+}
+
+async function checkStairs() {
+  const dist = path.join(root, "dist");
+  if (!fs.existsSync(path.join(dist, "index.html"))) {
+    ok("stair tiles are available", false, "run the production build first");
+    return;
+  }
+  const { chromium } = await import("playwright");
+  const http = await import("node:http");
+  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".bin": "application/octet-stream", ".json": "application/json" };
+  const srv = http.createServer((req, res) => {
+    const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    const file = path.join(dist, url === "/" ? "/index.html" : url);
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-type": types[path.extname(file)] ?? "application/octet-stream" });
+    fs.createReadStream(file).pipe(res);
+  }).listen(0);
+  await new Promise((resolve) => srv.once("listening", resolve));
+  const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.goto(`http://127.0.0.1:${srv.address().port}/?town=hyde&x=27&z=102&hour=14&still=1`, { waitUntil: "domcontentloaded", timeout: 180000 });
+    await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 180000 });
+    const report = await page.evaluate(async () => {
+      const atlas = window.atlas;
+      for (let i = 0; i < 160 && !atlas.world?.stairs; i++) { atlas.world.update(atlas.walker.x, atlas.walker.z); await new Promise((r) => setTimeout(r, 40)); }
+      return { flights: atlas.world.stairs?.flights ?? 0, meshes: atlas.world.stairs?.group.children.length ?? 0 };
+    });
+    ok("Hyde Street mapped steps render as stair flights", report.flights > 0 && report.meshes > 0, JSON.stringify(report));
   } finally {
     await browser.close();
     srv.close();

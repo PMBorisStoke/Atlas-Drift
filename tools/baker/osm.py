@@ -76,6 +76,8 @@ def parse(osm: dict, world) -> dict:
                 "geom": g, "oneway": t.get("oneway") in ("yes", "true", "1"),
                 "service": t.get("service") or "",
                 "surface": t.get("surface") or "", "maxspeed": t.get("maxspeed") or "", "ref": t.get("ref") or "",
+                "step_count": int(t["step_count"]) if str(t.get("step_count") or "").isdigit() else None,
+                "handrail": t.get("handrail") in ("yes", "left", "right", "both"),
             })
         if t.get("waterway") in ("river", "stream", "canal"):
             g = to_line(pts)

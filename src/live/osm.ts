@@ -22,6 +22,7 @@ export interface LiveRoad {
   lanes: number; markings: boolean; kerb: boolean; separate?: boolean;
   bridge: boolean; boardwalk: boolean; layer: number;
   surface: string; maxspeed: string; ref: string;
+  stepCount?: number; handrail?: boolean;
 }
 export interface LiveBuilding {
   id: string; ring: XY[]; holes: XY[][]; h: number | null; n: number | null; cls: string; name?: string; brand?: string;
@@ -93,6 +94,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
         boardwalk: t.bridge === "boardwalk" || t.surface === "wood" || t.surface === "boardwalk" || t.footway === "boardwalk",
         layer: Number.isFinite(Number(t.layer)) ? Number(t.layer) : 0,
         surface: t.surface || "", maxspeed: t.maxspeed || "", ref: t.ref || "",
+        stepCount: t.step_count && /^\d+$/.test(t.step_count) ? Number(t.step_count) : undefined,
+        handrail: t.handrail === "yes" || t.handrail === "left" || t.handrail === "right" || t.handrail === "both",
       };
       roads.push(road);
       pending.push({ road, tags: t });

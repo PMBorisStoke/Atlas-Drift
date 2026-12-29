@@ -136,6 +136,7 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
     furniture = {
         "junctions": junctions, "marks": marks, "lamps": lamps, "benches": benches,
         "landmarks": landmarks, "shops": shops, "thermal": thermal,
+        "steps": step_ways(parsed),
         "drive": drive_rings, "walk": walk_rings,
         "home": [{"outer": np.round(np.array(g.exterior.coords), 2).tolist()} for raw in (parsed.get("home_drives") or []) for g in getattr(raw, "geoms", [raw]) if getattr(g, "geom_type", "") == "Polygon"],
         "bulbs": [{"x": round(b[0], 2), "z": round(b[1], 2), "r": round(b[2], 2)} for b in (parsed.get("bulbs") or [])],
@@ -152,6 +153,18 @@ def road_dir(geom, p):
     dx, dz = b.x - a.x, b.y - a.y
     L = float(np.hypot(dx, dz) or 1)
     return [round(dx / L, 4), round(dz / L, 4)]
+
+
+def step_ways(parsed):
+    ways = []
+    for r in parsed.get("roads") or []:
+        if r.get("kind") != "steps" or r.get("geom") is None:
+            continue
+        line = [[round(x, 2), round(z, 2)] for x, z in r["geom"].coords]
+        if len(line) < 2:
+            continue
+        ways.append({"line": line, "width": round(float(r.get("width") or 1.8), 2), "count": r.get("step_count"), "handrail": bool(r.get("handrail"))})
+    return ways
 
 
 def shop_sign_lines(name):

@@ -128,7 +128,9 @@ def bake(H, parsed, buildings_union, out_dir):
         if r["bridge"] or r["layer"] > 0:
             bridges.append((r, buf))
             continue
-        if r["kind"] in ("footway", "steps", "path", "cycleway", "pedestrian") and r["kind"] != "pedestrian":
+        if r["kind"] == "steps":
+            continue
+        if r["kind"] in ("footway", "path", "cycleway", "pedestrian") and r["kind"] != "pedestrian":
             walks.append((r, buf))
             continue
         if r["kind"] in ("track", "bridleway"):

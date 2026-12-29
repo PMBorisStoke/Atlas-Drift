@@ -552,7 +552,11 @@ async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: F
       for (const ring of bufferLine(r.line, r.width / 2 + r.sidewalkLeft / 2)) walk.push(ring.map(([x, z]) => [round2(x), round2(z)]));
     }
   }
-  return { junctions, marks, lamps, benches, drive, walk, landmarks, shops, thermal };
+  const steps = parsed.roads.filter((r) => r.kind === "steps" && r.line.length > 1).map((r) => ({
+    line: r.line.map(([x, z]) => [round2(x), round2(z)] as [number, number]),
+    width: r.width, count: r.stepCount, handrail: !!r.handrail,
+  }));
+  return { junctions, marks, lamps, benches, drive, walk, landmarks, shops, thermal, steps };
 }
 
 function fallEnds(parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, x: number, z: number): { top: [number, number]; base: [number, number] } {
@@ -1348,7 +1352,8 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
       }
       continue;
     }
-    if (!(r.kind === "footway" || r.kind === "path" || r.kind === "cycleway" || r.kind === "steps")) continue;
+    if (r.kind === "steps") continue;
+    if (!(r.kind === "footway" || r.kind === "path" || r.kind === "cycleway")) continue;
     const mappedSidewalk = r.footway === "sidewalk" || (r.kind === "footway" && !r.name);
     if (mappedSidewalk && (generated.some((line) => r.line.some((p) => closestOnLine(p[0], p[1], line).d < 2.4)) || r.line.some((p) => inWalkCorridor(p[0], p[1])))) continue;
     const trail = trailPaint(r);

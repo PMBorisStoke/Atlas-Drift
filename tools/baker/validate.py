@@ -48,7 +48,7 @@ def furniture_of(folder):
 
 
 def check_town(folder):
-    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house", "shop_float", "shop_trunc", "retail_garage", "shop_bay")}
+    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house", "shop_float", "shop_trunc", "retail_garage", "shop_bay", "steps_missing")}
     buildings = 0
     tiles = sorted(glob.glob(os.path.join(folder, "t", "*.bin")))
     if not tiles:
@@ -191,6 +191,19 @@ def check_town(folder):
                     issues["drive_short"] += 1
         except Exception:
             issues["drive_short"] += 1
+    town = os.path.basename(folder)
+    cache = os.path.join("/tmp/atlas-bake", town, "cache", "osm.json")
+    if os.path.isfile(cache):
+        mapped = 0
+        for el in json.load(open(cache)).get("elements") or []:
+            if (el.get("tags") or {}).get("highway") == "steps":
+                mapped += 1
+        drawn = furn.get("steps") or []
+        if mapped and not drawn:
+            issues["steps_missing"] += mapped
+        for way in drawn:
+            if len(way.get("line") or []) < 2:
+                issues["steps_missing"] += 1
     for shop in furn.get("shops") or []:
         name = " ".join(str(shop.get("name") or "").split()).upper()
         lines = shop.get("lines") or []
