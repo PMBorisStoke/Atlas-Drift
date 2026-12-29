@@ -55,6 +55,26 @@ class Out:
         self.v, self.t, self.f = [], [], []
 
 
+def tapered_water(w):
+    """River and stream ribbons with rounded, narrowing ends instead of blunt rectangles."""
+    g = w["geom"]
+    half = max(0.45, float(w.get("width") or 3.2) / 2)
+    if g is None or g.is_empty:
+        return Polygon()
+    if w.get("kind") == "river" or g.length < 18:
+        return g.buffer(half, cap_style=2, join_style=1)
+    parts = []
+    n = max(8, int(g.length / 2.2))
+    for i in range(n):
+        a = g.interpolate(i / n, normalized=True)
+        b = g.interpolate((i + 1) / n, normalized=True)
+        along = min(i, n - 1 - i) / max(1.0, 16.0 / 2.2)
+        t = min(1.0, along)
+        width = half * (0.08 + 0.92 * t * t * (3 - 2 * t))
+        parts.append(LineString([(a.x, a.y), (b.x, b.y)]).buffer(width, cap_style=2, join_style=1))
+    return unary_union(parts) if parts else g.buffer(half, cap_style=2)
+
+
 def side_strip(line, inner, outer, side):
     """Sidewalk ribbon parallel to one side of the carriageway."""
     try:
@@ -203,7 +223,9 @@ def bake(H, parsed, buildings_union, out_dir):
     drives_home = house_drives(parsed, buildings_union, town)
     if not drives_home.is_empty:
         walk = drives_home if walk is None or walk.is_empty else walk.union(drives_home)
-        if not town.is_empty:
+        if not carriage.is_empty:
+            walk = walk.difference(carriage)
+        elif not town.is_empty:
             walk = walk.difference(town)
     dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
     parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
@@ -333,7 +355,7 @@ def bake(H, parsed, buildings_union, out_dir):
         skirt(board, "board", ROAD_Z + 0.02)
     waters = parsed.get("waters") or []
     if waters:
-        river = unary_union([w["geom"].buffer(w["width"] / 2, cap_style=2) for w in waters]).intersection(WORLD)
+        river = unary_union([tapered_water(w) for w in waters]).intersection(WORLD)
         if not river.is_empty:
             flat(river, "water", 0.03)
     if lots is not None and not lots.is_empty:
@@ -471,9 +493,24 @@ def bake(H, parsed, buildings_union, out_dir):
             chunks.append((name, int(ox), int(oz), u[order, :3], u[order, 3:8], new[inv]))
     print("tris", {n: sum(len(c[5]) // 3 for c in chunks if c[0] == n) for n in sheets})
     pickle.dump({"chunks": chunks, "cover": cover}, open(f"{out_dir}/ground.pkl", "wb"))
+    road_cut = town if town is not None and not town.is_empty else carriage
+    if road_cut is not None and not road_cut.is_empty:
+        cut = road_cut.buffer(0.04)
+        if walk is not None and not walk.is_empty:
+            walk = shapely.make_valid(walk.difference(cut))
+        if foot is not None and not foot.is_empty:
+            foot = shapely.make_valid(foot.difference(cut))
     walks_all = walk if walk is not None else Polygon()
     if foot is not None and not foot.is_empty:
         walks_all = walks_all.union(foot) if not walks_all.is_empty else foot
+    if road_cut is not None and not road_cut.is_empty and walks_all is not None and not walks_all.is_empty:
+        walks_all = shapely.make_valid(walks_all.difference(road_cut.buffer(0.04)))
+    # Rejoin house drives after the road cut so each apron still meets the curb.
+    if not drives_home.is_empty:
+        keep = drives_home if carriage.is_empty else drives_home.difference(carriage.buffer(0.02))
+        walks_all = keep if walks_all is None or walks_all.is_empty else shapely.make_valid(walks_all.union(keep))
+        if not carriage.is_empty:
+            walks_all = shapely.make_valid(walks_all.difference(carriage.buffer(-0.04)))
     return land, town, walks_all, named
 
 
@@ -577,19 +614,53 @@ def house_drives(parsed, buildings_union, town):
         g = b.get("g")
         if g is None or g.area > 900 or g.area < 36 or b.get("cls") not in house:
             continue
-        c = g.centroid
+        g = shapely.geometry.polygon.orient(g, 1)
         front = min(roads, key=lambda r: g.exterior.distance(r["geom"]))
         if g.exterior.distance(front["geom"]) < 1.2 or g.exterior.distance(front["geom"]) > 36:
             continue
-        hit = front["geom"].interpolate(front["geom"].project(g.exterior.interpolate(g.exterior.project(front["geom"].interpolate(front["geom"].project(c))))))
-        edge = g.exterior.interpolate(g.exterior.project(hit))
+        coords = list(g.exterior.coords)
+        pick = None
+        for p0, p1 in zip(coords, coords[1:]):
+            mx, mz = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+            ex, ez = p1[0] - p0[0], p1[1] - p0[1]
+            el = (ex * ex + ez * ez) ** 0.5 or 1
+            if el < 2.4:
+                continue
+            nx, nz = ez / el, -ex / el
+            hit_pt = front["geom"].interpolate(front["geom"].project(Point(mx, mz)))
+            fx, fz = hit_pt.x - mx, hit_pt.y - mz
+            fl = (fx * fx + fz * fz) ** 0.5 or 1
+            facing = (fx / fl) * nx + (fz / fl) * nz
+            if facing < 0.12:
+                continue
+            score = facing * 8 + el * 0.15 - fl
+            if pick is None or score > pick[0]:
+                pick = (score, Point(mx, mz), hit_pt)
+        if pick is None:
+            for p0, p1 in zip(coords, coords[1:]):
+                mx, mz = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+                el = ((p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2) ** 0.5
+                if el < 2.4:
+                    continue
+                hit_pt = front["geom"].interpolate(front["geom"].project(Point(mx, mz)))
+                fl = hit_pt.distance(Point(mx, mz))
+                if fl < 1.2 or fl > 36:
+                    continue
+                score = el * 0.2 - fl
+                if pick is None or score > pick[0]:
+                    pick = (score, Point(mx, mz), hit_pt)
+        if pick is None:
+            continue
+        edge, hit = pick[1], pick[2]
         dx, dz = edge.x - hit.x, edge.y - hit.y
         L = (dx * dx + dz * dz) ** 0.5 or 1
-        curb = Point(hit.x + dx / L * (front["width"] / 2 + 0.05), hit.y + dz / L * (front["width"] / 2 + 0.05))
+        curb = Point(hit.x + dx / L * (front["width"] / 2 - 0.28), hit.y + dz / L * (front["width"] / 2 - 0.28))
         line = LineString([(curb.x, curb.y), (edge.x, edge.y)])
         if line.length < 1.2:
             continue
-        parts.append(line.buffer(1.7, cap_style=2).difference(town).difference(g.buffer(-0.15)))
+        # Keep the drive across the sidewalk and onto the curb apron; only the inner carriageway is cut out.
+        carriage = front["geom"].buffer(max(0.8, front["width"] / 2 - 0.7), cap_style=2)
+        parts.append(line.buffer(2.15, cap_style=2).difference(carriage).difference(g.buffer(-0.15)))
     if not parts:
         return Polygon()
     drive = unary_union(parts)
@@ -618,7 +689,8 @@ def road_grade(H, roads, town):
             k = np.ones(5) / 5
             ys = np.convolve(ys, k, mode="same")
             ys[0], ys[-1] = grid.sample(H, pts[0, 0], pts[0, 1]), grid.sample(H, pts[-1, 0], pts[-1, 1])
-        rad = r["width"] / 2 + 1.2
+        sw = max(float(r.get("sidewalk_left") or 0), float(r.get("sidewalk_right") or 0), float(r.get("sidewalk") or 0), 1.4)
+        rad = r["width"] / 2 + sw + 8.5
         for (x, z), y in zip(pts, ys):
             i0 = max(0, int((x - rad - grid.X0) / grid.STEP))
             i1 = min(H.shape[1] - 1, int((x + rad - grid.X0) / grid.STEP) + 1)

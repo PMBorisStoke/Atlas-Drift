@@ -45,27 +45,30 @@ export class Thermal {
       const t = now / 1000;
       const pos = jet.mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
       for (let i = 0; i < pos.count; i++) {
-        const u = (i / pos.count + t * 0.42) % 1;
-        const core = i % 3 !== 0;
-        const spread = core ? 0.28 + u * 0.7 : 0.7 + u * u * (2.4 + h * 0.05);
-        const a = i * 2.399 + t * 0.7;
-        pos.setXYZ(i, Math.cos(a) * spread, u * h * (core ? 0.92 : 1), Math.sin(a) * spread);
+        const u = (i / pos.count + t * 0.34) % 1;
+        const core = i % 4 !== 0;
+        const sway = Math.sin(t * 0.55 + u * 4.4) * (2.4 + u * 6.8) + Math.sin(t * 1.15 + i * 0.7) * u * 3.4;
+        const spread = core
+          ? 2.4 + u * 7.8 + Math.sin(u * 9 + i) * 1.8
+          : 4.6 + u * u * (14 + h * 0.2);
+        const a = i * 2.399 + t * 0.42;
+        pos.setXYZ(i, Math.cos(a) * spread + sway, u * h * (core ? 0.7 + (i % 7) * 0.02 : 1), Math.sin(a) * spread * 0.92 + sway * 0.65);
       }
       pos.needsUpdate = true;
       jet.mesh.position.y = jet.base;
       const mat = jet.mesh.material as THREE.PointsMaterial;
-      mat.size = Math.max(4.6, h * 0.13);
-      mat.opacity = 0.7;
+      mat.size = Math.max(7.4, h * 0.2);
+      mat.opacity = 0.11;
       jet.puffs.forEach((puff, i) => {
         puff.visible = true;
-        const u = ((t * 0.18 + i * 0.13) % 1);
+        const u = ((t * 0.16 + i * 0.13) % 1);
         const steam = i >= 3;
-        puff.position.y = jet.base + (steam ? 4 : 1.2) + u * h * (steam ? 0.98 : 0.72);
-        puff.position.x = jet.spot.x + Math.sin(t * 0.8 + i) * (steam ? 0.6 + u * 2.8 : 0.25 + u * 0.6);
-        puff.position.z = jet.spot.z + Math.cos(t * 0.65 + i * 1.2) * (steam ? 0.5 + u * 2.4 : 0.2 + u * 0.5);
-        const s = steam ? 7.2 + u * (8 + h * 0.12) : 3.4 + u * 2.2;
-        puff.scale.set(s * (steam ? 1.3 : 0.85), s * (steam ? 1.5 : 2.1), 1);
-        (puff.material as THREE.SpriteMaterial).opacity = steam ? 0.34 + 0.24 * (1 - u) : 0.72 + 0.16 * (1 - u);
+        puff.position.y = jet.base + (steam ? 3.2 : 1.1) + u * h * (steam ? 0.96 : 0.68);
+        puff.position.x = jet.spot.x + Math.sin(t * 0.7 + i) * (steam ? 1.4 + u * 4.2 : 0.7 + u * 1.6);
+        puff.position.z = jet.spot.z + Math.cos(t * 0.58 + i * 1.2) * (steam ? 1.2 + u * 3.6 : 0.55 + u * 1.3);
+        const s = steam ? 7.2 + u * (9 + h * 0.1) : 4.4 + u * 3.6;
+        puff.scale.set(s * (steam ? 1.85 : 1.45), s * (steam ? 1.7 : 1.55), 1);
+        (puff.material as THREE.SpriteMaterial).opacity = steam ? 0.14 + 0.1 * (1 - u) : 0.16 + 0.08 * (1 - u);
         (puff.material as THREE.SpriteMaterial).color.set(steam ? "#f4fbfd" : "#e7f6fb");
       });
     }
@@ -80,7 +83,7 @@ export class Thermal {
     }
     for (const fall of this.falls) {
       const map = (fall.material as THREE.MeshBasicMaterial).map;
-      if (map) map.offset.y = -(t * 0.55) % 1;
+      if (map) map.offset.y = -((t * 0.22) % 0.08);
     }
     for (const puff of this.puffs) {
       const base = puff.userData.baseY ?? puff.position.y;
@@ -143,77 +146,77 @@ export class Thermal {
   private addSpring(spot: ThermalSpot, height: (x: number, z: number) => number): void {
     const radius = Math.max(3.2, Math.min(70, spot.r ?? 5.5));
     const prismatic = /prismatic/i.test(spot.name || "");
-    let y = height(spot.x, spot.z);
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      y = Math.min(y, height(spot.x + Math.cos(a) * radius * 0.7, spot.z + Math.sin(a) * radius * 0.7));
-    }
-    const apronW = Math.max(4.2, Math.min(16, radius * 0.22));
-    const apron = new THREE.Mesh(new THREE.RingGeometry(radius * 0.96, radius + apronW, 64), new THREE.MeshLambertMaterial({ color: "#f3ecdc", side: THREE.DoubleSide }));
-    apron.rotation.x = -Math.PI / 2;
-    apron.position.set(spot.x, y + 0.05, spot.z);
-    apron.receiveShadow = true;
+    const apronW = Math.max(4.2, Math.min(12, radius * 0.2));
+    const apron = new THREE.Mesh(drapedRing(spot.x, spot.z, radius * 0.985, radius + apronW, height, 0.02, true), new THREE.MeshLambertMaterial({ color: "#efe6d4", vertexColors: true, side: THREE.DoubleSide }));
+    apron.receiveShadow = false;
+    apron.castShadow = false;
     this.group.add(apron);
-    const pool = new THREE.Mesh(new THREE.CircleGeometry(radius, 72), springMaterial(prismatic, spot.name));
-    pool.rotation.x = -Math.PI / 2;
-    pool.position.set(spot.x, y + 0.12, spot.z);
+    const pool = new THREE.Mesh(drapedDisc(spot.x, spot.z, radius * 0.998, height, 0.11), springMaterial(prismatic, spot.name));
+    pool.castShadow = false;
+    pool.receiveShadow = false;
     this.group.add(pool);
-    const rim = new THREE.Mesh(new THREE.RingGeometry(radius * 0.985, radius * 1.02, 72), new THREE.MeshLambertMaterial({ color: prismatic ? "#d97838" : "#c9b48a", side: THREE.DoubleSide }));
-    rim.rotation.x = -Math.PI / 2;
-    rim.position.set(spot.x, y + 0.14, spot.z);
-    this.group.add(rim);
-    this.steam.push(mist(spot.x, y + 0.4, spot.z, prismatic ? 22 : 10, Math.min(14, radius * 0.42), prismatic ? 3.4 : 1.8, 2.2));
+    this.steam.push(mist(spot.x, height(spot.x, spot.z) + 0.4, spot.z, prismatic ? 22 : 10, Math.min(14, radius * 0.42), prismatic ? 3.4 : 1.8, 2.2));
   }
 
   private addFall(spot: ThermalSpot, height: (x: number, z: number) => number): void {
-    const top = spot.top ?? [spot.x, spot.z];
-    const base = spot.base ?? [spot.x, spot.z];
-    const yTopGround = height(top[0], top[1]);
-    const yBaseGround = height(base[0], base[1]);
-    const terrainDrop = Math.max(0, yTopGround - yBaseGround);
-    const tagged = spot.h || 0;
-    const drop = Math.max(8, Math.min(220, terrainDrop > 8 ? terrainDrop : (tagged > 8 ? tagged : 12)));
-    const yTop = yTopGround + 0.6;
-    const yBase = Math.min(yBaseGround, yTop - Math.min(drop, Math.max(8, terrainDrop))) + 0.4;
-    const dx = base[0] - top[0], dz = base[1] - top[1];
+    let top = spot.top ?? [spot.x, spot.z];
+    let base = spot.base ?? [spot.x, spot.z];
+    if (height(base[0], base[1]) > height(top[0], top[1]) + 1.5) {
+      const swap = top; top = base; base = swap;
+    }
+    const lip = cliffLip(top, base, height);
+    const yLip = height(lip[0], lip[1]);
+    const dx0 = base[0] - lip[0], dz0 = base[1] - lip[1];
+    const len0 = Math.hypot(dx0, dz0);
+    const along0: [number, number] = len0 > 1 ? [dx0 / len0, dz0 / len0] : downhill(lip[0], lip[1], height);
+    const pool = plungePool(lip, along0, Math.max(8, Math.min(len0 || 12, 36)), height);
+    const yBaseGround = height(pool[0], pool[1]);
+    const terrainDrop = Math.max(0, yLip - yBaseGround);
+    const tagged = Math.max(spot.h || 0, spot.height || 0);
+    const drop = terrainDrop > 8
+      ? Math.min(480, Math.max(terrainDrop, Math.min(tagged > 8 ? tagged : terrainDrop, terrainDrop + 6)))
+      : Math.max(8, Math.min(480, tagged > 8 ? tagged : 12));
+    // Crest sits just under the brink. Nothing is allowed above the lip into the sky.
+    const yTop = yLip - 0.45;
+    const dx = pool[0] - lip[0], dz = pool[1] - lip[1];
     const len = Math.hypot(dx, dz);
-    const along: [number, number] = len > 1 ? [dx / len, dz / len] : downhill(top[0], top[1], height);
+    const along: [number, number] = len > 1 ? [dx / len, dz / len] : along0;
     const side: [number, number] = [-along[1], along[0]];
     const named = (spot.name || "").toLowerCase();
-    const width = named.includes("yellowstone") ? 11 : named.includes("yosemite") ? 15 : Math.min(22, Math.max(6, 6 + drop * 0.03));
-    // Stand the sheet just downstream of the lip, far enough that the cliff is behind the water.
-    let ox = top[0], oz = top[1], shift = 1.6;
-    for (let k = 0; k < 20; k++) {
-      const x = top[0] + along[0] * shift, z = top[1] + along[1] * shift;
-      let buried = 0;
-      for (let i = 1; i <= 10; i++) {
-        const y = yTop - (yTop - yBase) * (i / 11);
-        if (height(x, z) > y + 0.6) buried++;
-      }
-      const footX = x + along[0] * 3, footZ = z + along[1] * 3;
-      if (height(footX, footZ) > yBase + 2.5) buried++;
-      ox = x; oz = z;
-      if (buried === 0) break;
-      shift += 1.4;
-    }
-    const steps = Math.max(14, Math.min(40, Math.round(drop / 3.2)));
-    const cols = 9;
+    const width = named.includes("yellowstone") ? 22 : named.includes("yosemite") ? 16 : Math.min(18, Math.max(6, 6 + drop * 0.024));
+    const yFoot = Math.min(yTop - 6, Math.max(yBaseGround + 1.1, yTop - Math.max(8, drop)));
+    const steps = Math.max(24, Math.min(96, Math.round((yTop - yFoot) / 2.1)));
+    const cols = 17;
     const pos: number[] = [];
     const uv: number[] = [];
     const idx: number[] = [];
     const grid: number[][] = [];
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
-      const flare = 0.86 + t * 0.28;
+      const yWant = yTop - (yTop - yFoot) * Math.pow(t, 1.02);
+      const crest = t < 0.28 ? 0.42 + (t / 0.28) * 0.58 : 1;
+      const flare = 0.78 + t * 0.38 + Math.sin(t * 6.4) * 0.05;
+      const half = width * 0.5 * crest * flare;
+      const push = faceClear(lip, along, side, half, yWant, height);
+      const ox = lip[0] + along[0] * push;
+      const oz = lip[1] + along[1] * push;
       const row: number[] = [];
       for (let s = 0; s <= cols; s++) {
         const u = s / cols - 0.5;
-        const wobble = Math.sin(t * 9 + s * 1.7) * width * 0.025;
-        const x = ox + along[0] * t * 2.2 + side[0] * (u * width * flare + wobble);
-        const z = oz + along[1] * t * 2.2 + side[1] * (u * width * flare + wobble);
-        const y = yTop - (yTop - yBase) * t;
+        const edge = Math.abs(u) * 2;
+        const round = 1 - Math.pow(edge, 1.35) * (t < 0.34 ? 0.72 : 0.28);
+        const wobble = Math.sin(t * 8.2 + s * 1.1) * width * 0.07 + Math.sin(t * 3.1 + s * 0.65) * width * 0.04;
+        const lipDrop = t < 0.22 ? (0.12 + edge * edge * 0.7) * (1 - t / 0.22) : 0;
+        const strand = Math.sin(s * 1.7 + t * 5.1) * width * 0.03 * t;
+        const y = Math.min(yLip - 0.35, yWant - lipDrop);
+        let x = ox + side[0] * (u * width * flare * crest * round + wobble * (0.3 + t) + strand);
+        let z = oz + side[1] * (u * width * flare * crest * round + wobble * (0.3 + t) + strand);
+        for (let k = 0; k < 48 && height(x, z) > y + 0.18; k++) {
+          x += along[0] * 0.3;
+          z += along[1] * 0.3;
+        }
         pos.push(x, y, z);
-        uv.push(s / cols, t * Math.max(2, drop / 8));
+        uv.push(s / cols, t);
         row.push(pos.length / 3 - 1);
       }
       grid.push(row);
@@ -232,19 +235,17 @@ export class Thermal {
     mesh.castShadow = false;
     this.group.add(mesh);
     this.falls.push(mesh);
-    const footX = ox + along[0] * 2.4, footZ = oz + along[1] * 2.4;
-    const footY = Math.min(yBase, height(footX, footZ)) + 1.1;
-    this.steam.push(mist(footX, footY, footZ, 42, Math.max(8, width * 0.7), 6.2, 5.2));
-    const foam = new THREE.Mesh(new THREE.CircleGeometry(Math.max(4.5, width * 0.42), 18), new THREE.MeshLambertMaterial({ color: "#e7f4f6", transparent: true, opacity: 0.72 }));
-    foam.rotation.x = -Math.PI / 2;
-    foam.position.set(footX, footY - 0.4, footZ);
-    this.group.add(foam);
-    for (const [dx, dy, sc] of [[0, 1.6, width * 0.42], [side[0] * 2.2, 2.6, width * 0.3], [-side[0] * 1.8, 2.1, width * 0.28]] as const) {
-      const puff = puffSprite(footX + dx, footY + dy, footZ + (dx === 0 ? 0 : side[1] * 2), Math.max(4.5, sc), 0.4);
-      puff.userData.baseY = footY + dy * 0.4;
-      puff.userData.lift = 2.2;
-      puff.userData.scale = Math.max(4.5, sc);
-      puff.userData.opacity = 0.4;
+    const last = grid[grid.length - 1];
+    const mid = last[Math.floor(last.length / 2)];
+    const footX = pos[mid * 3] + along[0] * 1.1, footZ = pos[mid * 3 + 2] + along[1] * 1.1;
+    const footY = Math.min(yFoot + 1.6, height(footX, footZ) + 1.2);
+    this.steam.push(mist(footX, footY + 0.4, footZ, 120, Math.max(12, width * 1.25), 8.4, 5.4));
+    for (const [dx, dy, sc] of [[0, 0.4, width * 0.62], [side[0] * 2.2, 0.9, width * 0.42], [-side[0] * 2.0, 0.8, width * 0.4], [along[0] * 1.2, 1.4, width * 0.36], [0, 2.1, width * 0.44]] as const) {
+      const puff = puffSprite(footX + dx, footY + dy, footZ + (dx === 0 ? 0 : side[1] * 1.6), Math.max(6.4, sc), 0.26);
+      puff.userData.baseY = footY + dy * 0.15;
+      puff.userData.lift = 2.8;
+      puff.userData.scale = Math.max(5.6, sc);
+      puff.userData.opacity = 0.24;
       puff.userData.phase = dy * 0.1;
       this.puffs.push(puff);
       this.group.add(puff);
@@ -273,6 +274,132 @@ function geyserCone(name?: string): { r: number; h: number } {
   if (n.includes("beehive")) return { r: 2.4, h: 3.4 };
   if (n.includes("white dome") || n.includes("grotto")) return { r: 3.2, h: 2.4 };
   return { r: 2.8, h: 1.2 };
+}
+
+function plungePool(lip: [number, number], along: [number, number], span: number, height: (x: number, z: number) => number): [number, number] {
+  let best: [number, number] = [lip[0] + along[0] * Math.max(6, span), lip[1] + along[1] * Math.max(6, span)];
+  let yBest = height(best[0], best[1]);
+  let seenDrop = false;
+  for (let d = 3; d <= Math.max(18, span + 28); d += 1.1) {
+    const x = lip[0] + along[0] * d, z = lip[1] + along[1] * d;
+    const y = height(x, z);
+    if (y < yBest - 0.4) { best = [x, z]; yBest = y; seenDrop = true; }
+    else if (seenDrop && d > 8 && y > yBest + 1.4) break;
+  }
+  return best;
+}
+
+/** Keep the sheet just in front of the rock, without chasing a long slope out into the canyon. */
+function faceClear(
+  lip: [number, number], along: [number, number], side: [number, number], half: number,
+  yWant: number, height: (x: number, z: number) => number,
+): number {
+  let push = 0.7;
+  for (let k = 0; k < 90; k++) {
+    let clear = true;
+    for (const u of [-1, -0.4, 0, 0.4, 1]) {
+      const sx = lip[0] + along[0] * push + side[0] * u * half;
+      const sz = lip[1] + along[1] * push + side[1] * u * half;
+      if (height(sx, sz) > yWant + 0.28) clear = false;
+    }
+    if (clear) return push + 0.18;
+    push += 0.34;
+  }
+  return Math.min(32, push);
+}
+
+function cliffLip(top: [number, number], base: [number, number], height: (x: number, z: number) => number): [number, number] {
+  const dx = base[0] - top[0], dz = base[1] - top[1], len = Math.hypot(dx, dz) || 1;
+  const ux = dx / len, uz = dz / len;
+  const samples: { d: number; y: number }[] = [];
+  for (let d = -28; d <= 36; d += 0.7) {
+    samples.push({ d, y: height(top[0] + ux * d, top[1] + uz * d) });
+  }
+  let plateau = -1e9;
+  for (const s of samples) if (s.d <= 6) plateau = Math.max(plateau, s.y);
+  // Brink is the last shelf point before the ground falls away. Stay on the high side of the drop.
+  let lipD = 0;
+  let found = false;
+  for (let i = 0; i < samples.length - 2; i++) {
+    const s = samples[i];
+    const ahead = samples[Math.min(samples.length - 1, i + 4)];
+    if (s.y >= plateau - 2.4 && ahead.y < s.y - 3.2) {
+      lipD = s.d;
+      found = true;
+    } else if (found && s.y < plateau - 3.5) break;
+  }
+  if (!found) {
+    let bestDrop = 0;
+    for (let i = 0; i < samples.length - 3; i++) {
+      const drop = samples[i].y - samples[i + 3].y;
+      if (samples[i].y >= plateau - 4 && drop > bestDrop) { bestDrop = drop; lipD = samples[i].d; }
+    }
+  }
+  return [top[0] + ux * lipD, top[1] + uz * lipD];
+}
+
+function drapedDisc(x: number, z: number, radius: number, height: (x: number, z: number) => number, lift: number): THREE.BufferGeometry {
+  const rings = 10, segs = 48;
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const push = (px: number, py: number, pz: number, u: number, v: number) => { pos.push(px, py, pz); uv.push(u, v); return pos.length / 3 - 1; };
+  const grid: number[][] = [];
+  for (let j = 0; j <= rings; j++) {
+    const t = j / rings;
+    const row: number[] = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const wobble = 1 + 0.012 * Math.sin(a * 5 + radius) + 0.008 * Math.sin(a * 9);
+      const r = radius * t * wobble;
+      const px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+      row.push(push(px, height(px, pz) + lift, pz, 0.5 + Math.cos(a) * t * 0.5, 0.5 + Math.sin(a) * t * 0.5));
+    }
+    grid.push(row);
+  }
+  for (let j = 0; j < rings; j++) for (let i = 0; i < segs; i++) {
+    const a = grid[j][i], b = grid[j][i + 1], c = grid[j + 1][i], d = grid[j + 1][i + 1];
+    idx.push(a, b, c, b, d, c);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function drapedRing(x: number, z: number, inner: number, outer: number, height: (x: number, z: number) => number, lift: number, fade: boolean): THREE.BufferGeometry {
+  const rings = 8, segs = 64;
+  const pos: number[] = [], col: number[] = [], idx: number[] = [];
+  const push = (px: number, py: number, pz: number, t: number) => {
+    pos.push(px, py, pz);
+    const shade = fade ? 0.9 + 0.1 * (1 - t) : 1;
+    col.push(shade, shade * 0.98, shade * 0.92);
+    return pos.length / 3 - 1;
+  };
+  const grid: number[][] = [];
+  for (let j = 0; j <= rings; j++) {
+    const t = j / rings;
+    const row: number[] = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const wobble = 1 + 0.006 * Math.sin(a * 4 + inner) + 0.004 * Math.sin(a * 7);
+      const r = (inner + (outer - inner) * t) * wobble;
+      const px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+      const fadeLift = lift * (1 - t) * (1 - t);
+      row.push(push(px, height(px, pz) + fadeLift, pz, t));
+    }
+    grid.push(row);
+  }
+  for (let j = 0; j < rings; j++) for (let i = 0; i < segs; i++) {
+    const a = grid[j][i], b = grid[j][i + 1], c = grid[j + 1][i], d = grid[j + 1][i + 1];
+    idx.push(a, b, c, b, d, c);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
 }
 
 function downhill(x: number, z: number, height: (x: number, z: number) => number): [number, number] {
@@ -312,7 +439,7 @@ function sinterMound(x: number, z: number, radius: number, rise: number, height:
   }
   for (let j = 0; j < rings; j++) for (let i = 0; i < segs; i++) {
     const a = grid[j][i], b = grid[j][i + 1], c = grid[j + 1][i], d = grid[j + 1][i + 1];
-    idx.push(a, c, b, b, c, d);
+    idx.push(a, b, c, b, d, c);
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -331,12 +458,12 @@ function sinterMound(x: number, z: number, radius: number, rise: number, height:
 }
 
 function plume(): THREE.Points {
-  const n = 420;
+  const n = 260;
   const pos = new Float32Array(n * 3);
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   return new THREE.Points(g, new THREE.PointsMaterial({
-    color: "#f7fcfd", size: 6.2, map: puffMap(), transparent: true, opacity: 0.62,
+    color: "#f7fcfd", size: 9.2, map: puffMap(), transparent: true, opacity: 0.26,
     depthWrite: false, sizeAttenuation: true,
   }));
 }
@@ -439,25 +566,46 @@ function fallMaterial(): THREE.MeshBasicMaterial {
     const ctx = c.getContext("2d")!;
     ctx.clearRect(0, 0, 64, 128);
     const g = ctx.createLinearGradient(0, 0, 64, 0);
-    g.addColorStop(0, "rgba(210,232,238,0)");
-    g.addColorStop(0.1, "rgba(226,242,246,0.72)");
-    g.addColorStop(0.5, "rgba(248,252,253,0.96)");
-    g.addColorStop(0.9, "rgba(226,242,246,0.72)");
-    g.addColorStop(1, "rgba(210,232,238,0)");
+    g.addColorStop(0, "rgba(214,234,238,0)");
+    g.addColorStop(0.14, "rgba(226,242,246,0.28)");
+    g.addColorStop(0.32, "rgba(236,246,248,0.72)");
+    g.addColorStop(0.5, "rgba(248,252,253,0.92)");
+    g.addColorStop(0.68, "rgba(236,246,248,0.72)");
+    g.addColorStop(0.86, "rgba(226,242,246,0.28)");
+    g.addColorStop(1, "rgba(214,234,238,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 64, 128);
-    for (let i = 0; i < 22; i++) {
-      const x = 5 + (i * 13) % 54;
-      ctx.fillStyle = `rgba(255,255,255,${0.28 + (i % 3) * 0.12})`;
-      ctx.fillRect(x, (i * 17) % 40, 1.8, 88);
+    const fade = ctx.createLinearGradient(0, 0, 0, 128);
+    fade.addColorStop(0, "rgba(255,255,255,0)");
+    fade.addColorStop(0.05, "rgba(255,255,255,0.04)");
+    fade.addColorStop(0.14, "rgba(255,255,255,0.22)");
+    fade.addColorStop(0.26, "rgba(255,255,255,0.58)");
+    fade.addColorStop(0.4, "rgba(255,255,255,0.82)");
+    fade.addColorStop(0.76, "rgba(255,255,255,0.74)");
+    fade.addColorStop(0.9, "rgba(255,255,255,0.22)");
+    fade.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.globalCompositeOperation = "destination-in";
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, 64, 128);
+    ctx.globalCompositeOperation = "source-over";
+    for (let i = 0; i < 18; i++) {
+      const x = 8 + (i * 11) % 48;
+      const grd = ctx.createLinearGradient(x, 8, x, 120);
+      grd.addColorStop(0, "rgba(255,255,255,0)");
+      grd.addColorStop(0.2, `rgba(255,255,255,${0.16 + (i % 3) * 0.06})`);
+      grd.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = grd;
+      ctx.fillRect(x, 8, 1.4, 112);
     }
     fallMap = new THREE.CanvasTexture(c);
-    fallMap.wrapS = fallMap.wrapT = THREE.RepeatWrapping;
+    fallMap.wrapS = THREE.ClampToEdgeWrapping;
+    fallMap.wrapT = THREE.ClampToEdgeWrapping;
   }
   const map = fallMap.clone();
   map.needsUpdate = true;
+  map.flipY = false;
   return new THREE.MeshBasicMaterial({
-    map, color: "#f4fcfd", transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthWrite: false,
+    map, color: "#ffffff", transparent: true, opacity: 0.96, side: THREE.DoubleSide, depthWrite: false, alphaTest: 0.01,
   });
 }
 

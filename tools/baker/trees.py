@@ -40,6 +40,11 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     for lm in parsed.get("landmarks") or []:
         keep = 11.0 if lm.get("kind") == "fountain" else 4.2 if lm.get("kind") in ("statue", "sculpture", "monument", "memorial") else 2.4
         mask |= (gx - lm["x"]) ** 2 + (gz - lm["z"]) ** 2 < keep ** 2
+    Hs = grid.sample(H, gx, gz)
+    slope = np.hypot(*np.gradient(Hs, 2.0))
+    mask |= slope > 0.28
+    mask |= np.abs(np.roll(Hs, 6, 0) - np.roll(Hs, -6, 0)) > 6
+    mask |= np.abs(np.roll(Hs, 6, 1) - np.roll(Hs, -6, 1)) > 6
     h[mask] = 0
     h = np.clip(h, 0, 45)
     med = ndi.median_filter(h, 3)
@@ -123,6 +128,22 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     col[lawn & (grit > 0.78)] = col[lawn & (grit > 0.78)] * 0.25 + np.array((168, 146, 104)) * 0.75
     col[lawn & (grit > 0.58) & (grit <= 0.78)] = col[lawn & (grit > 0.58) & (grit <= 0.78)] * 0.3 + np.array((142, 116, 76)) * 0.7
     col[lawn & (grit > 0.4) & (grit <= 0.58)] = col[lawn & (grit > 0.4) & (grit <= 0.58)] * 0.45 + np.array((112, 122, 70)) * 0.55
+    if bpoly is not None and not bpoly.is_empty:
+        shapely.prepare(bpoly)
+        if col.shape[:2] == gx.shape:
+            yard_x, yard_z = gx, gz
+        else:
+            yard_z, yard_x = np.meshgrid(
+                np.linspace(grid.Z0, grid.Z1, col.shape[0]),
+                np.linspace(grid.X0, grid.X1, col.shape[1]),
+                indexing="ij",
+            )
+        yard = shapely.contains_xy(bpoly.buffer(16), yard_x, yard_z) & ~shapely.contains_xy(bpoly.buffer(1.2), yard_x, yard_z)
+        grit2 = ((xx * 29 + yy * 17) % 23) / 23
+        col[yard & (grit2 > 0.82)] = (186, 164, 118)
+        col[yard & (grit2 > 0.66) & (grit2 <= 0.82)] = (148, 112, 70)
+        col[yard & (grit2 > 0.4) & (grit2 <= 0.66)] = (108, 132, 58)
+        col[yard & (grit2 <= 0.4)] = (54, 108, 40)
     def paint(geoms, rgb):
         if not geoms:
             return

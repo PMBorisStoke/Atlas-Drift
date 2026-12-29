@@ -498,6 +498,7 @@ def building_from_tags(ident, g, t, part=False):
             "roof_shape": (t.get("roof:shape") or "").replace("-", "_"),
             "roof_height": roof_h, "roof_levels": roof_levels, "roof_dir": t.get("roof:direction") or t.get("roof:orientation"),
             "material": t.get("building:material") or t.get("building:facade:material") or t.get("facade:material"),
+            "osm_material": t.get("building:material") or t.get("building:facade:material") or t.get("facade:material"),
             "roof_material": t.get("roof:material"),
             "architecture": t.get("building:architecture") or t.get("architecture"),
             "shop": shop, "amenity": amenity, "office": t.get("office"), "cuisine": t.get("cuisine"),
@@ -550,7 +551,7 @@ def replace_outlines_with_parts(buildings):
             continue
         drop.add(id(outline))
         for p in kids:
-            for key in ("cls", "material", "colour", "roof_colour", "roof_material", "roof_shape", "shop", "amenity", "office", "name", "brand", "n"):
+            for key in ("cls", "material", "osm_material", "colour", "roof_colour", "roof_material", "roof_shape", "shop", "amenity", "office", "name", "brand", "n"):
                 if not p.get(key) and outline.get(key):
                     p[key] = outline[key]
             if outline.get("storefront"):

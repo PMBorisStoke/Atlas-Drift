@@ -189,7 +189,7 @@ export function readFacade(img: Raster): { hex: string; material?: string; win?:
   return { hex, material, win, storefront };
 }
 
-export function applyFacadeCues(buildings: LiveBuilding[], cues: FacadeCue[], lat0: number, lon0: number): number {
+export function applyFacadeCues(buildings: LiveBuilding[], cues: FacadeCue[], lat0: number, lon0: number, adobe = false): number {
   if (!cues.length) return 0;
   const taken = new Set<LiveBuilding>();
   let n = 0;
@@ -207,8 +207,8 @@ export function applyFacadeCues(buildings: LiveBuilding[], cues: FacadeCue[], la
     if (!best) continue;
     taken.add(best);
     if (!best.colour) best.colour = `#${cue.hex}`;
-    if (!best.material && cue.material) best.material = cue.material;
-    if (!best.win && cue.win) best.win = cue.win;
+    if (!best.material && cue.material && !(adobe && cue.material === "glass")) best.material = cue.material;
+    if (!best.win && cue.win && !(adobe && cue.win === "curtain" && cue.material !== "glass")) best.win = cue.win;
     if (cue.storefront && !best.storefront && !best.shop) best.storefront = true;
     n++;
   }

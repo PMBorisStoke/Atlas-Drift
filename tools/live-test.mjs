@@ -96,6 +96,12 @@ ok("shop surroundings infer a storefront", shop.cls === "retail" && shop.storefr
 const tower = { id: "t", cls: "office", h: 42, n: 12 };
 attrs.inferMissing(tower, 900, { commercial: 4, industrial: 0, houses: 0 }, "brick", "flat");
 ok("office tower infers glass curtain wall", tower.material === "glass" && tower.win === "curtain" && tower.roofShape === "flat", JSON.stringify(tower));
+const adobeOffice = { id: "a", cls: "office", h: 9, n: 2 };
+attrs.inferMissing(adobeOffice, 420, { commercial: 3, industrial: 0, houses: 0 }, "adobe", "flat", true);
+ok("adobe office keeps plaster walls and punched windows", adobeOffice.material !== "glass" && adobeOffice.win !== "curtain", JSON.stringify(adobeOffice));
+const glassAdobe = { id: "g", cls: "office", h: 9, n: 2, material: "glass" };
+attrs.inferMissing(glassAdobe, 420, { commercial: 3, industrial: 0, houses: 0 }, "adobe", "flat", true);
+ok("tagged glass stays glass in adobe towns", glassAdobe.material === "glass" && glassAdobe.win === "curtain", JSON.stringify(glassAdobe));
 const row = { id: "r", cls: "yes", h: 10.2, n: 3 };
 attrs.inferMissing(row, 160, { commercial: 0, industrial: 0, houses: 5 }, "wood", "gable");
 ok("three-storey row house stays a house", row.cls === "house", JSON.stringify(row));

@@ -145,13 +145,29 @@ function drawLandmark(m: MeshBuilder, mark: { kind: string; x: number; z: number
     // Calder's Flamingo: about 16 m of vermilion steel plate. OSM tags artwork_type=sculpture and material=steel.
     const tall = Math.max(14, Math.min(17, mark.h || 16));
     const p = (dx: number, dy: number, dz: number): V3 => [mark.x + dx, y + dy, mark.z + dz];
-    // Open stabile: two splayed plate legs, a high arch, and the long boom.
-    steelPlate(m, p(-5.2, 0.1, 2.4), p(-1.6, tall * 0.78, 0.6), 1.15, 0.28, red);
-    steelPlate(m, p(4.6, 0.1, -2.2), p(0.4, tall * 0.7, -0.4), 1.05, 0.26, red);
-    steelPlate(m, p(-1.8, tall * 0.74, 0.5), p(1.2, tall * 0.98, -0.2), 1.3, 0.26, red);
-    steelPlate(m, p(0.6, tall * 0.92, -0.3), p(7.4, tall * 0.62, -2.6), 0.85, 0.24, red);
-    steelPlate(m, p(-1.4, tall * 0.8, 0.4), p(-6.6, tall * 0.52, 2.8), 0.9, 0.24, red);
-    steelPlate(m, p(1.4, tall * 0.55, -0.8), p(3.8, tall * 0.18, -3.4), 0.7, 0.22, red);
+    const knee = p(-1.05, tall * 0.74, 0.22);
+    const crown = p(0.12, tall * 0.97, -0.04);
+    const hip = p(0.62, tall * 0.7, -0.18);
+    const plate = (a: V3, b: V3, w: number, t: number) => steelPlate(m, a, b, w, t, red);
+    const past = (from: V3, joint: V3, extra: number): V3 => {
+      const dx = joint[0] - from[0], dy = joint[1] - from[1], dz = joint[2] - from[2], L = Math.hypot(dx, dy, dz) || 1;
+      return [joint[0] + dx / L * extra, joint[1] + dy / L * extra, joint[2] + dz / L * extra];
+    };
+    const before = (joint: V3, toward: V3, extra: number): V3 => {
+      const dx = toward[0] - joint[0], dy = toward[1] - joint[1], dz = toward[2] - joint[2], L = Math.hypot(dx, dy, dz) || 1;
+      return [joint[0] - dx / L * extra, joint[1] - dy / L * extra, joint[2] - dz / L * extra];
+    };
+    // Each plate runs through its joint so the stabile reads as one welded piece.
+    plate(p(-5.4, 0.08, 2.5), past(p(-5.4, 0.08, 2.5), knee, 0.55), 1.45, 0.22);
+    plate(p(4.8, 0.08, -2.3), past(p(4.8, 0.08, -2.3), hip, 0.55), 1.32, 0.22);
+    plate(before(knee, crown, 0.45), past(knee, crown, 0.62), 1.55, 0.24);
+    plate(before(hip, crown, 0.45), past(hip, crown, 0.62), 1.38, 0.24);
+    plate(before(crown, p(-6.8, tall * 0.5, 2.9), 0.55), p(-6.8, tall * 0.5, 2.9), 1.15, 0.2);
+    plate(before(crown, p(7.6, tall * 0.6, -2.7), 0.55), p(7.6, tall * 0.6, -2.7), 1.12, 0.2);
+    plate(before(hip, p(3.9, tall * 0.16, -3.5), 0.4), p(3.9, tall * 0.16, -3.5), 0.92, 0.16);
+    m.box([knee[0], knee[1], knee[2]], [1, 0, 0], [0, 0, 1], 0.92, 0.7, 0.55, red);
+    m.box([hip[0], hip[1], hip[2]], [1, 0, 0], [0, 0, 1], 0.86, 0.66, 0.52, red);
+    m.box([crown[0], crown[1] - 0.18, crown[2]], [1, 0, 0], [0, 0, 1], 1.05, 0.78, 0.7, red);
     return;
   }
   if (name.includes("cloud gate")) {

@@ -6,6 +6,7 @@ import { localAt } from "../geo";
 import { centroid, orient, pointInRing, signedArea, type XY } from "./geom";
 import type { LiveBuilding, LiveParsed } from "./osm";
 import { classFromOverture, colourHex } from "./attrs";
+import { lookOfRegion } from "./region";
 
 export interface HeightHit {
   lon: number;
@@ -66,7 +67,7 @@ export function applyOvertureHeights(parsed: LiveParsed, hits: HeightHit[], lat0
     if (!b.roofMaterial && best.roofMaterial) b.roofMaterial = best.roofMaterial;
     if (!b.roofColour && best.roofColour) b.roofColour = best.roofColour;
     if (!b.roofHeight && best.roofHeight) b.roofHeight = best.roofHeight;
-    if (!b.material && best.material) b.material = best.material;
+    if (!b.material && best.material && !(best.material.toLowerCase().includes("glass") && lookOfRegion(lat0, lon0) === "adobe")) b.material = best.material;
     if (!b.colour && best.colour) b.colour = best.colour;
     if ((!b.cls || b.cls === "yes") && best.cls) b.cls = best.cls;
     if (!b.subtype && best.subtype) b.subtype = best.subtype;
