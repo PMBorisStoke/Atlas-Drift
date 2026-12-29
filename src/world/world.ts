@@ -13,6 +13,7 @@ import { Fences, type FenceLine } from "./fences";
 import { Markers, type Marker } from "./markers";
 import { Monuments } from "./monuments";
 import { Furniture, type FurnitureData } from "./furniture";
+import { Stairs } from "./stairs";
 import { Thermal } from "./thermal";
 import { applyLiveGeyserPlans } from "../live/geysers";
 import { Props, type SquareData } from "./props";
@@ -38,6 +39,7 @@ export class World implements Ground {
   trees = new Trees();
   props!: Props;
   furniture: Furniture | null = null;
+  stairs: Stairs | null = null;
   thermal: Thermal | null = null;
   gettysburg = true;
   private solids = new Solids();
@@ -92,6 +94,10 @@ export class World implements Ground {
       } else {
         this.furniture = new Furniture(sq.furniture ?? { lamps: sq.lamps }, (px, pz) => this.heightAt(px, pz, 1e6));
         this.scene.add(this.furniture.group);
+        if (sq.furniture?.steps?.length) {
+          this.stairs = new Stairs(sq.furniture.steps, (px, pz) => this.terrain.heightAt(px, pz));
+          this.scene.add(this.stairs.group);
+        }
         if (sq.furniture?.thermal?.length) {
           await applyLiveGeyserPlans(sq.furniture.thermal);
           this.thermal = new Thermal(sq.furniture.thermal, (px, pz) => this.heightAt(px, pz, 1e6));

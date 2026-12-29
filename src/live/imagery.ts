@@ -6,15 +6,41 @@ import { centroid, type XY } from "./geom";
 
 const USGS = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export";
 const NAIP = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage";
+const USDA = "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage";
 
 export async function fetchAerial(west: number, south: number, east: number, north: number): Promise<{ img: Raster; src: string } | null> {
   const size = 512;
-  const naip = `${NAIP}?bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${size},${size}&format=jpg&f=image`;
-  const usgs = `${USGS}?bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${size},${size}&format=jpg&f=image`;
-  const a = await fetchRaster(naip, west, south, east, north, 14000);
+  const q = `bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${size},${size}&format=jpg&f=image`;
+  const usda = await fetchRaster(`${USDA}?${q}`, west, south, east, north, 12000);
+  if (usda) return { img: usda, src: "USDA NAIP" };
+  const a = await fetchRaster(`${NAIP}?${q}`, west, south, east, north, 14000);
   if (a) return { img: a, src: "USGS NAIP" };
-  const b = await fetchRaster(usgs, west, south, east, north, 14000);
+  const b = await fetchRaster(`${USGS}?${q}`, west, south, east, north, 14000);
   if (b) return { img: b, src: "USGS Imagery" };
+  return null;
+}
+
+/** Green canopy score from NAIP, 0–100. Used only as a tree hint, never as a texture. */
+export function canopyHint(img: Raster, lat: number, lon: number): number {
+  const rgb = sampleRgb(img, lat, lon);
+  if (!rgb) return 0;
+  const [r, g, b] = rgb;
+  const lum = r * 0.3 + g * 0.59 + b * 0.11;
+  if (lum < 28 || lum > 190) return 0;
+  if (g < r + 8 || g < b + 4) return 0;
+  const ndvi = (g - r) / Math.max(1, g + r);
+  if (ndvi < 0.08) return 0;
+  return Math.max(0, Math.min(100, Math.round(ndvi * 220 + (g - b) * 0.4)));
+}
+
+export function stylizedGround(rgb: [number, number, number]): [number, number, number] | null {
+  const [r, g, b] = rgb;
+  const lum = r * 0.3 + g * 0.59 + b * 0.11;
+  if (Math.abs(r - g) < 16 && Math.abs(g - b) < 16 && lum < 120) return [118, 118, 114];
+  if (g > r + 8 && g > b + 4 && lum > 55) return lum > 120 ? [92, 128, 58] : [62, 104, 42];
+  if (g > r + 2 && lum > 90 && lum < 160) return [132, 128, 72];
+  if (r > g + 6 && r > b && lum > 70 && lum < 175) return [138, 112, 72];
+  if (lum > 150) return [168, 150, 118];
   return null;
 }
 

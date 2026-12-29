@@ -63,7 +63,7 @@ export function applyOvertureHeights(parsed: LiveParsed, hits: HeightHit[], lat0
     if (!best) continue;
     if ((!b.h || b.h <= 2) && best.h && best.h > 2) { b.h = best.h; filled++; }
     else if (!b.n && best.n) b.n = best.n;
-    if (!b.roofShape && best.roofShape) b.roofShape = best.roofShape;
+    if (!b.roofShape && best.roofShape) { b.roofShape = best.roofShape; b.roofTagged = true; }
     if (!b.roofMaterial && best.roofMaterial) b.roofMaterial = best.roofMaterial;
     if (!b.roofColour && best.roofColour) b.roofColour = best.roofColour;
     if (!b.roofHeight && best.roofHeight) b.roofHeight = best.roofHeight;

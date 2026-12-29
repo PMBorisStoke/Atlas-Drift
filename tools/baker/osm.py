@@ -52,7 +52,7 @@ def parse(osm: dict, world) -> dict:
 
     roads, buildings, fences, lots, parks, water, woods = [], [], [], [], [], [], []
     marks, lamps, benches, addresses, trees = [], [], [], [], []
-    landmarks, waters, falls, springs, shops = [], [], [], [], []
+    landmarks, waters, falls, springs, shops, circles, entrances = [], [], [], [], [], [], []
 
     for w in ways:
         t = w.get("tags") or {}
@@ -76,6 +76,8 @@ def parse(osm: dict, world) -> dict:
                 "geom": g, "oneway": t.get("oneway") in ("yes", "true", "1"),
                 "service": t.get("service") or "",
                 "surface": t.get("surface") or "", "maxspeed": t.get("maxspeed") or "", "ref": t.get("ref") or "",
+                "step_count": int(t["step_count"]) if str(t.get("step_count") or "").isdigit() else None,
+                "handrail": t.get("handrail") in ("yes", "left", "right", "both"),
             })
         if t.get("waterway") in ("river", "stream", "canal"):
             g = to_line(pts)
@@ -183,6 +185,8 @@ def parse(osm: dict, world) -> dict:
         if not world.contains(Point(x, z)):
             continue
         hw = t.get("highway")
+        if hw in ("turning_circle", "turning_loop"):
+            circles.append({"x": x, "z": z, "r": 12.8})
         if hw == "crossing" or t.get("crossing"):
             marks.append({"kind": "crossing", "x": x, "z": z})
         elif hw == "stop":
@@ -205,6 +209,9 @@ def parse(osm: dict, world) -> dict:
         spring = spring_kind(t)
         if spring:
             springs.append({"kind": spring, "x": x, "z": z, "name": t.get("name")})
+        step_count = int(t["step_count"]) if str(t.get("step_count") or "").isdigit() else 0
+        if t.get("entrance") and step_count > 0:
+            entrances.append({"x": x, "z": z, "count": step_count})
         shop_name = (t.get("name") or t.get("brand") or "").strip()
         if shop_name and (t.get("shop") or t.get("amenity") in ("restaurant", "cafe", "fast_food", "bank", "pharmacy")):
             shops.append({"x": x, "z": z, "name": shop_name})
@@ -227,7 +234,7 @@ def parse(osm: dict, world) -> dict:
 
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
                 marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees,
-                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops)
+                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops, circles=circles, entrances=entrances)
 
 
 def spring_kind(t):
@@ -394,7 +401,8 @@ def merge_footprints(parsed: dict, footprints: dict, world) -> None:
             rings = [p[0] for p in geom["coordinates"]]
         props = f.get("properties") or {}
         height = props.get("HEIGHT")
-        kind = kind_of(str(props.get("OCC_CLS") or ""), str(props.get("PRIM_OCC") or ""))
+        look = occupancy_look(str(props.get("OCC_CLS") or ""), str(props.get("PRIM_OCC") or ""))
+        kind = look.get("cls") or "yes"
         for ring in rings:
             if len(ring) < 4:
                 continue
@@ -412,15 +420,16 @@ def merge_footprints(parsed: dict, footprints: dict, world) -> None:
                     b = parsed["buildings"][matched[0]]
                     if not b.get("h") and isinstance(height, (int, float)) and height > 2:
                         b["h"] = float(height)
-                    if (not b.get("cls") or b.get("cls") == "yes") and kind != "yes":
-                        b["cls"] = kind
+                    apply_occupancy(b, look)
                     continue
             if road_u is not None and road_u.contains(c):
                 continue
             h = float(height) if isinstance(height, (int, float)) and height > 2 else None
-            parsed["buildings"].append({"id": f"f{i}", "g": g, "h": h, "n": None, "cls": kind, "name": None, "colour": None,
-                                        "roof_colour": None, "roof_shape": None, "roof_height": None, "material": None,
-                                        "architecture": None, "shop": None, "amenity": None})
+            added_b = {"id": f"f{i}", "g": g, "h": h, "n": None, "cls": kind, "name": None, "colour": None,
+                       "roof_colour": None, "roof_shape": None, "roof_height": None, "material": None,
+                       "architecture": None, "shop": None, "amenity": None}
+            apply_occupancy(added_b, look)
+            parsed["buildings"].append(added_b)
             have.append(g)
             added += 1
         if tree is not None and added and added % 40 == 0:
@@ -496,6 +505,7 @@ def building_from_tags(ident, g, t, part=False):
             "brand": t.get("brand"), "colour": t.get("building:colour") or t.get("building:facade:colour") or t.get("facade:colour"),
             "roof_colour": t.get("roof:colour"),
             "roof_shape": (t.get("roof:shape") or "").replace("-", "_"),
+            "roof_tagged": bool(t.get("roof:shape")),
             "roof_height": roof_h, "roof_levels": roof_levels, "roof_dir": t.get("roof:direction") or t.get("roof:orientation"),
             "material": t.get("building:material") or t.get("building:facade:material") or t.get("facade:material"),
             "osm_material": t.get("building:material") or t.get("building:facade:material") or t.get("facade:material"),
@@ -560,18 +570,53 @@ def replace_outlines_with_parts(buildings):
         buildings[:] = [b for b in buildings if id(b) not in drop]
 
 
+def occupancy_look(occ: str, prim: str) -> dict:
+    o = (occ or "").lower()
+    p = (prim or "").lower()
+    t = f"{o} {p}"
+    if not t.strip() or "unclassified" in t:
+        return {"cls": "yes"}
+    if "industrial" in o or "warehouse" in t or "manufactur" in t:
+        return {"cls": "industrial"}
+    if "education" in o or "school" in t or "college" in t or "university" in t:
+        return {"cls": "school"}
+    if "assembly" in o or "church" in t or "worship" in t:
+        return {"cls": "church" if "church" in t or "worship" in t else "civic"}
+    if "government" in o or "emergency" in t:
+        return {"cls": "civic"}
+    if "multi" in t or "apartment" in t:
+        return {"cls": "apartments"}
+    if "lodging" in t or "hotel" in t or "motel" in t:
+        return {"cls": "hotel"}
+    if "residential" in o or "dwelling" in t or "mobile" in t:
+        return {"cls": "house"}
+    if "restaurant" in t or "food" in t:
+        return {"cls": "commercial", "amenity": "restaurant", "storefront": True}
+    if "retail" in t or "wholesale" in t:
+        return {"cls": "retail", "shop": "yes", "storefront": True}
+    if "professional" in t or "office" in t or "clinic" in t or "medical" in t:
+        return {"cls": "office", "office": "yes"}
+    if "parking" in t:
+        return {"cls": "commercial"}
+    if "commercial" in o or "entertainment" in t or "theater" in t or "theatre" in t:
+        return {"cls": "commercial", "storefront": True}
+    if "agriculture" in o:
+        return {"cls": "farm"}
+    return {"cls": "yes"}
+
+
 def kind_of(occ: str, prim: str) -> str:
-    t = f"{occ} {prim}".lower()
-    if any(k in t for k in ("industrial", "warehouse")):
-        return "industrial"
-    if any(k in t for k in ("commercial", "retail", "office")):
-        return "commercial"
-    if "school" in t or "education" in t:
-        return "school"
-    if "church" in t or "assembly" in t:
-        return "church"
-    if "apartment" in t or "multi" in t:
-        return "apartments"
-    if any(k in t for k in ("residential", "dwelling", "mobile")):
-        return "house"
-    return "yes"
+    return occupancy_look(occ, prim).get("cls") or "yes"
+
+
+def apply_occupancy(b, look):
+    if (not b.get("cls") or b.get("cls") == "yes") and look.get("cls") not in (None, "yes"):
+        b["cls"] = look["cls"]
+    if look.get("shop") and not b.get("shop"):
+        b["shop"] = look["shop"]
+    if look.get("amenity") and not b.get("amenity"):
+        b["amenity"] = look["amenity"]
+    if look.get("office") and not b.get("office"):
+        b["office"] = look["office"]
+    if look.get("storefront") and not b.get("storefront"):
+        b["storefront"] = True

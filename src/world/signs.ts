@@ -17,7 +17,7 @@ function print(lines: string[], ratio: number, back: string, fore: string): [num
   const key = `${lines.join("|")}|${back}|${ratio.toFixed(2)}`;
   const had = placed.get(key);
   if (had) return had;
-  const wide = lines.join().length > 24 ? 224 : 176;
+  const wide = lines.join("").length > 24 ? 320 : lines.join("").length > 16 ? 256 : 176;
   const w = Math.round(ratio > 1 ? wide : 256 * ratio), h = Math.round(w / ratio);
   if (x + w > SIZE) { x = 0; y += row + 4; row = 0; }
   ink.fillStyle = back;

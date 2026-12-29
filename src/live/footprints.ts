@@ -2,6 +2,7 @@
 import { localAt } from "../geo";
 import { centroid, orient, pointInRing, signedArea, type XY } from "./geom";
 import type { LiveBuilding, LiveParsed } from "./osm";
+import { occupancyLook } from "./occupancy";
 
 const FEMA = "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0/query";
 const MICROSOFT = "https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/MSBFP2/FeatureServer/0/query";
@@ -35,16 +36,17 @@ async function arcgis(url: string, west: number, south: number, east: number, no
   for (let page = 0; page < 6; page++) {
     const q = new URLSearchParams({
       where: "1=1", f: "geojson", returnGeometry: "true",
-      geometry: `${west},${south},${east},${north}`,
+      geometry: JSON.stringify({ xmin: west, ymin: south, xmax: east, ymax: north, spatialReference: { wkid: 4326 } }),
       geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326",
-      outFields: fields, resultRecordCount: "2000", resultOffset: String(page * 2000),
+      outFields: fields, resultOffset: String(page * 2000),
     });
     const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 22000);
+    const t = setTimeout(() => ctrl.abort(), 28000);
     const r = await fetch(`${url}?${q}`, { signal: ctrl.signal });
     clearTimeout(t);
     if (!r.ok) throw new Error(`${url} ${r.status}`);
-    const js = await r.json() as { features?: GeoFeat[] };
+    const js = await r.json() as { features?: GeoFeat[]; error?: unknown };
+    if (js.error) throw new Error("arcgis query failed");
     const feats = js.features ?? [];
     out.push(...feats);
     if (feats.length < 2000) break;
@@ -63,20 +65,23 @@ export function mergeFootprints(parsed: LiveParsed, hit: FootprintHit, lat0: num
     const rings = ringsOf(f.geometry, xy);
     const props = f.properties ?? {};
     const height = typeof props.HEIGHT === "number" && props.HEIGHT > 2 ? props.HEIGHT : null;
-    const cls = kindOf(String(props.OCC_CLS ?? ""), String(props.PRIM_OCC ?? ""));
+    const look = occupancyLook(String(props.OCC_CLS ?? ""), String(props.PRIM_OCC ?? ""));
+    const cls = look.cls;
     for (const ring of rings) {
       if (ring.length < 3 || Math.abs(signedArea(ring)) < 12) continue;
       const c = centroid(ring);
       const match = parsed.buildings.find((b) => overlaps(b.ring, ring, c));
       if (match) {
         if (!match.h && height) match.h = height;
-        if ((!match.cls || match.cls === "yes") && cls !== "yes") match.cls = cls;
+        applyOccupancy(match, look);
         continue;
       }
       if (parsed.roads.some((r) => r.line.length > 1 && distToRoad(c, r.line) < r.width / 2 + 0.4)) continue;
-      parsed.buildings.push({
+      const addedBuilding = {
         id: `f${hit.source[0]}${i}`, ring: orient(ring, true), holes: [], h: height, n: null, cls,
-      } as LiveBuilding);
+      } as LiveBuilding;
+      applyOccupancy(addedBuilding, look);
+      parsed.buildings.push(addedBuilding);
       added++;
     }
   }
@@ -120,13 +125,10 @@ function distToRoad(c: XY, line: XY[]): number {
   return best;
 }
 
-function kindOf(occ: string, prim: string): string {
-  const t = `${occ} ${prim}`.toLowerCase();
-  if (t.includes("industrial") || t.includes("warehouse")) return "industrial";
-  if (t.includes("commercial") || t.includes("retail") || t.includes("office")) return "commercial";
-  if (t.includes("school") || t.includes("education")) return "school";
-  if (t.includes("church") || t.includes("assembly")) return "church";
-  if (t.includes("multi") || t.includes("apartment")) return "apartments";
-  if (t.includes("residential") || t.includes("dwelling") || t.includes("mobile")) return "house";
-  return "yes";
+function applyOccupancy(b: LiveBuilding, look: ReturnType<typeof occupancyLook>): void {
+  if ((!b.cls || b.cls === "yes") && look.cls !== "yes") b.cls = look.cls;
+  if (!b.shop && look.shop) b.shop = look.shop;
+  if (!b.amenity && look.amenity) b.amenity = look.amenity;
+  if (!b.office && look.office) b.office = look.office;
+  if (look.storefront && !b.storefront) b.storefront = true;
 }

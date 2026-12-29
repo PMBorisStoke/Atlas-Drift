@@ -24,7 +24,31 @@ export async function fetchFacadeCues(lat: number, lon: number): Promise<{ cues:
   if (karta.length) { cues.push(...karta); src.push("KartaView"); }
   const commons = await wikimedia(lat, lon);
   if (commons.length) { cues.push(...commons); src.push("Wikimedia Commons"); }
+  const trail = await opentrailview(lat, lon);
+  if (trail.length) { cues.push(...trail); src.push("OpenTrailView"); }
   return { cues, src };
+}
+
+async function opentrailview(lat: number, lon: number): Promise<FacadeCue[]> {
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
+    const r = await fetch(`https://www.opentrailview.org/panorama/nearby/${lon}/${lat}/8`, { signal: ctrl.signal, mode: "cors" });
+    clearTimeout(t);
+    if (!r.ok) return [];
+    const rows = await r.json() as { id?: number; lat?: number; lon?: number }[];
+    const out: FacadeCue[] = [];
+    for (const p of (Array.isArray(rows) ? rows : []).slice(0, 6)) {
+      const plat = Number(p.lat), plon = Number(p.lon), id = Number(p.id);
+      if (!id || !Number.isFinite(plat) || !Number.isFinite(plon)) continue;
+      if (Math.hypot((plon - lon) * 85000, (plat - lat) * 111000) > 450) continue;
+      const cue = await sampleFacade(`https://www.opentrailview.org/panorama/${id}.r320.jpg`, plat, plon, "opentrailview");
+      if (cue) out.push(cue);
+    }
+    return out;
+  } catch {
+    return [];
+  }
 }
 
 async function panoramax(west: number, south: number, east: number, north: number): Promise<FacadeCue[]> {

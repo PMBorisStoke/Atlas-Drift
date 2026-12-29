@@ -28,6 +28,7 @@ def fit_all(parsed, H, P, out_dir):
                           wc=hex_colour(b.get("wall_colour") or b.get("colour")),
                           roof_shape=b.get("roof_shape"), roof_height=b.get("roof_height"),
                           material=b.get("material"), architecture=b.get("architecture"),
+                          gw=b.get("gw"), ga=b.get("ga"), da=b.get("da"), gx=b.get("gx"), gz=b.get("gz"),
                           shop=1 if b.get("shop") or b.get("storefront") or b.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") else 0,
                           brand=b.get("brand"), amenity=b.get("amenity"), office=b.get("office"), cuisine=b.get("cuisine"),
                           roof_material=b.get("roof_material"), win=b.get("win"), storefront=b.get("storefront"), min_h=b.get("min_h"),
@@ -86,13 +87,14 @@ def fit_all(parsed, H, P, out_dir):
             if b.get("min_h"):
                 h = h + b["min_h"] if not b["h"] or b["h"] <= b["min_h"] + 1.2 else h
             h = min(h, 9) if g.area < 400 and not b["n"] and not b["h"] else h
-            town = g.area > 220 or (b["n"] or 0) >= 3 or h >= 8.4 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church", "office", "hotel")
             shape = (b.get("roof_shape") or "").lower()
+            house = b.get("cls") in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes", None) and g.area < 700 and h < 12 and (b.get("n") or 0) < 3
+            town = (not house) and (g.area > 220 or (b["n"] or 0) >= 3 or h >= 8.4 or b["cls"] in ("commercial", "retail", "apartments", "industrial", "school", "church", "office", "hotel"))
             span = max(4.0, min(u1 - u0, v1 - v0))
             rise = b.get("roof_height") or max(1.4, min(2.8, span * 0.28))
             ax = 0 if u1 - u0 > v1 - v0 else 1
-            house = (not town) and g.area < 280 and h < 9
-            if shape in ("flat", "skillion") or (not shape and town) or (town and not house and shape in ("hip", "hipped", "pyramidal", "gable", "gabled")):
+            tagged_flat = bool(b.get("roof_tagged")) and shape in ("flat", "skillion")
+            if tagged_flat or (not house and (shape in ("flat", "skillion") or (not shape and town) or (town and shape in ("hip", "hipped", "pyramidal", "gable", "gabled")))):
                 out.update(dict(t="flat" if shape != "skillion" else "shed", e=base + h, r=base + h + (rise if shape == "skillion" else 0), ax=ax))
             elif shape in ("hip", "hipped", "pyramidal", "half_hipped"):
                 out.update(dict(t="hip", ax=ax, m=0.5, e=base + max(2.4, h - rise), r=base + h))
@@ -105,7 +107,15 @@ def fit_all(parsed, H, P, out_dir):
             return out
 
         if len(q) < 12:
-            return typical()
+            out |= typical()
+            house = b.get("cls") in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes", None) and g.area < 700 and (b.get("n") or 0) < 3 and (out.get("e", base) - base) < 9.2
+            tagged_flat = bool(b.get("roof_tagged")) and str(b.get("roof_shape") or "").lower() in ("flat", "skillion")
+            if house and not tagged_flat and out.get("t") in ("flat", "shed"):
+                rise = 2.1
+                out.update(dict(t="gable", m=0.5, e=base + max(2.6, (out.get("e") or base + 3) - rise), r=base + max(4.8, (out.get("e") or base + 3))))
+            if house and not tagged_flat:
+                out["r"] = float(max(out.get("r") or 0, (out.get("e") or base + 2.6) + 1.6))
+            return out
         if len(q) > 500:
             q = q[:: len(q) // 400]
         u, v, h = q[:, 0] * ca + q[:, 1] * sa, -q[:, 0] * sa + q[:, 1] * ca, q[:, 2]
@@ -149,15 +159,31 @@ def fit_all(parsed, H, P, out_dir):
             return typical()
         d["e"] = float(max(d["e"], base + 2.2))
         d["r"] = float(max(d["r"], base + 2.2))
-        if (g.area > 220 or d["r"] > base + 8.4) and d.get("t") in ("hip", "gable") and d["r"] - d["e"] > 3.2:
+        house = b.get("cls") in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes", None) and g.area < 700 and (b.get("n") or 0) < 3
+        tagged_flat = bool(b.get("roof_tagged")) and str(b.get("roof_shape") or "").lower() in ("flat", "skillion")
+        if (not house) and (g.area > 220 or d["r"] > base + 8.4) and d.get("t") in ("hip", "gable") and d["r"] - d["e"] > 3.2:
             d = dict(t="flat", e=float(max(d["e"], d["r"] - 0.4)), r=float(max(d["e"], d["r"] - 0.4)))
+        if house and not tagged_flat and d.get("t") in ("flat", "shed"):
+            d = typical()
+            if d.get("t") in ("flat", "shed"):
+                d = dict(d, t="gable", m=0.5, e=base + max(2.6, (d.get("e") or base + 3) - 1.8), r=base + max(4.6, d.get("r") or base + 4.6))
         out |= d
         shape = (b.get("roof_shape") or "").lower()
-        if shape in ("flat", "skillion", "gabled", "gable", "hip", "hipped", "pyramidal", "half_hipped"):
+        if b.get("roof_tagged") and shape in ("flat", "skillion", "gabled", "gable", "hip", "hipped", "pyramidal", "half_hipped"):
             tagged = typical()
             out.update({k: tagged[k] for k in ("t", "e", "r", "ax", "m") if k in tagged})
             out["e"] = float(max(out["e"], base + 2.2))
             out["r"] = float(max(out["r"], out["e"]))
+        elif house and not tagged_flat and out.get("t") in ("flat", "shed"):
+            pitched = typical()
+            if pitched.get("t") in ("flat", "shed"):
+                pitched = dict(pitched, t="gable", m=0.5, e=base + 3.1, r=base + 5.2)
+            out.update({k: pitched[k] for k in ("t", "e", "r", "ax", "m") if k in pitched})
+        if house and not tagged_flat:
+            if out.get("t") in ("flat", "shed"):
+                out["t"] = "gable"
+            out["e"] = float(max(out.get("e") or base + 2.6, base + 2.4))
+            out["r"] = float(max(out.get("r") or 0, out["e"] + 1.6))
         out["lidar"] = round(float(s), 2)
         return out
 
@@ -301,10 +327,46 @@ def fit_all(parsed, H, P, out_dir):
             o["sf"] = 1
         if b["cls"]:
             o["c"] = b["cls"]
+        if b.get("gx") is not None:
+            gw, ga, da, gx, gz = snap_garage(c, float(b["gx"]), float(b["gz"]), b.get("da"))
+            o["gw"] = gw
+            o["ga"] = round(ga, 2)
+            o["da"] = round(da, 2)
+            o["gx"] = round(gx, 2)
+            o["gz"] = round(gz, 2)
+        if b.get("roof_tagged") and str(b.get("roof_shape") or "").lower() in ("flat", "skillion"):
+            o["rf"] = 1
+        house = (b.get("cls") or "yes") in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes") and b["g"].area < 700 and (b.get("n") or 0) < 3 and (o["e"] - o["y"]) < 9.2
+        if house and not o.get("rf"):
+            if o.get("t") in ("flat", "shed"):
+                o["t"] = "gable"
+            o["r"] = round(max(float(o["r"]), float(o["e"]) + 1.6), 2)
         out.append(o)
     open(f"{out_dir}/buildings.json", "w").write("[\n" + ",\n".join(json.dumps(o, separators=(",", ":")) for o in out) + "\n]")
     print("kept", len(out), "lidar-fitted", sum(1 for b in B if b.get("lidar")))
     return out
+
+
+def snap_garage(ring, gx, gz, door_at):
+    """Place the garage on the exported wall nearest the driveway attachment."""
+    best = None
+    n = len(ring)
+    for i in range(n):
+        p, q = ring[i], ring[(i + 1) % n]
+        dx, dz = float(q[0] - p[0]), float(q[1] - p[1])
+        length = (dx * dx + dz * dz) ** 0.5 or 1.0
+        t = max(0.0, min(1.0, ((gx - p[0]) * dx + (gz - p[1]) * dz) / (length * length)))
+        px, pz = float(p[0] + dx * t), float(p[1] + dz * t)
+        dist = ((gx - px) ** 2 + (gz - pz) ** 2) ** 0.5
+        if best is None or dist < best[0]:
+            best = (dist, i, length, t * length, px, pz)
+    _, wall, length, garage_at, px, pz = best
+    garage_at = min(length - 1.2, max(1.2, garage_at))
+    door = float(door_at) if door_at is not None else min(length - 1.2, max(1.2, length * 0.28))
+    door = min(length - 1.1, max(1.1, door))
+    if abs(door - garage_at) < 1.5:
+        door = min(length - 1.1, max(1.1, garage_at - 2.4 if garage_at > length * 0.5 else garage_at + 2.4))
+    return wall, garage_at, door, px, pz
 
 
 def index_points(P):

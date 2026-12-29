@@ -96,7 +96,7 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
                 fences.setdefault(kind, []).append(np.round(np.array(q.simplify(0.15).coords), 2).tolist())
     json.dump(fences, open(f"{work}/fences.json", "w"))
 
-    furn = furniture.bake(parsed, named, work, town, walk)
+    furn = furniture.bake(parsed, named, work, town, walk, bld)
     furniture.addresses(parsed, bld, os.path.join(out, "addresses.json"))
 
     start = pick_start(parsed, spec)

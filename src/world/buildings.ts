@@ -7,6 +7,7 @@ import { GlassBuilder, WallPen, type Band, type Look, type Opening } from "./fac
 import { bandsOf, dressWall, HEROES, wallOf, type Hero } from "./heroes";
 import { LANDMARKS } from "./landmarks";
 import { signMesh } from "./signs";
+import { shopSignLines, shopSignWidth } from "./shopsign";
 import { regionOf } from "../live/region";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
@@ -17,7 +18,12 @@ export interface Part {
   /** courtyard rings, clockwise, each a flat `[x, z, …]` in centimetres */ h?: number[][];
   /** wall colour sampled at bake time */ wc?: string; mat?: string; shop?: number;
   brand?: string; amenity?: string; office?: string; cuisine?: string;
-  /** roof material, window pattern, storefront, and part base height above ground */ rm?: string; win?: string; sf?: number; mh?: number;
+  /** roof material, window pattern, storefront, and part base height above ground */   rm?: string; win?: string; sf?: number; mh?: number;
+  /** Garage wall index, garage centre and front-door centre along that wall, in metres. */ gw?: number; ga?: number; da?: number; gx?: number; gz?: number;
+  /** Explicit flat roof tag, kept so inferred suburban houses are not flattened. */ rf?: number;
+  /** Storefront bay centres, flat `[x, z, …]` in metres, on the wall facing the lot or street. */ sb?: number[];
+  /** Building-name storefront bay, in metres. */ sx?: number; sz?: number;
+  /** Mapped entrance steps, flat `[x, z, step_count, …]`. */ es?: number[];
 }
 
 export interface Solid {
@@ -177,9 +183,21 @@ function orientRing(ring: V2[], f: number[] | undefined, ccw: boolean): { ring: 
 
 /** Every roof here is the lower envelope of a few planes: y = min(a·x + b·z + c). */
 function solid(part: Part): Solid {
-  const oriented = orientRing(ringOf(part.p), part.f, true);
+  const raw = ringOf(part.p);
+  const oriented = orientRing(raw, part.f, true);
   const ring = oriented.ring;
-  if (oriented.f) part = { ...part, f: oriented.f };
+  if (oriented.ring !== raw) {
+    const n = raw.length;
+    const gw = part.gw == null ? undefined : (n - 2 - part.gw + n) % n;
+    let ga = part.ga, da = part.da;
+    if (part.gw != null && (ga != null || da != null)) {
+      const p = raw[part.gw], q = raw[(part.gw + 1) % n];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (ga != null) ga = len - ga;
+      if (da != null) da = len - da;
+    }
+    part = { ...part, f: oriented.f ?? part.f, gw, ga, da };
+  } else if (oriented.f) part = { ...part, f: oriented.f };
   const holes: V2[][] = [];
   const holeF: number[] = [];
   let fOff = ring.length * 3;
@@ -310,7 +328,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     const right: V3 = [-dx / len, 0, -dz / len];
     const info = { part, len, normal: nrm, base: floor, top: part.e, mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] as V2 };
     const spec = hole ? undefined : wallOf(s.hero, info);
-    const front = !hole && (part.f[fi] === 1 || !!spec);
+    const front = !hole && (part.f[fi] === 1 || !!spec || bayOnWall(s, i));
     const seed = hash(s.seed, Math.round(p[0] * 10), Math.round(p[1] * 10));
     const pen = new WallPen(m, g, [q[0], 0, q[1]], right, nrm, len, near, seed, look);
     const cuts = [0, len];
@@ -334,14 +352,19 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     if ((from > part.y + 1 && !spec) || len < 1.6) pen.rect(0, from, len, body, look.wall);
     else {
       info.top = body;
-      const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground);
+      const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground, i);
+      if (!GETTYSBURG && !spec) for (const b of bands) for (const o of b.open) if (o.kind === "door" && !mappedSteps(s, pen, o.at)) o.sill = ground - b.y0;
       pen.rect(0, y0, len, bands[0]?.y0 ?? body, look.base ?? look.wall);
       for (const b of bands) pen.band(b, look);
-      if (!spec && near) for (const b of bands) for (const o of b.open) if (o.kind === "door") pen.stoop(o.at, o.w, b.y0 + o.sill, ground);
+      if (!spec && near) for (const b of bands) for (const o of b.open) if (o.kind === "door") {
+        const mapped = GETTYSBURG ? 0 : mappedSteps(s, pen, o.at);
+        if (GETTYSBURG) pen.stoop(o.at, o.w, b.y0 + o.sill, ground);
+        else if (mapped) pen.stoop(o.at, o.w, b.y0 + o.sill, b.y0 + o.sill - mapped * 0.17, mapped);
+      }
       const last = bands.length ? bands[bands.length - 1].y1 : body;
       pen.rect(0, last, len, body, look.wall);
       if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
-      if (!GETTYSBURG && !spec && !s.hero && front && near) dressFront(s, pen, len, floor, body, look);
+      if (!GETTYSBURG && !spec && !s.hero && front && near) dressFront(s, pen, len, floor, body, look, i);
       if (spec) dressWall(spec, info, pen);
     }
     for (let k = 0; k < line.length - 1; k++) {
@@ -448,8 +471,17 @@ const usableWall = (hex: string) => {
   return lum > 0.12 && lum < 0.86;
 };
 
+/** Distance along a wall as WallPen draws it: origin at the wall end, running back toward the start. */
+function penAt(s: Solid, wall: number, x: number, z: number, len: number): number {
+  const ring = s.ring, p = ring[wall], q = ring[(wall + 1) % ring.length];
+  if (!p || !q) return len * 0.72;
+  const dx = p[0] - q[0], dz = p[1] - q[1], L2 = dx * dx + dz * dz || 1;
+  const t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (z - q[1]) * dz) / L2));
+  return Math.max(0.7, Math.min(len - 0.7, t * len));
+}
+
 /** Windows and doors for buildings without a facade of their own yet, sized from the real wall. */
-function layout(s: Solid, look: Look, len: number, front: boolean, h: number, body: number, seed: number, shedSize: boolean, ground: number): Band[] {
+function layout(s: Solid, look: Look, len: number, front: boolean, h: number, body: number, seed: number, shedSize: boolean, ground: number, wall = -1): Band[] {
   const y = s.part.g ?? s.part.y;
   /** How far the ground at this wall stands above the floor inside; negative where the land falls away. */
   const up = ground - y;
@@ -469,6 +501,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
       { at: len * 0.78, sill: 1.1, w: 0.7, h: Math.min(2.4, body - y - 1.6), kind: "arch" },
     ] }];
   }
+  if (!GETTYSBURG && retailBuilding(s) && len > 3.2) return retailLayout(s, len, front, body, wall);
   if (!GETTYSBURG && kind === "house" && len > 3.2) {
     const region = regionOf(SITE.lat, SITE.lon);
     const tract = region.id === "socal" || region.id === "florida" || region.id === "desert";
@@ -478,11 +511,31 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
       const y0 = y + ((body - y) * f) / floors;
       const y1 = y + ((body - y) * (f + 1)) / floors;
       const open: Opening[] = [];
-      if (f === 0 && front && len > 4) {
-        const doorAt = len * (hash(s.seed, 21) < 0.5 ? 0.32 : 0.42);
-        open.push({ at: doorAt, sill: 0.12, w: 1.05, h: 2.15, kind: "door" });
-        if (len > (tract ? 6.2 : 7.4)) open.push({ at: len * 0.76, sill: 0.05, w: Math.min(tract ? 4.6 : 2.6, len * (tract ? 0.38 : 0.28)), h: 2.15, kind: "garage" });
-        for (const at of [len * 0.16, len * 0.52]) if (Math.abs(at - doorAt) > 1.35 && Math.abs(at - len * 0.76) > 1.6) open.push({ at, sill: 0.9, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.15), kind: "window", shutters: !!look.shutter });
+      const garageHere = s.part.gx != null && s.part.gz != null && (() => {
+        const ring = s.ring, p = ring[wall], q = ring[(wall + 1) % ring.length];
+        if (!p || !q) return false;
+        const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+        const t = Math.max(0, Math.min(1, ((s.part.gx! - p[0]) * dx + (s.part.gz! - p[1]) * dz) / L2));
+        return Math.hypot(s.part.gx! - (p[0] + dx * t), s.part.gz! - (p[1] + dz * t)) < 0.8;
+      })();
+      if (f === 0 && (front || s.part.gw === wall || garageHere) && len > 3.4) {
+        const planned = s.part.gw === wall || garageHere;
+        // WallPen measures openings from the wall end; driveway plans measure from the wall start.
+        const fromStart = (at: number) => Math.max(0.7, Math.min(len - 0.7, len - at));
+        const doorAt = planned && s.part.da != null ? fromStart(s.part.da) : len * (hash(s.seed, 21) < 0.5 ? 0.32 : 0.42);
+        const garageAt = planned && s.part.gx != null && s.part.gz != null
+          ? penAt(s, wall, s.part.gx, s.part.gz, len)
+          : planned && s.part.ga != null ? fromStart(s.part.ga) : len * 0.72;
+        open.push({ at: doorAt, sill: 0.12, w: 1.05, h: Math.min(2.15, Math.max(1.9, y1 - y0 - 0.35)), kind: "door" });
+        if (planned) open.push({ at: garageAt, sill: 0.05, w: Math.min(tract ? 4.4 : 2.8, Math.max(2.4, len * 0.34)), h: Math.min(2.15, Math.max(1.9, y1 - y0 - 0.28)), kind: "garage" });
+        for (const at of [len * 0.14, len * 0.5, len * 0.86]) {
+          if (Math.abs(at - doorAt) > 1.35 && (!planned || Math.abs(at - garageAt) > 2.3)) open.push({ at, sill: 0.9, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.15), kind: "window", shutters: !!look.shutter });
+        }
+      } else if (f === 0 && front && len > 2.2) {
+        open.push({ at: len * 0.5, sill: 0.12, w: 1.05, h: Math.min(2.15, Math.max(1.9, y1 - y0 - 0.35)), kind: "door" });
+        for (const at of [len * 0.22, len * 0.78]) {
+          if (Math.abs(at - len * 0.5) > 1.35) open.push({ at, sill: 0.9, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.15), kind: "window", shutters: !!look.shutter });
+        }
       } else {
         const count = Math.max(1, Math.min(front ? 4 : 3, Math.floor((len - 1.1) / 3.1)));
         for (let k = 0; k < count; k++) {
@@ -496,7 +549,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   }
   const adobeLook = !GETTYSBURG && (LOOK === "adobe" || regionOf(SITE.lat, SITE.lon).look === "adobe");
   const taggedGlass = (s.part.mat || "").includes("glass");
-  const tall = !GETTYSBURG && (kind === "block" || (s.part.n ?? 0) >= 4 || body - y > 13 || ["office", "hotel", "apartments", "commercial"].includes(s.part.c ?? ""));
+  const tall = !GETTYSBURG && (kind === "block" || (s.part.n ?? 0) >= 4 || body - y > 13 || ["office", "hotel", "apartments"].includes(s.part.c ?? ""));
   if (tall && len > 2.4 && !(adobeLook && !taggedGlass)) {
     const floors = Math.max(2, Math.round((body - y) / 3.35));
     const bands: Band[] = [];
@@ -527,7 +580,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     }
     return bands;
   }
-  const shop = !s.hero && (kind === "shop" || !!s.part.sf || !!s.part.shop) && front && s.area > 55 && LOOK !== "adobe" && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : kind !== "house" && kind !== "church" && kind !== "warehouse");
+  const shop = !s.hero && (kind === "shop" || !!s.part.sf || !!s.part.shop) && front && s.area > 55 && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : kind !== "house" && kind !== "church" && kind !== "warehouse");
   const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
   const pitch = s.area > 650 ? 3.4 : 2.35;
@@ -574,13 +627,100 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
 }
 
 /** Fascia sign, porch, canopy posts and steeple cues that make a front read as the real use. */
-function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: number, look: Look): void {
+function mappedSteps(s: Solid, pen: WallPen, at: number): number {
+  const es = s.part.es ?? [];
+  for (let i = 0; i + 2 < es.length; i += 3) {
+    const p = pen.p(at, 0, 0.2);
+    if (Math.hypot(p[0] - es[i], p[2] - es[i + 1]) < 2.2) return es[i + 2];
+  }
+  return 0;
+}
+
+function retailBuilding(s: Solid): boolean {
+  const c = s.part.c ?? "", a = s.part.amenity ?? "";
+  return !!(s.part.shop || s.part.sf || s.part.sb?.length || ["retail", "commercial", "supermarket"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a));
+}
+
+function bayOnPoint(s: Solid, wall: number, x: number, z: number): boolean {
+  const ring = s.ring, p = ring[wall], q = ring[(wall + 1) % ring.length];
+  if (!p || !q) return false;
+  const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+  const t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (z - p[1]) * dz) / L2));
+  return Math.hypot(x - (p[0] + dx * t), z - (p[1] + dz * t)) < 0.7;
+}
+
+function bayOnWall(s: Solid, wall: number): boolean {
+  const ring = s.ring, p = ring[wall], q = ring[(wall + 1) % ring.length];
+  if (!p || !q || !s.part.sb) return false;
+  for (let i = 0; i + 1 < s.part.sb.length; i += 2) {
+    const x = s.part.sb[i], z = s.part.sb[i + 1];
+    const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+    const t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (z - p[1]) * dz) / L2));
+    if (Math.hypot(x - (p[0] + dx * t), z - (p[1] + dz * t)) < 0.7) return true;
+  }
+  return false;
+}
+
+function retailLayout(s: Solid, len: number, front: boolean, body: number, wall: number): Band[] {
+  const y = s.part.g ?? s.part.y;
+  const floors = Math.max(1, Math.round((body - y) / 3.4));
+  const first = floors === 1 ? body - y : Math.min(3.8, (body - y) * 0.48);
+  const bands: Band[] = [];
+  for (let f = 0; f < floors; f++) {
+    const y0 = f === 0 ? y : y + first + ((body - y - first) * (f - 1)) / Math.max(1, floors - 1);
+    const y1 = f === 0 ? y + first : y + first + ((body - y - first) * f) / Math.max(1, floors - 1);
+    const open: Opening[] = [];
+    const bandH = y1 - y0;
+    if (f === 0 && (front || bayOnWall(s, wall)) && len > 3.4) {
+      const bays = bayAts(s, wall, len);
+      const units = Math.max(1, Math.round(len / 7));
+      const spots = bays.length ? bays : Array.from({ length: units }, (_, k) => ((k + 0.5) * len) / units);
+      for (const c of spots) {
+        open.push({ at: c, sill: 0.08, w: 1.15, h: Math.min(2.7, bandH - 0.35), kind: "door", glass: 1 });
+        const side = Math.min(2.2, Math.max(0.9, len / spots.length / 2 - 1.1));
+        for (const d of [-1, 1]) {
+          const at = c + d * (0.85 + side / 2);
+          if (at > 0.6 && at < len - 0.6) open.push({ at, sill: 0.42, w: side, h: Math.min(2.35, bandH - 0.7), kind: "shop" });
+        }
+      }
+    } else if (f > 0) {
+      const count = Math.max(1, Math.min(front ? 5 : 3, Math.floor((len - 1.1) / 3.2)));
+      for (let k = 0; k < count; k++) {
+        const at = (len * (k + 0.5)) / count;
+        open.push({ at, sill: 0.85, w: 1.15, h: Math.min(1.45, bandH - 1.2), kind: "window" });
+      }
+    }
+    bands.push({ y0, y1, open });
+  }
+  return bands;
+}
+
+function bayAts(s: Solid, wall: number, len: number): number[] {
+  const out: number[] = [];
+  const sb = s.part.sb ?? [];
+  for (let i = 0; i + 1 < sb.length; i += 2) {
+    const ring = s.ring, p = ring[wall], q = ring[(wall + 1) % ring.length];
+    if (!p || !q) continue;
+    const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+    const t = Math.max(0, Math.min(1, ((sb[i] - p[0]) * dx + (sb[i + 1] - p[1]) * dz) / L2));
+    if (Math.hypot(sb[i] - (p[0] + dx * t), sb[i + 1] - (p[1] + dz * t)) < 0.7) out.push(penAt(s, wall, sb[i], sb[i + 1], len));
+  }
+  return out.sort((a, b) => a - b);
+}
+
+function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: number, look: Look, wall: number): void {
   const kind = archetype(s);
   const label = (s.part.brand || s.part.name || "").trim();
-  if (kind === "shop" && label && len > 4) {
+    if ((kind === "shop" || retailBuilding(s)) && len > 4) {
     const band = Math.min(0.72, Math.max(0.42, (body - floor) * 0.12));
     pen.block(0.15, body - band - 0.08, len - 0.15, body - 0.06, 0.02, 0.16, look.shop ?? look.trim);
-    pen.sign([label.toUpperCase().slice(0, 22)], len / 2, body - band / 2 - 0.06, Math.min(len - 0.6, 0.22 * label.length + 1.1), band * 0.72, "#1d2a2e", "#f3eee2", false, 0.18);
+    const nameHere = label && s.part.sx != null && s.part.sz != null && bayOnPoint(s, wall, s.part.sx, s.part.sz);
+    if (label && (nameHere || s.part.sx == null)) {
+      const lines = shopSignLines(label);
+      const board = Math.min(len - 0.6, shopSignWidth(lines, len - 0.6));
+      const at = nameHere ? penAt(s, wall, s.part.sx!, s.part.sz!, len) : len / 2;
+      pen.sign(lines, at, body - band / 2 - 0.06, board, Math.max(band * 0.72, lines.length > 1 ? 0.7 : 0.42), "#1d2a2e", "#f3eee2", false, 0.18);
+    }
   }
   if (kind === "house" && len > 4.2) {
     const region = GETTYSBURG ? null : regionOf(SITE.lat, SITE.lon);

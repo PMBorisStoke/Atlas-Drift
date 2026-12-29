@@ -2,7 +2,7 @@
 
 const DB = "atlas-drift-live";
 const STORE = "tiles";
-const VER = 75;
+const VER = 105;
 
 export interface CachedLive {
   key: string;
@@ -23,8 +23,8 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-export function liveKey(lat: number, lon: number): string {
-  return `${lat.toFixed(4)},${lon.toFixed(4)}`;
+export function liveKey(lat: number, lon: number, token = ""): string {
+  return `${lat.toFixed(4)},${lon.toFixed(4)}${token ? ":mly" : ""}`;
 }
 
 export async function readCache(key: string): Promise<CachedLive | null> {

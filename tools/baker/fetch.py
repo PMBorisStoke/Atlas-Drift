@@ -115,7 +115,7 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       way["natural"]({south},{west},{north},{east});
       node["natural"="tree"]({south},{west},{north},{east});
       way["landuse"]({south},{west},{north},{east});
-      node["highway"~"crossing|stop|traffic_signals|street_lamp|give_way"]({south},{west},{north},{east});
+      node["highway"~"crossing|stop|traffic_signals|street_lamp|give_way|turning_circle|turning_loop"]({south},{west},{north},{east});
       node["traffic_sign"]({south},{west},{north},{east});
       node["amenity"~"bench"]({south},{west},{north},{east});
       node["emergency"="fire_hydrant"]({south},{west},{north},{east});
@@ -299,7 +299,7 @@ def arcgis_rings(west: float, south: float, east: float, north: float, url: str,
             "where": "1=1", "f": "geojson", "returnGeometry": "true",
             "geometry": json.dumps({"xmin": west, "ymin": south, "xmax": east, "ymax": north, "spatialReference": {"wkid": 4326}}),
             "geometryType": "esriGeometryEnvelope", "inSR": "4326", "outSR": "4326",
-            "outFields": fields, "resultRecordCount": "2000", "resultOffset": str(page * 2000),
+            "outFields": fields, "resultOffset": str(page * 2000),
         }, timeout=120)
         js = r.json()
         feats = js.get("features") or []

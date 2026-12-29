@@ -143,6 +143,12 @@ export class WallPen {
       return;
     }
     if (q.kind === "door") {
+      if (q.glass) {
+        this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, 1);
+        this.frame(l, s, r, t, 0.07, look.shop ?? look.trim, -deep, 0.05);
+        if (w > 1.2) this.block(l + w / 2 - 0.025, s, l + w / 2 + 0.025, t, -deep, -deep + 0.04, look.shop ?? look.trim);
+        return;
+      }
       const lightH = h > 2.5 ? h - 2.2 : 0;
       const top = t - lightH;
       this.rect(l, s, r, top, look.door, -deep);
@@ -289,12 +295,16 @@ export class WallPen {
   }
 
   /** Steps from the ground up to a door. */
-  stoop(at: number, w: number, sill: number, ground: number): void {
+  stoop(at: number, w: number, sill: number, ground: number, count = 0): void {
     const rise = sill - ground;
-    if (rise < 0.2 || rise > 2.2) return;
-    const n = Math.max(1, Math.round(rise / 0.19)), f = finish(Mat.Concrete, "#aca598");
-    this.block(at - w / 2 - 0.2, ground - 0.6, at + w / 2 + 0.2, sill - 0.02, 0, 0.8, f);
-    for (let i = 1; i < n; i++) this.block(at - w / 2 - 0.1, ground - 0.6, at + w / 2 + 0.1, sill - 0.02 - (rise * i) / n, 0.8 + (i - 1) * 0.28, 0.8 + i * 0.28, f);
+    if (rise < 0.16 || rise > 3.6) return;
+    const n = Math.max(1, count || Math.round(rise / 0.17)), f = finish(Mat.Concrete, "#aca598");
+    this.block(at - w / 2 - 0.18, ground - 0.08, at + w / 2 + 0.18, sill - 0.02, 0.02, 0.42, f);
+    for (let i = 1; i <= n; i++) {
+      const top = sill - (rise * (i - 1)) / n;
+      const out0 = 0.42 + (i - 1) * 0.28, out1 = 0.42 + i * 0.28;
+      this.block(at - w / 2 - 0.12, ground - 0.06, at + w / 2 + 0.12, top - rise / n, out0, out1, f);
+    }
   }
 
   /** Lettering on the wall. */
