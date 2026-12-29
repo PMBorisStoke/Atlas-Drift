@@ -48,11 +48,12 @@ def furniture_of(folder):
 
 
 def check_town(folder):
-    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road")}
+    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house")}
     buildings = 0
     tiles = sorted(glob.glob(os.path.join(folder, "t", "*.bin")))
     if not tiles:
         raise SystemExit(f"no tiles in {folder}")
+    house_parts = []
     for path in tiles:
         meta = read_pack(path)["meta"]
         for b in meta.get("buildings") or []:
@@ -90,6 +91,13 @@ def check_town(folder):
                     issues["party0_skip"] += 0
             if y != y:
                 issues["floating"] += 1
+            cls = b.get("c") or ""
+            area = abs(signed_area(ring))
+            rise = (b.get("e") or 0) - (b.get("y") or 0)
+            if cls in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes") and 80 <= area <= 700 and (b.get("n") or 0) < 3 and rise < 9.2 and not b.get("rf") and (b.get("t") in ("flat", "shed") or (b.get("r") or 0) - (b.get("e") or 0) < 0.7):
+                issues["flat_house"] += 1
+            b["_ring"] = ring
+            house_parts.append(b)
 
     furn = furniture_of(folder)
     rings = furn.get("drive") or []
@@ -142,6 +150,40 @@ def check_town(folder):
                     issues["walk_on_road"] += 1
         except Exception:
             issues["walk_on_road"] += 1
+    homes = furn.get("home") or []
+    if homes and rings:
+        try:
+            from shapely.geometry import Point, Polygon
+            from shapely.ops import unary_union
+            drive_polys = []
+            for ring in rings:
+                drive_polys.append(Polygon(ring["outer"], ring.get("holes") or []).buffer(0) if isinstance(ring, dict) else Polygon(ring).buffer(0))
+            drive = unary_union(drive_polys)
+            home_polys = []
+            for ring in homes:
+                poly = Polygon(ring["outer"]).buffer(0)
+                if poly.is_empty:
+                    continue
+                home_polys.append(poly)
+                if poly.distance(drive) > 0.55:
+                    issues["drive_short"] += 1
+            for i, a in enumerate(home_polys):
+                for b in home_polys[i + 1:]:
+                    if a.intersection(b).area > 0.8:
+                        issues["drive_overlap"] += 1
+            for b in house_parts:
+                if b.get("gx") is None:
+                    continue
+                pt = Point(b["gx"], b["gz"])
+                if b.get("gw") is None or b.get("ga") is None or b.get("da") is None:
+                    issues["drive_no_garage"] += 1
+                elif not home_polys or min(p.distance(pt) for p in home_polys) > 1.3:
+                    issues["drive_no_garage"] += 1
+            for bulb in furn.get("bulbs") or []:
+                if not drive.contains(Point(bulb["x"], bulb["z"])):
+                    issues["drive_short"] += 1
+        except Exception:
+            issues["drive_short"] += 1
     return buildings, issues, len(posts)
 
 

@@ -115,7 +115,7 @@ def overpass(south: float, west: float, north: float, east: float, cache: str) -
       way["natural"]({south},{west},{north},{east});
       node["natural"="tree"]({south},{west},{north},{east});
       way["landuse"]({south},{west},{north},{east});
-      node["highway"~"crossing|stop|traffic_signals|street_lamp|give_way"]({south},{west},{north},{east});
+      node["highway"~"crossing|stop|traffic_signals|street_lamp|give_way|turning_circle|turning_loop"]({south},{west},{north},{east});
       node["traffic_sign"]({south},{west},{north},{east});
       node["amenity"~"bench"]({south},{west},{north},{east});
       node["emergency"="fire_hydrant"]({south},{west},{north},{east});

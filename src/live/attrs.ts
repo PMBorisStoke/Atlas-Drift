@@ -158,6 +158,9 @@ export function inferRoof(b: BuildingAttrs, area: number, h: number, regionRoof:
   const cls = b.cls || "yes";
   if (["commercial", "retail", "apartments", "industrial", "warehouse", "office", "hotel", "school", "roof"].includes(cls) || b.shop || b.office) return "flat";
   if (cls === "church") return "gabled";
+  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes", ""].includes(cls) && (b.n ?? 0) < 3 && h < 12 && area < 700) {
+    return regionRoof === "flat" ? "hip" : regionRoof;
+  }
   if ((b.n ?? 0) >= 3 || h >= 9.5 || area >= 320) return "flat";
   return regionRoof;
 }

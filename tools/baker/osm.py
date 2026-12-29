@@ -52,7 +52,7 @@ def parse(osm: dict, world) -> dict:
 
     roads, buildings, fences, lots, parks, water, woods = [], [], [], [], [], [], []
     marks, lamps, benches, addresses, trees = [], [], [], [], []
-    landmarks, waters, falls, springs, shops = [], [], [], [], []
+    landmarks, waters, falls, springs, shops, circles = [], [], [], [], [], []
 
     for w in ways:
         t = w.get("tags") or {}
@@ -183,6 +183,8 @@ def parse(osm: dict, world) -> dict:
         if not world.contains(Point(x, z)):
             continue
         hw = t.get("highway")
+        if hw in ("turning_circle", "turning_loop"):
+            circles.append({"x": x, "z": z, "r": 12.8})
         if hw == "crossing" or t.get("crossing"):
             marks.append({"kind": "crossing", "x": x, "z": z})
         elif hw == "stop":
@@ -227,7 +229,7 @@ def parse(osm: dict, world) -> dict:
 
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
                 marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees,
-                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops)
+                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops, circles=circles)
 
 
 def spring_kind(t):
@@ -496,6 +498,7 @@ def building_from_tags(ident, g, t, part=False):
             "brand": t.get("brand"), "colour": t.get("building:colour") or t.get("building:facade:colour") or t.get("facade:colour"),
             "roof_colour": t.get("roof:colour"),
             "roof_shape": (t.get("roof:shape") or "").replace("-", "_"),
+            "roof_tagged": bool(t.get("roof:shape")),
             "roof_height": roof_h, "roof_levels": roof_levels, "roof_dir": t.get("roof:direction") or t.get("roof:orientation"),
             "material": t.get("building:material") or t.get("building:facade:material") or t.get("facade:material"),
             "osm_material": t.get("building:material") or t.get("building:facade:material") or t.get("facade:material"),

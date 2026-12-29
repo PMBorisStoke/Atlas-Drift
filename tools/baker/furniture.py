@@ -22,6 +22,8 @@ def bake(parsed, named, out_dir, town=None, walk=None):
     if drive is None or getattr(drive, "is_empty", True):
         bufs = [r["geom"].buffer(r["width"] / 2, cap_style=2, join_style=1) for r in roads]
         drive = unary_union(bufs) if bufs else None
+    if walk is not None and not getattr(walk, "is_empty", True) and drive is not None and not getattr(drive, "is_empty", True):
+        walk = walk.difference(drive.buffer(0.03))
 
     junctions = []
     if tree is not None:
@@ -140,6 +142,8 @@ def bake(parsed, named, out_dir, town=None, walk=None):
         "junctions": junctions, "marks": marks, "lamps": lamps, "benches": benches,
         "landmarks": landmarks, "shops": shops, "thermal": thermal,
         "drive": drive_rings, "walk": walk_rings,
+        "home": [{"outer": np.round(np.array(g.exterior.coords), 2).tolist()} for raw in (parsed.get("home_drives") or []) for g in getattr(raw, "geoms", [raw]) if getattr(g, "geom_type", "") == "Polygon"],
+        "bulbs": [{"x": round(b[0], 2), "z": round(b[1], 2), "r": round(b[2], 2)} for b in (parsed.get("bulbs") or [])],
     }
     json.dump(furniture, open(f"{out_dir}/furniture.json", "w"))
     print("junctions", len(junctions), "marks", len(marks), "lamps", len(lamps))

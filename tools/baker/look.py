@@ -161,6 +161,8 @@ def apply_overture(parsed, overture, look="mixed"):
                 if dst == "material" and look == "adobe" and "glass" in str(best.get("material") or "").lower() and not b.get("material"):
                     continue
                 b[dst] = best[src] if dst != "cls" else overture_class(best.get("cls"), best.get("subtype")) or b.get("cls")
+                if dst == "roof_shape":
+                    b["roof_tagged"] = True
         if best.get("colour") and not b.get("colour"):
             b["colour"] = best["colour"]
             b["wall_colour"] = str(best["colour"]).lstrip("#")
@@ -527,7 +529,8 @@ def infer_building(b, look):
         else:
             b["material"] = "stucco" if look == "adobe" else "wood" if look == "clapboard" else "brick" if look == "brick" else "stucco"
     if not b.get("roof_shape"):
-        b["roof_shape"] = "flat" if cls in ("commercial", "retail", "apartments", "industrial", "warehouse", "office", "hotel", "school") or (b.get("n") or 0) >= 3 or h >= 9.5 else "gabled" if cls == "church" else "hip" if look == "adobe" else "gable"
+        house = cls in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes") and area < 700 and h < 12 and (b.get("n") or 0) < 3
+        b["roof_shape"] = "flat" if (not house) and (cls in ("commercial", "retail", "apartments", "industrial", "warehouse", "office", "hotel", "school") or (b.get("n") or 0) >= 3 or h >= 9.5) else "gabled" if cls == "church" else "hip" if look == "adobe" else "gable"
     if not b.get("win"):
         mat = (b.get("material") or "").lower()
         if look == "adobe" and "glass" not in mat:

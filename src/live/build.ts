@@ -15,6 +15,7 @@ import { applyRoofColours, fetchAerial, sampleGround } from "./imagery";
 import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
+import { bulbsFor, planDrives, type Bulb, type DrivePlan } from "./suburb";
 import type { FenceLine } from "../world/fences";
 import {
   bufferLine, carriagewayHit, centroid, clipOffsetRibbon, closestOnLine, densify, lineLength, offsetPolyline, orient, pointInRing,
@@ -106,6 +107,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
   const lots = rasterLots(parsed, elev, x0, z0, roads.drive);
   stage("Building buildings", 0.72);
   const parts = fitBuildings(parsed, elev, x0, z0, roads, lat, lon);
+  stampDrives(parsed, parts);
   gradeDrives(parsed, parts, elev, x0, z0);
   stage("Placing signs, lamps and trees", 0.82);
   const furniture = await placeFurniture(parsed, roads, elev, x0, z0);
@@ -190,6 +192,10 @@ function rasterRoads(parsed: LiveParsed, elev: { h: Float32Array; cols: number; 
       }
     }
     if (driveable) for (const p of [r.line[0], r.line[r.line.length - 1]]) paint(drive, p[0], p[1], r.width / 2 + 0.6);
+  }
+  for (const bulb of bulbsFor(parsed.roads, parsed.circles ?? [])) {
+    paint(drive, bulb.x, bulb.z, bulb.r);
+    paint(walk, bulb.x, bulb.z, bulb.r + 1.8);
   }
   for (let i = 0; i < walk.length; i++) if (drive[i]) walk[i] = 0;
   return { drive, walk, cols, rows, x0, z0, segs };
@@ -355,19 +361,26 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
     const roofExtra = (b.roofLevels || 0) * 1.6;
     const rawH = b.h || ((b.n || 0) * 3.1 + roofExtra) || typicalHeight(b.cls, area, region);
     const minH = b.minH && b.minH > 0.4 ? b.minH : 0;
-    const h = minH && rawH > minH + 1.4 ? rawH : rawH + minH;
+    let h = minH && rawH > minH + 1.4 ? rawH : rawH + minH;
     const town = wantsFlatRoof(b.cls, area, h, b.n, !!b.shop || !!b.office);
     const shape = (b.roofShape || "").toLowerCase();
-    const taggedPitch = ["gable", "gabled", "hip", "hipped", "pyramidal", "half_hipped", "gambrel", "mansard"].includes(shape);
-    const houseCls = ["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(b.cls) || ((b.cls === "yes" || !b.cls) && area < 460 && h < 10.5 && (b.n ?? 0) < 3);
-    const houseLike = (houseCls && area < 520 && h < 10.5) || (!town && area < 420 && h < 9.6);
-    const pitched = (taggedPitch || (houseLike && shape !== "flat" && shape !== "skillion" && (!shape || shape === region.roofShape || region.roofShape !== "flat"))) && shape !== "flat" && shape !== "skillion";
+    const taggedPitch = !!b.roofTagged && ["gable", "gabled", "hip", "hipped", "pyramidal", "half_hipped", "gambrel", "mansard"].includes(shape);
+    const explicitFlat = !!b.roofTagged && (shape === "flat" || shape === "skillion");
+    const houseCls = ["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(b.cls) || ((b.cls === "yes" || !b.cls) && area < 700 && h < 12 && (b.n ?? 0) < 3);
+    const houseLike = (houseCls && area < 700 && (b.n ?? 0) < 3) || (!town && area < 420 && h < 9.6);
+    // Suburban houses keep a pitched roof unless OSM or Overture explicitly tags a flat roof.
+    const pitched = !explicitFlat && (taggedPitch || houseLike || (houseCls && shape !== "flat" && shape !== "skillion") || (houseCls && !b.roofTagged));
+    if (houseLike && !explicitFlat) {
+      const floors = (b.n ?? 0) >= 2 || h >= 6.3 ? 2 : 1;
+      h = Math.max(h, floors === 2 ? 7.6 : 5.4);
+    }
     const hip = pitched && (shape.startsWith("hip") || shape === "pyramidal" || shape === "half_hipped" || (!taggedPitch && region.roofShape === "hip" && !(region.id === "socal" && Math.abs(hashId(b.id)) % 5 === 0)));
     const shortSpan = shortSpanOf(ring);
     const riseCap = b.roofHeight && b.roofHeight > 0.6 ? b.roofHeight : Math.max(houseLike ? 2.2 : 1.5, Math.min(houseLike ? 3.4 : 3.4, shortSpan * (houseLike ? 0.36 : 0.22)));
-    const wallH = pitched ? Math.max(minH + 2.6, houseLike ? h - riseCap : h * 0.78) : h;
+    const floors = (b.n ?? 0) >= 2 || h >= 6.3 ? 2 : 1;
+    const wallH = pitched ? Math.max(minH + (houseLike ? (floors === 2 ? 6.1 : 3.15) : 2.6), houseLike ? h - riseCap : h * 0.78) : h;
     const e = base + wallH;
-    const r = base + (pitched ? Math.max(wallH + 0.8, h) : h);
+    const r = base + (pitched ? Math.max(wallH + (houseLike ? 1.8 : 0.8), h) : h);
     const f: number[] = [];
     for (let i = 0; i < ring.length; i++) {
       const p = ring[i], q = ring[(i + 1) % ring.length];
@@ -390,6 +403,7 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
       c: b.cls, name: b.name, brand: b.brand, amenity: b.amenity, shop: b.shop || b.amenity || b.storefront ? 1 : 0,
       mat: b.material, wc: hex(b.colour), rc: hex(b.roofColour), n: b.n ?? undefined, office: b.office, cuisine: b.cuisine,
       rm: b.roofMaterial, win: b.win, sf: b.storefront ? 1 : 0, mh: minH || undefined,
+      rf: explicitFlat ? 1 : undefined,
     };
     if (minH) part.g = round2(base + minH);
     if (b.holes.length) part.h = b.holes.map((hole) => orient(hole, false).flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]));
@@ -417,8 +431,8 @@ function typicalHeight(cls: string, area: number, region: RegionStyle): number {
 function wantsFlatRoof(cls: string, area: number, h: number, n: number | null, shop: boolean): boolean {
   if (["commercial", "retail", "apartments", "industrial", "warehouse", "school", "church", "roof", "office", "hotel"].includes(cls) || shop) return true;
   if (["shed", "garage", "garages"].includes(cls)) return false;
-  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(cls) && area < 520 && h < 10.5) return false;
-  if ((cls === "yes" || cls === "" || !cls) && area < 460 && h < 10.5 && (n ?? 0) < 3) return false;
+  if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace"].includes(cls) && area < 700 && h < 12 && (n ?? 0) < 3) return false;
+  if ((cls === "yes" || cls === "" || !cls) && area < 700 && h < 12 && (n ?? 0) < 3) return false;
   if ((n ?? 0) >= 3 || h >= 8.4 || area >= 280) return true;
   return false;
 }
@@ -834,24 +848,31 @@ function packWorld(
         if (roads.drive[k]) punch = 1;
       }
     }
-    if (!punch && homeDrives.some((line) => closestOnLine(x0 + i * STEP, z0 + j * STEP, line).d < 3.6)) punch = 1;
+    // A 2 m terrain quad is hidden only when all four corners are punched. Driveway
+    // pavement is about 1.6 m half-width, so the punch has to reach past the quad diagonal
+    // or the yard lip covers the curb mouth. The grass skirt fills the punched margin.
+    let duck = 0;
+    const driveD = homeDrives.reduce((best, line) => Math.min(best, closestOnLine(x0 + i * STEP, z0 + j * STEP, line).d), 99);
+    // Hide every 2 m quad the driveway crosses, including the flared mouth, so the yard lip cannot saw through the pavement.
+    if (!duck && driveD < 2.6) duck = 2;
     // Hide the terrain skirt between a sidewalk and a nearby wall so a steep block cannot show a gray slab.
     if (!punch) {
       const x = x0 + i * STEP, z = z0 + j * STEP;
       const nearWall = parts.some((p) => {
         const ring = ringOf(p);
-        return ring.some((q, n) => closestOnLine(x, z, [q, ring[(n + 1) % ring.length]]).d < 5.2);
+        return ring.some((q, n) => closestOnLine(x, z, [q, ring[(n + 1) % ring.length]]).d < 2.4);
       });
-      if (nearWall) {
+      const besideDrive = homeDrives.some((line) => closestOnLine(x, z, line).d < 6.2);
+      if (nearWall && !besideDrive) {
         const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway");
         if (drives.some((r) => {
           const walk = Math.max(r.sidewalkLeft, r.sidewalkRight, r.walk ? r.sidewalk : 0, 1.5);
           const d = closestOnLine(x, z, r.line).d;
-          return d > r.width / 2 - 0.2 && d < r.width / 2 + walk + 7.5;
+          return d > r.width / 2 - 0.2 && d < r.width / 2 + walk + 2.2;
         })) punch = 1;
       }
     }
-    cover[k0] = punch ? 1 : hit ? 2 : 0;
+    cover[k0] = punch ? 1 : (duck || hit) ? 2 : 0;
   }
   const colour = colourGrid(lat, lon, elev, x0, z0, parsed, maps, aerial);
 
@@ -1051,7 +1072,7 @@ function gradeDrives(parsed: LiveParsed, parts: Part[], elev: { h: Float32Array;
   const streets = parsed.roads.filter((r) => DRIVE.has(r.kind) && r.service !== "driveway" && !r.bridge && r.layer === 0);
   for (const r of parsed.roads) {
     if (r.service !== "driveway" || r.line.length < 2) continue;
-    const line = extendDriveToCurb(r, streets);
+    const line = extendDriveToCurb(r, streets, suburbBulbs(parsed));
     const a = line[0], b = line[line.length - 1];
     const streetEnd = streets.reduce((best, road) => {
       const da = closestOnLine(a[0], a[1], road.line).d, db = closestOnLine(b[0], b[1], road.line).d;
@@ -1063,13 +1084,10 @@ function gradeDrives(parsed: LiveParsed, parts: Part[], elev: { h: Float32Array;
     const houseY = Math.max(streetY, heightAt(elev, x0, z0, house[0], house[1]));
     gradeDriveLine(elev, x0, z0, curb, house, streetY, houseY);
   }
-  const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway" && r.kind !== "pedestrian");
-  for (const part of parts) {
-    for (const spec of drivewaySpecs(part, drives)) {
-      const streetY = heightAt(elev, x0, z0, spec.hit.x, spec.hit.z);
-      const houseY = Math.max(streetY, heightAt(elev, x0, z0, spec.edge[0], spec.edge[1]));
-      gradeDriveLine(elev, x0, z0, spec.apron, spec.edge, streetY, houseY);
-    }
+  for (const spec of plannedDrives(parsed, parts)) {
+    const streetY = heightAt(elev, x0, z0, spec.curb[0], spec.curb[1]);
+    const houseY = Math.max(streetY, heightAt(elev, x0, z0, spec.edge[0], spec.edge[1]));
+    gradeDriveLine(elev, x0, z0, spec.apron, spec.edge, streetY, houseY);
   }
 }
 
@@ -1139,14 +1157,16 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
   const drives = driveRoadsOf(parsed);
   const driveLines = drivewayLines(parsed, parts, drives);
   const blocked = (x: number, z: number) => carriagewayHit(x, z, drives, 0.04);
-  const onDrive = (x: number, z: number) => driveLines.some((line) => closestOnLine(x, z, line).d < 2.55);
+  const onDrive = (x: number, z: number) => driveLines.some((line) => closestOnLine(x, z, line).d < 2.9);
   const inBuilding = (x: number, z: number) => parts.some((p) => pointInRing(x, z, ringOf(p))) || parsed.buildings.some((b) => pointInRing(x, z, b.ring));
   const corners: { inner: XY; outer: XY }[] = [];
   const generated: XY[][] = [];
   for (const r of parsed.roads) {
     if ((DRIVE.has(r.kind) || r.kind === "pedestrian") && !r.bridge && r.layer === 0) {
       const driveway = r.service === "driveway" || r.service === "parking_aisle";
-      const line = driveway ? extendDriveToCurb(r, drives) : r.line;
+      const line = driveway ? extendDriveToCurb(r, drives, suburbBulbs(parsed)) : r.line;
+      // Planned house drives replace mapped driveway stubs so a short OSM line cannot stop in the yard.
+      if (driveway && r.service === "driveway" && parts.some((p) => p.gx != null && line.some((q) => Math.hypot(q[0] - p.gx!, q[1] - p.gz!) < 8))) continue;
       emitStrip(sheet, line, -Math.max(1.45, r.width / 2), Math.max(1.45, r.width / 2), elev, x0, z0, driveway ? 0.22 : ROAD_Z, driveway ? rgb8("#c2bbb0") : COL.road, driveway ? LAYER.concrete : LAYER.asphalt, inBuilding);
       if (!driveway && r.markings) emitLaneMarks(sheet, r, elev, x0, z0);
       if (r.walkLeft && r.sidewalkLeft > 0.4) {
@@ -1160,9 +1180,11 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
       if (r.separate) fillSeparateWalk(sheet, r, parsed, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, corners, generated, inBuilding);
     }
   }
+  emitBulbs(sheet, parsed, elev, x0, z0, plannedDrives(parsed, parts));
   emitWallWalks(sheet, parsed, parts, elev, x0, z0, drives);
   emitYards(sheet, parts, parsed, elev, x0, z0, (x, z) => blocked(x, z) || onDrive(x, z));
   emitDriveways(sheet, parsed, parts, elev, x0, z0);
+  emitDriveAprons(sheet, parsed, parts, elev, x0, z0);
   const drawnCross: XY[] = [];
   const walkGrade = (p: XY) => nearestWalkY(p, drives, elev, x0, z0);
   const inWalkCorridor = (x: number, z: number) => drives.some((road) => {
@@ -1501,16 +1523,57 @@ function yardColour(x: number, z: number): [number, number, number] {
   return rgb8("#547a34");
 }
 
+function suburbBulbs(parsed: LiveParsed): Bulb[] {
+  return bulbsFor(parsed.roads, parsed.circles ?? []);
+}
+
+function plannedDrives(parsed: LiveParsed, parts: Part[]): DrivePlan[] {
+  return planDrives(parts.map((p) => ({ id: p.id, ring: ringOf(p), cls: p.c })), parsed.roads, suburbBulbs(parsed));
+}
+
+function stampDrives(parsed: LiveParsed, parts: Part[]): void {
+  const plans = plannedDrives(parsed, parts);
+  for (const part of parts) {
+    const plan = plans.find((d) => d.id === part.id);
+    if (!plan) continue;
+    part.gw = plan.wall;
+    part.ga = Math.round(plan.garageAt * 100) / 100;
+    part.da = Math.round(plan.doorAt * 100) / 100;
+    part.gx = Math.round(plan.edge[0] * 100) / 100;
+    part.gz = Math.round(plan.edge[1] * 100) / 100;
+    if (part.f[plan.wall * 3] !== undefined) part.f[plan.wall * 3] = 1;
+  }
+  const streets = driveRoadsOf(parsed).filter((r) => r.service !== "driveway");
+  for (const part of parts) {
+    const ring = ringOf(part);
+    const area = ringArea(ring);
+    if (area < 70 || area > 700 || (part.n ?? 0) >= 3) continue;
+    if (part.f.some((v, i) => i % 3 === 0 && v === 1)) continue;
+    let best = -1, bestD = 99;
+    for (let i = 0; i < ring.length; i++) {
+      const p = ring[i], q = ring[(i + 1) % ring.length];
+      const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2;
+      for (const road of streets) {
+        const d = closestOnLine(mx, mz, road.line).d;
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      for (const bulb of suburbBulbs(parsed)) {
+        const d = Math.abs(Math.hypot(mx - bulb.x, mz - bulb.z) - bulb.r);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+    }
+    if (best >= 0 && part.f[best * 3] !== undefined) part.f[best * 3] = 1;
+  }
+}
+
 function drivewayLines(parsed: LiveParsed, parts: Part[], drives: LiveRoad[]): XY[][] {
   const lines: XY[][] = [];
   for (const r of parsed.roads) {
     if (r.service === "driveway" && r.line.length >= 2) {
-      lines.push(extendDriveToCurb(r, drives));
+      lines.push(extendDriveToCurb(r, drives, suburbBulbs(parsed)));
     }
   }
-  for (const part of parts) {
-    for (const spec of drivewaySpecs(part, drives)) lines.push([spec.apron, spec.curb, spec.edge]);
-  }
+  for (const plan of plannedDrives(parsed, parts)) lines.push([plan.apron, plan.curb, plan.edge]);
   return lines;
 }
 
@@ -1565,6 +1628,8 @@ function drivewaySpecs(part: Part, drives: LiveRoad[]): { best: LiveRoad; hit: {
 
 function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, blocked: (x: number, z: number) => boolean): void {
   const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway" && r.kind !== "pedestrian");
+  const home = drivewayLines(parsed, parts, drives);
+  const onDrive = (x: number, z: number) => home.some((line) => closestOnLine(x, z, line).d < 5.4);
   for (const part of parts) {
     const ring = ringOf(part);
     const area = ringArea(ring);
@@ -1586,7 +1651,7 @@ function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: F
       [c[0] + uz * 7.1, c[1] - ux * 7.1],
     ];
     for (const [x, z] of spots) {
-      if (blocked(x, z) || pointInRing(x, z, ring)) continue;
+      if (blocked(x, z) || pointInRing(x, z, ring) || onDrive(x, z)) continue;
       const s = 4.4;
       const col = yardColour(x, z);
       const s2 = s * (0.95 + (Math.abs(Math.sin(x * 0.3 + z * 0.2)) * 0.4));
@@ -1602,8 +1667,8 @@ function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: F
   }
 }
 
-function extendDriveToCurb(road: LiveRoad, drives: LiveRoad[]): XY[] {
-  if (road.line.length < 2 || !drives.length) return road.line;
+function extendDriveToCurb(road: LiveRoad, drives: LiveRoad[], bulbs: Bulb[] = []): XY[] {
+  if (road.line.length < 2 || (!drives.length && !bulbs.length)) return road.line;
   const ends = [0, road.line.length - 1];
   let bestI = 0, bestD = 99, hit = { x: 0, z: 0, d: 99, tx: 1, tz: 0 }, street: LiveRoad | null = null;
   for (const i of ends) {
@@ -1614,10 +1679,19 @@ function extendDriveToCurb(road: LiveRoad, drives: LiveRoad[]): XY[] {
       if (h.d < bestD) { bestD = h.d; bestI = i; hit = h; street = r; }
     }
   }
-  if (!street || bestD < street.width / 2 - 0.4 || bestD > 42) return road.line;
   const p = road.line[bestI];
-  const dx = p[0] - hit.x, dz = p[1] - hit.z, L = Math.hypot(dx, dz) || 1;
-      const curb: XY = [hit.x + (dx / L) * (street.width / 2 - 0.12), hit.z + (dz / L) * (street.width / 2 - 0.12)];
+  let curb: XY | null = null;
+  for (const bulb of bulbs) {
+    const dx = p[0] - bulb.x, dz = p[1] - bulb.z, L = Math.hypot(dx, dz) || 1;
+    if (L < bulb.r - 0.2 || L > bulb.r + 42) continue;
+    const candidate: XY = [bulb.x + (dx / L) * (bulb.r - 0.15), bulb.z + (dz / L) * (bulb.r - 0.15)];
+    if (!curb || Math.hypot(p[0] - candidate[0], p[1] - candidate[1]) < Math.hypot(p[0] - curb[0], p[1] - curb[1])) curb = candidate;
+  }
+  if (!curb) {
+    if (!street || bestD < street.width / 2 - 0.4 || bestD > 42) return road.line;
+    const dx = p[0] - hit.x, dz = p[1] - hit.z, L = Math.hypot(dx, dz) || 1;
+    curb = [hit.x + (dx / L) * (street.width / 2 - 0.12), hit.z + (dz / L) * (street.width / 2 - 0.12)];
+  }
   return bestI === 0 ? [curb, ...road.line] : [...road.line, curb];
 }
 
@@ -1655,6 +1729,7 @@ function emitWallWalks(
         const i1: XY = [h1.x + (w1[0] - h1.x) / Math.max(h1.d, 0.01) * inner, h1.z + (w1[1] - h1.z) / Math.max(h1.d, 0.01) * inner];
         const cx = (w0[0] + w1[0] + i0[0] + i1[0]) / 4, cz = (w0[1] + w1[1] + i0[1] + i1[1]) / 4;
         if (onDrive(cx, cz)) continue;
+        if (suburbBulbs(parsed).some((b) => Math.hypot(cx - b.x, cz - b.z) < b.r + 2.1)) continue;
         const yRoad0 = heightAt(elev, x0, z0, h0.x, h0.z);
         const yRoad1 = heightAt(elev, x0, z0, h1.x, h1.z);
         const yWall0 = heightAt(elev, x0, z0, w0[0], w0[1]);
@@ -1670,51 +1745,90 @@ function emitWallWalks(
   }
 }
 
+function emitBulbs(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, drives: DrivePlan[]): void {
+  for (const bulb of suburbBulbs(parsed)) {
+    const y = heightAt(elev, x0, z0, bulb.x, bulb.z) + ROAD_Z;
+    const segs = 36;
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+      const p0: XY = [bulb.x + Math.cos(a0) * bulb.r, bulb.z + Math.sin(a0) * bulb.r];
+      const p1: XY = [bulb.x + Math.cos(a1) * bulb.r, bulb.z + Math.sin(a1) * bulb.r];
+      upTri(sheet, [bulb.x, bulb.z], y, p0, y, p1, y, COL.road, LAYER.asphalt);
+      const midX = bulb.x + Math.cos((a0 + a1) / 2) * (bulb.r + 0.12);
+      const midZ = bulb.z + Math.sin((a0 + a1) / 2) * (bulb.r + 0.12);
+      if (drives.some((d) => closestOnLine(midX, midZ, [d.apron, d.curb, d.edge]).d < d.half + 0.18)) continue;
+      const c0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 0.24), bulb.z + Math.sin(a0) * (bulb.r + 0.24)];
+      const c1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 0.24), bulb.z + Math.sin(a1) * (bulb.r + 0.24)];
+      const yWalk = y - ROAD_Z + WALK_Z + 0.02;
+      upTri(sheet, p0, yWalk, c0, yWalk, p1, yWalk, COL.curb, LAYER.concrete);
+      upTri(sheet, c0, yWalk, c1, yWalk, p1, yWalk, COL.curb, LAYER.concrete);
+      sheet.tri(p0[0], y, p0[1], p1[0], y, p1[1], p1[0], yWalk, p1[1], COL.curb, LAYER.concrete);
+      sheet.tri(p0[0], y, p0[1], p1[0], yWalk, p1[1], p0[0], yWalk, p0[1], COL.curb, LAYER.concrete);
+      const s0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 1.55), bulb.z + Math.sin(a0) * (bulb.r + 1.55)];
+      const s1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 1.55), bulb.z + Math.sin(a1) * (bulb.r + 1.55)];
+      const walkX = bulb.x + Math.cos((a0 + a1) / 2) * (bulb.r + 0.9);
+      const walkZ = bulb.z + Math.sin((a0 + a1) / 2) * (bulb.r + 0.9);
+      if (drives.some((d) => closestOnLine(walkX, walkZ, [d.apron, d.curb, d.edge]).d < d.half + 0.22)) continue;
+      upTri(sheet, c0, yWalk, s0, yWalk, c1, yWalk, COL.walk, LAYER.concrete);
+      upTri(sheet, s0, yWalk, s1, yWalk, c1, yWalk, COL.walk, LAYER.concrete);
+    }
+  }
+}
+
 function emitDriveways(sheet: Sheet, parsed: LiveParsed, parts: Part[], elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
   const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway" && r.kind !== "pedestrian");
   if (!drives.length) return;
-  for (const part of parts) {
-    for (const spec of drivewaySpecs(part, drives)) {
-      const { hit, edge, curb, apron } = spec;
-      const dx = edge[0] - hit.x, dz = edge[1] - hit.z, L = Math.hypot(dx, dz) || 1;
-      const ux = dx / L, uz = dz / L;
-      const yRoad = heightAt(elev, x0, z0, hit.x, hit.z);
-      const yHouse = Math.max(yRoad, heightAt(elev, x0, z0, edge[0], edge[1]));
-      const span = Math.hypot(edge[0] - apron[0], edge[1] - apron[1]) || 1;
-      const pts = densify([apron, curb, edge], 1.05);
-      const yAt = (p: XY) => {
-        const t = Math.min(1, Math.hypot(p[0] - apron[0], p[1] - apron[1]) / Math.max(span, 1));
-        const ground = heightAt(elev, x0, z0, p[0], p[1]);
-        const grade = yRoad + (yHouse - yRoad) * t;
-        const apronY = yRoad + WALK_Z + 0.06;
-        // Meet the curb apron, then rise with the yard while staying above the terrain and yard patches.
-        if (t < 0.22) return apronY + (Math.max(ground, grade) + 0.28 - apronY) * (t / 0.22);
-        return Math.max(ground, grade) + 0.28;
-      };
-      const halfAt = (p: XY) => {
-        const t = Math.min(1, Math.hypot(p[0] - apron[0], p[1] - apron[1]) / Math.max(span, 1));
-        return t < 0.18 ? 2.35 - t * 2.2 : 1.95;
-      };
-      for (let i = 0; i < pts.length - 1; i++) {
-        const a0 = pts[i], a1 = pts[i + 1];
-        const h0 = halfAt(a0), h1 = halfAt(a1);
-        const left0: XY = [a0[0] + uz * h0, a0[1] - ux * h0], right0: XY = [a0[0] - uz * h0, a0[1] + ux * h0];
-        const left1: XY = [a1[0] + uz * h1, a1[1] - ux * h1], right1: XY = [a1[0] - uz * h1, a1[1] + ux * h1];
-        upTri(sheet, left0, yAt(a0), right0, yAt(a0), right1, yAt(a1), rgb8("#c2bbb0"), LAYER.concrete);
-        upTri(sheet, left0, yAt(a0), right1, yAt(a1), left1, yAt(a1), rgb8("#c2bbb0"), LAYER.concrete);
-      }
-      for (const p of pts) {
-        const y = yAt(p);
-        const i0 = Math.round((p[0] - x0) / STEP), j0 = Math.round((p[1] - z0) / STEP);
-        for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) {
-          const i = i0 + di, j = j0 + dj;
-          if (i < 1 || j < 1 || i >= elev.cols - 1 || j >= elev.rows - 1) continue;
-          const gx = x0 + i * STEP, gz = z0 + j * STEP;
-          if (Math.hypot(gx - p[0], gz - p[1]) > 4.2) continue;
-          elev.h[j * elev.cols + i] = Math.min(elev.h[j * elev.cols + i], y - 0.16);
-        }
+  for (const spec of plannedDrives(parsed, parts)) {
+    const { edge, curb } = spec;
+    const dx = edge[0] - curb[0], dz = edge[1] - curb[1], L = Math.hypot(dx, dz) || 1;
+    const ux = dx / L, uz = dz / L;
+    const yRoad = heightAt(elev, x0, z0, curb[0], curb[1]);
+    const yHouse = Math.max(yRoad, heightAt(elev, x0, z0, edge[0], edge[1]));
+    const mouth: XY = [curb[0] - ux * 0.7, curb[1] - uz * 0.7];
+    const neck: XY = [curb[0] + ux * Math.min(2.2, L * 0.28), curb[1] + uz * Math.min(2.2, L * 0.28)];
+    const yAt = (p: XY, along: number) => {
+      const t = Math.max(0, Math.min(1, along / Math.max(L, 1)));
+      const ground = heightAt(elev, x0, z0, p[0], p[1]);
+      const grade = yRoad + (yHouse - yRoad) * t;
+      return Math.max(yRoad + WALK_Z + 0.06, Math.max(ground, grade) + 0.14);
+    };
+    const strip = (a: XY, b: XY, ha: number, hb: number, ya: number, yb: number) => {
+      const left0: XY = [a[0] + uz * ha, a[1] - ux * ha], right0: XY = [a[0] - uz * ha, a[1] + ux * ha];
+      const left1: XY = [b[0] + uz * hb, b[1] - ux * hb], right1: XY = [b[0] - uz * hb, b[1] + ux * hb];
+      upTri(sheet, left0, ya, right0, ya, right1, yb, rgb8("#c2bbb0"), LAYER.concrete);
+      upTri(sheet, left0, ya, right1, yb, left1, yb, rgb8("#c2bbb0"), LAYER.concrete);
+    };
+    const mouthHalf = spec.half + 0.55;
+    strip(mouth, neck, mouthHalf, spec.half, yAt(mouth, -0.7), yAt(neck, Math.min(2.2, L * 0.28)));
+    strip(neck, edge, spec.half, spec.half, yAt(neck, Math.min(2.2, L * 0.28)), yAt(edge, L));
+    for (const p of [mouth, curb, neck, edge]) {
+      const y = yAt(p, Math.hypot(p[0] - curb[0], p[1] - curb[1]));
+      const i0 = Math.round((p[0] - x0) / STEP), j0 = Math.round((p[1] - z0) / STEP);
+      for (let dj = -3; dj <= 3; dj++) for (let di = -3; di <= 3; di++) {
+        const i = i0 + di, j = j0 + dj;
+        if (i < 1 || j < 1 || i >= elev.cols - 1 || j >= elev.rows - 1) continue;
+        const gx = x0 + i * STEP, gz = z0 + j * STEP;
+        if (closestOnLine(gx, gz, [mouth, edge]).d > spec.half + 0.85) continue;
+        elev.h[j * elev.cols + i] = Math.min(elev.h[j * elev.cols + i], y - 0.1);
       }
     }
+  }
+}
+
+function emitDriveAprons(sheet: Sheet, parsed: LiveParsed, parts: Part[], elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
+  for (const spec of plannedDrives(parsed, parts)) {
+    const dx = spec.edge[0] - spec.curb[0], dz = spec.edge[1] - spec.curb[1], L = Math.hypot(dx, dz) || 1;
+    const ux = dx / L, uz = dz / L;
+    const half = spec.half + 0.7;
+    const y = Math.max(heightAt(elev, x0, z0, spec.curb[0], spec.curb[1]) + WALK_Z + 0.07, heightAt(elev, x0, z0, spec.curb[0], spec.curb[1]) + 0.16);
+    const inner: XY = [spec.curb[0] - ux * 0.7, spec.curb[1] - uz * 0.7];
+    const outer: XY = [spec.curb[0] + ux * 1.7, spec.curb[1] + uz * 1.7];
+    const il: XY = [inner[0] + uz * half, inner[1] - ux * half];
+    const ir: XY = [inner[0] - uz * half, inner[1] + ux * half];
+    const ol: XY = [outer[0] + uz * (spec.half + 0.15), outer[1] - ux * (spec.half + 0.15)];
+    const or: XY = [outer[0] - uz * (spec.half + 0.15), outer[1] + ux * (spec.half + 0.15)];
+    upTri(sheet, il, y, ir, y, or, y, rgb8("#c2bbb0"), LAYER.concrete);
+    upTri(sheet, il, y, or, y, ol, y, rgb8("#c2bbb0"), LAYER.concrete);
   }
 }
 

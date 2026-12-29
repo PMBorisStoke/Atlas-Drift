@@ -17,7 +17,9 @@ export interface Part {
   /** courtyard rings, clockwise, each a flat `[x, z, …]` in centimetres */ h?: number[][];
   /** wall colour sampled at bake time */ wc?: string; mat?: string; shop?: number;
   brand?: string; amenity?: string; office?: string; cuisine?: string;
-  /** roof material, window pattern, storefront, and part base height above ground */ rm?: string; win?: string; sf?: number; mh?: number;
+  /** roof material, window pattern, storefront, and part base height above ground */   rm?: string; win?: string; sf?: number; mh?: number;
+  /** Garage wall index, garage centre and front-door centre along that wall, in metres. */ gw?: number; ga?: number; da?: number; gx?: number; gz?: number;
+  /** Explicit flat roof tag, kept so inferred suburban houses are not flattened. */ rf?: number;
 }
 
 export interface Solid {
@@ -177,9 +179,21 @@ function orientRing(ring: V2[], f: number[] | undefined, ccw: boolean): { ring: 
 
 /** Every roof here is the lower envelope of a few planes: y = min(a·x + b·z + c). */
 function solid(part: Part): Solid {
-  const oriented = orientRing(ringOf(part.p), part.f, true);
+  const raw = ringOf(part.p);
+  const oriented = orientRing(raw, part.f, true);
   const ring = oriented.ring;
-  if (oriented.f) part = { ...part, f: oriented.f };
+  if (oriented.ring !== raw) {
+    const n = raw.length;
+    const gw = part.gw == null ? undefined : (n - 2 - part.gw + n) % n;
+    let ga = part.ga, da = part.da;
+    if (part.gw != null && (ga != null || da != null)) {
+      const p = raw[part.gw], q = raw[(part.gw + 1) % n];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (ga != null) ga = len - ga;
+      if (da != null) da = len - da;
+    }
+    part = { ...part, f: oriented.f ?? part.f, gw, ga, da };
+  } else if (oriented.f) part = { ...part, f: oriented.f };
   const holes: V2[][] = [];
   const holeF: number[] = [];
   let fOff = ring.length * 3;
@@ -334,7 +348,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     if ((from > part.y + 1 && !spec) || len < 1.6) pen.rect(0, from, len, body, look.wall);
     else {
       info.top = body;
-      const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground);
+      const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground, i);
       pen.rect(0, y0, len, bands[0]?.y0 ?? body, look.base ?? look.wall);
       for (const b of bands) pen.band(b, look);
       if (!spec && near) for (const b of bands) for (const o of b.open) if (o.kind === "door") pen.stoop(o.at, o.w, b.y0 + o.sill, ground);
@@ -448,8 +462,17 @@ const usableWall = (hex: string) => {
   return lum > 0.12 && lum < 0.86;
 };
 
+/** Distance along a wall as WallPen draws it: origin at the wall end, running back toward the start. */
+function penAt(s: Solid, wall: number, x: number, z: number, len: number): number {
+  const ring = s.ring, p = ring[wall], q = ring[(wall + 1) % ring.length];
+  if (!p || !q) return len * 0.72;
+  const dx = p[0] - q[0], dz = p[1] - q[1], L2 = dx * dx + dz * dz || 1;
+  const t = Math.max(0, Math.min(1, ((x - q[0]) * dx + (z - q[1]) * dz) / L2));
+  return Math.max(0.7, Math.min(len - 0.7, t * len));
+}
+
 /** Windows and doors for buildings without a facade of their own yet, sized from the real wall. */
-function layout(s: Solid, look: Look, len: number, front: boolean, h: number, body: number, seed: number, shedSize: boolean, ground: number): Band[] {
+function layout(s: Solid, look: Look, len: number, front: boolean, h: number, body: number, seed: number, shedSize: boolean, ground: number, wall = -1): Band[] {
   const y = s.part.g ?? s.part.y;
   /** How far the ground at this wall stands above the floor inside; negative where the land falls away. */
   const up = ground - y;
@@ -478,11 +501,31 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
       const y0 = y + ((body - y) * f) / floors;
       const y1 = y + ((body - y) * (f + 1)) / floors;
       const open: Opening[] = [];
-      if (f === 0 && front && len > 4) {
-        const doorAt = len * (hash(s.seed, 21) < 0.5 ? 0.32 : 0.42);
-        open.push({ at: doorAt, sill: 0.12, w: 1.05, h: 2.15, kind: "door" });
-        if (len > (tract ? 6.2 : 7.4)) open.push({ at: len * 0.76, sill: 0.05, w: Math.min(tract ? 4.6 : 2.6, len * (tract ? 0.38 : 0.28)), h: 2.15, kind: "garage" });
-        for (const at of [len * 0.16, len * 0.52]) if (Math.abs(at - doorAt) > 1.35 && Math.abs(at - len * 0.76) > 1.6) open.push({ at, sill: 0.9, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.15), kind: "window", shutters: !!look.shutter });
+      const garageHere = s.part.gx != null && s.part.gz != null && (() => {
+        const ring = s.ring, p = ring[wall], q = ring[(wall + 1) % ring.length];
+        if (!p || !q) return false;
+        const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+        const t = Math.max(0, Math.min(1, ((s.part.gx! - p[0]) * dx + (s.part.gz! - p[1]) * dz) / L2));
+        return Math.hypot(s.part.gx! - (p[0] + dx * t), s.part.gz! - (p[1] + dz * t)) < 0.8;
+      })();
+      if (f === 0 && (front || s.part.gw === wall || garageHere) && len > 3.4) {
+        const planned = s.part.gw === wall || garageHere;
+        // WallPen measures openings from the wall end; driveway plans measure from the wall start.
+        const fromStart = (at: number) => Math.max(0.7, Math.min(len - 0.7, len - at));
+        const doorAt = planned && s.part.da != null ? fromStart(s.part.da) : len * (hash(s.seed, 21) < 0.5 ? 0.32 : 0.42);
+        const garageAt = planned && s.part.gx != null && s.part.gz != null
+          ? penAt(s, wall, s.part.gx, s.part.gz, len)
+          : planned && s.part.ga != null ? fromStart(s.part.ga) : len * 0.72;
+        open.push({ at: doorAt, sill: 0.12, w: 1.05, h: Math.min(2.15, Math.max(1.9, y1 - y0 - 0.35)), kind: "door" });
+        if (planned) open.push({ at: garageAt, sill: 0.05, w: Math.min(tract ? 4.4 : 2.8, Math.max(2.4, len * 0.34)), h: Math.min(2.15, Math.max(1.9, y1 - y0 - 0.28)), kind: "garage" });
+        for (const at of [len * 0.14, len * 0.5, len * 0.86]) {
+          if (Math.abs(at - doorAt) > 1.35 && (!planned || Math.abs(at - garageAt) > 2.3)) open.push({ at, sill: 0.9, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.15), kind: "window", shutters: !!look.shutter });
+        }
+      } else if (f === 0 && front && len > 2.2) {
+        open.push({ at: len * 0.5, sill: 0.12, w: 1.05, h: Math.min(2.15, Math.max(1.9, y1 - y0 - 0.35)), kind: "door" });
+        for (const at of [len * 0.22, len * 0.78]) {
+          if (Math.abs(at - len * 0.5) > 1.35) open.push({ at, sill: 0.9, w: look.winW, h: Math.min(look.winH, y1 - y0 - 1.15), kind: "window", shutters: !!look.shutter });
+        }
       } else {
         const count = Math.max(1, Math.min(front ? 4 : 3, Math.floor((len - 1.1) / 3.1)));
         for (let k = 0; k < count; k++) {

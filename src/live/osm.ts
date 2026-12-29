@@ -27,7 +27,7 @@ export interface LiveBuilding {
   id: string; ring: XY[]; holes: XY[][]; h: number | null; n: number | null; cls: string; name?: string; brand?: string;
   colour?: string; roofColour?: string; roofShape?: string; material?: string; shop?: string; amenity?: string; office?: string; cuisine?: string;
   roofMaterial?: string; roofLevels?: number | null; roofHeight?: number | null; minH?: number | null; subtype?: string;
-  win?: string; storefront?: boolean; part?: boolean; taggedGlass?: boolean;
+  win?: string; storefront?: boolean; part?: boolean; taggedGlass?: boolean; roofTagged?: boolean;
 }
 export interface LiveParsed {
   roads: LiveRoad[];
@@ -45,6 +45,7 @@ export interface LiveParsed {
   falls: { x: number; z: number; h: number | null; name?: string }[];
   springs: { kind: "hot_spring" | "geyser"; x: number; z: number; name?: string; r?: number }[];
   shops: { x: number; z: number; name: string }[];
+  circles: { x: number; z: number; r?: number }[];
 }
 
 export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed {
@@ -70,6 +71,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
   const trees: LiveParsed["trees"] = [], fences: LiveParsed["fences"] = [], cover: LiveParsed["cover"] = [];
   const landmarks: LiveParsed["landmarks"] = [], waters: LiveParsed["waters"] = [], falls: LiveParsed["falls"] = [];
   const springs: LiveParsed["springs"] = [], shops: LiveParsed["shops"] = [];
+  const circles: LiveParsed["circles"] = [];
   const pending: { road: LiveRoad; tags: Record<string, string> }[] = [];
 
   for (const w of dump.elements) {
@@ -181,6 +183,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     if (!t || n.lat == null || n.lon == null) continue;
     const [x, z] = xy(n.lat, n.lon);
     const hw = t.highway;
+    if (hw === "turning_circle" || hw === "turning_loop") circles.push({ x, z });
     if (hw === "crossing" || t.crossing) marks.push({ kind: "crossing", x, z });
     else if (hw === "stop" || hw === "give_way" || (t.traffic_sign && /stop/i.test(t.traffic_sign))) marks.push({ kind: "stop", x, z });
     else if (hw === "traffic_signals") marks.push({ kind: "signal", x, z });
@@ -204,7 +207,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     }
   }
 
-  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover, landmarks, waters, falls, springs, shops };
+  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover, landmarks, waters, falls, springs, shops, circles };
 }
 
 function speedText(raw: string): string {
@@ -330,7 +333,7 @@ function buildingFrom(id: string, ring: XY[], holes: XY[][], t: Record<string, s
     cls: classFromOsm(t), name: t.name || t.brand, brand: t.brand,
     colour: colour ? `#${colour}` : t["building:colour"] || t["building:facade:colour"],
     roofColour: roofColour ? `#${roofColour}` : t["roof:colour"],
-    roofShape: (t["roof:shape"] || "").replace(/-/g, "_"), material: materialOf(t),
+    roofShape: (t["roof:shape"] || "").replace(/-/g, "_"), roofTagged: !!t["roof:shape"], material: materialOf(t),
     taggedGlass: (materialOf(t) || "").toLowerCase().includes("glass"),
     roofMaterial: roofMaterialOf(t), roofLevels: parseLevels(t["roof:levels"]), roofHeight: parseLen(t["roof:height"]),
     minH: parseLen(t.min_height) ?? (parseLevels(t["building:min_level"]) != null ? (parseLevels(t["building:min_level"]) || 0) * 3 : null),
@@ -386,6 +389,7 @@ function replaceOutlinesWithParts(buildings: LiveBuilding[]): void {
       if (!p.roofColour) p.roofColour = outline.roofColour;
       if (!p.roofMaterial) p.roofMaterial = outline.roofMaterial;
       if (!p.roofShape) p.roofShape = outline.roofShape;
+      if (outline.roofTagged) p.roofTagged = true;
       if (!p.shop) p.shop = outline.shop;
       if (!p.amenity) p.amenity = outline.amenity;
       if (!p.office) p.office = outline.office;

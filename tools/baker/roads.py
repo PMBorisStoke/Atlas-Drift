@@ -18,7 +18,7 @@ CURB, CHUNK, CELL = 0.15, 128, 8
 ROAD_Z, WALK_Z, PAINT_Z = 0.04, 0.04 + CURB, 0.055
 ASPHALT, CONCRETE, PAVERS, GRASS, PLAIN, GRAVEL = 8, 6, 7, 11, 16, 14
 COL = dict(road=("#7b7b79", ASPHALT), lot=("#5e5e5c", ASPHALT), walk=("#a9a59b", CONCRETE), curb=("#b4b0a6", CONCRETE),
-           grass=("#5f7f3a", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN), blue=("#3a6ea5", PLAIN),
+           grass=("#5f7f3a", GRASS), yard=("#6d7a3c", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN), blue=("#3a6ea5", PLAIN),
            avenue=("#7d7a75", ASPHALT), track=("#a08f74", GRAVEL), bridge=("#8a8680", CONCRETE),
            water=("#3d6d7c", PLAIN), board=("#8a6a45", 13))
 
@@ -160,6 +160,9 @@ def bake(H, parsed, buildings_union, out_dir):
         else:
             dirt.append(buf)
 
+    bulbs = culdesac_bulbs(parsed, drive_lines)
+    for bulb in bulbs:
+        drive.append(Point(bulb[0], bulb[1]).buffer(bulb[2], 36))
     town = unary_union(drive).intersection(WORLD) if drive else Polygon()
     if not town.is_empty:
         town = town.buffer(1.8, join_style=1).buffer(-1.8)  # round junction mouths without mitre spikes
@@ -219,14 +222,27 @@ def bake(H, parsed, buildings_union, out_dir):
             walk = shapely.make_valid(walk.difference(block))
         if foot is not None and not foot.is_empty:
             foot = shapely.make_valid(foot.difference(block))
+    # Cul-de-sac bulbs need the same sidewalk and curb wrap as the street that ends in them.
+    if bulbs and town is not None and not town.is_empty:
+        rings = [Point(bx, bz).buffer(br + 1.7, 36).difference(Point(bx, bz).buffer(br + 0.04, 36)) for bx, bz, br in bulbs]
+        bulb_walk = unary_union(rings).intersection(WORLD).difference(town)
+        if buildings_union is not None and not buildings_union.is_empty:
+            bulb_walk = bulb_walk.difference(buildings_union.buffer(0.04))
+        if not bulb_walk.is_empty:
+            walk = bulb_walk if walk is None or walk.is_empty else shapely.make_valid(walk.union(bulb_walk).difference(town))
     lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
+    parsed["bulbs"] = bulbs
+    parsed["cul_bulbs"] = bulbs
     drives_home = house_drives(parsed, buildings_union, town)
+    parsed["home_drives"] = getattr(house_drives, "rings", [])
     if not drives_home.is_empty:
+        if walk is not None and not walk.is_empty:
+            walk = shapely.make_valid(walk.difference(drives_home.buffer(0.1)))
         walk = drives_home if walk is None or walk.is_empty else walk.union(drives_home)
-        if not carriage.is_empty:
+        if not town.is_empty:
+            walk = walk.difference(town.buffer(0.04))
+        elif not carriage.is_empty:
             walk = walk.difference(carriage)
-        elif not town.is_empty:
-            walk = walk.difference(town)
     dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
     parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
 
@@ -373,6 +389,16 @@ def bake(H, parsed, buildings_union, out_dir):
         skirt(dirt_u, "track", ROAD_Z - 0.005)
     if parks is not None and not parks.is_empty:
         flat(parks, "grass", 0.012)
+    if not drives_home.is_empty:
+        yard = drives_home.buffer(2.15, 8).difference(drives_home.buffer(0.02))
+        if town is not None and not town.is_empty:
+            yard = yard.difference(town.buffer(0.04))
+        if walk is not None and not walk.is_empty:
+            yard = yard.difference(walk.buffer(0.02))
+        if buildings_union is not None and not buildings_union.is_empty:
+            yard = yard.difference(buildings_union.buffer(0.08))
+        if not yard.is_empty:
+            flat(yard.intersection(WORLD), "grass", 0.02)
 
     # Bridges sit above the ground and do not pull the terrain up.
     for r, buf in bridges:
@@ -458,12 +484,20 @@ def bake(H, parsed, buildings_union, out_dir):
             return np.zeros(xs.shape, bool)
         shapely.prepare(g)
         return shapely.contains_xy(g, xs, zs)
-    on = within(over)
+    # Home drives stay on the yard. Cover 1 would hide the terrain and leave a dark hole beside the pavement.
+    walk_only = walk if drives_home.is_empty or walk is None or walk.is_empty else shapely.make_valid(walk.difference(drives_home.buffer(0.05)))
+    roads_over = low if walk_only is None or walk_only.is_empty else low.union(walk_only)
+    on = within(roads_over)
+    # Hide every 2 m terrain quad that overlaps the driveway. A tight buffer left the
+    # yard lip covering the curb mouth; the grass skirt below fills the punched margin.
+    home_hide = np.zeros(xs.shape, bool) if drives_home.is_empty else within(drives_home.buffer(1.15, 8))
+    home_on = np.zeros(xs.shape, bool) if drives_home.is_empty else within(drives_home.buffer(1.7, 8))
     near = within(over.buffer(REACH, 4) if not over.is_empty else over)
     lane = within(low.buffer(REACH - 0.3, 4) if not low.is_empty else low)
-    cover = np.where(on, 1, 0).astype(np.uint8)
+    # Hide terrain under the driveway itself so the curb end stays visible, and duck the yard beside it.
+    cover = np.where(on | home_hide, 1, np.where(home_on, 2, 0)).astype(np.uint8)
     level = grid.sample(grade, xs, zs)
-    graded = np.where(on, level - 0.12, np.where(lane, level - 0.03, level + 0.10))
+    graded = np.where(on | home_on, level - 0.12, np.where(lane, level - 0.03, level + 0.10))
     dist, at = ndi.distance_transform_edt(~near, return_indices=True)
     fade = np.clip(1 - dist / 3, 0, 1)
     land = H + (np.where(near, graded, (graded - level)[tuple(at)] + level) - H) * fade
@@ -510,7 +544,9 @@ def bake(H, parsed, buildings_union, out_dir):
         keep = drives_home if carriage.is_empty else drives_home.difference(carriage.buffer(0.02))
         walks_all = keep if walks_all is None or walks_all.is_empty else shapely.make_valid(walks_all.union(keep))
         if not carriage.is_empty:
-            walks_all = shapely.make_valid(walks_all.difference(carriage.buffer(-0.04)))
+            walks_all = shapely.make_valid(walks_all.difference(carriage.buffer(0.02)))
+        elif town is not None and not town.is_empty:
+            walks_all = shapely.make_valid(walks_all.difference(town.buffer(0.02)))
     return land, town, walks_all, named
 
 
@@ -603,6 +639,36 @@ def stall_poly(u, v, w, d, ca, sa):
     return Polygon(pts)
 
 
+def culdesac_bulbs(parsed, drive_lines):
+    """Turning circles and suburban dead ends, as round asphalt bulbs."""
+    bulbs = []
+    for c in parsed.get("circles") or []:
+        bulbs.append((float(c["x"]), float(c["z"]), float(c.get("r") or 12.8)))
+    suburb = {"residential", "living_street"}
+    streets = [r for r in drive_lines if r["kind"] in DRIVE and r.get("service") != "driveway"]
+    for r in streets:
+        if r["kind"] not in suburb:
+            continue
+        coords = list(r["geom"].coords)
+        for end in (coords[0], coords[-1]):
+            if not (-500 < end[0] < 500 and -500 < end[1] < 500):
+                continue
+            junction = any(o is not r and Point(end).distance(o["geom"]) < 2.4 for o in streets)
+            if junction:
+                continue
+            if any((end[0] - b[0]) ** 2 + (end[1] - b[1]) ** 2 < 64 for b in bulbs):
+                continue
+            bulbs.append((float(end[0]), float(end[1]), max(11.2, r["width"] * 1.7)))
+    kept = []
+    for b in bulbs:
+        if not (-500 < b[0] < 500 and -500 < b[1] < 500):
+            continue
+        if streets and min(Point(b[0], b[1]).distance(r["geom"]) for r in streets) > 3.5:
+            continue
+        kept.append(b)
+    return kept
+
+
 def house_drives(parsed, buildings_union, town):
     """Short paved drives from house fronts to the curb."""
     roads = [r for r in parsed["roads"] if r["kind"] in DRIVE and r.get("service") != "driveway" and not r.get("bridge")]
@@ -616,7 +682,7 @@ def house_drives(parsed, buildings_union, town):
             continue
         g = shapely.geometry.polygon.orient(g, 1)
         front = min(roads, key=lambda r: g.exterior.distance(r["geom"]))
-        if g.exterior.distance(front["geom"]) < 1.2 or g.exterior.distance(front["geom"]) > 36:
+        if g.exterior.distance(front["geom"]) < 0.25 or g.exterior.distance(front["geom"]) > 36:
             continue
         coords = list(g.exterior.coords)
         pick = None
@@ -652,21 +718,110 @@ def house_drives(parsed, buildings_union, town):
         if pick is None:
             continue
         edge, hit = pick[1], pick[2]
-        dx, dz = edge.x - hit.x, edge.y - hit.y
+        # Aim the drive at a garage bay on the street wall, not the wall midpoint.
+        coords_wall = None
+        best_d = 1e9
+        ring_coords = list(g.exterior.coords)
+        for i, (p0, p1) in enumerate(zip(ring_coords, ring_coords[1:])):
+            mx, mz = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+            d = (mx - edge.x) ** 2 + (mz - edge.y) ** 2
+            if d < best_d:
+                best_d = d
+                coords_wall = (i, p0, p1)
+        garage = None
+        if coords_wall:
+            i, p0, p1 = coords_wall
+            el = ((p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2) ** 0.5 or 1
+            garage_at = min(el - 2.2, max(2.2, el * 0.68))
+            edge = Point(p0[0] + (p1[0] - p0[0]) * garage_at / el, p0[1] + (p1[1] - p0[1]) * garage_at / el)
+            garage = (i, garage_at, min(el - 1.2, max(1.2, el * 0.28)), edge)
+            hit = front["geom"].interpolate(front["geom"].project(edge))
+        # The curb is the paved edge, including a cul-de-sac bulb.
+        curb = town.boundary.interpolate(town.boundary.project(edge))
+        for bx, bz, br in parsed.get("cul_bulbs") or []:
+            dxb, dzb = edge.x - bx, edge.y - bz
+            dist = (dxb * dxb + dzb * dzb) ** 0.5 or 1
+            if br - 0.2 < dist < br + 42:
+                bulb_curb = Point(bx + dxb / dist * br, bz + dzb / dist * br)
+                if bulb_curb.distance(edge) <= curb.distance(edge) + 2.4:
+                    curb = bulb_curb
+        dx, dz = edge.x - curb.x, edge.y - curb.y
         L = (dx * dx + dz * dz) ** 0.5 or 1
-        curb = Point(hit.x + dx / L * (front["width"] / 2 - 0.28), hit.y + dz / L * (front["width"] / 2 - 0.28))
-        line = LineString([(curb.x, curb.y), (edge.x, edge.y)])
-        if line.length < 1.2:
+        if L < 0.2:
             continue
-        # Keep the drive across the sidewalk and onto the curb apron; only the inner carriageway is cut out.
-        carriage = front["geom"].buffer(max(0.8, front["width"] / 2 - 0.7), cap_style=2)
-        parts.append(line.buffer(2.15, cap_style=2).difference(carriage).difference(g.buffer(-0.15)))
+        inner = Point(curb.x - dx / L * 0.7, curb.y - dz / L * 0.7)
+        line = LineString([(inner.x, inner.y), (edge.x, edge.y)])
+        drive_poly = line.buffer(1.45, cap_style=2, join_style=2).union(curb.buffer(1.7, 8))
+        drive_poly = drive_poly.difference(g.buffer(-0.02))
+        if drive_poly.is_empty or drive_poly.area < 2.5:
+            continue
+        parts.append({"poly": drive_poly, "edge": edge, "curb": curb, "half": 1.45, "building": b, "garage": garage, "line": line})
     if not parts:
+        house_drives.rings = []
         return Polygon()
-    drive = unary_union(parts)
-    if buildings_union is not None and not buildings_union.is_empty:
-        drive = drive.difference(buildings_union.buffer(-0.15))
-    return drive.intersection(box(grid.X0 + 4, grid.Z0 + 4, grid.X1 - 4, grid.Z1 - 4))
+    kept = []
+    for item in parts:
+        half = item["half"]
+        part = item["line"].buffer(half, cap_style=2, join_style=2).union(item["curb"].buffer(half + 0.25, 8))
+        for prev in kept:
+            if part.intersection(prev["poly"]).area > 0.25:
+                half = max(1.05, half - 0.22)
+                part = item["line"].buffer(half, cap_style=2, join_style=2).union(item["curb"].buffer(half + 0.2, 8))
+                if part.intersection(prev["poly"]).area > 0.35:
+                    cut = part.difference(prev["poly"].buffer(0.12))
+                    if not cut.is_empty and cut.distance(item["edge"]) < 1.8 and cut.distance(town) < 0.7:
+                        part = cut
+        if buildings_union is not None and not buildings_union.is_empty:
+            part = part.difference(buildings_union.buffer(-0.04))
+        if part.is_empty or part.distance(town) > 0.45:
+            part = item["line"].buffer(1.15, cap_style=2, join_style=2)
+            if buildings_union is not None and not buildings_union.is_empty:
+                part = part.difference(buildings_union.buffer(-0.04))
+        kept.append({"poly": part, "edge": item["edge"], "curb": item["curb"], "building": item.get("building"), "garage": item.get("garage"), "line": item.get("line")})
+    house_drives.rings = []
+    world = box(grid.X0 + 4, grid.Z0 + 4, grid.X1 - 4, grid.Z1 - 4)
+    final = []
+    for item in kept:
+        part = item["poly"].intersection(world)
+        pieces = [geom for geom in getattr(part, "geoms", [part]) if getattr(geom, "geom_type", "") == "Polygon" and geom.area > 1.2]
+        touching = [geom for geom in pieces if geom.distance(town) <= 0.7 and geom.distance(item["edge"]) <= 1.8]
+        if not touching and item.get("line") is not None:
+            rebuilt = item["line"].buffer(1.15, cap_style=2, join_style=2).intersection(world)
+            if buildings_union is not None and not buildings_union.is_empty:
+                rebuilt = rebuilt.difference(buildings_union.buffer(-0.04))
+            touching = [geom for geom in getattr(rebuilt, "geoms", [rebuilt]) if getattr(geom, "geom_type", "") == "Polygon" and geom.area > 1.2]
+        kept_here = []
+        for geom in touching:
+            for prev in final:
+                if geom.intersection(prev).area > 0.3:
+                    cut = geom.difference(prev.buffer(0.1))
+                    polys_cut = [g for g in getattr(cut, "geoms", [cut]) if getattr(g, "geom_type", "") == "Polygon" and g.area > 1.2]
+                    geom = max(polys_cut, key=lambda g: g.area) if polys_cut else Polygon()
+            if geom.is_empty or geom.area < 1.2 or geom.distance(town) > 0.55 or geom.distance(item["edge"]) > 1.6:
+                rebuilt = item.get("line")
+                if rebuilt is None:
+                    continue
+                geom = rebuilt.buffer(1.05, cap_style=2, join_style=2).intersection(world)
+                if buildings_union is not None and not buildings_union.is_empty:
+                    geom = geom.difference(buildings_union.buffer(-0.04))
+                if geom.is_empty or geom.distance(town) > 0.55 or geom.distance(item["edge"]) > 1.6:
+                    continue
+            for piece in getattr(geom, "geoms", [geom]):
+                if getattr(piece, "geom_type", "") != "Polygon" or piece.area < 1.2:
+                    continue
+                if piece.distance(town) > 0.55 or piece.distance(item["edge"]) > 1.6:
+                    continue
+                if any(piece.equals(prev) or piece.intersection(prev).area > 0.92 * min(piece.area, prev.area) for prev in final):
+                    continue
+                house_drives.rings.append(piece)
+                final.append(piece)
+                kept_here.append(piece)
+        garage = item.get("garage")
+        building = item.get("building")
+        if garage and building and kept_here and min(g.distance(garage[3]) for g in kept_here) <= 1.3:
+            building["gw"], building["ga"], building["da"] = garage[0], garage[1], garage[2]
+            building["gx"], building["gz"] = float(garage[3].x), float(garage[3].y)
+    return unary_union(final) if final else Polygon()
 
 
 def road_grade(H, roads, town):

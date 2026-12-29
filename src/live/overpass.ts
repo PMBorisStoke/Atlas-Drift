@@ -33,7 +33,7 @@ export async function fetchOsm(south: number, west: number, north: number, east:
   way["landuse"](${south},${west},${north},${east});
   way["natural"](${south},${west},${north},${east});
   way["barrier"](${south},${west},${north},${east});
-  node["highway"~"crossing|stop|traffic_signals|street_lamp|give_way"](${south},${west},${north},${east});
+  node["highway"~"crossing|stop|traffic_signals|street_lamp|give_way|turning_circle|turning_loop"](${south},${west},${north},${east});
   node["traffic_sign"](${south},${west},${north},${east});
   node["natural"="tree"](${south},${west},${north},${east});
   node["amenity"="bench"](${south},${west},${north},${east});
