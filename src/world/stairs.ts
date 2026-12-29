@@ -54,8 +54,8 @@ function drawFlight(m: MeshBuilder, way: StairWay, height: (x: number, z: number
   const y0 = samples[0].y, y1 = samples[samples.length - 1].y;
   const mapped = way.count && way.count > 0 ? Math.round(way.count) : 0;
   const terrainRise = Math.abs(y1 - y0);
-  const count = Math.max(2, mapped || Math.max(Math.round(dist / 0.3), Math.round(Math.max(terrainRise, 0.34) / 0.17)));
-  const rise = Math.max(terrainRise, count * 0.16);
+  const count = Math.max(1, mapped || Math.max(1, Math.round(Math.max(terrainRise, 0.17) / 0.17)));
+  const rise = terrainRise;
   const width = Math.max(1.1, Math.min(3.2, way.width || 1.8));
   const ascending = y1 >= y0;
   const at = (t: number) => {
@@ -73,14 +73,19 @@ function drawFlight(m: MeshBuilder, way: StairWay, height: (x: number, z: number
     const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz) || 0.28;
     const along: V3 = [dx / len, 0, dz / len];
     const side: V3 = [-along[2], 0, along[0]];
-    const low = Math.min(y0, y1);
-    const top = low + (i + 1) * (rise / count);
-    const base = low + i * (rise / count) - 0.02;
-    const cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2;
-    m.box([cx, base, cz], side, along, width, Math.max(0.08, top - base), Math.max(0.22, len), STONE);
+    const cx0 = (a.x + b.x) / 2, cz0 = (a.z + b.z) / 2;
+    const corners: number[] = [];
+    for (const sx of [-1.2, -0.6, 0, 0.6, 1.2]) for (const sz of [-0.6, 0, 0.6]) {
+      corners.push(height(cx0 + side[0] * sx * width / 2 + along[0] * sz * len, cz0 + side[2] * sx * width / 2 + along[2] * sz * len));
+    }
+    const top = Math.max(...corners) + 0.08;
+    const base = Math.min(...corners) - 0.12;
+    m.box([cx0, base, cz0], side, along, width, Math.max(0.1, top - base), Math.max(0.24, len), STONE);
+    const riseH = Math.max(0.12, top - Math.min(a.y, b.y));
+    m.box([cx0 - along[0] * len / 2, top - riseH, cz0 - along[2] * len / 2], side, along, width, riseH, 0.08, STONE);
     if (rails && (i === 0 || i === count - 1 || i % 3 === 0)) {
       for (const s of [-1, 1]) {
-        m.box([cx + side[0] * s * (width / 2 + 0.04), top, cz + side[2] * s * (width / 2 + 0.04)], side, along, 0.05, 0.92, 0.05, RAIL);
+        m.box([cx0 + side[0] * s * (width / 2 + 0.04), top, cz0 + side[2] * s * (width / 2 + 0.04)], side, along, 0.05, 0.92, 0.05, RAIL);
       }
     }
   }

@@ -52,7 +52,7 @@ def parse(osm: dict, world) -> dict:
 
     roads, buildings, fences, lots, parks, water, woods = [], [], [], [], [], [], []
     marks, lamps, benches, addresses, trees = [], [], [], [], []
-    landmarks, waters, falls, springs, shops, circles = [], [], [], [], [], []
+    landmarks, waters, falls, springs, shops, circles, entrances = [], [], [], [], [], [], []
 
     for w in ways:
         t = w.get("tags") or {}
@@ -209,6 +209,9 @@ def parse(osm: dict, world) -> dict:
         spring = spring_kind(t)
         if spring:
             springs.append({"kind": spring, "x": x, "z": z, "name": t.get("name")})
+        step_count = int(t["step_count"]) if str(t.get("step_count") or "").isdigit() else 0
+        if t.get("entrance") and step_count > 0:
+            entrances.append({"x": x, "z": z, "count": step_count})
         shop_name = (t.get("name") or t.get("brand") or "").strip()
         if shop_name and (t.get("shop") or t.get("amenity") in ("restaurant", "cafe", "fast_food", "bank", "pharmacy")):
             shops.append({"x": x, "z": z, "name": shop_name})
@@ -231,7 +234,7 @@ def parse(osm: dict, world) -> dict:
 
     return dict(roads=roads, buildings=buildings, fences=fences, lots=lots, parks=parks, water=water, woods=woods,
                 marks=marks, lamps=lamps, benches=benches, addresses=addresses, trees=trees,
-                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops, circles=circles)
+                landmarks=landmarks, waters=waters, falls=falls, springs=springs, shops=shops, circles=circles, entrances=entrances)
 
 
 def spring_kind(t):

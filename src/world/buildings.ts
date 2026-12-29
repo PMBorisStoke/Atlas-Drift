@@ -23,6 +23,7 @@ export interface Part {
   /** Explicit flat roof tag, kept so inferred suburban houses are not flattened. */ rf?: number;
   /** Storefront bay centres, flat `[x, z, …]` in metres, on the wall facing the lot or street. */ sb?: number[];
   /** Building-name storefront bay, in metres. */ sx?: number; sz?: number;
+  /** Mapped entrance steps, flat `[x, z, step_count, …]`. */ es?: number[];
 }
 
 export interface Solid {
@@ -352,9 +353,14 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     else {
       info.top = body;
       const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground, i);
+      if (!GETTYSBURG && !spec) for (const b of bands) for (const o of b.open) if (o.kind === "door" && !mappedSteps(s, pen, o.at)) o.sill = ground - b.y0;
       pen.rect(0, y0, len, bands[0]?.y0 ?? body, look.base ?? look.wall);
       for (const b of bands) pen.band(b, look);
-      if (!spec && near) for (const b of bands) for (const o of b.open) if (o.kind === "door") pen.stoop(o.at, o.w, b.y0 + o.sill, ground);
+      if (!spec && near) for (const b of bands) for (const o of b.open) if (o.kind === "door") {
+        const mapped = GETTYSBURG ? 0 : mappedSteps(s, pen, o.at);
+        if (GETTYSBURG) pen.stoop(o.at, o.w, b.y0 + o.sill, ground);
+        else if (mapped) pen.stoop(o.at, o.w, b.y0 + o.sill, b.y0 + o.sill - mapped * 0.17, mapped);
+      }
       const last = bands.length ? bands[bands.length - 1].y1 : body;
       pen.rect(0, last, len, body, look.wall);
       if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
@@ -621,6 +627,15 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
 }
 
 /** Fascia sign, porch, canopy posts and steeple cues that make a front read as the real use. */
+function mappedSteps(s: Solid, pen: WallPen, at: number): number {
+  const es = s.part.es ?? [];
+  for (let i = 0; i + 2 < es.length; i += 3) {
+    const p = pen.p(at, 0, 0.2);
+    if (Math.hypot(p[0] - es[i], p[2] - es[i + 1]) < 2.2) return es[i + 2];
+  }
+  return 0;
+}
+
 function retailBuilding(s: Solid): boolean {
   const c = s.part.c ?? "", a = s.part.amenity ?? "";
   return !!(s.part.shop || s.part.sf || s.part.sb?.length || ["retail", "commercial", "supermarket"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a));

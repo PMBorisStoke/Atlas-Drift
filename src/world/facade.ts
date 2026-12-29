@@ -295,10 +295,10 @@ export class WallPen {
   }
 
   /** Steps from the ground up to a door. */
-  stoop(at: number, w: number, sill: number, ground: number): void {
+  stoop(at: number, w: number, sill: number, ground: number, count = 0): void {
     const rise = sill - ground;
     if (rise < 0.16 || rise > 3.6) return;
-    const n = Math.max(1, Math.round(rise / 0.17)), f = finish(Mat.Concrete, "#aca598");
+    const n = Math.max(1, count || Math.round(rise / 0.17)), f = finish(Mat.Concrete, "#aca598");
     this.block(at - w / 2 - 0.18, ground - 0.08, at + w / 2 + 0.18, sill - 0.02, 0.02, 0.42, f);
     for (let i = 1; i <= n; i++) {
       const top = sill - (rise * (i - 1)) / n;

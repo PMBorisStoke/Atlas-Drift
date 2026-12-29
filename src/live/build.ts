@@ -410,6 +410,16 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
     if (b.holes.length) part.h = b.holes.map((hole) => orient(hole, false).flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]));
     out.push(part);
   }
+  for (const entrance of parsed.entrances ?? []) {
+    let best: Part | null = null, bestD = 8;
+    for (const part of out) {
+      const ring = ringOf(part);
+      let d = 99;
+      for (let i = 0; i < ring.length; i++) d = Math.min(d, closestOnLine(entrance.x, entrance.z, [ring[i], ring[(i + 1) % ring.length]]).d);
+      if (d < bestD) { bestD = d; best = part; }
+    }
+    if (best) best.es = [...(best.es ?? []), round2(entrance.x), round2(entrance.z), entrance.count];
+  }
   return out;
 }
 

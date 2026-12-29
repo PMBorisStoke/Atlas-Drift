@@ -46,6 +46,7 @@ export interface LiveParsed {
   falls: { x: number; z: number; h: number | null; name?: string }[];
   springs: { kind: "hot_spring" | "geyser"; x: number; z: number; name?: string; r?: number }[];
   shops: { x: number; z: number; name: string }[];
+  entrances: { x: number; z: number; count: number }[];
   circles: { x: number; z: number; r?: number }[];
 }
 
@@ -71,7 +72,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
   const marks: LiveParsed["marks"] = [], lamps: [number, number][] = [], benches: [number, number][] = [];
   const trees: LiveParsed["trees"] = [], fences: LiveParsed["fences"] = [], cover: LiveParsed["cover"] = [];
   const landmarks: LiveParsed["landmarks"] = [], waters: LiveParsed["waters"] = [], falls: LiveParsed["falls"] = [];
-  const springs: LiveParsed["springs"] = [], shops: LiveParsed["shops"] = [];
+  const springs: LiveParsed["springs"] = [], shops: LiveParsed["shops"] = [], entrances: LiveParsed["entrances"] = [];
   const circles: LiveParsed["circles"] = [];
   const pending: { road: LiveRoad; tags: Record<string, string> }[] = [];
 
@@ -198,6 +199,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     if (t.waterway === "waterfall") falls.push({ x, z, h: parseLen(t.height), name: t.name });
     const spring = springKind(t);
     if (spring) springs.push({ kind: spring, x, z, name: t.name });
+    const stepCount = t.step_count && /^\d+$/.test(t.step_count) ? Number(t.step_count) : 0;
+    if (t.entrance && stepCount > 0) entrances.push({ x, z, count: stepCount });
     const shopName = (t.name || t.brand || "").trim();
     if (shopName && (t.shop || t.amenity === "restaurant" || t.amenity === "cafe" || t.amenity === "fast_food" || t.amenity === "bank" || t.amenity === "pharmacy")) {
       shops.push({ x, z, name: shopName });
@@ -210,7 +213,7 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
     }
   }
 
-  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover, landmarks, waters, falls, springs, shops, circles };
+  return { roads, buildings, lots, parks, marks, lamps, benches, trees, fences, cover, landmarks, waters, falls, springs, shops, entrances, circles };
 }
 
 function speedText(raw: string): string {

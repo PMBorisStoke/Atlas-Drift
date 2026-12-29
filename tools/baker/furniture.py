@@ -82,6 +82,18 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
     landmarks = [{**lm, "x": round(lm["x"], 2), "z": round(lm["z"], 2)} for lm in parsed.get("landmarks") or []]
     shops = mount_shops(parsed.get("shops") or [], buildings or [], roads, tree, drive)
     if buildings:
+        for entrance in parsed.get("entrances") or []:
+            best, best_d = None, 8
+            for b in buildings:
+                ring = b.get("p") or []
+                pts = [(ring[i] / 100.0, ring[i + 1] / 100.0) for i in range(0, len(ring), 2)]
+                if len(pts) < 2:
+                    continue
+                d = min(seg_dist(entrance["x"], entrance["z"], pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts)))
+                if d < best_d:
+                    best, best_d = b, d
+            if best is not None:
+                best["es"] = [*(best.get("es") or []), round(entrance["x"], 2), round(entrance["z"], 2), int(entrance["count"])]
         open(f"{out_dir}/buildings.json", "w").write("[\n" + ",\n".join(json.dumps(o, separators=(",", ":")) for o in buildings) + "\n]")
 
     lamps = []
