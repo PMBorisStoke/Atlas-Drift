@@ -6,16 +6,22 @@ type Addresses = Record<string, number[]>;
 const SHORT: Record<string, string> = { street: "st", avenue: "ave", road: "rd", drive: "dr", lane: "ln", court: "ct", place: "pl", square: "sq", highway: "hwy", alley: "aly", circle: "cir", terrace: "ter", boulevard: "blvd", extension: "ext", north: "n", south: "s", east: "e", west: "w", first: "1st", second: "2nd", third: "3rd", fourth: "4th", fifth: "5th", sixth: "6th", seventh: "7th", eighth: "8th" };
 const plain = (s: string) => s.toLowerCase().replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map((w) => SHORT[w] ?? w);
 
-export interface Settings { hour: number | null }
+export interface Settings { hour: number | null; mapillaryToken: string }
 
 export interface DestinationLink { id: string; name: string; region: string }
 
 const KEY = "atlas-drift-v3";
 
 export function loadSettings(): Settings {
-  const base: Settings = { hour: null };
+  const env = String(import.meta.env.VITE_MAPILLARY_TOKEN ?? "").trim();
+  const base: Settings = { hour: null, mapillaryToken: env };
   try {
-    return { ...base, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>;
+    return {
+      ...base,
+      ...saved,
+      mapillaryToken: typeof saved.mapillaryToken === "string" ? saved.mapillaryToken : env,
+    };
   } catch {
     return base;
   }
@@ -49,7 +55,7 @@ export class Menu {
     const about = gettysburg
       ? `<p>Shapes and heights: USGS 3D Elevation Program lidar. Ground colour, curbs and grave rows: Pennsylvania state aerial photography. Streets, footprints and fences: © OpenStreetMap contributors (ODbL), Overture Maps. Addresses: Adams County parcels through PASDA. Regimental monument names and places: Wikipedia's list of monuments of the Gettysburg Battlefield (CC BY-SA 4.0).</p>
         <p>No photograph is shown here. Fronts and monuments were drawn after pictures by KartaView contributors, Veggies, Piotrus, Karl Gerhardt, Marciam30, Melissa Reiling and Acroterion (CC BY-SA), Doug Kerr (CC BY-SA 2.0), Ron Shawley (CC BY 3.0), Nicolas Raymond (CC BY 2.0), Carol M. Highsmith (Library of Congress), Midnightdreary and the National Park Service.</p>`
-      : `<p>Shapes and heights for ${town}: USGS 3D Elevation Program lidar and 1 m elevation on baked towns; live drop-ins use USGS 3DEP elevation when it answers, otherwise AWS Terrain Tiles; Overture Maps building heights, materials, colours, classes, and 3D parts where OpenStreetMap has none; and Meta/WRI canopy height for trees, with NLCD as the fallback. Streets, footprints, addresses, signs and landmarks: © OpenStreetMap contributors (ODbL). Geyser timing uses the NPS prediction table when a window is still current, then GeyserTimes, otherwise each geyser's documented typical interval. Missing building outlines: FEMA / Oak Ridge National Laboratory USA Structures (CC BY 4.0) and Microsoft US Building Footprints (ODbL). Roof and ground tint: USGS NAIP orthoimagery, sampled at bake time. Street-level colour, material, and storefront cues: Panoramax, KartaView, and Wikimedia Commons when they cover the town.</p>
+      : `<p>Shapes and heights for ${town}: USGS 3D Elevation Program lidar and 1 m elevation on baked towns; live drop-ins use USGS 3DEP elevation when it answers, otherwise AWS Terrain Tiles; Overture Maps building heights, materials, colours, classes, and 3D parts where OpenStreetMap has none; Overture Maps Places for missing store names; and Meta/WRI canopy height for trees, with NLCD as the fallback. Streets, footprints, addresses, signs and landmarks: © OpenStreetMap contributors (ODbL). Geyser timing uses the NPS prediction table when a window is still current, then GeyserTimes, otherwise each geyser's documented typical interval. Missing building outlines: FEMA / Oak Ridge National Laboratory USA Structures (CC BY 4.0) and Microsoft US Building Footprints (ODbL). Roof and ground tint: USGS NAIP orthoimagery, sampled at bake time. Street-level colour, material, and storefront cues: Panoramax, KartaView, and Wikimedia Commons when they cover the town, and Mapillary when a client token is saved.</p>
         <p>No photograph is shown here. Walls, roofs and trees are drawn from the survey, not from pictures. The drop-in map uses a drawn OpenStreetMap street map.</p>`;
     this.button = document.createElement("button");
     this.button.className = "burger";
@@ -74,6 +80,9 @@ export class Menu {
       <p class="clock" aria-live="polite"></p>
       <label class="check"><input type="checkbox" id="live"> Follow the real time in ${town}</label>
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
+      <h3 id="mly">Mapillary token</h3>
+      <p class="note">Optional. Used only to sample street-level colour and missing street details. Photos are never shown.</p>
+      <input type="password" id="mapillary" autocomplete="off" spellcheck="false" placeholder="Client access token" aria-labelledby="mly">
       <details class="about"><summary>Where this comes from</summary>
         ${about}
       </details>`;
@@ -109,9 +118,12 @@ export class Menu {
     const hour = this.panel.querySelector<HTMLInputElement>("#hour")!;
     live.checked = settings.hour === null;
     hour.value = String(settings.hour ?? 14);
+    const token = this.panel.querySelector<HTMLInputElement>("#mapillary")!;
+    token.value = settings.mapillaryToken || "";
     const changed = () => { save(this.settings); this.onChange(this.settings); };
     live.addEventListener("change", () => { this.settings.hour = live.checked ? null : Number(hour.value); changed(); });
     hour.addEventListener("input", () => { live.checked = false; this.settings.hour = Number(hour.value); changed(); });
+    token.addEventListener("change", () => { this.settings.mapillaryToken = token.value.trim(); changed(); });
   }
 
   /** Finds addresses in the built area, and places by name. */

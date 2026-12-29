@@ -5,6 +5,8 @@ import type { FurnitureData } from "../world/furniture";
 import { fetchOsm } from "./overpass";
 import { fetchElevation } from "./elevation";
 import { applyOvertureHeights, fetchOvertureHeights } from "./heights";
+import { applyOverturePlaces, fetchOverturePlaces } from "./places";
+import { applyMapillary, fetchMapillary, mapillaryToken } from "./mapillary";
 import { geyserKey, loadGeyserPlans, typicalOf } from "./geysers";
 import { fetchCanopyHeight, type CanopyHeightMap } from "./canopyh";
 import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
@@ -52,8 +54,8 @@ const COL = {
 };
 const LAYER = { asphalt: 8, concrete: 6, grass: 11, plain: 16, gravel: 14, wood: 13 };
 
-export async function buildLive(lat: number, lon: number, stage: Stage): Promise<BuiltWorld> {
-  const key = liveKey(lat, lon);
+export async function buildLive(lat: number, lon: number, stage: Stage, token = mapillaryToken()): Promise<BuiltWorld> {
+  const key = liveKey(lat, lon, token);
   stage("Checking saved tiles", 0.04);
   const hit = await readCache(key);
   if (hit?.built) {
@@ -70,7 +72,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
 
   const x0 = -HALF, z0 = -HALF, x1 = HALF, z1 = HALF;
   stage("Fetching elevation, footprints and land cover", 0.32);
-  const [elev, footprints, coverMaps, aerial, facades, overture, canopyH] = await Promise.all([
+  const [elev, footprints, coverMaps, aerial, facades, overture, canopyH, places, mapillary] = await Promise.all([
     fetchElevation(lat, lon, x0, z0, x1, z1, STEP, (x, z) => {
       const northing = -z, easting = x;
       return [lat + northing / 110540, lon + easting / (111320 * Math.cos((lat * Math.PI) / 180))];
@@ -87,13 +89,23 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
       if (map) stage("Reading canopy height", 0.46);
       return map;
     }),
+    withTimeout(fetchOverturePlaces(west, south, east, north), 18000, []).then((hits) => {
+      if (hits.length) stage(`Reading store names (${hits.length})`, 0.45);
+      return hits;
+    }),
+    token
+      ? withTimeout(fetchMapillary(lat, lon, token, west, south, east, north), 16000, { cues: [], marks: [], lamps: [], benches: [] })
+      : Promise.resolve({ cues: [], marks: [], lamps: [], benches: [] }),
   ]);
   const added = mergeFootprints(parsed, footprints, lat, lon);
   if (added) stage(`Placing ${parsed.buildings.length} buildings`, 0.48);
   const heightened = applyOvertureHeights(parsed, overture, lat, lon);
   if (heightened) stage(`Applying measured building heights (${heightened})`, 0.5);
+  const named = applyOverturePlaces(parsed, places, lat, lon);
+  if (named) stage(`Filling missing store names (${named})`, 0.51);
   if (aerial) applyRoofColours(parsed.buildings, aerial.img, lat, lon);
   applyFacadeCues(parsed.buildings, facades.cues, lat, lon, lookOfRegion(lat, lon) === "adobe");
+  if (token) applyMapillary(parsed, mapillary, lat, lon, lookOfRegion(lat, lon) === "adobe");
   applyRegionalDefaults(parsed, lat, lon);
 
   attachFrontageWalks(parsed);

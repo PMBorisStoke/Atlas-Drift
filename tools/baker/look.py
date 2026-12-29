@@ -40,10 +40,18 @@ def enrich(parsed, cache, west, south, east, north, look="mixed"):
         apply_fema_heights(parsed, fps)
     except Exception as e:
         print("FEMA height match skipped:", e)
+    places = load_places(cache, west, south, east, north)
+    if places:
+        added = apply_places(parsed, places)
+        print("Overture places", len(places), "storefronts", added)
     facades = sample_facades(cache, west, south, east, north)
     if facades:
         apply_facades(parsed, facades, look)
         print("street-level facade cues", len(facades))
+    mapillary = sample_mapillary(cache, west, south, east, north)
+    if mapillary:
+        apply_mapillary(parsed, mapillary, look)
+        print("Mapillary cues", len(mapillary.get("cues") or []), "features", len(mapillary.get("marks") or []) + len(mapillary.get("lamps") or []) + len(mapillary.get("benches") or []))
     regional_defaults(parsed, look)
     return parsed
 
@@ -143,6 +151,231 @@ def load_overture(cache, west, south, east, north):
     except Exception as e:
         print("Overture lookup failed:", e)
     return None
+
+
+HOUSE = {"house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "cabin", "hut", "farm"}
+SKIP_HOST = {"church", "cathedral", "chapel", "school", "university", "kindergarten", "industrial", "warehouse", "apartments", "shed", "garage", "garages", "roof"}
+
+
+def load_places(cache, west, south, east, north):
+    path = os.path.join(cache, "overture_places.json")
+    if os.path.exists(path) and os.path.getsize(path) > 2:
+        data = json.load(open(path))
+        return data.get("places") or []
+    script = os.path.join(os.path.dirname(__file__), "places.mjs")
+    try:
+        import subprocess
+        subprocess.run(["node", script, str(west), str(south), str(east), str(north), path], check=True, timeout=90)
+        if os.path.exists(path):
+            return json.load(open(path)).get("places") or []
+    except Exception as e:
+        print("Overture places lookup failed:", e)
+    return []
+
+
+def place_kind(category, basic=None):
+    c = f"{category or ''} {basic or ''}".lower()
+    if not c.strip():
+        return {"cls": "commercial", "storefront": True}
+    if any(word in c for word in ("parking", "landmark", "cemetery", "city_hall", "school", "university", "church", "hospital")) and "pharmacy" not in c and "clinic" not in c:
+        return {"cls": "commercial", "storefront": False}
+    if any(word in c for word in ("bank", "credit_union")):
+        return {"amenity": "bank", "cls": "commercial", "storefront": True}
+    if "pharmacy" in c or "drugstore" in c:
+        return {"amenity": "pharmacy", "shop": "chemist", "cls": "retail", "storefront": True}
+    if "cafe" in c or "coffee" in c:
+        return {"amenity": "cafe", "cls": "commercial", "storefront": True}
+    if any(word in c for word in ("fast_food", "burger", "taco", "pizza")):
+        return {"amenity": "fast_food", "cls": "commercial", "storefront": True}
+    if "bakery" in c:
+        return {"shop": "bakery", "cls": "retail", "storefront": True}
+    if any(word in c for word in ("restaurant", "sushi", "diner", "bistro", "food_and_drink")):
+        return {"amenity": "restaurant", "cls": "commercial", "storefront": True}
+    if any(word in c for word in ("real_estate", "insurance", "lawyer", "financial", "accountant")):
+        return {"office": category or "yes", "cls": "office", "storefront": False}
+    if any(word in c for word in ("store", "shop", "market", "retail", "clothing", "beauty", "salon", "spa", "nail", "grocery", "supermarket")):
+        return {"shop": category or "yes", "cls": "retail", "storefront": True}
+    return {"shop": category or None, "cls": "commercial", "storefront": True}
+
+
+def apply_places(parsed, places):
+    from shapely.geometry import Point
+    buildings = parsed.get("buildings") or []
+    shops = parsed.setdefault("shops", [])
+    osm_hosts = set()
+    for shop in shops:
+        host = host_place_building(shop["x"], shop["z"], buildings)
+        if host:
+            osm_hosts.add(host.get("id"))
+    for b in buildings:
+        if str(b.get("name") or b.get("brand") or "").strip():
+            osm_hosts.add(b.get("id"))
+    grouped = {}
+    for hit in places:
+        kind = place_kind(hit.get("category"), hit.get("basic"))
+        if not kind or not kind.get("storefront"):
+            continue
+        x, z = frame.ll_to_local(hit["lon"], hit["lat"])
+        host = host_place_building(float(x), float(z), buildings)
+        if not host or host.get("id") in osm_hosts:
+            continue
+        grouped.setdefault(host.get("id"), {"b": host, "places": []})["places"].append({**hit, "x": float(x), "z": float(z)})
+    added = 0
+    for group in grouped.values():
+        b = group["b"]
+        rows = sorted(group["places"], key=lambda h: -(h.get("confidence") or 0))
+        used = {str(s.get("name") or "").strip().lower() for s in shops}
+        for hit in rows:
+            key = str(hit.get("name") or "").strip().lower()
+            if not key or key in used:
+                continue
+            if str(b.get("name") or b.get("brand") or "").strip().lower() == key:
+                continue
+            shops.append({"x": hit["x"], "z": hit["z"], "name": hit["name"]})
+            used.add(key)
+            added += 1
+        best = rows[0]
+        kind = place_kind(best.get("category"), best.get("basic"))
+        if not kind:
+            continue
+        if kind.get("shop") and not b.get("shop"):
+            b["shop"] = kind["shop"]
+        if kind.get("amenity") and not b.get("amenity"):
+            b["amenity"] = kind["amenity"]
+        if kind.get("office") and not b.get("office"):
+            b["office"] = kind["office"]
+        if kind.get("cls") and b.get("cls") in (None, "yes"):
+            b["cls"] = kind["cls"]
+        if kind.get("storefront") and not b.get("storefront"):
+            b["storefront"] = True
+        if not b.get("name") and len(rows) == 1:
+            b["name"] = best.get("name")
+        if not b.get("brand") and best.get("brand") and len(rows) == 1:
+            b["brand"] = best.get("brand")
+    return added
+
+
+def host_place_building(x, z, buildings):
+    from shapely.geometry import Point
+    best, best_d = None, 22
+    pt = Point(x, z)
+    for b in buildings:
+        if b.get("part"):
+            continue
+        cls = b.get("cls") or "yes"
+        if cls in HOUSE or (cls in SKIP_HOST and not b.get("shop") and not b.get("storefront")):
+            continue
+        area = float(b["g"].area)
+        commercial = bool(b.get("shop") or b.get("storefront") or cls in ("retail", "commercial", "supermarket", "office") or (b.get("amenity") or "") in ("restaurant", "cafe", "fast_food", "bank", "pharmacy"))
+        if not commercial and not (cls == "yes" and area >= 180):
+            continue
+        inside = b["g"].contains(pt) or b["g"].distance(pt) < 1.2
+        d = 0 if inside else b["g"].centroid.distance(pt)
+        if not inside and d > (18 if commercial else 12):
+            continue
+        if d < best_d:
+            best, best_d = b, d
+    return best
+
+
+def mapillary_token():
+    return (os.environ.get("MAPILLARY_TOKEN") or os.environ.get("VITE_MAPILLARY_TOKEN") or "").strip()
+
+
+def sample_mapillary(cache, west, south, east, north):
+    token = mapillary_token()
+    if not token:
+        return None
+    path = os.path.join(cache, "mapillary.json")
+    if os.path.exists(path) and os.path.getsize(path) > 2:
+        return json.load(open(path))
+    bbox = clamp_mapillary_bbox(west, south, east, north)
+    cues, marks, lamps, benches = [], [], [], []
+    try:
+        images = mapillary_get(token, "images", {
+            "fields": "id,thumb_256_url,computed_geometry,compass_angle",
+            "bbox": bbox, "limit": 18,
+        })
+        for row in (images.get("data") or [])[:12]:
+            url = row.get("thumb_256_url")
+            coords = ((row.get("computed_geometry") or {}).get("coordinates") or [])
+            if not url or len(coords) < 2:
+                continue
+            try:
+                r = fetch.get(url, timeout=20)
+                im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            except Exception:
+                continue
+            cue = read_facade(im)
+            if not cue:
+                continue
+            cues.append({"lat": float(coords[1]), "lon": float(coords[0]), "src": "mapillary", **cue})
+            if len(cues) >= 10:
+                break
+    except Exception as e:
+        print("Mapillary images skipped:", e)
+    try:
+        feats = mapillary_get(token, "map_features", {
+            "fields": "id,object_value,geometry",
+            "bbox": bbox, "limit": 180,
+            "object_values": "regulatory--stop,regulatory--maximum-speed-limit*,object--street-light,object--fire-hydrant,object--bench",
+        })
+        for row in feats.get("data") or []:
+            coords = ((row.get("geometry") or {}).get("coordinates") or [])
+            if len(coords) < 2:
+                continue
+            x, z = frame.ll_to_local(float(coords[0]), float(coords[1]))
+            value = str(row.get("object_value") or "").lower()
+            if "stop" in value and "regulatory" in value:
+                marks.append({"kind": "stop", "x": float(x), "z": float(z)})
+            elif "speed-limit" in value or "maximum-speed-limit" in value:
+                digits = "".join(ch for ch in value if ch.isdigit())
+                marks.append({"kind": "speed", "x": float(x), "z": float(z), "text": digits or None})
+            elif "street-light" in value or "street_light" in value:
+                lamps.append((float(x), float(z)))
+            elif "hydrant" in value:
+                marks.append({"kind": "hydrant", "x": float(x), "z": float(z)})
+            elif "bench" in value:
+                benches.append((float(x), float(z)))
+    except Exception as e:
+        print("Mapillary features skipped:", e)
+    data = {"cues": cues, "marks": marks, "lamps": lamps, "benches": benches}
+    os.makedirs(cache, exist_ok=True)
+    json.dump(data, open(path, "w"))
+    return data
+
+
+def apply_mapillary(parsed, hit, look="mixed"):
+    apply_facades(parsed, hit.get("cues") or [], look)
+    for mark in hit.get("marks") or []:
+        if any(m.get("kind") == mark.get("kind") and (m["x"] - mark["x"]) ** 2 + (m["z"] - mark["z"]) ** 2 < 12 ** 2 for m in parsed.get("marks") or []):
+            continue
+        parsed.setdefault("marks", []).append(mark)
+    for x, z in hit.get("lamps") or []:
+        if any((lx - x) ** 2 + (lz - z) ** 2 < 10 ** 2 for lx, lz in parsed.get("lamps") or []):
+            continue
+        parsed.setdefault("lamps", []).append((x, z))
+    for x, z in hit.get("benches") or []:
+        if any((bx - x) ** 2 + (bz - z) ** 2 < 8 ** 2 for bx, bz in parsed.get("benches") or []):
+            continue
+        parsed.setdefault("benches", []).append((x, z))
+
+
+def mapillary_get(token, path, params):
+    q = dict(params)
+    r = fetch.SESSION.get(f"https://graph.mapillary.com/{path}", params=q, headers={"Authorization": f"OAuth {token}"}, timeout=20)
+    if r.status_code != 200:
+        return {}
+    return r.json()
+
+
+def clamp_mapillary_bbox(west, south, east, north):
+    w, s, e, n = west, south, east, north
+    while max(0, e - w) * max(0, n - s) >= 0.0095:
+        cx, cy = (w + e) / 2, (s + n) / 2
+        w, e = cx - (cx - w) * 0.85, cx + (e - cx) * 0.85
+        s, n = cy - (cy - s) * 0.85, cy + (n - cy) * 0.85
+    return f"{w},{s},{e},{n}"
 
 
 def apply_overture(parsed, overture, look="mixed"):

@@ -21,6 +21,7 @@ const widthTmp = loadTs("src/live/width.ts", ".width-test.mjs");
 const attrsTmp = loadTs("src/live/attrs.ts", ".attrs-test.mjs");
 const suburbTmp = loadTs("src/live/suburb.ts", ".suburb-test.mjs");
 const shopTmp = loadTs("src/world/shopsign.ts", ".shopsign-test.mjs");
+const placeKindTmp = loadTs("src/live/placekind.ts", ".placekind-test.mjs");
 const geom = await import(pathToFileURL(geomTmp).href);
 const walks = await import(pathToFileURL(walkTmp).href);
 const widths = await import(pathToFileURL(widthTmp).href);
@@ -34,6 +35,8 @@ fs.unlinkSync(attrsTmp);
 fs.unlinkSync(suburbTmp);
 const shopsign = await import(pathToFileURL(shopTmp).href);
 fs.unlinkSync(shopTmp);
+const placekind = await import(pathToFileURL(placeKindTmp).href);
+fs.unlinkSync(placeKindTmp);
 
 const fail = [];
 const ok = (name, good, note = "") => { console.log(good ? "ok  " : "FAIL", name, note); if (!good) fail.push(name); };
@@ -153,6 +156,11 @@ ok("driveways ignore a nearer bridleway and meet the street", streetPlans.length
 ok("shop sign keeps every word of Big 5 Sporting Goods", shopsign.shopSignLines("Big 5 Sporting Goods").join(" ") === "BIG 5 SPORTING GOODS", JSON.stringify(shopsign.shopSignLines("Big 5 Sporting Goods")));
 ok("shop sign keeps CVS Pharmacy", shopsign.shopSignLines("CVS Pharmacy").join(" ") === "CVS PHARMACY");
 ok("long shop names wrap on a word boundary", shopsign.shopSignLines("Sunright Tea Studio Rancho Cucamonga").every((line) => !line.endsWith(" ") && line.length > 0) && shopsign.shopSignLines("Sunright Tea Studio Rancho Cucamonga").join(" ") === "SUNRIGHT TEA STUDIO RANCHO CUCAMONGA");
+ok("overture bakery is a storefront shop", placekind.placeKind("bakery")?.storefront === true && placekind.placeKind("bakery")?.cls === "retail");
+ok("overture pharmacy maps to a chemist storefront", placekind.placeKind("pharmacy")?.amenity === "pharmacy");
+ok("low-confidence overture place is skipped", !placekind.highConfidencePlace({ name: "Corner Shop", confidence: 0.4 }));
+ok("high-confidence named place is kept", placekind.highConfidencePlace({ name: "Corner Shop", confidence: 0.82 }));
+ok("closed overture place is skipped", !placekind.highConfidencePlace({ name: "Old Shop", confidence: 0.9, status: "permanently_closed" }));
 
 await checkGeneratedCuldesac();
 await checkShopSigns();
