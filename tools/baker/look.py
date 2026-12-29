@@ -279,7 +279,7 @@ def host_place_building(x, z, buildings):
 
 
 def mapillary_token():
-    return (os.environ.get("MAPILLARY_TOKEN") or os.environ.get("VITE_MAPILLARY_TOKEN") or "").strip()
+    return (os.environ.get("MAPILLARY_TOKEN") or "").strip()
 
 
 def sample_mapillary(cache, west, south, east, north):

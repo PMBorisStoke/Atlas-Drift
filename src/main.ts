@@ -48,16 +48,9 @@ function refreshTime(now: number): void {
 
 let queued = 0;
 function wireMenu(): void {
-  let mapillary = settings.mapillaryToken;
   menu.onChange = () => {
     cancelAnimationFrame(queued);
     queued = requestAnimationFrame((t) => refreshTime(t));
-    if (liveDrop && settings.mapillaryToken !== mapillary) {
-      mapillary = settings.mapillaryToken;
-      const q = new URLSearchParams();
-      q.set("live", `${liveDrop.lat.toFixed(5)},${liveDrop.lon.toFixed(5)}`);
-      location.search = q.toString();
-    }
   };
   menu.onToggle = (open) => input.setEnabled(!open);
   menu.onMap = () => {
@@ -195,7 +188,7 @@ async function start(): Promise<void> {
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inUsa(lat, lon)) throw new Error("bad live drop");
     liveDrop = { lat, lon };
     loadBar.show("United States");
-    built = await buildLive(lat, lon, (label, frac) => loadBar.set(label, frac), settings.mapillaryToken);
+    built = await buildLive(lat, lon, (label, frac) => loadBar.set(label, frac));
     dest = liveDestination(built);
   } else {
     dest = towns.find((t) => t.id === params.get("town")) ?? GETTYSBURG;

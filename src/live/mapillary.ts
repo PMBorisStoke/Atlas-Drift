@@ -6,7 +6,6 @@ import { fetchRaster } from "./raster";
 import type { LiveParsed } from "./osm";
 
 const GRAPH = "https://graph.mapillary.com";
-const KEY = "atlas-drift-v3";
 
 export interface MapillaryHit {
   cues: FacadeCue[];
@@ -15,15 +14,8 @@ export interface MapillaryHit {
   benches: [number, number][];
 }
 
-export function mapillaryToken(explicit?: string | null): string {
-  const given = (explicit ?? "").trim();
-  if (given) return given;
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as { mapillaryToken?: string };
-    if (typeof saved.mapillaryToken === "string" && saved.mapillaryToken.trim()) return saved.mapillaryToken.trim();
-  } catch { /* private mode */ }
-  const env = String(import.meta.env.VITE_MAPILLARY_TOKEN ?? "").trim();
-  return env;
+export function mapillaryToken(): string {
+  return String(import.meta.env.VITE_MAPILLARY_TOKEN ?? "").trim();
 }
 
 export async function fetchMapillary(lat: number, lon: number, token: string, west: number, south: number, east: number, north: number): Promise<MapillaryHit> {
