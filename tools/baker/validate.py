@@ -48,7 +48,7 @@ def furniture_of(folder):
 
 
 def check_town(folder):
-    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house", "shop_float", "shop_trunc")}
+    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house", "shop_float", "shop_trunc", "retail_garage", "shop_bay")}
     buildings = 0
     tiles = sorted(glob.glob(os.path.join(folder, "t", "*.bin")))
     if not tiles:
@@ -100,6 +100,11 @@ def check_town(folder):
             b["_ring"] = ring
             house_parts.append(b)
             shop_rings.append(ring)
+            retail = b.get("shop") or b.get("sf") or (b.get("c") or "") in ("retail", "commercial", "supermarket")
+            if retail and b.get("gw") is not None:
+                issues["retail_garage"] += 1
+            if retail and not b.get("sb"):
+                issues["shop_bay"] += 1
 
     furn = furniture_of(folder)
     rings = furn.get("drive") or []
@@ -201,6 +206,13 @@ def check_town(folder):
             pass
         else:
             issues["shop_float"] += 1
+        if mount == "wall":
+            bays = []
+            for b in house_parts:
+                sb = b.get("sb") or []
+                bays.extend((sb[i], sb[i + 1]) for i in range(0, len(sb) - 1, 2))
+            if not bays or min((shop["x"] - x) ** 2 + (shop["z"] - z) ** 2 for x, z in bays) > 1.4 ** 2:
+                issues["shop_bay"] += 1
     walls = [shop for shop in furn.get("shops") or [] if shop.get("mount") == "wall"]
     for i, a in enumerate(walls):
         for b in walls[i + 1:]:

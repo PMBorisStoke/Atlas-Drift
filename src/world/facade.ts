@@ -143,6 +143,12 @@ export class WallPen {
       return;
     }
     if (q.kind === "door") {
+      if (q.glass) {
+        this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, 1);
+        this.frame(l, s, r, t, 0.07, look.shop ?? look.trim, -deep, 0.05);
+        if (w > 1.2) this.block(l + w / 2 - 0.025, s, l + w / 2 + 0.025, t, -deep, -deep + 0.04, look.shop ?? look.trim);
+        return;
+      }
       const lightH = h > 2.5 ? h - 2.2 : 0;
       const top = t - lightH;
       this.rect(l, s, r, top, look.door, -deep);

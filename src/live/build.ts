@@ -674,34 +674,76 @@ function mountShops(
   for (const group of groups.values()) {
     const walls = streetWalls(group.host.ring, group.host.part, roads);
     const used = new Map<number, number[]>();
-    for (const shop of group.shops) {
+    const bays: number[] = [];
+    group.host.part.shop = 1;
+    group.host.part.sf = 1;
+    const label = (group.host.part.brand || group.host.part.name || "").trim();
+    const tenants: { x: number; z: number; name: string; host?: boolean }[] = label ? [...group.shops, { x: group.host.ring[0][0], z: group.host.ring[0][1], name: label, host: true }] : group.shops;
+    for (const shop of tenants) {
       const lines = shopSignLines(shop.name);
       let mounted = false;
-      for (const wall of walls) {
-        const along = projectAlong(shop.x, shop.z, wall.p, wall.q, wall.len);
+      const ordered = [...walls].sort((a, b) => wallDist(shop.x, shop.z, a) - wallDist(shop.x, shop.z, b));
+      for (const wall of ordered) {
+        const along = shop.host ? wall.len * 0.5 : projectAlong(shop.x, shop.z, wall.p, wall.q, wall.len);
         const taken = used.get(wall.i) ?? [];
         const at = separateAlong(along, taken, wall.len);
         if (taken.some((other) => Math.abs(at - other) < 1.6)) continue;
-        const px = wall.p[0] + (wall.q[0] - wall.p[0]) * (at / wall.len) + wall.nx * 0.14;
-        const pz = wall.p[1] + (wall.q[1] - wall.p[1]) * (at / wall.len) + wall.nz * 0.14;
-        if (placed.some((other) => other.mount === "wall" && Math.hypot(other.x - px, other.z - pz) < 1.6)) continue;
+        const px = wall.p[0] + (wall.q[0] - wall.p[0]) * (at / wall.len);
+        const pz = wall.p[1] + (wall.q[1] - wall.p[1]) * (at / wall.len);
+        if (bays.some((_, i) => i % 2 === 0 && Math.hypot(bays[i] - px, bays[i + 1] - pz) < 1.6)) continue;
         taken.push(at);
         used.set(wall.i, taken);
-        const t = at / wall.len;
-        const x = wall.p[0] + (wall.q[0] - wall.p[0]) * t + wall.nx * 0.14;
-        const z = wall.p[1] + (wall.q[1] - wall.p[1]) * t + wall.nz * 0.14;
+        bays.push(round2(px), round2(pz));
+        if (shop.host) { group.host.part.sx = round2(px); group.host.part.sz = round2(pz); mounted = true; break; }
         const y = group.host.part.e - 0.55;
-        placed.push({ x: round2(x), z: round2(z), name: shop.name, heading: headingOf(wall.nx, wall.nz), mount: "wall", y: round2(y), lines, post: 0 });
+        placed.push({ x: round2(px + wall.nx * 0.14), z: round2(pz + wall.nz * 0.14), name: shop.name, heading: headingOf(wall.nx, wall.nz), mount: "wall", y: round2(y), lines, post: 0 });
         mounted = true;
         break;
       }
-      if (!mounted) {
+      if (!mounted && !shop.host) {
         const spot = place(shop.x, shop.z) ?? { x: shop.x, z: shop.z, heading: 0 };
         placed.push({ x: round2(spot.x), z: round2(spot.z), name: shop.name, heading: spot.heading, mount: "pole", lines, post: 1 });
       }
     }
+    group.host.part.sb = bays;
+    delete group.host.part.gw;
+    delete group.host.part.ga;
+    delete group.host.part.da;
+    delete group.host.part.gx;
+    delete group.host.part.gz;
+  }
+  // Buildings that hold a shop node but had no separate tenant sign still need a storefront bay.
+  for (const host of hosts) {
+    if (host.part.sb?.length || !(host.part.shop || host.part.sf || ["retail", "commercial", "supermarket"].includes(host.part.c ?? ""))) continue;
+    const wall = streetWalls(host.ring, host.part, roads)[0] ?? longestWall(host.ring);
+    if (!wall) continue;
+    const px = wall.p[0] + (wall.q[0] - wall.p[0]) * 0.5, pz = wall.p[1] + (wall.q[1] - wall.p[1]) * 0.5;
+    host.part.sb = [round2(px), round2(pz)];
+    host.part.shop = 1;
+    host.part.sf = 1;
+    delete host.part.gw;
+    delete host.part.ga;
+    delete host.part.da;
+    delete host.part.gx;
+    delete host.part.gz;
   }
   return placed;
+}
+
+function longestWall(ring: XY[]): { p: XY; q: XY } | null {
+  let best: { p: XY; q: XY; len: number } | null = null;
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length];
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (!best || len > best.len) best = { p, q, len };
+  }
+  return best;
+}
+
+function wallDist(x: number, z: number, wall: { p: XY; q: XY }): number {
+  const dx = wall.q[0] - wall.p[0], dz = wall.q[1] - wall.p[1], L2 = dx * dx + dz * dz || 1;
+  const t = Math.max(0, Math.min(1, ((x - wall.p[0]) * dx + (z - wall.p[1]) * dz) / L2));
+  return Math.hypot(x - (wall.p[0] + dx * t), z - (wall.p[1] + dz * t));
 }
 
 function hostBuilding(x: number, z: number, hosts: { part: Part; ring: XY[] }[]): { part: Part; ring: XY[] } | null {
@@ -723,7 +765,7 @@ function streetWalls(ring: XY[], part: Part, roads: LiveRoad[]): { i: number; p:
   for (let i = 0; i < ring.length; i++) {
     const p = ring[i], q = ring[(i + 1) % ring.length];
     const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    if (len < 6) continue;
+    if (len < 4) continue;
     const nx = (q[1] - p[1]) / len, nz = -(q[0] - p[0]) / len;
     const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2;
     let roadD = 99;
@@ -732,6 +774,7 @@ function streetWalls(ring: XY[], part: Part, roads: LiveRoad[]): { i: number; p:
       roadD = Math.min(roadD, closestOnLine(mx, mz, road.line).d);
     }
     const front = part.f[i * 3] === 1 ? 8 : 0;
+    if (!front && roadD > 28) continue;
     walls.push({ i, p, q, len, nx, nz, score: front * 4 + len * 0.15 - roadD });
   }
   return walls.sort((a, b) => b.score - a.score);

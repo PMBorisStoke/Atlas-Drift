@@ -341,7 +341,12 @@ async function checkShopSigns() {
           }
           return best;
         };
-        const issues = { shop_float: 0, shop_trunc: 0, missing: 0 };
+        const issues = { shop_float: 0, shop_trunc: 0, missing: 0, retail_garage: 0, shop_bay: 0 };
+        for (const solid of atlas.world.buildings.solids) {
+          const retail = solid.part.shop || solid.part.sf || ["retail", "commercial", "supermarket"].includes(solid.part.c || "");
+          if (retail && solid.part.gw != null) issues.retail_garage++;
+          if (retail && !(solid.part.sb && solid.part.sb.length)) issues.shop_bay++;
+        }
         const names = shops.map((s) => s.name);
         for (const need of ["Big 5 Sporting Goods", "CVS Pharmacy"]) if (!names.some((n) => n.toLowerCase() === need.toLowerCase()) && !atlas.world.buildings.solids.some((s) => (s.part.name || s.part.brand || "").toLowerCase() === need.toLowerCase())) issues.missing++;
         for (const shop of shops) {
@@ -350,6 +355,13 @@ async function checkShopSigns() {
           if (shown !== want) issues.shop_trunc++;
           if (shop.mount === "wall") {
             if (shop.y == null || wallDist(shop.x, shop.z) > 0.7) issues.shop_float++;
+            const bays = atlas.world.buildings.solids.flatMap((s) => {
+              const sb = s.part.sb || [];
+              const out = [];
+              for (let i = 0; i + 1 < sb.length; i += 2) out.push([sb[i], sb[i + 1]]);
+              return out;
+            });
+            if (!bays.some(([x, z]) => Math.hypot(x - shop.x, z - shop.z) < 1.4)) issues.shop_bay++;
             if (shops.some((other) => other !== shop && other.mount === "wall" && Math.hypot(other.x - shop.x, other.z - shop.z) < 1.2)) issues.shop_float++;
           } else if (shop.mount === "pole" && shop.post) {
             const grounded = atlas.world.furniture.posts.some((p) => Math.hypot(p.x - shop.x, p.z - shop.z) < 0.2);
@@ -360,6 +372,7 @@ async function checkShopSigns() {
         return { shops: shops.length, issues, big5 };
       });
       ok(`${label} shop signs stay mounted and untruncated`, report.shops > 0 && report.issues.shop_float === 0 && report.issues.shop_trunc === 0 && report.issues.missing === 0, JSON.stringify(report));
+      ok(`${label} retail buildings use storefront bays and no garage doors`, report.issues.retail_garage === 0 && report.issues.shop_bay === 0, JSON.stringify(report.issues));
     }
   } finally {
     await browser.close();

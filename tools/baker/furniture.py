@@ -81,6 +81,8 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
 
     landmarks = [{**lm, "x": round(lm["x"], 2), "z": round(lm["z"], 2)} for lm in parsed.get("landmarks") or []]
     shops = mount_shops(parsed.get("shops") or [], buildings or [], roads, tree, drive)
+    if buildings:
+        open(f"{out_dir}/buildings.json", "w").write("[\n" + ",\n".join(json.dumps(o, separators=(",", ":")) for o in buildings) + "\n]")
 
     lamps = []
     for x, z in parsed["lamps"]:
@@ -192,33 +194,80 @@ def mount_shops(shops, buildings, roads, tree, drive):
     for group in groups.values():
         host = group["host"]
         walls = street_walls(host[1], host[0], roads)
-        used = {}
-        for shop, lines in group["shops"]:
+        used, bays = {}, []
+        host[0]["shop"] = 1
+        host[0]["sf"] = 1
+        label = (host[0].get("brand") or host[0].get("name") or "").strip()
+        tenants = list(group["shops"])
+        if label:
+            tenants.append(({"x": host[1][0][0], "z": host[1][0][1], "name": label, "host": True}, []))
+        for shop, lines in tenants:
             mounted = False
-            for wall in walls:
+            ordered = sorted(walls, key=lambda wall: wall_dist(shop["x"], shop["z"], wall[1], wall[2]))
+            for wall in ordered:
                 i, p, q, length, nx, nz = wall
-                along = project_along(shop["x"], shop["z"], p, q, length)
+                along = length * 0.5 if shop.get("host") else project_along(shop["x"], shop["z"], p, q, length)
                 taken = used.setdefault(i, [])
                 at = separate_along(along, taken, length)
                 if any(abs(at - other) < 1.6 for other in taken):
                     continue
-                px = p[0] + (q[0] - p[0]) * (at / length) + nx * 0.14
-                pz = p[1] + (q[1] - p[1]) * (at / length) + nz * 0.14
-                if any(other.get("mount") == "wall" and (other["x"] - px) ** 2 + (other["z"] - pz) ** 2 < 1.6 ** 2 for other in placed):
+                px = p[0] + (q[0] - p[0]) * (at / length)
+                pz = p[1] + (q[1] - p[1]) * (at / length)
+                if any((bays[k] - px) ** 2 + (bays[k + 1] - pz) ** 2 < 1.6 ** 2 for k in range(0, len(bays), 2)):
+                    continue
+                sx, sz = px + nx * 0.14, pz + nz * 0.14
+                if any(other.get("mount") == "wall" and (other["x"] - sx) ** 2 + (other["z"] - sz) ** 2 < 1.5 ** 2 for other in placed):
                     continue
                 taken.append(at)
-                t = at / length
-                x = p[0] + (q[0] - p[0]) * t + nx * 0.14
-                z = p[1] + (q[1] - p[1]) * t + nz * 0.14
+                bays.extend([round(px, 2), round(pz, 2)])
+                if shop.get("host"):
+                    host[0]["sx"] = round(px, 2)
+                    host[0]["sz"] = round(pz, 2)
+                    mounted = True
+                    break
                 y = float(host[0].get("e", 4)) - 0.55
                 heading = int(round(math_heading(nx, nz))) % 360
-                placed.append({"x": round(x, 2), "z": round(z, 2), "name": shop["name"], "heading": heading, "mount": "wall", "y": round(y, 2), "lines": lines, "post": 0})
+                placed.append({"x": round(px + nx * 0.14, 2), "z": round(pz + nz * 0.14, 2), "name": shop["name"], "heading": heading, "mount": "wall", "y": round(y, 2), "lines": lines, "post": 0})
                 mounted = True
                 break
-            if not mounted:
+            if not mounted and not shop.get("host"):
                 spot = place_off_road(shop["x"], shop["z"], roads, tree, drive) or (shop["x"], shop["z"], 0)
                 placed.append({"x": round(spot[0], 2), "z": round(spot[1], 2), "name": shop["name"], "heading": spot[2], "mount": "pole", "lines": lines, "post": 1})
+        host[0]["sb"] = bays
+        for key in ("gw", "ga", "da", "gx", "gz"):
+            host[0].pop(key, None)
+    for b, ring in hosts:
+        if b.get("sb") or not (b.get("shop") or b.get("sf") or (b.get("c") or "") in ("retail", "commercial", "supermarket")):
+            continue
+        walls = street_walls(ring, b, roads)
+        if walls:
+            _i, p, q, _length, _nx, _nz = walls[0]
+        else:
+            best = None
+            for i in range(len(ring)):
+                p0, q0 = ring[i], ring[(i + 1) % len(ring)]
+                length = ((q0[0] - p0[0]) ** 2 + (q0[1] - p0[1]) ** 2) ** 0.5
+                if best is None or length > best[0]:
+                    best = (length, p0, q0)
+            if not best:
+                continue
+            p, q = best[1], best[2]
+        b["sb"] = [round((p[0] + q[0]) / 2, 2), round((p[1] + q[1]) / 2, 2)]
+        b["shop"] = 1
+        b["sf"] = 1
+        b.pop("gw", None)
+        b.pop("ga", None)
+        b.pop("da", None)
+        b.pop("gx", None)
+        b.pop("gz", None)
     return placed
+
+
+def wall_dist(x, z, p, q):
+    dx, dz = q[0] - p[0], q[1] - p[1]
+    L2 = dx * dx + dz * dz or 1
+    t = max(0, min(1, ((x - p[0]) * dx + (z - p[1]) * dz) / L2))
+    return ((x - (p[0] + dx * t)) ** 2 + (z - (p[1] + dz * t)) ** 2) ** 0.5
 
 
 def math_heading(dx, dz):
@@ -248,7 +297,7 @@ def street_walls(ring, part, roads):
     for i in range(n):
         p, q = ring[i], ring[(i + 1) % n]
         length = ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** 0.5
-        if length < 6:
+        if length < 4:
             continue
         nx, nz = (q[1] - p[1]) / length, -(q[0] - p[0]) / length
         mx, mz = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
@@ -256,6 +305,8 @@ def street_walls(ring, part, roads):
         for road in roads:
             road_d = min(road_d, road["geom"].distance(Point(mx, mz)))
         front = 8 if i * 3 < len(flags) and flags[i * 3] == 1 else 0
+        if not front and road_d > 28:
+            continue
         walls.append((front * 4 + length * 0.15 - road_d, i, p, q, length, nx, nz))
     walls.sort(key=lambda row: -row[0])
     return [row[1:] for row in walls]
