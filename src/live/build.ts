@@ -16,6 +16,7 @@ import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
 import { bulbsFor, planDrives, type Bulb, type DrivePlan } from "./suburb";
+import { shopSignLines, type ShopSign } from "../world/shopsign";
 import type { FenceLine } from "../world/fences";
 import {
   bufferLine, carriagewayHit, centroid, clipOffsetRibbon, closestOnLine, densify, lineLength, offsetPolyline, orient, pointInRing,
@@ -110,7 +111,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage): Promise
   stampDrives(parsed, parts);
   gradeDrives(parsed, parts, elev, x0, z0);
   stage("Placing signs, lamps and trees", 0.82);
-  const furniture = await placeFurniture(parsed, roads, elev, x0, z0);
+  const furniture = await placeFurniture(parsed, roads, elev, x0, z0, parts);
   const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH);
   const fences = packFences(parsed);
   stage("Finalizing scene", 0.92);
@@ -446,7 +447,7 @@ function hex(c?: string): string | undefined {
   return colourHex(c);
 }
 
-async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): Promise<FurnitureData> {
+async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, parts: Part[]): Promise<FurnitureData> {
   const driveRoads = parsed.roads.filter((r) => DRIVE.has(r.kind) && lineLength(r.line) > 4);
   const clear = (x: number, z: number) => !onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
     && driveRoads.every((r) => closestOnLine(x, z, r.line).d >= r.width / 2 + 0.18);
@@ -514,11 +515,7 @@ async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: F
     if (marks.some((m) => m.kind === "route" && m.text === road.ref && Math.hypot(m.x - p.x, m.z - p.z) < 80)) continue;
     marks.push({ kind: "route", text: road.ref, ...p });
   }
-  const shops = parsed.shops.flatMap((s) => {
-    if (parsed.buildings.some((b) => (b.name || b.brand) === s.name && Math.hypot(centroid(b.ring)[0] - s.x, centroid(b.ring)[1] - s.z) < 18)) return [];
-    const p = place(s.x, s.z);
-    return p ? [{ x: p.x, z: p.z, name: s.name, heading: p.heading }] : [];
-  });
+  const shops = mountShops(parsed.shops, parts, parsed.roads, place);
   const landmarks = parsed.landmarks.map((lm) => ({ ...lm }));
   const geyserNames = parsed.springs.filter((s) => s.kind === "geyser").map((s) => s.name || "");
   const plans = geyserNames.length ? await loadGeyserPlans(geyserNames) : new Map();
@@ -649,6 +646,113 @@ function fallDrop(parsed: LiveParsed, elev: { h: Float32Array; cols: number; row
 
 function headingOf(dx: number, dz: number): number {
   return Math.round((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360;
+}
+
+function mountShops(
+  shops: { x: number; z: number; name: string }[],
+  parts: Part[],
+  roads: LiveRoad[],
+  place: (x: number, z: number, face?: boolean) => { x: number; z: number; heading: number } | null,
+): ShopSign[] {
+  const hosts = parts.map((part) => ({ part, ring: orient(ringOf(part), true) }));
+  const placed: ShopSign[] = [];
+  const groups = new Map<string, { host: { part: Part; ring: XY[] }; shops: { x: number; z: number; name: string }[] }>();
+  for (const shop of shops) {
+    const host = hostBuilding(shop.x, shop.z, hosts);
+    const label = (host?.part.brand || host?.part.name || "").trim();
+    if (host && label && label.toLowerCase() === shop.name.trim().toLowerCase()) continue;
+    if (!host) {
+      const lines = shopSignLines(shop.name);
+      const spot = place(shop.x, shop.z) ?? { x: shop.x, z: shop.z, heading: 0 };
+      placed.push({ x: round2(spot.x), z: round2(spot.z), name: shop.name, heading: spot.heading, mount: "pole", lines, post: 1 });
+      continue;
+    }
+    const group = groups.get(host.part.id) ?? { host, shops: [] };
+    group.shops.push(shop);
+    groups.set(host.part.id, group);
+  }
+  for (const group of groups.values()) {
+    const walls = streetWalls(group.host.ring, group.host.part, roads);
+    const used = new Map<number, number[]>();
+    for (const shop of group.shops) {
+      const lines = shopSignLines(shop.name);
+      let mounted = false;
+      for (const wall of walls) {
+        const along = projectAlong(shop.x, shop.z, wall.p, wall.q, wall.len);
+        const taken = used.get(wall.i) ?? [];
+        const at = separateAlong(along, taken, wall.len);
+        if (taken.some((other) => Math.abs(at - other) < 1.6)) continue;
+        const px = wall.p[0] + (wall.q[0] - wall.p[0]) * (at / wall.len) + wall.nx * 0.14;
+        const pz = wall.p[1] + (wall.q[1] - wall.p[1]) * (at / wall.len) + wall.nz * 0.14;
+        if (placed.some((other) => other.mount === "wall" && Math.hypot(other.x - px, other.z - pz) < 1.6)) continue;
+        taken.push(at);
+        used.set(wall.i, taken);
+        const t = at / wall.len;
+        const x = wall.p[0] + (wall.q[0] - wall.p[0]) * t + wall.nx * 0.14;
+        const z = wall.p[1] + (wall.q[1] - wall.p[1]) * t + wall.nz * 0.14;
+        const y = group.host.part.e - 0.55;
+        placed.push({ x: round2(x), z: round2(z), name: shop.name, heading: headingOf(wall.nx, wall.nz), mount: "wall", y: round2(y), lines, post: 0 });
+        mounted = true;
+        break;
+      }
+      if (!mounted) {
+        const spot = place(shop.x, shop.z) ?? { x: shop.x, z: shop.z, heading: 0 };
+        placed.push({ x: round2(spot.x), z: round2(spot.z), name: shop.name, heading: spot.heading, mount: "pole", lines, post: 1 });
+      }
+    }
+  }
+  return placed;
+}
+
+function hostBuilding(x: number, z: number, hosts: { part: Part; ring: XY[] }[]): { part: Part; ring: XY[] } | null {
+  let best: { part: Part; ring: XY[]; d: number } | null = null;
+  for (const host of hosts) {
+    const inside = pointInRing(x, z, host.ring);
+    let d = inside ? 0 : 99;
+    if (!inside) for (let i = 0; i < host.ring.length; i++) d = Math.min(d, closestOnLine(x, z, [host.ring[i], host.ring[(i + 1) % host.ring.length]]).d);
+    const commercial = !!host.part.shop || ["retail", "commercial", "yes"].includes(host.part.c ?? "") || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(host.part.amenity ?? "");
+    const limit = inside ? 0 : commercial ? 28 : 14;
+    if (d > limit) continue;
+    if (!best || d < best.d) best = { ...host, d };
+  }
+  return best;
+}
+
+function streetWalls(ring: XY[], part: Part, roads: LiveRoad[]): { i: number; p: XY; q: XY; len: number; nx: number; nz: number }[] {
+  const walls: { i: number; p: XY; q: XY; len: number; nx: number; nz: number; score: number }[] = [];
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length];
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (len < 6) continue;
+    const nx = (q[1] - p[1]) / len, nz = -(q[0] - p[0]) / len;
+    const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2;
+    let roadD = 99;
+    for (const road of roads) {
+      if (!DRIVE.has(road.kind) || road.service === "driveway") continue;
+      roadD = Math.min(roadD, closestOnLine(mx, mz, road.line).d);
+    }
+    const front = part.f[i * 3] === 1 ? 8 : 0;
+    walls.push({ i, p, q, len, nx, nz, score: front * 4 + len * 0.15 - roadD });
+  }
+  return walls.sort((a, b) => b.score - a.score);
+}
+
+function projectAlong(x: number, z: number, p: XY, q: XY, len: number): number {
+  const dx = q[0] - p[0], dz = q[1] - p[1];
+  return Math.max(0, Math.min(len, ((x - p[0]) * dx + (z - p[1]) * dz) / (len || 1)));
+}
+
+function separateAlong(along: number, used: number[], len: number): number {
+  const clamp = (v: number) => Math.max(1.4, Math.min(len - 1.4, v));
+  const free = (v: number) => used.every((other) => Math.abs(v - other) >= 2.8);
+  const start = clamp(along);
+  if (free(start)) return start;
+  for (let step = 1; step < 24; step++) {
+    for (const cand of [clamp(start + step * 2.8), clamp(start - step * 2.8)]) {
+      if (free(cand)) return cand;
+    }
+  }
+  return start;
 }
 
 function placeTrees(

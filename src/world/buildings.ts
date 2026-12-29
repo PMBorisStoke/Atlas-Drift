@@ -7,6 +7,7 @@ import { GlassBuilder, WallPen, type Band, type Look, type Opening } from "./fac
 import { bandsOf, dressWall, HEROES, wallOf, type Hero } from "./heroes";
 import { LANDMARKS } from "./landmarks";
 import { signMesh } from "./signs";
+import { shopSignLines, shopSignWidth } from "./shopsign";
 import { regionOf } from "../live/region";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
@@ -623,7 +624,9 @@ function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: nu
   if (kind === "shop" && label && len > 4) {
     const band = Math.min(0.72, Math.max(0.42, (body - floor) * 0.12));
     pen.block(0.15, body - band - 0.08, len - 0.15, body - 0.06, 0.02, 0.16, look.shop ?? look.trim);
-    pen.sign([label.toUpperCase().slice(0, 22)], len / 2, body - band / 2 - 0.06, Math.min(len - 0.6, 0.22 * label.length + 1.1), band * 0.72, "#1d2a2e", "#f3eee2", false, 0.18);
+    const lines = shopSignLines(label);
+    const board = Math.min(len - 0.6, shopSignWidth(lines, len - 0.6));
+    pen.sign(lines, len / 2, body - band / 2 - 0.06, board, Math.max(band * 0.72, lines.length > 1 ? 0.7 : 0.42), "#1d2a2e", "#f3eee2", false, 0.18);
   }
   if (kind === "house" && len > 4.2) {
     const region = GETTYSBURG ? null : regionOf(SITE.lat, SITE.lon);

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, type V3 } from "../render/mesh";
 import { sign, signMesh } from "./signs";
+import { shopSignLines, shopSignWidth, type ShopSign } from "./shopsign";
 
 const IRON = finish(Mat.Plain, "#1c2321");
 const RED = finish(Mat.Plain, "#b42318");
@@ -16,7 +17,7 @@ export interface FurnitureData {
   lamps?: ([number, number] | { x: number; z: number })[];
   benches?: ([number, number] | { x: number; z: number })[];
   landmarks?: { kind: string; x: number; z: number; h: number; name?: string; form?: string; material?: string; colour?: string }[];
-  shops?: { x: number; z: number; name: string; heading?: number }[];
+  shops?: ShopSign[];
   thermal?: ThermalSpot[];
   drive?: number[][][];
   walk?: number[][][];
@@ -39,8 +40,10 @@ export class Furniture {
   readonly group = new THREE.Group();
   readonly posts: { x: number; z: number; r: number }[] = [];
   readonly landmarks: { kind: string; x: number; z: number; name?: string }[] = [];
+  readonly shops: ShopSign[];
 
   constructor(data: FurnitureData, height: (x: number, z: number) => number) {
+    this.shops = data.shops ?? [];
     const m = new MeshBuilder();
     for (const j of data.junctions ?? []) {
       const y = height(j.x, j.z);
@@ -99,10 +102,24 @@ export class Furniture {
       this.posts.push({ x, z, r: 0.1 });
     }
     for (const shop of data.shops ?? []) {
-      const y = height(shop.x, shop.z);
+      const ground = height(shop.x, shop.z);
       const face = dirOf(shop.heading ?? 0);
       const right: V3 = [-face[2], 0, face[0]];
-      sign(m, [shop.name.toUpperCase().slice(0, 18)], [shop.x, y + 2.55, shop.z], right, Math.min(2.4, 0.16 * shop.name.length + 0.6), 0.32, "#1d2a2e", "#f3eee2");
+      const lines = shop.lines?.length ? shop.lines : shopSignLines(shop.name);
+      const wide = shopSignWidth(lines, shop.mount === "wall" ? 5.4 : 3.6);
+      const tall = lines.length > 1 ? 0.7 : 0.4;
+      const letter: V3 = [-right[0], 0, -right[2]];
+      if (shop.mount === "wall" && shop.y != null) {
+        m.box([shop.x, shop.y, shop.z], right, face, wide / 2 + 0.06, tall + 0.08, 0.05, finish(Mat.Plain, "#1d2a2e"));
+        sign(m, lines, [shop.x + face[0] * 0.06, shop.y, shop.z + face[2] * 0.06], letter, wide, tall, "#1d2a2e", "#f3eee2");
+      } else {
+        const top = ground + 2.7;
+        m.lathe([shop.x, ground, shop.z], [[0.07, 0], [0.06, 2.35], [0.05, top - ground]], IRON, 6);
+        m.box([shop.x, top, shop.z], right, face, wide / 2 + 0.08, tall / 2 + 0.06, 0.05, finish(Mat.Plain, "#1d2a2e"));
+        sign(m, lines, [shop.x + face[0] * 0.06, top, shop.z + face[2] * 0.06], letter, wide, tall, "#1d2a2e", "#f3eee2");
+        sign(m, lines, [shop.x - face[0] * 0.06, top, shop.z - face[2] * 0.06], right, wide, tall, "#1d2a2e", "#f3eee2");
+        this.posts.push({ x: shop.x, z: shop.z, r: 0.12 });
+      }
     }
     for (const mark of data.landmarks ?? []) {
       const y = height(mark.x, mark.z);

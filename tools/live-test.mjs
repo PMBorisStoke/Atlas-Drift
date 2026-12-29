@@ -20,6 +20,7 @@ const walkTmp = loadTs("src/live/sidewalk.ts", ".sidewalk-test.mjs");
 const widthTmp = loadTs("src/live/width.ts", ".width-test.mjs");
 const attrsTmp = loadTs("src/live/attrs.ts", ".attrs-test.mjs");
 const suburbTmp = loadTs("src/live/suburb.ts", ".suburb-test.mjs");
+const shopTmp = loadTs("src/world/shopsign.ts", ".shopsign-test.mjs");
 const geom = await import(pathToFileURL(geomTmp).href);
 const walks = await import(pathToFileURL(walkTmp).href);
 const widths = await import(pathToFileURL(widthTmp).href);
@@ -31,6 +32,8 @@ fs.unlinkSync(walkTmp);
 fs.unlinkSync(widthTmp);
 fs.unlinkSync(attrsTmp);
 fs.unlinkSync(suburbTmp);
+const shopsign = await import(pathToFileURL(shopTmp).href);
+fs.unlinkSync(shopTmp);
 
 const fail = [];
 const ok = (name, good, note = "") => { console.log(good ? "ok  " : "FAIL", name, note); if (!good) fail.push(name); };
@@ -147,7 +150,12 @@ const trail = { kind: "bridleway", width: 1.8, line: [[-30, -10], [-8, -10]], se
 const streetPlans = suburb.planDrives(houses, [trail, road], bulbs);
 ok("driveways ignore a nearer bridleway and meet the street", streetPlans.length === 2 && streetPlans.every((p) => suburb.driveReachesCurb(p, [road], bulbs)), JSON.stringify(streetPlans.map((p) => p.curb)));
 
+ok("shop sign keeps every word of Big 5 Sporting Goods", shopsign.shopSignLines("Big 5 Sporting Goods").join(" ") === "BIG 5 SPORTING GOODS", JSON.stringify(shopsign.shopSignLines("Big 5 Sporting Goods")));
+ok("shop sign keeps CVS Pharmacy", shopsign.shopSignLines("CVS Pharmacy").join(" ") === "CVS PHARMACY");
+ok("long shop names wrap on a word boundary", shopsign.shopSignLines("Sunright Tea Studio Rancho Cucamonga").every((line) => !line.endsWith(" ") && line.length > 0) && shopsign.shopSignLines("Sunright Tea Studio Rancho Cucamonga").join(" ") === "SUNRIGHT TEA STUDIO RANCHO CUCAMONGA");
+
 await checkGeneratedCuldesac();
+await checkShopSigns();
 
 if (fail.length) {
   console.error(fail.length, "failed");
@@ -284,6 +292,75 @@ async function checkGeneratedCuldesac() {
     ok("generated driveways meet a garage door", report.issues.drive_no_garage === 0, JSON.stringify(report.issues));
     ok("generated untagged suburban houses keep pitched roofs", report.issues.flat_house === 0, JSON.stringify(report.issues));
     ok("generated driveways stay above the yard", report.issues.buried === 0, JSON.stringify(report.issues));
+  } finally {
+    await browser.close();
+    srv.close();
+  }
+}
+
+async function checkShopSigns() {
+  const dist = path.join(root, "dist");
+  if (!fs.existsSync(path.join(dist, "index.html"))) {
+    ok("shop sign tiles are available", false, "run the production build first");
+    return;
+  }
+  const { chromium } = await import("playwright");
+  const http = await import("node:http");
+  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".bin": "application/octet-stream", ".json": "application/json" };
+  const srv = http.createServer((req, res) => {
+    const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    const file = path.join(dist, url === "/" ? "/index.html" : url);
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-type": types[path.extname(file)] ?? "application/octet-stream" });
+    fs.createReadStream(file).pipe(res);
+  }).listen(0);
+  await new Promise((resolve) => srv.once("listening", resolve));
+  const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const port = srv.address().port;
+    for (const [label, url] of [
+      ["baked Rancho", `http://127.0.0.1:${port}/?town=rancho&x=-54&z=-166&hour=14&still=1`],
+      ["live shopping center", `http://127.0.0.1:${port}/?live=34.10854,-117.57545&hour=14&still=1`],
+    ]) {
+      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 180000 });
+      await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 360000 });
+      const report = await page.evaluate(async () => {
+        const atlas = window.atlas;
+        for (const [tx, tz] of [[-400, -400], [400, -400], [-400, 400], [400, 400], [0, 0]]) await atlas.world.ready(tx, tz);
+        for (let i = 0; i < 160 && !atlas.world?.furniture; i++) { atlas.world.update(atlas.walker.x, atlas.walker.z); await new Promise((r) => setTimeout(r, 40)); }
+        const shops = atlas.world.furniture?.shops ?? [];
+        const walls = atlas.world.buildings.solids.map((s) => s.ring);
+        const wallDist = (x, z) => {
+          let best = 99;
+          for (const ring of walls) for (let i = 0; i < ring.length; i++) {
+            const a = ring[i], b = ring[(i + 1) % ring.length];
+            const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz || 1;
+            const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / L2));
+            best = Math.min(best, Math.hypot(x - (a[0] + dx * t), z - (a[1] + dz * t)));
+          }
+          return best;
+        };
+        const issues = { shop_float: 0, shop_trunc: 0, missing: 0 };
+        const names = shops.map((s) => s.name);
+        for (const need of ["Big 5 Sporting Goods", "CVS Pharmacy"]) if (!names.some((n) => n.toLowerCase() === need.toLowerCase()) && !atlas.world.buildings.solids.some((s) => (s.part.name || s.part.brand || "").toLowerCase() === need.toLowerCase())) issues.missing++;
+        for (const shop of shops) {
+          const shown = (shop.lines?.length ? shop.lines : [shop.name]).join(" ").toUpperCase();
+          const want = shop.name.trim().replace(/\s+/g, " ").toUpperCase();
+          if (shown !== want) issues.shop_trunc++;
+          if (shop.mount === "wall") {
+            if (shop.y == null || wallDist(shop.x, shop.z) > 0.7) issues.shop_float++;
+            if (shops.some((other) => other !== shop && other.mount === "wall" && Math.hypot(other.x - shop.x, other.z - shop.z) < 1.2)) issues.shop_float++;
+          } else if (shop.mount === "pole" && shop.post) {
+            const grounded = atlas.world.furniture.posts.some((p) => Math.hypot(p.x - shop.x, p.z - shop.z) < 0.2);
+            if (!grounded) issues.shop_float++;
+          } else issues.shop_float++;
+        }
+        const big5 = shops.find((s) => /big 5/i.test(s.name));
+        return { shops: shops.length, issues, big5 };
+      });
+      ok(`${label} shop signs stay mounted and untruncated`, report.shops > 0 && report.issues.shop_float === 0 && report.issues.shop_trunc === 0 && report.issues.missing === 0, JSON.stringify(report));
+    }
   } finally {
     await browser.close();
     srv.close();

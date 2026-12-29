@@ -48,12 +48,13 @@ def furniture_of(folder):
 
 
 def check_town(folder):
-    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house")}
+    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house", "shop_float", "shop_trunc")}
     buildings = 0
     tiles = sorted(glob.glob(os.path.join(folder, "t", "*.bin")))
     if not tiles:
         raise SystemExit(f"no tiles in {folder}")
     house_parts = []
+    shop_rings = []
     for path in tiles:
         meta = read_pack(path)["meta"]
         for b in meta.get("buildings") or []:
@@ -98,6 +99,7 @@ def check_town(folder):
                 issues["flat_house"] += 1
             b["_ring"] = ring
             house_parts.append(b)
+            shop_rings.append(ring)
 
     furn = furniture_of(folder)
     rings = furn.get("drive") or []
@@ -184,7 +186,40 @@ def check_town(folder):
                     issues["drive_short"] += 1
         except Exception:
             issues["drive_short"] += 1
+    for shop in furn.get("shops") or []:
+        name = " ".join(str(shop.get("name") or "").split()).upper()
+        lines = shop.get("lines") or []
+        shown = " ".join(str(line) for line in lines).upper()
+        if not name or shown != name or any(word not in shown.split() for word in name.split()):
+            issues["shop_trunc"] += 1
+        mount = shop.get("mount")
+        if mount == "wall":
+            near = min((wall_distance(shop["x"], shop["z"], ring) for ring in shop_rings), default=99)
+            if near > 0.7 or shop.get("y") is None:
+                issues["shop_float"] += 1
+        elif mount == "pole" and shop.get("post"):
+            pass
+        else:
+            issues["shop_float"] += 1
+    walls = [shop for shop in furn.get("shops") or [] if shop.get("mount") == "wall"]
+    for i, a in enumerate(walls):
+        for b in walls[i + 1:]:
+            if (a["x"] - b["x"]) ** 2 + (a["z"] - b["z"]) ** 2 < 1.2 ** 2:
+                issues["shop_float"] += 1
     return buildings, issues, len(posts)
+
+
+def wall_distance(x, z, ring):
+    best = 99.0
+    n = len(ring)
+    for i in range(n):
+        x1, z1 = ring[i]
+        x2, z2 = ring[(i + 1) % n]
+        dx, dz = x2 - x1, z2 - z1
+        L2 = dx * dx + dz * dz or 1
+        t = max(0.0, min(1.0, ((x - x1) * dx + (z - z1) * dz) / L2))
+        best = min(best, ((x - (x1 + dx * t)) ** 2 + (z - (z1 + dz * t)) ** 2) ** 0.5)
+    return best
 
 
 def main():

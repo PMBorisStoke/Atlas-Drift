@@ -15,7 +15,7 @@ from shapely.strtree import STRtree
 from osm import DRIVE
 
 
-def bake(parsed, named, out_dir, town=None, walk=None):
+def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
     roads = [r for r in parsed["roads"] if r["kind"] in DRIVE and r["geom"].length > 4]
     tree = STRtree([r["geom"] for r in roads]) if roads else None
     drive = town
@@ -80,14 +80,7 @@ def bake(parsed, named, out_dir, town=None, walk=None):
                 marks.append({"kind": "route", "x": round(placed[0], 2), "z": round(placed[1], 2), "heading": placed[2], "text": r["ref"]})
 
     landmarks = [{**lm, "x": round(lm["x"], 2), "z": round(lm["z"], 2)} for lm in parsed.get("landmarks") or []]
-    shops = []
-    named_buildings = [(b.get("name") or b.get("brand"), b["g"].centroid) for b in parsed.get("buildings") or [] if (b.get("name") or b.get("brand")) and b.get("g") is not None]
-    for s in parsed.get("shops") or []:
-        if any(name == s["name"] and (c.x - s["x"]) ** 2 + (c.y - s["z"]) ** 2 < 18 ** 2 for name, c in named_buildings):
-            continue
-        placed = place_off_road(s["x"], s["z"], roads, tree, drive)
-        if placed:
-            shops.append({"x": round(placed[0], 2), "z": round(placed[1], 2), "name": s["name"], "heading": placed[2]})
+    shops = mount_shops(parsed.get("shops") or [], buildings or [], roads, tree, drive)
 
     lamps = []
     for x, z in parsed["lamps"]:
@@ -157,6 +150,153 @@ def road_dir(geom, p):
     dx, dz = b.x - a.x, b.y - a.y
     L = float(np.hypot(dx, dz) or 1)
     return [round(dx / L, 4), round(dz / L, 4)]
+
+
+def shop_sign_lines(name):
+    text = " ".join(str(name or "").split()).upper()
+    if not text:
+        return []
+    words = text.split(" ")
+    if len(text) <= 18 or len(words) == 1:
+        return [text]
+    best, best_score = [text], len(text)
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        score = max(len(a), len(b)) + abs(len(a) - len(b)) * 0.2
+        if score < best_score:
+            best, best_score = [a, b], score
+    return best
+
+
+def mount_shops(shops, buildings, roads, tree, drive):
+    hosts = []
+    for b in buildings or []:
+        ring = b.get("p") or []
+        if len(ring) < 6:
+            continue
+        pts = [(ring[i] / 100.0, ring[i + 1] / 100.0) for i in range(0, len(ring), 2)]
+        hosts.append((b, pts))
+    placed = []
+    groups = {}
+    for shop in shops:
+        host = host_building(shop["x"], shop["z"], hosts)
+        label = ((host[0].get("brand") or host[0].get("name") or "") if host else "").strip()
+        if host and label and label.lower() == str(shop["name"]).strip().lower():
+            continue
+        lines = shop_sign_lines(shop["name"])
+        if not host:
+            spot = place_off_road(shop["x"], shop["z"], roads, tree, drive) or (shop["x"], shop["z"], 0)
+            placed.append({"x": round(spot[0], 2), "z": round(spot[1], 2), "name": shop["name"], "heading": spot[2], "mount": "pole", "lines": lines, "post": 1})
+            continue
+        groups.setdefault(host[0].get("id"), {"host": host, "shops": []})["shops"].append((shop, lines))
+    for group in groups.values():
+        host = group["host"]
+        walls = street_walls(host[1], host[0], roads)
+        used = {}
+        for shop, lines in group["shops"]:
+            mounted = False
+            for wall in walls:
+                i, p, q, length, nx, nz = wall
+                along = project_along(shop["x"], shop["z"], p, q, length)
+                taken = used.setdefault(i, [])
+                at = separate_along(along, taken, length)
+                if any(abs(at - other) < 1.6 for other in taken):
+                    continue
+                px = p[0] + (q[0] - p[0]) * (at / length) + nx * 0.14
+                pz = p[1] + (q[1] - p[1]) * (at / length) + nz * 0.14
+                if any(other.get("mount") == "wall" and (other["x"] - px) ** 2 + (other["z"] - pz) ** 2 < 1.6 ** 2 for other in placed):
+                    continue
+                taken.append(at)
+                t = at / length
+                x = p[0] + (q[0] - p[0]) * t + nx * 0.14
+                z = p[1] + (q[1] - p[1]) * t + nz * 0.14
+                y = float(host[0].get("e", 4)) - 0.55
+                heading = int(round(math_heading(nx, nz))) % 360
+                placed.append({"x": round(x, 2), "z": round(z, 2), "name": shop["name"], "heading": heading, "mount": "wall", "y": round(y, 2), "lines": lines, "post": 0})
+                mounted = True
+                break
+            if not mounted:
+                spot = place_off_road(shop["x"], shop["z"], roads, tree, drive) or (shop["x"], shop["z"], 0)
+                placed.append({"x": round(spot[0], 2), "z": round(spot[1], 2), "name": shop["name"], "heading": spot[2], "mount": "pole", "lines": lines, "post": 1})
+    return placed
+
+
+def math_heading(dx, dz):
+    import math
+    return round((math.degrees(math.atan2(dx, -dz)) + 360) % 360)
+
+
+def host_building(x, z, hosts):
+    best = None
+    for host in hosts:
+        b, ring = host
+        inside = point_in_ring(x, z, ring)
+        d = 0 if inside else min(seg_dist(x, z, ring[i], ring[(i + 1) % len(ring)]) for i in range(len(ring)))
+        commercial = bool(b.get("shop")) or (b.get("c") or "") in ("retail", "commercial", "yes") or (b.get("amenity") or "") in ("restaurant", "cafe", "fast_food", "bank", "pharmacy")
+        limit = 0 if inside else (28 if commercial else 14)
+        if d > limit:
+            continue
+        if best is None or d < best[0]:
+            best = (d, host)
+    return best[1] if best else None
+
+
+def street_walls(ring, part, roads):
+    walls = []
+    n = len(ring)
+    flags = part.get("f") or []
+    for i in range(n):
+        p, q = ring[i], ring[(i + 1) % n]
+        length = ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** 0.5
+        if length < 6:
+            continue
+        nx, nz = (q[1] - p[1]) / length, -(q[0] - p[0]) / length
+        mx, mz = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+        road_d = 99
+        for road in roads:
+            road_d = min(road_d, road["geom"].distance(Point(mx, mz)))
+        front = 8 if i * 3 < len(flags) and flags[i * 3] == 1 else 0
+        walls.append((front * 4 + length * 0.15 - road_d, i, p, q, length, nx, nz))
+    walls.sort(key=lambda row: -row[0])
+    return [row[1:] for row in walls]
+
+
+def project_along(x, z, p, q, length):
+    dx, dz = q[0] - p[0], q[1] - p[1]
+    return max(0, min(length, ((x - p[0]) * dx + (z - p[1]) * dz) / (length or 1)))
+
+
+def separate_along(along, used, length):
+    def clamp(v):
+        return max(1.4, min(length - 1.4, v))
+    def free(v):
+        return all(abs(v - other) >= 2.8 for other in used)
+    start = clamp(along)
+    if free(start):
+        return start
+    for step in range(1, 24):
+        for cand in (clamp(start + step * 2.8), clamp(start - step * 2.8)):
+            if free(cand):
+                return cand
+    return start
+
+
+def point_in_ring(x, z, ring):
+    inside = False
+    n = len(ring)
+    for i in range(n):
+        x1, z1 = ring[i]
+        x2, z2 = ring[(i + 1) % n]
+        if (z1 > z) != (z2 > z) and x < (x2 - x1) * (z - z1) / ((z2 - z1) or 1e-12) + x1:
+            inside = not inside
+    return inside
+
+
+def seg_dist(x, z, a, b):
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    L2 = dx * dx + dz * dz or 1
+    t = max(0, min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / L2))
+    return ((x - (a[0] + dx * t)) ** 2 + (z - (a[1] + dz * t)) ** 2) ** 0.5
 
 
 def place_off_road(x, z, roads, tree, drive, face_traffic=False):
