@@ -6,6 +6,7 @@ import { finish, Mat, MeshBuilder, rgb, type Finish, type V2, type V3 } from "..
 import { GlassBuilder, WallPen, type Band, type Look, type Opening } from "./facade";
 import { bandsOf, dressWall, HEROES, wallOf, type Hero } from "./heroes";
 import { LANDMARKS } from "./landmarks";
+import { CHAMBERSBURG } from "./chambersburg";
 import { signMesh } from "./signs";
 import { retailFloors, shopFasciaY, shopSignBand, shopSignLines, shopSignWidth } from "./shopsign";
 import { regionOf } from "../live/region";
@@ -30,7 +31,7 @@ export interface Solid {
   part: Part; ring: V2[]; holes: V2[][]; planes: [number, number, number][]; seed: number; cx: number; cz: number; area: number; town: boolean; hero?: Hero; /** carries the building's extra pieces */ first?: boolean;
 }
 
-const KNOWN: Record<string, Hero> = { ...HEROES, ...LANDMARKS };
+const KNOWN: Record<string, Hero> = { ...HEROES, ...CHAMBERSBURG, ...LANDMARKS };
 export let GETTYSBURG = true;
 export let LOOK: "gettysburg" | "adobe" | "clapboard" | "brick" | "mixed" = "gettysburg";
 export let SITE = { lat: 39.8309, lon: -77.2311 };
@@ -39,7 +40,7 @@ export function setBuildingLook(gettysburg: boolean, look: typeof LOOK = "mixed"
   LOOK = gettysburg ? "gettysburg" : look;
   SITE = { lat, lon };
   if (!gettysburg) for (const k of Object.keys(KNOWN)) delete KNOWN[k];
-  else Object.assign(KNOWN, HEROES, LANDMARKS);
+  else Object.assign(KNOWN, HEROES, CHAMBERSBURG, LANDMARKS);
 }
 const CHUNK = 128;
 /** Past this the haze has swallowed all but the largest roofs. */

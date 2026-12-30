@@ -75,10 +75,14 @@ export function bandsOf(s: Wall, w: WallInfo): Band[] {
     bands.push({ y0: y, y1: top, open, wall: s.shop.f, course: 0.28, courseFinish: s.shop.f });
     y = top;
   }
-  rows.forEach((r, i) => {
-    const next = rows[i + 1], y1 = Math.min(w.top, next ? g + (r.s + r.h + next.s) / 2 : w.top);
-    const xs = r.x ?? Array.from({ length: r.n ?? 1 }, (_, k) => (w.len * (k + 0.5)) / (r.n ?? 1));
-    bands.push({ y0: y, y1, wall: s.wall, open: xs.map((at) => ({ at, sill: g + r.s - y, w: r.w ?? 1, h: r.h, kind: r.kind ?? "window", panes: r.panes, shutters: r.shutters ?? false, glass: r.glass })) });
+  // Rows whose heights overlap, such as a door beside windows, share one band.
+  const groups: Row[][] = [];
+  let reach = -99;
+  for (const r of rows) { if (r.s < reach) groups[groups.length - 1].push(r); else groups.push([r]); reach = Math.max(reach, r.s + r.h); }
+  groups.forEach((rs, i) => {
+    const top = Math.max(...rs.map((r) => r.s + r.h)), next = groups[i + 1], y1 = Math.min(w.top, next ? g + (top + next[0].s) / 2 : w.top), y0 = y;
+    bands.push({ y0, y1, wall: s.wall, open: rs.flatMap((r) => (r.x ?? Array.from({ length: r.n ?? 1 }, (_, k) => (w.len * (k + 0.5)) / (r.n ?? 1)))
+      .map((at) => ({ at, sill: g + r.s - y0, w: r.w ?? 1, h: r.h, kind: r.kind ?? "window" as const, panes: r.panes, shutters: r.shutters ?? false, glass: r.glass }))) });
     y = y1;
   });
   return bands;

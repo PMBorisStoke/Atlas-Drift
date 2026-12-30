@@ -20,6 +20,8 @@ export interface Look {
   coping?: Finish;
   vigas?: Finish;
   panes: Panes;
+  /** Window frames and glazing bars, where they are not white. */
+  sash?: Finish;
   winW: number;
   winH: number;
   /** Shopfront joinery; absent means the ground floor has ordinary windows. */
@@ -79,6 +81,12 @@ export class WallPen {
 
   p(x: number, y: number, z = 0): V3 {
     return [this.o[0] + this.r[0] * x + this.n[0] * z, y, this.o[2] + this.r[2] * x + this.n[2] * z];
+  }
+
+  /** A pen for one face of a bay or bow window, from (x0, z0) to (x1, z1) in front of this wall. */
+  facet(x0: number, z0: number, x1: number, z1: number, look = this.look): WallPen {
+    const L = Math.hypot(x1 - x0, z1 - z0), c = (x1 - x0) / L, s = (z1 - z0) / L, { r, n } = this;
+    return new WallPen(this.m, this.g, this.p(x0, 0, z0), [r[0] * c + n[0] * s, 0, r[2] * c + n[2] * s], [n[0] * c - r[0] * s, 0, n[2] * c - r[2] * s], L, this.near, this.seed + x0, look);
   }
 
   rect(x0: number, y0: number, x1: number, y1: number, f: Finish, z = 0): void {
@@ -189,16 +197,17 @@ export class WallPen {
       return;
     }
     // Sash window
+    const sash = look.sash ?? SASH;
     this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, q.glass ?? 0);
     if (near) {
-      this.frame(l, s, r, t, 0.055, SASH, -deep, 0.045);
+      this.frame(l, s, r, t, 0.055, sash, -deep, 0.045);
       const pn = q.panes ?? look.panes;
       const mid = s + (h * pn.down) / (pn.up + pn.down);
       const z = -deep + 0.012;
-      this.rect(l, mid - 0.025, r, mid + 0.025, SASH, z + 0.012);
-      for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.011, s, l + (w * i) / pn.across + 0.011, t, SASH, z);
-      for (let i = 1; i < pn.down; i++) this.rect(l, s + ((mid - s) * i) / pn.down - 0.011, r, s + ((mid - s) * i) / pn.down + 0.011, SASH, z);
-      for (let i = 1; i < pn.up; i++) this.rect(l, mid + ((t - mid) * i) / pn.up - 0.011, r, mid + ((t - mid) * i) / pn.up + 0.011, SASH, z);
+      this.rect(l, mid - 0.025, r, mid + 0.025, sash, z + 0.012);
+      for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.011, s, l + (w * i) / pn.across + 0.011, t, sash, z);
+      for (let i = 1; i < pn.down; i++) this.rect(l, s + ((mid - s) * i) / pn.down - 0.011, r, s + ((mid - s) * i) / pn.down + 0.011, sash, z);
+      for (let i = 1; i < pn.up; i++) this.rect(l, mid + ((t - mid) * i) / pn.up - 0.011, r, mid + ((t - mid) * i) / pn.up + 0.011, sash, z);
       this.block(l - 0.08, s - 0.09, r + 0.08, s, 0, 0.09, look.lintelFinish ?? look.trim);
       if (look.shutter && q.shutters !== false) {
         const sw = Math.min(0.5, w * 0.48);
@@ -208,7 +217,7 @@ export class WallPen {
           for (const [a, b] of [[0.06, 0.47], [0.53, 0.94]]) this.rect(x0 + 0.05, s + h * a, x0 + sw - 0.05, s + h * b, d, 0.05);
         }
       }
-    } else this.frame(l, s, r, t, 0.06, SASH, -deep, 0.02);
+    } else this.frame(l, s, r, t, 0.06, sash, -deep, 0.02);
     if (look.lintel !== "none") this.lintel(l, r, t, look);
   }
 
