@@ -1,3 +1,4 @@
+import { shopFasciaY, shopSignLines, shopSignWidth } from "../world/shopsign";
 import { ASPHALT, CIVIC, CONCRETE, toSegment, within, type House, type Road, type Spot } from "./place";
 import type { Part } from "../world/buildings";
 import { regionOf } from "./region";
@@ -120,6 +121,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     }
     base.g = Math.max(low + 0.12, Math.min(high + 0.15, low + 1.1 + (high - low) * 0.5));
     const g = base.g!;
+    if (W && base.c !== "shrine" && base.c !== "wall" && h > 9 && h < 60 && !glass && /palace|theat|opera|entertainment|museum|government|townhall|town_hall|courthouse|parliament|public|civic|train_station|library/.test(kind)) base.c = "civic";
     if (b.tags.arcade) base.win = "arcade", base.wc ??= "cdbd9c", base.mat ??= "stone";
     if (b.min > 2) base.mh = b.min, base.g = low + b.min;
     const plain = (ringP: P2[], top: number, t: Part["t"], ridge: number, extra: Partial<Part> = {}): Part => {
@@ -144,7 +146,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       const tall = W ? h > 27 : h > 13.5 || (b.floors >= 5);
       if (tall && !b.floors) base.n = Math.max(3, Math.round(h / 3.6));
       if (tall && !church && !W) base.win = glass || (!mat && h > 60 && h1(4) < 0.4) || /office/.test(kind) && h1(4) < 0.5 ? "curtain" : h1(5) < 0.24 && !(lon > -78 && lat > 38) ? "ribbon" : "punched";
-      if (W && !glass) { if (base.win === "arcade") { /* keeps its arches */ } else if (tall && !church && !/shrine|wall/.test(base.c ?? "")) base.win = /office/.test(kind) && h > 24 ? "ribbon" : "punched"; }
+      if (W && !glass) { if (base.win === "arcade") { /* keeps its arches */ } else if (tall && !church && !/shrine|wall|civic/.test(base.c ?? "")) base.win = /office/.test(kind) && h > 24 ? "ribbon" : "punched"; }
       else {
       const pale = wc ? "" : paintOf("", mat) || (CIVIC.test(kind) || !kind && b.area > 900 && list.some((o) => o.area > 400 && CIVIC.test(o.kind) && Math.hypot(o.cx - b.cx, o.cz - b.cz) < 120) ? "d8d1c1" : "");
       if (pale && !/brick|glass|wood/.test(mat)) { base.wc = pale; base.mat = "stone"; }
@@ -155,7 +157,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       } else if (!mat && !wc && (!home || row) && h > 6 && !sw) base.mat = lon > -100 && h1(7) < 0.7 ? "brick" : "stucco";
       }
       const p = plain(ring, low + b.min * 0 + Math.max(2.5, h), "flat", low + Math.max(2.5, h));
-      if (busy && own.length) front(p, own, walls);
+      if (busy && own.length) front(p, own, walls, land);
       if (home && row) p.c = "terrace";
       out.push(p);
       return;
@@ -248,7 +250,8 @@ function entrance(walls: Wall[], cover: (x: number, z: number) => number, street
 }
 
 /** Puts each business's name over a bay on the wall that faces its street or car park. */
-function front(p: Part, own: Spot[], walls: Wall[]): void {
+function front(p: Part, own: Spot[], walls: Wall[], land: (x: number, z: number) => number): void {
+  const wide = (n: string) => Math.min(5.4, shopSignWidth(shopSignLines(n))), boards: number[] = [];
   const face = walls.filter((w) => w.len > 4 && w.beside < 0).sort((a, b) => (b.to > 0.5 ? 1 : 0) * 50 + b.len - ((a.to > 0.5 ? 1 : 0) * 50 + a.len));
   if (!face.length) return;
   const bays: number[] = [];
@@ -257,11 +260,12 @@ function front(p: Part, own: Spot[], walls: Wall[]): void {
     for (const w of face) { const t = Math.max(2, Math.min(w.len - 2, (s.x - w.p[0]) * (w.q[0] - w.p[0]) / w.len + (s.z - w.p[1]) * (w.q[1] - w.p[1]) / w.len)), x = w.p[0] + ((w.q[0] - w.p[0]) * t) / w.len, z = w.p[1] + ((w.q[1] - w.p[1]) * t) / w.len, d = Math.hypot(s.x - x, s.z - z) - (w.to > 0.5 ? 12 : 0); if (d < score) { score = d; best = w; at = t; } }
     if (own.length === 1) at = best.len / 2;
     const x = best.p[0] + ((best.q[0] - best.p[0]) * at) / best.len, z = best.p[1] + ((best.q[1] - best.p[1]) * at) / best.len;
-    if (bays.some((_, i) => i % 2 === 0 && Math.hypot(bays[i] - x, bays[i + 1] - z) < 5)) continue;
+    if (bays.some((_, i) => i % 2 === 0 && Math.hypot(bays[i] - x, bays[i + 1] - z) < Math.max(5, (boards[i / 2] + wide(s.name)) / 2 + 0.3))) continue;
+    boards.push(wide(s.name));
     if (!bays.length) { p.name = s.name; p.sx = x; p.sz = z; }
     bays.push(x, z);
     s.dir = (Math.atan2(best.nx, -best.nz) * 180) / Math.PI;
-    s.x = x + best.nx * 0.2; s.z = z + best.nz * 0.2; s.kind = bays.length > 2 ? "wall" : "used";
+    s.x = x + best.nx * 0.2; s.z = z + best.nz * 0.2; s.kind = bays.length > 2 ? "wall" : "used"; s.up = shopFasciaY(p.g!, p.e, p.n) - land(x, z);
   }
   p.sb = bays; p.shop = 1; p.sf = 1;
 }

@@ -10,6 +10,7 @@ import { CHAMBERSBURG } from "./chambersburg";
 import { signMesh } from "./signs";
 import { retailFloors, shopFasciaY, shopSignBand, shopSignLines, shopSignWidth } from "./shopsign";
 import { regionOf } from "../us/region";
+import { panels } from "../us/lands";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
 export interface Part {
@@ -369,6 +370,13 @@ function style(s: Solid): Look {
     plain.lintel = "none";
     plain.trim = finish(Mat.Plain, pick(["#f1eee6", "#efe8d8", "#e6dcc6", "#8a6a50", "#6d5a4a"], h(18)));
   }
+  if (region?.ways && !glass) {
+    const v = panels(region.ways), dim = 0.92 + h(19) * 0.16;
+    plain.winW = v.w * dim; plain.winH = v.h * dim; plain.pitch = v.pitch * (0.92 + h(20) * 0.2); plain.sash = finish(Mat.Plain, pick(v.frame, h(22))); plain.deep = v.deep;
+    plain.panes = v.sash ? pick([{ across: 1, up: 1, down: 1 }, { across: 2, up: 1, down: 1 }, { across: 2, up: 2, down: 2 }], h(10)) : { across: 2, up: 0, down: 1 };
+    plain.shutter = !shed && v.leaves && h(6) < v.leaves[0] ? finish(Mat.Plain, pick(v.leaves[1], h(7))) : undefined;
+    if (v.bare) plain.lintel = "none";
+  }
   return pueblo() ? puebloStyle(s, plain, h) : plain;
 }
 
@@ -616,7 +624,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
       { at: len * 0.78, sill: 1.1, w: 0.7, h: Math.min(2.4, body - y - 1.6), kind: "arch" },
     ] }];
   }
-  if (!GETTYSBURG && retailBuilding(s) && len > 3.2) return retailLayout(s, len, front, body, wall);
+  if (!GETTYSBURG && retailBuilding(s) && len > 3.2) return retailLayout(s, look, len, front, body, wall);
   if (!GETTYSBURG && kind === "house" && s.part.dw != null) return homeLayout(s, len, front, body, seed, wall);
   if (!GETTYSBURG && kind === "house" && len > 3.2) {
     const region = regionOf(SITE.lat, SITE.lon);
@@ -697,9 +705,10 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     return bands;
   }
   const shop = !s.hero && (kind === "shop" || !!s.part.sf || !!s.part.shop) && front && s.area > 55 && (GETTYSBURG ? Math.abs(s.cz) < 150 && Math.abs(s.cx) < 170 : kind !== "house" && kind !== "church" && kind !== "warehouse");
-  const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (s.area > 650 ? 3.7 : 3.05)));
+  const civic = s.part.c === "civic";
+  const floors = Math.max(1, Math.round((h - (shop ? 0.9 : 0.4)) / (civic ? 6.2 : s.area > 650 ? 3.7 : 3.05)));
   const first = floors === 1 ? body - y : shop ? Math.min(3.9, h * 0.42) : (body - y) / floors;
-  const pitch = s.area > 650 ? 3.4 : 2.35;
+  const pitch = civic ? 4.2 : look.pitch ?? (s.area > 650 ? 3.4 : 2.35);
   const count = Math.max(1, Math.floor((len - 0.7) / pitch));
   const bands: Band[] = [];
   const sparse = !front && !s.part.f.some((v, i) => i % 3 === 0 && v === 1) ? 0.15 : front ? 0 : 0.4;
@@ -735,7 +744,9 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
       if (hash(s.seed, Math.round(at * 10) + Math.round(seed * 997), front ? 1 : f) < sparse) continue;
       const wh = Math.min(look.winH, bandH - 1.05);
       const sill = Math.min(0.85, bandH * 0.28), raise = f === 0 ? Math.max(0, up + 0.2 - sill) : 0; // never below the lawn
-      if (wh - raise > 0.45) open.push({ at, sill: sill + raise, w: look.winW, h: wh - raise, kind: "window" });
+      if (civic) open.push({ at, sill: Math.max(0.9, up + 0.3), w: 1.7, h: Math.max(1.4, Math.min(4, bandH - 2)), kind: "arch", round: bandH > 4.5 && f === (floors > 2 ? 1 : 0) });
+      else if (look.pitch && f > 0) open.push(upper(s, look, at, k, front, bandH, f));
+      else if (wh - raise > 0.45) open.push({ at, sill: sill + raise, w: look.winW, h: wh - raise, kind: "window" });
     }
     bands.push({ y0, y1, open });
   }
@@ -817,7 +828,13 @@ function bayOnWall(s: Solid, wall: number): boolean {
   return false;
 }
 
-function retailLayout(s: Solid, len: number, front: boolean, body: number, wall: number): Band[] {
+/** A window above the ground floor abroad, now and then behind a railing. */
+function upper(s: Solid, look: Look, at: number, k: number, front: boolean, bandH: number, f: number): Opening {
+  const railed = front && !!look.deep && hash(s.seed, 23) < (panels(regionOf(SITE.lat, SITE.lon).ways!).rail ?? 0) && (look.deep < 0.6 || (k + (hash(s.seed, 24) < 0.5 ? f : 0)) % 2 === 0);
+  return railed ? { at, sill: 0.14, w: look.winW, h: Math.min(2.3, bandH - 0.55), kind: "window", rail: true } : { at, sill: Math.min(0.85, bandH * 0.28), w: look.winW, h: Math.min(look.winH, bandH - 1.05), kind: "window" };
+}
+
+function retailLayout(s: Solid, look: Look, len: number, front: boolean, body: number, wall: number): Band[] {
   const y = s.part.g ?? s.part.y;
   const floors = oneTall(s) ? 1 : retailFloors(s.part.n, body - y);
   const first = floors === 1 ? body - y : Math.min(3.8, (body - y) * 0.48);
@@ -840,10 +857,19 @@ function retailLayout(s: Solid, len: number, front: boolean, body: number, wall:
         }
       }
     } else if (f > 0) {
-      const count = Math.max(1, Math.min(front ? 5 : 3, Math.floor((len - 1.1) / 3.2)));
+      const count = Math.max(1, look.pitch ? Math.floor((len - 0.7) / look.pitch) : Math.min(front ? 5 : 3, Math.floor((len - 1.1) / 3.2)));
       for (let k = 0; k < count; k++) {
         const at = (len * (k + 0.5)) / count;
-        open.push({ at, sill: 0.85, w: 1.15, h: Math.min(1.45, bandH - 1.2), kind: "window" });
+        if (look.pitch) open.push(upper(s, look, at, k, front, bandH, f));
+        else open.push({ at, sill: 0.85, w: 1.15, h: Math.min(1.45, bandH - 1.2), kind: "window" });
+      }
+    } else if (look.pitch && len > 3.4) {
+      // Sides and backs along lanes abroad: a door now and then, and windows here and there.
+      const count = Math.max(1, Math.floor((len - 0.7) / look.pitch)), way = len > 7 && Math.abs((s.part.f[wall * 3 + 2] ?? y) - y) < 0.45 ? Math.floor(hash(s.seed, wall, 27) * count) : -1;
+      for (let k = 0; k < count; k++) {
+        const at = (len * (k + 0.5)) / count;
+        if (k === way) open.push({ at, sill: 0.12, w: 1.1, h: Math.min(2.3, bandH - 0.4), kind: "door" });
+        else if (hash(s.seed, wall, k + 70) < 0.55 && bandH > 2.5) open.push({ at, sill: 1, w: look.winW, h: Math.min(look.winH, bandH - 1.3), kind: "window" });
       }
     }
     bands.push({ y0, y1, open });

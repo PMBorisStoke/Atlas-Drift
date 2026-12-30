@@ -53,6 +53,35 @@ export interface Ways {
   /** bare ground instead of lawns */ dry?: boolean; /** width of streets next to American ones */ wide: number;
   /** share of palms, and of evergreens */ palm: number; ever: number; mild?: boolean;
 }
+/** Windows of ordinary buildings: size, distance from one to the next, glazing, and what hangs beside or before them. */
+export interface Panel { w: number; h: number; pitch: number; /** glazing: halves side by side, or a sash that slides up */ sash?: boolean; frame: string[]; /** share of buildings with shutters, and their colours */ leaves?: [number, string[]]; /** share of upper windows behind a railing */ rail?: number; /** a balcony deep enough to stand on, in metres */ deep?: number; /** plain wall around them */ bare?: boolean }
+const WHITE = ["#ece9e1", "#e4e0d6"], ALU = ["#a9aba9", "#77797a", "#c9cac6"], DARK = ["#4a3a2e", "#3a3632", "#5a4636"];
+const PANELS: Record<string, Panel> = {
+  holy: { w: 1.05, h: 1.45, pitch: 2.9, frame: [...ALU, "#e4e0d6"], rail: 0.18, deep: 1.1, bare: true },
+  coast: { w: 1.4, h: 1.35, pitch: 3, frame: ALU, rail: 0.35, deep: 1.4, bare: true },
+  egypt: { w: 1.1, h: 1.45, pitch: 2.9, frame: [...DARK, "#a9aba9"], leaves: [0.45, ["#6a5038", "#7d6a4c", "#4f5f4a"]], rail: 0.4, deep: 1.1, bare: true },
+  arab: { w: 1.05, h: 1.35, pitch: 3, frame: [...DARK, ...ALU], rail: 0.15, deep: 1, bare: true },
+  italy: { w: 1.05, h: 1.75, pitch: 2.7, frame: [...WHITE, "#5a4636"], leaves: [0.82, ["#3f5a45", "#4a6350", "#5b4634", "#6d5a48", "#7c8278"]], rail: 0.12, deep: 0.8 },
+  spain: { w: 1.1, h: 2.1, pitch: 2.8, frame: [...WHITE, ...DARK], leaves: [0.3, ["#5b4634", "#3f5a45", "#6d5a48"]], rail: 0.7, deep: 0.55 },
+  greece: { w: 1.1, h: 1.7, pitch: 2.9, frame: WHITE, leaves: [0.4, ["#3d5f7a", "#5f6f60", "#6d5a48"]], rail: 0.5, deep: 1.2, bare: true },
+  france: { w: 1.15, h: 2.05, pitch: 2.45, frame: WHITE, leaves: [0.35, ["#d9d6cd", "#b9bdb8", "#8fa0a5"]], rail: 0.85, deep: 0.28 },
+  britain: { w: 1.1, h: 1.85, pitch: 2.75, sash: true, frame: WHITE },
+  low: { w: 1.3, h: 1.95, pitch: 2.5, sash: true, frame: WHITE },
+  middle: { w: 1.15, h: 1.6, pitch: 2.65, frame: WHITE },
+  north: { w: 1.15, h: 1.5, pitch: 2.7, frame: WHITE },
+  east: { w: 1.4, h: 1.5, pitch: 2.9, frame: WHITE, rail: 0.2, deep: 1, bare: true },
+  turkey: { w: 1.3, h: 1.5, pitch: 2.8, frame: WHITE, rail: 0.35, deep: 1.1 },
+  japan: { w: 1.75, h: 1.4, pitch: 3.2, frame: ALU, rail: 0.35, deep: 1.1, bare: true },
+  china: { w: 1.6, h: 1.5, pitch: 3, frame: ALU, rail: 0.2, deep: 1.1, bare: true },
+  tropic: { w: 1.3, h: 1.4, pitch: 3, frame: [...WHITE, ...DARK, "#a9aba9"], rail: 0.4, deep: 1.1, bare: true },
+  india: { w: 1.1, h: 1.35, pitch: 3, frame: DARK, rail: 0.4, deep: 1, bare: true },
+  sahel: { w: 1.1, h: 1.2, pitch: 3.2, frame: [...DARK, "#a9aba9"], rail: 0.15, deep: 1, bare: true },
+  latin: { w: 1.1, h: 1.6, pitch: 2.9, frame: [...DARK, "#e4e0d6"], rail: 0.4, deep: 0.6 },
+  south: { w: 1.4, h: 1.45, pitch: 3.2, frame: [...WHITE, "#77797a"], rail: 0.12, deep: 1.2 },
+};
+const panelOf = new Map<Ways, Panel>();
+/** How windows usually look where these ways are kept. */
+export function panels(w: Ways): Panel { if (!panelOf.size) for (const k in WAYS) panelOf.set(WAYS[k], PANELS[k]); return panelOf.get(w)!; }
 const of = (m: string, ...c: string[]) => c.map((v): [string, string] => [v, m]);
 const GREY = ["8b8a86", "9a9893", "7c7b78", "a5a29b"], TERRA = ["a5633f", "b0714a", "985a3c", "a9764f", "8f5a42"], SLATE = ["4a4f56", "555a60", "41454b", "5d5f62"], BROWN = ["7a4534", "8a4f3a", "6c4234", "94563c", "5a4a43"], SAND = ["c8b795", "bfae8d", "d0c1a2", "b8a888"];
 const WAYS: Record<string, Ways> = {

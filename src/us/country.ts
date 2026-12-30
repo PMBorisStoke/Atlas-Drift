@@ -163,7 +163,7 @@ export class Country implements Ground {
       marks: Array.from({ length: p.stops.length / 4 }, (_, i) => ({ kind: "stop", x: p.stops[i * 4], z: p.stops[i * 4 + 2], heading: deg(p.stops[i * 4 + 3]) })),
       junctions: p.signs.map((q) => ({ x: q.x, z: q.z, names: [q.name, q.other], blades: [{ name: q.name, dir: [Math.cos(q.a), Math.sin(q.a)] as [number, number] }, { name: q.other, dir: [-Math.sin(q.a), Math.cos(q.a)] as [number, number] }] })),
       lamps: Array.from({ length: p.lamps.length / 3 }, (_, i) => [p.lamps[i * 3], p.lamps[i * 3 + 2]] as [number, number]),
-      shops: p.shops.map((q) => ({ x: q.x, z: q.z, name: q.name, heading: q.dir, mount: "wall" as const, y: this.floor(p, q.x, q.z) + 3.4 })),
+      shops: p.shops.map((q) => ({ x: q.x, z: q.z, name: q.name, heading: q.dir, mount: "wall" as const, y: this.floor(p, q.x, q.z) + (q.up ?? 3.4) })),
     }, (x, z) => this.floor(p, x, z));
     s.things = f;
     g.add(f.group);

@@ -73,7 +73,7 @@ function swap(): void {
     return;
   }
   const r = land().street(walker.x, walker.z, 70);
-  if (r) { let d = r.dir; if (!r.oneway && Math.cos(d - walker.heading) < 0) d += Math.PI; const o = r.oneway ? 0 : r.half * 0.5; ride(true, r.x + Math.cos(d) * o, r.z + Math.sin(d) * o, d); } else ride(true, walker.x, walker.z, walker.heading);
+  if (r) { let d = r.dir; if (!r.oneway && Math.cos(d - walker.heading) < 0) d += Math.PI; const o = r.oneway ? 0 : hand * r.half * 0.5; ride(true, r.x + Math.cos(d) * o, r.z + Math.sin(d) * o, d); } else ride(true, walker.x, walker.z, walker.heading);
 }
 button.addEventListener("click", swap);
 addEventListener("keydown", (e) => { if (e.code === "KeyF" && input.enabled && !e.repeat) swap(); if (e.code === "KeyM" && input.enabled) openMap(); });

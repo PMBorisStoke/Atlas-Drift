@@ -17,7 +17,7 @@ export interface Road {
 /** Twice the area inside a ring, with its sign telling which way it runs. */
 const turn = (l: Float64Array) => { let s = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) s += l[j] * l[i + 1] - l[i] * l[j + 1]; return s; };
 export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; /** level it stands on, where the survey cannot tell */ foot?: number; /** courtyards */ yards?: Float64Array[]; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number; /** the building this is a piece of, and the ground that whole stands on */ own?: string; base?: number; /** drawn as the bare solid it is mapped as */ solid?: boolean }
-export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number }
+export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number; /** height of its sign above the ground */ up?: number }
 export const CIVIC = /government|civic|public|courthouse|capitol|museum|library|monument|memorial|townhall|city_hall|entertainment|cathedral|basilica|theatre|university|triumphal_arch|train_station/;
 /** The way the longest side of an outline runs. */
 function axis(l: Float64Array): number { let best = 0, a = 0; for (let i = 0; i < l.length; i += 2) { const j = (i + 2) % l.length, dx = l[j] - l[i], dz = l[j + 1] - l[i + 1], d = Math.hypot(dx, dz); if (d > best) { best = d; a = Math.atan2(dz, dx); } } return a; }
@@ -191,6 +191,8 @@ async function make(x: number, y: number): Promise<Place> {
   // Gates and towers on legs: a roof overhead and several pieces that reach the ground.
   for (const q of layer(blocks, "building_part")) { const l = q.parts[0], id = String(q.tags.building_id), e = lifted.get(id) ?? [0, 0]; let a = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; if (Number(q.tags.min_height) > 3) e[0] = Math.max(e[0], (Math.abs(a) / 2) * size * size); else e[1]++; lifted.set(id, e); }
   const peak = new Map<string, number>(); for (const q of layer(blocks, "building_part")) { const id = String(q.tags.building_id); peak.set(id, Math.max(peak.get(id) ?? 0, Number(q.tags.height) || 0)); }
+  // Where a tower or a dome stands on a building whose outline gives only the total height, the rest ends where they begin.
+  const shelf = (id: string, m2: number): number => { let y = 1e9; for (const q of layer(blocks, "building_part")) if (String(q.tags.building_id) === id && Number(q.tags.min_height) > 6 && Number(q.tags.height) > (peak.get(id) ?? 0) * 0.55 && Math.abs(turn(local(q.parts[0]))) / 2 > m2 * 0.05) y = Math.min(y, Number(q.tags.min_height)); return y; };
   const wholes = new Map<string, { t: Tags; cx: number; cz: number }>(), used = new Set(layer(blocks, "building_part").map((q) => String(q.tags.building_id)));
   for (const q of whole) {
     if (KNOWN[String(q.tags.id)]) Object.assign(q.tags, KNOWN[String(q.tags.id)]);
@@ -200,7 +202,7 @@ async function make(x: number, y: number): Promise<Place> {
     wholes.set(String(q.tags.id), { t: q.tags, cx: (a + b) / 2, cz: (c + d) / 2 });
     // When only a dome or a tower of it is mapped as a piece, the outline still stands for the rest.
     let m2 = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) m2 += r[j] * r[i + 1] - r[i] * r[j + 1];
-    if ((covered.get(String(q.tags.id)) ?? 0) < (Math.abs(m2) / 2) * 0.55 && !((lifted.get(String(q.tags.id))?.[0] ?? 0) > (Math.abs(m2) / 2) * 0.28 && lifted.get(String(q.tags.id))![1] > 3) && !(Number(q.tags.min_height) > 0)) shapes.push(q);
+    if ((covered.get(String(q.tags.id)) ?? 0) < (Math.abs(m2) / 2) * 0.55 && !((lifted.get(String(q.tags.id))?.[0] ?? 0) > (Math.abs(m2) / 2) * 0.28 && lifted.get(String(q.tags.id))![1] > 3) && !(Number(q.tags.min_height) > 0)) { const y = shelf(String(q.tags.id), Math.abs(m2) / 2); if (y < Number(q.tags.height) * 0.9) { q.tags.height = y; delete q.tags.num_floors; } shapes.push(q); }
   }
   const instead = new Set(MADE.flatMap((w) => w.instead ?? []));
   const geo = (a: number, b: number): [number, number] => [lat - (b - size / 2) / 111320, lon + (a - size / 2) / (111320 * Math.cos((lat * Math.PI) / 180))];

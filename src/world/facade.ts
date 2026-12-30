@@ -25,6 +25,7 @@ export interface Look {
   sash?: Finish;
   winW: number;
   winH: number;
+  /** Usual distance between windows, and how far a balcony stands out. */ pitch?: number; deep?: number;
   /** Shopfront joinery; absent means the ground floor has ordinary windows. */
   shop?: Finish;
   awning?: Finish;
@@ -35,7 +36,7 @@ export interface Opening {
   at: number; sill: number; w: number; h: number;
   kind: "window" | "door" | "shop" | "arch" | "garage" | "curtain";
   panes?: Panes;
-  shutters?: boolean;
+  shutters?: boolean; /** a railing or balcony before it */ rail?: boolean;
   /** round-headed */ round?: boolean; /** an open archway, dark inside */ open?: boolean;
   glass?: number; // 0 home, 1 shop, 2 never lit
 }
@@ -246,6 +247,15 @@ export class WallPen {
         }
       }
     } else this.frame(l, s, r, t, 0.06, sash, -deep, 0.02);
+    if (q.rail) {
+      const out = look.deep ?? 0.3, a = Math.max(0.02, l - (out > 0.5 ? 0.45 : 0.12)), b = Math.min(this.len - 0.02, r + (out > 0.5 ? 0.45 : 0.12)), top = s + 1, solid = out > 0.9 && this.seed % 1 < 0.6;
+      this.block(a, s - 0.14, b, s, 0, out, look.lintelFinish ?? look.trim);
+      if (solid) { this.block(a, s, b, top, out - 0.08, out, wall); this.block(a, s, a + 0.08, top, 0, out - 0.08, wall); this.block(b - 0.08, s, b, top, 0, out - 0.08, wall); }
+      else {
+        this.block(a, top - 0.05, b, top, out - 0.05, out, METAL); this.block(a, top - 0.05, a + 0.04, top, 0, out - 0.05, METAL); this.block(b - 0.04, top - 0.05, b, top, 0, out - 0.05, METAL);
+        if (near) for (let k = 0, n = Math.round((b - a) / 0.17); k <= n; k++) { const x = a + ((b - a - 0.024) * k) / n; this.rect(x, s, x + 0.024, top - 0.05, METAL, out - 0.02); }
+      }
+    }
     if (look.lintel !== "none") this.lintel(l, r, t, look);
   }
 
