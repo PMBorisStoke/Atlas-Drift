@@ -1,4 +1,5 @@
 import type { Tags } from "./data";
+import { ARCHES } from "./arches";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
  *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
@@ -36,6 +37,7 @@ function welcome(): Piece3[] {
   return [b(-2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(0, 4.6, 0.42, 2.1, 2.7, "e8c23c"), b(0, 6, 0.42, 2.7, 3.3, "f2efe6"), b(0, 7.2, 0.42, 3.3, 3.9, "f2efe6"), b(0, 7.8, 0.44, 3.9, 4.6, "c5352c"), b(0, 7.2, 0.42, 4.6, 5.2, "f2efe6"), b(0, 6, 0.42, 5.2, 5.8, "f2efe6"), b(0, 4.6, 0.42, 5.8, 6.3, "e8c23c"), b(0, 1.5, 0.4, 6.3, 7.6, "d23a2e", 8)];
 }
 export const MADE: Made[] = [
+  ...ARCHES.map((a): Made => ({ id: a.id, lat: a.lat, lon: a.lon, name: a.name, form: ["stone", 40, a.post ? 20 : 12, a.turn], rgb: a.rgb, clear: 34 })),
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
   { id: "carlsbad", lat: 32.17708, lon: -104.44103, name: "Carlsbad Cavern", form: ["cavemouth", 9.5, 30, 250], rgb: "a99f8b", clear: 20 },

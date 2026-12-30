@@ -1,3 +1,4 @@
+import { opened } from "./arches";
 /**
  * Reads the whole world from public open data, one square of about two kilometres at a time:
  * Overture Maps for streets, buildings, places, water and street furniture; AWS Terrain Tiles for the ground's height;
@@ -330,7 +331,7 @@ function survey(z: number, x: number, y: number): Promise<Float32Array> {
     heights.set(k, p = kept(`dem/${k}`, () => pull(`${HEIGHTS}/${k}.png`, 12000)).then((b) => pixels(b!)).then(({ data: d }) => {
       const h = new Float32Array(65536);
       for (let i = 0; i < 65536; i++) h[i] = d[i * 4] * 256 + d[i * 4 + 1] + d[i * 4 + 2] / 256 - 32768;
-      return h;
+      return z > 12 ? opened(h, z, x, y) : h;
     }));
     p.catch(() => heights.delete(k));
     if (heights.size > 60) heights.delete(heights.keys().next().value!);

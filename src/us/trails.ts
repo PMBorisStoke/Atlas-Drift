@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { EARTH, english, ground, vector, type Tags } from "./data";
 import type { Sight } from "./sights";
+import { ARCHES } from "./arches";
 import type { Country } from "./country";
 
 /** A named trail: where it sets out, and the way itself as latitude and longitude. */
@@ -62,6 +63,7 @@ async function look(X: number, Y: number, n: number, lat: number, us: boolean): 
     }
   }).catch(() => {}));
   await Promise.all(jobs);
+  for (const a of ARCHES) { const u = ((a.lon + 180) / 360) * n, v = ((1 - Math.asinh(Math.tan((a.lat * Math.PI) / 180)) / Math.PI) / 2) * n, d = Math.hypot(u - X, v - Y) * m; if (a.name && d < 9000) { const i = views.findIndex((o) => o.name === a.name); if (i >= 0) views.splice(i, 1); views.push({ name: a.name, note: a.note, lat: a.lat, lon: a.lon, k: -9, d }); } }
 
   const hikes: (Hike & { d: number })[] = [];
   for (const [name, parts] of lines) {

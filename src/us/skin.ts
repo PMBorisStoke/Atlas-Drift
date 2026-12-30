@@ -35,7 +35,7 @@ vec3 lay(int k,vec2 m,vec3 land){
 }`,
     map: /* glsl */ `{
       vec2 m=vP; PF=fwidth(m)+1e-5; vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); if(N.y<0.) N=-N; float cliff=smoothstep(.8,.62,N.y); fall=0.; float px=max(length(dFdx(m)),length(dFdy(m)));
-      vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12;
+      vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12; if(uBeds>.5) land=max(vec3(0.),mix(vec3(dot(land,vec3(.3,.59,.11))),land,1.4)*vec3(1.05,.98,.93));
       float w[5]; w[1]=c.r; w[2]=c.g; w[3]=c.b; w[4]=c.a; w[0]=max(0.,1.-c.r-c.g-c.b-c.a);
       float top=0.; for(int k=0;k<5;k++) top=max(top,w[k]);
       float soft=clamp(px*1.1,.05,1.),sum=0.; vec3 col=vec3(0.); wet=0.;

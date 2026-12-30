@@ -1,3 +1,4 @@
+import { ARCHES } from "./arches";
 import type { House } from "./place";
 import { SHELLS } from "./made";
 
@@ -145,6 +146,30 @@ const onion = (r: number, y: number, h: number): [number, number][] => ([[0.8, 0
 const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
 const FORMS: Record<string, Form> = {
+  /** A natural arch, or a boulder on its pillar, in beds of sandstone. */
+  stone(m, b) {
+    const A = ARCHES.find((q) => q.id === b.id)!, a = (A.turn * Math.PI) / 180, ux = Math.sin(a), uz = -Math.cos(a), vx = Math.sin(a - Math.PI / 2), vz = -Math.cos(a - Math.PI / 2), base = linear(A.rgb).map((k) => k * 1.25) as V;
+    const wave = (x: number, y: number, z: number) => Math.sin(x * 0.9 + y * 0.6 + 1) * Math.sin(z * 0.8 - y * 0.5) * 0.6 + Math.sin(x * 2.3 - z * 1.9 + y * 1.4) * 0.3 + Math.sin(y * 3.1 + x * 0.7) * 0.2;
+    const paint = (y: number, k: number): V => { const t = 0.86 + 0.14 * Math.sin(y * 0.75 + Math.sin(y * 0.21) * 3) + 0.1 * Math.sin(y * 2.9) + 0.08 * k; return [base[0] * t, base[1] * t * (0.97 + 0.04 * Math.sin(y * 0.5)), base[2] * t]; };
+    // Rings of points around the rock, joined one to the next.
+    const rings: V[][] = [], R = 14;
+    if (A.post) for (let i = 0; i < (A.post.length - 1) * 3 + 1; i++) { const k = Math.min(A.post.length - 2, Math.floor(i / 3)), f = i / 3 - k, [r0, y0] = A.post[k], [r1, y1] = A.post[k + 1], r = r0 + (r1 - r0) * f, y = y0 + (y1 - y0) * f; rings.push(Array.from({ length: R }, (_, q) => { const t = (-q / R) * Math.PI * 2, e = r * (1 + 0.1 * wave(Math.cos(t) * 3, y * 0.6, Math.sin(t) * 3)); return [Math.cos(t) * e * 1.05, y, Math.sin(t) * e * 0.85]; })); }
+    else {
+      const L = A.line!, at = (i: number) => L[Math.max(0, Math.min(L.length - 1, i))], S = 4;
+      for (let i = 0; i < (L.length - 1) * S + 1; i++) {
+        const k = Math.min(L.length - 2, Math.floor(i / S)), t = i / S - k, p = [at(k - 1), at(k), at(k + 1), at(k + 2)], c = [0, 1, 2, 3, 4].map((q) => 0.5 * (2 * p[1][q] + (p[2][q] - p[0][q]) * t + (2 * p[0][q] - 5 * p[1][q] + 4 * p[2][q] - p[3][q]) * t * t + (3 * p[1][q] - p[0][q] - 3 * p[2][q] + p[3][q]) * t ** 3)); c[3] = Math.min(c[3], Math.max(p[1][3], p[2][3]) + 0.4);
+        const mu = (c[0] + c[2]) / 2, my = (c[1] + c[3]) / 2, hu = (c[2] - c[0]) / 2, hy = (c[3] - c[1]) / 2, half = Math.hypot(hu, hy), soft = Math.min(0.55, 0.035 * half + 0.12);
+        rings.push(Array.from({ length: R }, (_, q) => { const w = (q / R) * Math.PI * 2, s = (v: number) => Math.sign(v) * Math.abs(v) ** 0.68, o = s(Math.cos(w)), d = s(Math.sin(w)) * c[4] / 2, g = 1 + (soft * wave(mu, my, d)) / Math.max(1, half); return [mu + hu * o * g, my + hy * o * g, d + soft * 0.8 * wave(my, mu, d)]; }));
+      }
+    }
+    const put = (p: V): V => [b.cx + ux * p[0] + vx * p[2], A.low + p[1], b.cz + uz * p[0] + vz * p[2]];
+    for (let i = 0; i + 1 < rings.length; i++) for (let q = 0; q < R; q++) {
+      const j = (q + 1) % R, p = [rings[i][q], rings[i][j], rings[i + 1][j], rings[i + 1][q]].map(put), e = [0, 1, 2].map((k) => p[2][k] - p[0][k]), f = [0, 1, 2].map((k) => p[3][k] - p[1][k]), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1;
+      const mid = [0, 1, 2].map((k) => (rings[i][q][k] + rings[i + 1][j][k]) / 2), heart = [0, 1, 2].map((k) => rings[i].reduce((t, r) => t + r[k], 0) / R), o = [mid[0] - heart[0], mid[1] - heart[1], mid[2] - heart[2]], w = [ux * o[0] + vx * o[2], o[1], uz * o[0] + vz * o[2]], out = n[0] * w[0] + n[1] * w[1] + n[2] * w[2] > 0 ? 1 : -1;
+      const v = p.map((r) => { const c = paint(r[1] - A.low, wave(r[0] * 0.2, r[1] * 0.2, r[2] * 0.2)); return m.v(r[0], r[1], r[2], n.map((k) => (k / l) * out) as V, 2, c[0], c[1], c[2]); });
+      if (out > 0) m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); else m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]);
+    }
+  },
   /** The mouth of a cave: a low arch in a limestone ledge, black within. */
   cavemouth(m, b, _ring, low) {
     const a = (Number(b.tags.turn) * Math.PI) / 180, fx = Math.sin(a), fz = -Math.cos(a), W = 9.5, H = b.h, N = 22, rough = (i: number, k: number) => Math.sin(i * 1.7 + k * 2.3) * 0.5 + Math.sin(i * 3.9 + k * 5.1) * 0.35;
