@@ -72,6 +72,10 @@ export function mergeFootprints(parsed: LiveParsed, hit: FootprintHit, lat0: num
       const c = centroid(ring);
       const match = parsed.buildings.find((b) => overlaps(b.ring, ring, c));
       if (match) {
+        // Keep the more detailed real outline. A coarse OSM rectangle hides wings and garages.
+        if (ring.length > match.ring.length + 1 || Math.abs(signedArea(ring)) > Math.abs(signedArea(match.ring)) * 1.12) {
+          match.ring = orient(ring, true);
+        }
         if (!match.h && height) {
           match.h = height > 80 ? height * 0.3048 : height;
           if (!match.n) match.n = match.h >= 6.3 ? 2 : 1;

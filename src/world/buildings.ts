@@ -416,7 +416,8 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     : roofMat.includes("wood") || roofMat.includes("thatch") ? Mat.Wood
     : roofMat.includes("glass") ? Mat.Plain
     : flat ? Mat.Plain : greenish(roofCol) ? Mat.Seam : Mat.Slate;
-  const roof: Finish = s.hero?.roof ?? { mat: roofLayer, color: roofCol.map((v) => clamp(v * 0.62, 0.012, 0.5)) as V3 };
+  const tileRoof = roofMat.includes("tile") || roofMat.includes("clay");
+  const roof: Finish = s.hero?.roof ?? { mat: tileRoof ? Mat.Slate : roofLayer, color: roofCol.map((v) => clamp(v * (tileRoof ? 0.86 : 0.62), 0.012, tileRoof ? 0.72 : 0.5)) as V3 };
 
   wallLoop(s, ring, 0, m, g, near, look, floor, h, parapet, shedSize, false);
   let f0 = n;

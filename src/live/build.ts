@@ -19,6 +19,7 @@ import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
 import { bulbsFor, culdesacShape, curbTarget, driveGap, fitBulbFromPavement, inCuldesacThroat, planDrives, type Bulb, type DrivePlan } from "./suburb";
 import { analyseLots, classifyYard, yardRgb, type LotAtlas } from "./lots";
+import { splitWings } from "./wings";
 import { fillFromNeighbors } from "./neighbors";
 import { applyScanHeights, fetchScanHeights } from "./scanheight";
 import { shopFasciaY, shopSignLines, type ShopSign } from "../world/shopsign";
@@ -360,7 +361,9 @@ function applyRegionalDefaults(parsed: LiveParsed, lat: number, lon: number): vo
         : cool
           ? region.wallCols.filter((_, i) => i % 2 === 0)
           : region.wallCols;
-      b.colour = `#${palette[Math.abs(hashId(b.id + "w")) % palette.length]}`;
+      const era = Math.abs(hashId(b.id + "w")) % palette.length;
+      b.colour = `#${palette[era]}`;
+      if (!b.material) b.material = era % 5 === 0 ? "wood" : "stucco";
     }
     if (!b.roofColour) {
       const mat = (b.roofMaterial || "").toLowerCase();
@@ -393,8 +396,10 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
   const out: Part[] = [];
   const region = regionOf(lat, lon);
   for (const b of parsed.buildings) {
-    const ring = orient(b.ring, true);
-    if (ring.length < 3 || Math.abs(signedArea(ring)) < 12) continue;
+    // One part per building: driveway planning keys off the building id.
+    const wings = [orient(b.ring, true)];
+    for (const ring of wings) {
+    if (ring.length < 3 || ring.some((p) => !p) || Math.abs(signedArea(ring)) < 12) continue;
     const c = centroid(ring);
     if (Math.abs(c[0]) > HALF - 8 || Math.abs(c[1]) > HALF - 8) continue;
     let base = Infinity;
@@ -455,8 +460,14 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
       rf: explicitFlat ? 1 : undefined,
     };
     if (minH) part.g = round2(base + minH);
-    if (b.holes.length) part.h = b.holes.map((hole) => orient(hole, false).flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]));
+    if (b.holes.length && wings.length === 1) part.h = b.holes.map((hole) => orient(hole, false).flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]));
+    if (wings.length > 1 && ringArea(ring) < 52) {
+      part.e = round2(Math.min(part.e, base + 3.2));
+      part.r = round2(Math.min(part.r, base + 4.4));
+      part.t = "gable";
+    }
     out.push(part);
+    }
   }
   for (const entrance of parsed.entrances ?? []) {
     let best: Part | null = null, bestD = 8;
@@ -1071,6 +1082,7 @@ function packWorld(
   const ground = new Sheet();
   if (aerial) (parsed as LiveParsed & { frontAerial?: { img: typeof aerial; lat: number; lon: number } }).frontAerial = { img: aerial, lat, lon };
   emitRibbons(ground, parsed, elev, x0, z0, parts, lotsAtlas);
+  emitPools(ground, lotsAtlas, elev, x0, z0);
   // lots already triangulated
   const cover = new Uint8Array(elev.cols * elev.rows);
   const paved = new Uint8Array(elev.cols * elev.rows);
@@ -2114,6 +2126,16 @@ function emitFrontCover(
     const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + 0.05;
     upTri(sheet, corners[0], y(corners[0]), corners[1], y(corners[1]), corners[2], y(corners[2]), col, layer);
     upTri(sheet, corners[0], y(corners[0]), corners[2], y(corners[2]), corners[3], y(corners[3]), col, layer);
+  }
+}
+
+function emitPools(sheet: Sheet, lots: LotAtlas | null, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
+  for (const pool of lots?.pools ?? []) {
+    const y = heightAt(elev, x0, z0, pool.x, pool.z) + 0.04;
+    const r = pool.r;
+    const pts: XY[] = [[pool.x - r, pool.z - r * 0.62], [pool.x + r, pool.z - r * 0.62], [pool.x + r, pool.z + r * 0.62], [pool.x - r, pool.z + r * 0.62]];
+    upTri(sheet, pts[0], y, pts[1], y, pts[2], y, COL.water, LAYER.plain);
+    upTri(sheet, pts[0], y, pts[2], y, pts[3], y, COL.water, LAYER.plain);
   }
 }
 
