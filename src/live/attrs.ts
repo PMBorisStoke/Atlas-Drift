@@ -140,7 +140,7 @@ export function inferMaterial(b: BuildingAttrs, area: number, h: number, regionM
   if (cls === "industrial" || cls === "warehouse") return h >= 8 || area > 600 ? "metal" : "concrete";
   if (adobe) return plasterWall(cls, regionMat);
   if (cls === "office" || cls === "hotel" || (h >= 18 && !houseClass(cls))) return "glass";
-  if (cls === "commercial" || cls === "retail") return h >= 12 ? "glass" : regionMat === "wood" ? "brick" : regionMat === "stucco" ? "stucco" : "brick";
+  if (cls === "commercial" || cls === "retail" || cls === "supermarket") return h >= 12 ? "glass" : regionMat === "wood" ? "stucco" : regionMat === "stucco" ? "stucco" : regionMat === "adobe" ? "stucco" : "brick";
   if (cls === "apartments") return h >= 16 ? "concrete" : regionMat === "wood" ? "brick" : regionMat;
   if (cls === "church" || cls === "school") return regionMat === "wood" ? "brick" : regionMat === "stucco" ? "stucco" : "stone";
   if (cls === "shed" || cls === "garage" || cls === "garages" || cls === "roof") return "metal";

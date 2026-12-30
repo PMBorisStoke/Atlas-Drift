@@ -778,7 +778,7 @@ def infer_building(b, look):
         elif cls in ("office", "hotel") or (h >= 18 and cls not in ("house", "residential")):
             b["material"] = "glass"
         elif cls in ("commercial", "retail"):
-            b["material"] = "glass" if h >= 12 else "brick" if look != "adobe" else "stucco"
+            b["material"] = "glass" if h >= 12 else "stucco" if look in ("adobe", "mixed") else "brick"
         elif cls == "apartments":
             b["material"] = "concrete" if h >= 16 else ("brick" if look == "brick" else "stucco" if look == "adobe" else "wood")
         elif cls in ("church", "school"):

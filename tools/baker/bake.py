@@ -89,8 +89,9 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
 
     fences = {}
     gaps = shapely.unary_union([r["geom"].buffer(1.4 if r["kind"] in ("footway", "path", "steps") else 3.4, cap_style=2) for r in parsed["roads"]]) if parsed["roads"] else shapely.Polygon()
+    walls = blds_u.buffer(0.5) if blds_u is not None and not blds_u.is_empty else shapely.Polygon()
     for kind, g in parsed["fences"]:
-        g = g.intersection(WORLD).difference(gaps)
+        g = g.intersection(WORLD).difference(gaps).difference(walls)
         for q in getattr(g, "geoms", [g]):
             if q.geom_type == "LineString" and q.length > 2:
                 fences.setdefault(kind, []).append(np.round(np.array(q.simplify(0.15).coords), 2).tolist())
@@ -112,7 +113,6 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
     json.dump({"id": ident, "name": spec["name"], "region": extra["region"], "lat": lat0, "lon": lon0,
                "tz": extra["tz"], "path": f"data/towns/{ident}/", "start": start, "places": places,
                "look": extra.get("look"), "bbox": extra.get("bbox"), "survey": extra["survey"]}, open(os.path.join(out, "manifest.json"), "w"))
-    write_catalog()
     print("wrote", out)
 
 

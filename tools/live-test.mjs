@@ -156,6 +156,12 @@ const trail = { kind: "bridleway", width: 1.8, line: [[-30, -10], [-8, -10]], se
 const streetPlans = suburb.planDrives(houses, [trail, road], bulbs);
 ok("driveways ignore a nearer bridleway and meet the street", streetPlans.length === 2 && streetPlans.every((p) => suburb.driveReachesCurb(p, [road], bulbs)), JSON.stringify(streetPlans.map((p) => p.curb)));
 
+ok("untagged strip-mall height stays one storey", shopsign.retailFloors(null, 5.7) === 1 && shopsign.retailFloors(undefined, 6.4) === 1);
+ok("measured two-storey retail keeps upper windows", shopsign.retailFloors(2, 5.7) === 2 && shopsign.retailFloors(null, 8.2) >= 2);
+ok("one-storey fascia sits above the glass", shopsign.shopFasciaY(0, 5.7, null) > 3.0 && shopsign.shopFasciaY(0, 5.7, null) < 3.6);
+ok("tall one-storey fascia stays just above the glass", shopsign.shopFasciaY(0, 6.8, null) < 3.6);
+ok("two-storey fascia stays below the upper windows", shopsign.shopFasciaY(0, 8.4, 2) < 3.8);
+ok("short shell fascia stays on the wall below the eave", shopsign.shopFasciaY(0, 2.9, 1) <= 2.9 - 0.28 && shopsign.shopSignBand(0, 2.9, 1).y1 <= 2.86);
 ok("shop sign keeps every word of Big 5 Sporting Goods", shopsign.shopSignLines("Big 5 Sporting Goods").join(" ") === "BIG 5 SPORTING GOODS", JSON.stringify(shopsign.shopSignLines("Big 5 Sporting Goods")));
 ok("shop sign keeps CVS Pharmacy", shopsign.shopSignLines("CVS Pharmacy").join(" ") === "CVS PHARMACY");
 ok("long shop names wrap on a word boundary", shopsign.shopSignLines("Sunright Tea Studio Rancho Cucamonga").every((line) => !line.endsWith(" ") && line.length > 0) && shopsign.shopSignLines("Sunright Tea Studio Rancho Cucamonga").join(" ") === "SUNRIGHT TEA STUDIO RANCHO CUCAMONGA");
@@ -208,8 +214,10 @@ async function checkGeneratedCuldesac() {
       for (let i = 0; i < 80 && !atlas.world?.furniture; i++) { atlas.world.update(atlas.walker.x, atlas.walker.z); await new Promise((r) => setTimeout(r, 40)); }
       const driveTint = (r, g, b) => {
         const R = Math.round(r * 255), G = Math.round(g * 255), B = Math.round(b * 255);
-        // Drive concrete is #c2bbb0. Accept the linear tint the street mesh stores.
-        return (R === 194 && G === 187) || (R === 187 && G === 180) || (Math.abs(R - 194) < 8 && Math.abs(G - 187) < 8 && Math.abs(B - 176) < 10);
+        // Drive concrete is a light slab with a slightly darker edge.
+        return (R > 200 && G > 190 && B > 175 && R >= G && G + 2 >= B)
+          || (Math.abs(R - 178) < 10 && Math.abs(G - 169) < 10 && Math.abs(B - 155) < 12)
+          || (Math.abs(R - 210) < 12 && Math.abs(G - 203) < 12 && Math.abs(B - 192) < 14);
       };
       const roadTint = (r, g, b) => {
         const R = Math.round(r * 255), G = Math.round(g * 255), B = Math.round(b * 255);
@@ -217,6 +225,7 @@ async function checkGeneratedCuldesac() {
       };
       const drives = [];
       const roads = [];
+      const streetTris = [];
       const distToTri = (x, z, tri) => {
         const pts = tri.vx.map((vx, i) => [vx, tri.vz[i]]);
         const [a, b, c] = pts;
@@ -252,6 +261,7 @@ async function checkGeneratedCuldesac() {
             vx: ids.map((i) => mesh.position.x + pos.getX(i) / 100),
             vz: ids.map((i) => mesh.position.z + pos.getZ(i) / 100),
           };
+          streetTris.push(sample);
           if (driveTint(tint.getX(ids[0]), tint.getY(ids[0]), tint.getZ(ids[0]))) drives.push(sample);
           else if (roadTint(tint.getX(ids[0]), tint.getY(ids[0]), tint.getZ(ids[0]))) roads.push(sample);
         }
@@ -300,7 +310,50 @@ async function checkGeneratedCuldesac() {
           else claimed.set(root, house.part.id);
         }
       }
-      return { houses: houses.length, drives: drives.length, planned: planned.length, issues };
+      const holes = { sky: 0, samples: 0 };
+      const coverAt = (x, z) => {
+        const t = atlas.world.terrain;
+        const i = Math.round((x - t.meta.x0) / t.meta.step), j = Math.round((z - t.meta.z0) / t.meta.step);
+        return t.cover ? t.cover[j * t.cols + i] : 0;
+      };
+      void coverAt;
+      const t = atlas.world.terrain;
+      const i0 = Math.round((atlas.walker.x - 18 - t.meta.x0) / t.meta.step), i1 = Math.round((atlas.walker.x + 18 - t.meta.x0) / t.meta.step);
+      const j0 = Math.round((atlas.walker.z - 18 - t.meta.z0) / t.meta.step), j1 = Math.round((atlas.walker.z + 18 - t.meta.z0) / t.meta.step);
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        holes.samples++;
+        const x = t.meta.x0 + i * t.meta.step, z = t.meta.z0 + j * t.meta.step;
+        const street = atlas.world.streets.heightAt(x, z, 1e6);
+        const paved = Number.isFinite(street) || streetTris.some((tri) => distToTri(x, z, tri) < 0.8);
+        // cover=1 hides terrain. A hidden cell with no pavement opens a sky hole.
+        if (coverAt(x, z) === 1 && !paved) holes.sky++;
+        if (!Number.isFinite(atlas.world.terrain.heightAt(x, z))) holes.sky++;
+      }
+      const runaway = [];
+      for (const mesh of atlas.world.streets.group.children) {
+        const pos = mesh.geometry.getAttribute("position");
+        if (!pos) continue;
+        for (let i = 0; i < pos.count; i++) {
+          const y = pos.getY(i) / 100;
+          if (!Number.isFinite(y) || Math.abs(y) > 80) runaway.push(y);
+        }
+        const idx = mesh.geometry.getIndex();
+        if (!idx) continue;
+        for (let k = 0; k < idx.count; k += 3) {
+          const ys = [0, 1, 2].map((n) => pos.getY(idx.getX(k + n)) / 100);
+          if (Math.max(...ys) - Math.min(...ys) > 6.5) runaway.push(Math.max(...ys) - Math.min(...ys));
+        }
+      }
+      const clips = atlas.world.trees.list.filter((t) => atlas.world.buildings.solids.some((s) => {
+        const ring = s.ring;
+        return ring.some((p, i) => {
+          const q = ring[(i + 1) % ring.length];
+          const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+          const u = Math.max(0, Math.min(1, ((t.x - p[0]) * dx + (t.z - p[1]) * dz) / L2));
+          return Math.hypot(t.x - (p[0] + dx * u), t.z - (p[1] + dz * u)) < (t.r || 2) + 0.15;
+        });
+      })).length;
+      return { houses: houses.length, drives: drives.length, planned: planned.length, issues, holes, runaway: runaway.length, clips };
     });
     ok("generated cul-de-sac tile has suburban houses and driveways", report.houses >= 4 && report.drives > 20, JSON.stringify({ houses: report.houses, drives: report.drives, issues: report.issues }));
     ok("generated driveways reach the road edge", report.issues.drive_short === 0, JSON.stringify(report.issues));
@@ -308,6 +361,9 @@ async function checkGeneratedCuldesac() {
     ok("generated driveways meet a garage door", report.issues.drive_no_garage === 0, JSON.stringify(report.issues));
     ok("generated untagged suburban houses keep pitched roofs", report.issues.flat_house === 0, JSON.stringify(report.issues));
     ok("generated driveways stay above the yard", report.issues.buried === 0, JSON.stringify(report.issues));
+    ok("generated cul-de-sac terrain stays closed beside the curb", report.holes.sky === 0, JSON.stringify(report.holes));
+    ok("generated street meshes have no runaway elevation", report.runaway === 0, String(report.runaway));
+    ok("generated trees stay outside building footprints", report.clips === 0, String(report.clips));
   } finally {
     await browser.close();
     srv.close();
@@ -357,11 +413,63 @@ async function checkShopSigns() {
           }
           return best;
         };
-        const issues = { shop_float: 0, shop_trunc: 0, missing: 0, retail_garage: 0, shop_bay: 0 };
+        const issues = { shop_float: 0, shop_trunc: 0, missing: 0, retail_garage: 0, shop_bay: 0, shop_overlap: 0, retail_storey: 0, retail_grass: 0, sky_tri: 0, yellow_door: 0, canopy: 0 };
+        const pavedTris = [];
+        for (const mesh of atlas.world.streets.group.children) {
+          const tint = mesh.geometry.getAttribute("tint");
+          const pos = mesh.geometry.getAttribute("position");
+          const idx = mesh.geometry.getIndex();
+          if (!tint || !pos || !idx) continue;
+          for (let k = 0; k < idx.count; k += 3) {
+            const ids = [idx.getX(k), idx.getX(k + 1), idx.getX(k + 2)];
+            const R = Math.round(tint.getX(ids[0]) * 255), G = Math.round(tint.getY(ids[0]) * 255);
+            const concrete = R > 140 && G > 140 && Math.abs(R - G) < 30;
+            const asphalt = Math.abs(R - G) < 12 && R > 70 && R < 140;
+            if (!concrete && !asphalt) continue;
+            pavedTris.push([
+              ids.reduce((n, id) => n + mesh.position.x + pos.getX(id) / 100, 0) / 3,
+              ids.reduce((n, id) => n + mesh.position.z + pos.getZ(id) / 100, 0) / 3,
+            ]);
+          }
+        }
         for (const solid of atlas.world.buildings.solids) {
           const retail = solid.part.shop || solid.part.sf || ["retail", "commercial", "supermarket"].includes(solid.part.c || "");
           if (retail && solid.part.gw != null) issues.retail_garage++;
           if (retail && !(solid.part.sb && solid.part.sb.length)) issues.shop_bay++;
+          const floor = solid.part.g ?? solid.part.y;
+          const rise = solid.part.e - floor;
+          if (/big 5/i.test(solid.part.name || solid.part.brand || "") && (solid.part.n ?? 0) < 2 && rise >= 7) issues.retail_storey++;
+          if (!Number.isFinite(solid.part.e) || !Number.isFinite(solid.part.r) || solid.part.e - (solid.part.y ?? 0) > 90 || solid.part.r - solid.part.e > 18) issues.sky_tri++;
+          if (["retail", "commercial", "supermarket"].includes(solid.part.c || "")) {
+            const ring = solid.ring;
+            let paved = 0, samples = 0;
+            for (let i = 0; i < ring.length; i += Math.max(1, Math.floor(ring.length / 6))) {
+              const a = ring[i], b = ring[(i + 1) % ring.length];
+              const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+              const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+              const sx = mx + (dz / L) * 1.7, sz = mz - (dx / L) * 1.7;
+              samples++;
+              if (pavedTris.some(([cx, cz]) => Math.hypot(cx - sx, cz - sz) < 2.6)) paved++;
+            }
+            const sb = solid.part.sb || [];
+            for (let b = 0; b + 1 < sb.length; b += 2) {
+              const ring = solid.ring;
+              let nx = 0, nz = 1;
+              for (let i = 0; i < ring.length; i++) {
+                const p = ring[i], q = ring[(i + 1) % ring.length];
+                const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+                const t = Math.max(0, Math.min(1, ((sb[b] - p[0]) * dx + (sb[b + 1] - p[1]) * dz) / L2));
+                if (Math.hypot(sb[b] - (p[0] + dx * t), sb[b + 1] - (p[1] + dz * t)) < 0.8) {
+                  const L = Math.hypot(dx, dz) || 1;
+                  nx = dz / L; nz = -dx / L;
+                }
+              }
+              const nearBay = pavedTris.some(([cx, cz]) => Math.hypot(cx - sb[b], cz - sb[b + 1]) < 12)
+                || [1, -1].some((side) => pavedTris.some(([cx, cz]) => Math.hypot(cx - (sb[b] + nx * side * 2.1), cz - (sb[b + 1] + nz * side * 2.1)) < 3.2));
+              if (!nearBay) issues.retail_grass++;
+            }
+            if (samples && paved < Math.max(1, Math.floor(samples / 2))) issues.retail_grass++;
+          }
         }
         const names = shops.map((s) => s.name);
         for (const need of ["Big 5 Sporting Goods", "CVS Pharmacy"]) if (!names.some((n) => n.toLowerCase() === need.toLowerCase()) && !atlas.world.buildings.solids.some((s) => (s.part.name || s.part.brand || "").toLowerCase() === need.toLowerCase())) issues.missing++;
@@ -371,6 +479,21 @@ async function checkShopSigns() {
           if (shown !== want) issues.shop_trunc++;
           if (shop.mount === "wall") {
             if (shop.y == null || wallDist(shop.x, shop.z) > 0.7) issues.shop_float++;
+            const host = atlas.world.buildings.solids.find((s) => wallDist(shop.x, shop.z) < 99 && s.ring.some((p, i) => {
+              const q = s.ring[(i + 1) % s.ring.length];
+              const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+              const t = Math.max(0, Math.min(1, ((shop.x - p[0]) * dx + (shop.z - p[1]) * dz) / L2));
+              return Math.hypot(shop.x - (p[0] + dx * t), shop.z - (p[1] + dz * t)) < 0.8;
+            }));
+            if (host && shop.y != null) {
+              const floor = host.part.g ?? host.part.y;
+              const rise = host.part.e - floor;
+              const two = (host.part.n ?? 0) >= 2 || rise >= 7;
+              const first = two ? Math.min(3.8, rise * 0.48) : rise;
+              if (shop.y > host.part.e - 0.08) issues.shop_overlap++;
+              if (two && shop.y > floor + first + 0.4) issues.shop_overlap++;
+              if (!two && shop.y > floor + Math.min(3.5, Math.max(2.2, rise - 0.28)) + 0.2) issues.shop_overlap++;
+            }
             const bays = atlas.world.buildings.solids.flatMap((s) => {
               const sb = s.part.sb || [];
               const out = [];
@@ -385,10 +508,93 @@ async function checkShopSigns() {
           } else issues.shop_float++;
         }
         const big5 = shops.find((s) => /big 5/i.test(s.name));
+        for (const mesh of atlas.world.streets.group.children) {
+          const pos = mesh.geometry.getAttribute("position");
+          const idx = mesh.geometry.getIndex();
+          if (!pos || !idx) continue;
+          for (let k = 0; k < idx.count; k += 3) {
+            const ys = [0, 1, 2].map((n) => pos.getY(idx.getX(k + n)) / 100);
+            const yspan = Math.max(...ys) - Math.min(...ys);
+            if (ys.some((y) => !Number.isFinite(y) || Math.abs(y) > 80) || yspan > 6.5) issues.sky_tri++;
+            const xs = [0, 1, 2].map((n) => pos.getX(idx.getX(k + n)) / 100);
+            const zs = [0, 1, 2].map((n) => pos.getZ(idx.getX(k + n)) / 100);
+            const span = Math.max(Math.hypot(xs[0] - xs[1], zs[0] - zs[1]), Math.hypot(xs[1] - xs[2], zs[1] - zs[2]), Math.hypot(xs[2] - xs[0], zs[2] - zs[0]));
+            if (span > 24 && yspan > 4) issues.sky_tri++;
+          }
+        }
+        atlas.world.buildings.group.traverse((obj) => {
+          const pos = obj.geometry?.getAttribute("position");
+          const idx = obj.geometry?.getIndex();
+          if (!pos || !idx) return;
+          for (let k = 0; k < idx.count; k += 3) {
+            const pts = [0, 1, 2].map((n) => {
+              const id = idx.getX(k + n);
+              return [obj.position.x + pos.getX(id), obj.position.y + pos.getY(id), obj.position.z + pos.getZ(id)];
+            });
+            const ys = pts.map((p) => p[1]);
+            if (ys.some((y) => !Number.isFinite(y) || Math.abs(y) > 120)) issues.sky_tri++;
+            const yspan = Math.max(...ys) - Math.min(...ys);
+            const xz = Math.max(
+              Math.hypot(pts[0][0] - pts[1][0], pts[0][2] - pts[1][2]),
+              Math.hypot(pts[1][0] - pts[2][0], pts[1][2] - pts[2][2]),
+              Math.hypot(pts[2][0] - pts[0][0], pts[2][2] - pts[0][2]),
+            );
+            // A sloped canopy wider than one shop bay reads as a beige beam across the sky.
+            const outside = pts.some(([x, , z]) => atlas.world.buildings.solids.every((s) => {
+              const ring = s.ring;
+              let inside = false;
+              for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+                const zi = ring[i][1], zj = ring[j][1];
+                if ((zi > z) !== (zj > z) && x < (ring[j][0] - ring[i][0]) * (z - zi) / ((zj - zi) || 1e-9) + ring[i][0]) inside = !inside;
+              }
+              if (inside) return false;
+              return ring.every((p, i) => {
+                const q = ring[(i + 1) % ring.length];
+                const dx = q[0] - p[0], dz = q[1] - p[1], L2 = dx * dx + dz * dz || 1;
+                const t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (z - p[1]) * dz) / L2));
+                return Math.hypot(x - (p[0] + dx * t), z - (p[1] + dz * t)) > 0.7;
+              });
+            }));
+            if (outside && yspan > 0.25 && yspan < 1.05 && xz > 8.2 && Math.min(...ys) > 2.2) issues.canopy++;
+          }
+        });
+        const yellow = (r, g, b) => {
+          const R = Math.round(r * 255), G = Math.round(g * 255), B = Math.round(b * 255);
+          return R > 170 && G > 120 && G < 200 && B < 90;
+        };
+        const yellowTris = [];
+        for (const mesh of atlas.world.streets.group.children) {
+          const tint = mesh.geometry.getAttribute("tint");
+          const pos = mesh.geometry.getAttribute("position");
+          const idx = mesh.geometry.getIndex();
+          if (!tint || !pos || !idx) continue;
+          for (let k = 0; k < idx.count; k += 3) {
+            const ids = [idx.getX(k), idx.getX(k + 1), idx.getX(k + 2)];
+            if (!yellow(tint.getX(ids[0]), tint.getY(ids[0]), tint.getZ(ids[0]))) continue;
+            yellowTris.push([
+              ids.reduce((n, id) => n + mesh.position.x + pos.getX(id) / 100, 0) / 3,
+              ids.reduce((n, id) => n + mesh.position.z + pos.getZ(id) / 100, 0) / 3,
+            ]);
+          }
+        }
+        for (const solid of atlas.world.buildings.solids) {
+          const retail = solid.part.shop || solid.part.sf || ["retail", "commercial", "supermarket"].includes(solid.part.c || "");
+          if (!retail) continue;
+          const sb = solid.part.sb || [];
+          for (let i = 0; i + 1 < sb.length; i += 2) {
+            if (yellowTris.some(([cx, cz]) => Math.hypot(cx - sb[i], cz - sb[i + 1]) < 4.2)) issues.yellow_door++;
+          }
+        }
         return { shops: shops.length, issues, big5 };
       });
       ok(`${label} shop signs stay mounted and untruncated`, report.shops > 0 && report.issues.shop_float === 0 && report.issues.shop_trunc === 0 && report.issues.missing === 0, JSON.stringify(report));
       ok(`${label} retail buildings use storefront bays and no garage doors`, report.issues.retail_garage === 0 && report.issues.shop_bay === 0, JSON.stringify(report.issues));
+      ok(`${label} shop signs sit on the fascia clear of upper windows`, report.issues.shop_overlap === 0, JSON.stringify(report.issues));
+      ok(`${label} retail storefronts sit on pavement`, report.issues.retail_grass === 0, JSON.stringify(report.issues));
+      ok(`${label} untagged Big 5 stays a one-storey storefront`, report.issues.retail_storey === 0, JSON.stringify(report.issues));
+      ok(`${label} street meshes have no sky-shooting triangles`, report.issues.sky_tri === 0, JSON.stringify(report.issues));
+      ok(`${label} shop awnings stay on one storefront bay`, report.issues.canopy === 0, JSON.stringify(report.issues));
+      ok(`${label} yellow paint stays off retail door aprons`, report.issues.yellow_door === 0, JSON.stringify(report.issues));
     }
   } finally {
     await browser.close();

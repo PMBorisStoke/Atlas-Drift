@@ -164,7 +164,7 @@ function planOne(house: SuburbHouse, roads: SuburbRoad[], bulbs: Bulb[], garageA
   const nx = (q[1] - p[1]) / picked.len, nz = -(q[0] - p[0]) / picked.len;
   const target = facingTarget(edge[0], edge[1], nx, nz, roads, bulbs) ?? curbTarget(edge, roads, bulbs);
   if (!target || Math.hypot(edge[0] - target.curb[0], edge[1] - target.curb[1]) < 0.18) return null;
-  return { id: house.id, wall: picked.wall, garageAt: garage, doorAt: door, edge, curb: target.curb, apron: target.apron, half: 1.55 };
+  return { id: house.id, wall: picked.wall, garageAt: garage, doorAt: door, edge, curb: target.curb, apron: target.apron, half: 1.72 };
 }
 
 export function driveGap(a: DrivePlan, b: DrivePlan): number {
