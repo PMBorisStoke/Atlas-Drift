@@ -66,6 +66,7 @@ export class Buildings {
     this.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
     this.group.clear();
     this.chunks = [];
+    this.work = null;
   }
   /** Whether all that is close has been drawn. */
   /** Whether every building is up in one form or the other. */
@@ -132,12 +133,20 @@ export class Buildings {
     return this.grid.get(`${Math.floor(x / 16)},${Math.floor(z / 16)}`) ?? [];
   }
 
-  update(x: number, z: number, budget: number): void {
+  /** A block being drawn, a few buildings a frame, so that nobody feels it. */
+  private work: { c: Buildings["chunks"][number]; near: boolean; m: MeshBuilder; g: GlassBuilder; i: number } | null = null;
+  /** Draws what has come close. Says whether it had anything to do. */
+  update(x: number, z: number, budget: number): boolean {
+    const all = budget > 100;
+    if (this.work && budget > 0) { if (!this.carry(all ? 1e9 : 5)) return true; budget--; if (!all) return true; }
+    const start = (c: Buildings["chunks"][number], near: boolean) => { this.work = { c, near, m: new MeshBuilder(), g: new GlassBuilder(), i: 0 }; return this.carry(all ? 1e9 : 5); };
+    let did = false;
     const order = this.chunks.map((c) => ({ c, d: Math.hypot(c.x - x, c.z - z) - c.r })).sort((a, b) => a.d - b.d);
     for (const { c, d } of order) {
       const near = d < NEAR || (!!c.near?.visible && d < NEAR * 1.15);
-      if (near && !c.near && budget-- > 0) this.group.add((c.near = this.bake(c.solids, true)));
-      else if (!near && !c.far && budget-- > 0) this.group.add((c.far = this.bake(c.solids, false)));
+      if (this.work) break;
+      if (near && !c.near && budget-- > 0) { did = true; start(c, true); }
+      else if (!near && !c.far && budget-- > 0) { did = true; start(c, false); }
       const useNear = near ? !!c.near : !c.far && !!c.near;
       if (c.near) c.near.visible = useNear;
       if (c.far) c.far.visible = !useNear && d < HAZE;
@@ -147,12 +156,21 @@ export class Buildings {
         c.near = undefined;
       }
     }
+    return did;
   }
 
-  private bake(list: Solid[], near: boolean): THREE.Group {
-    const m = new MeshBuilder();
-    const g = new GlassBuilder();
-    for (const s of list) { if (!s.hero?.bare) build(s, m, g, near); if (s.first) s.hero!.build!(m, g, near); }
+  /** Goes on with the block at hand for so many milliseconds. True once it stands. */
+  private carry(ms: number): boolean {
+    const w = this.work!, list = w.c.solids, t = performance.now();
+    while (w.i < list.length) { const s = list[w.i++]; if (!s.hero?.bare) build(s, w.m, w.g, w.near); if (s.first) s.hero!.build!(w.m, w.g, w.near); if (w.i < list.length && performance.now() - t > ms) return false; }
+    if (ms < 100 && performance.now() - t > ms) return false; // handing it over is a frame's work of its own
+    this.work = null;
+    const o = this.finish(w.m, w.g, w.near);
+    if (w.near) { w.c.near = o; if (w.c.far) w.c.far.visible = false; } else w.c.far = o;
+    this.group.add(o);
+    return true;
+  }
+  private finish(m: MeshBuilder, g: GlassBuilder, near: boolean): THREE.Group {
     const out = new THREE.Group();
     const a = new THREE.Mesh(m.geometry(), this.wall);
     a.castShadow = a.receiveShadow = true;

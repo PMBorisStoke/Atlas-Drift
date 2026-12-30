@@ -141,7 +141,7 @@ function layers(b: Uint8Array): Layer[] {
   const out: Layer[] = [], r = new Reader(b);
   while (r.i < b.length) {
     if (r.int() >> 3 !== 3) { const n = r.int(); r.i += n; continue; }
-    const end = r.int() + r.i, keys: string[] = [], vals: (string | number | boolean)[] = [], spans: [number, number][] = [];
+    const end = r.int() + r.i, keys: string[] = [], vals: (string | number | boolean)[] = [], raw: ([number, number] | null)[] = [], spans: [number, number][] = [];
     let name = "", ext = 4096;
     while (r.i < end) {
       const w = r.int(), f = w >> 3;
@@ -152,7 +152,9 @@ function layers(b: Uint8Array): Layer[] {
       else if (f === 2) spans.push([s, s + n]);
       else if (f === 4) {
         const t = r.int() >> 3, v = new DataView(b.buffer, b.byteOffset);
-        vals.push(t === 1 ? (() => { const g = r.int(); return utf.decode(b.subarray(r.i, r.i + g)); })() : t === 2 ? v.getFloat32(r.i, true) : t === 3 ? v.getFloat64(r.i, true) : t === 7 ? !!r.int() : t === 6 ? (() => { const g = r.int(); return g % 2 ? -(g + 1) / 2 : g / 2; })() : r.int());
+        // Words are read only once something asks for them: most are lists of sources that nobody does.
+        raw.push(t === 1 ? (() => { const g = r.int(); return [r.i, r.i + g] as [number, number]; })() : null);
+        vals.push(t === 1 ? "" : t === 2 ? v.getFloat32(r.i, true) : t === 3 ? v.getFloat64(r.i, true) : t === 7 ? !!r.int() : t === 6 ? (() => { const g = r.int(); return g % 2 ? -(g + 1) / 2 : g / 2; })() : r.int());
       }
       r.i = s + n;
     }
@@ -163,7 +165,7 @@ function layers(b: Uint8Array): Layer[] {
         const w = r.int(), f = w >> 3;
         if (!(w & 7)) { const v = r.int(); if (f === 3) o.type = v; continue; }
         const stop = r.int() + r.i;
-        if (f === 2) while (r.i < stop) { const k = keys[r.int()], v = vals[r.int()]; if (k !== "sources") o.tags[k] = v; }
+        if (f === 2) while (r.i < stop) { const k = keys[r.int()], q = r.int(); if (k === "sources") continue; const w2 = raw[q]; if (w2) { vals[q] = utf.decode(b.subarray(w2[0], w2[1])); raw[q] = null; } o.tags[k] = vals[q]; }
         else if (f === 4) {
           let x = 0, y = 0, cur: number[] = [];
           const flush = () => { if (cur.length) o.parts.push(Float64Array.from(cur)); cur = []; };
@@ -410,14 +412,19 @@ export async function crown(x: number, y: number): Promise<Uint8Array | null> {
     if (crowns.size > 6) crowns.delete(crowns.keys().next().value!);
   }
   const { at, len } = await f, out = new Uint8Array(2048 * 2048), u0 = (x & 15) * 4, v0 = (y & 15) * 4;
-  await Promise.all([0, 1, 2, 3].flatMap((v) => [0, 1, 2, 3].map(async (u) => {
-    const k = (v0 + v) * 64 + u0 + u;
-    if (!len[k]) return;
-    const raw = await kept(`chm/${name}/${k}`, () => pull(url, 12000, [at[k], len[k]]));
-    if (!raw) return;
-    const d = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
-    for (let j = 0; j < 512; j++) out.set(d.subarray(j * 512, j * 512 + 512), (v * 512 + j) * 2048 + u * 512);
-  })));
+  // The four blocks of a row lie side by side in the file and are asked for together.
+  await Promise.all([0, 1, 2, 3].map(async (v) => {
+    const row = [0, 1, 2, 3].map((u) => (v0 + v) * 64 + u0 + u).filter((k) => len[k]);
+    if (!row.length) return;
+    const from = Math.min(...row.map((k) => at[k])), to = Math.max(...row.map((k) => at[k] + len[k])), whole = to - from < 3e6;
+    const all = whole ? await kept(`chm/${name}/r${row[0]}`, () => pull(url, 15000, [from, to - from])) : null;
+    await Promise.all(row.map(async (k) => {
+      const u = k % 64 - u0, raw = all ? all.slice(at[k] - from, at[k] - from + len[k]) : whole ? null : await kept(`chm/${name}/${k}`, () => pull(url, 12000, [at[k], len[k]]));
+      if (!raw) return;
+      const d = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+      for (let j = 0; j < 512; j++) out.set(d.subarray(j * 512, j * 512 + 512), (v * 512 + j) * 2048 + u * 512);
+    }));
+  }));
   return out;
 }
 const jpeg = (b: ArrayBuffer) => { if (new Uint8Array(b)[0] !== 0xff) throw new Error("not a picture"); return b; };

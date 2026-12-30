@@ -20,8 +20,10 @@ import { World } from "./world/world";
 import { Country } from "./us/country";
 import type { Cave } from "./cave/cave";
 import { LIFT, MOUTH, STOPS } from "./cave/plan";
-import { find, sights, villages } from "./us/sights";
-import { Boards, Falls, outdoors, under, type Hike, type Outdoors } from "./us/trails";
+import { find } from "./us/sights";
+import { outdoors, sights, villages } from "./us/look";
+import type { Hike, Outdoors } from "./us/outdoors";
+import { Boards, Falls, under } from "./us/trails";
 import { hand, setHand } from "./world/lanes";
 import { cities, learn, match, placeOf, townName, viewOf, world } from "./us/where";
 import { atlas, countryAt, mph, tzAt } from "./us/lands";
@@ -195,7 +197,7 @@ function describe(force = false): void {
   const spot = country ? `${Math.round(lat / 0.02)},${Math.round(lon / 0.02)}` : "";
   if (spot !== walked) {
     walked = spot;
-    if (spot) outdoors(lat, lon, countryAt(lat, lon) === "US").then((o) => { if (walked !== spot || groups.out === (o ?? undefined) && boards) return; groups.out = o ?? undefined; boards?.dispose(); boards = null; falls?.dispose(); falls = null; if (o && country) view.scene.add((boards = new Boards(o.hikes)).group, (falls = new Falls(o.views)).mesh); relist(); }, () => {});
+    if (spot) outdoors(lat, lon, countryAt(lat, lon) === "US").then((o) => { if (walked !== spot || JSON.stringify(groups.out?.hikes[0]?.way) === JSON.stringify(o?.hikes[0]?.way) && groups.out?.hikes.length === o?.hikes.length && boards) return; groups.out = o ?? undefined; boards?.dispose(); boards = null; falls?.dispose(); falls = null; if (o && country) view.scene.add((boards = new Boards(o.hikes)).group, (falls = new Falls(o.views)).mesh); relist(); }, () => {});
   }
   const on = (!driving && groups.out && under(groups.out.hikes, lat, lon)?.name) || land().lane(q.x, q.z, q.heading)?.name || (land().street(q.x, q.z, 30, true)?.name ?? "");
   menu.setStreet(on, name);

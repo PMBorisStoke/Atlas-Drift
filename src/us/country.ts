@@ -239,7 +239,9 @@ export class Country implements Ground {
         if (this.farTowers.get(key) !== null) return;
         if (!t.h.length && !t.art) return;
         const k = this.span / n / t.size, m = new MeshBuilder(), ends: number[] = [];
+        let since = performance.now();
         for (let i = 0; i < t.h.length; i++) {
+          if (performance.now() - since > 5) { await new Promise((r) => setTimeout(r)); since = performance.now(); if (this.farTowers.get(key) !== null) return; }
           if (i) ends.push(m.idx.length);
           const r = t.ring.subarray(t.at[i], t.at[i + 1]), y0 = t.y0[i] - 3, y1 = t.y0[i] + t.h[i] - 1.5, hex = `#${[0, 1, 2].map((c) => Math.round(t.col[i * 3 + c] * 0.7 + 50).toString(16).padStart(2, "0")).join("")}`, f = finish(i % 3 ? Mat.Punched : Mat.Curtain, hex), top = finish(Mat.Plain, hex);
           let turn = 0; for (let j = 0; j < r.length; j += 2) turn += r[j] * r[(j + 3) % r.length] - r[(j + 2) % r.length] * r[j + 1];
@@ -308,7 +310,7 @@ export class Country implements Ground {
     for (const [k, s] of this.spots) if (s.state !== "wait" && Math.min(gap(s.x, s.y, x, z), gap(s.x, s.y, cx, cz)) > REACH + 260) { this.drop(s); this.spots.delete(k); this.woodsDirty = true; }
     let budget = 1;
     const order = [...this.spots.values()].filter((s) => s.houses).sort((a, b) => gap(a.x, a.y, x, z) - gap(b.x, b.y, x, z));
-    for (const s of order) { const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k, before = s.houses!.group.children.length; s.houses!.update(px, pz, budget); if (s.houses!.group.children.length > before) budget = 0; }
+    for (const s of order) { const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k; if (s.houses!.update(px, pz, budget)) budget = 0; }
     this.plant();
     this.trees.update(x, z); this.brush.update(x, z);
     this.signals.update(x, z);
