@@ -190,6 +190,8 @@ function layers(b: Uint8Array): Layer[] {
 
 // --- Pictures -----------------------------------------------------------------------------------------------------
 
+/** Share of a picture that is pure black. */
+async function black(b: ArrayBuffer): Promise<number> { const d = (await pixels(b, 64)).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 9) n++; return n / 4096; }
 async function pixels(b: ArrayBuffer, w?: number): Promise<ImageData> {
   const img = await createImageBitmap(new Blob([b]), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
   const c = new OffscreenCanvas(w ?? img.width, w ?? img.height), g = c.getContext("2d", { willReadFrequently: true })!;
@@ -346,7 +348,13 @@ export async function aerial(z: number, x: number, y: number, size: number, land
   }
   const s = EARTH / 2 ** z, w = -EARTH / 2 + x * s, n = EARTH / 2 - y * s;
   const q = `?bbox=${w},${n - s},${w + s},${n}&bboxSR=3857&imageSR=3857&size=${size},${size}&format=jpg&compressionQuality=60&f=image`;
-  const get = (key: string, more: string) => kept(`naip/${key}/${z}/${x}/${y}/${size}`, () => pull(NAIP + q + more, 9000).then(jpeg).catch(() => pull(NAIP2 + q + more, 9000).then(jpeg)));
+  const get = (key: string, more: string) => kept(`naip/${key}/${z}/${x}/${y}/${size}/b`, async () => {
+    // Either service now and then answers with a black picture instead of an error. Neither covers Alaska and Hawaii.
+    let least = 0.5, best: ArrayBuffer | null = null, blank = 0, last: unknown;
+    for (const from of [NAIP, NAIP2, NAIP]) try { const b = jpeg(await pull(from + q + more, 9000)), k = await black(b); if (k < 0.02) return b; blank++; if (k < least) { least = k; best = b; } if (blank > 1) break; } catch (e) { last = e; }
+    if (!best && !blank) throw last;
+    return best;
+  });
   const [a, b] = await Promise.all([get("rgb", ""), get("nir3", "&bandIds=3,3,3").catch(() => null)].map((p) => p.catch(() => null)));
   if (!a) return null;
   return { rgb: await pixels(a, size), nir: b ? await pixels(b, size) : null };

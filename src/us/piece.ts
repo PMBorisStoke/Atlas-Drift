@@ -298,21 +298,26 @@ async function footing(P: Place, tx: number, ty: number): Promise<void> {
 
 /** Walls and hedges, each stretch on its own footing; town walls carry battlements. */
 function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, ways: Road[], bars: number[]): void {
-  const c = [0, 2, 4].map((i) => (parseInt(w.rgb.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92), stuff = w.kind === "hedge" ? 2 : 3, put = (x: number, y: number, z: number, n: [number, number, number]) => m.v(x, y, z, n, stuff, c[0], c[1], c[2]);
+  const c = [0, 2, 4].map((i) => (parseInt(w.rgb.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92), stuff = w.kind === "hedge" || w.smooth ? 2 : w.kind === "wood" ? 4 : 3, put = (x: number, y: number, z: number, n: [number, number, number]) => m.v(x, y, z, n, stuff, c[0], c[1], c[2]);
   const block = (ax: number, az: number, bx: number, bz: number, half: number, y0: number, ya: number, yb: number) => {
     const l = Math.hypot(bx - ax, bz - az) || 1, ux = (bx - ax) / l, uz = (bz - az) / l, nx = -uz, nz = ux;
     for (const s of [1, -1]) { const n: [number, number, number] = [nx * s, 0, nz * s], x = nx * half * s, z = nz * half * s, v = [put(ax + x, y0, az + z, n), put(bx + x, y0, bz + z, n), put(bx + x, yb, bz + z, n), put(ax + x, ya, az + z, n)]; if (s > 0) m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); else m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); }
     const t = [put(ax + nx * half, ya, az + nz * half, [0, 1, 0]), put(bx + nx * half, yb, bz + nz * half, [0, 1, 0]), put(bx - nx * half, yb, bz - nz * half, [0, 1, 0]), put(ax - nx * half, ya, az - nz * half, [0, 1, 0])];
     m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]);
-    for (const [x, z, y, s] of [[ax, az, ya, -1], [bx, bz, yb, 1]]) { const n: [number, number, number] = [ux * s, 0, uz * s], v = [put(x + nx * half, y0, z + nz * half, n), put(x - nx * half, y0, z - nz * half, n), put(x - nx * half, y, z - nz * half, n), put(x + nx * half, y, z + nz * half, n)]; m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
+    if (!w.yard) for (const [x, z, y, s] of [[ax, az, ya, -1], [bx, bz, yb, 1]]) { const n: [number, number, number] = [ux * s, 0, uz * s], v = [put(x + nx * half, y0, z + nz * half, n), put(x - nx * half, y0, z - nz * half, n), put(x - nx * half, y, z - nz * half, n), put(x + nx * half, y, z + nz * half, n)]; m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
   };
-  const pts = along(w.line.map((v, i) => v - (i % 2 ? oz : ox)), w.kind === "city" ? 5 : 4), foot = pts.map(([x, z, dx, dz]) => { const o = w.kind === "wall" || w.kind === "hedge" ? 0.4 : 3, a = land(x - dz * o, z + dx * o), b = land(x + dz * o, z - dx * o); return [Math.min(a, b), Math.max(a, b)]; });
+  if (w.yard) { const x = (w.line[0] + w.line[2]) / 2 - ox, z = (w.line[1] + w.line[3]) / 2 - oz, r = Math.hypot(w.line[2] - w.line[0], w.line[3] - w.line[1]) / 2; if (!mine(x, z) && !mine(x - r, z) && !mine(x + r, z) && !mine(x, z - r) && !mine(x, z + r)) return; }
+  const pts = along(w.line.map((v, i) => v - (i % 2 ? oz : ox)), w.kind === "city" ? 5 : w.yard ? 3 : 4), foot = pts.map(([x, z, dx, dz]) => { const o = w.kind === "wall" || w.kind === "hedge" || w.kind === "wood" ? 0.4 : 3, a = land(x - dz * o, z + dx * o), b = land(x + dz * o, z - dx * o); return [Math.min(a, b), Math.max(a, b)]; });
   const top = foot.map(([lo, hi]) => (w.kind === "retain" ? Math.max(hi + 0.5, lo + (w.h || 0)) : w.kind === "city" ? Math.max(lo + w.h, hi + 3) : (lo + hi) / 2 + w.h));
+  // Garden walls run on in one piece as long as the ground does.
+  let from = -1; const flush = (to: number) => { if (from >= 0) { const [ax, az] = pts[from], [bx, bz] = pts[to]; block(ax, az, bx, bz, w.thick / 2, Math.min(foot[from][0], foot[to][0]) - 0.6, top[from], top[to]); bars.push(ax, az, bx, bz, w.thick / 2, Math.min(top[from], top[to])); from = -1; } };
   for (let i = 1; i < pts.length; i++) {
     const [ax, az] = pts[i - 1], [bx, bz] = pts[i];
-    if (!mine((ax + bx) / 2, (az + bz) / 2)) continue;
+    if (w.yard && from >= 0 && (i - from > 5 || Math.abs(top[i] - top[i - 1] - (top[i - 1] - top[from]) / (i - 1 - from || 1)) > 0.08 && i - 1 > from)) flush(i - 1);
+    if (!mine((ax + bx) / 2, (az + bz) / 2)) { flush(i - 1); continue; }
     // A street or path through a wall is a gate.
     const mx = (ax + bx) / 2, mz = (az + bz) / 2, reach = Math.hypot(bx - ax, bz - az) / 2, gate = ways.some((r) => { for (let k = 2; k < r.line.length; k += 2) { const ex = r.line[k] - r.line[k - 2], ez = r.line[k + 1] - r.line[k - 1], l = Math.hypot(ex, ez) || 1; if (Math.abs((ex * (bz - az) - ez * (bx - ax)) / l) > reach * 0.7 && toSegment(mx, mz, r.line, k) < reach * 0.8 + Math.min(r.half, 2) * 0.4) return true; } return false; });
+    if (w.yard) { if (gate) flush(i - 1); else { if (from < 0) from = i - 1; if (i === pts.length - 1) flush(i); } continue; }
     if (gate && (w.kind !== "city" || top[i] - foot[i][1] < 5)) continue;
     block(ax, az, bx, bz, w.thick / 2, gate ? Math.max(foot[i - 1][1], foot[i][1]) + 4.2 : Math.min(foot[i - 1][0], foot[i][0]) - 0.6, top[i - 1], top[i]);
     if (!gate) bars.push(ax, az, bx, bz, w.thick / 2, Math.min(top[i - 1], top[i]));
@@ -507,7 +512,7 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
   const add = (x: number, z: number, r: number, deep: boolean) => {
     if (edge(x, z) < 0.5) return;
     if (P.cover[Math.max(0, Math.min(PX - 1, Math.round((z + oz) * s))) * PX + Math.max(0, Math.min(PX - 1, Math.round((x + ox) * s)))] === WATER) return; // dark swell is not a tree
-    const a = rnd(x, z), palmy = lat < 34.6 && lon < -114 || lat < 28.5 && lon > -83, ever = (west ? 0.5 : 0.2) + (lat > 44 ? 0.2 : 0) + (lat > 30 && lat < 36 && lon > -95 ? 0.25 : 0);
+    const a = rnd(x, z), palmy = lat < 34.6 && lon < -114 || lat < 28.5 && lon > -83 || lat < 34.05 && lon < -109.8 || lat < 36.6 && lon < -114 || lat < 23, ever = (west ? 0.5 : 0.2) + (lat > 44 ? 0.2 : 0) + (lat > 30 && lat < 36 && lon > -95 ? 0.25 : 0);
     const kind = W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
     const h = kind === 2 ? 8 + a * 9 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
     if (P.high) { let top = 0; const u = Math.round((x + ox) * s), v = Math.round((z + oz) * s), e = Math.max(1, Math.round(r * s * 0.6)); for (let b = -e; b <= e; b++) for (let a = -e; a <= e; a++) if (u + a >= 0 && v + b >= 0 && u + a < PX && v + b < PX) top = Math.max(top, P.high[(v + b) * PX + u + a]); if (top > 2 && top < 70) { const k = Math.max(top, r * 1.25) * (0.95 + a * 0.12); out.push(x, land(x, z), z, k, kind === 2 ? Math.min(r, 2) : r, kind); return; } }

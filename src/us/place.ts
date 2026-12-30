@@ -1,3 +1,5 @@
+import { yards } from "./yards";
+import { regionOf } from "./region";
 import { dress, fallen, MADE, outline, scheme, SHELLS } from "./made";
 import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
@@ -26,7 +28,7 @@ export interface Pylon { x: number; z: number; ux: number; uz: number; wide: num
 /** A main cable from one tower top to the next, or down to the bank: ends, their heights, the height at its lowest point, and the roadway under each end. */
 export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: number; y1: number; low: number; deck0: number; deck1: number; rgb: [number, number, number] }
 /** A wall or hedge along a line. */
-export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge"; h: number; thick: number; rgb: string }
+export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge" | "wood"; h: number; thick: number; rgb: string; /** worked out from the houses, not mapped */ yard?: boolean; /** rendered instead of laid in blocks */ smooth?: boolean }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
   pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[];
@@ -69,7 +71,7 @@ async function make(x: number, y: number): Promise<Place> {
   await atlas();
   const country = countryAt(lat, lon), ways = waysOf(lat, lon);
   const zb = await deepest("base"), d = Z - zb, f = 2 ** d;
-  const [streets, blocks, base, trade, photo, high] = await Promise.all([vector("transportation", Z, x, y), vector("buildings", Z, x, y), vector("base", zb, x >> d, y >> d).catch(() => []), vector("places", Z, x, y).catch(() => []), aerial(Z, x, y, PX, country), country === "US" ? null : crown(x, y).catch(() => null)]);
+  const [streets, blocks, base, trade, photo, high] = await Promise.all([vector("transportation", Z, x, y), vector("buildings", Z, x, y), vector("base", zb, x >> d, y >> d).catch(() => []), vector("places", Z, x, y).catch(() => []), aerial(Z, x, y, PX, country), country === "US" ? null : crown(x, y).catch(() => null)]).then(async (all) => { if (!all[4] && !all[5]) all[5] = await crown(x, y).catch(() => null); return all; });
   const local = (p: Float64Array) => p.map((v) => v * size);
   const deep = (p: Float64Array) => p.map((v, i) => (v * f - (i % 2 ? y - (y >> d) * f : x - (x >> d) * f)) * size);
   const layer = (ls: typeof base, name: string) => ls.find((l) => l.name === name)?.list ?? [];
@@ -177,7 +179,7 @@ async function make(x: number, y: number): Promise<Place> {
   const lived0 = new Uint8Array(4096), tame = (x: number, z: number) => { const i = Math.floor((x / size) * 64), j = Math.floor((z / size) * 64); for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (i + a >= 0 && j + b >= 0 && i + a < 64 && j + b < 64) lived0[(j + b) * 64 + i + a] = 1; };
   for (const q of layer(blocks, "building")) if (q.type === 3) for (let i = 0; i < q.parts[0].length; i += 2) tame(q.parts[0][i] * size, q.parts[0][i + 1] * size);
   for (const r of roads) if (r.paved) { const n = Math.max(1, Math.ceil(r.len / 25)); for (let i = 2; i < r.line.length; i += 2) for (let k = 0; k <= n; k++) tame(r.line[i - 2] + ((r.line[i] - r.line[i - 2]) * k) / n, r.line[i - 1] + ((r.line[i + 1] - r.line[i - 1]) * k) / n); }
-  const { cover, tree: seenTrees, tint } = photo || !ways ? sort(photo, roads, size, lived0) : await guess(x, y, size, ways, layer(base, "land_cover"), [...layer(base, "land"), ...layer(base, "land_use")], layer(blocks, "building"), roads, deep);
+  const { cover, tree: seenTrees, tint } = photo ? sort(photo, roads, size, lived0) : await guess(x, y, size, !!(ways ? ways.dry : /^(desert|southwest)$/.test(regionOf(lat, lon).id)), layer(base, "land_cover"), [...layer(base, "land"), ...layer(base, "land_use")], layer(blocks, "building"), roads, deep);
   // Abroad crowns come from the map of tree heights, which shadows and green roofs cannot fool.
   // Its edges blur, so between close walls only tall crowns count.
   const packed = high && crowded(layer(blocks, "building")), tree = high ? high.map((v, i) => (v < 90 && v > (packed![((i / PX) >> 4) * 128 + ((i % PX) >> 4)] > 0.2 ? 6 : 2) ? 1 : 0)) : seenTrees;
@@ -311,6 +313,7 @@ async function make(x: number, y: number): Promise<Place> {
 
   if (ways) squeeze([...roads, ...paths.filter((p) => p.kind === "pedestrian")], houses);
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
+  walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT; }));
   if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
   return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, cover, tree, high, tint, seen: !!photo };
 }
@@ -442,30 +445,29 @@ function squeeze(roads: Road[], houses: House[]): void {
   }
 }
 /** The ground without a photo: what the map calls each patch, and between the patches what is likely from how closely things are built. */
-async function guess(x: number, y: number, size: number, w: Ways, covers: Feature[], uses: Feature[], blocks: Feature[], roads: Road[], deep: (p: Float64Array) => Float64Array): Promise<{ cover: Uint8Array; tree: null; tint: Uint8Array }> {
-  const N = PX * PX, cover = new Uint8Array(N), s = PX / size, G = 128, bare = w.dry ? SOIL : GREEN;
+async function guess(x: number, y: number, size: number, dry: boolean, covers: Feature[], uses: Feature[], blocks: Feature[], roads: Road[], deep: (p: Float64Array) => Float64Array): Promise<{ cover: Uint8Array; tree: null; tint: Uint8Array }> {
+  const N = PX * PX, cover = new Uint8Array(N), s = PX / size, G = 128, bare = dry ? SOIL : GREEN;
   cover.fill(bare);
   const order = (q: Feature) => Number(q.tags["cartography:sort_key"] ?? 0), size2 = (q: Feature) => { let a = 0; for (const l of q.parts) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; return Math.abs(a); };
-  for (const q of [...covers].sort((a, b) => order(a) - order(b))) if (q.type === 3) { const k = String(q.tags.subtype); fill(cover, q.parts.map(deep), s, k === "barren" ? SOIL : k === "urban" ? bare : k === "shrub" && w.dry ? SOIL : GREEN); }
+  for (const q of [...covers].sort((a, b) => order(a) - order(b))) if (q.type === 3) { const k = String(q.tags.subtype); fill(cover, q.parts.map(deep), s, k === "barren" ? SOIL : k === "urban" ? bare : k === "shrub" && dry ? SOIL : GREEN); }
   // How much of the ground is under roofs, within about fifty metres.
   const near = crowded(blocks), kept = new Uint8Array(N);
-  for (let i = 0; i < N; i++) { const u = ((i % PX) / PX) * G - 0.5, v = (((i / PX) | 0) / PX) * G - 0.5, a = Math.max(0, Math.min(G - 2, u | 0)), b = Math.max(0, Math.min(G - 2, v | 0)), p = u - a, q = v - b, k = b * G + a; if ((near[k] * (1 - p) + near[k + 1] * p) * (1 - q) + (near[k + G] * (1 - p) + near[k + G + 1] * p) * q > (w.dry ? 0.24 : 0.33)) cover[i] = CONCRETE; }
-  const KIND: [RegExp, number][] = [[/^(residential|commercial|protected|national_park|nature_reserve|education|school|university|college|kindergarten|religious|hospital|medical|clinic|military|base|barracks|land|island|peninsula|hill|valley|archaeological|theme_park|resort|zoo)$/, -1], [/^(pedestrian|plaza|platform|marina|pier|schoolyard)$/, CONCRETE], [/^(industrial|retail|garages|aeroway|helipad)$/, ASPHALT], [/^(railway|construction|brownfield|quarry|landfill|bunker|playground|bare_rock|rock|scree|shingle|sand|beach|dune|desert|farmyard|cave_entrance|cliff|stone|greenfield|track)$/, SOIL], [/^(cemetery|grave_yard|scrub|shrub|heath|orchard|olive|vineyard|meadow|recreation_ground|dog_park|animal_keeping|shrubbery|farmland|grassland)$/, w.dry ? SOIL : GREEN], [/^(peak|water_hazard|stadium)$/, -1]];
+  for (let i = 0; i < N; i++) { const u = ((i % PX) / PX) * G - 0.5, v = (((i / PX) | 0) / PX) * G - 0.5, a = Math.max(0, Math.min(G - 2, u | 0)), b = Math.max(0, Math.min(G - 2, v | 0)), p = u - a, q = v - b, k = b * G + a; if ((near[k] * (1 - p) + near[k + 1] * p) * (1 - q) + (near[k + G] * (1 - p) + near[k + G + 1] * p) * q > (dry ? 0.24 : 0.33)) cover[i] = CONCRETE; }
+  const KIND: [RegExp, number][] = [[/^(residential|commercial|protected|national_park|nature_reserve|education|school|university|college|kindergarten|religious|hospital|medical|clinic|military|base|barracks|land|island|peninsula|hill|valley|archaeological|theme_park|resort|zoo)$/, -1], [/^(pedestrian|plaza|platform|marina|pier|schoolyard)$/, CONCRETE], [/^(industrial|retail|garages|aeroway|helipad)$/, ASPHALT], [/^(railway|construction|brownfield|quarry|landfill|bunker|playground|bare_rock|rock|scree|shingle|sand|beach|dune|desert|farmyard|cave_entrance|cliff|stone|greenfield|track)$/, SOIL], [/^(cemetery|grave_yard|scrub|shrub|heath|orchard|olive|vineyard|meadow|recreation_ground|dog_park|animal_keeping|shrubbery|farmland|grassland)$/, dry ? SOIL : GREEN], [/^(peak|water_hazard|stadium)$/, -1]];
   for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
   void roads;
   // Colours of open land from a satellite picture of the whole world, sharp to half a kilometre.
   const p = await far(14, x, y, "").catch(() => null), tint = new Uint8Array(TINT * TINT * 3), f = PX / TINT;
   for (let j = 0; j < TINT; j++) for (let i = 0; i < TINT; i++) {
     let green = 0, lawns = 0; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) if (cover[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2] === GREEN) { green++; lawns += kept[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2]; }
-    const o = (j * 2 * 256 + i * 2) * 4, c = p ? [p.data[o], p.data[o + 1], p.data[o + 2]] : [120, 110, 84], l = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 || 1, want = w.dry ? 150 : 112, g = (lawns + (green - lawns) * (w.dry ? 0.35 : 0.8)) / 16, sea = c[2] > c[0] + 14;
-    for (let k = 0; k < 3; k++) { const soil = sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (w.dry ? [6, 0, -4][k] : 0), lawn = (w.dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
+    const o = (j * 2 * 256 + i * 2) * 4, c = p ? [p.data[o], p.data[o + 1], p.data[o + 2]] : [120, 110, 84], l = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 || 1, want = dry ? 150 : 112, g = (lawns + (green - lawns) * (dry ? 0.35 : 0.8)) / 16, sea = c[2] > c[0] + 14;
+    for (let k = 0; k < 3; k++) { const soil = sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (dry ? [6, 0, -4][k] : 0), lawn = (dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
   }
   return { cover, tree: null, tint };
 }
 /** Sorts every square metre into grass, asphalt, concrete or bare soil by its colour and by how it shines in near infrared. */
-function sort(photo: { rgb: ImageData; nir: ImageData | null } | null, roads: Road[], size: number, tame: Uint8Array): { cover: Uint8Array; tree: Uint8Array | null; tint: Uint8Array } {
+function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], size: number, tame: Uint8Array): { cover: Uint8Array; tree: Uint8Array | null; tint: Uint8Array } {
   const N = PX * PX, tint = new Uint8Array(TINT * TINT * 3);
-  if (!photo) { for (let i = 0; i < TINT * TINT; i++) tint.set([104, 118, 72], i * 3); return { cover: new Uint8Array(N), tree: null, tint }; }
   const c = photo.rgb.data, q = photo.nir?.data, raw = new Uint8Array(N), tree = new Uint8Array(N), HIDE = 9;
   const sum = new Float32Array(TINT * TINT * 4), f = PX / TINT;
   // Photos differ in brightness. The middle of the streets, known to be asphalt, sets the scale; the darkest corners show the haze.

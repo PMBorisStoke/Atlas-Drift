@@ -64,6 +64,8 @@ function boxes(p: P2[], ang: number): Box[] | null {
 
 export function homes(list: House[], roads: Road[], land: (x: number, z: number) => number, cover: (x: number, z: number) => number, seen: boolean, lat: number, lon: number, shops: Spot[]): Part[] {
   const style = regionOf(lat, lon), W = style.ways, out: Part[] = [], west = !W && lon < -102, sw = style.roofShape === "flat";
+  // Level roofs on houses are the rule around Santa Fe and Taos, common in Tucson and the rest of New Mexico, and rare in Phoenix and Las Vegas.
+  const level = lat > 35.3 && lat < 36.9 && lon > -106.6 && lon < -105 ? 0.88 : lon > -109.05 ? 0.38 : lat < 32.6 ? 0.42 : 0.07;
   const rings = list.map((b) => tidy(b.ring)), grid = new Map<number, number[]>(), key = (x: number, z: number) => Math.floor(x / 12) * 4096 + Math.floor(z / 12);
   rings.forEach((r, k) => {
     const xs = r.map((p) => p[0]), zs = r.map((p) => p[1]);
@@ -140,7 +142,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     const roofTag = String(b.tags.roof_shape ?? "");
     // Abroad most sloping roofs go unmapped; how common they are goes by the country, except on very wide or very tall buildings.
     const sloping = !!W && !roofTag && !b.yards && !b.part && b.min < 1 && h < 24 && b.area < 1100 && !/industrial|warehouse|office|supermarket|hangar|roof|mosque|ruins|stadium|parking/.test(kind) && (church && !sw || h1(33) < W.slope[city ? 1 : 0]);
-    const pitched = !b.yards && (W ? sloping || /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) : /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) || (!roofTag && !(sw && !church) && (church || barn || (home && !row) || (shed && b.area > 10) || (!city && b.area < 420 && !/school|industrial|office/.test(kind)))));
+    const pitched = !b.yards && (W ? sloping || /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) : /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) || (!roofTag && !(sw && !church && !(home && !row && h1(34) > level)) && (church || barn || (home && !row) || (shed && b.area > 10) || (!city && b.area < 420 && !/school|industrial|office/.test(kind)))));
     if (W && !base.rc) base.rc = pitched ? W.roofs[Math.floor(h1(34) * W.roofs.length)] : W.tops[Math.floor(h1(34) * W.tops.length)];
     if (!pitched) {
       const tall = W ? h > 27 : h > 13.5 || (b.floors >= 5);
@@ -162,8 +164,8 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       out.push(p);
       return;
     }
-    const ang = axis(ring), rects = boxes(ring, ang), hip = /hip|pyr/.test(roofTag) || (!roofTag && home && style.roofShape === "hip" && h1(8) < 0.75);
-    const pitch = W ? (church ? Math.max(0.6, W.pitch) : W.pitch) : church ? 1.1 : barn ? 0.62 : home || shed ? (style.roofShape === "hip" || west ? 0.4 : 0.62) : 0.4;
+    const ang = axis(ring), rects = boxes(ring, ang), hip = /hip|pyr/.test(roofTag) || (!roofTag && home && (style.roofShape === "hip" && h1(8) < 0.75 || sw && !W && h1(8) < 0.5));
+    const pitch = W ? (church ? Math.max(0.6, W.pitch) : W.pitch) : church ? 1.1 : barn ? 0.62 : home || shed ? (style.roofShape === "hip" || west || sw ? 0.4 : 0.62) : 0.4;
     // One storey or two: the surveyed height is that of the roof's middle.
     const eave = (span: number) => { if (shed) return Math.min(3, Math.max(2.2, h - span * pitch * 0.25)); const raw = h - Math.min(4.6, (span / 2) * pitch) * 0.55; if (W) return Math.max(2.6, raw); return home ? (b.floors ? b.floors * 2.75 : (b.rank >= 0 ? b.rank : h1(12)) < LOW[style.id] ? 2.75 : raw > 8.2 ? 8.2 : 5.5) : Math.max(2.8, raw); };
     const ca = Math.cos(ang), sa = Math.sin(ang), back = (u: number, v: number): P2 => [u * ca - v * sa, u * sa + v * ca];
