@@ -13,7 +13,9 @@ export function fillFromNeighbors(buildings: LiveBuilding[]): number {
     const c = centres[i];
     if (!b.roofColour) {
       const hit = nearest(buildings, centres, i, c, (o) => !!o.roofColour);
-      if (hit?.roofColour) { b.roofColour = hit.roofColour; n++; }
+      if (hit?.roofColour && Math.hypot(centroid(hit.ring)[0] - c[0], centroid(hit.ring)[1] - c[1]) < 28) {
+        b.roofColour = hit.roofColour; n++;
+      }
     }
     if (!b.colour) {
       const hit = nearest(buildings, centres, i, c, (o) => !!o.colour);

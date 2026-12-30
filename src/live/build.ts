@@ -351,7 +351,17 @@ function applyRegionalDefaults(parsed: LiveParsed, lat: number, lon: number): vo
       b.material = "adobe";
       if (b.win === "curtain" || b.win === "ribbon") b.win = "sash";
     }
-    if (!b.colour) b.colour = `#${region.wallCols[Math.abs(hashId(b.id + "w")) % region.wallCols.length]}`;
+    if (!b.colour) {
+      const roof = (b.roofColour || "").replace("#", "");
+      const warm = roof.length >= 6 && parseInt(roof.slice(0, 2), 16) > parseInt(roof.slice(2, 4), 16) + 12;
+      const cool = roof.length >= 6 && Math.abs(parseInt(roof.slice(0, 2), 16) - parseInt(roof.slice(2, 4), 16)) < 12;
+      const palette = warm
+        ? region.wallCols.filter((_, i) => i % 3 !== 2)
+        : cool
+          ? region.wallCols.filter((_, i) => i % 2 === 0)
+          : region.wallCols;
+      b.colour = `#${palette[Math.abs(hashId(b.id + "w")) % palette.length]}`;
+    }
     if (!b.roofColour) {
       const mat = (b.roofMaterial || "").toLowerCase();
       b.roofColour = mat.includes("tile") || mat.includes("clay") ? "#a3533a" : mat.includes("metal") ? "#8a8d8c" : `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
@@ -409,10 +419,14 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
       const floors = (b.n ?? 0) >= 2 || h >= 6.3 ? 2 : 1;
       h = Math.max(h, floors === 2 ? 7.6 : 5.4);
     }
-    const hip = pitched && (shape.startsWith("hip") || shape === "pyramidal" || shape === "half_hipped" || (!taggedPitch && region.roofShape === "hip" && !(region.id === "socal" && Math.abs(hashId(b.id)) % 5 === 0)));
+    const [bx0, bz0, bx1, bz1] = boundsOf(ring);
+    const aspect = Math.max(bx1 - bx0, bz1 - bz0) / Math.max(4, Math.min(bx1 - bx0, bz1 - bz0));
+    const complex = ring.length > 6;
+    const hip = pitched && (shape.startsWith("hip") || shape === "pyramidal" || shape === "half_hipped" || (!taggedPitch && !shape.startsWith("gable") && (complex || aspect < 1.28 || region.roofShape === "hip" && aspect < 1.55)));
     const shortSpan = shortSpanOf(ring);
     const riseCap = b.roofHeight && b.roofHeight > 0.6 ? b.roofHeight : Math.max(houseLike ? 2.2 : 1.5, Math.min(houseLike ? 3.4 : 3.4, shortSpan * (houseLike ? 0.36 : 0.22)));
-    const floors = (b.n ?? 0) >= 2 || h >= 6.3 ? 2 : 1;
+    const floors = (b.n ?? 0) >= 2 || h >= 6.2 ? 2 : 1;
+    if (houseLike && !b.n) b.n = floors;
     const wallH = pitched ? Math.max(minH + (houseLike ? (floors === 2 ? 6.1 : 3.15) : 2.6), houseLike ? h - riseCap : h * 0.78) : h;
     const e = base + wallH;
     const r = base + (pitched ? Math.max(wallH + (houseLike ? 1.8 : 0.8), h) : h);
@@ -1019,7 +1033,7 @@ function speciesKind(species: string | undefined, leaf: string | undefined, regi
 function packFences(parsed: LiveParsed): FenceLine[] {
   const out: FenceLine[] = [];
   const inside = (x: number, z: number) => parsed.buildings.some((b) => pointInRing(x, z, b.ring) || b.ring.some((q, n) => closestOnLine(x, z, [q, b.ring[(n + 1) % b.ring.length]]).d < 0.45));
-  for (const f of parsed.fences) {
+  for (const f of [...parsed.fences, ...(parsed as LiveParsed & { lotHedges?: { kind: "rail"; line: XY[] }[] }).lotHedges ?? []]) {
     if (f.line.length < 2) continue;
     let run: XY[] = [];
     const flush = () => {
@@ -2092,7 +2106,7 @@ function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: F
       const y10 = heightAt(elev, x0, z0, x + s2, z - s2) + 0.11;
       const y11 = heightAt(elev, x0, z0, x + s2, z + s2) + 0.11;
       const y01 = heightAt(elev, x0, z0, x - s2, z + s2) + 0.11;
-      const layer = yard?.kind === "gravel" || yard?.kind === "pavement" ? LAYER.gravel : yard?.kind === "dirt" || yard?.kind === "xeriscape" ? LAYER.plain : col === COL.gravel ? LAYER.gravel : col === COL.dirt ? LAYER.plain : LAYER.grass;
+      const layer = yard?.kind === "gravel" || yard?.kind === "pavement" ? LAYER.gravel : yard?.kind === "dirt" || yard?.kind === "xeriscape" ? LAYER.plain : yard?.kind === "shrub" || yard?.kind === "lawn" ? LAYER.grass : col === COL.gravel ? LAYER.gravel : col === COL.dirt ? LAYER.plain : LAYER.grass;
       upTri(sheet, [x - s2, z - s2], y00, [x + s2, z - s2], y10, [x + s2, z + s2], y11, col, layer);
       upTri(sheet, [x - s2, z - s2], y00, [x + s2, z + s2], y11, [x - s2, z + s2], y01, col, layer);
     }
@@ -2423,13 +2437,10 @@ function colourGrid(
         const hit = id ? lots.yards.get(id) : undefined;
         if (hit) lotRgb = hit.rgb;
       }
-      if (lotRgb) rgb = lotRgb;
-      else {
-        const photo = aerial ? sampleGround(aerial, la, lo) : null;
-        const styled = photo && !asphaltSample(photo) ? stylizedGround(photo) : null;
-        if (styled) rgb = styled;
-        else rgb = [78, 122, 40];
-      }
+      const photo = aerial ? sampleGround(aerial, la, lo) : null;
+      if (photo && !asphaltSample(photo)) rgb = yardRgb(classifyYard(photo));
+      else if (lotRgb) rgb = lotRgb;
+      else rgb = [78, 122, 40];
     }
     const k = j * n + i;
     r[k] = Math.round(rgb[0] * 0.25); g[k] = Math.round(rgb[1] * 0.25); b[k] = Math.round(rgb[2] * 0.25);

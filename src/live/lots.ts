@@ -2,10 +2,10 @@
 
 import { hexOf, lum, medianRgb, sampleRgb, type Raster } from "./raster";
 import type { LiveBuilding, LiveParsed, LiveRoad } from "./osm";
-import { centroid, closestOnLine, pointInRing, type XY } from "./geom";
+import { centroid, closestOnLine, pointInRing, signedArea, type XY } from "./geom";
 import { DRIVE } from "./osm";
 
-export type YardKind = "lawn" | "gravel" | "xeriscape" | "pavement" | "dirt";
+export type YardKind = "lawn" | "gravel" | "xeriscape" | "pavement" | "dirt" | "shrub";
 
 export interface LotYard {
   kind: YardKind;
@@ -18,6 +18,7 @@ export interface LotAtlas {
   trees: { x: number; z: number; h: number }[];
   walks: { road: LiveRoad; left: boolean; right: boolean }[];
   widths: Map<LiveRoad, number>;
+  hedges: { kind: "rail"; line: XY[] }[];
 }
 
 const YARD_RGB: Record<YardKind, [number, number, number]> = {
@@ -26,6 +27,7 @@ const YARD_RGB: Record<YardKind, [number, number, number]> = {
   xeriscape: [138, 124, 78],
   pavement: [150, 146, 136],
   dirt: [138, 112, 72],
+  shrub: [62, 96, 42],
 };
 
 export function yardRgb(kind: YardKind): [number, number, number] {
@@ -35,12 +37,14 @@ export function yardRgb(kind: YardKind): [number, number, number] {
 export function classifyYard(rgb: [number, number, number]): YardKind {
   const [r, g, b] = rgb;
   const L = lum(rgb);
-  if (Math.abs(r - g) < 16 && Math.abs(g - b) < 16 && L < 128) return L > 92 ? "pavement" : "pavement";
-  if (g > r + 10 && g > b + 6 && L > 48) return "lawn";
-  if (g > r + 2 && L > 88 && L < 165) return "xeriscape";
-  if (r > g + 8 && r > b && L > 70 && L < 180) return "dirt";
-  if (L > 150) return "gravel";
-  if (L > 118 && Math.abs(r - g) < 22) return "gravel";
+  const gray = Math.abs(r - g) < 14 && Math.abs(g - b) < 14;
+  // Alta Loma NAIP lawns are muted olive, often only 4–9 green over red.
+  if (!gray && g >= r + 4 && g >= b + 2 && L > 42 && L < 168) return L < 78 ? "shrub" : "lawn";
+  if (gray && L >= 88 && L < 172) return "pavement";
+  if (r > g + 6 && r + 2 >= b && L > 68 && L < 185) return "dirt";
+  if (L > 148 && r > b + 4) return "gravel";
+  if (g > r + 1 && L > 86 && L < 160) return "xeriscape";
+  if (L > 120 && Math.abs(r - g) < 20) return "gravel";
   return L > 100 ? "xeriscape" : "dirt";
 }
 
@@ -91,9 +95,10 @@ export function sampleRoofColour(img: Raster, ring: XY[], lat0: number, lon0: nu
     }
   }
   if (samples.length < 3) return undefined;
-  const ranked = samples.slice().sort((a, b) => lum(a) - lum(b));
+  const tile = samples.filter((s) => s[0] > s[1] + 6 && s[0] > s[2] + 4 && lum(s) > 60 && lum(s) < 210);
+  const ranked = (tile.length >= 2 ? tile : samples).slice().sort((a, b) => lum(a) - lum(b));
   const keep = ranked.slice(Math.floor(ranked.length * 0.28));
-  const med = medianRgb(keep.length >= 3 ? keep : samples);
+  const med = medianRgb(keep.length >= 3 ? keep : ranked);
   if (!med || lum(med) < 30) return undefined;
   if (med[1] > med[0] + 12 && med[1] > med[2] + 8) return undefined;
   return hexOf(med, 8);
@@ -117,7 +122,7 @@ function footprintSetback(ring: XY[], road: LiveRoad): number {
 
 function sampleYard(img: Raster, ring: XY[], road: LiveRoad | null, lat0: number, lon0: number): LotYard {
   const c = centroid(ring);
-  const samples: [number, number, number][] = [];
+  const votes = new Map<YardKind, number>();
   const reach = road ? Math.min(16, Math.max(5, closestOnLine(c[0], c[1], road.line).d - road.width / 2 - 1.2)) : 8;
   const dirs: XY[] = [];
   if (road) {
@@ -128,16 +133,25 @@ function sampleYard(img: Raster, ring: XY[], road: LiveRoad | null, lat0: number
     dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
   }
   for (const [ux, uz] of dirs) {
-    for (const d of [3.2, 5.4, 7.6, reach]) {
+    for (const d of [4.6, 6.8, 9.0, Math.max(reach, 10)]) {
       const x = c[0] + ux * d, z = c[1] + uz * d;
       if (pointInRing(x, z, ring)) continue;
-      if (road && closestOnLine(x, z, road.line).d < road.width / 2 + 1.1) continue;
+      if (road && closestOnLine(x, z, road.line).d < road.width / 2 + 3.4) continue;
       const rgb = sampleAt(img, x, z, lat0, lon0);
-      if (rgb && canopyScore(rgb) < 0.12) samples.push(rgb);
+      if (!rgb || canopyScore(rgb) >= 0.12) continue;
+      const kind = classifyYard(rgb);
+      votes.set(kind, (votes.get(kind) ?? 0) + 1);
     }
   }
-  const med = medianRgb(samples) ?? [120, 118, 96];
-  const kind = classifyYard(med);
+  const lawnVotes = (votes.get("lawn") ?? 0) + (votes.get("shrub") ?? 0);
+  let kind: YardKind = "xeriscape";
+  let best = -1;
+  for (const [k, n] of votes) {
+    if (k === "pavement") continue;
+    if (n > best) { best = n; kind = k; }
+  }
+  if (lawnVotes >= 2) kind = (votes.get("lawn") ?? 0) >= (votes.get("shrub") ?? 0) ? "lawn" : "shrub";
+  else if (best < 0) kind = (votes.get("pavement") ?? 0) > 0 ? "pavement" : "xeriscape";
   const setback = road ? footprintSetback(ring, road) : 6;
   return { kind, rgb: yardRgb(kind), setback };
 }
@@ -223,7 +237,36 @@ export function analyseLots(parsed: LiveParsed, img: Raster, lat0: number, lon0:
     if (measured) widths.set(road, measured);
     walks.push({ road, ...sidewalkHint(img, road, lat0, lon0) });
   }
-  return { yards, trees: scanCanopy(img, parsed, lat0, lon0), walks, widths };
+  return { yards, trees: scanCanopy(img, parsed, lat0, lon0), walks, widths, hedges: scanHedges(img, parsed, lat0, lon0) };
+}
+
+function scanHedges(img: Raster, parsed: LiveParsed, lat0: number, lon0: number): { kind: "rail"; line: XY[] }[] {
+  const hedges: { kind: "rail"; line: XY[] }[] = [];
+  const houses = parsed.buildings.filter((b) => Math.abs(signedArea(b.ring)) > 40);
+  for (let i = 0; i < houses.length; i++) {
+    const a = centroid(houses[i].ring);
+    for (let j = i + 1; j < houses.length; j++) {
+      const b = centroid(houses[j].ring);
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (d < 10 || d > 28) continue;
+      const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+      if (pointInRing(mx, mz, houses[i].ring) || pointInRing(mx, mz, houses[j].ring)) continue;
+      const dx = b[0] - a[0], dz = b[1] - a[1], L = d || 1;
+      const nx = -dz / L, nz = dx / L;
+      let hits = 0, n = 0;
+      for (const t of [-0.28, 0, 0.28]) {
+        const rgb = sampleAt(img, mx + nx * t * 4, mz + nz * t * 4, lat0, lon0);
+        if (!rgb) continue;
+        n++;
+        const kind = classifyYard(rgb);
+        if (kind === "shrub" || (kind === "lawn" && lum(rgb) < 92)) hits++;
+      }
+      if (n >= 2 && hits / n >= 0.67) {
+        hedges.push({ kind: "rail", line: [[mx + nx * 3.2, mz + nz * 3.2], [mx - nx * 3.2, mz - nz * 3.2]] });
+      }
+    }
+  }
+  return hedges;
 }
 
 export function applyLotRoofs(buildings: LiveBuilding[], img: Raster, lat0: number, lon0: number): number {

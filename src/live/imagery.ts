@@ -37,9 +37,9 @@ export function stylizedGround(rgb: [number, number, number]): [number, number, 
   const [r, g, b] = rgb;
   const lum = r * 0.3 + g * 0.59 + b * 0.11;
   if (Math.abs(r - g) < 16 && Math.abs(g - b) < 16 && lum < 120) return [118, 118, 114];
-  if (g > r + 8 && g > b + 4 && lum > 55) return lum > 120 ? [92, 128, 58] : [62, 104, 42];
-  if (g > r + 2 && lum > 90 && lum < 160) return [132, 128, 72];
-  if (r > g + 6 && r > b && lum > 70 && lum < 175) return [138, 112, 72];
+  if (g >= r + 4 && g >= b + 2 && lum > 42 && lum < 168) return lum < 78 ? [62, 96, 42] : [78, 122, 40];
+  if (g > r + 1 && lum > 90 && lum < 160) return [132, 128, 72];
+  if (r > g + 6 && r + 2 >= b && lum > 70 && lum < 175) return [138, 112, 72];
   if (lum > 150) return [168, 150, 118];
   return null;
 }
