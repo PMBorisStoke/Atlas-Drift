@@ -1,4 +1,7 @@
-/** OpenStreetMap via public Overpass mirrors, with timeout and retry. */
+/** OpenStreetMap via the OSM map API and public Overpass mirrors, raced with a short timeout. */
+
+import { cached, fetchTimed, NET_MS, NET_MS_LONG, raceOk } from "./net";
+import { sourceKey } from "./cache";
 
 const MIRRORS = [
   "https://overpass-api.de/api/interpreter",
@@ -20,7 +23,12 @@ export interface OsmEl {
 }
 
 export async function fetchOsm(south: number, west: number, north: number, east: number, onTry?: (msg: string) => void): Promise<OsmDump> {
-  const q = `[out:json][timeout:40];
+  const key = sourceKey("osm", [south, west, north, east]);
+  return cached(key, () => downloadOsm(south, west, north, east, onTry), (d) => !!d?.elements?.length);
+}
+
+async function downloadOsm(south: number, west: number, north: number, east: number, onTry?: (msg: string) => void): Promise<OsmDump> {
+  const q = `[out:json][timeout:12];
 (
   way["highway"](${south},${west},${north},${east});
   way["building"](${south},${west},${north},${east});
@@ -52,38 +60,42 @@ out body;
 >;
 out skel qt;`;
 
-  let last: unknown;
+  onTry?.("Fetching map data (OpenStreetMap)");
+  const raced = await raceOk<OsmDump>([
+    (signal) => osmMap(west, south, east, north, NET_MS, signal),
+    ...MIRRORS.map((url) => (signal: AbortSignal) => overpass(url, q, NET_MS, signal)),
+  ], (d) => !!d.elements?.length);
+  if (raced) return raced;
+
+  onTry?.("Retrying map data");
+  const retry = await raceOk<OsmDump>([
+    (signal) => osmMap(west, south, east, north, NET_MS_LONG, signal),
+    ...MIRRORS.map((url) => (signal: AbortSignal) => overpass(url, q, NET_MS_LONG, signal)),
+  ], (d) => !!d.elements?.length);
+  if (retry) return retry;
+  throw new Error("OpenStreetMap download failed");
+}
+
+async function osmMap(west: number, south: number, east: number, north: number, ms = NET_MS, signal?: AbortSignal): Promise<OsmDump | null> {
   try {
-    onTry?.("Fetching map data (OpenStreetMap)");
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 28000);
-    const r = await fetch(`https://api.openstreetmap.org/api/0.6/map?bbox=${west},${south},${east},${north}`, { signal: ctrl.signal });
-    clearTimeout(t);
-    if (r.ok) {
-      const data = xmlToDump(await r.text());
-      if (data.elements.length) return data;
-    }
-  } catch (e) {
-    last = e;
+    const r = await fetchTimed(`https://api.openstreetmap.org/api/0.6/map?bbox=${west},${south},${east},${north}`, { signal }, ms);
+    if (!r.ok) return null;
+    const data = xmlToDump(await r.text());
+    return data.elements.length ? data : null;
+  } catch {
+    return null;
   }
-  for (let round = 0; round < 2; round++) {
-    for (const url of MIRRORS) {
-      onTry?.(`Fetching map data (${new URL(url).host})`);
-      try {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 28000);
-        const r = await fetch(url, { method: "POST", body: `data=${encodeURIComponent(q)}`, signal: ctrl.signal, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
-        clearTimeout(t);
-        if (!r.ok) { last = new Error(`${url} ${r.status}`); continue; }
-        const data = await r.json() as OsmDump;
-        if (data.elements?.length) return data;
-        last = new Error(`${url} empty`);
-      } catch (e) {
-        last = e;
-      }
-    }
+}
+
+async function overpass(url: string, q: string, ms = NET_MS, signal?: AbortSignal): Promise<OsmDump | null> {
+  try {
+    const r = await fetchTimed(url, { method: "POST", body: `data=${encodeURIComponent(q)}`, headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal }, ms);
+    if (!r.ok) return null;
+    const data = await r.json() as OsmDump;
+    return data.elements?.length ? data : null;
+  } catch {
+    return null;
   }
-  throw last instanceof Error ? last : new Error("OpenStreetMap download failed");
 }
 
 function xmlToDump(xml: string): OsmDump {

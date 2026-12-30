@@ -2,23 +2,21 @@
 
 import { inflateZlib, rangeBytes, readCogLevels } from "./tiff";
 
+export interface CanopyGrid {
+  west: number; south: number; east: number; north: number;
+  cols: number; rows: number; h: Float32Array;
+}
+
 export interface CanopyHeightMap {
   src: string;
   sample: (lat: number, lon: number) => number | null;
+  grids: CanopyGrid[];
 }
 
-const ROOT = "https://data.source.coop/tge-labs/meta-chm-v2/chm";
-
-export async function fetchCanopyHeight(west: number, south: number, east: number, north: number): Promise<CanopyHeightMap | null> {
-  const keys = quadkeysFor(west, south, east, north, 10);
-  const grids: Mosaic[] = [];
-  for (const key of keys) {
-    const grid = await readTile(`${ROOT}/${key}.tif`, west, south, east, north).catch(() => null);
-    if (grid) grids.push(grid);
-  }
-  if (!grids.length) return null;
+export function canopyFromGrids(src: string, grids: CanopyGrid[]): CanopyHeightMap {
   return {
-    src: "Meta/WRI canopy height v2",
+    src,
+    grids,
     sample: (lat, lon) => {
       for (const g of grids) {
         const v = sampleMosaic(g, lat, lon);
@@ -29,10 +27,18 @@ export async function fetchCanopyHeight(west: number, south: number, east: numbe
   };
 }
 
-interface Mosaic {
-  west: number; south: number; east: number; north: number;
-  cols: number; rows: number; h: Float32Array;
+const ROOT = "https://data.source.coop/tge-labs/meta-chm-v2/chm";
+
+export async function fetchCanopyHeight(west: number, south: number, east: number, north: number): Promise<CanopyHeightMap | null> {
+  const keys = quadkeysFor(west, south, east, north, 10);
+  const grids: Mosaic[] = [];
+  const loaded = await Promise.all(keys.map((key) => readTile(`${ROOT}/${key}.tif`, west, south, east, north).catch(() => null)));
+  for (const grid of loaded) if (grid) grids.push(grid);
+  if (!grids.length) return null;
+  return canopyFromGrids("Meta/WRI canopy height v2", grids);
 }
+
+type Mosaic = CanopyGrid;
 
 async function readTile(url: string, west: number, south: number, east: number, north: number): Promise<Mosaic | null> {
   const levels = await readCogLevels(url, (seen) => {
@@ -63,20 +69,24 @@ async function readTile(url: string, west: number, south: number, east: number, 
   const tilesX = Math.ceil(level.w / level.tileW);
   const tc0 = Math.floor(col0 / level.tileW), tc1 = Math.floor(col1 / level.tileW);
   const tr0 = Math.floor(row0 / level.tileH), tr1 = Math.floor(row1 / level.tileH);
+  const jobs: Promise<void>[] = [];
   for (let tr = tr0; tr <= tr1; tr++) for (let tc = tc0; tc <= tc1; tc++) {
     const idx = tr * tilesX + tc;
     const off = level.offsets[idx], n = level.counts[idx];
     if (off == null || !n) continue;
-    const raw = await rangeBytes(url, off, off + n - 1, 14000);
-    if (!raw) continue;
-    const pix = level.compress === 1 ? raw : await inflateZlib(raw);
-    for (let j = 0; j < level.tileH; j++) for (let i = 0; i < level.tileW; i++) {
-      const c = tc * level.tileW + i, r = tr * level.tileH + j;
-      if (c < col0 || r < row0 || c > col1 || r > row1) continue;
-      const v = pix[j * level.tileW + i] ?? 0;
-      h[(r - row0) * cols + (c - col0)] = v;
-    }
+    jobs.push((async () => {
+      const raw = await rangeBytes(url, off, off + n - 1, 3000);
+      if (!raw) return;
+      const pix = level.compress === 1 ? raw : await inflateZlib(raw);
+      for (let j = 0; j < level.tileH; j++) for (let i = 0; i < level.tileW; i++) {
+        const c = tc * level.tileW + i, r = tr * level.tileH + j;
+        if (c < col0 || r < row0 || c > col1 || r > row1) continue;
+        const v = pix[j * level.tileW + i] ?? 0;
+        h[(r - row0) * cols + (c - col0)] = v;
+      }
+    })());
   }
+  await Promise.all(jobs);
   const westM = originX + col0 * pixelX;
   const northM = originY - row0 * pixelY;
   const eastM = originX + (col1 + 1) * pixelX;

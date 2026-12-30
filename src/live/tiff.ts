@@ -17,7 +17,7 @@ interface Ifd {
 
 const TYPE_SIZE: Record<number, number> = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 12: 8 };
 
-export async function fetchTiff(url: string, timeout = 20000): Promise<ArrayBuffer | null> {
+export async function fetchTiff(url: string, timeout = 3500): Promise<ArrayBuffer | null> {
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), timeout);
@@ -31,7 +31,7 @@ export async function fetchTiff(url: string, timeout = 20000): Promise<ArrayBuff
   }
 }
 
-export async function rangeBytes(url: string, start: number, end: number, timeout = 16000): Promise<Uint8Array | null> {
+export async function rangeBytes(url: string, start: number, end: number, timeout = 3000): Promise<Uint8Array | null> {
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), timeout);

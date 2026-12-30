@@ -49,5 +49,24 @@ export class LoadBar {
     await new Promise((r) => setTimeout(r, 280));
     this.root.classList.add("done");
     document.body.dataset.ready = "1";
+    document.body.dataset.walkable = "1";
+  }
+
+  stream(stage: string, frac: number): void {
+    const f = Math.max(0, Math.min(1, frac));
+    let bar = document.getElementById("stream");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "stream";
+      bar.innerHTML = "<span></span><i></i>";
+      document.body.append(bar);
+    }
+    bar.hidden = f >= 1;
+    bar.querySelector("span")!.textContent = stage;
+    (bar.querySelector("i") as HTMLElement).style.transform = `scaleX(${f})`;
+    bar.dataset.stage = stage;
+    bar.dataset.progress = String(Math.round(f * 100));
+    document.body.dataset.detailProgress = String(Math.round(f * 100));
+    if (f >= 1) document.body.dataset.detail = "1";
   }
 }
