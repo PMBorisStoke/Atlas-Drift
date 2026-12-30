@@ -42,10 +42,19 @@ export class Nav {
   }
 
   set(goal: Goal | null): void {
-    this.goal = goal;
+    this.goal = goal; this.known = false;
     this.way = []; this.left = []; this.i = 0; this.asked = 0; this.lost = 0; this.trail.count = 0; this.drawn.i = -1;
     this.label.hidden = this.beam.visible = !goal; this.beam.visible = !!goal;
   }
+
+  /** Follows a way that is known already, such as a trail, to its end. */
+  follow(goal: Goal, way: [number, number][]): void {
+    this.set(goal);
+    const left = new Array<number>(way.length); left[way.length - 1] = 0;
+    for (let i = way.length - 2; i >= 0; i--) left[i] = left[i + 1] + this.gap(way[i], way[i + 1]);
+    this.way = way; this.left = left; this.known = true; this.asked = performance.now();
+  }
+  private known = false;
 
   /** Asks an open routing service for the way; without an answer the arrow simply points straight there. */
   private async route(x: number, z: number, driving: boolean): Promise<void> {
@@ -104,7 +113,7 @@ export class Nav {
     if (!g) return;
     const f = this.frame(), at = f.local(g.lat, g.lon), straight = Math.hypot(at.x - x, at.z - z), now = performance.now();
     if (straight < (driving ? 28 : 16)) { this.set(null); this.onArrive(g); return; }
-    if (!this.asked || (this.way.length && this.lost > 4000 && now - this.asked > 8000) || (!this.way.length && now - this.asked > 30000) || (this.leg && this.i > this.way.length * 0.7 && now - this.asked > 8000)) void this.route(x, z, driving);
+    if (!this.known && (!this.asked || (this.way.length && this.lost > 4000 && now - this.asked > 8000) || (!this.way.length && now - this.asked > 30000) || (this.leg && this.i > this.way.length * 0.7 && now - this.asked > 8000))) void this.route(x, z, driving);
     // How far along the way we are.
     let off = 1e9, along = straight;
     if (this.way.length > 1) {

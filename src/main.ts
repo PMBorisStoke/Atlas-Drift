@@ -21,6 +21,7 @@ import { Country } from "./us/country";
 import type { Cave } from "./cave/cave";
 import { LIFT, MOUTH, STOPS } from "./cave/plan";
 import { find, sights, villages } from "./us/sights";
+import { Boards, outdoors, under, type Hike, type Outdoors } from "./us/trails";
 import { hand, setHand } from "./world/lanes";
 import { cities, learn, match, placeOf, townName, viewOf, world } from "./us/where";
 import { atlas, countryAt, mph, tzAt } from "./us/lands";
@@ -85,6 +86,7 @@ addEventListener("keydown", (e) => { if (e.code === "KeyF" && input.enabled && !
 /** Clears away the world on show, so that another can take its place. */
 function clear(): void {
   country?.dispose(); country = null;
+  boards?.dispose(); boards = null; groups = {}; listed = ""; walked = "";
   if (stage) { view.scene.remove(stage); stage.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); stage = null; }
   town = null;
   bakeLamps([]); shared.uShadeOn.value = 0;
@@ -157,7 +159,8 @@ function shift(dx: number, dz: number): void {
 }
 
 /** Names the street and the town, and lists the sights around. */
-let listed = "";
+let relist: (note?: string, open?: boolean) => void = () => {}, walked = "";
+let listed = "", groups: { near?: Pick[]; out?: Outdoors } = {}, boards: Boards | null = null;
 function describe(force = false): void {
   if (cave) return tell(cave);
   const q = me(), [lat, lon] = land().latLon(q.x, q.z), name = town ? "Gettysburg" : townName(lat, lon);
@@ -174,10 +177,25 @@ function describe(force = false): void {
     if (!town) {
       menu.setSights([], "Looking for sights nearby");
       if (countryAt(lat, lon) !== "US") void villages(lat, lon).then((v) => { learn(v); if (listed === key) describe(); }, () => {});
-      sights(lat, lon).then((s) => { if (listed === key) menu.setSights([...(underfoot(lat, lon) ? [["Inside Carlsbad Cavern", STOPS.map(([name, note], i) => ({ id: `cave-${i}`, name, note, lat: MOUTH[0], lon: MOUTH[1] }))] as [string, Pick[]]] : []), ...(s.length ? [["Sights near here", s] as [string, Pick[]]] : [])], s.length ? "" : "Nothing well known within 40 miles.", true); }, () => { if (listed === key) { menu.setSights([], "Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 30000); } });
+      groups = { out: groups.out };
+      relist = (note = "", open = true) => {
+        const o = groups.out, more = (o?.hikes.length ?? 0) + (o?.views.length ?? 0) > 0;
+        const all: [string, Pick[]][] = [];
+        if (underfoot(lat, lon)) all.push(["Inside Carlsbad Cavern", STOPS.map(([name, n], i) => ({ id: `cave-${i}`, name, note: n, lat: MOUTH[0], lon: MOUTH[1] }))]);
+        if (o?.hikes.length) all.push([`Trails${o.park ? ` in ${o.park}` : ""}`, o.hikes]);
+        if (o?.views.length) all.push(["Overlooks and landmarks", o.views]);
+        if (groups.near?.length) all.push(["Sights near here", groups.near]);
+        menu.setSights(all, note || (all.length ? "" : groups.near ? "Nothing well known within 40 miles." : "Looking for sights nearby"), open && !more);
+      };
+      sights(lat, lon).then((s) => { if (listed === key) { groups.near = s; relist(); } }, () => { if (listed === key) { relist("Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 60000); } });
     }
   }
-  const on = land().lane(q.x, q.z, q.heading)?.name || (land().street(q.x, q.z, 30, true)?.name ?? "");
+  const spot = country ? `${Math.round(lat / 0.02)},${Math.round(lon / 0.02)}` : "";
+  if (spot !== walked) {
+    walked = spot;
+    if (spot) outdoors(lat, lon, countryAt(lat, lon) === "US").then((o) => { if (walked !== spot || groups.out === (o ?? undefined) && boards) return; groups.out = o ?? undefined; boards?.dispose(); boards = null; if (o && country) view.scene.add((boards = new Boards(o.hikes)).group); relist(); }, () => {});
+  }
+  const on = (!driving && groups.out && under(groups.out.hikes, lat, lon)?.name) || land().lane(q.x, q.z, q.heading)?.name || (land().street(q.x, q.z, 30, true)?.name ?? "");
   menu.setStreet(on, name);
   try { localStorage.setItem("atlas-last", JSON.stringify({ lat, lon, heading: q.heading, driving })); } catch { /* private browsing */ }
 }
@@ -204,8 +222,17 @@ menu.lookup = async (text) => {
 menu.onPick = (p) => {
   if ("id" in p && String(p.id).startsWith("cave-")) return void travel(p);
   const s = spotOf(p);
+  if ("way" in p) { const h = p as Hike; return sheet.show(h.name, h.note, [["Hike it", () => void hike(h)], ["Guide me to the trailhead", () => nav.set({ ...s, name: `${h.name} trailhead` })]]); }
   sheet.show(p.name, p.note, [["Guide me there", () => { nav.set({ ...s, name: p.name }); }], ["Jump there", () => void travel(p)]]);
 };
+/** Puts us at the start of a trail with the way ahead marked out. */
+async function hike(h: Hike): Promise<void> {
+  const [a, b] = h.way, far = h.way.find((q) => Math.hypot(q[0] - a[0], q[1] - a[1]) * 111320 > 14) ?? b, c = Math.cos((a[0] * Math.PI) / 180), here = me(), at = land().latLon(here.x, here.z);
+  const heading = Math.atan2((far[1] - a[1]) * c, far[0] - a[0]);
+  if (driving) ride(false, here.x, here.z, here.heading);
+  if (Math.hypot(at[0] - a[0], (at[1] - a[1]) * c) * 111320 > 40) await fly(a[0], a[1], h.name, { heading, exact: true, drive: false, pitch: 2 });
+  nav.follow({ lat: h.way[h.way.length - 1][0], lon: h.way[h.way.length - 1][1], name: h.name, note: "You have reached the end of the trail" }, h.way);
+}
 nav.onArrive = (g) => menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
 let queued = 0;
 menu.onChange = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
@@ -225,12 +252,12 @@ function openMap(): void {
   g.show(lat, lon, q.heading);
 }
 /** Down from the sky to a place, while it is being built. */
-async function fly(lat: number, lon: number, name = ""): Promise<void> {
+async function fly(lat: number, lon: number, name = "", how: Arrive = {}): Promise<void> {
   const g = theGlobe();
   input.setEnabled(false);
   if (!g.open) { const q = me(), [a, b] = land().latLon(q.x, q.z); g.show(a, b, q.heading, true); }
   try {
-    await Promise.all([g.dive(lat, lon, name || townName(lat, lon)), goTo(lat, lon, {}, (f, w) => g.progress(f, w))]);
+    await Promise.all([g.dive(lat, lon, name || townName(lat, lon)), goTo(lat, lon, how, (f, w) => g.progress(f, w))]);
     // The last stretch is through the place itself.
     if (driving) car.apply(view.camera, 0, true); else walker.apply(view.camera);
     descent = { t: 0, from: country ? 260 : 170 };
@@ -283,7 +310,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
     menu.setWhere(land().latLon(at.x, at.z)); menu.setHeading(driving ? car.heading : walker.heading);
     if (driving) pace.textContent = ((c) => (c ? `${Math.round(Math.abs(car.speed) * 2.237)} mph` : `${Math.round(Math.abs(car.speed) * 3.6)} km/h`))(!country || mph(countryAt(country.lat, country.lon)));
   }
-  if (now - placeAt > 1500) { placeAt = now; describe(); border(at.x, at.z); }
+  if (now - placeAt > 1500) { placeAt = now; if (country) boards?.update(country, at.x, at.z); describe(); border(at.x, at.z); }
   if (country && now - doorAt > 400) { doorAt = now; door(at.x, at.z); }
 }
 // --- Carlsbad Cavern ----------------------------------------------------------------------------------------------
