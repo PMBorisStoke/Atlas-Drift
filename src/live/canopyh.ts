@@ -2,23 +2,21 @@
 
 import { inflateZlib, rangeBytes, readCogLevels } from "./tiff";
 
+export interface CanopyGrid {
+  west: number; south: number; east: number; north: number;
+  cols: number; rows: number; h: Float32Array;
+}
+
 export interface CanopyHeightMap {
   src: string;
   sample: (lat: number, lon: number) => number | null;
+  grids: CanopyGrid[];
 }
 
-const ROOT = "https://data.source.coop/tge-labs/meta-chm-v2/chm";
-
-export async function fetchCanopyHeight(west: number, south: number, east: number, north: number): Promise<CanopyHeightMap | null> {
-  const keys = quadkeysFor(west, south, east, north, 10);
-  const grids: Mosaic[] = [];
-  for (const key of keys) {
-    const grid = await readTile(`${ROOT}/${key}.tif`, west, south, east, north).catch(() => null);
-    if (grid) grids.push(grid);
-  }
-  if (!grids.length) return null;
+export function canopyFromGrids(src: string, grids: CanopyGrid[]): CanopyHeightMap {
   return {
-    src: "Meta/WRI canopy height v2",
+    src,
+    grids,
     sample: (lat, lon) => {
       for (const g of grids) {
         const v = sampleMosaic(g, lat, lon);
@@ -29,12 +27,34 @@ export async function fetchCanopyHeight(west: number, south: number, east: numbe
   };
 }
 
-interface Mosaic {
-  west: number; south: number; east: number; north: number;
-  cols: number; rows: number; h: Float32Array;
+const ROOT = "https://data.source.coop/tge-labs/meta-chm-v2/chm";
+
+export async function fetchCanopyHeight(
+  west: number, south: number, east: number, north: number,
+  onProgress?: (done: number, total: number) => void,
+): Promise<CanopyHeightMap | null> {
+  const keys = quadkeysFor(west, south, east, north, 10);
+  const grids: Mosaic[] = [];
+  const progress = { done: 0, total: 0 };
+  onProgress?.(0, Math.max(1, keys.length));
+  for (const key of keys) {
+    const grid = await readTile(`${ROOT}/${key}.tif`, west, south, east, north, {
+      plan: (n) => { progress.total += n; onProgress?.(progress.done, Math.max(progress.total, 1)); },
+      tick: () => { progress.done++; onProgress?.(progress.done, Math.max(progress.total, 1)); },
+    }).catch(() => null);
+    if (grid) grids.push(grid);
+    await pause();
+  }
+  if (!grids.length) return null;
+  return canopyFromGrids("Meta/WRI canopy height v2", grids);
 }
 
-async function readTile(url: string, west: number, south: number, east: number, north: number): Promise<Mosaic | null> {
+type Mosaic = CanopyGrid;
+
+async function readTile(
+  url: string, west: number, south: number, east: number, north: number,
+  onProgress?: { plan: (n: number) => void; tick: () => void },
+): Promise<Mosaic | null> {
   const levels = await readCogLevels(url, (seen) => {
     const base = seen.find((lv) => Number.isFinite(lv.px) && Number.isFinite(lv.originX));
     return !!base && seen.some((lv) => lv.w < base.w && lv.w <= 16384);
@@ -63,18 +83,32 @@ async function readTile(url: string, west: number, south: number, east: number, 
   const tilesX = Math.ceil(level.w / level.tileW);
   const tc0 = Math.floor(col0 / level.tileW), tc1 = Math.floor(col1 / level.tileW);
   const tr0 = Math.floor(row0 / level.tileH), tr1 = Math.floor(row1 / level.tileH);
+  let tileTotal = 0;
+  for (let tr = tr0; tr <= tr1; tr++) for (let tc = tc0; tc <= tc1; tc++) {
+    const idx = tr * tilesX + tc;
+    if (level.offsets[idx] != null && level.counts[idx]) tileTotal++;
+  }
+  onProgress?.plan(Math.max(1, tileTotal));
+  let slice = Date.now();
   for (let tr = tr0; tr <= tr1; tr++) for (let tc = tc0; tc <= tc1; tc++) {
     const idx = tr * tilesX + tc;
     const off = level.offsets[idx], n = level.counts[idx];
     if (off == null || !n) continue;
-    const raw = await rangeBytes(url, off, off + n - 1, 14000);
-    if (!raw) continue;
+    const raw = await rangeBytes(url, off, off + n - 1, 3000);
+    onProgress?.tick();
+    if (!raw) { await pause(); continue; }
     const pix = level.compress === 1 ? raw : await inflateZlib(raw);
-    for (let j = 0; j < level.tileH; j++) for (let i = 0; i < level.tileW; i++) {
-      const c = tc * level.tileW + i, r = tr * level.tileH + j;
-      if (c < col0 || r < row0 || c > col1 || r > row1) continue;
-      const v = pix[j * level.tileW + i] ?? 0;
-      h[(r - row0) * cols + (c - col0)] = v;
+    for (let j = 0; j < level.tileH; j++) {
+      for (let i = 0; i < level.tileW; i++) {
+        const c = tc * level.tileW + i, r = tr * level.tileH + j;
+        if (c < col0 || r < row0 || c > col1 || r > row1) continue;
+        const v = pix[j * level.tileW + i] ?? 0;
+        h[(r - row0) * cols + (c - col0)] = v;
+      }
+      if (Date.now() - slice > 40) {
+        await pause();
+        slice = Date.now();
+      }
     }
   }
   const westM = originX + col0 * pixelX;
@@ -137,4 +171,8 @@ function lonLat(y: number, x: number): [number, number] {
 
 function clamp(v: number, a: number, b: number): number {
   return Math.max(a, Math.min(b, v));
+}
+
+function pause(): Promise<void> {
+  return new Promise((ok) => setTimeout(ok, 0));
 }

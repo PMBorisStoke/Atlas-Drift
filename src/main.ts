@@ -180,21 +180,31 @@ function liveDestination(built: BuiltWorld): Destination {
 }
 
 async function start(): Promise<void> {
-  towns = await loadDestinations(base);
+  const townsReady = loadDestinations(base);
   const liveParam = params.get("live");
   let built: BuiltWorld | null = null;
   if (liveParam) {
     const [lat, lon] = liveParam.split(",").map(Number);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inUsa(lat, lon)) throw new Error("bad live drop");
     liveDrop = { lat, lon };
-    loadBar.show("United States");
-    built = await buildLive(lat, lon, (label, frac) => loadBar.set(label, frac));
+    loadBar.show("United States", true);
+    const liveStage = (label: string, frac: number) => {
+      if (document.body.dataset.walkable === "1") loadBar.stream(label, frac);
+      else loadBar.set(label, frac);
+    };
+    built = await buildLive(lat, lon, liveStage, undefined, (id, state, detail) => loadBar.source(id, state, detail));
+    if (params.has("still") && built.detail) {
+      loadBar.set("Streaming full detail", 0.84);
+      built = await built.detail;
+    }
     dest = liveDestination(built);
   } else {
+    towns = await townsReady;
     dest = towns.find((t) => t.id === params.get("town")) ?? GETTYSBURG;
     loadBar.show(dest.region);
     loadBar.set("Loading town files", 0.08);
   }
+  towns = await townsReady;
   setOrigin(dest.lat, dest.lon);
   setZone(dest.tz);
   setBuildingLook(dest.kind === "gettysburg", dest.look ?? lookOf(dest.lat, dest.lon), dest.lat, dest.lon);
@@ -241,7 +251,23 @@ async function start(): Promise<void> {
     hint();
   }
   if (params.has("probe")) (window as unknown as Record<string, unknown>).atlasWalker = walker;
-  await loadBar.finish();
+  await loadBar.finish(!!built && !built.partial);
+  if (built?.partial && built.detail && !params.has("still")) {
+    loadBar.stream("Streaming full detail", 0.08);
+    void built.detail.then(async (full) => {
+      const keep = { x: walker.x, z: walker.z, heading: (walker.heading * 180) / Math.PI, pitch: (walker.pitch * 180) / Math.PI };
+      loadBar.stream("Updating streets and terrain", 0.72);
+      await world.upgradeLive(base, keep.x, keep.z, { base: full.basePack as never, tiles: full.tiles as never, woods: full.woods });
+      walker.place(keep.x, keep.z, keep.heading, keep.pitch);
+      refreshTime(0);
+      world.settle(walker.x, walker.z);
+      loadBar.stream("Ready", 1);
+    }).catch(() => {
+      loadBar.stream("Mapped detail will retry", 1);
+    });
+  } else {
+    document.body.dataset.detail = "1";
+  }
 }
 start().catch((e) => {
   console.error(e);
