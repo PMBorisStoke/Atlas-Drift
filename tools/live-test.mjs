@@ -134,6 +134,10 @@ ok("explicit flat roof tag is kept", taggedFlat.roofShape === "flat", JSON.strin
 const road = { kind: "residential", width: 7.3, line: [[0, 40], [0, 0]], service: "" };
 const bulbs = suburb.bulbsFor([road], [{ x: 0, z: 0 }]);
 ok("cul-de-sac bulb is round and wider than the street", bulbs.some((b) => b.r >= 11 && suburb.bulbRing(b, b.r, 36).length >= 36), JSON.stringify(bulbs));
+const flare = suburb.culdesacShape(bulbs[0], [road]);
+ok("cul-de-sac neck flares wider than the street before the bulb", !!flare && flare.curb.some((p) => Math.abs(p[0]) > road.width / 2 + 1.2) && flare.curb.every((p) => Math.hypot(p[0], p[1]) < bulbs[0].r + 6), JSON.stringify(flare?.curb?.slice(0, 3)));
+ok("cul-de-sac curb stays out of the incoming throat", !!flare && flare.curb.every((p) => !suburb.inCuldesacThroat(p[0], p[1], bulbs[0], [road])), String(flare?.curb.filter((p) => suburb.inCuldesacThroat(p[0], p[1], bulbs[0], [road])).length));
+ok("missing aerial keeps the suburban bulb radius", suburb.fitBulbFromPavement(bulbs[0], () => false).r === bulbs[0].r);
 const houses = [
   { id: "a", cls: "house", ring: [[-22, -14], [-12, -14], [-12, -24], [-22, -24]] },
   { id: "b", cls: "house", ring: [[12, -14], [22, -14], [22, -24], [12, -24]] },
@@ -215,9 +219,10 @@ async function checkGeneratedCuldesac() {
       const driveTint = (r, g, b) => {
         const R = Math.round(r * 255), G = Math.round(g * 255), B = Math.round(b * 255);
         // Drive concrete is a light slab with a slightly darker edge.
-        return (R > 200 && G > 190 && B > 175 && R >= G && G + 2 >= B)
-          || (Math.abs(R - 178) < 10 && Math.abs(G - 169) < 10 && Math.abs(B - 155) < 12)
-          || (Math.abs(R - 210) < 12 && Math.abs(G - 203) < 12 && Math.abs(B - 192) < 14);
+        const curb = Math.abs(R - 172) < 6 && Math.abs(G - 168) < 6 && Math.abs(B - 157) < 6;
+        return !curb && ((R > 200 && G > 190 && B > 175 && R >= G && G + 2 >= B)
+          || (Math.abs(R - 178) < 8 && Math.abs(G - 169) < 8 && Math.abs(B - 155) < 8)
+          || (Math.abs(R - 210) < 12 && Math.abs(G - 203) < 12 && Math.abs(B - 192) < 14));
       };
       const roadTint = (r, g, b) => {
         const R = Math.round(r * 255), G = Math.round(g * 255), B = Math.round(b * 255);
@@ -353,7 +358,34 @@ async function checkGeneratedCuldesac() {
           return Math.hypot(t.x - (p[0] + dx * u), t.z - (p[1] + dz * u)) < (t.r || 2) + 0.15;
         });
       })).length;
-      return { houses: houses.length, drives: drives.length, planned: planned.length, issues, holes, runaway: runaway.length, clips };
+      let throat = 0, throatGap = 0;
+      const bulb = { x: atlas.walker.x, z: atlas.walker.z };
+      // The cul-de-sac camera looks across the bulb. Sample the throat just in front of the walker.
+      const ahead = { x: atlas.walker.x + Math.sin(atlas.walker.heading) * 16, z: atlas.walker.z - Math.cos(atlas.walker.heading) * 16 };
+      for (const mesh of atlas.world.streets.group.children) {
+        const tint = mesh.geometry.getAttribute("tint");
+        const pos = mesh.geometry.getAttribute("position");
+        const idx = mesh.geometry.getIndex();
+        if (!tint || !pos || !idx) continue;
+        for (let k = 0; k < idx.count; k += 3) {
+          const ids = [idx.getX(k), idx.getX(k + 1), idx.getX(k + 2)];
+          const R = Math.round(tint.getX(ids[0]) * 255), G = Math.round(tint.getY(ids[0]) * 255), B = Math.round(tint.getZ(ids[0]) * 255);
+          const curb = Math.abs(R - 172) < 10 && Math.abs(G - 168) < 10 && Math.abs(B - 157) < 10;
+          if (!curb) continue;
+          const cx = ids.reduce((n, id) => n + mesh.position.x + pos.getX(id) / 100, 0) / 3;
+          const cz = ids.reduce((n, id) => n + mesh.position.z + pos.getZ(id) / 100, 0) / 3;
+          const ys = ids.map((id) => pos.getY(id) / 100);
+          if (Math.max(...ys) - Math.min(...ys) < 0.04) continue;
+          if (Math.hypot(cx - ahead.x, cz - ahead.z) < 5.5 && Math.hypot(cx - bulb.x, cz - bulb.z) < 22) throat++;
+        }
+      }
+      for (let s = 0; s <= 8; s++) {
+        const x = atlas.walker.x + (ahead.x - atlas.walker.x) * (s / 8);
+        const z = atlas.walker.z + (ahead.z - atlas.walker.z) * (s / 8);
+        const paved = [[0, 0], [0.7, 0], [-0.7, 0], [0, 0.7], [0, -0.7]].some(([dx, dz]) => Number.isFinite(atlas.world.streets.heightAt(x + dx, z + dz, 1e6)));
+        if (!paved) throatGap++;
+      }
+      return { houses: houses.length, drives: drives.length, planned: planned.length, issues, holes, runaway: runaway.length, clips, throat, throatGap };
     });
     ok("generated cul-de-sac tile has suburban houses and driveways", report.houses >= 4 && report.drives > 20, JSON.stringify({ houses: report.houses, drives: report.drives, issues: report.issues }));
     ok("generated driveways reach the road edge", report.issues.drive_short === 0, JSON.stringify(report.issues));
@@ -362,6 +394,7 @@ async function checkGeneratedCuldesac() {
     ok("generated untagged suburban houses keep pitched roofs", report.issues.flat_house === 0, JSON.stringify(report.issues));
     ok("generated driveways stay above the yard", report.issues.buried === 0, JSON.stringify(report.issues));
     ok("generated cul-de-sac terrain stays closed beside the curb", report.holes.sky === 0, JSON.stringify(report.holes));
+    ok("generated cul-de-sac curb stays out of the road throat", report.throat === 0 && report.throatGap === 0, JSON.stringify({ throat: report.throat, gap: report.throatGap }));
     ok("generated street meshes have no runaway elevation", report.runaway === 0, String(report.runaway));
     ok("generated trees stay outside building footprints", report.clips === 0, String(report.clips));
   } finally {

@@ -11,6 +11,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
+import frame
 import grid
 from osm import DRIVE
 
@@ -255,8 +256,11 @@ def bake(H, parsed, buildings_union, out_dir):
             dirt.append(buf)
 
     bulbs = culdesac_bulbs(parsed, drive_lines)
+    bulbs = fit_bulbs_from_naip(parsed, bulbs)
+    parsed["circles"] = [{"x": b[0], "z": b[1], "r": b[2]} for b in bulbs]
     for bulb in bulbs:
-        drive.append(Point(bulb[0], bulb[1]).buffer(bulb[2], 36))
+        flared = flared_culdesac(bulb, drive_lines)
+        drive.append(flared if flared is not None else Point(bulb[0], bulb[1]).buffer(bulb[2], 36))
     town = unary_union(drive).intersection(WORLD) if drive else Polygon()
     if not town.is_empty:
         town = town.buffer(1.8, join_style=1).buffer(-1.8)  # round junction mouths without mitre spikes
@@ -318,12 +322,34 @@ def bake(H, parsed, buildings_union, out_dir):
             foot = shapely.make_valid(foot.difference(block))
     # Cul-de-sac bulbs need the same sidewalk and curb wrap as the street that ends in them.
     if bulbs and town is not None and not town.is_empty:
-        rings = [Point(bx, bz).buffer(br + 1.7, 36).difference(Point(bx, bz).buffer(br + 0.04, 36)) for bx, bz, br in bulbs]
+        rings = []
+        for bulb in bulbs:
+            flared = flared_culdesac(bulb, drive_lines)
+            body = flared if flared is not None else Point(bulb[0], bulb[1]).buffer(bulb[2], 36)
+            rings.append(body.buffer(1.7, 12).difference(body.buffer(0.04, 8)))
         bulb_walk = unary_union(rings).intersection(WORLD).difference(town)
         if buildings_union is not None and not buildings_union.is_empty:
             bulb_walk = bulb_walk.difference(buildings_union.buffer(0.04))
         if not bulb_walk.is_empty:
             walk = bulb_walk if walk is None or walk.is_empty else shapely.make_valid(walk.union(bulb_walk).difference(town))
+        # Street sidewalks stop at the bulb. The wrap above carries the walk around the outside only.
+        for bulb in bulbs:
+            bx, bz, br = bulb
+            if walk is not None and not walk.is_empty:
+                walk = shapely.make_valid(walk.difference(Point(bx, bz).buffer(max(1.0, br - 0.2), 24)))
+            # Keep sidewalks and curbs off the incoming throat.
+            approach = None
+            for road in drive_lines:
+                if road["geom"].distance(Point(bx, bz)) < 4.5:
+                    approach = road
+                    break
+            if approach is not None and walk is not None and not walk.is_empty:
+                station = approach["geom"].project(Point(bx, bz))
+                a = approach["geom"].interpolate(max(0.0, station - br - 2.0))
+                b = approach["geom"].interpolate(min(approach["geom"].length, station + br + 2.0))
+                throat = LineString([(a.x, a.y), (b.x, b.y)]).buffer(max(1.6, approach["width"] / 2 - 0.15), cap_style=2)
+                walk = shapely.make_valid(walk.difference(throat))
+                town = shapely.make_valid(town.union(throat.intersection(Point(bx, bz).buffer(br + 1.0, 16))))
     retail = []
     for b in parsed.get("buildings") or []:
         cls = b.get("cls") or ""
@@ -472,6 +498,18 @@ def bake(H, parsed, buildings_union, out_dir):
                 wall(r, kind, -0.3, top, 1)
 
     print("roads")
+    if bulbs and walk is not None and not walk.is_empty:
+        for bulb in bulbs:
+            bx, bz, br = bulb
+            for road in drive_lines:
+                if road["geom"].distance(Point(bx, bz)) >= 4.5:
+                    continue
+                station = road["geom"].project(Point(bx, bz))
+                a = road["geom"].interpolate(max(0.0, station - br - 2.0))
+                b = road["geom"].interpolate(min(road["geom"].length, station + br + 2.0))
+                throat = LineString([(a.x, a.y), (b.x, b.y)]).buffer(max(1.6, road["width"] / 2 - 0.2), cap_style=2)
+                walk = shapely.make_valid(walk.difference(throat))
+                break
     if town is not None and not town.is_empty:
         flat(town, "road", ROAD_Z)
         if walk is not None and not walk.is_empty:
@@ -785,6 +823,160 @@ def stall_poly(u, v, w, d, ca, sa):
     return Polygon(pts)
 
 
+def _pavement_rgb(rgb):
+    r, g, b = [int(v) for v in rgb]
+    lum = r * 0.3 + g * 0.59 + b * 0.11
+    if lum < 38 or lum > 172:
+        return False
+    if g > r + 10 and g > b + 6:
+        return False
+    return max(r, g, b) - min(r, g, b) < 34
+
+
+def fit_bulbs_from_naip(parsed, bulbs):
+    """Size and nudge a turning bulb from NAIP pavement. Missing imagery keeps the default."""
+    img = parsed.get("_naip_img")
+    bbox = parsed.get("_naip_bbox")
+    if img is None or not bbox:
+        return bulbs
+    west, south, east, north = bbox
+    px = np.asarray(img)
+    h, w = px.shape[:2]
+    fitted = []
+    for bx, bz, br in bulbs:
+        hits = []
+        for dz in np.arange(-18, 18.1, 0.9):
+            for dx in np.arange(-18, 18.1, 0.9):
+                if dx * dx + dz * dz > 18 * 18:
+                    continue
+                lat, lon = frame.local_to_ll(bx + dx, bz + dz)
+                u = (lon - west) / max(east - west, 1e-12)
+                v = (north - lat) / max(north - south, 1e-12)
+                if u < 0 or v < 0 or u > 1 or v > 1:
+                    continue
+                rgb = px[min(h - 1, max(0, int(round(v * (h - 1))))), min(w - 1, max(0, int(round(u * (w - 1)))))]
+                if _pavement_rgb(rgb):
+                    hits.append((bx + dx, bz + dz))
+        if len(hits) < 36:
+            fitted.append((bx, bz, br))
+            continue
+        seed = min(hits, key=lambda p: (p[0] - bx) ** 2 + (p[1] - bz) ** 2)
+        if (seed[0] - bx) ** 2 + (seed[1] - bz) ** 2 > 25:
+            fitted.append((bx, bz, br))
+            continue
+        blob = [p for p in hits if (p[0] - seed[0]) ** 2 + (p[1] - seed[1]) ** 2 < 16 ** 2]
+        if len(blob) < 36:
+            fitted.append((bx, bz, br))
+            continue
+        cx = sum(p[0] for p in blob) / len(blob)
+        cz = sum(p[1] for p in blob) / len(blob)
+        radius = max(7.0, min(15.0, (len(blob) * 0.9 * 0.9 / np.pi) ** 0.5))
+        ox, oz = cx - bx, cz - bz
+        off = (ox * ox + oz * oz) ** 0.5
+        if off > 4:
+            ox, oz = ox * 4 / off, oz * 4 / off
+        fitted.append((bx + ox, bz + oz, radius))
+    return fitted
+
+
+def flared_culdesac(bulb, drive_lines):
+    """Street ribbon, reverse-curve neck fillets, and the turnaround as one polygon."""
+    bx, bz, radius = bulb
+    best = None
+    for road in drive_lines:
+        if road.get("kind") not in DRIVE or road.get("service") == "driveway":
+            continue
+        geom = road["geom"]
+        d = geom.distance(Point(bx, bz))
+        if d > max(6.0, radius):
+            continue
+        coords = list(geom.coords)
+        if len(coords) < 2:
+            continue
+        end = coords[-1] if Point(coords[-1]).distance(Point(bx, bz)) < Point(coords[0]).distance(Point(bx, bz)) else coords[0]
+        prev = coords[-2] if end == coords[-1] else coords[1]
+        if Point(end).distance(Point(bx, bz)) > radius + 2.5 and d > 4.5:
+            continue
+        if best is None or d < best[0]:
+            best = (d, road, end, prev)
+    if best is None:
+        return None
+    _, road, end, prev = best
+    dx, dz = end[0] - prev[0], end[1] - prev[1]
+    length = float(np.hypot(dx, dz) or 1)
+    dirx, dirz = dx / length, dz / length
+    half = max(1.7, float(road["width"]) / 2)
+    if radius < half + 1.2:
+        return None
+    fillet = max(4.2, min(8.5, radius - half + 0.8))
+    leftx, leftz = -dirz, dirx
+    fillets = []
+    for side in (1, -1):
+        ox = bx + leftx * side * (half + fillet) - dirx * (radius + fillet + 8)
+        oz = bz + leftz * side * (half + fillet) - dirz * (radius + fillet + 8)
+        fx, fz = ox - bx, oz - bz
+        b = 2 * (fx * dirx + fz * dirz)
+        c = fx * fx + fz * fz - (radius + fillet) ** 2
+        disc = b * b - 4 * c
+        if disc < 0:
+            return None
+        roots = [(-b - disc ** 0.5) / 2, (-b + disc ** 0.5) / 2]
+        hits = [(ox + dirx * t, oz + dirz * t) for t in roots]
+        hits.sort(key=lambda p: (p[0] - bx) * dirx + (p[1] - bz) * dirz)
+        cx, cz = hits[0]
+        road_pt = (cx - leftx * side * fillet, cz - leftz * side * fillet)
+        vx, vz = cx - bx, cz - bz
+        span = float(np.hypot(vx, vz) or 1)
+        bulb_pt = (bx + vx / span * radius, bz + vz / span * radius)
+        fillets.append((road_pt, bulb_pt, (cx, cz)))
+    left, right = fillets
+    back = radius + fillet + 6
+    ring = [(left[0][0] - dirx * back, left[0][1] - dirz * back)]
+    ring += _minor_arc(left[2], fillet, left[0], left[1])
+    ring += _bulb_arc((bx, bz), radius, left[1], right[1], (dirx, dirz))[1:]
+    ring += _minor_arc(right[2], fillet, right[1], right[0])[1:]
+    ring.append((right[0][0] - dirx * back, right[0][1] - dirz * back))
+    shape = Polygon(ring)
+    if not shape.is_valid:
+        shape = shapely.make_valid(shape)
+    if shape.is_empty or shape.geom_type != "Polygon":
+        return None
+    return shape
+
+
+def _minor_arc(center, radius, a, b, step=0.35):
+    a0 = np.arctan2(a[1] - center[1], a[0] - center[0])
+    a1 = np.arctan2(b[1] - center[1], b[0] - center[0])
+    sweep = a1 - a0
+    while sweep > np.pi:
+        sweep -= 2 * np.pi
+    while sweep < -np.pi:
+        sweep += 2 * np.pi
+    n = max(2, int(np.ceil(abs(sweep) * radius / step)))
+    return [(center[0] + np.cos(a0 + sweep * i / n) * radius, center[1] + np.sin(a0 + sweep * i / n) * radius) for i in range(n + 1)]
+
+
+def _bulb_arc(center, radius, a, b, direction, step=0.4):
+    a0 = np.arctan2(a[1] - center[1], a[0] - center[0])
+    a1 = np.arctan2(b[1] - center[1], b[0] - center[0])
+    def sweep(ccw):
+        s = a1 - a0
+        if ccw:
+            while s <= 0:
+                s += 2 * np.pi
+        else:
+            while s >= 0:
+                s -= 2 * np.pi
+        return s
+    ccw = True
+    mid = a0 + sweep(True) / 2
+    if np.cos(mid) * direction[0] + np.sin(mid) * direction[1] < 0:
+        ccw = False
+    s = sweep(ccw)
+    n = max(4, int(np.ceil(abs(s) * radius / step)))
+    return [(center[0] + np.cos(a0 + s * i / n) * radius, center[1] + np.sin(a0 + s * i / n) * radius) for i in range(n + 1)]
+
+
 def culdesac_bulbs(parsed, drive_lines):
     """Turning circles and suburban dead ends, as round asphalt bulbs."""
     bulbs = []
@@ -792,6 +984,8 @@ def culdesac_bulbs(parsed, drive_lines):
         bulbs.append((float(c["x"]), float(c["z"]), float(c.get("r") or 12.8)))
     suburb = {"residential", "living_street"}
     streets = [r for r in drive_lines if r["kind"] in DRIVE and r.get("service") != "driveway"]
+    # A street that ends at a bridge continues; it is not a cul-de-sac.
+    links = streets + [r for r in parsed.get("roads") or [] if r.get("bridge") and r["kind"] in DRIVE]
     for r in streets:
         if r["kind"] not in suburb:
             continue
@@ -799,7 +993,7 @@ def culdesac_bulbs(parsed, drive_lines):
         for end in (coords[0], coords[-1]):
             if not (-500 < end[0] < 500 and -500 < end[1] < 500):
                 continue
-            junction = any(o is not r and Point(end).distance(o["geom"]) < 2.4 for o in streets)
+            junction = any(o is not r and Point(end).distance(o["geom"]) < 2.4 for o in links)
             if junction:
                 continue
             if any((end[0] - b[0]) ** 2 + (end[1] - b[1]) ** 2 < 64 for b in bulbs):
@@ -813,6 +1007,29 @@ def culdesac_bulbs(parsed, drive_lines):
             continue
         kept.append(b)
     return kept
+
+
+def _drive_pavement(parsed, line):
+    """Keep an inferred driveway only when NAIP shows pavement along it."""
+    img = parsed.get("_naip_img")
+    bbox = parsed.get("_naip_bbox")
+    if img is None or not bbox or line is None or line.length < 1.2:
+        return False
+    west, south, east, north = bbox
+    px = np.asarray(img)
+    h, w = px.shape[:2]
+    hits = 0
+    for t in np.linspace(0, 1, 7):
+        p = line.interpolate(float(t), normalized=True)
+        lat, lon = frame.local_to_ll(p.x, p.y)
+        u = (lon - west) / max(east - west, 1e-12)
+        v = (north - lat) / max(north - south, 1e-12)
+        if u < 0 or v < 0 or u > 1 or v > 1:
+            continue
+        rgb = px[min(h - 1, max(0, int(round(v * (h - 1))))), min(w - 1, max(0, int(round(u * (w - 1)))))]
+        if _pavement_rgb(rgb):
+            hits += 1
+    return hits >= 3
 
 
 def house_drives(parsed, buildings_union, town):
@@ -900,6 +1117,11 @@ def house_drives(parsed, buildings_union, town):
         drive_poly = line.buffer(1.45, cap_style=2, join_style=2).union(curb.buffer(1.7, 8))
         drive_poly = drive_poly.difference(g.buffer(-0.02))
         if drive_poly.is_empty or drive_poly.area < 2.5:
+            continue
+        mapped = [r for r in parsed.get("roads") or [] if r.get("service") == "driveway" and r.get("geom") is not None]
+        if any(g.distance(r["geom"]) < 3.2 or line.distance(r["geom"]) < 2.2 for r in mapped):
+            continue
+        if not _drive_pavement(parsed, line):
             continue
         parts.append({"poly": drive_poly, "edge": edge, "curb": curb, "half": 1.45, "building": b, "garage": garage, "line": line})
     if not parts:

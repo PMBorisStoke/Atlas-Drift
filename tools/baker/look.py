@@ -29,6 +29,8 @@ def enrich(parsed, cache, west, south, east, north, look="mixed"):
     if img is not None:
         sample_roofs(parsed, img, west, south, east, north)
         parsed["_naip"] = src
+        parsed["_naip_img"] = img
+        parsed["_naip_bbox"] = (west, south, east, north)
         print("NAIP sampled", src, img.size)
     else:
         print("NAIP unavailable; using OSM / regional palettes")

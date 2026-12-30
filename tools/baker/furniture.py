@@ -15,6 +15,32 @@ from shapely.strtree import STRtree
 from osm import DRIVE
 
 
+def _bulb_record(bulb, parsed):
+    x, z, r = float(bulb[0]), float(bulb[1]), float(bulb[2])
+    dx, dz = 0.0, -1.0
+    best = 1e9
+    for road in parsed.get("roads") or []:
+        if road.get("kind") not in DRIVE or road.get("service") == "driveway":
+            continue
+        geom = road["geom"]
+        d = geom.distance(Point(x, z))
+        if d >= best:
+            continue
+        coords = list(geom.coords)
+        if len(coords) < 2:
+            continue
+        # Point into the bulb from the street that approaches it, even if the way continues past the node.
+        station = geom.project(Point(x, z))
+        before = geom.interpolate(max(0.0, station - 8.0))
+        after = geom.interpolate(min(geom.length, station + 8.0))
+        outer = before if Point(x, z).distance(before) >= Point(x, z).distance(after) else after
+        vx, vz = x - outer.x, z - outer.y
+        span = (vx * vx + vz * vz) ** 0.5 or 1
+        dx, dz = vx / span, vz / span
+        best = d
+    return {"x": round(x, 2), "z": round(z, 2), "r": round(r, 2), "dx": round(dx, 4), "dz": round(dz, 4)}
+
+
 def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
     roads = [r for r in parsed["roads"] if r["kind"] in DRIVE and r["geom"].length > 4]
     tree = STRtree([r["geom"] for r in roads]) if roads else None
@@ -151,7 +177,7 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
         "steps": step_ways(parsed),
         "drive": drive_rings, "walk": walk_rings,
         "home": [{"outer": np.round(np.array(g.exterior.coords), 2).tolist()} for raw in (parsed.get("home_drives") or []) for g in getattr(raw, "geoms", [raw]) if getattr(g, "geom_type", "") == "Polygon"],
-        "bulbs": [{"x": round(b[0], 2), "z": round(b[1], 2), "r": round(b[2], 2)} for b in (parsed.get("bulbs") or [])],
+        "bulbs": [_bulb_record(b, parsed) for b in (parsed.get("bulbs") or [])],
     }
     json.dump(furniture, open(f"{out_dir}/furniture.json", "w"))
     print("junctions", len(junctions), "marks", len(marks), "lamps", len(lamps))
