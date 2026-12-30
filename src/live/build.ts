@@ -13,11 +13,11 @@ import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
 import { fetchFootprints, mergeFootprints } from "./footprints";
 import { liveKey, readCache, writeCache } from "./cache";
 import { coverAt, fetchCover, type CoverKind, type CoverMaps } from "./cover";
-import { applyRoofColours, canopyHint, fetchAerial, sampleGround, stylizedGround } from "./imagery";
+import { applyRoofColours, canopyHint, fetchAerial, pavementSample, sampleGround, stylizedGround } from "./imagery";
 import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
-import { bulbsFor, planDrives, type Bulb, type DrivePlan } from "./suburb";
+import { bulbsFor, culdesacShape, driveGap, fitBulbFromPavement, inCuldesacThroat, planDrives, type Bulb, type DrivePlan } from "./suburb";
 import { shopFasciaY, shopSignLines, type ShopSign } from "../world/shopsign";
 import type { FenceLine } from "../world/fences";
 import {
@@ -104,6 +104,8 @@ export async function buildLive(lat: number, lon: number, stage: Stage, token = 
   const named = applyOverturePlaces(parsed, places, lat, lon);
   if (named) stage(`Filling missing store names (${named})`, 0.51);
   if (aerial) applyRoofColours(parsed.buildings, aerial.img, lat, lon);
+  fitLiveBulbs(parsed, aerial?.img ?? null, lat, lon);
+  if (aerial) (parsed as LiveParsed & { driveAerial?: { img: typeof aerial.img; lat: number; lon: number } }).driveAerial = { img: aerial.img, lat, lon };
   applyFacadeCues(parsed.buildings, facades.cues, lat, lon, lookOfRegion(lat, lon) === "adobe");
   if (token) applyMapillary(parsed, mapillary, lat, lon, lookOfRegion(lat, lon) === "adobe");
   applyRegionalDefaults(parsed, lat, lon);
@@ -206,7 +208,7 @@ function rasterRoads(parsed: LiveParsed, elev: { h: Float32Array; cols: number; 
     }
     if (driveable) for (const p of [r.line[0], r.line[r.line.length - 1]]) paint(drive, p[0], p[1], r.width / 2 + 0.6);
   }
-  for (const bulb of bulbsFor(parsed.roads, parsed.circles ?? [])) {
+  for (const bulb of suburbBulbs(parsed)) {
     paint(drive, bulb.x, bulb.z, bulb.r);
     paint(walk, bulb.x, bulb.z, bulb.r + 1.8);
   }
@@ -1343,18 +1345,18 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
     if ((DRIVE.has(r.kind) || r.kind === "pedestrian") && !r.bridge && r.layer === 0) {
       const driveway = r.service === "driveway" || r.service === "parking_aisle";
       const line = driveway ? extendDriveToCurb(r, drives, suburbBulbs(parsed)) : r.line;
-      // Planned house drives replace mapped driveway stubs so a short OSM line cannot stop in the yard.
-      if (driveway && r.service === "driveway" && parts.some((p) => p.gx != null && line.some((q) => Math.hypot(q[0] - p.gx!, q[1] - p.gz!) < 8))) continue;
+      // Mapped driveways are real data and always render. Planned drives yield to them.
       emitStrip(sheet, line, -Math.max(1.7, r.width / 2), Math.max(1.7, r.width / 2), elev, x0, z0, driveway ? 0.3 : ROAD_Z, driveway ? rgb8("#efe8dc") : COL.road, driveway ? LAYER.concrete : LAYER.asphalt, inBuilding);
-      if (!driveway && r.markings) emitLaneMarks(sheet, r, elev, x0, z0, parts);
+      if (!driveway && r.markings) emitLaneMarks(sheet, r, elev, x0, z0, parts, parsed);
+      const curbBlocked = (x: number, z: number) => blocked(x, z) || onDrive(x, z) || suburbBulbs(parsed).some((bulb) => pastCuldesacNeck(x, z, bulb, parsed.roads));
       if (r.walkLeft && r.sidewalkLeft > 0.4) {
-        emitClippedSidewalk(sheet, r.line, r.width / 2, r.width / 2 + r.sidewalkLeft, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, corners, generated, inBuilding, r);
-        if (r.kerb !== false) emitCurb(sheet, r.line, r.width / 2, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, r);
-      } else if (!driveway && r.kerb !== false && SUBURB.has(r.kind)) emitCurb(sheet, r.line, r.width / 2, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, r);
+        emitClippedSidewalk(sheet, r.line, r.width / 2, r.width / 2 + r.sidewalkLeft, curbBlocked, elev, x0, z0, corners, generated, inBuilding, r);
+        if (r.kerb !== false) emitCurb(sheet, r.line, r.width / 2, curbBlocked, elev, x0, z0, r);
+      } else if (!driveway && r.kerb !== false && SUBURB.has(r.kind)) emitCurb(sheet, r.line, r.width / 2, curbBlocked, elev, x0, z0, r);
       if (r.walkRight && r.sidewalkRight > 0.4) {
-        emitClippedSidewalk(sheet, r.line, -(r.width / 2), -(r.width / 2 + r.sidewalkRight), (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, corners, generated, inBuilding, r);
-        if (r.kerb !== false) emitCurb(sheet, r.line, -r.width / 2, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, r);
-      } else if (!driveway && r.kerb !== false && SUBURB.has(r.kind)) emitCurb(sheet, r.line, -r.width / 2, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, r);
+        emitClippedSidewalk(sheet, r.line, -(r.width / 2), -(r.width / 2 + r.sidewalkRight), curbBlocked, elev, x0, z0, corners, generated, inBuilding, r);
+        if (r.kerb !== false) emitCurb(sheet, r.line, -r.width / 2, curbBlocked, elev, x0, z0, r);
+      } else if (!driveway && r.kerb !== false && SUBURB.has(r.kind)) emitCurb(sheet, r.line, -r.width / 2, curbBlocked, elev, x0, z0, r);
       if (r.separate) fillSeparateWalk(sheet, r, parsed, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, corners, generated, inBuilding);
     }
   }
@@ -1525,7 +1527,7 @@ function emitCornerPatch(
   upTri(sheet, midNear, y(midNear), nearB, y(nearB), farB, y(farB), col, layer);
 }
 
-function emitLaneMarks(sheet: Sheet, road: LiveRoad, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, parts: Part[] = []): void {
+function emitLaneMarks(sheet: Sheet, road: LiveRoad, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, parts: Part[] = [], parsed?: LiveParsed): void {
   if (road.line.length < 2 || lineLength(road.line) < 12) return;
   const col = road.oneway ? COL.white : COL.yellow;
   const pts = densify(road.line, 1.6);
@@ -1539,6 +1541,7 @@ function emitLaneMarks(sheet: Sheet, road: LiveRoad, elev: { h: Float32Array; co
     const a = pts[i], b = pts[i + 1];
     const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
     if (retailFront(mx, mz)) continue;
+    if (parsed && suburbBulbs(parsed).some((bulb) => Math.hypot(mx - bulb.x, mz - bulb.z) < bulb.r + 1.2)) continue;
     emitStrip(sheet, [a, b], -0.06, 0.06, elev, x0, z0, PAINT_Z, col, LAYER.plain);
   }
 }
@@ -1713,12 +1716,60 @@ function yardColour(x: number, z: number): [number, number, number] {
   return rgb8("#547a34");
 }
 
+function pastCuldesacNeck(x: number, z: number, bulb: Bulb, roads: LiveParsed["roads"]): boolean {
+  const shape = culdesacShape(bulb, roads);
+  if (!shape) return Math.hypot(x - bulb.x, z - bulb.z) < bulb.r + 0.4;
+  const along = (x - bulb.x) * shape.dir[0] + (z - bulb.z) * shape.dir[1];
+  const neck = (shape.curb[0][0] - bulb.x) * shape.dir[0] + (shape.curb[0][1] - bulb.z) * shape.dir[1];
+  return along > neck - 0.3 && Math.hypot(x - bulb.x, z - bulb.z) < bulb.r + 8;
+}
+
 function suburbBulbs(parsed: LiveParsed): Bulb[] {
-  return bulbsFor(parsed.roads, parsed.circles ?? []);
+  return (parsed as LiveParsed & { fittedBulbs?: Bulb[] }).fittedBulbs ?? bulbsFor(parsed.roads, parsed.circles ?? []);
+}
+
+function fitLiveBulbs(parsed: LiveParsed, img: { w: number } | null, lat: number, lon: number): void {
+  const bulbs = bulbsFor(parsed.roads, parsed.circles ?? []);
+  const fitted = img ? bulbs.map((bulb) => fitBulbFromPavement(bulb, (x, z) => {
+    const la = lat - z / 110540;
+    const lo = lon + x / (111320 * Math.cos(lat * Math.PI / 180));
+    return pavementSample(img as never, la, lo);
+  })) : bulbs;
+  (parsed as LiveParsed & { fittedBulbs?: Bulb[] }).fittedBulbs = fitted;
+  parsed.circles = fitted.map((b) => ({ x: b.x, z: b.z, r: b.r }));
 }
 
 function plannedDrives(parsed: LiveParsed, parts: Part[]): DrivePlan[] {
-  return planDrives(parts.map((p) => ({ id: p.id, ring: ringOf(p), cls: p.c })), parsed.roads, suburbBulbs(parsed));
+  const plans = planDrives(parts.map((p) => ({ id: p.id, ring: ringOf(p), cls: p.c })), parsed.roads, suburbBulbs(parsed));
+  const mapped = parsed.roads.filter((r) => r.service === "driveway" && r.line.length >= 2);
+  const evidence = (parsed as LiveParsed & { driveAerial?: { img: { w: number }; lat: number; lon: number } }).driveAerial;
+  return plans.filter((plan) => {
+    const part = parts.find((p) => p.id === plan.id);
+    const ring = part ? ringOf(part) : [];
+    // A mapped driveway already serves this house, or the planned strip crosses one.
+    if (mapped.some((road) => ring.some((q) => closestOnLine(q[0], q[1], road.line).d < 3.2) || closestOnLine(plan.edge[0], plan.edge[1], road.line).d < 2.4 || closestOnLine((plan.edge[0] + plan.curb[0]) / 2, (plan.edge[1] + plan.curb[1]) / 2, road.line).d < plan.half + 1.1)) return false;
+    if (!suburbDriveReaches(plan, parsed)) return false;
+    if (Math.abs(plan.garageAt - plan.doorAt) < 1.2) return false;
+    // Without aerial pavement, an inferred driveway is not drawn.
+    if (!evidence) return false;
+    let hits = 0, n = 0;
+    for (let i = 0; i <= 6; i++) {
+      const t = i / 6;
+      const x = plan.curb[0] + (plan.edge[0] - plan.curb[0]) * t;
+      const z = plan.curb[1] + (plan.edge[1] - plan.curb[1]) * t;
+      const la = evidence.lat - z / 110540;
+      const lo = evidence.lon + x / (111320 * Math.cos(evidence.lat * Math.PI / 180));
+      n++;
+      if (pavementSample(evidence.img as never, la, lo)) hits++;
+    }
+    return n > 0 && hits >= 3;
+  }).filter((plan, i, kept) => kept.slice(0, i).every((other) => driveGap(plan, other) >= 0.2));
+}
+
+function suburbDriveReaches(plan: DrivePlan, parsed: LiveParsed): boolean {
+  return Math.hypot(plan.edge[0] - plan.curb[0], plan.edge[1] - plan.curb[1]) > 1.1
+    && (parsed.roads.some((r) => r.service !== "driveway" && closestOnLine(plan.curb[0], plan.curb[1], r.line).d < r.width / 2 + 1.2)
+      || suburbBulbs(parsed).some((b) => Math.abs(Math.hypot(plan.curb[0] - b.x, plan.curb[1] - b.z) - b.r) < 0.8));
 }
 
 function stampDrives(parsed: LiveParsed, parts: Part[]): void {
@@ -1860,19 +1911,27 @@ function emitCurbJoins(
     for (const side of [-1, 1]) {
       const inner = side * (r.width / 2 + 0.18);
       const outer = side * (r.width / 2 + walk + 0.55);
-      for (const run of clipOffsetRibbon(r.line, Math.min(inner, outer), Math.max(inner, outer), () => false, 0.7)) {
-        emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, 0.06, COL.grass, LAYER.grass, () => false);
+      const clearOfBulb = (x: number, z: number) => suburbBulbs(parsed).some((bulb) => Math.hypot(x - bulb.x, z - bulb.z) < bulb.r + 2.6);
+      for (const run of clipOffsetRibbon(r.line, Math.min(inner, outer), Math.max(inner, outer), clearOfBulb, 0.7)) {
+        emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, 0.06, COL.grass, LAYER.grass, clearOfBulb);
       }
     }
   }
   for (const bulb of suburbBulbs(parsed)) {
-    const segs = 36;
-    for (let i = 0; i < segs; i++) {
-      const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
-      const c0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 1.55), bulb.z + Math.sin(a0) * (bulb.r + 1.55)];
-      const c1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 1.55), bulb.z + Math.sin(a1) * (bulb.r + 1.55)];
-      const s0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 2.35), bulb.z + Math.sin(a0) * (bulb.r + 2.35)];
-      const s1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 2.35), bulb.z + Math.sin(a1) * (bulb.r + 2.35)];
+    const shapeJoin = culdesacShape(bulb, parsed.roads);
+    const curb = shapeJoin ? [[shapeJoin.curb[0][0] - shapeJoin.dir[0] * 7, shapeJoin.curb[0][1] - shapeJoin.dir[1] * 7] as XY, ...shapeJoin.curb, [shapeJoin.curb[shapeJoin.curb.length - 1][0] - shapeJoin.dir[0] * 7, shapeJoin.curb[shapeJoin.curb.length - 1][1] - shapeJoin.dir[1] * 7] as XY] : [];
+    for (let i = 0; i < curb.length - 1; i++) {
+      const p0 = curb[i], p1 = curb[i + 1];
+      const mx = (p0[0] + p1[0]) / 2, mz = (p0[1] + p1[1]) / 2;
+      const dx = p1[0] - p0[0], dz = p1[1] - p0[1], L = Math.hypot(dx, dz) || 1;
+      let nx = dz / L, nz = -dx / L;
+      const outline = shapeJoin?.outline;
+      if (outline && pointInRing(mx + nx * 0.45, mz + nz * 0.45, outline)) { nx = -nx; nz = -nz; }
+      const c0: XY = [p0[0] + nx * 1.55, p0[1] + nz * 1.55];
+      const c1: XY = [p1[0] + nx * 1.55, p1[1] + nz * 1.55];
+      const s0: XY = [p0[0] + nx * 2.35, p0[1] + nz * 2.35];
+      const s1: XY = [p1[0] + nx * 2.35, p1[1] + nz * 2.35];
+      if (outline && (pointInRing(c0[0], c0[1], outline) || pointInRing(s0[0], s0[1], outline))) continue;
       const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + 0.06;
       upTri(sheet, c0, y(c0), s0, y(s0), c1, y(c1), COL.grass, LAYER.grass);
       upTri(sheet, s0, y(s0), s1, y(s1), c1, y(c1), COL.grass, LAYER.grass);
@@ -2001,30 +2060,43 @@ function emitWallWalks(
 
 function emitBulbs(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, drives: DrivePlan[]): void {
   for (const bulb of suburbBulbs(parsed)) {
-    const y = heightAt(elev, x0, z0, bulb.x, bulb.z) + ROAD_Z;
-    const segs = 36;
-    for (let i = 0; i < segs; i++) {
-      const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
-      const p0: XY = [bulb.x + Math.cos(a0) * bulb.r, bulb.z + Math.sin(a0) * bulb.r];
-      const p1: XY = [bulb.x + Math.cos(a1) * bulb.r, bulb.z + Math.sin(a1) * bulb.r];
-      upTri(sheet, [bulb.x, bulb.z], y, p0, y, p1, y, COL.road, LAYER.asphalt);
-      const midX = bulb.x + Math.cos((a0 + a1) / 2) * (bulb.r + 0.12);
-      const midZ = bulb.z + Math.sin((a0 + a1) / 2) * (bulb.r + 0.12);
-      if (drives.some((d) => closestOnLine(midX, midZ, [d.apron, d.curb, d.edge]).d < d.half + 0.18)) continue;
-      const c0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 0.24), bulb.z + Math.sin(a0) * (bulb.r + 0.24)];
-      const c1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 0.24), bulb.z + Math.sin(a1) * (bulb.r + 0.24)];
-      const yWalk = y - ROAD_Z + WALK_Z + 0.02;
-      upTri(sheet, p0, yWalk, c0, yWalk, p1, yWalk, COL.curb, LAYER.concrete);
-      upTri(sheet, c0, yWalk, c1, yWalk, p1, yWalk, COL.curb, LAYER.concrete);
-      sheet.tri(p0[0], y, p0[1], p1[0], y, p1[1], p1[0], yWalk, p1[1], COL.curb, LAYER.concrete);
-      sheet.tri(p0[0], y, p0[1], p1[0], yWalk, p1[1], p0[0], yWalk, p0[1], COL.curb, LAYER.concrete);
-      const s0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 1.55), bulb.z + Math.sin(a0) * (bulb.r + 1.55)];
-      const s1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 1.55), bulb.z + Math.sin(a1) * (bulb.r + 1.55)];
-      const walkX = bulb.x + Math.cos((a0 + a1) / 2) * (bulb.r + 0.9);
-      const walkZ = bulb.z + Math.sin((a0 + a1) / 2) * (bulb.r + 0.9);
-      if (drives.some((d) => closestOnLine(walkX, walkZ, [d.apron, d.curb, d.edge]).d < d.half + 0.22)) continue;
-      upTri(sheet, c0, yWalk, s0, yWalk, c1, yWalk, COL.walk, LAYER.concrete);
-      upTri(sheet, s0, yWalk, s1, yWalk, c1, yWalk, COL.walk, LAYER.concrete);
+    const shape = culdesacShape(bulb, parsed.roads);
+    const yAt = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + ROAD_Z;
+    if (shape && shape.outline.length >= 3) {
+      const tris = THREE.ShapeUtils.triangulateShape(shape.outline.map((p) => new THREE.Vector2(p[0], p[1])), []);
+      for (const t of tris) {
+        const a = shape.outline[t[0]], b = shape.outline[t[1]], c = shape.outline[t[2]];
+        upTri(sheet, a, yAt(a), b, yAt(b), c, yAt(c), COL.road, LAYER.asphalt);
+      }
+    } else {
+      const y = yAt([bulb.x, bulb.z]);
+      for (let i = 0; i < 36; i++) {
+        const a0 = (i / 36) * Math.PI * 2, a1 = ((i + 1) / 36) * Math.PI * 2;
+        upTri(sheet, [bulb.x, bulb.z], y, [bulb.x + Math.cos(a0) * bulb.r, bulb.z + Math.sin(a0) * bulb.r], y, [bulb.x + Math.cos(a1) * bulb.r, bulb.z + Math.sin(a1) * bulb.r], y, COL.road, LAYER.asphalt);
+      }
+    }
+    const curb = shape ? [[shape.curb[0][0] - shape.dir[0] * 7, shape.curb[0][1] - shape.dir[1] * 7] as XY, ...shape.curb, [shape.curb[shape.curb.length - 1][0] - shape.dir[0] * 7, shape.curb[shape.curb.length - 1][1] - shape.dir[1] * 7] as XY] : [];
+    for (let i = 0; i < curb.length - 1; i++) {
+      const p0 = curb[i], p1 = curb[i + 1];
+      const mx = (p0[0] + p1[0]) / 2, mz = (p0[1] + p1[1]) / 2;
+      if (drives.some((d) => closestOnLine(mx, mz, [d.apron, d.curb, d.edge]).d < d.half + 0.18)) continue;
+      const dx = p1[0] - p0[0], dz = p1[1] - p0[1], L = Math.hypot(dx, dz) || 1;
+      let nx = dz / L, nz = -dx / L;
+      if (shape && pointInRing(mx + nx * 0.45, mz + nz * 0.45, shape.outline)) { nx = -nx; nz = -nz; }
+      const c0: XY = [p0[0] + nx * 0.24, p0[1] + nz * 0.24];
+      const c1: XY = [p1[0] + nx * 0.24, p1[1] + nz * 0.24];
+      const y0 = yAt(p0), y1 = yAt(p1);
+      const yWalk0 = y0 - ROAD_Z + WALK_Z + 0.02, yWalk1 = y1 - ROAD_Z + WALK_Z + 0.02;
+      upTri(sheet, p0, yWalk0, c0, yWalk0, p1, yWalk1, COL.curb, LAYER.concrete);
+      upTri(sheet, c0, yWalk0, c1, yWalk1, p1, yWalk1, COL.curb, LAYER.concrete);
+      sheet.tri(p0[0], y0, p0[1], p1[0], y1, p1[1], p1[0], yWalk1, p1[1], COL.curb, LAYER.concrete);
+      sheet.tri(p0[0], y0, p0[1], p1[0], yWalk1, p1[1], p0[0], yWalk0, p0[1], COL.curb, LAYER.concrete);
+      const s0: XY = [p0[0] + nx * 1.55, p0[1] + nz * 1.55];
+      const s1: XY = [p1[0] + nx * 1.55, p1[1] + nz * 1.55];
+      if (shape && (pointInRing(c0[0], c0[1], shape.outline) || pointInRing(s0[0], s0[1], shape.outline))) continue;
+      if (drives.some((d) => closestOnLine(mx + nx * 0.9, mz + nz * 0.9, [d.apron, d.curb, d.edge]).d < d.half + 0.22)) continue;
+      upTri(sheet, c0, yWalk0, s0, yWalk0, c1, yWalk1, COL.walk, LAYER.concrete);
+      upTri(sheet, s0, yWalk0, s1, yWalk1, c1, yWalk1, COL.walk, LAYER.concrete);
     }
   }
 }

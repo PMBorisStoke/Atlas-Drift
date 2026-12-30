@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import glob
 import json
 import os
@@ -48,7 +49,7 @@ def furniture_of(folder):
 
 
 def check_town(folder):
-    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house", "shop_float", "shop_trunc", "retail_garage", "shop_bay", "steps_missing", "mesh_hole", "sky_tri", "shop_overlap", "retail_grass", "retail_storey", "tree_clip", "pole_clip")}
+    issues = {k: 0 for k in ("inverted", "open", "nan", "degenerate", "floating", "party0_skip", "onroad", "walk_on_road", "drive_short", "drive_overlap", "drive_no_garage", "flat_house", "shop_float", "shop_trunc", "retail_garage", "shop_bay", "steps_missing", "mesh_hole", "sky_tri", "shop_overlap", "retail_grass", "retail_storey", "tree_clip", "pole_clip", "culdesac")}
     buildings = 0
     tiles = sorted(glob.glob(os.path.join(folder, "t", "*.bin")))
     if not tiles:
@@ -267,6 +268,7 @@ def check_town(folder):
     issues["retail_grass"] += check_retail_pavement(folder, house_parts, furn)
     issues["tree_clip"] += check_tree_clip(folder, house_parts)
     issues["pole_clip"] += check_pole_clip(posts, house_parts)
+    issues["culdesac"] += check_culdesac(folder, furn)
     return buildings, issues, len(posts)
 
 
@@ -325,6 +327,83 @@ def load_tile(path):
                         v[j, k] += v[j, k - 1]
             arrays[name] = v
     return head["meta"], arrays
+
+
+def check_culdesac(folder, furn):
+    """Cul-de-sac asphalt stays continuous, and curbs do not cross the incoming throat."""
+    bulbs = furn.get("bulbs") or []
+    if not bulbs:
+        return 0
+    roads = paved_mesh(folder)
+    curbs = curb_mesh(folder)
+    bad = 0
+    for bulb in bulbs:
+        x, z, r = float(bulb["x"]), float(bulb["z"]), float(bulb.get("r") or 12.8)
+        dx, dz = float(bulb.get("dx") or 0), float(bulb.get("dz") or -1)
+        span = (dx * dx + dz * dz) ** 0.5 or 1
+        dx, dz = dx / span, dz / span
+        # The throat is the side where the street continues past the bulb.
+        if not near_pavement(x - dx * (r + 3.0), z - dz * (r + 3.0), roads, 1.6) and near_pavement(x + dx * (r + 3.0), z + dz * (r + 3.0), roads, 1.6):
+            dx, dz = -dx, -dz
+        throat = (x - dx * min(4.0, r * 0.35), z - dz * min(4.0, r * 0.35))
+        if not near_pavement(x, z, roads, 1.4) or not near_pavement(throat[0], throat[1], roads, 1.4):
+            bad += 1
+        half = 3.4
+        for tri in _near_tris(curbs, throat[0], throat[1], 8):
+            cx = sum(p[0] for p in tri) / 3
+            cz = sum(p[1] for p in tri) / 3
+            along = (cx - x) * dx + (cz - z) * dz
+            lat = abs((cx - x) * -dz + (cz - z) * dx)
+            # Edge curbs sit near half-width. A throat crossing runs through the carriageway.
+            if along < r * 0.15 and along > -r - 1.2 and lat < 1.0:
+                bad += 1
+                break
+    return bad
+
+
+def curb_mesh(folder):
+    buckets = {}
+    for path in sorted(glob.glob(os.path.join(folder, "t", "*.bin"))):
+        meta, arrays = load_tile(path)
+        if "p" not in arrays or "i" not in arrays or "a" not in arrays:
+            continue
+        p = arrays["p"]
+        idx = arrays["i"]
+        attr = arrays["a"]
+        if getattr(idx, "ndim", 1) == 2:
+            idx = idx[0]
+        for name, ox, oz, v0, vn, i0, ni in meta.get("ground") or []:
+            if name != "ground":
+                continue
+            for t in range(i0, i0 + ni, 3):
+                ids = [int(idx[t]), int(idx[t + 1]), int(idx[t + 2])]
+                layer = int(attr[4][ids[0]]) if getattr(attr, "ndim", 1) == 2 else 0
+                if layer != 6:
+                    continue
+                # Curbs are the raised concrete lip. Sidewalk slabs share the layer and can slope with the hill.
+                rgb = [int(attr[k][ids[0]]) for k in range(3)] if getattr(attr, "ndim", 1) == 2 else [0, 0, 0]
+                if abs(rgb[0] - 172) > 8 or abs(rgb[1] - 168) > 8 or abs(rgb[2] - 157) > 8:
+                    continue
+                tri = [(ox + p[0][i] / 100.0, oz + p[2][i] / 100.0) for i in ids]
+                ys = [p[1][i] / 100.0 for i in ids]
+                span = max(ys) - min(ys)
+                edge = max(math.hypot(tri[i][0] - tri[(i + 1) % 3][0], tri[i][1] - tri[(i + 1) % 3][1]) for i in range(3))
+                if span < 0.04 or edge > 1.4:
+                    continue
+                cx = sum(q[0] for q in tri) / 3
+                cz = sum(q[1] for q in tri) / 3
+                buckets.setdefault((int(cx // 8), int(cz // 8)), []).append(tri)
+    return buckets
+
+
+def _near_tris(buckets, x, z, reach):
+    bx, bz = int(x // 8), int(z // 8)
+    out = []
+    span = int(reach // 8) + 1
+    for dx in range(-span, span + 1):
+        for dz in range(-span, span + 1):
+            out.extend(buckets.get((bx + dx, bz + dz), []))
+    return out
 
 
 def check_party_walls(buildings):

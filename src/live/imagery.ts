@@ -71,6 +71,17 @@ export function sampleGround(img: Raster, lat: number, lon: number): [number, nu
   return sampleRgb(img, lat, lon);
 }
 
+/** Grey pavement in an aerial sample. Photos are never drawn; this only sizes a cul-de-sac. */
+export function pavementSample(img: Raster, lat: number, lon: number): boolean {
+  const rgb = sampleRgb(img, lat, lon);
+  if (!rgb) return false;
+  const [r, g, b] = rgb;
+  const lum = r * 0.3 + g * 0.59 + b * 0.11;
+  if (lum < 38 || lum > 172) return false;
+  if (g > r + 10 && g > b + 6) return false;
+  return Math.max(r, g, b) - Math.min(r, g, b) < 34;
+}
+
 export function applyRoofColours(buildings: LiveBuilding[], img: Raster, lat0: number, lon0: number): number {
   let n = 0;
   for (const b of buildings) {

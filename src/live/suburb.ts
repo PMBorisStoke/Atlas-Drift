@@ -20,6 +20,9 @@ export interface Bulb {
   x: number;
   z: number;
   r: number;
+  /** Unit direction from the incoming street into the bulb. */
+  dx?: number;
+  dz?: number;
 }
 
 export interface DrivePlan {
@@ -59,17 +62,48 @@ export function bulbsFor(roads: SuburbRoad[], circles: { x: number; z: number; r
   const streets = roads.filter(driveableRoad);
   const bulbs: Bulb[] = circles
     .filter((c) => streets.some((road) => closestOnLine(c.x, c.z, road.line).d < 4.5))
-    .map((c) => ({ x: c.x, z: c.z, r: c.r && c.r > 6 ? c.r : 12.8 }));
+    .map((c) => ({ x: c.x, z: c.z, r: clampRadius(c.r && c.r > 6 ? c.r : 12.8) }));
   for (const road of streets) {
     if (road.kind !== "residential" && road.kind !== "living_street") continue;
     for (const end of [road.line[0], road.line[road.line.length - 1]]) {
-      const junction = streets.some((other) => other !== road && closestOnLine(end[0], end[1], other.line).d < 2.4);
+      const junction = roads.some((other) => other !== road && DRIVEABLE.has(other.kind) && other.service !== "driveway" && closestOnLine(end[0], end[1], other.line).d < 2.4);
       if (junction) continue;
       if (bulbs.some((b) => Math.hypot(b.x - end[0], b.z - end[1]) < 8)) continue;
-      bulbs.push({ x: end[0], z: end[1], r: Math.max(11.2, road.width * 1.7) });
+      bulbs.push({ x: end[0], z: end[1], r: clampRadius(Math.max(11.2, road.width * 1.7)) });
     }
   }
+  for (const bulb of bulbs) {
+    const approach = bulbApproach(bulb, roads);
+    if (approach) { bulb.dx = approach.dir[0]; bulb.dz = approach.dir[1]; }
+  }
   return bulbs;
+}
+
+/** Fit a turning bulb to pavement pixels. Falls back to the suburban default when the sample is weak. */
+export function fitBulbFromPavement(
+  bulb: Bulb,
+  pavementAt: (x: number, z: number) => boolean,
+): Bulb {
+  const hits: XY[] = [];
+  for (let z = bulb.z - 18; z <= bulb.z + 18; z += 0.9) {
+    for (let x = bulb.x - 18; x <= bulb.x + 18; x += 0.9) {
+      if ((x - bulb.x) ** 2 + (z - bulb.z) ** 2 > 18 * 18) continue;
+      if (pavementAt(x, z)) hits.push([x, z]);
+    }
+  }
+  if (hits.length < 36) return bulb;
+  // Keep the blob connected to the mapped node so a nearby driveway is not mistaken for the bulb.
+  const seed = hits.reduce((best, p) => Math.hypot(p[0] - bulb.x, p[1] - bulb.z) < Math.hypot(best[0] - bulb.x, best[1] - bulb.z) ? p : best, hits[0]);
+  if (Math.hypot(seed[0] - bulb.x, seed[1] - bulb.z) > 5) return bulb;
+  const blob = hits.filter((p) => Math.hypot(p[0] - seed[0], p[1] - seed[1]) < 16);
+  if (blob.length < 36) return bulb;
+  const cx = blob.reduce((n, p) => n + p[0], 0) / blob.length;
+  const cz = blob.reduce((n, p) => n + p[1], 0) / blob.length;
+  const radius = clampRadius(Math.sqrt(blob.length * 0.9 * 0.9 / Math.PI));
+  let ox = cx - bulb.x, oz = cz - bulb.z;
+  const off = Math.hypot(ox, oz);
+  if (off > 4) { ox *= 4 / off; oz *= 4 / off; }
+  return { ...bulb, x: bulb.x + ox, z: bulb.z + oz, r: radius };
 }
 
 export function curbTarget(edge: XY, roads: SuburbRoad[], bulbs: Bulb[]): { curb: XY; apron: XY; road?: SuburbRoad; d: number } | null {
@@ -262,6 +296,135 @@ export function driveReachesCurb(plan: DrivePlan, roads: SuburbRoad[], bulbs: Bu
 /** WallPen measures openings from the wall end; driveway plans measure from the wall start. */
 export function facadeAlong(len: number, fromStart: number): number {
   return Math.max(0.7, Math.min(len - 0.7, len - fromStart));
+}
+
+function clampRadius(r: number): number {
+  return Math.max(7, Math.min(15, r));
+}
+
+function norm(x: number, z: number): XY {
+  const L = Math.hypot(x, z) || 1;
+  return [x / L, z / L];
+}
+
+/** Incoming street for a bulb, with a unit direction pointing into the turnaround. */
+export function bulbApproach(bulb: Bulb, roads: SuburbRoad[]): { road: SuburbRoad; dir: XY; width: number } | null {
+  let best: { road: SuburbRoad; dir: XY; width: number; d: number } | null = null;
+  for (const road of roads) {
+    if (!driveableRoad(road)) continue;
+    const hit = closestOnLine(bulb.x, bulb.z, road.line);
+    if (hit.d > Math.max(6, bulb.r)) continue;
+    const end0 = road.line[0], end1 = road.line[road.line.length - 1];
+    const atEnd = Math.min(Math.hypot(end0[0] - bulb.x, end0[1] - bulb.z), Math.hypot(end1[0] - bulb.x, end1[1] - bulb.z)) < bulb.r + 2.5;
+    if (!atEnd && hit.d > 4.5) continue;
+    const dir = norm(bulb.x - (bulb.x - hit.tx * 4), bulb.z - (bulb.z - hit.tz * 4));
+    // Prefer the tangent that points from the road body into the bulb.
+    const toward: XY = Math.hypot(end1[0] - bulb.x, end1[1] - bulb.z) < Math.hypot(end0[0] - bulb.x, end0[1] - bulb.z)
+      ? norm(end1[0] - road.line[road.line.length - 2][0], end1[1] - road.line[road.line.length - 2][1])
+      : norm(end0[0] - road.line[1][0], end0[1] - road.line[1][1]);
+    const use = atEnd ? toward : dir;
+    if (!best || hit.d < best.d) best = { road, dir: use, width: road.width, d: hit.d };
+  }
+  return best ? { road: best.road, dir: best.dir, width: best.width } : null;
+}
+
+function lineCircle(origin: XY, dir: XY, center: XY, radius: number): XY[] {
+  const fx = origin[0] - center[0], fz = origin[1] - center[1];
+  const b = 2 * (fx * dir[0] + fz * dir[1]);
+  const c = fx * fx + fz * fz - radius * radius;
+  const disc = b * b - 4 * c;
+  if (disc < 0) return [];
+  const s = Math.sqrt(disc);
+  return [(-b - s) / 2, (-b + s) / 2].map((t) => [origin[0] + dir[0] * t, origin[1] + dir[1] * t] as XY);
+}
+
+function arcPoints(cx: number, cz: number, r: number, a0: number, a1: number, ccw: boolean, step = 0.28): XY[] {
+  let sweep = a1 - a0;
+  if (ccw) { while (sweep <= 0) sweep += Math.PI * 2; }
+  else { while (sweep >= 0) sweep -= Math.PI * 2; }
+  const n = Math.max(2, Math.ceil(Math.abs(sweep) * r / step));
+  const pts: XY[] = [];
+  for (let i = 0; i <= n; i++) {
+    const a = a0 + sweep * (i / n);
+    pts.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r]);
+  }
+  return pts;
+}
+
+/** Shorter arc between two angles. Neck fillets must not take the long way around. */
+function minorArc(cx: number, cz: number, r: number, a0: number, a1: number, step = 0.28): XY[] {
+  let sweep = a1 - a0;
+  while (sweep > Math.PI) sweep -= Math.PI * 2;
+  while (sweep < -Math.PI) sweep += Math.PI * 2;
+  const n = Math.max(2, Math.ceil(Math.abs(sweep) * r / step));
+  const pts: XY[] = [];
+  for (let i = 0; i <= n; i++) {
+    const a = a0 + sweep * (i / n);
+    pts.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r]);
+  }
+  return pts;
+}
+
+export interface CuldesacShape {
+  outline: XY[];
+  curb: XY[];
+  dir: XY;
+  width: number;
+}
+
+/** One asphalt outline: straight street, reverse-curve neck fillets, then the bulb. */
+export function culdesacShape(bulb: Bulb, roads: SuburbRoad[]): CuldesacShape | null {
+  const approach = bulbApproach(bulb, roads);
+  if (!approach) return null;
+  const dir = approach.dir;
+  const w = Math.max(1.7, approach.width / 2);
+  const R = bulb.r;
+  if (R < w + 1.2) return null;
+  const F = Math.max(4.2, Math.min(8.5, R - w + 0.8));
+  const left: XY = [-dir[1], dir[0]];
+  const fillets: { road: XY; bulb: XY; center: XY; side: number }[] = [];
+  for (const side of [1, -1]) {
+    const origin: XY = [bulb.x + left[0] * side * (w + F) - dir[0] * (R + F + 8), bulb.z + left[1] * side * (w + F) - dir[1] * (R + F + 8)];
+    const hits = lineCircle(origin, dir, [bulb.x, bulb.z], R + F);
+    if (!hits.length) return null;
+    // Upstream centre: the hit farther back along the incoming street.
+    hits.sort((a, b) => ((a[0] - bulb.x) * dir[0] + (a[1] - bulb.z) * dir[1]) - ((b[0] - bulb.x) * dir[0] + (b[1] - bulb.z) * dir[1]));
+    const center = hits[0];
+    const roadPt: XY = [center[0] - left[0] * side * F, center[1] - left[1] * side * F];
+    const vx = center[0] - bulb.x, vz = center[1] - bulb.z, L = Math.hypot(vx, vz) || 1;
+    const bulbPt: XY = [bulb.x + vx / L * R, bulb.z + vz / L * R];
+    fillets.push({ road: roadPt, bulb: bulbPt, center, side });
+  }
+  const [Lft, Rgt] = fillets;
+  const back = R + F + 6;
+  const leftBack: XY = [Lft.road[0] - dir[0] * back, Lft.road[1] - dir[1] * back];
+  const rightBack: XY = [Rgt.road[0] - dir[0] * back, Rgt.road[1] - dir[1] * back];
+  const leftArc = minorArc(Lft.center[0], Lft.center[1], F, Math.atan2(Lft.road[1] - Lft.center[1], Lft.road[0] - Lft.center[0]), Math.atan2(Lft.bulb[1] - Lft.center[1], Lft.bulb[0] - Lft.center[0]));
+  const rightArc = minorArc(Rgt.center[0], Rgt.center[1], F, Math.atan2(Rgt.bulb[1] - Rgt.center[1], Rgt.bulb[0] - Rgt.center[0]), Math.atan2(Rgt.road[1] - Rgt.center[1], Rgt.road[0] - Rgt.center[0]));
+  const aL = Math.atan2(Lft.bulb[1] - bulb.z, Lft.bulb[0] - bulb.x);
+  const aR = Math.atan2(Rgt.bulb[1] - bulb.z, Rgt.bulb[0] - bulb.x);
+  // Keep the long arc around the back of the bulb, not the throat facing the street.
+  const midA = (a0: number, a1: number, ccw: boolean) => {
+    let sweep = a1 - a0;
+    if (ccw) { while (sweep <= 0) sweep += Math.PI * 2; } else { while (sweep >= 0) sweep -= Math.PI * 2; }
+    return a0 + sweep / 2;
+  };
+  const farCcw = Math.cos(midA(aL, aR, true)) * dir[0] + Math.sin(midA(aL, aR, true)) * dir[1];
+  const bulbArc = arcPoints(bulb.x, bulb.z, R, aL, aR, farCcw >= 0);
+  const curb = [...leftArc, ...bulbArc.slice(1), ...rightArc.slice(1)];
+  const outline = [leftBack, ...curb, rightBack];
+  return { outline, curb, dir, width: approach.width };
+}
+
+/** True where a street curb or sidewalk would cut across the cul-de-sac throat. */
+export function inCuldesacThroat(x: number, z: number, bulb: Bulb, roads: SuburbRoad[]): boolean {
+  const shape = culdesacShape(bulb, roads);
+  const dir = shape?.dir ?? (bulb.dx != null && bulb.dz != null ? [bulb.dx, bulb.dz] as XY : null);
+  if (!dir) return Math.hypot(x - bulb.x, z - bulb.z) < bulb.r + 0.4;
+  const along = (x - bulb.x) * dir[0] + (z - bulb.z) * dir[1];
+  const lat = Math.abs((x - bulb.x) * -dir[1] + (z - bulb.z) * dir[0]);
+  const half = (shape?.width ?? 7.3) / 2;
+  return along < bulb.r * 0.15 && along > -bulb.r - 1.5 && lat < half + 0.55;
 }
 
 export function bulbRing(bulb: Bulb, radius: number, segs = 36): XY[] {
