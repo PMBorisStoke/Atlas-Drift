@@ -18,15 +18,13 @@ export async function fetchFacadeCues(lat: number, lon: number): Promise<{ cues:
   const src: string[] = [];
   const cues: FacadeCue[] = [];
   const dLat = 0.0046, dLon = 0.0052 / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
-  const [pano, karta, commons, trail] = await Promise.all([
-    panoramax(lon - dLon, lat - dLat, lon + dLon, lat + dLat),
-    kartaview(lat, lon),
-    wikimedia(lat, lon),
-    opentrailview(lat, lon),
-  ]);
+  const pano = await panoramax(lon - dLon, lat - dLat, lon + dLon, lat + dLat);
   if (pano.length) { cues.push(...pano); src.push("Panoramax"); }
+  const karta = await kartaview(lat, lon);
   if (karta.length) { cues.push(...karta); src.push("KartaView"); }
+  const commons = await wikimedia(lat, lon);
   if (commons.length) { cues.push(...commons); src.push("Wikimedia Commons"); }
+  const trail = await opentrailview(lat, lon);
   if (trail.length) { cues.push(...trail); src.push("OpenTrailView"); }
   return { cues, src };
 }
@@ -34,7 +32,7 @@ export async function fetchFacadeCues(lat: number, lon: number): Promise<{ cues:
 async function opentrailview(lat: number, lon: number): Promise<FacadeCue[]> {
   try {
     const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 3000);
+    const t = setTimeout(() => ctrl.abort(), 8000);
     const r = await fetch(`https://www.opentrailview.org/panorama/nearby/${lon}/${lat}/8`, { signal: ctrl.signal, mode: "cors" });
     clearTimeout(t);
     if (!r.ok) return [];
@@ -58,7 +56,7 @@ async function panoramax(west: number, south: number, east: number, north: numbe
   for (const api of apis) {
     try {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 3000);
+      const t = setTimeout(() => ctrl.abort(), 10000);
       const r = await fetch(`${api}/search?bbox=${west},${south},${east},${north}&limit=18`, { signal: ctrl.signal, mode: "cors" });
       clearTimeout(t);
       if (!r.ok) continue;
@@ -84,7 +82,7 @@ async function kartaview(lat: number, lon: number): Promise<FacadeCue[]> {
   for (const [plat0, plon0] of spots) {
     try {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 3000);
+      const t = setTimeout(() => ctrl.abort(), 10000);
       const r = await fetch(`https://api.kartaview.org/2.0/photo/?lat=${plat0}&lng=${plon0}&zoomLevel=16&radius=320`, { signal: ctrl.signal });
       clearTimeout(t);
       if (!r.ok) continue;
@@ -119,7 +117,7 @@ async function wikimedia(lat: number, lon: number): Promise<FacadeCue[]> {
         prop: "imageinfo|coordinates", iiprop: "url|mime", iiurlwidth: "320",
       });
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 3000);
+      const t = setTimeout(() => ctrl.abort(), 12000);
       const r = await fetch(`https://commons.wikimedia.org/w/api.php?${q}`, { signal: ctrl.signal });
       clearTimeout(t);
       if (!r.ok) continue;
@@ -142,7 +140,7 @@ async function wikimedia(lat: number, lon: number): Promise<FacadeCue[]> {
 }
 
 async function sampleFacade(url: string, lat: number, lon: number, src: string): Promise<FacadeCue | null> {
-  const img = await fetchRaster(url, lon, lat, lon, lat, 3000);
+  const img = await fetchRaster(url, lon, lat, lon, lat, 10000);
   if (!img) return null;
   const look = readFacade(img);
   if (!look) return null;

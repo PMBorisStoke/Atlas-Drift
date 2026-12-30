@@ -47,8 +47,8 @@ export async function fetchCover(west: number, south: number, east: number, nort
   const landUrl = `${LAND_WMS}?service=WMS&version=1.1.1&request=GetMap&layers=NLCD_2021_Land_Cover_L48&styles=&bbox=${west},${south},${east},${north}&width=${size}&height=${size}&srs=EPSG:4326&format=image/png`;
   const canopyUrl = `${CANOPY_WMS}?service=WMS&version=1.1.1&request=GetMap&layers=mrlc_display:nlcd_tcc_conus_2021_v2021-4&styles=&bbox=${west},${south},${east},${north}&width=${size}&height=${size}&srs=EPSG:4326&format=image/png`;
   const [land, canopy] = await Promise.all([
-    fetchRaster(landUrl, west, south, east, north, 3000),
-    fetchRaster(canopyUrl, west, south, east, north, 3000),
+    fetchRaster(landUrl, west, south, east, north, 16000),
+    fetchRaster(canopyUrl, west, south, east, north, 16000),
   ]);
   return {
     land, canopy,

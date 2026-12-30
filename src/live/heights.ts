@@ -7,7 +7,6 @@ import { centroid, orient, pointInRing, signedArea, type XY } from "./geom";
 import type { LiveBuilding, LiveParsed } from "./osm";
 import { classFromOverture, colourHex } from "./attrs";
 import { lookOfRegion } from "./region";
-import { NET_MS, timedFetch } from "./net";
 
 export interface HeightHit {
   lon: number;
@@ -146,7 +145,7 @@ async function readCollection(release: string, kind: string, columns: string[], 
 }
 
 async function readRows(url: string, columns: string[], west: number, south: number, east: number, north: number, part: boolean): Promise<HeightHit[]> {
-  const file = await asyncBufferFromUrl({ url, fetch: timedFetch(NET_MS) });
+  const file = await asyncBufferFromUrl({ url });
   const meta = await parquetMetadataAsync(file);
   const groups: number[] = [];
   for (let i = 0; i < meta.row_groups.length; i++) {
@@ -205,6 +204,13 @@ function ringOf(geom: unknown): XY[] {
 }
 
 async function getJson(url: string): Promise<any> {
-  const { fetchJson } = await import("./net");
-  return fetchJson(url, {}, NET_MS);
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, mode: "cors" });
+    if (!r.ok) throw new Error(String(r.status));
+    return await r.json();
+  } finally {
+    clearTimeout(t);
+  }
 }

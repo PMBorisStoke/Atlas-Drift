@@ -9,26 +9,15 @@ const NAIP = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImage
 const USDA = "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage";
 
 export async function fetchAerial(west: number, south: number, east: number, north: number): Promise<{ img: Raster; src: string } | null> {
-  const { cached, raceOk, NET_MS } = await import("./net");
-  const { sourceKey } = await import("./cache");
-  return cached(sourceKey("aerial", [west, south, east, north]), async () => {
-    const size = 512;
-    const q = `bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${size},${size}&format=jpg&f=image`;
-    return raceOk([
-      async () => {
-        const img = await fetchRaster(`${USDA}?${q}`, west, south, east, north, NET_MS);
-        return img ? { img, src: "USDA NAIP" } : null;
-      },
-      async () => {
-        const img = await fetchRaster(`${NAIP}?${q}`, west, south, east, north, NET_MS);
-        return img ? { img, src: "USGS NAIP" } : null;
-      },
-      async () => {
-        const img = await fetchRaster(`${USGS}?${q}`, west, south, east, north, NET_MS);
-        return img ? { img, src: "USGS Imagery" } : null;
-      },
-    ]);
-  }, (v) => !!v);
+  const size = 512;
+  const q = `bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${size},${size}&format=jpg&f=image`;
+  const usda = await fetchRaster(`${USDA}?${q}`, west, south, east, north, 12000);
+  if (usda) return { img: usda, src: "USDA NAIP" };
+  const a = await fetchRaster(`${NAIP}?${q}`, west, south, east, north, 14000);
+  if (a) return { img: a, src: "USGS NAIP" };
+  const b = await fetchRaster(`${USGS}?${q}`, west, south, east, north, 14000);
+  if (b) return { img: b, src: "USGS Imagery" };
+  return null;
 }
 
 /** Green canopy score from NAIP, 0–100. Used only as a tree hint, never as a texture. */
