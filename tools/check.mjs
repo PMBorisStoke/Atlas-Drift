@@ -28,7 +28,7 @@ async function open(opts) {
   await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 });
   return p;
 }
-for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", devices["iPhone 13 landscape"]]]) {
+for (const [name, dev] of process.argv[3] === "desktop" ? [] : [["portrait", devices["iPhone 13"]], ["landscape", devices["iPhone 13 landscape"]]]) {
   const p = await open({ ...dev, deviceScaleFactor: 1 });
   console.log(name, "first view needed", (sent / 1e6).toFixed(2), "MB");
   const { width: W, height: H } = p.viewportSize();
@@ -96,9 +96,9 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   ok("desktop: mouse looks", Math.abs((await where(p)).h - d.h) > 0.05);
   await p.keyboard.press("KeyF");
   const from = await p.evaluate(() => ({ x: atlasCar.x, z: atlasCar.z }));
-  await p.keyboard.down("KeyW"); await p.waitForTimeout(4000); await p.keyboard.up("KeyW");
+  await p.keyboard.down("KeyW"); await p.waitForFunction((f) => Math.hypot(atlasCar.x - f.x, atlasCar.z - f.z) > 2, from, { timeout: 30000 }).catch(() => {}); await p.keyboard.up("KeyW");
   const went = await p.evaluate((f) => Math.hypot(atlasCar.x - f.x, atlasCar.z - f.z), from);
-  ok("desktop: F gets the car and it drives", went > 1, `${went.toFixed(1)} m`);
+  ok("desktop: F gets the car and it drives", went > 2, `${went.toFixed(1)} m`);
   await p.screenshot({ path: `${out}/desktop.jpg`, type: "jpeg", quality: 85 });
 }
 await b.close();
