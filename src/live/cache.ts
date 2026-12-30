@@ -3,7 +3,7 @@
 const DB = "atlas-drift-live";
 const TILES = "tiles";
 const SOURCES = "sources";
-const VER = 114;
+const VER = 116;
 const MAX_AGE = 1000 * 60 * 60 * 24 * 14;
 
 export interface CachedLive {
