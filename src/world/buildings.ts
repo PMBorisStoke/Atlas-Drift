@@ -283,7 +283,7 @@ function style(s: Solid): Look {
   const glass = mat.includes("glass");
   const metal = mat.includes("metal") || mat.includes("steel") || mat.includes("tin");
   const concrete = mat.includes("concrete") || mat.includes("cement");
-  const brick = !adobe && !glass && !metal && (mat.includes("brick") || (!mat && (brickLook || (region?.wallMats[0] === "brick" && h(1) < 0.62) || big && brickLook)));
+  const brick = GETTYSBURG ? big || h(1) < (s.town ? 0.68 : 0.36) : !adobe && !glass && !metal && (mat.includes("brick") || (!mat && (brickLook || (region?.wallMats[0] === "brick" && h(1) < 0.62) || big && brickLook)));
   const stone = !glass && !metal && (mat.includes("stone") || mat.includes("lime") || (!mat && region?.wallMats.includes("stone") && h(14) < 0.22));
   const wood = !glass && !metal && !concrete && (mat.includes("wood") || mat.includes("clap") || mat.includes("timber") || (!brick && !adobe && !stone && !mat && (LOOK === "clapboard" || region?.wallMats[0] === "wood")));
   const trim = finish(Mat.Plain, brick ? pick(TRIMS, h(2)) : "#eeebe2");
@@ -363,7 +363,8 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
       }
       const last = bands.length ? bands[bands.length - 1].y1 : body;
       pen.rect(0, last, len, body, look.wall);
-      if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop" || o.kind === "door")) {
+      if (GETTYSBURG && !spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
+      if (!GETTYSBURG && !spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop" || o.kind === "door")) {
         // One canopy per entrance. A single awning across a long retail wall reads as a beam into the sky.
         const band = shopSignBand(floor, body, s.part.n);
         const yAwning = Math.min(band.y0 - 0.08, floor + 2.92);

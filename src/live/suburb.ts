@@ -217,6 +217,12 @@ export function driveGap(a: DrivePlan, b: DrivePlan): number {
   return best - (a.half + 0.72) - (b.half + 0.72);
 }
 
+/** A quick test that settles most pairs: their middles are too far apart for the drives to come near each other. */
+function farApart(a: DrivePlan, b: DrivePlan): boolean {
+  const reach = (p: DrivePlan) => Math.hypot(p.apron[0] - p.edge[0], p.apron[1] - p.edge[1]) / 2 + p.half + 0.72;
+  return Math.hypot(a.apron[0] + a.edge[0] - b.apron[0] - b.edge[0], a.apron[1] + a.edge[1] - b.apron[1] - b.edge[1]) / 2 - reach(a) - reach(b) > 0.36;
+}
+
 export function planDrives(houses: SuburbHouse[], roads: SuburbRoad[], bulbs: Bulb[]): DrivePlan[] {
   const plans: DrivePlan[] = [];
   for (const house of houses) {
@@ -226,7 +232,7 @@ export function planDrives(houses: SuburbHouse[], roads: SuburbRoad[], bulbs: Bu
   for (let pass = 0; pass < 8; pass++) {
     for (let i = 0; i < plans.length; i++) {
       for (let j = i + 1; j < plans.length; j++) {
-        if (driveGap(plans[i], plans[j]) >= 0.35) continue;
+        if (farApart(plans[i], plans[j]) || driveGap(plans[i], plans[j]) >= 0.35) continue;
         const house = houses.find((h) => h.id === plans[j].id);
         if (!house) continue;
         const ring = orient(house.ring, true);
@@ -242,7 +248,7 @@ export function planDrives(houses: SuburbHouse[], roads: SuburbRoad[], bulbs: Bu
   }
   for (let i = 0; i < plans.length; i++) {
     for (let j = i + 1; j < plans.length; j++) {
-      if (driveGap(plans[i], plans[j]) >= 0.35) continue;
+      if (farApart(plans[i], plans[j]) || driveGap(plans[i], plans[j]) >= 0.35) continue;
       plans[i] = { ...plans[i], half: Math.max(1.05, Math.min(plans[i].half, 1.15)) };
       plans[j] = { ...plans[j], half: Math.max(1.05, Math.min(plans[j].half, 1.15)) };
     }
@@ -373,7 +379,17 @@ export interface CuldesacShape {
 }
 
 /** One asphalt outline: straight street, reverse-curve neck fillets, then the bulb. */
+const shapes = new WeakMap<SuburbRoad[], Map<string, CuldesacShape | null>>();
 export function culdesacShape(bulb: Bulb, roads: SuburbRoad[]): CuldesacShape | null {
+  let known = shapes.get(roads);
+  if (!known) shapes.set(roads, (known = new Map()));
+  const id = `${bulb.x},${bulb.z},${bulb.r}`;
+  let shape = known.get(id);
+  if (shape === undefined) known.set(id, (shape = makeCuldesac(bulb, roads)));
+  return shape;
+}
+
+function makeCuldesac(bulb: Bulb, roads: SuburbRoad[]): CuldesacShape | null {
   const approach = bulbApproach(bulb, roads);
   if (!approach) return null;
   const dir = approach.dir;

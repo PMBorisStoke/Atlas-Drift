@@ -306,7 +306,7 @@ export class Trees {
         .replace("#include <beginnormal_vertex>", `vec2 toCam=normalize(cameraPosition.xz-at.xz); vec3 objectNormal=vec3(toCam.x,0.,toCam.y);`)
         .replace("#include <begin_vertex>", `vec2 sz=kind.zw*step(uCentre.w,distance(at.xz,uCentre.xz));
           float nearCam=distance(cameraPosition, at);
-          if(nearCam<42.) sz=vec2(0.);
+          if(nearCam<min(42.,uCentre.w*.8)) sz=vec2(0.);
           vec3 transformed=vec3(at.x+toCam.y*position.x*sz.x,at.y+position.y*sz.y-.15,at.z-toCam.x*position.x*sz.x);`);
       s.fragmentShader = s.fragmentShader
         .replace("#include <common>", "#include <common>\nvarying vec2 vQ; varying float vTone;")
@@ -362,7 +362,6 @@ export class Trees {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = v3(0, 1, 0), col = new THREE.Color();
     for (const { t, d } of found) {
       if (d >= limit) break;
-      if (d < Math.max(2.8, t.r + 1.4)) continue;
       const v = variant(t);
       m.compose(v3(t.x, t.y, t.z), q.setFromAxisAngle(up, hash(Math.round(t.x * 10), Math.round(t.z * 10)) * 6.28), v3(t.r, t.h, t.r));
       this.near[v].setMatrixAt(n[v], m);

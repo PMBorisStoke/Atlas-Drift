@@ -48,15 +48,17 @@ export function closestOnSeg(px: number, pz: number, ax: number, az: number, bx:
 }
 
 export function closestOnLine(px: number, pz: number, line: XY[]): { x: number; z: number; i: number; t: number; d: number; tx: number; tz: number } {
-  let best = { x: line[0][0], z: line[0][1], i: 0, t: 0, d: Infinity, tx: 1, tz: 0 };
-  for (let i = 0; i < line.length - 1; i++) {
-    const hit = closestOnSeg(px, pz, line[i][0], line[i][1], line[i + 1][0], line[i + 1][1]);
-    if (hit.d < best.d) {
-      const dx = line[i + 1][0] - line[i][0], dz = line[i + 1][1] - line[i][1], L = Math.hypot(dx, dz) || 1;
-      best = { x: hit.x, z: hit.z, i, t: hit.t, d: hit.d, tx: dx / L, tz: dz / L };
-    }
+  let x = line[0][0], z = line[0][1], i = 0, t = 0, d2 = Infinity;
+  for (let k = 0; k + 1 < line.length; k++) {
+    const a = line[k], b = line[k + 1], ax = a[0], az = a[1], dx = b[0] - ax, dz = b[1] - az;
+    let u = ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1e-12);
+    u = u < 0 ? 0 : u > 1 ? 1 : u;
+    const hx = ax + dx * u, hz = az + dz * u, q = (px - hx) * (px - hx) + (pz - hz) * (pz - hz);
+    if (q < d2) { d2 = q; x = hx; z = hz; i = k; t = u; }
   }
-  return best;
+  if (d2 === Infinity) return { x, z, i, t, d: Infinity, tx: 1, tz: 0 };
+  const dx = line[i + 1][0] - line[i][0], dz = line[i + 1][1] - line[i][1], L = Math.hypot(dx, dz) || 1;
+  return { x, z, i, t, d: Math.hypot(px - x, pz - z), tx: dx / L, tz: dz / L };
 }
 
 export function lineLength(line: XY[]): number {
@@ -160,7 +162,7 @@ export interface Carriageway {
 }
 
 /** True when a point lies on a drivable carriageway, inset so the curb itself stays clear. */
-export function carriagewayHit(x: number, z: number, roads: Carriageway[], inset = 0.05): boolean {
+export function carriagewayHit(x: number, z: number, roads: readonly Carriageway[], inset = 0.05): boolean {
   for (const r of roads) {
     if (r.line.length < 2) continue;
     if (closestOnLine(x, z, r.line).d < r.width / 2 - inset) return true;
