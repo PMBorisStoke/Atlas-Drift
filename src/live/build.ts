@@ -1986,11 +1986,17 @@ function emitCurbJoins(
     const walk = Math.max(r.sidewalkLeft, r.sidewalkRight, r.walk ? r.sidewalk : 0, r.kerb === false ? 0 : 1.55);
     if (walk < 0.4) continue;
     for (const side of [-1, 1]) {
-      const inner = side * (r.width / 2 + 0.18);
-      const outer = side * (r.width / 2 + walk + 0.55);
+      const sideWalk = side > 0 ? (r.sidewalkLeft || walk) : (r.sidewalkRight || walk);
+      // Parkway starts at the sidewalk edge so the two surfaces meet without a gap.
+      const inner = side * (r.width / 2 + sideWalk - 0.02);
+      const outer = side * (r.width / 2 + sideWalk + 0.78);
       const clearOfBulb = (x: number, z: number) => suburbBulbs(parsed).some((bulb) => Math.hypot(x - bulb.x, z - bulb.z) < bulb.r + 2.6);
-      for (const run of clipOffsetRibbon(r.line, Math.min(inner, outer), Math.max(inner, outer), clearOfBulb, 0.7)) {
-        emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, 0.06, COL.grass, LAYER.grass, clearOfBulb);
+      const grade = (p: XY) => {
+        const on = closestOnLine(p[0], p[1], r.line);
+        return heightAt(elev, x0, z0, on.x, on.z) + WALK_Z - 0.01;
+      };
+      for (const run of clipOffsetRibbon(r.line, Math.min(inner, outer), Math.max(inner, outer), clearOfBulb, 1.4)) {
+        emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, WALK_Z - 0.01, COL.grass, LAYER.grass, clearOfBulb, grade);
       }
     }
   }
@@ -2004,14 +2010,20 @@ function emitCurbJoins(
       let nx = dz / L, nz = -dx / L;
       const outline = shapeJoin?.outline;
       if (outline && pointInRing(mx + nx * 0.45, mz + nz * 0.45, outline)) { nx = -nx; nz = -nz; }
-      const c0: XY = [p0[0] + nx * 1.55, p0[1] + nz * 1.55];
-      const c1: XY = [p1[0] + nx * 1.55, p1[1] + nz * 1.55];
-      const s0: XY = [p0[0] + nx * 2.35, p0[1] + nz * 2.35];
-      const s1: XY = [p1[0] + nx * 2.35, p1[1] + nz * 2.35];
+      // Meet the bulb sidewalk, which ends 1.22 m outside the curb line.
+      const c0: XY = [p0[0] + nx * 1.20, p0[1] + nz * 1.20];
+      const c1: XY = [p1[0] + nx * 1.20, p1[1] + nz * 1.20];
+      const s0: XY = [p0[0] + nx * 1.98, p0[1] + nz * 1.98];
+      const s1: XY = [p1[0] + nx * 1.98, p1[1] + nz * 1.98];
       if (outline && (pointInRing(c0[0], c0[1], outline) || pointInRing(s0[0], s0[1], outline))) continue;
-      const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + 0.06;
-      upTri(sheet, c0, y(c0), s0, y(s0), c1, y(c1), COL.grass, LAYER.grass);
-      upTri(sheet, s0, y(s0), s1, y(s1), c1, y(c1), COL.grass, LAYER.grass);
+      // Overlap neighbouring strips so the grass reads as one surface, without sidewalk joints.
+      const tx = dx / L, tz = dz / L;
+      const pad = 0.04;
+      const a0: XY = [c0[0] - tx * pad, c0[1] - tz * pad], a1: XY = [c1[0] + tx * pad, c1[1] + tz * pad];
+      const b0: XY = [s0[0] - tx * pad, s0[1] - tz * pad], b1: XY = [s1[0] + tx * pad, s1[1] + tz * pad];
+      const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + WALK_Z + 0.01;
+      upTri(sheet, a0, y(a0), b0, y(b0), a1, y(a1), COL.grass, LAYER.grass);
+      upTri(sheet, b0, y(b0), b1, y(b1), a1, y(a1), COL.grass, LAYER.grass);
     }
   }
 }
