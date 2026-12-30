@@ -110,7 +110,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     const home = !shed && !busy && !b.part && (HOMEY.has(kind) || (!kind || kind === "residential" || kind === "outbuilding") && b.area < 460) && h < 11.5 && b.area < 700;
     if (!h) h = W ? (shed ? 2.8 : W.rise[0]) : shed ? 3 : home ? (west || b.area < 90 ? 4.6 : 7) : busy ? 5.6 : big ? 7 : 6;
     if (!W && row && HOMEY.has(kind) || !W && row && !kind && b.area < 260) h = Math.max(h, b.floors ? 0 : lon > -80 && lat > 38.5 ? 9.2 : 6.3);
-    const glass = String(b.tags.facade_material ?? "").includes("glass"), wc = hex(b.tags.facade_color), mat = String(b.tags.facade_material ?? "");
+    const glass = String(b.tags.facade_material ?? "").includes("glass"), wc = chalk(hex(b.tags.facade_color)), mat = String(b.tags.facade_material ?? "");
     const base: Omit<Part, "p" | "f" | "t" | "a" | "e" | "r" | "y"> = {
       id: b.id, g: 0, name: b.name || undefined, rc: hex(b.tags.roof_color) || b.roof || undefined, wc: wc || undefined, mat: mat || undefined, c: W && /mosque|religious|shrine|temple|synagogue|monastery|ruins|castle|fort|monument|tomb|cathedral|basilica|chapel/.test(kind) && !/wall|kotel|הכותל|muralla|mura /i.test(b.name) ? "shrine" : W && /wall|kotel|הכותל/i.test(b.name) ? "wall" : home ? "house" : busy ? "retail" : kind === "" ? (h > 11 || b.area > 700 ? "commercial" : "") : kind === "outbuilding" ? "shed" : kind, n: b.floors || undefined, rm: String(b.tags.roof_material ?? "") || undefined,
     };
@@ -172,13 +172,15 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     const eave = (span: number) => { if (shed) return Math.min(3, Math.max(2.2, h - span * pitch * 0.25)); const raw = h - Math.min(4.6, (span / 2) * pitch) * 0.55; if (W) return Math.max(2.6, raw); return home ? (b.floors ? b.floors * 2.75 : (b.rank >= 0 ? b.rank : h1(12)) < LOW[style.id] ? 2.75 : raw > 8.2 ? 8.2 : 5.5) : Math.max(2.8, raw); };
     const ca = Math.cos(ang), sa = Math.sin(ang), back = (u: number, v: number): P2 => [u * ca - v * sa, u * sa + v * ca];
     const facade = home && !row ? entrance(walls, cover, street, land, seen) : null;
+    // Where both the height and the roof's share of it are mapped, they hold.
+    const rh = Number(b.tags.roof_height) || 0, told = !home && !shed && b.h > 0 && rh > 0.8 && rh < b.h * 0.75 ? rh : 0;
     if (!rects) {
       // An odd outline keeps its walls under a low roof along its longer side.
-      const U = ring.map(([x, z]) => x * ca + z * sa), V = ring.map(([x, z]) => -x * sa + z * ca), du = Math.max(...U) - Math.min(...U), dv = Math.max(...V) - Math.min(...V), span = Math.min(du, dv), e = g + eave(span);
-      out.push(plain(ring, e, "hip", e + Math.min(3.4, (span / 2) * pitch), { a: ang, ax: du > dv ? 0 : 1, ...facade }));
+      const U = ring.map(([x, z]) => x * ca + z * sa), V = ring.map(([x, z]) => -x * sa + z * ca), du = Math.max(...U) - Math.min(...U), dv = Math.max(...V) - Math.min(...V), span = Math.min(du, dv), e = told ? low + b.h - told : g + eave(span);
+      out.push(plain(ring, e, "hip", e + (told || Math.min(3.4, (span / 2) * pitch)), { a: ang, ax: du > dv ? 0 : 1, ...facade }));
       return;
     }
-    const main = rects[0], mainSpan = Math.min(main.u1 - main.u0, main.v1 - main.v0), top = g + eave(mainSpan);
+    const main = rects[0], mainSpan = Math.min(main.u1 - main.u0, main.v1 - main.v0), top = told ? low + b.h - told : g + eave(mainSpan);
     rects.forEach((r, k) => {
       const w = r.u1 - r.u0, d = r.v1 - r.v0, span = Math.min(w, d), wing = k > 0;
       let ax: 0 | 1 = w >= d ? 0 : 1; // the ridge runs along the longer side
@@ -194,7 +196,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
           if (Math.abs(r.u0 - o.u1) < 0.1 && lapV > 1) { u0 = r.u0 - deep; ax = 0; break; }
         }
       }
-      const across = ax === 0 ? v1 - v0 : u1 - u0, e = wing && home && r.u1 - r.u0 < 7.5 && top - g > 4 && w * d < 45 ? g + 2.75 : top, ridge = e + Math.min(church ? 9 : 4.6, (across / 2) * pitch);
+      const across = ax === 0 ? v1 - v0 : u1 - u0, e = wing && home && r.u1 - r.u0 < 7.5 && top - g > 4 && w * d < 45 ? g + 2.75 : top, ridge = e + (told ? told * Math.min(1, across / mainSpan) : Math.min(church ? 9 : 4.6, (across / 2) * pitch));
       const q: P2[] = [back(u0, v0), back(u1, v0), back(u1, v1), back(u0, v1)], f: number[] = [];
       let extra: Partial<Part> = {};
       q.forEach((p, i) => {
@@ -216,7 +218,9 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
   return out;
 }
 
-function hex(v: unknown): string { const s = String(v ?? "").replace("#", "").toLowerCase(); return /^[0-9a-f]{6}$/.test(s) ? s : ""; }
+/** White walls as mapped are never as bright as white light. */
+function chalk(s: string): string { const v = [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); return s && Math.min(...v) > 225 ? "ebe7df" : s; }
+function hex(v: unknown): string { const s = String(v ?? "").replace("#", "").toLowerCase(); return /^[0-9a-f]{6}$/.test(s) ? s : paintOf(s, ""); }
 
 interface Wall { p: P2; q: P2; len: number; nx: number; nz: number; mx: number; mz: number; beside: number; to: number; d: number }
 /** The garage is where paving runs from the street right up to a wall; the front door is on what remains. */

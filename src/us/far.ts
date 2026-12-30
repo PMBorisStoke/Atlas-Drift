@@ -37,6 +37,8 @@ export async function skyline(lat: number, lon: number): Promise<Skyline> {
       for (const [e, f] of [[9, 0], [-9, 0], [0, 9], [0, -9], [7, 7], [-7, 7], [7, -7], [-7, -7]]) { const v2 = d[Math.max(0, Math.min(255, b + f)) * 256 + Math.max(0, Math.min(255, a + e))]; if (v2 < 4) { low++; sum += Math.max(-1, v2); } }
       if (low > 5) h[i] = sum / low - (r * r * 0.87) / 12742000 - (r < 1600 ? 1.2 : 0);
     }
+    // Under the built squares this coarse ground keeps below the fine one, also on steep slopes.
+    if (d && r < 1900) { const e = Math.max(1, Math.round((r * 0.045) / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256))); let least = 1e9; for (const [f, g] of [[e, 0], [-e, 0], [0, e], [0, -e], [e, e], [-e, e], [e, -e], [-e, -e]]) least = Math.min(least, d[Math.max(0, Math.min(255, b + g)) * 256 + Math.max(0, Math.min(255, a + f))]); h[i] -= Math.max(0, d[t] - least) * Math.min(1, (1900 - r) / 700); }
     // Shade on a slope is blue in the picture too, but water lies level.
     const cell = (EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256, level = !d || Math.max(...[-2, 2, -512, 512].map((o) => Math.abs((d[Math.max(0, Math.min(65535, t + o))] ?? d[t]) - d[t]))) < cell * 0.12;
     const wet = level && p && p.data[t * 4 + 2] > p.data[t * 4] + 16 && p.data[t * 4 + 2] > p.data[t * 4 + 1] + 4;

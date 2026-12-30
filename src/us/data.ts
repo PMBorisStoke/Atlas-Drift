@@ -432,14 +432,21 @@ const jpeg = (b: ArrayBuffer) => { if (new Uint8Array(b)[0] !== 0xff) throw new 
 /** Ready-made aerial squares, used for the far country only. Abroad a satellite picture of the whole world stands in, sharp to half a kilometre. */
 export async function far(z: number, x: number, y: number, land = "US"): Promise<ImageData | null> {
   const from = PHOTOS[land]?.rgb;
+  let own: ImageData | null = null;
   if (land === "US" || z < 9) return kept(`far/${z}/${x}/${y}`, () => pull(`${PLAIN}/${z}/${y}/${x}`, 9000)).then((b) => (b ? pixels(b, 256) : null)).catch(() => null);
-  if (from) { const b = await kept(`far/${land}/${z}/${x}/${y}`, () => pull(from.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), 9000)).catch(() => null); if (b) return pixels(b, 256).catch(() => null); }
+  if (from) { const b = await kept(`far/${land}/${z}/${x}/${y}`, () => pull(from.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), 9000)).catch(() => null); own = b ? await pixels(b, 256).catch(() => null) : null; }
+  // A country's own photos stop at its border and are blank white beyond.
+  const blank = own ? own.data.reduce((n, v, i) => n + (i % 4 === 0 && v > 252 && own!.data[i + 1] > 252 && own!.data[i + 2] > 252 ? 1 : 0), 0) : 0;
+  if (own && blank < 650) return own;
   const d = z - 8, n = 2 ** d, p = await far(8, x >> d, y >> d);
-  if (!p) return null;
+  if (!p) return own;
   const o = new ImageData(256, 256), s = p.data, X = ((x % n) * 256) / n - 0.5, Y = ((y % n) * 256) / n - 0.5;
   for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
     const u = Math.max(0, Math.min(254.999, X + (i + 0.5) / n)), v = Math.max(0, Math.min(254.999, Y + (j + 0.5) / n)), a = u | 0, b = v | 0, q = u - a, w = v - b, k = (b * 256 + a) * 4;
     for (let c = 0; c < 4; c++) o.data[(j * 256 + i) * 4 + c] = (s[k + c] * (1 - q) + s[k + 4 + c] * q) * (1 - w) + (s[k + 1024 + c] * (1 - q) + s[k + 1028 + c] * q) * w;
   }
+  // The satellite picture is far darker and stronger in colour than the ground is seen on foot.
+  for (let i = 0; i < o.data.length; i += 4) { const v = [0, 1, 2].map((c) => 255 * (o.data[i + c] / 255) ** 0.58), m = (v[0] + v[1] + v[2]) / 3; for (let c = 0; c < 3; c++) o.data[i + c] = m + (v[c] - m) * 0.8; }
+  if (own) for (let i = 0; i < own.data.length; i += 4) if (own.data[i] < 253 || own.data[i + 1] < 253 || own.data[i + 2] < 253) o.data.set(own.data.subarray(i, i + 3), i);
   return o;
 }

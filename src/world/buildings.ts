@@ -586,7 +586,7 @@ const greenish = (c: V3) => c[1] > c[0] * 1.25 && c[1] > c[2] * 1.05;
 const usableWall = (hex: string) => {
   const c = rgb(hex);
   const lum = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11;
-  return lum > 0.12 && lum < 0.86;
+  return lum > 0.025 && lum < 0.86;
 };
 
 /** Distance along a wall as WallPen draws it: origin at the wall end, running back toward the start. */

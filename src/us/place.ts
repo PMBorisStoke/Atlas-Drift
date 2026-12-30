@@ -402,6 +402,10 @@ const KNOWN: Record<string, Tags> = {
   // Karnak: the two great gate towers in front.
   "dfdcbc06-aec8-4370-94b7-e14b9cc1d94f": { height: 30, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
   "37bfa0cf-ab30-47a4-bc30-5e649cfc9ff1": { height: 24, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
+  // Neuschwanstein: slate cones on its two round towers.
+  "0852cc13-6a0d-3821-9cb8-fef037f3fae6": { roof_shape: "cone", roof_color: "#59646a" },
+  "4d296ccf-ef8f-33e5-861e-b4fe2881dd63": { roof_shape: "cone", roof_color: "#59646a" },
+  "7ac77962-9203-3d60-9e04-90e250fee388": { roof_color: "#59646a" },
   // The Colosseum: travertine outside, brick within, storeys of arches.
   "3828708b-0d88-410f-8419-6f123c4aeac6": { arcade: true, facade_color: "#cdbd9c", facade_material: "stone" },
 };
