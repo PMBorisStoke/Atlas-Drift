@@ -1,4 +1,6 @@
-import { aerial, deepest, EARTH, vector, type Feature, type Tags } from "./data";
+import { dress, fallen, MADE, outline, scheme, SHELLS } from "./made";
+import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
+import { atlas, countryAt, waysOf, type Ways } from "./lands";
 import { bigBook, book, cuts, deckNear } from "./bridges";
 
 /** What covers the ground, sorted from the aerial. */
@@ -12,8 +14,10 @@ export interface Road {
   /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; speed: number;
   /** ends that meet nothing */ loose: [boolean, boolean]; bulb: [number, number];
 }
-export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number; /** the building this is a piece of, and the ground that whole stands on */ own?: string; base?: number; /** drawn as the bare solid it is mapped as */ solid?: boolean }
-export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number }
+/** Twice the area inside a ring, with its sign telling which way it runs. */
+const turn = (l: Float64Array) => { let s = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) s += l[j] * l[i + 1] - l[i] * l[j + 1]; return s; };
+export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; /** level it stands on, where the survey cannot tell */ foot?: number; /** courtyards */ yards?: Float64Array[]; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number; /** the building this is a piece of, and the ground that whole stands on */ own?: string; base?: number; /** drawn as the bare solid it is mapped as */ solid?: boolean }
+export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number; /** height of its sign above the ground */ up?: number }
 export const CIVIC = /government|civic|public|courthouse|capitol|museum|library|monument|memorial|townhall|city_hall|entertainment|cathedral|basilica|theatre|university|triumphal_arch|train_station/;
 /** The way the longest side of an outline runs. */
 function axis(l: Float64Array): number { let best = 0, a = 0; for (let i = 0; i < l.length; i += 2) { const j = (i + 2) % l.length, dx = l[j] - l[i], dz = l[j + 1] - l[i + 1], d = Math.hypot(dx, dz); if (d > best) { best = d; a = Math.atan2(dz, dx); } } return a; }
@@ -21,10 +25,12 @@ function axis(l: Float64Array): number { let best = 0, a = 0; for (let i = 0; i 
 export interface Pylon { x: number; z: number; ux: number; uz: number; wide: number; thick: number; h: number; stone: boolean; /** already mapped piece by piece */ done?: boolean; rgb: [number, number, number] }
 /** A main cable from one tower top to the next, or down to the bank: ends, their heights, the height at its lowest point, and the roadway under each end. */
 export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: number; y1: number; low: number; deck0: number; deck1: number; rgb: [number, number, number] }
+/** A wall or hedge along a line. */
+export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge"; h: number; thick: number; rgb: string }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
-  pylons: Pylon[]; cables: Cable[];
-  cover: Uint8Array; tree: Uint8Array | null; tint: Uint8Array; seen: boolean;
+  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[];
+  cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; tint: Uint8Array; seen: boolean;
 }
 
 const HALF: Record<string, number> = { motorway: 7, trunk: 6.5, primary: 7, secondary: 6.4, tertiary: 5.6, residential: 4.9, unclassified: 4, living_street: 3.6, service: 2.6, unknown: 3.2, busway: 3.6 };
@@ -60,8 +66,10 @@ export function place(x: number, y: number): Promise<Place> {
 async function make(x: number, y: number): Promise<Place> {
   const n = 2 ** Z, lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n))) * 180) / Math.PI, lon = ((x + 0.5) / n) * 360 - 180;
   const size = (EARTH / n) * Math.cos((lat * Math.PI) / 180);
+  await atlas();
+  const country = countryAt(lat, lon), ways = waysOf(lat, lon);
   const zb = await deepest("base"), d = Z - zb, f = 2 ** d;
-  const [streets, blocks, base, trade, photo] = await Promise.all([vector("transportation", Z, x, y), vector("buildings", Z, x, y), vector("base", zb, x >> d, y >> d).catch(() => []), vector("places", Z, x, y).catch(() => []), aerial(Z, x, y, PX)]);
+  const [streets, blocks, base, trade, photo, high] = await Promise.all([vector("transportation", Z, x, y), vector("buildings", Z, x, y), vector("base", zb, x >> d, y >> d).catch(() => []), vector("places", Z, x, y).catch(() => []), aerial(Z, x, y, PX, country), country === "US" ? null : crown(x, y).catch(() => null)]);
   const local = (p: Float64Array) => p.map((v) => v * size);
   const deep = (p: Float64Array) => p.map((v, i) => (v * f - (i % 2 ? y - (y >> d) * f : x - (x >> d) * f)) * size);
   const layer = (ls: typeof base, name: string) => ls.find((l) => l.name === name)?.list ?? [];
@@ -77,11 +85,14 @@ async function make(x: number, y: number): Promise<Place> {
     const surface = json<{ value?: string }[]>(t.road_surface, [])[0]?.value ?? "";
     const paved = surface ? !/unpaved|gravel|dirt/.test(surface) : !["track", "path", "bridleway"].includes(kind);
     const limit = json<{ max_speed?: { value: number; unit: string } }[]>(t.speed_limits, []).find((s) => s.max_speed)?.max_speed;
+    const told = Number(json<{ value?: number }[]>(t.width_rules, [])[0]?.value) || 0, slim = walkway || country === "US" || country === "CA" ? 1 : ways?.wide ?? 0.8;
     const base: Road = {
-      line, kind, sub, name: String(t["@name"] ?? ""), half: oneway && !link && kind !== "motorway" && kind !== "service" ? half * 0.8 : half, oneway, bridge: false, paved, urban: false, walk: [-1, -1], rank: RANK[kind] ?? 0, len: length(line),
+      line, kind, sub, name: english(t), half: told > 1.5 && told < 40 ? told / 2 : (oneway && !link && kind !== "motorway" && kind !== "service" ? half * 0.8 : half) * (kind === "motorway" ? Math.max(slim, 0.85) : slim), oneway, bridge: false, paved, urban: false, walk: [-1, -1], rank: RANK[kind] ?? 0, len: length(line),
       speed: limit ? limit.value * (limit.unit === "km/h" ? 1 / 1.609 : 1) : 0, loose: [false, false], bulb: [0, 0],
     };
-    if (walkway) { if (!json<{ values?: string[] }[]>(t.road_flags, []).some((g) => g.values?.some((v) => /tunnel|bridge/.test(v)))) paths.push(base); continue; }
+    // A bridge for walking only, wide as a street.
+    if (kind === "pedestrian" && !told) base.half = /is_bridge/.test(String(t.road_flags)) ? 4.4 : base.half;
+    if (walkway && !(kind === "pedestrian" && /is_bridge/.test(String(t.road_flags)))) { if (!json<{ values?: string[] }[]>(t.road_flags, []).some((g) => g.values?.some((v) => /tunnel|bridge/.test(v)))) paths.push(base); continue; }
     if (typeof t.road_flags === "string" && /is_bridge|is_tunnel/.test(t.road_flags)) flagged.push({ base, q, world: part.map((v, i) => (v + (i % 2 ? y : x)) / n) });
     else roads.push(base);
   }
@@ -166,64 +177,160 @@ async function make(x: number, y: number): Promise<Place> {
   const lived0 = new Uint8Array(4096), tame = (x: number, z: number) => { const i = Math.floor((x / size) * 64), j = Math.floor((z / size) * 64); for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (i + a >= 0 && j + b >= 0 && i + a < 64 && j + b < 64) lived0[(j + b) * 64 + i + a] = 1; };
   for (const q of layer(blocks, "building")) if (q.type === 3) for (let i = 0; i < q.parts[0].length; i += 2) tame(q.parts[0][i] * size, q.parts[0][i + 1] * size);
   for (const r of roads) if (r.paved) { const n = Math.max(1, Math.ceil(r.len / 25)); for (let i = 2; i < r.line.length; i += 2) for (let k = 0; k <= n; k++) tame(r.line[i - 2] + ((r.line[i] - r.line[i - 2]) * k) / n, r.line[i - 1] + ((r.line[i + 1] - r.line[i - 1]) * k) / n); }
-  const { cover, tree, tint } = sort(photo, roads, size, lived0);
+  const { cover, tree: seenTrees, tint } = photo || !ways ? sort(photo, roads, size, lived0) : await guess(x, y, size, ways, layer(base, "land_cover"), [...layer(base, "land"), ...layer(base, "land_use")], layer(blocks, "building"), roads, deep);
+  // Abroad crowns come from the map of tree heights, which shadows and green roofs cannot fool.
+  // Its edges blur, so between close walls only tall crowns count.
+  const packed = high && crowded(layer(blocks, "building")), tree = high ? high.map((v, i) => (v < 90 && v > (packed![((i / PX) >> 4) * 128 + ((i % PX) >> 4)] > 0.2 ? 6 : 2) ? 1 : 0)) : seenTrees;
 
-  const houses: House[] = [];
+  const houses: House[] = [], abroad = !!ways, ruins: { ring: Float64Array; cx: number; cz: number; area: number; tags: Tags }[] = [];
   const shapes = [...layer(blocks, "building").filter((q) => q.tags.has_parts !== true), ...layer(blocks, "building_part")];
   const whole = layer(blocks, "building").filter((q) => q.tags.has_parts === true);
   // A building mapped in pieces is drawn from them; the pieces take after the whole where they say nothing themselves.
+  const covered = new Map<string, number>(), lifted = new Map<string, [number, number]>();
+  for (const q of layer(blocks, "building_part")) if (!(Number(q.tags.min_height) > 3)) { const l = q.parts[0], id = String(q.tags.building_id); let a = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; covered.set(id, (covered.get(id) ?? 0) + (Math.abs(a) / 2) * size * size); }
+  // Gates and towers on legs: a roof overhead and several pieces that reach the ground.
+  for (const q of layer(blocks, "building_part")) { const l = q.parts[0], id = String(q.tags.building_id), e = lifted.get(id) ?? [0, 0]; let a = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; if (Number(q.tags.min_height) > 3) e[0] = Math.max(e[0], (Math.abs(a) / 2) * size * size); else e[1]++; lifted.set(id, e); }
+  const peak = new Map<string, number>(); for (const q of layer(blocks, "building_part")) { const id = String(q.tags.building_id); peak.set(id, Math.max(peak.get(id) ?? 0, Number(q.tags.height) || 0)); }
+  // Where a tower or a dome stands on a building whose outline gives only the total height, the rest ends where they begin.
+  const shelf = (id: string, m2: number): number => { let y = 1e9; for (const q of layer(blocks, "building_part")) if (String(q.tags.building_id) === id && Number(q.tags.min_height) > 6 && Number(q.tags.height) > (peak.get(id) ?? 0) * 0.55 && Math.abs(turn(local(q.parts[0]))) / 2 > m2 * 0.05) y = Math.min(y, Number(q.tags.min_height)); return y; };
   const wholes = new Map<string, { t: Tags; cx: number; cz: number }>(), used = new Set(layer(blocks, "building_part").map((q) => String(q.tags.building_id)));
   for (const q of whole) {
-    if (!used.has(String(q.tags.id))) { shapes.push(q); continue; }
+    if (KNOWN[String(q.tags.id)]) Object.assign(q.tags, KNOWN[String(q.tags.id)]);
+    if (!used.has(String(q.tags.id)) || SHELLS[String(q.tags.id)]) { shapes.push(q); continue; }
     const r = local(q.parts[0]); let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
     for (let i = 0; i < r.length; i += 2) { a = Math.min(a, r[i]); b = Math.max(b, r[i]); c = Math.min(c, r[i + 1]); d = Math.max(d, r[i + 1]); }
     wholes.set(String(q.tags.id), { t: q.tags, cx: (a + b) / 2, cz: (c + d) / 2 });
+    // When only a dome or a tower of it is mapped as a piece, the outline still stands for the rest.
+    let m2 = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) m2 += r[j] * r[i + 1] - r[i] * r[j + 1];
+    if ((covered.get(String(q.tags.id)) ?? 0) < (Math.abs(m2) / 2) * 0.55 && !((lifted.get(String(q.tags.id))?.[0] ?? 0) > (Math.abs(m2) / 2) * 0.28 && lifted.get(String(q.tags.id))![1] > 3) && !(Number(q.tags.min_height) > 0)) { const y = shelf(String(q.tags.id), Math.abs(m2) / 2); if (y < Number(q.tags.height) * 0.9) { q.tags.height = y; delete q.tags.num_floors; } shapes.push(q); }
   }
+  const instead = new Set(MADE.flatMap((w) => w.instead ?? []));
+  const geo = (a: number, b: number): [number, number] => [lat - (b - size / 2) / 111320, lon + (a - size / 2) / (111320 * Math.cos((lat * Math.PI) / 180))];
   for (const q of shapes) if (q.type === 3 && !q.tags.is_underground) {
     const ring = local(q.parts[0]);
+    // Courtyards run the other way round than the outline they follow.
+    const yards: Float64Array[] = [];
+    for (let i = 1, way = turn(ring); i < q.parts.length; i++) { const l = local(q.parts[i]), s = turn(l); if (s * way > 0) break; if (Math.abs(s) > 40) yards.push(l); }
     let area = 0, cx = 0, cz = 0;
     for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) { const c = ring[j] * ring[i + 1] - ring[i] * ring[j + 1]; area += c; cx += (ring[j] + ring[i]) * c; cz += (ring[j + 1] + ring[i + 1]) * c; }
     const piece = q.tags.has_parts === undefined, home = piece ? wholes.get(String(q.tags.building_id)) : undefined;
     if (Math.abs(area) < (piece ? 0.6 : 16)) continue;
     cx /= 3 * area; cz /= 3 * area;
+    if (piece && SHELLS[String(q.tags.building_id)] || instead.has(String(q.tags.id)) || instead.has(String(q.tags.building_id))) continue;
+    dress(q.tags);
     if (home) { cx = home.cx; cz = home.cz; } // kept together, whichever square they lie in
+    if (KNOWN[String(q.tags.id)]) Object.assign(q.tags, KNOWN[String(q.tags.id)]);
+    const gone = abroad && !piece && !q.tags.height && !q.tags.num_floors && q.tags.class !== "roof" && !q.tags.has_parts ? fallen(...geo(cx, cz)) : 0;
+    if (gone) { ruins.push({ ring, cx, cz, area: Math.abs(area) / 2, tags: { height: gone, ...q.tags } }); continue; }
+    if (abroad && !piece && (q.tags.columns || q.tags.class === "ruins" || country === "EG" && q.tags.class === "temple") && !q.tags.num_floors) { ruins.push({ ring, cx, cz, area: Math.abs(area) / 2, tags: q.tags }); continue; }
+    // Egypt's ancient monuments are mapped in a warning orange; the stone is pale sand.
+    if (country === "EG" && /^#f[0-9a-f]9[0-9a-f]3/i.test(String(q.tags.facade_color ?? ""))) { q.tags.facade_color = q.tags.roof_color = "#cbb489"; q.tags.facade_material = "stone"; q.tags.statue = true; }
+    if (home?.t.arcade && !q.tags.facade_color) q.tags.arcade = true;
+    // Egypt's pyramids are mapped in a bright orange, or without a height.
+    if (q.tags.roof_shape === "pyramidal" && (country === "EG" || country === "SD") && !/house|residential/.test(String(q.tags.class)) && Math.abs(area) > 300 && !(Number(q.tags.height) > 0 && Number(q.tags.roof_height) < Number(q.tags.height) * 0.8)) { const h = Number(q.tags.height) || Math.sqrt(Math.abs(area) / 2) * 0.62; Object.assign(q.tags, { height: h, roof_height: h - 0.5, roof_color: "#c9ad7f", facade_color: "#c9ad7f", class: "monument" }); }
     if (cx < 0 || cz < 0 || cx >= size || cz >= size) continue; // the neighbouring square draws it
     const t: Tags = home ? { ...q.tags, class: q.tags.class ?? home.t.class ?? home.t.subtype ?? "", facade_color: q.tags.facade_color ?? home.t.facade_color ?? "", facade_material: q.tags.facade_material ?? (q.tags.facade_color ? "" : home.t.facade_material) ?? "", num_floors: q.tags.num_floors ?? (q.tags.height ? 0 : home.t.num_floors) ?? 0, height: q.tags.height ?? (q.tags.num_floors || home.t.num_floors ? 0 : home.t.height) ?? 0 } : q.tags;
     if (/^(cabin|hut|shed|garage)$/.test(String(t.class)) && Math.abs(area) > 1600 && !t.height && !t.num_floors) continue; // no cabin is that big: a slip on the map, such as one laid over the Lincoln Memorial's steps
+    const coat = abroad && !t.facade_color && !(Number(t.height) < 10 && piece) ? scheme(...geo(cx, cz)) : null;
+    if (coat) Object.assign(t, coat);
+    if (piece && String(q.tags.building_id).startsWith("b8313fde")) t.class = "tomb"; // the Taj Mahal
     const tall = Number(t.height) || Number(t.num_floors) * 3.6 || 0, m2 = Math.abs(area) / 2, rs = String(t.roof_shape ?? "flat");
-    const solid = piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire/.test(rs) && /monument|memorial|tower/.test(String(t.class));
-    houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: String(t["@name"] ?? ""), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
+    const plinth = abroad && piece && tall > 0 && tall < 10 && (!!scheme(...geo(cx, cz)) || (peak.get(String(q.tags.building_id)) ?? 0) > tall * 1.9); // the terrace a hall stands on
+    const broad = abroad && !t.statue && !plinth && m2 > 120 && !(Number(t.min_height) > 3) && !/dome|onion|cone|spire|pyramid|round/.test(rs) && !SHELLS[String(t.id)] && !(tall > 0 && tall - (Number(t.min_height) || 0) < 3 && piece) && !(m2 < 460 && (tall > Math.sqrt(m2) * 2.4 || disc(ring, m2))); // big enough for windows and stonework
+    const solid = !!t.statue || plinth || !!SHELLS[String(t.id)] || abroad && piece && tall > 0 && tall - (Number(t.min_height) || 0) < 3 || abroad && m2 < 460 && (tall > 12 && disc(ring, m2) || tall > 25 && tall > Math.sqrt(m2) * 2.4 && /religious|entertainment|tower|church|cathedral|monument|castle|mosque/.test(String(t.class || t.subtype))) || !broad && (piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire|pyramid/.test(rs) && /monument|memorial|tower/.test(String(t.class)) || !piece && /pyramid|cone|spire/.test(rs) && tall > 25 && tall > Math.sqrt(m2) * 4 || !piece && /pyramid|cone|dome|onion/.test(rs) && tall > 4 && Number(t.roof_height) > tall * 0.7 || !piece && Number(t.roof_height) > 0 && rs !== "flat" && /mosque|shrine|temple|religious|church|cathedral/.test(String(t.class ?? t.subtype)));
+    houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: english(t), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, yards: yards.length ? yards : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
   }
 
+  if (ways) stand(houses, ways);
+  ground(houses);
   // Mapped heights of houses run metres low in some towns and not in others; their order is right even so.
   const lived = houses.filter((b) => b.h > 0 && b.area > 60 && b.area < 460).sort((a, b) => a.h - b.h);
   lived.forEach((b, i) => { b.rank = i / lived.length; });
 
   const spots: Spot[] = [];
   const point = (q: Feature): [number, number] | null => { const p = deep(q.parts[0]); return p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size ? [p[0], p[1]] : null; };
-  for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: String(q.tags["@name"] ?? "") }); }
+  for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: english(q.tags) }); }
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) spots.push({ kind: "tree", x: p[0], z: p[1], name: "" }); }
+  const walls: Wall[] = [];
+  for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class))) {
+    const t = json<Record<string, string>>(q.tags.source_tags, {}), kind = q.tags.class === "city_wall" ? "city" : q.tags.class === "hedge" ? "hedge" : q.tags.class === "retaining_wall" ? "retain" : "wall", hex = t["barrier:colour"] ?? t.colour ?? "";
+    const h = parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
+    for (const p of q.parts) walls.push({ line: deep(p), kind, h: Math.min(40, h || (kind === "city" ? 10 : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
+  }
+  // Ruins: what is left of the walls, with a way in, and rows of columns where some still stand.
+  for (const r of ruins) {
+    const n = r.ring.length / 2, P = (i: number) => [r.ring[(i % n) * 2], r.ring[(i % n) * 2 + 1]] as const, L = (i: number) => Math.hypot(P(i + 1)[0] - P(i)[0], P(i + 1)[1] - P(i)[1]);
+    let e = 0; for (let i = 1; i < n; i++) if (L(i) > L(e)) e = i;
+    const [ax, az] = P(e), [bx, bz] = P(e + 1), l = L(e) || 1, ux = (bx - ax) / l, uz = (bz - az) / l, gap = Math.min(2.2, l * 0.3), rgb = String(r.tags.facade_color ?? "#cdbf9f").slice(1), line = [ax + ux * (l / 2 + gap), az + uz * (l / 2 + gap)];
+    for (let i = 1; i <= n; i++) line.push(...P(e + i));
+    line.push(ax + ux * (l / 2 - gap), az + uz * (l / 2 - gap));
+    walls.push({ line: Float64Array.from(line), kind: "wall", h: Math.min(6, Number(r.tags.height) || (country === "EG" ? 4 : 1.6)), thick: 0.8, rgb });
+    if (r.tags.columns) for (const side of [-1, 1]) for (let t = -0.36; t < 0.37; t += 0.12) {
+      const w = r.area / l, x = r.cx + ux * l * t - uz * w * 0.24 * side, z = r.cz + uz * l * t + ux * w * 0.24 * side, h = Number(r.tags.columns), at = (q: number, k: number) => Float64Array.from({ length: k * 2 }, (_, i) => (i % 2 ? z + Math.sin(((i >> 1) / k) * Math.PI * 2 + 0.785) * q : x + Math.cos(((i >> 1) / k) * Math.PI * 2 + 0.785) * q));
+      for (const [q, k, min, top] of [[0.55, 4, 0, 0.7], [0.34, 10, 0.7, h - 0.7], [0.6, 4, h - 0.7, h]]) houses.push({ id: `column${x | 0},${z | 0},${min}`, ring: at(q, k), h: top, floors: 0, kind: "tower", name: "", tags: { facade_color: `#${rgb}`, roof_color: `#${rgb}` }, roof: "", cx: x, cz: z, area: q * q * 3, part: true, own: `column${x | 0},${z | 0}`, solid: true, min, rank: -1 });
+    }
+  }
+  for (const w of MADE) {
+    const ax = ((w.lon + 180) / 360 * n - x) * size, az = ((1 - Math.asinh(Math.tan((w.lat * Math.PI) / 180)) / Math.PI) / 2 * n - y) * size;
+    if (ax < 0 || az < 0 || ax >= size || az >= size) continue;
+    if (w.clear && tree) { const k = PX / size, r = w.clear * k; for (let j = Math.max(0, Math.floor(az * k - r)); j <= Math.min(PX - 1, az * k + r); j++) for (let i = Math.max(0, Math.floor(ax * k - r)); i <= Math.min(PX - 1, ax * k + r); i++) if (Math.hypot(i - ax * k, j - az * k) < r) tree[j * PX + i] = 0; }
+    if (w.form) { const [form, h, wide, turn] = w.form, l = outline({ x: ax, z: az, w: wide, d: wide, turn, min: 0, top: h, rgb: "" }).flat(); houses.push({ id: w.id, ring: Float64Array.from(l), h, floors: 0, kind: "monument", name: w.name, tags: { form, turn, wide, facade_color: `#${w.rgb}` }, roof: "", cx: ax, cz: az, area: wide * wide, part: true, own: w.id, solid: true, min: 0, rank: -1 }); }
+    w.pieces?.forEach((p, i) => { const l = outline(p).flat(), own = w.id === "stonehenge" ? `${w.id}${i}` : w.id; houses.push({ id: `${w.id}${i}`, ring: Float64Array.from(l, (v, k) => v + (k % 2 ? az : ax)), h: p.top, floors: 0, kind: "monument", name: "", tags: { facade_color: `#${p.rgb}`, roof_color: `#${p.rgb}`, ...(p.roof ? { roof_shape: p.roof, roof_height: 1.6 } : {}) }, roof: "", cx: w.id === "stonehenge" ? ax + p.x : ax, cz: w.id === "stonehenge" ? az + p.z : az, area: p.w * p.d, part: true, own, solid: true, min: p.min, rank: -1 }); });
+  }
+  const open: Float64Array[] = [];
+  for (const q of layer(base, "land_use")) if (q.type === 3 && /^(pedestrian|plaza)$/.test(String(q.tags.class ?? q.tags.subtype))) {
+    const l = deep(q.parts[0]); let u = 0, v = 0; for (let i = 0; i < l.length; i += 2) { u += (l[i] * 2) / l.length; v += (l[i + 1] * 2) / l.length; }
+    for (const k of [0.3, 0.7]) open.push(Float64Array.from(l, (t, i) => (i % 2 ? v + (t - v) * k : u + (t - u) * k)));
+  }
+  // Minarets and bell towers mapped only as a point.
+  for (const q of layer(base, "infrastructure")) if (q.type === 1 && /^(minaret|bell_tower)$/.test(String(q.tags.class))) {
+    const p = deep(q.parts[0]); if (p[0] < 0 || p[1] < 0 || p[0] >= size || p[1] >= size) continue;
+    if (houses.some((b) => b.part && b.area < 90 && Math.hypot(b.cx - p[0], b.cz - p[1]) < 8)) continue;
+    const h = Number(q.tags.height) || 27, disc = (r: number, n: number) => Float64Array.from({ length: n * 2 }, (_, i) => (i % 2 ? p[1] + Math.sin(((i >> 1) / n) * Math.PI * 2 + 0.4) * r : p[0] + Math.cos(((i >> 1) / n) * Math.PI * 2 + 0.4) * r));
+    const stack: [number, number, number, number, Tags][] = q.tags.class === "minaret" ? [[2, 4, 0, h * 0.62, {}], [2.6, 8, h * 0.62, h * 0.66, {}], [1.3, 8, h * 0.66, h, { roof_shape: "dome" }]] : [[2.6, 4, 0, h, { roof_shape: "pyramidal", roof_height: 3 }]];
+    stack.forEach(([r, n, min, top, tags], i) => houses.push({ id: `tower${p[0] | 0},${p[1] | 0},${i}`, ring: disc(r, n), h: top, floors: 0, kind: "tower", name: "", tags: { facade_color: `#${ways?.tall[0][0] ?? "d6cfc0"}`, roof_color: `#${ways?.tall[0][0] ?? "d6cfc0"}`, ...tags }, roof: "", cx: p[0], cz: p[1], area: r * r * 3, part: true, own: `tower${p[0] | 0},${p[1] | 0}`, solid: true, min, rank: -1 }));
+  }
   const shops: Spot[] = [];
   for (const q of layer(trade, "place")) if (q.type === 1 && Number(q.tags.confidence ?? 0) > 0.72 && q.tags["@name"]) {
     const kind = String(q.tags.basic_category ?? ""), p = local(q.parts[0]);
-    if (p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size && SHOP.test(kind)) shops.push({ kind, x: p[0], z: p[1], name: String(q.tags["@name"]) });
+    if (p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size && SHOP.test(kind)) shops.push({ kind, x: p[0], z: p[1], name: english(q.tags) });
   }
   const s = PX / size;
-  for (const q of layer(base, "land_use")) if (q.type === 3 && /parking/.test(String(q.tags.class)) && !photo) fill(cover, q.parts.map(deep), s, ASPHALT);
+  for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "parking" && !photo) fill(cover, q.parts.map(deep), s, ASPHALT);
   for (const q of layer(base, "land")) if (q.type === 3 && /^(beach|sand|dune)/.test(String(q.tags.class))) fill(cover, q.parts.map(deep), s, SOIL);
   for (const q of layer(base, "water")) {
     if (/^(geyser|hot_spring)$/.test(String(q.tags.class))) {
       const l = deep(q.parts[0]); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
       for (let i = 0; i < l.length; i += 2) { a = Math.min(a, l[i]); c = Math.max(c, l[i]); b = Math.min(b, l[i + 1]); d = Math.max(d, l[i + 1]); }
-      spots.push({ kind: String(q.tags.class), x: (a + c) / 2, z: (b + d) / 2, name: String(q.tags["@name"] ?? ""), r: (c - a + d - b) / 4 });
+      spots.push({ kind: String(q.tags.class), x: (a + c) / 2, z: (b + d) / 2, name: english(q.tags), r: (c - a + d - b) / 4 });
     }
-    if (q.type === 3 && q.tags.is_intermittent !== true) fill(cover, q.parts.map(deep), s, WATER);
+    // The footings of bridges are cut out of rivers; they are piers, not islands.
+    if (q.type === 3 && q.tags.is_intermittent !== true) fill(cover, q.parts.map(deep).filter((l, i) => !i || Math.abs(turn(l)) > 520), s, WATER);
     else if (q.type === 2 && /stream|river|canal/.test(String(q.tags.class ?? q.tags.subtype)) && !/culvert/.test(String(q.tags.source_tags ?? "")) && q.tags.is_intermittent !== true) for (const l of q.parts) brush(cover, deep(l), s, q.tags.class === "river" ? 5 : 1.6, WATER);
   }
 
+  if (ways) squeeze([...roads, ...paths.filter((p) => p.kind === "pedestrian")], houses);
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
-  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, cover, tree, tint, seen: !!photo };
+  if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
+  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, cover, tree, high, tint, seen: !!photo };
 }
+
+/** Nothing hangs in the air: a raised piece that no other piece reaches up to is taken down to the ground. */
+function ground(houses: House[]): void {
+  const set = new Map<string, House[]>();
+  for (const b of houses) if (b.own) { const l = set.get(b.own); if (l) l.push(b); else set.set(b.own, [b]); }
+  for (const [own, l] of set) {
+    if (!l.some((b) => b.min > 3)) continue;
+    const box = (b: House) => { let a = 1e9, c = 1e9, d = -1e9, e = -1e9; for (let i = 0; i < b.ring.length; i += 2) { a = Math.min(a, b.ring[i]); d = Math.max(d, b.ring[i]); c = Math.min(c, b.ring[i + 1]); e = Math.max(e, b.ring[i + 1]); } return [a - 1, c - 1, d + 1, e + 1]; };
+    const all = [...l, ...houses.filter((b) => !b.own && b.id === own)].map((b) => ({ b, k: box(b), top: b.h || b.floors * 3.6 || 6 })), held = all.filter((v) => v.b.min <= 3), left = all.filter((v) => v.b.min > 3).sort((p, q) => p.b.min - q.b.min);
+    for (let i = 0; left.length;) {
+      if (i < held.length) { const h = held[i++]; for (let j = left.length - 1; j >= 0; j--) { const v = left[j]; if (h.top > v.b.min - 2.5 && h.k[0] < v.k[2] && v.k[0] < h.k[2] && h.k[1] < v.k[3] && v.k[1] < h.k[3]) held.push(...left.splice(j, 1)); } }
+      else { const v = left.shift()!; v.b.min = 0; v.b.tags = { ...v.b.tags, min_height: 0 }; held.push(v); }
+    }
+  }
+}
+/** Whether an outline is close to a circle. */
+const disc = (ring: Float64Array, m2: number): boolean => { if (ring.length < 20) return false; let l = 0; for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) l += Math.hypot(ring[i] - ring[j], ring[i + 1] - ring[j + 1]); return (4 * Math.PI * m2) / (l * l) > 0.88; };
 
 function roofColour(img: ImageData, ring: Float64Array, size: number): string {
   const s = PX / size, r: number[] = [], g: number[] = [], b: number[] = [];
@@ -265,6 +372,96 @@ function brush(m: Uint8Array, l: Float64Array, s: number, half: number, v: numbe
 }
 
 const TINT = 128;
+/** Published facts about landmarks that the map leaves out. Colours and heights only. */
+const KNOWN: Record<string, Tags> = {
+  // Lantern of the Basilica of the Annunciation, Nazareth.
+  "26b0555c-2ba6-3f1c-940f-60e3260c10dd": { height: 55, min_height: 17, roof_shape: "cone", roof_height: 30, roof_color: "#b9b6ac", facade_color: "#cfc6b0" },
+  // The Great Sphinx: its head is rounded.
+  "14b8ead4-58f6-3e94-9838-3f316d300315": { roof_shape: "dome", roof_height: 4 },
+  // Capernaum: the white limestone synagogue, roofless with part of its columns up again, and the dark modern church over Saint Peter's house.
+  "07f80afa-a0ed-4bd1-afdf-23efc22e0b07": { columns: 6.6, height: 3.4, facade_color: "#e2dac6" },
+  "cd6738be-2aa4-4b88-afdf-66fbf031a071": { height: 8, facade_color: "#8b8780", facade_material: "concrete", roof_color: "#77746e" },
+  // The sphinx in front of the Luxor in Las Vegas: 34 m to the top of its head.
+  "59c237f9-dabe-4383-8815-fb8990111ea6": { height: 14, facade_color: "#d3b184", roof_color: "#d9b98d", statue: true },
+  "b0329504-9f64-4706-9ec0-a67af185ef22": { height: 34, num_floors: 0, facade_color: "#d3b184", roof_color: "#3f6f9a", roof_shape: "dome", roof_height: 7, statue: true },
+  // The Sphere in Las Vegas: 112 m high, a single round shell.
+  "579c1e8d-d00f-4a63-bd24-db4e9adf6ce2": { height: 112, roof_height: 111, statue: true },
+  "50aedfbd-7dfc-4ab7-89a6-f9f4ea7cd58e": { height: 67 }, // Sydney Opera House
+  // Karnak: the two great gate towers in front.
+  "dfdcbc06-aec8-4370-94b7-e14b9cc1d94f": { height: 30, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
+  "37bfa0cf-ab30-47a4-bc30-5e649cfc9ff1": { height: 24, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
+  // The Colosseum: travertine outside, brick within, storeys of arches.
+  "3828708b-0d88-410f-8419-6f123c4aeac6": { arcade: true, facade_color: "#cdbd9c", facade_material: "stone" },
+};
+/** The share of ground under roofs within about fifty metres, on 128 by 128 points. */
+function crowded(blocks: Feature[]): Float32Array {
+  const G = 128, full = new Float32Array(G * G), near = new Float32Array(G * G);
+  for (const q of blocks) if (q.type === 3 && !q.tags.is_underground) { const l = q.parts[0]; let a = 0, u = 0, v = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) { a += l[j] * l[i + 1] - l[i] * l[j + 1]; u += l[i]; v += l[i + 1]; } u = Math.floor((u / l.length) * 2 * G); v = Math.floor((v / l.length) * 2 * G); if (u >= 0 && v >= 0 && u < G && v < G) full[v * G + u] += (Math.abs(a) / 2) * G * G; }
+  for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { let t = 0, n = 0; for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) if (a * a + b * b < 11 && i + a >= 0 && j + b >= 0 && i + a < G && j + b < G) { t += full[(j + b) * G + i + a]; n++; } near[j * G + i] = t / n; }
+  return near;
+}
+/** Where nobody has mapped how tall a building is, it takes after the buildings around it, and failing those after how closely they stand. */
+function stand(houses: House[], w: Ways): void {
+  // A piece without a height of its own stays below the tallest of its building.
+  const top = new Map<string, number>();
+  for (const b of houses) if (b.own && b.h) top.set(b.own, Math.max(top.get(b.own) ?? 0, b.h));
+  for (const b of houses) if (!b.h && !b.floors && !b.part && /church|cathedral|mosque|temple|basilica|synagogue|monastery/.test(b.kind)) b.h = Math.max(5.5, Math.min(18, Math.sqrt(b.area) * 0.42));
+  // Palaces and museums have rooms twice as high as a flat's.
+  for (const b of houses) if (!b.h && b.floors > 1 && b.floors < 5 && b.area > 3000 && !b.part && /palace|castle|museum|entertainment|civic|government|library/.test(`${b.kind} ${b.tags.subtype}`)) b.h = b.floors * 5.6 + 3;
+  const body = new Map(houses.filter((b) => !b.part).map((b) => [b.id, b.h]));
+  for (const b of houses) if (b.own && b.part && !b.h && !b.floors && /dome|onion|cone|spire/.test(String(b.tags.roof_shape))) { b.min = b.min || (body.get(b.own) || 9) - 0.4; b.h = b.min + Math.sqrt(b.area / Math.PI) * 1.05; b.solid = true; }
+  for (const b of houses) if (b.own && b.part && !b.h && !b.floors) b.h = b.min + Math.max(4, Math.min(12, (top.get(b.own) ?? 18) * 0.42));
+  const cell = 60, crowd = new Map<number, number>(), known = new Map<number, number[]>(), key = (x: number, z: number) => Math.floor(x / cell) * 1000 + Math.floor(z / cell);
+  for (const b of houses) { const k = key(b.cx, b.cz), h = b.h || (b.floors ? b.floors * 3.1 + 0.8 : 0); crowd.set(k, (crowd.get(k) ?? 0) + b.area); if (h > 4 && h < 40 && b.area > 60 && !b.part && !CIVIC.test(b.kind)) { const g = known.get(k); if (g) g.push(h); else known.set(k, [h]); } }
+  for (const b of houses) if (!b.h && !b.floors && !b.part && b.area > 46 && !/shed|garage|carport|hut|greenhouse|roof|kiosk|church|chapel|mosque|cathedral|temple/.test(b.kind)) {
+    let near: number[] = [], full = 0;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const k = key(b.cx + i * cell, b.cz + j * cell); full += crowd.get(k) ?? 0; near = near.concat(known.get(k) ?? []); }
+    const d = full / (9 * cell * cell), r = w.rise, usual = d < 0.16 ? r[0] : d < 0.42 ? r[0] + ((r[1] - r[0]) * (d - 0.16)) / 0.26 : r[1] + (r[2] - r[1]) * Math.min(1, (d - 0.42) / 0.16), i = parseInt(b.id.replace(/\W/g, "").slice(-6), 36) % 1000 / 1000;
+    b.h = (near.length > 4 ? near.sort((p, q) => p - q)[Math.floor(near.length * (0.25 + i * 0.5))] : usual * (b.area < 90 ? 0.75 : 1) + (Math.floor(i * 3) - 1) * (usual > 7 ? 3 : 0.6));
+  }
+}
+/** Old streets are as wide as the houses leave them. */
+function squeeze(roads: Road[], houses: House[]): void {
+  const cell = 16, grid = new Map<number, Float64Array[]>(), key = (x: number, z: number) => Math.floor(x / cell) * 1000 + Math.floor(z / cell);
+  for (const b of houses) if (b.min < 3 && b.area > 30 && !b.solid) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < b.ring.length; i += 2) { x0 = Math.min(x0, b.ring[i]); x1 = Math.max(x1, b.ring[i]); z0 = Math.min(z0, b.ring[i + 1]); z1 = Math.max(z1, b.ring[i + 1]); } for (let i = Math.floor(x0 / cell); i <= x1 / cell; i++) for (let j = Math.floor(z0 / cell); j <= z1 / cell; j++) { const k = i * 1000 + j, g = grid.get(k); if (g) g.push(b.ring); else grid.set(k, [b.ring]); } }
+  for (const r of roads) {
+    const free: number[] = [];
+    for (let i = 2, s = 0; i < r.line.length; i += 2) {
+      const ax = r.line[i - 2], az = r.line[i - 1], dx = r.line[i] - ax, dz = r.line[i + 1] - az, d = Math.hypot(dx, dz) || 1e-9;
+      for (let t = (12 - (s % 8)) % 8; t < d; t += 8) {
+        const x = ax + (dx * t) / d, z = az + (dz * t) / d; let wide = 0;
+        for (const side of [1, -1]) { let k = 0.5; for (; k < 15; k += 0.5) { const u = x - (dz / d) * k * side, v = z + (dx / d) * k * side; if ((grid.get(key(u, v)) ?? []).some((g) => within(g, u, v))) break; } wide += k; }
+        free.push(wide);
+      }
+      s += d;
+    }
+    if (free.length < 2) continue;
+    const w = free.sort((a, b) => a - b)[Math.floor(free.length * 0.3)], walk = w > 11 ? 1.9 : w > 7.5 ? 1.2 : 0.35;
+    if (r.kind === "pedestrian") { if (w < 14) r.half = Math.max(1, w / 2 - 0.2); }
+    else if (w < 29) r.half = Math.max(1.1, Math.min(r.half, w / 2 - walk));
+  }
+}
+/** The ground without a photo: what the map calls each patch, and between the patches what is likely from how closely things are built. */
+async function guess(x: number, y: number, size: number, w: Ways, covers: Feature[], uses: Feature[], blocks: Feature[], roads: Road[], deep: (p: Float64Array) => Float64Array): Promise<{ cover: Uint8Array; tree: null; tint: Uint8Array }> {
+  const N = PX * PX, cover = new Uint8Array(N), s = PX / size, G = 128, bare = w.dry ? SOIL : GREEN;
+  cover.fill(bare);
+  const order = (q: Feature) => Number(q.tags["cartography:sort_key"] ?? 0), size2 = (q: Feature) => { let a = 0; for (const l of q.parts) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; return Math.abs(a); };
+  for (const q of [...covers].sort((a, b) => order(a) - order(b))) if (q.type === 3) { const k = String(q.tags.subtype); fill(cover, q.parts.map(deep), s, k === "barren" ? SOIL : k === "urban" ? bare : k === "shrub" && w.dry ? SOIL : GREEN); }
+  // How much of the ground is under roofs, within about fifty metres.
+  const near = crowded(blocks), kept = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { const u = ((i % PX) / PX) * G - 0.5, v = (((i / PX) | 0) / PX) * G - 0.5, a = Math.max(0, Math.min(G - 2, u | 0)), b = Math.max(0, Math.min(G - 2, v | 0)), p = u - a, q = v - b, k = b * G + a; if ((near[k] * (1 - p) + near[k + 1] * p) * (1 - q) + (near[k + G] * (1 - p) + near[k + G + 1] * p) * q > (w.dry ? 0.24 : 0.33)) cover[i] = CONCRETE; }
+  const KIND: [RegExp, number][] = [[/^(residential|commercial|protected|national_park|nature_reserve|education|school|university|college|kindergarten|religious|hospital|medical|clinic|military|base|barracks|land|island|peninsula|hill|valley|archaeological|theme_park|resort|zoo)$/, -1], [/^(pedestrian|plaza|platform|marina|pier|schoolyard)$/, CONCRETE], [/^(industrial|retail|garages|aeroway|helipad)$/, ASPHALT], [/^(railway|construction|brownfield|quarry|landfill|bunker|playground|bare_rock|rock|scree|shingle|sand|beach|dune|desert|farmyard|cave_entrance|cliff|stone|greenfield|track)$/, SOIL], [/^(cemetery|grave_yard|scrub|shrub|heath|orchard|olive|vineyard|meadow|recreation_ground|dog_park|animal_keeping|shrubbery|farmland|grassland)$/, w.dry ? SOIL : GREEN], [/^(peak|water_hazard|stadium)$/, -1]];
+  for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
+  void roads;
+  // Colours of open land from a satellite picture of the whole world, sharp to half a kilometre.
+  const p = await far(14, x, y, "").catch(() => null), tint = new Uint8Array(TINT * TINT * 3), f = PX / TINT;
+  for (let j = 0; j < TINT; j++) for (let i = 0; i < TINT; i++) {
+    let green = 0, lawns = 0; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) if (cover[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2] === GREEN) { green++; lawns += kept[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2]; }
+    const o = (j * 2 * 256 + i * 2) * 4, c = p ? [p.data[o], p.data[o + 1], p.data[o + 2]] : [120, 110, 84], l = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 || 1, want = w.dry ? 150 : 112, g = (lawns + (green - lawns) * (w.dry ? 0.35 : 0.8)) / 16, sea = c[2] > c[0] + 14;
+    for (let k = 0; k < 3; k++) { const soil = sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (w.dry ? [6, 0, -4][k] : 0), lawn = (w.dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
+  }
+  return { cover, tree: null, tint };
+}
 /** Sorts every square metre into grass, asphalt, concrete or bare soil by its colour and by how it shines in near infrared. */
 function sort(photo: { rgb: ImageData; nir: ImageData | null } | null, roads: Road[], size: number, tame: Uint8Array): { cover: Uint8Array; tree: Uint8Array | null; tint: Uint8Array } {
   const N = PX * PX, tint = new Uint8Array(TINT * TINT * 3);

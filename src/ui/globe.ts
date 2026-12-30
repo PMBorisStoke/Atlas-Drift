@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { City } from "../us/where";
+import { placeOf, type City } from "../us/where";
 import { sights, type Sight } from "../us/sights";
 import type { Pick } from "./menu";
 
@@ -134,8 +134,13 @@ export class Globe {
     });
     void this.tools.towns().then((all) => {
       const p: number[] = [], s: number[] = [];
-      const big = [...all].sort((a, b) => b.pop - a.pop);
-      big.forEach((c, i) => { p.push(...onGlobe(c.lat, c.lon).toArray()); s.push(Math.min(1, Math.sqrt(c.pop / 1500))); this.name(c.name, "city", c.lat, c.lon, i, 0, i < 45 ? 7000 : i < 80 ? 3600 : i < 130 ? 1700 : i < 420 ? 700 : i < 1200 ? 260 : 90, { name: c.name, note: this.tools.name(c.lat, c.lon).replace(/^.*?, /, ""), lat: c.lat, lon: c.lon }); });
+      const big = all.filter((c) => !c.note).sort((a, b) => b.pop - a.pop), famous = all.filter((c) => c.note);
+      const sight = (c: City, i: number) => { this.known.add(c.name); this.name(c.name, "sight", c.lat, c.lon, 330 + i, 0, 900, { name: c.name, note: c.note!, lat: c.lat, lon: c.lon }); };
+      big.forEach((c, i) => {
+        if (i === 330) famous.forEach(sight);
+        p.push(...onGlobe(c.lat, c.lon).toArray()); s.push(Math.min(1, Math.sqrt(c.pop / 1500)));
+        this.name(c.name, "city", c.lat, c.lon, i, 0, i < 60 ? 7000 : i < 150 ? 3600 : i < 330 ? 1700 : i < 1000 ? 700 : i < 2800 ? 260 : 90, { name: c.name, note: placeOf(c), lat: c.lat, lon: c.lon });
+      });
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("s", new THREE.Float32BufferAttribute(s, 1));
       // Towns glow on the night side.
       const m = new THREE.Points(g, new THREE.ShaderMaterial({ ...flat, transparent: true, blending: THREE.AdditiveBlending, uniforms: { uSun: this.uSun, uHigh: this.uHigh, k: { value: Math.min(2, devicePixelRatio) } }, vertexShader: "attribute float s; uniform vec3 uSun; uniform float k; varying float a; void main(){ a=(1.-smoothstep(-.12,.06,dot(position,uSun)))*step(0.,dot(position,cameraPosition-position))*(.35+.65*s); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_PointSize=(4.+16.*s)*k; }", fragmentShader: "varying float a; uniform float uHigh; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(1.,.76,.42,1.)*a*uHigh*(exp(-d*d*9.)+.25*exp(-d*3.5))*(1.-smoothstep(.8,1.,d)); }" }));

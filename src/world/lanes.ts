@@ -3,6 +3,10 @@ export interface Way { name: string; line: ArrayLike<number>; half: number; rank
 export interface Near { x: number; z: number; dir: number; name: string; half: number; d: number; oneway: boolean }
 export interface Lane { /** direction of the street, in radians */ dir: number; /** metres to steer right to be in lane */ off: number; name: string; pace: number }
 
+/** Which side of the road traffic keeps to: 1 right, -1 left. */
+export let hand = 1;
+export const setHand = (left: boolean): void => { hand = left ? -1 : 1; };
+
 /** The closest street to a point, or `best` when that is closer. */
 export function closest(ways: Way[], x: number, z: number, reach: number, named: boolean, best: Near | null = null): Near | null {
   for (const r of ways) {
@@ -25,7 +29,7 @@ export function laneOf(ways: Way[], x: number, z: number, wish: number, keep = "
     const q = d * 0.6 + Math.abs(e) * 14 + (r.rank ? 0 : 4) - (keep && r.name === keep ? 4 : 0);
     if (q >= sofar.score) continue;
     const side = qx * Math.cos(dir) + qz * Math.sin(dir), lanes = r.oneway ? Math.max(1, Math.round((r.half * 2 - 1) / 3.6)) : 1, w = r.half * 2 / lanes;
-    const want = r.oneway ? -r.half + w * (0.5 + Math.max(0, Math.min(lanes - 1, Math.floor((side + r.half) / w)))) : Math.min(r.half * 0.5, r.half - 1.2);
+    const want = r.oneway ? -r.half + w * (0.5 + Math.max(0, Math.min(lanes - 1, Math.floor((side + r.half) / w)))) : hand * Math.min(r.half * 0.5, r.half - 1.2);
     sofar = { score: q, lane: { dir, off: want - side, name: r.name, pace: r.pace } };
   }
   return sofar;

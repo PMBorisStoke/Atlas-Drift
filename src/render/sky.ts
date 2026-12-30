@@ -7,9 +7,9 @@ interface Key {
 }
 /** Colours of a clear Pennsylvania sky by sun elevation in degrees. */
 const KEYS: Key[] = [
-  { e: -18, zenith: "#070b1c", horizon: "#141c33", glow: "#1b2440", sun: "#9fb6e8", sunI: 0, amb: 0.55, exp: 1.5 },
-  { e: -9, zenith: "#0d1836", horizon: "#2c3a5e", glow: "#5a4a5e", sun: "#9fb6e8", sunI: 0, amb: 0.6, exp: 1.4 },
-  { e: -3, zenith: "#24417a", horizon: "#8a7f98", glow: "#e08a5a", sun: "#ff8a4a", sunI: 0, amb: 0.75, exp: 1.25 },
+  { e: -18, zenith: "#070b1c", horizon: "#141c33", glow: "#1b2440", sun: "#9fb6e8", sunI: 0, amb: 3, exp: 1.6 },
+  { e: -9, zenith: "#0d1836", horizon: "#2c3a5e", glow: "#5a4a5e", sun: "#9fb6e8", sunI: 0, amb: 2, exp: 1.45 },
+  { e: -3, zenith: "#24417a", horizon: "#8a7f98", glow: "#e08a5a", sun: "#ff8a4a", sunI: 0, amb: 0.9, exp: 1.25 },
   { e: 1, zenith: "#3564a6", horizon: "#d9ad92", glow: "#ffb066", sun: "#ff9a55", sunI: 1.3, amb: 0.85, exp: 1.12 },
   { e: 8, zenith: "#3a75c4", horizon: "#d3d3cf", glow: "#ffe0ac", sun: "#ffc78a", sunI: 3.1, amb: 0.95, exp: 1.0 },
   { e: 22, zenith: "#2f73cc", horizon: "#c3d9ea", glow: "#fff2d8", sun: "#ffe6c4", sunI: 4.1, amb: 1.0, exp: 0.95 },

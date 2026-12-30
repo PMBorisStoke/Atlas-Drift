@@ -25,6 +25,7 @@ export interface Look {
   sash?: Finish;
   winW: number;
   winH: number;
+  /** Usual distance between windows, and how far a balcony stands out. */ pitch?: number; deep?: number;
   /** Shopfront joinery; absent means the ground floor has ordinary windows. */
   shop?: Finish;
   awning?: Finish;
@@ -35,7 +36,8 @@ export interface Opening {
   at: number; sill: number; w: number; h: number;
   kind: "window" | "door" | "shop" | "arch" | "garage" | "curtain";
   panes?: Panes;
-  shutters?: boolean;
+  shutters?: boolean; /** a railing or balcony before it */ rail?: boolean;
+  /** round-headed */ round?: boolean; /** an open archway, dark inside */ open?: boolean;
   glass?: number; // 0 home, 1 shop, 2 never lit
 }
 
@@ -74,6 +76,7 @@ export class GlassBuilder {
 }
 
 const SASH = finish(Mat.Plain, "#e9e6dd");
+const VOID = finish(Mat.Plain, "#2b2620");
 const METAL = finish(Mat.Plain, "#24272a");
 
 /** Draws one straight wall. `o` is its lower-left corner seen from outside, `r` runs right, `n` faces out. */
@@ -132,10 +135,21 @@ export class WallPen {
     if (b.course) this.block(0, b.y1 - b.course, this.len, b.y1, 0, b.courseFinish ? 0.22 : 0.06, b.courseFinish ?? look.lintelFinish ?? look.trim);
   }
 
+  /** Closes the corners above a round arch. */
+  private corners(l: number, r: number, t: number, f: Finish, z: number, n: number): void {
+    const R = (r - l) / 2, c = (l + r) / 2, y = (x: number) => t - R + Math.sqrt(Math.max(0, R * R - (x - c) ** 2));
+    for (let i = 0; i < n; i++) { const a = l + ((r - l) * i) / n, b = l + ((r - l) * (i + 1)) / n; this.m.quad(this.p(a, y(a), z), this.p(b, y(b), z), this.p(b, t + 0.01, z), this.p(a, t + 0.01, z), f, [a, t - R]); }
+  }
+
   /** Far away, an opening is just its frame colour and a pane just proud of the wall. */
   sketch(q: Opening, b: Band, look: Look): void {
     const l = q.at - q.w / 2, r = q.at + q.w / 2, s = b.y0 + q.sill, t = Math.min(s + q.h, b.y1 - 0.02);
     if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, q.kind === "garage" ? look.garage ?? look.door : look.door, 0.02);
+    if (q.round) {
+      if (q.open) this.rect(l, s, r, t, VOID, 0.02); else this.g.pane(this.p(l, s, 0.02), this.r, this.n, r - l, t - s, this.seed * 97 + l, 0);
+      this.corners(l, r, t, b.wall ?? look.wall, 0.04, 4);
+      return;
+    }
     const e = q.kind === "shop" || q.kind === "curtain" ? 0.12 : 0.09;
     this.rect(l - e, s - e, r + e, t + e * 1.6, q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim, 0.02);
     this.g.pane(this.p(l, s, 0.04), this.r, this.n, r - l, t - s, hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1, q.glass ?? (q.kind === "shop" ? 1 : 0));
@@ -143,7 +157,7 @@ export class WallPen {
 
   opening(q: Opening, l: number, r: number, s: number, t: number, look: Look, wall: Finish): void {
     const { near } = this;
-    const deep = q.kind === "shop" || q.kind === "curtain" ? 0.16 : wall.mat === Mat.Clapboard ? 0.07 : 0.13;
+    const deep = q.open ? 0.6 : q.round ? 0.3 : q.kind === "shop" || q.kind === "curtain" ? 0.16 : wall.mat === Mat.Clapboard ? 0.07 : 0.13;
     const w = r - l;
     const h = t - s;
     const seed = hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1;
@@ -156,6 +170,10 @@ export class WallPen {
     if (s > 0) m.quad(this.p(l, s), this.p(r, s), this.p(r, s, -deep), this.p(l, s, -deep), look.trim);
     const fr = q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim;
 
+    if (q.round) {
+      this.corners(l, r, t, wall, 0, 8);
+      if (q.open) { this.rect(l, s, r, t, VOID, -deep); return; }
+    }
     if (q.kind === "garage") {
       this.rect(l, s, r, t, look.garage ?? look.door, -deep);
       if (near) this.frame(l - 0.1, s, r + 0.1, t + 0.1, 0.1, look.trim, 0, 0.03);
@@ -229,6 +247,15 @@ export class WallPen {
         }
       }
     } else this.frame(l, s, r, t, 0.06, sash, -deep, 0.02);
+    if (q.rail) {
+      const out = look.deep ?? 0.3, a = Math.max(0.02, l - (out > 0.5 ? 0.45 : 0.12)), b = Math.min(this.len - 0.02, r + (out > 0.5 ? 0.45 : 0.12)), top = s + 1, solid = out > 0.9 && this.seed % 1 < 0.6;
+      this.block(a, s - 0.14, b, s, 0, out, look.lintelFinish ?? look.trim);
+      if (solid) { this.block(a, s, b, top, out - 0.08, out, wall); this.block(a, s, a + 0.08, top, 0, out - 0.08, wall); this.block(b - 0.08, s, b, top, 0, out - 0.08, wall); }
+      else {
+        this.block(a, top - 0.05, b, top, out - 0.05, out, METAL); this.block(a, top - 0.05, a + 0.04, top, 0, out - 0.05, METAL); this.block(b - 0.04, top - 0.05, b, top, 0, out - 0.05, METAL);
+        if (near) for (let k = 0, n = Math.round((b - a) / 0.17); k <= n; k++) { const x = a + ((b - a - 0.024) * k) / n; this.rect(x, s, x + 0.024, top - 0.05, METAL, out - 0.02); }
+      }
+    }
     if (look.lintel !== "none") this.lintel(l, r, t, look);
   }
 

@@ -13,7 +13,8 @@ import { Thermal } from "../world/thermal";
 import { seasonAt, Trees, type Season, type Tree } from "../world/trees";
 import { lookOfRegion, mildWinter } from "./region";
 import type { Skyline, Towers } from "./far";
-import { closest, laneOf, type Lane, type Near } from "../world/lanes";
+import { atlas, countryAt, keepsLeft } from "./lands";
+import { closest, laneOf, setHand, type Lane, type Near } from "../world/lanes";
 import { KERB, M, N, plane, type Piece, type Sheet } from "./piece";
 import * as skin from "./skin";
 import { Signals } from "./signals";
@@ -45,7 +46,8 @@ export class Country implements Ground {
   private signals = new Signals();
   private sky: THREE.Object3D | null = null;
   private skyAt = { x: 1e9, z: 1e9, busy: false };
-  private farTowers = new Map<string, THREE.Mesh | null>();
+  private farTowers = new Map<string, THREE.Group | null>();
+  /** streets that are up, as last seen */ private upNow = "";
   private season: Season | null = null;
   private woodsDirty = false;
   private woodsAt = 0;
@@ -66,6 +68,7 @@ export class Country implements Ground {
   private anchor(lat: number, lon: number): void {
     this.mx = mercX(lon); this.my = mercY(lat); this.lat = lat; this.lon = lon;
     this.span = EARTH * Math.cos((lat * Math.PI) / 180);
+    setHand(keepsLeft(countryAt(lat, lon)));
     setBuildingLook(false, lookOfRegion(lat, lon), lat, lon);
   }
   latLon(x: number, z: number): [number, number] {
@@ -99,6 +102,7 @@ export class Country implements Ground {
 
   // --- Loading ----------------------------------------------------------------------------------------------------
   async load(lat: number, lon: number, progress: (f: number, what: string) => void): Promise<void> {
+    await atlas();
     this.clear();
     this.anchor(lat, lon);
     progress(0.05, "Finding the streets");
@@ -114,7 +118,7 @@ export class Country implements Ground {
   clear(): void {
     for (const s of this.spots.values()) this.drop(s);
     this.spots.clear();
-    for (const t of this.farTowers.values()) if (t) { this.scene.remove(t); t.geometry.dispose(); }
+    for (const t of this.farTowers.values()) if (t) this.fell(t);
     this.farTowers.clear();
     if (this.sky) this.scene.remove(this.sky);
     this.sky = null; this.skyAt = { x: 1e9, z: 1e9, busy: false };
@@ -141,11 +145,7 @@ export class Country implements Ground {
     this.seat(s);
     const mesh = (q: Sheet | null, m: THREE.Material, order = 0) => {
       if (!q || !q.idx.length) return;
-      const b = new THREE.BufferGeometry();
-      b.setAttribute("position", new THREE.BufferAttribute(q.pos, 3));
-      b.setAttribute("normal", new THREE.BufferAttribute(q.nor, 3, true));
-      b.setAttribute("a", new THREE.BufferAttribute(q.a, 4));
-      b.setIndex(new THREE.BufferAttribute(q.idx, 1));
+      const b = sheet(q);
       const o = new THREE.Mesh(b, m);
       o.receiveShadow = true; o.renderOrder = order; o.castShadow = m === skin.deck;
       s.free.push(() => b.dispose());
@@ -163,7 +163,7 @@ export class Country implements Ground {
       marks: Array.from({ length: p.stops.length / 4 }, (_, i) => ({ kind: "stop", x: p.stops[i * 4], z: p.stops[i * 4 + 2], heading: deg(p.stops[i * 4 + 3]) })),
       junctions: p.signs.map((q) => ({ x: q.x, z: q.z, names: [q.name, q.other], blades: [{ name: q.name, dir: [Math.cos(q.a), Math.sin(q.a)] as [number, number] }, { name: q.other, dir: [-Math.sin(q.a), Math.cos(q.a)] as [number, number] }] })),
       lamps: Array.from({ length: p.lamps.length / 3 }, (_, i) => [p.lamps[i * 3], p.lamps[i * 3 + 2]] as [number, number]),
-      shops: p.shops.map((q) => ({ x: q.x, z: q.z, name: q.name, heading: q.dir, mount: "wall" as const, y: this.floor(p, q.x, q.z) + 3.4 })),
+      shops: p.shops.map((q) => ({ x: q.x, z: q.z, name: q.name, heading: q.dir, mount: "wall" as const, y: this.floor(p, q.x, q.z) + (q.up ?? 3.4) })),
     }, (x, z) => this.floor(p, x, z));
     s.things = f;
     g.add(f.group);
@@ -219,7 +219,7 @@ export class Country implements Ground {
   }
   private async tall(x: number, z: number): Promise<void> {
     const n = COUNT / 4, u = Math.floor((this.mx + x / this.span) * n), v = Math.floor((this.my + z / this.span) * n);
-    for (const [k, t] of this.farTowers) { const [a, b] = k.split("/").map(Number); if (Math.max(Math.abs(a - u), Math.abs(b - v)) > 2) { if (t) { this.scene.remove(t); t.geometry.dispose(); } this.farTowers.delete(k); } }
+    for (const [k, t] of this.farTowers) { const [a, b] = k.split("/").map(Number); if (Math.max(Math.abs(a - u), Math.abs(b - v)) > 2) { if (t) this.fell(t); this.farTowers.delete(k); } }
     if (PHONE && Math.abs(this.busy) > 0) return;
     for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
       const key = `${u + a}/${v + b}`;
@@ -228,9 +228,10 @@ export class Country implements Ground {
       try {
         const t = await this.ask<Towers>("towers", u + a, v + b);
         if (this.farTowers.get(key) !== null) return;
-        if (!t.h.length) return;
-        const k = this.span / n / t.size, m = new MeshBuilder();
+        if (!t.h.length && !t.art) return;
+        const k = this.span / n / t.size, m = new MeshBuilder(), ends: number[] = [];
         for (let i = 0; i < t.h.length; i++) {
+          if (i) ends.push(m.idx.length);
           const r = t.ring.subarray(t.at[i], t.at[i + 1]), y0 = t.y0[i] - 3, y1 = t.y0[i] + t.h[i] - 1.5, hex = `#${[0, 1, 2].map((c) => Math.round(t.col[i * 3 + c] * 0.7 + 50).toString(16).padStart(2, "0")).join("")}`, f = finish(i % 3 ? Mat.Punched : Mat.Curtain, hex), top = finish(Mat.Plain, hex);
           let turn = 0; for (let j = 0; j < r.length; j += 2) turn += r[j] * r[(j + 3) % r.length] - r[(j + 2) % r.length] * r[j + 1];
           for (let j = 0; j < r.length; j += 2) {
@@ -243,16 +244,34 @@ export class Country implements Ground {
           for (const q of pts) m.vert([q.x, y1, q.y], [0, 1, 0], q.x, q.y, top);
           for (const [a1, b1, c1] of THREE.ShapeUtils.triangulateShape(pts, [])) { const P = pts[a1], Q = pts[b1], R = pts[c1]; if ((Q.x - P.x) * (R.y - P.y) - (R.x - P.x) * (Q.y - P.y) < 0) m.idx.push(base + a1, base + b1, base + c1); else m.idx.push(base + a1, base + c1, base + b1); }
         }
-        const mesh = new THREE.Mesh(m.geometry(), (this.block ??= farMaterial()));
-        mesh.position.set(((u + a) / n - this.mx) * this.span, 0, ((v + b) / n - this.my) * this.span);
-        mesh.scale.set(k, 1, k);
-        this.farTowers.set(key, mesh);
-        this.scene.add(mesh);
+        ends.push(m.idx.length);
+        const g = new THREE.Group(), add = (geo: THREE.BufferGeometry, mat: THREE.Material, ends: ArrayLike<number>, cells: Uint8Array) => { const o = new THREE.Mesh(geo, mat); o.userData = { all: geo.index!.array.slice(), ends, cells, u: (u + a) * 4, v: (v + b) * 4 }; g.add(o); };
+        if (t.h.length) add(m.geometry(), (this.block ??= surfaceMaterial()), ends, t.cell);
+        if (t.art) add(sheet(t.art), skin.deck, t.ends, t.homes);
+        g.position.set(((u + a) / n - this.mx) * this.span, 0, ((v + b) / n - this.my) * this.span);
+        g.scale.set(k, 1, k);
+        this.farTowers.set(key, g);
+        this.scene.add(g);
+        this.upNow = "";
       } catch { this.farTowers.delete(key); }
       return;
     }
   }
   private block: THREE.Material | null = null;
+  private fell(g: THREE.Group): void { this.scene.remove(g); for (const o of g.children) (o as THREE.Mesh).geometry.dispose(); }
+  /** A distant shape goes once the building itself is up, and never before. */
+  private swap(): void {
+    const up = new Set<string>(); for (const [k, s] of this.spots) if (s.houses?.up) up.add(k);
+    const now = [...up].join(" ");
+    if (now === this.upNow) return;
+    this.upNow = now;
+    for (const g of this.farTowers.values()) for (const o of g?.children ?? []) {
+      const { all, ends, cells, u, v } = o.userData as { all: Uint32Array; ends: ArrayLike<number>; cells: Uint8Array; u: number; v: number }, geo = (o as THREE.Mesh).geometry, idx = geo.index!, out = idx.array as Uint32Array;
+      let n = 0;
+      for (let i = 0; i < ends.length; i++) if (!up.has(`${u + (cells[i] % 4)}/${v + (cells[i] >> 2)}`)) { const p = all.subarray(i ? ends[i - 1] : 0, ends[i]); out.set(p, n); n += p.length; }
+      geo.setDrawRange(0, n); idx.needsUpdate = true;
+    }
+  }
 
   /** Resolves once the ground around a point is in. */
   async ready(x: number, z: number): Promise<void> { const u = Math.floor((this.mx + x / this.span) * COUNT), v = Math.floor((this.my + z / this.span) * COUNT); await this.fetch(u, v); }
@@ -285,8 +304,7 @@ export class Country implements Ground {
     this.trees.update(x, z);
     this.signals.update(x, z);
     this.lamps(x, z);
-    // Where the streets themselves are built, the plain shapes would show through.
-    for (const t of this.farTowers.values()) if (t) t.visible = true;
+    this.swap();
   }
   /** Builds everything around a point before it is seen. */
   settle(x: number, z: number): void {
@@ -311,7 +329,7 @@ export class Country implements Ground {
   }
 
   setDate(date: Date): void {
-    const s = seasonAt(date);
+    const s = seasonAt(this.lat < 0 ? new Date(date.getTime() + 182.5 * 864e5) : date); // the south has its summer in January
     if (s === this.season) return;
     this.season = s;
     this.trees.setSeason(s, this.renderer, mildWinter(this.lat, this.lon));
@@ -345,6 +363,11 @@ export class Country implements Ground {
     for (const s of this.spots.values()) if (s.houses && p.x > s.ox - 60 && p.z > s.oz - 60 && p.x < s.ox + s.p!.size + 60 && p.z < s.oz + s.p!.size + 60) {
       const q = { x: (p.x - s.ox) / s.k, z: (p.z - s.oz) / s.k };
       s.houses.resolve(q, radius);
+      const w = s.p!.bars;
+      for (let i = 0; i < w.length; i += 6) {
+        const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((q.x - w[i]) * dx + (q.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = q.x - w[i] - dx * t, ez = q.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), need = radius + w[i + 4];
+        if (d < need && d > 1e-4 && w[i + 5] > this.last + 0.5) { q.x += (ex / d) * (need - d); q.z += (ez / d) * (need - d); }
+      }
       for (const o of s.things?.posts ?? []) { const dx = q.x - o.x, dz = q.z - o.z, d = Math.hypot(dx, dz), need = radius + o.r; if (d < need && d > 1e-4) { q.x = o.x + (dx / d) * need; q.z = o.z + (dz / d) * need; } }
       p.x = s.ox + q.x * s.k; p.z = s.oz + q.z * s.k;
     }
@@ -359,6 +382,26 @@ export class Country implements Ground {
       if (px < -reach || pz < -reach || px > s.p.size + reach || pz > s.p.size + reach) continue;
       const own = closest(s.p.streets, px, pz, reach, named, best);
       if (own && own !== best) best = { ...own, x: s.ox + own.x * s.k, z: s.oz + own.z * s.k };
+    }
+    return best;
+  }
+  /** Where a visitor on foot would stand to look at a place: on a path, with nothing in between, far enough back to take it in. */
+  vantage(x: number, z: number): { x: number; z: number; pitch: number } | null {
+    const over = (a: number, b: number) => { const s = this.at(a, b); return s?.houses?.over((a - s.ox) / s.k, (b - s.oz) / s.k); };
+    const goal = over(x, z), wide = goal ? Math.sqrt(goal.area) / 2 : 0, high = goal ? goal.part.r - goal.part.y : 0, ideal = goal ? wide + Math.max(12, Math.min(45, high * 1.4)) : 16;
+    /** Whether a wall higher than the eye stands between. */
+    const walled = (ax: number, az: number) => [...this.spots.values()].some((s) => { const w = s.p?.bars; if (!w) return false; const px = (ax - s.ox) / s.k, pz = (az - s.oz) / s.k, dx = (x - ax) / s.k, dz = (z - az) / s.k; for (let i = 0; i < w.length; i += 6) { const ex = w[i + 2] - w[i], ez = w[i + 3] - w[i + 1], det = dx * ez - dz * ex; if (Math.abs(det) < 1e-9) continue; const t = ((w[i] - px) * ez - (w[i + 1] - pz) * ex) / det, u = ((w[i] - px) * dz - (w[i + 1] - pz) * dx) / det; if (t > 0 && t < 0.97 && u > 0 && u < 1 && w[i + 5] > this.floor(s.p!, px, pz) + 1.7) return true; } return false; });
+    let best: { x: number; z: number; pitch: number } | null = null, score = 90;
+    for (const s of this.spots.values()) if (s.p) for (const l of s.p.walks) for (let i = 2; i < l.length; i += 2) {
+      const ax = s.ox + l[i - 2] * s.k, az = s.oz + l[i - 1] * s.k, bx = s.ox + l[i] * s.k, bz = s.oz + l[i + 1] * s.k, n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 4));
+      if (Math.min(Math.hypot(ax - x, az - z), Math.hypot(bx - x, bz - z)) > 220) continue;
+      for (let k = 0; k <= n; k++) {
+        const px = ax + ((bx - ax) * k) / n, pz = az + ((bz - az) * k) / n, d = Math.hypot(x - px, z - pz);
+        let mark = Math.abs(d - ideal) * 0.6;
+        if (d < 4 || mark >= score || over(px, pz)) continue;
+        for (let t = 2; t < d; t += 2) { const o = over(px + ((x - px) * t) / d, pz + ((z - pz) * t) / d); if (!o) continue; mark += (o !== goal ? (d - t) * 1.5 + 8 : 0) + Math.max(0, 12 - t) * 3; break; }
+        if (mark < score && !walled(px, pz)) { score = mark; best = { x: px, z: pz, pitch: Math.max(2, Math.min(16, (Math.atan2(high * 0.5 - 1.6, Math.max(6, d - wide)) * 180) / Math.PI)) }; }
+      }
     }
     return best;
   }
@@ -381,9 +424,11 @@ export class Country implements Ground {
 }
 
 /** Distant towers step back wherever the streets around the visitor are drawn in full. */
-function farMaterial(): THREE.Material {
-  const m = surfaceMaterial(), was = m.onBeforeCompile;
-  m.onBeforeCompile = (s, r) => { was.call(m, s, r); s.fragmentShader = s.fragmentShader.replace("#include <clipping_planes_fragment>", `if(distance(vWorld.xz,cameraPosition.xz)<${REACH.toFixed(1)}) discard;`); };
-  m.customProgramCacheKey = () => "far-tower";
-  return m;
+function sheet(q: Sheet): THREE.BufferGeometry {
+  const b = new THREE.BufferGeometry();
+  b.setAttribute("position", new THREE.BufferAttribute(q.pos, 3));
+  b.setAttribute("normal", new THREE.BufferAttribute(q.nor, 3, true));
+  b.setAttribute("a", new THREE.BufferAttribute(q.a, 4));
+  b.setIndex(new THREE.BufferAttribute(q.idx, 1));
+  return b;
 }

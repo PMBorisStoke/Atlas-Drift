@@ -1,5 +1,6 @@
 import { ground } from "./data";
-import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Pylon, type Cable, type Road, type Spot } from "./place";
+import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
+import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
@@ -10,15 +11,16 @@ export interface Deck { p: number[]; y: number[] }
 export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
-  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; decks: Deck[];
+  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
+  /** footpaths, squares and lanes for walkers */ walks: Float32Array[];
   shops: Spot[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
 }
 
 export const N = 64, SUB = 4, M = N * SUB, KERB = 0.13;
 const TEX = 512;
 
-class Build {
+export class Build {
   pos: number[] = []; nor: number[] = []; a: number[] = []; idx: number[] = [];
   v(x: number, y: number, z: number, n: readonly [number, number, number], a: number, b: number, c: number, d: number): number {
     this.pos.push(x, y, z); this.nor.push(n[0] * 127, n[1] * 127, n[2] * 127); this.a.push(a, b, c, d);
@@ -33,6 +35,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const tx = Math.floor(px / CUT), ty = Math.floor(py / CUT), P = await place(tx, ty);
   const size = P.size / CUT, ox = (px - tx * CUT) * size, oz = (py - ty * CUT) * size;
   const raw = await heights(px, py);
+  await footing(P, tx, ty);
   await still(P, tx, ty, raw, px - tx * CUT, py - ty * CUT);
   const step = size / N, fine = size / M;
 
@@ -66,6 +69,12 @@ export async function piece(px: number, py: number): Promise<Piece> {
       const k = (s / L) * (D.length - 1), q = Math.min(D.length - 2, Math.floor(k)), end = Math.min(s, L - s), top = D[q] + (D[q + 1] - D[q]) * (k - q) - 0.12 - Math.min(1.3, end * 0.22);
       for (let j = Math.max(0, Math.ceil((z - reach) / step) + PAD); j <= Math.min(wide - 1, Math.floor((z + reach) / step) + PAD); j++) for (let i = Math.max(0, Math.ceil((x - reach) / step) + PAD); i <= Math.min(wide - 1, Math.floor((x + reach) / step) + PAD); i++) if (Math.hypot((i - PAD) * step - x, (j - PAD) * step - z) < reach) h[j * wide + i] = Math.min(h[j * wide + i], top);
     }
+  }
+  // The survey sees a pyramid as a hill. The ground under it is level; the pyramid itself is drawn on top.
+  for (const b of P.houses) if (b.solid && b.area > 300 && b.tags.roof_shape === "pyramidal" && b.h > 12) {
+    const ring = b.ring.map((v, i) => v - (i % 2 ? oz : ox)), cx = b.cx - ox, cz = b.cz - oz, R = Math.sqrt(b.area) * 0.78 + 90;
+    if (cx < -R || cz < -R || cx > size + R || cz > size + R) continue;
+    for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const x = (i - PAD) * step, z = (j - PAD) * step; if (Math.hypot(x - cx, z - cz) > R) continue; let d = 1e9; if (within(ring, x, z)) d = 0; else for (let k = 0; k < ring.length; k += 2) { const e = (k + 2) % ring.length; d = Math.min(d, toSegment(x, z, Float64Array.of(ring[k], ring[k + 1], ring[e], ring[e + 1]), 2)); } if (d < 90) h[j * wide + i] = Math.min(h[j * wide + i], b.foot! + Math.max(0, d - 12) * 0.1); }
   }
   const H = (i: number, j: number) => h[(j + PAD) * wide + i + PAD];
   const nrm = (x: number, z: number): [number, number, number] => {
@@ -177,10 +186,11 @@ export async function piece(px: number, py: number): Promise<Piece> {
     soil.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]);
   }
 
+  const country = countryAt(P.lat, P.lon) || "US";
   const signals: number[] = [], stops: number[] = [], lamps: number[] = [], signs: Piece["signs"] = [];
   const paint = new Build(), edgeAt = (x: number, z: number) => bilinear(F, W, x / fine, z / fine);
   const inSquare = (x: number, z: number) => x >= 0 && z >= 0 && x < size && z < size;
-  mark(roads, P.spots.map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), paint, land, inSquare, { signals, stops, signs, lamps }, edgeAt);
+  mark(roads, P.spots.map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), paint, land, inSquare, { signals, stops, signs, lamps }, edgeAt, country);
   // Footpaths lie on top of the ground and stop at the kerb.
   for (const r of paths) {
     if (r.sub === "crosswalk" || r.sub === "crossing") continue;
@@ -194,23 +204,31 @@ export async function piece(px: number, py: number): Promise<Piece> {
       void i;
     });
   }
-  const { deck, decks } = spans(bridges, land, inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })));
+  const { deck, decks } = spans(country, bridges, land, inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })));
 
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
-  const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), cx: b.cx - ox, cz: b.cz - oz }));
+  const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), yards: b.yards?.map((r) => r.map((v, i) => v - (i % 2 ? oz : ox))), cx: b.cx - ox, cz: b.cz - oz }));
+  // A palace reaches far beyond this square; the ground under its ends comes from the survey.
+  const ground0 = await ground(Z, tx, ty), wideLand = (x: number, z: number) => (x > -4 && z > -4 && x < size + 4 && z < size + 4 ? land(x, z) : bilinear(ground0, 256, ((x + ox) / P.size) * 256 - 0.5, ((z + oz) / P.size) * 256 - 0.5));
   const floors = new Map<string, number>();
-  for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, land(Math.max(0, Math.min(size, b.ring[i])), Math.max(0, Math.min(size, b.ring[i + 1])))); floors.set(b.own, y); }
+  for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, wideLand(b.ring[i], b.ring[i + 1])); floors.set(b.own, y); }
   for (const b of mine) if (b.own) b.base = floors.get(b.own);
-  const art = new Build();
-  for (const b of mine) if (b.solid) { const r = tidy(b.ring); if (r.length > 2) sculpt(art, b, r, b.base ?? land(b.cx, b.cz)); }
+  const art = new Build(), bars: number[] = [];
+  for (const b of mine) if (b.solid) {
+    const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
+    if (r.length < 3) continue;
+    sculpt(art, b, r, low);
+    if (b.min < 2 && b.h > 1 && b.area > 0.8) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+  }
+  for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
-  const parts = homes(mine, roads, land, kinds, P.seen, P.lat, lon, shops);
+  const parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, shops);
   const trees = plant(P, ox, oz, size, land, edgeAt, mine, P.lat, lon);
-  const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || [15, 15, 25, 30, 35, 40, 55, 65][r.rank]) * 0.447 }));
+  const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, art: art.idx.length ? art.done() : null, cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets };
+  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;
@@ -270,8 +288,41 @@ export function along(l: Float64Array, gap: number): [number, number, number, nu
 }
 
 const YELLOW = 1, WHITE = 0;
+/** The level a pyramid stands on: the lowest ground just outside it. */
+async function footing(P: Place, tx: number, ty: number): Promise<void> {
+  const list = P.houses.filter((b) => b.foot === undefined && b.solid && b.area > 300 && b.tags.roof_shape === "pyramidal" && b.h > 12);
+  if (!list.length) return;
+  const g = await ground(Z, tx, ty), at = (x: number, z: number) => g[Math.max(0, Math.min(255, Math.floor((z / P.size) * 256))) * 256 + Math.max(0, Math.min(255, Math.floor((x / P.size) * 256)))];
+  for (const b of list) { const v: number[] = []; for (let i = 0; i < b.ring.length; i += 2) v.push(at(b.cx + (b.ring[i] - b.cx) * 1.4, b.cz + (b.ring[i + 1] - b.cz) * 1.4)); v.sort((p, q) => p - q); b.foot = v[1] ?? v[0]; }
+}
+
+/** Walls and hedges, each stretch on its own footing; town walls carry battlements. */
+function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, ways: Road[], bars: number[]): void {
+  const c = [0, 2, 4].map((i) => (parseInt(w.rgb.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92), stuff = w.kind === "hedge" ? 2 : 3, put = (x: number, y: number, z: number, n: [number, number, number]) => m.v(x, y, z, n, stuff, c[0], c[1], c[2]);
+  const block = (ax: number, az: number, bx: number, bz: number, half: number, y0: number, ya: number, yb: number) => {
+    const l = Math.hypot(bx - ax, bz - az) || 1, ux = (bx - ax) / l, uz = (bz - az) / l, nx = -uz, nz = ux;
+    for (const s of [1, -1]) { const n: [number, number, number] = [nx * s, 0, nz * s], x = nx * half * s, z = nz * half * s, v = [put(ax + x, y0, az + z, n), put(bx + x, y0, bz + z, n), put(bx + x, yb, bz + z, n), put(ax + x, ya, az + z, n)]; if (s > 0) m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); else m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); }
+    const t = [put(ax + nx * half, ya, az + nz * half, [0, 1, 0]), put(bx + nx * half, yb, bz + nz * half, [0, 1, 0]), put(bx - nx * half, yb, bz - nz * half, [0, 1, 0]), put(ax - nx * half, ya, az - nz * half, [0, 1, 0])];
+    m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]);
+    for (const [x, z, y, s] of [[ax, az, ya, -1], [bx, bz, yb, 1]]) { const n: [number, number, number] = [ux * s, 0, uz * s], v = [put(x + nx * half, y0, z + nz * half, n), put(x - nx * half, y0, z - nz * half, n), put(x - nx * half, y, z - nz * half, n), put(x + nx * half, y, z + nz * half, n)]; m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
+  };
+  const pts = along(w.line.map((v, i) => v - (i % 2 ? oz : ox)), w.kind === "city" ? 5 : 4), foot = pts.map(([x, z, dx, dz]) => { const o = w.kind === "wall" || w.kind === "hedge" ? 0.4 : 3, a = land(x - dz * o, z + dx * o), b = land(x + dz * o, z - dx * o); return [Math.min(a, b), Math.max(a, b)]; });
+  const top = foot.map(([lo, hi]) => (w.kind === "retain" ? Math.max(hi + 0.5, lo + (w.h || 0)) : w.kind === "city" ? Math.max(lo + w.h, hi + 3) : (lo + hi) / 2 + w.h));
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, az] = pts[i - 1], [bx, bz] = pts[i];
+    if (!mine((ax + bx) / 2, (az + bz) / 2)) continue;
+    // A street or path through a wall is a gate.
+    const mx = (ax + bx) / 2, mz = (az + bz) / 2, reach = Math.hypot(bx - ax, bz - az) / 2, gate = ways.some((r) => { for (let k = 2; k < r.line.length; k += 2) { const ex = r.line[k] - r.line[k - 2], ez = r.line[k + 1] - r.line[k - 1], l = Math.hypot(ex, ez) || 1; if (Math.abs((ex * (bz - az) - ez * (bx - ax)) / l) > reach * 0.7 && toSegment(mx, mz, r.line, k) < reach * 0.8 + Math.min(r.half, 2) * 0.4) return true; } return false; });
+    if (gate && (w.kind !== "city" || top[i] - foot[i][1] < 5)) continue;
+    block(ax, az, bx, bz, w.thick / 2, gate ? Math.max(foot[i - 1][1], foot[i][1]) + 4.2 : Math.min(foot[i - 1][0], foot[i][0]) - 0.6, top[i - 1], top[i]);
+    if (!gate) bars.push(ax, az, bx, bz, w.thick / 2, Math.min(top[i - 1], top[i]));
+    if (w.kind === "city") for (const t of [0.1, 0.6]) { const x = ax + (bx - ax) * t, z = az + (bz - az) * t, y = top[i - 1] + (top[i] - top[i - 1]) * t; block(x, z, x + (bx - ax) * 0.3, z + (bz - az) * 0.3, w.thick / 2, y - 0.3, y + 1.1, y + 1.1); }
+  }
+}
+
 /** Lane lines, stop lines and crosswalks; signals, stop signs and street names at the corners. */
-function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, out: Pick<Piece, "signals" | "stops" | "signs" | "lamps">, edge: (x: number, z: number) => number): void {
+function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, out: Pick<Piece, "signals" | "stops" | "signs" | "lamps">, edge: (x: number, z: number) => number, country: string): void {
+  const us = country === "US" || country === "CA", H = keepsLeft(country) ? -1 : 1, mid = yellow(country) ? YELLOW : WHITE;
   const strip = (x0: number, z0: number, x1: number, z1: number, half: number, col: number) => {
     const l = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (-(z1 - z0) / l) * half, nz = ((x1 - x0) / l) * half, y = (x: number, z: number) => land(x, z) + 0.012;
     const v = [[x0 + nx, z0 + nz], [x1 + nx, z1 + nz], [x1 - nx, z1 - nz], [x0 - nx, z0 - nz]].map(([x, z]) => m.v(x, y(x, z), z, UP, col, 0, 0, 0));
@@ -305,8 +356,8 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
       const [ax, az, adx, adz, s] = pts[i - 1], [bx, bz, bdx, bdz] = pts[i];
       if (!mine((ax + bx) / 2, (az + bz) / 2)) continue;
       const line = (o: number, c: number, w = 0.06) => strip(ax - adz * o, az + adx * o, bx - bdz * o, bz + bdx * o, w, c), dash = Math.round(s / 3) % 4 === 0;
-      if (two) { line(-0.11, YELLOW, 0.05); line(0.11, YELLOW, 0.05); for (let k = 1; k < each; k++) if (dash) { line(k * lane + 0.1, WHITE); line(-k * lane - 0.1, WHITE); } }
-      else { const w = each * lane, left = r.kind === "motorway" ? Math.min(1.4, r.half - w / 2) : r.half - w / 2; line(-r.half + left * 0.8, YELLOW); for (let k = 1; k < each; k++) if (dash) line(-r.half + left + k * lane, WHITE); }
+      if (two) { if (us) { line(-0.11, YELLOW, 0.05); line(0.11, YELLOW, 0.05); } else if (dash || Math.round(s / 3) % 4 === 1 && r.urban || each > 1) line(0, mid); for (let k = 1; k < each; k++) if (dash) { line(k * lane + 0.1, WHITE); line(-k * lane - 0.1, WHITE); } }
+      else { const w = each * lane, left = r.kind === "motorway" ? Math.min(1.4, r.half - w / 2) : r.half - w / 2; line((-r.half + left * 0.8) * (us ? 1 : H), us ? YELLOW : WHITE); for (let k = 1; k < each; k++) if (dash) line((-r.half + left + k * lane) * H, WHITE); }
       if (!r.urban) line(two ? r.half - 0.4 : Math.min(r.half - 0.4, -r.half + 1.4 + each * lane), WHITE);
       if (!r.urban && two) line(-r.half + 0.4, WHITE);
     }
@@ -317,7 +368,7 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
       for (let i = 1; i < list.length; i++) if (open[i - 1] && !open[i]) {
         const [x, z, ux, uz] = list[i - 1], q = back ? -1 : 1, dx = ux * q, dz = uz * q, o = crossing(r, list[i][0], list[i][1], ux, uz)!;
         if (!mine(x, z) || !o) continue;
-        const rx = -dz, rz = dx, lit = signalAt(x + dx * o.half, z + dz * o.half, o.half + r.half + 12), halt = signs.some((s) => Math.hypot(s.x - x, s.z - z) < 14) || (!lit && r.urban && o.rank > r.rank);
+        const rx = -dz * H, rz = dx * H, lit = signalAt(x + dx * o.half, z + dz * o.half, o.half + r.half + 12), halt = signs.some((s) => Math.hypot(s.x - x, s.z - z) < 14) || (us && !lit && r.urban && o.rank > r.rank);
         if (!lit && !halt) continue;
         const near = two ? 0.2 : -r.half + 0.4;
         strip(x + rx * near, z + rz * near, x + rx * (r.half - 0.3), z + rz * (r.half - 0.3), 0.2, WHITE);
@@ -327,9 +378,10 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
         if (lit) {
           // The mast stands on the far corner and reaches back over the lanes it serves.
           const fx = x + dx * (o.half * 2 + 4), fz = z + dz * (o.half * 2 + 4); let g = r.half; while (g < r.half + 14 && edge(fx + rx * g, fz + rz * g) < 0.8) g += 0.4;
-          if (r.rank >= 2) out.signals.push(fx + rx * g, land(fx, fz) + KERB, fz + rz * g, a, Math.min(9, r.half + g - r.half + 1), each);
+          if (!us && country !== "JP" && country !== "KR" && country !== "MX") { if (r.rank >= 1) out.signals.push(sx, land(sx, sz) + KERB, sz, a, 0, 1); }
+          else if (r.rank >= 2) out.signals.push(fx + rx * g, land(fx, fz) + KERB, fz + rz * g, a, H * Math.min(9, g + 1), each);
         } else out.stops.push(sx, land(sx, sz) + KERB, sz, a);
-        if (r.name && o.name) out.signs.push({ x: sx + dx * 0.6, z: sz + dz * 0.6, a, name: o.name, other: r.name });
+        if (us && r.name && o.name) out.signs.push({ x: sx + dx * 0.6, z: sz + dz * 0.6, a, name: o.name, other: r.name });
         i += 3;
       }
     }
@@ -347,8 +399,8 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
 }
 
 /** Bridges run straight from one bank to the other, high enough over any street below. */
-function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[]): { deck: Sheet | null; decks: Deck[] } {
-  const m = new Build(), decks: Deck[] = [];
+function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[]): { deck: Sheet | null; decks: Deck[] } {
+  const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
     const pts = along(r.line, 4), n = pts.length;
     if (n < 2) continue;
@@ -376,8 +428,8 @@ function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: n
       if (r.rank >= 2 && r.paved) {
         const line = (o: number, c: number) => { const w = 0.06, v = [P(a, o + w, ya + 0.015), P(b, o + w, yb + 0.015), P(b, o - w, yb + 0.015), P(a, o - w, ya + 0.015)].map((t) => paint.v(t[0], t[1], t[2], UP, c, 0, 0, 0)); paint.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
         const each = Math.max(1, Math.floor(((r.oneway ? r.half * 2 : r.half) - 0.8) / 3.4)), dash = i % 3 === 0;
-        if (!r.oneway) { line(-0.12, YELLOW); line(0.12, YELLOW); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
-        else { line(-r.half + 0.5, YELLOW); line(r.half - 0.5, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
+        if (!r.oneway) { if (us) { line(-0.12, YELLOW); line(0.12, YELLOW); } else if (dash || each > 1) line(0, mid); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
+        else { line((-r.half + 0.5) * H, us ? YELLOW : WHITE); line((r.half - 0.5) * H, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
       }
       if (i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
         const c = P(b, r.half * s, 0), g = land(c[0], c[2]) - 1;
@@ -449,13 +501,16 @@ function shade(P: Place, cx: number, cy: number): Uint8Array {
 const rnd = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 /** Trees where the aerial shows a crown: dark, leafy, and as wide as the patch allows. x, y, z, height, radius, kind. */
 function plant(P: Place, ox: number, oz: number, size: number, land: (x: number, z: number) => number, edge: (x: number, z: number) => number, houses: House[], lat: number, lon: number): Float32Array {
-  const out: number[] = [], s = PX / P.size, n = TEX, i0 = Math.round(ox * s), j0 = Math.round(oz * s), west = lon < -100;
+  const out: number[] = [], s = PX / P.size, n = TEX, i0 = Math.round(ox * s), j0 = Math.round(oz * s), west = lon < -100, W = waysOf(lat, lon);
+  // Close to houses few trees are conifers, and in the heart of a town hardly any.
+  const near = new Set<number>(), town = new Set<number>(); if (W) for (const b of houses) { const i = Math.floor(b.cx / 32), j = Math.floor(b.cz / 32); for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const c = (j + v) * 999 + i + u; near.add(c); if (b.h > 13) town.add(c); } }
   const add = (x: number, z: number, r: number, deep: boolean) => {
     if (edge(x, z) < 0.5) return;
     if (P.cover[Math.max(0, Math.min(PX - 1, Math.round((z + oz) * s))) * PX + Math.max(0, Math.min(PX - 1, Math.round((x + ox) * s)))] === WATER) return; // dark swell is not a tree
     const a = rnd(x, z), palmy = lat < 34.6 && lon < -114 || lat < 28.5 && lon > -83, ever = (west ? 0.5 : 0.2) + (lat > 44 ? 0.2 : 0) + (lat > 30 && lat < 36 && lon > -95 ? 0.25 : 0);
-    const kind = palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
+    const kind = W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
     const h = kind === 2 ? 8 + a * 9 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
+    if (P.high) { let top = 0; const u = Math.round((x + ox) * s), v = Math.round((z + oz) * s), e = Math.max(1, Math.round(r * s * 0.6)); for (let b = -e; b <= e; b++) for (let a = -e; a <= e; a++) if (u + a >= 0 && v + b >= 0 && u + a < PX && v + b < PX) top = Math.max(top, P.high[(v + b) * PX + u + a]); if (top > 2 && top < 70) { const k = Math.max(top, r * 1.25) * (0.95 + a * 0.12); out.push(x, land(x, z), z, k, kind === 2 ? Math.min(r, 2) : r, kind); return; } }
     out.push(x, land(x, z), z, h, kind === 2 ? Math.min(r, 2) : r, kind);
   };
   for (const t of P.spots) if (t.kind === "tree" && t.x >= ox && t.z >= oz && t.x < ox + size && t.z < oz + size) add(t.x - ox, t.z - oz, 2.6 + rnd(t.x, t.z) * 1.6, false);

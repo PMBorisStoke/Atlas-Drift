@@ -111,7 +111,7 @@ export class Furniture {
       const tall = lines.length > 1 ? 0.7 : 0.4;
       const letter: V3 = [-right[0], 0, -right[2]];
       if (shop.mount === "wall" && shop.y != null) {
-        m.box([shop.x, shop.y, shop.z], right, face, wide / 2 + 0.06, tall + 0.08, 0.05, finish(Mat.Plain, "#1d2a2e"));
+        m.box([shop.x, shop.y, shop.z], right, face, wide / 2 + 0.06, tall / 2 + 0.05, 0.05, finish(Mat.Plain, "#1d2a2e"));
         sign(m, lines, [shop.x + face[0] * 0.06, shop.y, shop.z + face[2] * 0.06], letter, wide, tall, "#1d2a2e", "#f3eee2");
       } else {
         const top = ground + 2.7;

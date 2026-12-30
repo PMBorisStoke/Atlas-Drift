@@ -35,7 +35,7 @@ export function horizon(p: Pack<{ r: number[]; turn: number }>): THREE.Mesh {
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vFar; uniform vec3 uFogNear,uFogSun,uZenith,uSunDir;")
       .replace("#include <fog_fragment>", `{ vec3 v=vFar-cameraPosition; float d=length(v); v/=d;
         float f=1.-exp(-d*.00006*exp(-max(v.y,0.)*2.));
-        vec3 air=mix(mix(uFogNear,uFogSun,pow(max(dot(v,uSunDir),0.),6.)),uZenith,.22);
+        vec3 air=mix(mix(uFogNear,uFogSun,pow(max(dot(v,uSunDir),0.),6.)),uZenith,.22*(1.-f)+.02); // the farthest hills take the colour of the sky behind them
         gl_FragColor.rgb=mix(gl_FragColor.rgb,air,f); }`);
   };
   m.customProgramCacheKey = () => "horizon";

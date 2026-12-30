@@ -18,8 +18,10 @@ import { setBuildingLook } from "./world/buildings";
 import { bakeLamps } from "./world/light";
 import { World } from "./world/world";
 import { Country } from "./us/country";
-import { find, sights } from "./us/sights";
-import { cities, inUsa, match, STATES, townName, zone } from "./us/where";
+import { find, sights, villages } from "./us/sights";
+import { hand, setHand } from "./world/lanes";
+import { cities, learn, match, placeOf, townName, viewOf, world } from "./us/where";
+import { atlas, countryAt, mph, tzAt } from "./us/lands";
 
 const base = import.meta.env.BASE_URL, params = new URLSearchParams(location.search), still = params.has("still");
 const canvas = document.getElementById("view") as HTMLCanvasElement, hud = document.getElementById("hud")!, boot = document.getElementById("boot")!;
@@ -71,7 +73,7 @@ function swap(): void {
     return;
   }
   const r = land().street(walker.x, walker.z, 70);
-  if (r) { let d = r.dir; if (!r.oneway && Math.cos(d - walker.heading) < 0) d += Math.PI; const o = r.oneway ? 0 : r.half * 0.5; ride(true, r.x + Math.cos(d) * o, r.z + Math.sin(d) * o, d); } else ride(true, walker.x, walker.z, walker.heading);
+  if (r) { let d = r.dir; if (!r.oneway && Math.cos(d - walker.heading) < 0) d += Math.PI; const o = r.oneway ? 0 : hand * r.half * 0.5; ride(true, r.x + Math.cos(d) * o, r.z + Math.sin(d) * o, d); } else ride(true, walker.x, walker.z, walker.heading);
 }
 button.addEventListener("click", swap);
 addEventListener("keydown", (e) => { if (e.code === "KeyF" && input.enabled && !e.repeat) swap(); if (e.code === "KeyM" && input.enabled) openMap(); });
@@ -89,14 +91,17 @@ interface Arrive { heading?: number; pitch?: number; drive?: boolean; exact?: bo
 /** Goes to any point in the country. */
 async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: number, what: string) => void = (f, w) => loadBar.set(w, f)): Promise<void> {
   busy = true;
-  await cities(base);
+  await Promise.all([cities(base), atlas()]);
+  if (countryAt(lat, lon) !== "US") await world(base);
+  const spot = how.exact || how.heading !== undefined || how.drive ? undefined : viewOf(lat, lon);
+  if (spot) { how = { ...how, heading: Math.atan2((spot[3] - spot[1]) * Math.cos((lat * Math.PI) / 180), spot[2] - spot[0]), pitch: spot[4], exact: true, drive: false }; [lat, lon] = spot; }
   const home = inHome(lat, lon);
   try {
     if (home) {
       const p = localAt(lat, lon, HOME.lat, HOME.lon);
       if (!town) {
         clear();
-        setOrigin(HOME.lat, HOME.lon); setZone(HOME.tz); setBuildingLook(true, "gettysburg", HOME.lat, HOME.lon);
+        setOrigin(HOME.lat, HOME.lon); setZone(HOME.tz); setBuildingLook(true, "gettysburg", HOME.lat, HOME.lon); setHand(false);
         stage = new THREE.Group(); view.scene.add(stage);
         town = new World(stage as unknown as THREE.Scene, view.renderer);
         await town.load(base, p.x, p.z, (f) => progress(0.1 + f * 0.85, "Loading Gettysburg"), "data/", true);
@@ -104,8 +109,10 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
       arrive(p.x, p.z, how);
     } else {
       if (!country) { clear(); country = new Country(view.scene, view.renderer); country.onShift = shift; }
-      setOrigin(lat, lon); setZone(zone(lat, lon));
+      setOrigin(lat, lon); setZone(tzAt(lat, lon));
+      const names = countryAt(lat, lon) === "US" ? null : villages(lat, lon).then(learn, () => {});
       await country.load(lat, lon, progress);
+      if (names) await Promise.race([names, new Promise((r) => setTimeout(r, 1500))]);
       arrive(0, 0, how);
     }
     refreshTime(performance.now());
@@ -119,10 +126,11 @@ function arrive(x: number, z: number, how: Arrive): void {
   const drive = how.drive ?? driving;
   if (country && !how.exact) {
     // On the pavement of the closest street, looking at the place itself when there is one.
-    const r = country.street(x, z, 400, true) ?? country.street(x, z, 400);
-    if (r) {
+    const r = country.street(x, z, 400, true) ?? country.street(x, z, 400), seen = !drive && how.heading === undefined && (!r || r.d > r.half + 26) ? country.vantage(x, z) : null;
+    if (seen) { heading = Math.atan2(x - seen.x, -(z - seen.z)); x = seen.x; z = seen.z; how = { ...how, pitch: seen.pitch }; }
+    else if (r) {
       if (drive && how.heading !== undefined && !r.oneway && Math.cos(r.dir - how.heading) < 0) r.dir += Math.PI; // carry on the way we were going
-      const away = Math.hypot(x - r.x, z - r.z), side = Math.sign((x - r.x) * Math.cos(r.dir) + (z - r.z) * Math.sin(r.dir)) || 1, o = drive ? (r.oneway ? 0 : r.half * 0.5) : (away > 6 ? -side : 1) * (r.half + (r.half > 3 ? 1.2 : 0.2));
+      const away = Math.hypot(x - r.x, z - r.z), side = Math.sign((x - r.x) * Math.cos(r.dir) + (z - r.z) * Math.sin(r.dir)) || 1, o = drive ? (r.oneway ? 0 : hand * r.half * 0.5) : (away > 6 ? -side : 1) * (r.half + (r.half > 3 ? 1.2 : 0.2));
       let px = r.x + Math.cos(r.dir) * o, pz = r.z + Math.sin(r.dir) * o;
       // At a crossing, step back along the pavement until clear of the other street.
       if (!drive && country.heightAt(r.x, r.z, 1e6) > country.heightAt(px, pz, 1e6) + 1.5) { const s = Math.sign(o) * (r.half - 0.8); px = r.x + Math.cos(r.dir) * s; pz = r.z + Math.sin(r.dir) * s; } // on a bridge
@@ -139,7 +147,7 @@ function arrive(x: number, z: number, how: Arrive): void {
 /** The country's origin moved along with us. */
 function shift(dx: number, dz: number): void {
   walker.x += dx; walker.z += dz; car.shift(dx, dz);
-  setOrigin(country!.lat, country!.lon); setZone(zone(country!.lat, country!.lon));
+  setOrigin(country!.lat, country!.lon); setZone(tzAt(country!.lat, country!.lon));
   nav.group.position.set(0, 0, 0);
 }
 
@@ -159,6 +167,7 @@ function describe(force = false): void {
     listed = key;
     if (!town) {
       menu.setSights([], "Looking for sights nearby");
+      if (countryAt(lat, lon) !== "US") void villages(lat, lon).then((v) => { learn(v); if (listed === key) describe(); }, () => {});
       sights(lat, lon).then((s) => { if (listed === key) menu.setSights(s.length ? [["Sights near here", s]] : [], s.length ? "" : "Nothing well known within 40 miles.", true); }, () => { if (listed === key) { menu.setSights([], "Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 30000); } });
     }
   }
@@ -179,7 +188,7 @@ async function travel(p: Pick): Promise<void> {
   await fly(s.lat, s.lon, p.name);
 }
 menu.lookup = async (text) => {
-  const q = me(), [lat, lon] = land().latLon(q.x, q.z), own = match(text, lat, lon).map((c) => ({ name: c.name, note: STATES[c.state] ?? "", lat: c.lat, lon: c.lon }));
+  const q = me(), [lat, lon] = land().latLon(q.x, q.z), own = match(text, lat, lon).map((c) => ({ name: c.name, note: placeOf(c), lat: c.lat, lon: c.lon }));
   const more = await find(text, lat, lon).catch((e) => { if (own.length) return []; throw e; });
   return [...own, ...more.filter((m) => !own.some((o) => o.name === m.name && m.note.endsWith(o.note)))];
 };
@@ -195,14 +204,14 @@ menu.onMap = () => openMap();
 
 // --- The globe ----------------------------------------------------------------------------------------------------
 let globe: Globe | null = null;
-const theGlobe = () => (globe ??= new Globe(hud, view.renderer, base, { towns: () => cities(base), name: townName, find: menu.lookup! }));
+const theGlobe = () => (globe ??= new Globe(hud, view.renderer, base, { towns: async () => [...await cities(base), ...await world(base)], name: townName, find: menu.lookup! }));
 function openMap(): void {
   if (globe?.open) return;
   const q = me(), [lat, lon] = land().latLon(q.x, q.z);
   menu.toggle(false); sheet.hide(); input.setEnabled(false);
   const g = theGlobe();
   g.onClose = () => input.setEnabled(true);
-  g.onGo = (a, b, name) => { if (!inUsa(a, b)) { g.say("Only the United States so far. Pick a place there."); return; } void fly(a, b, name); };
+  g.onGo = (a, b, name) => { if (Math.abs(a) > 82) { g.say("The map ends before the poles. Pick a place nearer the equator."); return; } void fly(a, b, name); };
   g.show(lat, lon, q.heading);
 }
 /** Down from the sky to a place, while it is being built. */
@@ -261,7 +270,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   if (now - whereAt > 250) {
     whereAt = now;
     menu.setWhere(land().latLon(at.x, at.z)); menu.setHeading(driving ? car.heading : walker.heading);
-    if (driving) pace.textContent = `${Math.round(Math.abs(car.speed) * 2.237)} mph`;
+    if (driving) pace.textContent = ((c) => (c ? `${Math.round(Math.abs(car.speed) * 2.237)} mph` : `${Math.round(Math.abs(car.speed) * 3.6)} km/h`))(!country || mph(countryAt(country.lat, country.lon)));
   }
   if (now - placeAt > 1500) { placeAt = now; describe(); border(at.x, at.z); }
 }
@@ -297,12 +306,13 @@ async function start(): Promise<void> {
   ride(false);
   let spot: { lat: number; lon: number; heading: number; driving?: boolean } | null = null;
   const live = params.get("live")?.split(",").map(Number);
-  if (live && live.every(Number.isFinite) && inUsa(live[0], live[1])) spot = { lat: live[0], lon: live[1], heading: (n("dir", 0) * Math.PI) / 180 };
+  if (live && live.every(Number.isFinite) && Math.abs(live[0]) < 82) spot = { lat: live[0], lon: live[1], heading: (n("dir", 0) * Math.PI) / 180 };
   else if (!still && !location.search) try { spot = JSON.parse(localStorage.getItem("atlas-last") ?? "null"); } catch { /* nothing saved */ }
-  await cities(base);
-  if (spot && Number.isFinite(spot.lat) && Number.isFinite(spot.lon) && inUsa(spot.lat, spot.lon) && !inHome(spot.lat, spot.lon)) {
+  await Promise.all([cities(base), atlas()]);
+  if (spot && Number.isFinite(spot.lat) && countryAt(spot.lat, spot.lon) !== "US") await world(base);
+  if (spot && Number.isFinite(spot.lat) && Number.isFinite(spot.lon) && Math.abs(spot.lat) < 82 && !inHome(spot.lat, spot.lon)) {
     loadBar.show(townName(spot.lat, spot.lon));
-    await goTo(spot.lat, spot.lon, live ? { heading: spot.heading } : { heading: spot.heading, exact: true, drive: spot.driving });
+    await goTo(spot.lat, spot.lon, live ? { heading: params.has("dir") ? spot.heading : undefined } : { heading: spot.heading, exact: true, drive: spot.driving });
   } else {
     loadBar.show(HOME.region);
     const x = n("x", place.x), z = n("z", place.z);

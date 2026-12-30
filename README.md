@@ -1,6 +1,6 @@
 # Atlas Drift
 
-Walk or drive anywhere in the United States, at eye level, in a browser on a phone or a computer. A globe in the menu turns and zooms; pick any town or point and fly down to its street. Sights near you are listed in the menu, and each can guide you there along the road or jump you there.
+Walk or drive almost anywhere in the world, at eye level, in a browser on a phone or a computer. A globe in the menu turns and zooms; pick any town or point and fly down to its street. Sights near you are listed in the menu, and each can guide you there along the road or jump you there.
 
 Gettysburg, Pennsylvania is made ahead of time from survey data: about 4.6 by 8.2 km, with 41 places from Lincoln Square to Devil's Den. Everywhere else is built in the browser as you go, from open map data, elevation and aerial photographs, and has no edge. Drive out of Gettysburg and the rest of the country takes over at the town line.
 
@@ -50,7 +50,8 @@ Nothing is traced or derived from Google Maps, Street View or 3D Tiles; their te
 There are no image textures. A small shader draws brick, stone, bark and grass, and the world streams in 512 m tiles, so the first view is about 1.4 MB.
 
 - `tools/bake.sh <survey data> <work folder>` turns the Gettysburg source files into `public/data`. A new Gettysburg rebuild needs its own source data and an origin in `tools/frame.py`; the terrain extent is in `tools/terrain_grid.py`, and the hand-made parts are `heroes.ts`, `landmarks.ts`, `markers.ts`, `monuments.ts`, `src/places.ts` and `tools/square.py`.
-- `src/us` builds the rest of the country in web workers: `place.ts` reads the map and the aerial for a square, `piece.ts` makes ground, streets and markings, `homes.ts` the buildings, `sculpt.ts` landmarks mapped piece by piece, `bridges.ts` decks, towers and cables, `far.ts` the horizon. `country.ts` streams them around you and moves the origin along. `sights.ts` asks Wikipedia for sights and Photon for addresses; `src/ui/nav.ts` asks OSRM for directions. None needs a key.
+- `src/us` builds the rest of the world in web workers: `place.ts` reads the map and the aerial for a square, `piece.ts` makes ground, streets and markings, `homes.ts` the buildings, `sculpt.ts` landmarks mapped piece by piece, `bridges.ts` decks, towers and cables, `far.ts` the horizon. `country.ts` streams them around you and moves the origin along. `sights.ts` asks Wikipedia for sights and Photon for addresses; `src/ui/nav.ts` asks OSRM for directions. None needs a key.
+- Abroad, `lands.ts` holds what differs by country: walls, roofs, side of the road, markings, speed signs and aerial photos. `made.ts` holds well known landmarks put together from published measurements (Eiffel Tower, Stonehenge, the Las Vegas Strip and others), hotel colours, and cities that lie in ruins.
 - `src/ui/globe.ts` is the globe. Its base pictures and town lists are made by `tools/globe`; closer views are drawn live.
 - `src/world` builds Gettysburg and the buildings both share, `src/player` handles walking, driving and input, `src/ui` is the menu, `src/render` holds the renderer and materials.
 - `node tools/check.mjs <folder for screenshots>` plays the built site as a phone (both ways up) and a computer. It needs Playwright.
