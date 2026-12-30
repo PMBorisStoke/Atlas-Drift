@@ -40,6 +40,7 @@ export const MADE: Made[] = [
   ...ARCHES.map((a): Made => ({ id: a.id, lat: a.lat, lon: a.lon, name: a.name, form: ["stone", 40, a.post ? 20 : 12, a.turn], rgb: a.rgb, clear: 34 })),
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
+  { id: "marienbruecke", lat: 47.55508, lon: 10.74937, name: "", clear: 26 }, // the open view from the bridge to Neuschwanstein
   { id: "carlsbad", lat: 32.17708, lon: -104.44103, name: "Carlsbad Cavern", form: ["cavemouth", 9.5, 30, 250], rgb: "a99f8b", clear: 20 },
   { id: "eiffel", lat: 48.85826, lon: 2.2945, name: "Eiffel Tower", form: ["eiffel", 330, 125, 45], rgb: "7a6650", instead: ["930b868b-1163-4f10-b7ee-d3e3bf82bf7a"] },
   { id: "eiffel-vegas", lat: 36.112454, lon: -115.17218, name: "Eiffel Tower", form: ["eiffel", 164.6, 62, 45], rgb: "7d6a52", instead: ["c10ba3b7-d94b-460e-a7c0-bf0ff38bb651"] },

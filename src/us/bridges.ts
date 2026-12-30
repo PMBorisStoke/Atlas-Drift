@@ -81,7 +81,7 @@ export function bigBook(z: number, x: number, y: number): Promise<Map<string, Wh
   return b;
 }
 
-async function land(x: number, y: number, z: number): Promise<number> {
+export async function land(x: number, y: number, z: number): Promise<number> {
   const n = 2 ** z, u = x * n, v = y * n, h = await ground(z, Math.floor(u), Math.floor(v));
   return h[Math.min(255, Math.floor((v % 1) * 256)) * 256 + Math.min(255, Math.floor((u % 1) * 256))];
 }

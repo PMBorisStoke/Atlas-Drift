@@ -3,7 +3,7 @@ import { regionOf } from "./region";
 import { dress, fallen, MADE, mount, outline, scheme, SHELLS } from "./made";
 import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
-import { bigBook, book, cuts, deckNear } from "./bridges";
+import { bigBook, book, cuts, deckNear, land as height } from "./bridges";
 
 /** What covers the ground, sorted from the aerial. */
 export const GREEN = 0, ASPHALT = 1, CONCRETE = 2, SOIL = 3, WATER = 4;
@@ -76,7 +76,7 @@ async function make(x: number, y: number): Promise<Place> {
   const deep = (p: Float64Array) => p.map((v, i) => (v * f - (i % 2 ? y - (y >> d) * f : x - (x >> d) * f)) * size);
   const layer = (ls: typeof base, name: string) => ls.find((l) => l.name === name)?.list ?? [];
 
-  const flagged: { base: Road; q: Feature; world: Float64Array }[] = [], roads: Road[] = [], paths: Road[] = [];
+  const flagged: { base: Road; q: Feature; afoot: boolean; world: Float64Array }[] = [], small: Road[] = [], roads: Road[] = [], paths: Road[] = [];
   for (const q of layer(streets, "segment")) if (q.type === 2 && (q.tags.subtype ?? "road") === "road") for (const part of q.parts) {
     const t = q.tags, kind = String(t.class ?? "unknown"), sub = String(t.subclass ?? ""), line = local(part);
     if (line.length < 4) continue;
@@ -94,24 +94,28 @@ async function make(x: number, y: number): Promise<Place> {
     };
     // A bridge for walking only, wide as a street.
     if (kind === "pedestrian" && !told) base.half = /is_bridge/.test(String(t.road_flags)) ? 4.4 : base.half;
-    if (walkway && !(kind === "pedestrian" && /is_bridge/.test(String(t.road_flags)))) { if (!json<{ values?: string[] }[]>(t.road_flags, []).some((g) => g.values?.some((v) => /tunnel|bridge/.test(v)))) paths.push(base); continue; }
-    if (typeof t.road_flags === "string" && /is_bridge|is_tunnel/.test(t.road_flags)) flagged.push({ base, q, world: part.map((v, i) => (v + (i % 2 ? y : x)) / n) });
+    const marked = typeof t.road_flags === "string" && /is_bridge|is_tunnel/.test(t.road_flags), afoot = walkway && !(kind === "pedestrian" && /is_bridge/.test(String(t.road_flags)));
+    if (afoot && !marked) { paths.push(base); continue; }
+    if (marked) flagged.push({ base, q, afoot, world: part.map((v, i) => (v + (i % 2 ? y : x)) / n) });
     else roads.push(base);
   }
   if (flagged.length) {
     const big = flagged.some((f) => f.base.rank >= 4) ? await bigBook(Z, x, y).catch(() => null) : null, rest = flagged.filter((f) => !big?.has(String(f.q.tags.id)));
-    const small = book(rest.map((f) => ({ id: String(f.q.tags.id), line: f.world, q: f.q })), EARTH * Math.cos((lat * Math.PI) / 180), () => false);
-    for (const { base, q, world } of flagged) {
-      const w = big?.get(String(q.tags.id)) ?? small.get(String(q.tags.id));
+    const near = book(rest.map((f) => ({ id: String(f.q.tags.id), line: f.world, q: f.q })), EARTH * Math.cos((lat * Math.PI) / 180), () => false);
+    for (const { base, q, afoot, world } of flagged) {
+      const rest = afoot ? paths : roads;
+      const w = big?.get(String(q.tags.id)) ?? near.get(String(q.tags.id));
       let from = 0;
       for (const c of w ? await cuts(w, world) : []) {
-        if (c.a > from + 1e-3) roads.push({ ...base, line: stretch(base.line, from, c.a) });
+        if (c.a > from + 1e-3) rest.push({ ...base, line: stretch(base.line, from, c.a) });
         const l = stretch(base.line, c.a, c.b);
-        if (c.deck && l.length >= 4) roads.push({ ...base, line: l, bridge: true, deck: c.deck });
+        if (c.deck && l.length >= 4) (afoot ? small : roads).push({ ...base, line: l, bridge: true, deck: c.deck });
         from = Math.max(from, c.b);
       }
-      if (from < 1 - 1e-3) roads.push({ ...base, line: stretch(base.line, from, 1) });
+      if (from < 1 - 1e-3) rest.push({ ...base, line: stretch(base.line, from, 1) });
     }
+    // Footbridges over water, gorges and in parks. Those over a street begin at the head of stairs or a lift that the map gives no height for.
+    for (const b of small) if (length(b.line) > 2.5 && b.deck!.every(Number.isFinite) && !roads.some((r) => !r.bridge && r.rank > 0 && meets(r.line, b.line))) roads.push(b);
   }
   for (const r of roads) r.len = length(r.line);
 
@@ -255,12 +259,15 @@ async function make(x: number, y: number): Promise<Place> {
   const point = (q: Feature): [number, number] | null => { const p = deep(q.parts[0]); return p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size ? [p[0], p[1]] : null; };
   for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: english(q.tags) }); }
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) spots.push({ kind: "tree", x: p[0], z: p[1], name: "" }); }
-  const walls: Wall[] = [];
+  const walls: Wall[] = [], great: Float64Array[] = [];
   for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class))) {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), kind = q.tags.class === "city_wall" ? "city" : q.tags.class === "hedge" ? "hedge" : q.tags.class === "retaining_wall" ? "retain" : "wall", hex = t["barrier:colour"] ?? t.colour ?? "";
     const h = parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
+    // The Great Wall is walked along its top.
+    if (kind === "city" && country === "CN" && /imperial_chinese|长城/.test(`${q.tags.source_tags} ${q.tags["@name"]}`)) { for (const p of q.parts) great.push(deep(p)); continue; }
     for (const p of q.parts) walls.push({ line: deep(p), kind, h: Math.min(40, h || (kind === "city" ? 10 : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
   }
+  if (great.length) await rampart(great, houses, roads, size, (a, b) => height((x + a / size) / n, (y + b / size) / n, Z));
   // Ruins: what is left of the walls, with a way in, and rows of columns where some still stand.
   for (const r of ruins) {
     const n = r.ring.length / 2, P = (i: number) => [r.ring[(i % n) * 2], r.ring[(i % n) * 2 + 1]] as const, L = (i: number) => Math.hypot(P(i + 1)[0] - P(i)[0], P(i + 1)[1] - P(i)[1]);
@@ -274,10 +281,13 @@ async function make(x: number, y: number): Promise<Place> {
       for (const [q, k, min, top] of [[0.55, 4, 0, 0.7], [0.34, 10, 0.7, h - 0.7], [0.6, 4, h - 0.7, h]]) houses.push({ id: `column${x | 0},${z | 0},${min}`, ring: at(q, k), h: top, floors: 0, kind: "tower", name: "", tags: { facade_color: `#${rgb}`, roof_color: `#${rgb}` }, roof: "", cx: x, cz: z, area: q * q * 3, part: true, own: `column${x | 0},${z | 0}`, solid: true, min, rank: -1 });
     }
   }
+  /** Takes the trees away around a point; metres. */
+  const fell = (ax: number, az: number, reach: number) => { if (!tree || ax < -reach || az < -reach || ax > size + reach || az > size + reach) return; const k = PX / size, r = reach * k; for (let j = Math.max(0, Math.floor(az * k - r)); j <= Math.min(PX - 1, az * k + r); j++) for (let i = Math.max(0, Math.floor(ax * k - r)); i <= Math.min(PX - 1, ax * k + r); i++) if (Math.hypot(i - ax * k, j - az * k) < r) tree[j * PX + i] = 0; };
+  for (const r of roads) if (r.bridge && r.rank === 0) for (let i = 2; i < r.line.length; i += 2) { const d = Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]), n = Math.max(1, Math.ceil(d / 4)); for (let k = 0; k <= n; k++) fell(r.line[i - 2] + ((r.line[i] - r.line[i - 2]) * k) / n, r.line[i - 1] + ((r.line[i + 1] - r.line[i - 1]) * k) / n, r.half + (r.kind === "rampart" || r.kind === "watch" ? 6 : 3)); }
   for (const w of MADE) {
     const ax = ((w.lon + 180) / 360 * n - x) * size, az = ((1 - Math.asinh(Math.tan((w.lat * Math.PI) / 180)) / Math.PI) / 2 * n - y) * size;
     if (ax < 0 || az < 0 || ax >= size || az >= size) continue;
-    if (w.clear && tree) { const k = PX / size, r = w.clear * k; for (let j = Math.max(0, Math.floor(az * k - r)); j <= Math.min(PX - 1, az * k + r); j++) for (let i = Math.max(0, Math.floor(ax * k - r)); i <= Math.min(PX - 1, ax * k + r); i++) if (Math.hypot(i - ax * k, j - az * k) < r) tree[j * PX + i] = 0; }
+    if (w.clear) fell(ax, az, w.clear);
     if (w.clear && low) { const k = PX / size, r = w.form?.[0] === "stone" ? 22 * k : w.clear * k; for (let i = 0; i < low.length; i += 3) if (Math.hypot(low[i] - ax * k, low[i + 1] - az * k) < r) low[i] = -9; }
     if (w.form) { const [form, h, wide, turn, sides] = w.form, l = outline({ x: ax, z: az, w: wide, d: wide, turn, min: 0, top: h, rgb: "", n: sides }).flat(); houses.push({ id: w.id, ring: Float64Array.from(l), h, floors: 0, kind: "monument", name: w.name, tags: { form, turn, wide, facade_color: `#${w.rgb}` }, roof: "", cx: ax, cz: az, area: wide * wide, part: true, own: w.id, solid: true, min: 0, rank: -1 }); }
     w.pieces?.forEach((p, i) => { const l = outline(p).flat(), own = w.id === "stonehenge" ? `${w.id}${i}` : w.id; houses.push({ id: `${w.id}${i}`, ring: Float64Array.from(l, (v, k) => v + (k % 2 ? az : ax)), h: p.top, floors: 0, kind: "monument", name: "", tags: { facade_color: `#${p.rgb}`, roof_color: `#${p.rgb}`, ...(p.roof ? { roof_shape: p.roof, roof_height: p.rise ?? 1.6 } : {}) }, roof: "", cx: w.id === "stonehenge" ? ax + p.x : ax, cz: w.id === "stonehenge" ? az + p.z : az, area: p.w * p.d, part: true, own, solid: true, min: p.min, rank: -1 }); });
@@ -340,6 +350,41 @@ function ground(houses: House[]): void {
       else { const v = left.shift()!; v.b.min = 0; v.b.tags = { ...v.b.tags, min_height: 0 }; held.push(v); }
     }
   }
+}
+/** The Great Wall: seven metres of stone with a paved way on top, and a watchtower wherever the map has a house on it. Outlines of the wall itself, mapped as houses, make way. */
+async function rampart(lines: Float64Array[], houses: House[], roads: Road[], size: number, at: (x: number, z: number) => Promise<number>): Promise<void> {
+  const gap = 4;
+  for (const l of lines) {
+    const pts: [number, number, number, number][] = []; let s = 0, next = 0;
+    for (let i = 2; i < l.length; i += 2) { const dx = l[i] - l[i - 2], dz = l[i + 1] - l[i - 1], d = Math.hypot(dx, dz) || 1e-6; for (; next <= s + d; next += gap) { const t = (next - s) / d; pts.push([l[i - 2] + dx * t, l[i - 1] + dz * t, dx / d, dz / d]); } s += d; }
+    const near = pts.map(([a, b]) => a > -150 && b > -150 && a < size + 150 && b < size + 150);
+    if (pts.length < 3 || !near.some(Boolean)) continue;
+    const g = await Promise.all(pts.map(([a, b], i) => (near[i] ? at(a, b) : Promise.resolve(NaN))));
+    const y = g.map((_, i) => { let n = 0, w = 0; for (let k = -4; k <= 4; k++) if (Number.isFinite(g[i + k])) { const c = 5 - Math.abs(k); n += g[i + k] * c; w += c; } return w ? n / w + 6.2 : NaN; });
+    for (let i = houses.length - 1; i >= 0; i--) {
+      const b = houses[i]; let k = -1, best = 1e9;
+      pts.forEach(([a, c], j) => { const d = Math.hypot(a - b.cx, c - b.cz); if (d < best) { best = d; k = j; } });
+      if (best > 60 || !near[k]) continue;
+      if (b.area > 170) { if (pts.some(([a, c]) => within(b.ring, a, c))) houses.splice(i, 1); continue; }
+      if (best > 7 || b.area < 40) continue;
+      houses.splice(i, 1);
+      const R = Math.max(4.2, Math.min(6.5, Math.sqrt(b.area) / 2)), [, , ux, uz] = pts[k], v = y[k], reach = Math.ceil((R + 2) / gap);
+      for (let j = Math.max(0, k - reach); j <= Math.min(y.length - 1, k + reach); j++) y[j] = v;
+      const o = (b.cx - pts[k][0]) * -uz + (b.cz - pts[k][1]) * ux, cx = pts[k][0] - uz * o * 0.5, cz = pts[k][1] + ux * o * 0.5;
+      roads.push({ ...WALK, name: b.name, kind: "watch", half: R, line: Float64Array.of(cx - ux * R, cz - uz * R, cx + ux * R, cz + uz * R), len: R * 2, deck: Float64Array.of(v, v) });
+    }
+    for (let i = 0; i < pts.length;) { if (y[i] !== y[i]) { i++; continue; } let j = i; while (j + 1 < pts.length && y[j + 1] === y[j + 1]) j++; if (j > i + 1) roads.push({ ...WALK, name: "", kind: "rampart", half: 2.3, line: Float64Array.from(pts.slice(i, j + 1).flatMap((p) => [p[0], p[1]])), len: (j - i) * gap, deck: Float64Array.from(y.slice(i, j + 1)) }); i = j + 1; }
+  }
+}
+const WALK = { sub: "", oneway: false, bridge: true, paved: true, urban: false, walk: [-1, -1] as [number, number], rank: 0, speed: 0, loose: [false, false] as [boolean, boolean], bulb: [0, 0] as [number, number] };
+/** Whether two lines cross. */
+function meets(p: Float64Array, q: Float64Array): boolean {
+  const side = (ax: number, ay: number, bx: number, by: number, x: number, y: number) => (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+  for (let i = 2; i < p.length; i += 2) for (let j = 2; j < q.length; j += 2) {
+    const a = [p[i - 2], p[i - 1], p[i], p[i + 1]] as const, b = [q[j - 2], q[j - 1], q[j], q[j + 1]] as const;
+    if (side(...a, b[0], b[1]) * side(...a, b[2], b[3]) < 0 && side(...b, a[0], a[1]) * side(...b, a[2], a[3]) < 0) return true;
+  }
+  return false;
 }
 /** Whether an outline is close to a circle. */
 const disc = (ring: Float64Array, m2: number): boolean => { if (ring.length < 20) return false; let l = 0; for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) l += Math.hypot(ring[i] - ring[j], ring[i + 1] - ring[j + 1]); return (4 * Math.PI * m2) / (l * l) > 0.88; };
