@@ -1,3 +1,4 @@
+import { gates } from "./torii";
 import { ground } from "./data";
 import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
@@ -223,6 +224,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
+  if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
   const parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, shops);

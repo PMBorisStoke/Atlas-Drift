@@ -78,6 +78,8 @@ const SCHEME: [number, number, number, Tags][] = [
   [39.9163, 116.3907, 640, { facade_color: "#8e3b2c", roof_color: "#c99a3a" }],
   // Senso-ji and its gates: vermilion timber under grey tiles.
   [35.7143, 139.7966, 120, { facade_color: "#a63c2c", roof_color: "#6a6d70" }],
+  // Fushimi Inari: vermilion halls under brown bark roofs.
+  [34.96715, 135.7731, 82, { facade_color: "#b8432c", roof_color: "#6b5a4b" }], [34.96656, 135.7756, 22, { facade_color: "#b8432c", roof_color: "#6b5a4b" }],
 ];
 export const scheme = (lat: number, lon: number): Tags | null => { for (const [a, b, r, t] of SCHEME) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return t; return null; };
 /** What the walls of well known buildings are made of, where the map does not say or gives a sign painter's colour: first part of the map's id, colour, material, roof, height, roof form. */

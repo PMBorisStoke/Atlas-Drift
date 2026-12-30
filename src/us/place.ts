@@ -1,3 +1,4 @@
+import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
 import { dress, fallen, MADE, mount, outline, scheme, SHELLS } from "./made";
@@ -284,6 +285,7 @@ async function make(x: number, y: number): Promise<Place> {
   /** Takes the trees away around a point; metres. */
   const fell = (ax: number, az: number, reach: number) => { if (!tree || ax < -reach || az < -reach || ax > size + reach || az > size + reach) return; const k = PX / size, r = reach * k; for (let j = Math.max(0, Math.floor(az * k - r)); j <= Math.min(PX - 1, az * k + r); j++) for (let i = Math.max(0, Math.floor(ax * k - r)); i <= Math.min(PX - 1, ax * k + r); i++) if (Math.hypot(i - ax * k, j - az * k) < r) tree[j * PX + i] = 0; };
   for (const r of roads) if (r.bridge && r.rank === 0) for (let i = 2; i < r.line.length; i += 2) { const d = Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]), n = Math.max(1, Math.ceil(d / 4)); for (let k = 0; k <= n; k++) fell(r.line[i - 2] + ((r.line[i] - r.line[i - 2]) * k) / n, r.line[i - 1] + ((r.line[i + 1] - r.line[i - 1]) * k) / n, r.half + (r.kind === "rampart" || r.kind === "watch" ? 6 : 3)); }
+  if (country === "JP") for (const r of ROWS) r.line.forEach(([a, b], i) => { const [c, e] = r.line[Math.max(0, i - 1)]; for (let k = 0; k <= 8; k++) fell((((c0(b, e, k) + 180) / 360) * n - x) * size, (((1 - Math.asinh(Math.tan((c0(a, c, k) * Math.PI) / 180)) / Math.PI) / 2) * n - y) * size, r.w / 2 + 1.6); });
   for (const w of MADE) {
     const ax = ((w.lon + 180) / 360 * n - x) * size, az = ((1 - Math.asinh(Math.tan((w.lat * Math.PI) / 180)) / Math.PI) / 2 * n - y) * size;
     if (ax < 0 || az < 0 || ax >= size || az >= size) continue;
@@ -376,6 +378,7 @@ async function rampart(lines: Float64Array[], houses: House[], roads: Road[], si
     for (let i = 0; i < pts.length;) { if (y[i] !== y[i]) { i++; continue; } let j = i; while (j + 1 < pts.length && y[j + 1] === y[j + 1]) j++; if (j > i + 1) roads.push({ ...WALK, name: "", kind: "rampart", half: 2.3, line: Float64Array.from(pts.slice(i, j + 1).flatMap((p) => [p[0], p[1]])), len: (j - i) * gap, deck: Float64Array.from(y.slice(i, j + 1)) }); i = j + 1; }
   }
 }
+const c0 = (a: number, b: number, k: number): number => b + ((a - b) * k) / 8;
 const WALK = { sub: "", oneway: false, bridge: true, paved: true, urban: false, walk: [-1, -1] as [number, number], rank: 0, speed: 0, loose: [false, false] as [boolean, boolean], bulb: [0, 0] as [number, number] };
 /** Whether two lines cross. */
 function meets(p: Float64Array, q: Float64Array): boolean {
