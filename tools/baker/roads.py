@@ -833,6 +833,25 @@ def _pavement_rgb(rgb):
     return max(r, g, b) - min(r, g, b) < 34
 
 
+def _lawn_rgb(rgb):
+    r, g, b = [int(v) for v in rgb]
+    lum = r * 0.3 + g * 0.59 + b * 0.11
+    return lum > 36 and lum < 168 and g > r + 8 and g > b + 4
+
+
+def _drive_rgb(rgb):
+    """Concrete or asphalt on a driveway, including bright suburban slabs."""
+    if _lawn_rgb(rgb):
+        return False
+    r, g, b = [int(v) for v in rgb]
+    lum = r * 0.3 + g * 0.59 + b * 0.11
+    if lum < 78 or lum > 228:
+        return False
+    if r > g + 22 and r > b + 16:
+        return False
+    return max(r, g, b) - min(r, g, b) < 52
+
+
 def fit_bulbs_from_naip(parsed, bulbs):
     """Size and nudge a turning bulb from NAIP pavement. Missing imagery keeps the default."""
     img = parsed.get("_naip_img")
@@ -1009,27 +1028,58 @@ def culdesac_bulbs(parsed, drive_lines):
     return kept
 
 
-def _drive_pavement(parsed, line):
-    """Keep an inferred driveway only when NAIP shows pavement along it."""
+def _naip_rgb(parsed, x, y):
     img = parsed.get("_naip_img")
     bbox = parsed.get("_naip_bbox")
-    if img is None or not bbox or line is None or line.length < 1.2:
-        return False
+    if img is None or not bbox:
+        return None
     west, south, east, north = bbox
     px = np.asarray(img)
     h, w = px.shape[:2]
-    hits = 0
-    for t in np.linspace(0, 1, 7):
+    lat, lon = frame.local_to_ll(x, y)
+    u = (lon - west) / max(east - west, 1e-12)
+    v = (north - lat) / max(north - south, 1e-12)
+    if u < 0 or v < 0 or u > 1 or v > 1:
+        return None
+    return px[min(h - 1, max(0, int(round(v * (h - 1))))), min(w - 1, max(0, int(round(u * (w - 1)))))]
+
+
+def _drive_pavement(parsed, line):
+    """Drop an inferred driveway only when NAIP shows the path is not paved."""
+    if parsed.get("_naip_img") is None or not parsed.get("_naip_bbox") or line is None or line.length < 1.2:
+        return True
+    concrete = lawn = n = 0
+    coords = list(line.coords)
+    ax, ay = coords[0]
+    bx, by = coords[-1]
+    dx, dy = bx - ax, by - ay
+    span = float(np.hypot(dx, dy) or 1)
+    ux, uy = dx / span, dy / span
+    for t in np.linspace(0.18, 0.82, 5):
         p = line.interpolate(float(t), normalized=True)
-        lat, lon = frame.local_to_ll(p.x, p.y)
-        u = (lon - west) / max(east - west, 1e-12)
-        v = (north - lat) / max(north - south, 1e-12)
-        if u < 0 or v < 0 or u > 1 or v > 1:
-            continue
-        rgb = px[min(h - 1, max(0, int(round(v * (h - 1))))), min(w - 1, max(0, int(round(u * (w - 1)))))]
-        if _pavement_rgb(rgb):
-            hits += 1
-    return hits >= 3
+        hit = grass = False
+        for side in (0.0, 1.1, -1.1):
+            rgb = _naip_rgb(parsed, p.x - uy * side, p.y + ux * side)
+            if rgb is None:
+                continue
+            if _drive_rgb(rgb):
+                hit = True
+            elif _lawn_rgb(rgb):
+                grass = True
+        n += 1
+        if hit:
+            concrete += 1
+        elif grass:
+            lawn += 1
+    # Sample past the sidewalk so the curb itself is not mistaken for a driveway.
+    mouth = line.interpolate(min(3.4, max(1.6, line.length * 0.45)))
+    mouth_rgb = _naip_rgb(parsed, mouth.x, mouth.y)
+    curb_cut = mouth_rgb is not None and _drive_rgb(mouth_rgb)
+    if concrete >= 2 or (curb_cut and concrete >= 1):
+        return True
+    if n > 0 and lawn >= 3 and concrete == 0:
+        return False
+    return True
 
 
 def house_drives(parsed, buildings_union, town):
