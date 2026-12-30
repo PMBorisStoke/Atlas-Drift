@@ -1,5 +1,138 @@
 [
   {
+    "id": "altaloma",
+    "name": "Alta Loma, Dartmouth Avenue",
+    "region": "Rancho Cucamonga, California",
+    "lat": 34.1462,
+    "lon": -117.5865,
+    "tz": "America/Los_Angeles",
+    "path": "data/towns/altaloma/",
+    "start": {
+      "x": -44,
+      "z": 132,
+      "heading": 0,
+      "pitch": 3
+    },
+    "places": [
+      {
+        "id": "start",
+        "name": "Alta Loma, Dartmouth Avenue",
+        "note": "Rancho Cucamonga, California",
+        "x": -44,
+        "z": 132,
+        "heading": 0,
+        "pitch": 3
+      },
+      {
+        "id": "st1",
+        "name": "Winchester Court",
+        "note": "Street",
+        "x": 442.9,
+        "z": -407.5,
+        "heading": 180,
+        "pitch": 3
+      },
+      {
+        "id": "st2",
+        "name": "Flintridge Court",
+        "note": "Street",
+        "x": 103.4,
+        "z": -305.0,
+        "heading": 9,
+        "pitch": 3
+      },
+      {
+        "id": "st3",
+        "name": "Golden Street",
+        "note": "Street",
+        "x": -512.3,
+        "z": -7.7,
+        "heading": 91,
+        "pitch": 3
+      },
+      {
+        "id": "st4",
+        "name": "Orange Street",
+        "note": "Street",
+        "x": -0.8,
+        "z": 783.0,
+        "heading": 270,
+        "pitch": 3
+      },
+      {
+        "id": "st5",
+        "name": "Westridge Place",
+        "note": "Street",
+        "x": 308.2,
+        "z": -159.4,
+        "heading": 176,
+        "pitch": 3
+      },
+      {
+        "id": "st6",
+        "name": "Malvern Avenue",
+        "note": "Street",
+        "x": 316.1,
+        "z": 802.1,
+        "heading": 180,
+        "pitch": 3
+      },
+      {
+        "id": "st7",
+        "name": "Halsted Avenue",
+        "note": "Street",
+        "x": 477.1,
+        "z": 561.0,
+        "heading": 181,
+        "pitch": 3
+      },
+      {
+        "id": "st8",
+        "name": "Via Esperanza",
+        "note": "Street",
+        "x": -438.4,
+        "z": 879.7,
+        "heading": 89,
+        "pitch": 3
+      },
+      {
+        "id": "st9",
+        "name": "Timbermist Place",
+        "note": "Street",
+        "x": -30.7,
+        "z": -356.0,
+        "heading": 171,
+        "pitch": 3
+      },
+      {
+        "id": "st10",
+        "name": "Calle Elegante",
+        "note": "Street",
+        "x": -375.9,
+        "z": 827.4,
+        "heading": 180,
+        "pitch": 3
+      },
+      {
+        "id": "st11",
+        "name": "Alder Ridge Place",
+        "note": "Street",
+        "x": -415.4,
+        "z": -574.4,
+        "heading": 1,
+        "pitch": 3
+      }
+    ],
+    "look": "mixed",
+    "bbox": [
+      -117.5909,
+      34.1385,
+      -117.5821,
+      34.1505
+    ],
+    "survey": "lidar+3DEP 1 m"
+  },
+  {
     "id": "cedar",
     "name": "Cedar City",
     "region": "Cedar City, Utah",

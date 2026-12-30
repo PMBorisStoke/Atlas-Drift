@@ -140,40 +140,45 @@ function conifer(seed: number): THREE.BufferGeometry {
   return m.geometry();
 }
 
+/** Crowns reach one unit sideways and trees stand one unit tall. Two kinds of fan palm and one feathery queen palm. */
 function palm(seed: number): THREE.BufferGeometry {
-  const r = rng(seed), m = new Model();
-  const bark = rgb(["#8a7358", "#7a654c", "#93785c"][seed % 3]);
-  const ring = rgb(["#6b5640", "#5f4c38", "#756048"][seed % 3]);
-  const lean = (seed % 5) * 0.006 - 0.012;
-  for (let i = 0; i < 9; i++) {
-    const y0 = -0.02 + i * 0.068, y1 = y0 + 0.07;
-    const rad = 0.03 - i * 0.0011;
-    m.tube(v3(lean * i, y0, 0), v3(lean * (i + 1), y1, 0), rad, rad - 0.0008, 7, i % 2 ? ring : bark);
+  const r = rng(seed), m = new Model(), kind = Math.floor((seed - 47) / 3);
+  const bark = rgb(["#8d7b66", "#9a948a", "#84715c"][kind]);
+  const feather = kind === 1, lean = (r() - 0.5) * 0.12, top = feather ? 0.8 : 0.88;
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6, b = (i + 1) / 6, w = (t: number) => (feather ? 0.075 : 0.085) * (1 - t * 0.35) + (t < 0.05 ? 0.05 : 0);
+    m.tube(v3(lean * a * a, a * top - 0.02, 0), v3(lean * b * b, b * top - (i < 5 ? 0.02 : 0), 0), w(a), w(b), 7, bark);
   }
-  const crown = v3(lean * 9, 0.61, 0);
-  m.tube(crown, v3(crown.x, 0.66, 0), 0.02, 0.012, 6, rgb("#6a7a3c"));
-  const leaf = rgb(["#3d6a36", "#4a7840", "#355e34"][seed % 3]);
-  const rachis = rgb(["#6a7a3a", "#5c7034", "#738448"][seed % 3]);
-  const fronds = 14 + (seed % 3);
-  for (let i = 0; i < fronds; i++) {
-    const a = (i / fronds) * Math.PI * 2 + r() * 0.18;
-    const reach = 0.32 + r() * 0.1;
-    const droop = 0.14 + r() * 0.12;
-    let prev = crown.clone();
-    for (let s = 1; s <= 6; s++) {
-      const t = s / 6;
-      const p = v3(crown.x + Math.cos(a) * reach * t, crown.y + 0.07 * Math.sin(t * Math.PI) - droop * t * t, crown.z + Math.sin(a) * reach * t);
-      m.tube(prev, p, 0.007 * (1.1 - t * 0.5), 0.0045 * (1.05 - t * 0.45), 4, rachis);
-      if (s >= 2) {
-        const span = 0.09 * (1.08 - t * 0.35);
-        for (const sgn of [-1, 1]) {
-          const tip = v3(p.x + Math.cos(a + sgn * 1.15) * span, p.y - 0.02 - t * 0.04, p.z + Math.sin(a + sgn * 1.15) * span);
-          m.twig(p, tip, 0.012, a + sgn * 0.8, leaf);
-          const mid = p.clone().lerp(tip, 0.55);
-          m.twig(mid, tip.clone().add(v3(Math.cos(a) * 0.02, -0.03, Math.sin(a) * 0.02)), 0.008, a, leaf);
-        }
+  const o = v3(lean, top, 0), leaf = rgb(["#5f7a3f", "#55753a", "#6a8246"][kind]), dead = rgb("#9a8258");
+  const blade = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, col: V3, k: number) => {
+    const n = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
+    if (n.y < 0) n.negate();
+    n.y += 0.7; n.normalize();
+    const i = m.vert(a, n, col, k * 0.75);
+    m.vert(b, n, col, k); m.vert(c, n, col, k);
+    m.idx.push(i, i + 1, i + 2);
+  };
+  if (feather) for (let i = 0; i < 17; i++) { // long arching fronds with hanging leaflets
+    const a = i * 2.4 + r() * 0.3, rise = 0.2 - 0.19 * (i / 17) * 1.3, reach = 0.8 + r() * 0.25, dx = Math.cos(a), dz = Math.sin(a);
+    const at = (t: number) => v3(o.x + dx * reach * t, o.y + rise * Math.sin(t * 2.2) * 0.95 - 0.17 * t * t * t, o.z + dz * reach * t);
+    for (let k = 1; k < 13; k++) {
+      const t = k / 13, p = at(t), q = at(t + 0.1), w = 0.24 * Math.sin(Math.min(1, t * 1.25 + 0.15) * Math.PI * 0.86) + 0.03;
+      for (const s of [-1, 1]) blade(p, q, v3(p.x - dz * s * w + dx * 0.1, p.y - 0.035 - 0.02 * r(), p.z + dx * s * w + dz * 0.1), leaf, 0.8 + 0.35 * r());
+    }
+  } else {
+    for (let i = 0; i < 34; i++) { // round fans on short stalks, filling a ball
+      const a = i * 2.4, up = 1 - (i / 33) * 1.55, side = Math.sqrt(Math.max(0.05, 1 - up * up)), reach = 0.52 + r() * 0.12;
+      const d = v3(Math.cos(a) * side, 0, Math.sin(a) * side), c = v3(o.x + d.x * reach, o.y + up * 0.125, o.z + d.z * reach);
+      const u = v3(-Math.sin(a), 0, Math.cos(a));
+      m.twig(o, c, 0.02, a, leaf);
+      for (let k = 0; k < 9; k++) {
+        const t = ((k - 4) / 4) * 1.5, e = (q: number) => c.clone().addScaledVector(d, Math.cos(q) * 0.42).addScaledVector(u, Math.sin(q) * 0.4).add(v3(0, up * 0.075 * Math.cos(q) - 0.02 - 0.012 * Math.abs(q), 0));
+        blade(c, e(t - 0.13), e(t + 0.13), leaf, 0.75 + 0.4 * r());
       }
-      prev = p;
+    }
+    for (let i = 0; i < 16; i++) { // last year's leaves hang against the trunk
+      const a = i * 2.4, w = 0.2 + r() * 0.1, y = o.y - 0.17 - r() * 0.05;
+      blade(v3(o.x + Math.cos(a) * 0.1, o.y - 0.005, Math.sin(a) * 0.1), v3(o.x + Math.cos(a - 0.4) * w, y, Math.sin(a - 0.4) * w), v3(o.x + Math.cos(a + 0.4) * w, y, Math.sin(a + 0.4) * w), dead, 0.7 + 0.3 * r());
     }
   }
   return m.geometry();
@@ -194,18 +199,22 @@ function pinon(seed: number): THREE.BufferGeometry {
   return m.geometry();
 }
 
+/** The round evergreen shade tree of warm streets: a short trunk that forks low, under a crown of many overlapping clumps. */
 function liveOak(seed: number): THREE.BufferGeometry {
-  const r = rng(seed), m = new Model();
-  const bark = rgb(["#6a5a48", "#5e5040", "#746454"][seed % 3]);
-  const green = rgb(["#3f6234", "#4a6e38", "#355830"][seed % 3]);
-  m.tube(v3(0, -0.02, 0), v3(0.01, 0.28, 0), 0.034, 0.022, 6, bark);
-  m.tube(v3(0.01, 0.2, 0), v3(-0.16, 0.36, 0.06), 0.016, 0.01, 5, bark);
-  m.tube(v3(0.01, 0.22, 0), v3(0.17, 0.38, -0.05), 0.015, 0.01, 5, bark);
-  m.blob(v3(0, 0.5, 0), 0.34, 0.16, seed, green);
-  m.blob(v3(-0.18, 0.44, 0.08), 0.2, 0.13, seed + 2, green);
-  m.blob(v3(0.19, 0.46, -0.06), 0.19, 0.12, seed + 5, green);
-  m.blob(v3(0.02, 0.58, 0.02), 0.16, 0.11, seed + 8, green);
-  void r;
+  const r = rng(seed), m = new Model(), v = Math.floor((seed - 73) / 6);
+  const bark = rgb(["#7a6b5a", "#857868", "#6f6152"][v]);
+  const greens = [["#4f6e3a", "#5b7a42", "#466434"], ["#5f7f45", "#6b8a4c", "#54733d"], ["#4a6640", "#587448", "#415b38"]][v].map((c) => rgb(c));
+  const fork = 0.24 + r() * 0.05;
+  m.tube(v3(0, -0.02, 0), v3(0.01, fork, 0), 0.06, 0.042, 7, bark);
+  for (let k = 0; k < 4; k++) {
+    const a = k * 1.6 + r();
+    m.tube(v3(0.01, fork - 0.02, 0), v3(Math.cos(a) * 0.42, 0.55 + r() * 0.08, Math.sin(a) * 0.42), 0.032, 0.012, 5, bark);
+  }
+  m.blob(v3(0, 0.62, 0), 0.6, 0.25, seed, greens[0]);
+  for (let k = 0; k < 15; k++) {
+    const up = 1 - ((k + 0.5) / 15) * 1.35, side = Math.sqrt(Math.max(0, 1 - up * up)), a = k * 2.4 + r() * 0.5, q = 0.28 + r() * 0.12;
+    m.blob(v3(Math.cos(a) * side * 0.64, 0.6 + up * 0.25 + r() * 0.03, Math.sin(a) * side * 0.64), q, q * 0.42, seed + k * 3, greens[k % 3]);
+  }
   return m.geometry();
 }
 

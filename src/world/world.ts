@@ -16,6 +16,7 @@ import { Furniture, type FurnitureData } from "./furniture";
 import { Stairs } from "./stairs";
 import { Thermal } from "./thermal";
 import { applyLiveGeyserPlans } from "../live/geysers";
+import { horizon } from "./horizon";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
 import { Solids } from "./solids";
@@ -85,6 +86,7 @@ export class World implements Ground {
     bakeLamps((sq.lamps ?? []).map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
     this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group);
     if (gettysburg) this.scene.add(this.markers.group, this.monuments!.group);
+    else if (!memory) void loadPack<{ r: number[]; turn: number }>(`${this.data}horizon.bin`).then((h) => this.scene.add(horizon(h)), () => {});
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
     void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(async () => {
       if (gettysburg) {
@@ -268,7 +270,7 @@ export class World implements Ground {
       const [r, g, b, wood] = s;
       if (!this.gettysburg) {
         out[0] = r; out[1] = g; out[2] = b;
-        out[3] = wood > 0.7 ? Mat.Leaves : wood > 0.35 ? Mat.Gravel : Mat.Grass;
+        out[3] = wood > 0.7 ? Mat.Leaves : wood > 0.35 || r > g * 1.12 ? Mat.Gravel : Mat.Grass;
         if (season === "winter" && wood < 0.35 && g > r * 0.9) { out[0] *= 0.92; out[1] *= 0.88; out[2] *= 0.9; }
         return;
       }

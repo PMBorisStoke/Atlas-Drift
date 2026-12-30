@@ -64,15 +64,18 @@ def load_naip(cache, west, south, east, north):
     meta = os.path.join(cache, "naip.json")
     if os.path.exists(path) and os.path.getsize(path) > 200:
         return Image.open(path).convert("RGB"), "cached NAIP"
-    cols = max(64, min(1400, int((east - west) * 111320 * math.cos(math.radians((south + north) / 2)) / 0.6)))
-    rows = max(64, min(1400, int((north - south) * 110540 / 0.6)))
+    rows = max(64, min(3900, int((north - south) * 110940 / 0.6)))
+    # Same shape as the box in degrees: otherwise the server returns a wider area than was asked for.
+    cols = int(round(rows * (east - west) / (north - south)))
+    if cols > 3900:
+        rows, cols = int(rows * 3900 / cols), 3900
     try:
         params = {
             "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
-            "size": f"{cols},{rows}", "format": "jpg", "f": "image",
+            "size": f"{cols},{rows}", "format": "jpg", "adjustAspectRatio": "false", "f": "image",
         }
         try:
-            r = fetch.get(USDA_NAIP, params=params, timeout=25)
+            r = fetch.get(USDA_NAIP, params=params, timeout=60)
         except Exception:
             try:
                 r = fetch.get(NAIP, params=params, timeout=40)
@@ -130,6 +133,24 @@ def sample_roofs(parsed, img, west, south, east, north):
         hexc = quantize(rgb)
         if not b.get("roof_colour"):
             b["roof_colour"] = hexc
+            b["roof_seen"] = True
+
+
+def part_roofs(parts, img, west, south, east, north):
+    """The roof of each wing from the aerial: a shopping centre's tiled towers beside its white flat roof."""
+    seen = [b for b in parts if b.get("roof_seen")]
+    for b in seen:
+        b["roof_colour"] = None
+        b["was"] = b["rc"]
+    sample_roofs({"buildings": seen}, img, west, south, east, north)
+    for b in seen:
+        b["rc"] = b["roof_colour"] or b.pop("was")
+    for b in parts:
+        c = str(b.get("rc") or "").lstrip("#")
+        if len(c) == 6 and not b.get("roof_material"):
+            r, g, q = (int(c[i:i + 2], 16) for i in (0, 2, 4))
+            if r > 120 and r - q > 42 and r > g * 1.18:
+                b["roof_material"] = "tile"
 
 
 def shapely_point(x, z):

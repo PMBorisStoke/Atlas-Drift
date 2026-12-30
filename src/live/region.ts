@@ -40,7 +40,7 @@ export function regionOf(lat: number, lon: number): RegionStyle {
 const STYLES: Record<RegionId, RegionStyle> = {
   socal: {
     id: "socal", look: "mixed", wallMats: ["stucco", "stucco", "wood"],
-    wallCols: ["efe6d4", "e4d3b4", "d9c4a0", "cbb892", "c5c0a8", "d8cfc0", "c4b496", "b7c0b4", "d2b8a0", "e8dcc8"],
+    wallCols: ["ece8de", "e3dccd", "d8cfbe", "cdc3b0", "c9c6ba", "dcd8ce", "bfb6a4", "b9beb8", "d6c8b8", "e9e3d6", "aeb3b3"],
     roofCols: ["8a4a38", "6e5344", "7a5a48", "5c534c", "9a5a40", "6a5a4c"],
     roofShape: "hip", porch: 0.18, shutters: 0.12, evergreen: 0.06, palm: 0.22, treeH: [5, 12],
   },

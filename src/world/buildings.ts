@@ -20,7 +20,7 @@ export interface Part {
   /** wall colour sampled at bake time */ wc?: string; mat?: string; shop?: number;
   brand?: string; amenity?: string; office?: string; cuisine?: string;
   /** roof material, window pattern, storefront, and part base height above ground */   rm?: string; win?: string; sf?: number; mh?: number;
-  /** Garage wall index, garage centre and front-door centre along that wall, in metres. */ gw?: number; ga?: number; da?: number; gx?: number; gz?: number;
+  /** Garage wall index, garage centre and front-door centre along that wall, in metres. */ gw?: number; ga?: number; da?: number; gx?: number; gz?: number; /** Width of the paving up to the garage, and the wall with the front door (-1 none), both seen in the survey. */ gs?: number; dw?: number;
   /** Explicit flat roof tag, kept so inferred suburban houses are not flattened. */ rf?: number;
   /** Storefront bay centres, flat `[x, z, …]` in metres, on the wall facing the lot or street. */ sb?: number[];
   /** Building-name storefront bay, in metres. */ sx?: number; sz?: number;
@@ -197,7 +197,13 @@ function solid(part: Part): Solid {
       if (ga != null) ga = len - ga;
       if (da != null) da = len - da;
     }
-    part = { ...part, f: oriented.f ?? part.f, gw, ga, da };
+    let dw = part.dw;
+    if (dw != null && dw >= 0) {
+      const p = raw[dw], q = raw[(dw + 1) % n];
+      if (part.da != null) da = Math.hypot(q[0] - p[0], q[1] - p[1]) - part.da;
+      dw = (n - 2 - dw + n) % n;
+    }
+    part = { ...part, f: oriented.f ?? part.f, gw, ga, da, dw };
   } else if (oriented.f) part = { ...part, f: oriented.f };
   const holes: V2[][] = [];
   const holeF: number[] = [];
@@ -260,6 +266,7 @@ const SHOPS = ["#2d4438", "#33302c", "#5a2622", "#26364a", "#e5e0d0", "#4d3b28"]
 const pick = <T,>(list: T[], h: number): T => list[Math.floor(h * list.length) % list.length];
 
 function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "warehouse" | "plain" {
+  if (s.part.dw != null && !GETTYSBURG) return "house";
   const c = s.part.c ?? "", a = s.part.amenity ?? "";
   if (c === "roof" || a === "fuel") return "fuel";
   if (c === "church" || a === "place_of_worship") return "church";
@@ -334,6 +341,12 @@ function style(s: Solid): Look {
     winW: big ? 1.3 : LOOK === "clapboard" || wood ? 1.08 : 0.92, winH: big ? 1.8 : LOOK === "clapboard" || wood ? 1.78 : 1.62,
     shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (kind === "shop" || s.town || !!s.part.shop) && h(12) < 0.62) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
   };
+  if (s.part.dw != null && kind === "house") {
+    plain.garage = finish(Mat.Plain, pick(["#efece4", "#e9e2d2", "#efece4", "#d9cdb6", "#c9b99c", "#7a5c44"], h(17)));
+    plain.shutter = undefined;
+    plain.lintel = "none";
+    plain.trim = finish(Mat.Plain, pick(["#f1eee6", "#efe8d8", "#e6dcc6", "#8a6a50", "#6d5a4a"], h(18)));
+  }
   return pueblo() ? puebloStyle(s, plain, h) : plain;
 }
 
@@ -445,7 +458,9 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
   const n = ring.length;
   const floor = part.g ?? part.y;
   const h = part.e - floor;
-  const flat = part.t === "flat" || (part.t === "shed" && Math.abs(part.r - part.e) < 1.6);
+  // On a house a nearly level roof is a patio cover or a low wing with eaves, not a parapet.
+  const home = part.dw != null && !GETTYSBURG;
+  const flat = !home && part.t === "flat" || !home && (part.t === "shed" && Math.abs(part.r - part.e) < 1.6);
   const shedSize = s.area < 50 && h < 4;
   const parapet = flat && !shedSize ? s.hero?.parapet ?? (look.coping ? 0.55 : LOOK === "adobe" ? 0.42 : 0.3) : 0;
   const overhang = flat ? 0 : s.town ? 0.22 : 0.38;
@@ -455,6 +470,7 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     : roofMat.includes("concrete") ? Mat.Concrete
     : roofMat.includes("wood") || roofMat.includes("thatch") ? Mat.Wood
     : roofMat.includes("glass") ? Mat.Plain
+    : roofMat === "tile" ? Mat.Slate
     : flat ? Mat.Plain : greenish(roofCol) ? Mat.Seam : Mat.Slate;
   const roof: Finish = s.hero?.roof ?? { mat: roofLayer, color: roofCol.map((v) => clamp(v * 0.62, 0.012, 0.5)) as V3 };
 
@@ -556,6 +572,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     ] }];
   }
   if (!GETTYSBURG && retailBuilding(s) && len > 3.2) return retailLayout(s, len, front, body, wall);
+  if (!GETTYSBURG && kind === "house" && s.part.dw != null) return homeLayout(s, len, front, body, seed, wall);
   if (!GETTYSBURG && kind === "house" && len > 3.2) {
     const region = regionOf(SITE.lat, SITE.lon);
     const tract = region.id === "socal" || region.id === "florida" || region.id === "desert";
@@ -680,6 +697,41 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   return bands;
 }
 
+/** A house whose garage, drive and street side are known: wide openings toward the street and the garden, few at the sides. */
+function homeLayout(s: Solid, len: number, front: boolean, body: number, seed: number, wall: number): Band[] {
+  const { part } = s, y = part.g ?? part.y;
+  const floors = Math.max(1, Math.min(3, Math.round((body - y) / 2.9)));
+  const bands: Band[] = [];
+  for (let f = 0; f < floors; f++) {
+    const y0 = y + ((body - y) * f) / floors, y1 = y + ((body - y) * (f + 1)) / floors, tall = y1 - y0;
+    const open: Opening[] = [], used: [number, number][] = [];
+    const add = (o: Opening) => { open.push(o); used.push([o.at - o.w / 2, o.at + o.w / 2]); };
+    if (f === 0 && part.gw === wall && part.gx != null && part.gz != null) {
+      const w = Math.min((part.gs ?? 3) > 4 ? 4.88 : 2.6, len - 0.5);
+      add({ at: Math.max(w / 2 + 0.2, Math.min(len - w / 2 - 0.2, penAt(s, wall, part.gx, part.gz, len))), sill: 0.03, w, h: Math.min(2.15, tall - 0.25), kind: "garage" });
+    }
+    if (f === 0 && part.dw === wall && part.da != null) add({ at: Math.max(0.65, Math.min(len - 0.65, len - part.da)), sill: 0.12, w: 0.96, h: Math.min(2.05, tall - 0.2), kind: "door" });
+    // Windows go where the garage and the door leave room.
+    used.sort((a, b) => a[0] - b[0]);
+    let from = 0;
+    for (const [a, b] of [...used, [len, len] as [number, number]]) {
+      const room = a - from, n = Math.max(1, Math.round(room / (front ? 4.2 : 4.6)));
+      if (room > 1.7) for (let k = 0; k < n; k++) {
+        const at = from + (room * (k + 0.5)) / n, r = hash(s.seed, Math.round(at * 7) + Math.round(seed * 997), f + 60);
+        if (!front && r < 0.3) continue;
+        const patio = f === 0 && !front && r > 0.86 && room / n > 3.6;
+        const w = Math.min(room / n - 0.8, patio ? 2.4 : front ? (r > 0.5 ? 2.3 : 1.7) : r > 0.6 ? 1.5 : 0.9);
+        if (w < 0.5) continue;
+        const h = patio ? 2.03 : front ? 1.3 : r > 0.6 ? 1.15 : 0.9;
+        open.push({ at, sill: patio ? 0.1 : Math.max(0.5, Math.min(2.08, tall - 0.3) - h), w, h: Math.min(h, tall - 0.8), kind: "window", shutters: false, panes: { across: w > 1.9 && !patio ? 3 : w > 0.8 ? 2 : 1, up: 0, down: 1 } });
+      }
+      from = Math.max(from, b);
+    }
+    bands.push({ y0, y1, open });
+  }
+  return bands;
+}
+
 /** Fascia sign, porch, canopy posts and steeple cues that make a front read as the real use. */
 function mappedSteps(s: Solid, pen: WallPen, at: number): number {
   const es = s.part.es ?? [];
@@ -688,6 +740,11 @@ function mappedSteps(s: Solid, pen: WallPen, at: number): number {
     if (Math.hypot(p[0] - es[i], p[2] - es[i + 1]) < 2.2) return es[i + 2];
   }
   return 0;
+}
+
+/** Shops built for the car since the 1960s are one tall storey behind a blank parapet, however high the wall. */
+function oneTall(s: Solid): boolean {
+  return !GETTYSBURG && LOOK === "mixed" && (s.part.n ?? 1) < 2 && s.area > 150;
 }
 
 function retailBuilding(s: Solid): boolean {
@@ -717,7 +774,7 @@ function bayOnWall(s: Solid, wall: number): boolean {
 
 function retailLayout(s: Solid, len: number, front: boolean, body: number, wall: number): Band[] {
   const y = s.part.g ?? s.part.y;
-  const floors = retailFloors(s.part.n, body - y);
+  const floors = oneTall(s) ? 1 : retailFloors(s.part.n, body - y);
   const first = floors === 1 ? body - y : Math.min(3.8, (body - y) * 0.48);
   const bands: Band[] = [];
   for (let f = 0; f < floors; f++) {
@@ -778,7 +835,7 @@ function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: nu
   }
   if (kind === "house" && len > 4.2) {
     const region = GETTYSBURG ? null : regionOf(SITE.lat, SITE.lon);
-    const porch = GETTYSBURG || hash(s.seed, 44) < (region?.porch ?? 0.5);
+    const porch = s.part.dw == null && (GETTYSBURG || hash(s.seed, 44) < (region?.porch ?? 0.5));
     if (porch) {
       pen.block(len * 0.28, floor, len * 0.72, floor + 0.12, 0, 1.35, look.trim);
       pen.block(len * 0.3, floor + 2.25, len * 0.7, floor + 2.38, 0, 1.4, look.trim);

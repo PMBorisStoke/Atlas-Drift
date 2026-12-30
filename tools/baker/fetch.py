@@ -293,7 +293,7 @@ def fetch_imageserver_dem(west: float, south: float, east: float, north: float, 
     r = get(IMAGE, params={
         "bbox": f"{west},{south},{east},{north}", "bboxSR": "4326", "imageSR": "4326",
         "size": f"{cols},{rows}", "format": "tiff", "pixelType": "F32",
-        "interpolation": "RSP_BilinearInterpolation", "f": "image",
+        "interpolation": "RSP_BilinearInterpolation", "adjustAspectRatio": "false", "f": "image",
     }, timeout=120)
     os.makedirs(cache, exist_ok=True)
     open(path, "wb").write(r.content)

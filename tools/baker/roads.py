@@ -8,6 +8,7 @@ import numpy as np
 import shapely
 from scipy import ndimage as ndi
 from shapely.geometry import LineString, Point, Polygon, box
+import shapely.ops
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
@@ -19,9 +20,9 @@ CURB, CHUNK, CELL = 0.15, 128, 8
 ROAD_Z, WALK_Z, PAINT_Z = 0.04, 0.04 + CURB, 0.055
 ASPHALT, CONCRETE, PAVERS, GRASS, PLAIN, GRAVEL = 8, 6, 7, 11, 16, 14
 COL = dict(road=("#7b7b79", ASPHALT), lot=("#5e5e5c", ASPHALT), walk=("#a9a59b", CONCRETE), curb=("#b4b0a6", CONCRETE),
-           grass=("#5f7f3a", GRASS), yard=("#6d7a3c", GRASS), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN), blue=("#3a6ea5", PLAIN),
+           grass=("#5f7f3a", GRASS), yard=("#6d7a3c", GRASS), soil=("#a58c66", GRAVEL), white=("#dcdcd6", PLAIN), yellow=("#d6a93a", PLAIN), blue=("#3a6ea5", PLAIN),
            avenue=("#7d7a75", ASPHALT), track=("#a08f74", GRAVEL), bridge=("#8a8680", CONCRETE),
-           water=("#3d6d7c", PLAIN), board=("#8a6a45", 13))
+           water=("#3d6d7c", PLAIN), pool=("#4fb3c4", PLAIN), board=("#8a6a45", 13))
 
 
 def trail_dirt(r):
@@ -198,9 +199,11 @@ def bake(H, parsed, buildings_union, out_dir):
     Hs = ndi.gaussian_filter(H, 1.0)
 
     suburb = {"residential", "unclassified", "living_street", "tertiary", "secondary", "primary"}
+    import land
+    land.measure_streets(parsed, suburb)
     if buildings_union is not None and not buildings_union.is_empty:
         for r in parsed["roads"]:
-            if r["kind"] not in suburb or r.get("walk") or r.get("bridge"):
+            if r["kind"] not in suburb or r.get("measured") or r.get("walk") or r.get("bridge"):
                 continue
             if r["geom"].distance(buildings_union) < 18:
                 sw = min(2.2, float(r.get("sidewalk") or 1.8))
@@ -240,9 +243,9 @@ def bake(H, parsed, buildings_union, out_dir):
             sw_l = float(r.get("sidewalk_left") or (r.get("sidewalk") if r.get("walk_left") else 0) or 0)
             sw_r = float(r.get("sidewalk_right") or (r.get("sidewalk") if r.get("walk_right") else 0) or 0)
             if r.get("walk_left") and sw_l > 0.4:
-                sidewalks.append(side_strip(g, half, half + sw_l, "left"))
+                sidewalks.append(side_strip(g, half + (r.get("gap_left") or 0), half + (r.get("gap_left") or 0) + sw_l, "left"))
             if r.get("walk_right") and sw_r > 0.4:
-                sidewalks.append(side_strip(g, half, half + sw_r, "right"))
+                sidewalks.append(side_strip(g, half + (r.get("gap_right") or 0), half + (r.get("gap_right") or 0) + sw_r, "right"))
             if r.get("walk") and not r.get("walk_left") and not r.get("walk_right") and float(r.get("sidewalk") or 0) > 0.4:
                 sw = float(r.get("sidewalk") or 0)
                 sidewalks.append(g.buffer(half + sw, cap_style=2, join_style=1).difference(buf))
@@ -359,17 +362,27 @@ def bake(H, parsed, buildings_union, out_dir):
     retail_pads = Polygon()
     if retail:
         # Pad each shop on its own. Subtracting the merged retail union swallows doors that overlap a neighbour.
-        retail_pads = unary_union([g.buffer(5.0, 8).difference(g) for g in retail]).intersection(WORLD)
+        retail_pads = unary_union([g.buffer(1.6 if parsed.get("slabs") is not None else 5.0, 8).difference(g) for g in retail]).intersection(WORLD)
         if town is not None and not town.is_empty:
             retail_pads = retail_pads.difference(town)
         if buildings_union is not None and not buildings_union.is_empty:
             retail_pads = retail_pads.difference(buildings_union.buffer(0.04))
         if not retail_pads.is_empty:
             walk = retail_pads if walk is None or walk.is_empty else shapely.make_valid(walk.union(retail_pads))
+    mapped_lots = parsed["lots"]
+    if parsed.get("asphalt"):
+        # Asphalt seen from the air joins the mapped car parks; concrete goes with the paths.
+        parsed["lots"] = [*parsed["lots"], *parsed["asphalt"]]
+    if parsed.get("slabs"):
+        mapped = unary_union([g.buffer(0) for g in mapped_lots]) if mapped_lots else Polygon()
+        slabs = unary_union(parsed["slabs"]).intersection(WORLD).difference(unary_union([g for g in (town, walk, buildings_union, mapped) if g is not None and not g.is_empty]))
+        foot = unary_union(list(polys(shapely.make_valid(slabs if foot is None or foot.is_empty else foot.union(slabs)))))
     lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
+    if parsed.get("slabs") and not lots.is_empty:
+        lots = unary_union(list(polys(shapely.make_valid(lots.difference(foot)))))
     parsed["bulbs"] = bulbs
     parsed["cul_bulbs"] = bulbs
-    drives_home = house_drives(parsed, buildings_union, town)
+    drives_home = seen_drives(parsed, buildings_union, town, WORLD) if parsed.get("surfaces") is not None else house_drives(parsed, buildings_union, town)
     parsed["home_drives"] = getattr(house_drives, "rings", [])
     if not drives_home.is_empty:
         if walk is not None and not walk.is_empty:
@@ -514,7 +527,14 @@ def bake(H, parsed, buildings_union, out_dir):
         gap = town.buffer(0.9, join_style=2).intersection(walk.buffer(0.9, join_style=2)).difference(stop)
         walk = unary_union(list(polys(shapely.make_valid(walk.union(gap).buffer(0.02, join_style=2).difference(stop)))))
     if town is not None and not town.is_empty:
-        flat(town, "road", ROAD_Z)
+        # Lanes through a car park are laid with the car park's asphalt, not the street's.
+        inner = [r["geom"].buffer(r["width"] / 2 + 0.6, cap_style=2) for r in drive_lines if r["kind"] == "service"] if parsed.get("asphalt") else []
+        outer = unary_union([r["geom"].buffer(r["width"] / 2 + 0.6, cap_style=2) for r in drive_lines if r["kind"] != "service"]) if inner else Polygon()
+        yardway = unary_union(inner).intersection(town).difference(outer) if inner else Polygon()
+        yardway = unary_union(list(polys(yardway)))
+        if not yardway.is_empty:
+            flat(yardway, "lot", ROAD_Z)
+        flat(town.difference(yardway) if not yardway.is_empty else town, "road", ROAD_Z)
         if walk is not None and not walk.is_empty:
             raised(walk, town, [(walk, "walk")], lambda x, z: WALK_Z)
         else:
@@ -535,6 +555,9 @@ def bake(H, parsed, buildings_union, out_dir):
     if board is not None and not board.is_empty:
         flat(board, "board", ROAD_Z + 0.02)
         skirt(board, "board", ROAD_Z + 0.02)
+    for g in parsed.get("pools") or []:
+        flat(g.buffer(0.45, join_style=1), "walk", ROAD_Z + 0.03)
+        flat(g, "pool", ROAD_Z + 0.05)
     waters = parsed.get("waters") or []
     if waters:
         river = unary_union([tapered_water(w) for w in waters]).intersection(WORLD)
@@ -545,24 +568,33 @@ def bake(H, parsed, buildings_union, out_dir):
         if lots.boundary is None or lots.is_empty:
             lots = Polygon()
     if lots is not None and not lots.is_empty and lots.boundary is not None:
-        lot_edge = lots.boundary.buffer(0.18, cap_style=2, join_style=2).intersection(lots)
+        lot_edge = lots.boundary.difference(town.buffer(0.4)).buffer(0.18, cap_style=2, join_style=2).intersection(lots)
         flat(lots.difference(lot_edge), "lot", ROAD_Z - 0.005)
         flat(lot_edge, "curb", ROAD_Z + 0.01)
         skirt(lots, "lot", ROAD_Z - 0.005)
-        paint_lots(parsed, lots, buildings_union, town, flat)
+        paint_stalls(parsed, lots, buildings_union, flat, WORLD)
     if dirt_u is not None and not dirt_u.is_empty:
         flat(dirt_u, "track", ROAD_Z - 0.005)
         skirt(dirt_u, "track", ROAD_Z - 0.005)
     if parks is not None and not parks.is_empty:
         flat(parks, "grass", 0.012)
+    bare = shapely.unary_union(parsed["soil"]) if parsed.get("soil") else Polygon()
+    if not bare.is_empty:
+        for g in (town, walk, foot, lots, buildings_union, drives_home):
+            if g is not None and not g.is_empty:
+                bare = bare.difference(g.buffer(0.03))
+        flat(bare.intersection(WORLD), "soil", 0.02)
     if town is not None and not town.is_empty:
         rim = town.buffer(2.35, 8).difference(town.buffer(0.02))
+        if foot is not None and not foot.is_empty:
+            rim = rim.difference(foot.buffer(0.02))
         if walk is not None and not walk.is_empty:
             rim = rim.difference(walk.buffer(0.02))
         if buildings_union is not None and not buildings_union.is_empty:
             rim = rim.difference(buildings_union.buffer(0.08))
         if lots is not None and not lots.is_empty:
             rim = rim.difference(lots.buffer(0.02))
+        rim = rim.difference(bare)
         if not rim.is_empty:
             flat(rim.intersection(WORLD), "grass", 0.03)
     if not drives_home.is_empty:
@@ -572,8 +604,12 @@ def bake(H, parsed, buildings_union, out_dir):
             yard = yard.difference(town.buffer(0.04))
         if walk is not None and not walk.is_empty:
             yard = yard.difference(walk.buffer(0.02))
+        for g in (foot, lots):
+            if g is not None and not g.is_empty:
+                yard = yard.difference(g.buffer(0.02))
         if buildings_union is not None and not buildings_union.is_empty:
             yard = yard.difference(buildings_union.buffer(0.08))
+        yard = yard.difference(bare)
         if not yard.is_empty:
             flat(yard.intersection(WORLD), "grass", 0.02)
     # Parks and curb grass are painted after walks; put the shop plaza back on top.
@@ -595,20 +631,42 @@ def bake(H, parsed, buildings_union, out_dir):
         # (flat() already sampled src; using a constant grid works.)
 
     print("paint")
+    # Lines stop at junctions with other public streets.
+    public = [r for r in parsed["roads"] if r["kind"] in DRIVE and r["kind"] != "service"]
+    halts = shapely.STRtree([r["geom"].buffer(r["width"] / 2 + 1.5, cap_style=2) for r in public]) if public else None
+
+    def stripe(line, off, kind, dash):
+        try:
+            c = line.offset_curve(off) if abs(off) > 0.01 else line
+        except Exception:
+            return
+        tang = np.subtract(line.coords[-1], line.coords[0])
+        cut = []
+        for i in halts.query(line) if halts is not None else []:
+            q = public[i]["geom"]
+            d = np.subtract(q.coords[-1], q.coords[0])
+            if abs(np.dot(d, tang)) < 0.8 * np.hypot(*d) * np.hypot(*tang):
+                cut.append(halts.geometries[i])
+        c = c.difference(unary_union(cut)) if cut else c
+        bits = []
+        for g in getattr(c, "geoms", [c]):
+            if g.geom_type != "LineString" or g.length < 1:
+                continue
+            if dash is None:
+                bits.append(g.buffer(0.055, cap_style=2))
+            else:
+                bits += [shapely.ops.substring(g, s, min(g.length, s + dash[0])).buffer(0.05, cap_style=2) for s in np.arange(2, g.length - 1, sum(dash))]
+        bits = [b.intersection(town) for b in bits]
+        bits = [p for b in bits for p in polys(b)]
+        if bits:
+            flat(shapely.MultiPolygon(bits), kind, PAINT_Z, "paint", cell=64)
+
     for r in parsed["roads"]:
-        if r["kind"] in ("primary", "secondary") and r["geom"].intersects(WORLD) and not r["bridge"]:
+        if r["kind"] in ("trunk", "primary", "secondary", "tertiary") and r["geom"].intersects(WORLD) and not r["bridge"]:
             g = r["geom"].intersection(WORLD)
             for l in getattr(g, "geoms", [g]):
                 if l.geom_type == "LineString" and l.length > 16:
-                    for s in (-0.12, 0.12):
-                        try:
-                            stripe = l.offset_curve(s).buffer(0.055, cap_style=2).intersection(town)
-                            if buildings_union is not None and not buildings_union.is_empty:
-                                stripe = stripe.difference(buildings_union.buffer(5.0))
-                            if not stripe.is_empty:
-                                flat(stripe, "yellow", PAINT_Z, "paint")
-                        except Exception:
-                            pass
+                    paint_lanes(r, l, stripe)
     for m in parsed["marks"]:
         if m["kind"] != "crossing":
             continue
@@ -803,6 +861,65 @@ def paint_lots(parsed, lots, buildings_union, town, flat):
                 v += aisle_w  # drive aisle between double-loaded rows
             else:
                 v += 0.35
+
+
+def paint_stalls(parsed, lots, buildings_union, flat, world):
+    """Bay lines along both sides of every mapped parking aisle, wherever the ground beside it is paved."""
+    aisles = [r for r in parsed["roads"] if r.get("service") == "parking_aisle"]
+    ways = [r["geom"].buffer(r["width"] / 2 - 0.2, cap_style=2) for r in parsed["roads"] if r["kind"] in DRIVE]
+    tree, lot_tree = shapely.STRtree(ways), shapely.STRtree(list(polys(lots)))
+    walls = prep(buildings_union.buffer(0.5)) if buildings_union is not None and not buildings_union.is_empty else None
+    taken, bars = [], []
+    seen = {}
+    WIDE, DEEP = 2.7, 5.3
+    for r in aisles:
+        g = r["geom"].intersection(world)
+        for l in getattr(g, "geoms", [g]):
+            if l.geom_type != "LineString" or l.length < 8:
+                continue
+            half = max(3.2, r["width"] / 2 + 1.1)
+            for side in (-1, 1):
+                run = False
+                for i in range(int(l.length / WIDE)):
+                    a, b = l.interpolate(i * WIDE), l.interpolate((i + 1) * WIDE)
+                    dx, dz = b.x - a.x, b.y - a.y
+                    k = np.hypot(dx, dz) or 1
+                    nx, nz = -dz / k * side, dx / k * side
+                    q = Polygon([(a.x + nx * half, a.y + nz * half), (b.x + nx * half, b.y + nz * half), (b.x + nx * (half + DEEP), b.y + nz * (half + DEEP)), (a.x + nx * (half + DEEP), a.y + nz * (half + DEEP))])
+                    c = q.centroid
+                    ok = lot_tree.query(q, predicate="intersects")
+                    ok = len(ok) and sum(lot_tree.geometries[n].intersection(q).area for n in ok) > 0.8 * q.area
+                    ok = ok and not len(tree.query(q.buffer(-0.4), predicate="intersects")) and not (walls and walls.intersects(q))
+                    cell = (round(c.x / 2.0), round(c.y / 2.0))
+                    ok = ok and not any((cell[0] + u, cell[1] + v) in seen for u in (-1, 0, 1) for v in (-1, 0, 1) if seen.get((cell[0] + u, cell[1] + v), (id(l), side)) != (id(l), side))
+                    if ok:
+                        seen[cell] = (id(l), side)
+                        for e in ([b] if run else [a, b]):
+                            bars.append(LineString([(e.x + nx * half, e.y + nz * half), (e.x + nx * (half + DEEP), e.y + nz * (half + DEEP))]).buffer(0.05, cap_style=2))
+                    run = bool(ok)
+    print("bay lines", len(bars))
+    if bars:
+        flat(shapely.MultiPolygon(bars), "white", PAINT_Z, "paint", cell=64)
+
+
+def paint_lanes(r, l, stripe):
+    """Lane lines the American way: yellow between directions and on a one-way street's left edge, white dashes between lanes."""
+    t = r.get("tags") or {}
+    n = str(t.get("lanes") or "")
+    n = int(float(n)) if n.replace(".", "", 1).isdigit() else 0
+    n = n or max(1 if r["oneway"] else 2, int(r["width"] // 3.3))
+    lane = r["width"] / n
+    left = -1                                                         # z runs south, so a positive offset is to the right
+    if r["oneway"]:
+        stripe(l, left * (r["width"] / 2 - 0.35), "yellow", None)
+        mids = [left * (r["width"] / 2 - lane * i) for i in range(1, n)]
+    else:
+        fwd = n / 2
+        for s in (-0.12, 0.12):
+            stripe(l, s, "yellow", None)
+        mids = [lane * i for i in range(1, int(fwd))] + [-lane * i for i in range(1, int(fwd))] if n % 2 == 0 else []
+    for m in mids:
+        stripe(l, m, "white", (3.05, 9.15))                           # 10 ft dash, 30 ft gap
 
 
 def lot_axis(lot, aisles):
@@ -1084,6 +1201,73 @@ def _drive_pavement(parsed, line):
     if n > 0 and lawn >= 3 and concrete == 0:
         return False
     return True
+
+
+def seen_drives(parsed, buildings_union, town, world):
+    """Garages where the aerial shows paving running from the street to a wall; the drive follows it."""
+    import land
+    surf = parsed["surfaces"]
+    paved = np.isin(surf, (land.ASPHALT, land.CONCRETE, land.SOIL)) * np.where(surf == land.SOIL, 0.35, 1.0)
+    house_drives.rings = []
+    roads = [r for r in parsed["roads"] if r["kind"] in DRIVE and r["kind"] != "service" and not r.get("bridge")]
+    if not roads or town is None or town.is_empty:
+        return Polygon()
+    tree = shapely.STRtree([r["geom"] for r in roads])
+    others = shapely.STRtree([b["g"] for b in parsed["buildings"]])
+    rim = shapely.STRtree(list(getattr(town.boundary.segmentize(8), "geoms", [town.boundary])))
+    house = {"house", "detached", "residential", "bungalow", "semidetached_house", "yes", "", None}
+    out = []
+    for b in parsed["buildings"]:
+        g = b["g"]
+        if b.get("cls") not in house or not 60 < g.area < 900 or b.get("shop") or b.get("name"):
+            continue
+        g = b["g"] = shapely.geometry.polygon.orient(g, 1)
+        c = np.array(g.exterior.coords)
+        best = None
+        for i, (p, q) in enumerate(zip(c[:-1], c[1:])):
+            d = q - p
+            L = float(np.hypot(*d))
+            if L < 4.4:
+                continue
+            u = d / L
+            n = np.array([u[1], -u[0]])
+            m = (p + q) / 2
+            ray = LineString([m + n * 0.3, m + n * 34])
+            hit = [ray.intersection(roads[k]["geom"]).distance(Point(m)) for k in tree.query(ray, predicate="intersects")]
+            if not hit:
+                continue
+            far = min(hit)
+            for wide in (5.0, 3.0):
+                if L < wide + 0.4:
+                    continue
+                for at in np.arange(wide / 2 + 0.2, L - wide / 2 - 0.1, 0.6):
+                    o = p + u * at
+                    s, t = np.meshgrid(np.arange(-wide / 2 + 0.4, wide / 2 - 0.3, 0.6), np.arange(0.9, far, 0.6))
+                    x, z = o[0] + u[0] * s + n[0] * t, o[1] + u[1] * s + n[1] * t
+                    a, e = ((x - grid.X0) / land.STEP).astype(int), ((z - grid.Z0) / land.STEP).astype(int)
+                    if a.min() < 0 or e.min() < 0 or a.max() >= paved.shape[1] or e.max() >= paved.shape[0]:
+                        continue
+                    got = float(paved[e, a].mean())
+                    score = got + (0.12 if wide > 4 else 0) - 0.003 * far
+                    if got > 0.72 and (best is None or score > best[0]):
+                        best = (score, i, at, L, o, n, u, wide, far)
+        if best is None:
+            continue
+        _, i, at, L, o, n, u, wide, far = best
+        strip = Polygon([o - u * wide / 2, o + u * wide / 2, o + u * wide / 2 + n * far, o - u * wide / 2 + n * far])
+        near = shapely.union_all([b2 for b2 in (others.geometries[k] for k in others.query(strip)) if b2 is not g and b2.intersects(strip)])
+        strip = strip.difference(town).difference(g).difference(near)
+        strip = max(polys(strip), key=lambda s: s.area, default=None)
+        if strip is None or strip.distance(town) > 0.6 or strip.distance(Point(*o)) > 1:
+            continue
+        # The front door goes on the longer side of the same wall.
+        door = at - wide / 2 - 1.3 if at > L / 2 else at + wide / 2 + 1.3
+        b["gw"], b["ga"], b["da"] = i, float(at), float(np.clip(door, 0.7, L - 0.7)) if 0.6 < door < L - 0.6 else -1.0
+        b["gx"], b["gz"], b["gs"] = float(o[0]), float(o[1]), float(wide)
+        house_drives.rings.append(strip)
+        out.append(strip)
+    print("drives seen", len(out))
+    return unary_union(out).intersection(world) if out else Polygon()
 
 
 def house_drives(parsed, buildings_union, town):

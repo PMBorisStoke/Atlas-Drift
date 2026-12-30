@@ -25,7 +25,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools/baker"))
 
-import buildings, fetch, frame, furniture, grid, lidar, look, osm, roads, terrain, tiles, trees  # noqa: E402
+import buildings, fetch, frame, furniture, grid, horizon, land, lidar, look, osm, roads, terrain, tiles, trees  # noqa: E402
 
 
 def snap(v, step=512):
@@ -65,6 +65,9 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
     grid.configure(X0, Z0, X1, Z1, 2)
     print(f"== {ident} origin {lat0:.5f},{lon0:.5f} grid {X0:.0f},{Z0:.0f} .. {X1:.0f},{Z1:.0f}")
 
+    # Everything is fetched for the whole grid, not just the box asked for: the rim used to be left without survey or aerial.
+    lon, lat = frame.local_to_ll(np.array([grid.X0, grid.X0, grid.X1, grid.X1]), np.array([grid.Z0, grid.Z1, grid.Z0, grid.Z1]))
+    west, east, south, north = float(lon.min()), float(lon.max()), float(lat.min()), float(lat.max())
     osm_raw = fetch.overpass(south - 0.001, west - 0.001, north + 0.001, east + 0.001, cache)
     WORLD = box(grid.X0 + 2, grid.Z0 + 2, grid.X1 - 2, grid.Z1 - 2)
     parsed = osm.parse(osm_raw, WORLD)
@@ -84,9 +87,11 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
     if len(P):
         P = P.copy()
 
+    aerial = look.load_naip(cache, west, south, east, north)[0]
+    parsed["aerial"] = (aerial, west, south, east, north) if aerial is not None else None
+    land.apply(parsed, cache, (west, south, east, north), aerial, P, H)
     blds_u = shapely.unary_union([b["g"].buffer(0) for b in parsed["buildings"]]) if parsed["buildings"] else shapely.Polygon()
-    land, town, walk, named = roads.bake(H, parsed, blds_u, work)
-    H2 = land  # graded
+    H2, town, walk, named = roads.bake(H, parsed, blds_u, work)  # graded
     bld = buildings.fit_all(parsed, H2, P, work)
     trees.bake(H2, P, bld, parsed, town, work, cache=cache, bbox=(west, south, east, north), lat=lat0, lon=lon0)
 
@@ -100,6 +105,11 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
                 fences.setdefault(kind, []).append(np.round(np.array(q.simplify(0.15).coords), 2).tolist())
     json.dump(fences, open(f"{work}/fences.json", "w"))
 
+    try:
+        horizon.bake(cache, out)
+    except Exception as e:
+        print("no skyline:", e)
+
     furn = furniture.bake(parsed, named, work, town, walk, bld)
     furniture.addresses(parsed, bld, os.path.join(out, "addresses.json"))
 
@@ -108,7 +118,7 @@ def bake_one(spec: dict, work_root: str, skip_lidar=False):
     extra = {
         "id": ident, "name": spec["name"], "region": spec.get("region") or spec["name"],
         "lat": lat0, "lon": lon0, "tz": spec.get("tz") or "America/Denver", "base": base,
-        "kind": "town", "look": spec.get("look") or "mixed", "bbox": [west, south, east, north],
+        "kind": "town", "look": spec.get("look") or "mixed", "bbox": list(spec["bbox"]),
         "survey": ("lidar" if len(P) else "elevation") + "+" + dem_src,
         "start": start,
     }

@@ -82,7 +82,7 @@ async function fetch3dep(
 ): Promise<ElevGrid | null> {
   const key = sourceKey("3dep", [west, south, east, north, cols, rows]);
   return cached(key, async () => {
-    const url = `${DEP}?bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${cols},${rows}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image`;
+    const url = `${DEP}?bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${cols},${rows}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false&f=image`;
     const buf = await fetchTiff(url, 20000);
     if (!buf) return null;
     await new Promise((ok) => setTimeout(ok, 0));

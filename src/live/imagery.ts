@@ -12,8 +12,9 @@ export async function fetchAerial(west: number, south: number, east: number, nor
   const { cached, raceOk, NET_MS } = await import("./net");
   const { sourceKey } = await import("./cache");
   return cached(sourceKey("aerial", [west, south, east, north]), async () => {
-    const size = 512;
-    const q = `bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${size},${size}&format=jpg&f=image`;
+    // The servers widen a box to match the picture's shape unless told not to, which moved every colour by up to a fifth of the way.
+    const wide = 512, high = Math.max(64, Math.round((wide * (north - south)) / (east - west)));
+    const q = `bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${wide},${high}&format=jpg&adjustAspectRatio=false&f=image`;
     return raceOk([
       async () => {
         const img = await fetchRaster(`${USDA}?${q}`, west, south, east, north, NET_MS);

@@ -8,10 +8,13 @@ import laspy
 import numpy as np
 from pyproj import Transformer
 
-import fetch, frame
+import ept, fetch, frame
 
 
 def load_points(cache: str, west: float, south: float, east: float, north: float, pad=40.0):
+    P = from_cloud(cache, west, south, east, north)
+    if P is not None:
+        return P
     paths = fetch.fetch_lidar(west, south, east, north, cache)
     # Reading the tiles takes a minute; the thinned points do not change between bakes.
     key = hashlib.sha1(repr((sorted(map(os.path.basename, paths)), west, south, east, north, frame.BASE)).encode()).hexdigest()[:12]
@@ -56,6 +59,33 @@ def load_points(cache: str, west: float, south: float, east: float, north: float
     print("lidar kept", len(P), "half-metre samples")
     np.save(saved, P)
     return P
+
+
+def from_cloud(cache, west, south, east, north):
+    """The newest dense survey in the public cloud copy; None when there isn't one."""
+    pad = 0.0006
+    w, s, e, n = west - pad, south - pad, east + pad, north + pad
+    saved = os.path.join(cache, "points-" + hashlib.sha1(repr((west, south, east, north, frame.BASE)).encode()).hexdigest()[:12] + "-cloud.npy")
+    if os.path.exists(saved):
+        return np.load(saved)
+    try:
+        box = (*ept.merc(w, s), *ept.merc(e, n))
+        area = (box[2] - box[0]) * (box[3] - box[1]) * np.cos(np.radians((s + n) / 2)) ** 2
+        for q in ept.surveys(ept.state(west, south, east, north), w, s, e, n, cache):
+            if ept.year(q["name"]) < 2008 or sum(v for _, v in ept.blocks(q, box, 0.35)) < 1.2 * area:
+                continue
+            L = ept.read(q, box)
+            lx, lz = frame.ll_to_local(*ept.unmerc(L[:, 0], L[:, 1]))
+            P = np.column_stack([lx, lz, L[:, 2] - frame.BASE, L[:, 3]])
+            P = P[(P[:, 3] != 7) & (P[:, 3] != 18)]
+            P = P[P[:, 2] < np.percentile(P[:, 2], 99.9) + 60]
+            P = thin(P)
+            print("lidar kept", len(P), "half-metre samples from", q["name"])
+            np.save(saved, P)
+            return P
+    except Exception as err:
+        print("cloud lidar failed:", err)
+    return None
 
 
 def thin(P, step=0.5):

@@ -52,7 +52,7 @@ def fit_all(parsed, H, P, out_dir):
                           wc=hex_colour(b.get("wall_colour") or b.get("colour")),
                           roof_shape=b.get("roof_shape"), roof_height=b.get("roof_height"),
                           material=b.get("material"), architecture=b.get("architecture"),
-                          gw=b.get("gw"), ga=b.get("ga"), da=b.get("da"), gx=b.get("gx"), gz=b.get("gz"),
+                          gw=b.get("gw"), ga=b.get("ga"), da=b.get("da"), gx=b.get("gx"), gz=b.get("gz"), gs=b.get("gs"),
                           shop=1 if b.get("shop") or b.get("storefront") or b.get("amenity") in ("restaurant", "cafe", "bar", "fast_food", "bank", "pharmacy") else 0,
                           brand=b.get("brand"), amenity=b.get("amenity"), office=b.get("office"), cuisine=b.get("cuisine"),
                           roof_material=b.get("roof_material"), win=b.get("win"), storefront=b.get("storefront"), min_h=b.get("min_h"),
@@ -245,6 +245,9 @@ def fit_all(parsed, H, P, out_dir):
                         q["gw"] = q["ga"] = q["da"] = q["gx"] = q["gz"] = None
             B.extend(parts)
     print(len(B), "roof parts")
+    if parsed.get("aerial"):
+        import look
+        look.part_roofs(B, *parsed["aerial"])
 
     for b in B:
         if b.get("lidar"):
@@ -431,6 +434,8 @@ def fit_all(parsed, H, P, out_dir):
             o["gw"] = gw
             o["ga"] = round(ga, 2)
             o["da"] = round(da, 2)
+            if b.get("gs"):
+                o["gs"] = b["gs"]
             o["gx"] = round(gx, 2)
             o["gz"] = round(gz, 2)
         if b.get("roof_tagged") and str(b.get("roof_shape") or "").lower() in ("flat", "skillion"):
@@ -441,9 +446,42 @@ def fit_all(parsed, H, P, out_dir):
                 o["t"] = "gable"
             o["r"] = round(max(float(o["r"]), float(o["e"]) + 1.6), 2)
         out.append(o)
+    if parsed.get("surfaces") is not None:
+        front_doors(out)
     open(f"{out_dir}/buildings.json", "w").write("[\n" + ",\n".join(json.dumps(o, separators=(",", ":")) for o in out) + "\n]")
     print("kept", len(out), "lidar-fitted", sum(1 for b in B if b.get("lidar")))
     return out
+
+
+def front_doors(out):
+    """One front door per house: beside the garage where there is room, otherwise on the longest street wall."""
+    homes = {}
+    for o in out:
+        if (o.get("c") or "yes") in ("house", "detached", "residential", "bungalow", "semidetached_house", "yes") and not o.get("shop") or o.get("c") == "apartments" and o["e"] - o["g"] < 6.5:
+            homes.setdefault(o["id"], []).append(o)
+    for parts in homes.values():
+        best = None
+        for o in parts:
+            c = np.array(o["p"]).reshape(-1, 2) / 100
+            o["dw"] = -1
+            for i in range(len(c)):
+                L = float(np.hypot(*(c[(i + 1) % len(c)] - c[i])))
+                if o["f"][i * 3] != 1 or L < 1.7 or o["f"][i * 3 + 1] > o["y"] + 1:
+                    continue
+                spans = [(0.0, L)]
+                if o.get("gw") == i:
+                    w = (o.get("gs") or 3) / 2 + 0.25
+                    spans = [(0.0, o["ga"] - w), (o["ga"] + w, L)]
+                for a, b in spans:
+                    if b - a < 1.5:
+                        continue
+                    # Beside a garage the door sits close to it; on a wall of its own, off the middle.
+                    at = a + 0.95 if a > 0 else b - 0.95 if b < L else a + (b - a) * (0.36 if L > 4 else 0.5)
+                    score = min(b - a, 9)
+                    if best is None or score > best[0]:
+                        best = (score, o, i, at)
+        if best:
+            best[1]["dw"], best[1]["da"] = best[2], round(best[3], 2)
 
 
 def snap_garage(ring, gx, gz, door_at):

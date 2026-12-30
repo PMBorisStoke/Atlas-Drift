@@ -10,6 +10,7 @@ export interface Look {
   trim: Finish;
   base?: Finish;
   door: Finish;
+  /** Garage doors, where they differ from the front door. */ garage?: Finish;
   shutter?: Finish;
   /** Cornice height in metres; 0 for a plain eave. */
   cornice: number;
@@ -127,7 +128,7 @@ export class WallPen {
   /** Far away, an opening is just its frame colour and a pane just proud of the wall. */
   sketch(q: Opening, b: Band, look: Look): void {
     const l = q.at - q.w / 2, r = q.at + q.w / 2, s = b.y0 + q.sill, t = Math.min(s + q.h, b.y1 - 0.02);
-    if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, look.door, 0.02);
+    if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, q.kind === "garage" ? look.garage ?? look.door : look.door, 0.02);
     const e = q.kind === "shop" || q.kind === "curtain" ? 0.12 : 0.09;
     this.rect(l - e, s - e, r + e, t + e * 1.6, q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim, 0.02);
     this.g.pane(this.p(l, s, 0.04), this.r, this.n, r - l, t - s, hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1, q.glass ?? (q.kind === "shop" ? 1 : 0));
@@ -149,7 +150,8 @@ export class WallPen {
     const fr = q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim;
 
     if (q.kind === "garage") {
-      this.rect(l, s, r, t, look.door, -deep);
+      this.rect(l, s, r, t, look.garage ?? look.door, -deep);
+      if (near) this.frame(l - 0.1, s, r + 0.1, t + 0.1, 0.1, look.trim, 0, 0.03);
       if (near) for (let i = 1; i < 4; i++) this.rect(l + 0.05, s + (h * i) / 4 - 0.015, r - 0.05, s + (h * i) / 4 + 0.015, finish(Mat.Plain, "#8d8b85"), -deep + 0.008);
       return;
     }
@@ -202,9 +204,11 @@ export class WallPen {
     if (near) {
       this.frame(l, s, r, t, 0.055, sash, -deep, 0.045);
       const pn = q.panes ?? look.panes;
-      const mid = s + (h * pn.down) / (pn.up + pn.down);
+      const slide = !pn.up; // a slider: one tall pane beside another
+      const mid = slide ? t : s + (h * pn.down) / (pn.up + pn.down);
       const z = -deep + 0.012;
-      this.rect(l, mid - 0.025, r, mid + 0.025, sash, z + 0.012);
+      if (slide) for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.03, s, l + (w * i) / pn.across + 0.03, t, sash, z + 0.012);
+      else this.rect(l, mid - 0.025, r, mid + 0.025, sash, z + 0.012);
       for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.011, s, l + (w * i) / pn.across + 0.011, t, sash, z);
       for (let i = 1; i < pn.down; i++) this.rect(l, s + ((mid - s) * i) / pn.down - 0.011, r, s + ((mid - s) * i) / pn.down + 0.011, sash, z);
       for (let i = 1; i < pn.up; i++) this.rect(l, mid + ((t - mid) * i) / pn.up - 0.011, r, mid + ((t - mid) * i) / pn.up + 0.011, sash, z);

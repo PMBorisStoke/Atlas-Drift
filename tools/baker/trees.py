@@ -28,11 +28,11 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     polys = [Polygon(np.array(b["p"]).reshape(-1, 2) / 100).buffer(0) for b in buildings]
     bpoly = shapely.unary_union(polys) if polys else None
     tr = Affine(1, 0, grid.X0 - 0.5, 0, 1, grid.Z0 - 0.5)
-    mask = rasterize([(p.buffer(3.4), 1) for p in polys], h.shape, transform=tr).astype(bool) if polys else np.zeros(h.shape, bool)
+    mask = rasterize([(p.buffer(3.4 if parsed.get("veg") is None else 1.6), 1) for p in polys], h.shape, transform=tr).astype(bool) if polys else np.zeros(h.shape, bool)
     if town is not None and not town.is_empty:
         shapely.prepare(town)
-        mask |= shapely.contains_xy(town.buffer(1.2), gx, gz)
-    paths = [r["geom"].buffer(max(2.2, (r.get("width") or 1.6) / 2 + 2.0)) for r in parsed.get("roads") or [] if r.get("kind") in ("path", "footway", "cycleway", "bridleway", "steps") or r.get("boardwalk")]
+        mask |= shapely.contains_xy(town.buffer(0.15 if parsed.get("veg") is not None else 1.2), gx, gz)
+    paths = [r["geom"].buffer(max(2.2, (r.get("width") or 1.6) / 2 + 2.0) if parsed.get("veg") is None else (r.get("width") or 1.6) / 2) for r in parsed.get("roads") or [] if r.get("kind") in ("path", "footway", "cycleway", "bridleway", "steps") or r.get("boardwalk")]
     if paths:
         walk = shapely.unary_union(paths)
         shapely.prepare(walk)
@@ -73,10 +73,17 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
                 rad = q + 0.2
             else:
                 break
-        rad = min(rad, 0.2 * ht + 1.6, 3.6)
-        ht = min(ht, 16)
-        if rad < 1.5 and ht > 9:
+        green = leafy(parsed, x, z)
+        # With the aerial to tell trees from everything else, the survey's own crown size stands.
+        rad = min(rad, 0.2 * ht + 1.6, 3.6) if green is None else min(rad, 0.5 * ht + 0.8, 7.2)
+        palm = palm_region(lat, lon) and green is not None and ht > 5.5 and rad < 0.13 * ht + 1.2 and green > 0.08
+        ht = min(ht, 24 if palm or green is not None else 16)
+        if palm:
+            rad = min(max(rad, 1.6), 2.3)
+        if rad < 1.5 and ht > 9 and not palm:
             continue
+        if green is not None and green < 0.02:
+            continue                                                  # a lamp post, a sign, a lorry
         taken[y0:y1, x0:x1] |= d < max(1.8, rad * 0.82)
         kind = 1 if ht > 8 and rad < 0.18 * ht + 1.2 else 0
         if southwest(lat, lon):
@@ -84,14 +91,14 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
             ht = 3.4 + min(3.4, ht * 0.28)
             rad = max(2.0, min(3.6, rad * 0.85 + 0.8))
         elif palm_region(lat, lon):
-            kind = 2 if (abs(int(x * 5 + z * 3)) % 10) < 3 else 4
+            kind = (2 if palm else 4) if green is not None else 2 if (abs(int(x * 5 + z * 3)) % 10) < 3 else 4
         elif warm_broadleaf(lat, lon):
             kind = 4 if kind == 0 or (abs(int(x + z)) % 5) else 0
         elif kind == 1 and bpoly is not None and not bpoly.is_empty and bpoly.distance(shapely.Point(x, z)) < 90:
             kind = 4 if warm_broadleaf(lat, lon) or palm_region(lat, lon) else 0
         elif kind == 1 and not forest_town(lat, lon):
             kind = 0
-        trees.append((x, z, min(ht, 22), max(rad, 0.2 * min(ht, 22) + 1.2), kind))
+        trees.append((x, z, min(ht, 24), max(rad, 0.2 * min(ht, 22) + 1.2) if green is None else max(rad, 1.2), kind))
     for x, z, species, leaf in parsed.get("trees") or []:
         if town is not None and not town.is_empty and town.buffer(1.2).contains(shapely.Point(x, z)):
             continue
@@ -109,8 +116,11 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
         trees.extend(extra)
     kept = []
     for x, z, ht, rad, kind in trees:
-        if bpoly is not None and not bpoly.is_empty and bpoly.distance(shapely.Point(x, z)) < float(rad) + 0.35:
-            continue
+        if bpoly is not None and not bpoly.is_empty:
+            room = bpoly.distance(shapely.Point(x, z)) - 0.35
+            if room < (rad if parsed.get("veg") is None else 1.1):
+                continue
+            rad = min(rad, max(room, 1.3))
         kept.append((x, z, ht, rad, kind))
     trees = kept
     A = np.array(trees) if trees else np.zeros((0, 5))
@@ -132,11 +142,19 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
                 col[:] = tint
         except Exception as e:
             print("ground tint skipped:", e)
-    lawn = np.all(np.abs(col - (92, 118, 62)) < 28, axis=2) | (col[:, :, 1] > col[:, :, 0] + 4)
+    surf = parsed.get("surfaces")
+    if surf is not None:
+        import land
+        i = np.clip(((xs - grid.X0) / land.STEP).astype(int), 0, surf.shape[1] - 1)
+        j = np.clip(((zs - grid.Z0) / land.STEP).astype(int), 0, surf.shape[0] - 1)
+        for c, rgb in ((land.SOIL, (158, 134, 96)), (land.GREEN, (92, 122, 58)), (land.ASPHALT, (112, 112, 108)), (land.CONCRETE, (160, 154, 142))):
+            m = surf[j, i] == c
+            col[m] = col[m] * 0.25 + np.array(rgb) * 0.75
+    lawn = np.zeros(col.shape[:2], bool) if surf is not None else np.all(np.abs(col - (92, 118, 62)) < 28, axis=2) | (col[:, :, 1] > col[:, :, 0] + 4)
     col[lawn & (grit > 0.78)] = col[lawn & (grit > 0.78)] * 0.25 + np.array((168, 146, 104)) * 0.75
     col[lawn & (grit > 0.58) & (grit <= 0.78)] = col[lawn & (grit > 0.58) & (grit <= 0.78)] * 0.3 + np.array((142, 116, 76)) * 0.7
     col[lawn & (grit > 0.4) & (grit <= 0.58)] = col[lawn & (grit > 0.4) & (grit <= 0.58)] * 0.45 + np.array((112, 122, 70)) * 0.55
-    if bpoly is not None and not bpoly.is_empty:
+    if surf is None and bpoly is not None and not bpoly.is_empty:
         shapely.prepare(bpoly)
         if col.shape[:2] == gx.shape:
             yard_x, yard_z = gx, gz
@@ -174,6 +192,17 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     W[: min(rows, wood.shape[0]), : min(cols, wood.shape[1])] = wood[:rows, :cols]
     np.savez(f"{out_dir}/nature.npz", trees=A, colour=col[::4, ::4], woods=W[::4, ::4])
     return A
+
+
+def leafy(parsed, x, z):
+    """How green the aerial is at a crown, or None without one."""
+    veg = parsed.get("veg")
+    if veg is None:
+        return None
+    import land
+    i, j = int((x - grid.X0) / land.STEP), int((z - grid.Z0) / land.STEP)
+    w = veg[max(0, j - 2):j + 3, max(0, i - 2):i + 3]
+    return float(np.percentile(w, 75)) if w.size else 0.0
 
 
 def palm_region(lat, lon):

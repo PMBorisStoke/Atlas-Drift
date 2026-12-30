@@ -296,7 +296,7 @@ def mount_shops(shops, buildings, roads, tree, drive):
                 spot = place_off_road(shop["x"], shop["z"], roads, tree, drive) or (shop["x"], shop["z"], 0)
                 placed.append({"x": round(spot[0], 2), "z": round(spot[1], 2), "name": shop["name"], "heading": spot[2], "mount": "pole", "lines": lines, "post": 1})
         host[0]["sb"] = bays
-        for key in ("gw", "ga", "da", "gx", "gz"):
+        for key in ("gw", "ga", "da", "gx", "gz", "gs", "dw"):
             host[0].pop(key, None)
     for b, ring in hosts:
         if b.get("sb") or not (b.get("shop") or b.get("sf") or (b.get("c") or "") in ("retail", "commercial", "supermarket")):
@@ -322,6 +322,7 @@ def mount_shops(shops, buildings, roads, tree, drive):
         b.pop("da", None)
         b.pop("gx", None)
         b.pop("gz", None)
+        b.pop("dw", None)
     return placed
 
 
