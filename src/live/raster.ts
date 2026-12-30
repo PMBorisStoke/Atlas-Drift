@@ -12,7 +12,7 @@ export interface Raster {
   index?: Uint8Array;
 }
 
-export async function fetchRaster(url: string, west: number, south: number, east: number, north: number, timeout = 3000): Promise<Raster | null> {
+export async function fetchRaster(url: string, west: number, south: number, east: number, north: number, timeout = 18000): Promise<Raster | null> {
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), timeout);
@@ -24,31 +24,17 @@ export async function fetchRaster(url: string, west: number, south: number, east
     const indexed = await decodeIndexedPng(buf);
     const blob = new Blob([buf]);
     const bmp = await createImageBitmap(blob);
-    const img = readBitmap(bmp);
-    bmp.close();
-    if (!img) return null;
-    return { w: img.w, h: img.h, data: img.data, west, south, east, north, index: indexed ?? undefined };
-  } catch {
-    return null;
-  }
-}
-
-function readBitmap(bmp: ImageBitmap): { w: number; h: number; data: Uint8ClampedArray } | null {
-  if (typeof OffscreenCanvas !== "undefined") {
-    const c = new OffscreenCanvas(bmp.width, bmp.height);
+    const c = document.createElement("canvas");
+    c.width = bmp.width; c.height = bmp.height;
     const ctx = c.getContext("2d", { willReadFrequently: true });
     if (!ctx) return null;
     ctx.drawImage(bmp, 0, 0);
     const img = ctx.getImageData(0, 0, bmp.width, bmp.height);
-    return { w: img.width, h: img.height, data: img.data };
+    bmp.close();
+    return { w: img.width, h: img.height, data: img.data, west, south, east, north, index: indexed ?? undefined };
+  } catch {
+    return null;
   }
-  const c = document.createElement("canvas");
-  c.width = bmp.width; c.height = bmp.height;
-  const ctx = c.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return null;
-  ctx.drawImage(bmp, 0, 0);
-  const img = ctx.getImageData(0, 0, bmp.width, bmp.height);
-  return { w: img.width, h: img.height, data: img.data };
 }
 
 export function sampleRgb(r: Raster, lat: number, lon: number): [number, number, number] | null {

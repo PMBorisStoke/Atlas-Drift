@@ -6,7 +6,6 @@ import { localAt } from "../geo";
 import { centroid, pointInRing, signedArea } from "./geom";
 import type { LiveBuilding, LiveParsed } from "./osm";
 import { highConfidencePlace, placeKind } from "./placekind";
-import { fetchJson, NET_MS, timedFetch } from "./net";
 
 export { highConfidencePlace, placeKind };
 
@@ -123,7 +122,7 @@ function hostBuilding(x: number, z: number, buildings: LiveBuilding[]): LiveBuil
 }
 
 async function readRows(url: string, west: number, south: number, east: number, north: number): Promise<PlaceHit[]> {
-  const file = await asyncBufferFromUrl({ url, fetch: timedFetch(NET_MS) });
+  const file = await asyncBufferFromUrl({ url });
   const meta = await parquetMetadataAsync(file);
   const groups: number[] = [];
   for (let i = 0; i < meta.row_groups.length; i++) {
@@ -184,5 +183,13 @@ async function overtureRelease(): Promise<string> {
 }
 
 async function getJson(url: string): Promise<any> {
-  return fetchJson(url, {}, NET_MS);
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, mode: "cors" });
+    if (!r.ok) throw new Error(String(r.status));
+    return await r.json();
+  } finally {
+    clearTimeout(t);
+  }
 }

@@ -152,7 +152,7 @@ function norm(name?: string): string {
 
 async function getJson(url: string): Promise<any> {
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 3000);
+  const t = setTimeout(() => ctrl.abort(), 8000);
   try {
     const r = await fetch(url, { signal: ctrl.signal, mode: "cors" });
     if (!r.ok) throw new Error(String(r.status));

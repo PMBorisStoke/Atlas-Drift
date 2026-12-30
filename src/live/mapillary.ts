@@ -106,7 +106,7 @@ function clampBbox(west: number, south: number, east: number, north: number): st
 
 async function graph(token: string, path: string): Promise<any> {
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 3000);
+  const t = setTimeout(() => ctrl.abort(), 10000);
   try {
     const r = await fetch(`${GRAPH}${path}`, {
       signal: ctrl.signal, mode: "cors",
