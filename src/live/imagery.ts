@@ -9,7 +9,7 @@ const NAIP = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImage
 const USDA = "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage";
 
 export async function fetchAerial(west: number, south: number, east: number, north: number): Promise<{ img: Raster; src: string } | null> {
-  const size = 512;
+  const size = 1024;
   const q = `bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${size},${size}&format=jpg&f=image`;
   const usda = await fetchRaster(`${USDA}?${q}`, west, south, east, north, 12000);
   if (usda) return { img: usda, src: "USDA NAIP" };

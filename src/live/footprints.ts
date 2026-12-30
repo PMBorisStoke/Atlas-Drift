@@ -72,13 +72,17 @@ export function mergeFootprints(parsed: LiveParsed, hit: FootprintHit, lat0: num
       const c = centroid(ring);
       const match = parsed.buildings.find((b) => overlaps(b.ring, ring, c));
       if (match) {
-        if (!match.h && height) match.h = height;
+        if (!match.h && height) {
+          match.h = height > 80 ? height * 0.3048 : height;
+          if (!match.n) match.n = match.h >= 6.3 ? 2 : 1;
+        }
         applyOccupancy(match, look);
         continue;
       }
       if (parsed.roads.some((r) => r.line.length > 1 && distToRoad(c, r.line) < r.width / 2 + 0.4)) continue;
+      const metres = height && height > 80 ? height * 0.3048 : height;
       const addedBuilding = {
-        id: `f${hit.source[0]}${i}`, ring: orient(ring, true), holes: [], h: height, n: null, cls,
+        id: `f${hit.source[0]}${i}`, ring: orient(ring, true), holes: [], h: metres, n: metres && metres >= 6.3 ? 2 : metres ? 1 : null, cls,
       } as LiveBuilding;
       applyOccupancy(addedBuilding, look);
       parsed.buildings.push(addedBuilding);

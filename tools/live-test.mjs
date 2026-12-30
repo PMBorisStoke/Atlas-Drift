@@ -96,6 +96,8 @@ ok("five-lane primary stays within its cap", widths.roadWidth("primary", { lanes
 ok("three-lane secondary stays a city street", widths.roadWidth("secondary", { lanes: "3" }) <= 10.6, String(widths.roadWidth("secondary", { lanes: "3" })));
 ok("bare width past the class cap is read as feet", widths.roadWidth("residential", { width: "24" }) < 8, String(widths.roadWidth("residential", { width: "24" })));
 ok("untagged residential uses the class width", Math.abs(widths.roadWidth("residential", {}) - 7.3) < 0.01);
+ok("parking lanes widen an untagged residential street", widths.roadWidth("residential", { "parking:lane:both": "parallel" }) > 10, String(widths.roadWidth("residential", { "parking:lane:both": "parallel" })));
+ok("parking both sides detected", widths.parkingSides({ "parking:lane:both": "parallel" }).left && widths.parkingSides({ "parking:lane:both": "parallel" }).right);
 ok("osm brick material is kept", attrs.materialOf({ "building:material": "brick" }) === "brick");
 ok("named wall colour becomes hex", attrs.colourHex("red") === "8a3a32");
 ok("shop tag makes a retail building", attrs.classFromOsm({ building: "yes", shop: "bakery" }) === "retail");

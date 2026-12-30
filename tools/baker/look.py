@@ -55,6 +55,7 @@ def enrich(parsed, cache, west, south, east, north, look="mixed"):
     if mapillary:
         apply_mapillary(parsed, mapillary, look)
         print("Mapillary cues", len(mapillary.get("cues") or []), "features", len(mapillary.get("marks") or []) + len(mapillary.get("lamps") or []) + len(mapillary.get("benches") or []))
+    neighbour_defaults(parsed)
     regional_defaults(parsed, look)
     return parsed
 
@@ -702,6 +703,31 @@ def apply_facades(parsed, cues, look="mixed"):
                 best["win"] = cue["win"]
         if cue.get("storefront") and not best.get("storefront") and not best.get("shop"):
             best["storefront"] = True
+
+
+def neighbour_defaults(parsed):
+    """Copy missing colour, roof, and height from the nearest building that already has them."""
+    buildings = parsed.get("buildings") or []
+    cents = []
+    for b in buildings:
+        g = b.get("g")
+        cents.append((g.centroid.x, g.centroid.y) if g is not None and not g.is_empty else (0.0, 0.0))
+    filled = 0
+    for i, b in enumerate(buildings):
+        for key in ("roof_colour", "wall_colour", "colour", "material", "roof_shape", "h"):
+            if b.get(key):
+                continue
+            best, dist = None, 86
+            for j, o in enumerate(buildings):
+                if i == j or not o.get(key):
+                    continue
+                d = math.hypot(cents[j][0] - cents[i][0], cents[j][1] - cents[i][1])
+                if d < dist:
+                    best, dist = o, d
+            if best:
+                b[key] = best.get(key)
+                filled += 1
+    return filled
 
 
 def regional_defaults(parsed, look):

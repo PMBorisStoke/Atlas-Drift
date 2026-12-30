@@ -18,6 +18,9 @@ import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
 import { bulbsFor, culdesacShape, curbTarget, driveGap, fitBulbFromPavement, inCuldesacThroat, planDrives, type Bulb, type DrivePlan } from "./suburb";
+import { analyseLots, classifyYard, yardRgb, type LotAtlas } from "./lots";
+import { fillFromNeighbors } from "./neighbors";
+import { applyScanHeights, fetchScanHeights } from "./scanheight";
 import { shopFasciaY, shopSignLines, type ShopSign } from "../world/shopsign";
 import type { FenceLine } from "../world/fences";
 import {
@@ -103,14 +106,21 @@ export async function buildLive(lat: number, lon: number, stage: Stage, token = 
   if (heightened) stage(`Applying measured building heights (${heightened})`, 0.5);
   const named = applyOverturePlaces(parsed, places, lat, lon);
   if (named) stage(`Filling missing store names (${named})`, 0.51);
-  if (aerial) applyRoofColours(parsed.buildings, aerial.img, lat, lon);
+  const scanH = await withTimeout(fetchScanHeights(west, south, east, north, lat, lon), 8000, null);
+  const scanned = applyScanHeights(parsed, scanH, (x, z) => heightAt(elev, x0, z0, x, z));
+  if (scanned) stage(`Applying 3DEP scan heights (${scanned})`, 0.505);
+  const lotAtlas = aerial ? analyseLots(parsed, aerial.img, lat, lon) : null;
+  if (lotAtlas) (parsed as LiveParsed & { lotHedges?: LotAtlas["hedges"] }).lotHedges = lotAtlas.hedges;
+  if (aerial && !lotAtlas) applyRoofColours(parsed.buildings, aerial.img, lat, lon);
   fitLiveBulbs(parsed, aerial?.img ?? null, lat, lon);
   if (aerial) (parsed as LiveParsed & { driveAerial?: { img: typeof aerial.img; lat: number; lon: number } }).driveAerial = { img: aerial.img, lat, lon };
   applyFacadeCues(parsed.buildings, facades.cues, lat, lon, lookOfRegion(lat, lon) === "adobe");
   if (token) applyMapillary(parsed, mapillary, lat, lon, lookOfRegion(lat, lon) === "adobe");
+  fillFromNeighbors(parsed.buildings);
   applyRegionalDefaults(parsed, lat, lon);
 
-  attachFrontageWalks(parsed);
+  applyLotStreets(parsed, lotAtlas);
+  attachFrontageWalks(parsed, lotAtlas);
   stage("Building terrain and roads", 0.54);
   const roads = rasterRoads(parsed, elev, x0, z0);
   gradeRoads(parsed, elev, x0, z0, parsed.buildings);
@@ -126,10 +136,10 @@ export async function buildLive(lat: number, lon: number, stage: Stage, token = 
   gradeDrives(parsed, parts, elev, x0, z0);
   stage("Placing signs, lamps and trees", 0.82);
   const furniture = await placeFurniture(parsed, roads, elev, x0, z0, parts);
-  const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH, aerial?.img ?? null);
+  const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH, aerial?.img ?? null, lotAtlas);
   const fences = packFences(parsed);
   stage("Finalizing scene", 0.92);
-  const built = packWorld(lat, lon, elev, parsed, roads, lots, parts, furniture, trees, fences, coverMaps, aerial?.img ?? null);
+  const built = packWorld(lat, lon, elev, parsed, roads, lots, parts, furniture, trees, fences, coverMaps, aerial?.img ?? null, lotAtlas);
   await writeCache(key, built);
   stage("Ready", 1);
   return built;
@@ -345,7 +355,7 @@ function applyRegionalDefaults(parsed: LiveParsed, lat: number, lon: number): vo
     if (!b.roofColour) {
       const mat = (b.roofMaterial || "").toLowerCase();
       b.roofColour = mat.includes("tile") || mat.includes("clay") ? "#a3533a" : mat.includes("metal") ? "#8a8d8c" : `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
-    } else if ((b.colour && similarHex(b.roofColour, b.colour)) || greenishHex(b.roofColour)) b.roofColour = `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
+    } else if (greenishHex(b.roofColour)) b.roofColour = `#${region.roofCols[Math.abs(hashId(b.id + "r")) % region.roofCols.length]}`;
   });
 }
 
@@ -842,13 +852,13 @@ function placeTrees(
   roads: RoadField, parts: Part[], maps: CoverMaps, lat: number, lon: number,
   canopyH: CanopyHeightMap | null = null,
   aerial: import("./raster").Raster | null = null,
+  lots: LotAtlas | null = null,
 ): { x: number; z: number; y: number; h: number; r: number; kind: number }[] {
   const region = regionOf(lat, lon);
   const trees: { x: number; z: number; y: number; h: number; r: number; kind: number }[] = [];
   const paths = parsed.roads.filter((r) => r.kind === "path" || r.kind === "footway" || r.kind === "cycleway" || r.kind === "bridleway" || r.kind === "steps" || r.boardwalk);
   const blocked = (x: number, z: number) => onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
-    || onMask(roads.walk, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
-    || parts.some((p) => pointInRing(x, z, ringOf(p)) || ringOf(p).some((q, n) => closestOnLine(x, z, [q, ringOf(p)[(n + 1) % ringOf(p).length]]).d < 2.6))
+    || parts.some((p) => pointInRing(x, z, ringOf(p)) || ringOf(p).some((q, n) => closestOnLine(x, z, [q, ringOf(p)[(n + 1) % ringOf(p).length]]).d < 1.8))
     || paths.some((r) => closestOnLine(x, z, r.line).d < r.width / 2 + 2.4)
     || parsed.landmarks.some((lm) => Math.hypot(lm.x - x, lm.z - z) < (lm.kind === "fountain" ? 11 : lm.kind === "statue" || lm.kind === "sculpture" || lm.kind === "monument" || lm.kind === "memorial" ? 4.2 : 2.4))
     || parsed.springs.some((s) => Math.hypot(s.x - x, s.z - z) < (s.kind === "geyser" ? 8 : (s.r ?? 4) + 2))
@@ -882,6 +892,14 @@ function placeTrees(
     push(t.x, t.z, t.h || ch || 8, speciesKind(t.species, t.leaf, region, t.x, t.z), !t.h && ch != null);
   }
   const taken = (x: number, z: number) => trees.some((t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 36);
+  if (lots?.trees.length) {
+    for (const t of lots.trees) {
+      if (blocked(t.x, t.z) || taken(t.x, t.z)) continue;
+      const ch = measured(t.x, t.z);
+      push(t.x, t.z, ch ?? t.h, 4, ch != null);
+      if (trees.length > 1700) break;
+    }
+  }
   if (maps.canopy || canopyH || aerial) {
     const cells: [number, number][] = [];
     for (let x = -HALF + 8; x < HALF - 8; x += 10) for (let z = -HALF + 8; z < HALF - 8; z += 10) cells.push([x, z]);
@@ -890,14 +908,18 @@ function placeTrees(
       const [la, lo] = ll(x, z);
       const canopy = maps.canopy ? coverAt(maps, la, lo).canopy : (aerial ? canopyHint(aerial, la, lo) : 0);
       const ch = measured(x, z);
-      if ((ch == null && canopy < 7) || blocked(x, z) || taken(x, z)) continue;
+      const naip = aerial ? canopyHint(aerial, la, lo) : 0;
+      if ((ch == null && canopy < 7 && naip < 8) || blocked(x, z) || taken(x, z)) continue;
+      if (lots?.trees.length && naip < 8 && (ch == null || ch < 3)) continue;
       const jitter = ((Math.round(x * 3) * 13 + Math.round(z * 5) * 7) % 10) / 10;
-      if (ch == null && jitter * 100 > canopy + 22) continue;
+      if (ch == null && jitter * 100 > Math.max(canopy, naip) + 22) continue;
       if (ch != null && ch < 3 && jitter > 0.35) continue;
-      const h = ch ?? (region.treeH[0] + (region.treeH[1] - region.treeH[0]) * Math.min(1, canopy / 80));
+      const h = ch ?? (region.treeH[0] + (region.treeH[1] - region.treeH[0]) * Math.min(1, Math.max(canopy, naip) / 80));
       push(x + jitter * 2 - 1, z + jitter * 1.4 - 0.7, h, speciesKind(undefined, undefined, region, x, z), ch != null);
       if (trees.length > 1700) break;
     }
+  }
+  if (maps.canopy || canopyH || aerial) {
     // Street and parkway trees sit just off the carriageway where canopy supports them.
     for (const road of parsed.roads) {
       if (!DRIVE.has(road.kind) || road.bridge || road.layer !== 0 || road.service === "driveway") continue;
@@ -1029,10 +1051,11 @@ function packWorld(
   fences: FenceLine[],
   maps: CoverMaps,
   aerial: import("./raster").Raster | null,
+  lotsAtlas: LotAtlas | null = null,
 ): BuiltWorld {
   const x0 = -HALF, z0 = -HALF;
   const ground = new Sheet();
-  emitRibbons(ground, parsed, elev, x0, z0, parts);
+  emitRibbons(ground, parsed, elev, x0, z0, parts, lotsAtlas);
   // lots already triangulated
   const cover = new Uint8Array(elev.cols * elev.rows);
   const paved = new Uint8Array(elev.cols * elev.rows);
@@ -1054,7 +1077,7 @@ function packWorld(
     }
     cover[k0] = duck;
   }
-  const colour = colourGrid(lat, lon, elev, x0, z0, parsed, maps, aerial);
+  const colour = colourGrid(lat, lon, elev, x0, z0, parsed, maps, aerial, lotsAtlas);
 
   const tiles: Record<string, Pack<TileMeta>> = {};
   for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
@@ -1140,10 +1163,27 @@ function driveRoadsOf(parsed: LiveParsed): LiveRoad[] {
 const SUBURB = new Set(["residential", "unclassified", "living_street", "tertiary", "secondary", "primary"]);
 
 /** Suburban streets with houses get sidewalks and curbs. Rural roads without frontage stay bare. */
-function attachFrontageWalks(parsed: LiveParsed): void {
+function applyLotStreets(parsed: LiveParsed, lots: LotAtlas | null): void {
+  if (!lots) return;
+  for (const [road, width] of lots.widths) {
+    if (road.widthTagged) continue;
+    if (width >= 4.4 && width <= 14 && Math.abs(width - road.width) <= 1.2) road.width = width;
+  }
+}
+
+function attachFrontageWalks(parsed: LiveParsed, lots: LotAtlas | null = null): void {
   for (const r of parsed.roads) {
     if (!SUBURB.has(r.kind) || r.bridge || r.service === "driveway") continue;
     if (r.walkLeft && r.walkRight) continue;
+    const hint = lots?.walks.find((w) => w.road === r);
+    if (hint && (hint.left || hint.right)) {
+      const sw = Math.min(2.2, r.sidewalk || 1.8);
+      if (hint.left && !r.walkLeft) { r.walkLeft = true; r.sidewalkLeft = sw; }
+      if (hint.right && !r.walkRight) { r.walkRight = true; r.sidewalkRight = sw; }
+      r.walk = r.walkLeft || r.walkRight;
+      r.sidewalk = sw;
+      continue;
+    }
     let hits = 0;
     for (const b of parsed.buildings) {
       const c = centroid(b.ring);
@@ -1333,7 +1373,7 @@ function gradeRoads(parsed: LiveParsed, elev: { h: Float32Array; cols: number; r
   }
 }
 
-function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, parts: Part[] = []): void {
+function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, parts: Part[] = [], lots: LotAtlas | null = null): void {
   const drives = driveRoadsOf(parsed);
   const driveLines = drivewayLines(parsed, parts, drives);
   const blocked = (x: number, z: number) => carriagewayHit(x, z, drives, 0.04);
@@ -1364,7 +1404,7 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
   emitWallWalks(sheet, parsed, parts, elev, x0, z0, drives);
   emitRetailAprons(sheet, parsed, parts, elev, x0, z0, drives);
   emitCurbJoins(sheet, parsed, elev, x0, z0);
-  emitYards(sheet, parts, parsed, elev, x0, z0, (x, z) => blocked(x, z) || onDrive(x, z));
+  emitYards(sheet, parts, parsed, elev, x0, z0, (x, z) => blocked(x, z) || onDrive(x, z), lots);
   emitDriveways(sheet, parsed, parts, elev, x0, z0);
   emitDriveAprons(sheet, parsed, parts, elev, x0, z0);
   const drawnCross: XY[] = [];
@@ -2016,7 +2056,7 @@ function emitCurbJoins(
   }
 }
 
-function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, blocked: (x: number, z: number) => boolean): void {
+function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, blocked: (x: number, z: number) => boolean, lots: LotAtlas | null = null): void {
   const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway" && r.kind !== "pedestrian");
   const home = drivewayLines(parsed, parts, drives);
   const onDrive = (x: number, z: number) => home.some((line) => closestOnLine(x, z, line).d < 5.4);
@@ -2032,9 +2072,11 @@ function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: F
     }
     const dx = c[0] - hit.x, dz = c[1] - hit.z, L = Math.hypot(dx, dz) || 1;
     const ux = dx / L, uz = dz / L;
+    const yard = lots?.yards.get(part.id);
+    const setback = Math.max(4.2, Math.min(12, yard?.setback ?? 6.2));
     const spots: XY[] = [
-      [c[0] - ux * 6.2, c[1] - uz * 6.2],
-      [c[0] - ux * 5.4 - uz * 4.2, c[1] - uz * 5.4 + ux * 4.2],
+      [c[0] - ux * setback, c[1] - uz * setback],
+      [c[0] - ux * (setback * 0.86) - uz * 4.2, c[1] - uz * (setback * 0.86) + ux * 4.2],
       [c[0] + ux * 5.6, c[1] + uz * 5.6],
       [c[0] - uz * 6.4, c[1] + ux * 6.4],
       [c[0] - ux * 3.4 + uz * 5.2, c[1] - uz * 3.4 - ux * 5.2],
@@ -2043,14 +2085,14 @@ function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: F
     for (const [x, z] of spots) {
       if (blocked(x, z) || pointInRing(x, z, ring) || onDrive(x, z)) continue;
       const s = 4.4;
-      const col = yardColour(x, z);
-      const s2 = s * (0.95 + (Math.abs(Math.sin(x * 0.3 + z * 0.2)) * 0.4));
+      const col = yard ? yard.rgb : yardColour(x, z);
+      const s2 = s * 1.05;
       if (blocked(x - s2, z) || blocked(x + s2, z) || blocked(x, z - s2) || blocked(x, z + s2)) continue;
       const y00 = heightAt(elev, x0, z0, x - s2, z - s2) + 0.11;
       const y10 = heightAt(elev, x0, z0, x + s2, z - s2) + 0.11;
       const y11 = heightAt(elev, x0, z0, x + s2, z + s2) + 0.11;
       const y01 = heightAt(elev, x0, z0, x - s2, z + s2) + 0.11;
-      const layer = col === COL.gravel ? LAYER.gravel : col === COL.dirt ? LAYER.plain : LAYER.grass;
+      const layer = yard?.kind === "gravel" || yard?.kind === "pavement" ? LAYER.gravel : yard?.kind === "dirt" || yard?.kind === "xeriscape" ? LAYER.plain : col === COL.gravel ? LAYER.gravel : col === COL.dirt ? LAYER.plain : LAYER.grass;
       upTri(sheet, [x - s2, z - s2], y00, [x + s2, z - s2], y10, [x + s2, z + s2], y11, col, layer);
       upTri(sheet, [x - s2, z - s2], y00, [x + s2, z + s2], y11, [x - s2, z + s2], y01, col, layer);
     }
@@ -2327,6 +2369,7 @@ function downsample(h: Float32Array, cols: number, rows: number, step: number, s
 function colourGrid(
   lat: number, lon: number, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number,
   parsed: LiveParsed, maps: CoverMaps, aerial: import("./raster").Raster | null,
+  lots: LotAtlas | null = null,
 ): { r: Uint8Array; g: Uint8Array; b: Uint8Array; w: Uint8Array; n: number } {
   const n = Math.ceil(elev.cols / 4);
   const r = new Uint8Array(n * n), g = new Uint8Array(n * n), b = new Uint8Array(n * n), w = new Uint8Array(n * n);
@@ -2369,18 +2412,22 @@ function colourGrid(
       sinter = true;
     }
     if (yard && sample.kind !== "water" && sample.kind !== "forest") {
-      const photo = aerial ? sampleGround(aerial, la, lo) : null;
-      const styled = photo && !asphaltSample(photo) ? stylizedGround(photo) : null;
-      if (styled) rgb = styled;
+      let lotRgb: [number, number, number] | null = null;
+      if (lots) {
+        let best = 28, id = "";
+        for (const b of parsed.buildings) {
+          const c = centroid(b.ring);
+          const d = Math.hypot(c[0] - x, c[1] - z);
+          if (d < best) { best = d; id = b.id; }
+        }
+        const hit = id ? lots.yards.get(id) : undefined;
+        if (hit) lotRgb = hit.rgb;
+      }
+      if (lotRgb) rgb = lotRgb;
       else {
-        const patch = Math.abs(Math.sin(x * 0.27 + z * 0.19) * Math.cos(x * 0.16 - z * 0.23));
-        const grit = Math.abs(Math.sin(x * 0.41 - z * 0.33 + 0.8));
-        const bed = Math.abs(Math.sin(x * 0.53 + z * 0.47));
-        if (bed > 0.78) rgb = [38, 86, 32];
-        else if (patch > 0.58) rgb = [196, 170, 118];
-        else if (patch > 0.42 || grit > 0.72) rgb = [132, 94, 54];
-        else if (patch < 0.22) rgb = [40, 104, 34];
-        else if (grit > 0.4) rgb = [112, 128, 48];
+        const photo = aerial ? sampleGround(aerial, la, lo) : null;
+        const styled = photo && !asphaltSample(photo) ? stylizedGround(photo) : null;
+        if (styled) rgb = styled;
         else rgb = [78, 122, 40];
       }
     }

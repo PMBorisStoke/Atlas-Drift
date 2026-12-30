@@ -3,7 +3,7 @@ import type { OsmDump, OsmEl } from "./overpass";
 import { centroid, closestOnLine, orient, pointInRing, signedArea, type XY } from "./geom";
 import { inferSides, sidewalkWidth, taggedSides } from "./sidewalk";
 import { osmCover, type CoverKind } from "./cover";
-import { roadWidth } from "./width";
+import { parkingSides, roadWidth } from "./width";
 import { classFromOsm, colourHex, materialOf, parseLevels, roofMaterialOf } from "./attrs";
 
 export { roadWidth } from "./width";
@@ -20,6 +20,7 @@ export interface LiveRoad {
   walkLeft: boolean; walkRight: boolean; sidewalkLeft: number; sidewalkRight: number;
   service: string; oneway: boolean; line: XY[]; footway: string;
   lanes: number; markings: boolean; kerb: boolean; separate?: boolean;
+  parkLeft?: boolean; parkRight?: boolean; widthTagged?: boolean;
   bridge: boolean; boardwalk: boolean; layer: number;
   surface: string; maxspeed: string; ref: string;
   stepCount?: number; handrail?: boolean;
@@ -97,6 +98,8 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
         surface: t.surface || "", maxspeed: t.maxspeed || "", ref: t.ref || "",
         stepCount: t.step_count && /^\d+$/.test(t.step_count) ? Number(t.step_count) : undefined,
         handrail: t.handrail === "yes" || t.handrail === "left" || t.handrail === "right" || t.handrail === "both",
+        parkLeft: parkingSides(t).left, parkRight: parkingSides(t).right,
+        widthTagged: !!(t.width || t.lanes),
       };
       roads.push(road);
       pending.push({ road, tags: t });
@@ -148,6 +151,20 @@ export function parseOsm(dump: OsmDump, lat0: number, lon0: number): LiveParsed 
         const kind = osmCover(t);
         if (kind) cover.push({ kind, ring });
         if (t.leisure || t.landuse === "forest" || t.natural === "wood" || t.landuse === "grass") parks.push(ring);
+      }
+    }
+    if (t.natural === "tree_row" || t.natural === "tree_row") {
+      const line = lineOf(w);
+      const step = 9;
+      let along = 0;
+      for (let i = 0; i < line.length - 1; i++) {
+        const a = line[i], b = line[i + 1];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        for (let d = step - (along % step); d < len; d += step) {
+          const t0 = d / (len || 1);
+          trees.push({ x: a[0] + (b[0] - a[0]) * t0, z: a[1] + (b[1] - a[1]) * t0, species: t.species || t.genus, leaf: t.leaf_type });
+        }
+        along += len;
       }
     }
     if (t.barrier && ["fence", "wall", "retaining_wall", "city_wall", "hedge"].includes(t.barrier)) {
