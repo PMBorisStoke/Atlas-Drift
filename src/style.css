@@ -125,3 +125,4 @@ summary { min-height: 40px; display: flex; align-items: center; cursor: pointer;
   #boot .bar { width: min(240px, 78vw); }
   }
 .menu .note { margin: 12px 0; color: #b9c6c4; }
+body:has(.sheet:not([hidden])) .ride { opacity: 0; pointer-events: none; }
