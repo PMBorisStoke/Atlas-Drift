@@ -1,10 +1,13 @@
 import { EARTH, far, ground } from "./data";
 import { place } from "./place";
+import { atlas, countryAt } from "./lands";
 
 export interface Skyline { r: Float32Array; turn: number; h: Float32Array; rgb: Uint8Array }
 
 /** The country around a point out to a hundred kilometres, sampled along rings that widen with distance. */
 export async function skyline(lat: number, lon: number): Promise<Skyline> {
+  await atlas();
+  const land = countryAt(lat, lon) || "US";
   const turn = 360, rings: number[] = [];
   for (let r = 240; r < 105000; r *= 1.075) rings.push(r);
   const mx = (lon + 180) / 360, s = Math.sin((lat * Math.PI) / 180), my = 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI), k = 1 / (EARTH * Math.cos((lat * Math.PI) / 180));
@@ -16,7 +19,7 @@ export async function skyline(lat: number, lon: number): Promise<Skyline> {
     if (dem.has(key)) continue;
     dem.set(key, null); pic.set(key, null);
     const [, a, b] = key.split("/").map(Number);
-    jobs.push(ground(z, a, b).then((h) => dem.set(key, h), () => 0), far(z, a, b).then((p) => pic.set(key, p)));
+    jobs.push(ground(z, a, b).then((h) => dem.set(key, h), () => 0), far(z, a, b, land).then((p) => pic.set(key, p)));
   }
   await Promise.all(jobs);
   const h = new Float32Array(pts.length), rgb = new Uint8Array(pts.length * 3);
@@ -31,17 +34,19 @@ export async function skyline(lat: number, lon: number): Promise<Skyline> {
       for (const [e, f] of [[9, 0], [-9, 0], [0, 9], [0, -9], [7, 7], [-7, 7], [7, -7], [-7, -7]]) { const v2 = d[Math.max(0, Math.min(255, b + f)) * 256 + Math.max(0, Math.min(255, a + e))]; if (v2 < 4) { low++; sum += Math.max(-1, v2); } }
       if (low > 5) h[i] = sum / low - (r * r * 0.87) / 12742000 - (r < 1600 ? 1.2 : 0);
     }
-    if (p) for (let c = 0; c < 3; c++) { let s2 = 0; for (const o of [0, 1, 256, 257]) s2 += p.data[(t + o) * 4 + c]; rgb[i * 3 + c] = s2 / 4; } else rgb.set([96, 100, 84], i * 3);
+    const wet = p && p.data[t * 4 + 2] > p.data[t * 4] + 16 && p.data[t * 4 + 2] > p.data[t * 4 + 1] + 4;
+    if (wet) rgb.set([112, 146, 176], i * 3); // open water mirrors the sky
+    else if (p) for (let c = 0; c < 3; c++) { let s2 = 0; for (const o of [0, 1, 256, 257]) s2 += p.data[(t + o) * 4 + c]; rgb[i * 3 + c] = s2 / 4; } else rgb.set([96, 100, 84], i * 3);
   });
   return { r: Float32Array.from(rings), turn, h, rgb };
 }
 
 /** Plain shapes for everything tall in a square of two kilometres, seen from beyond the streets around you. */
-export interface Towers { x: number; y: number; size: number; ring: Float32Array; at: Uint32Array; y0: Float32Array; h: Float32Array; col: Uint8Array }
+export interface Towers { x: number; y: number; size: number; ring: Float32Array; at: Uint32Array; y0: Float32Array; h: Float32Array; col: Uint8Array; /** comes to a point */ peak: Uint8Array }
 export async function towers(x: number, y: number): Promise<Towers> {
-  const p = await place(x, y), list = p.houses.filter((b) => b.h > 24), h = await ground(14, x, y), ring: number[] = [], at = [0];
+  const p = await place(x, y), list = p.houses.filter((b) => b.h > 24 && !b.yards), h = await ground(14, x, y), ring: number[] = [], at = [0];
   const y0 = list.map((b) => h[Math.min(255, Math.floor((b.cz / p.size) * 256)) * 256 + Math.min(255, Math.floor((b.cx / p.size) * 256))]);
   for (const b of list) { for (const v of b.ring) ring.push(v); at.push(ring.length); }
   const n = (s: string) => (s ? parseInt(s, 16) : 0x8a857c);
-  return { x, y, size: p.size, ring: Float32Array.from(ring), at: Uint32Array.from(at), y0: Float32Array.from(y0), h: Float32Array.from(list.map((b) => b.h)), col: Uint8Array.from(list.flatMap((b) => { const c = n(b.roof); return [c >> 16, (c >> 8) & 255, c & 255]; })) };
+  return { x, y, peak: Uint8Array.from(list.map((b) => (b.tags.roof_shape === "pyramidal" && Number(b.tags.roof_height) > b.h * 0.8 ? 1 : 0))), size: p.size, ring: Float32Array.from(ring), at: Uint32Array.from(at), y0: Float32Array.from(y0), h: Float32Array.from(list.map((b) => b.h)), col: Uint8Array.from(list.flatMap((b) => { const c = n(b.roof); return [c >> 16, (c >> 8) & 255, c & 255]; })) };
 }

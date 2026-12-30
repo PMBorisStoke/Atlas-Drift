@@ -1,8 +1,10 @@
+import { styleOf, waysOf, type Ways } from "./lands";
+
 /** Regional architecture and tree species from location. Conservative defaults when tags are missing. */
 
 export type RegionId =
   | "socal" | "norcal" | "pnw" | "desert" | "southwest" | "mountain"
-  | "texas" | "midwest" | "chicago" | "northeast" | "southeast" | "florida" | "plains";
+  | "abroad" | "texas" | "midwest" | "chicago" | "northeast" | "southeast" | "florida" | "plains";
 
 export interface RegionStyle {
   id: RegionId;
@@ -16,9 +18,12 @@ export interface RegionStyle {
   evergreen: number;
   palm: number;
   treeH: [number, number];
+  /** how building is done outside the United States */ ways?: Ways;
 }
 
 export function regionOf(lat: number, lon: number): RegionStyle {
+  const w = waysOf(lat, lon);
+  if (w) return styleOf(w);
   if (lat > 32 && lat < 42.2 && lon < -117.1 && lon > -124.6) {
     if (lat >= 38.6) return STYLES.norcal;
     return STYLES.socal;
@@ -37,7 +42,7 @@ export function regionOf(lat: number, lon: number): RegionStyle {
   return STYLES.midwest;
 }
 
-const STYLES: Record<RegionId, RegionStyle> = {
+const STYLES: Record<Exclude<RegionId, "abroad">, RegionStyle> = {
   socal: {
     id: "socal", look: "mixed", wallMats: ["stucco", "stucco", "wood"],
     wallCols: ["ece8de", "e3dccd", "d8cfbe", "cdc3b0", "c9c6ba", "dcd8ce", "bfb6a4", "b9beb8", "d6c8b8", "e9e3d6", "aeb3b3"],
@@ -124,6 +129,7 @@ export function lookOfRegion(lat: number, lon: number): RegionStyle["look"] {
 
 /** Warm winters keep broadleaf crowns in leaf. */
 export function mildWinter(lat: number, lon: number): boolean {
-  const id = regionOf(lat, lon).id;
+  const { id, ways } = regionOf(lat, lon);
+  if (ways) return !!ways.mild;
   return id === "socal" || id === "desert" || id === "florida" || id === "texas" || id === "southeast";
 }

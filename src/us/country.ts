@@ -13,7 +13,8 @@ import { Thermal } from "../world/thermal";
 import { seasonAt, Trees, type Season, type Tree } from "../world/trees";
 import { lookOfRegion, mildWinter } from "./region";
 import type { Skyline, Towers } from "./far";
-import { closest, laneOf, type Lane, type Near } from "../world/lanes";
+import { atlas, countryAt, keepsLeft } from "./lands";
+import { closest, laneOf, setHand, type Lane, type Near } from "../world/lanes";
 import { KERB, M, N, plane, type Piece, type Sheet } from "./piece";
 import * as skin from "./skin";
 import { Signals } from "./signals";
@@ -66,6 +67,7 @@ export class Country implements Ground {
   private anchor(lat: number, lon: number): void {
     this.mx = mercX(lon); this.my = mercY(lat); this.lat = lat; this.lon = lon;
     this.span = EARTH * Math.cos((lat * Math.PI) / 180);
+    setHand(keepsLeft(countryAt(lat, lon)));
     setBuildingLook(false, lookOfRegion(lat, lon), lat, lon);
   }
   latLon(x: number, z: number): [number, number] {
@@ -99,6 +101,7 @@ export class Country implements Ground {
 
   // --- Loading ----------------------------------------------------------------------------------------------------
   async load(lat: number, lon: number, progress: (f: number, what: string) => void): Promise<void> {
+    await atlas();
     this.clear();
     this.anchor(lat, lon);
     progress(0.05, "Finding the streets");
@@ -233,6 +236,11 @@ export class Country implements Ground {
         for (let i = 0; i < t.h.length; i++) {
           const r = t.ring.subarray(t.at[i], t.at[i + 1]), y0 = t.y0[i] - 3, y1 = t.y0[i] + t.h[i] - 1.5, hex = `#${[0, 1, 2].map((c) => Math.round(t.col[i * 3 + c] * 0.7 + 50).toString(16).padStart(2, "0")).join("")}`, f = finish(i % 3 ? Mat.Punched : Mat.Curtain, hex), top = finish(Mat.Plain, hex);
           let turn = 0; for (let j = 0; j < r.length; j += 2) turn += r[j] * r[(j + 3) % r.length] - r[(j + 2) % r.length] * r[j + 1];
+          if (t.peak[i]) {
+            let cx = 0, cz = 0; for (let j = 0; j < r.length; j += 2) { cx += (r[j] * 2) / r.length; cz += (r[j + 1] * 2) / r.length; }
+            for (let j = 0; j < r.length; j += 2) { const e = (j + 2) % r.length, a = turn > 0 ? e : j, c = turn > 0 ? j : e; m.quad([r[a], y0 - 9, r[a + 1]], [r[c], y0 - 9, r[c + 1]], [cx, y1, cz], [cx, y1, cz], top); }
+            continue;
+          }
           for (let j = 0; j < r.length; j += 2) {
             const e = (j + 2) % r.length, A: [number, number] = turn > 0 ? [r[e], r[e + 1]] : [r[j], r[j + 1]], B: [number, number] = turn > 0 ? [r[j], r[j + 1]] : [r[e], r[e + 1]], w = Math.hypot(A[0] - B[0], A[1] - B[1]);
             if (w < 1) continue;
@@ -311,7 +319,7 @@ export class Country implements Ground {
   }
 
   setDate(date: Date): void {
-    const s = seasonAt(date);
+    const s = seasonAt(this.lat < 0 ? new Date(date.getTime() + 182.5 * 864e5) : date); // the south has its summer in January
     if (s === this.season) return;
     this.season = s;
     this.trees.setSeason(s, this.renderer, mildWinter(this.lat, this.lon));
@@ -345,6 +353,11 @@ export class Country implements Ground {
     for (const s of this.spots.values()) if (s.houses && p.x > s.ox - 60 && p.z > s.oz - 60 && p.x < s.ox + s.p!.size + 60 && p.z < s.oz + s.p!.size + 60) {
       const q = { x: (p.x - s.ox) / s.k, z: (p.z - s.oz) / s.k };
       s.houses.resolve(q, radius);
+      const w = s.p!.bars;
+      for (let i = 0; i < w.length; i += 6) {
+        const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((q.x - w[i]) * dx + (q.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = q.x - w[i] - dx * t, ez = q.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), need = radius + w[i + 4];
+        if (d < need && d > 1e-4 && w[i + 5] > this.last + 0.5) { q.x += (ex / d) * (need - d); q.z += (ez / d) * (need - d); }
+      }
       for (const o of s.things?.posts ?? []) { const dx = q.x - o.x, dz = q.z - o.z, d = Math.hypot(dx, dz), need = radius + o.r; if (d < need && d > 1e-4) { q.x = o.x + (dx / d) * need; q.z = o.z + (dz / d) * need; } }
       p.x = s.ox + q.x * s.k; p.z = s.oz + q.z * s.k;
     }

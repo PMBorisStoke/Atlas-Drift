@@ -1,14 +1,18 @@
 /**
- * Reads the whole country from public open data, one square of about two kilometres at a time:
+ * Reads the whole world from public open data, one square of about two kilometres at a time:
  * Overture Maps for streets, buildings, places, water and street furniture; AWS Terrain Tiles for the ground's height;
- * the USDA's NAIP aerials for what covers the ground. Runs in a worker.
+ * aerials that governments give away for what covers the ground, and where there are none a map of tree heights. Runs in a worker.
  */
+import { PHOTOS } from "./lands";
+
 const SHELF = "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/";
 const FALLBACK = "tiles/2026-12-16.0/";
 const HEIGHTS = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium";
 const NAIP = "https://apps.geo.fpac.usda.gov/geo-imagery/rest/services/naip/conus_naip/ImageServer/exportImage";
 const NAIP2 = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage";
 const PLAIN = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile";
+/** Meta and WRI's map of tree heights, about a metre sharp, the world over (CC BY 4.0). */
+const CROWNS = "https://data.source.coop/tge-labs/meta-chm-v2/chm";
 export const EARTH = 40075016.685578488;
 
 /** Keeps downloads on the device so that a place loads at once the second time. */
@@ -22,7 +26,7 @@ async function kept(key: string, get: () => Promise<ArrayBuffer | null>): Promis
   const b = await get();
   if (box) {
     void box.put(url, new Response(b ?? new ArrayBuffer(0))).catch(() => {});
-    if (++puts % 40 === 0) void box.keys().then((k) => { if (k.length > 900) for (const q of k.slice(0, k.length - 700)) void box.delete(q); });
+    if (++puts % 40 === 0) void box.keys().then((k) => { if (k.length > 1500) for (const q of k.slice(0, k.length - 1200)) void box.delete(q); });
   }
   return b;
 }
@@ -205,7 +209,13 @@ export function ground(z: number, x: number, y: number): Promise<Float32Array> {
 }
 
 /** The aerial over a square, in colour and with near infrared, where green leaves shine. */
-export async function aerial(z: number, x: number, y: number, size: number): Promise<{ rgb: ImageData; nir: ImageData | null } | null> {
+export async function aerial(z: number, x: number, y: number, size: number, land: string): Promise<{ rgb: ImageData; nir: ImageData | null } | null> {
+  if (land !== "US") {
+    const from = PHOTOS[land];
+    if (!from) return null;
+    const [a, b] = await Promise.all([mosaic(`${land}/rgb`, from.rgb, z, x, y, 3, size), from.nir ? mosaic(`${land}/nir`, from.nir, z, x, y, 2, size) : null]);
+    return a && { rgb: a, nir: b };
+  }
   const s = EARTH / 2 ** z, w = -EARTH / 2 + x * s, n = EARTH / 2 - y * s;
   const q = `?bbox=${w},${n - s},${w + s},${n}&bboxSR=3857&imageSR=3857&size=${size},${size}&format=jpg&compressionQuality=60&f=image`;
   const get = (key: string, more: string) => kept(`naip/${key}/${z}/${x}/${y}/${size}`, () => pull(NAIP + q + more, 9000).then(jpeg).catch(() => pull(NAIP2 + q + more, 9000).then(jpeg)));
@@ -213,7 +223,74 @@ export async function aerial(z: number, x: number, y: number, size: number): Pro
   if (!a) return null;
   return { rgb: await pixels(a, size), nir: b ? await pixels(b, size) : null };
 }
+/** Many ready-made squares put together; null when a good part of them is missing or blank, as past a border. */
+async function mosaic(key: string, url: string, z: number, x: number, y: number, deep: number, size: number): Promise<ImageData | null> {
+  const b = await kept(`photo/${key}/${z}/${x}/${y}`, async () => {
+    const n = 2 ** deep, c = new OffscreenCanvas(n * 256, n * 256), g = c.getContext("2d", { willReadFrequently: true })!;
+    let got = 0;
+    await Promise.all(Array.from({ length: n * n }, async (_, i) => {
+      const u = i % n, v = (i / n) | 0;
+      try {
+        const img = await createImageBitmap(new Blob([await pull(url.replace("{z}", String(z + deep)).replace("{x}", String(x * n + u)).replace("{y}", String(y * n + v)), 9000)]), { colorSpaceConversion: "none" });
+        g.drawImage(img, u * 256, v * 256, 256, 256); img.close(); got++;
+      } catch { /* counted below */ }
+    }));
+    if (got < n * n * 0.8) return null;
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let blank = 0, all = 0;
+    for (let i = 0; i < d.length; i += 4 * 997) { all++; if (d[i] > 250 && d[i + 1] > 250 && d[i + 2] > 250 || d[i] + d[i + 1] + d[i + 2] < 6) blank++; }
+    return blank > all * 0.3 ? null : (await c.convertToBlob({ type: "image/jpeg", quality: 0.72 })).arrayBuffer();
+  }).catch(() => null);
+  return b && pixels(b, size);
+}
+
+/** One file of the tree map: where each of its blocks of 512 by 512 lies. */
+const crowns = new Map<string, Promise<{ at: number[]; len: number[] }>>();
+const quad = (z: number, x: number, y: number) => Array.from({ length: z }, (_, i) => ((x >> (z - 1 - i)) & 1) + 2 * ((y >> (z - 1 - i)) & 1)).join("");
+/** Tree heights in metres over a zoom 14 square, 2048 points a side. Null where the map has nothing. */
+export async function crown(x: number, y: number): Promise<Uint8Array | null> {
+  const name = quad(10, x >> 4, y >> 4), url = `${CROWNS}/${name}.tif`;
+  let f = crowns.get(name);
+  if (!f) {
+    crowns.set(name, f = (async () => {
+      const b = await kept(`chm/${name}/head`, () => pull(url, 9000, [0, 98304]));
+      if (!b) throw new Error("no trees here");
+      const v = new DataView(b), big = v.getUint16(2, true) === 43, p0 = big ? Number(v.getBigUint64(8, true)) : v.getUint32(4, true), n = big ? Number(v.getBigUint64(p0, true)) : v.getUint16(p0, true), tag = new Map<number, [number, number, number]>();
+      for (let i = 0, p = p0 + (big ? 8 : 2); i < n; i++, p += big ? 20 : 12) tag.set(v.getUint16(p, true), [v.getUint16(p + 2, true), big ? Number(v.getBigUint64(p + 4, true)) : v.getUint32(p + 4, true), big ? Number(v.getBigUint64(p + 12, true)) : v.getUint32(p + 8, true)]);
+      const list = async (t: number) => {
+        const [kind, count, at] = tag.get(t)!, w = kind === 16 ? 8 : kind === 4 ? 4 : 2, d = at + count * w <= b.byteLength ? new DataView(b, at) : new DataView((await kept(`chm/${name}/${t}`, () => pull(url, 9000, [at, count * w])))!);
+        return Array.from({ length: count }, (_, i) => (w === 8 ? Number(d.getBigUint64(i * 8, true)) : w === 4 ? d.getUint32(i * 4, true) : d.getUint16(i * 2, true)));
+      };
+      if (tag.get(322)?.[2] !== 512 && (tag.get(322)?.[2] ?? 0) % 65536 !== 512) throw new Error("another kind of file");
+      return { at: await list(324), len: await list(325) };
+    })());
+    f.catch(() => setTimeout(() => crowns.delete(name), 20000));
+    if (crowns.size > 6) crowns.delete(crowns.keys().next().value!);
+  }
+  const { at, len } = await f, out = new Uint8Array(2048 * 2048), u0 = (x & 15) * 4, v0 = (y & 15) * 4;
+  await Promise.all([0, 1, 2, 3].flatMap((v) => [0, 1, 2, 3].map(async (u) => {
+    const k = (v0 + v) * 64 + u0 + u;
+    if (!len[k]) return;
+    const raw = await kept(`chm/${name}/${k}`, () => pull(url, 12000, [at[k], len[k]]));
+    if (!raw) return;
+    const d = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    for (let j = 0; j < 512; j++) out.set(d.subarray(j * 512, j * 512 + 512), (v * 512 + j) * 2048 + u * 512);
+  })));
+  return out;
+}
 const jpeg = (b: ArrayBuffer) => { if (new Uint8Array(b)[0] !== 0xff) throw new Error("not a picture"); return b; };
 
-/** Ready-made aerial squares, used for the far country only. */
-export const far = (z: number, x: number, y: number) => kept(`far/${z}/${x}/${y}`, () => pull(`${PLAIN}/${z}/${y}/${x}`, 9000)).then((b) => (b ? pixels(b, 256) : null)).catch(() => null);
+/** Ready-made aerial squares, used for the far country only. Abroad a satellite picture of the whole world stands in, sharp to half a kilometre. */
+export async function far(z: number, x: number, y: number, land = "US"): Promise<ImageData | null> {
+  const from = PHOTOS[land]?.rgb;
+  if (land === "US" || z < 9) return kept(`far/${z}/${x}/${y}`, () => pull(`${PLAIN}/${z}/${y}/${x}`, 9000)).then((b) => (b ? pixels(b, 256) : null)).catch(() => null);
+  if (from) { const b = await kept(`far/${land}/${z}/${x}/${y}`, () => pull(from.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), 9000)).catch(() => null); if (b) return pixels(b, 256).catch(() => null); }
+  const d = z - 8, n = 2 ** d, p = await far(8, x >> d, y >> d);
+  if (!p) return null;
+  const o = new ImageData(256, 256), s = p.data, X = ((x % n) * 256) / n - 0.5, Y = ((y % n) * 256) / n - 0.5;
+  for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+    const u = Math.max(0, Math.min(254.999, X + (i + 0.5) / n)), v = Math.max(0, Math.min(254.999, Y + (j + 0.5) / n)), a = u | 0, b = v | 0, q = u - a, w = v - b, k = (b * 256 + a) * 4;
+    for (let c = 0; c < 4; c++) o.data[(j * 256 + i) * 4 + c] = (s[k + c] * (1 - q) + s[k + 4 + c] * q) * (1 - w) + (s[k + 1024 + c] * (1 - q) + s[k + 1028 + c] * q) * w;
+  }
+  return o;
+}

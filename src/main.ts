@@ -19,6 +19,7 @@ import { bakeLamps } from "./world/light";
 import { World } from "./world/world";
 import { Country } from "./us/country";
 import { find, sights } from "./us/sights";
+import { hand, setHand } from "./world/lanes";
 import { cities, inUsa, match, STATES, townName, zone } from "./us/where";
 
 const base = import.meta.env.BASE_URL, params = new URLSearchParams(location.search), still = params.has("still");
@@ -96,7 +97,7 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
       const p = localAt(lat, lon, HOME.lat, HOME.lon);
       if (!town) {
         clear();
-        setOrigin(HOME.lat, HOME.lon); setZone(HOME.tz); setBuildingLook(true, "gettysburg", HOME.lat, HOME.lon);
+        setOrigin(HOME.lat, HOME.lon); setZone(HOME.tz); setBuildingLook(true, "gettysburg", HOME.lat, HOME.lon); setHand(false);
         stage = new THREE.Group(); view.scene.add(stage);
         town = new World(stage as unknown as THREE.Scene, view.renderer);
         await town.load(base, p.x, p.z, (f) => progress(0.1 + f * 0.85, "Loading Gettysburg"), "data/", true);
@@ -122,7 +123,7 @@ function arrive(x: number, z: number, how: Arrive): void {
     const r = country.street(x, z, 400, true) ?? country.street(x, z, 400);
     if (r) {
       if (drive && how.heading !== undefined && !r.oneway && Math.cos(r.dir - how.heading) < 0) r.dir += Math.PI; // carry on the way we were going
-      const away = Math.hypot(x - r.x, z - r.z), side = Math.sign((x - r.x) * Math.cos(r.dir) + (z - r.z) * Math.sin(r.dir)) || 1, o = drive ? (r.oneway ? 0 : r.half * 0.5) : (away > 6 ? -side : 1) * (r.half + (r.half > 3 ? 1.2 : 0.2));
+      const away = Math.hypot(x - r.x, z - r.z), side = Math.sign((x - r.x) * Math.cos(r.dir) + (z - r.z) * Math.sin(r.dir)) || 1, o = drive ? (r.oneway ? 0 : hand * r.half * 0.5) : (away > 6 ? -side : 1) * (r.half + (r.half > 3 ? 1.2 : 0.2));
       let px = r.x + Math.cos(r.dir) * o, pz = r.z + Math.sin(r.dir) * o;
       // At a crossing, step back along the pavement until clear of the other street.
       if (!drive && country.heightAt(r.x, r.z, 1e6) > country.heightAt(px, pz, 1e6) + 1.5) { const s = Math.sign(o) * (r.half - 0.8); px = r.x + Math.cos(r.dir) * s; pz = r.z + Math.sin(r.dir) * s; } // on a bridge

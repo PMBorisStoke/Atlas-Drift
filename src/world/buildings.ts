@@ -34,11 +34,14 @@ export interface Solid {
 const KNOWN: Record<string, Hero> = { ...HEROES, ...CHAMBERSBURG, ...LANDMARKS };
 export let GETTYSBURG = true;
 export let LOOK: "gettysburg" | "adobe" | "clapboard" | "brick" | "mixed" = "gettysburg";
+/** Outside the United States ordinary buildings of many storeys have rows of windows, not bands of glass. */
+let ABROAD = false;
 export let SITE = { lat: 39.8309, lon: -77.2311 };
 export function setBuildingLook(gettysburg: boolean, look: typeof LOOK = "mixed", lat = SITE.lat, lon = SITE.lon): void {
   GETTYSBURG = gettysburg;
   LOOK = gettysburg ? "gettysburg" : look;
   SITE = { lat, lon };
+  ABROAD = !gettysburg && !!regionOf(lat, lon).ways;
   if (!gettysburg) for (const k of Object.keys(KNOWN)) delete KNOWN[k];
   else Object.assign(KNOWN, HEROES, CHAMBERSBURG, LANDMARKS);
 }
@@ -282,10 +285,11 @@ function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "
   if (!GETTYSBURG && TOWER[s.part.win ?? ""]) return "block";
   const c = s.part.c ?? "", a = s.part.amenity ?? "";
   if (c === "roof" || a === "fuel") return "fuel";
-  if (c === "church" || a === "place_of_worship") return "church";
+  if (c === "church" || c === "shrine" || a === "place_of_worship") return "church";
   if (c === "warehouse" || c === "industrial") return "warehouse";
   if (s.part.shop || s.part.sf || ["retail", "commercial"].includes(c) || ["restaurant", "cafe", "fast_food", "bank", "pharmacy"].includes(a) || s.part.office) return "shop";
   const rise = s.part.e - (s.part.g ?? s.part.y);
+  if (ABROAD) return (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "shed", "garage"].includes(c) && rise < 9.5) ? "house" : "plain";
   if (["apartments", "office", "hotel"].includes(c) || (s.part.n ?? 0) >= 3) return "block";
   if (!GETTYSBURG && (rise >= 11 || (s.part.t === "flat" && s.area >= 220 && rise >= 7.5) || s.part.win === "curtain") && !(LOOK === "adobe" && !(s.part.mat || "").includes("glass"))) return "block";
   if (["house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "shed", "garage"].includes(c) || (!s.town && s.area < 460 && (s.part.n ?? 0) < 3 && (GETTYSBURG || rise < 9.5))) return "house";
@@ -343,13 +347,14 @@ function style(s: Solid): Look {
     : brick ? finish(painted || sampled ? Mat.PaintedBrick : Mat.Brick, sampled || (painted ? pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3)) : pick(region?.id === "chicago" ? ["#8a4034", "#7a3b32", "#945044", "#6e3830"] : BRICKS, h(3))))
     : wood ? finish(Mat.Clapboard, sampled || pick(SIDING, h(3)))
     : finish(Mat.Plaster, sampled || plaster);
+  const edge = region?.ways ? { mat: Mat.Plain, color: wall.color.map((v) => Math.min(1, v * 0.9 + 0.03)) as V3 } : trim;
   const shutterP = region?.shutters ?? 0.45;
   const plain: Look = {
     wall,
-    trim, door: finish(Mat.Plain, shed ? "#dedacd" : pick(DOORS, h(5))),
+    trim: edge, door: finish(Mat.Plain, shed ? "#dedacd" : pick(DOORS, h(5))),
     shutter: !big && !shed && h(6) < shutterP ? finish(Mat.Plain, pick(["#1f2f28", "#20242a", "#3a1e1c", "#2a3b4a"], h(7))) : undefined,
     cornice: GETTYSBURG ? (s.town && brick && s.part.t !== "gable" ? 0.55 : 0) : adobe && s.part.t === "flat" ? 0.32 : s.town && s.part.t !== "gable" ? 0.5 : 0,
-    corniceFinish: trim, lintel: brick ? pick(["stone", "arch", "hood"] as const, h(8)) : adobe ? "none" : "wood", lintelFinish: brick ? finish(Mat.Concrete, "#b9b0a0") : trim,
+    corniceFinish: edge, lintel: brick ? pick(["stone", "arch", "hood"] as const, h(8)) : adobe ? "none" : "wood", lintelFinish: brick ? finish(Mat.Concrete, "#b9b0a0") : edge,
     panes: pick([{ across: 2, up: 1, down: 1 }, { across: 2, up: 2, down: 2 }, { across: 3, up: 2, down: 2 }], h(10)),
     winW: big ? 1.3 : LOOK === "clapboard" || wood ? 1.08 : 0.92, winH: big ? 1.8 : LOOK === "clapboard" || wood ? 1.78 : 1.62,
     shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (kind === "shop" || s.town || !!s.part.shop) && h(12) < 0.62) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
@@ -569,6 +574,14 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   /** How far the ground at this wall stands above the floor inside; negative where the land falls away. */
   const up = ground - y;
   const kind = GETTYSBURG ? "plain" : archetype(s);
+  if (s.part.win === "arcade") {
+    // Arches one above another, as on amphitheatres: about seven metres to a bay, and a plain attic on the highest walls.
+    const deep = body - y, n = Math.max(1, Math.round((deep > 40 ? deep - 14 : deep) / 11.4)), high = (deep > 40 ? deep - 14 : deep) / n, bays = Math.max(1, Math.round(len / 6.8)), out: Band[] = [];
+    for (let f = 0; f < n; f++) out.push({ y0: y + f * high, y1: y + (f + 1) * high, open: len < 3.4 ? [] : Array.from({ length: bays }, (_, k) => ({ at: ((k + 0.5) * len) / bays, sill: f ? 1.2 : 0.1, w: Math.min(4.3, (len / bays) * 0.64), h: Math.min(7, high - 2.6), kind: "arch" as const })) });
+    if (deep > 40) out.push({ y0: y + n * high, y1: body, open: len < 3.4 ? [] : Array.from({ length: Math.ceil(bays / 2) }, (_, k) => ({ at: ((k + 0.5) * len) / Math.ceil(bays / 2), sill: 5, w: 1.1, h: 1.7, kind: "window" as const })) });
+    return out;
+  }
+  if (s.part.c === "wall") return [{ y0: y, y1: body, open: [] }];
   if (!GETTYSBURG && TOWER[s.part.win ?? ""] && len > 2.4) {
     const deep = body - y, storeys = Math.max(2, s.part.n && Math.abs(deep / s.part.n - 3.6) < 1.1 ? s.part.n : Math.round(deep / 3.5)), first = deep > 22 ? 4.6 : 3.9, open: Opening[] = [];
     if (front && len > 4) {
@@ -642,7 +655,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   const adobeLook = !GETTYSBURG && (LOOK === "adobe" || regionOf(SITE.lat, SITE.lon).look === "adobe");
   const taggedGlass = (s.part.mat || "").includes("glass");
   const tall = !GETTYSBURG && (kind === "block" || (s.part.n ?? 0) >= 4 || body - y > 13 || ["office", "hotel", "apartments"].includes(s.part.c ?? ""));
-  if (tall && len > 2.4 && !(adobeLook && !taggedGlass)) {
+  if (tall && !ABROAD && len > 2.4 && !(adobeLook && !taggedGlass)) {
     const floors = Math.max(2, Math.round((body - y) / 3.35));
     const bands: Band[] = [];
     for (let f = 0; f < floors; f++) {
@@ -863,7 +876,7 @@ function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: nu
       for (const x of [len * 0.32, len * 0.68]) pen.block(x - 0.06, floor, x + 0.06, floor + 2.28, 1.15, 1.28, look.trim);
     }
   }
-  if (kind === "church") {
+  if (kind === "church" && s.part.c !== "shrine") {
     pen.block(len / 2 - 0.35, body, len / 2 + 0.35, body + 2.4, -0.2, 0.5, look.wall);
     pen.block(len / 2 - 0.08, body + 2.4, len / 2 + 0.08, body + 3.3, 0.05, 0.18, look.trim);
   }

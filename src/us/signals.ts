@@ -38,16 +38,17 @@ export class Signals {
       if (Math.hypot(px - x, pz - z) > 420) continue;
       // `a` faces oncoming traffic: out = toward it, across = from the mast over the road.
       const out: V3 = [Math.sin(a), 0, -Math.cos(a)], X: V3 = [-out[2], 0, out[0]], R: V3 = [out[2], 0, -out[0]];
-      m.lathe([px, py, pz], [[0.17, 0], [0.14, 0.1], [0.1, 6.2], [0, 6.25]], STEEL, 7);
-      m.box([px + X[0] * arm * 0.5, py + 5.75, pz + X[2] * arm * 0.5], R, out, arm, 0.12, 0.12, STEEL);
-      const heads = Math.max(1, Math.min(3, lanes));
+      const heads = Math.max(1, Math.min(3, lanes)), short = Math.abs(arm) < 1;
+      if (short) m.lathe([px, py, pz], [[0.08, 0], [0.06, 0.1], [0.06, 3.5], [0, 3.52]], STEEL, 7);
+      else { m.lathe([px, py, pz], [[0.17, 0], [0.14, 0.1], [0.1, 6.2], [0, 6.25]], STEEL, 7);
+      m.box([px + X[0] * arm * 0.5, py + 5.75, pz + X[2] * arm * 0.5], R, out, Math.abs(arm), 0.12, 0.12, STEEL); }
       const put = (hx: number, hy: number, hz: number) => {
         m.box([hx, hy, hz], R, out, 0.36, 1.06, 0.2, CASE);
         for (let k = 0; k < 3; k++) { spots.push([hx + out[0] * 0.12, hy + 0.87 - k * 0.33, hz + out[2] * 0.12]); turn.push(a); }
         this.phase.push(Math.abs(Math.sin(a)) > 0.707 ? 1 : 0);
       };
-      for (let h = 0; h < heads; h++) { const d = arm - 0.4 - h * 3.2; if (d > 1.5) put(px + X[0] * d, py + 5.25, pz + X[2] * d); }
-      put(px + out[0] * 0.2, py + 2.9, pz + out[2] * 0.2);
+      for (let h = 0; h < heads; h++) { const d = Math.abs(arm) - 0.4 - h * 3.2, k = Math.sign(arm) * d; if (d > 1.5) put(px + X[0] * k, py + 5.25, pz + X[2] * k); }
+      put(px + out[0] * 0.2, py + (short ? 2.45 : 2.9), pz + out[2] * 0.2);
     }
     if (m.empty) return;
     this.mesh = new THREE.Mesh(m.geometry(), (this.steel ??= surfaceMaterial()));

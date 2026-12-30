@@ -7,7 +7,12 @@ interface Sink { v(x: number, y: number, z: number, n: readonly [number, number,
 
 const LOOK: [RegExp, string][] = [[/marble|limestone|plaster|stucco/, "e9e4d8"], [/sandstone/, "cbb692"], [/stone|granite/, "d9d2c3"], [/concrete|cement/, "c2bdb1"], [/brick/, "9a5d4a"], [/copper/, "86a594"], [/gold/, "d3ad45"], [/glass/, "8ea7b4"], [/metal|steel|iron|alumin|zinc/, "8f979b"], [/slate|tar|asphalt|bitumen/, "74777a"], [/wood|timber/, "97765a"], [/tile|terracotta/, "b26a4c"]];
 const NAMES: Record<string, string> = { white: "f2f0ea", black: "26282b", grey: "8f9193", gray: "8f9193", red: "a33b32", green: "4f7a5c", blue: "4a6f96", brown: "7a5a44", beige: "d9cdb2", yellow: "d8bd6a", silver: "b7bcc0", gold: "d3ad45", tan: "cdb896" };
-export const paintOf = (c: unknown, m: unknown): string => { const s = String(c ?? "").toLowerCase(); if (/^#[0-9a-f]{6}$/.test(s)) return s.slice(1); if (NAMES[s]) return NAMES[s]; const t = String(m ?? ""); return t ? LOOK.find(([k]) => k.test(t))?.[1] ?? "" : ""; };
+/** Pure screen colours stand for tiles and paint that never are that bright. */
+const PURE: Record<string, string> = { "0000ff": "4a76a8", ff0000: "ab3b2f", "00ff00": "5f9a55", ffff00: "dcbc4c", ffd700: "d9a233", "00ffff": "7fb9bd", ff00ff: "a8679c" };
+/** Two-coloured walls that a single mapped colour cannot tell: the Dome of the Rock is marble below its tiles. */
+const FOOT: Record<string, { up: number; rgb: string }> = { "43ed5830-761a-4860-b518-99de8d83c613": { up: 0.46, rgb: "d9d3c6" } };
+const calm = (h: string): string => { if (PURE[h]) return PURE[h]; const v = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)), hi = Math.max(...v), lo = Math.min(...v), k = hi - lo > 200 ? 0.5 : hi - lo > 150 ? 0.25 : 0, l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; return v.map((c) => Math.round(c + (l * 0.6 + 60 - c) * k).toString(16).padStart(2, "0")).join(""); };
+export const paintOf = (c: unknown, m: unknown): string => { const s = String(c ?? "").toLowerCase(); if (/^#[0-9a-f]{6}$/.test(s)) return calm(s.slice(1)); if (NAMES[s]) return NAMES[s]; const t = String(m ?? ""); return t ? LOOK.find(([k]) => k.test(t))?.[1] ?? "" : ""; };
 const linear = (h: string): V => [0, 2, 4].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92) as V;
 
 /** Triangles of a simple outline, by cutting off ears. */
@@ -39,9 +44,10 @@ export function sculpt(m: Sink, b: House, ring: P2[], low: number): void {
   const tri = (a: number, c: number, d: number) => m.idx.push(a, c, d), put = (x: number, y: number, z: number, k: V, c: V) => m.v(x, y, z, k, 2, c[0], c[1], c[2]);
   const out = (i: number): V => { const a = p[i], c = p[(i + 1) % n], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [(c[1] - a[1]) / l, 0, -(c[0] - a[0]) / l]; };
   const soft = (i: number): V => { const l = Math.hypot(p[i][0] - cx, p[i][1] - cz) || 1; return [(p[i][0] - cx) / l, 0, (p[i][1] - cz) / l]; };
-  if (eave > y0 + 0.02) for (let i = 0; i < n; i++) {
+  const foot = b.part ? undefined : FOOT[b.id], seam = foot ? low + (eave - low) * foot.up : y0;
+  if (eave > y0 + 0.02) for (let i = 0; i < n; i++) for (const [lo, hi, dye] of (foot ? [[y0, seam, linear(foot.rgb)], [seam, eave, wall]] : [[y0, eave, wall]]) as [number, number, V][]) {
     const a = p[i], c = p[(i + 1) % n], k = out(i), ka = sleek ? soft(i) : k, kc = sleek ? soft((i + 1) % n) : k;
-    const v = [put(a[0], y0, a[1], ka, wall), put(c[0], y0, c[1], kc, wall), put(c[0], eave, c[1], kc, wall), put(a[0], eave, a[1], ka, wall)];
+    const v = [put(a[0], lo, a[1], ka, dye), put(c[0], lo, c[1], kc, dye), put(c[0], hi, c[1], kc, dye), put(a[0], hi, a[1], ka, dye)];
     tri(v[0], v[2], v[1]); tri(v[0], v[3], v[2]);
   }
   const lid = (y: number, up: boolean, c: V) => { const base = p.map(([x, z]) => put(x, y, z, [0, up ? 1 : -1, 0], c)), e = ears(p); for (let i = 0; i < e.length; i += 3) if (up) tri(base[e[i]], base[e[i + 2]], base[e[i + 1]]); else tri(base[e[i]], base[e[i + 1]], base[e[i + 2]]); };
