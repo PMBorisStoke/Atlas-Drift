@@ -1,4 +1,5 @@
 import { ground } from "./data";
+import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
@@ -506,17 +507,49 @@ function shade(P: Place, cx: number, cy: number): Uint8Array {
 const rnd = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 /** Trees where the aerial shows a crown: dark, leafy, and as wide as the patch allows. x, y, z, height, radius, kind. */
 function plant(P: Place, ox: number, oz: number, size: number, land: (x: number, z: number) => number, edge: (x: number, z: number) => number, houses: House[], lat: number, lon: number): Float32Array {
-  const out: number[] = [], s = PX / P.size, n = TEX, i0 = Math.round(ox * s), j0 = Math.round(oz * s), west = lon < -100, W = waysOf(lat, lon);
+  const out: number[] = [], wild = W0(lat, lon, land(size / 2, size / 2)), s = PX / P.size, n = TEX, i0 = Math.round(ox * s), j0 = Math.round(oz * s), west = lon < -100, W = waysOf(lat, lon);
   // Close to houses few trees are conifers, and in the heart of a town hardly any.
   const near = new Set<number>(), town = new Set<number>(); if (W) for (const b of houses) { const i = Math.floor(b.cx / 32), j = Math.floor(b.cz / 32); for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const c = (j + v) * 999 + i + u; near.add(c); if (b.h > 13) town.add(c); } }
+  const near0 = new Set<number>(); for (const b of houses) { const i = Math.floor(b.cx / 32), j = Math.floor(b.cz / 32); for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) near0.add((j + v) * 999 + i + u); }
   const add = (x: number, z: number, r: number, deep: boolean) => {
     if (edge(x, z) < 0.5) return;
     if (P.cover[Math.max(0, Math.min(PX - 1, Math.round((z + oz) * s))) * PX + Math.max(0, Math.min(PX - 1, Math.round((x + ox) * s)))] === WATER) return; // dark swell is not a tree
     const a = rnd(x, z), palmy = lat < 34.6 && lon < -114 || lat < 28.5 && lon > -83 || lat < 34.05 && lon < -109.8 || lat < 36.6 && lon < -114 || lat < 23, ever = (west ? 0.5 : 0.2) + (lat > 44 ? 0.2 : 0) + (lat > 30 && lat < 36 && lon > -95 ? 0.25 : 0);
-    const kind = W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
-    const h = kind === 2 ? 8 + a * 9 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
+    const lone = wild && !near0.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)), kind = lone && lon < -102 ? (r > 3.3 ? wild.wide : wild.small) || (rnd(z, x) < 0.12 && lat > 40 ? 1 : 0) : W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
+    const h = kind === 3 ? 2.2 + r * 0.9 + a * 1.4 : kind === 2 ? 8 + a * 9 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
     if (P.high) { let top = 0; const u = Math.round((x + ox) * s), v = Math.round((z + oz) * s), e = Math.max(1, Math.round(r * s * 0.6)); for (let b = -e; b <= e; b++) for (let a = -e; a <= e; a++) if (u + a >= 0 && v + b >= 0 && u + a < PX && v + b < PX) top = Math.max(top, P.high[(v + b) * PX + u + a]); if (top > 2 && top < 70) { const k = Math.max(top, r * 1.25) * (0.95 + a * 0.12); out.push(x, land(x, z), z, k, kind === 2 ? Math.min(r, 2) : r, kind); return; } }
     out.push(x, land(x, z), z, h, kind === 2 ? Math.min(r, 2) : r, kind);
+  };
+  /** Low plants and boulders where the aerial shows them, of the kinds that grow at this height. */
+  const shrubs = () => {
+    if (!P.brush || !wild) return;
+    const here: number[] = [], B1 = P.brush, trod = new Set<number>();
+    for (let i = 0; i < B1.length; i += 3) if (B1[i] >= i0 && B1[i + 1] >= j0 && B1[i] < i0 + n && B1[i + 1] < j0 + n) here.push(i);
+    here.sort((a, b) => B1[b + 2] - B1[a + 2]); here.length = Math.min(here.length, 2600);
+    for (const p of P.paths) for (let i = 2; i < p.line.length; i += 2) { const L = Math.hypot(p.line[i] - p.line[i - 2], p.line[i + 1] - p.line[i - 1]), k = Math.ceil(L) || 1; for (let q = 0; q <= k; q++) { const x = p.line[i - 2] + ((p.line[i] - p.line[i - 2]) * q) / k - ox, z = p.line[i - 1] + ((p.line[i + 1] - p.line[i - 1]) * q) / k - oz; if (x > -2 && z > -2 && x < size + 2 && z < size + 2) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) trod.add((Math.floor(z) + b) * 4096 + Math.floor(x) + a); } }
+    // Sagebrush, grass and creosote are too small for the picture. They fill open ground in drifts, except where it is pale and bare.
+    const seen = here.length, extra: number[] = [];
+    if (lon < -102 && wild.low[0][0] < 12) for (let k = 0; k < 2600 && seen + extra.length / 3 < 2900; k++) {
+      const u = Math.floor(rnd(k, ox + 1) * n), v = Math.floor(rnd(oz + 3, k) * n), i = (j0 + v) * PX + i0 + u, q = (((j0 + v) >> 4) * 128 + ((i0 + u) >> 4)) * 3, l = P.tint[q] * 0.3 + P.tint[q + 1] * 0.59 + P.tint[q + 2] * 0.11;
+      if (P.cover[i] !== SOIL || l > 158 || near0.has(Math.floor(v / s / 32) * 999 + Math.floor(u / s / 32)) || Math.sin(u * 0.021 + v * 0.013) + Math.sin(v * 0.027 - u * 0.009) < -0.5) continue;
+      extra.push(i0 + u, j0 + v, 0.04);
+    }
+    const B0 = P.brush, B = new Float32Array(here.length * 3 + extra.length); here.forEach((i, k) => { B[k * 3] = B0[i]; B[k * 3 + 1] = B0[i + 1]; B[k * 3 + 2] = B0[i + 2]; }); B.set(extra, here.length * 3);
+    for (let i = 0; i < B.length; i += 3) {
+      const u = B[i] - i0 + 0.5, v = B[i + 1] - j0 + 0.5, x = u / s, z = v / s, a = rnd(B[i], B[i + 1]), b = rnd(B[i + 1], B[i]);
+      if (edge(x, z) < 1 || trod.has(Math.floor(z) * 4096 + Math.floor(x))) continue;
+      const at = B[i + 1] * PX + B[i]; if ([0, -3, 3, -3 * PX, 3 * PX].some((o) => P.cover[at + o] === WATER)) continue;
+      const y = land(x, z), slope = Math.hypot(land(x + 2, z) - y, land(x, z + 2) - y) / 2;
+      if (slope > 1.15) continue;
+      let r = 0.55 + Math.min(1, B[i + 2] * 1.7) * 0.75 + a * 0.35, q = (Math.floor((v + j0) / 16) * 128 + Math.floor((u + i0) / 16)) * 3;
+      if (P.cover[B[i + 1] * PX + B[i]] === SOIL && b < 0.04 + slope * 0.5) { const w = 0.8 + a * 0.35, R = r * (0.6 + b * 1.4); out.push(x, y, z, R * (0.7 + a * 0.6), R, 13 + ((Math.min(63, (P.tint[q] * w) >> 2) << 12) | (Math.min(63, (P.tint[q + 1] * w) >> 2) << 6) | Math.min(63, (P.tint[q + 2] * w) >> 2)) / 262144); continue; }
+      if (slope < 0.5 && wild.tall && a < wild.tall[1]) { const t = wild.tall[0]; out.push(x, y, z, t === 5 ? 3 + b * 8 : 2.5 + b * 5, t === 5 ? 0.9 + b * 0.5 : 1.4 + b * 1.8, t); continue; }
+      if (slope < 0.8 && wild.small === 3 && r > 1.12 && b < 0.6) { out.push(x, y, z, 1.7 + b * 3, r * 1.05, 3); continue; }
+      let c = b, kind = wild.low[0][0]; for (const [k, share] of wild.low) if ((c -= share) < 0) { kind = k; break; }
+      if (kind === 10) r = Math.min(r, 0.85);
+      const h = kind === 15 ? 2.6 + a * 2 : kind === 14 ? r * (1 + a) : kind === 11 ? r * (0.95 + a * 0.5) : kind === 16 ? 0.35 + a * 0.35 : kind === 12 ? r * (0.9 + a * 0.6) : r * (0.55 + a * 0.3);
+      out.push(x, y, z, h, kind === 16 ? r * 0.5 : kind === 14 ? r * 0.7 : r, kind);
+    }
   };
   for (const t of P.spots) if (t.kind === "tree" && t.x >= ox && t.z >= oz && t.x < ox + size && t.z < oz + size) add(t.x - ox, t.z - oz, 2.6 + rnd(t.x, t.z) * 1.6, false);
   if (P.tree) {
@@ -535,8 +568,9 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
       if (clash) continue;
       for (let b = Math.max(0, j - q); b <= Math.min(n - 1, j + q); b++) for (let a = Math.max(0, i - q); a <= Math.min(n - 1, i + q); a++) if ((a - i) ** 2 + (b - j) ** 2 <= q * q) used[b * n + a] = 1;
       add((i + 0.5) / s, (j + 0.5) / s, (r + 0.6) / s * 1.12, woods);
-      if (out.length > 6 * 2600) return Float32Array.from(out);
+      if (out.length > 6 * 2600) { shrubs(); return Float32Array.from(out); }
     }
   }
+  shrubs();
   return Float32Array.from(out);
 }

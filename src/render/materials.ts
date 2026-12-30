@@ -78,8 +78,9 @@ const PATTERN = /* glsl */ `
 float line(float x,float w,float f){ // a stripe of half-width w at every whole x; f = size of a pixel in x
   float d=.5-abs(fract(x)-.5); return mix(1.-smoothstep(w-f*.5,w+f*.5+1e-4,d),2.*w,clamp(f*2.-.35,0.,1.)); }
 float near(float f){ return 1.-clamp(f*2.-.3,0.,1.); } // 1 while single bricks are visible
+vec2 PF=vec2(-1.); // the size of a pixel, set by those who call from inside a branch, where it cannot be measured
 vec3 pattern(int L,vec2 m,vec3 c){
-  vec2 f=fwidth(m)+1e-5; vec2 q,g; float o,t;
+  vec2 f=PF.x>0.?PF:fwidth(m)+1e-5; vec2 q,g; float o,t;
   float big=vnoise(m*.31)*.55+vnoise(m*.083+7.)*.45;
   if(L<=1){ // brick, painted brick
     q=m/vec2(.215,.0752); g=f/vec2(.215,.0752); o=floor(q.y); q.x+=.5*mod(o,2.);

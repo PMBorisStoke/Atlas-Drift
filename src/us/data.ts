@@ -339,6 +339,7 @@ function survey(z: number, x: number, y: number): Promise<Float32Array> {
 }
 
 /** The aerial over a square, in colour and with near infrared, where green leaves shine. */
+let lame = 0; // how often the second service has left us waiting
 export async function aerial(z: number, x: number, y: number, size: number, land: string): Promise<{ rgb: ImageData; nir: ImageData | null } | null> {
   if (land !== "US") {
     const from = PHOTOS[land];
@@ -351,12 +352,16 @@ export async function aerial(z: number, x: number, y: number, size: number, land
   const get = (key: string, more: string) => kept(`naip/${key}/${z}/${x}/${y}/${size}/b`, async () => {
     // Either service now and then answers with a black picture instead of an error. Neither covers Alaska and Hawaii.
     let least = 0.5, best: ArrayBuffer | null = null, blank = 0, last: unknown;
-    for (const from of [NAIP, NAIP2, NAIP]) try { const b = jpeg(await pull(from + q + more, 9000)), k = await black(b); if (k < 0.02) return b; blank++; if (k < least) { least = k; best = b; } if (blank > 1) break; } catch (e) { last = e; }
+    for (const from of [NAIP, NAIP2]) {
+      if (from === NAIP2 && lame > 1) break;
+      try { const b = jpeg(await pull(from + q + more, from === NAIP ? 9000 : 5000)), k = await black(b); if (from === NAIP2) lame = 0; if (k < 0.02) return b; blank++; if (k < least) { least = k; best = b; } } catch (e) { last = e; if (from === NAIP2) lame++; }
+    }
     if (!best && !blank) throw last;
     return best;
   });
   const [a, b] = await Promise.all([get("rgb", ""), get("nir3", "&bandIds=3,3,3").catch(() => null)].map((p) => p.catch(() => null)));
-  if (!a) return null;
+  // The whole of Arizona is blank there. The ready-made squares of the national map are half as sharp, but quick.
+  if (!a) { const m = await mosaic("US/rgb", `${PLAIN}/{z}/{y}/{x}`, z, x, y, 2, size).catch(() => null); return m && { rgb: m, nir: null }; }
   return { rgb: await pixels(a, size), nir: b ? await pixels(b, size) : null };
 }
 /** Many ready-made squares put together; null when a good part of them is missing or blank, as past a border. */

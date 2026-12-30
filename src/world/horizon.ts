@@ -3,7 +3,7 @@ import { shared } from "../render/materials";
 import type { Pack } from "./pack";
 
 /** Hills, mountains and valley floor out to the skyline, baked by tools/baker/horizon.py. */
-export function horizon(p: Pack<{ r: number[]; turn: number }>): THREE.Mesh {
+export function horizon(p: Pack<{ r: number[]; turn: number }>, beds = false): THREE.Mesh {
   const { r, turn } = p.meta, n = r.length;
   const pos = new Float32Array(n * turn * 3), col = new Float32Array(n * turn * 3);
   // The aerial already holds shadows and haze of its own; half its contrast is kept, and our sun does the rest.
@@ -29,10 +29,12 @@ export function horizon(p: Pack<{ r: number[]; turn: number }>): THREE.Mesh {
   g.computeVertexNormals();
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, depthFunc: THREE.AlwaysDepth });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uFogNear: shared.uFogNear, uFogSun: shared.uFogSun, uZenith: shared.uZenith, uSunDir: shared.uSunDir });
+    Object.assign(s.uniforms, { uFogNear: shared.uFogNear, uFogSun: shared.uFogSun, uZenith: shared.uZenith, uSunDir: shared.uSunDir, uBeds: { value: beds ? 1 : 0 } });
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vFar;")
       .replace("#include <project_vertex>", "#include <project_vertex>\nvFar=(modelMatrix*vec4(transformed,1.)).xyz; gl_Position.z=min(gl_Position.z,gl_Position.w*.99999);");
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vFar; uniform vec3 uFogNear,uFogSun,uZenith,uSunDir;")
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vFar; uniform vec3 uFogNear,uFogSun,uZenith,uSunDir; uniform float uBeds;\nfloat bed(float y){ float i=floor(y),f=fract(y); return mix(fract(sin(i*12.9)*4375.5),fract(sin((i+1.)*12.9)*4375.5),smoothstep(.3,.7,f)); }")
+      // Rock in level beds: the same layers run around the whole canyon.
+      .replace("#include <color_fragment>", "#include <color_fragment>\nif(uBeds>.5){ vec3 n=normalize(cross(dFdx(vFar),dFdy(vFar))+1e-9); float s=smoothstep(.97,.8,abs(n.y)); diffuseColor.rgb*=1.+s*((bed(vFar.y*.012)-.5)*.5+(bed(vFar.y*.045+7.)-.5)*.42); }")
       .replace("#include <fog_fragment>", `{ vec3 v=vFar-cameraPosition; float d=length(v); v/=d;
         float f=1.-exp(-d*.00006*exp(-max(v.y,0.)*2.));
         vec3 air=mix(mix(uFogNear,uFogSun,pow(max(dot(v,uSunDir),0.),6.)),uZenith,.22*(1.-f)+.02); // the farthest hills take the colour of the sky behind them

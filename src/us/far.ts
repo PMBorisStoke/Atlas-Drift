@@ -37,9 +37,11 @@ export async function skyline(lat: number, lon: number): Promise<Skyline> {
       for (const [e, f] of [[9, 0], [-9, 0], [0, 9], [0, -9], [7, 7], [-7, 7], [7, -7], [-7, -7]]) { const v2 = d[Math.max(0, Math.min(255, b + f)) * 256 + Math.max(0, Math.min(255, a + e))]; if (v2 < 4) { low++; sum += Math.max(-1, v2); } }
       if (low > 5) h[i] = sum / low - (r * r * 0.87) / 12742000 - (r < 1600 ? 1.2 : 0);
     }
-    const wet = p && p.data[t * 4 + 2] > p.data[t * 4] + 16 && p.data[t * 4 + 2] > p.data[t * 4 + 1] + 4;
+    // Shade on a slope is blue in the picture too, but water lies level.
+    const cell = (EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256, level = !d || Math.max(...[-2, 2, -512, 512].map((o) => Math.abs((d[Math.max(0, Math.min(65535, t + o))] ?? d[t]) - d[t]))) < cell * 0.12;
+    const wet = level && p && p.data[t * 4 + 2] > p.data[t * 4] + 16 && p.data[t * 4 + 2] > p.data[t * 4 + 1] + 4;
     if (wet) rgb.set([112, 146, 176], i * 3); // open water mirrors the sky
-    else if (p) for (let c = 0; c < 3; c++) { let s2 = 0; for (const o of [0, 1, 256, 257]) s2 += p.data[(t + o) * 4 + c]; rgb[i * 3 + c] = s2 / 4; } else rgb.set([96, 100, 84], i * 3);
+    else if (p) for (let c = 0; c < 3; c++) { let s2 = 0; for (const o of [0, 1, 256, 257]) s2 += p.data[(t + o) * 4 + c]; rgb[i * 3 + c] = s2 / 4; } if (p && !wet) { const o = i * 3; if (land === "US") { const v = [rgb[o] - 9, rgb[o + 1] - 13, rgb[o + 2] - 24], m = (v[0] + v[1] + v[2]) / 3; for (let c = 0; c < 3; c++) rgb[o + c] = Math.max(0, Math.min(255, (m + (v[c] - m) * 1.3) * 1.12)); } const e = rgb[o + 2] - rgb[o]; if (e > 0) { rgb[o] = Math.min(255, rgb[o] + e * 0.75); rgb[o + 2] -= e * 0.45; } const l = rgb[o] * 0.3 + rgb[o + 1] * 0.59 + rgb[o + 2] * 0.11, g = l < 78 ? 1 + (78 - l) / 110 : 1; for (let c = 0; c < 3; c++) rgb[o + c] = Math.min(255, rgb[o + c] * g); } if (!p) rgb.set([96, 100, 84], i * 3);
   });
   return { r: Float32Array.from(rings), turn, h, rgb };
 }

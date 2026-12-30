@@ -10,6 +10,8 @@ import { horizon } from "../world/horizon";
 import { bakeLamps } from "../world/light";
 import { applyLiveGeyserPlans } from "../world/geysers";
 import { Thermal } from "../world/thermal";
+import { BOULDER, Brush, type Shrub } from "./brush";
+import { bedded } from "./wild";
 import { seasonAt, Trees, type Season, type Tree } from "../world/trees";
 import { lookOfRegion, mildWinter } from "./region";
 import type { Skyline, Towers } from "./far";
@@ -33,6 +35,7 @@ const mercY = (lat: number) => { const s = Math.sin((lat * Math.PI) / 180); retu
 export class Country implements Ground {
   readonly scene = new THREE.Group();
   readonly trees = new Trees();
+  readonly brush = new Brush();
   readonly spots = new Map<string, Spot>();
   /** origin, as fractions of the world map, and metres per unit of it */
   mx = 0; my = 0; span = EARTH;
@@ -56,7 +59,7 @@ export class Country implements Ground {
 
   constructor(private parent: THREE.Scene, private renderer: THREE.WebGLRenderer) {
     for (const w of this.workers) w.onmessage = (e) => { const { id, got, error } = e.data, c = this.calls.get(id); this.calls.delete(id); if (!c) return; if (error) c.no(new Error(error)); else c.ok(got as never); };
-    this.scene.add(this.trees.group, this.signals.group);
+    this.scene.add(this.trees.group, this.brush.group, this.signals.group);
     parent.add(this.scene);
   }
 
@@ -151,7 +154,7 @@ export class Country implements Ground {
       s.free.push(() => b.dispose());
       g.add(o);
     };
-    const ground = skin.soil(p.cover, p.tint, p.size);
+    const ground = skin.soil(p.cover, p.tint, p.size, bedded(this.lat, this.lon));
     s.free.push(ground.free);
     mesh(p.soil, ground.mat); mesh(p.road, skin.road); mesh(p.deck, skin.deck); mesh(p.art, skin.deck); mesh(p.paint, skin.paint, 1);
     s.houses = new Buildings();
@@ -187,13 +190,19 @@ export class Country implements Ground {
 
   private wood(s: Spot): Tree[] {
     const t = s.p!.trees, out: Tree[] = [];
-    for (let i = 0; i < t.length; i += 6) out.push({ x: s.ox + t[i] * s.k, y: t[i + 1], z: s.oz + t[i + 2] * s.k, h: t[i + 3], r: t[i + 4], ever: t[i + 5] === 1, kind: t[i + 5], s: Math.abs(Math.sin(t[i] * 12.9898 + t[i + 2] * 78.233) * 43758.5453) % 1 });
+    for (let i = 0; i < t.length; i += 6) if (t[i + 5] < 10) out.push({ x: s.ox + t[i] * s.k, y: t[i + 1], z: s.oz + t[i + 2] * s.k, h: t[i + 3], r: t[i + 4], ever: t[i + 5] === 1, kind: t[i + 5], s: Math.abs(Math.sin(t[i] * 12.9898 + t[i + 2] * 78.233) * 43758.5453) % 1 });
+    return out;
+  }
+  private low(s: Spot): Shrub[] {
+    const t = s.p!.trees, out: Shrub[] = [];
+    for (let i = 0; i < t.length; i += 6) if (t[i + 5] >= 10) { const k = Math.floor(t[i + 5]); out.push({ x: s.ox + t[i] * s.k, y: t[i + 1], z: s.oz + t[i + 2] * s.k, h: t[i + 3], r: t[i + 4], kind: k, rgb: k === BOULDER ? Math.round((t[i + 5] - k) * 262144) : 0 }); }
     return out;
   }
   private plant(now = false): void {
     if (!now && (!this.woodsDirty || performance.now() - this.woodsAt < 700)) return;
     this.woodsDirty = false; this.woodsAt = performance.now();
     this.trees.replace([...this.spots.values()].flatMap((s) => (s.state === "ready" || s.p ? s.trees : [])));
+    this.brush.replace([...this.spots.values()].flatMap((s) => (s.p ? this.low(s) : [])));
   }
   private placeSignals(): void {
     const all: number[] = [];
@@ -208,7 +217,7 @@ export class Country implements Ground {
     const [lat, lon] = this.latLon(x, z), mx = this.mx, my = this.my;
     try {
       const s = await this.ask<Skyline>("far", lat, lon), n = s.h.length, c = [0, 1, 2].map((k) => Uint8Array.from({ length: n }, (_, i) => Math.max(0, (s.rgb[i * 3 + k] - 12) / 4)));
-      const m = horizon({ meta: { r: [...s.r], turn: s.turn }, arrays: { h: s.h.map((v) => v * 5), r: c[0], g: c[1], b: c[2] } } as never);
+      const m = horizon({ meta: { r: [...s.r], turn: s.turn }, arrays: { h: s.h.map((v) => v * 5), r: c[0], g: c[1], b: c[2] } } as never, bedded(lat, lon));
       const at = this.local(lat, lon);
       m.position.set(at.x, 0, at.z);
       if (this.sky) { this.scene.remove(this.sky); (this.sky as THREE.Mesh).geometry.dispose(); }
@@ -301,7 +310,7 @@ export class Country implements Ground {
     const order = [...this.spots.values()].filter((s) => s.houses).sort((a, b) => gap(a.x, a.y, x, z) - gap(b.x, b.y, x, z));
     for (const s of order) { const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k, before = s.houses!.group.children.length; s.houses!.update(px, pz, budget); if (s.houses!.group.children.length > before) budget = 0; }
     this.plant();
-    this.trees.update(x, z);
+    this.trees.update(x, z); this.brush.update(x, z);
     this.signals.update(x, z);
     this.lamps(x, z);
     this.swap();
@@ -311,7 +320,7 @@ export class Country implements Ground {
     for (const s of this.spots.values()) s.hot?.update();
     for (const s of this.spots.values()) s.houses?.update((x - s.ox) / s.k, (z - s.oz) / s.k, 1e9);
     this.plant(true);
-    this.trees.update(x, z, true);
+    this.trees.update(x, z, true); this.brush.update(x, z, true);
     this.lamps(x, z);
   }
 

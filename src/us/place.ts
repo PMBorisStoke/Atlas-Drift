@@ -32,7 +32,7 @@ export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
   pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[];
-  cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; tint: Uint8Array; seen: boolean;
+  cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; /** shrubs in open country: x and z in pixels, and how dark each is against the ground */ brush: Float32Array | null; tint: Uint8Array; seen: boolean;
 }
 
 const HALF: Record<string, number> = { motorway: 7, trunk: 6.5, primary: 7, secondary: 6.4, tertiary: 5.6, residential: 4.9, unclassified: 4, living_street: 3.6, service: 2.6, unknown: 3.2, busway: 3.6 };
@@ -176,10 +176,11 @@ async function make(x: number, y: number): Promise<Place> {
   }
 
   // Where there are neither buildings nor streets, pale or grey ground is rock and sand, not paving.
-  const lived0 = new Uint8Array(4096), tame = (x: number, z: number) => { const i = Math.floor((x / size) * 64), j = Math.floor((z / size) * 64); for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (i + a >= 0 && j + b >= 0 && i + a < 64 && j + b < 64) lived0[(j + b) * 64 + i + a] = 1; };
+  const lived0 = new Uint8Array(4096), homed = new Uint8Array(4096), tame = (x: number, z: number) => { const i = Math.floor((x / size) * 64), j = Math.floor((z / size) * 64); for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (i + a >= 0 && j + b >= 0 && i + a < 64 && j + b < 64) lived0[(j + b) * 64 + i + a] = 1; };
   for (const q of layer(blocks, "building")) if (q.type === 3) for (let i = 0; i < q.parts[0].length; i += 2) tame(q.parts[0][i] * size, q.parts[0][i + 1] * size);
+  homed.set(lived0);
   for (const r of roads) if (r.paved) { const n = Math.max(1, Math.ceil(r.len / 25)); for (let i = 2; i < r.line.length; i += 2) for (let k = 0; k <= n; k++) tame(r.line[i - 2] + ((r.line[i] - r.line[i - 2]) * k) / n, r.line[i - 1] + ((r.line[i + 1] - r.line[i - 1]) * k) / n); }
-  const { cover, tree: seenTrees, tint } = photo ? sort(photo, roads, size, lived0) : await guess(x, y, size, !!(ways ? ways.dry : /^(desert|southwest)$/.test(regionOf(lat, lon).id)), layer(base, "land_cover"), [...layer(base, "land"), ...layer(base, "land_use")], layer(blocks, "building"), roads, deep);
+  const { cover, tree: seenTrees, tint, brush: low } = photo ? sort(photo, roads, size, lived0, homed) : await guess(x, y, size, !!(ways ? ways.dry : /^(desert|southwest)$/.test(regionOf(lat, lon).id)), layer(base, "land_cover"), [...layer(base, "land"), ...layer(base, "land_use")], layer(blocks, "building"), roads, deep);
   // Abroad crowns come from the map of tree heights, which shadows and green roofs cannot fool.
   // Its edges blur, so between close walls only tall crowns count.
   const packed = high && crowded(layer(blocks, "building")), tree = high ? high.map((v, i) => (v < 90 && v > (packed![((i / PX) >> 4) * 128 + ((i % PX) >> 4)] > 0.2 ? 6 : 2) ? 1 : 0)) : seenTrees;
@@ -316,7 +317,7 @@ async function make(x: number, y: number): Promise<Place> {
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
   walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT; }));
   if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
-  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, cover, tree, high, tint, seen: !!photo };
+  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, cover, tree, high, brush: low, tint, seen: !!photo };
 }
 
 /** Nothing hangs in the air: a raised piece that no other piece reaches up to is taken down to the ground. */
@@ -446,7 +447,7 @@ function squeeze(roads: Road[], houses: House[]): void {
   }
 }
 /** The ground without a photo: what the map calls each patch, and between the patches what is likely from how closely things are built. */
-async function guess(x: number, y: number, size: number, dry: boolean, covers: Feature[], uses: Feature[], blocks: Feature[], roads: Road[], deep: (p: Float64Array) => Float64Array): Promise<{ cover: Uint8Array; tree: null; tint: Uint8Array }> {
+async function guess(x: number, y: number, size: number, dry: boolean, covers: Feature[], uses: Feature[], blocks: Feature[], roads: Road[], deep: (p: Float64Array) => Float64Array): Promise<{ cover: Uint8Array; tree: null; brush: null; tint: Uint8Array }> {
   const N = PX * PX, cover = new Uint8Array(N), s = PX / size, G = 128, bare = dry ? SOIL : GREEN;
   cover.fill(bare);
   const order = (q: Feature) => Number(q.tags["cartography:sort_key"] ?? 0), size2 = (q: Feature) => { let a = 0; for (const l of q.parts) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; return Math.abs(a); };
@@ -464,10 +465,10 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
     const o = (j * 2 * 256 + i * 2) * 4, c = p ? [p.data[o], p.data[o + 1], p.data[o + 2]] : [120, 110, 84], l = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 || 1, want = dry ? 150 : 112, g = (lawns + (green - lawns) * (dry ? 0.35 : 0.8)) / 16, sea = c[2] > c[0] + 14;
     for (let k = 0; k < 3; k++) { const soil = sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (dry ? [6, 0, -4][k] : 0), lawn = (dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
   }
-  return { cover, tree: null, tint };
+  return { cover, tree: null, brush: null, tint };
 }
 /** Sorts every square metre into grass, asphalt, concrete or bare soil by its colour and by how it shines in near infrared. */
-function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], size: number, tame: Uint8Array): { cover: Uint8Array; tree: Uint8Array | null; tint: Uint8Array } {
+function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], size: number, tame: Uint8Array, homed: Uint8Array): { cover: Uint8Array; tree: Uint8Array | null; brush: Float32Array; tint: Uint8Array } {
   const N = PX * PX, tint = new Uint8Array(TINT * TINT * 3);
   const c = photo.rgb.data, q = photo.nir?.data, raw = new Uint8Array(N), tree = new Uint8Array(N), HIDE = 9;
   const sum = new Float32Array(TINT * TINT * 4), f = PX / TINT;
@@ -491,6 +492,7 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], s
     let k = veg > lush ? GREEN : lum < 40 ? HIDE : tan > 0.165 && warm > 13 ? SOIL : lum >= pale || (lum >= pale - 16 && warm > 14) ? CONCRETE : ASPHALT;
     if (b > r + 26 && g > r + 20) k = CONCRETE; // pools and their decks
     if ((k === ASPHALT || k === CONCRETE) && !tame[((((i / PX) | 0) * 64) / PX | 0) * 64 + (((i % PX) * 64) / PX | 0)]) k = SOIL;
+    if (k === GREEN && r >= g - 3 && !tame[((((i / PX) | 0) * 64) / PX | 0) * 64 + (((i % PX) * 64) / PX | 0)]) k = SOIL; // dry grass and brush, not lawn
     raw[i] = k;
     if (veg > lush + 0.03 && lum < shady) tree[i] = 1;
     if ((k === GREEN || k === SOIL) && !tree[i]) { const t = (((i / PX) | 0) / f | 0) * TINT + ((i % PX) / f | 0); sum[t * 4] += r; sum[t * 4 + 1] += g; sum[t * 4 + 2] += b; sum[t * 4 + 3]++; }
@@ -521,8 +523,19 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], s
   const all = n ? [R / n, G / n, B / n] : [110, 112, 84];
   for (let i = 0; i < TINT * TINT; i++) for (let k = 0; k < 3; k++) tint[i * 3 + k] = (sum[i * 4 + k] + all[k] * 60) / (sum[i * 4 + 3] + 60);
   // Take some haze off, by the same measure everywhere so that no seam shows, and give the colours back their strength.
-  for (let i = 0; i < TINT * TINT; i++) { const v = [0, 1, 2].map((k) => Math.max(4, (tint[i * 3 + k] - 20) * 1.16)), l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; for (let k = 0; k < 3; k++) { const q = l > 128 ? (128 + (l - 128) * 0.36) / l : 1; tint[i * 3 + k] = Math.max(0, Math.min(205, (l + (v[k] - l) * (l > 110 ? 1 : 1.25)) * q)); } }
-  return { cover, tree, tint };
+  for (let i = 0; i < TINT * TINT; i++) { const v = [0, 1, 2].map((k) => Math.max(4, (tint[i * 3 + k] - 20) * 1.16)), l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; for (let k = 0; k < 3; k++) { const q = l > 128 ? (128 + (l - 128) * 0.36) / l : 1; tint[i * 3 + k] = Math.max(0, Math.min(205, (l + (v[k] - l) * (l > 110 ? 1 : 1.25)) * q)); }
+    // A mountain's shadow in the picture is not the colour of the rock.
+    const o = i * 3, dark = tint[o] * 0.3 + tint[o + 1] * 0.59 + tint[o + 2] * 0.11, least = 74; if (dark < least) { const g = Math.min(1, (least - dark) / least * 1.6), m = all[0] * 0.3 + all[1] * 0.59 + all[2] * 0.11 || 1; for (let k = 0; k < 3; k++) tint[o + k] = Math.min(205, (tint[o + k] * least / Math.max(6, dark)) * (1 - g) + (all[k] / m) * least * g); } }
+  // Away from streets and houses a small dark dot on lighter ground is a shrub, or a stone and its shadow.
+  const lum = new Uint8Array(N), low: number[] = []; for (let i = 0; i < N; i++) lum[i] = c[i * 4] * 0.3 + c[i * 4 + 1] * 0.59 + c[i * 4 + 2] * 0.11;
+  for (let v = 5; v < PX - 5; v++) for (let u = 5; u < PX - 5; u++) {
+    const i = v * PX + u, l = lum[i];
+    if (homed[((v * 64) / PX | 0) * 64 + ((u * 64) / PX | 0)] || l > lum[i - 1] || l >= lum[i + 1] || l > lum[i - PX] || l >= lum[i + PX] || l < 24) continue;
+    const ring = (lum[i - 4] + lum[i + 4] + lum[i - 4 * PX] + lum[i + 4 * PX] + lum[i - 3 - 3 * PX] + lum[i + 3 - 3 * PX] + lum[i - 3 + 3 * PX] + lum[i + 3 + 3 * PX]) / 8, deep = 1 - l / ring;
+    if (deep < 0.13 || cover[i] !== SOIL && cover[i] !== GREEN || tree[i] && tree[i - 2] && tree[i + 2] && tree[i - 2 * PX] && tree[i + 2 * PX]) continue;
+    low.push(u, v, deep);
+  }
+  return { cover, tree, brush: Float32Array.from(low), tint };
 }
 let scratch: Float32Array | null = null;
 

@@ -13,7 +13,7 @@ export function seasonAt(d: Date): Season {
 
 const NEAR = matchMedia("(pointer: coarse)").matches ? 55 : 80;
 const VARIANTS = 3;
-const ATLAS = 256;
+const ATLAS = matchMedia("(pointer: coarse)").matches ? 192 : 256;
 const MAX = 260;
 
 type Rng = () => number;
@@ -21,7 +21,7 @@ const rng = (seed: number): Rng => { let i = 0; return () => hash(seed, ++i, 77)
 const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 /** Plain coloured triangles. Trees are modelled one unit tall and one in crown radius, then scaled to each measured crown. */
-class Model {
+export class Model {
   pos: number[] = []; nor: number[] = []; col: number[] = []; idx: number[] = [];
   vert(p: THREE.Vector3, n: THREE.Vector3, c: V3, k = 1): number {
     this.pos.push(p.x, p.y, p.z); this.nor.push(n.x, n.y, n.z); this.col.push(c[0] * k, c[1] * k, c[2] * k);
@@ -188,14 +188,9 @@ function pinon(seed: number): THREE.BufferGeometry {
   const r = rng(seed), m = new Model();
   const bark = rgb(["#6a5848", "#5c4c3e", "#746252"][seed % 3]);
   const green = rgb(["#4a5c3a", "#3f5538", "#556644"][seed % 3]);
-  m.tube(v3(0, -0.02, 0), v3(0.01, 0.28, 0), 0.03, 0.02, 6, bark);
-  m.tube(v3(0.01, 0.18, 0), v3(-0.08, 0.4, 0.05), 0.016, 0.01, 5, bark);
-  m.tube(v3(0.01, 0.2, 0), v3(0.09, 0.42, -0.04), 0.015, 0.01, 5, bark);
-  m.blob(v3(0, 0.48, 0), 0.22, 0.16, seed, green);
-  m.blob(v3(-0.1, 0.42, 0.06), 0.14, 0.12, seed + 3, green);
-  m.blob(v3(0.11, 0.44, -0.05), 0.13, 0.11, seed + 7, green);
-  m.blob(v3(0.02, 0.58, 0.02), 0.12, 0.1, seed + 11, green);
-  void r;
+  // Many low stems, green from the ground up.
+  for (let i = 0; i < 4; i++) { const a = i * 1.7 + r(); m.tube(v3(0, -0.02, 0), v3(Math.cos(a) * 0.09, 0.45 + r() * 0.2, Math.sin(a) * 0.09), 0.022, 0.012, 5, bark); }
+  for (let i = 0; i < 7; i++) { const a = i * 2.4 + r(), o = i < 5 ? 0.12 + r() * 0.04 : 0.04; m.blob(v3(Math.cos(a) * o, i < 5 ? 0.3 + r() * 0.16 : 0.56 + (i - 5) * 0.16, Math.sin(a) * o), i < 5 ? 0.15 : 0.13 - (i - 5) * 0.03, i < 5 ? 0.2 : 0.17, seed + i * 3, green); }
   return m.geometry();
 }
 
@@ -215,6 +210,25 @@ function liveOak(seed: number): THREE.BufferGeometry {
     const up = 1 - ((k + 0.5) / 15) * 1.35, side = Math.sqrt(Math.max(0, 1 - up * up)), a = k * 2.4 + r() * 0.5, q = 0.28 + r() * 0.12;
     m.blob(v3(Math.cos(a) * side * 0.64, 0.6 + up * 0.25 + r() * 0.03, Math.sin(a) * side * 0.64), q, q * 0.42, seed + k * 3, greens[k % 3]);
   }
+  return m.geometry();
+}
+
+/** Saguaro: a ribbed column, and with age a few arms that turn up. */
+function saguaro(seed: number): THREE.BufferGeometry {
+  const r = rng(seed), m = new Model(), c = rgb(["#5f7548", "#68794c", "#586d47"][seed % 3]);
+  m.tube(v3(0, -0.02, 0), v3(0, 0.5, 0), 0.04, 0.046, 9, c); m.tube(v3(0, 0.5, 0), v3(0, 0.95, 0), 0.046, 0.036, 9, c); m.tube(v3(0, 0.95, 0), v3(0, 1, 0), 0.036, 0.006, 9, c);
+  for (let i = 0; i < seed % 3 + 1; i++) { const a = i * 2.3 + r(), y = 0.36 + r() * 0.2, o = 0.13 + r() * 0.03, x = Math.cos(a) * o, z = Math.sin(a) * o, t = Math.min(0.96, y + 0.2 + r() * 0.2); m.tube(v3(0, y, 0), v3(x, y + 0.045, z), 0.028, 0.03, 7, c); m.tube(v3(x, y + 0.025, z), v3(x, t, z), 0.031, 0.027, 7, c); m.tube(v3(x, t, z), v3(x, t + 0.03, z), 0.027, 0.004, 7, c); }
+  return m.geometry();
+}
+/** Joshua tree: forking arms, each ending in a ball of daggers. */
+function joshua(seed: number): THREE.BufferGeometry {
+  const r = rng(seed), m = new Model(), bark = rgb("#7d6c57"), leaf = rgb("#6c7a4a"), old = rgb("#9a8a63");
+  const grow = (a: THREE.Vector3, d: THREE.Vector3, len: number, w: number, level: number): void => {
+    const b = a.clone().addScaledVector(d, len); m.tube(a, b, w, w * 0.8, 6, bark);
+    if (level < 3 && (level < 2 || r() < 0.6)) { const n = level === 0 ? 3 : 2, t = r() * 6; for (let i = 0; i < n; i++) { const q = t + (i / n) * 6.28; grow(b, v3(d.x + Math.cos(q) * 0.85, d.y * 0.75 + 0.25, d.z + Math.sin(q) * 0.85).normalize(), len * (0.6 + r() * 0.25), w * 0.76, level + 1); } return; }
+    for (let i = 0; i < 26; i++) { const q = i * 2.4, up = 1 - (i / 25) * 1.7, s = Math.sqrt(Math.max(0.05, 1 - up * up)); m.twig(b, v3(b.x + Math.cos(q) * s * 0.1, b.y + up * 0.1, b.z + Math.sin(q) * s * 0.1), 0.011, q, up < -0.35 ? old : leaf); }
+  };
+  grow(v3(0, -0.02, 0), v3((r() - 0.5) * 0.1, 1, (r() - 0.5) * 0.1).normalize(), 0.38, 0.045, 0);
   return m.geometry();
 }
 
@@ -257,7 +271,7 @@ export class Trees {
     this.mild = mild;
     this.group.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose?.(); });
     this.group.clear();
-    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season, mild)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4))).concat([0, 1, 2].map((v) => liveOak(73 + v * 6)));
+    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season, mild)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4))).concat([0, 1, 2].map((v) => liveOak(73 + v * 6))).concat([0, 1, 2].map((v) => saguaro(72 + v))).concat([0, 1, 2].map((v) => joshua(81 + v * 5)));
     this.photograph(models, season, renderer);
     const mat = dressed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), "tree", (s) => {
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
@@ -308,7 +322,7 @@ export class Trees {
   }
 
   private buildFar(): void {
-    const n = VARIANTS * 5;
+    const n = VARIANTS * 7;
     const quad = new THREE.BufferGeometry();
     quad.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
     quad.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
@@ -409,6 +423,6 @@ export class Trees {
 
 const variant = (t: Tree) => {
   const kind = t.kind ?? (t.ever ? 1 : 0);
-  return Math.floor((t.s ?? hash(Math.round(t.x * 7), Math.round(t.z * 7), 3)) * VARIANTS) + (kind === 4 ? VARIANTS * 4 : kind === 3 ? VARIANTS * 3 : kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
+  return Math.floor((t.s ?? hash(Math.round(t.x * 7), Math.round(t.z * 7), 3)) * VARIANTS) + (kind >= 4 ? VARIANTS * kind : kind === 3 ? VARIANTS * 3 : kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
 };
 const tone = (t: Tree) => 0.82 + 0.34 * (t.s != null ? (t.s * 37) % 1 : hash(Math.round(t.x * 5), Math.round(t.z * 5), 8));

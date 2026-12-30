@@ -12,29 +12,39 @@ const tex = (d: Uint8Array, n: number, mips: boolean) => {
 };
 
 /** Everything that is not street: kerb, sidewalk, footpath, lawn, paving, bare soil or water, sorted per pixel. */
-export function soil(cover: Uint8Array, tint: Uint8Array, size: number): { mat: THREE.Material; free: () => void } {
+export function soil(cover: Uint8Array, tint: Uint8Array, size: number, beds = false): { mat: THREE.Material; free: () => void } {
   const c = tex(cover, Math.sqrt(cover.length / 4), true), t = tex(tint, Math.sqrt(tint.length / 4), false);
   const mat = groundMaterial("us-soil", {
-    uniforms: { uCover: { value: c }, uTint: { value: t }, uSize: { value: size } },
+    uniforms: { uCover: { value: c }, uTint: { value: t }, uSize: { value: size }, uBeds: { value: beds ? 1 : 0 } },
     vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;",
     begin: "vA=a; vP=position.xz;",
     fragment: /* glsl */ `
-varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint; uniform float uSize; float wet;
+varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint; uniform float uSize,uBeds,uTime; float wet,fall;
+vec3 crag(vec3 p,vec3 n,vec3 land,float px){
+  float s=dot(p.xz,normalize(vec2(-n.z,n.x)+1e-4)),lump=vnoise(vec2(s*.05,p.y*.05)),k,b;
+  if(uBeds>.5){ b=p.y+5.*vnoise(p.xz*.012); k=.74+.34*vnoise(vec2(b*.11,3.))+.22*vnoise(vec2(b*.62,s*.006))+(vnoise(vec2(b*2.7,s*.05))-.5)*.3*near(px*2.7); k*=1.-.22*smoothstep(.62,.8,vnoise(vec2(s*.16,p.y*.012+9.)));
+    return land*k*mix(vec3(1.05,.98,.93),vec3(.97,1.,1.04),vnoise(vec2(b*.07,17.))); }
+  b=s+4.*vnoise(p.xy*.03); k=.76+.28*lump+.24*vnoise(vec2(b*.12,p.y*.02))+(vnoise(vec2(b*.7,p.y*.11))-.5)*.34*near(px*.7)+(vnoise(vec2(s*2.3,p.y*1.7))-.5)*.2*near(px*2.3);
+  return land*k; }
 vec3 lay(int k,vec2 m,vec3 land){
   if(k==0) return pattern(11,m,land*vec3(1.2,1.34,.84));
   if(k==1) return pattern(8,m,vec3(.155,.153,.150));
-  if(k==2) return pattern(8,m,vec3(.35,.335,.30))*(1.-.16*line(m.x/3.05,.006,fwidth(m.x)/3.05))*(1.-.16*line(m.y/3.05,.006,fwidth(m.y)/3.05));
+  if(k==2) return pattern(8,m,vec3(.35,.335,.30))*(1.-.16*line(m.x/3.05,.006,PF.x/3.05))*(1.-.16*line(m.y/3.05,.006,PF.y/3.05));
   if(k==3) return pattern(14,m,land*1.08+vec3(.02,.012,.0))*(.84+.2*vnoise(m*.07)+.1*vnoise(m*.45));
   return vec3(.028,.052,.056);
 }`,
     map: /* glsl */ `{
-      vec2 m=vP; float px=max(length(dFdx(m)),length(dFdy(m)));
+      vec2 m=vP; PF=fwidth(m)+1e-5; vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); if(N.y<0.) N=-N; float cliff=smoothstep(.8,.62,N.y); fall=0.; float px=max(length(dFdx(m)),length(dFdy(m)));
       vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12;
       float w[5]; w[1]=c.r; w[2]=c.g; w[3]=c.b; w[4]=c.a; w[0]=max(0.,1.-c.r-c.g-c.b-c.a);
       float top=0.; for(int k=0;k<5;k++) top=max(top,w[k]);
       float soft=clamp(px*1.1,.05,1.),sum=0.; vec3 col=vec3(0.); wet=0.;
-      for(int k=0;k<5;k++){ float s=clamp((w[k]-top)/soft+1.,0.,1.); if(s>.01){ col+=lay(k,m,land)*s; sum+=s; if(k==4) wet=s; } }
+      for(int k=0;k<5;k++){ float s=clamp((w[k]-top)/soft+1.,0.,1.)*min(1.,w[k]*9.); if(s>.01){ col+=lay(k,m,land)*s; sum+=s; if(k==4) wet=s; } }
       col/=sum; wet/=sum;
+      if(cliff>0.) col=mix(col,crag(vWorld,N,land,px),cliff*(1.-wet));
+      // Water on a steep face is a fall: white, and streaming down.
+      fall=wet*smoothstep(.93,.74,N.y);
+      if(fall>0.){ float s=dot(vWorld.xz,normalize(vec2(-N.z,N.x)+1e-4)); col=mix(col,vec3(.78,.83,.86)*(.74+.34*vnoise(vec2(s*2.1,vWorld.y*.22+uTime*2.4))),fall); }
       float e=vA.x,aa=px*.7+.004;
       if(vA.z>.5){
         if(vA.w>-.6){ float g=vA.w>8.?0.:max(vA.w,0.),a0=.17+g,a1=a0+(vA.w>8.?5.:1.55); float s=smoothstep(a0-aa,a0+aa,e)*(1.-smoothstep(a1-aa,a1+aa,e));
@@ -42,7 +52,7 @@ vec3 lay(int k,vec2 m,vec3 land){
         float s=1.-smoothstep(.16-aa,.16+aa,e); col=mix(col,pattern(16,m,vec3(.38,.365,.335)),s);
       } else if(vA.z<.5){ float s=1.-smoothstep(.3,1.3,e+(vnoise(m*1.7)-.5)*.8); col=mix(col,pattern(14,m,land*.55+vec3(.12,.11,.095)),s*.85); }
       diffuseColor.rgb=col; }`,
-    glow: /* glsl */ `if(wet>.01){ vec3 v=normalize(vWorld-cameraPosition); vec2 q=vWorld.xz; float k=exp(-distance(vWorld,cameraPosition)*.01);
+    glow: /* glsl */ `wet*=1.-fall; if(wet>.01){ vec3 v=normalize(vWorld-cameraPosition); vec2 q=vWorld.xz; float k=exp(-distance(vWorld,cameraPosition)*.01);
       vec3 nn=normalize(vec3((vnoise(q*.9)-.5)*.1*k,1.,(vnoise(q*.9+31.)-.5)*.1*k)); vec3 r=reflect(v,nn); r.y=abs(r.y);
       vec3 sky=mix(uFogNear,uZenith,pow(r.y,.5))+uFogSun*pow(max(dot(r,uSunDir),0.),180.)*3.*(1.-uNight);
       totalEmissiveRadiance+=sky*wet*(.06+.94*pow(1.-max(-v.y,0.),4.)); }`,
