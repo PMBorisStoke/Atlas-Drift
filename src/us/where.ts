@@ -29,6 +29,7 @@ export function townName(lat: number, lon: number): string {
   return n.km > 10 + Math.sqrt(n.city.pop) * 0.7 ? `Near ${n.city.name}, ${state}` : `${n.city.name}, ${state}`;
 }
 export function match(text: string, lat: number, lon: number): City[] {
+  if (/\d/.test(text)) return [];
   const q = text.toLowerCase().replace(/[^a-z ]+/g, " ").trim();
   if (q.length < 2) return [];
   const hits = list.filter((c) => { const n = `${c.name} ${STATES[c.state] ?? ""}`.toLowerCase(), m = `${c.name} ${c.state}`.toLowerCase(); return n.startsWith(q) || m.startsWith(q); });

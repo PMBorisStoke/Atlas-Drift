@@ -1,6 +1,7 @@
-import { ASPHALT, CONCRETE, toSegment, within, type House, type Road, type Spot } from "./place";
+import { ASPHALT, CIVIC, CONCRETE, toSegment, within, type House, type Road, type Spot } from "./place";
 import type { Part } from "../world/buildings";
 import { regionOf } from "./region";
+import { paintOf } from "./sculpt";
 
 /** Rough share of houses with one storey only. An estimate by region, not a measurement. */
 const LOW: Record<string, number> = { northeast: 0.2, chicago: 0.3, midwest: 0.42, plains: 0.55, southeast: 0.6, texas: 0.72, florida: 0.75, desert: 0.72, southwest: 0.8, socal: 0.62, norcal: 0.6, pnw: 0.5, mountain: 0.48 };
@@ -11,7 +12,7 @@ const SHED = new Set(["garage", "garages", "shed", "outbuilding", "carport", "fa
 const hash = (s: string, k: number) => { let h = k * 374761393; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
 /** Straight runs only: near-straight corners and stubs shorter than a hand's breadth go. Walls run so that their outside is on the right. */
-function tidy(r: Float64Array): P2[] {
+export function tidy(r: Float64Array): P2[] {
   let p: P2[] = [];
   for (let i = 0; i < r.length; i += 2) { const q = p[p.length - 1]; if (!q || Math.hypot(q[0] - r[i], q[1] - r[i + 1]) > 0.15) p.push([r[i], r[i + 1]]); }
   if (p.length > 2 && Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < 0.15) p.pop();
@@ -79,10 +80,11 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
 
   list.forEach((b, me) => {
     const ring = rings[me], n = ring.length;
-    if (n < 3 || b.kind === "bridge" || b.kind === "bridge_structure" || b.tags.is_underground === true) return;
+    if (n < 3 || b.solid || b.kind === "bridge" || b.kind === "bridge_structure" || b.tags.is_underground === true) return;
     const h1 = (k: number) => hash(b.id, k), own = trade.get(me) ?? [];
     let low = 1e9, high = -1e9;
     for (const [x, z] of ring) { const y = land(x, z); low = Math.min(low, y); high = Math.max(high, y); }
+    if (b.base !== undefined) low = b.base;
     // The nearest named street decides which way a building faces.
     let street: Road | null = null, near = 90, sx = 0, sz = 0;
     for (const r of named) for (let i = 2; i < r.line.length; i += 2) {
@@ -128,7 +130,9 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       const tall = h > 13.5 || (b.floors >= 5);
       if (tall && !b.floors) base.n = Math.max(3, Math.round(h / 3.6));
       if (tall && !church) base.win = glass || (!mat && h > 60 && h1(4) < 0.4) || /office/.test(kind) && h1(4) < 0.5 ? "curtain" : h1(5) < 0.24 && !(lon > -78 && lat > 38) ? "ribbon" : "punched";
-      if (tall && !church && !wc) {
+      const pale = wc ? "" : paintOf("", mat) || (CIVIC.test(kind) || !kind && b.area > 900 && list.some((o) => o.area > 400 && CIVIC.test(o.kind) && Math.hypot(o.cx - b.cx, o.cz - b.cz) < 120) ? "d8d1c1" : "");
+      if (pale && !/brick|glass|wood/.test(mat)) { base.wc = pale; base.mat = "stone"; }
+      else if (tall && !church && !wc) {
         const old = base.win === "punched", c = old ? (lon > -90 && lat > 38 ? ["b8a98f", "8c6a57", "c4b498", "9a8570", "7f5a4a", "ada598", "a57a63", "cbbfa9"] : ["c9bda8", "b5a893", "d3cabb", "a89c8c", "9d7a66"]) : base.win === "curtain" ? ["6f8792", "7f939a", "5e737c", "8a979a", "59666c"] : ["b9b3a6", "a7a59f", "c4bfb3", "8f8a82"];
         base.wc = c[Math.floor(h1(6) * c.length)];
         base.mat = !old ? "concrete" : /^(8c|7f|a5|9d)/.test(base.wc) ? "brick" : "concrete";

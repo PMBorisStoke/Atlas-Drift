@@ -159,7 +159,7 @@ function describe(force = false): void {
     }
   }
   const on = country?.lane(q.x, q.z, q.heading)?.name || (country?.street(q.x, q.z, 30, true)?.name ?? "");
-  menu.setStreet([on, name].filter(Boolean).join(", "));
+  menu.setStreet(on, name);
   try { localStorage.setItem("atlas-last", JSON.stringify({ lat, lon, heading: q.heading, driving })); } catch { /* private browsing */ }
 }
 

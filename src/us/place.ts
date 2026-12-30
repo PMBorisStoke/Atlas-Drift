@@ -12,12 +12,13 @@ export interface Road {
   /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; speed: number;
   /** ends that meet nothing */ loose: [boolean, boolean]; bulb: [number, number];
 }
-export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number }
+export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number; /** the building this is a piece of, and the ground that whole stands on */ own?: string; base?: number; /** drawn as the bare solid it is mapped as */ solid?: boolean }
 export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number }
+export const CIVIC = /government|civic|public|courthouse|capitol|museum|library|monument|memorial|townhall|city_hall|entertainment|cathedral|basilica|theatre|university|triumphal_arch|train_station/;
 /** The way the longest side of an outline runs. */
 function axis(l: Float64Array): number { let best = 0, a = 0; for (let i = 0; i < l.length; i += 2) { const j = (i + 2) % l.length, dx = l[j] - l[i], dz = l[j + 1] - l[i + 1], d = Math.hypot(dx, dz); if (d > best) { best = d; a = Math.atan2(dz, dx); } } return a; }
 /** A tower that carries a bridge: its middle, the way it spans the road, half its width and thickness, top, colour. */
-export interface Pylon { x: number; z: number; ux: number; uz: number; wide: number; thick: number; h: number; stone: boolean; rgb: [number, number, number] }
+export interface Pylon { x: number; z: number; ux: number; uz: number; wide: number; thick: number; h: number; stone: boolean; /** already mapped piece by piece */ done?: boolean; rgb: [number, number, number] }
 /** A main cable from one tower top to the next, or down to the bank: ends, their heights, the height at its lowest point, and the roadway under each end. */
 export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: number; y1: number; low: number; deck0: number; deck1: number; rgb: [number, number, number] }
 export interface Place {
@@ -111,6 +112,33 @@ async function make(x: number, y: number): Promise<Place> {
     if (!/pylon|yes/.test(t["bridge:support"] ?? "")) continue;
     pylons.push({ x: um * c - vm * d, z: um * d + vm * c, ux: across ? c : -d, uz: across ? d : c, wide: (across ? u1 - u0 : v1 - v0) / 2, thick: (across ? v1 - v0 : u1 - u0) / 2, h: Number(q.tags.height), stone, rgb: hex ? [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2) as [number, number, number] : stone ? [0.42, 0.37, 0.29] : [0.3, 0.33, 0.35] });
   }
+  // Some towers are mapped as buildings made of many pieces. Their partner may stand in the next square.
+  const spans = roads.filter((r) => r.bridge && r.rank >= 4), towers = (list: typeof blocks, u: number, v: number) => {
+    const tall = new Map<string, { h: number; a: number; b: number; c: number; d: number; rgb: string }>();
+    for (const q of layer(list, "building_part")) if (Number(q.tags.height) > 0) {
+      const id = String(q.tags.building_id), w = tall.get(id) ?? { h: 0, a: 1e9, b: -1e9, c: 1e9, d: -1e9, rgb: "" }, h = Number(q.tags.height), l = q.parts[0];
+      if (h > w.h) { w.h = h; w.rgb = String(q.tags.facade_color ?? w.rgb); }
+      if (h > 60) for (let i = 0; i < l.length; i += 2) { const X = (l[i] + u) * size, Y = (l[i + 1] + v) * size; w.a = Math.min(w.a, X); w.b = Math.max(w.b, X); w.c = Math.min(w.c, Y); w.d = Math.max(w.d, Y); }
+      tall.set(id, w);
+    }
+    return [...tall.values()].filter((w) => w.h > 90 && w.b - w.a < 60 && w.d - w.c < 60);
+  };
+  if (spans.length) {
+    const add = (list: typeof blocks, u: number, v: number, dir?: [number, number]): [number, number][] => towers(list, u, v).flatMap((w) => {
+      const X = (w.a + w.b) / 2, Y = (w.c + w.d) / 2; let d = dir ?? null;
+      if (!d) for (const r of spans) for (let i = 2; i < r.line.length; i += 2) { const s = toSegment(X, Y, r.line, i); if (s < 16) { const l = Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]) || 1; d = [(r.line[i] - r.line[i - 2]) / l, (r.line[i + 1] - r.line[i - 1]) / l]; } }
+      if (!d || pylons.some((p) => Math.hypot(p.x - X, p.z - Y) < 40)) return [];
+      const wide = (Math.abs(d[1]) * (w.b - w.a) + Math.abs(d[0]) * (w.d - w.c)) / 2, hex = /^#[0-9a-f]{6}$/i.test(w.rgb) ? w.rgb : "#8f979b";
+      pylons.push({ x: X, z: Y, ux: -d[1], uz: d[0], wide, thick: 3, h: w.h, stone: false, done: true, rgb: [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2) as [number, number, number] });
+      return [d];
+    });
+    const own = add(blocks, 0, 0);
+    if (own.length === 1) {
+      const p = pylons[pylons.length - 1], next = new Set<string>();
+      for (const s of [-1, 1]) { const u = Math.floor((p.x + own[0][0] * 1200 * s) / size), v = Math.floor((p.z + own[0][1] * 1200 * s) / size); if (u || v) next.add(`${u},${v}`); }
+      for (const k of next) { const [u, v] = k.split(",").map(Number); add(await vector("buildings", Z, x + u, y + v).catch(() => []), u, v, own[0]); }
+    }
+  }
   if (pylons.length > 1) {
     const big = await bigBook(Z, x, y).catch(() => null), deck = (px: number, pz: number) => (big ? deckNear(big, (x + px / size) / n, (y + pz / size) / n, size * n) : Promise.resolve(null));
     const next = pylons.map(() => 0);
@@ -143,16 +171,28 @@ async function make(x: number, y: number): Promise<Place> {
   const houses: House[] = [];
   const shapes = [...layer(blocks, "building").filter((q) => q.tags.has_parts !== true), ...layer(blocks, "building_part")];
   const whole = layer(blocks, "building").filter((q) => q.tags.has_parts === true);
-  if (!layer(blocks, "building_part").length) shapes.push(...whole);
+  // A building mapped in pieces is drawn from them; the pieces take after the whole where they say nothing themselves.
+  const wholes = new Map<string, { t: Tags; cx: number; cz: number }>(), used = new Set(layer(blocks, "building_part").map((q) => String(q.tags.building_id)));
+  for (const q of whole) {
+    if (!used.has(String(q.tags.id))) { shapes.push(q); continue; }
+    const r = local(q.parts[0]); let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (let i = 0; i < r.length; i += 2) { a = Math.min(a, r[i]); b = Math.max(b, r[i]); c = Math.min(c, r[i + 1]); d = Math.max(d, r[i + 1]); }
+    wholes.set(String(q.tags.id), { t: q.tags, cx: (a + b) / 2, cz: (c + d) / 2 });
+  }
   for (const q of shapes) if (q.type === 3 && !q.tags.is_underground) {
     const ring = local(q.parts[0]);
     let area = 0, cx = 0, cz = 0;
     for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) { const c = ring[j] * ring[i + 1] - ring[i] * ring[j + 1]; area += c; cx += (ring[j] + ring[i]) * c; cz += (ring[j + 1] + ring[i + 1]) * c; }
-    if (Math.abs(area) < 16) continue;
+    const piece = q.tags.has_parts === undefined, home = piece ? wholes.get(String(q.tags.building_id)) : undefined;
+    if (Math.abs(area) < (piece ? 0.6 : 16)) continue;
     cx /= 3 * area; cz /= 3 * area;
+    if (home) { cx = home.cx; cz = home.cz; } // kept together, whichever square they lie in
     if (cx < 0 || cz < 0 || cx >= size || cz >= size) continue; // the neighbouring square draws it
-    const t = q.tags;
-    houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: String(t["@name"] ?? ""), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: q.tags.has_parts === undefined, min: Number(t.min_height) || 0, rank: -1 });
+    const t: Tags = home ? { ...q.tags, class: q.tags.class ?? home.t.class ?? home.t.subtype ?? "", facade_color: q.tags.facade_color ?? home.t.facade_color ?? "", facade_material: q.tags.facade_material ?? (q.tags.facade_color ? "" : home.t.facade_material) ?? "", num_floors: q.tags.num_floors ?? (q.tags.height ? 0 : home.t.num_floors) ?? 0, height: q.tags.height ?? (q.tags.num_floors || home.t.num_floors ? 0 : home.t.height) ?? 0 } : q.tags;
+    if (/^(cabin|hut|shed|garage)$/.test(String(t.class)) && Math.abs(area) > 1600 && !t.height && !t.num_floors) continue; // no cabin is that big: a slip on the map, such as one laid over the Lincoln Memorial's steps
+    const tall = Number(t.height) || Number(t.num_floors) * 3.6 || 0, m2 = Math.abs(area) / 2, rs = String(t.roof_shape ?? "flat");
+    const solid = piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire/.test(rs) && /monument|memorial|tower/.test(String(t.class));
+    houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: String(t["@name"] ?? ""), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
   }
 
   // Mapped heights of houses run metres low in some towns and not in others; their order is right even so.
@@ -281,7 +321,7 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null } | null, roads: Ro
   const all = n ? [R / n, G / n, B / n] : [110, 112, 84];
   for (let i = 0; i < TINT * TINT; i++) for (let k = 0; k < 3; k++) tint[i * 3 + k] = (sum[i * 4 + k] + all[k] * 60) / (sum[i * 4 + 3] + 60);
   // Take some haze off, by the same measure everywhere so that no seam shows, and give the colours back their strength.
-  for (let i = 0; i < TINT * TINT; i++) { const v = [0, 1, 2].map((k) => Math.max(4, (tint[i * 3 + k] - 20) * 1.16)), l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; for (let k = 0; k < 3; k++) tint[i * 3 + k] = Math.max(0, Math.min(205, l + (v[k] - l) * 1.2)); }
+  for (let i = 0; i < TINT * TINT; i++) { const v = [0, 1, 2].map((k) => Math.max(4, (tint[i * 3 + k] - 20) * 1.16)), l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; for (let k = 0; k < 3; k++) { const q = l > 128 ? (128 + (l - 128) * 0.36) / l : 1; tint[i * 3 + k] = Math.max(0, Math.min(205, (l + (v[k] - l) * 1.3) * q)); } }
   return { cover, tree, tint };
 }
 let scratch: Float32Array | null = null;

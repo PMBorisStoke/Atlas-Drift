@@ -8,3 +8,4 @@ python3 tools/buildings.py "$1" "$2"
 python3 tools/nature.py "$1" "$2" & python3 tools/rocks.py "$1" "$2" & python3 tools/fences.py "$1" "$2" & python3 tools/markers.py "$1" "$2" & python3 tools/places.py "$1" "$2" public/data
 wait
 python3 tools/tiles.py "$2" public/data
+python3 -I tools/roofs.py "$1" public/data

@@ -38,6 +38,7 @@ export class Menu {
   private clock: HTMLElement;
   private where: HTMLElement;
   private street: HTMLElement;
+  private town: HTMLElement;
   private coords: HTMLElement;
   private compass: HTMLElement;
   private townName = "";
@@ -82,8 +83,8 @@ export class Menu {
     this.where = document.createElement("output");
     this.where.className = "where";
     this.where.setAttribute("aria-label", "Where you are");
-    this.street = document.createElement("b"); this.coords = document.createElement("span");
-    this.where.append(this.street, this.coords);
+    this.street = document.createElement("b"); this.town = document.createElement("span"); this.coords = document.createElement("span");
+    this.where.append(this.street, this.town, this.coords);
     this.compass = document.createElement("div");
     this.compass.className = "compass";
     this.compass.setAttribute("aria-label", "Compass");
@@ -174,7 +175,7 @@ export class Menu {
     return [...named, ...out].slice(0, 7);
   }
 
-  setStreet(name: string): void { if (this.street.textContent !== name) this.street.textContent = name; }
+  setStreet(street: string, town: string): void { if (this.street.textContent !== street) this.street.textContent = street; if (this.town.textContent !== town) this.town.textContent = town; }
 
   setWhere([lat, lon]: [number, number]): void {
     const text = `${Math.abs(lat).toFixed(5)}° ${lat < 0 ? "S" : "N"}, ${Math.abs(lon).toFixed(5)}° ${lon < 0 ? "W" : "E"}`;

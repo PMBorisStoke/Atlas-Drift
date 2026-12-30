@@ -1,6 +1,7 @@
 import { ground } from "./data";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Pylon, type Cable, type Road, type Spot } from "./place";
-import { homes } from "./homes";
+import { homes, tidy } from "./homes";
+import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
 /** Triangles ready to draw. `a` holds four small numbers per corner whose meaning depends on the sheet. */
@@ -9,7 +10,7 @@ export interface Deck { p: number[]; y: number[] }
 export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
-  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; decks: Deck[];
+  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
   shops: Spot[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
 }
@@ -189,6 +190,11 @@ export async function piece(px: number, py: number): Promise<Piece> {
 
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
   const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), cx: b.cx - ox, cz: b.cz - oz }));
+  const floors = new Map<string, number>();
+  for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, land(Math.max(0, Math.min(size, b.ring[i])), Math.max(0, Math.min(size, b.ring[i + 1])))); floors.set(b.own, y); }
+  for (const b of mine) if (b.own) b.base = floors.get(b.own);
+  const art = new Build();
+  for (const b of mine) if (b.solid) { const r = tidy(b.ring); if (r.length > 2) sculpt(art, b, r, b.base ?? land(b.cx, b.cz)); }
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
   const parts = homes(mine, roads, land, kinds, P.seen, P.lat, lon, shops);
@@ -196,7 +202,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || [15, 15, 25, 30, 35, 40, 55, 65][r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets };
+  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, art: art.idx.length ? art.done() : null, cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets };
 }
 
 const PAD = 3;
@@ -218,10 +224,13 @@ async function still(P: Place, tx: number, ty: number, raw: Float32Array, cx: nu
   if (wet.length < 1200) return;
   wet.sort((a, b) => a - b);
   const low = wet[Math.floor(wet.length * 0.12)], mid = wet[wet.length >> 1];
+  // Tower footings are drawn as towers, not as islands.
+  const base = (top: number) => { const s = P.size / 256; for (const p of P.pylons) for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const u = cx * N + i - PAD, v = cy * N + j - PAD, k = j * wide + i; if (raw[k] > top && Math.hypot(u * s - p.x, v * s - p.z) < p.wide + 45 && [[9, 0], [-9, 0], [0, 9], [0, -9]].filter(([a, b]) => isWet(u + a, v + b)).length > 1) raw[k] = top; } };
   // The sea is surveyed to its bed in places.
-  if (mid < 1.6 && mid > -60 && (mid - low > 1.6 || Math.abs(mid) < 1.6)) { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[j * wide + i] = 0.2; return; }
+  if (mid < 1.6 && mid > -60 && (mid - low > 1.6 || Math.abs(mid) < 1.6)) { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[j * wide + i] = 0.2; base(1.5); return; }
   if (mid - low > 1.6) return;
   for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const k = j * wide + i; if (raw[k] > mid + 0.25 && isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[k] = mid + 0.25; }
+  base(mid + 1.5);
 }
 
 function bilinear(a: Float32Array, w: number, u: number, v: number): number {
@@ -377,7 +386,7 @@ function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: n
     }
   };
   for (const t of pylons) {
-    if (!mine(t.x, t.z)) continue;
+    if (t.done || !mine(t.x, t.z)) continue;
     const ways: [number, number, number][] = [];
     for (const r of list) for (let i = 2; i < r.line.length; i += 2) {
       const ax = r.line[i - 2] - t.x, az = r.line[i - 1] - t.z, bx = r.line[i] - t.x, bz = r.line[i + 1] - t.z, a = -ax * t.uz + az * t.ux, b = -bx * t.uz + bz * t.ux;

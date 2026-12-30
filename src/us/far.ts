@@ -25,6 +25,12 @@ export async function skyline(lat: number, lon: number): Promise<Skyline> {
     const fx = (u % 1) * 256 - 0.5, fy = (v % 1) * 256 - 0.5, a = Math.max(0, Math.min(254, Math.floor(fx))), b = Math.max(0, Math.min(254, Math.floor(fy))), q = Math.max(0, Math.min(1, fx - a)), w = Math.max(0, Math.min(1, fy - b)), t = b * 256 + a;
     // Beyond the sharp ground the land falls away with the curve of the earth, less what the air bends back.
     if (d) h[i] = (d[t] * (1 - q) + d[t + 1] * q) * (1 - w) + (d[t + 256] * (1 - q) + d[t + 257] * q) * w - (r * r * 0.87) / 12742000 - (r < 1600 ? 1.2 : 0);
+    // A lone steep bump with water around it is a bridge tower the survey took for ground.
+    if (d && z === 13 && d[t] > 6) {
+      let low = 0, sum = 0;
+      for (const [e, f] of [[9, 0], [-9, 0], [0, 9], [0, -9], [7, 7], [-7, 7], [7, -7], [-7, -7]]) { const v2 = d[Math.max(0, Math.min(255, b + f)) * 256 + Math.max(0, Math.min(255, a + e))]; if (v2 < 4) { low++; sum += Math.max(-1, v2); } }
+      if (low > 5) h[i] = sum / low - (r * r * 0.87) / 12742000 - (r < 1600 ? 1.2 : 0);
+    }
     if (p) for (let c = 0; c < 3; c++) { let s2 = 0; for (const o of [0, 1, 256, 257]) s2 += p.data[(t + o) * 4 + c]; rgb[i * 3 + c] = s2 / 4; } else rgb.set([96, 100, 84], i * 3);
   });
   return { r: Float32Array.from(rings), turn, h, rgb };

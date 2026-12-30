@@ -24,7 +24,7 @@ vec3 lay(int k,vec2 m,vec3 land){
   if(k==0) return pattern(11,m,land*vec3(1.2,1.34,.84));
   if(k==1) return pattern(8,m,vec3(.155,.153,.150));
   if(k==2) return pattern(8,m,vec3(.35,.335,.30))*(1.-.16*line(m.x/3.05,.006,fwidth(m.x)/3.05))*(1.-.16*line(m.y/3.05,.006,fwidth(m.y)/3.05));
-  if(k==3) return pattern(14,m,land*1.08+vec3(.02,.012,.0));
+  if(k==3) return pattern(14,m,land*1.08+vec3(.02,.012,.0))*(.84+.2*vnoise(m*.07)+.1*vnoise(m*.45));
   return vec3(.028,.052,.056);
 }`,
     map: /* glsl */ `{
