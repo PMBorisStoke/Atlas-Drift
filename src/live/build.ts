@@ -26,6 +26,7 @@ import {
 } from "./geom";
 
 export type Stage = (label: string, frac: number) => void;
+export type SourceReport = (id: string, state: "waiting" | "loading" | "done" | "skipped", detail?: string) => void;
 
 export interface BuiltWorld {
   lat: number; lon: number; base: number; look: "adobe" | "clapboard" | "brick" | "mixed";
@@ -54,7 +55,8 @@ const COL = {
 };
 const LAYER = { asphalt: 8, concrete: 6, grass: 11, plain: 16, gravel: 14, wood: 13 };
 
-export async function buildLive(lat: number, lon: number, stage: Stage, token = mapillaryToken()): Promise<BuiltWorld> {
+export async function buildLive(lat: number, lon: number, stage: Stage, token = mapillaryToken(), report: SourceReport = () => {}): Promise<BuiltWorld> {
+  token = token || mapillaryToken();
   const key = liveKey(lat, lon, token);
   stage("Checking saved tiles", 0.04);
   const hit = await readCache(key);
@@ -66,35 +68,71 @@ export async function buildLive(lat: number, lon: number, stage: Stage, token = 
   const dLat = HALF / 110540, dLon = HALF / (111320 * Math.cos((lat * Math.PI) / 180));
   const west = lon - dLon, east = lon + dLon, south = lat - dLat, north = lat + dLat;
   stage("Fetching map data", 0.08);
+  report("osm", "loading");
   const osm = await fetchOsm(south, west, north, east, (msg) => stage(msg, 0.16));
+  report("osm", "done", `${osm.elements.length} features`);
   stage("Reading streets and buildings", 0.26);
   const parsed = parseOsm(osm, lat, lon);
+  await pause();
 
   const x0 = -HALF, z0 = -HALF, x1 = HALF, z1 = HALF;
   stage("Fetching elevation, footprints and land cover", 0.32);
+  report("elev", "loading");
+  report("footprints", "loading");
+  report("cover", "loading");
+  report("aerial", "loading");
+  report("facade", "loading");
+  report("heights", "loading");
+  report("canopy", "loading");
+  report("places", "loading");
+  if (token) report("mapillary", "loading");
   const [elev, footprints, coverMaps, aerial, facades, overture, canopyH, places, mapillary] = await Promise.all([
     fetchElevation(lat, lon, x0, z0, x1, z1, STEP, (x, z) => {
       const northing = -z, easting = x;
       return [lat + northing / 110540, lon + easting / (111320 * Math.cos((lat * Math.PI) / 180))];
-    }, (d, t) => stage(`Fetching elevation (${d}/${t})`, 0.32 + 0.1 * (d / t))),
-    fetchFootprints(south, west, north, east, (msg) => stage(msg, 0.38)),
-    fetchCover(west, south, east, north).catch(() => ({ land: null, canopy: null, landSrc: null, canopySrc: null })),
-    fetchAerial(west, south, east, north).catch(() => null),
-    fetchFacadeCues(lat, lon).catch(() => ({ cues: [], src: [] })),
+    }, (d, t) => {
+      report("elev", "loading", `${d} of ${t} tiles`);
+      stage(`Fetching elevation: ${d} of ${t} tiles`, 0.32 + 0.1 * (d / t));
+    }).then((grid) => { report("elev", "done", grid.src); return grid; }),
+    fetchFootprints(south, west, north, east, (msg) => stage(msg, 0.38)).then((hit) => {
+      report("footprints", hit.features.length ? "done" : "skipped", hit.features.length ? `${hit.features.length} outlines` : "no outlines");
+      return hit;
+    }),
+    fetchCover(west, south, east, north).catch(() => ({ land: null, canopy: null, landSrc: null, canopySrc: null })).then((maps) => {
+      report("cover", maps.land || maps.canopy ? "done" : "skipped");
+      return maps;
+    }),
+    fetchAerial(west, south, east, north).catch(() => null).then((img) => {
+      report("aerial", img ? "done" : "skipped");
+      return img;
+    }),
+    fetchFacadeCues(lat, lon).catch(() => ({ cues: [], src: [] })).then((cues) => {
+      report("facade", cues.cues.length ? "done" : "skipped");
+      return cues;
+    }),
     withTimeout(fetchOvertureHeights(west, south, east, north), 22000, []).then((hits) => {
+      report("heights", hits.length ? "done" : "skipped", hits.length ? `${hits.length} heights` : "timed out");
       if (hits.length) stage(`Reading building heights (${hits.length})`, 0.44);
       return hits;
     }),
-    withTimeout(fetchCanopyHeight(west, south, east, north), 16000, null).then((map) => {
+    withTimeout(fetchCanopyHeight(west, south, east, north, (d, t) => {
+      report("canopy", "loading", `${d} of ${t} tiles`);
+      stage(`Reading canopy height: ${d} of ${t} tiles`, 0.46);
+    }), 16000, null).then((map) => {
+      report("canopy", map ? "done" : "skipped", map ? map.src : "timed out");
       if (map) stage("Reading canopy height", 0.46);
       return map;
     }),
     withTimeout(fetchOverturePlaces(west, south, east, north), 18000, []).then((hits) => {
+      report("places", hits.length ? "done" : "skipped", hits.length ? `${hits.length} names` : "timed out");
       if (hits.length) stage(`Reading store names (${hits.length})`, 0.45);
       return hits;
     }),
     token
-      ? withTimeout(fetchMapillary(lat, lon, token, west, south, east, north), 16000, { cues: [], marks: [], lamps: [], benches: [] })
+      ? withTimeout(fetchMapillary(lat, lon, token, west, south, east, north), 16000, { cues: [], marks: [], lamps: [], benches: [] }).then((hit) => {
+        report("mapillary", hit.cues.length || hit.marks.length ? "done" : "skipped");
+        return hit;
+      })
       : Promise.resolve({ cues: [], marks: [], lamps: [], benches: [] }),
   ]);
   const added = mergeFootprints(parsed, footprints, lat, lon);
@@ -109,6 +147,7 @@ export async function buildLive(lat: number, lon: number, stage: Stage, token = 
   applyFacadeCues(parsed.buildings, facades.cues, lat, lon, lookOfRegion(lat, lon) === "adobe");
   if (token) applyMapillary(parsed, mapillary, lat, lon, lookOfRegion(lat, lon) === "adobe");
   applyRegionalDefaults(parsed, lat, lon);
+  await pause();
 
   attachFrontageWalks(parsed);
   stage("Building terrain and roads", 0.54);
@@ -118,21 +157,29 @@ export async function buildLive(lat: number, lon: number, stage: Stage, token = 
   seatBuildingPads(parsed, elev, x0, z0);
   seatSprings(parsed, elev, x0, z0);
   gradeDrives(parsed, [], elev, x0, z0);
+  await pause();
   stage("Painting parking lots", 0.64);
   const lots = rasterLots(parsed, elev, x0, z0, roads.drive);
+  await pause();
   stage("Building buildings", 0.72);
   const parts = fitBuildings(parsed, elev, x0, z0, roads, lat, lon);
   stampDrives(parsed, parts);
   gradeDrives(parsed, parts, elev, x0, z0);
+  await pause();
   stage("Placing signs, lamps and trees", 0.82);
   const furniture = await placeFurniture(parsed, roads, elev, x0, z0, parts);
   const trees = placeTrees(parsed, elev, x0, z0, roads, parts, coverMaps, lat, lon, canopyH, aerial?.img ?? null);
   const fences = packFences(parsed);
+  await pause();
   stage("Finalizing scene", 0.92);
   const built = packWorld(lat, lon, elev, parsed, roads, lots, parts, furniture, trees, fences, coverMaps, aerial?.img ?? null);
   await writeCache(key, built);
   stage("Ready", 1);
   return built;
+}
+
+function pause(): Promise<void> {
+  return new Promise((ok) => setTimeout(ok, 0));
 }
 
 function withTimeout<T>(job: Promise<T>, ms: number, fallback: T): Promise<T> {

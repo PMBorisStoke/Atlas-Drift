@@ -48,15 +48,23 @@ async function fetch3dep(
   const url = `${DEP}?bbox=${west},${south},${east},${north}&bboxSR=4326&imageSR=4326&size=${cols},${rows}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image`;
   const buf = await fetchTiff(url, 24000);
   if (!buf) return null;
+  await new Promise((ok) => setTimeout(ok, 0));
   const grid = readFloatTiff(buf, west, south, east, north);
   if (!grid) return null;
   const h = new Float32Array(cols * rows);
   let sum = 0, n = 0, missing = 0;
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const [lat, lon] = toLl(x0 + i * step, z0 + j * step);
-    const v = sampleGrid(grid, lat, lon);
-    if (v == null || !Number.isFinite(v) || v < -400 || v > 9000) { h[j * cols + i] = NaN; missing++; }
-    else { h[j * cols + i] = v; sum += v; n++; }
+  let slice = Date.now();
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const [lat, lon] = toLl(x0 + i * step, z0 + j * step);
+      const v = sampleGrid(grid, lat, lon);
+      if (v == null || !Number.isFinite(v) || v < -400 || v > 9000) { h[j * cols + i] = NaN; missing++; }
+      else { h[j * cols + i] = v; sum += v; n++; }
+    }
+    if (Date.now() - slice > 40) {
+      await new Promise((ok) => setTimeout(ok, 0));
+      slice = Date.now();
+    }
   }
   if (n < cols * rows * 0.85) return null;
   const base = sum / n;

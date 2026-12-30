@@ -187,8 +187,8 @@ async function start(): Promise<void> {
     const [lat, lon] = liveParam.split(",").map(Number);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inUsa(lat, lon)) throw new Error("bad live drop");
     liveDrop = { lat, lon };
-    loadBar.show("United States");
-    built = await buildLive(lat, lon, (label, frac) => loadBar.set(label, frac));
+    loadBar.show("United States", true);
+    built = await buildLive(lat, lon, (label, frac) => loadBar.set(label, frac), undefined, (id, state, detail) => loadBar.source(id, state, detail));
     dest = liveDestination(built);
   } else {
     dest = towns.find((t) => t.id === params.get("town")) ?? GETTYSBURG;
