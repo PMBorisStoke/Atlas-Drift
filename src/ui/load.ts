@@ -111,8 +111,7 @@ export class LoadBar {
     if (stage !== this.stageName) {
       this.stageName = stage;
       this.stageAt = Date.now();
-      const next = sourceFromStage(stage);
-      if (next) this.slowSource = next;
+      this.slowSource = sourceFromStage(stage);
     }
     this.label.hidden = false;
     this.pct.hidden = false;
@@ -127,16 +126,44 @@ export class LoadBar {
   source(id: string, state: SourceState, detail = ""): void {
     this.sourcesBox.hidden = false;
     this.sources.set(id, { state, detail });
-    if (state === "loading") this.slowSource = id;
     this.drawSources();
   }
 
-  async finish(): Promise<void> {
+  async finish(fast = false): Promise<void> {
     this.set("Ready", 1);
-    await new Promise((r) => setTimeout(r, 280));
+    if (!fast) await new Promise((r) => setTimeout(r, 280));
     this.root.classList.add("done");
     document.body.dataset.ready = "1";
+    document.body.dataset.walkable = "1";
     this.stopClock();
+  }
+
+  stream(stage: string, frac: number): void {
+    const f = Math.max(0, Math.min(1, frac));
+    let bar = document.getElementById("stream");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "stream";
+      bar.innerHTML = "<b class=\"pulse\" aria-hidden=\"true\"></b><span></span><em></em><i></i>";
+      document.body.append(bar);
+      this.startClock();
+    }
+    if (stage !== this.stageName) {
+      this.stageName = stage;
+      this.stageAt = Date.now();
+      this.slowSource = sourceFromStage(stage);
+    }
+    bar.hidden = f >= 1;
+    bar.querySelector("span")!.textContent = stage;
+    (bar.querySelector("i") as HTMLElement).style.transform = `scaleX(${f})`;
+    bar.dataset.stage = stage;
+    bar.dataset.progress = String(Math.round(f * 100));
+    document.body.dataset.detailProgress = String(Math.round(f * 100));
+    this.paintClock();
+    if (f >= 1) {
+      document.body.dataset.detail = "1";
+      this.stopClock();
+    }
   }
 
   private startClock(): void {
@@ -154,6 +181,8 @@ export class LoadBar {
     const total = Math.max(0, Math.round((Date.now() - this.started) / 1000));
     const onStage = Date.now() - this.stageAt;
     this.elapsedEl.textContent = `${total}s`;
+    const stream = document.getElementById("stream");
+    if (stream?.querySelector("em")) stream.querySelector("em")!.textContent = `${total}s`;
     const slow = onStage >= 8000;
     const name = SOURCE_SLOW[this.slowSource] || this.stageName.replace(/^Reading |^Fetching |^Streaming /i, "").toLowerCase();
     this.slowEl.hidden = !slow;

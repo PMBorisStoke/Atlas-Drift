@@ -2,9 +2,29 @@
 
 import { inflateZlib, rangeBytes, readCogLevels } from "./tiff";
 
+export interface CanopyGrid {
+  west: number; south: number; east: number; north: number;
+  cols: number; rows: number; h: Float32Array;
+}
+
 export interface CanopyHeightMap {
   src: string;
   sample: (lat: number, lon: number) => number | null;
+  grids: CanopyGrid[];
+}
+
+export function canopyFromGrids(src: string, grids: CanopyGrid[]): CanopyHeightMap {
+  return {
+    src,
+    grids,
+    sample: (lat, lon) => {
+      for (const g of grids) {
+        const v = sampleMosaic(g, lat, lon);
+        if (v != null) return v;
+      }
+      return null;
+    },
+  };
 }
 
 const ROOT = "https://data.source.coop/tge-labs/meta-chm-v2/chm";
@@ -26,22 +46,10 @@ export async function fetchCanopyHeight(
     await pause();
   }
   if (!grids.length) return null;
-  return {
-    src: "Meta/WRI canopy height v2",
-    sample: (lat, lon) => {
-      for (const g of grids) {
-        const v = sampleMosaic(g, lat, lon);
-        if (v != null) return v;
-      }
-      return null;
-    },
-  };
+  return canopyFromGrids("Meta/WRI canopy height v2", grids);
 }
 
-interface Mosaic {
-  west: number; south: number; east: number; north: number;
-  cols: number; rows: number; h: Float32Array;
-}
+type Mosaic = CanopyGrid;
 
 async function readTile(
   url: string, west: number, south: number, east: number, north: number,
@@ -86,7 +94,7 @@ async function readTile(
     const idx = tr * tilesX + tc;
     const off = level.offsets[idx], n = level.counts[idx];
     if (off == null || !n) continue;
-    const raw = await rangeBytes(url, off, off + n - 1, 14000);
+    const raw = await rangeBytes(url, off, off + n - 1, 3000);
     onProgress?.tick();
     if (!raw) { await pause(); continue; }
     const pix = level.compress === 1 ? raw : await inflateZlib(raw);
