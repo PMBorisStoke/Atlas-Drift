@@ -1,7 +1,7 @@
 import { countryAt, countryName } from "./lands";
 
 /** Towns with their state or country, and the best known sights: for naming where the visitor is and searching without a network. */
-export interface City { name: string; state: string; lat: number; lon: number; pop: number; /** two letters, outside the United States */ land?: string; /** what it is, for a sight */ note?: string }
+export interface City { name: string; state: string; lat: number; lon: number; pop: number; /** two letters, outside the United States */ land?: string; /** what it is, for a sight */ note?: string; /** where to stand for it and what to face: latitude and longitude of each */ view?: number[] }
 
 export const STATES: Record<string, string> = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
 
@@ -16,10 +16,12 @@ export function cities(base: string): Promise<City[]> {
     return (list = a);
   }).catch(() => { wait = null; return []; }));
 }
-/** Towns and famous sights of all other countries: [name, country, latitude, longitude, thousands of people, what it is]. */
+/** Towns and famous sights of all other countries: [name, country, latitude, longitude, thousands of people, what it is, where to stand]. */
 export function world(base: string): Promise<City[]> {
-  return (far ??= fetch(`${base}data/world.json`).then((r) => r.json() as Promise<[string, string, number, number, number, string?][]>).then((a) => (abroad = [...abroad, ...a.map(([name, land, lat, lon, pop, note]) => ({ name, state: "", land, lat, lon, pop, note }))])).catch(() => { far = null; return []; }));
+  return (far ??= fetch(`${base}data/world.json`).then((r) => r.json() as Promise<[string, string, number, number, number, string?, number[]?][]>).then((a) => (abroad = [...abroad, ...a.map(([name, land, lat, lon, pop, note, view]) => ({ name, state: "", land, lat, lon, pop, note, view }))])).catch(() => { far = null; return []; }));
 }
+/** The best spot to see a famous sight from, for someone who picked the sight itself. */
+export const viewOf = (lat: number, lon: number): number[] | undefined => abroad.find((c) => c.view && Math.abs(c.lat - lat) < 3e-4 && Math.abs(c.lon - lon) < 3e-4)?.view;
 /** Smaller places read from the map as the visitor comes near. */
 export function learn(more: City[]): void { for (const c of more) if (!abroad.some((o) => !o.note && Math.abs(o.lat - c.lat) < 0.06 && Math.abs(o.lon - c.lon) < 0.06 && o.name === c.name)) abroad.push(c); }
 export const placeOf = (c: City): string => c.note ?? (c.land ? landName(c.land, c.name) : STATES[c.state] ?? c.state);

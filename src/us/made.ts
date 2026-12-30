@@ -1,0 +1,94 @@
+import type { Tags } from "./data";
+
+/** Famous works the map holds only as a point or leaves out, put together from published measurements.
+ *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
+export interface Piece3 { x: number; z: number; w: number; d: number; turn: number; min: number; top: number; rgb: string; n?: number; roof?: string }
+export interface Made { id: string; lat: number; lon: number; name: string; pieces?: Piece3[]; /** drawn by a form of its own in sculpt.ts: name, height, width on the ground, turn in degrees */ form?: [string, number, number, number]; rgb?: string; /** the map's own rough version */ instead?: string[] }
+
+const rad = Math.PI / 180;
+/** Stonehenge as it stands: numbered sarsens (Petrie's numbers) at twelve degree steps from the north-east axis, 4.1 m high, and the horseshoe of trilithons. */
+function henge(): Piece3[] {
+  const out: Piece3[] = [], R = 15.2, axis = 49.9, rgb = "9a978c", at = (deg: number, r: number) => ({ x: Math.sin(deg * rad) * r, z: -Math.cos(deg * rad) * r });
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 10, 11, 16, 21, 22, 23, 27, 28, 29, 30]) { const a = axis + n * 12 - 6; out.push({ ...at(a, R), w: n === 11 ? 1.2 : 2.1, d: 1.1, turn: a, min: 0, top: n === 11 ? 2.6 : 4.1, rgb }); }
+  for (const n of [1, 2, 4, 6, 21, 30]) { const a = axis + n * 12; out.push({ ...at(a, R - 0.1), w: 3.3, d: 1, turn: a, min: 4.1, top: 4.85, rgb }); }
+  for (const [mid, h, up] of [[112, 5.3, 3], [172, 5.7, 3], [229.9, 6.7, 1], [288, 5.7, 3], [348, 5.1, 1]] as const) {
+    const c = at(mid, 6.8), u = [Math.cos(mid * rad), Math.sin(mid * rad)];
+    for (const s of [-1, 1]) if (up & (s < 0 ? 1 : 2)) out.push({ x: c.x + u[0] * s * 1.45, z: c.z + u[1] * s * 1.45, w: 2.2, d: 1.2, turn: mid, min: 0, top: h, rgb });
+    if (up === 3) out.push({ ...c, w: 4.8, d: 1.2, turn: mid, min: h, top: h + 1, rgb });
+  }
+  return out;
+}
+/** Christ the Redeemer: 30 m tall on an 8 m pedestal, arms 28 m from hand to hand, facing east over the bay. */
+const christ = (): Piece3[] => {
+  const rgb = "d9d6cb", b = (x: number, z: number, w: number, d: number, min: number, top: number, n = 4, roof?: string, c = rgb): Piece3 => ({ x, z, w, d, turn: 84, min, top, rgb: c, n, roof });
+  return [b(0, 0, 9, 9, 0, 8, 4, undefined, "5d5a55"), b(0, 0, 7.6, 6.6, 8, 14, 8), b(0, 0, 6.8, 5.8, 14, 21, 8), b(0, 0, 6.6, 5.2, 21, 27.5, 8), b(0, 0, 7.6, 4.4, 27.5, 33.4, 8),
+    b(0, 0, 28, 2.1, 30.6, 32.6), b(0, 0, 18, 2.8, 28.6, 32.8), b(0, 0, 11, 3.4, 26.5, 33), b(0, 0, 1.9, 1.9, 33.4, 34.4, 8), b(0, 0, 3, 3.3, 34.3, 38, 10, "dome")];
+};
+/** New York New York's Statue of Liberty: 46 m from the street to the torch. */
+function liberty(): Piece3[] {
+  const g = "7fa898", t = "cdbb98", b = (x: number, z: number, w: number, d: number, min: number, top: number, n = 4, rgb = g, roof?: string): Piece3 => ({ x, z, w, d, turn: 0, min, top, rgb, n, roof });
+  return [b(0, 0, 13, 13, 0, 5, 4, t), b(0, 0, 9, 9, 5, 15, 4, t), b(0, 0, 10, 10, 15, 16, 4, t), b(0, 0, 6.4, 6.8, 16, 23, 10), b(0, 0, 5.6, 6.2, 23, 30, 10), b(0, 0, 4.4, 5.6, 30, 34.6, 10), b(0, 0, 1.5, 1.5, 34.6, 35.4, 8), b(0, 0, 2.5, 2.4, 35.2, 38.4, 10, g, "dome"), b(0, 0, 3.6, 3.6, 37.3, 37.8, 12),
+    b(0.3, 2.6, 1.5, 1.5, 32.5, 37, 8), b(0.3, 3, 1.2, 1.2, 37, 42.4, 8), b(0.3, 3, 2, 2, 42.4, 43, 10), b(0.3, 3, 1.1, 1.1, 43, 46, 8, "d9b04a", "dome"), b(1.6, -2.4, 1.2, 3, 27, 31, 4)];
+}
+/** The Welcome to Fabulous Las Vegas sign: 7.6 m tall, a stretched diamond on two posts under a red star. */
+function welcome(): Piece3[] {
+  const b = (x: number, w: number, d: number, min: number, top: number, rgb: string, n = 4): Piece3 => ({ x, z: 0, w, d, turn: 0, min, top, rgb, n });
+  return [b(-2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(0, 4.6, 0.42, 2.1, 2.7, "e8c23c"), b(0, 6, 0.42, 2.7, 3.3, "f2efe6"), b(0, 7.2, 0.42, 3.3, 3.9, "f2efe6"), b(0, 7.8, 0.44, 3.9, 4.6, "c5352c"), b(0, 7.2, 0.42, 4.6, 5.2, "f2efe6"), b(0, 6, 0.42, 5.2, 5.8, "f2efe6"), b(0, 4.6, 0.42, 5.8, 6.3, "e8c23c"), b(0, 1.5, 0.4, 6.3, 7.6, "d23a2e", 8)];
+}
+export const MADE: Made[] = [
+  { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge() },
+  { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ() },
+  { id: "eiffel", lat: 48.85826, lon: 2.2945, name: "Eiffel Tower", form: ["eiffel", 330, 125, 45], rgb: "7a6650", instead: ["930b868b-1163-4f10-b7ee-d3e3bf82bf7a"] },
+  { id: "eiffel-vegas", lat: 36.112454, lon: -115.17218, name: "Eiffel Tower", form: ["eiffel", 164.6, 62, 45], rgb: "7d6a52", instead: ["c10ba3b7-d94b-460e-a7c0-bf0ff38bb651"] },
+  { id: "strat", lat: 36.1474, lon: -115.15552, name: "The Strat", form: ["strat", 350.2, 50, 0], rgb: "d8d2c6", instead: ["d7a1dd64-2498-461b-99c2-a71bf352df89"] },
+  { id: "highroller", lat: 36.117402, lon: -115.168127, name: "High Roller", form: ["wheel", 167.6, 158.5, 0], rgb: "e4e6e8" },
+  { id: "londoneye", lat: 51.50332, lon: -0.11955, name: "London Eye", form: ["wheel", 135, 120, 3], rgb: "eceeef" },
+  { id: "liberty-vegas", lat: 36.10116, lon: -115.17337, name: "Statue of Liberty", pieces: liberty() },
+  { id: "welcome", lat: 36.08205, lon: -115.17278, name: "Welcome to Fabulous Las Vegas", pieces: welcome() },
+];
+/** Outline of one piece, in metres from the anchor. */
+export function outline(p: Piece3): [number, number][] {
+  const n = p.n ?? 4, c = Math.cos(p.turn * rad), s = Math.sin(p.turn * rad);
+  return Array.from({ length: n }, (_, i) => { const a = ((i + 0.5) / n) * Math.PI * 2, k = n === 4 ? Math.SQRT1_2 : 0.5, u = Math.cos(a) * p.w * k, v = Math.sin(a) * p.d * k; return [p.x + u * c - v * s, p.z + u * s + v * c] as [number, number]; });
+}
+
+/** Cities that lie in ruins: walls stand to about this height, and nothing has a roof. */
+const FALLEN: [number, number, number, number][] = [
+  [40.7505, 14.4885, 900, 3.2], [40.806, 14.3478, 170, 6], [41.7545, 12.29, 800, 2.6], [41.8923, 12.4853, 190, 2.4], [41.8888, 12.4872, 240, 3], [-13.1635, -72.5452, 380, 2.6], [25.719, 32.6585, 420, 5],
+  [31.3156, 35.3537, 380, 2], [37.94, 27.3412, 900, 1.6], [38.4822, 22.501, 260, 1.2], [37.638, 21.6302, 300, 1.2], [32.8808, 35.5752, 90, 1.4], [32.4995, 35.503, 600, 2.5], [32.5, 34.8915, 500, 1.6], [35.2979, 25.1631, 110, 2.4],
+];
+export const fallen = (lat: number, lon: number): number => { for (const [a, b, r, h] of FALLEN) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return h; return 0; };
+/** Colour of walls and roofs in places built to one scheme. */
+const SCHEME: [number, number, number, Tags][] = [
+  // The Forbidden City: vermilion halls under yellow glazed tiles.
+  [39.9163, 116.3907, 640, { facade_color: "#8e3b2c", roof_color: "#c99a3a" }],
+  // Senso-ji and its gates: vermilion timber under grey tiles.
+  [35.7143, 139.7966, 120, { facade_color: "#a63c2c", roof_color: "#6a6d70" }],
+];
+export const scheme = (lat: number, lon: number): Tags | null => { for (const [a, b, r, t] of SCHEME) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return t; return null; };
+/** What the walls of well known buildings are made of, where the map does not say or gives a sign painter's colour: first part of the map's id, colour, material, roof, height, roof form. */
+const DRESS: Record<string, [string, string, string?, number?, string?]> = {
+  // Las Vegas Strip, south to north.
+  "ccbb8f18": ["b8924a", "glass"], "439611b0": ["b8924a", "glass"], "44cd2acc": ["e6e2da", "stucco"], "54bd64fb": ["e6e2da", "stucco"], "2a242127": ["1f6b50", "glass"], "ac1f7907": ["1f6b50", "glass"],
+  "a37eefff": ["7f98a3", "glass"], "d7b83b1d": ["7f98a3", "glass"], "63a30aeb": ["7f98a3", "glass"], "77697833": ["7f98a3", "glass"], "4a3072ad": ["7f98a3", "glass"], "116e5f4e": ["6e7f86", "glass"], "27c2e870": ["6e7f86", "glass"], "701f0e84": ["6e7f86", "glass"],
+  "cdfaece5": ["8b9aa0", "glass"], "4e242825": ["bfa858", "glass"], "cf4b1dca": ["bfa858", "glass"], "0ea8a893": ["6b8796", "glass"], "ff0bc90c": ["6b8796", "glass"], "3a77254a": ["cdbfa8", "stucco"], "b7954735": ["d9ccb0", "stucco", "5c6f7e"],
+  "8c869b37": ["dccdac", "stucco"], "bc559cff": ["dccdac", "stucco"], "32c15782": ["dccdac", "stucco"], "db4347aa": ["dccdac", "stucco"], "7a758c27": ["e8e2d4", "stucco"], "cd2609aa": ["e8e2d4", "stucco"], "db9b4937": ["e8e2d4", "stucco"], "0e46b94e": ["e8e2d4", "stucco"], "a4d609e9": ["e8e2d4", "stucco"], "7d94cb45": ["e8e2d4", "stucco"], "e8e044cb": ["e8e2d4", "stucco"],
+  "806e178e": ["d9b8a8", "stucco"], "27ef9622": ["d9b8a8", "stucco"], "8e0bd4a0": ["cfc2ab", "stucco"], "3047a565": ["dcd8d0", "stucco"], "b3e9a580": ["b9ac98", "stucco"], "38e29ccf": ["b9ac98", "stucco"],
+  "181a8cb8": ["b5654a", "brick", "5f8a74", 96, "pyramidal"], "91f655d5": ["dccba6", "stucco"], "1bfaf88e": ["c2a052", "glass"], "8b3605fc": ["c98f7a", "stucco"], "15c05719": ["6a4630", "glass"], "516e1050": ["6a4630", "glass"], "2db2f59e": ["c9a54a", "glass"], "c3d8b802": ["8c3a2c", "glass"],
+  "38e5430e": ["2f5f93", "glass"], "6f13a4a0": ["d8d2c8", "stucco"], "41bb59b3": ["d8d2c8", "stucco"], "8083e454": ["d58fa2", "glass", "d58fa2", 40], "fa1b9f3a": ["d6c7ab", "stucco"], "579c1e8d": ["2c3448", "", "2c3448"],
+};
+export function dress(t: Tags): void {
+  const d = DRESS[String(t.id).slice(0, 8)];
+  if (!d) return;
+  t.facade_color = `#${d[0]}`; if (d[1]) t.facade_material = d[1]; if (d[2]) t.roof_color = `#${d[2]}`; if (d[3]) t.height = d[3];
+  if (d[4]) { t.roof_shape = d[4]; t.roof_height = 16; }
+}
+
+/** Sydney Opera House: shells by hall as [distance along the axis of the rear, the feet and the tip, half width at the feet, height], in metres; the axis starts and points as given. */
+export const SHELLS: Record<string, { foot: [number, number, number, number][]; halls: { x: number; z: number; dir: number; list: [number, number, number, number, number][] }[] }> = {
+  "50aedfbd-7dfc-4ab7-89a6-f9f4ea7cd58e": { foot: [], halls: [
+    { x: -13.5, z: -10, dir: 2, list: [[56, 66, 88, 17, 40], [36, 46, 66, 23, 63], [2, 24, 44, 25, 50], [4, -10, -36, 21, 41]] },
+    { x: 38, z: -8, dir: 14, list: [[44, 53, 72, 13, 33], [27, 36, 53, 18, 51], [1, 18, 35, 20, 41], [3, -8, -29, 17, 33]] },
+    { x: -44, z: 44, dir: 12, list: [[-2, 5, 15, 9, 20], [2, -4, -13, 8, 17]] },
+  ] },
+};

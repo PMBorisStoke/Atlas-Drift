@@ -20,7 +20,7 @@ import { World } from "./world/world";
 import { Country } from "./us/country";
 import { find, sights, villages } from "./us/sights";
 import { hand, setHand } from "./world/lanes";
-import { cities, learn, match, placeOf, townName, world } from "./us/where";
+import { cities, learn, match, placeOf, townName, viewOf, world } from "./us/where";
 import { atlas, countryAt, mph, tzAt } from "./us/lands";
 
 const base = import.meta.env.BASE_URL, params = new URLSearchParams(location.search), still = params.has("still");
@@ -93,6 +93,8 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
   busy = true;
   await Promise.all([cities(base), atlas()]);
   if (countryAt(lat, lon) !== "US") await world(base);
+  const spot = how.exact || how.heading !== undefined || how.drive ? undefined : viewOf(lat, lon);
+  if (spot) { how = { ...how, heading: Math.atan2((spot[3] - spot[1]) * Math.cos((lat * Math.PI) / 180), spot[2] - spot[0]), exact: true, drive: false }; [lat, lon] = spot; }
   const home = inHome(lat, lon);
   try {
     if (home) {

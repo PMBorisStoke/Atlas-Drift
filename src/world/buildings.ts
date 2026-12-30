@@ -67,6 +67,8 @@ export class Buildings {
     this.chunks = [];
   }
   /** Whether all that is close has been drawn. */
+  /** Whether every building is up in one form or the other. */
+  get up(): boolean { return this.chunks.every((c) => c.near || c.far); }
   done(x: number, z: number): boolean { return this.chunks.every((c) => c.near || c.far && Math.hypot(c.x - x, c.z - z) - c.r >= NEAR); }
 
   addTile(parts: Part[]): Solid[] {
@@ -341,7 +343,7 @@ function style(s: Solid): Look {
   const sampled = !GETTYSBURG && s.part.wc && usableWall(`#${s.part.wc}`) ? `#${s.part.wc}` : "";
   const wall = GETTYSBURG
     ? (adobe ? finish(Mat.Plaster, plaster) : brick ? painted ? finish(Mat.PaintedBrick, pick(["#e2ddcf", "#c9b9a0", "#a7a89c"], h(3))) : finish(Mat.Brick, pick(BRICKS, h(3))) : LOOK === "clapboard" || h(4) < 0.12 ? finish(LOOK === "clapboard" ? Mat.Clapboard : Mat.Plaster, LOOK === "clapboard" ? pick(SIDING, h(3)) : "#d5ccb8") : finish(Mat.Clapboard, pick(SIDING, h(3))))
-    : glass ? finish(Mat.Plain, sampled || "#8aa0aa")
+    : glass ? finish(Mat.Plain, sampled || (s.part.wc && !usableWall(`#${s.part.wc}`) && parseInt(s.part.wc, 16) < 0x555555 ? "#2d343a" : "#8aa0aa"))
     : metal ? finish(Mat.Seam, sampled || "#8a8d8c")
     : concrete ? finish(Mat.Concrete, sampled || "#b0aaa0")
     : adobe && !glass || mat.includes("stucco") || mat.includes("adobe") || mat.includes("plaster") ? finish(Mat.Plaster, sampled || plaster)

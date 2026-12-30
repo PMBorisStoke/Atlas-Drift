@@ -1,5 +1,8 @@
 import { EARTH, far, ground } from "./data";
-import { place } from "./place";
+import { CUT, place, type House } from "./place";
+import { Build, type Sheet } from "./piece";
+import { paintOf, sculpt } from "./sculpt";
+import { tidy } from "./homes";
 import { atlas, countryAt } from "./lands";
 
 export interface Skyline { r: Float32Array; turn: number; h: Float32Array; rgb: Uint8Array }
@@ -42,11 +45,13 @@ export async function skyline(lat: number, lon: number): Promise<Skyline> {
 }
 
 /** Plain shapes for everything tall in a square of two kilometres, seen from beyond the streets around you. */
-export interface Towers { x: number; y: number; size: number; ring: Float32Array; at: Uint32Array; y0: Float32Array; h: Float32Array; col: Uint8Array; /** comes to a point */ peak: Uint8Array }
+export interface Towers { x: number; y: number; size: number; ring: Float32Array; at: Uint32Array; y0: Float32Array; h: Float32Array; col: Uint8Array; /** the square of streets each one stands in, counted across and down */ cell: Uint8Array; /** landmarks in their own shape, and where each ends in the list of corners */ art: Sheet | null; ends: Uint32Array; homes: Uint8Array }
 export async function towers(x: number, y: number): Promise<Towers> {
-  const p = await place(x, y), list = p.houses.filter((b) => b.h > 24 && !b.yards), h = await ground(14, x, y), ring: number[] = [], at = [0];
-  const y0 = list.map((b) => h[Math.min(255, Math.floor((b.cz / p.size) * 256)) * 256 + Math.min(255, Math.floor((b.cx / p.size) * 256))]);
+  const p = await place(x, y), tall = p.houses.filter((b) => b.h > 24 || b.own && b.solid && b.h > 12), g = await ground(14, x, y), ring: number[] = [], at = [0];
+  const lie = (b: House) => g[Math.min(255, Math.max(0, Math.floor((b.cz / p.size) * 256))) * 256 + Math.min(255, Math.max(0, Math.floor((b.cx / p.size) * 256)))], cell = (b: House) => Math.floor((b.cz / p.size) * CUT) * CUT + Math.floor((b.cx / p.size) * CUT);
+  const list = tall.filter((b) => !b.solid && !b.yards), solids = tall.filter((b) => b.solid && b.cx >= 0 && b.cz >= 0 && b.cx < p.size && b.cz < p.size), art = new Build(), ends: number[] = [];
   for (const b of list) { for (const v of b.ring) ring.push(v); at.push(ring.length); }
-  const n = (s: string) => (s ? parseInt(s, 16) : 0x8a857c);
-  return { x, y, peak: Uint8Array.from(list.map((b) => (b.tags.roof_shape === "pyramidal" && Number(b.tags.roof_height) > b.h * 0.8 ? 1 : 0))), size: p.size, ring: Float32Array.from(ring), at: Uint32Array.from(at), y0: Float32Array.from(y0), h: Float32Array.from(list.map((b) => b.h)), col: Uint8Array.from(list.flatMap((b) => { const c = n(b.roof); return [c >> 16, (c >> 8) & 255, c & 255]; })) };
+  for (const b of solids) { const r = tidy(b.ring); if (r.length > 2) sculpt(art, b, r, lie(b)); ends.push(art.idx.length); }
+  const n = (b: House) => { const s = paintOf(b.tags.facade_color, b.tags.facade_material) || b.roof; return s ? parseInt(s, 16) : 0x8a857c; };
+  return { x, y, size: p.size, ring: Float32Array.from(ring), at: Uint32Array.from(at), y0: Float32Array.from(list.map((b) => lie(b) + (b.min > 3 ? b.min + 3 : 0))), h: Float32Array.from(list.map((b) => b.h - (b.min > 3 ? b.min + 3 : 0))), col: Uint8Array.from(list.flatMap((b) => { const c = n(b); return [c >> 16, (c >> 8) & 255, c & 255]; })), cell: Uint8Array.from(list.map(cell)), art: art.idx.length ? art.done() : null, ends: Uint32Array.from(ends), homes: Uint8Array.from(solids.map(cell)) };
 }

@@ -46,7 +46,8 @@ export class Country implements Ground {
   private signals = new Signals();
   private sky: THREE.Object3D | null = null;
   private skyAt = { x: 1e9, z: 1e9, busy: false };
-  private farTowers = new Map<string, THREE.Mesh | null>();
+  private farTowers = new Map<string, THREE.Group | null>();
+  /** streets that are up, as last seen */ private upNow = "";
   private season: Season | null = null;
   private woodsDirty = false;
   private woodsAt = 0;
@@ -117,7 +118,7 @@ export class Country implements Ground {
   clear(): void {
     for (const s of this.spots.values()) this.drop(s);
     this.spots.clear();
-    for (const t of this.farTowers.values()) if (t) { this.scene.remove(t); t.geometry.dispose(); }
+    for (const t of this.farTowers.values()) if (t) this.fell(t);
     this.farTowers.clear();
     if (this.sky) this.scene.remove(this.sky);
     this.sky = null; this.skyAt = { x: 1e9, z: 1e9, busy: false };
@@ -144,11 +145,7 @@ export class Country implements Ground {
     this.seat(s);
     const mesh = (q: Sheet | null, m: THREE.Material, order = 0) => {
       if (!q || !q.idx.length) return;
-      const b = new THREE.BufferGeometry();
-      b.setAttribute("position", new THREE.BufferAttribute(q.pos, 3));
-      b.setAttribute("normal", new THREE.BufferAttribute(q.nor, 3, true));
-      b.setAttribute("a", new THREE.BufferAttribute(q.a, 4));
-      b.setIndex(new THREE.BufferAttribute(q.idx, 1));
+      const b = sheet(q);
       const o = new THREE.Mesh(b, m);
       o.receiveShadow = true; o.renderOrder = order; o.castShadow = m === skin.deck;
       s.free.push(() => b.dispose());
@@ -222,7 +219,7 @@ export class Country implements Ground {
   }
   private async tall(x: number, z: number): Promise<void> {
     const n = COUNT / 4, u = Math.floor((this.mx + x / this.span) * n), v = Math.floor((this.my + z / this.span) * n);
-    for (const [k, t] of this.farTowers) { const [a, b] = k.split("/").map(Number); if (Math.max(Math.abs(a - u), Math.abs(b - v)) > 2) { if (t) { this.scene.remove(t); t.geometry.dispose(); } this.farTowers.delete(k); } }
+    for (const [k, t] of this.farTowers) { const [a, b] = k.split("/").map(Number); if (Math.max(Math.abs(a - u), Math.abs(b - v)) > 2) { if (t) this.fell(t); this.farTowers.delete(k); } }
     if (PHONE && Math.abs(this.busy) > 0) return;
     for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
       const key = `${u + a}/${v + b}`;
@@ -231,16 +228,12 @@ export class Country implements Ground {
       try {
         const t = await this.ask<Towers>("towers", u + a, v + b);
         if (this.farTowers.get(key) !== null) return;
-        if (!t.h.length) return;
-        const k = this.span / n / t.size, m = new MeshBuilder();
+        if (!t.h.length && !t.art) return;
+        const k = this.span / n / t.size, m = new MeshBuilder(), ends: number[] = [];
         for (let i = 0; i < t.h.length; i++) {
+          if (i) ends.push(m.idx.length);
           const r = t.ring.subarray(t.at[i], t.at[i + 1]), y0 = t.y0[i] - 3, y1 = t.y0[i] + t.h[i] - 1.5, hex = `#${[0, 1, 2].map((c) => Math.round(t.col[i * 3 + c] * 0.7 + 50).toString(16).padStart(2, "0")).join("")}`, f = finish(i % 3 ? Mat.Punched : Mat.Curtain, hex), top = finish(Mat.Plain, hex);
           let turn = 0; for (let j = 0; j < r.length; j += 2) turn += r[j] * r[(j + 3) % r.length] - r[(j + 2) % r.length] * r[j + 1];
-          if (t.peak[i]) {
-            let cx = 0, cz = 0; for (let j = 0; j < r.length; j += 2) { cx += (r[j] * 2) / r.length; cz += (r[j + 1] * 2) / r.length; }
-            for (let j = 0; j < r.length; j += 2) { const e = (j + 2) % r.length, a = turn > 0 ? e : j, c = turn > 0 ? j : e; m.quad([r[a], y0 - 9, r[a + 1]], [r[c], y0 - 9, r[c + 1]], [cx, y1, cz], [cx, y1, cz], top); }
-            continue;
-          }
           for (let j = 0; j < r.length; j += 2) {
             const e = (j + 2) % r.length, A: [number, number] = turn > 0 ? [r[e], r[e + 1]] : [r[j], r[j + 1]], B: [number, number] = turn > 0 ? [r[j], r[j + 1]] : [r[e], r[e + 1]], w = Math.hypot(A[0] - B[0], A[1] - B[1]);
             if (w < 1) continue;
@@ -251,16 +244,34 @@ export class Country implements Ground {
           for (const q of pts) m.vert([q.x, y1, q.y], [0, 1, 0], q.x, q.y, top);
           for (const [a1, b1, c1] of THREE.ShapeUtils.triangulateShape(pts, [])) { const P = pts[a1], Q = pts[b1], R = pts[c1]; if ((Q.x - P.x) * (R.y - P.y) - (R.x - P.x) * (Q.y - P.y) < 0) m.idx.push(base + a1, base + b1, base + c1); else m.idx.push(base + a1, base + c1, base + b1); }
         }
-        const mesh = new THREE.Mesh(m.geometry(), (this.block ??= farMaterial()));
-        mesh.position.set(((u + a) / n - this.mx) * this.span, 0, ((v + b) / n - this.my) * this.span);
-        mesh.scale.set(k, 1, k);
-        this.farTowers.set(key, mesh);
-        this.scene.add(mesh);
+        ends.push(m.idx.length);
+        const g = new THREE.Group(), add = (geo: THREE.BufferGeometry, mat: THREE.Material, ends: ArrayLike<number>, cells: Uint8Array) => { const o = new THREE.Mesh(geo, mat); o.userData = { all: geo.index!.array.slice(), ends, cells, u: (u + a) * 4, v: (v + b) * 4 }; g.add(o); };
+        if (t.h.length) add(m.geometry(), (this.block ??= surfaceMaterial()), ends, t.cell);
+        if (t.art) add(sheet(t.art), skin.deck, t.ends, t.homes);
+        g.position.set(((u + a) / n - this.mx) * this.span, 0, ((v + b) / n - this.my) * this.span);
+        g.scale.set(k, 1, k);
+        this.farTowers.set(key, g);
+        this.scene.add(g);
+        this.upNow = "";
       } catch { this.farTowers.delete(key); }
       return;
     }
   }
   private block: THREE.Material | null = null;
+  private fell(g: THREE.Group): void { this.scene.remove(g); for (const o of g.children) (o as THREE.Mesh).geometry.dispose(); }
+  /** A distant shape goes once the building itself is up, and never before. */
+  private swap(): void {
+    const up = new Set<string>(); for (const [k, s] of this.spots) if (s.houses?.up) up.add(k);
+    const now = [...up].join(" ");
+    if (now === this.upNow) return;
+    this.upNow = now;
+    for (const g of this.farTowers.values()) for (const o of g?.children ?? []) {
+      const { all, ends, cells, u, v } = o.userData as { all: Uint32Array; ends: ArrayLike<number>; cells: Uint8Array; u: number; v: number }, geo = (o as THREE.Mesh).geometry, idx = geo.index!, out = idx.array as Uint32Array;
+      let n = 0;
+      for (let i = 0; i < ends.length; i++) if (!up.has(`${u + (cells[i] % 4)}/${v + (cells[i] >> 2)}`)) { const p = all.subarray(i ? ends[i - 1] : 0, ends[i]); out.set(p, n); n += p.length; }
+      geo.setDrawRange(0, n); idx.needsUpdate = true;
+    }
+  }
 
   /** Resolves once the ground around a point is in. */
   async ready(x: number, z: number): Promise<void> { const u = Math.floor((this.mx + x / this.span) * COUNT), v = Math.floor((this.my + z / this.span) * COUNT); await this.fetch(u, v); }
@@ -293,8 +304,7 @@ export class Country implements Ground {
     this.trees.update(x, z);
     this.signals.update(x, z);
     this.lamps(x, z);
-    // Where the streets themselves are built, the plain shapes would show through.
-    for (const t of this.farTowers.values()) if (t) t.visible = true;
+    this.swap();
   }
   /** Builds everything around a point before it is seen. */
   settle(x: number, z: number): void {
@@ -414,9 +424,11 @@ export class Country implements Ground {
 }
 
 /** Distant towers step back wherever the streets around the visitor are drawn in full. */
-function farMaterial(): THREE.Material {
-  const m = surfaceMaterial(), was = m.onBeforeCompile;
-  m.onBeforeCompile = (s, r) => { was.call(m, s, r); s.fragmentShader = s.fragmentShader.replace("#include <clipping_planes_fragment>", `if(distance(vWorld.xz,cameraPosition.xz)<${REACH.toFixed(1)}) discard;`); };
-  m.customProgramCacheKey = () => "far-tower";
-  return m;
+function sheet(q: Sheet): THREE.BufferGeometry {
+  const b = new THREE.BufferGeometry();
+  b.setAttribute("position", new THREE.BufferAttribute(q.pos, 3));
+  b.setAttribute("normal", new THREE.BufferAttribute(q.nor, 3, true));
+  b.setAttribute("a", new THREE.BufferAttribute(q.a, 4));
+  b.setIndex(new THREE.BufferAttribute(q.idx, 1));
+  return b;
 }
