@@ -74,12 +74,43 @@ export function sampleGround(img: Raster, lat: number, lon: number): [number, nu
 /** Grey pavement in an aerial sample. Photos are never drawn; this only sizes a cul-de-sac. */
 export function pavementSample(img: Raster, lat: number, lon: number): boolean {
   const rgb = sampleRgb(img, lat, lon);
-  if (!rgb) return false;
+  return !!rgb && pavementRgb(rgb);
+}
+
+export function pavementRgb(rgb: [number, number, number]): boolean {
   const [r, g, b] = rgb;
   const lum = r * 0.3 + g * 0.59 + b * 0.11;
   if (lum < 38 || lum > 172) return false;
   if (g > r + 10 && g > b + 6) return false;
   return Math.max(r, g, b) - Math.min(r, g, b) < 34;
+}
+
+/** Lawn or planted yard. A driveway path that reads as lawn is evidence of no pavement. */
+export function lawnRgb(rgb: [number, number, number]): boolean {
+  const [r, g, b] = rgb;
+  const lum = r * 0.3 + g * 0.59 + b * 0.11;
+  return lum > 36 && lum < 168 && g > r + 8 && g > b + 4;
+}
+
+/** Concrete or asphalt between a garage and the curb, including bright suburban slabs. */
+export function drivewayPavementRgb(rgb: [number, number, number]): boolean {
+  const [r, g, b] = rgb;
+  if (lawnRgb(rgb)) return false;
+  const lum = r * 0.3 + g * 0.59 + b * 0.11;
+  if (lum < 78 || lum > 228) return false;
+  // Warm roof tile and bare dirt are not a driveway slab.
+  if (r > g + 22 && r > b + 16) return false;
+  return Math.max(r, g, b) - Math.min(r, g, b) < 52;
+}
+
+export function drivewayPavement(img: Raster, lat: number, lon: number): boolean {
+  const rgb = sampleRgb(img, lat, lon);
+  return !!rgb && drivewayPavementRgb(rgb);
+}
+
+export function lawnSample(img: Raster, lat: number, lon: number): boolean {
+  const rgb = sampleRgb(img, lat, lon);
+  return !!rgb && lawnRgb(rgb);
 }
 
 export function applyRoofColours(buildings: LiveBuilding[], img: Raster, lat0: number, lon0: number): number {

@@ -13,11 +13,11 @@ import { parseOsm, DRIVE, type LiveParsed, type LiveRoad } from "./osm";
 import { fetchFootprints, mergeFootprints } from "./footprints";
 import { liveKey, readCache, writeCache } from "./cache";
 import { coverAt, fetchCover, type CoverKind, type CoverMaps } from "./cover";
-import { applyRoofColours, canopyHint, fetchAerial, pavementSample, sampleGround, stylizedGround } from "./imagery";
+import { applyRoofColours, canopyHint, drivewayPavement, fetchAerial, lawnSample, pavementSample, sampleGround, stylizedGround } from "./imagery";
 import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
-import { bulbsFor, culdesacShape, driveGap, fitBulbFromPavement, inCuldesacThroat, planDrives, type Bulb, type DrivePlan } from "./suburb";
+import { bulbsFor, culdesacShape, curbTarget, driveGap, fitBulbFromPavement, inCuldesacThroat, planDrives, type Bulb, type DrivePlan } from "./suburb";
 import { shopFasciaY, shopSignLines, type ShopSign } from "../world/shopsign";
 import type { FenceLine } from "../world/fences";
 import {
@@ -1743,27 +1743,104 @@ function plannedDrives(parsed: LiveParsed, parts: Part[]): DrivePlan[] {
   const plans = planDrives(parts.map((p) => ({ id: p.id, ring: ringOf(p), cls: p.c })), parsed.roads, suburbBulbs(parsed));
   const mapped = parsed.roads.filter((r) => r.service === "driveway" && r.line.length >= 2);
   const evidence = (parsed as LiveParsed & { driveAerial?: { img: { w: number }; lat: number; lon: number } }).driveAerial;
-  return plans.filter((plan) => {
+  return plans.flatMap((plan) => {
     const part = parts.find((p) => p.id === plan.id);
     const ring = part ? ringOf(part) : [];
     // A mapped driveway already serves this house, or the planned strip crosses one.
-    if (mapped.some((road) => ring.some((q) => closestOnLine(q[0], q[1], road.line).d < 3.2) || closestOnLine(plan.edge[0], plan.edge[1], road.line).d < 2.4 || closestOnLine((plan.edge[0] + plan.curb[0]) / 2, (plan.edge[1] + plan.curb[1]) / 2, road.line).d < plan.half + 1.1)) return false;
-    if (!suburbDriveReaches(plan, parsed)) return false;
-    if (Math.abs(plan.garageAt - plan.doorAt) < 1.2) return false;
-    // Without aerial pavement, an inferred driveway is not drawn.
-    if (!evidence) return false;
-    let hits = 0, n = 0;
-    for (let i = 0; i <= 6; i++) {
-      const t = i / 6;
-      const x = plan.curb[0] + (plan.edge[0] - plan.curb[0]) * t;
-      const z = plan.curb[1] + (plan.edge[1] - plan.curb[1]) * t;
-      const la = evidence.lat - z / 110540;
-      const lo = evidence.lon + x / (111320 * Math.cos(evidence.lat * Math.PI / 180));
-      n++;
-      if (pavementSample(evidence.img as never, la, lo)) hits++;
-    }
-    return n > 0 && hits >= 3;
+    if (mapped.some((road) => ring.some((q) => closestOnLine(q[0], q[1], road.line).d < 3.2) || closestOnLine(plan.edge[0], plan.edge[1], road.line).d < 2.4 || closestOnLine((plan.edge[0] + plan.curb[0]) / 2, (plan.edge[1] + plan.curb[1]) / 2, road.line).d < plan.half + 1.1)) return [];
+    const aimed = evidence && part ? aimDriveAtPavement(plan, part, parsed, evidence) : plan;
+    if (!aimed) return [];
+    if (!suburbDriveReaches(aimed, parsed)) return [];
+    if (Math.abs(aimed.garageAt - aimed.doorAt) < 1.2) return [];
+    if (!garageFacesStreet(aimed, parsed)) return [];
+    // Keep the drive unless a mapped driveway already serves the house, or NAIP shows no pavement.
+    if (evidence && driveEvidence(aimed, evidence) === "absent") return [];
+    return [aimed];
   }).filter((plan, i, kept) => kept.slice(0, i).every((other) => driveGap(plan, other) >= 0.2));
+}
+
+function aimDriveAtPavement(plan: DrivePlan, part: Part, parsed: LiveParsed, evidence: { img: { w: number }; lat: number; lon: number }): DrivePlan | null {
+  const ring = orient(ringOf(part), true);
+  const p = ring[plan.wall], q = ring[(plan.wall + 1) % ring.length];
+  if (!p || !q) return plan;
+  const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+  let best = plan;
+  let bestScore = pavementScore(plan, evidence);
+  for (let at = 2.4; at <= len - 2.4; at += 1.15) {
+    const edge: XY = [p[0] + (q[0] - p[0]) * at / len, p[1] + (q[1] - p[1]) * at / len];
+    const target = curbTarget(edge, parsed.roads, suburbBulbs(parsed));
+    if (!target || Math.hypot(edge[0] - target.curb[0], edge[1] - target.curb[1]) < 1.1) continue;
+    const doorAt = Math.abs(at - plan.doorAt) >= 1.2 ? plan.doorAt : (at > len / 2 ? Math.max(1.2, at - 2.4) : Math.min(len - 1.2, at + 2.4));
+    const candidate: DrivePlan = { ...plan, garageAt: at, doorAt, edge, curb: target.curb, apron: target.apron };
+    const score = pavementScore(candidate, evidence);
+    if (score > bestScore) { best = candidate; bestScore = score; }
+  }
+  return bestScore >= 2 ? best : plan;
+}
+
+function pavementScore(plan: DrivePlan, evidence: { img: { w: number }; lat: number; lon: number }): number {
+  const dx = plan.edge[0] - plan.curb[0], dz = plan.edge[1] - plan.curb[1];
+  const len = Math.hypot(dx, dz) || 1;
+  const ux = dx / len, uz = dz / len;
+  let hits = 0;
+  for (let i = 1; i <= 5; i++) {
+    const t = 0.18 + (0.64 * i) / 5;
+    const x = plan.curb[0] + dx * t, z = plan.curb[1] + dz * t;
+    for (const side of [0, 1.1, -1.1]) {
+      const la = evidence.lat - (z + ux * side) / 110540;
+      const lo = evidence.lon + (x - uz * side) / (111320 * Math.cos(evidence.lat * Math.PI / 180));
+      if (drivewayPavement(evidence.img as never, la, lo)) { hits++; break; }
+    }
+  }
+  return hits;
+}
+
+function garageFacesStreet(plan: DrivePlan, parsed: LiveParsed): boolean {
+  const dx = plan.curb[0] - plan.edge[0], dz = plan.curb[1] - plan.edge[1];
+  const len = Math.hypot(dx, dz) || 1;
+  const roads = parsed.roads.filter((r) => r.service !== "driveway" && r.line.length >= 2);
+  const towardRoad = roads.some((road) => {
+    const hit = closestOnLine(plan.edge[0], plan.edge[1], road.line);
+    const fx = hit.x - plan.edge[0], fz = hit.z - plan.edge[1], fl = Math.hypot(fx, fz) || 1;
+    return (fx / fl) * (dx / len) + (fz / fl) * (dz / len) > 0.35;
+  });
+  const towardBulb = suburbBulbs(parsed).some((bulb) => {
+    const fx = bulb.x - plan.edge[0], fz = bulb.z - plan.edge[1], fl = Math.hypot(fx, fz) || 1;
+    return (fx / fl) * (dx / len) + (fz / fl) * (dz / len) > 0.35;
+  });
+  return towardRoad || towardBulb;
+}
+
+function driveEvidence(plan: DrivePlan, evidence: { img: { w: number }; lat: number; lon: number }): "present" | "absent" | "unclear" {
+  const dx = plan.edge[0] - plan.curb[0], dz = plan.edge[1] - plan.curb[1];
+  const len = Math.hypot(dx, dz) || 1;
+  const ux = dx / len, uz = dz / len;
+  const at = (x: number, z: number) => {
+    const la = evidence.lat - z / 110540;
+    const lo = evidence.lon + x / (111320 * Math.cos(evidence.lat * Math.PI / 180));
+    return { la, lo };
+  };
+  let concrete = 0, lawn = 0, n = 0;
+  // Sample the yard run, not the street asphalt or the roof edge.
+  for (let i = 1; i <= 5; i++) {
+    const t = 0.18 + (0.64 * i) / 5;
+    const x = plan.curb[0] + dx * t, z = plan.curb[1] + dz * t;
+    let hit = false, grass = false;
+    for (const side of [0, 1.1, -1.1]) {
+      const p = at(x - uz * side, z + ux * side);
+      if (drivewayPavement(evidence.img as never, p.la, p.lo)) hit = true;
+      else if (lawnSample(evidence.img as never, p.la, p.lo)) grass = true;
+    }
+    n++;
+    if (hit) concrete++;
+    else if (grass) lawn++;
+  }
+  // A curb cut is concrete past the sidewalk, not the sidewalk itself.
+  const mouth = at(plan.curb[0] + ux * 3.4, plan.curb[1] + uz * 3.4);
+  const curbCut = drivewayPavement(evidence.img as never, mouth.la, mouth.lo);
+  if (concrete >= 2 || (curbCut && concrete >= 1)) return "present";
+  if (n > 0 && lawn >= 3 && concrete === 0) return "absent";
+  return "unclear";
 }
 
 function suburbDriveReaches(plan: DrivePlan, parsed: LiveParsed): boolean {
@@ -2083,16 +2160,16 @@ function emitBulbs(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; co
       const dx = p1[0] - p0[0], dz = p1[1] - p0[1], L = Math.hypot(dx, dz) || 1;
       let nx = dz / L, nz = -dx / L;
       if (shape && pointInRing(mx + nx * 0.45, mz + nz * 0.45, shape.outline)) { nx = -nx; nz = -nz; }
-      const c0: XY = [p0[0] + nx * 0.24, p0[1] + nz * 0.24];
-      const c1: XY = [p1[0] + nx * 0.24, p1[1] + nz * 0.24];
+      const c0: XY = [p0[0] + nx * 0.16, p0[1] + nz * 0.16];
+      const c1: XY = [p1[0] + nx * 0.16, p1[1] + nz * 0.16];
       const y0 = yAt(p0), y1 = yAt(p1);
       const yWalk0 = y0 - ROAD_Z + WALK_Z + 0.02, yWalk1 = y1 - ROAD_Z + WALK_Z + 0.02;
       upTri(sheet, p0, yWalk0, c0, yWalk0, p1, yWalk1, COL.curb, LAYER.concrete);
       upTri(sheet, c0, yWalk0, c1, yWalk1, p1, yWalk1, COL.curb, LAYER.concrete);
       sheet.tri(p0[0], y0, p0[1], p1[0], y1, p1[1], p1[0], yWalk1, p1[1], COL.curb, LAYER.concrete);
       sheet.tri(p0[0], y0, p0[1], p1[0], yWalk1, p1[1], p0[0], yWalk0, p0[1], COL.curb, LAYER.concrete);
-      const s0: XY = [p0[0] + nx * 1.55, p0[1] + nz * 1.55];
-      const s1: XY = [p1[0] + nx * 1.55, p1[1] + nz * 1.55];
+      const s0: XY = [p0[0] + nx * 1.22, p0[1] + nz * 1.22];
+      const s1: XY = [p1[0] + nx * 1.22, p1[1] + nz * 1.22];
       if (shape && (pointInRing(c0[0], c0[1], shape.outline) || pointInRing(s0[0], s0[1], shape.outline))) continue;
       if (drives.some((d) => closestOnLine(mx + nx * 0.9, mz + nz * 0.9, [d.apron, d.curb, d.edge]).d < d.half + 0.22)) continue;
       upTri(sheet, c0, yWalk0, s0, yWalk0, c1, yWalk1, COL.walk, LAYER.concrete);

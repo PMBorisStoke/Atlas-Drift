@@ -138,6 +138,19 @@ const flare = suburb.culdesacShape(bulbs[0], [road]);
 ok("cul-de-sac neck flares wider than the street before the bulb", !!flare && flare.curb.some((p) => Math.abs(p[0]) > road.width / 2 + 1.2) && flare.curb.every((p) => Math.hypot(p[0], p[1]) < bulbs[0].r + 6), JSON.stringify(flare?.curb?.slice(0, 3)));
 ok("cul-de-sac curb stays out of the incoming throat", !!flare && flare.curb.every((p) => !suburb.inCuldesacThroat(p[0], p[1], bulbs[0], [road])), String(flare?.curb.filter((p) => suburb.inCuldesacThroat(p[0], p[1], bulbs[0], [road])).length));
 ok("missing aerial keeps the suburban bulb radius", suburb.fitBulbFromPavement(bulbs[0], () => false).r === bulbs[0].r);
+const imageryGeomTmp = loadTs("src/live/geom.ts", ".geom-imagery-test.mjs");
+const imageryTmp = loadTs("src/live/imagery.ts", ".imagery-test.mjs");
+const rasterTmp = loadTs("src/live/raster.ts", ".raster-test.mjs");
+const osmImageryTmp = loadTs("src/live/osm.ts", ".osm-imagery-test.mjs");
+fs.writeFileSync(osmImageryTmp, fs.readFileSync(osmImageryTmp, "utf8").replace('from "./geom"', `from ${JSON.stringify(pathToFileURL(imageryGeomTmp).href)}`));
+fs.writeFileSync(imageryTmp, fs.readFileSync(imageryTmp, "utf8").replace('from "./raster"', `from ${JSON.stringify(pathToFileURL(rasterTmp).href)}`).replace('from "./osm"', `from ${JSON.stringify(pathToFileURL(osmImageryTmp).href)}`).replace('from "./geom"', `from ${JSON.stringify(pathToFileURL(imageryGeomTmp).href)}`));
+const imagery = await import(pathToFileURL(imageryTmp).href);
+ok("bright concrete counts as driveway pavement", imagery.drivewayPavementRgb([198, 186, 174]) && !imagery.pavementRgb([198, 186, 174]));
+ok("lawn is not driveway pavement", imagery.lawnRgb([82, 96, 74]) && !imagery.drivewayPavementRgb([82, 96, 74]));
+fs.unlinkSync(imageryGeomTmp);
+fs.unlinkSync(imageryTmp);
+fs.unlinkSync(rasterTmp);
+fs.unlinkSync(osmImageryTmp);
 const houses = [
   { id: "a", cls: "house", ring: [[-22, -14], [-12, -14], [-12, -24], [-22, -24]] },
   { id: "b", cls: "house", ring: [[12, -14], [22, -14], [22, -24], [12, -24]] },
