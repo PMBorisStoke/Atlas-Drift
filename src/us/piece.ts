@@ -420,7 +420,7 @@ function tower(m: Build, r: Road, land: (x: number, z: number) => number, mine: 
     face([at(u0, v1, h0), at(u1, v1, h0), at(u1, v1, h1), at(u0, v1, h1)], nv, c, k); face([at(u0, v0, h0), at(u1, v0, h0), at(u1, v0, h1), at(u0, v0, h1)], neg(nv), c, k);
     face([at(u0, v0, h1), at(u1, v0, h1), at(u1, v1, h1), at(u0, v1, h1)], [0, 1, 0], c, k); face([at(u0, v0, h0), at(u1, v0, h0), at(u1, v1, h0), at(u0, v1, h0)], [0, -1, 0], c, k);
   };
-  const low = Math.min(...[[-R, -R], [R, -R], [R, R], [-R, R], [0, 0]].map(([a, b]) => { const p = at(a, b, 0); return land(p[0], p[2]); })) - 1.5, T = 0.9, H = y + 4.4, door = 0.95;
+  const low = Math.min(...[[-R, -R], [R, -R], [R, R], [-R, R], [0, 0]].map(([a, b]) => { const p = at(a, b, 0); return land(p[0], p[2]); })) - 1.5, T = 0.9, H = y + 4.4, door = 1.15;
   box(-R, R, -R, R, low, y);
   for (const s of [-1, 1]) {
     // The two walls along the way, each with three windows, and the two across it, open in the middle.
@@ -436,14 +436,14 @@ function tower(m: Build, r: Road, land: (x: number, z: number) => number, mine: 
   const n = Math.max(3, Math.round((R * 2) / 1.7)), g = (R * 2) / n;
   for (const s of [-1, 1]) { const e0 = s > 0 ? R - 0.45 : -R, e1 = e0 + 0.45; box(-R, R, e0, e1, H + 0.4, H + 1.2); box(e0, e1, -R, R, H + 0.4, H + 1.2); for (let i = 0; i < n; i++) { const a = -R + g * i + g * 0.2, b = a + g * 0.62; box(a, b, e0, e1, H + 1.2, H + 1.95); box(e0, e1, a, b, H + 1.2, H + 1.95); } }
   void dark;
-  for (const s of [-1, 1]) { const p = at(-R, s * (R - T / 2), 0), q = at(R, s * (R - T / 2), 0); bars.push(p[0], p[2], q[0], q[2], T / 2, H); for (const e of [-1, 1]) { const a = at(e * (R - T / 2), s * door, 0), b = at(e * (R - T / 2), s * R, 0); bars.push(a[0] + (b[0] - a[0]) * 0.1, a[2] + (b[2] - a[2]) * 0.1, b[0], b[2], T / 2, H); } }
+  for (const s of [-1, 1]) { const p = at(-R, s * (R - T / 2), 0), q = at(R, s * (R - T / 2), 0); bars.push(p[0], p[2], q[0], q[2], T / 2, H); for (const e of [-1, 1]) { const a = at(e * (R - T / 2), s * door, 0), b = at(e * (R - T / 2), s * R, 0); bars.push(a[0] + (b[0] - a[0]) * 0.05, a[2] + (b[2] - a[2]) * 0.05, b[0], b[2], 0.12, H); } }
 }
 const PATHWAY = /^(footway|path|steps|cycleway|track|bridleway)$/;
 /** Bridges run straight from one bank to the other, high enough over any street below. */
 function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[]): { deck: Sheet | null; decks: Deck[] } {
   const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
-    const pts = along(r.line, 4), n = pts.length;
+    const pts = along(r.line, r.kind === "rampart" ? 2 : 4), n = pts.length;
     if (n < 2) continue;
     if (r.kind === "watch") { tower(m, r, land, mine, bars); decks.push({ p: [r.line[0], r.line[1], r.half - 0.8, r.line[2], r.line[3], r.half - 0.8], y: [...r.deck!] }); continue; }
     const L = pts[n - 1][4] || 1, D = r.deck!, y = pts.map((q) => { const k = Math.max(0, Math.min(D.length - 1.0001, (q[4] / L) * (D.length - 1))), i = Math.floor(k); return D[i] + (D[i + 1] - D[i]) * (k - i); });
@@ -461,15 +461,17 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
       if (r.kind === "rampart") {
         const S = (q: typeof a, o: number, yy: number, w: typeof a, v: number, lo: number, lw: number, nn: readonly [number, number, number], c: readonly number[], flip: boolean) => { const t = [P(q, o, yy), P(w, o, v), P(w, o * (lw === lo ? 1 : 1), lw), P(q, o, lo)].map((e) => m.v(e[0], e[1], e[2], nn, 3, c[0], c[1], c[2])); if (flip) m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]); else m.idx.push(t[0], t[2], t[1], t[0], t[3], t[2]); };
         { const v = [P(a, h, ya), P(b, h, yb), P(b, -h, yb), P(a, -h, ya)].map((t) => m.v(t[0], t[1], t[2], UP, 2, 0.3, 0.28, 0.24)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
+        const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+        if (list.some((t) => { if (t.kind !== "watch") return false; const x = mx - (t.line[0] + t.line[2]) / 2, z = mz - (t.line[1] + t.line[3]) / 2, ux = (t.line[2] - t.line[0]) / (t.half * 2), uz = (t.line[3] - t.line[1]) / (t.half * 2); return Math.abs(x * ux + z * uz) < t.half - 0.4 && Math.abs(-x * uz + z * ux) < t.half; })) continue; // inside a watchtower
         for (const s of [-1, 1]) {
           const nn = [-a[3] * s, 0, a[2] * s] as const, back = [-nn[0], 0, -nn[2]] as const, o = h * s, w = (h - 0.45) * s, A = P(a, o, 0), B = P(b, o, 0), ga = land(A[0], A[2]) - 1.5, gb = land(B[0], B[2]) - 1.5, base = [0.3, 0.27, 0.22], brick = [0.27, 0.24, 0.2];
           if (ga > ya + 0.9 && gb > yb + 0.9) continue; // the hill stands higher here
           S(a, o, ya, b, yb, ga, gb, nn, base, s < 0); S(a, o, ya + 0.95, b, yb + 0.95, ya, yb, nn, brick, s < 0); S(a, w, ya + 0.95, b, yb + 0.95, ya, yb, back, brick, s > 0);
           const top = (p: typeof a, q: typeof a, u: number, v: number) => { const t = [P(p, w, u), P(q, w, v), P(q, o, v), P(p, o, u)]; if (s > 0) t.reverse(); quad(t[0], t[1], t[2], t[3], UP, 1, 0.3); };
           top(a, b, ya + 0.95, yb + 0.95);
-          // Battlements, two to a stretch.
+          // Battlements.
           const mix = (t: number) => [0, 1, 2, 3, 4].map((e) => a[e] + (b[e] - a[e]) * t) as unknown as typeof a;
-          for (const t of [0.06, 0.56]) { const e = mix(t), f = mix(t + 0.34), u = ya + (yb - ya) * t, v = ya + (yb - ya) * (t + 0.34), hi = Math.max(u, v) + 1.75; S(e, o, hi, f, hi, u + 0.95, v + 0.95, nn, brick, s < 0); S(e, w, hi, f, hi, u + 0.95, v + 0.95, back, brick, s > 0); top(e, f, hi, hi); for (const [g, y0, d] of [[e, u, -1], [f, v, 1]] as const) { const q = [P(g, w, y0 + 0.95), P(g, o, y0 + 0.95), P(g, o, hi), P(g, w, hi)]; if (s * d > 0) q.reverse(); quad(q[0], q[1], q[2], q[3], [a[2] * d, 0, a[3] * d], 1, 0.5); } }
+          for (const t of [0.16]) { const e = mix(t), f = mix(t + 0.68), u = ya + (yb - ya) * t, v = ya + (yb - ya) * (t + 0.68), hi = Math.max(u, v) + 1.75; S(e, o, hi, f, hi, u + 0.95, v + 0.95, nn, brick, s < 0); S(e, w, hi, f, hi, u + 0.95, v + 0.95, back, brick, s > 0); top(e, f, hi, hi); for (const [g, y0, d] of [[e, u, -1], [f, v, 1]] as const) { const q = [P(g, w, y0 + 0.95), P(g, o, y0 + 0.95), P(g, o, hi), P(g, w, hi)]; if (s * d > 0) q.reverse(); quad(q[0], q[1], q[2], q[3], [a[2] * d, 0, a[3] * d], 1, 0.5); } }
           if (ya - ga > 3) { const c = P(a, (h - 0.2) * s, 0), d = P(b, (h - 0.2) * s, 0); bars.push(c[0], c[2], d[0], d[2], 0.25, Math.max(ya, yb) + 1.6); }
         }
         continue;

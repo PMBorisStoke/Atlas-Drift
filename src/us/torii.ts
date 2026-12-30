@@ -26,11 +26,11 @@ export function gates(m: Build, local: (lat: number, lon: number) => [number, nu
       const t = (d - s[i - 1]) / (s[i] - s[i - 1] || 1), x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t;
       // Gates turn gradually where the path bends.
       const e = (j: number) => { const a = Math.max(1, Math.min(p.length - 1, j)), l = s[a] - s[a - 1] || 1; return [(p[a][0] - p[a - 1][0]) / l, (p[a][1] - p[a - 1][1]) / l]; }, o = e(i), f = t > 0.5 ? e(i + 1) : e(i - 1), g = Math.abs(t - 0.5), dx = o[0] * (1 - g) + f[0] * g, dz = o[1] * (1 - g) + f[1] * g, len = Math.hypot(dx, dz) || 1;
-      if (!mine(x, z)) { from = null; continue; }
-      gate(m, x, z, dx / len, dz / len, land(x, z), row, 0.8 + ((k * 7) % 5) * 0.07);
+      const here = mine(x, z);
+      if (here) gate(m, x, z, dx / len, dz / len, land(x, z), row, 0.8 + ((k * 7) % 5) * 0.07);
       const ux = -dz / len, uz = dx / len, w = row.w / 2 + row.r, q: [number, number, number, number] = [x + ux * w, z + uz * w, x - ux * w, z - uz * w], top = land(x, z) + row.h;
-      if (row.n > 1) { if (!from) from = q; else if (Math.hypot(q[0] - from[0], q[1] - from[1]) > 1.6 || k === row.n - 1) { bars.push(from[0], from[1], q[0], q[1], 0.06, top, from[2], from[3], q[2], q[3], 0.06, top); from = q; } }
-      else bars.push(q[0], q[1], q[0] + 0.05, q[1], row.r, top, q[2], q[3], q[2] + 0.05, q[3], row.r, top);
+      if (row.n > 1) { if (!here) { if (from) bars.push(from[0], from[1], q[0], q[1], 0.06, top, from[2], from[3], q[2], q[3], 0.06, top); from = null; } else if (!from) from = q; else if (Math.hypot(q[0] - from[0], q[1] - from[1]) > 1.6 || k === row.n - 1) { bars.push(from[0], from[1], q[0], q[1], 0.06, top, from[2], from[3], q[2], q[3], 0.06, top); from = q; } }
+      else if (here) bars.push(q[0], q[1], q[0] + 0.05, q[1], row.r, top, q[2], q[3], q[2] + 0.05, q[3], row.r, top);
     }
   }
 }

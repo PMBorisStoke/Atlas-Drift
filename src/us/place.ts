@@ -373,9 +373,9 @@ async function rampart(lines: Float64Array[], houses: House[], roads: Road[], si
       if (b.area > 170) { if (pts.some(([a, c]) => within(b.ring, a, c))) houses.splice(i, 1); continue; }
       if (best > 7 || b.area < 40) continue;
       houses.splice(i, 1);
-      const R = Math.max(4.2, Math.min(6.5, Math.sqrt(b.area) / 2)), [, , ux, uz] = pts[k], v = y[k], reach = Math.ceil((R + 2) / gap);
+      const R = Math.max(4.2, Math.min(6.5, Math.sqrt(b.area) / 2)), from = pts[Math.max(0, k - 2)], to = pts[Math.min(pts.length - 1, k + 2)], run = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1, ux = (to[0] - from[0]) / run, uz = (to[1] - from[1]) / run, v = y[k], reach = Math.ceil((R + 2) / gap);
       for (let j = Math.max(0, k - reach); j <= Math.min(y.length - 1, k + reach); j++) y[j] = v;
-      const o = (b.cx - pts[k][0]) * -uz + (b.cz - pts[k][1]) * ux, cx = pts[k][0] - uz * o * 0.5, cz = pts[k][1] + ux * o * 0.5;
+      const cx = (pts[k][0] + (from[0] + to[0]) / 2) / 2, cz = (pts[k][1] + (from[1] + to[1]) / 2) / 2; // astride the way, so that it can be walked through
       roads.push({ ...WALK, name: b.name, kind: "watch", half: R, line: Float64Array.of(cx - ux * R, cz - uz * R, cx + ux * R, cz + uz * R), len: R * 2, deck: Float64Array.of(v, v) });
     }
     for (let i = 0; i < pts.length;) { if (y[i] !== y[i]) { i++; continue; } let j = i; while (j + 1 < pts.length && y[j + 1] === y[j + 1]) j++; if (j > i + 1) roads.push({ ...WALK, name: "", kind: "rampart", half: 2.3, line: Float64Array.from(pts.slice(i, j + 1).flatMap((p) => [p[0], p[1]])), len: (j - i) * gap, deck: Float64Array.from(y.slice(i, j + 1)) }); i = j + 1; }
