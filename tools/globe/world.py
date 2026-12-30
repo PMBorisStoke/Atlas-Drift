@@ -16,8 +16,6 @@ Qasr el Yahud|West Bank|Baptism site on the Jordan
 Great Pyramid of Giza|Egypt|Pyramid of Khufu
 Great Sphinx of Giza|Egypt|Limestone statue beside the pyramids
 Karnak Temple Complex|Luxor|Temples of ancient Thebes
-Abu Simbel|Egypt|Rock temples of Ramesses II
-Petra|Jordan|City carved in rose-coloured rock
 Colosseum|Rome|Amphitheatre of ancient Rome
 Pantheon|Rome|Temple with the great dome
 Trevi Fountain|Rome|Baroque fountain
@@ -60,8 +58,7 @@ Machu Picchu|Peru|Inca city in the mountains
 Christ the Redeemer|Rio de Janeiro|Statue on Corcovado
 Chichén Itzá|Mexico|Maya city
 Burj Khalifa|Dubai|Tallest building in the world
-Table Mountain|Cape Town|Flat-topped mountain
-Moai at Ahu Tongariki|Easter Island|Fifteen stone figures"""
+Table Mountain|Cape Town|Flat-topped mountain"""
 towns = []
 for f in json.load(open(sys.argv[1]))["features"]:
     p = f["properties"]; lon, lat = f["geometry"]["coordinates"]
@@ -71,8 +68,8 @@ for f in json.load(open(sys.argv[1]))["features"]:
 towns.sort(key=lambda t: -t[4])
 # What to ask for where the plain name finds something else.
 ASK = {"Basilica of the Annunciation": "כנסיית הבשורה, נצרת", "Qasr el Yahud": "Al-Maghtas, Jordan", "Great Sphinx of Giza": "أبو الهول, الجيزة", "Versailles Palace": "Château de Versailles, Versailles, France",
-       "Pompei Scavi": "Parco Archeologico di Pompei", "Duomo di Firenze": "Cattedrale di Santa Maria del Fiore", "Petra": "Al-Khazneh, Petra", "Colosseum": "Colosseo, Piazza del Colosseo", "Moai at Ahu Tongariki": "Ahu Tongariki"}
-FIXED = {"Pompei Scavi": ("IT", 40.7497, 14.4869), "Moai at Ahu Tongariki": ("CL", -27.1258, -109.2769)}  # the search does not find these
+       "Pompei Scavi": "Parco Archeologico di Pompei", "Duomo di Firenze": "Cattedrale di Santa Maria del Fiore", "Colosseum": "Colosseo, Piazza del Colosseo"}
+FIXED = {"Western Wall": ("IL", 31.7768, 35.23431), "Pompei Scavi": ("IT", 40.7497, 14.4869)}  # not found by the search; the Western Wall is seen from its square
 only = set(sys.argv[3].split(";")) if len(sys.argv) > 3 else None
 out = []
 for line in SIGHTS.split("\n"):

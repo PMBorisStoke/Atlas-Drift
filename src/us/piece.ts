@@ -13,6 +13,7 @@ export interface Piece {
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
   soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
+  /** footpaths, squares and lanes for walkers */ walks: Float32Array[];
   shops: Spot[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
 }
 
@@ -213,7 +214,12 @@ export async function piece(px: number, py: number): Promise<Piece> {
   for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, wideLand(b.ring[i], b.ring[i + 1])); floors.set(b.own, y); }
   for (const b of mine) if (b.own) b.base = floors.get(b.own);
   const art = new Build(), bars: number[] = [];
-  for (const b of mine) if (b.solid) { const r = tidy(b.ring); if (r.length > 2) sculpt(art, b, r, b.foot ?? b.base ?? land(b.cx, b.cz)); }
+  for (const b of mine) if (b.solid) {
+    const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
+    if (r.length < 3) continue;
+    sculpt(art, b, r, low);
+    if (b.min < 2 && b.h > 1 && b.area > 0.8) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+  }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
@@ -222,7 +228,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets };
+  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;
@@ -292,7 +298,7 @@ async function footing(P: Place, tx: number, ty: number): Promise<void> {
 
 /** Walls and hedges, each stretch on its own footing; town walls carry battlements. */
 function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, ways: Road[], bars: number[]): void {
-  const c = [0, 2, 4].map((i) => (parseInt(w.rgb.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92), put = (x: number, y: number, z: number, n: [number, number, number]) => m.v(x, y, z, n, 2, c[0], c[1], c[2]);
+  const c = [0, 2, 4].map((i) => (parseInt(w.rgb.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92), stuff = w.kind === "hedge" ? 2 : 3, put = (x: number, y: number, z: number, n: [number, number, number]) => m.v(x, y, z, n, stuff, c[0], c[1], c[2]);
   const block = (ax: number, az: number, bx: number, bz: number, half: number, y0: number, ya: number, yb: number) => {
     const l = Math.hypot(bx - ax, bz - az) || 1, ux = (bx - ax) / l, uz = (bz - az) / l, nx = -uz, nz = ux;
     for (const s of [1, -1]) { const n: [number, number, number] = [nx * s, 0, nz * s], x = nx * half * s, z = nz * half * s, v = [put(ax + x, y0, az + z, n), put(bx + x, y0, bz + z, n), put(bx + x, yb, bz + z, n), put(ax + x, ya, az + z, n)]; if (s > 0) m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); else m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); }

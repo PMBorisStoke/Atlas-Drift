@@ -105,6 +105,8 @@ export class Buildings {
       for (let z = Math.ceil(Math.min(...zs) / step) * step; z <= Math.max(...zs); z += step) if (inside(s.ring, x, z)) put(x, z, top(s, x, z));
   }
 
+  /** The building over a point, courtyards left out. */
+  over(x: number, z: number): Solid | undefined { return this.near(x, z).find((s) => (s.part.mh ?? 0) < 3 && inside(s.ring, x, z) && !s.holes.some((h) => inside(h, x, z))); }
   /** Slides a circle along walls. */
   resolve(p: { x: number; z: number }, radius: number): void {
     for (const s of this.near(p.x, p.z)) pushOut(s.ring, p, radius);
@@ -577,7 +579,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   if (s.part.win === "arcade") {
     // Arches one above another, as on amphitheatres: about seven metres to a bay, and a plain attic on the highest walls.
     const deep = body - y, n = Math.max(1, Math.round((deep > 40 ? deep - 14 : deep) / 11.4)), high = (deep > 40 ? deep - 14 : deep) / n, bays = Math.max(1, Math.round(len / 6.8)), out: Band[] = [];
-    for (let f = 0; f < n; f++) out.push({ y0: y + f * high, y1: y + (f + 1) * high, open: len < 3.4 ? [] : Array.from({ length: bays }, (_, k) => ({ at: ((k + 0.5) * len) / bays, sill: f ? 1.2 : 0.1, w: Math.min(4.3, (len / bays) * 0.64), h: Math.min(7, high - 2.6), kind: "arch" as const })) });
+    for (let f = 0; f < n; f++) out.push({ y0: y + f * high, y1: y + (f + 1) * high, open: len < 3.4 ? [] : Array.from({ length: bays }, (_, k) => ({ at: ((k + 0.5) * len) / bays, sill: f ? 1.2 : 0.1, w: Math.min(4.3, (len / bays) * 0.64), h: Math.min(7, high - 2.6), kind: "arch" as const, round: true, open: true })) });
     if (deep > 40) out.push({ y0: y + n * high, y1: body, open: len < 3.4 ? [] : Array.from({ length: Math.ceil(bays / 2) }, (_, k) => ({ at: ((k + 0.5) * len) / Math.ceil(bays / 2), sill: 5, w: 1.1, h: 1.7, kind: "window" as const })) });
     return out;
   }
@@ -597,6 +599,13 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   if (!GETTYSBURG && kind === "warehouse" && front) {
     const bays = Math.max(1, Math.floor((len - 1.2) / 4.2));
     return [{ y0: y, y1: body, open: Array.from({ length: bays }, (_, k) => ({ at: ((k + 0.5) * len) / bays, sill: 0.08, w: Math.min(3.4, len / bays - 0.5), h: Math.min(3.4, body - y - 0.3), kind: "garage" as const })) }];
+  }
+  if (ABROAD && kind === "church") {
+    // Thick walls with a few tall windows high up, and one great door on the street.
+    const high = body - y, n = high > 4.5 ? Math.max(len > 5 ? 1 : 0, Math.floor(len / 7.5)) : 0, open: Opening[] = [], sill = Math.max(2.4, high * 0.42), tall = Math.min(5.2, high * 0.36);
+    if (front && len > 5) open.push({ at: len / 2, sill: 0.1, w: Math.min(2.4, len * 0.25), h: Math.min(4, high * 0.45), kind: "door", round: high > 6 });
+    for (let k = 0; k < n; k++) { const at = ((k + 0.5) * len) / n; if (front && Math.abs(at - len / 2) < 2.4 && sill < 5) continue; open.push({ at, sill, w: Math.min(1.5, tall * 0.42), h: tall, kind: "arch", round: true }); }
+    return [{ y0: y, y1: body, open }];
   }
   if (!GETTYSBURG && kind === "church" && front) {
     return [{ y0: y, y1: body, open: [

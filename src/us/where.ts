@@ -29,7 +29,8 @@ const away = (c: City, lat: number, lon: number) => Math.hypot((c.lat - lat) * 1
 /** The town a point most likely belongs to: near ones win, and large ones reach further. */
 export function nearest(lat: number, lon: number): { city: City; km: number } | null {
   let best: { city: City; km: number } | null = null, score = 1e9;
-  for (const c of countryAt(lat, lon) === "US" ? list : abroad) { if (c.note || c.pop < 0) continue; if (Math.abs(c.lat - lat) > 2) continue; const km = away(c, lat, lon), s = km / (1 + Math.sqrt(c.pop) * 0.12); if (s < score) { score = s; best = { city: c, km }; } }
+  const own = countryAt(lat, lon), west = (l?: string) => l === "XW" || l === "PS";
+  for (const c of own === "US" ? list : abroad) { if (c.note || Math.abs(c.lat - lat) > 2) continue; const km = away(c, lat, lon), s = (c.land && c.land !== own && !(west(c.land) || west(own)) ? 6 : 1) * km / (1 + Math.sqrt(c.pop) * 0.12); if (s < score) { score = s; best = { city: c, km }; } }
   return best;
 }
 export function townName(lat: number, lon: number): string {

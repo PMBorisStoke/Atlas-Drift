@@ -375,6 +375,26 @@ export class Country implements Ground {
     }
     return best;
   }
+  /** Where a visitor on foot would stand to look at a place: on a path, with nothing in between, far enough back to take it in. */
+  vantage(x: number, z: number): { x: number; z: number; pitch: number } | null {
+    const over = (a: number, b: number) => { const s = this.at(a, b); return s?.houses?.over((a - s.ox) / s.k, (b - s.oz) / s.k); };
+    const goal = over(x, z), wide = goal ? Math.sqrt(goal.area) / 2 : 0, high = goal ? goal.part.r - goal.part.y : 0, ideal = goal ? wide + Math.max(12, Math.min(45, high * 1.4)) : 16;
+    /** Whether a wall higher than the eye stands between. */
+    const walled = (ax: number, az: number) => [...this.spots.values()].some((s) => { const w = s.p?.bars; if (!w) return false; const px = (ax - s.ox) / s.k, pz = (az - s.oz) / s.k, dx = (x - ax) / s.k, dz = (z - az) / s.k; for (let i = 0; i < w.length; i += 6) { const ex = w[i + 2] - w[i], ez = w[i + 3] - w[i + 1], det = dx * ez - dz * ex; if (Math.abs(det) < 1e-9) continue; const t = ((w[i] - px) * ez - (w[i + 1] - pz) * ex) / det, u = ((w[i] - px) * dz - (w[i + 1] - pz) * dx) / det; if (t > 0 && t < 0.97 && u > 0 && u < 1 && w[i + 5] > this.floor(s.p!, px, pz) + 1.7) return true; } return false; });
+    let best: { x: number; z: number; pitch: number } | null = null, score = 90;
+    for (const s of this.spots.values()) if (s.p) for (const l of s.p.walks) for (let i = 2; i < l.length; i += 2) {
+      const ax = s.ox + l[i - 2] * s.k, az = s.oz + l[i - 1] * s.k, bx = s.ox + l[i] * s.k, bz = s.oz + l[i + 1] * s.k, n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 4));
+      if (Math.min(Math.hypot(ax - x, az - z), Math.hypot(bx - x, bz - z)) > 220) continue;
+      for (let k = 0; k <= n; k++) {
+        const px = ax + ((bx - ax) * k) / n, pz = az + ((bz - az) * k) / n, d = Math.hypot(x - px, z - pz);
+        let mark = Math.abs(d - ideal) * 0.6;
+        if (d < 4 || mark >= score || over(px, pz)) continue;
+        for (let t = 2; t < d; t += 2) { const o = over(px + ((x - px) * t) / d, pz + ((z - pz) * t) / d); if (!o) continue; mark += (o !== goal ? (d - t) * 1.5 + 8 : 0) + Math.max(0, 12 - t) * 3; break; }
+        if (mark < score && !walled(px, pz)) { score = mark; best = { x: px, z: pz, pitch: Math.max(2, Math.min(16, (Math.atan2(high * 0.5 - 1.6, Math.max(6, d - wide)) * 180) / Math.PI)) }; }
+      }
+    }
+    return best;
+  }
   /** Whether a point is on a carriageway. */
   onRoad(x: number, z: number): boolean {
     const s = this.at(x, z);

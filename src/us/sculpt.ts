@@ -41,7 +41,7 @@ export function sculpt(m: Sink, b: House, ring: P2[], low: number): void {
   let s = 0; ring.forEach((a, i) => { const c = ring[(i + 1) % n]; s += a[0] * c[1] - c[0] * a[1]; });
   const p = s > 0 ? ring : [...ring].reverse(), wide = Math.max(...p.map(([x, z]) => Math.hypot(x - cx, z - cz)));
   const flat = !/dome|onion|cone|pyram|spire|gabl|hip|round|skillion|mansard/.test(shape), rise = flat ? 0 : Math.min(top - y0, Number(t.roof_height) || (/dome|onion/.test(shape) ? wide : wide * 0.6)), eave = top - rise, sleek = n > 10;
-  const tri = (a: number, c: number, d: number) => m.idx.push(a, c, d), put = (x: number, y: number, z: number, k: V, c: V) => m.v(x, y, z, k, 2, c[0], c[1], c[2]);
+  const tri = (a: number, c: number, d: number) => m.idx.push(a, c, d), stone = b.area > 4 && (/stone|marble|granite|masonry/.test(String(t.facade_material ?? "")) || !t.facade_material && !t.facade_color), put = (x: number, y: number, z: number, k: V, c: V) => m.v(x, y, z, k, stone && c === wall ? 3 : 2, c[0], c[1], c[2]);
   const out = (i: number): V => { const a = p[i], c = p[(i + 1) % n], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [(c[1] - a[1]) / l, 0, -(c[0] - a[0]) / l]; };
   const soft = (i: number): V => { const l = Math.hypot(p[i][0] - cx, p[i][1] - cz) || 1; return [(p[i][0] - cx) / l, 0, (p[i][1] - cz) / l]; };
   const foot = b.part ? undefined : FOOT[b.id], seam = foot ? low + (eave - low) * foot.up : y0;

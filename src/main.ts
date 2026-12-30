@@ -108,7 +108,9 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
     } else {
       if (!country) { clear(); country = new Country(view.scene, view.renderer); country.onShift = shift; }
       setOrigin(lat, lon); setZone(tzAt(lat, lon));
+      const names = countryAt(lat, lon) === "US" ? null : villages(lat, lon).then(learn, () => {});
       await country.load(lat, lon, progress);
+      if (names) await Promise.race([names, new Promise((r) => setTimeout(r, 1500))]);
       arrive(0, 0, how);
     }
     refreshTime(performance.now());
@@ -122,8 +124,9 @@ function arrive(x: number, z: number, how: Arrive): void {
   const drive = how.drive ?? driving;
   if (country && !how.exact) {
     // On the pavement of the closest street, looking at the place itself when there is one.
-    const r = country.street(x, z, 400, true) ?? country.street(x, z, 400);
-    if (r) {
+    const r = country.street(x, z, 400, true) ?? country.street(x, z, 400), seen = !drive && how.heading === undefined && (!r || r.d > r.half + 26) ? country.vantage(x, z) : null;
+    if (seen) { heading = Math.atan2(x - seen.x, -(z - seen.z)); x = seen.x; z = seen.z; how = { ...how, pitch: seen.pitch }; }
+    else if (r) {
       if (drive && how.heading !== undefined && !r.oneway && Math.cos(r.dir - how.heading) < 0) r.dir += Math.PI; // carry on the way we were going
       const away = Math.hypot(x - r.x, z - r.z), side = Math.sign((x - r.x) * Math.cos(r.dir) + (z - r.z) * Math.sin(r.dir)) || 1, o = drive ? (r.oneway ? 0 : hand * r.half * 0.5) : (away > 6 ? -side : 1) * (r.half + (r.half > 3 ? 1.2 : 0.2));
       let px = r.x + Math.cos(r.dir) * o, pz = r.z + Math.sin(r.dir) * o;
@@ -307,7 +310,7 @@ async function start(): Promise<void> {
   if (spot && Number.isFinite(spot.lat) && countryAt(spot.lat, spot.lon) !== "US") await world(base);
   if (spot && Number.isFinite(spot.lat) && Number.isFinite(spot.lon) && Math.abs(spot.lat) < 82 && !inHome(spot.lat, spot.lon)) {
     loadBar.show(townName(spot.lat, spot.lon));
-    await goTo(spot.lat, spot.lon, live ? { heading: spot.heading } : { heading: spot.heading, exact: true, drive: spot.driving });
+    await goTo(spot.lat, spot.lon, live ? { heading: params.has("dir") ? spot.heading : undefined } : { heading: spot.heading, exact: true, drive: spot.driving });
   } else {
     loadBar.show(HOME.region);
     const x = n("x", place.x), z = n("z", place.z);
