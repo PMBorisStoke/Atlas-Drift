@@ -1069,6 +1069,7 @@ function packWorld(
 ): BuiltWorld {
   const x0 = -HALF, z0 = -HALF;
   const ground = new Sheet();
+  if (aerial) (parsed as LiveParsed & { frontAerial?: { img: typeof aerial; lat: number; lon: number } }).frontAerial = { img: aerial, lat, lon };
   emitRibbons(ground, parsed, elev, x0, z0, parts, lotsAtlas);
   // lots already triangulated
   const cover = new Uint8Array(elev.cols * elev.rows);
@@ -1189,27 +1190,8 @@ function attachFrontageWalks(parsed: LiveParsed, lots: LotAtlas | null = null): 
   for (const r of parsed.roads) {
     if (!SUBURB.has(r.kind) || r.bridge || r.service === "driveway") continue;
     if (r.walkLeft && r.walkRight) continue;
-    const hint = lots?.walks.find((w) => w.road === r);
-    if (hint && (hint.left || hint.right)) {
-      const sw = Math.min(2.2, r.sidewalk || 1.8);
-      if (hint.left && !r.walkLeft) { r.walkLeft = true; r.sidewalkLeft = sw; }
-      if (hint.right && !r.walkRight) { r.walkRight = true; r.sidewalkRight = sw; }
-      r.walk = r.walkLeft || r.walkRight;
-      r.sidewalk = sw;
-      continue;
-    }
-    let hits = 0;
-    for (const b of parsed.buildings) {
-      const c = centroid(b.ring);
-      if (closestOnLine(c[0], c[1], r.line).d < 22) hits++;
-      if (hits >= 2) break;
-    }
-    if (hits < 2) continue;
-    const sw = Math.min(2.2, r.sidewalk || 1.8);
-    if (!r.walkLeft) { r.walkLeft = true; r.sidewalkLeft = sw; }
-    if (!r.walkRight) { r.walkRight = true; r.sidewalkRight = sw; }
-    r.walk = true;
-    r.sidewalk = sw;
+    // OSM sidewalk tags and mapped sidewalk ways already set the walks. Do not invent one from a pale NAIP verge.
+    void lots;
   }
 }
 
@@ -1418,6 +1400,7 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
   emitWallWalks(sheet, parsed, parts, elev, x0, z0, drives);
   emitRetailAprons(sheet, parsed, parts, elev, x0, z0, drives);
   emitCurbJoins(sheet, parsed, elev, x0, z0);
+  emitFrontCover(sheet, parts, parsed, elev, x0, z0, lots);
   emitYards(sheet, parts, parsed, elev, x0, z0, (x, z) => blocked(x, z) || onDrive(x, z), lots);
   emitDriveways(sheet, parsed, parts, elev, x0, z0);
   emitDriveAprons(sheet, parsed, parts, elev, x0, z0);
@@ -2037,9 +2020,12 @@ function emitCurbJoins(
 ): void {
   for (const r of driveRoadsOf(parsed)) {
     if (r.service === "driveway" || r.bridge || r.layer !== 0) continue;
-    const walk = Math.max(r.sidewalkLeft, r.sidewalkRight, r.walk ? r.sidewalk : 0, r.kerb === false ? 0 : 1.55);
-    if (walk < 0.4) continue;
     for (const side of [-1, 1]) {
+      const sideWalk = side > 0 ? r.sidewalkLeft : r.sidewalkRight;
+      const hasWalk = side > 0 ? r.walkLeft : r.walkRight;
+      // No sidewalk: lawn or landscaping runs from the curb to the house. A short grass ribbon would sit alone in the yard.
+      if (!hasWalk || sideWalk < 0.4) continue;
+      const walk = sideWalk;
       const inner = side * (r.width / 2 + 0.18);
       const outer = side * (r.width / 2 + walk + 0.55);
       const clearOfBulb = (x: number, z: number) => suburbBulbs(parsed).some((bulb) => Math.hypot(x - bulb.x, z - bulb.z) < bulb.r + 2.6);
@@ -2070,6 +2056,67 @@ function emitCurbJoins(
   }
 }
 
+/** Where a street has no sidewalk, carry the lot cover from the curb to the house. */
+function emitFrontCover(
+  sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, lots: LotAtlas | null,
+): void {
+  const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway" && r.kind !== "pedestrian");
+  const home = drivewayLines(parsed, parts, drives);
+  for (const part of parts) {
+    const ring = ringOf(part);
+    const area = ringArea(ring);
+    if (area > 900 || area < 36) continue;
+    const c = centroid(ring);
+    let road: LiveRoad | null = null, hit = { x: c[0], z: c[1], d: 99, tx: 1, tz: 0 };
+    for (const r of drives) {
+      const h = closestOnLine(c[0], c[1], r.line);
+      if (h.d < hit.d) { hit = h; road = r; }
+    }
+    if (!road || hit.d > 28) continue;
+    const dx = c[0] - hit.x, dz = c[1] - hit.z, L = Math.hypot(dx, dz) || 1;
+    const ux = dx / L, uz = dz / L;
+    const sideDot = dx * -hit.tz + dz * hit.tx;
+    const hasWalk = sideDot >= 0 ? road.walkLeft : road.walkRight;
+    if (hasWalk) continue;
+    const inner = road.width / 2 + 0.22;
+    let outer = hit.d - 0.4;
+    for (const p of ring) outer = Math.min(outer, Math.hypot(p[0] - hit.x, p[1] - hit.z) - 0.3);
+    if (outer < inner + 1.2) continue;
+    const yard = lots?.yards.get(part.id);
+    const aerial = (parsed as LiveParsed & { frontAerial?: { img: import("./raster").Raster; lat: number; lon: number } }).frontAerial;
+    let kind = yard?.kind;
+    if (aerial) {
+      const votes = new Map<string, number>();
+      for (const t of [0.28, 0.5, 0.72]) {
+        const sx = hit.x + ux * (inner + (outer - inner) * t), sz = hit.z + uz * (inner + (outer - inner) * t);
+        const la = aerial.lat - sz / 110540;
+        const lo = aerial.lon + sx / (111320 * Math.cos((aerial.lat * Math.PI) / 180));
+        const rgb = sampleGround(aerial.img, la, lo);
+        if (!rgb) continue;
+        const k = classifyYard(rgb);
+        votes.set(k, (votes.get(k) ?? 0) + 1);
+      }
+      let best = 0;
+      for (const [k, n] of votes) if (n > best) { best = n; kind = k as typeof kind; }
+    }
+    const col = kind ? yardRgb(kind) : yard ? yard.rgb : COL.grass;
+    const layer = kind === "lawn" || kind === "shrub" || !kind ? LAYER.grass : kind === "pavement" || kind === "gravel" ? LAYER.gravel : LAYER.plain;
+    const tx = -uz, tz = ux;
+    const half = Math.min(8.5, Math.max(4.2, Math.sqrt(area) * 0.42));
+    const corners: XY[] = [
+      [hit.x + ux * inner - tx * half, hit.z + uz * inner - tz * half],
+      [hit.x + ux * inner + tx * half, hit.z + uz * inner + tz * half],
+      [hit.x + ux * outer + tx * half, hit.z + uz * outer + tz * half],
+      [hit.x + ux * outer - tx * half, hit.z + uz * outer - tz * half],
+    ];
+    const mid: XY = [(corners[0][0] + corners[2][0]) / 2, (corners[0][1] + corners[2][1]) / 2];
+    if (home.some((line) => closestOnLine(mid[0], mid[1], line).d < 2.2)) continue;
+    const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + 0.05;
+    upTri(sheet, corners[0], y(corners[0]), corners[1], y(corners[1]), corners[2], y(corners[2]), col, layer);
+    upTri(sheet, corners[0], y(corners[0]), corners[2], y(corners[2]), corners[3], y(corners[3]), col, layer);
+  }
+}
+
 function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, blocked: (x: number, z: number) => boolean, lots: LotAtlas | null = null): void {
   const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway" && r.kind !== "pedestrian");
   const home = drivewayLines(parsed, parts, drives);
@@ -2088,7 +2135,13 @@ function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: F
     const ux = dx / L, uz = dz / L;
     const yard = lots?.yards.get(part.id);
     const setback = Math.max(4.2, Math.min(12, yard?.setback ?? 6.2));
+    const road = drives.find((r) => closestOnLine(c[0], c[1], r.line).d === hit.d) ?? null;
+    const sideDot = road ? (c[0] - hit.x) * -hit.tz + (c[1] - hit.z) * hit.tx : 0;
+    const hasWalk = road ? (sideDot >= 0 ? road.walkLeft : road.walkRight) : false;
+    const verge = road ? (hasWalk ? (sideDot >= 0 ? road.sidewalkLeft : road.sidewalkRight) : 0) : 0;
+    const curbGap = road ? Math.max(2.4, hit.d - road.width / 2 - verge - 3.4) : setback;
     const spots: XY[] = [
+      [hit.x + ux * (road ? road.width / 2 + verge + 3.4 : 6), hit.z + uz * (road ? road.width / 2 + verge + 3.4 : 6)],
       [c[0] - ux * setback, c[1] - uz * setback],
       [c[0] - ux * (setback * 0.86) - uz * 4.2, c[1] - uz * (setback * 0.86) + ux * 4.2],
       [c[0] + ux * 5.6, c[1] + uz * 5.6],
@@ -2397,6 +2450,15 @@ function colourGrid(
     const yard = parsed.buildings.some((b) => {
       const c = centroid(b.ring);
       return Math.hypot(c[0] - x, c[1] - z) < 28;
+    }) || parsed.roads.some((r) => {
+      if (!DRIVE.has(r.kind) || r.service === "driveway" || r.bridge || r.layer !== 0) return false;
+      const hit = closestOnLine(x, z, r.line);
+      if (hit.d < r.width / 2 + 0.3 || hit.d > r.width / 2 + 16) return false;
+      return parsed.buildings.some((b) => {
+        const c = centroid(b.ring);
+        const bh = closestOnLine(c[0], c[1], r.line);
+        return bh.d < 28 && Math.hypot(c[0] - x, c[1] - z) < 22;
+      });
     });
     if (aerial) {
       const photo = sampleGround(aerial, la, lo);
@@ -2438,7 +2500,10 @@ function colourGrid(
         if (hit) lotRgb = hit.rgb;
       }
       const photo = aerial ? sampleGround(aerial, la, lo) : null;
-      if (photo && !asphaltSample(photo)) rgb = yardRgb(classifyYard(photo));
+      const kind = photo && !asphaltSample(photo) ? classifyYard(photo) : null;
+      if (kind === "lawn" || kind === "shrub") rgb = yardRgb(kind);
+      else if (lotRgb) rgb = lotRgb;
+      else if (kind) rgb = yardRgb(kind);
       else if (lotRgb) rgb = lotRgb;
       else rgb = [78, 122, 40];
     }
