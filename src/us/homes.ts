@@ -62,6 +62,8 @@ function boxes(p: P2[], ang: number): Box[] | null {
   return out.length ? out : null;
 }
 
+/** Height of a neighbour that is not there. Zero would do on dry land, but Jericho, Death Valley and half of Holland lie below the sea. */
+const NONE = -9999;
 export function homes(list: House[], roads: Road[], land: (x: number, z: number) => number, cover: (x: number, z: number) => number, seen: boolean, lat: number, lon: number, shops: Spot[]): Part[] {
   const style = regionOf(lat, lon), W = style.ways, out: Part[] = [], west = !W && lon < -102, sw = style.roofShape === "flat";
   // Level roofs on houses are the rule around Santa Fe and Taos, common in Tucson and the rest of New Mexico, and rare in Phoenix and Las Vegas.
@@ -130,10 +132,10 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       const f: number[] = [];
       ringP.forEach((p, i) => {
         const w = walls.length === ringP.length ? walls[i] : null, q = ringP[(i + 1) % ringP.length], mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2, other = w?.beside ?? -1;
-        const facing = w ? w.to > 0.62 && w.d < 60 && w.beside < 0 : false, nh = other >= 0 ? land(list[other].cx, list[other].cz) + (list[other].h || 6) - 0.3 : 0;
+        const facing = w ? w.to > 0.62 && w.d < 60 && w.beside < 0 : false, nh = other >= 0 ? land(list[other].cx, list[other].cz) + (list[other].h || 6) - 0.3 : NONE;
         f.push(facing ? 1 : 0, nh, land(mx, mz));
       });
-      if (b.yards && ringP === ring) for (const y of b.yards) { const q = tidy(y); if (q.length < 3) continue; (extra.h ??= []).push(q.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)])); for (const [x, z] of q) f.push(0, 0, land(x, z)); }
+      if (b.yards && ringP === ring) for (const y of b.yards) { const q = tidy(y); if (q.length < 3) continue; (extra.h ??= []).push(q.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)])); for (const [x, z] of q) f.push(0, NONE, land(x, z)); }
       return { ...base, p: ringP.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]), y: low, a: 0, e: top, r: ridge, t, f, ...extra };
     };
 
@@ -198,7 +200,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       q.forEach((p, i) => {
         const z = q[(i + 1) % 4], mx = (p[0] + z[0]) / 2, mz = (p[1] + z[1]) / 2, len = Math.hypot(z[0] - p[0], z[1] - p[1]), nx = (z[1] - p[1]) / len, nz = -(z[0] - p[0]) / len;
         const inside = wing && within(ring.flat(), mx + nx * 0.5, mz + nz * 0.5), to = street ? (nx * (sx - mx) + nz * (sz - mz)) / (Math.hypot(sx - mx, sz - mz) || 1) : 0, other = inside ? -1 : at(mx + nx * 0.5, mz + nz * 0.5, me);
-        f.push(to > 0.62 && !inside ? 1 : 0, inside ? 999 : other >= 0 && list[other].area > 30 ? land(list[other].cx, list[other].cz) + (list[other].h || 5) - 1.5 : 0, land(mx, mz));
+        f.push(to > 0.62 && !inside ? 1 : 0, inside ? 999 : other >= 0 && list[other].area > 30 ? land(list[other].cx, list[other].cz) + (list[other].h || 5) - 1.5 : NONE, land(mx, mz));
         if (facade) {
           const on = (x: number, y: number) => { const t = ((x - p[0]) * (z[0] - p[0]) + (y - p[1]) * (z[1] - p[1])) / (len * len); return t > -0.02 && t < 1.02 && Math.abs((x - p[0]) * nx + (y - p[1]) * nz) < 0.75 ? t * len : -1; };
           if (facade.gx != null && extra.gx == null && on(facade.gx, facade.gz!) >= 0) extra = { ...extra, gw: i, gx: facade.gx, gz: facade.gz, gs: facade.gs };

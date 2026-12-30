@@ -2,8 +2,8 @@ import type { Tags } from "./data";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
  *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
-export interface Piece3 { x: number; z: number; w: number; d: number; turn: number; min: number; top: number; rgb: string; n?: number; roof?: string }
-export interface Made { id: string; lat: number; lon: number; name: string; pieces?: Piece3[]; /** drawn by a form of its own in sculpt.ts: name, height, width on the ground, turn in degrees */ form?: [string, number, number, number]; rgb?: string; /** the map's own rough version */ instead?: string[]; /** metres around it without trees */ clear?: number }
+export interface Piece3 { x: number; z: number; w: number; d: number; turn: number; min: number; top: number; rgb: string; n?: number; roof?: string; /** height of that roof */ rise?: number }
+export interface Made { id: string; lat: number; lon: number; name: string; pieces?: Piece3[]; /** drawn by a form of its own in sculpt.ts: name, height, width on the ground, turn in degrees */ form?: [string, number, number, number, number?]; rgb?: string; /** the map's own rough version */ instead?: string[]; /** metres around it without trees */ clear?: number }
 
 const rad = Math.PI / 180;
 /** Stonehenge as it stands: numbered sarsens (Petrie's numbers) at twelve degree steps from the north-east axis, 4.1 m high, and the horseshoe of trilithons. */
@@ -45,6 +45,16 @@ export const MADE: Made[] = [
   { id: "londoneye", lat: 51.50332, lon: -0.11955, name: "London Eye", form: ["wheel", 135, 120, 3], rgb: "eceeef" },
   { id: "liberty-vegas", lat: 36.10116, lon: -115.17337, name: "Statue of Liberty", pieces: liberty() },
   { id: "welcome", lat: 36.08205, lon: -115.17278, name: "Welcome to Fabulous Las Vegas", pieces: welcome() },
+  // The Holy Land. Sizes from published descriptions, places from the map's own outlines.
+  { id: "rock", lat: 31.77802, lon: 35.235296, name: "Dome of the Rock", form: ["rock", 35, 53.6, -8.1, 8], rgb: "4a7096", instead: ["43ed5830-761a-4860-b518-99de8d83c613", "28f89ab5-8f5f-348a-89b5-7d8b30902dd7"], clear: 40 },
+  { id: "chain", lat: 31.778073, lon: 35.235738, name: "Dome of the Chain", form: ["chain", 11, 5, 0, 6], rgb: "4a7096", instead: ["ff27d048-7bbe-409b-8107-abd4ad304731"], clear: 12 },
+  { id: "sepulchre", lat: 31.778463, lon: 35.22952, name: "Church of the Holy Sepulchre", form: ["sepulchre", 35, 4, 0], rgb: "d2c3a2", instead: ["d2784cc2", "ba14f52e"] },
+  { id: "sepulchre-front", lat: 31.778274, lon: 35.229793, name: "", form: ["parvis", 14, 1, 0], rgb: "d2c3a2" },
+  { id: "aqsa-porch", lat: 31.776549, lon: 35.235547, name: "", form: ["porch", 12, 1, 0], rgb: "cfc3a8" },
+  { id: "nations", lat: 31.77928, lon: 35.23977, name: "Church of All Nations", form: ["nations", 19, 14, 0], rgb: "d6c8ab" },
+  { id: "magdalene", lat: 31.778915, lon: 35.240858, name: "Church of Mary Magdalene", form: ["magdalene", 30, 8, 0], rgb: "e6dfd0" },
+  { id: "beatitudes", lat: 32.880747, lon: 35.555935, name: "", pieces: [{ x: 0, z: 0, w: 16, d: 16, turn: 0, min: 0, top: 12, rgb: "d9d2c4", n: 8 }, { x: 0, z: 0, w: 17, d: 17, turn: 0, min: 12, top: 12.6, rgb: "8a8780", n: 8 }, { x: 0, z: 0, w: 14, d: 14, turn: 0, min: 12.6, top: 19, rgb: "5d6266", n: 24, roof: "dome", rise: 6 }, { x: 0, z: 0, w: 1.6, d: 1.6, turn: 0, min: 18.6, top: 21, rgb: "8a8780", n: 8 }] },
+  { id: "annunciation", lat: 32.701993, lon: 35.297915, name: "Basilica of the Annunciation", form: ["annunciation", 55, 18, 0, 8], rgb: "d9cfba", instead: ["26b0555c-2ba6-3f1c-940f-60e3260c10dd"] },
 ];
 /** Outline of one piece, in metres from the anchor. */
 export function outline(p: Piece3): [number, number][] {
@@ -69,7 +79,7 @@ export const scheme = (lat: number, lon: number): Tags | null => { for (const [a
 /** What the walls of well known buildings are made of, where the map does not say or gives a sign painter's colour: first part of the map's id, colour, material, roof, height, roof form. */
 const DRESS: Record<string, [string, string, string?, number?, string?]> = {
   // Las Vegas Strip, south to north.
-  "ccbb8f18": ["b8924a", "glass"], "439611b0": ["b8924a", "glass"], "44cd2acc": ["e6e2da", "stucco"], "54bd64fb": ["e6e2da", "stucco"], "2a242127": ["1f6b50", "glass"], "ac1f7907": ["1f6b50", "glass"],
+  "ba814064": ["cfc3a8", "stone", "8b8f90"], "6c17fcff": ["7d8387", "", "7d8387", 27], "95b888cd": ["ded7c9", "stone", "a9a498", 5.6], "cd6738be": ["8f8b84", "concrete", "7f7c76", 8], "ccbb8f18": ["b8924a", "glass"], "439611b0": ["b8924a", "glass"], "44cd2acc": ["e6e2da", "stucco"], "54bd64fb": ["e6e2da", "stucco"], "2a242127": ["1f6b50", "glass"], "ac1f7907": ["1f6b50", "glass"],
   "a37eefff": ["7f98a3", "glass"], "d7b83b1d": ["7f98a3", "glass"], "63a30aeb": ["7f98a3", "glass"], "77697833": ["7f98a3", "glass"], "4a3072ad": ["7f98a3", "glass"], "116e5f4e": ["6e7f86", "glass"], "27c2e870": ["6e7f86", "glass"], "701f0e84": ["6e7f86", "glass"],
   "cdfaece5": ["8b9aa0", "glass"], "4e242825": ["bfa858", "glass"], "cf4b1dca": ["bfa858", "glass"], "0ea8a893": ["6b8796", "glass"], "ff0bc90c": ["6b8796", "glass"], "3a77254a": ["cdbfa8", "stucco"], "b7954735": ["d9ccb0", "stucco", "5c6f7e"],
   "8c869b37": ["dccdac", "stucco"], "bc559cff": ["dccdac", "stucco"], "32c15782": ["dccdac", "stucco"], "db4347aa": ["dccdac", "stucco"], "7a758c27": ["e8e2d4", "stucco"], "cd2609aa": ["e8e2d4", "stucco"], "db9b4937": ["e8e2d4", "stucco"], "0e46b94e": ["e8e2d4", "stucco"], "a4d609e9": ["e8e2d4", "stucco"], "7d94cb45": ["e8e2d4", "stucco"], "e8e044cb": ["e8e2d4", "stucco"],
@@ -77,6 +87,14 @@ const DRESS: Record<string, [string, string, string?, number?, string?]> = {
   "181a8cb8": ["b5654a", "brick", "5f8a74", 96, "pyramidal"], "91f655d5": ["dccba6", "stucco"], "1bfaf88e": ["c2a052", "glass"], "8b3605fc": ["c98f7a", "stucco"], "15c05719": ["6a4630", "glass"], "516e1050": ["6a4630", "glass"], "2db2f59e": ["c9a54a", "glass"], "c3d8b802": ["8c3a2c", "glass"],
   "38e5430e": ["2f5f93", "glass"], "6f13a4a0": ["d8d2c8", "stucco"], "41bb59b3": ["d8d2c8", "stucco"], "8083e454": ["d58fa2", "glass", "d58fa2", 40], "fa1b9f3a": ["d6c7ab", "stucco"], "579c1e8d": ["2c3448", "", "2c3448"],
 };
+/** The platform around the Dome of the Rock: open arcades stand at the head of its stairs, and small domed shrines about it. Elsewhere in the country a building called a dome is one too. */
+export function mount(t: Tags, area: number, [lat, lon]: [number, number]): void {
+  const name = String(t["@name"] ?? ""), on = lat > 31.7756 && lat < 31.7812 && lon > 35.2343 && lon < 35.2372;
+  if (t.height && Number(t.height) !== 6 || t.num_floors && !on) return;
+  if (on && /ممر|Arkade|قناطر/.test(name)) { t.form = "arcade"; t.height = 6.4; }
+  else if (/^(قبة|כיפת)/.test(name) && area < 130) { t.form = "shrine"; t.height = Math.min(11, 4 + Math.sqrt(area)); }
+  else if (on && area < 130 && !t.height) t.height = 4.2;
+}
 export function dress(t: Tags): void {
   const d = DRESS[String(t.id).slice(0, 8)];
   if (!d) return;

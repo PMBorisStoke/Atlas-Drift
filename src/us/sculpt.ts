@@ -129,6 +129,20 @@ function turned(m: Sink, x: number, y: number, z: number, list: [number, number]
     for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, b = ((i + 1) / n) * Math.PI * 2, p = (t: number, r: number, h: number) => m.v(x + Math.cos(t) * r, y + h, z + Math.sin(t) * r, [Math.cos(t) * nr, ny, Math.sin(t) * nr], 2, c[0], c[1], c[2]), v = [p(a, r0, y0), p(b, r0, y0), p(b, r1, y1), p(a, r1, y1)]; m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); }
   }
 }
+/** A flat shape with a pointed or level head on an upright wall. `at` gives the place of a point so far along and so high. */
+function pane(m: Sink, at: (u: number, y: number) => V, n: V, u0: number, u1: number, y0: number, y1: number, c: V, arch = 0): void {
+  const mid = (u0 + u1) / 2, q: [number, number][] = [[u0, y0], [u1, y0], [u1, y1]];
+  if (arch) for (let i = 1; i < 6; i++) { const t = (i / 6) * Math.PI; q.push([mid + Math.cos(t) * (u1 - u0) / 2, y1 + Math.sin(t) * arch]); }
+  q.push([u0, y1]);
+  const v = q.map(([u, y]) => { const p = at(u, y); return m.v(p[0], p[1], p[2], n, 2, c[0], c[1], c[2]); }), a = at(u0, y0), b = at(u1, y0), d = at(u1, y1), e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], f = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], k = (e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2];
+  for (let i = 1; i + 1 < v.length; i++) if (k > 0) m.idx.push(v[0], v[i], v[i + 1]); else m.idx.push(v[0], v[i + 1], v[i]);
+}
+/** One upright side of a round or many-sided body, seen from its middle: `out` from the middle, facing `a` (radians from east toward south). */
+const side = (x: number, y: number, z: number, a: number, out: number) => ({ n: [Math.cos(a), 0, Math.sin(a)] as V, at: (u: number, h: number): V => [x + Math.cos(a) * out - Math.sin(a) * u, y + h, z + Math.sin(a) * out + Math.cos(a) * u] });
+/** Swelling dome from radius r at the foot, for `turned`. */
+const swell = (r: number, y: number, h: number, bulge = 0.04): [number, number][] => Array.from({ length: 11 }, (_, i) => { const t = (i / 10) * Math.PI / 2; return [r * Math.cos(t) ** 0.9 * (1 + bulge * Math.sin(t * 2)), y + h * Math.sin(t)] as [number, number]; });
+const onion = (r: number, y: number, h: number): [number, number][] => ([[0.8, 0], [1, 0.09], [1.06, 0.2], [0.98, 0.33], [0.76, 0.47], [0.46, 0.6], [0.22, 0.71], [0.08, 0.82], [0.03, 1]] as [number, number][]).map(([a, b]) => [r * a, y + h * b]);
+const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
 const FORMS: Record<string, Form> = {
   /** Open ironwork on four legs, to the proportions of the tower in Paris: decks at 57.6, 115.7 and 276 m of 330. */
@@ -146,6 +160,118 @@ const FORMS: Record<string, Form> = {
     // The arches between the feet, and the stone footings.
     for (let s = 0; s < 4; s++) for (const drop of [0, 4.4]) for (let i = 0; i < 14; i++) { const f = (q: number): V => { const t = (q / 14) * Math.PI, u = -Math.cos(t) * (38 - drop), y = 12 + Math.sin(t) * (40 - drop), o = half(y) - 0.6; return s === 0 ? P(u, y, o) : s === 1 ? P(u, y, -o) : s === 2 ? P(o, y, u) : P(-o, y, u); }; beam(m, f(i), f(i + 1), 1.5 * k, c); if (drop) beam(m, f(i), (() => { const t = (i / 14) * Math.PI, u = -Math.cos(t) * 38, y = 12 + Math.sin(t) * 40, o = half(y) - 0.6; return s === 0 ? P(u, y, o) : s === 1 ? P(u, y, -o) : s === 2 ? P(o, y, u) : P(-o, y, u); })(), 0.8 * k, c); }
     const stone = linear("b9ab93"); for (const [u, w] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) for (const [p, q] of [[62, 62], [38, 62], [38, 38], [62, 38]]) beam(m, P(u * p, -2, w * q), P(u * p, 4, w * q), 6 * k, stone);
+  },
+  /** Dome of the Rock: eight sides of about 20.6 m, white marble below and blue tiles above, a low lead roof, a tiled drum and the gilded dome. */
+  rock(m, b, _ring, low) {
+    const X = b.cx, Z = b.cz, R = 26.8, in_ = R * Math.cos(Math.PI / 8), a0 = (Number(b.tags.turn) * Math.PI) / 180, marble = linear("ddd8cb"), vein = linear("b9b4a8"), blue = linear("6793b3"), deep = linear("2f5688"), pale = linear("b5cdca"), dark = linear("3d6a78"), tile = linear("8ea5a6"), lead = linear("8b8f90"), gold = linear(GOLD), half = R * Math.sin(Math.PI / 8);
+    for (let k = 0; k < 8; k++) {
+      const s = side(X, low, Z, a0 + k * Math.PI / 4, in_), o = side(X, low, Z, a0 + k * Math.PI / 4, in_ + 0.06), q = side(X, low, Z, a0 + k * Math.PI / 4, in_ + 0.12);
+      pane(m, s.at, s.n, -half, half, -1, 5.6, marble); pane(m, s.at, s.n, -half, half, 5.6, 12.2, blue);
+      pane(m, o.at, o.n, -half, half, 5.5, 5.9, deep); pane(m, o.at, o.n, -half, half, 9.6, 9.9, pale); pane(m, o.at, o.n, -half, half, 10.9, 12.2, deep); pane(m, q.at, q.n, -half, half, 11.2, 11.75, linear("e9ecea"));
+      const door = k % 2 === 0;
+      for (let i = -3; i <= 3; i++) {
+        const u = i * 2.72; if (door && !i) continue;
+        pane(m, o.at, o.n, u - 1.02, u + 1.02, 0.7, 5.1, i % 2 ? vein : linear("cfc9bb"));
+        pane(m, o.at, o.n, u - 1.05, u + 1.05, 6.1, 8.2, pale, 1.05); if (Math.abs(i) < 3) pane(m, q.at, q.n, u - 0.78, u + 0.78, 6.3, 8.1, dark, 0.8); else pane(m, q.at, q.n, u - 0.78, u + 0.78, 6.3, 8.1, deep, 0.8);
+      }
+      if (door) { // a porch before each of the four doors
+        const f = side(X, low, Z, a0 + k * Math.PI / 4, in_ + 2.6), g = side(X, low, Z, a0 + k * Math.PI / 4, in_ + 2.68);
+        pane(m, q.at, q.n, -1.35, 1.35, 0, 4.1, linear("4d5f57")); pane(m, q.at, q.n, -1.35, 1.35, 6.1, 8.2, pale, 1.05);
+        if (k !== 2) { for (const u of [-3.9, -2.1, 2.1, 3.9]) { const p = f.at(u, 0); turned(m, p[0], p[1], p[2], [[0.36, 0], [0.36, 0.4], [0.24, 0.5], [0.24, 3.3], [0.36, 3.8]], marble, 8); } pane(m, f.at, f.n, -4.4, 4.4, 3.8, 5, marble); pane(m, g.at, g.n, -1.6, 1.6, 3.8, 5, linear("a9a392")); for (let i = 0; i < 7; i++) { const t0 = (i / 7) * Math.PI, t1 = ((i + 1) / 7) * Math.PI, c = (t: number, d: number) => side(X, low, Z, a0 + k * Math.PI / 4, in_ + d).at(-Math.cos(t) * 2.2, 5 + Math.sin(t) * 1.9); const n: V = [-Math.sin(a0 + k * Math.PI / 4) * -Math.cos((t0 + t1) / 2), Math.sin((t0 + t1) / 2), Math.cos(a0 + k * Math.PI / 4) * -Math.cos((t0 + t1) / 2)], v = [c(t0, 0), c(t1, 0), c(t1, 2.7), c(t0, 2.7)].map((p) => m.v(p[0], p[1], p[2], n, 2, lead[0], lead[1], lead[2])); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]); } beam(m, side(X, low, Z, a0 + k * Math.PI / 4, in_).at(0, 4.9), f.at(0, 4.9), 0.3, marble); for (const u of [-3.2, 3.2]) beam(m, side(X, low, Z, a0 + k * Math.PI / 4, in_).at(u, 4.7), side(X, low, Z, a0 + k * Math.PI / 4, in_ + 2.5).at(u, 4.7), 2.3, marble); }
+        else { for (let u = -8; u <= 8; u += 2) { const p = f.at(u, 0); turned(m, p[0], p[1], p[2], [[0.3, 0], [0.22, 0.4], [0.22, 3.1], [0.34, 3.6]], marble, 8); } pane(m, f.at, f.n, -8.6, 8.6, 3.6, 4.6, marble); for (const u of [-6.9, -4.6, -2.3, 0, 2.3, 4.6, 6.9]) beam(m, side(X, low, Z, a0 + k * Math.PI / 4, in_).at(u, 4.4), side(X, low, Z, a0 + k * Math.PI / 4, in_ + 2.5).at(u, 4.4), 2.3, marble); }
+      }
+    }
+    const V8 = (r: number, h: number, k: number): V => { const a = a0 + (k + 0.5) * Math.PI / 4; return [X + Math.cos(a) * r, low + h, Z + Math.sin(a) * r]; };
+    for (let k = 0; k < 8; k++) { const n: V = [Math.cos(a0 + (k + 1) * Math.PI / 4) * 0.22, 0.975, Math.sin(a0 + (k + 1) * Math.PI / 4) * 0.22], v = [V8(R - 0.4, 11.2, k), V8(R - 0.4, 11.2, k + 1), V8(10.4, 14.4, k + 1), V8(10.4, 14.4, k)].map((p) => m.v(p[0], p[1], p[2], n, 2, lead[0], lead[1], lead[2])); m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); }
+    turned(m, X, low, Z, [[11.3, 13], [11.3, 19.6]], tile, 32); turned(m, X, low, Z, [[11.36, 14.2], [11.36, 14.9]], deep, 32); turned(m, X, low, Z, [[11.4, 19], [11.4, 19.7]], linear("4a4a44"), 32); turned(m, X, low, Z, [[11.4, 19.7], [11.8, 20], [11.8, 20.5], [10.9, 20.7]], gold, 32);
+    for (let k = 0; k < 16; k++) { const s = side(X, low, Z, a0 + (k + 0.5) * Math.PI / 8, 11.45), o = side(X, low, Z, a0 + (k + 0.5) * Math.PI / 8, 11.52); pane(m, s.at, s.n, -0.95, 0.95, 15.2, 17.3, pale, 0.95); if (k % 4) pane(m, o.at, o.n, -0.68, 0.68, 15.4, 17.2, dark, 0.7); }
+    turned(m, X, low, Z, swell(10.9, 20.7, 11.8), gold, 40); turned(m, X, low, Z, [[0.35, 32.2], [0.5, 32.7], [0.12, 33.2], [0.4, 33.6], [0.1, 34], [0.06, 36], [0, 36]], gold, 8);
+    for (let i = 0; i < 12; i++) { const p = (t: number): V => [X + Math.cos(t) * 0.55, low + 34.9 + Math.sin(t) * 0.55, Z]; beam(m, p((i / 6) * Math.PI), p(((i + 1) / 6) * Math.PI), 0.14, gold); }
+  },
+  /** Dome of the Chain: two open rings of columns under a small lead dome. */
+  chain(m, b, _ring, low) {
+    const X = b.cx, Z = b.cz, stone = linear("d9d3c4"), blue = linear("7d9fae"), lead = linear("9a9c9c");
+    for (const [n, r] of [[11, 6.7], [6, 3.2]]) for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + 0.3; turned(m, X + Math.cos(a) * r, low, Z + Math.sin(a) * r, [[0.32, 0], [0.2, 0.35], [0.2, 2.5], [0.34, 3]], stone, 8); }
+    turned(m, X, low, Z, [[6.6, 3.9], [6.6, 3.1], [7.1, 3.1], [7.1, 4.4]], blue, 11); turned(m, X, low, Z, [[7.1, 4.4], [3.7, 5.3]], lead, 11); turned(m, X, low, Z, [[3.6, 3.2], [3.6, 6.9]], blue, 6); turned(m, X, low, Z, swell(3.5, 6.9, 3.4), lead, 16); turned(m, X, low, Z, [[0.1, 10.2], [0.05, 11.2], [0, 11.2]], linear(GOLD), 6);
+  },
+  /** Church of the Holy Sepulchre: the great dome over the tomb, the smaller one over the choir, the crusader front with its walled-up right door, and the shortened bell tower. */
+  sepulchre(m, b, _ring, low) {
+    const X = b.cx, Z = b.cz, stone = linear("d2c3a2"), shade = linear("a8987a"), dark = linear("3b3a38"), wood = linear("54402e"), lead = linear("8d9698"), white = linear("dcd6c8"), at = (x: number, y: number, z: number): V => [X + x, low + y, Z + z];
+    turned(m, X, low, Z, [[11.6, 8], [11.6, 22.5], [12, 22.7], [12, 23.3], [11.2, 23.5]], stone, 32); for (let k = 0; k < 16; k++) { const s = side(X, low, Z, (k / 16) * Math.PI * 2, 11.68); pane(m, s.at, s.n, -0.75, 0.75, 18.4, 20.7, dark, 0.75); }
+    turned(m, X, low, Z, swell(11.1, 23.5, 10.2, 0), lead, 36); for (let k = 0; k < 18; k++) { const a = (k / 18) * Math.PI * 2; for (let i = 0; i < 6; i++) { const p = (j: number): V => { const t = (j / 7) * Math.PI / 2; return at(Math.cos(a) * 11.15 * Math.cos(t) ** 0.9, 23.5 + 10.25 * Math.sin(t), Math.sin(a) * 11.15 * Math.cos(t) ** 0.9); }; beam(m, p(i), p(i + 1), 0.28, white); } }
+    const cross = (x: number, y: number, z: number, h: number) => { const g = linear(GOLD); beam(m, at(x, y, z), at(x, y + h, z), 0.24, g); beam(m, at(x - h * 0.3, y + h * 0.66, z), at(x + h * 0.3, y + h * 0.66, z), 0.24, g); };
+    turned(m, X, low, Z, [[2, 33], [2, 34.2], [0, 35]], white, 12); cross(0, 34.6, 0, 3);
+    turned(m, X + 25, low, Z - 2, [[6.4, 8], [6.4, 23.6], [6.8, 23.8], [6.8, 24.3], [6, 24.5]], stone, 16); for (let k = 0; k < 8; k++) { const s = side(X + 25, low, Z - 2, ((k + 0.5) / 8) * Math.PI * 2, 6.45); pane(m, s.at, s.n, -0.5, 0.5, 20.6, 22.2, dark, 0.5); }
+    turned(m, X + 25, low, Z - 2, swell(5.9, 24.5, 5.8, 0), white, 24); cross(25, 30.2, -2, 2.4);
+  },
+  /** The front of that church on its courtyard. */
+  parvis(m, b, _ring, low) {
+    const X = b.cx, Z = b.cz, stone = linear("d2c3a2"), shade = linear("a8987a"), dark = linear("3b3a38"), wood = linear("54402e"), at = (x: number, y: number, z: number): V => [X + x, low + y, Z + z];
+    // The front on the courtyard, which looks south.
+    const z = -0.75, tilt = -0.075, f = (d: number) => ({ at: (u: number, y: number): V => at(u - 8.7, y, z + d + u * tilt), n: [0.075, 0, 0.997] as V });
+    const g = f(0), h = f(0.1), i2 = f(0.18), k2 = f(0.26);
+    pane(m, g.at, g.n, 1.2, 16.2, 0, 13.6, stone); for (const y of [7.6, 13.6]) beam(m, g.at(1, y), g.at(16.4, y), 0.7, shade);
+    for (const [c, open] of [[5.6, true], [11.4, false]] as [number, boolean][]) {
+      pane(m, h.at, h.n, c - 2.5, c + 2.5, 0, 4.3, shade, 2.6); pane(m, i2.at, i2.n, c - 2, c + 2, 0, 4.2, linear("c2b28f"), 2.2); pane(m, k2.at, k2.n, c - 1.55, c + 1.55, 0, 4, open ? wood : linear("b9a987"), open ? 0 : 1.6);
+      pane(m, h.at, h.n, c - 2.2, c + 2.2, 8.2, 10.6, shade, 2.1); pane(m, i2.at, i2.n, c - 1.7, c + 1.7, 8.4, 10.5, linear("c2b28f"), 1.7); pane(m, k2.at, k2.n, c - 1.05, c + 1.05, 8.5, 10.3, dark, 1.1);
+      for (const s of [-2.6, 2.6]) turned(m, X - 8.7 + c + s, low, Z + z + 0.45 + (c + s) * tilt, [[0.24, 0], [0.16, 0.3], [0.16, 3.7], [0.3, 4.2]], linear("cfc8ba"), 8);
+    }
+    for (const u of [10.6, 11]) beam(m, f(0.7).at(u, 8), f(0.35).at(u, 10.2), 0.08, wood); for (let y = 8.3; y < 10.1; y += 0.42) beam(m, f(0.6).at(10.6, y), f(0.6).at(11, y), 0.06, wood); // the ladder nobody may move
+    const T = (y0: number, y1: number, w: number) => sculpt(m, { ...b, id: "", h: y1, min: y0, tags: { facade_color: "#cbbb98", roof_color: "#b7a888" } }, [[X - 13.3 - w, Z + 4.4 - w], [X - 13.3 + w, Z + 4.4 - w], [X - 13.3 + w, Z + 4.4 + w], [X - 13.3 - w, Z + 4.4 + w]], low);
+    T(0, 23.5, 4.3); T(23.5, 24.1, 4.5); for (const a of [0, 1, 2, 3]) { const s = side(X - 13.3, low, Z + 4.4, a * Math.PI / 2, 4.36), o = side(X - 13.3, low, Z + 4.4, a * Math.PI / 2, 4.42); for (const y of [9, 16.4]) { pane(m, s.at, s.n, -2.5, 2.5, y, y + 3.2, shade, 2.4); for (const u of [-1.1, 1.1]) pane(m, o.at, o.n, u - 0.8, u + 0.8, y + 0.2, y + 3, dark, 0.8); } }
+    turned(m, X - 13.3, low, Z + 4.4, [[2.2, 24], [2.2, 25.4]], stone, 12); turned(m, X - 13.3, low, Z + 4.4, swell(2.1, 25.4, 2, 0), linear("a4553f"), 12);
+  },
+  /** The porch along the north side of Al-Aqsa: seven arches, the middle one tallest, under battlements. */
+  porch(m, b, _ring, low) {
+    const a = -99.5 * Math.PI / 180, stone = linear("cfc3a8"), shade = linear("a39878"), dark = linear("45423c"), s = side(b.cx, low, b.cz, a, 0.3), q = side(b.cx, low, b.cz, a, 0.42), w = side(b.cx, low, b.cz, a, 0.54);
+    pane(m, s.at, s.n, -27.5, 27.5, -1, 10.5, stone); pane(m, s.at, s.n, -4.6, 4.6, 10.5, 13.4, stone); beam(m, s.at(-27.5, 10.5), s.at(27.5, 10.5), 0.7, stone); beam(m, s.at(-4.8, 13.4), s.at(4.8, 13.4), 0.7, stone);
+    for (let i = -3; i <= 3; i++) { const u = i * 7.7, r = i ? 2.6 : 3, y = i ? 4.4 : 5.6; pane(m, q.at, q.n, u - r - 0.5, u + r + 0.5, 0, y, shade, r + 0.9); pane(m, w.at, w.n, u - r, u + r, 0, y, dark, r + 0.4); }
+    for (let u = -27; u <= 27.1; u += 1.8) beam(m, s.at(u, 10.7), s.at(u, 11.7), 0.8, stone); for (let u = -4.4; u <= 4.5; u += 1.75) beam(m, s.at(u, 13.6), s.at(u, 14.6), 0.8, stone);
+  },
+  /** A row of pointed arches on slim piers, open to walk through. */
+  arcade(m, b, ring, low) {
+    let L = 0, ux = 1, uz = 0; ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > L) { L = l; ux = (q[0] - p[0]) / l; uz = (q[1] - p[1]) / l; } });
+    const U = ring.map((p) => (p[0] - b.cx) * ux + (p[1] - b.cz) * uz), u0 = Math.min(...U), u1 = Math.max(...U), n = Math.max(2, Math.round((u1 - u0) / 3.7)), w = (u1 - u0) / n, stone = linear("d3c6aa"), P = (u: number, y: number): V => [b.cx + ux * u, low + y, b.cz + uz * u];
+    for (let i = 0; i <= n; i++) { const u = u0 + i * w, end = i === 0 || i === n; if (end) beam(m, P(u, -3), P(u, b.h), 1.5, stone); else { const p = P(u, 0); turned(m, p[0], p[1], p[2], [[0.5, -3], [0.5, 0.4], [0.32, 0.6], [0.3, 3.2], [0.55, 3.7]], stone, 8); } }
+    for (let i = 0; i < n; i++) { const c = u0 + (i + 0.5) * w, r = w / 2 - 0.3; for (let k = 0; k < 6; k++) { const a = (t: number): [number, number] => [c - Math.cos(t) * r, 3.6 + Math.sin(t) * r * 1.15], p = a((k / 6) * Math.PI), q = a(((k + 1) / 6) * Math.PI), y = (p[1] + q[1]) / 2 + 0.2; for (const s of [-1, 1]) { const nn: V = [-uz * s, 0, ux * s], v = [[p[0], p[1]], [q[0], q[1]], [q[0], b.h - 0.4], [p[0], b.h - 0.4]].map(([u, h]) => m.v(b.cx + ux * u - uz * s * 0.5, low + h, b.cz + uz * u + ux * s * 0.5, nn, 2, stone[0], stone[1], stone[2])); if (s < 0) m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); else m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); } beam(m, P(p[0], y), P(q[0], y), 0.4, stone); } }
+    beam(m, P(u0 - 0.6, b.h - 0.3), P(u1 + 0.6, b.h - 0.3), 1.3, stone);
+  },
+  /** A small domed shrine. */
+  shrine(m, b, ring, low) {
+    const r = Math.sqrt(b.area / Math.PI), wall = b.h - r * 0.95; sculpt(m, { ...b, id: "", h: wall, min: 0, tags: { facade_color: "#d3c6aa", roof_color: "#c9bda2" } }, ring, low);
+    turned(m, b.cx, low, b.cz, [[r * 0.8, wall], [r * 0.8, wall + r * 0.2]], linear("cbbd9f"), 16); turned(m, b.cx, low, b.cz, swell(r * 0.8, wall + r * 0.2, r * 0.75), linear("8b8f90"), 16);
+    for (let i = 0; i < 4; i++) { const q = side(b.cx, low, b.cz, i * Math.PI / 2 + 0.14, r * 0.95); pane(m, q.at, q.n, -r * 0.3, r * 0.3, 0, wall * 0.55, linear("4a463f"), r * 0.3); }
+  },
+  /** Church of All Nations in Gethsemane: columned porch to the west under a gilded mosaic gable, and twelve low domes. */
+  nations(m, b, _ring, low) {
+    const a = -8.5 * Math.PI / 180, X = b.cx, Z = b.cz, c = Math.cos(a), s = Math.sin(a), stone = linear("d6c8ab"), pink = linear("c9b296"), dark = linear("3f3a35"), at = (u: number, y: number, w: number): V => [X + u * c - w * s, low + y, Z + u * s + w * c];
+    // u runs east from the front, w along the front.
+    for (const [w0, w1, y1] of [[-10.2, 10.2, 11.4]]) { const f = (d: number) => ({ at: (w: number, y: number): V => at(-18 - d, y, w), n: [-c, 0, -s] as V }), g = f(0.02), h = f(-3.4); pane(m, h.at, h.n, w0, w1, 0, 9, dark);
+      for (const w of [-9.4, -3.3, 3.3, 9.4]) for (const [p, q] of [[-18, -0.55], [-18, 0.55], [-17, -0.55], [-17, 0.55]]) { const v = at(p, 0, w + q); turned(m, v[0], v[1], v[2], [[0.5, 0], [0.36, 0.5], [0.34, 5.4], [0.55, 6.2]], pink, 8); }
+      for (const w of [-9.4, -3.3, 3.3, 9.4]) beam(m, at(-17.5, 6.2, w), at(-17.5, 9.5, w), 2.1, stone);
+      for (const w of [-6.35, 0, 6.35]) for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI, u = ((i + 1) / 8) * Math.PI, p = (t2: number) => at(-17.5, 6.5 + Math.sin(t2) * 2.3, w - Math.cos(t2) * 2.2); beam(m, p(t), p(u), 1.1, stone); }
+      pane(m, g.at, g.n, w0, w1, 9.1, y1, stone); beam(m, at(-17.6, 11.4, w0 - 0.3), at(-17.6, 11.4, w1 + 0.3), 0.7, stone);
+      const e = f(0.05), k = f(0.12), v = (q: [number, number][], F: typeof e, col: V) => { const V3 = q.map(([w, y]) => { const p = F.at(w, y); return m.v(p[0], p[1], p[2], F.n, 2, col[0], col[1], col[2]); }); m.idx.push(V3[0], V3[1], V3[2], V3[0], V3[2], V3[1]); };
+      v([[-8.6, 11.8], [8.6, 11.8], [0, 16.9]], e, stone); v([[-7.2, 12.2], [7.2, 12.2], [0, 16.3]], k, linear("c4a25c")); for (const [w, col] of [[-3, "7c5a4a"], [0, "8a6248"], [3, "5b6a7c"]] as [number, string][]) v([[w - 0.8, 12.3], [w + 0.8, 12.3], [w, w ? 14.6 : 16]], f(0.18), linear(col));
+      beam(m, at(-17.6, 11.8, -8.8), at(-17.6, 17.1, 0), 0.6, stone); beam(m, at(-17.6, 11.8, 8.8), at(-17.6, 17.1, 0), 0.6, stone); const g2 = linear(GOLD); beam(m, at(-17.6, 17, 0), at(-17.6, 19.4, 0), 0.2, g2); beam(m, at(-17.6, 18.7, -0.6), at(-17.6, 18.7, 0.6), 0.2, g2); }
+    for (let i = 0; i < 4; i++) for (let j = -1; j <= 1; j++) { const p = at(-11 + i * 7.6, 0, j * 6.2); turned(m, p[0], p[1], p[2], [[3, 11], [3, 12.2]], stone, 16); turned(m, p[0], p[1], p[2], swell(2.95, 12.2, 1.9, 0), linear("8e9496"), 16); }
+  },
+  /** Church of Mary Magdalene: white stone and seven gilded onion domes. */
+  magdalene(m, b, _ring, low) {
+    const X = b.cx, Z = b.cz, stone = linear("e6dfd0"), gold = linear(GOLD), dark = linear("4a4d50"), dome = (x: number, z: number, y0: number, y1: number, r: number, h: number) => { turned(m, X + x, low, Z + z, [[r * 0.86, y0], [r * 0.86, y1], [r, y1 + 0.2]], stone, 12); for (let k = 0; k < 8; k++) { const s = side(X + x, low, Z + z, (k / 8) * Math.PI * 2, r * 0.88); pane(m, s.at, s.n, -r * 0.14, r * 0.14, y0 + (y1 - y0) * 0.4, y1 - r * 0.35, dark, r * 0.14); } turned(m, X + x, low, Z + z, onion(r, y1 + 0.2, h), gold, 16); beam(m, [X + x, low + y1 + h, Z + z], [X + x, low + y1 + h + 1.4, Z + z], 0.12, gold); beam(m, [X + x - 0.45, low + y1 + h + 1, Z + z], [X + x + 0.45, low + y1 + h + 1, Z + z], 0.12, gold); };
+    sculpt(m, { ...b, id: "", h: 15, min: 0, tags: { facade_color: "#e6dfd0", roof_color: "#c9c3b4" } }, [[X - 7, Z - 6.5], [X + 7.5, Z - 6.5], [X + 7.5, Z + 6.5], [X - 7, Z + 6.5]], low);
+    for (const a of [0, 1, 2, 3]) { const d = a % 2 ? 6.55 : a ? 7.05 : 7.55, s = side(X, low, Z, a * Math.PI / 2, d); for (const u of [-3.6, 0, 3.6]) pane(m, s.at, s.n, u - 0.65, u + 0.65, 6, 9.6, dark, 0.7); }
+    dome(0, 0, 14.5, 21, 3, 6.2); for (const [x, z] of [[-4.9, -4.4], [4.9, -4.4], [-4.9, 4.4], [4.9, 4.4]]) dome(x, z, 14.5, 18.2, 1.6, 3.6); dome(-8, 0, 12, 17.4, 1.7, 3.8); dome(8.4, 0, 9, 13, 1.5, 3.2);
+  },
+  /** Basilica of the Annunciation: an eight-sided drum, a tall fluted concrete cone like an upturned lily, and a lantern. */
+  annunciation(m, b, _ring, low) {
+    const X = b.cx, Z = b.cz, pale = linear("dfd8c8"), grey = linear("aeaaa0"), dark = linear("4b4f52"), rose = linear("c9a68e"), a0 = Math.PI / 8;
+    const ring8 = (list: [number, number][], c: V) => { for (let k = 0; k + 1 < list.length; k++) for (let i = 0; i < 8; i++) { const [r0, y0] = list[k], [r1, y1] = list[k + 1], a = a0 + (i / 8) * Math.PI * 2, e = a + Math.PI / 4, mid = a + Math.PI / 8, l = Math.hypot(r1 - r0, y1 - y0) || 1, n: V = [Math.cos(mid) * (y1 - y0) / l, (r0 - r1) / l, Math.sin(mid) * (y1 - y0) / l], p = (t: number, r: number, y: number) => m.v(X + Math.cos(t) * r, low + y, Z + Math.sin(t) * r, n, 2, c[0], c[1], c[2]), v = [p(a, r0, y0), p(e, r0, y0), p(e, r1, y1), p(a, r1, y1)]; m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); } };
+    ring8([[11.4, 10], [11.4, 20], [10.6, 20.4]], pale); ring8([[10.4, 20.2], [10.4, 26.2]], rose); ring8([[11.2, 26.2], [11.2, 27.2], [10.2, 27.4]], pale); ring8([[10.2, 27.2], [7.6, 33.5], [5.3, 40], [3.5, 47]], grey); ring8([[4, 46.8], [4, 47.6], [2.5, 47.8]], pale); ring8([[2.3, 47.6], [2.3, 51.2]], dark); ring8([[3, 51.2], [3, 51.7], [0, 55]], grey);
+    for (let i = 0; i < 8; i++) { const s = side(X, low, Z, a0 + (i + 0.5) * Math.PI / 4, 10.4 * Math.cos(Math.PI / 8) + 0.06); for (const u of [-2.4, -0.8, 0.8, 2.4]) pane(m, s.at, s.n, u - 0.5, u + 0.5, 21.2, 25.2, dark); }
+    for (let i = 0; i < 16; i++) { const a = a0 + (i / 16) * Math.PI * 2, k = i % 2 ? Math.cos(Math.PI / 8) : 1, p = (r: number, y: number): V => [X + Math.cos(a) * r * k, low + y, Z + Math.sin(a) * r * k], l: [number, number][] = [[10.3, 27.3], [7.7, 33.5], [5.4, 40], [3.6, 47]]; for (let j = 0; j < 3; j++) beam(m, p(...l[j]), p(...l[j + 1]), i % 2 ? 0.3 : 0.5, pale); }
+    for (let i = 0; i < 8; i++) { const a = a0 + (i / 8) * Math.PI * 2; beam(m, [X + Math.cos(a) * 2.5, low + 47.5, Z + Math.sin(a) * 2.5], [X + Math.cos(a) * 2.5, low + 51.4, Z + Math.sin(a) * 2.5], 0.35, pale); }
+    const g = linear("8f8a7c"); beam(m, [X, low + 54.6, Z], [X, low + 58, Z], 0.22, g); beam(m, [X - 0.9, low + 56.8, Z], [X + 0.9, low + 56.8, Z], 0.22, g);
   },
   /** An observation wheel: a tube rim on thin cables, round cabins outside it, and legs to the hub. */
   wheel(m, b, _ring, low) {

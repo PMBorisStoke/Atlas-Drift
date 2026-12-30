@@ -218,7 +218,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
     if (r.length < 3) continue;
     sculpt(art, b, r, low);
-    if (b.min < 2 && b.h > 1 && b.area > 0.8) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
