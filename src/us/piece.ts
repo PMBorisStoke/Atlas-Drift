@@ -259,7 +259,15 @@ async function still(P: Place, tx: number, ty: number, raw: Float32Array, cx: nu
   // The sea is surveyed to its bed in places.
   if (mid < 1.6 && mid > -60 && (mid - low > 1.6 || Math.abs(mid) < 1.6)) { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[j * wide + i] = 0.2; base(1.5); return; }
   if (mid - low > 1.6) return;
-  for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const k = j * wide + i; if (raw[k] > mid + 0.25 && isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[k] = mid + 0.25; }
+  // Only the one great water: a pool in a courtyard above a river keeps its own height.
+  const main = new Uint8Array(65536);
+  for (let s = 0; s < 65536; s++) if (!main[s] && isWet(s & 255, s >> 8)) {
+    const body = [s]; main[s] = 1;
+    for (let k = 0; k < body.length; k++) { const c = body[k], i = c & 255, j = c >> 8; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) { const u = i + a, v = j + b, o = v * 256 + u; if (u >= 0 && v >= 0 && u < 256 && v < 256 && !main[o] && isWet(u, v)) { main[o] = 1; body.push(o); } } }
+    if (body.length < 400) for (const c of body) main[c] = 2;
+  }
+  const great = (u: number, v: number) => main[Math.max(0, Math.min(255, v)) * 256 + Math.max(0, Math.min(255, u))] === 1;
+  for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const k = j * wide + i; if (raw[k] > mid + 0.25 && great(cx * N + i - PAD, cy * N + j - PAD)) raw[k] = mid + 0.25; }
   base(mid + 1.5);
 }
 
