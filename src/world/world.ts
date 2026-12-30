@@ -1,3 +1,4 @@
+import { closest, laneOf, type Lane, type Near, type Way } from "./lanes";
 import * as THREE from "three";
 import { clamp } from "../geo";
 import type { Atmosphere } from "../render/sky";
@@ -14,14 +15,13 @@ import { Markers, type Marker } from "./markers";
 import { Monuments } from "./monuments";
 import { Furniture, type FurnitureData } from "./furniture";
 import { Stairs } from "./stairs";
-import { Thermal } from "./thermal";
-import { applyLiveGeyserPlans } from "../live/geysers";
+import { horizon } from "./horizon";
 import { Props, type SquareData } from "./props";
 import { Rocks } from "./rocks";
 import { Solids } from "./solids";
 import { Terrain } from "./terrain";
 import { seasonAt, Trees, type Season, type Tree } from "./trees";
-import { mildWinter } from "../live/region";
+import { mildWinter } from "../us/region";
 
 interface Base { x0: number; z0: number; step: number; scale: number; cols: number; rows: number; tile: number; coarse: number; geo: [number[], number[]]; woods: [number, number][]; square: SquareData & { trees: [number, number, number, number, string][]; furniture?: FurnitureData }; kind?: string }
 interface Tile { x: number; z: number; i: number; j: number; state: "none" | "loading" | "ready"; wait?: Promise<void> }
@@ -40,7 +40,6 @@ export class World implements Ground {
   props!: Props;
   furniture: Furniture | null = null;
   stairs: Stairs | null = null;
-  thermal: Thermal | null = null;
   gettysburg = true;
   private solids = new Solids();
   private rocks = new Rocks(this.solids);
@@ -56,7 +55,12 @@ export class World implements Ground {
   private data = "";
   memory: { tiles: Record<string, Pack>; woods: Record<string, Pack> } | null = null;
 
+  private ways: Way[] = [];
   constructor(private scene: THREE.Scene, private renderer: THREE.WebGLRenderer) {}
+  /** The closest street, and the lane to keep to on it. */
+  street(x: number, z: number, reach = 200, named = false): Near | null { return closest(this.ways, x, z, reach, named); }
+  lane(x: number, z: number, heading: number, wish = heading, keep = ""): Lane | null { return laneOf(this.ways, x, z, wish, keep).lane; }
+
 
   /** Fetches the coarse world and everything around the starting point. */
   async load(base: string, x: number, z: number, progress: (f: number) => void, data = "data/", gettysburg = true, memory?: { base: Pack; tiles: Record<string, Pack>; woods: Record<string, Pack> }): Promise<void> {
@@ -64,7 +68,7 @@ export class World implements Ground {
     this.data = `${base}${data}`;
     this.memory = memory ? { tiles: memory.tiles, woods: memory.woods } : null;
     if (gettysburg) this.monuments = new Monuments(this.solids, (px, pz) => this.heightAt(px, pz, 1e6));
-    let done = 0;
+    const lanes = fetch(`${this.data}lanes.json`).then((r) => r.json()).then((l: [string, number, number, number, number, number[]][]) => { this.ways = l.map(([name, half, rank, oneway, mph, line]) => ({ name, half, rank, oneway: !!oneway, pace: mph * 0.447, line: line.map((v) => v / 10) })); }, () => {});    let done = 0;
     const count = <T,>(p: Promise<T>, share: number) => p.then((v) => { progress((done += share)); return v; });
     const b = await count(memory ? Promise.resolve(memory.base as unknown as Pack<Base>) : loadPack<Base>(`${this.data}base.bin`), 0.4);
     const m = b.meta;
@@ -77,6 +81,7 @@ export class World implements Ground {
     const woods = m.woods.map(([a, c]) => ({ a, c, d: Math.hypot(Math.max(0, m.x0 + a * WOOD - x, x - m.x0 - (a + 1) * WOOD), Math.max(0, m.z0 + c * WOOD - z, z - m.z0 - (c + 1) * WOOD)) })).sort((p, q) => p.d - q.d);
     const near = woods.filter((w) => w.d < 260);
     const [, ...first] = await Promise.all([this.ready(x, z), ...near.map((w) => this.wood(w.a, w.c))]);
+    await lanes;
     progress(0.9);
     const sq = m.square;
     const inTown = gettysburg ? this.tiles.filter((q) => Math.abs(q.x) < 600 && Math.abs(q.z) < 600) : this.tiles;
@@ -85,6 +90,7 @@ export class World implements Ground {
     bakeLamps((sq.lamps ?? []).map(([lx, lz]) => ({ x: lx, z: lz, power: 1 })));
     this.scene.add(this.terrain.group, this.streets.group, this.buildings.group, this.trees.group, this.rocks.group, this.fences.group);
     if (gettysburg) this.scene.add(this.markers.group, this.monuments!.group);
+    else if (!memory) void loadPack<{ r: number[]; turn: number }>(`${this.data}horizon.bin`).then((h) => this.scene.add(horizon(h)), () => {});
     // Street furniture stands on the finished pavement, so it waits for the town tiles.
     void Promise.all(inTown.map((q) => q.wait ?? new Promise<void>((ok) => this.later.push({ q, ok })))).then(async () => {
       if (gettysburg) {
@@ -97,12 +103,6 @@ export class World implements Ground {
         if (sq.furniture?.steps?.length) {
           this.stairs = new Stairs(sq.furniture.steps, (px, pz) => this.terrain.heightAt(px, pz));
           this.scene.add(this.stairs.group);
-        }
-        if (sq.furniture?.thermal?.length) {
-          await applyLiveGeyserPlans(sq.furniture.thermal);
-          this.thermal = new Thermal(sq.furniture.thermal, (px, pz) => this.heightAt(px, pz, 1e6));
-          if (new URLSearchParams(location.search).has("erupt")) this.thermal.eruptNow();
-          this.scene.add(this.thermal.group);
         }
       }
     });
@@ -121,7 +121,6 @@ export class World implements Ground {
     drop(this.fences.group);
     drop(this.furniture?.group);
     drop(this.stairs?.group);
-    drop(this.thermal?.group);
     this.streets = new Streets();
     this.buildings = new Buildings();
     this.trees = new Trees();
@@ -131,7 +130,6 @@ export class World implements Ground {
     this.markers = new Markers(this.solids, (px, pz) => this.heightAt(px, pz, 1e6));
     this.furniture = null;
     this.stairs = null;
-    this.thermal = null;
     this.tiles = [];
     this.later = [];
     this.shade = null;
@@ -268,7 +266,7 @@ export class World implements Ground {
       const [r, g, b, wood] = s;
       if (!this.gettysburg) {
         out[0] = r; out[1] = g; out[2] = b;
-        out[3] = wood > 0.7 ? Mat.Leaves : wood > 0.35 ? Mat.Gravel : Mat.Grass;
+        out[3] = wood > 0.7 ? Mat.Leaves : wood > 0.35 || r > g * 1.12 ? Mat.Gravel : Mat.Grass;
         if (season === "winter" && wood < 0.35 && g > r * 0.9) { out[0] *= 0.92; out[1] *= 0.88; out[2] *= 0.9; }
         return;
       }
@@ -333,7 +331,6 @@ export class World implements Ground {
     this.fences.update(x, z);
     if (this.gettysburg) this.markers.update(x, z);
     this.trees.update(x, z);
-    this.thermal?.update();
     this.shade?.update(x, z, this.dir);
   }
 

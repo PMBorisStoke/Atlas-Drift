@@ -86,7 +86,7 @@ def fit(b):
                 f2 = np.minimum(f, np.minimum(o - o0, o1 - o) / (w / 2)); c = lad(np.column_stack([np.ones_like(t), f2])); s = score(c[0] + c[1] * f2, .06)
                 if c[1] > .5 and s < best[0]: best = (s, dict(t="hip", ax=ax, m=m, e=c[0], r=c[0] + c[1]))
     s, d = best
-    if (g.area < 260 and s > .35 or g.area < 1000 and s > .85) and max(d["e"], d["r"]) > base + 12: return typical()  # a crown that looked smooth, not a tower
+    if (g.area < 260 and s > .35 or g.area < 1000 and s > .85) and max(d["e"], d["r"]) > base + 12 and np.mean(np.abs(h - med) < .4) < .55: return typical()  # a crown that looked smooth, not a tower
     d["e"] = float(max(d["e"], base + 2.2)); d["r"] = float(max(d["r"], base + 2.2)); out |= d; out["lidar"] = round(s, 2)
     return out
 def cut(g, ang, axis, at):

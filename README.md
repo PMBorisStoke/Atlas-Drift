@@ -1,8 +1,10 @@
 # Atlas Drift
 
-Walk around the real Gettysburg, Pennsylvania, at eye level, in a browser on a phone or a computer. The town and the battlefield are there to walk through, about 4.6 by 8.2 km, with 41 places in the menu from Lincoln Square to Devil's Den and an address search for anywhere in between. The same walking view also opens a few other baked towns from the ☰ menu: Rancho Cucamonga, Hyde Street in San Francisco, Santa Fe Plaza, and Cedar City. The browse map is a drawn street map; tap a baked town or any other spot in the United States to drop in. Live drop-ins are built in the browser from OpenStreetMap, FEMA or Microsoft building footprints, USGS 3DEP elevation (AWS Terrain Tiles if 3DEP is late), Overture building heights, materials, colours, classes, and 3D parts, Overture Maps Places for missing store names, and Meta/WRI canopy height, then cached on the device. An optional Mapillary client token from `VITE_MAPILLARY_TOKEN` samples street-level colour and missing street details; photos are never shown. Geyser eruptions follow the NPS prediction table when a window is still current, then GeyserTimes, and otherwise a documented typical interval.
+Walk or drive anywhere in the United States, at eye level, in a browser on a phone or a computer. A globe in the menu turns and zooms; pick any town or point and fly down to its street. Sights near you are listed in the menu, and each can guide you there along the road or jump you there.
 
-The sun follows the real time in Gettysburg unless you set the clock yourself.
+Gettysburg, Pennsylvania is made ahead of time from survey data: about 4.6 by 8.2 km, with 41 places from Lincoln Square to Devil's Den. Everywhere else is built in the browser as you go, from open map data, elevation and aerial photographs, and has no edge. Drive out of Gettysburg and the rest of the country takes over at the town line.
+
+The sun follows the real time where you are unless you set the clock yourself.
 
 ## Run it
 
@@ -16,14 +18,22 @@ Pushes to `main` publish `dist/` to the `gh-pages` branch for https://pmborissto
 
 ## Controls
 
-| | Walk | Look |
-|---|---|---|
-| Phone | Touch the left side and drag: the joystick appears under your thumb | Drag on the right side |
-| Computer | `W` `A` `S` `D` or arrows, `Shift` to hurry | Click, then move the mouse; `Esc` lets go |
+| | Move | Look | Car | Map |
+|---|---|---|---|---|
+| Phone | Touch the left side and drag: the joystick appears under your thumb | Drag on the right side | Round button | ☰, World map |
+| Computer | `W` `A` `S` `D` or arrows, `Shift` to hurry | Click, then move the mouse; `Esc` lets go | `F` | `M` |
 
-Everything else is behind the one ☰ button: address search, places, time of day, and credits. Your coordinates are in the corner.
+In the car, leave the wheel alone and it keeps its lane at the street's usual speed; with a waypoint set it also takes the turns. Everything else is behind the one ☰ button: world map, search, sights, time of day, and credits. The street, town and coordinates are in the corner.
 
 ## What is measured and what is not
+
+### Outside Gettysburg
+
+- **Mapped:** streets, lanes, speed limits, bridges, buildings, landmarks' parts, shops and street names (Overture Maps, mostly OpenStreetMap); hills (AWS Terrain Tiles).
+- **Read from aerial photographs** (USDA NAIP, sampled, never shown): trees, lawns, paving, driveways, sidewalks, road width, roof colours.
+- **Assumed:** most wall colours, windows and doors, and heights where nobody mapped one. Mapped heights are often too low.
+
+### Gettysburg
 
 - **Measured:** terrain, building footprints, heights and roof shapes, trees, boulders (Little Round Top and Devil's Den) and the main monuments' positions and overall sizes (USGS lidar); curbs at Lincoln Square and the grave rows (state aerial photo); streets, paths, fences and field walls (OpenStreetMap); addresses (Adams County parcels, site address only).
 - **Drawn from photographs:** the fronts of about 25 buildings round Lincoln Square (`src/world/heroes.ts`) and the monuments' details (`src/world/monuments.ts`).
@@ -40,10 +50,9 @@ Nothing is traced or derived from Google Maps, Street View or 3D Tiles; their te
 There are no image textures. A small shader draws brick, stone, bark and grass, and the world streams in 512 m tiles, so the first view is about 1.4 MB.
 
 - `tools/bake.sh <survey data> <work folder>` turns the Gettysburg source files into `public/data`. A new Gettysburg rebuild needs its own source data and an origin in `tools/frame.py`; the terrain extent is in `tools/terrain_grid.py`, and the hand-made parts are `heroes.ts`, `landmarks.ts`, `markers.ts`, `monuments.ts`, `src/places.ts` and `tools/square.py`.
-- `python3 tools/baker/bake.py --catalog tools/baker/catalog.json --work /tmp/atlas-bake` bakes any U.S. bounding box from USGS 3DEP elevation and lidar, OpenStreetMap, FEMA or Microsoft footprints, USDA/USGS NAIP colour samples, Overture facade attributes, Overture Maps Places, and Panoramax, KartaView, Wikimedia Commons, or OpenTrailView facade cues when those open sources cover the town. Set `MAPILLARY_TOKEN` to also sample Mapillary street imagery and map features. Each town lands in `public/data/towns/<id>/`. `python3 tools/baker/validate.py` checks the baked walls.
-- The drop-in map is a drawn OpenStreetMap street map, not satellite imagery. Tap anywhere in the United States; baked towns stay marked, and other spots build live from OpenStreetMap, FEMA heights, USGS 3DEP elevation, Overture building heights, Overture Maps Places, NLCD land cover, Meta/WRI canopy height, USDA/USGS NAIP colour samples, Overture facade attributes, and Panoramax, KartaView, Wikimedia Commons, or OpenTrailView facade cues when those sources answer. An optional Mapillary token from `VITE_MAPILLARY_TOKEN` adds street-level colour samples and missing signs, lamps, hydrants, and benches. FEMA, OSM, Terrarium tiles and NLCD stay as fallbacks. Imagery is sampled for colour only and is never displayed. Mapilio is not used: it has no public keyless browser search API for street imagery.
-- `node tools/live-test.mjs` checks the live builder's geometry helpers.
-- `src/world` builds the scene, `src/player` handles walking and input, `src/ui` is the menu, `src/render` holds the renderer and materials.
+- `src/us` builds the rest of the country in web workers: `place.ts` reads the map and the aerial for a square, `piece.ts` makes ground, streets and markings, `homes.ts` the buildings, `sculpt.ts` landmarks mapped piece by piece, `bridges.ts` decks, towers and cables, `far.ts` the horizon. `country.ts` streams them around you and moves the origin along. `sights.ts` asks Wikipedia for sights and Photon for addresses; `src/ui/nav.ts` asks OSRM for directions. None needs a key.
+- `src/ui/globe.ts` is the globe. Its base pictures and town lists are made by `tools/globe`; closer views are drawn live.
+- `src/world` builds Gettysburg and the buildings both share, `src/player` handles walking, driving and input, `src/ui` is the menu, `src/render` holds the renderer and materials.
 - `node tools/check.mjs <folder for screenshots>` plays the built site as a phone (both ways up) and a computer. It needs Playwright.
 
 The list in `tools/lists/regiments.txt` comes from Wikipedia's [list of monuments of the Gettysburg Battlefield](https://en.wikipedia.org/wiki/List_of_monuments_of_the_Gettysburg_Battlefield) (CC BY-SA 4.0). The parcel file names owners; only the address and outline are read, and nothing else is stored.

@@ -6,7 +6,7 @@ from shapely.ops import unary_union, substring
 from shapely.prepared import prep
 from scipy import ndimage as ndi
 from frame import ll_to_local
-import square as S, terrain_grid as T
+import square as S, streets as ST, terrain_grid as T
 
 DATA, OUT = sys.argv[1], sys.argv[2]
 H = T.load(DATA)
@@ -64,6 +64,8 @@ lots = clip([g.buffer(0) for p, g in feats("infrastructure") if p.get("class") =
 town = clip(town); town = town.buffer(3).buffer(-3).difference(BOX)             # rounded corners at junctions
 avenue = clip(avenue).difference(town.buffer(.01)).difference(buildings)
 walk = town.buffer(2.5, join_style=2).difference(town).difference(avenue).difference(BOX).difference(buildings.buffer(-.2)).intersection(TOWN)
+walk = walk.union(unary_union([box(*b) for b in ST.TO_WALLS]).difference(unary_union([town, avenue, BOX, buildings.buffer(-.2)])))
+lots = lots.union(unary_union(ST.CAR_PARKS).difference(unary_union([buildings, BOX])))
 foot = clip(foot).difference(unary_union([town, avenue, walk, lots, buildings])); dirt = clip(dirt).difference(unary_union([town, avenue, walk]))
 lots = lots.difference(unary_union([town, avenue, walk, foot]))
 town, avenue, walk, foot, dirt, lots = (shapely.make_valid(shapely.simplify(g, .06)) for g in (town, avenue, walk, foot, dirt, lots))
@@ -165,7 +167,8 @@ for g, top in ((back, CURB), (walk_sq, CURB), (road_sq, 0)):       # close the o
 CELL = 8
 print("town"); c02 = lambda x, z: CURB + 0 * x
 flat(town, "road", .02)
-raised(walk, town, [(walk, "walk")], lambda x, z: .02 + c02(x, z))
+brick_st = unary_union([box(*b) for b in ST.BRICK])
+raised(walk, town, [(walk.difference(brick_st), "walk"), (walk.intersection(brick_st), "brick")], lambda x, z: .02 + c02(x, z))
 flat(avenue, "avenue", .035); flat(lots, "lot", .03); flat(foot, "walk", .045); flat(dirt, "track", .03)
 def skirt(g, kind, top):                              # edges run down into the grass
     for p in polys(g):
@@ -178,6 +181,8 @@ print("paint")
 def bar(x0, z0, x1, z1, w, kind):
     flat(LineString([(x0, z0), (x1, z1)]).buffer(w / 2, cap_style=2), kind, .008, "paint")
 for x, z, dx, dz in S.STALLS: bar(x, z, x + dx * 5.2, z + dz * 5.2, .11, "white")
+for x in ST.STALL_X:
+    for z in ST.STALL_Z: bar(x, z - 1.1, x, z + 1.1, .1, "white"); bar(x - .8, z, x + .8, z, .1, "white")
 for x0, z0, x1, z1, ax in S.CROSSINGS:
     L = (x1 - x0) if ax == "x" else (z1 - z0); n = max(2, round(L / 1.25))
     for i in range(n):
@@ -227,4 +232,4 @@ for name, o in sheets.items():
         chunks.append((name, int(ox), int(oz), u[order, :3], u[order, 3:8], new[inv]))
 print("tris", {n: sum(len(c[5]) // 3 for c in chunks if c[0] == n) for n in sheets})
 pickle.dump({"chunks": chunks, "cover": cover.astype(np.uint8)}, open(f"{OUT}/ground.pkl", "wb"))
-json.dump({"lamps": S.LAMPS, "trees": S.TREES, "flagpole": S.FLAGPOLE}, open(f"{OUT}/square.json", "w"))
+json.dump({"lamps": S.LAMPS, "trees": S.TREES + [(*t, "street") for t in ST.TREES], "meters": ST.METERS, "signals": ST.SIGNALS, "flagpole": S.FLAGPOLE}, open(f"{OUT}/square.json", "w"))

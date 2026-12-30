@@ -105,7 +105,7 @@ export class Thermal {
 
   private addGeyser(spot: ThermalSpot, height: (x: number, z: number) => number): void {
     const named = geyserCone(spot.name);
-    const mound = new THREE.Mesh(sinterMound(spot.x, spot.z, named.r, named.h, height), new THREE.MeshLambertMaterial({ color: "#f7f3ea", vertexColors: true }));
+    const mound = new THREE.Mesh(sinterMound(spot.x, spot.z, named.r, named.h, height), new THREE.MeshLambertMaterial({ color: "#c9beab", vertexColors: true }));
     mound.castShadow = mound.receiveShadow = true;
     this.group.add(mound);
     const ventY = height(spot.x, spot.z) + named.h * 0.72;
@@ -144,10 +144,10 @@ export class Thermal {
   }
 
   private addSpring(spot: ThermalSpot, height: (x: number, z: number) => number): void {
-    const radius = Math.max(3.2, Math.min(70, spot.r ?? 5.5));
+    const radius = Math.max(1.2, Math.min(70, spot.r ?? 5.5));
     const prismatic = /prismatic/i.test(spot.name || "");
-    const apronW = Math.max(4.2, Math.min(12, radius * 0.2));
-    const apron = new THREE.Mesh(drapedRing(spot.x, spot.z, radius * 0.985, radius + apronW, height, 0.02, true), new THREE.MeshLambertMaterial({ color: "#efe6d4", vertexColors: true, side: THREE.DoubleSide }));
+    const apronW = Math.max(1.4, Math.min(12, radius * 0.35));
+    const apron = new THREE.Mesh(drapedRing(spot.x, spot.z, radius * 0.985, radius + apronW, height, 0.02, true), new THREE.MeshLambertMaterial({ color: "#cdc2ae", vertexColors: true, side: THREE.DoubleSide }));
     apron.receiveShadow = false;
     apron.castShadow = false;
     this.group.add(apron);

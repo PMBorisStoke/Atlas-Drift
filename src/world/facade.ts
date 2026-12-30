@@ -10,13 +10,19 @@ export interface Look {
   trim: Finish;
   base?: Finish;
   door: Finish;
+  /** Garage doors, where they differ from the front door. */ garage?: Finish;
   shutter?: Finish;
   /** Cornice height in metres; 0 for a plain eave. */
   cornice: number;
   corniceFinish?: Finish;
   lintel: "stone" | "arch" | "hood" | "wood" | "none";
   lintelFinish?: Finish;
+  /** Top of a flat-roofed wall, where it isn't just a thin cap, and the roof beams that show below it. */
+  coping?: Finish;
+  vigas?: Finish;
   panes: Panes;
+  /** Window frames and glazing bars, where they are not white. */
+  sash?: Finish;
   winW: number;
   winH: number;
   /** Shopfront joinery; absent means the ground floor has ordinary windows. */
@@ -33,7 +39,7 @@ export interface Opening {
   glass?: number; // 0 home, 1 shop, 2 never lit
 }
 
-export interface Band { y0: number; y1: number; open: Opening[]; wall?: Finish; /** projecting string course at the top of the band */ course?: number; courseFinish?: Finish }
+export interface Band { y0: number; y1: number; open: Opening[]; wall?: Finish; /** projecting string course at the top of the band */ course?: number; courseFinish?: Finish; /** a pattern of windows in place of single ones */ grid?: { mat: Mat; bays: number; rows: number } }
 
 /** Glass panes with the extra attributes the interior shader needs. */
 export class GlassBuilder {
@@ -78,6 +84,12 @@ export class WallPen {
     return [this.o[0] + this.r[0] * x + this.n[0] * z, y, this.o[2] + this.r[2] * x + this.n[2] * z];
   }
 
+  /** A pen for one face of a bay or bow window, from (x0, z0) to (x1, z1) in front of this wall. */
+  facet(x0: number, z0: number, x1: number, z1: number, look = this.look): WallPen {
+    const L = Math.hypot(x1 - x0, z1 - z0), c = (x1 - x0) / L, s = (z1 - z0) / L, { r, n } = this;
+    return new WallPen(this.m, this.g, this.p(x0, 0, z0), [r[0] * c + n[0] * s, 0, r[2] * c + n[2] * s], [n[0] * c - r[0] * s, 0, n[2] * c - r[2] * s], L, this.near, this.seed + x0, look);
+  }
+
   rect(x0: number, y0: number, x1: number, y1: number, f: Finish, z = 0): void {
     if (x1 - x0 < 0.005 || y1 - y0 < 0.005) return;
     this.m.quad(this.p(x0, y0, z), this.p(x1, y0, z), this.p(x1, y1, z), this.p(x0, y1, z), f, [x0, y0]);
@@ -90,6 +102,13 @@ export class WallPen {
 
   band(b: Band, look: Look): void {
     const wall = b.wall ?? look.wall;
+    if (b.grid) {
+      const i = this.m.uv.length, { bays, rows, mat } = b.grid;
+      this.rect(0, b.y0, this.len, b.y1, { mat, color: wall.color });
+      const uv = this.m.uv, y0 = b.y0;
+      for (let k = i; k < uv.length; k += 2) { uv[k] = (uv[k] / this.len) * bays; uv[k + 1] = ((uv[k + 1] - y0) / (b.y1 - y0)) * rows; }
+      return;
+    }
     const open = b.open.filter((q) => q.at - q.w / 2 > 0.05 && q.at + q.w / 2 < this.len - 0.05).sort((a, c) => a.at - c.at);
     if (!this.near) {
       this.rect(0, b.y0, this.len, b.y1, wall);
@@ -116,7 +135,7 @@ export class WallPen {
   /** Far away, an opening is just its frame colour and a pane just proud of the wall. */
   sketch(q: Opening, b: Band, look: Look): void {
     const l = q.at - q.w / 2, r = q.at + q.w / 2, s = b.y0 + q.sill, t = Math.min(s + q.h, b.y1 - 0.02);
-    if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, look.door, 0.02);
+    if (q.kind === "garage" || q.kind === "door") return this.rect(l, s, r, t, q.kind === "garage" ? look.garage ?? look.door : look.door, 0.02);
     const e = q.kind === "shop" || q.kind === "curtain" ? 0.12 : 0.09;
     this.rect(l - e, s - e, r + e, t + e * 1.6, q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim, 0.02);
     this.g.pane(this.p(l, s, 0.04), this.r, this.n, r - l, t - s, hash(Math.round(this.seed * 1000), Math.round(l * 100), Math.round(s * 100)) * 97 + 1, q.glass ?? (q.kind === "shop" ? 1 : 0));
@@ -138,7 +157,8 @@ export class WallPen {
     const fr = q.kind === "shop" || q.kind === "curtain" ? look.shop ?? look.trim : look.trim;
 
     if (q.kind === "garage") {
-      this.rect(l, s, r, t, look.door, -deep);
+      this.rect(l, s, r, t, look.garage ?? look.door, -deep);
+      if (near) this.frame(l - 0.1, s, r + 0.1, t + 0.1, 0.1, look.trim, 0, 0.03);
       if (near) for (let i = 1; i < 4; i++) this.rect(l + 0.05, s + (h * i) / 4 - 0.015, r - 0.05, s + (h * i) / 4 + 0.015, finish(Mat.Plain, "#8d8b85"), -deep + 0.008);
       return;
     }
@@ -186,16 +206,19 @@ export class WallPen {
       return;
     }
     // Sash window
+    const sash = look.sash ?? SASH;
     this.g.pane(this.p(l, s, -deep), this.r, this.n, w, h, seed, q.glass ?? 0);
     if (near) {
-      this.frame(l, s, r, t, 0.055, SASH, -deep, 0.045);
+      this.frame(l, s, r, t, 0.055, sash, -deep, 0.045);
       const pn = q.panes ?? look.panes;
-      const mid = s + (h * pn.down) / (pn.up + pn.down);
+      const slide = !pn.up; // a slider: one tall pane beside another
+      const mid = slide ? t : s + (h * pn.down) / (pn.up + pn.down);
       const z = -deep + 0.012;
-      this.rect(l, mid - 0.025, r, mid + 0.025, SASH, z + 0.012);
-      for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.011, s, l + (w * i) / pn.across + 0.011, t, SASH, z);
-      for (let i = 1; i < pn.down; i++) this.rect(l, s + ((mid - s) * i) / pn.down - 0.011, r, s + ((mid - s) * i) / pn.down + 0.011, SASH, z);
-      for (let i = 1; i < pn.up; i++) this.rect(l, mid + ((t - mid) * i) / pn.up - 0.011, r, mid + ((t - mid) * i) / pn.up + 0.011, SASH, z);
+      if (slide) for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.03, s, l + (w * i) / pn.across + 0.03, t, sash, z + 0.012);
+      else this.rect(l, mid - 0.025, r, mid + 0.025, sash, z + 0.012);
+      for (let i = 1; i < pn.across; i++) this.rect(l + (w * i) / pn.across - 0.011, s, l + (w * i) / pn.across + 0.011, t, sash, z);
+      for (let i = 1; i < pn.down; i++) this.rect(l, s + ((mid - s) * i) / pn.down - 0.011, r, s + ((mid - s) * i) / pn.down + 0.011, sash, z);
+      for (let i = 1; i < pn.up; i++) this.rect(l, mid + ((t - mid) * i) / pn.up - 0.011, r, mid + ((t - mid) * i) / pn.up + 0.011, sash, z);
       this.block(l - 0.08, s - 0.09, r + 0.08, s, 0, 0.09, look.lintelFinish ?? look.trim);
       if (look.shutter && q.shutters !== false) {
         const sw = Math.min(0.5, w * 0.48);
@@ -205,7 +228,7 @@ export class WallPen {
           for (const [a, b] of [[0.06, 0.47], [0.53, 0.94]]) this.rect(x0 + 0.05, s + h * a, x0 + sw - 0.05, s + h * b, d, 0.05);
         }
       }
-    } else this.frame(l, s, r, t, 0.06, SASH, -deep, 0.02);
+    } else this.frame(l, s, r, t, 0.06, sash, -deep, 0.02);
     if (look.lintel !== "none") this.lintel(l, r, t, look);
   }
 

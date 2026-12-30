@@ -1,0 +1,389 @@
+import * as THREE from "three";
+import type { Ground } from "../player/walker";
+import type { Atmosphere } from "../render/sky";
+import type { SkyState } from "../render/sun";
+import { shared, surfaceMaterial } from "../render/materials";
+import { finish, Mat, MeshBuilder } from "../render/mesh";
+import { Buildings, setBuildingLook } from "../world/buildings";
+import { Furniture } from "../world/furniture";
+import { horizon } from "../world/horizon";
+import { bakeLamps } from "../world/light";
+import { applyLiveGeyserPlans } from "../world/geysers";
+import { Thermal } from "../world/thermal";
+import { seasonAt, Trees, type Season, type Tree } from "../world/trees";
+import { lookOfRegion, mildWinter } from "./region";
+import type { Skyline, Towers } from "./far";
+import { closest, laneOf, type Lane, type Near } from "../world/lanes";
+import { KERB, M, N, plane, type Piece, type Sheet } from "./piece";
+import * as skin from "./skin";
+import { Signals } from "./signals";
+
+const EARTH = 40075016.685578488, Z = 16, COUNT = 2 ** Z;
+const PHONE = matchMedia("(pointer: coarse)").matches;
+/** Streets are built in full this far out, in metres. */
+const REACH = PHONE ? 620 : 950;
+
+interface Spot { x: number; y: number; key: string; state: "wait" | "ready" | "failed"; until: number; p?: Piece; group?: THREE.Group; ox: number; oz: number; k: number; houses?: Buildings; hot?: Thermal; things?: { posts: { x: number; z: number; r: number }[] }; free: (() => void)[]; trees: Tree[] }
+
+const mercX = (lon: number) => (lon + 180) / 360;
+const mercY = (lat: number) => { const s = Math.sin((lat * Math.PI) / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
+
+/** Any place in the country, loaded around the visitor as they go. There is no edge: the origin moves along. */
+export class Country implements Ground {
+  readonly scene = new THREE.Group();
+  readonly trees = new Trees();
+  readonly spots = new Map<string, Spot>();
+  /** origin, as fractions of the world map, and metres per unit of it */
+  mx = 0; my = 0; span = EARTH;
+  /** Called when the origin moves: everything placed in world metres shifts by this much. */
+  onShift: (dx: number, dz: number) => void = () => {};
+  /** pieces that arrived since the start */ built = 0;
+  private workers = [0, 1].map(() => new Worker(new URL("./piece.worker.ts", import.meta.url), { type: "module" }));
+  private calls = new Map<number, { ok: (v: never) => void; no: (e: Error) => void }>();
+  private id = 0;
+  private busy = 0;
+  private signals = new Signals();
+  private sky: THREE.Object3D | null = null;
+  private skyAt = { x: 1e9, z: 1e9, busy: false };
+  private farTowers = new Map<string, THREE.Mesh | null>();
+  private season: Season | null = null;
+  private woodsDirty = false;
+  private woodsAt = 0;
+  private lampsAt = { x: 1e9, z: 1e9, n: 0 };
+  lat = 0; lon = 0;
+
+  constructor(private parent: THREE.Scene, private renderer: THREE.WebGLRenderer) {
+    for (const w of this.workers) w.onmessage = (e) => { const { id, got, error } = e.data, c = this.calls.get(id); this.calls.delete(id); if (!c) return; if (error) c.no(new Error(error)); else c.ok(got as never); };
+    this.scene.add(this.trees.group, this.signals.group);
+    parent.add(this.scene);
+  }
+
+  private ask<T>(job: string, a: number, b: number): Promise<T> {
+    return new Promise<T>((ok, no) => { this.calls.set(++this.id, { ok: ok as never, no }); this.workers[job === "far" ? 1 : job === "piece" ? ((a >> 2) + (b >> 2)) & 1 : (a + b) & 1].postMessage({ id: this.id, job, a, b }); });
+  }
+
+  // --- Where things are --------------------------------------------------------------------------------------------
+  private anchor(lat: number, lon: number): void {
+    this.mx = mercX(lon); this.my = mercY(lat); this.lat = lat; this.lon = lon;
+    this.span = EARTH * Math.cos((lat * Math.PI) / 180);
+    setBuildingLook(false, lookOfRegion(lat, lon), lat, lon);
+  }
+  latLon(x: number, z: number): [number, number] {
+    const u = this.mx + x / this.span, v = this.my + z / this.span;
+    return [(Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) * 180) / Math.PI, u * 360 - 180];
+  }
+  local(lat: number, lon: number): { x: number; z: number } { return { x: (mercX(lon) - this.mx) * this.span, z: (mercY(lat) - this.my) * this.span }; }
+  private seat(s: Spot): void {
+    s.ox = (s.x / COUNT - this.mx) * this.span; s.oz = (s.y / COUNT - this.my) * this.span; s.k = this.span / COUNT / (s.p?.size ?? 1);
+    if (s.group) { s.group.position.set(s.ox, 0, s.oz); s.group.scale.set(s.k, 1, s.k); }
+  }
+  private at(x: number, z: number): Spot | undefined {
+    const s = this.spots.get(`${Math.floor((this.mx + x / this.span) * COUNT)}/${Math.floor((this.my + z / this.span) * COUNT)}`);
+    return s?.state === "ready" ? s : undefined;
+  }
+  /** Moves the origin to the visitor, so that numbers stay small however far they drive. */
+  private rebase(x: number, z: number): void {
+    const [lat, lon] = this.latLon(x, z), mx = this.mx, my = this.my, old = this.span;
+    this.anchor(lat, lon);
+    for (const s of this.spots.values()) { this.seat(s); if (s.p) s.trees = this.wood(s); }
+    const move = (o: THREE.Object3D) => { o.position.x -= x; o.position.z -= z; };
+    if (this.sky) move(this.sky);
+    this.skyAt.x -= x; this.skyAt.z -= z;
+    for (const t of this.farTowers.values()) if (t) move(t);
+    this.lampsAt.x = 1e9;
+    void mx; void my; void old;
+    this.plant(true);
+    this.placeSignals();
+    this.onShift(-x, -z);
+  }
+
+  // --- Loading ----------------------------------------------------------------------------------------------------
+  async load(lat: number, lon: number, progress: (f: number, what: string) => void): Promise<void> {
+    this.clear();
+    this.anchor(lat, lon);
+    progress(0.05, "Finding the streets");
+    const u = Math.floor(this.mx * COUNT), v = Math.floor(this.my * COUNT), fx = this.mx * COUNT - u, fz = this.my * COUNT - v;
+    const first = [[0, 0], [fx < 0.5 ? -1 : 1, 0], [0, fz < 0.5 ? -1 : 1], [fx < 0.5 ? -1 : 1, fz < 0.5 ? -1 : 1]];
+    let done = 0;
+    void this.view(0, 0);
+    await this.fetch(u, v);
+    progress(0.6, "Building the streets");
+    await Promise.all(first.slice(1).map(([a, b]) => this.fetch(u + a, v + b).catch(() => {}).then(() => progress(0.6 + (++done / 3) * 0.35, "Building the streets"))));
+    this.plant(true);
+  }
+  clear(): void {
+    for (const s of this.spots.values()) this.drop(s);
+    this.spots.clear();
+    for (const t of this.farTowers.values()) if (t) { this.scene.remove(t); t.geometry.dispose(); }
+    this.farTowers.clear();
+    if (this.sky) this.scene.remove(this.sky);
+    this.sky = null; this.skyAt = { x: 1e9, z: 1e9, busy: false };
+  }
+  private async fetch(x: number, y: number): Promise<void> {
+    const key = `${x}/${y}`;
+    let s = this.spots.get(key);
+    if (s && (s.state !== "failed" || performance.now() < s.until)) return;
+    s = { x, y, key, state: "wait", until: 0, ox: 0, oz: 0, k: 1, free: [], trees: [] };
+    this.spots.set(key, s);
+    this.busy++;
+    try {
+      const p = await this.ask<Piece>("piece", x, y);
+      if (this.spots.get(key) !== s) return;
+      s.p = p;
+      this.raise(s);
+      s.state = "ready";
+      this.built++;
+      this.woodsDirty = true;
+    } catch (e) { console.warn("piece", key, e); s.state = "failed"; s.until = performance.now() + 9000; throw e; } finally { this.busy--; }
+  }
+  private raise(s: Spot): void {
+    const p = s.p!, g = new THREE.Group();
+    this.seat(s);
+    const mesh = (q: Sheet | null, m: THREE.Material, order = 0) => {
+      if (!q || !q.idx.length) return;
+      const b = new THREE.BufferGeometry();
+      b.setAttribute("position", new THREE.BufferAttribute(q.pos, 3));
+      b.setAttribute("normal", new THREE.BufferAttribute(q.nor, 3, true));
+      b.setAttribute("a", new THREE.BufferAttribute(q.a, 4));
+      b.setIndex(new THREE.BufferAttribute(q.idx, 1));
+      const o = new THREE.Mesh(b, m);
+      o.receiveShadow = true; o.renderOrder = order; o.castShadow = m === skin.deck;
+      s.free.push(() => b.dispose());
+      g.add(o);
+    };
+    const ground = skin.soil(p.cover, p.tint, p.size);
+    s.free.push(ground.free);
+    mesh(p.soil, ground.mat); mesh(p.road, skin.road); mesh(p.deck, skin.deck); mesh(p.art, skin.deck); mesh(p.paint, skin.paint, 1);
+    s.houses = new Buildings();
+    s.houses.addTile(p.parts);
+    s.free.push(() => s.houses!.free());
+    g.add(s.houses.group);
+    const deg = (a: number) => (a * 180) / Math.PI;
+    const f = new Furniture({
+      marks: Array.from({ length: p.stops.length / 4 }, (_, i) => ({ kind: "stop", x: p.stops[i * 4], z: p.stops[i * 4 + 2], heading: deg(p.stops[i * 4 + 3]) })),
+      junctions: p.signs.map((q) => ({ x: q.x, z: q.z, names: [q.name, q.other], blades: [{ name: q.name, dir: [Math.cos(q.a), Math.sin(q.a)] as [number, number] }, { name: q.other, dir: [-Math.sin(q.a), Math.cos(q.a)] as [number, number] }] })),
+      lamps: Array.from({ length: p.lamps.length / 3 }, (_, i) => [p.lamps[i * 3], p.lamps[i * 3 + 2]] as [number, number]),
+      shops: p.shops.map((q) => ({ x: q.x, z: q.z, name: q.name, heading: q.dir, mount: "wall" as const, y: this.floor(p, q.x, q.z) + 3.4 })),
+    }, (x, z) => this.floor(p, x, z));
+    s.things = f;
+    g.add(f.group);
+    s.free.push(() => f.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose()));
+    if (p.vents.length) {
+      // Geysers without a name are mostly small vents that seldom play.
+      const vents = p.vents.map((v) => ({ kind: v.kind === "geyser" && v.name ? "geyser" as const : "hot_spring" as const, x: v.x, z: v.z, h: 0, r: v.r || 1.4, name: v.name }));
+      void applyLiveGeyserPlans(vents).then(() => {
+        if (!s.group) return;
+        const hot = s.hot = new Thermal(vents, (x, z) => this.floor(p, x, z));
+        g.add(hot.group); s.free.push(() => { s.hot = undefined; });
+      });
+    }
+    s.trees = this.wood(s);
+    s.group = g;
+    this.seat(s);
+    this.scene.add(g);
+    this.placeSignals();
+  }
+  private drop(s: Spot): void { if (s.group) this.scene.remove(s.group); for (const f of s.free) f(); s.free = []; s.group = undefined; }
+
+  private wood(s: Spot): Tree[] {
+    const t = s.p!.trees, out: Tree[] = [];
+    for (let i = 0; i < t.length; i += 6) out.push({ x: s.ox + t[i] * s.k, y: t[i + 1], z: s.oz + t[i + 2] * s.k, h: t[i + 3], r: t[i + 4], ever: t[i + 5] === 1, kind: t[i + 5], s: Math.abs(Math.sin(t[i] * 12.9898 + t[i + 2] * 78.233) * 43758.5453) % 1 });
+    return out;
+  }
+  private plant(now = false): void {
+    if (!now && (!this.woodsDirty || performance.now() - this.woodsAt < 700)) return;
+    this.woodsDirty = false; this.woodsAt = performance.now();
+    this.trees.replace([...this.spots.values()].flatMap((s) => (s.state === "ready" || s.p ? s.trees : [])));
+  }
+  private placeSignals(): void {
+    const all: number[] = [];
+    for (const s of this.spots.values()) if (s.p) for (let i = 0; i < s.p.signals.length; i += 6) { const q = s.p.signals; all.push(s.ox + q[i] * s.k, q[i + 1], s.oz + q[i + 2] * s.k, q[i + 3], q[i + 4], q[i + 5]); }
+    this.signals.set(all);
+  }
+
+  /** The skyline and the towers beyond the built streets. */
+  private async view(x: number, z: number): Promise<void> {
+    if (this.skyAt.busy || Math.hypot(this.skyAt.x - x, this.skyAt.z - z) < 900) return;
+    this.skyAt.busy = true;
+    const [lat, lon] = this.latLon(x, z), mx = this.mx, my = this.my;
+    try {
+      const s = await this.ask<Skyline>("far", lat, lon), n = s.h.length, c = [0, 1, 2].map((k) => Uint8Array.from({ length: n }, (_, i) => Math.max(0, (s.rgb[i * 3 + k] - 12) / 4)));
+      const m = horizon({ meta: { r: [...s.r], turn: s.turn }, arrays: { h: s.h.map((v) => v * 5), r: c[0], g: c[1], b: c[2] } } as never);
+      const at = this.local(lat, lon);
+      m.position.set(at.x, 0, at.z);
+      if (this.sky) { this.scene.remove(this.sky); (this.sky as THREE.Mesh).geometry.dispose(); }
+      this.scene.add((this.sky = m));
+      this.skyAt = { x: at.x, z: at.z, busy: false };
+      void mx; void my;
+    } catch (e) { console.warn("skyline", e); this.skyAt.busy = false; this.skyAt.x = x; this.skyAt.z = z - 800; }
+  }
+  private async tall(x: number, z: number): Promise<void> {
+    const n = COUNT / 4, u = Math.floor((this.mx + x / this.span) * n), v = Math.floor((this.my + z / this.span) * n);
+    for (const [k, t] of this.farTowers) { const [a, b] = k.split("/").map(Number); if (Math.max(Math.abs(a - u), Math.abs(b - v)) > 2) { if (t) { this.scene.remove(t); t.geometry.dispose(); } this.farTowers.delete(k); } }
+    if (PHONE && Math.abs(this.busy) > 0) return;
+    for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+      const key = `${u + a}/${v + b}`;
+      if (this.farTowers.has(key)) continue;
+      this.farTowers.set(key, null);
+      try {
+        const t = await this.ask<Towers>("towers", u + a, v + b);
+        if (this.farTowers.get(key) !== null) return;
+        if (!t.h.length) return;
+        const k = this.span / n / t.size, m = new MeshBuilder();
+        for (let i = 0; i < t.h.length; i++) {
+          const r = t.ring.subarray(t.at[i], t.at[i + 1]), y0 = t.y0[i] - 3, y1 = t.y0[i] + t.h[i] - 1.5, hex = `#${[0, 1, 2].map((c) => Math.round(t.col[i * 3 + c] * 0.7 + 50).toString(16).padStart(2, "0")).join("")}`, f = finish(i % 3 ? Mat.Punched : Mat.Curtain, hex), top = finish(Mat.Plain, hex);
+          let turn = 0; for (let j = 0; j < r.length; j += 2) turn += r[j] * r[(j + 3) % r.length] - r[(j + 2) % r.length] * r[j + 1];
+          for (let j = 0; j < r.length; j += 2) {
+            const e = (j + 2) % r.length, A: [number, number] = turn > 0 ? [r[e], r[e + 1]] : [r[j], r[j + 1]], B: [number, number] = turn > 0 ? [r[j], r[j + 1]] : [r[e], r[e + 1]], w = Math.hypot(A[0] - B[0], A[1] - B[1]);
+            if (w < 1) continue;
+            const o = m.uv.length; m.quad([A[0], y0, A[1]], [B[0], y0, B[1]], [B[0], y1, B[1]], [A[0], y1, A[1]], f);
+            for (let q = o; q < m.uv.length; q += 2) { m.uv[q] = (m.uv[q] / w) * Math.max(1, Math.round(w / 2.6)); m.uv[q + 1] /= 3.6; }
+          }
+          const pts = Array.from({ length: r.length / 2 }, (_, j) => new THREE.Vector2(r[j * 2], r[j * 2 + 1])), base = m.pos.length / 3;
+          for (const q of pts) m.vert([q.x, y1, q.y], [0, 1, 0], q.x, q.y, top);
+          for (const [a1, b1, c1] of THREE.ShapeUtils.triangulateShape(pts, [])) { const P = pts[a1], Q = pts[b1], R = pts[c1]; if ((Q.x - P.x) * (R.y - P.y) - (R.x - P.x) * (Q.y - P.y) < 0) m.idx.push(base + a1, base + b1, base + c1); else m.idx.push(base + a1, base + c1, base + b1); }
+        }
+        const mesh = new THREE.Mesh(m.geometry(), (this.block ??= farMaterial()));
+        mesh.position.set(((u + a) / n - this.mx) * this.span, 0, ((v + b) / n - this.my) * this.span);
+        mesh.scale.set(k, 1, k);
+        this.farTowers.set(key, mesh);
+        this.scene.add(mesh);
+      } catch { this.farTowers.delete(key); }
+      return;
+    }
+  }
+  private block: THREE.Material | null = null;
+
+  /** Resolves once the ground around a point is in. */
+  async ready(x: number, z: number): Promise<void> { const u = Math.floor((this.mx + x / this.span) * COUNT), v = Math.floor((this.my + z / this.span) * COUNT); await this.fetch(u, v); }
+  /** Whether there is ground to stand on. */
+  solid(x: number, z: number): boolean { return !!this.at(x, z); }
+  /** How much of what is close still has to come. */
+  waiting(): number { return this.busy; }
+
+  update(x: number, z: number, ahead: { x: number; z: number } = { x: 0, z: 0 }): void {
+    if (Math.hypot(x, z) > 3000) { this.rebase(x, z); return; }
+    // Fetch what lies ahead first, then what is around, nearest first.
+    const cx = x + ahead.x, cz = z + ahead.z, w = this.span / COUNT, u0 = Math.floor((this.mx + (Math.min(x, cx) - REACH) / this.span) * COUNT), u1 = Math.floor((this.mx + (Math.max(x, cx) + REACH) / this.span) * COUNT), v0 = Math.floor((this.my + (Math.min(z, cz) - REACH) / this.span) * COUNT), v1 = Math.floor((this.my + (Math.max(z, cz) + REACH) / this.span) * COUNT);
+    const gap = (u: number, v: number, px: number, pz: number) => { const ox = (u / COUNT - this.mx) * this.span, oz = (v / COUNT - this.my) * this.span; return Math.hypot(Math.max(ox - px, 0, px - ox - w), Math.max(oz - pz, 0, pz - oz - w)); };
+    if (this.busy < 3) {
+      let best: [number, number] | null = null, near = REACH;
+      for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) {
+        const s = this.spots.get(`${u}/${v}`);
+        if (s && !(s.state === "failed" && performance.now() > s.until)) continue;
+        const here = gap(u, v, x, z), d = here < 60 ? here - 1000 : Math.min(gap(u, v, cx, cz), here + 120);
+        if (d < near) { near = d; best = [u, v]; }
+      }
+      if (best) this.fetch(best[0], best[1]).catch(() => {});
+      else if (this.busy === 0) { void this.view(x, z); void this.tall(x, z); }
+    }
+    for (const [k, s] of this.spots) if (s.state !== "wait" && Math.min(gap(s.x, s.y, x, z), gap(s.x, s.y, cx, cz)) > REACH + 260) { this.drop(s); this.spots.delete(k); this.woodsDirty = true; }
+    let budget = 1;
+    const order = [...this.spots.values()].filter((s) => s.houses).sort((a, b) => gap(a.x, a.y, x, z) - gap(b.x, b.y, x, z));
+    for (const s of order) { const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k, before = s.houses!.group.children.length; s.houses!.update(px, pz, budget); if (s.houses!.group.children.length > before) budget = 0; }
+    this.plant();
+    this.trees.update(x, z);
+    this.signals.update(x, z);
+    this.lamps(x, z);
+    // Where the streets themselves are built, the plain shapes would show through.
+    for (const t of this.farTowers.values()) if (t) t.visible = true;
+  }
+  /** Builds everything around a point before it is seen. */
+  settle(x: number, z: number): void {
+    for (const s of this.spots.values()) s.hot?.update();
+    for (const s of this.spots.values()) s.houses?.update((x - s.ox) / s.k, (z - s.oz) / s.k, 1e9);
+    this.plant(true);
+    this.trees.update(x, z, true);
+    this.lamps(x, z);
+  }
+
+  private lamps(x: number, z: number): void {
+    if (Math.hypot(x - this.lampsAt.x, z - this.lampsAt.z) < 120 && this.lampsAt.n === this.built) return;
+    if (shared.uNight.value < 0.01) return;
+    this.lampsAt = { x, z, n: this.built };
+    const list: { x: number; z: number; power: number }[] = [];
+    for (const s of this.spots.values()) if (s.p) {
+      for (let i = 0; i < s.p.lamps.length; i += 3) list.push({ x: s.ox + s.p.lamps[i] * s.k - x, z: s.oz + s.p.lamps[i + 2] * s.k - z, power: 1 });
+      for (let i = 0; i < s.p.signals.length; i += 6) list.push({ x: s.ox + s.p.signals[i] * s.k - x, z: s.oz + s.p.signals[i + 2] * s.k - z, power: 1.6 });
+    }
+    bakeLamps(list.filter((l) => Math.abs(l.x) < 330 && Math.abs(l.z) < 330));
+    shared.uLampRect.value.x += x; shared.uLampRect.value.y += z;
+  }
+
+  setDate(date: Date): void {
+    const s = seasonAt(date);
+    if (s === this.season) return;
+    this.season = s;
+    this.trees.setSeason(s, this.renderer, mildWinter(this.lat, this.lon));
+  }
+  setSky(_s: SkyState, a: Atmosphere): void { shared.uShadeOn.value = 0; void a; }
+
+  // --- Standing on it ---------------------------------------------------------------------------------------------
+  private floor(p: Piece, x: number, z: number): number {
+    const y = plane((i, j) => p.h[Math.max(0, Math.min(N, j)) * (N + 1) + Math.max(0, Math.min(N, i))], (x / p.size) * N, (z / p.size) * N);
+    const u = Math.max(0, Math.min(M - 0.001, (x / p.size) * M)), v = Math.max(0, Math.min(M - 0.001, (z / p.size) * M)), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * (M + 1) + i;
+    const f = (p.edge[k] * (1 - a) + p.edge[k + 1] * a) * (1 - b) + (p.edge[k + M + 1] * (1 - a) + p.edge[k + M + 2] * a) * b;
+    return f > 0 && p.kerb[k] ? y + KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : y;
+  }
+  heightAt(x: number, z: number, from: number): number {
+    const s = this.at(x, z);
+    if (!s) return this.last;
+    const p = s.p!, px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k;
+    let y = this.floor(p, px, pz);
+    for (const d of p.decks) for (let i = 1; i < d.y.length; i++) {
+      const ax = d.p[i * 3 - 3], az = d.p[i * 3 - 2], dx = d.p[i * 3] - ax, dz = d.p[i * 3 + 1] - az, l2 = dx * dx + dz * dz || 1, t = ((px - ax) * dx + (pz - az) * dz) / l2;
+      if (t < -0.15 || t > 1.15) continue;
+      const q = Math.max(0, Math.min(1, t));
+      if (Math.hypot(px - ax - dx * q, pz - az - dz * q) > d.p[i * 3 + 2]) continue;
+      const h = d.y[i - 1] + (d.y[i] - d.y[i - 1]) * q;
+      if (h > y && h < from + 1.4) y = h;
+    }
+    return (this.last = y);
+  }
+  private last = 0;
+  resolve(p: { x: number; z: number }, radius: number): void {
+    for (const s of this.spots.values()) if (s.houses && p.x > s.ox - 60 && p.z > s.oz - 60 && p.x < s.ox + s.p!.size + 60 && p.z < s.oz + s.p!.size + 60) {
+      const q = { x: (p.x - s.ox) / s.k, z: (p.z - s.oz) / s.k };
+      s.houses.resolve(q, radius);
+      for (const o of s.things?.posts ?? []) { const dx = q.x - o.x, dz = q.z - o.z, d = Math.hypot(dx, dz), need = radius + o.r; if (d < need && d > 1e-4) { q.x = o.x + (dx / d) * need; q.z = o.z + (dz / d) * need; } }
+      p.x = s.ox + q.x * s.k; p.z = s.oz + q.z * s.k;
+    }
+    this.trees.resolve(p, radius);
+  }
+
+  /** The closest street to a point: where on it, which way it runs, and its name. */
+  street(x: number, z: number, reach = 200, named = false): Near | null {
+    let best: Near | null = null;
+    for (const s of this.spots.values()) if (s.p) {
+      const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k;
+      if (px < -reach || pz < -reach || px > s.p.size + reach || pz > s.p.size + reach) continue;
+      const own = closest(s.p.streets, px, pz, reach, named, best);
+      if (own && own !== best) best = { ...own, x: s.ox + own.x * s.k, z: s.oz + own.z * s.k };
+    }
+    return best;
+  }
+  /** Whether a point is on a carriageway. */
+  onRoad(x: number, z: number): boolean {
+    const s = this.at(x, z);
+    if (!s?.p) return false;
+    const u = Math.round(((x - s.ox) / s.k / s.p.size) * M), v = Math.round(((z - s.oz) / s.k / s.p.size) * M);
+    return s.p.edge[Math.max(0, Math.min(M, v)) * (M + 1) + Math.max(0, Math.min(M, u))] < 0.4;
+  }
+  lane(x: number, z: number, _heading: number, wish = _heading, keep = ""): Lane | null {
+    let best: ReturnType<typeof laneOf> | undefined;
+    for (const s of this.spots.values()) if (s.p) {
+      const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k;
+      if (px >= 0 && pz >= 0 && px <= s.p.size && pz <= s.p.size) best = laneOf(s.p.streets, px, pz, wish, keep, best);
+    }
+    return best?.lane ?? null;
+  }
+  dispose(): void { this.clear(); for (const w of this.workers) w.terminate(); this.parent.remove(this.scene); }
+}
+
+/** Distant towers step back wherever the streets around the visitor are drawn in full. */
+function farMaterial(): THREE.Material {
+  const m = surfaceMaterial(), was = m.onBeforeCompile;
+  m.onBeforeCompile = (s, r) => { was.call(m, s, r); s.fragmentShader = s.fragmentShader.replace("#include <clipping_planes_fragment>", `if(distance(vWorld.xz,cameraPosition.xz)<${REACH.toFixed(1)}) discard;`); };
+  m.customProgramCacheKey = () => "far-tower";
+  return m;
+}

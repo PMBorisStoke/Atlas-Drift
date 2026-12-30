@@ -1,0 +1,73 @@
+import * as THREE from "three";
+import { groundMaterial } from "../render/materials";
+
+const tex = (d: Uint8Array, n: number, mips: boolean) => {
+  const t = new THREE.DataTexture(d as unknown as Uint8Array<ArrayBuffer>, n, n, THREE.RGBAFormat);
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
+  t.generateMipmaps = mips;
+  t.anisotropy = mips ? 4 : 1;
+  t.needsUpdate = true;
+  return t;
+};
+
+/** Everything that is not street: kerb, sidewalk, footpath, lawn, paving, bare soil or water, sorted per pixel. */
+export function soil(cover: Uint8Array, tint: Uint8Array, size: number): { mat: THREE.Material; free: () => void } {
+  const c = tex(cover, Math.sqrt(cover.length / 4), true), t = tex(tint, Math.sqrt(tint.length / 4), false);
+  const mat = groundMaterial("us-soil", {
+    uniforms: { uCover: { value: c }, uTint: { value: t }, uSize: { value: size } },
+    vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;",
+    begin: "vA=a; vP=position.xz;",
+    fragment: /* glsl */ `
+varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint; uniform float uSize; float wet;
+vec3 lay(int k,vec2 m,vec3 land){
+  if(k==0) return pattern(11,m,land*vec3(1.2,1.34,.84));
+  if(k==1) return pattern(8,m,vec3(.155,.153,.150));
+  if(k==2) return pattern(8,m,vec3(.35,.335,.30))*(1.-.16*line(m.x/3.05,.006,fwidth(m.x)/3.05))*(1.-.16*line(m.y/3.05,.006,fwidth(m.y)/3.05));
+  if(k==3) return pattern(14,m,land*1.08+vec3(.02,.012,.0))*(.84+.2*vnoise(m*.07)+.1*vnoise(m*.45));
+  return vec3(.028,.052,.056);
+}`,
+    map: /* glsl */ `{
+      vec2 m=vP; float px=max(length(dFdx(m)),length(dFdy(m)));
+      vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12;
+      float w[5]; w[1]=c.r; w[2]=c.g; w[3]=c.b; w[4]=c.a; w[0]=max(0.,1.-c.r-c.g-c.b-c.a);
+      float top=0.; for(int k=0;k<5;k++) top=max(top,w[k]);
+      float soft=clamp(px*1.1,.05,1.),sum=0.; vec3 col=vec3(0.); wet=0.;
+      for(int k=0;k<5;k++){ float s=clamp((w[k]-top)/soft+1.,0.,1.); if(s>.01){ col+=lay(k,m,land)*s; sum+=s; if(k==4) wet=s; } }
+      col/=sum; wet/=sum;
+      float e=vA.x,aa=px*.7+.004;
+      if(vA.z>.5){
+        if(vA.w>-.6){ float g=vA.w>8.?0.:max(vA.w,0.),a0=.17+g,a1=a0+(vA.w>8.?5.:1.55); float s=smoothstep(a0-aa,a0+aa,e)*(1.-smoothstep(a1-aa,a1+aa,e));
+          col=mix(col,lay(2,m,land)*(1.-.22*line((e-a0)/1.55,.008,px/1.55)),s*step(-.5,vA.w)); }
+        float s=1.-smoothstep(.16-aa,.16+aa,e); col=mix(col,pattern(16,m,vec3(.38,.365,.335)),s);
+      } else if(vA.z<.5){ float s=1.-smoothstep(.3,1.3,e+(vnoise(m*1.7)-.5)*.8); col=mix(col,pattern(14,m,land*.55+vec3(.12,.11,.095)),s*.85); }
+      diffuseColor.rgb=col; }`,
+    glow: /* glsl */ `if(wet>.01){ vec3 v=normalize(vWorld-cameraPosition); vec2 q=vWorld.xz; float k=exp(-distance(vWorld,cameraPosition)*.01);
+      vec3 nn=normalize(vec3((vnoise(q*.9)-.5)*.1*k,1.,(vnoise(q*.9+31.)-.5)*.1*k)); vec3 r=reflect(v,nn); r.y=abs(r.y);
+      vec3 sky=mix(uFogNear,uZenith,pow(r.y,.5))+uFogSun*pow(max(dot(r,uSunDir),0.),180.)*3.*(1.-uNight);
+      totalEmissiveRadiance+=sky*wet*(.06+.94*pow(1.-max(-v.y,0.),4.)); }`,
+  });
+  return { mat, free: () => { c.dispose(); t.dispose(); mat.dispose(); } };
+}
+
+/** Asphalt, a little darker where wheels run, with a concrete gutter on kerbed streets; gravel where unpaved. */
+export const road = groundMaterial("us-road", {
+  vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;",
+  fragment: "varying vec4 vA; varying vec2 vP;",
+  map: /* glsl */ `{ vec2 m=vP; float px=max(length(dFdx(m)),length(dFdy(m))); float big=vnoise(m*.045);
+    vec3 col=pattern(8,m,mix(vec3(.128,.128,.130),vec3(.195,.190,.182),big));
+col*=.96+.07*vnoise(m*.35);
+    if(vA.w>.5) col=mix(col,pattern(8,m,vec3(.31,.30,.275)),smoothstep(-.5-px,-.46+px,vA.x));
+    if(vA.y>.5) col=pattern(14,m,vec3(.36,.30,.225));
+    diffuseColor.rgb=col; }`,
+});
+
+export const paint = groundMaterial("us-paint", {
+  vertex: "attribute vec4 a; varying vec4 vA;", begin: "vA=a;", fragment: "varying vec4 vA;",
+  map: `diffuseColor.rgb=vA.x>2.5?pattern(14,vWorld.xz,vec3(.30,.255,.19)):vA.x>1.5?pattern(16,vWorld.xz,vec3(.33,.315,.28)):mix(vec3(.62,.62,.60),vec3(.62,.42,.055),vA.x)*(.78+.3*vnoise(vWorld.xz*6.));`,
+}, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+
+export const deck = groundMaterial("us-deck", {
+  vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;", fragment: "varying vec4 vA; varying vec2 vP;",
+  map: `diffuseColor.rgb=vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP,vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
+}, { side: THREE.DoubleSide });

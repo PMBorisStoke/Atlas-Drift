@@ -4,7 +4,7 @@ import sys, json, numpy as np, rasterio, shapely
 from scipy import ndimage as ndi
 from shapely.geometry import shape, Polygon
 from frame import local_to_utm, ll_to_local, BASE
-import terrain_grid as T, square as S
+import terrain_grid as T, square as S, streets as ST
 DATA, OUT = sys.argv[1], sys.argv[2]
 def raster(path, x, z, order=1, band=1):
     r = rasterio.open(path); a = r.read(band).astype(np.float32); c, w = ~r.transform * local_to_utm(x, z); return ndi.map_coordinates(a, [w - .5, c - .5], order=order, mode="nearest")
@@ -38,7 +38,7 @@ for j, i in zip(r, c):
     rad = min(rad, .2 * ht + 1.6); 
     if rad < 1.5 and ht > 9: continue                             # a pole, not a tree
     taken[y0:y1, x0:x1] |= d < max(1.8, rad * .82)
-    trees.append((x, z, ht, rad, 1 if green[j, i] > .15 and blur[j, i].mean() < 100 else 0))
+    trees.append((x, z, ht, rad, 1 if green[j, i] > .15 and blur[j, i].mean() < 100 and not ST.roadside(x, z) else 0))
 A = np.array(trees); print(len(A), "trees", "evergreen", int(A[:, 4].sum()), "height median", np.median(A[:, 2]))
 # ground colour on the terrain grid, with crown shade and cars smoothed away
 g2 = np.stack([ndi.median_filter(img[..., i][::2, ::2], 5) for i in range(3)], -1); g2 = np.stack([ndi.gaussian_filter(g2[..., i], 1) for i in range(3)], -1)

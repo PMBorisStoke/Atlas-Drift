@@ -1,0 +1,10 @@
+import {createRequire} from "module";const {chromium}=createRequire("/")("playwright");import fs from "fs";
+const R=JSON.parse(fs.readFileSync("/home/user/atlas-drift/_roads.json")),O="/home/user/atlas-drift/public/data/map/7/";fs.mkdirSync(O,{recursive:true});
+const b=await chromium.launch(),p=await b.newPage();await p.routeWebSocket(/.*/,()=>{});p.on("console",m=>/vite/.test(m.text())||console.log(m.text()));
+await p.goto("http://127.0.0.1:4173/_tiles.html");await p.waitForFunction("window.ok");
+await p.evaluate(R=>{const n=128,Y=l=>(1-Math.asinh(Math.tan(l*Math.PI/180))/Math.PI)/2*n;window.R=R.map(([k,...c])=>{const o=[k];for(let i=0;i<c.length;i+=2)o.push((c[i]+180)/360*n,Y(c[i+1]));return o})},R);
+const n=128,X=l=>Math.floor((l+180)/360*n),Y=l=>Math.floor((1-Math.asinh(Math.tan(l*Math.PI/180))/Math.PI)/2*n);
+let L=[];for(let x=X(-124.9);x<=X(-66.9);x++)for(let y=Y(49.4);y<=Y(24.4);y++)L.push([x,y]);
+L=L.filter(([x,y])=>!fs.existsSync(O+x+"_"+y+".webp"));if(process.argv[2])L=L.slice(0,+process.argv[2]);console.log(L.length);let i=0,bytes=0;const t=Date.now();
+await Promise.all([0,1,2,3,4,5,6,7].map(async()=>{while(i<L.length&&Date.now()-t<540000){const [x,y]=L[i++];const r=await p.evaluate(async([x,y])=>{const k=await draw(7,x,y);if(!k)return null;const g=k.getContext("2d");g.lineJoin=g.lineCap="round";for(const [w,c,a] of [[1,"rgb(250 240 215 / .75)",0],[1.7,"#e2a552",1]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const q of R){if(q[0]!==a)continue;for(let i=1;i<q.length;i+=2){const u=(q[i]-x)*512,v=(q[i+1]-y)*512;i>1?g.lineTo(u,v):g.moveTo(u,v)}}g.stroke()}const d=await (await k.convertToBlob({type:"image/webp",quality:.62})).arrayBuffer();let s="";for(const v of new Uint8Array(d))s+=String.fromCharCode(v);return btoa(s)},[x,y]);if(!r){console.log("miss",x,y);continue}const q=Buffer.from(r,"base64");bytes+=q.length;fs.writeFileSync(O+x+"_"+y+".webp",q)}}));
+console.log("KB",bytes/1024|0,"left",L.length-i,(Date.now()-t)/1000|0,"s");await b.close();

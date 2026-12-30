@@ -15,7 +15,7 @@ const srv = http.createServer((r, s) => {
   s.writeHead(200, { "content-type": types[path.extname(f)] ?? "application/octet-stream" }); fs.createReadStream(f).pipe(s);
 }).listen(0);
 await new Promise((r) => srv.once("listening", r));
-const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "127.0.0.1" } : undefined, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const fail = [];
 const ok = (name, good, note = "") => { console.log(good ? "ok  " : "FAIL", name, note); if (!good) fail.push(name); };
 const where = (p) => p.evaluate(() => ({ x: atlasWalker.x, z: atlasWalker.z, h: atlasWalker.heading }));
@@ -28,7 +28,7 @@ async function open(opts) {
   await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 });
   return p;
 }
-for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", devices["iPhone 13 landscape"]]]) {
+for (const [name, dev] of process.argv[3] === "desktop" ? [] : [["portrait", devices["iPhone 13"]], ["landscape", devices["iPhone 13 landscape"]]]) {
   const p = await open({ ...dev, deviceScaleFactor: 1 });
   console.log(name, "first view needed", (sent / 1e6).toFixed(2), "MB");
   const { width: W, height: H } = p.viewportSize();
@@ -56,20 +56,25 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   ok(`${name}: joystick is gone while the menu is open`, await p.evaluate(() => !document.querySelector(".stick").classList.contains("on")));
   await touch("touchEnd", []);
   await p.screenshot({ path: `${out}/${name}-menu.jpg`, type: "jpeg", quality: 85 });
-  await p.evaluate(() => document.querySelector("[data-place=cemetery]").click());
+  await p.evaluate(() => [...document.querySelectorAll(".menu button")].find((b) => b.textContent.startsWith("Soldiers' National Monument")).click());
+  await p.waitForTimeout(500);
+  await p.screenshot({ path: `${out}/${name}-sheet.jpg`, type: "jpeg", quality: 85 });
+  const jump = () => p.evaluate(() => [...document.querySelectorAll(".sheet button")].find((b) => b.textContent === "Jump there").click());
+  await jump();
   await p.waitForFunction(() => !document.body.classList.contains("menu-open") && document.getElementById("boot").classList.contains("done") && atlasWalker.z > 1000, null, { timeout: 30000 });
   ok(`${name}: a waypoint takes you there`, (await where(p)).z > 1000);
   await p.waitForTimeout(1200);
   await p.screenshot({ path: `${out}/${name}-jump.jpg`, type: "jpeg", quality: 85 });
   const text = () => p.evaluate(() => document.querySelector(".where").textContent);
-  ok(`${name}: coordinates match the place`, /^39\.8(19|20)\d+° N, 77\.231\d+° W$/.test(await text()), await text());
-  const seek = async (q) => { await p.evaluate(() => { if (!document.body.classList.contains("menu-open")) document.querySelector(".burger").click(); }); await p.fill("#find", q); await p.waitForFunction(() => document.querySelector("#found").childElementCount > 0); await p.waitForTimeout(500); return p.evaluate(() => document.querySelector("#found").innerText.replace(/\n+/g, " / ")); };
+  ok(`${name}: coordinates match the place`, /39\.8(19|20)\d+° N, 77\.231\d+° W$/.test(await text()), await text());
+  const seek = async (q) => { await p.evaluate(() => { if (!document.body.classList.contains("menu-open")) document.querySelector(".burger").click(); }); await p.fill("#find", q); await p.waitForFunction(() => document.querySelector("#found").childElementCount > 0 && document.querySelector("#found").innerText !== "Searching", null, { timeout: 25000 }); await p.waitForTimeout(500); return p.evaluate(() => document.querySelector("#found").innerText.replace(/\n+/g, " / ")); };
   let said = await seek("1600 Pennsylvania Avenue, Washington");
-  ok(`${name}: an address elsewhere gets a plain answer`, /^Not found in the area/.test(said), said);
+  ok(`${name}: an address elsewhere is found too`, /1600 Pennsylvania/.test(said), said.slice(0, 80));
   said = await seek("528 Baltimore St, Gettysburg, PA 17325");
   ok(`${name}: an address is found`, /^\d+ Baltimore Street/.test(said), said.slice(0, 80));
   await p.screenshot({ path: `${out}/${name}-search.jpg`, type: "jpeg", quality: 85 });
-  await p.press("#find", "Enter");
+  await p.evaluate(() => document.querySelector("#found button").click());
+  await jump();
   await p.waitForFunction(() => !document.body.classList.contains("menu-open") && document.getElementById("boot").classList.contains("done") && atlasWalker.z < 1000 && atlasWalker.z > 100, null, { timeout: 30000 });
   await p.waitForTimeout(900);
   await p.screenshot({ path: `${out}/${name}-address.jpg`, type: "jpeg", quality: 85 });
@@ -89,6 +94,11 @@ for (const [name, dev] of [["portrait", devices["iPhone 13"]], ["landscape", dev
   await p.mouse.move(850, 400, { steps: 4 });
   await p.waitForTimeout(700);
   ok("desktop: mouse looks", Math.abs((await where(p)).h - d.h) > 0.05);
+  await p.keyboard.press("KeyF");
+  const from = await p.evaluate(() => ({ x: atlasCar.x, z: atlasCar.z }));
+  await p.keyboard.down("KeyW"); await p.waitForFunction((f) => Math.hypot(atlasCar.x - f.x, atlasCar.z - f.z) > 2, from, { timeout: 30000 }).catch(() => {}); await p.keyboard.up("KeyW");
+  const went = await p.evaluate((f) => Math.hypot(atlasCar.x - f.x, atlasCar.z - f.z), from);
+  ok("desktop: F gets the car and it drives", went > 2, `${went.toFixed(1)} m`);
   await p.screenshot({ path: `${out}/desktop.jpg`, type: "jpeg", quality: 85 });
 }
 await b.close();

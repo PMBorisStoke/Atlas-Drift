@@ -109,8 +109,15 @@ vec3 pattern(int L,vec2 m,vec3 c){
   if(L==13){ o=floor(m.y/.14); return c*(.88+.2*hash12(vec2(o,1.))*near(f.y/.14))*(1.-.4*line(m.y/.14,.04,f.y/.14)); } // boards
   if(L==14){ return c*(.86+.18*big+.18*vnoise(m*23.)*near(max(f.x,f.y)*23.)); } // gravel
   if(L==15){ return c*(.68+.5*big+.22*vnoise(m*5.)*near(max(f.x,f.y)*5.)); } // boulders
+  if(L>=18&&L<=20){ // the many windows of a tall building; m counts bays across and storeys up
+    q=fract(m); g=f; o=max(g.x,g.y); t=hash12(floor(m)+7.); vec3 pane=mix(vec3(.018,.026,.034),vec3(.10,.13,.16),t*t); vec2 lo,hi;
+    if(L==18){ lo=vec2(.27,.24); hi=vec2(.73,.8); } else if(L==19){ lo=vec2(.02,.34); hi=vec2(.98,.84); } else { lo=vec2(.035,.06); hi=vec2(.965,.97); pane=mix(pane,c*.32,.55); }
+    vec2 e=smoothstep(lo-g*.5,lo+g*.5,q)*(1.-smoothstep(hi-g*.5,hi+g*.5,q)); float w=mix(e.x*e.y,(hi.x-lo.x)*(hi.y-lo.y),clamp(o*2.-.5,0.,1.));
+    if(L==18){ float sash=line(q.y*1.-.02,.018,g.y); pane=mix(pane,c*.55,sash*.0); c*=1.-.18*smoothstep(lo.y-.06,lo.y,q.y)*(1.-step(lo.y,q.y))*e.x; }
+    return mix(c*(.95+.1*vnoise(m*.7)),pane,w); }
   return c*(.96+.08*big);
 }
+float windowOf(int L,vec2 m){ vec2 q=fract(m); return L==18?step(.27,q.x)*step(q.x,.73)*step(.24,q.y)*step(q.y,.8):L==19?step(.34,q.y)*step(q.y,.84):step(.06,q.y); }
 `;
 
 type Shader = Parameters<THREE.Material["onBeforeCompile"]>[0];
@@ -145,6 +152,8 @@ export function surfaceMaterial(): THREE.MeshLambertMaterial {
     s.fragmentShader = s.fragmentShader
       .replace("//more", `varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;\n${PATTERN}`)
       .replace("#include <map_fragment>", `diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.84);`)
+      .replace("#include <emissivemap_fragment>", `if(vLayer>17.5&&uNight>.01){ int L=int(vLayer+.5); vec2 w=fwidth(vMet); float on=step(.66,hash12(floor(vMet*vec2(L==18?1.:.34,1.))+3.));
+        float a=mix(windowOf(L,vMet)*on,.12,clamp(max(w.x,w.y)*2.-.5,0.,1.)); totalEmissiveRadiance+=vec3(1.,.8,.55)*.55*a*uNight; }`)
       .replace("#include <aomap_fragment>", `
         reflectedLight.indirectDiffuse*=vTint.a;
         reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,inverseTransformDirection(normal,viewMatrix))*mix(.5,1.,vTint.a);`);
@@ -205,6 +214,23 @@ export function glassMaterial(): THREE.MeshLambertMaterial {
       .replace("#include <emissivemap_fragment>", `totalEmissiveRadiance+=glass();`);
   };
   m.customProgramCacheKey = () => "glass";
+  return m;
+}
+
+/** Ground drawn by the same patterns, with its own choice of what lies where. */
+export function groundMaterial(key: string, more: { uniforms?: Shader["uniforms"]; vertex: string; begin: string; fragment: string; map: string; glow?: string }, o: THREE.MeshLambertMaterialParameters = {}): THREE.MeshLambertMaterial {
+  const m = new THREE.MeshLambertMaterial(o);
+  m.onBeforeCompile = (s) => {
+    patchCommon(s);
+    Object.assign(s.uniforms, more.uniforms);
+    s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${more.vertex}`).replace("#include <uv_vertex>", more.begin);
+    s.fragmentShader = s.fragmentShader
+      .replace("//more", `${PATTERN}\n${more.fragment}`)
+      .replace("#include <map_fragment>", `${more.map}\n diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.84);`)
+      .replace("#include <aomap_fragment>", `reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,vec3(0.,1.,0.));`)
+      .replace("#include <emissivemap_fragment>", more.glow ?? "");
+  };
+  m.customProgramCacheKey = () => key;
   return m;
 }
 

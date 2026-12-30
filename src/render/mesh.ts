@@ -4,6 +4,7 @@ import * as THREE from "three";
 export enum Mat {
   Brick, PaintedBrick, Clapboard, Plaster, Ashlar, Fieldstone, Concrete, Pavers, Asphalt,
   Slate, Seam, Grass, Leaves, Wood, Gravel, Rock, Plain, Bark,
+  /** Walls of windows, for tall buildings: single windows, ribbons, all glass. Counted in bays and storeys, not metres. */ Punched, Ribbon, Curtain,
 }
 
 export type V3 = [number, number, number];

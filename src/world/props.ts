@@ -1,11 +1,14 @@
 import * as THREE from "three";
 import { dressed, surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, type V3 } from "../render/mesh";
+import { sign, signMesh } from "./signs";
 
 const IRON = finish(Mat.Plain, "#1c2321");
 const WOOD = finish(Mat.Wood, "#7a5a3c");
 
-export interface SquareData { lamps: [number, number][]; flagpole: [number, number] }
+export interface SquareData { lamps: [number, number][]; flagpole: [number, number]; meters?: [number, number][]; signals?: Signal[] }
+/** A signal pole at a corner. `arm` metres reach over the street towards `to` (degrees, 0 = north), with a head on it for each distance; lights face `face`. */
+export interface Signal { x: number; z: number; to: number; arm: number; heads: number[]; face: number; name?: string; side: number }
 
 /** Street furniture on Lincoln Square and the first blocks. */
 export class Props {
@@ -25,6 +28,16 @@ export class Props {
       at.push(x, y + 3.78, z);
       this.posts.push({ x, z, r: 0.12 });
     }
+    const meter = parkingMeter();
+    for (const [x, z] of data.meters ?? []) {
+      m.add(meter, [x, height(x, z), z], 0);
+      this.posts.push({ x, z, r: 0.08 });
+    }
+    for (const s of data.signals ?? []) {
+      signal(m, s, height(s.x, s.z));
+      at.push(s.x, height(s.x, s.z) + SIGNAL_LAMP + 3.78, s.z);
+      this.posts.push({ x: s.x, z: s.z, r: 0.2 });
+    }
     const [fx, fz] = data.flagpole;
     const fy = height(fx, fz);
     m.lathe([fx, fy, fz], [[0.42, 0], [0.42, 0.35], [0.42, 0.35], [0.3, 0.42], [0.11, 0.5], [0.1, 0.5], [0.045, 17.4], [0.045, 17.4], [0.1, 17.45], [0.12, 17.55], [0.08, 17.66], [0, 17.7]], finish(Mat.Plain, "#d9dadb"), 14);
@@ -38,6 +51,8 @@ export class Props {
     const mesh = new THREE.Mesh(m.geometry(), surfaceMaterial());
     mesh.castShadow = mesh.receiveShadow = true;
     this.group.add(mesh);
+    const words = signMesh(m);
+    if (words) this.group.add(words);
 
     const pane = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17, 0.1, 0.42, 4), this.globe, at.length / 3);
     const mat = new THREE.Matrix4();
@@ -86,6 +101,33 @@ function lampPost(): MeshBuilder {
     m.quad(p(0.115, 3.57, w), p(0.185, 4, w), p(0.185, 4, -w), p(0.115, 3.57, -w), IRON);
   }
   return m;
+}
+
+const STEEL = finish(Mat.Plain, "#8b9093");
+function parkingMeter(): MeshBuilder {
+  const m = new MeshBuilder();
+  m.lathe([0, 0, 0], [[0.03, 0], [0.03, 1.12], [0.05, 1.14], [0.075, 1.2], [0.085, 1.32], [0.075, 1.42], [0.04, 1.49], [0, 1.51]], STEEL, 6);
+  return m;
+}
+
+/** The corner poles carry the same lantern as the street lamps, well above the mast arm. */
+const SIGNAL_LAMP = 3.3;
+const HOUSING = finish(Mat.Plain, "#d9a520");
+const LIGHTS = ["#c23a2c", "#7d5f1c", "#2f7a48"].map((c) => finish(Mat.Plain, c));
+function signal(m: MeshBuilder, s: Signal, y: number): void {
+  const way = (deg: number): V3 => [Math.sin((deg * Math.PI) / 180), 0, -Math.cos((deg * Math.PI) / 180)];
+  const head = (x: number, top: number, z: number, deg: number) => {
+    const f = way(deg), r: V3 = [-f[2], 0, f[0]];
+    m.box([x, top - 1.05, z], r, f, 0.34, 1.05, 0.24, HOUSING);
+    LIGHTS.forEach((l, i) => m.box([x + f[0] * 0.13, top - 0.31 - i * 0.33, z + f[2] * 0.13], r, f, 0.22, 0.22, 0.03, l));
+  };
+  m.lathe([s.x, y, s.z], [[0.24, 0], [0.24, 0.5], [0.17, 0.62], [0.12, 1.0], [0.1, 6.3], [0.1, 6.3], [0.06, 6.4], [0.05, SIGNAL_LAMP + 3.57], [0.11, SIGNAL_LAMP + 3.6]], IRON, 8);
+  m.lathe([s.x, y + SIGNAL_LAMP + 3.99, s.z], [[0.25, 0], [0.25, 0.03], [0.1, 0.17], [0.02, 0.28], [0, 0.42]], IRON, 4);
+  const d = way(s.to), f = way(s.face), side = way(s.side);
+  if (s.arm) m.box([s.x + (d[0] * s.arm) / 2, y + 5.9, s.z + (d[2] * s.arm) / 2], d, [-d[2], 0, d[0]], s.arm, 0.12, 0.12, IRON);
+  for (const h of s.heads) head(s.x + d[0] * h + f[0] * 0.2, y + 6.45, s.z + d[2] * h + f[2] * 0.2, s.face);
+  head(s.x + side[0] * 0.28, y + 3.7, s.z + side[2] * 0.28, s.side);
+  if (s.name) for (const q of [1, -1]) sign(m, [s.name], [s.x + d[0] * 2.6 + f[0] * 0.12 * q, y + 5.65, s.z + d[2] * 2.6 + f[2] * 0.12 * q], [-f[2] * -q, 0, f[0] * -q], 2.3, 0.4, "#1d6b5c", "#f4f1ea");
 }
 
 function bench(m: MeshBuilder, o: V3, a: number): void {

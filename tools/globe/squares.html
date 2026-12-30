@@ -1,0 +1,5 @@
+<body style="margin:0;background:#fff"><script type=module>
+const w=[0,1,2,3].map(()=>new Worker("/src/ui/globe.worker.ts",{type:"module"}));let n=0;const c=new Map();w.forEach(q=>q.onmessage=e=>{c.get(e.data.id)(e.data);c.delete(e.data.id)});
+window.tile=(z,x,y)=>new Promise(r=>{c.set(++n,r);w[n&3].postMessage({id:n,z,x,y})});
+window.draw=async(z,x,y)=>{const t=performance.now(),r=await tile(z,x,y);if(r.error){console.log(r.error);return null}const k=new OffscreenCanvas(512,512);k.getContext("2d").drawImage(r.got,0,0);window.ms=performance.now()-t;return k};
+window.ok=1</script>
