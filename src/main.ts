@@ -94,7 +94,7 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
   await Promise.all([cities(base), atlas()]);
   if (countryAt(lat, lon) !== "US") await world(base);
   const spot = how.exact || how.heading !== undefined || how.drive ? undefined : viewOf(lat, lon);
-  if (spot) { how = { ...how, heading: Math.atan2((spot[3] - spot[1]) * Math.cos((lat * Math.PI) / 180), spot[2] - spot[0]), exact: true, drive: false }; [lat, lon] = spot; }
+  if (spot) { how = { ...how, heading: Math.atan2((spot[3] - spot[1]) * Math.cos((lat * Math.PI) / 180), spot[2] - spot[0]), pitch: spot[4], exact: true, drive: false }; [lat, lon] = spot; }
   const home = inHome(lat, lon);
   try {
     if (home) {

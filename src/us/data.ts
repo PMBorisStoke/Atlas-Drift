@@ -244,6 +244,19 @@ async function best(z: number, x: number, y: number): Promise<Float32Array> {
   return h ? cut(h, (x & ((1 << d) - 1)) * w, (y & ((1 << d) - 1)) * w, w) : survey(z, x, y);
 }
 
+/** Needle peaks that every survey from orbit cut short: latitude, longitude, true height, and how far the cap reaches. */
+const SUMMITS: [number, number, number, number][] = [[-22.951916, -43.210487, 704, 330]]; // Corcovado, whose cliffs hide it from the radar
+function summit(h: Float32Array, z: number, x: number, y: number): Float32Array {
+  const n = 2 ** z;
+  for (const [la, lo, top, reach] of SUMMITS) {
+    const u = (((lo + 180) / 360) * n - x) * 256, v = (((1 - Math.asinh(Math.tan((la * Math.PI) / 180)) / Math.PI) / 2) * n - y) * 256, m = (EARTH * Math.cos((la * Math.PI) / 180)) / n / 256, r = reach / m;
+    if (u < -r || v < -r || u > 256 + r || v > 256 + r) continue;
+    h = h.slice();
+    for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const d = Math.hypot(i + 0.5 - u, j + 0.5 - v) * m; if (d < reach) { const f = Math.min(1, Math.max(0, (d - 46) / (reach - 46))), i0 = j * 256 + i, cap = top - 250 * f ** 0.9; h[i0] = Math.max(h[i0], h[i0] * f ** 0.6 + cap * (1 - f ** 0.6)); if (d < 46) h[i0] = top; } }
+  }
+  return h;
+}
+
 /**
  * The ground under a town. Where no country has surveyed it, heights were measured from orbit, which took roofs and treetops for ground, so
  * a dense quarter stands as a hill. Taking away every bump narrower than a city block leaves slopes and hills as they are;
@@ -257,7 +270,7 @@ export async function ground(z: number, x: number, y: number): Promise<Float32Ar
   const k = `${z}/${x}/${y}`;
   let p = bare.get(k);
   if (!p) {
-    bare.set(k, p = surveyed(z, x, y).then((ok) => ok ? best(z, x, y) : level(z, x, y, Math.round(75 / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256)))));
+    bare.set(k, p = surveyed(z, x, y).then((ok) => ok ? best(z, x, y) : level(z, x, y, Math.round(75 / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256)))).then((h) => summit(h, z, x, y)));
     p.catch(() => bare.delete(k));
     if (bare.size > 40) bare.delete(bare.keys().next().value!);
   }

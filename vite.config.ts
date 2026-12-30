@@ -18,6 +18,8 @@ export default defineConfig({
     sourcemap: false,
     chunkSizeWarningLimit: 1600,
   },
+  // The workers load the map of time zones only once they need it.
+  worker: { format: "es" },
   optimizeDeps: {
     include: ["three"],
   },

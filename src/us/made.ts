@@ -3,7 +3,7 @@ import type { Tags } from "./data";
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
  *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
 export interface Piece3 { x: number; z: number; w: number; d: number; turn: number; min: number; top: number; rgb: string; n?: number; roof?: string }
-export interface Made { id: string; lat: number; lon: number; name: string; pieces?: Piece3[]; /** drawn by a form of its own in sculpt.ts: name, height, width on the ground, turn in degrees */ form?: [string, number, number, number]; rgb?: string; /** the map's own rough version */ instead?: string[] }
+export interface Made { id: string; lat: number; lon: number; name: string; pieces?: Piece3[]; /** drawn by a form of its own in sculpt.ts: name, height, width on the ground, turn in degrees */ form?: [string, number, number, number]; rgb?: string; /** the map's own rough version */ instead?: string[]; /** metres around it without trees */ clear?: number }
 
 const rad = Math.PI / 180;
 /** Stonehenge as it stands: numbered sarsens (Petrie's numbers) at twelve degree steps from the north-east axis, 4.1 m high, and the horseshoe of trilithons. */
@@ -36,8 +36,8 @@ function welcome(): Piece3[] {
   return [b(-2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(0, 4.6, 0.42, 2.1, 2.7, "e8c23c"), b(0, 6, 0.42, 2.7, 3.3, "f2efe6"), b(0, 7.2, 0.42, 3.3, 3.9, "f2efe6"), b(0, 7.8, 0.44, 3.9, 4.6, "c5352c"), b(0, 7.2, 0.42, 4.6, 5.2, "f2efe6"), b(0, 6, 0.42, 5.2, 5.8, "f2efe6"), b(0, 4.6, 0.42, 5.8, 6.3, "e8c23c"), b(0, 1.5, 0.4, 6.3, 7.6, "d23a2e", 8)];
 }
 export const MADE: Made[] = [
-  { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge() },
-  { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ() },
+  { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
+  { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
   { id: "eiffel", lat: 48.85826, lon: 2.2945, name: "Eiffel Tower", form: ["eiffel", 330, 125, 45], rgb: "7a6650", instead: ["930b868b-1163-4f10-b7ee-d3e3bf82bf7a"] },
   { id: "eiffel-vegas", lat: 36.112454, lon: -115.17218, name: "Eiffel Tower", form: ["eiffel", 164.6, 62, 45], rgb: "7d6a52", instead: ["c10ba3b7-d94b-460e-a7c0-bf0ff38bb651"] },
   { id: "strat", lat: 36.1474, lon: -115.15552, name: "The Strat", form: ["strat", 350.2, 50, 0], rgb: "d8d2c6", instead: ["d7a1dd64-2498-461b-99c2-a71bf352df89"] },

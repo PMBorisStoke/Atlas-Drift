@@ -18,7 +18,6 @@ Great Sphinx of Giza|Egypt|Limestone statue beside the pyramids
 Karnak Temple Complex|Luxor|Temples of ancient Thebes
 Colosseum|Rome|Amphitheatre of ancient Rome
 Pantheon|Rome|Temple with the great dome
-Trevi Fountain|Rome|Baroque fountain
 St. Peter's Basilica|Vatican City|Church over the tomb of Saint Peter
 Piazza San Marco|Venice|Square of Venice
 Leaning Tower of Pisa|Pisa|Bell tower
@@ -35,11 +34,9 @@ Buckingham Palace|London|The King's London home
 Stonehenge|England|Prehistoric stone circle
 Edinburgh Castle|Edinburgh|Castle on its rock
 Sagrada Família|Barcelona|Gaudí's church
-Alhambra|Granada|Moorish palace
 Acropolis of Athens|Athens|Citadel with the Parthenon
 Hagia Sophia|Istanbul|Great church, now a mosque
 Brandenburg Gate|Berlin|City gate
-Neuschwanstein Castle|Germany|Castle in the Alps
 Matterhorn|Zermatt|Mountain
 Anne Frank House|Amsterdam|House on the Prinsengracht
 Charles Bridge|Prague|Stone bridge over the Vltava
@@ -47,10 +44,8 @@ Red Square|Moscow|Square beside the Kremlin
 Taj Mahal|Agra|Marble tomb
 Angkor Wat|Cambodia|Temple city
 Forbidden City|Beijing|Palace of the emperors
-Mutianyu Great Wall|Beijing|Restored stretch of the Great Wall
 Senso-ji|Asakusa, Tokyo|Tokyo's oldest temple
 Shibuya Scramble Crossing|Tokyo|Busy crossing
-Fushimi Inari-taisha|Kyoto|Shrine of the thousand gates
 Mount Fuji|Japan|Highest mountain of Japan
 Sydney Opera House|Sydney|Opera house on the harbour
 Uluru|Australia|Sandstone rock
@@ -83,5 +78,10 @@ for line in SIGHTS.split("\n"):
         if r: out.append([name, r[0]["address"].get("country_code", "").upper(), round(float(r[0]["lat"]), 5), round(float(r[0]["lon"]), 5), 0, note])
     except Exception as e: print("FAILED", name, e)
     time.sleep(1.2)
+# Where to stand and what to face, with how far to look up: name|latitude,longitude|latitude,longitude[,degrees]
+import os
+views = {l.split("|")[0]: [float(v) for v in ",".join(l.strip().split("|")[1:]).split(",")] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "views.txt"))}
+for t in out:
+    if t[0] in views: t.append(views[t[0]])
 json.dump(out + towns, open(sys.argv[2], "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(out), len(towns))
