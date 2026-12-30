@@ -18,9 +18,10 @@ import { setBuildingLook } from "./world/buildings";
 import { bakeLamps } from "./world/light";
 import { World } from "./world/world";
 import { Country } from "./us/country";
-import { find, sights } from "./us/sights";
+import { find, sights, villages } from "./us/sights";
 import { hand, setHand } from "./world/lanes";
-import { cities, inUsa, match, STATES, townName, zone } from "./us/where";
+import { cities, learn, match, placeOf, townName, world } from "./us/where";
+import { atlas, countryAt, mph, tzAt } from "./us/lands";
 
 const base = import.meta.env.BASE_URL, params = new URLSearchParams(location.search), still = params.has("still");
 const canvas = document.getElementById("view") as HTMLCanvasElement, hud = document.getElementById("hud")!, boot = document.getElementById("boot")!;
@@ -90,7 +91,8 @@ interface Arrive { heading?: number; pitch?: number; drive?: boolean; exact?: bo
 /** Goes to any point in the country. */
 async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: number, what: string) => void = (f, w) => loadBar.set(w, f)): Promise<void> {
   busy = true;
-  await cities(base);
+  await Promise.all([cities(base), atlas()]);
+  if (countryAt(lat, lon) !== "US") await world(base);
   const home = inHome(lat, lon);
   try {
     if (home) {
@@ -105,7 +107,7 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
       arrive(p.x, p.z, how);
     } else {
       if (!country) { clear(); country = new Country(view.scene, view.renderer); country.onShift = shift; }
-      setOrigin(lat, lon); setZone(zone(lat, lon));
+      setOrigin(lat, lon); setZone(tzAt(lat, lon));
       await country.load(lat, lon, progress);
       arrive(0, 0, how);
     }
@@ -140,7 +142,7 @@ function arrive(x: number, z: number, how: Arrive): void {
 /** The country's origin moved along with us. */
 function shift(dx: number, dz: number): void {
   walker.x += dx; walker.z += dz; car.shift(dx, dz);
-  setOrigin(country!.lat, country!.lon); setZone(zone(country!.lat, country!.lon));
+  setOrigin(country!.lat, country!.lon); setZone(tzAt(country!.lat, country!.lon));
   nav.group.position.set(0, 0, 0);
 }
 
@@ -160,6 +162,7 @@ function describe(force = false): void {
     listed = key;
     if (!town) {
       menu.setSights([], "Looking for sights nearby");
+      if (countryAt(lat, lon) !== "US") void villages(lat, lon).then((v) => { learn(v); if (listed === key) describe(); }, () => {});
       sights(lat, lon).then((s) => { if (listed === key) menu.setSights(s.length ? [["Sights near here", s]] : [], s.length ? "" : "Nothing well known within 40 miles.", true); }, () => { if (listed === key) { menu.setSights([], "Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 30000); } });
     }
   }
@@ -180,7 +183,7 @@ async function travel(p: Pick): Promise<void> {
   await fly(s.lat, s.lon, p.name);
 }
 menu.lookup = async (text) => {
-  const q = me(), [lat, lon] = land().latLon(q.x, q.z), own = match(text, lat, lon).map((c) => ({ name: c.name, note: STATES[c.state] ?? "", lat: c.lat, lon: c.lon }));
+  const q = me(), [lat, lon] = land().latLon(q.x, q.z), own = match(text, lat, lon).map((c) => ({ name: c.name, note: placeOf(c), lat: c.lat, lon: c.lon }));
   const more = await find(text, lat, lon).catch((e) => { if (own.length) return []; throw e; });
   return [...own, ...more.filter((m) => !own.some((o) => o.name === m.name && m.note.endsWith(o.note)))];
 };
@@ -196,14 +199,14 @@ menu.onMap = () => openMap();
 
 // --- The globe ----------------------------------------------------------------------------------------------------
 let globe: Globe | null = null;
-const theGlobe = () => (globe ??= new Globe(hud, view.renderer, base, { towns: () => cities(base), name: townName, find: menu.lookup! }));
+const theGlobe = () => (globe ??= new Globe(hud, view.renderer, base, { towns: async () => [...await cities(base), ...await world(base)], name: townName, find: menu.lookup! }));
 function openMap(): void {
   if (globe?.open) return;
   const q = me(), [lat, lon] = land().latLon(q.x, q.z);
   menu.toggle(false); sheet.hide(); input.setEnabled(false);
   const g = theGlobe();
   g.onClose = () => input.setEnabled(true);
-  g.onGo = (a, b, name) => { if (!inUsa(a, b)) { g.say("Only the United States so far. Pick a place there."); return; } void fly(a, b, name); };
+  g.onGo = (a, b, name) => { if (Math.abs(a) > 82) { g.say("The map ends before the poles. Pick a place nearer the equator."); return; } void fly(a, b, name); };
   g.show(lat, lon, q.heading);
 }
 /** Down from the sky to a place, while it is being built. */
@@ -262,7 +265,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   if (now - whereAt > 250) {
     whereAt = now;
     menu.setWhere(land().latLon(at.x, at.z)); menu.setHeading(driving ? car.heading : walker.heading);
-    if (driving) pace.textContent = `${Math.round(Math.abs(car.speed) * 2.237)} mph`;
+    if (driving) pace.textContent = ((c) => (c ? `${Math.round(Math.abs(car.speed) * 2.237)} mph` : `${Math.round(Math.abs(car.speed) * 3.6)} km/h`))(!country || mph(countryAt(country.lat, country.lon)));
   }
   if (now - placeAt > 1500) { placeAt = now; describe(); border(at.x, at.z); }
 }
@@ -298,10 +301,11 @@ async function start(): Promise<void> {
   ride(false);
   let spot: { lat: number; lon: number; heading: number; driving?: boolean } | null = null;
   const live = params.get("live")?.split(",").map(Number);
-  if (live && live.every(Number.isFinite) && inUsa(live[0], live[1])) spot = { lat: live[0], lon: live[1], heading: (n("dir", 0) * Math.PI) / 180 };
+  if (live && live.every(Number.isFinite) && Math.abs(live[0]) < 82) spot = { lat: live[0], lon: live[1], heading: (n("dir", 0) * Math.PI) / 180 };
   else if (!still && !location.search) try { spot = JSON.parse(localStorage.getItem("atlas-last") ?? "null"); } catch { /* nothing saved */ }
-  await cities(base);
-  if (spot && Number.isFinite(spot.lat) && Number.isFinite(spot.lon) && inUsa(spot.lat, spot.lon) && !inHome(spot.lat, spot.lon)) {
+  await Promise.all([cities(base), atlas()]);
+  if (spot && Number.isFinite(spot.lat) && countryAt(spot.lat, spot.lon) !== "US") await world(base);
+  if (spot && Number.isFinite(spot.lat) && Number.isFinite(spot.lon) && Math.abs(spot.lat) < 82 && !inHome(spot.lat, spot.lon)) {
     loadBar.show(townName(spot.lat, spot.lon));
     await goTo(spot.lat, spot.lon, live ? { heading: spot.heading } : { heading: spot.heading, exact: true, drive: spot.driving });
   } else {

@@ -1,4 +1,4 @@
-import { aerial, crown, deepest, EARTH, far, vector, type Feature, type Tags } from "./data";
+import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
 import { bigBook, book, cuts, deckNear } from "./bridges";
 
@@ -13,6 +13,8 @@ export interface Road {
   /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; speed: number;
   /** ends that meet nothing */ loose: [boolean, boolean]; bulb: [number, number];
 }
+/** Twice the area inside a ring, with its sign telling which way it runs. */
+const turn = (l: Float64Array) => { let s = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) s += l[j] * l[i + 1] - l[i] * l[j + 1]; return s; };
 export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; /** level it stands on, where the survey cannot tell */ foot?: number; /** courtyards */ yards?: Float64Array[]; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number; /** the building this is a piece of, and the ground that whole stands on */ own?: string; base?: number; /** drawn as the bare solid it is mapped as */ solid?: boolean }
 export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number }
 export const CIVIC = /government|civic|public|courthouse|capitol|museum|library|monument|memorial|townhall|city_hall|entertainment|cathedral|basilica|theatre|university|triumphal_arch|train_station/;
@@ -84,7 +86,7 @@ async function make(x: number, y: number): Promise<Place> {
     const limit = json<{ max_speed?: { value: number; unit: string } }[]>(t.speed_limits, []).find((s) => s.max_speed)?.max_speed;
     const told = Number(json<{ value?: number }[]>(t.width_rules, [])[0]?.value) || 0, slim = walkway || country === "US" || country === "CA" ? 1 : ways?.wide ?? 0.8;
     const base: Road = {
-      line, kind, sub, name: String(t["@name"] ?? ""), half: told > 1.5 && told < 40 ? told / 2 : (oneway && !link && kind !== "motorway" && kind !== "service" ? half * 0.8 : half) * (kind === "motorway" ? Math.max(slim, 0.85) : slim), oneway, bridge: false, paved, urban: false, walk: [-1, -1], rank: RANK[kind] ?? 0, len: length(line),
+      line, kind, sub, name: english(t), half: told > 1.5 && told < 40 ? told / 2 : (oneway && !link && kind !== "motorway" && kind !== "service" ? half * 0.8 : half) * (kind === "motorway" ? Math.max(slim, 0.85) : slim), oneway, bridge: false, paved, urban: false, walk: [-1, -1], rank: RANK[kind] ?? 0, len: length(line),
       speed: limit ? limit.value * (limit.unit === "km/h" ? 1 / 1.609 : 1) : 0, loose: [false, false], bulb: [0, 0],
     };
     if (walkway) { if (!json<{ values?: string[] }[]>(t.road_flags, []).some((g) => g.values?.some((v) => /tunnel|bridge/.test(v)))) paths.push(base); continue; }
@@ -197,7 +199,6 @@ async function make(x: number, y: number): Promise<Place> {
   for (const q of shapes) if (q.type === 3 && !q.tags.is_underground) {
     const ring = local(q.parts[0]);
     // Courtyards run the other way round than the outline they follow.
-    const turn = (l: Float64Array) => { let s = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) s += l[j] * l[i + 1] - l[i] * l[j + 1]; return s; };
     const yards: Float64Array[] = [];
     for (let i = 1, way = turn(ring); i < q.parts.length; i++) { const l = local(q.parts[i]), s = turn(l); if (s * way > 0) break; if (Math.abs(s) > 40) yards.push(l); }
     let area = 0, cx = 0, cz = 0;
@@ -214,8 +215,8 @@ async function make(x: number, y: number): Promise<Place> {
     const t: Tags = home ? { ...q.tags, class: q.tags.class ?? home.t.class ?? home.t.subtype ?? "", facade_color: q.tags.facade_color ?? home.t.facade_color ?? "", facade_material: q.tags.facade_material ?? (q.tags.facade_color ? "" : home.t.facade_material) ?? "", num_floors: q.tags.num_floors ?? (q.tags.height ? 0 : home.t.num_floors) ?? 0, height: q.tags.height ?? (q.tags.num_floors || home.t.num_floors ? 0 : home.t.height) ?? 0 } : q.tags;
     if (/^(cabin|hut|shed|garage)$/.test(String(t.class)) && Math.abs(area) > 1600 && !t.height && !t.num_floors) continue; // no cabin is that big: a slip on the map, such as one laid over the Lincoln Memorial's steps
     const tall = Number(t.height) || Number(t.num_floors) * 3.6 || 0, m2 = Math.abs(area) / 2, rs = String(t.roof_shape ?? "flat");
-    const solid = piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire|pyramid/.test(rs) && /monument|memorial|tower/.test(String(t.class)) || !piece && Number(t.roof_height) > 0 && rs !== "flat" && /mosque|shrine|temple|religious|church|cathedral/.test(String(t.class ?? t.subtype));
-    houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: String(t["@name"] ?? ""), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, yards: yards.length ? yards : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
+    const solid = piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire|pyramid/.test(rs) && /monument|memorial|tower/.test(String(t.class)) || !piece && /pyramid|cone|dome|onion/.test(rs) && tall > 4 && Number(t.roof_height) > tall * 0.7 || !piece && Number(t.roof_height) > 0 && rs !== "flat" && /mosque|shrine|temple|religious|church|cathedral/.test(String(t.class ?? t.subtype));
+    houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: english(t), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, yards: yards.length ? yards : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
   }
 
   if (ways) stand(houses, ways);
@@ -225,7 +226,7 @@ async function make(x: number, y: number): Promise<Place> {
 
   const spots: Spot[] = [];
   const point = (q: Feature): [number, number] | null => { const p = deep(q.parts[0]); return p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size ? [p[0], p[1]] : null; };
-  for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: String(q.tags["@name"] ?? "") }); }
+  for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: english(q.tags) }); }
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) spots.push({ kind: "tree", x: p[0], z: p[1], name: "" }); }
   const walls: Wall[] = [];
   for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class))) {
@@ -244,7 +245,7 @@ async function make(x: number, y: number): Promise<Place> {
   const shops: Spot[] = [];
   for (const q of layer(trade, "place")) if (q.type === 1 && Number(q.tags.confidence ?? 0) > 0.72 && q.tags["@name"]) {
     const kind = String(q.tags.basic_category ?? ""), p = local(q.parts[0]);
-    if (p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size && SHOP.test(kind)) shops.push({ kind, x: p[0], z: p[1], name: String(q.tags["@name"]) });
+    if (p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size && SHOP.test(kind)) shops.push({ kind, x: p[0], z: p[1], name: english(q.tags) });
   }
   const s = PX / size;
   for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "parking" && !photo) fill(cover, q.parts.map(deep), s, ASPHALT);
@@ -253,9 +254,10 @@ async function make(x: number, y: number): Promise<Place> {
     if (/^(geyser|hot_spring)$/.test(String(q.tags.class))) {
       const l = deep(q.parts[0]); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
       for (let i = 0; i < l.length; i += 2) { a = Math.min(a, l[i]); c = Math.max(c, l[i]); b = Math.min(b, l[i + 1]); d = Math.max(d, l[i + 1]); }
-      spots.push({ kind: String(q.tags.class), x: (a + c) / 2, z: (b + d) / 2, name: String(q.tags["@name"] ?? ""), r: (c - a + d - b) / 4 });
+      spots.push({ kind: String(q.tags.class), x: (a + c) / 2, z: (b + d) / 2, name: english(q.tags), r: (c - a + d - b) / 4 });
     }
-    if (q.type === 3 && q.tags.is_intermittent !== true) fill(cover, q.parts.map(deep), s, WATER);
+    // The footings of bridges are cut out of rivers; they are piers, not islands.
+    if (q.type === 3 && q.tags.is_intermittent !== true) fill(cover, q.parts.map(deep).filter((l, i) => !i || Math.abs(turn(l)) > 520), s, WATER);
     else if (q.type === 2 && /stream|river|canal/.test(String(q.tags.class ?? q.tags.subtype)) && !/culvert/.test(String(q.tags.source_tags ?? "")) && q.tags.is_intermittent !== true) for (const l of q.parts) brush(cover, deep(l), s, q.tags.class === "river" ? 5 : 1.6, WATER);
   }
 
@@ -325,6 +327,8 @@ function stand(houses: House[], w: Ways): void {
   const top = new Map<string, number>();
   for (const b of houses) if (b.own && b.h) top.set(b.own, Math.max(top.get(b.own) ?? 0, b.h));
   for (const b of houses) if (!b.h && !b.floors && !b.part && /church|cathedral|mosque|temple|basilica|synagogue|monastery/.test(b.kind)) b.h = Math.max(5.5, Math.min(18, Math.sqrt(b.area) * 0.42));
+  // Palaces and museums have rooms twice as high as a flat's.
+  for (const b of houses) if (!b.h && b.floors > 1 && b.floors < 5 && b.area > 3000 && !b.part && /palace|castle|museum|entertainment|civic|government|library/.test(`${b.kind} ${b.tags.subtype}`)) b.h = b.floors * 5.6 + 3;
   const body = new Map(houses.filter((b) => !b.part).map((b) => [b.id, b.h]));
   for (const b of houses) if (b.own && b.part && !b.h && !b.floors && /dome|onion|cone|spire/.test(String(b.tags.roof_shape))) { b.min = b.min || (body.get(b.own) || 9) - 0.4; b.h = b.min + Math.sqrt(b.area / Math.PI) * 1.05; b.solid = true; }
   for (const b of houses) if (b.own && b.part && !b.h && !b.floors) b.h = b.min + Math.max(4, Math.min(12, (top.get(b.own) ?? 18) * 0.42));

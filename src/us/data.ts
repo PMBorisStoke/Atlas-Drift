@@ -3,7 +3,7 @@
  * Overture Maps for streets, buildings, places, water and street furniture; AWS Terrain Tiles for the ground's height;
  * aerials that governments give away for what covers the ground, and where there are none a map of tree heights. Runs in a worker.
  */
-import { PHOTOS } from "./lands";
+import { atlas, PHOTOS, waysOf } from "./lands";
 
 const SHELF = "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/";
 const FALLBACK = "tiles/2026-12-16.0/";
@@ -73,14 +73,17 @@ const release = () => (folder ??= pull(`${SHELF}?list-type=2&delimiter=/&prefix=
   .then((b) => [...new TextDecoder().decode(b).matchAll(/<Prefix>(tiles\/\d[^<]+\/)<\/Prefix>/g)].map((m) => m[1]).sort().pop() ?? FALLBACK).catch(() => FALLBACK));
 
 const archives = new Map<string, Promise<Archive>>();
-function archive(theme: string): Promise<Archive> {
-  let a = archives.get(theme);
-  if (!a) archives.set(theme, a = (async () => {
-    const at = await release(), url = `${SHELF}${at}${theme}.pmtiles`, key = `${at}${theme}`;
-    const h = (await kept(`${key}/head`, () => pull(url, 9000, [0, 16384])))!, v = new DataView(h), u = (o: number) => Number(v.getBigUint64(o, true));
+const archive = (theme: string): Promise<Archive> => shelved(theme, async () => { const at = await release(); return [`${SHELF}${at}${theme}.pmtiles`, `${at}${theme}`]; });
+function shelved(name: string, where: () => Promise<[url: string, key: string]>): Promise<Archive> {
+  let a = archives.get(name);
+  if (!a) archives.set(name, a = (async () => {
+    const [url, key] = await where();
+    const h = await kept(`${key}/head`, () => pull(url, 9000, [0, 16384]).catch((e) => { if (/40[34]/.test(String(e))) return null; throw e; }));
+    if (!h) return { url, key, dir: [], leaf: 0, data: 0, max: 0, leaves: new Map() }; // there is no such file
+    const v = new DataView(h), u = (o: number) => Number(v.getBigUint64(o, true));
     return { url, key, dir: directory(await gunzip(h.slice(u(8), u(8) + u(16)))), leaf: u(40), data: u(56), max: v.getUint8(101), leaves: new Map() };
   })());
-  a.catch(() => archives.delete(theme));
+  a.catch(() => archives.delete(name));
   return a;
 }
 
@@ -98,17 +101,21 @@ function curve(z: number, x: number, y: number): number {
 }
 
 export async function vector(theme: string, z: number, x: number, y: number): Promise<Layer[]> {
-  const a = await archive(theme), id = curve(z, x, y);
+  const b = await tile(await archive(theme), z, x, y);
+  return b ? layers(await gunzip(b)) : [];
+}
+async function tile(a: Archive, z: number, x: number, y: number): Promise<ArrayBuffer | null> {
+  const id = curve(z, x, y);
   let dir = a.dir;
+  if (!dir.length) return null;
   for (let k = 0; k < 4; k++) {
     let lo = 0, hi = dir.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (dir[m].id <= id) lo = m; else hi = m - 1; }
     const e = dir[lo];
-    if (!e || e.id > id) return [];
+    if (!e || e.id > id) return null;
     if (e.run) {
-      if (id >= e.id + e.run) return [];
-      const b = await kept(`${a.key}/${z}/${x}/${y}`, () => pull(a.url, 25000, [a.data + e.off, e.len]));
-      return b ? layers(await gunzip(b)) : [];
+      if (id >= e.id + e.run) return null;
+      return kept(`${a.key}/${z}/${x}/${y}`, () => pull(a.url, 25000, [a.data + e.off, e.len]));
     }
     let leaf = a.leaves.get(e.off);
     if (!leaf) {
@@ -117,7 +124,7 @@ export async function vector(theme: string, z: number, x: number, y: number): Pr
     }
     dir = await leaf;
   }
-  return [];
+  return null;
 }
 export const deepest = async (theme: string) => (await archive(theme)).max;
 
@@ -193,7 +200,115 @@ async function pixels(b: ArrayBuffer, w?: number): Promise<ImageData> {
 
 const heights = new Map<string, Promise<Float32Array>>();
 /** One 256 by 256 square of ground heights in metres. */
-export function ground(z: number, x: number, y: number): Promise<Float32Array> {
+/** What a thing is called in English, where the map knows, or else in its own language. */
+export function english(t: Tags): string {
+  const own = String(t["@name"] ?? "");
+  if (!own || !/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u2027]/.test(own)) return own;
+  try { return (JSON.parse(String(t.names)) as { common?: { en?: string } }).common?.en || own; } catch { return own; }
+}
+
+/** Mapterhorn: national surveys of the bare ground where governments give them away, and Copernicus' radar heights elsewhere. */
+const HORN = "https://data.source.coop/mapterhorn/mapterhorn/";
+const plates = new Map<string, Promise<Float32Array | null>>();
+/** A square of 512 by 512 heights. The fine files hold a square only where a national survey covers it. */
+function plate(z: number, x: number, y: number): Promise<Float32Array | null> {
+  const k = `${z}/${x}/${y}`;
+  let p = plates.get(k);
+  if (!p) {
+    const file = z > 12 ? `6-${x >> (z - 6)}-${y >> (z - 6)}` : "planet";
+    plates.set(k, p = shelved(`horn/${file}`, async () => [`${HORN}${file}.pmtiles`, `horn/${file}`]).then((a) => tile(a, z, x, y)).then(async (b) => {
+      if (!b) return null;
+      const { data: d } = await pixels(b), h = new Float32Array(d.length / 4);
+      for (let i = 0; i < h.length; i++) h[i] = d[i * 4] * 256 + d[i * 4 + 1] + d[i * 4 + 2] / 256 - 32768;
+      return h;
+    }));
+    p.catch(() => plates.delete(k));
+    if (plates.size > 24) plates.delete(plates.keys().next().value!);
+  }
+  return p;
+}
+/** Whether a national survey covers a square, so that its heights are the bare ground. */
+const surveyed = async (z: number, x: number, y: number) => !!(await plate(13, z > 13 ? x >> (z - 13) : x, z > 13 ? y >> (z - 13) : y).catch(() => null));
+/** The square of 256 heights at depth 13 or 14, from the best source there is. */
+async function best(z: number, x: number, y: number): Promise<Float32Array> {
+  const cut = (h: Float32Array, a: number, b: number, w: number) => {
+    const out = new Float32Array(65536), s = w / 256;
+    for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+      const u = Math.max(0, Math.min(510.99, a + (i + 0.5) * s - 0.5)), v = Math.max(0, Math.min(510.99, b + (j + 0.5) * s - 0.5)), p = Math.floor(u), q = Math.floor(v), f = u - p, g = v - q, k = q * 512 + p;
+      out[j * 256 + i] = (h[k] * (1 - f) + h[k + 1] * f) * (1 - g) + (h[k + 512] * (1 - f) + h[k + 513] * f) * g;
+    }
+    return out;
+  };
+  if (z === 14) { const h = await plate(13, x >> 1, y >> 1).catch(() => null); if (h) return cut(h, (x & 1) * 256, (y & 1) * 256, 256); }
+  const d = z - 12, w = 512 >> d, h = await plate(12, x >> d, y >> d).catch(() => null);
+  return h ? cut(h, (x & ((1 << d) - 1)) * w, (y & ((1 << d) - 1)) * w, w) : survey(z, x, y);
+}
+
+/**
+ * The ground under a town. Where no country has surveyed it, heights were measured from orbit, which took roofs and treetops for ground, so
+ * a dense quarter stands as a hill. Taking away every bump narrower than a city block leaves slopes and hills as they are;
+ * steep country is left alone, since there a narrow bump is a ridge.
+ */
+export async function ground(z: number, x: number, y: number): Promise<Float32Array> {
+  const n = 2 ** z, lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n))) * 180) / Math.PI;
+  if (z < 13 || z > 14) return survey(z, x, y);
+  await atlas();
+  if (!waysOf(lat, ((x + 0.5) / n) * 360 - 180)) return survey(z, x, y);
+  const k = `${z}/${x}/${y}`;
+  let p = bare.get(k);
+  if (!p) {
+    bare.set(k, p = surveyed(z, x, y).then((ok) => ok ? best(z, x, y) : level(z, x, y, Math.round(75 / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256)))));
+    p.catch(() => bare.delete(k));
+    if (bare.size > 40) bare.delete(bare.keys().next().value!);
+  }
+  return p;
+}
+
+const bare = new Map<string, Promise<Float32Array>>();
+async function level(z: number, x: number, y: number, r: number): Promise<Float32Array> {
+  r = Math.min(r, 20);
+  const soft = 3, pad = 2 * r + 2 * soft + 2, w = 256 + 2 * pad, n = 2 ** z, all = new Float32Array(w * w);
+  const near = await Promise.all([-1, 0, 1].flatMap((b) => [-1, 0, 1].map((a) => best(z, (x + a + n) % n, Math.max(0, Math.min(n - 1, y + b))).catch((e) => { if (!a && !b) throw e; return null; }))));
+  const mid = near[4]!;
+  for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) {
+    const u = i - pad, v = j - pad, t = near[(v < 0 ? 0 : v > 255 ? 2 : 1) * 3 + (u < 0 ? 0 : u > 255 ? 2 : 1)];
+    all[j * w + i] = t ? t[(v & 255) * 256 + (u & 255)] : mid[Math.max(0, Math.min(255, v)) * 256 + Math.max(0, Math.min(255, u))];
+  }
+  /** The lowest, highest or middling value along rows, then along columns. */
+  const sweep = (a: Float32Array, reach: number, how: 0 | 1 | 2) => {
+    for (const step of [1, w]) {
+      const out = new Float32Array(a.length), over = step === 1 ? w : 1, line = new Int32Array(w);
+      for (let l = 0; l < w; l++) {
+        const o = l * over;
+        if (how === 2) {
+          let sum = 0;
+          for (let i = -reach; i <= reach; i++) sum += a[o + Math.max(0, i) * step];
+          for (let i = 0; i < w; i++) { out[o + i * step] = sum / (2 * reach + 1); sum += a[o + Math.min(w - 1, i + reach + 1) * step] - a[o + Math.max(0, i - reach) * step]; }
+          continue;
+        }
+        let head = 0, tail = 0;
+        for (let i = 0; i < w + reach; i++) {
+          if (i < w) { const v = a[o + i * step]; while (tail > head && (how ? a[o + line[tail - 1] * step] <= v : a[o + line[tail - 1] * step] >= v)) tail--; line[tail++] = i; }
+          const at = i - reach;
+          if (at < 0) continue;
+          while (line[head] < at - reach) head++;
+          out[o + at * step] = a[o + line[head] * step];
+        }
+      }
+      a = out;
+    }
+    return a;
+  };
+  const low = sweep(sweep(sweep(all, r, 0), r, 1), soft, 2), out = new Float32Array(65536), m = (EARTH * Math.cos(Math.atan(Math.sinh(Math.PI * (1 - (2 * y + 1) / n))))) / n / 256, e = 4;
+  for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+    const q = (j + pad) * w + i + pad, slope = Math.hypot(low[q + e] - low[q - e], low[q + e * w] - low[q - e * w]) / (2 * e * m), was = all[q];
+    const trust = Math.max(0, Math.min(1, (0.34 - slope) / 0.16));
+    out[j * 256 + i] = was + Math.max(-26, Math.min(3, low[q] - was)) * trust;
+  }
+  return out;
+}
+
+function survey(z: number, x: number, y: number): Promise<Float32Array> {
   const k = `${z}/${x}/${y}`;
   let p = heights.get(k);
   if (!p) {

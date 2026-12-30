@@ -203,19 +203,21 @@ export async function piece(px: number, py: number): Promise<Piece> {
       void i;
     });
   }
-  const { deck, decks } = spans(bridges, land, inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })));
+  const { deck, decks } = spans(country, bridges, land, inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })));
 
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
-  const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), cx: b.cx - ox, cz: b.cz - oz }));
+  const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), yards: b.yards?.map((r) => r.map((v, i) => v - (i % 2 ? oz : ox))), cx: b.cx - ox, cz: b.cz - oz }));
+  // A palace reaches far beyond this square; the ground under its ends comes from the survey.
+  const ground0 = await ground(Z, tx, ty), wideLand = (x: number, z: number) => (x > -4 && z > -4 && x < size + 4 && z < size + 4 ? land(x, z) : bilinear(ground0, 256, ((x + ox) / P.size) * 256 - 0.5, ((z + oz) / P.size) * 256 - 0.5));
   const floors = new Map<string, number>();
-  for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, land(Math.max(0, Math.min(size, b.ring[i])), Math.max(0, Math.min(size, b.ring[i + 1])))); floors.set(b.own, y); }
+  for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, wideLand(b.ring[i], b.ring[i + 1])); floors.set(b.own, y); }
   for (const b of mine) if (b.own) b.base = floors.get(b.own);
   const art = new Build(), bars: number[] = [];
   for (const b of mine) if (b.solid) { const r = tidy(b.ring); if (r.length > 2) sculpt(art, b, r, b.foot ?? b.base ?? land(b.cx, b.cz)); }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
-  const parts = homes(mine, roads, land, kinds, P.seen, P.lat, lon, shops);
+  const parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, shops);
   const trees = plant(P, ox, oz, size, land, edgeAt, mine, P.lat, lon);
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
@@ -391,8 +393,8 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
 }
 
 /** Bridges run straight from one bank to the other, high enough over any street below. */
-function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[]): { deck: Sheet | null; decks: Deck[] } {
-  const m = new Build(), decks: Deck[] = [];
+function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[]): { deck: Sheet | null; decks: Deck[] } {
+  const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
     const pts = along(r.line, 4), n = pts.length;
     if (n < 2) continue;
@@ -420,8 +422,8 @@ function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: n
       if (r.rank >= 2 && r.paved) {
         const line = (o: number, c: number) => { const w = 0.06, v = [P(a, o + w, ya + 0.015), P(b, o + w, yb + 0.015), P(b, o - w, yb + 0.015), P(a, o - w, ya + 0.015)].map((t) => paint.v(t[0], t[1], t[2], UP, c, 0, 0, 0)); paint.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
         const each = Math.max(1, Math.floor(((r.oneway ? r.half * 2 : r.half) - 0.8) / 3.4)), dash = i % 3 === 0;
-        if (!r.oneway) { line(-0.12, YELLOW); line(0.12, YELLOW); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
-        else { line(-r.half + 0.5, YELLOW); line(r.half - 0.5, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
+        if (!r.oneway) { if (us) { line(-0.12, YELLOW); line(0.12, YELLOW); } else if (dash || each > 1) line(0, mid); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
+        else { line((-r.half + 0.5) * H, us ? YELLOW : WHITE); line((r.half - 0.5) * H, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
       }
       if (i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
         const c = P(b, r.half * s, 0), g = land(c[0], c[2]) - 1;
