@@ -73,6 +73,8 @@ summary { min-height: 40px; display: flex; align-items: center; cursor: pointer;
 #boot .bar { width: min(280px, 70vw); height: 4px; margin: auto; border-radius: 2px; background: rgb(255 255 255 / .14); overflow: hidden; }
 #boot .bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--brass); transition: transform .25s; }
 #boot.done { opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+#stream { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 3; min-width: min(280px, 70vw); padding: 6px 10px 8px; border-radius: 10px; background: rgb(22 40 44 / .72); color: #d7c49a; font-size: 12px; text-align: center; pointer-events: none; }
+#stream i { display: block; height: 3px; margin-top: 5px; border-radius: 2px; background: var(--brass); transform: scaleX(0); transform-origin: left; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 #boot.travel h1 { display: none; }
 #boot.travel p { font: 400 clamp(26px, 6vw, 40px)/1.1 "Libre Caslon Text", Georgia, serif; color: var(--paper); margin: 0; padding: 0 24px; }

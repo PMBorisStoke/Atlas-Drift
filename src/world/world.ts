@@ -110,6 +110,35 @@ export class World implements Ground {
     void this.fillWoods(woods.slice(near.length));
   }
 
+  /** Swap in a fully detailed live pack after the first walkable frame. */
+  async upgradeLive(base: string, x: number, z: number, memory: { base: Pack; tiles: Record<string, Pack>; woods: Record<string, Pack> }): Promise<void> {
+    const drop = (g?: THREE.Object3D | null) => { if (g) this.scene.remove(g); };
+    drop(this.terrain?.group);
+    drop(this.streets.group);
+    drop(this.buildings.group);
+    drop(this.trees.group);
+    drop(this.rocks.group);
+    drop(this.fences.group);
+    drop(this.furniture?.group);
+    drop(this.stairs?.group);
+    drop(this.thermal?.group);
+    this.streets = new Streets();
+    this.buildings = new Buildings();
+    this.trees = new Trees();
+    this.solids = new Solids();
+    this.rocks = new Rocks(this.solids);
+    this.fences = new Fences(this.solids, (px, pz) => this.terrain.heightAt(px, pz));
+    this.markers = new Markers(this.solids, (px, pz) => this.heightAt(px, pz, 1e6));
+    this.furniture = null;
+    this.stairs = null;
+    this.thermal = null;
+    this.tiles = [];
+    this.later = [];
+    this.shade = null;
+    this.season = null;
+    await this.load(base, x, z, () => {}, "data/", false, memory);
+  }
+
   private async wood(a: number, c: number): Promise<Tree[]> {
     const pack = this.memory?.woods[`${a}_${c}`] ?? await loadPack(`${this.data}w/${a}_${c}.bin`);
     const v = pack.arrays.v, n = v.length / 6;

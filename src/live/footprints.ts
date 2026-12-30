@@ -3,6 +3,8 @@ import { localAt } from "../geo";
 import { centroid, orient, pointInRing, signedArea, type XY } from "./geom";
 import type { LiveBuilding, LiveParsed } from "./osm";
 import { occupancyLook } from "./occupancy";
+import { cached, fetchTimed, NET_MS, raceOk } from "./net";
+import { sourceKey } from "./cache";
 
 const FEMA = "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0/query";
 const MICROSOFT = "https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/MSBFP2/FeatureServer/0/query";
@@ -17,18 +19,20 @@ interface GeoFeat {
 }
 
 export async function fetchFootprints(south: number, west: number, north: number, east: number, onTry?: (msg: string) => void): Promise<FootprintHit> {
-  try {
-    onTry?.("Fetching building footprints (FEMA)");
-    const features = await arcgis(FEMA, west, south, east, north, "HEIGHT,OCC_CLS,PRIM_OCC");
-    if (features.length) return { source: "fema", features };
-  } catch { /* try Microsoft next */ }
-  try {
-    onTry?.("Fetching building footprints (Microsoft)");
-    const features = await arcgis(MICROSOFT, west, south, east, north, "OBJECTID");
-    return { source: "microsoft", features };
-  } catch {
-    return { source: "microsoft", features: [] };
-  }
+  return cached(sourceKey("footprints", [south, west, north, east]), async () => {
+    onTry?.("Fetching building footprints");
+    const raced = await raceOk<FootprintHit>([
+      async () => {
+        const features = await arcgis(FEMA, west, south, east, north, "HEIGHT,OCC_CLS,PRIM_OCC");
+        return features.length ? { source: "fema", features } : null;
+      },
+      async () => {
+        const features = await arcgis(MICROSOFT, west, south, east, north, "OBJECTID");
+        return features.length ? { source: "microsoft", features } : null;
+      },
+    ], (hit) => hit.features.length > 0);
+    return raced ?? { source: "microsoft", features: [] };
+  });
 }
 
 async function arcgis(url: string, west: number, south: number, east: number, north: number, fields: string): Promise<GeoFeat[]> {
@@ -40,10 +44,7 @@ async function arcgis(url: string, west: number, south: number, east: number, no
       geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326",
       outFields: fields, resultOffset: String(page * 2000),
     });
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 28000);
-    const r = await fetch(`${url}?${q}`, { signal: ctrl.signal });
-    clearTimeout(t);
+    const r = await fetchTimed(`${url}?${q}`, {}, NET_MS);
     if (!r.ok) throw new Error(`${url} ${r.status}`);
     const js = await r.json() as { features?: GeoFeat[]; error?: unknown };
     if (js.error) throw new Error("arcgis query failed");
