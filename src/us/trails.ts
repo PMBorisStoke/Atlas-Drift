@@ -172,3 +172,43 @@ export function under(hikes: Hike[], lat: number, lon: number): Hike | null {
   }
   return best;
 }
+
+/** Waterfalls beyond the streets and paths that are drawn in detail: white threads down the far cliffs. */
+export class Falls {
+  readonly mesh: THREE.Mesh;
+  private at: { lat: number; lon: number }[]; private runs: [number, number, number][][] = []; private from = [1e9, 1e9]; private busy = false;
+  constructor(views: Sight[]) {
+    this.at = views.filter((v) => v.note === "Waterfall").slice(0, 14);
+    this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({ color: "#e9eef0", emissive: "#7d878c", side: THREE.DoubleSide, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+    this.mesh.frustumCulled = false; this.mesh.visible = false;
+  }
+  async update(land: Country, x: number, z: number): Promise<void> {
+    if (!this.at.length || this.busy) return;
+    const [lat, lon] = land.latLon(x, z), c = Math.cos((lat * Math.PI) / 180), n = 2 ** 13;
+    if (Math.hypot(lat - this.from[0], (lon - this.from[1]) * c) * 111320 < 120) return;
+    this.busy = true; this.from = [lat, lon];
+    try {
+      const tiles = new Map<string, Float32Array>(), load = async (a: number, b: number) => { const k = `${a}/${b}`; if (!tiles.has(k)) tiles.set(k, await ground(13, a, b)); };
+      const uv = (la: number, lo: number): P => [((lo + 180) / 360) * n, ((1 - Math.asinh(Math.tan((la * Math.PI) / 180)) / Math.PI) / 2) * n], cell = (EARTH * c) / n / 256;
+      const height = ([u, v]: P) => { const g = tiles.get(`${Math.floor(u)}/${Math.floor(v)}`); return g ? g[Math.min(255, Math.floor((v % 1) * 256)) * 256 + Math.min(255, Math.floor((u % 1) * 256))] : NaN; };
+      const me = uv(lat, lon), pts = this.at.map((q) => uv(q.lat, q.lon)), need = new Set<string>();
+      for (const p of pts) for (let i = 0; i <= 40; i++) need.add(`${Math.floor(me[0] + ((p[0] - me[0]) * i) / 40)}/${Math.floor(me[1] + ((p[1] - me[1]) * i) / 40)}`);
+      await Promise.all([...need].slice(0, 30).map((k) => { const [a, b] = k.split("/").map(Number); return load(a, b).catch(() => {}); }));
+      // Down the steepest way from the point, and up it.
+      if (!this.runs.length) this.runs = pts.map((p) => { const go = (dir: number) => { const out: [number, number, number][] = []; let q = p, h = height(q), flat = 0; for (let k = 0; k < 40 && flat < 2; k++) { let best = q, bh = h; for (let a = 0; a < 16; a++) { const t: P = [q[0] + (Math.cos(a * 0.3927) * 1.5) / 256, q[1] + (Math.sin(a * 0.3927) * 1.5) / 256], e = height(t); if ((e - bh) * dir > 0) { bh = e; best = t; } } if (best === q) break; flat = Math.abs(bh - h) < cell * 0.75 ? flat + 1 : 0; q = best; h = bh; if (!flat) out.push([q[0], q[1], h]); } return out; }; return [...go(1).reverse(), [p[0], p[1], height(p)] as [number, number, number], ...go(-1)]; });
+      const pos: number[] = [], idx: number[] = [], eye = height(me) + 2;
+      for (const run of this.runs) {
+        if (run.length < 3) continue;
+        const mid = run[run.length >> 1], L = run.map(([u, v, h]) => { const p = land.local((Math.atan(Math.sinh(Math.PI * (1 - (2 * v) / n))) * 180) / Math.PI, (u / n) * 360 - 180); return [p.x, h, p.z]; }), m = L[run.length >> 1], d = Math.hypot(m[0] - x, m[2] - z);
+        if (d > 6000 || land.solid(m[0], m[2])) continue;
+        let hidden = false; for (let i = 2; i < 37 && !hidden; i++) { const t = i / 40, h = height([me[0] + (mid[0] - me[0]) * t, me[1] + (mid[1] - me[1]) * t]); if (h > eye + (Math.max(...run.map((r) => r[2])) - eye) * t + 6) hidden = true; }
+        if (hidden) continue;
+        const px = -(m[2] - z) / d, pz = (m[0] - x) / d, o = pos.length / 3;
+        L.forEach(([a, h, b], i) => { const w = 3.2 + (i / L.length) * 4, s = 12; for (const k of [-w, w]) pos.push(a + px * k - ((m[0] - x) / d) * s, h + 3, b + pz * k - ((m[2] - z) / d) * s); if (i) idx.push(o + i * 2 - 2, o + i * 2 - 1, o + i * 2, o + i * 2, o + i * 2 - 1, o + i * 2 + 1); });
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setIndex(idx);
+      this.mesh.geometry.dispose(); this.mesh.geometry = g; this.mesh.position.set(0, 0, 0); this.mesh.visible = idx.length > 0;
+    } finally { this.busy = false; }
+  }
+  dispose(): void { this.mesh.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); this.mesh.removeFromParent(); }
+}

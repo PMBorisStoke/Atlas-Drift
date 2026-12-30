@@ -302,6 +302,8 @@ async function make(x: number, y: number): Promise<Place> {
   }
   const s = PX / size;
   for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "parking" && !photo) fill(cover, q.parts.map(deep), s, ASPHALT);
+  // Many a famous fall is marked as dry for part of the year. It runs here wherever the map knows it as a waterfall.
+  const falls = [...layer(base, "land"), ...layer(base, "water"), ...layer(base, "infrastructure")].filter((q) => q.type === 1 && q.tags.class === "waterfall").map(point).filter((p): p is [number, number] => !!p);
   for (const q of layer(base, "land")) if (q.type === 3 && /^(beach|sand|dune)/.test(String(q.tags.class))) fill(cover, q.parts.map(deep), s, SOIL);
   for (const q of layer(base, "water")) {
     if (/^(geyser|hot_spring)$/.test(String(q.tags.class))) {
@@ -311,7 +313,11 @@ async function make(x: number, y: number): Promise<Place> {
     }
     // The footings of bridges are cut out of rivers; they are piers, not islands.
     if (q.type === 3 && q.tags.is_intermittent !== true) fill(cover, q.parts.map(deep).filter((l, i) => !i || Math.abs(turn(l)) > 520), s, WATER);
-    else if (q.type === 2 && /stream|river|canal/.test(String(q.tags.class ?? q.tags.subtype)) && !/culvert/.test(String(q.tags.source_tags ?? "")) && q.tags.is_intermittent !== true) for (const l of q.parts) brush(cover, deep(l), s, q.tags.class === "river" ? 5 : 1.6, WATER);
+    else if (q.type === 2 && /stream|river|canal/.test(String(q.tags.class ?? q.tags.subtype)) && !/culvert/.test(String(q.tags.source_tags ?? ""))) for (const l of q.parts) {
+      const d = deep(l), dry = q.tags.is_intermittent === true;
+      if (!dry) brush(cover, d, s, q.tags.class === "river" ? 5 : 1.6, WATER);
+      if (falls.length) for (let i = 2; i < d.length; i += 2) if (falls.some(([x, z]) => near2(x, z, d[i - 2], d[i - 1], d[i], d[i + 1]) < 260)) brush(cover, d.subarray(i - 2, i + 2), s, 2.6, WATER);
+    }
   }
 
   if (ways) squeeze([...roads, ...paths.filter((p) => p.kind === "pedestrian")], houses);
@@ -525,6 +531,7 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], s
   for (let i = 0; i < TINT * TINT; i++) for (let k = 0; k < 3; k++) tint[i * 3 + k] = (sum[i * 4 + k] + all[k] * 60) / (sum[i * 4 + 3] + 60);
   // Take some haze off, by the same measure everywhere so that no seam shows, and give the colours back their strength.
   for (let i = 0; i < TINT * TINT; i++) { const v = [0, 1, 2].map((k) => Math.max(4, (tint[i * 3 + k] - 20) * 1.16)), l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; for (let k = 0; k < 3; k++) { const q = l > 128 ? (128 + (l - 128) * 0.36) / l : 1; tint[i * 3 + k] = Math.max(0, Math.min(205, (l + (v[k] - l) * (l > 110 ? 1 : 1.25)) * q)); }
+    { const o = i * 3, e = tint[o + 2] - tint[o]; if (e > 0) { tint[o] = Math.min(205, tint[o] + e * 0.8); tint[o + 1] = tint[o + 1] + e * 0.2; tint[o + 2] -= e * 0.4; } } // shade is blue
     // A mountain's shadow in the picture is not the colour of the rock.
     const o = i * 3, dark = tint[o] * 0.3 + tint[o + 1] * 0.59 + tint[o + 2] * 0.11, least = 74; if (dark < least) { const g = Math.min(1, (least - dark) / least * 1.6), m = all[0] * 0.3 + all[1] * 0.59 + all[2] * 0.11 || 1; for (let k = 0; k < 3; k++) tint[o + k] = Math.min(205, (tint[o + k] * least / Math.max(6, dark)) * (1 - g) + (all[k] / m) * least * g); } }
   // Away from streets and houses a small dark dot on lighter ground is a shrub, or a stone and its shadow.
@@ -540,6 +547,7 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], s
 }
 let scratch: Float32Array | null = null;
 
+const near2 = (x: number, z: number, a: number, b: number, c: number, d: number) => { const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - u * t, z - b - v * t); };
 /** Patches smaller than a kind's least size take on what lies beside them. */
 function specks(m: Uint8Array, least: number[]): void {
   const N = PX * PX, up = new Int32Array(N), root = (i: number) => { while (up[i] !== i) { up[i] = up[up[i]]; i = up[i]; } return i; };

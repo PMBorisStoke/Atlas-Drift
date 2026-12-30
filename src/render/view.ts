@@ -27,6 +27,7 @@ export class View {
   private slow = 0;
   private fast = 0;
   /** A place under the ground, shown instead of the world above. */
+  /** how thick the air is, against Gettysburg's */ haze = 1;
   inside: THREE.Scene | null = null;
   onSky: (state: SkyState, a: Atmosphere) => void = () => {};
 
@@ -88,7 +89,7 @@ export class View {
     shared.uZenith.value.copy(a.zenith);
     shared.uFogNear.value.copy(a.horizon).multiplyScalar(0.94);
     shared.uFogSun.value.copy(a.horizon).lerp(a.glow, 0.7);
-    shared.uFogDensity.value = a.night > 0.5 ? 0.00075 : 0.00042;
+    shared.uFogDensity.value = (a.night > 0.5 ? 0.00075 : 0.00042) * this.haze;
     shared.uNight.value = a.night;
     this.onSky(s, a);
   }

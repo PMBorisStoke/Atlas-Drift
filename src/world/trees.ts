@@ -313,6 +313,8 @@ export class Trees {
     renderer.setClearColor(season === "winter" ? 0x7b6f66 : season === "autumn" ? 0xa8672f : 0x56743a, 0);
     renderer.setRenderTarget(rt);
     renderer.clear();
+    // What shows between the needles far away must be green the year round.
+    rt.scissorTest = true; rt.scissor.set(ATLAS * VARIANTS, 0, ATLAS * (n - VARIANTS), ATLAS * 2); renderer.setRenderTarget(rt); renderer.setClearColor(0x46603f, 0); renderer.clear(); rt.scissorTest = false; renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
     renderer.setRenderTarget(null);
     renderer.toneMapping = keep.tone;

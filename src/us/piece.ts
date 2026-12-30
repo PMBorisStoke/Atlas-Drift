@@ -547,7 +547,7 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
       if (slope < 0.8 && wild.small === 3 && r > 1.12 && b < 0.6) { out.push(x, y, z, 1.7 + b * 3, r * 1.05, 3); continue; }
       let c = b, kind = wild.low[0][0]; for (const [k, share] of wild.low) if ((c -= share) < 0) { kind = k; break; }
       if (kind === 10) r = Math.min(r, 0.85);
-      const h = kind === 15 ? 2.6 + a * 2 : kind === 14 ? r * (1 + a) : kind === 11 ? r * (0.95 + a * 0.5) : kind === 16 ? 0.35 + a * 0.35 : kind === 12 ? r * (0.9 + a * 0.6) : r * (0.55 + a * 0.3);
+      const h = kind === 15 ? 2.6 + a * 2 : kind === 14 ? r * (1 + a) : kind === 11 ? r * (0.95 + a * 0.5) : kind === 16 ? 0.35 + a * 0.35 : kind === 12 ? r * (0.6 + a * 0.6) : r * (0.55 + a * 0.3);
       out.push(x, y, z, h, kind === 16 ? r * 0.5 : kind === 14 ? r * 0.7 : r, kind);
     }
   };

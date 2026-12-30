@@ -20,12 +20,13 @@ export function soil(cover: Uint8Array, tint: Uint8Array, size: number, beds = f
     begin: "vA=a; vP=position.xz;",
     fragment: /* glsl */ `
 varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint; uniform float uSize,uBeds,uTime; float wet,fall;
-vec3 crag(vec3 p,vec3 n,vec3 land,float px){
-  float s=dot(p.xz,normalize(vec2(-n.z,n.x)+1e-4)),lump=vnoise(vec2(s*.05,p.y*.05)),k,b;
-  if(uBeds>.5){ b=p.y+5.*vnoise(p.xz*.012); k=.74+.34*vnoise(vec2(b*.11,3.))+.22*vnoise(vec2(b*.62,s*.006))+(vnoise(vec2(b*2.7,s*.05))-.5)*.3*near(px*2.7); k*=1.-.22*smoothstep(.62,.8,vnoise(vec2(s*.16,p.y*.012+9.)));
+vec3 crag1(vec3 p,float s,vec3 land,float px){
+  float lump=vnoise(vec2(s*.05,p.y*.05)),k,b;
+  s+=9.*vnoise(vec2(p.y*.045,s*.03)); if(uBeds>.5){ b=p.y+5.*vnoise(p.xz*.012)+1.6*vnoise(vec2(s*.07,p.y*.05)); k=.74+.34*vnoise(vec2(b*.11,3.))+.22*vnoise(vec2(b*.62,s*.006))+(vnoise(vec2(b*2.7,s*.05))-.5)*.3*near(px*2.7); k*=1.-.16*smoothstep(.62,.9,vnoise(vec2(s*.11,p.y*.012+9.)));
     return land*k*mix(vec3(1.05,.98,.93),vec3(.97,1.,1.04),vnoise(vec2(b*.07,17.))); }
   b=s+4.*vnoise(p.xy*.03); k=.76+.28*lump+.24*vnoise(vec2(b*.12,p.y*.02))+(vnoise(vec2(b*.7,p.y*.11))-.5)*.34*near(px*.7)+(vnoise(vec2(s*2.3,p.y*1.7))-.5)*.2*near(px*2.3);
   return land*k; }
+vec3 crag(vec3 p,vec3 n,vec3 land,float px){ float t=smoothstep(.35,.65,abs(n.x)/(abs(n.x)+abs(n.z)+1e-4)); return mix(crag1(p,p.x,land,px),crag1(p,p.z+31.,land,px),t); }
 vec3 lay(int k,vec2 m,vec3 land){
   if(k==0) return pattern(11,m,land*vec3(1.2,1.34,.84));
   if(k==1) return pattern(8,m,vec3(.155,.153,.150));
@@ -44,7 +45,7 @@ vec3 lay(int k,vec2 m,vec3 land){
       if(cliff>0.) col=mix(col,crag(vWorld,N,land,px),cliff*(1.-wet));
       // Water on a steep face is a fall: white, and streaming down.
       fall=wet*smoothstep(.93,.74,N.y);
-      if(fall>0.){ float s=dot(vWorld.xz,normalize(vec2(-N.z,N.x)+1e-4)); col=mix(col,vec3(.78,.83,.86)*(.74+.34*vnoise(vec2(s*2.1,vWorld.y*.22+uTime*2.4))),fall); }
+      if(fall>0.){ float s=mix(vWorld.x,vWorld.z,step(abs(N.z),abs(N.x))); col=mix(col,vec3(.78,.83,.86)*(.74+.34*vnoise(vec2(s*2.1,vWorld.y*.22+uTime*2.4))),fall); }
       float e=vA.x,aa=px*.7+.004;
       if(vA.z>.5){
         if(vA.w>-.6){ float g=vA.w>8.?0.:max(vA.w,0.),a0=.17+g,a1=a0+(vA.w>8.?5.:1.55); float s=smoothstep(a0-aa,a0+aa,e)*(1.-smoothstep(a1-aa,a1+aa,e));

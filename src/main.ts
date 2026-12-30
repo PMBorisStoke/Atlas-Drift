@@ -21,7 +21,7 @@ import { Country } from "./us/country";
 import type { Cave } from "./cave/cave";
 import { LIFT, MOUTH, STOPS } from "./cave/plan";
 import { find, sights, villages } from "./us/sights";
-import { Boards, outdoors, under, type Hike, type Outdoors } from "./us/trails";
+import { Boards, Falls, outdoors, under, type Hike, type Outdoors } from "./us/trails";
 import { hand, setHand } from "./world/lanes";
 import { cities, learn, match, placeOf, townName, viewOf, world } from "./us/where";
 import { atlas, countryAt, mph, tzAt } from "./us/lands";
@@ -86,7 +86,7 @@ addEventListener("keydown", (e) => { if (e.code === "KeyF" && input.enabled && !
 /** Clears away the world on show, so that another can take its place. */
 function clear(): void {
   country?.dispose(); country = null;
-  boards?.dispose(); boards = null; groups = {}; listed = ""; walked = "";
+  boards?.dispose(); boards = null; falls?.dispose(); falls = null; groups = {}; listed = ""; walked = "";
   if (stage) { view.scene.remove(stage); stage.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); stage = null; }
   town = null;
   bakeLamps([]); shared.uShadeOn.value = 0;
@@ -103,6 +103,7 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
   const spot = how.exact || how.heading !== undefined || how.drive ? undefined : viewOf(lat, lon);
   if (spot) { how = { ...how, heading: Math.atan2((spot[3] - spot[1]) * Math.cos((lat * Math.PI) / 180), spot[2] - spot[0]), pitch: spot[4], exact: true, drive: false }; [lat, lon] = spot; }
   const home = inHome(lat, lon);
+  view.haze = home ? 1 : 0.36; // the wide view beyond the streets is drawn in clear air, and what is near must match it
   try {
     if (home) {
       const p = localAt(lat, lon, HOME.lat, HOME.lon);
@@ -153,6 +154,7 @@ function arrive(x: number, z: number, how: Arrive): void {
 }
 /** The country's origin moved along with us. */
 function shift(dx: number, dz: number): void {
+  if (falls) { falls.mesh.position.x += dx; falls.mesh.position.z += dz; }
   walker.x += dx; walker.z += dz; car.shift(dx, dz);
   setOrigin(country!.lat, country!.lon); setZone(tzAt(country!.lat, country!.lon));
   nav.group.position.set(0, 0, 0);
@@ -160,7 +162,7 @@ function shift(dx: number, dz: number): void {
 
 /** Names the street and the town, and lists the sights around. */
 let relist: (note?: string, open?: boolean) => void = () => {}, walked = "";
-let listed = "", groups: { near?: Pick[]; out?: Outdoors } = {}, boards: Boards | null = null;
+let listed = "", groups: { near?: Pick[]; out?: Outdoors } = {}, boards: Boards | null = null, falls: Falls | null = null;
 function describe(force = false): void {
   if (cave) return tell(cave);
   const q = me(), [lat, lon] = land().latLon(q.x, q.z), name = town ? "Gettysburg" : townName(lat, lon);
@@ -193,7 +195,7 @@ function describe(force = false): void {
   const spot = country ? `${Math.round(lat / 0.02)},${Math.round(lon / 0.02)}` : "";
   if (spot !== walked) {
     walked = spot;
-    if (spot) outdoors(lat, lon, countryAt(lat, lon) === "US").then((o) => { if (walked !== spot || groups.out === (o ?? undefined) && boards) return; groups.out = o ?? undefined; boards?.dispose(); boards = null; if (o && country) view.scene.add((boards = new Boards(o.hikes)).group); relist(); }, () => {});
+    if (spot) outdoors(lat, lon, countryAt(lat, lon) === "US").then((o) => { if (walked !== spot || groups.out === (o ?? undefined) && boards) return; groups.out = o ?? undefined; boards?.dispose(); boards = null; falls?.dispose(); falls = null; if (o && country) view.scene.add((boards = new Boards(o.hikes)).group, (falls = new Falls(o.views)).mesh); relist(); }, () => {});
   }
   const on = (!driving && groups.out && under(groups.out.hikes, lat, lon)?.name) || land().lane(q.x, q.z, q.heading)?.name || (land().street(q.x, q.z, 30, true)?.name ?? "");
   menu.setStreet(on, name);
@@ -310,7 +312,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
     menu.setWhere(land().latLon(at.x, at.z)); menu.setHeading(driving ? car.heading : walker.heading);
     if (driving) pace.textContent = ((c) => (c ? `${Math.round(Math.abs(car.speed) * 2.237)} mph` : `${Math.round(Math.abs(car.speed) * 3.6)} km/h`))(!country || mph(countryAt(country.lat, country.lon)));
   }
-  if (now - placeAt > 1500) { placeAt = now; if (country) boards?.update(country, at.x, at.z); describe(); border(at.x, at.z); }
+  if (now - placeAt > 1500) { placeAt = now; if (country) { boards?.update(country, at.x, at.z); void falls?.update(country, at.x, at.z).catch(() => {}); } describe(); border(at.x, at.z); }
   if (country && now - doorAt > 400) { doorAt = now; door(at.x, at.z); }
 }
 // --- Carlsbad Cavern ----------------------------------------------------------------------------------------------
@@ -456,7 +458,7 @@ async function start(): Promise<void> {
       refreshTime(0); land().update(x, z); view.render(0); view.render(0);
     },
   } : undefined;
-  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasCar: car, atlasNav: nav, atlasLand: land, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
+  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
   await loadBar.finish();
   document.body.dataset.ready = "1"; document.body.dataset.detail = "1";
