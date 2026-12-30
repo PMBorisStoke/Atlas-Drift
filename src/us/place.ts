@@ -321,7 +321,7 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null } | null, roads: Ro
   const all = n ? [R / n, G / n, B / n] : [110, 112, 84];
   for (let i = 0; i < TINT * TINT; i++) for (let k = 0; k < 3; k++) tint[i * 3 + k] = (sum[i * 4 + k] + all[k] * 60) / (sum[i * 4 + 3] + 60);
   // Take some haze off, by the same measure everywhere so that no seam shows, and give the colours back their strength.
-  for (let i = 0; i < TINT * TINT; i++) { const v = [0, 1, 2].map((k) => Math.max(4, (tint[i * 3 + k] - 20) * 1.16)), l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; for (let k = 0; k < 3; k++) { const q = l > 128 ? (128 + (l - 128) * 0.36) / l : 1; tint[i * 3 + k] = Math.max(0, Math.min(205, (l + (v[k] - l) * 1.3) * q)); } }
+  for (let i = 0; i < TINT * TINT; i++) { const v = [0, 1, 2].map((k) => Math.max(4, (tint[i * 3 + k] - 20) * 1.16)), l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; for (let k = 0; k < 3; k++) { const q = l > 128 ? (128 + (l - 128) * 0.36) / l : 1; tint[i * 3 + k] = Math.max(0, Math.min(205, (l + (v[k] - l) * (l > 110 ? 1 : 1.25)) * q)); } }
   return { cover, tree, tint };
 }
 let scratch: Float32Array | null = null;

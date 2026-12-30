@@ -23,7 +23,7 @@ export class Car {
   private orbit = 0; private tilt = 0; private idle = 9; private follow = 0; private dist = 6.4; private rise = 0;
   private roll = 0;
 
-  constructor(private world: () => Ground, private lane: (x: number, z: number, heading: number) => Lane | null) {
+  constructor(private world: () => Ground, private lane: (x: number, z: number, heading: number, keep?: string) => Lane | null) {
     const paint = dressed(new THREE.MeshLambertMaterial({ color: "#2f6f8f" }), "car"), dark = dressed(new THREE.MeshLambertMaterial({ color: "#14191b" }), "car"), pane = dressed(new THREE.MeshLambertMaterial({ color: "#1d2c33" }), "car"), metal = dressed(new THREE.MeshLambertMaterial({ color: "#c9ced0" }), "car");
     const add = (g: THREE.BufferGeometry, m: THREE.Material, y = 0) => { const o = new THREE.Mesh(g, m); o.position.y = y; o.castShadow = o.receiveShadow = true; this.group.add(o); return o; };
     // Side views, front to the left at -z, extruded across the width with rounded edges.
@@ -59,16 +59,38 @@ export class Car {
   }
 
   place(x: number, z: number, heading: number): void {
-    this.x = x; this.z = z; this.heading = this.follow = heading; this.speed = this.steer = this.orbit = this.tilt = 0;
+    this.x = x; this.z = z; this.heading = this.follow = heading; this.speed = this.steer = this.orbit = this.tilt = 0; this.path = []; this.since = 1;
     this.y = this.world().heightAt(x, z, 1e6);
     this.pose(1);
   }
-  shift(dx: number, dz: number): void { this.x += dx; this.z += dz; this.eye.x += dx; this.eye.z += dz; }
+  shift(dx: number, dz: number): void { for (const q of this.path) { q[0] += dx; q[1] += dz; } this.x += dx; this.z += dz; this.eye.x += dx; this.eye.z += dz; }
 
   /** usual speed of the street underneath */ private pace = TOP;
+  /** the lane ahead, a point every four metres, and the speed its bends allow */ private path: [number, number][] = [];
+  private since = 1;
+  /** name of the street */ private on = "";
+  private bend = 1e9;
+  /** Follows the lane with the finger, as a driver's eye does. */
+  private read(): void {
+    const v = Math.abs(this.speed), path: [number, number][] = [], turn: number[] = []; let x = this.x, z = this.z, h = this.heading;
+    for (let i = 0; i < Math.min(16, 5 + v * 0.6); i++) {
+      const l = this.lane(x, z, h, this.on);
+      if (!l || Math.cos(l.dir - h) < -0.4) break;
+      // Ease over to the middle of the lane rather than jump to it.
+      const o = clamp(l.off, -1.2 - i * 0.2, 1.2 + i * 0.2); h = l.dir;
+      x += Math.sin(h) * 4 + Math.cos(h) * o; z += -Math.cos(h) * 4 + Math.sin(h) * o;
+      path.push([x, z]); turn.push(h);
+    }
+    this.path = path; this.bend = path.length && path.length < Math.floor(Math.min(16, 5 + v * 0.6)) ? Math.sqrt(9 + 24 * path.length) : 1e9; // the street ends ahead
+    for (let i = 0; i + 1 < turn.length; i++) { const j = Math.min(turn.length - 1, i + 4), d = Math.abs(Math.atan2(Math.sin(turn[j] - turn[i]), Math.cos(turn[j] - turn[i]))) / 16; if (d > 0.012) this.bend = Math.min(this.bend, Math.sqrt(3.4 / d + 5 * Math.max(0, i - 1) * 4)); }
+  }
   step(input: { x: number; y: number; run: boolean; yaw: number; pitch: number }, dt: number, limit = 1e9): void {
-    const lane = Math.abs(this.speed) > 1 || !input.y ? this.lane(this.x, this.z, this.heading) : null;
+    const lane = Math.abs(this.speed) > 1 || !input.y ? this.lane(this.x, this.z, this.heading, this.on) : null;
+    if (lane) this.on = lane.name;
     if (lane?.pace) this.pace = damp(this.pace, Math.min(TOP, lane.pace + 2), 1.2, dt);
+    const free = Math.abs(input.x) < 0.12;
+    if ((this.since += dt) > 0.09) { this.since = 0; if (free && this.speed > 1) this.read(); else { this.path = []; this.bend = 1e9; } }
+    if (free) limit = Math.min(limit, this.bend);
     const top = Math.min(input.run ? Math.min(FAST, this.pace * 1.8 + 6) : this.pace, limit), gas = clamp(input.y, -1, 1), v = this.speed;
     // Up is go, down is brake and then reverse. Letting go rolls to a stop.
     let a = 0;
@@ -81,8 +103,10 @@ export class Car {
     let want = Math.sign(input.x) * Math.abs(input.x) ** 1.5 * (0.6 / (1 + (v / 11) ** 2) + 0.018);
     if (Math.abs(input.x) < 0.12 && v > 3) {
       // With the wheel let go the car keeps to its lane.
-      const l = lane;
-      if (l) { const e = Math.atan2(Math.sin(l.dir - this.heading), Math.cos(l.dir - this.heading)), pull = clamp(l.off / (6 + v * 0.7), -0.2, 0.2); if (Math.abs(e) < 2) want = clamp((e + pull) * (2.6 / (2 + v * 0.42)), -0.55, 0.55); }
+      const l = lane, reach = 4.5 + v * 0.55; let to: [number, number] | null = null;
+      for (const q of this.path) { const dx = q[0] - this.x, dz = q[1] - this.z; if (dx * Math.sin(this.heading) - dz * Math.cos(this.heading) > 0 && Math.hypot(dx, dz) >= reach) { to = q; break; } }
+      if (to) { const dx = to[0] - this.x, dz = to[1] - this.z, a = Math.atan2(dx, -dz) - this.heading; want = clamp(Math.atan((4 * BASE * Math.sin(a)) / Math.hypot(dx, dz)), -0.6, 0.6); }
+      else if (l) { const e = Math.atan2(Math.sin(l.dir - this.heading), Math.cos(l.dir - this.heading)), pull = clamp(l.off / (6 + v * 0.7), -0.2, 0.2); if (Math.abs(e) < 2) want = clamp((e + pull) * (2.6 / (2 + v * 0.42)), -0.55, 0.55); }
     }
     this.steer = damp(this.steer, want, 9, dt);
     this.heading += ((this.speed * Math.tan(this.steer)) / (BASE * 2)) * dt;

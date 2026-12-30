@@ -34,11 +34,11 @@ const land = () => (country ?? town)!;
 const frameOf = { local: (lat: number, lon: number) => country?.local(lat, lon) ?? localAt(lat, lon, HOME.lat, HOME.lon), latLon: (x: number, z: number) => land().latLon(x, z) };
 const walker = new Walker({ heightAt: (x, z, f) => land().heightAt(x, z, f), resolve: (p, r, y) => land().resolve(p, r, y) });
 const nav = new Nav(hud, () => frameOf, land);
-const car: Car = new Car(land, (x, z, h) => country?.lane(x, z, h, nav.ahead(x, z, 5 + Math.abs(car.speed) * 0.5)?.dir) ?? null);
+const car: Car = new Car(land, (x, z, h, keep) => { const way = nav.ahead(x, z, 5 + Math.abs(car.speed) * 0.5)?.dir; return land().lane(x, z, h, way, way === undefined ? keep : ""); });
 view.scene.add(nav.group, car.group);
 view.onSky = (s, a) => (country ? country.setSky(s, a) : town?.setSky(s, a, view.shadeDirection));
 
-let driving = false, busy = true, last = 0, clockAt = -1e9, whereAt = 0, placeAt = 0, title = "";
+let driving = false, probing = false, busy = true, last = 0, clockAt = -1e9, whereAt = 0, placeAt = 0, title = "";
 const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading } : { x: walker.x, y: walker.y, z: walker.z, heading: walker.heading });
 
 function refreshTime(now: number): void {
@@ -70,7 +70,7 @@ function swap(): void {
     ride(false, car.x + c * 1.7 - s * 0.3, car.z + s * 1.7 + c * 0.3, car.heading);
     return;
   }
-  const r = country?.street(walker.x, walker.z, 70);
+  const r = land().street(walker.x, walker.z, 70);
   if (r) { let d = r.dir; if (!r.oneway && Math.cos(d - walker.heading) < 0) d += Math.PI; const o = r.oneway ? 0 : r.half * 0.5; ride(true, r.x + Math.cos(d) * o, r.z + Math.sin(d) * o, d); } else ride(true, walker.x, walker.z, walker.heading);
 }
 button.addEventListener("click", swap);
@@ -121,6 +121,7 @@ function arrive(x: number, z: number, how: Arrive): void {
     // On the pavement of the closest street, looking at the place itself when there is one.
     const r = country.street(x, z, 400, true) ?? country.street(x, z, 400);
     if (r) {
+      if (drive && how.heading !== undefined && !r.oneway && Math.cos(r.dir - how.heading) < 0) r.dir += Math.PI; // carry on the way we were going
       const away = Math.hypot(x - r.x, z - r.z), side = Math.sign((x - r.x) * Math.cos(r.dir) + (z - r.z) * Math.sin(r.dir)) || 1, o = drive ? (r.oneway ? 0 : r.half * 0.5) : (away > 6 ? -side : 1) * (r.half + (r.half > 3 ? 1.2 : 0.2));
       let px = r.x + Math.cos(r.dir) * o, pz = r.z + Math.sin(r.dir) * o;
       // At a crossing, step back along the pavement until clear of the other street.
@@ -129,6 +130,9 @@ function arrive(x: number, z: number, how: Arrive): void {
       heading = drive || away < 6 ? r.dir : Math.atan2(x - px, -(z - pz));
       x = px; z = pz;
     }
+  } else if (town && drive) {
+    const r = town.street(x, z, 120);
+    if (r) { heading = !r.oneway && Math.cos(r.dir - heading) < 0 ? r.dir + Math.PI : r.dir; const o = r.oneway ? 0 : r.half * 0.5; x = r.x + Math.cos(heading) * o; z = r.z + Math.sin(heading) * o; }
   } else if (town && !how.exact) { const s = town.snapWalk(x, z); x = s.x; z = s.z; }
   if (drive) ride(true, x, z, heading); else { ride(false); walker.place(x, z, (heading * 180) / Math.PI, how.pitch ?? 3); }
 }
@@ -158,7 +162,7 @@ function describe(force = false): void {
       sights(lat, lon).then((s) => { if (listed === key) menu.setSights(s.length ? [["Sights near here", s]] : [], s.length ? "" : "Nothing well known within 40 miles.", true); }, () => { if (listed === key) { menu.setSights([], "Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 30000); } });
     }
   }
-  const on = country?.lane(q.x, q.z, q.heading)?.name || (country?.street(q.x, q.z, 30, true)?.name ?? "");
+  const on = land().lane(q.x, q.z, q.heading)?.name || (land().street(q.x, q.z, 30, true)?.name ?? "");
   menu.setStreet(on, name);
   try { localStorage.setItem("atlas-last", JSON.stringify({ lat, lon, heading: q.heading, driving })); } catch { /* private browsing */ }
 }
@@ -231,7 +235,7 @@ addEventListener("resize", () => { view.resize(); globe?.resize(); });
 function frame(now: number): void {
   requestAnimationFrame(frame);
   if (globe?.open) { globe.frame(now); last = now; return; }
-  if (document.hidden || busy) { last = now; return; }
+  if (document.hidden || busy || probing) { last = now; return; }
   const raw = (now - last) / 1000, dt = Math.min(raw, 0.05);
   last = now;
   tick(dt, input.sample(dt), now);
@@ -317,7 +321,7 @@ async function start(): Promise<void> {
       refreshTime(0); land().update(x, z); view.render(0); view.render(0);
     },
   } : undefined;
-  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasCar: car, atlasNav: nav, atlasLand: land, atlasRide: swap, atlasFly: fly, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { const wait = busy; busy = true; for (let i = 0; i < s * 60; i++) { tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } busy = wait; } });
+  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasCar: car, atlasNav: nav, atlasLand: land, atlasRide: swap, atlasFly: fly, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
   await loadBar.finish();
   document.body.dataset.ready = "1"; document.body.dataset.detail = "1";

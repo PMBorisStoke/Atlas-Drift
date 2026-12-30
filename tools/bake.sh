@@ -9,3 +9,4 @@ python3 tools/nature.py "$1" "$2" & python3 tools/rocks.py "$1" "$2" & python3 t
 wait
 python3 tools/tiles.py "$2" public/data
 python3 -I tools/roofs.py "$1" public/data
+python3 -I tools/lanes.py "$1" public/data

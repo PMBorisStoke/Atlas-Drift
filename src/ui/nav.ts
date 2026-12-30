@@ -82,6 +82,10 @@ export class Nav {
     if (this.way.length < 2 || this.lost) return null;
     const f = this.frame(), p = this.way.slice(this.i, this.i + 60).map((q) => f.local(...q));
     if (p.length < 2) return null;
+    // The stretch the point is on: it may lie some way ahead of the visitor.
+    let at = 1, near = 1e9;
+    for (let k = 1, far = 0; k < p.length && far < 140; k++) { const dx = p[k].x - p[k - 1].x, dz = p[k].z - p[k - 1].z, l = Math.hypot(dx, dz) || 1, t = Math.max(0, Math.min(1, ((x - p[k - 1].x) * dx + (z - p[k - 1].z) * dz) / (l * l))), d = Math.hypot(x - p[k - 1].x - dx * t, z - p[k - 1].z - dz * t); if (d < near - 0.5) { near = d; at = k; } far += l; }
+    p.splice(0, at - 1);
     const dirAt = (s: number): number | null => { // direction of the way so many metres on
       let dx = p[1].x - p[0].x, dz = p[1].z - p[0].z, l = Math.hypot(dx, dz) || 1;
       s += Math.max(0, Math.min(l, ((x - p[0].x) * dx + (z - p[0].z) * dz) / l));

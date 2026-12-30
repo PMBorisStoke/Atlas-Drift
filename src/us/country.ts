@@ -13,6 +13,7 @@ import { Thermal } from "../world/thermal";
 import { seasonAt, Trees, type Season, type Tree } from "../world/trees";
 import { lookOfRegion, mildWinter } from "./region";
 import type { Skyline, Towers } from "./far";
+import { closest, laneOf, type Lane, type Near } from "../world/lanes";
 import { KERB, M, N, plane, type Piece, type Sheet } from "./piece";
 import * as skin from "./skin";
 import { Signals } from "./signals";
@@ -351,18 +352,13 @@ export class Country implements Ground {
   }
 
   /** The closest street to a point: where on it, which way it runs, and its name. */
-  street(x: number, z: number, reach = 200, named = false): { x: number; z: number; dir: number; name: string; half: number; d: number; oneway: boolean } | null {
-    let best: ReturnType<Country["street"]> = null;
+  street(x: number, z: number, reach = 200, named = false): Near | null {
+    let best: Near | null = null;
     for (const s of this.spots.values()) if (s.p) {
       const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k;
       if (px < -reach || pz < -reach || px > s.p.size + reach || pz > s.p.size + reach) continue;
-      for (const r of s.p.streets) {
-        if (named && !r.name || !r.rank && !named && best) continue;
-        for (let i = 2; i < r.line.length; i += 2) {
-          const ax = r.line[i - 2], az = r.line[i - 1], dx = r.line[i] - ax, dz = r.line[i + 1] - az, t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(px - ax - dx * t, pz - az - dz * t);
-          if (d < reach && (!best || d < best.d)) best = { x: s.ox + (ax + dx * t) * s.k, z: s.oz + (az + dz * t) * s.k, dir: Math.atan2(dx, -dz), name: r.name, half: r.half, d, oneway: r.oneway };
-        }
-      }
+      const own = closest(s.p.streets, px, pz, reach, named, best);
+      if (own && own !== best) best = { ...own, x: s.ox + own.x * s.k, z: s.oz + own.z * s.k };
     }
     return best;
   }
@@ -373,25 +369,13 @@ export class Country implements Ground {
     const u = Math.round(((x - s.ox) / s.k / s.p.size) * M), v = Math.round(((z - s.oz) / s.k / s.p.size) * M);
     return s.p.edge[Math.max(0, Math.min(M, v)) * (M + 1) + Math.max(0, Math.min(M, u))] < 0.4;
   }
-  /** The lane to keep to when heading a certain way: among streets close by, the one that runs most nearly straight on. */
-  lane(x: number, z: number, heading: number, wish = heading): { dir: number; off: number; name: string; pace: number } | null {
-    let best: { dir: number; off: number; name: string; pace: number } | null = null, score = 14;
+  lane(x: number, z: number, _heading: number, wish = _heading, keep = ""): Lane | null {
+    let best: ReturnType<typeof laneOf> | undefined;
     for (const s of this.spots.values()) if (s.p) {
       const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k;
-      if (px < 0 || pz < 0 || px > s.p.size || pz > s.p.size) continue;
-      for (const r of s.p.streets) for (let i = 2; i < r.line.length; i += 2) {
-        const ax = r.line[i - 2], az = r.line[i - 1], dx = r.line[i] - ax, dz = r.line[i + 1] - az, t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1))), qx = px - ax - dx * t, qz = pz - az - dz * t, d = Math.hypot(qx, qz);
-        if (d > r.half + 3) continue;
-        let dir = Math.atan2(dx, -dz), e = Math.atan2(Math.sin(dir - wish), Math.cos(dir - wish));
-        if (Math.abs(e) > Math.PI / 2 && !r.oneway) { dir += Math.PI; e = Math.atan2(Math.sin(dir - wish), Math.cos(dir - wish)); }
-        const q = d * 0.6 + Math.abs(e) * 14;
-        if (q >= score) continue;
-        const side = qx * Math.cos(dir) + qz * Math.sin(dir), lanes = r.oneway ? Math.max(1, Math.round((r.half * 2 - 1) / 3.6)) : 1, w = r.half * 2 / lanes;
-        const want = r.oneway ? -r.half + w * (0.5 + Math.max(0, Math.min(lanes - 1, Math.floor((side + r.half) / w)))) : Math.min(r.half * 0.5, r.half - 1.2);
-        score = q; best = { dir, off: want - side, name: r.name, pace: r.pace };
-      }
+      if (px >= 0 && pz >= 0 && px <= s.p.size && pz <= s.p.size) best = laneOf(s.p.streets, px, pz, wish, keep, best);
     }
-    return best;
+    return best?.lane ?? null;
   }
   dispose(): void { this.clear(); for (const w of this.workers) w.terminate(); this.parent.remove(this.scene); }
 }

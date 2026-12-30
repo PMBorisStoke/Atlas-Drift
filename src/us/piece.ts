@@ -59,6 +59,14 @@ export async function piece(px: number, py: number): Promise<Piece> {
     for (const [q, [d, v]] of got) { const w = Math.min(1, (reach - d) / step) * (1 + r.rank); acc[q] += v * w; wt[q] += w; }
   }
   for (let q = 0; q < h.length; q++) if (wt[q]) h[q] += (acc[q] / wt[q] - h[q]) * Math.min(1, wt[q]);
+  // Nothing sticks up through a bridge: the survey is too coarse to know a small stream runs lower than the road.
+  for (const r of bridges) {
+    const pts = along(r.line, 2), L = pts.length ? pts[pts.length - 1][4] || 1 : 1, D = r.deck!, reach = r.half + 1 + step * 0.7;
+    for (const [x, z, , , s] of pts) {
+      const k = (s / L) * (D.length - 1), q = Math.min(D.length - 2, Math.floor(k)), end = Math.min(s, L - s), top = D[q] + (D[q + 1] - D[q]) * (k - q) - 0.12 - Math.min(1.3, end * 0.22);
+      for (let j = Math.max(0, Math.ceil((z - reach) / step) + PAD); j <= Math.min(wide - 1, Math.floor((z + reach) / step) + PAD); j++) for (let i = Math.max(0, Math.ceil((x - reach) / step) + PAD); i <= Math.min(wide - 1, Math.floor((x + reach) / step) + PAD); i++) if (Math.hypot((i - PAD) * step - x, (j - PAD) * step - z) < reach) h[j * wide + i] = Math.min(h[j * wide + i], top);
+    }
+  }
   const H = (i: number, j: number) => h[(j + PAD) * wide + i + PAD];
   const nrm = (x: number, z: number): [number, number, number] => {
     const e = step, g = (a: number, b: number) => bilinear(h, wide, a / step + PAD, b / step + PAD), dx = (g(x + e, z) - g(x - e, z)) / (2 * e), dz = (g(x, z + e) - g(x, z - e)) / (2 * e), l = Math.hypot(dx, 1, dz);

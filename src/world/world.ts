@@ -1,3 +1,4 @@
+import { closest, laneOf, type Lane, type Near, type Way } from "./lanes";
 import * as THREE from "three";
 import { clamp } from "../geo";
 import type { Atmosphere } from "../render/sky";
@@ -54,7 +55,12 @@ export class World implements Ground {
   private data = "";
   memory: { tiles: Record<string, Pack>; woods: Record<string, Pack> } | null = null;
 
+  private ways: Way[] = [];
   constructor(private scene: THREE.Scene, private renderer: THREE.WebGLRenderer) {}
+  /** The closest street, and the lane to keep to on it. */
+  street(x: number, z: number, reach = 200, named = false): Near | null { return closest(this.ways, x, z, reach, named); }
+  lane(x: number, z: number, heading: number, wish = heading, keep = ""): Lane | null { return laneOf(this.ways, x, z, wish, keep).lane; }
+
 
   /** Fetches the coarse world and everything around the starting point. */
   async load(base: string, x: number, z: number, progress: (f: number) => void, data = "data/", gettysburg = true, memory?: { base: Pack; tiles: Record<string, Pack>; woods: Record<string, Pack> }): Promise<void> {
@@ -62,7 +68,7 @@ export class World implements Ground {
     this.data = `${base}${data}`;
     this.memory = memory ? { tiles: memory.tiles, woods: memory.woods } : null;
     if (gettysburg) this.monuments = new Monuments(this.solids, (px, pz) => this.heightAt(px, pz, 1e6));
-    let done = 0;
+    const lanes = fetch(`${this.data}lanes.json`).then((r) => r.json()).then((l: [string, number, number, number, number, number[]][]) => { this.ways = l.map(([name, half, rank, oneway, mph, line]) => ({ name, half, rank, oneway: !!oneway, pace: mph * 0.447, line: line.map((v) => v / 10) })); }, () => {});    let done = 0;
     const count = <T,>(p: Promise<T>, share: number) => p.then((v) => { progress((done += share)); return v; });
     const b = await count(memory ? Promise.resolve(memory.base as unknown as Pack<Base>) : loadPack<Base>(`${this.data}base.bin`), 0.4);
     const m = b.meta;
@@ -75,6 +81,7 @@ export class World implements Ground {
     const woods = m.woods.map(([a, c]) => ({ a, c, d: Math.hypot(Math.max(0, m.x0 + a * WOOD - x, x - m.x0 - (a + 1) * WOOD), Math.max(0, m.z0 + c * WOOD - z, z - m.z0 - (c + 1) * WOOD)) })).sort((p, q) => p.d - q.d);
     const near = woods.filter((w) => w.d < 260);
     const [, ...first] = await Promise.all([this.ready(x, z), ...near.map((w) => this.wood(w.a, w.c))]);
+    await lanes;
     progress(0.9);
     const sq = m.square;
     const inTown = gettysburg ? this.tiles.filter((q) => Math.abs(q.x) < 600 && Math.abs(q.z) < 600) : this.tiles;
