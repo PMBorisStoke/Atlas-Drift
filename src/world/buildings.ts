@@ -416,7 +416,8 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     : roofMat.includes("wood") || roofMat.includes("thatch") ? Mat.Wood
     : roofMat.includes("glass") ? Mat.Plain
     : flat ? Mat.Plain : greenish(roofCol) ? Mat.Seam : Mat.Slate;
-  const roof: Finish = s.hero?.roof ?? { mat: roofLayer, color: roofCol.map((v) => clamp(v * 0.62, 0.012, 0.5)) as V3 };
+  const tileRoof = roofMat.includes("tile") || roofMat.includes("clay");
+  const roof: Finish = s.hero?.roof ?? { mat: tileRoof ? Mat.Slate : roofLayer, color: roofCol.map((v) => clamp(v * (tileRoof ? 0.86 : 0.62), 0.012, tileRoof ? 0.72 : 0.5)) as V3 };
 
   wallLoop(s, ring, 0, m, g, near, look, floor, h, parapet, shedSize, false);
   let f0 = n;
@@ -738,7 +739,7 @@ function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: nu
   }
   if (kind === "house" && len > 4.2) {
     const region = GETTYSBURG ? null : regionOf(SITE.lat, SITE.lon);
-    const porch = GETTYSBURG || hash(s.seed, 44) < (region?.porch ?? 0.5);
+    const porch = GETTYSBURG || !!(s.part.es && s.part.es.length);
     if (porch) {
       pen.block(len * 0.28, floor, len * 0.72, floor + 0.12, 0, 1.35, look.trim);
       pen.block(len * 0.3, floor + 2.25, len * 0.7, floor + 2.38, 0, 1.4, look.trim);

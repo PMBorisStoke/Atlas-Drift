@@ -124,12 +124,14 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     col[grit > 0.78] = (138, 124, 86)
     col[(grit > 0.62) & (grit <= 0.78)] = (124, 112, 78)
     xs, zs = grid.mesh()
+    tinted = False
     if cache and bbox:
         try:
             import look as appearance
             tint = appearance.ground_tint(cache, *bbox, xs, zs)
             if tint is not None:
                 col[:] = tint
+                tinted = True
         except Exception as e:
             print("ground tint skipped:", e)
     lawn = np.all(np.abs(col - (92, 118, 62)) < 28, axis=2) | (col[:, :, 1] > col[:, :, 0] + 4)
@@ -147,11 +149,12 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
                 indexing="ij",
             )
         yard = shapely.contains_xy(bpoly.buffer(16), yard_x, yard_z) & ~shapely.contains_xy(bpoly.buffer(1.2), yard_x, yard_z)
-        grit2 = ((xx * 29 + yy * 17) % 23) / 23
-        col[yard & (grit2 > 0.82)] = (186, 164, 118)
-        col[yard & (grit2 > 0.66) & (grit2 <= 0.82)] = (148, 112, 70)
-        col[yard & (grit2 > 0.4) & (grit2 <= 0.66)] = (108, 132, 58)
-        col[yard & (grit2 <= 0.4)] = (54, 108, 40)
+        if not tinted:
+            grit2 = ((xx * 29 + yy * 17) % 23) / 23
+            col[yard & (grit2 > 0.82)] = (186, 164, 118)
+            col[yard & (grit2 > 0.66) & (grit2 <= 0.82)] = (148, 112, 70)
+            col[yard & (grit2 > 0.4) & (grit2 <= 0.66)] = (108, 132, 58)
+            col[yard & (grit2 <= 0.4)] = (54, 108, 40)
     def paint(geoms, rgb):
         if not geoms:
             return

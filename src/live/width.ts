@@ -24,9 +24,20 @@ export function parseRoadLen(v?: string): number | null {
   return n;
 }
 
+export function parkingSides(tags: Record<string, string> = {}): { left: boolean; right: boolean } {
+  const both = tags["parking:lane:both"] || tags["parking:both"];
+  const left = tags["parking:lane:left"] || tags["parking:left"];
+  const right = tags["parking:lane:right"] || tags["parking:right"];
+  const yes = (v?: string) => !!v && !["no", "none", "separate"].includes(v);
+  if (yes(both) || both === "parallel" || both === "diagonal" || both === "perpendicular") return { left: true, right: true };
+  return { left: yes(left), right: yes(right) };
+}
+
 export function roadWidth(kind: string, tags: Record<string, string> = {}): number {
   if (tags.service === "driveway") return 3.1;
-  const cap = CAP[kind] ?? 12;
+  const park = parkingSides(tags);
+  const parkExtra = (park.left ? 2.2 : 0) + (park.right ? 2.2 : 0);
+  const cap = (CAP[kind] ?? 12) + parkExtra;
   const floor = FLOOR[kind] ?? 2.4;
   let tagged = parseRoadLen(tags.width);
   // US streets are often tagged in feet with no unit. A bare width past the class cap is feet.
@@ -38,5 +49,6 @@ export function roadWidth(kind: string, tags: Record<string, string> = {}): numb
     const n = !oneway && lanes === 1 && kind !== "service" && kind !== "living_street" ? 2 : lanes;
     width = n * 3.05 + (oneway ? 0.55 : 0.85);
   }
+  if (!tagged && parkExtra) width += parkExtra;
   return Math.max(floor, Math.min(cap, width));
 }
