@@ -18,7 +18,7 @@ import { applyFacadeCues, fetchFacadeCues } from "./facade";
 import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
 import { bulbsFor, planDrives, type Bulb, type DrivePlan } from "./suburb";
-import { shopSignLines, type ShopSign } from "../world/shopsign";
+import { shopFasciaY, shopSignLines, type ShopSign } from "../world/shopsign";
 import type { FenceLine } from "../world/fences";
 import {
   bufferLine, carriagewayHit, centroid, clipOffsetRibbon, closestOnLine, densify, lineLength, offsetPolyline, orient, pointInRing,
@@ -269,7 +269,12 @@ function paintStalls(paint: Sheet, ring: XY[], parsed: LiveParsed, elev: { h: Fl
   }
   const stallW = 2.7, stallD = 5.2, aisle = 6.2;
   let v = v0 + 0.5, row = 0, ada = 2;
-  const inside = (x: number, z: number) => pointInRing(x, z, ring) && !onMask(drive, elev.cols, elev.rows, x0, z0, x, z) && !bld.some((r) => pointInRing(x, z, r));
+  const nearRetail = (x: number, z: number) => parsed.buildings.some((b) => {
+    const retail = b.shop || b.storefront || ["retail", "commercial", "supermarket"].includes(b.cls);
+    if (!retail) return false;
+    return b.ring.some((q, n) => closestOnLine(x, z, [q, b.ring[(n + 1) % b.ring.length]]).d < 4.4);
+  });
+  const inside = (x: number, z: number) => pointInRing(x, z, ring) && !onMask(drive, elev.cols, elev.rows, x0, z0, x, z) && !bld.some((r) => pointInRing(x, z, r)) && !nearRetail(x, z);
   while (v + stallD < v1 - 0.4) {
     for (let u = u0 + 0.5; u + stallW < u1 - 0.4; u += stallW) {
       const a = local(u, v, ca, sa), b = local(u, v + stallD, ca, sa);
@@ -279,7 +284,9 @@ function paintStalls(paint: Sheet, ring: XY[], parsed: LiveParsed, elev: { h: Fl
       }
     }
     const e0 = local(u0 + 0.5, v + stallD, ca, sa), e1 = local(u1 - 0.5, v + stallD, ca, sa);
-    stripe(paint, e0, e1, 0.05, elev, x0, z0, COL.yellow);
+    if (inside(e0[0], e0[1]) && inside(e1[0], e1[1]) && inside((e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2)) {
+      stripe(paint, e0, e1, 0.05, elev, x0, z0, COL.yellow);
+    }
     v += stallD + (row % 2 === 0 ? 0.35 : aisle);
     row++;
   }
@@ -375,6 +382,9 @@ function fitBuildings(parsed: LiveParsed, elev: { h: Float32Array; cols: number;
     const rawH = b.h || ((b.n || 0) * 3.1 + roofExtra) || typicalHeight(b.cls, area, region);
     const minH = b.minH && b.minH > 0.4 ? b.minH : 0;
     let h = minH && rawH > minH + 1.4 ? rawH : rawH + minH;
+    const retailShell = ["retail", "commercial", "supermarket"].includes(b.cls) || !!b.shop || !!b.storefront;
+    // Untagged U.S. strip-mall and big-box shells stay one storey unless a measured height or levels say otherwise.
+    if (retailShell && (b.n ?? 0) < 2 && !(b.h && b.h >= 7) && h >= 7) h = 5.7;
     const town = wantsFlatRoof(b.cls, area, h, b.n, !!b.shop || !!b.office);
     const shape = (b.roofShape || "").toLowerCase();
     const taggedPitch = !!b.roofTagged && ["gable", "gabled", "hip", "hipped", "pyramidal", "half_hipped", "gambrel", "mansard"].includes(shape);
@@ -441,7 +451,7 @@ function ringArea(ring: XY[]): number {
 
 function typicalHeight(cls: string, area: number, region: RegionStyle): number {
   if (cls === "apartments" || cls === "office" || cls === "hotel") return region.id === "chicago" ? 12.4 : 9.6;
-  if (cls === "commercial" || cls === "retail") return 7.2;
+  if (cls === "commercial" || cls === "retail" || cls === "supermarket") return 5.7;
   if (cls === "industrial" || cls === "warehouse") return 8.4;
   if (cls === "shed" || cls === "garage" || cls === "garages") return 3.4;
   if (cls === "church") return 11;
@@ -472,7 +482,8 @@ function hex(c?: string): string | undefined {
 async function placeFurniture(parsed: LiveParsed, roads: RoadField, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, parts: Part[]): Promise<FurnitureData> {
   const driveRoads = parsed.roads.filter((r) => DRIVE.has(r.kind) && lineLength(r.line) > 4);
   const clear = (x: number, z: number) => !onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
-    && driveRoads.every((r) => closestOnLine(x, z, r.line).d >= r.width / 2 + 0.18);
+    && driveRoads.every((r) => closestOnLine(x, z, r.line).d >= r.width / 2 + 0.18)
+    && parts.every((p) => !pointInRing(x, z, ringOf(p)) && ringOf(p).every((q, n) => closestOnLine(x, z, [q, ringOf(p)[(n + 1) % ringOf(p).length]]).d >= 0.7));
   const place = (x: number, z: number, face = false): { x: number; z: number; heading: number } | null => {
     if (!driveRoads.length) return { x, z, heading: 0 };
     let best = driveRoads[0], hit = closestOnLine(x, z, best.line);
@@ -721,7 +732,7 @@ function mountShops(
         used.set(wall.i, taken);
         bays.push(round2(px), round2(pz));
         if (shop.host) { group.host.part.sx = round2(px); group.host.part.sz = round2(pz); mounted = true; break; }
-        const y = group.host.part.e - 0.55;
+        const y = shopFasciaY(group.host.part.g ?? group.host.part.y, group.host.part.e, group.host.part.n);
         placed.push({ x: round2(px + wall.nx * 0.14), z: round2(pz + wall.nz * 0.14), name: shop.name, heading: headingOf(wall.nx, wall.nz), mount: "wall", y: round2(y), lines, post: 0 });
         mounted = true;
         break;
@@ -835,7 +846,7 @@ function placeTrees(
   const paths = parsed.roads.filter((r) => r.kind === "path" || r.kind === "footway" || r.kind === "cycleway" || r.kind === "bridleway" || r.kind === "steps" || r.boardwalk);
   const blocked = (x: number, z: number) => onMask(roads.drive, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
     || onMask(roads.walk, roads.cols, roads.rows, roads.x0, roads.z0, x, z)
-    || parts.some((p) => pointInRing(x, z, ringOf(p)))
+    || parts.some((p) => pointInRing(x, z, ringOf(p)) || ringOf(p).some((q, n) => closestOnLine(x, z, [q, ringOf(p)[(n + 1) % ringOf(p).length]]).d < 2.6))
     || paths.some((r) => closestOnLine(x, z, r.line).d < r.width / 2 + 2.4)
     || parsed.landmarks.some((lm) => Math.hypot(lm.x - x, lm.z - z) < (lm.kind === "fountain" ? 11 : lm.kind === "statue" || lm.kind === "sculpture" || lm.kind === "monument" || lm.kind === "memorial" ? 4.2 : 2.4))
     || parsed.springs.some((s) => Math.hypot(s.x - x, s.z - z) < (s.kind === "geyser" ? 8 : (s.r ?? 4) + 2))
@@ -947,7 +958,14 @@ function placeTrees(
       if (trees.length > 2000) break;
     }
   }
-  return trees.filter((t) => !blocked(t.x, t.z) && Math.abs(t.x) < HALF - 4 && Math.abs(t.z) < HALF - 4);
+  return trees.filter((t) => {
+    if (blocked(t.x, t.z) || Math.abs(t.x) >= HALF - 4 || Math.abs(t.z) >= HALF - 4) return false;
+    return parts.every((p) => {
+      const ring = ringOf(p);
+      if (pointInRing(t.x, t.z, ring)) return false;
+      return ring.every((q, n) => closestOnLine(t.x, t.z, [q, ring[(n + 1) % ring.length]]).d >= t.r + 0.35);
+    });
+  });
 }
 
 function coverCanopy(maps: CoverMaps, aerial: import("./raster").Raster | null, lat: number, lon: number): number {
@@ -976,10 +994,19 @@ function speciesKind(species: string | undefined, leaf: string | undefined, regi
 
 function packFences(parsed: LiveParsed): FenceLine[] {
   const out: FenceLine[] = [];
+  const inside = (x: number, z: number) => parsed.buildings.some((b) => pointInRing(x, z, b.ring) || b.ring.some((q, n) => closestOnLine(x, z, [q, b.ring[(n + 1) % b.ring.length]]).d < 0.45));
   for (const f of parsed.fences) {
     if (f.line.length < 2) continue;
-    const nums = f.line.flatMap(([x, z]) => [Math.round(x * 10), Math.round(z * 10)]);
-    out.push([f.kind, ...nums]);
+    let run: XY[] = [];
+    const flush = () => {
+      if (run.length >= 2) out.push([f.kind, ...run.flatMap(([x, z]) => [Math.round(x * 10), Math.round(z * 10)])]);
+      run = [];
+    };
+    for (const p of f.line) {
+      if (inside(p[0], p[1])) flush();
+      else run.push(p);
+    }
+    flush();
   }
   return out;
 }
@@ -1006,52 +1033,24 @@ function packWorld(
   emitRibbons(ground, parsed, elev, x0, z0, parts);
   // lots already triangulated
   const cover = new Uint8Array(elev.cols * elev.rows);
-  const homeDrives = drivewayLines(parsed, parts, driveRoadsOf(parsed).filter((r) => r.service !== "driveway"));
+  const paved = new Uint8Array(elev.cols * elev.rows);
+  // Punch only cells the emitted road, curb, sidewalk, lot, apron, or driveway mesh covers.
+  // Masks that run past the mesh left sky holes beside cul-de-sacs and parking lots.
+  stampPavement(ground, paved, elev.cols, elev.rows, x0, z0);
+  stampPavement(lots.lots, paved, elev.cols, elev.rows, x0, z0);
   for (let j = 0; j < elev.rows; j++) for (let i = 0; i < elev.cols; i++) {
-    let hit = 0;
-    for (let dj = -1; dj <= 1 && !hit; dj++) for (let di = -1; di <= 1 && !hit; di++) {
-      const ii = i + di, jj = j + dj;
-      if (ii < 0 || jj < 0 || ii >= elev.cols || jj >= elev.rows) continue;
-      const k = jj * elev.cols + ii;
-      if (roads.drive[k] || roads.walk[k] || lots.mask[k]) hit = 1;
-    }
     const k0 = j * elev.cols + i;
-    let punch = roads.drive[k0] || roads.walk[k0] ? 1 : 0;
-    // Driveways and streets need a one-cell margin so coarse ground cannot climb through the pavement.
-    // Paths stay on their own cells; a wider punch left a gray ducked edge beside the trail.
-    if (!punch && roads.drive[k0] === 0) {
-      for (let dj = -1; dj <= 1 && !punch; dj++) for (let di = -1; di <= 1 && !punch; di++) {
+    // Duck terrain under pavement instead of punching it out. Coarse terrain quads
+    // can span a 2 m cell, and a punch opens a sky hole wherever the mesh misses a corner.
+    let duck = paved[k0] ? 2 : 0;
+    if (!duck) {
+      for (let dj = -1; dj <= 1 && !duck; dj++) for (let di = -1; di <= 1 && !duck; di++) {
         const ii = i + di, jj = j + dj;
         if (ii < 0 || jj < 0 || ii >= elev.cols || jj >= elev.rows) continue;
-        const k = jj * elev.cols + ii;
-        if (roads.drive[k]) punch = 1;
+        if (paved[jj * elev.cols + ii]) duck = 2;
       }
     }
-    // A 2 m terrain quad is hidden only when all four corners are punched. Driveway
-    // pavement is about 1.6 m half-width, so the punch has to reach past the quad diagonal
-    // or the yard lip covers the curb mouth. The grass skirt fills the punched margin.
-    let duck = 0;
-    const driveD = homeDrives.reduce((best, line) => Math.min(best, closestOnLine(x0 + i * STEP, z0 + j * STEP, line).d), 99);
-    // Hide every 2 m quad the driveway crosses, including the flared mouth, so the yard lip cannot saw through the pavement.
-    if (!duck && driveD < 2.6) duck = 2;
-    // Hide the terrain skirt between a sidewalk and a nearby wall so a steep block cannot show a gray slab.
-    if (!punch) {
-      const x = x0 + i * STEP, z = z0 + j * STEP;
-      const nearWall = parts.some((p) => {
-        const ring = ringOf(p);
-        return ring.some((q, n) => closestOnLine(x, z, [q, ring[(n + 1) % ring.length]]).d < 2.4);
-      });
-      const besideDrive = homeDrives.some((line) => closestOnLine(x, z, line).d < 6.2);
-      if (nearWall && !besideDrive) {
-        const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway");
-        if (drives.some((r) => {
-          const walk = Math.max(r.sidewalkLeft, r.sidewalkRight, r.walk ? r.sidewalk : 0, 1.5);
-          const d = closestOnLine(x, z, r.line).d;
-          return d > r.width / 2 - 0.2 && d < r.width / 2 + walk + 2.2;
-        })) punch = 1;
-      }
-    }
-    cover[k0] = punch ? 1 : (duck || hit) ? 2 : 0;
+    cover[k0] = duck;
   }
   const colour = colourGrid(lat, lon, elev, x0, z0, parsed, maps, aerial);
 
@@ -1346,8 +1345,8 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
       const line = driveway ? extendDriveToCurb(r, drives, suburbBulbs(parsed)) : r.line;
       // Planned house drives replace mapped driveway stubs so a short OSM line cannot stop in the yard.
       if (driveway && r.service === "driveway" && parts.some((p) => p.gx != null && line.some((q) => Math.hypot(q[0] - p.gx!, q[1] - p.gz!) < 8))) continue;
-      emitStrip(sheet, line, -Math.max(1.45, r.width / 2), Math.max(1.45, r.width / 2), elev, x0, z0, driveway ? 0.22 : ROAD_Z, driveway ? rgb8("#c2bbb0") : COL.road, driveway ? LAYER.concrete : LAYER.asphalt, inBuilding);
-      if (!driveway && r.markings) emitLaneMarks(sheet, r, elev, x0, z0);
+      emitStrip(sheet, line, -Math.max(1.7, r.width / 2), Math.max(1.7, r.width / 2), elev, x0, z0, driveway ? 0.3 : ROAD_Z, driveway ? rgb8("#efe8dc") : COL.road, driveway ? LAYER.concrete : LAYER.asphalt, inBuilding);
+      if (!driveway && r.markings) emitLaneMarks(sheet, r, elev, x0, z0, parts);
       if (r.walkLeft && r.sidewalkLeft > 0.4) {
         emitClippedSidewalk(sheet, r.line, r.width / 2, r.width / 2 + r.sidewalkLeft, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, corners, generated, inBuilding, r);
         if (r.kerb !== false) emitCurb(sheet, r.line, r.width / 2, (x, z) => blocked(x, z) || onDrive(x, z), elev, x0, z0, r);
@@ -1361,6 +1360,8 @@ function emitRibbons(sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; 
   }
   emitBulbs(sheet, parsed, elev, x0, z0, plannedDrives(parsed, parts));
   emitWallWalks(sheet, parsed, parts, elev, x0, z0, drives);
+  emitRetailAprons(sheet, parsed, parts, elev, x0, z0, drives);
+  emitCurbJoins(sheet, parsed, elev, x0, z0);
   emitYards(sheet, parts, parsed, elev, x0, z0, (x, z) => blocked(x, z) || onDrive(x, z));
   emitDriveways(sheet, parsed, parts, elev, x0, z0);
   emitDriveAprons(sheet, parsed, parts, elev, x0, z0);
@@ -1524,12 +1525,21 @@ function emitCornerPatch(
   upTri(sheet, midNear, y(midNear), nearB, y(nearB), farB, y(farB), col, layer);
 }
 
-function emitLaneMarks(sheet: Sheet, road: LiveRoad, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number): void {
+function emitLaneMarks(sheet: Sheet, road: LiveRoad, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, parts: Part[] = []): void {
   if (road.line.length < 2 || lineLength(road.line) < 12) return;
   const col = road.oneway ? COL.white : COL.yellow;
   const pts = densify(road.line, 1.6);
+  const retailFront = (x: number, z: number) => parts.some((p) => {
+    const retail = p.shop || p.sf || ["retail", "commercial", "supermarket"].includes(p.c ?? "");
+    if (!retail) return false;
+    const ring = ringOf(p);
+    return ring.some((q, n) => closestOnLine(x, z, [q, ring[(n + 1) % ring.length]]).d < 5.2);
+  });
   for (let i = 0; i < pts.length - 1; i += 2) {
-    emitStrip(sheet, [pts[i], pts[i + 1]], -0.06, 0.06, elev, x0, z0, PAINT_Z, col, LAYER.plain);
+    const a = pts[i], b = pts[i + 1];
+    const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+    if (retailFront(mx, mz)) continue;
+    emitStrip(sheet, [a, b], -0.06, 0.06, elev, x0, z0, PAINT_Z, col, LAYER.plain);
   }
 }
 
@@ -1806,6 +1816,70 @@ function drivewaySpecs(part: Part, drives: LiveRoad[]): { best: LiveRoad; hit: {
   return [{ best: pick.best, hit: pick.hit, edge, curb, apron }];
 }
 
+function emitRetailAprons(
+  sheet: Sheet, parsed: LiveParsed, parts: Part[], elev: { h: Float32Array; cols: number; rows: number },
+  x0: number, z0: number, drives: LiveRoad[],
+): void {
+  for (const part of parts) {
+    const retail = part.shop || part.sf || ["retail", "commercial", "supermarket"].includes(part.c ?? "");
+    if (!retail) continue;
+    const ring = ringOf(part);
+    for (let i = 0; i < ring.length; i++) {
+      const p = ring[i], q = ring[(i + 1) % ring.length];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len < 1.2) continue;
+      const nx = (q[1] - p[1]) / len, nz = -(q[0] - p[0]) / len;
+      const samples = Math.max(2, Math.ceil(len / 1.8));
+      for (let n = 0; n < samples; n++) {
+        const t0 = n / samples, t1 = (n + 1) / samples;
+        const w0: XY = [p[0] + (q[0] - p[0]) * t0, p[1] + (q[1] - p[1]) * t0];
+        const w1: XY = [p[0] + (q[0] - p[0]) * t1, p[1] + (q[1] - p[1]) * t1];
+        const o0: XY = [w0[0] + nx * 8.5, w0[1] + nz * 8.5];
+        const o1: XY = [w1[0] + nx * 8.5, w1[1] + nz * 8.5];
+        const cx = (w0[0] + w1[0] + o0[0] + o1[0]) / 4, cz = (w0[1] + w1[1] + o0[1] + o1[1]) / 4;
+        if (drives.some((r) => closestOnLine(cx, cz, r.line).d < r.width / 2 + 0.15)) continue;
+        if (parsed.buildings.some((b) => b.ring !== ring && pointInRing(cx, cz, b.ring))) continue;
+        const y0 = heightAt(elev, x0, z0, w0[0], w0[1]) + WALK_Z;
+        const y1 = heightAt(elev, x0, z0, w1[0], w1[1]) + WALK_Z;
+        const y2 = heightAt(elev, x0, z0, o1[0], o1[1]) + WALK_Z;
+        const y3 = heightAt(elev, x0, z0, o0[0], o0[1]) + WALK_Z;
+        upTri(sheet, w0, y0, w1, y1, o1, y2, COL.walk, LAYER.concrete);
+        upTri(sheet, w0, y0, o1, y2, o0, y3, COL.walk, LAYER.concrete);
+      }
+    }
+  }
+}
+
+function emitCurbJoins(
+  sheet: Sheet, parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number,
+): void {
+  for (const r of driveRoadsOf(parsed)) {
+    if (r.service === "driveway" || r.bridge || r.layer !== 0) continue;
+    const walk = Math.max(r.sidewalkLeft, r.sidewalkRight, r.walk ? r.sidewalk : 0, r.kerb === false ? 0 : 1.55);
+    if (walk < 0.4) continue;
+    for (const side of [-1, 1]) {
+      const inner = side * (r.width / 2 + 0.18);
+      const outer = side * (r.width / 2 + walk + 0.55);
+      for (const run of clipOffsetRibbon(r.line, Math.min(inner, outer), Math.max(inner, outer), () => false, 0.7)) {
+        emitRibbonRun(sheet, run.inner, run.outer, elev, x0, z0, 0.06, COL.grass, LAYER.grass, () => false);
+      }
+    }
+  }
+  for (const bulb of suburbBulbs(parsed)) {
+    const segs = 36;
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+      const c0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 1.55), bulb.z + Math.sin(a0) * (bulb.r + 1.55)];
+      const c1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 1.55), bulb.z + Math.sin(a1) * (bulb.r + 1.55)];
+      const s0: XY = [bulb.x + Math.cos(a0) * (bulb.r + 2.35), bulb.z + Math.sin(a0) * (bulb.r + 2.35)];
+      const s1: XY = [bulb.x + Math.cos(a1) * (bulb.r + 2.35), bulb.z + Math.sin(a1) * (bulb.r + 2.35)];
+      const y = (p: XY) => heightAt(elev, x0, z0, p[0], p[1]) + 0.06;
+      upTri(sheet, c0, y(c0), s0, y(s0), c1, y(c1), COL.grass, LAYER.grass);
+      upTri(sheet, s0, y(s0), s1, y(s1), c1, y(c1), COL.grass, LAYER.grass);
+    }
+  }
+}
+
 function emitYards(sheet: Sheet, parts: Part[], parsed: LiveParsed, elev: { h: Float32Array; cols: number; rows: number }, x0: number, z0: number, blocked: (x: number, z: number) => boolean): void {
   const drives = driveRoadsOf(parsed).filter((r) => r.service !== "driveway" && r.kind !== "pedestrian");
   const home = drivewayLines(parsed, parts, drives);
@@ -1970,13 +2044,23 @@ function emitDriveways(sheet: Sheet, parsed: LiveParsed, parts: Part[], elev: { 
       const t = Math.max(0, Math.min(1, along / Math.max(L, 1)));
       const ground = heightAt(elev, x0, z0, p[0], p[1]);
       const grade = yRoad + (yHouse - yRoad) * t;
-      return Math.max(yRoad + WALK_Z + 0.06, Math.max(ground, grade) + 0.14);
+      return Math.max(yRoad + WALK_Z + 0.16, Math.max(ground, grade) + 0.34);
     };
     const strip = (a: XY, b: XY, ha: number, hb: number, ya: number, yb: number) => {
       const left0: XY = [a[0] + uz * ha, a[1] - ux * ha], right0: XY = [a[0] - uz * ha, a[1] + ux * ha];
       const left1: XY = [b[0] + uz * hb, b[1] - ux * hb], right1: XY = [b[0] - uz * hb, b[1] + ux * hb];
-      upTri(sheet, left0, ya, right0, ya, right1, yb, rgb8("#c2bbb0"), LAYER.concrete);
-      upTri(sheet, left0, ya, right1, yb, left1, yb, rgb8("#c2bbb0"), LAYER.concrete);
+      const slab = rgb8("#efe8dc"), edge = rgb8("#b9b1a4");
+      upTri(sheet, left0, ya, right0, ya, right1, yb, slab, LAYER.concrete);
+      upTri(sheet, left0, ya, right1, yb, left1, yb, slab, LAYER.concrete);
+      const lip = 0.18;
+      const leftIn0: XY = [a[0] + uz * (ha - lip), a[1] - ux * (ha - lip)];
+      const leftIn1: XY = [b[0] + uz * (hb - lip), b[1] - ux * (hb - lip)];
+      const rightIn0: XY = [a[0] - uz * (ha - lip), a[1] + ux * (ha - lip)];
+      const rightIn1: XY = [b[0] - uz * (hb - lip), b[1] + ux * (hb - lip)];
+      upTri(sheet, left0, ya + 0.012, leftIn0, ya + 0.012, leftIn1, yb + 0.012, edge, LAYER.concrete);
+      upTri(sheet, left0, ya + 0.012, leftIn1, yb + 0.012, left1, yb + 0.012, edge, LAYER.concrete);
+      upTri(sheet, rightIn0, ya + 0.012, right0, ya + 0.012, right1, yb + 0.012, edge, LAYER.concrete);
+      upTri(sheet, rightIn0, ya + 0.012, right1, yb + 0.012, rightIn1, yb + 0.012, edge, LAYER.concrete);
     };
     const mouthHalf = spec.half + 0.55;
     strip(mouth, neck, mouthHalf, spec.half, yAt(mouth, -0.7), yAt(neck, Math.min(2.2, L * 0.28)));
@@ -2000,15 +2084,16 @@ function emitDriveAprons(sheet: Sheet, parsed: LiveParsed, parts: Part[], elev: 
     const dx = spec.edge[0] - spec.curb[0], dz = spec.edge[1] - spec.curb[1], L = Math.hypot(dx, dz) || 1;
     const ux = dx / L, uz = dz / L;
     const half = spec.half + 0.7;
-    const y = Math.max(heightAt(elev, x0, z0, spec.curb[0], spec.curb[1]) + WALK_Z + 0.07, heightAt(elev, x0, z0, spec.curb[0], spec.curb[1]) + 0.16);
+    const yCurb = heightAt(elev, x0, z0, spec.curb[0], spec.curb[1]);
+    const y = Math.max(yCurb + WALK_Z + 0.12, yCurb + 0.24);
     const inner: XY = [spec.curb[0] - ux * 0.7, spec.curb[1] - uz * 0.7];
     const outer: XY = [spec.curb[0] + ux * 1.7, spec.curb[1] + uz * 1.7];
     const il: XY = [inner[0] + uz * half, inner[1] - ux * half];
     const ir: XY = [inner[0] - uz * half, inner[1] + ux * half];
     const ol: XY = [outer[0] + uz * (spec.half + 0.15), outer[1] - ux * (spec.half + 0.15)];
     const or: XY = [outer[0] - uz * (spec.half + 0.15), outer[1] + ux * (spec.half + 0.15)];
-    upTri(sheet, il, y, ir, y, or, y, rgb8("#c2bbb0"), LAYER.concrete);
-    upTri(sheet, il, y, or, y, ol, y, rgb8("#c2bbb0"), LAYER.concrete);
+    upTri(sheet, il, y, ir, y, or, y, rgb8("#efe8dc"), LAYER.concrete);
+    upTri(sheet, il, y, or, y, ol, y, rgb8("#efe8dc"), LAYER.concrete);
   }
 }
 
@@ -2016,6 +2101,36 @@ function upTri(sheet: Sheet, a: XY, ay: number, b: XY, by: number, c: XY, cy: nu
   const ny = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]);
   if (ny >= 0) sheet.tri(a[0], ay, a[1], b[0], by, b[1], c[0], cy, c[1], col, layer);
   else sheet.tri(a[0], ay, a[1], c[0], cy, c[1], b[0], by, b[1], col, layer);
+}
+
+function stampPavement(sheet: Sheet, paved: Uint8Array, cols: number, rows: number, x0: number, z0: number): void {
+  for (let t = 0; t < sheet.t.length; t += 3) {
+    const ia = sheet.t[t], ib = sheet.t[t + 1], ic = sheet.t[t + 2];
+    const ax = sheet.v[ia * 3], az = sheet.v[ia * 3 + 2];
+    const bx = sheet.v[ib * 3], bz = sheet.v[ib * 3 + 2];
+    const cx = sheet.v[ic * 3], cz = sheet.v[ic * 3 + 2];
+    const area = (bx - ax) * (cz - az) - (cx - ax) * (bz - az);
+    if (Math.abs(area) < 0.05) continue;
+    const minX = Math.min(ax, bx, cx), maxX = Math.max(ax, bx, cx);
+    const minZ = Math.min(az, bz, cz), maxZ = Math.max(az, bz, cz);
+    const i0 = Math.max(0, Math.floor((minX - x0) / STEP) - 1), i1 = Math.min(cols - 1, Math.ceil((maxX - x0) / STEP) + 1);
+    const j0 = Math.max(0, Math.floor((minZ - z0) / STEP) - 1), j1 = Math.min(rows - 1, Math.ceil((maxZ - z0) / STEP) + 1);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const x = x0 + i * STEP, z = z0 + j * STEP;
+      if (pointInPavement(x, z, ax, az, bx, bz, cx, cz)) paved[j * cols + i] = 1;
+    }
+  }
+}
+
+function pointInPavement(x: number, z: number, ax: number, az: number, bx: number, bz: number, cx: number, cz: number): boolean {
+  const v0x = cx - ax, v0z = cz - az, v1x = bx - ax, v1z = bz - az, v2x = x - ax, v2z = z - az;
+  const dot00 = v0x * v0x + v0z * v0z, dot01 = v0x * v1x + v0z * v1z, dot02 = v0x * v2x + v0z * v2z;
+  const dot11 = v1x * v1x + v1z * v1z, dot12 = v1x * v2x + v1z * v2z;
+  const den = dot00 * dot11 - dot01 * dot01;
+  if (Math.abs(den) < 1e-10) return false;
+  const u = (dot11 * dot02 - dot01 * dot12) / den;
+  const v = (dot00 * dot12 - dot01 * dot02) / den;
+  return u >= -0.02 && v >= -0.02 && u + v <= 1.02;
 }
 
 function chunkSheet(a: Sheet, b: Sheet, tx0: number, tz0: number, tile: number): { ox: number; oz: number; pos: Int16Array; attr: Uint8Array; idx: Uint32Array } {
@@ -2028,8 +2143,13 @@ function chunkSheet(a: Sheet, b: Sheet, tx0: number, tz0: number, tile: number):
       const cz = ids.reduce((n, i) => n + s.v[i * 3 + 2], 0) / 3;
       if (cx < tx0 || cz < tz0 || cx >= tx0 + tile || cz >= tz0 + tile) continue;
       const base = pos.length / 3;
+      const ys = ids.map((i) => s.v[i * 3 + 1]);
+      const lo = Math.min(...ys), hi = Math.max(...ys);
+      const mid = (lo + hi) / 2;
       for (const i of ids) {
-        pos.push(Math.round((s.v[i * 3] - ox) * 100), Math.round(s.v[i * 3 + 1] * 100), Math.round((s.v[i * 3 + 2] - oz) * 100));
+        let y = s.v[i * 3 + 1];
+        if (hi - lo > 6.5) y = Math.max(mid - 3.2, Math.min(mid + 3.2, y));
+        pos.push(Math.round((s.v[i * 3] - ox) * 100), Math.round(y * 100), Math.round((s.v[i * 3 + 2] - oz) * 100));
         attr.push(s.f[i * 5], s.f[i * 5 + 1], s.f[i * 5 + 2], s.f[i * 5 + 3], s.f[i * 5 + 4]);
       }
       idx.push(base, base + 1, base + 2);

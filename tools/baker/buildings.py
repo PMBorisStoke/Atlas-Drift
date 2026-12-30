@@ -84,6 +84,11 @@ def fit_all(parsed, H, P, out_dir):
 
         def typical():
             h = b["h"] or ((b["n"] or 0) * 3.1 + (b.get("roof_levels") or 0) * 1.6) or (3.2 if g.area < 60 else 6.5)
+            retail = (b.get("cls") or "") in ("retail", "commercial", "supermarket") or b.get("shop") or b.get("storefront")
+            if retail and (b.get("n") or 0) < 2 and not (b.get("h") and b["h"] >= 7):
+                h = min(h, 5.7) if not b.get("h") else h
+                if not b.get("h"):
+                    h = 5.7
             if b.get("min_h"):
                 h = h + b["min_h"] if not b["h"] or b["h"] <= b["min_h"] + 1.2 else h
             h = min(h, 9) if g.area < 400 and not b["n"] and not b["h"] else h
@@ -189,6 +194,12 @@ def fit_all(parsed, H, P, out_dir):
 
     for b in B:
         b.update(fit(b))
+        retail = (b.get("cls") or "") in ("retail", "commercial", "supermarket") or b.get("shop") or b.get("storefront")
+        rise = float(b.get("e") or b["base"]) - float(b["base"])
+        if retail and (b.get("n") or 0) < 2 and not (b.get("h") and b["h"] >= 7) and rise >= 7:
+            b["t"] = "flat"
+            b["e"] = float(b["base"] + 5.7)
+            b["r"] = float(b["e"])
 
     roads = [r["geom"] for r in parsed["roads"] if r["kind"] in DRIVE or r["kind"] in ("residential", "unclassified", "tertiary", "secondary", "primary")]
     lots = [g for g in parsed.get("lots") or [] if g is not None and not g.is_empty]
@@ -230,7 +241,9 @@ def fit_all(parsed, H, P, out_dir):
                 hid.append(max(hs) if hs else None)
             known = [v for v in hid if v is not None]
             # 0 means "no neighbour" only while eaves sit above zero. Store a value at or below the base otherwise.
-            party = float(np.median(known)) if known else float(min(0.0, b["base"] - 1))
+            # A neighbour that covers only part of the edge must not clip the whole wall: the exposed
+            # remainder would float as a band and read as a beam into the sky.
+            party = float(np.median(known)) if known and len(known) == len(hid) else float(min(0.0, b["base"] - 1))
             m = (p + q) / 2
             ray = LineString([m + n * 0.6, m + n * 28])
             road = [r for r in (rt.query(ray) if rt is not None else []) if roads[r].intersects(ray)]
@@ -287,6 +300,37 @@ def fit_all(parsed, H, P, out_dir):
         b["floor"] = min(b["floor"], b["e"] - 2.1)
         kept.append(b)
     B = kept
+    # Party walls were measured before buried shells were dropped. Recompute them on the
+    # buildings that remain, otherwise a clipped wall can float where its neighbour vanished.
+    tree = STRtree([b["g"] for b in B]) if B else None
+    for b in B:
+        c = np.array(b["g"].exterior.coords)
+        E = []
+        for p, q in zip(c[:-1], c[1:]):
+            d = q - p
+            L = np.hypot(*d)
+            if L < 0.05:
+                E.append([0, 0])
+                continue
+            n = np.array([d[1], -d[0]]) / L
+            hid = []
+            for t in (0.12, 0.5, 0.88):
+                m = p + d * t + n * 0.55
+                hs = [float(roof_at(B[j], m[0], m[1])) for j in (tree.query(Point(m)) if tree is not None else []) if B[j] is not b and B[j]["g"].contains(Point(m))]
+                hid.append(max(hs) if hs else None)
+            known = [v for v in hid if v is not None]
+            party = float(np.median(known)) if known and len(known) == len(hid) else float(min(0.0, b["base"] - 1))
+            m = (p + q) / 2
+            ray = LineString([m + n * 0.6, m + n * 28])
+            road = [r for r in (rt.query(ray) if rt is not None else []) if roads[r].intersects(ray)]
+            lot_hit = [j for j in (lt.query(ray) if lt is not None else []) if lots[j].intersects(ray)]
+            dist_r = min((LineString([m, m + n * 28]).intersection(roads[r]).distance(Point(m)) for r in road), default=99)
+            dist_l = min((lots[j].distance(Point(m)) for j in lot_hit), default=99)
+            dist = min(dist_r, dist_l)
+            faces = (road or lot_hit) and dist < 28
+            blocked = any(B[j] is not b and B[j]["g"].intersects(LineString([m + n * 1.2, m + n * min(dist, 28)])) for j in tree.query(ray)) if faces and tree is not None else True
+            E.append([1 if faces and not blocked else 0, round(party, 2)])
+        b["edges"] = E
 
     out = []
     for b in B:

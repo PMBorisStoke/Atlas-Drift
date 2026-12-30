@@ -40,6 +40,98 @@ def rgb8(hexc):
     return np.round(np.sqrt(c) * 255).astype(int)
 
 
+def split_long_tris(V, F, max_edge=10.0):
+    """Split any ground triangle whose edge is longer than a sidewalk bay.
+
+    Earcut on a unioned sidewalk or lot can join distant corners and loft a
+    wide strip across the plaza, which reads as a beam into the sky.
+    """
+    verts = [tuple(map(float, p)) for p in V]
+    faces = [tuple(map(int, f)) for f in F]
+    out = []
+    stack = faces[:]
+    guard = 0
+    while stack and guard < 400000:
+        guard += 1
+        i, j, k = stack.pop()
+        a, b, c = verts[i], verts[j], verts[k]
+        edges = [
+            (np.hypot(a[0] - b[0], a[1] - b[1]), i, j, a, b),
+            (np.hypot(b[0] - c[0], b[1] - c[1]), j, k, b, c),
+            (np.hypot(c[0] - a[0], c[1] - a[1]), k, i, c, a),
+        ]
+        length, p, q, u, v = max(edges, key=lambda row: row[0])
+        if length <= max_edge:
+            out.append((i, j, k))
+            continue
+        mid = ((u[0] + v[0]) / 2, (u[1] + v[1]) / 2)
+        m = len(verts)
+        verts.append(mid)
+        other = k if p != k and q != k else i if p != i and q != i else j
+        stack.append((p, m, other))
+        stack.append((m, q, other))
+    return np.array(verts, float), np.array(out, int)
+
+
+def cover_from_mesh(sheet, xs, zs):
+    """Mark grid samples that sit on a horizontal pavement triangle."""
+    paved = np.zeros(xs.shape, bool)
+    if not sheet.v:
+        return paved
+    V = np.vstack(sheet.v)
+    F = np.vstack(sheet.t)
+    A = np.vstack(sheet.f)
+    step = float(grid.STEP)
+    x0, z0 = float(grid.X0), float(grid.Z0)
+    rows, cols = xs.shape
+    layers = A[F[:, 0], 4]
+    for tri in F[np.isin(layers, (ASPHALT, CONCRETE, PAVERS))]:
+        a, b, c = V[tri[0]], V[tri[1]], V[tri[2]]
+        area = (b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2])
+        if abs(area) < 0.05:
+            continue
+        minx, maxx = min(a[0], b[0], c[0]), max(a[0], b[0], c[0])
+        minz, maxz = min(a[2], b[2], c[2]), max(a[2], b[2], c[2])
+        i0 = max(0, int((minx - x0) / step) - 1)
+        i1 = min(cols - 1, int((maxx - x0) / step) + 1)
+        j0 = max(0, int((minz - z0) / step) - 1)
+        j1 = min(rows - 1, int((maxz - z0) / step) + 1)
+        px = xs[j0:j1 + 1, i0:i1 + 1]
+        pz = zs[j0:j1 + 1, i0:i1 + 1]
+        v0x, v0z = c[0] - a[0], c[2] - a[2]
+        v1x, v1z = b[0] - a[0], b[2] - a[2]
+        v2x, v2z = px - a[0], pz - a[2]
+        dot00 = v0x * v0x + v0z * v0z
+        dot01 = v0x * v1x + v0z * v1z
+        dot02 = v0x * v2x + v0z * v2z
+        dot11 = v1x * v1x + v1z * v1z
+        dot12 = v1x * v2x + v1z * v2z
+        den = dot00 * dot11 - dot01 * dot01
+        if abs(den) < 1e-10:
+            continue
+        u = (dot11 * dot02 - dot01 * dot12) / den
+        v = (dot00 * dot12 - dot01 * dot02) / den
+        paved[j0:j1 + 1, i0:i1 + 1] |= (u >= -0.02) & (v >= -0.02) & (u + v <= 1.02)
+    return paved
+
+
+def point_in_pavement(x, z, a, b, c):
+    v0x, v0z = c[0] - a[0], c[2] - a[2]
+    v1x, v1z = b[0] - a[0], b[2] - a[2]
+    v2x, v2z = x - a[0], z - a[2]
+    dot00 = v0x * v0x + v0z * v0z
+    dot01 = v0x * v1x + v0z * v1z
+    dot02 = v0x * v2x + v0z * v2z
+    dot11 = v1x * v1x + v1z * v1z
+    dot12 = v1x * v2x + v1z * v2z
+    den = dot00 * dot11 - dot01 * dot01
+    if abs(den) < 1e-10:
+        return False
+    u = (dot11 * dot02 - dot01 * dot12) / den
+    v = (dot00 * dot12 - dot01 * dot02) / den
+    return u >= -0.02 and v >= -0.02 and u + v <= 1.02
+
+
 def polys(g):
     if g is None or g.is_empty:
         return
@@ -232,6 +324,24 @@ def bake(H, parsed, buildings_union, out_dir):
             bulb_walk = bulb_walk.difference(buildings_union.buffer(0.04))
         if not bulb_walk.is_empty:
             walk = bulb_walk if walk is None or walk.is_empty else shapely.make_valid(walk.union(bulb_walk).difference(town))
+    retail = []
+    for b in parsed.get("buildings") or []:
+        cls = b.get("cls") or ""
+        if b.get("shop") or b.get("storefront") or cls in ("retail", "commercial", "supermarket"):
+            if b.get("g") is not None and not b["g"].is_empty:
+                retail.append(b["g"])
+    retail_pads = Polygon()
+    retail_plaza = Polygon()
+    if retail:
+        # Pad each shop on its own. Subtracting the merged retail union swallows doors that overlap a neighbour.
+        retail_pads = unary_union([g.buffer(16.0, 8).difference(g) for g in retail]).intersection(WORLD)
+        retail_plaza = retail_pads
+        if town is not None and not town.is_empty:
+            retail_pads = retail_pads.difference(town)
+        if buildings_union is not None and not buildings_union.is_empty:
+            retail_pads = retail_pads.difference(buildings_union.buffer(0.04))
+        if not retail_pads.is_empty:
+            walk = retail_pads if walk is None or walk.is_empty else shapely.make_valid(walk.union(retail_pads))
     lots = unary_union([g.buffer(0) for g in parsed["lots"]]).intersection(WORLD).difference(buildings_union).difference(town).difference(walk) if parsed["lots"] else Polygon()
     parsed["bulbs"] = bulbs
     parsed["cul_bulbs"] = bulbs
@@ -245,6 +355,11 @@ def bake(H, parsed, buildings_union, out_dir):
             walk = walk.difference(town.buffer(0.04))
         elif not carriage.is_empty:
             walk = walk.difference(carriage)
+    # Later driveway and road cuts must not strip the concrete apron in front of shops.
+    if retail_pads is not None and not retail_pads.is_empty:
+        walk = retail_pads if walk is None or walk.is_empty else shapely.make_valid(walk.union(retail_pads))
+        if lots is not None and not lots.is_empty:
+            lots = shapely.make_valid(lots.difference(retail_pads.buffer(0.02)))
     dirt_u = unary_union(dirt).intersection(WORLD).difference(town).difference(walk) if dirt else Polygon()
     parks = unary_union(parsed["parks"]).intersection(WORLD).difference(town).difference(walk) if parsed["parks"] else Polygon()
 
@@ -301,7 +416,10 @@ def bake(H, parsed, buildings_union, out_dir):
             return
         V = np.array(V)
         F = np.array(F)
+        V, F = split_long_tris(V, F, 10.0)
         y = ground(V[:, 0], V[:, 1], src) + (off(V[:, 0], V[:, 1]) if callable(off) else off)
+        base = grid.sample(Hs, V[:, 0], V[:, 1])
+        y = np.clip(y, base - 3.2, base + 4.2)
         a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
         ar = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (b[:, 1] - a[:, 1])
         F[ar > 0] = F[ar > 0][:, [0, 2, 1]]
@@ -391,7 +509,18 @@ def bake(H, parsed, buildings_union, out_dir):
         skirt(dirt_u, "track", ROAD_Z - 0.005)
     if parks is not None and not parks.is_empty:
         flat(parks, "grass", 0.012)
+    if town is not None and not town.is_empty:
+        rim = town.buffer(2.35, 8).difference(town.buffer(0.02))
+        if walk is not None and not walk.is_empty:
+            rim = rim.difference(walk.buffer(0.02))
+        if buildings_union is not None and not buildings_union.is_empty:
+            rim = rim.difference(buildings_union.buffer(0.08))
+        if lots is not None and not lots.is_empty:
+            rim = rim.difference(lots.buffer(0.02))
+        if not rim.is_empty:
+            flat(rim.intersection(WORLD), "grass", 0.03)
     if not drives_home.is_empty:
+        flat(drives_home.intersection(WORLD), "walk", WALK_Z + 0.08)
         yard = drives_home.buffer(2.15, 8).difference(drives_home.buffer(0.02))
         if town is not None and not town.is_empty:
             yard = yard.difference(town.buffer(0.04))
@@ -401,6 +530,11 @@ def bake(H, parsed, buildings_union, out_dir):
             yard = yard.difference(buildings_union.buffer(0.08))
         if not yard.is_empty:
             flat(yard.intersection(WORLD), "grass", 0.02)
+    # Parks and curb grass are painted after walks; put the shop plaza back on top.
+    if retail_pads is not None and not retail_pads.is_empty:
+        pad = retail_plaza if retail_plaza is not None and not retail_plaza.is_empty else retail_pads
+        if not pad.is_empty:
+            flat(pad.intersection(WORLD), "walk", WALK_Z)
 
     # Bridges sit above the ground and do not pull the terrain up.
     for r, buf in bridges:
@@ -423,7 +557,11 @@ def bake(H, parsed, buildings_union, out_dir):
                 if l.geom_type == "LineString" and l.length > 16:
                     for s in (-0.12, 0.12):
                         try:
-                            flat(l.offset_curve(s).buffer(0.055, cap_style=2).intersection(town), "yellow", PAINT_Z, "paint")
+                            stripe = l.offset_curve(s).buffer(0.055, cap_style=2).intersection(town)
+                            if buildings_union is not None and not buildings_union.is_empty:
+                                stripe = stripe.difference(buildings_union.buffer(5.0))
+                            if not stripe.is_empty:
+                                flat(stripe, "yellow", PAINT_Z, "paint")
                         except Exception:
                             pass
     for m in parsed["marks"]:
@@ -476,28 +614,27 @@ def bake(H, parsed, buildings_union, out_dir):
             if not town.is_empty:
                 flat(bar.intersection(town), "white", PAINT_Z, "paint")
 
-    # Cover raster: streets replace or sit on the terrain.
+    # Cover raster: punch terrain only where the emitted pavement mesh actually lands.
     xs, zs = grid.mesh()
     low = unary_union([g for g in (town, lots, foot, dirt_u) if g is not None and not g.is_empty]) if True else Polygon()
-    over = low.union(walk) if not walk.is_empty else low
+    over = low.union(walk) if walk is not None and not walk.is_empty else low
+    if retail_pads is not None and not retail_pads.is_empty:
+        over = retail_pads if over is None or over.is_empty else over.union(retail_pads)
     REACH = 2.9
     def within(g):
         if g is None or g.is_empty:
             return np.zeros(xs.shape, bool)
         shapely.prepare(g)
         return shapely.contains_xy(g, xs, zs)
-    # Home drives stay on the yard. Cover 1 would hide the terrain and leave a dark hole beside the pavement.
-    walk_only = walk if drives_home.is_empty or walk is None or walk.is_empty else shapely.make_valid(walk.difference(drives_home.buffer(0.05)))
-    roads_over = low if walk_only is None or walk_only.is_empty else low.union(walk_only)
-    on = within(roads_over)
-    # Hide every 2 m terrain quad that overlaps the driveway. A tight buffer left the
-    # yard lip covering the curb mouth; the grass skirt below fills the punched margin.
-    home_hide = np.zeros(xs.shape, bool) if drives_home.is_empty else within(drives_home.buffer(1.15, 8))
+    paved = cover_from_mesh(sheets["ground"], xs, zs)
+    home_hide = np.zeros(xs.shape, bool) if drives_home.is_empty else within(drives_home.buffer(0.12, 8))
     home_on = np.zeros(xs.shape, bool) if drives_home.is_empty else within(drives_home.buffer(1.7, 8))
-    near = within(over.buffer(REACH, 4) if not over.is_empty else over)
+    on = paved
+    near = within(over.buffer(REACH, 4) if over is not None and not over.is_empty else Polygon())
     lane = within(low.buffer(REACH - 0.3, 4) if not low.is_empty else low)
-    # Hide terrain under the driveway itself so the curb end stays visible, and duck the yard beside it.
-    cover = np.where(on | home_hide, 1, np.where(home_on, 2, 0)).astype(np.uint8)
+    duck = ndi.binary_dilation(on, iterations=1) & ~on
+    # Duck, do not punch. A punched coarse quad can hide ground the pavement mesh never covers.
+    cover = np.where(on | duck | home_on, 2, 0).astype(np.uint8)
     level = grid.sample(grade, xs, zs)
     graded = np.where(on | home_on, level - 0.12, np.where(lane, level - 0.03, level + 0.10))
     dist, at = ndi.distance_transform_edt(~near, return_indices=True)
@@ -597,18 +734,25 @@ def paint_lots(parsed, lots, buildings_union, town, flat):
                     if not pad.is_empty:
                         flat(pad, "blue", PAINT_Z, "paint")
                 if not line.is_empty:
-                    flat(line, kind, PAINT_Z, "paint")
+                    if not buildings.is_empty:
+                        line = line.difference(buildings.buffer(4.2))
+                    if not line.is_empty:
+                        flat(line, kind, PAINT_Z, "paint")
                 u += stall_w
             # Closing divider of the last stall in the row.
             a = local_pt(min(u, u1 - 0.3), v, ca, sa)
             b = local_pt(min(u, u1 - 0.3), v + stall_d, ca, sa)
             line = LineString([a, b]).buffer(0.055, cap_style=2).intersection(inner)
+            if not buildings.is_empty:
+                line = line.difference(buildings.buffer(4.2))
             if not line.is_empty:
                 flat(line, "white", PAINT_Z, "paint")
-            # Bay edge along the aisle.
+            # Bay edge along the aisle, kept off the pedestrian apron in front of shops.
             a = local_pt(u0 + 0.4, v + stall_d, ca, sa)
             b = local_pt(u1 - 0.4, v + stall_d, ca, sa)
             edge = LineString([a, b]).buffer(0.05, cap_style=2).intersection(inner)
+            if not buildings.is_empty:
+                edge = edge.difference(buildings.buffer(4.2))
             if not edge.is_empty:
                 flat(edge, "yellow", PAINT_Z, "paint")
             v += stall_d

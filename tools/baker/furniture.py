@@ -46,7 +46,7 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
                     if len(blades) >= 2:
                         break
                 placed = place_off_road(p.x, p.y, roads, tree, drive)
-                if placed is None:
+                if placed is None or not clear_of_buildings(placed[0], placed[1], buildings):
                     continue
                 junctions.append({
                     "x": round(placed[0], 2), "z": round(placed[1], 2),
@@ -60,7 +60,7 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
             marks.append(m)
             continue
         placed = place_off_road(m["x"], m["z"], roads, tree, drive, face_traffic=m["kind"] in ("stop", "signal"))
-        if placed is None:
+        if placed is None or not clear_of_buildings(placed[0], placed[1], buildings):
             continue
         text = m.get("text")
         if m.get("kind") == "speed" and text:
@@ -71,7 +71,7 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
         if r.get("maxspeed"):
             mid = r["geom"].interpolate(0.5, normalized=True)
             placed = place_off_road(mid.x, mid.y, roads, tree, drive, face_traffic=True)
-            if placed and not any(m.get("kind") == "speed" and (m["x"] - placed[0]) ** 2 + (m["z"] - placed[1]) ** 2 < 28 ** 2 for m in marks):
+            if placed and clear_of_buildings(placed[0], placed[1], buildings) and not any(m.get("kind") == "speed" and (m["x"] - placed[0]) ** 2 + (m["z"] - placed[1]) ** 2 < 28 ** 2 for m in marks):
                 marks.append({"kind": "speed", "x": round(placed[0], 2), "z": round(placed[1], 2), "heading": placed[2], "text": "".join(ch for ch in str(r["maxspeed"]) if ch.isdigit() or ch == ".") or str(r["maxspeed"])})
         if r.get("ref") and r["kind"] in ("motorway", "trunk", "primary"):
             mid = r["geom"].interpolate(0.2, normalized=True)
@@ -99,7 +99,7 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
     lamps = []
     for x, z in parsed["lamps"]:
         placed = place_off_road(x, z, roads, tree, drive)
-        if placed is None:
+        if placed is None or not clear_of_buildings(placed[0], placed[1], buildings):
             continue
         if any((placed[0] - j["x"]) ** 2 + (placed[1] - j["z"]) ** 2 < 2.2 ** 2 for j in junctions):
             continue
@@ -107,13 +107,13 @@ def bake(parsed, named, out_dir, town=None, walk=None, buildings=None):
     if len(lamps) < 3:
         for j in junctions:
             placed = place_off_road(j["x"] + 3.2, j["z"] + 1.4, roads, tree, drive)
-            if placed and all((placed[0] - q["x"]) ** 2 + (placed[1] - q["z"]) ** 2 > 2.2 ** 2 for q in junctions):
+            if placed and clear_of_buildings(placed[0], placed[1], buildings) and all((placed[0] - q["x"]) ** 2 + (placed[1] - q["z"]) ** 2 > 2.2 ** 2 for q in junctions):
                 lamps.append((round(placed[0], 2), round(placed[1], 2)))
 
     benches = []
     for x, z in parsed["benches"]:
         placed = place_off_road(x, z, roads, tree, drive)
-        if placed is None:
+        if placed is None or not clear_of_buildings(placed[0], placed[1], buildings):
             continue
         benches.append((round(placed[0], 2), round(placed[1], 2)))
 
@@ -177,6 +177,17 @@ def step_ways(parsed):
             continue
         ways.append({"line": line, "width": round(float(r.get("width") or 1.8), 2), "count": r.get("step_count"), "handrail": bool(r.get("handrail"))})
     return ways
+
+
+def shop_fascia_y(part):
+    floor = float(part.get("g") or part.get("y") or 0)
+    eave = float(part.get("e") or (floor + 4))
+    height = max(2.4, eave - floor)
+    levels = part.get("n") or 0
+    floors = max(2, round(levels)) if levels >= 2 else (max(2, round(height / 3.4)) if height >= 7 else 1)
+    half = 0.34 if floors > 1 else 0.3
+    raw = floor + min(3.42, max(3.05, height - 0.55)) if floors <= 1 else floor + min(3.8, height * 0.48) - 0.16
+    return min(raw, eave - half - 0.06)
 
 
 def shop_sign_lines(name):
@@ -250,7 +261,7 @@ def mount_shops(shops, buildings, roads, tree, drive):
                     host[0]["sz"] = round(pz, 2)
                     mounted = True
                     break
-                y = float(host[0].get("e", 4)) - 0.55
+                y = shop_fascia_y(host[0])
                 heading = int(round(math_heading(nx, nz))) % 360
                 placed.append({"x": round(px + nx * 0.14, 2), "z": round(pz + nz * 0.14, 2), "name": shop["name"], "heading": heading, "mount": "wall", "y": round(y, 2), "lines": lines, "post": 0})
                 mounted = True
@@ -411,6 +422,21 @@ def place_off_road(x, z, roads, tree, drive, face_traffic=False):
         if clear_of_roads(px, pz, drive, roads):
             return (px, pz, heading)
     return None
+
+
+def clear_of_buildings(x, z, buildings, pad=0.7):
+    if not buildings:
+        return True
+    for b in buildings:
+        ring = b.get("p") or []
+        if len(ring) < 6:
+            continue
+        pts = [(ring[i] / 100.0, ring[i + 1] / 100.0) for i in range(0, len(ring), 2)]
+        if point_in_ring(x, z, pts):
+            return False
+        if min(seg_dist(x, z, pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))) < pad:
+            return False
+    return True
 
 
 def clear_of_roads(x, z, drive, roads):

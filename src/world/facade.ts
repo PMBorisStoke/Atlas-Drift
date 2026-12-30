@@ -255,6 +255,12 @@ export class WallPen {
   }
 
   awning(x0: number, x1: number, y: number, out: number, f: Finish, drop = 0.75): void {
+    if (x1 - x0 > 7.2) {
+      const mid = (x0 + x1) / 2;
+      this.awning(x0, mid, y, out, f, drop);
+      this.awning(mid, x1, y, out, f, drop);
+      return;
+    }
     const lo = y - drop;
     const m = this.m;
     const a = this.p(x0, y, 0.03), b = this.p(x1, y, 0.03), c = this.p(x1, lo, out), d = this.p(x0, lo, out);

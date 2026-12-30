@@ -7,7 +7,7 @@ import { GlassBuilder, WallPen, type Band, type Look, type Opening } from "./fac
 import { bandsOf, dressWall, HEROES, wallOf, type Hero } from "./heroes";
 import { LANDMARKS } from "./landmarks";
 import { signMesh } from "./signs";
-import { shopSignLines, shopSignWidth } from "./shopsign";
+import { retailFloors, shopFasciaY, shopSignBand, shopSignLines, shopSignWidth } from "./shopsign";
 import { regionOf } from "../live/region";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
@@ -363,7 +363,18 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
       }
       const last = bands.length ? bands[bands.length - 1].y1 : body;
       pen.rect(0, last, len, body, look.wall);
-      if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop")) pen.awning(0.2, len - 0.2, bands[0].y1 - 0.25, 1.1, look.awning);
+      if (!spec && !s.hero && front && look.awning && bands[0]?.open.some((o) => o.kind === "shop" || o.kind === "door")) {
+        // One canopy per entrance. A single awning across a long retail wall reads as a beam into the sky.
+        const band = shopSignBand(floor, body, s.part.n);
+        const yAwning = Math.min(band.y0 - 0.08, floor + 2.92);
+        const doors = bands[0].open.filter((o) => o.kind === "door").sort((a, b) => a.at - b.at);
+        const spots = doors.length ? doors : bands[0].open.filter((o) => o.kind === "shop");
+        for (const o of spots) {
+          const half = Math.min(3.05, Math.max(1.25, o.w / 2 + 1.45));
+          const x0 = Math.max(0.18, o.at - half), x1 = Math.min(len - 0.18, o.at + half);
+          if (x1 - x0 > 0.8 && yAwning > floor + 2.2) pen.awning(x0, x1, yAwning, 0.92, look.awning, 0.42);
+        }
+      }
       if (!GETTYSBURG && !spec && !s.hero && front && near) dressFront(s, pen, len, floor, body, look, i);
       if (spec) dressWall(spec, info, pen);
     }
@@ -421,7 +432,10 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
     const n0 = k(a, p, part.f[((i + n - 1) % n) * 3 + 1]), n1 = k(p, b, part.f[i * 3 + 1]);
     const det = n0[0] * n1[1] - n0[1] * n1[0];
     if (Math.abs(det) < 0.15) return [p[0] + n1[0] * n1[2], p[1] + n1[1] * n1[2]] as V2;
-    return [p[0] + (n0[2] * n1[1] - n1[2] * n0[1]) / det, p[1] + (n1[2] * n0[0] - n0[2] * n1[0]) / det] as V2;
+    const ox = p[0] + (n0[2] * n1[1] - n1[2] * n0[1]) / det, oz = p[1] + (n1[2] * n0[0] - n0[2] * n1[0]) / det;
+    // A near-parallel corner can throw the eave metres away and loft a fascia into the sky.
+    if (Math.hypot(ox - p[0], oz - p[1]) > overhang + 0.85) return [p[0] + n1[0] * n1[2], p[1] + n1[1] * n1[2]] as V2;
+    return [ox, oz] as V2;
   }) : ring;
   s.planes.forEach((pl, a) => {
     let poly = outline;
@@ -663,7 +677,7 @@ function bayOnWall(s: Solid, wall: number): boolean {
 
 function retailLayout(s: Solid, len: number, front: boolean, body: number, wall: number): Band[] {
   const y = s.part.g ?? s.part.y;
-  const floors = Math.max(1, Math.round((body - y) / 3.4));
+  const floors = retailFloors(s.part.n, body - y);
   const first = floors === 1 ? body - y : Math.min(3.8, (body - y) * 0.48);
   const bands: Band[] = [];
   for (let f = 0; f < floors; f++) {
@@ -712,14 +726,14 @@ function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: nu
   const kind = archetype(s);
   const label = (s.part.brand || s.part.name || "").trim();
     if ((kind === "shop" || retailBuilding(s)) && len > 4) {
-    const band = Math.min(0.72, Math.max(0.42, (body - floor) * 0.12));
-    pen.block(0.15, body - band - 0.08, len - 0.15, body - 0.06, 0.02, 0.16, look.shop ?? look.trim);
+    const fascia = shopSignBand(floor, body, s.part.n);
+    pen.block(0.15, fascia.y0, len - 0.15, fascia.y1, 0.02, 0.16, look.shop ?? look.trim);
     const nameHere = label && s.part.sx != null && s.part.sz != null && bayOnPoint(s, wall, s.part.sx, s.part.sz);
     if (label && (nameHere || s.part.sx == null)) {
       const lines = shopSignLines(label);
       const board = Math.min(len - 0.6, shopSignWidth(lines, len - 0.6));
       const at = nameHere ? penAt(s, wall, s.part.sx!, s.part.sz!, len) : len / 2;
-      pen.sign(lines, at, body - band / 2 - 0.06, board, Math.max(band * 0.72, lines.length > 1 ? 0.7 : 0.42), "#1d2a2e", "#f3eee2", false, 0.18);
+      pen.sign(lines, at, shopFasciaY(floor, body, s.part.n), board, Math.max(0.42, lines.length > 1 ? 0.7 : 0.42), "#1d2a2e", "#f3eee2", false, 0.18);
     }
   }
   if (kind === "house" && len > 4.2) {

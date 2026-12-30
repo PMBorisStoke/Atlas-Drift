@@ -28,7 +28,7 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     polys = [Polygon(np.array(b["p"]).reshape(-1, 2) / 100) for b in buildings]
     bpoly = shapely.unary_union(polys) if polys else None
     tr = Affine(1, 0, grid.X0 - 0.5, 0, 1, grid.Z0 - 0.5)
-    mask = rasterize([(p.buffer(1.6), 1) for p in polys], h.shape, transform=tr).astype(bool) if polys else np.zeros(h.shape, bool)
+    mask = rasterize([(p.buffer(3.4), 1) for p in polys], h.shape, transform=tr).astype(bool) if polys else np.zeros(h.shape, bool)
     if town is not None and not town.is_empty:
         shapely.prepare(town)
         mask |= shapely.contains_xy(town.buffer(1.2), gx, gz)
@@ -101,10 +101,18 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
             continue
         ht, rad = (5.4, 2.4) if southwest(lat, lon) else (8.0, 3.0)
         kind = species_kind(species, leaf, lat, lon, x, z)
+        if bpoly is not None and not bpoly.is_empty and bpoly.distance(shapely.Point(x, z)) < rad + 0.35:
+            continue
         trees.append((x, z, ht, rad, kind))
     if cache and bbox and len(trees) < 40:
         extra = canopy_trees(cache, bbox, H, buildings, town, lat, lon)
         trees.extend(extra)
+    kept = []
+    for x, z, ht, rad, kind in trees:
+        if bpoly is not None and not bpoly.is_empty and bpoly.distance(shapely.Point(x, z)) < float(rad) + 0.35:
+            continue
+        kept.append((x, z, ht, rad, kind))
+    trees = kept
     A = np.array(trees) if trees else np.zeros((0, 5))
     print(len(A), "trees")
 
