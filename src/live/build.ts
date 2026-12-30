@@ -19,7 +19,6 @@ import { lookOfRegion, regionOf, type RegionStyle } from "./region";
 import { colourHex, inferMissing, surroundings } from "./attrs";
 import { bulbsFor, culdesacShape, curbTarget, driveGap, fitBulbFromPavement, inCuldesacThroat, planDrives, type Bulb, type DrivePlan } from "./suburb";
 import { analyseLots, classifyYard, yardRgb, type LotAtlas } from "./lots";
-import { splitWings } from "./wings";
 import { fillFromNeighbors } from "./neighbors";
 import { applyScanHeights, fetchScanHeights } from "./scanheight";
 import { shopFasciaY, shopSignLines, type ShopSign } from "../world/shopsign";
