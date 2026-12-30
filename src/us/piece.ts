@@ -1,5 +1,5 @@
 import { ground } from "./data";
-import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Road, type Spot } from "./place";
+import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { homes } from "./homes";
 import type { Part } from "../world/buildings";
 
@@ -11,7 +11,7 @@ export interface Piece {
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
   soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
-  shops: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean }[];
+  shops: Spot[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
 }
 
 export const N = 64, SUB = 4, M = N * SUB, KERB = 0.13;
@@ -32,6 +32,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const tx = Math.floor(px / CUT), ty = Math.floor(py / CUT), P = await place(tx, ty);
   const size = P.size / CUT, ox = (px - tx * CUT) * size, oz = (py - ty * CUT) * size;
   const raw = await heights(px, py);
+  await still(P, tx, ty, raw, px - tx * CUT, py - ty * CUT);
   const step = size / N, fine = size / M;
 
   // Streets near this piece, in its own coordinates.
@@ -184,7 +185,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
       void i;
     });
   }
-  const { deck, decks } = spans(bridges, land, inSquare, paint);
+  const { deck, decks } = spans(bridges, land, inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })));
 
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
   const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), cx: b.cx - ox, cz: b.cz - oz }));
@@ -192,10 +193,10 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
   const parts = homes(mine, roads, land, kinds, P.seen, P.lat, lon, shops);
   const trees = plant(P, ox, oz, size, land, edgeAt, mine, P.lat, lon);
-  const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway }));
+  const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || [15, 15, 25, 30, 35, 40, 55, 65][r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), signals, stops, signs, lamps, streets };
+  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets };
 }
 
 const PAD = 3;
@@ -208,6 +209,19 @@ async function heights(px: number, py: number): Promise<Float32Array> {
   const at = (x: number, y: number) => got.get(`${x >> 8},${y >> 8}`)![(y & 255) * 256 + (x & 255)];
   for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const x = gx + i - PAD, y = gy + j - PAD; out[j * wide + i] = (at(x, y) + at(x - 1, y) + at(x, y - 1) + at(x - 1, y - 1)) / 4; }
   return out;
+}
+
+/** Open water lies level: the survey of heights keeps humps where bridge towers and ships stood. */
+async function still(P: Place, tx: number, ty: number, raw: Float32Array, cx: number, cy: number): Promise<void> {
+  const h = await ground(Z, tx, ty), q = PX / 256, wide = N + 1 + 2 * PAD, wet: number[] = [], isWet = (i: number, j: number) => P.cover[Math.max(0, Math.min(PX - 1, Math.round((j + 0.5) * q))) * PX + Math.max(0, Math.min(PX - 1, Math.round((i + 0.5) * q)))] === WATER;
+  for (let j = 0; j < 256; j += 2) for (let i = 0; i < 256; i += 2) if (isWet(i, j)) wet.push(h[j * 256 + i]);
+  if (wet.length < 1200) return;
+  wet.sort((a, b) => a - b);
+  const low = wet[Math.floor(wet.length * 0.12)], mid = wet[wet.length >> 1];
+  // The sea is surveyed to its bed in places.
+  if (mid < 1.6 && mid > -60 && (mid - low > 1.6 || Math.abs(mid) < 1.6)) { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[j * wide + i] = 0.2; return; }
+  if (mid - low > 1.6) return;
+  for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const k = j * wide + i; if (raw[k] > mid + 0.25 && isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[k] = mid + 0.25; }
 }
 
 function bilinear(a: Float32Array, w: number, u: number, v: number): number {
@@ -316,7 +330,7 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
 }
 
 /** Bridges run straight from one bank to the other, high enough over any street below. */
-function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build): { deck: Sheet | null; decks: Deck[] } {
+function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[]): { deck: Sheet | null; decks: Deck[] } {
   const m = new Build(), decks: Deck[] = [];
   for (const r of list) {
     const pts = along(r.line, 4), n = pts.length;
@@ -348,10 +362,55 @@ function spans(list: Road[], land: (x: number, z: number) => number, mine: (x: n
         if (!r.oneway) { line(-0.12, YELLOW); line(0.12, YELLOW); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
         else { line(-r.half + 0.5, YELLOW); line(r.half - 0.5, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
       }
-      if (i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30) for (const s of [-0.55, 0.55]) { // piers
+      if (i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
         const c = P(b, r.half * s, 0), g = land(c[0], c[2]) - 1;
         for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (e: number, yy: number): [number, number, number] => [c[0] + ux * 0.55 - uz * e, yy, c[2] + uz * 0.55 + ux * e]; quad(q(0.55, g), q(-0.55, g), q(-0.55, y[i] - 1), q(0.55, y[i] - 1), [ux, 0, uz], 1, colour); }
       }
+    }
+  }
+  // Towers, with openings where the roads go through.
+  type V = [number, number, number];
+  const box = (o: V, ax: V, ay: V, az: V, rgb: V) => { // middle, and three half sides
+    for (const [n, u, v] of [[ax, ay, az], [ay, az, ax], [az, ax, ay]] as const) for (const s of [1, -1]) {
+      const l = Math.hypot(...n), k = [1, 1, -1, -1].map((a, i) => { const b = [1, -1, -1, 1][i] * s; return m.v(o[0] + n[0] * s + u[0] * a + v[0] * b, o[1] + n[1] * s + u[1] * a + v[1] * b, o[2] + n[2] * s + u[2] * a + v[2] * b, [(n[0] * s) / l, (n[1] * s) / l, (n[2] * s) / l], 2, ...rgb); });
+      m.idx.push(k[0], k[2], k[1], k[0], k[3], k[2]);
+    }
+  };
+  for (const t of pylons) {
+    if (!mine(t.x, t.z)) continue;
+    const ways: [number, number, number][] = [];
+    for (const r of list) for (let i = 2; i < r.line.length; i += 2) {
+      const ax = r.line[i - 2] - t.x, az = r.line[i - 1] - t.z, bx = r.line[i] - t.x, bz = r.line[i + 1] - t.z, a = -ax * t.uz + az * t.ux, b = -bx * t.uz + bz * t.ux;
+      if (a * b > 0 || a === b) continue;
+      const k = a / (a - b), o = (ax + (bx - ax) * k) * t.ux + (az + (bz - az) * k) * t.uz, D = r.deck!, f = (i / 2 - 1 + k) / (r.line.length / 2 - 1);
+      if (Math.abs(o) < t.wide) ways.push([o - r.half - 0.7, o + r.half + 0.7, D[Math.round(f * (D.length - 1))]]);
+    }
+    const ax: V = [t.ux, 0, t.uz], g = Math.min(land(Math.max(0, t.x), Math.max(0, t.z)), 2) - 6, road = ways.length ? Math.max(...ways.map((w) => w[2])) : t.h * 0.4, under = (ways.length ? Math.min(...ways.map((w) => w[2])) : road) - 3.5;
+    const put = (a: number, b: number, y0: number, y1: number, thick = t.thick) => { if (b - a > 0.3 && y1 - y0 > 0.3) box([t.x + (ax[0] * (a + b)) / 2, (y0 + y1) / 2, t.z + (ax[2] * (a + b)) / 2], [(ax[0] * (b - a)) / 2, 0, (ax[2] * (b - a)) / 2], [0, (y1 - y0) / 2, 0], [-t.uz * thick, 0, t.ux * thick], t.rgb); };
+    const W = t.wide, leg = Math.max(2.2, Math.min(W * 0.24, t.stone ? 6 : 4.5));
+    if (t.stone) put(-W, W, g, under); else { put(-W, -W + leg, g, under); put(W - leg, W, g, under); put(-W, W, under - 3, under); }
+    // Legs stand at both edges, and in any gap between the roads.
+    const legs: [number, number][] = [[-W, -W + leg], [W - leg, W]], sorted = [...ways].sort((p, q) => p[0] - q[0]);
+    let reach = -W + leg;
+    if (t.stone) for (const [a, b] of sorted) { if (a - reach > 1.5 && a > -W + leg + 3) legs.push([reach, a]); reach = Math.max(reach, b); }
+    for (const [a, b] of legs) put(a, b, under, t.h);
+    const free = t.h - road;
+    if (t.stone) put(-W, W, road + free * 0.66, t.h);
+    else for (const f of free > 60 ? [0.36, 0.68, 0.95] : [0.5, 0.93]) put(-W, W, road + free * f - free * 0.035, road + free * f + free * 0.035, t.thick * 0.7);
+  }
+  // Cables hang in a parabola, with a rope down to the road every so often.
+  for (const c of cables) {
+    const L = Math.hypot(c.x1 - c.x0, c.z1 - c.z0), n = Math.max(6, Math.round(L / 13)), at = (t: number): V => {
+      const line = c.y0 + (c.y1 - c.y0) * t, sag = Number.isNaN(c.low) ? (c.y0 - c.y1) * 0.12 : (c.y0 + c.y1) / 2 - c.low;
+      return [c.x0 + (c.x1 - c.x0) * t, line - 4 * sag * t * (1 - t), c.z0 + (c.z1 - c.z0) * t];
+    };
+    for (let i = 0; i < n; i++) {
+      const a = at(i / n), b = at((i + 1) / n), o: V = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+      if (!mine(o[0], o[2])) continue;
+      const d: V = [(b[0] - a[0]) / 2, (b[1] - a[1]) / 2, (b[2] - a[2]) / 2], l = Math.hypot(d[0], d[2]) || 1, r = 0.34, q = Math.hypot(...d);
+      box(o, d, [(-d[0] * d[1] * r) / (l * q), (l * r) / q, (-d[2] * d[1] * r) / (l * q)], [(-d[2] / l) * r, 0, (d[0] / l) * r], c.rgb);
+      const t = (i + 1) / n, road = c.deck0 + (c.deck1 - c.deck0) * t + (Number.isNaN(c.low) ? 0 : (c.low - 2.5 - (c.deck0 + c.deck1) / 2) * 4 * t * (1 - t)), h = b[1] - road;
+      if (h > 1.5) box([b[0], road + h / 2, b[2]], [0.05, 0, 0], [0, h / 2, 0], [0, 0, 0.05], c.rgb);
     }
   }
   return { deck: m.idx.length ? m.done() : null, decks };

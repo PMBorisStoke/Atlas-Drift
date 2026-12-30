@@ -18,24 +18,67 @@ button, input, summary, label { font: inherit; color: inherit; }
 .menu-open .menu { transform: none; visibility: visible; transition: transform .22s ease-out; }
 .menu h2 { margin: 0 0 12px; font: 400 30px/1.05 "Libre Caslon Text", Georgia, serif; }
 .menu h3 { margin: 26px 0 6px; font-size: 16px; font-weight: 600; }
-.where { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); font-size: 12px; line-height: 1.2; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 2px rgb(10 25 30 / .9), 0 0 5px rgb(10 25 30 / .8); }
-.compass { position: absolute; top: calc(30px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); width: 28px; height: 28px; color: #fff; }
-.compass i { position: absolute; inset: 3px; border-radius: 50%; border: 1px solid rgb(243 238 226 / .45); }
-.compass i::before { content: ""; position: absolute; left: 50%; top: 1px; width: 0; height: 0; margin-left: -3px; border-left: 3px solid transparent; border-right: 3px solid transparent; border-bottom: 7px solid #e2b25c; }
-.compass b { position: absolute; left: 0; right: 0; top: 9px; text-align: center; font-size: 8px; font-weight: 600; color: #e2b25c; }
-.menu-open .where, .menu-open .compass, .menu-open .map-btn, .map-open .where, .map-open .compass, .map-open .map-btn, .map-open .burger { opacity: 0; pointer-events: none; }
-.map-btn { position: absolute; top: calc(64px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); min-width: 44px; height: 32px; padding: 0 10px; border: 0; border-radius: 10px; background: rgb(22 40 44 / .62); color: var(--paper); pointer-events: auto; cursor: pointer; backdrop-filter: blur(6px); font-size: 13px; }
+.where { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(50px + env(safe-area-inset-right)); max-width: min(60vw, 420px); font-size: 12px; line-height: 1.35; text-align: right; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 2px rgb(10 25 30 / .9), 0 0 5px rgb(10 25 30 / .8); }
+.where b { display: block; font-size: 14px; font-weight: 600; }
+.where span { display: block; opacity: .9; }
+.compass { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); width: 30px; height: 30px; border-radius: 50%; color: #fff; }
+.compass i { position: absolute; inset: 0; border-radius: 50%; background: rgb(22 40 44 / .45); }
+.compass i::before { content: ""; position: absolute; left: 50%; top: 2px; margin-left: -4px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 8px solid var(--brass); }
+.compass b { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-size: 10px; line-height: 1.3; font-weight: 600; }
+.menu-open :is(.where, .compass, .ride, .pace, .goal), .map-open :is(.where, .compass, .ride, .pace, .goal, .burger, .stick) { opacity: 0; pointer-events: none; }
+.ride { position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; background: rgb(22 40 44 / .62); display: grid; place-items: center; pointer-events: auto; cursor: pointer; backdrop-filter: blur(6px); }
+.ride svg { width: 30px; height: 30px; fill: var(--paper); }
+.pace { position: absolute; right: calc(84px + env(safe-area-inset-right)); bottom: calc(34px + env(safe-area-inset-bottom)); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 3px rgb(10 25 30 / .9), 0 0 7px rgb(10 25 30 / .7); }
+.goal { position: absolute; top: calc(66px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px); height: 44px; padding: 0 2px 0 12px; border-radius: 22px; background: rgb(22 40 44 / .74); backdrop-filter: blur(6px); pointer-events: auto; font-weight: 600; }
+.goal i { width: 24px; height: 24px; flex: none; }
+.goal svg { display: block; width: 24px; height: 24px; fill: var(--brass); }
+.goal span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.goal button { width: 44px; height: 44px; flex: none; border: 0; background: none; font-size: 22px; cursor: pointer; }
+.sheet, .card { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(400px, calc(100vw - 24px)); padding: 16px 18px 18px; border-radius: 16px; background: rgb(22 40 44 / .94); pointer-events: auto; animation: rise .28s cubic-bezier(.2, .8, .2, 1); z-index: 2; }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+:is(.sheet, .card) h2 { margin: 0 40px 4px 0; font: 400 24px/1.15 "Libre Caslon Text", Georgia, serif; }
+:is(.sheet, .card) p { margin: 0 24px 14px 0; font-size: 14px; color: #b9c6c4; }
+.sheet div { display: flex; gap: 10px; margin-top: 12px; }
+:is(.sheet div, .card) button { flex: 1; height: 46px; border: 1px solid rgb(243 238 226 / .35); border-radius: 12px; background: none; cursor: pointer; }
+:is(.sheet div, .card) .main { border-color: var(--brass); background: var(--brass); color: var(--ink); font-weight: 600; }
+.card .main { width: 100%; }
+:is(.sheet, .card) .x { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; font-size: 24px; cursor: pointer; }
+
+.globe { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: auto; touch-action: none; cursor: grab; }
+.globe:active { cursor: grabbing; }
+.globe.brief > :not(.pin) { visibility: hidden; }
+.names > * { position: absolute; left: 0; top: 0; padding: 0 6px 0 14px; min-height: 20px; border: 0; background: none; white-space: nowrap; font-size: 13px; line-height: 20px; font-weight: 600; color: #fff; text-shadow: 0 0 3px rgb(10 20 30 / .95), 0 0 7px rgb(10 20 30 / .75); cursor: pointer; animation: seen .35s; }
+@keyframes seen { from { opacity: 0; } }
+.names > *::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgb(20 35 45 / .75); }
+.names .sight { color: #ffe3ae; }
+.names .sight::before { background: var(--brass); }
+.pin { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.pin svg { position: absolute; left: -15px; top: -40px; width: 30px; height: 40px; fill: var(--brass); stroke: #3b2a0c; stroke-width: 1; animation: drop .4s cubic-bezier(.3, 1.5, .5, 1); }
+.pin circle { fill: #3b2a0c; }
+@keyframes drop { from { transform: translateY(-46px); opacity: 0; } }
+.globe .back { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); width: 48px; height: 48px; border: 0; border-radius: 12px; background: rgb(22 40 44 / .74); font-size: 28px; line-height: 1; cursor: pointer; }
+.globe form { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: calc(70px + env(safe-area-inset-left)); width: min(380px, calc(100vw - 82px - env(safe-area-inset-left) - env(safe-area-inset-right))); z-index: 3; }
+.globe input { width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: rgb(22 40 44 / .74); font-size: 16px; -webkit-appearance: none; appearance: none; -webkit-user-select: text; user-select: text; }
+.globe input::placeholder { color: #c7d2d0; opacity: 1; }
+.globe form nav { margin-top: 6px; padding: 6px; border-radius: 12px; background: rgb(22 40 44 / .95); max-height: 50vh; overflow-y: auto; }
+.globe form nav button { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; }
+.globe form nav button:hover { background: rgb(255 255 255 / .08); }
+.globe form nav b { display: block; font-weight: 600; }
+.globe form nav span { font-size: 14px; color: #b9c6c4; }
+.near { position: absolute; right: calc(14px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+.near button { width: 46px; height: 46px; border: 0; border-radius: 12px; background: rgb(22 40 44 / .74); font-size: 24px; line-height: 1; cursor: pointer; }
+@media (pointer: coarse) { .near { display: none; } }
+.said { position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 16px; border-radius: 12px; background: rgb(22 40 44 / .94); text-align: center; z-index: 3; }
+.mist { position: absolute; inset: -12%; z-index: 5; display: grid; place-content: center; justify-items: center; text-align: center; color: #20353c; opacity: 0; transform: scale(1.5); background: radial-gradient(60% 45% at 25% 30%, #fff, transparent), radial-gradient(55% 50% at 78% 65%, #fff, transparent), radial-gradient(50% 40% at 40% 85%, #f4f8fa, transparent), #dbe6ec; transition: opacity .55s ease-in, transform .9s ease-out; }
+.mist.on { opacity: 1; transform: none; }
+.mist.now { transition: none; }
+.mist > * { visibility: hidden; }
+.mist.named > * { visibility: visible; }
+.mist h2 { margin: 0; padding: 0 14vw; font: 400 clamp(28px, 6vw, 46px)/1.1 "Libre Caslon Text", Georgia, serif; }
+.mist p { min-height: 1.5em; margin: 10px 0 14px; color: #48626b; }
+.mist b { width: min(240px, 60vw); height: 4px; border-radius: 2px; background: rgb(32 53 60 / .16); overflow: hidden; }
+.mist i { display: block; height: 100%; background: #b17c22; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
 #open-map { display: block; width: 100%; height: 44px; margin: 0 0 12px; border: 1px solid rgb(243 238 226 / .35); border-radius: 10px; background: rgb(0 0 0 / .22); cursor: pointer; }
-.map { position: absolute; inset: 0; background: #e8e0d0; pointer-events: auto; z-index: 4; }
-.map canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.map-bar { position: absolute; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); display: flex; gap: 8px; align-items: center; pointer-events: none; }
-.map-bar button, .map-bar span { pointer-events: auto; }
-.map-bar button { height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: rgb(22 40 44 / .78); color: var(--paper); cursor: pointer; }
-.map-bar button.on { background: var(--brass); color: var(--ink); }
-.map-bar span { font-size: 12px; color: #3a2a18; text-shadow: 0 0 6px #f3eee2; }
-.map-note { position: absolute; left: 16px; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); margin: 0; padding: 12px 14px; border-radius: 10px; background: rgb(22 40 44 / .86); text-align: center; }
-#towns { margin: 0 0 12px; }
-#towns button { display: block; width: calc(100% + 24px); margin: 0 -12px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; }
 [hidden] { display: none !important; }
 #find { width: 100%; height: 46px; padding: 0 14px; border: 1px solid rgb(243 238 226 / .35); border-radius: 10px; background: rgb(0 0 0 / .22); font-size: 16px; -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
 #find::placeholder { color: #b9c6c4; opacity: 1; }
@@ -69,33 +112,15 @@ summary { min-height: 40px; display: flex; align-items: center; cursor: pointer;
 #boot h1 { margin: 0; font: 400 clamp(38px, 9vw, 64px)/1.05 "Libre Caslon Text", Georgia, serif; }
 #boot p { margin: 10px 0 24px; color: #b9c6c4; }
 #boot .stage { margin: -12px 0 10px; font-size: 14px; color: #d7c49a; min-height: 1.3em; }
-#boot .pct { margin: 10px 0 0; font-size: 12px; letter-spacing: .04em; color: #b9c6c4; font-variant-numeric: tabular-nums; }
-#boot .elapsed { margin: 4px 0 0; font-size: 12px; color: #b9c6c4; font-variant-numeric: tabular-nums; }
-#boot .slow { margin: 6px 16px 0; font-size: 13px; color: #e2b25c; }
 #boot .bar { width: min(280px, 70vw); height: 4px; margin: auto; border-radius: 2px; background: rgb(255 255 255 / .14); overflow: hidden; }
 #boot .bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--brass); transition: transform .25s; }
-#boot .pulse { width: 18px; height: 18px; margin: 0 auto 10px; border: 2px solid rgb(243 238 226 / .22); border-top-color: var(--brass); border-radius: 50%; animation: atlas-spin .7s linear infinite; }
-#boot .sources { margin: 14px auto 0; width: min(280px, 78vw); text-align: left; color: #b9c6c4; font-size: 12px; }
-#boot .sources summary { min-height: 28px; color: #d7c49a; }
-#boot .sources ul { margin: 4px 0 0; padding: 0; list-style: none; }
-#boot .sources li { padding: 1px 0; }
-#boot .sources li[data-state=done] { color: #c9d7b0; }
-#boot .sources li[data-state=loading] { color: #e2b25c; }
-#boot .sources li[data-state=skipped] { color: #8aa; }
 #boot.done { opacity: 0; pointer-events: none; transition: opacity .7s ease; }
-#stream { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); left: auto; top: auto; transform: none; z-index: 3; min-width: 0; max-width: min(240px, 70vw); padding: 8px 10px; border-radius: 10px; background: rgb(22 40 44 / .78); color: #d7c49a; font-size: 12px; text-align: left; pointer-events: none; display: grid; grid-template-columns: 14px 1fr auto; gap: 6px 8px; align-items: center; }
-#stream .pulse { width: 12px; height: 12px; margin: 0; border: 2px solid rgb(243 238 226 / .22); border-top-color: var(--brass); border-radius: 50%; animation: atlas-spin .7s linear infinite; }
-#stream span { grid-column: 2 / 3; }
-#stream em { font-style: normal; color: #b9c6c4; font-variant-numeric: tabular-nums; }
-#stream i { display: block; grid-column: 1 / -1; height: 3px; margin-top: 2px; border-radius: 2px; background: var(--brass); transform: scaleX(0); transform-origin: left; }
-@keyframes atlas-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-  #boot .pulse, #stream .pulse { animation: atlas-spin 1.4s linear infinite !important; }
-}
+  * { transition: none !important; animation: none !important; }
+  }
 #boot.travel h1 { display: none; }
 #boot.travel p { font: 400 clamp(26px, 6vw, 40px)/1.1 "Libre Caslon Text", Georgia, serif; color: var(--paper); margin: 0; padding: 0 24px; }
 @media (max-width: 520px) {
   #boot .bar { width: min(240px, 78vw); }
-  #boot .stage, #boot .pct { padding: 0 16px; }
-}
+  #boot .stage, }
+.menu .note { margin: 12px 0; color: #b9c6c4; }

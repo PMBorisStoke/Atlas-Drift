@@ -69,5 +69,5 @@ export const paint = groundMaterial("us-paint", {
 
 export const deck = groundMaterial("us-deck", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;", fragment: "varying vec4 vA; varying vec2 vP;",
-  map: `diffuseColor.rgb=vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
+  map: `diffuseColor.rgb=vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP,vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
 }, { side: THREE.DoubleSide });

@@ -9,7 +9,7 @@ import { LANDMARKS } from "./landmarks";
 import { CHAMBERSBURG } from "./chambersburg";
 import { signMesh } from "./signs";
 import { retailFloors, shopFasciaY, shopSignBand, shopSignLines, shopSignWidth } from "./shopsign";
-import { regionOf } from "../live/region";
+import { regionOf } from "../us/region";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
 export interface Part {

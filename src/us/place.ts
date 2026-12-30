@@ -1,5 +1,5 @@
 import { aerial, deepest, EARTH, vector, type Feature, type Tags } from "./data";
-import { bigBook, book, cuts } from "./bridges";
+import { bigBook, book, cuts, deckNear } from "./bridges";
 
 /** What covers the ground, sorted from the aerial. */
 export const GREEN = 0, ASPHALT = 1, CONCRETE = 2, SOIL = 3, WATER = 4;
@@ -13,9 +13,16 @@ export interface Road {
   /** ends that meet nothing */ loose: [boolean, boolean]; bulb: [number, number];
 }
 export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number }
-export interface Spot { kind: string; x: number; z: number; name: string; dir?: number }
+export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number }
+/** The way the longest side of an outline runs. */
+function axis(l: Float64Array): number { let best = 0, a = 0; for (let i = 0; i < l.length; i += 2) { const j = (i + 2) % l.length, dx = l[j] - l[i], dz = l[j + 1] - l[i + 1], d = Math.hypot(dx, dz); if (d > best) { best = d; a = Math.atan2(dz, dx); } } return a; }
+/** A tower that carries a bridge: its middle, the way it spans the road, half its width and thickness, top, colour. */
+export interface Pylon { x: number; z: number; ux: number; uz: number; wide: number; thick: number; h: number; stone: boolean; rgb: [number, number, number] }
+/** A main cable from one tower top to the next, or down to the bank: ends, their heights, the height at its lowest point, and the roadway under each end. */
+export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: number; y1: number; low: number; deck0: number; deck1: number; rgb: [number, number, number] }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
+  pylons: Pylon[]; cables: Cable[];
   cover: Uint8Array; tree: Uint8Array | null; tint: Uint8Array; seen: boolean;
 }
 
@@ -94,6 +101,39 @@ async function make(x: number, y: number): Promise<Place> {
   }
   for (const r of roads) r.len = length(r.line);
 
+  // Great bridges hang from towers.
+  const pylons: Pylon[] = [], cables: Cable[] = [];
+  for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "bridge_support" && Number(q.tags.height) > 40) {
+    const l = deep(q.parts[0]), a = axis(l), c = Math.cos(a), d = Math.sin(a), t = json<Record<string, string>>(q.tags.source_tags, {});
+    let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+    for (let i = 0; i < l.length; i += 2) { const u = l[i] * c + l[i + 1] * d, v = -l[i] * d + l[i + 1] * c; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+    const across = u1 - u0 > v1 - v0, um = (u0 + u1) / 2, vm = (v0 + v1) / 2, hex = /^#[0-9a-f]{6}$/i.test(t["building:colour"] ?? t.colour ?? "") ? t["building:colour"] ?? t.colour : "", stone = /stone|brick|concrete|granite/.test(t.material ?? t["building:material"] ?? "");
+    if (!/pylon|yes/.test(t["bridge:support"] ?? "")) continue;
+    pylons.push({ x: um * c - vm * d, z: um * d + vm * c, ux: across ? c : -d, uz: across ? d : c, wide: (across ? u1 - u0 : v1 - v0) / 2, thick: (across ? v1 - v0 : u1 - u0) / 2, h: Number(q.tags.height), stone, rgb: hex ? [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2) as [number, number, number] : stone ? [0.42, 0.37, 0.29] : [0.3, 0.33, 0.35] });
+  }
+  if (pylons.length > 1) {
+    const big = await bigBook(Z, x, y).catch(() => null), deck = (px: number, pz: number) => (big ? deckNear(big, (x + px / size) / n, (y + pz / size) / n, size * n) : Promise.resolve(null));
+    const next = pylons.map(() => 0);
+    for (let i = 0; i < pylons.length; i++) for (let j = i + 1; j < pylons.length; j++) {
+      const a = pylons[i], b = pylons[j], dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz), ex = dx / L, ez = dz / L;
+      if (L < 150 || L > 1800 || Math.abs(a.h - b.h) > 12 || Math.abs(ex * a.ux + ez * a.uz) > 0.12 || Math.abs(ex * b.ux + ez * b.uz) > 0.12 || pylons.some((c, k) => k !== i && k !== j && Math.abs((c.x - a.x) * ez - (c.z - a.z) * ex) < 20 && (c.x - a.x) * ex + (c.z - a.z) * ez > 0 && (c.x - a.x) * ex + (c.z - a.z) * ez < L)) continue;
+      const mid = await deck((a.x + b.x) / 2, (a.z + b.z) / 2), da = await deck(a.x, a.z), db = await deck(b.x, b.z);
+      if (mid === null || da === null || db === null) continue;
+      next[i]++; next[j]++;
+      const w = Math.min(a.wide, b.wide) * 0.86, side = async (p: Pylon, s: number, own: number) => {
+        // The side spans come down to the road nearer the bank.
+        const r = L * 0.46, d = await deck(p.x + ex * s * r, p.z + ez * s * r);
+        if (d === null) return;
+        for (const o of [-w, w]) cables.push({ x0: p.x + p.ux * o, z0: p.z + p.uz * o, y0: p.h - 1, x1: p.x + p.ux * o + ex * s * r, z1: p.z + p.uz * o + ez * s * r, y1: d + 1, low: NaN, deck0: own, deck1: d, rgb: p.rgb });
+      };
+      const flip = Math.sign(a.ux * b.ux + a.uz * b.uz) || 1;
+      for (const o of [-w, w]) cables.push({ x0: a.x + a.ux * o, z0: a.z + a.uz * o, y0: a.h - 1, x1: b.x + b.ux * o * flip, z1: b.z + b.uz * o * flip, y1: b.h - 1, low: mid + 2.5, deck0: da, deck1: db, rgb: a.rgb });
+      const beyond = (p: Pylon, s: number) => pylons.some((c) => { const t = ((c.x - p.x) * ex + (c.z - p.z) * ez) * s; return c !== p && t > 150 && t < 1800 && Math.abs((c.x - p.x) * ez - (c.z - p.z) * ex) < 20; });
+      if (!beyond(a, -1)) await side(a, -1, da);
+      if (!beyond(b, 1)) await side(b, 1, db);
+    }
+  }
+
   // Where there are neither buildings nor streets, pale or grey ground is rock and sand, not paving.
   const lived0 = new Uint8Array(4096), tame = (x: number, z: number) => { const i = Math.floor((x / size) * 64), j = Math.floor((z / size) * 64); for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (i + a >= 0 && j + b >= 0 && i + a < 64 && j + b < 64) lived0[(j + b) * 64 + i + a] = 1; };
   for (const q of layer(blocks, "building")) if (q.type === 3) for (let i = 0; i < q.parts[0].length; i += 2) tame(q.parts[0][i] * size, q.parts[0][i + 1] * size);
@@ -132,12 +172,17 @@ async function make(x: number, y: number): Promise<Place> {
   for (const q of layer(base, "land_use")) if (q.type === 3 && /parking/.test(String(q.tags.class)) && !photo) fill(cover, q.parts.map(deep), s, ASPHALT);
   for (const q of layer(base, "land")) if (q.type === 3 && /^(beach|sand|dune)/.test(String(q.tags.class))) fill(cover, q.parts.map(deep), s, SOIL);
   for (const q of layer(base, "water")) {
+    if (/^(geyser|hot_spring)$/.test(String(q.tags.class))) {
+      const l = deep(q.parts[0]); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+      for (let i = 0; i < l.length; i += 2) { a = Math.min(a, l[i]); c = Math.max(c, l[i]); b = Math.min(b, l[i + 1]); d = Math.max(d, l[i + 1]); }
+      spots.push({ kind: String(q.tags.class), x: (a + c) / 2, z: (b + d) / 2, name: String(q.tags["@name"] ?? ""), r: (c - a + d - b) / 4 });
+    }
     if (q.type === 3 && q.tags.is_intermittent !== true) fill(cover, q.parts.map(deep), s, WATER);
     else if (q.type === 2 && /stream|river|canal/.test(String(q.tags.class ?? q.tags.subtype)) && !/culvert/.test(String(q.tags.source_tags ?? "")) && q.tags.is_intermittent !== true) for (const l of q.parts) brush(cover, deep(l), s, q.tags.class === "river" ? 5 : 1.6, WATER);
   }
 
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
-  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, cover, tree, tint, seen: !!photo };
+  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, cover, tree, tint, seen: !!photo };
 }
 
 function roofColour(img: ImageData, ring: Float64Array, size: number): string {

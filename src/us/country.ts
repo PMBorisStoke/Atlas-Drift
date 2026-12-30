@@ -8,8 +8,10 @@ import { Buildings, setBuildingLook } from "../world/buildings";
 import { Furniture } from "../world/furniture";
 import { horizon } from "../world/horizon";
 import { bakeLamps } from "../world/light";
+import { applyLiveGeyserPlans } from "../world/geysers";
+import { Thermal } from "../world/thermal";
 import { seasonAt, Trees, type Season, type Tree } from "../world/trees";
-import { lookOfRegion, mildWinter } from "../live/region";
+import { lookOfRegion, mildWinter } from "./region";
 import type { Skyline, Towers } from "./far";
 import { KERB, M, N, plane, type Piece, type Sheet } from "./piece";
 import * as skin from "./skin";
@@ -20,7 +22,7 @@ const PHONE = matchMedia("(pointer: coarse)").matches;
 /** Streets are built in full this far out, in metres. */
 const REACH = PHONE ? 620 : 950;
 
-interface Spot { x: number; y: number; key: string; state: "wait" | "ready" | "failed"; until: number; p?: Piece; group?: THREE.Group; ox: number; oz: number; k: number; houses?: Buildings; things?: { posts: { x: number; z: number; r: number }[] }; free: (() => void)[]; trees: Tree[] }
+interface Spot { x: number; y: number; key: string; state: "wait" | "ready" | "failed"; until: number; p?: Piece; group?: THREE.Group; ox: number; oz: number; k: number; houses?: Buildings; hot?: Thermal; things?: { posts: { x: number; z: number; r: number }[] }; free: (() => void)[]; trees: Tree[] }
 
 const mercX = (lon: number) => (lon + 180) / 360;
 const mercY = (lat: number) => { const s = Math.sin((lat * Math.PI) / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
@@ -165,6 +167,15 @@ export class Country implements Ground {
     s.things = f;
     g.add(f.group);
     s.free.push(() => f.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose()));
+    if (p.vents.length) {
+      // Geysers without a name are mostly small vents that seldom play.
+      const vents = p.vents.map((v) => ({ kind: v.kind === "geyser" && v.name ? "geyser" as const : "hot_spring" as const, x: v.x, z: v.z, h: 0, r: v.r || 1.4, name: v.name }));
+      void applyLiveGeyserPlans(vents).then(() => {
+        if (!s.group) return;
+        const hot = s.hot = new Thermal(vents, (x, z) => this.floor(p, x, z));
+        g.add(hot.group); s.free.push(() => { s.hot = undefined; });
+      });
+    }
     s.trees = this.wood(s);
     s.group = g;
     this.seat(s);
@@ -278,6 +289,7 @@ export class Country implements Ground {
   }
   /** Builds everything around a point before it is seen. */
   settle(x: number, z: number): void {
+    for (const s of this.spots.values()) s.hot?.update();
     for (const s of this.spots.values()) s.houses?.update((x - s.ox) / s.k, (z - s.oz) / s.k, 1e9);
     this.plant(true);
     this.trees.update(x, z, true);
@@ -350,6 +362,33 @@ export class Country implements Ground {
           const ax = r.line[i - 2], az = r.line[i - 1], dx = r.line[i] - ax, dz = r.line[i + 1] - az, t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(px - ax - dx * t, pz - az - dz * t);
           if (d < reach && (!best || d < best.d)) best = { x: s.ox + (ax + dx * t) * s.k, z: s.oz + (az + dz * t) * s.k, dir: Math.atan2(dx, -dz), name: r.name, half: r.half, d, oneway: r.oneway };
         }
+      }
+    }
+    return best;
+  }
+  /** Whether a point is on a carriageway. */
+  onRoad(x: number, z: number): boolean {
+    const s = this.at(x, z);
+    if (!s?.p) return false;
+    const u = Math.round(((x - s.ox) / s.k / s.p.size) * M), v = Math.round(((z - s.oz) / s.k / s.p.size) * M);
+    return s.p.edge[Math.max(0, Math.min(M, v)) * (M + 1) + Math.max(0, Math.min(M, u))] < 0.4;
+  }
+  /** The lane to keep to when heading a certain way: among streets close by, the one that runs most nearly straight on. */
+  lane(x: number, z: number, heading: number, wish = heading): { dir: number; off: number; name: string; pace: number } | null {
+    let best: { dir: number; off: number; name: string; pace: number } | null = null, score = 14;
+    for (const s of this.spots.values()) if (s.p) {
+      const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k;
+      if (px < 0 || pz < 0 || px > s.p.size || pz > s.p.size) continue;
+      for (const r of s.p.streets) for (let i = 2; i < r.line.length; i += 2) {
+        const ax = r.line[i - 2], az = r.line[i - 1], dx = r.line[i] - ax, dz = r.line[i + 1] - az, t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1))), qx = px - ax - dx * t, qz = pz - az - dz * t, d = Math.hypot(qx, qz);
+        if (d > r.half + 3) continue;
+        let dir = Math.atan2(dx, -dz), e = Math.atan2(Math.sin(dir - wish), Math.cos(dir - wish));
+        if (Math.abs(e) > Math.PI / 2 && !r.oneway) { dir += Math.PI; e = Math.atan2(Math.sin(dir - wish), Math.cos(dir - wish)); }
+        const q = d * 0.6 + Math.abs(e) * 14;
+        if (q >= score) continue;
+        const side = qx * Math.cos(dir) + qz * Math.sin(dir), lanes = r.oneway ? Math.max(1, Math.round((r.half * 2 - 1) / 3.6)) : 1, w = r.half * 2 / lanes;
+        const want = r.oneway ? -r.half + w * (0.5 + Math.max(0, Math.min(lanes - 1, Math.floor((side + r.half) / w)))) : Math.min(r.half * 0.5, r.half - 1.2);
+        score = q; best = { dir, off: want - side, name: r.name, pace: r.pace };
       }
     }
     return best;

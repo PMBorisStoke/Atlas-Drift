@@ -114,6 +114,18 @@ function profile(c: Chain): Promise<{ y: Float64Array; step: number }> {
   })());
 }
 
+/** Height of the roadway of the nearest bridge within thirty metres of a point, in fractions of the world. */
+export async function deckNear(big: Map<string, Whole>, x: number, y: number, k: number): Promise<number | null> {
+  let best: { p: Piece; u: number } | null = null, near = 30;
+  for (const w of big.values()) for (const p of w.pieces) {
+    const u = Math.max(p.from, Math.min(p.to, along(p.line, p.at, x, y))), [a, b] = pointAt(p.line, p.at, u), d = Math.hypot(a - x, b - y) * k;
+    if (d < near) { near = d; best = { p, u }; }
+  }
+  if (!best) return null;
+  const { p, u } = best, { y: h, step } = await profile(p.chain!), t = Math.max(0, Math.min(h.length - 1.0001, (p.start + (p.flip ? p.to - u : u - p.from)) / step)), i = Math.floor(t);
+  return h[i] + (h[i + 1] - h[i]) * (t - i);
+}
+
 /** Cuts one drawn line where bridges and tunnels begin. Lengths are fractions of the line; heights are given evenly along each bridge. */
 export async function cuts(w: Whole, part: Float64Array): Promise<{ a: number; b: number; deck: Float64Array | null }[]> {
   const n = part.length, u0 = along(w.line, w.at, part[0], part[1]), u1 = along(w.line, w.at, part[n - 2], part[n - 1]), span = u1 - u0;

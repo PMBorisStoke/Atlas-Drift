@@ -1,6 +1,6 @@
 import { ASPHALT, CONCRETE, toSegment, within, type House, type Road, type Spot } from "./place";
 import type { Part } from "../world/buildings";
-import { regionOf } from "../live/region";
+import { regionOf } from "./region";
 
 /** Rough share of houses with one storey only. An estimate by region, not a measurement. */
 const LOW: Record<string, number> = { northeast: 0.2, chicago: 0.3, midwest: 0.42, plains: 0.55, southeast: 0.6, texas: 0.72, florida: 0.75, desert: 0.72, southwest: 0.8, socal: 0.62, norcal: 0.6, pnw: 0.5, mountain: 0.48 };
@@ -79,7 +79,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
 
   list.forEach((b, me) => {
     const ring = rings[me], n = ring.length;
-    if (n < 3 || b.kind === "bridge" || b.tags.is_underground === true) return;
+    if (n < 3 || b.kind === "bridge" || b.kind === "bridge_structure" || b.tags.is_underground === true) return;
     const h1 = (k: number) => hash(b.id, k), own = trade.get(me) ?? [];
     let low = 1e9, high = -1e9;
     for (const [x, z] of ring) { const y = land(x, z); low = Math.min(low, y); high = Math.max(high, y); }
