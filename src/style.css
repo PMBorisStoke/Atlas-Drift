@@ -126,3 +126,6 @@ summary { min-height: 40px; display: flex; align-items: center; cursor: pointer;
   }
 .menu .note { margin: 12px 0; color: #b9c6c4; }
 body:has(.sheet:not([hidden])) .ride { opacity: 0; pointer-events: none; }
+
+.below :is(.ride, .pace, .goal) { display: none; }
+.menu-open #hint, .map-open #hint { opacity: 0; }

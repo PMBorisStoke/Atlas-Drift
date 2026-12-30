@@ -38,6 +38,7 @@ function welcome(): Piece3[] {
 export const MADE: Made[] = [
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
+  { id: "carlsbad", lat: 32.17708, lon: -104.44103, name: "Carlsbad Cavern", form: ["cavemouth", 9.5, 30, 250], rgb: "a99f8b", clear: 20 },
   { id: "eiffel", lat: 48.85826, lon: 2.2945, name: "Eiffel Tower", form: ["eiffel", 330, 125, 45], rgb: "7a6650", instead: ["930b868b-1163-4f10-b7ee-d3e3bf82bf7a"] },
   { id: "eiffel-vegas", lat: 36.112454, lon: -115.17218, name: "Eiffel Tower", form: ["eiffel", 164.6, 62, 45], rgb: "7d6a52", instead: ["c10ba3b7-d94b-460e-a7c0-bf0ff38bb651"] },
   { id: "strat", lat: 36.1474, lon: -115.15552, name: "The Strat", form: ["strat", 350.2, 50, 0], rgb: "d8d2c6", instead: ["d7a1dd64-2498-461b-99c2-a71bf352df89"] },

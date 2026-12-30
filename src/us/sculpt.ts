@@ -145,6 +145,18 @@ const onion = (r: number, y: number, h: number): [number, number][] => ([[0.8, 0
 const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
 const FORMS: Record<string, Form> = {
+  /** The mouth of a cave: a low arch in a limestone ledge, black within. */
+  cavemouth(m, b, _ring, low) {
+    const a = (Number(b.tags.turn) * Math.PI) / 180, fx = Math.sin(a), fz = -Math.cos(a), W = 9.5, H = b.h, N = 22, rough = (i: number, k: number) => Math.sin(i * 1.7 + k * 2.3) * 0.5 + Math.sin(i * 3.9 + k * 5.1) * 0.35;
+    // across, up, out toward the visitor, shade
+    const rows: [number, number, number, number][] = [[0.93, 0.72, -9, 0.02], [0.98, 0.78, -3, 0.1], [1, 0.8, 0.2, 0.42], [1.13, 0.93, 1, 1], [1.38, 1, -1.5, 1.06], [1.72, 0.86, -7, 0.98], [2.05, 0.45, -14, 0.92], [2.3, -0.12, -21, 0.9]], stone = linear("a99f8b");
+    const at = (k: number, i: number): V => { const [w, h, d] = rows[k], t = (i / N) * Math.PI, r = k > 1 ? rough(i, k) * (0.35 + k * 0.12) : 0, u = -Math.cos(t) * (W * w + r), y = Math.sin(t) ** 0.8 * (H * h + r) - (i % N ? 0 : 1.5), o = d + r * 0.6; return [b.cx + fz * u + fx * o, low + y, b.cz - fx * u + fz * o]; };
+    for (let k = 0; k + 1 < rows.length; k++) for (let i = 0; i < N; i++) {
+      const p = [at(k, i), at(k, i + 1), at(k + 1, i + 1), at(k + 1, i)], e = [0, 1, 2].map((q) => p[2][q] - p[0][q]), f = [0, 1, 2].map((q) => p[3][q] - p[1][q]), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1, s = -1, q = p.map((v, j) => { const c = rows[j < 2 ? k : k + 1][3] * (0.86 + 0.14 * Math.sin(i * 2.1 + k)); return m.v(v[0], v[1], v[2], n.map((o) => (o * s) / l) as V, 2, stone[0] * c, stone[1] * c, stone[2] * c); });
+      m.idx.push(q[0], q[2], q[1], q[0], q[3], q[2]);
+    }
+    pane(m, (u, y) => [b.cx + fz * u - fx * 8.6, low + y, b.cz - fx * u - fz * 8.6], [fx, 0, fz], -W * 1.05, W * 1.05, -2, H * 0.2, [0.002, 0.002, 0.003], H * 0.62);
+  },
   /** Open ironwork on four legs, to the proportions of the tower in Paris: decks at 57.6, 115.7 and 276 m of 330. */
   eiffel(m, b, _ring, low) {
     const k = b.h / 330, c = linear(String(b.tags.facade_color).slice(1)), a = (Number(b.tags.turn) * Math.PI) / 180, P = (u: number, y: number, w: number): V => [b.cx + (u * Math.cos(a) - w * Math.sin(a)) * k, low + y * k, b.cz + (u * Math.sin(a) + w * Math.cos(a)) * k];

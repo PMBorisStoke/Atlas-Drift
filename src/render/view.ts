@@ -26,6 +26,8 @@ export class View {
   private scale = 1;
   private slow = 0;
   private fast = 0;
+  /** A place under the ground, shown instead of the world above. */
+  inside: THREE.Scene | null = null;
   onSky: (state: SkyState, a: Atmosphere) => void = () => {};
 
   constructor(private canvas: HTMLCanvasElement) {
@@ -113,6 +115,7 @@ export class View {
   }
 
   render(time: number): void {
+    if (this.inside) { this.renderer.toneMappingExposure = 1; this.renderer.render(this.inside, this.camera); return; }
     this.sky.time = time;
     shared.uTime.value = time;
     this.aimSun();

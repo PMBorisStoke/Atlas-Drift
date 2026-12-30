@@ -198,6 +198,7 @@ export class Menu {
 
   /** A short message over the view. */
   say(text: string): void {
+    document.getElementById("hint")?.remove();
     const el = document.createElement("div");
     el.id = "hint";
     el.setAttribute("role", "status");
