@@ -357,11 +357,9 @@ def bake(H, parsed, buildings_union, out_dir):
             if b.get("g") is not None and not b["g"].is_empty:
                 retail.append(b["g"])
     retail_pads = Polygon()
-    retail_plaza = Polygon()
     if retail:
         # Pad each shop on its own. Subtracting the merged retail union swallows doors that overlap a neighbour.
-        retail_pads = unary_union([g.buffer(16.0, 8).difference(g) for g in retail]).intersection(WORLD)
-        retail_plaza = retail_pads
+        retail_pads = unary_union([g.buffer(5.0, 8).difference(g) for g in retail]).intersection(WORLD)
         if town is not None and not town.is_empty:
             retail_pads = retail_pads.difference(town)
         if buildings_union is not None and not buildings_union.is_empty:
@@ -510,6 +508,11 @@ def bake(H, parsed, buildings_union, out_dir):
                 throat = LineString([(a.x, a.y), (b.x, b.y)]).buffer(max(1.6, road["width"] / 2 - 0.2), cap_style=2)
                 walk = shapely.make_valid(walk.difference(throat))
                 break
+    # A sidewalk drawn a hand's breadth from the street is a mapping offset, not a strip of lawn.
+    if town is not None and not town.is_empty and walk is not None and not walk.is_empty:
+        stop = unary_union([town, buildings_union.buffer(0.1), *(g for g in (foot, drives_home, lots) if g is not None and not g.is_empty)])
+        gap = town.buffer(0.9, join_style=2).intersection(walk.buffer(0.9, join_style=2)).difference(stop)
+        walk = unary_union(list(polys(shapely.make_valid(walk.union(gap).buffer(0.02, join_style=2).difference(stop)))))
     if town is not None and not town.is_empty:
         flat(town, "road", ROAD_Z)
         if walk is not None and not walk.is_empty:
@@ -518,6 +521,11 @@ def bake(H, parsed, buildings_union, out_dir):
             curb = town.boundary.buffer(0.16, cap_style=2, join_style=2)
             flat(curb, "curb", WALK_Z)
             skirt(walk, "walk", WALK_Z)
+        # Where the street meets grass directly the curb still stands; without it the lawn's edge showed as a green step.
+        open_to = [g for g in (walk, foot, trail, board, drives_home, lots) if g is not None and not g.is_empty]
+        side = unary_union(list(polys(town.buffer(0.18, join_style=2).difference(town)))).difference(unary_union([g.buffer(0.3) for g in open_to]) if open_to else Polygon())
+        side = unary_union([g for g in polys(side) if g.area > 0.18 * 1.2]).intersection(WORLD.buffer(-1))
+        raised(side, town, [], lambda x, z: WALK_Z)
     if foot is not None and not foot.is_empty:
         flat(foot, "walk", ROAD_Z + 0.01)
         skirt(foot, "walk", ROAD_Z + 0.01)
@@ -570,9 +578,8 @@ def bake(H, parsed, buildings_union, out_dir):
             flat(yard.intersection(WORLD), "grass", 0.02)
     # Parks and curb grass are painted after walks; put the shop plaza back on top.
     if retail_pads is not None and not retail_pads.is_empty:
-        pad = retail_plaza if retail_plaza is not None and not retail_plaza.is_empty else retail_pads
-        if not pad.is_empty:
-            flat(pad.intersection(WORLD), "walk", WALK_Z)
+        # Only the pad cut back from streets and buildings: the whole one paves over the road.
+        flat(retail_pads, "walk", WALK_Z)
 
     # Bridges sit above the ground and do not pull the terrain up.
     for r, buf in bridges:
@@ -736,6 +743,10 @@ def paint_lots(parsed, lots, buildings_union, town, flat):
         inner = lot.buffer(-0.55)
         if inner.is_empty or inner.area < 40:
             continue
+        # Everything a stall is cut by, once per lot: buffering the whole town for each stall took minutes.
+        by = unary_union(list(polys(buildings.intersection(shapely.box(*lot.buffer(12).bounds)))))
+        near_wall, front = by.buffer(0.4), by.buffer(4.2)
+        blocked = unary_union([near_wall, *polys(aisle_u.intersection(lot)), *polys(town.intersection(lot))])
         axis = lot_axis(lot, aisles)
         ca, sa = np.cos(axis), np.sin(axis)
         # Work in lot-local metres: u along the primary axis, v across it.
@@ -752,11 +763,7 @@ def paint_lots(parsed, lots, buildings_union, town, flat):
             u = u0 + 0.4
             while u + stall_w < u1 - 0.3:
                 poly = stall_poly(u, v, stall_w, stall_d, ca, sa)
-                clipped = poly.intersection(inner).difference(buildings.buffer(0.4) if not buildings.is_empty else Polygon())
-                if not aisle_u.is_empty:
-                    clipped = clipped.difference(aisle_u)
-                if not town.is_empty:
-                    clipped = clipped.difference(town)
+                clipped = poly.intersection(inner).difference(blocked)
                 if clipped.is_empty or clipped.area < stall_w * stall_d * 0.45:
                     u += stall_w
                     continue
@@ -772,8 +779,7 @@ def paint_lots(parsed, lots, buildings_union, town, flat):
                     if not pad.is_empty:
                         flat(pad, "blue", PAINT_Z, "paint")
                 if not line.is_empty:
-                    if not buildings.is_empty:
-                        line = line.difference(buildings.buffer(4.2))
+                    line = line.difference(front)
                     if not line.is_empty:
                         flat(line, kind, PAINT_Z, "paint")
                 u += stall_w
@@ -781,16 +787,14 @@ def paint_lots(parsed, lots, buildings_union, town, flat):
             a = local_pt(min(u, u1 - 0.3), v, ca, sa)
             b = local_pt(min(u, u1 - 0.3), v + stall_d, ca, sa)
             line = LineString([a, b]).buffer(0.055, cap_style=2).intersection(inner)
-            if not buildings.is_empty:
-                line = line.difference(buildings.buffer(4.2))
+            line = line.difference(front)
             if not line.is_empty:
                 flat(line, "white", PAINT_Z, "paint")
             # Bay edge along the aisle, kept off the pedestrian apron in front of shops.
             a = local_pt(u0 + 0.4, v + stall_d, ca, sa)
             b = local_pt(u1 - 0.4, v + stall_d, ca, sa)
             edge = LineString([a, b]).buffer(0.05, cap_style=2).intersection(inner)
-            if not buildings.is_empty:
-                edge = edge.difference(buildings.buffer(4.2))
+            edge = edge.difference(front)
             if not edge.is_empty:
                 flat(edge, "yellow", PAINT_Z, "paint")
             v += stall_d

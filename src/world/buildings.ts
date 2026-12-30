@@ -271,6 +271,28 @@ function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "
   return "plain";
 }
 
+/** Northern New Mexico, where downtown building rules ask for earth-coloured stucco, flat roofs and parapets. */
+const pueblo = () => !GETTYSBURG && LOOK === "adobe" && SITE.lat > 34.8 && SITE.lat < 37 && SITE.lon > -107 && SITE.lon < -105;
+const ADOBE = ["#b98f68", "#a97f5a", "#c49c74", "#b38763", "#bd9a78", "#a8805f", "#c7a27e"];
+const TIMBER = finish(Mat.Wood, "#6a4a31");
+
+/** Which of the two local styles, and the colours, are chosen from the building's id: no open source records them. */
+function puebloStyle(s: Solid, base: Look, h: (k: number) => number): Look {
+  const tagged = (s.part.mat || "").toLowerCase();
+  if (tagged && !/adobe|stucco|plaster/.test(tagged)) return base;
+  const wall = finish(Mat.Plaster, pick(ADOBE, h(3)));
+  const territorial = h(15) < 0.38;              // brick coping and white joinery; otherwise rounded parapets and beam ends
+  const paint = finish(Mat.Plain, territorial ? "#ebe6d9" : pick(["#6a4a31", "#7a573b", "#4f7f83", "#e4ddcc"], h(2)));
+  return {
+    ...base, wall, trim: paint, cornice: 0, shutter: undefined,
+    lintel: territorial ? "hood" : "stone", lintelFinish: territorial ? paint : TIMBER,
+    coping: territorial ? finish(Mat.Brick, "#8d4f3c") : wall,
+    vigas: !territorial && s.area > 60 && h(16) < 0.55 ? TIMBER : undefined,
+    winW: 1, winH: 1.4, shop: finish(Mat.Plain, territorial ? "#e4ddcc" : pick(["#6a4a31", "#59402c", "#4f7f83"], h(11))),
+    awning: h(12) < 0.18 ? base.awning : undefined,
+  };
+}
+
 function style(s: Solid): Look {
   const h = (k: number) => hash(s.seed, k);
   const kind = archetype(s);
@@ -301,7 +323,7 @@ function style(s: Solid): Look {
     : wood ? finish(Mat.Clapboard, sampled || pick(SIDING, h(3)))
     : finish(Mat.Plaster, sampled || plaster);
   const shutterP = region?.shutters ?? 0.45;
-  return {
+  const plain: Look = {
     wall,
     trim, door: finish(Mat.Plain, shed ? "#dedacd" : pick(DOORS, h(5))),
     shutter: !big && !shed && h(6) < shutterP ? finish(Mat.Plain, pick(["#1f2f28", "#20242a", "#3a1e1c", "#2a3b4a"], h(7))) : undefined,
@@ -311,6 +333,7 @@ function style(s: Solid): Look {
     winW: big ? 1.3 : LOOK === "clapboard" || wood ? 1.08 : 0.92, winH: big ? 1.8 : LOOK === "clapboard" || wood ? 1.78 : 1.62,
     shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (kind === "shop" || s.town || !!s.part.shop) && h(12) < 0.62) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
   };
+  return pueblo() ? puebloStyle(s, plain, h) : plain;
 }
 
 function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuilder, near: boolean, look: Look, floor: number, h: number, parapet: number, shedSize: boolean, hole: boolean): void {
@@ -387,7 +410,22 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
       else if (yb > low + 0.02) m.tri(pen.p(a, low), pen.p(b, low), pen.p(b, yb), look.wall, [a, low]);
     }
     if (look.cornice && front && from === y0) pen.cornice(low, spec?.cornice ? 0.7 : look.cornice, spec?.cornice ?? look.corniceFinish ?? look.trim);
-    else if (parapet) {
+    else if (parapet && look.coping) {
+      // A thick wall top: rounded plaster, or a brick course standing a little proud.
+      const brick = look.coping !== look.wall, t = 0.42, out = brick ? 0.07 : 0, up = brick ? 0.22 : 0.09;
+      for (let k = 0; k < line.length - 1; k++) {
+        const [a, ya] = line[k], [b, yb] = line[k + 1], f = look.coping, r = brick ? 0 : 0.1;
+        m.quad(pen.p(a, ya, out), pen.p(b, yb, out), pen.p(b, yb + up - r * 0.4, out - r), pen.p(a, ya + up - r * 0.4, out - r), f);
+        m.quad(pen.p(a, ya + up - r * 0.4, out - r), pen.p(b, yb + up - r * 0.4, out - r), pen.p(b, yb + up, -t / 2), pen.p(a, ya + up, -t / 2), f);
+        m.quad(pen.p(a, ya + up, -t / 2), pen.p(b, yb + up, -t / 2), pen.p(b, yb + up - r, -t), pen.p(a, ya + up - r, -t), f);
+        m.quad(pen.p(b, yb - parapet, -t), pen.p(a, ya - parapet, -t), pen.p(a, ya + up - r, -t), pen.p(b, yb + up - r, -t), look.wall);
+        if (brick) m.quad(pen.p(b, yb, 0), pen.p(a, ya, 0), pen.p(a, ya, out), pen.p(b, yb, out), f);
+      }
+      if (near && look.vigas && !hole && from <= part.y + 1 && len > 3) {
+        const n = Math.floor((len - 0.8) / 1.15), y = low - parapet - 0.32;
+        for (let k = 0; k <= n; k++) { const x = len / 2 + (k - n / 2) * 1.15; pen.block(x - 0.09, y, x + 0.09, y + 0.18, 0, 0.42, look.vigas); }
+      }
+    } else if (parapet) {
       const cap = look.lintelFinish ?? look.trim;
       for (let k = 0; k < line.length - 1; k++) {
         const [a, ya] = line[k], [b, yb] = line[k + 1];
@@ -408,7 +446,7 @@ function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
   const h = part.e - floor;
   const flat = part.t === "flat" || (part.t === "shed" && Math.abs(part.r - part.e) < 1.6);
   const shedSize = s.area < 50 && h < 4;
-  const parapet = flat && !shedSize ? s.hero?.parapet ?? (LOOK === "adobe" ? 0.42 : 0.3) : 0;
+  const parapet = flat && !shedSize ? s.hero?.parapet ?? (look.coping ? 0.55 : LOOK === "adobe" ? 0.42 : 0.3) : 0;
   const overhang = flat ? 0 : s.town ? 0.22 : 0.38;
   const roofCol = rgb(`#${part.rc ?? (LOOK === "adobe" ? "c4a882" : "6b6b6b")}`);
   const roofMat = (part.rm || "").toLowerCase();

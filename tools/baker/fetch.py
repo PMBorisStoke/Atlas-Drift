@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import requests
 
-UA = "AtlasDriftBaker/1.0 (offline town baker; https://github.com/PMBorisStoke/Atlas-Drift)"
+UA = "Mozilla/5.0 (compatible; offline-map-baker/1.0)"
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = UA
 
@@ -29,7 +31,7 @@ EPT_INDEX = "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundar
 def get(url: str, **kw) -> requests.Response:
     timeout = kw.pop("timeout", 90)
     last = None
-    for i in range(5):
+    for i in range(kw.pop("tries", 5)):
         try:
             r = SESSION.get(url, timeout=timeout, **kw)
             if r.status_code in (429, 500, 502, 503, 504):
@@ -87,6 +89,13 @@ def download(url: str, path: str) -> str:
     if os.path.exists(path) and os.path.getsize(path) > 100:
         return path
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    size = 0
+    if "rockyweb.usgs.gov" in url:
+        head = SESSION.head(url, timeout=60)
+        if head.ok and head.headers.get("Accept-Ranges") == "bytes":
+            size = int(head.headers.get("Content-Length") or 0)
+    if size > 4 << 20:
+        return download_parts(url, path, size)
     tmp = path + ".part"
     r = get(url, timeout=180, stream=True)
     with open(tmp, "wb") as f:
@@ -94,6 +103,62 @@ def download(url: str, path: str) -> str:
             f.write(chunk)
     os.replace(tmp, path)
     return path
+
+
+def download_parts(url: str, path: str, size: int, step=4 << 20, workers=8) -> str:
+    """rockyweb is slow per connection, so fetch the file in pieces. Pieces survive a restart."""
+    folder = path + ".parts"
+    os.makedirs(folder, exist_ok=True)
+
+    def piece(a: int) -> str:
+        b = min(size, a + step) - 1
+        p = os.path.join(folder, str(a))
+        if not (os.path.exists(p) and os.path.getsize(p) == b - a + 1):
+            r = get(url, timeout=180, headers={"Range": f"bytes={a}-{b}"})
+            if r.status_code != 206 or len(r.content) != b - a + 1:
+                raise RuntimeError(f"bad piece {a} of {url}: {r.status_code}, {len(r.content)} bytes")
+            with open(p + ".tmp", "wb") as f:
+                f.write(r.content)
+            os.replace(p + ".tmp", p)
+        return p
+
+    with ThreadPoolExecutor(workers) as pool:
+        pieces = list(pool.map(piece, range(0, size, step)))
+    with open(path + ".part", "wb") as out:
+        for p in pieces:
+            with open(p, "rb") as f:
+                shutil.copyfileobj(f, out)
+    os.replace(path + ".part", path)
+    shutil.rmtree(folder)
+    return path
+
+
+def pick_lidar(items: list, west: float, south: float, east: float, north: float) -> list:
+    """Every tile of the newest survey that covers the whole area (or, failing that, the most of it)."""
+    n = 40
+    surveys: dict[str, dict] = {}
+    for it in items:
+        url = it.get("downloadLazURL") or it.get("downloadURL") or ""
+        bb = it.get("boundingBox") or {}
+        if not url.lower().endswith((".laz", ".las")) or not bb:
+            continue
+        x0, y0, x1, y1 = (float(bb[k]) for k in ("minX", "minY", "maxX", "maxY"))
+        if x0 >= east or x1 <= west or y0 >= north or y1 <= south:
+            continue
+        s = surveys.setdefault(url.rsplit("/", 1)[0], {"date": "", "tiles": {}, "seen": set()})
+        s["date"] = max(s["date"], it.get("publicationDate") or "")
+        s["tiles"][url] = it
+        for i in range(n):
+            lon = west + (east - west) * (i + 0.5) / n
+            for j in range(n):
+                lat = south + (north - south) * (j + 0.5) / n
+                if x0 <= lon <= x1 and y0 <= lat <= y1:
+                    s["seen"].add((i, j))
+    if not surveys:
+        return []
+    best = max(surveys.values(), key=lambda s: (min(len(s["seen"]) / n**2, 0.97), s["date"]))
+    print("lidar survey", best["date"], len(best["tiles"]), "tiles, covers", round(100 * len(best["seen"]) / n**2), "%")
+    return list(best["tiles"])
 
 
 def overpass(south: float, west: float, north: float, east: float, cache: str) -> dict:
@@ -245,19 +310,7 @@ def fetch_lidar(west: float, south: float, east: float, north: float, cache: str
     except Exception as e:
         print("TNM LPC lookup failed:", e)
         items = []
-    # Prefer the newest project; keep tiles that intersect the bbox.
-    items = sorted(items, key=lambda i: i.get("publicationDate") or "", reverse=True)
-    seen_proj = None
-    for it in items:
-        title = it.get("title") or ""
-        proj = title.rsplit(" ", 1)[0]
-        if seen_proj is None:
-            seen_proj = proj
-        if proj != seen_proj:
-            continue
-        url = it.get("downloadLazURL") or it.get("downloadURL") or ""
-        if not url.lower().endswith(".laz") and not url.lower().endswith(".las"):
-            continue
+    for url in pick_lidar(items, west, south, east, north):
         path = os.path.join(folder, os.path.basename(url))
         try:
             download(url, path)
@@ -265,8 +318,6 @@ def fetch_lidar(west: float, south: float, east: float, north: float, cache: str
             print("lidar", os.path.basename(path), os.path.getsize(path) // 1024, "KB")
         except Exception as e:
             print("lidar download failed", url, e)
-        if len(paths) >= 2:
-            break
     if paths:
         return paths
     # Entwine fallback: download ept.json only; the baker samples nodes later if needed.

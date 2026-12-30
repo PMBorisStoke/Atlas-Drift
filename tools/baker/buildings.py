@@ -2,14 +2,38 @@
 from __future__ import annotations
 
 import json
+import os
+from multiprocessing import get_context
 
 import numpy as np
 import shapely
+from scipy import ndimage as ndi
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 
 import frame, grid
 from osm import DRIVE
+
+
+_split = None                                  # set just before the worker processes are forked
+
+
+def _run_split(b):
+    return _split(b)
+
+
+def cut(g, ang, axis, at):
+    ca, sa = np.cos(ang), np.sin(ang)
+    d = np.array([ca, sa]) if axis == 0 else np.array([-sa, ca])
+    e = np.array([-d[1], d[0]])
+    c = d * at
+    big = 2000
+    half = Polygon([c - e * big, c + e * big, c + e * big + d * big, c - e * big + d * big])
+    return g.difference(half), g.intersection(half)
+
+
+def solid(g):
+    return g.geom_type == "Polygon" and g.area > 14 and g.buffer(-1.1).area > 0.22 * g.area
 
 
 def fit_all(parsed, H, P, out_dir):
@@ -51,7 +75,7 @@ def fit_all(parsed, H, P, out_dir):
 
     def points(g):
         if pts is None:
-            return np.zeros((0, 4))
+            return np.zeros((0, 5))
         x0, z0, x1, z1 = g.bounds
         a, b = np.searchsorted(pts["xs"], [np.floor(x0), np.floor(x1) + 1])
         q = pts["P"][a:b]
@@ -73,13 +97,20 @@ def fit_all(parsed, H, P, out_dir):
         V = R @ [-sa, ca]
         u0, u1, v0, v1 = U.min(), U.max(), V.min(), V.max()
         base = float(grid.sample(H, R[:, 0], R[:, 1]).min())
-        q = points(g.buffer(-0.35))
+        near = b.get("pts")
+        inner = g.buffer(-0.35)
+        q = points(inner) if near is None else near[shapely.contains_xy(inner, near[:, 0], near[:, 1])]
         q = q[q[:, 2] > base + 2] if len(q) else q
         # Trees over the roof: skip returns classified as vegetation when we have classes.
         if len(q) and q.shape[1] > 3:
             roofish = q[(q[:, 3] != 3) & (q[:, 3] != 4) & (q[:, 3] != 5)]
             if len(roofish) >= max(10, 0.2 * len(q)):
                 q = roofish
+            smooth = q[q[:, 4] < 0.35]
+            if len(smooth) >= max(10, 0.2 * len(q)):
+                q = smooth
+            elif g.area < 400 and np.percentile(q[:, 2], 90) > base + 9:
+                q = q[:0]                              # nothing but tree to be seen
         out = dict(a=ang, base=base)
 
         def typical():
@@ -164,36 +195,60 @@ def fit_all(parsed, H, P, out_dir):
             return typical()
         d["e"] = float(max(d["e"], base + 2.2))
         d["r"] = float(max(d["r"], base + 2.2))
-        house = b.get("cls") in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes", None) and g.area < 700 and (b.get("n") or 0) < 3
-        tagged_flat = bool(b.get("roof_tagged")) and str(b.get("roof_shape") or "").lower() in ("flat", "skillion")
-        if (not house) and (g.area > 220 or d["r"] > base + 8.4) and d.get("t") in ("hip", "gable") and d["r"] - d["e"] > 3.2:
-            d = dict(t="flat", e=float(max(d["e"], d["r"] - 0.4)), r=float(max(d["e"], d["r"] - 0.4)))
-        if house and not tagged_flat and d.get("t") in ("flat", "shed"):
-            d = typical()
-            if d.get("t") in ("flat", "shed"):
-                d = dict(d, t="gable", m=0.5, e=base + max(2.6, (d.get("e") or base + 3) - 1.8), r=base + max(4.6, d.get("r") or base + 4.6))
+        # The survey saw this roof, so its form and height stand; type and tags only guess where it did not.
         out |= d
-        shape = (b.get("roof_shape") or "").lower()
-        if b.get("roof_tagged") and shape in ("flat", "skillion", "gabled", "gable", "hip", "hipped", "pyramidal", "half_hipped"):
-            tagged = typical()
-            out.update({k: tagged[k] for k in ("t", "e", "r", "ax", "m") if k in tagged})
-            out["e"] = float(max(out["e"], base + 2.2))
-            out["r"] = float(max(out["r"], out["e"]))
-        elif house and not tagged_flat and out.get("t") in ("flat", "shed"):
-            pitched = typical()
-            if pitched.get("t") in ("flat", "shed"):
-                pitched = dict(pitched, t="gable", m=0.5, e=base + 3.1, r=base + 5.2)
-            out.update({k: pitched[k] for k in ("t", "e", "r", "ax", "m") if k in pitched})
-        if house and not tagged_flat:
-            if out.get("t") in ("flat", "shed"):
-                out["t"] = "gable"
-            out["e"] = float(max(out.get("e") or base + 2.6, base + 2.4))
-            out["r"] = float(max(out.get("r") or 0, out["e"] + 1.6))
-        out["lidar"] = round(float(s), 2)
+        out["lidar"] = max(0.01, round(float(s), 2))
         return out
 
+    def split(b, depth=0):
+        """A building with wings or a stepped roof is cut along its own axes wherever two simpler roofs fit clearly better."""
+        f = fit(b)
+        whole = b | f
+        if depth >= 4 or b.get("min_h") or not f["lidar"] or f["lidar"] < 0.24 or b["g"].area < 45:
+            return [whole]
+        # Candidate cuts only need this building's own points, and not all of a big one's.
+        near = points(b["g"])
+        near = near[:: max(1, len(near) // 3000)]
+        R = np.array(b["g"].exterior.coords)
+        best = (f["lidar"] - (0.05 if depth else 0.06), None)
+        lines = []
+        for axis, d in enumerate(([np.cos(f["a"]), np.sin(f["a"])], [-np.sin(f["a"]), np.cos(f["a"])])):
+            t = R @ d
+            lines += [(axis, x) for x in np.arange(t.min() + 2, t.max() - 2, max(1.0, np.ptp(t) / 22))]
+            lines += [(axis, x) for x in np.unique(np.round(t, 1)) if t.min() + 2 < x < t.max() - 2]
+        for axis, x in lines:
+            parts = cut(b["g"], f["a"], axis, x)
+            if not all(solid(q) for q in parts):
+                continue
+            fs = [fit(b | {"g": q, "pts": near}) for q in parts]
+            if not all(k["lidar"] for k in fs):
+                continue
+            w = np.array([q.area for q in parts])
+            got = (w * [k["lidar"] for k in fs]).sum() / w.sum()
+            if got < best[0]:
+                best = (got, parts)
+        if best[1] is None:
+            return [whole]
+        return [r for q in best[1] for r in split(b | {"g": shapely.geometry.polygon.orient(q.buffer(0), 1)}, depth + 1)]
+
+    global _split
+    _split = split
+    with get_context("fork").Pool(min(4, os.cpu_count() or 1)) as pool:
+        whole_b = B
+        B = []
+        for src, parts in zip(whole_b, pool.map(_run_split, whole_b, chunksize=4)):
+            if src.get("gx") is not None and len(parts) > 1:     # the driveway meets one wing only
+                at = Point(float(src["gx"]), float(src["gz"]))
+                own = min(parts, key=lambda q: q["g"].exterior.distance(at))
+                for q in parts:
+                    if q is not own:
+                        q["gw"] = q["ga"] = q["da"] = q["gx"] = q["gz"] = None
+            B.extend(parts)
+    print(len(B), "roof parts")
+
     for b in B:
-        b.update(fit(b))
+        if b.get("lidar"):
+            continue
         retail = (b.get("cls") or "") in ("retail", "commercial", "supermarket") or b.get("shop") or b.get("storefront")
         rise = float(b.get("e") or b["base"]) - float(b["base"])
         if retail and (b.get("n") or 0) < 2 and not (b.get("h") and b["h"] >= 7) and rise >= 7:
@@ -381,7 +436,7 @@ def fit_all(parsed, H, P, out_dir):
         if b.get("roof_tagged") and str(b.get("roof_shape") or "").lower() in ("flat", "skillion"):
             o["rf"] = 1
         house = (b.get("cls") or "yes") in ("house", "detached", "residential", "bungalow", "semidetached_house", "terrace", "yes") and b["g"].area < 700 and (b.get("n") or 0) < 3 and (o["e"] - o["y"]) < 9.2
-        if house and not o.get("rf"):
+        if house and not o.get("rf") and not b.get("lidar"):
             if o.get("t") in ("flat", "shed"):
                 o["t"] = "gable"
             o["r"] = round(max(float(o["r"]), float(o["e"]) + 1.6), 2)
@@ -413,9 +468,25 @@ def snap_garage(ring, gx, gz, door_at):
     return wall, garage_at, door, px, pz
 
 
+def roughness(P):
+    """How sharply the highest surface bends around each point. A roof is made of planes, a tree crown is not."""
+    x0, z0 = np.floor(P[:, 0].min()), np.floor(P[:, 1].min())
+    i, j = (P[:, 1] - z0).astype(int), (P[:, 0] - x0).astype(int)
+    a = np.full((i.max() + 1, j.max() + 1), -np.inf)
+    np.maximum.at(a, (i, j), P[:, 2])
+    gap = ~np.isfinite(a)
+    if gap.any():
+        a = a[tuple(ndi.distance_transform_edt(gap, return_distances=False, return_indices=True))]
+    bend = np.zeros_like(a)
+    bend[1:-1] = np.abs(a[2:] + a[:-2] - 2 * a[1:-1])
+    bend[:, 1:-1] = np.maximum(bend[:, 1:-1], np.abs(a[:, 2:] + a[:, :-2] - 2 * a[:, 1:-1]))
+    return ndi.median_filter(bend, 3)[i, j]
+
+
 def index_points(P):
     if P is None or len(P) == 0:
         return None
+    P = np.column_stack([P[:, :4], roughness(P)])
     order = np.lexsort((P[:, 1], np.floor(P[:, 0])))
     P = P[order]
     return {"P": P, "xs": np.floor(P[:, 0])}

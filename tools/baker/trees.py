@@ -25,7 +25,7 @@ def bake(H, P, buildings, parsed, town, out_dir, cache=None, bbox=None, lat=0.0,
     else:
         h = np.zeros(gx.shape, np.float32)
 
-    polys = [Polygon(np.array(b["p"]).reshape(-1, 2) / 100) for b in buildings]
+    polys = [Polygon(np.array(b["p"]).reshape(-1, 2) / 100).buffer(0) for b in buildings]
     bpoly = shapely.unary_union(polys) if polys else None
     tr = Affine(1, 0, grid.X0 - 0.5, 0, 1, grid.Z0 - 0.5)
     mask = rasterize([(p.buffer(3.4), 1) for p in polys], h.shape, transform=tr).astype(bool) if polys else np.zeros(h.shape, bool)

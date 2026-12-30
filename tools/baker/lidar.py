@@ -1,7 +1,7 @@
 """USGS lidar points in the local frame: x, z, height, classification."""
 from __future__ import annotations
 
-import glob
+import hashlib
 import os
 
 import laspy
@@ -13,6 +13,11 @@ import fetch, frame
 
 def load_points(cache: str, west: float, south: float, east: float, north: float, pad=40.0):
     paths = fetch.fetch_lidar(west, south, east, north, cache)
+    # Reading the tiles takes a minute; the thinned points do not change between bakes.
+    key = hashlib.sha1(repr((sorted(map(os.path.basename, paths)), west, south, east, north, frame.BASE)).encode()).hexdigest()[:12]
+    saved = os.path.join(cache, f"points-{key}.npy")
+    if os.path.exists(saved):
+        return np.load(saved)
     chunks = []
     for path in paths:
         try:
@@ -49,6 +54,7 @@ def load_points(cache: str, west: float, south: float, east: float, north: float
     P = P[(P[:, 3] != 7) & (P[:, 3] != 18)]
     P = thin(P)
     print("lidar kept", len(P), "half-metre samples")
+    np.save(saved, P)
     return P
 
 

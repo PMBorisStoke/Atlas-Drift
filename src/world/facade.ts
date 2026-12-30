@@ -16,6 +16,9 @@ export interface Look {
   corniceFinish?: Finish;
   lintel: "stone" | "arch" | "hood" | "wood" | "none";
   lintelFinish?: Finish;
+  /** Top of a flat-roofed wall, where it isn't just a thin cap, and the roof beams that show below it. */
+  coping?: Finish;
+  vigas?: Finish;
   panes: Panes;
   winW: number;
   winH: number;

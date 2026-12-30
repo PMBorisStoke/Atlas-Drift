@@ -130,11 +130,6 @@ def sample_roofs(parsed, img, west, south, east, north):
         hexc = quantize(rgb)
         if not b.get("roof_colour"):
             b["roof_colour"] = hexc
-        if not b.get("colour"):
-            # Walls are rarely the roof colour; keep a lifted, desaturated cousin and reject near-black samples.
-            wall = np.clip(rgb * 0.35 + np.array([168, 154, 136]) * 0.65, 0, 255)
-            if float(wall @ [0.3, 0.59, 0.11]) >= 70:
-                b["wall_colour"] = quantize(wall)
 
 
 def shapely_point(x, z):
@@ -659,7 +654,7 @@ def commons_photos(lat, lon):
             "action": "query", "format": "json", "generator": "geosearch",
             "ggscoord": f"{lat}|{lon}", "ggsradius": 1000, "ggslimit": 20, "ggsnamespace": 6,
             "prop": "imageinfo|coordinates", "iiprop": "url", "iiurlwidth": 320,
-        }, timeout=30)
+        }, timeout=30, tries=1)
         pages = (r.json().get("query") or {}).get("pages") or {}
         out = []
         for p in pages.values():

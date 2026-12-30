@@ -14,7 +14,10 @@ import math
 import os
 import sys
 
-import numpy as np
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the roof fits are small and already run on every core
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
+import numpy as np  # noqa: E402
 import shapely
 from shapely.geometry import box
 
