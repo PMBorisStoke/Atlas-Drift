@@ -1,7 +1,7 @@
 import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
-import { dress, fallen, MADE, mount, outline, scheme, SHELLS } from "./made";
+import { dress, fallen, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
 import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
 import { bigBook, book, cuts, deckNear, land as height } from "./bridges";
@@ -226,6 +226,7 @@ async function make(x: number, y: number): Promise<Place> {
     cx /= 3 * area; cz /= 3 * area;
     if (piece && SHELLS[String(q.tags.building_id)] || instead.has(String(q.tags.id)) || instead.has(String(q.tags.id).slice(0, 8)) || instead.has(String(q.tags.building_id))) continue;
     dress(q.tags);
+    if (country === "ES") granada(q.tags, Math.abs(area) / 2, geo(cx, cz));
     if (country === "IL" || country === "PS") mount(q.tags, Math.abs(area) / 2, geo(cx, cz));
     if (home) { cx = home.cx; cz = home.cz; } // kept together, whichever square they lie in
     if (KNOWN[String(q.tags.id)]) Object.assign(q.tags, KNOWN[String(q.tags.id)]);
@@ -246,7 +247,7 @@ async function make(x: number, y: number): Promise<Place> {
     const tall = Number(t.height) || Number(t.num_floors) * 3.6 || 0, m2 = Math.abs(area) / 2, rs = String(t.roof_shape ?? "flat");
     const plinth = abroad && piece && tall > 0 && tall < 10 && (!!scheme(...geo(cx, cz)) || (peak.get(String(q.tags.building_id)) ?? 0) > tall * 1.9); // the terrace a hall stands on
     const broad = abroad && !t.statue && !plinth && m2 > 120 && !(Number(t.min_height) > 3) && !/dome|onion|cone|spire|pyramid|round/.test(rs) && !SHELLS[String(t.id)] && !(tall > 0 && tall - (Number(t.min_height) || 0) < 3 && piece) && !(m2 < 460 && (tall > Math.sqrt(m2) * 2.4 || disc(ring, m2))); // big enough for windows and stonework
-    const solid = !!t.statue || !!t.form || plinth || !!SHELLS[String(t.id)] || abroad && piece && tall > 0 && tall - (Number(t.min_height) || 0) < 3 || abroad && m2 < 460 && (tall > 12 && disc(ring, m2) || tall > 25 && tall > Math.sqrt(m2) * 2.4 && /religious|entertainment|tower|church|cathedral|monument|castle|mosque/.test(String(t.class || t.subtype))) || !broad && (piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire|pyramid/.test(rs) && /monument|memorial|tower/.test(String(t.class)) || !piece && /pyramid|cone|spire/.test(rs) && tall > 25 && tall > Math.sqrt(m2) * 4 || !piece && /pyramid|cone|dome|onion/.test(rs) && tall > 4 && Number(t.roof_height) > tall * 0.7 || !piece && Number(t.roof_height) > 0 && rs !== "flat" && /mosque|shrine|temple|religious|church|cathedral/.test(String(t.class ?? t.subtype)));
+    const solid = !!t.statue || !!t.battlements || !!t.form || plinth || !!SHELLS[String(t.id)] || abroad && piece && tall > 0 && tall - (Number(t.min_height) || 0) < 3 || abroad && m2 < 460 && (tall > 12 && disc(ring, m2) || tall > 25 && tall > Math.sqrt(m2) * 2.4 && /religious|entertainment|tower|church|cathedral|monument|castle|mosque/.test(String(t.class || t.subtype))) || !broad && (piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire|pyramid/.test(rs) && /monument|memorial|tower/.test(String(t.class)) || !piece && /pyramid|cone|spire/.test(rs) && tall > 25 && tall > Math.sqrt(m2) * 4 || !piece && /pyramid|cone|dome|onion/.test(rs) && tall > 4 && Number(t.roof_height) > tall * 0.7 || !piece && Number(t.roof_height) > 0 && rs !== "flat" && /mosque|shrine|temple|religious|church|cathedral/.test(String(t.class ?? t.subtype)));
     houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: english(t), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, yards: yards.length ? yards : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
   }
 
@@ -263,11 +264,13 @@ async function make(x: number, y: number): Promise<Place> {
   const walls: Wall[] = [], great: Float64Array[] = [];
   for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class))) {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), kind = q.tags.class === "city_wall" ? "city" : q.tags.class === "hedge" ? "hedge" : q.tags.class === "retaining_wall" ? "retain" : "wall", hex = t["barrier:colour"] ?? t.colour ?? "";
-    const h = parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
+    const h = LOW[String(q.tags.id).slice(0, 8)] || parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
     // The Great Wall is walked along its top.
     if (kind === "city" && country === "CN" && /imperial_chinese|长城/.test(`${q.tags.source_tags} ${q.tags["@name"]}`)) { for (const p of q.parts) great.push(deep(p)); continue; }
     for (const p of q.parts) walls.push({ line: deep(p), kind, h: Math.min(40, h || (kind === "city" ? 10 : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
   }
+  // The outline of the Alhambra is its ring of walls.
+  if (country === "ES") for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags["@name"] === "Alhambra") { const l = deep(q.parts[0]); walls.push({ line: Float64Array.from([...l, l[0], l[1]]), kind: "city", h: 9, thick: 1.6, rgb: "b98660", smooth: true }); }
   if (great.length) await rampart(great, houses, roads, size, (a, b) => height((x + a / size) / n, (y + b / size) / n, Z));
   // Ruins: what is left of the walls, with a way in, and rows of columns where some still stand.
   for (const r of ruins) {
@@ -433,6 +436,8 @@ function brush(m: Uint8Array, l: Float64Array, s: number, half: number, v: numbe
 
 const TINT = 128;
 /** Published facts about landmarks that the map leaves out. Colours and heights only. */
+/** Walls to sit on, which the map gives no height for: the rim of the Trevi Fountain and the terrace of San Nicolás in Granada. */
+const LOW: Record<string, number> = { "13562e61": 0.55, "375e0005": 0.5 };
 const KNOWN: Record<string, Tags> = {
   // Lantern of the Basilica of the Annunciation, Nazareth.
   "26b0555c-2ba6-3f1c-940f-60e3260c10dd": { height: 55, min_height: 17, roof_shape: "cone", roof_height: 30, roof_color: "#b9b6ac", facade_color: "#cfc6b0" },
@@ -450,6 +455,8 @@ const KNOWN: Record<string, Tags> = {
   // Karnak: the two great gate towers in front.
   "dfdcbc06-aec8-4370-94b7-e14b9cc1d94f": { height: 30, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
   "37bfa0cf-ab30-47a4-bc30-5e649cfc9ff1": { height: 24, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
+  // The palace behind the Trevi Fountain.
+  "ceba58bb-79fb-4b89-bc54-1c8409ad2d6e": { height: 20.4, num_floors: 0, class: "palace", facade_color: "#d8cbb0", facade_material: "stucco", roof_color: "#a5704f" },
   // Neuschwanstein: slate cones on its two round towers.
   "0852cc13-6a0d-3821-9cb8-fef037f3fae6": { roof_shape: "cone", roof_color: "#59646a" },
   "4d296ccf-ef8f-33e5-861e-b4fe2881dd63": { roof_shape: "cone", roof_color: "#59646a" },

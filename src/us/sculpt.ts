@@ -56,6 +56,15 @@ export function sculpt(m: Sink, b: House, ring: P2[], low: number): void {
   }
   const lid = (y: number, up: boolean, c: V) => { const base = p.map(([x, z]) => put(x, y, z, [0, up ? 1 : -1, 0], c)), e = ears(p); for (let i = 0; i < e.length; i += 3) if (up) tri(base[e[i]], base[e[i + 2]], base[e[i + 1]]); else tri(base[e[i]], base[e[i + 1]], base[e[i + 2]]); };
   if (b.min) lid(y0, false, wall);
+  if (flat && t.battlements) { // merlons along every edge
+    lid(top, true, roof);
+    for (let i = 0; i < n; i++) {
+      const a = p[i], c = p[(i + 1) % n], l = Math.hypot(c[0] - a[0], c[1] - a[1]), k = Math.max(1, Math.round(l / 2)), ux = (c[0] - a[0]) / (l || 1), uz = (c[1] - a[1]) / (l || 1), o = out(i);
+      if (l < 1.5) continue;
+      for (let j = 0; j < k; j++) { const s0 = (l * (j + 0.2)) / k, s1 = (l * (j + 0.8)) / k, q = [[s0, 0], [s1, 0], [s1, -0.5], [s0, -0.5]].map(([u, w]) => [a[0] + ux * u + o[0] * w, a[1] + uz * u + o[2] * w]), y1 = top + 1.1; for (let e = 0; e < 4; e++) { const f = q[e], g = q[(e + 1) % 4], nn: V = e === 0 ? o : e === 2 ? [-o[0], 0, -o[2]] : e === 1 ? [ux, 0, uz] : [-ux, 0, -uz], v = [put(f[0], top, f[1], nn, wall), put(g[0], top, g[1], nn, wall), put(g[0], y1, g[1], nn, wall), put(f[0], y1, f[1], nn, wall)]; tri(v[0], v[2], v[1]); tri(v[0], v[3], v[2]); } const v = q.map((f) => put(f[0], y1, f[1], [0, 1, 0], wall)); tri(v[0], v[2], v[1]); tri(v[0], v[3], v[2]); }
+    }
+    return;
+  }
   if (flat) { lid(top, true, roof); return; }
   if (shape === "skillion") {
     // One slope, falling the way the map says, or across the longer side; the outline may be of any form.
@@ -292,6 +301,60 @@ const FORMS: Record<string, Form> = {
       v([[-8.6, 11.8], [8.6, 11.8], [0, 16.9]], e, stone); v([[-7.2, 12.2], [7.2, 12.2], [0, 16.3]], k, linear("c4a25c")); for (const [w, col] of [[-3, "7c5a4a"], [0, "8a6248"], [3, "5b6a7c"]] as [number, string][]) v([[w - 0.8, 12.3], [w + 0.8, 12.3], [w, w ? 14.6 : 16]], f(0.18), linear(col));
       beam(m, at(-17.6, 11.8, -8.8), at(-17.6, 17.1, 0), 0.6, stone); beam(m, at(-17.6, 11.8, 8.8), at(-17.6, 17.1, 0), 0.6, stone); const g2 = linear(GOLD); beam(m, at(-17.6, 17, 0), at(-17.6, 19.4, 0), 0.2, g2); beam(m, at(-17.6, 18.7, -0.6), at(-17.6, 18.7, 0.6), 0.2, g2); }
     for (let i = 0; i < 4; i++) for (let j = -1; j <= 1; j++) { const p = at(-11 + i * 7.6, 0, j * 6.2); turned(m, p[0], p[1], p[2], [[3, 11], [3, 12.2]], stone, 16); turned(m, p[0], p[1], p[2], swell(2.95, 12.2, 1.9, 0), linear("8e9496"), 16); }
+  },
+  /** Trevi Fountain: a front of giant columns with a great niche in the middle, statues, an attic with the papal arms, and rocks and basins below. u runs along the front, w out into the square. */
+  trevi(m, b, _ring, low) {
+    const a = (Number(b.tags.turn) * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a), at = (u: number, y: number, w: number): V => [b.cx + u * ca - w * sa, low + y, b.cz + u * sa + w * ca], N: V = [-sa, 0, ca];
+    const stone = linear("e2dac8"), wall = linear("cfc4ad"), shade = linear("8d8574"), dark = linear("4d5358"), rock = linear("d2cab8"), white = linear("efeae0"), blue = linear("8fb9c4");
+    const slab = (u0: number, u1: number, y0: number, y1: number, w1: number, c: V, w0 = 0.2) => { // a block standing out from the wall
+      pane(m, (u, y) => at(u, y, w1), N, u0, u1, y0, y1, c); const L: V = [-ca, 0, -sa], R: V = [ca, 0, sa];
+      pane(m, (w, y) => at(u0, y, w), L, w0, w1, y0, y1, c); pane(m, (w, y) => at(u1, y, w), R, w0, w1, y0, y1, c); pane(m, (u, w) => at(u, y1, w), [0, 1, 0], u0, u1, w0, w1, c); pane(m, (u, w) => at(u, y0, w), [0, -1, 0], u0, u1, w0, w1, c);
+    };
+    const drum = (u: number, w: number, list: [number, number][], c: V, n = 10) => { const p = at(u, 0, w); turned(m, p[0], low, p[2], list, c, n); };
+    const figure = (u: number, y: number, w: number, h: number, c = white) => { drum(u, w, [[h * 0.17, y], [h * 0.15, y + h * 0.3], [h * 0.19, y + h * 0.62], [h * 0.17, y + h * 0.78], [h * 0.05, y + h * 0.83], [h * 0.075, y + h * 0.88], [h * 0.075, y + h * 0.95], [h * 0.03, y + h]], c, 8); const s = at(u - h * 0.17, y + h * 0.72, w), e = at(u - h * 0.27, y + h * 0.5, w + h * 0.16), t = at(u + h * 0.17, y + h * 0.72, w), g = at(u + h * 0.29, y + h * 0.62, w + h * 0.12); beam(m, s, e, h * 0.08, c); beam(m, t, g, h * 0.08, c); };
+    const W = 24.4, C = 11.6;
+    slab(-W, W, 0, 20.4, 0.35, wall); slab(-C, C, 0, 20.4, 1.5, wall);
+    slab(-W, W, 0, 4.2, 0.9, stone); slab(-C, C, 0, 4.2, 2.6, stone);
+    // Entablature over everything, broken forward in the middle.
+    for (const [u0, u1, w] of [[-W, W, 1], [-C, C, 2.6]] as const) { slab(u0, u1, 16.2, 17.5, w, stone); slab(u0, u1, 17.5, 18.9, w - 0.25, wall); slab(u0 - 0.3, u1 + 0.3, 18.9, 19.6, w + 0.55, stone); slab(u0, u1, 19.6, 20.6, w - 0.2, stone); }
+    const column = (u: number, w: number, r: number) => drum(u, w, [[r * 1.35, 4.2], [r * 1.35, 4.7], [r, 5], [r * 0.86, 14.6], [r * 1.05, 14.9], [r * 1.4, 16], [r * 1.4, 16.2]], stone, 12);
+    for (const u of [-10.4, -4.9, 4.9, 10.4]) column(u, 1.8, 0.68);
+    // Flat pilasters on the wings, and two storeys of windows between them.
+    for (const s of [-1, 1]) {
+      for (const u of [12.6, 17.9, 23.5]) { slab(u * s - 0.6, u * s + 0.6, 4.2, 14.7, 0.75, stone); slab(u * s - 0.8, u * s + 0.8, 14.7, 16.2, 0.95, stone); }
+      for (const u of [15.25, 20.7]) for (const [y0, y1, head] of [[5.6, 9, 1], [11, 14, 0]] as const) {
+        slab(u * s - 1.25, u * s + 1.25, y0 - 0.5, y0 - 0.15, 0.8, stone); slab(u * s - 1.1, u * s - 0.8, y0 - 0.15, y1 + 0.2, 0.6, stone); slab(u * s + 0.8, u * s + 1.1, y0 - 0.15, y1 + 0.2, 0.6, stone); slab(u * s - 1.35, u * s + 1.35, y1 + 0.2, y1 + 0.55, 0.9, stone);
+        pane(m, (p, y) => at(p, y, 0.42), N, u * s - 0.8, u * s + 0.8, y0 - 0.1, y1 + 0.2, dark); slab(u * s - 0.05, u * s + 0.05, y0 - 0.1, y1 + 0.2, 0.47, stone);
+        if (head) { const q = [[-1.35, y1 + 0.55], [1.35, y1 + 0.55], [0, y1 + 1.25]].map(([p, y]) => { const v = at(u * s + p, y, 0.8); return m.v(v[0], v[1], v[2], N, 2, stone[0], stone[1], stone[2]); }); m.idx.push(q[0], q[1], q[2], q[0], q[2], q[1]); }
+      }
+      // Beside the great niche: a statue in its own niche, a carved panel above it.
+      pane(m, (p, y) => at(p, y, 1.54), N, 7.65 * s - 1.05, 7.65 * s + 1.05, 5.4, 9.2, shade, 1.05); figure(7.65 * s, 5.4, 1.75, 3.9); slab(7.65 * s - 1.5, 7.65 * s + 1.5, 11.6, 14.4, 1.75, stone, 1.4); pane(m, (p, y) => at(p, y, 1.78), N, 7.65 * s - 1.2, 7.65 * s + 1.2, 11.9, 14.1, wall);
+    }
+    // The great niche, half round with a coffered head.
+    const R = 2.9, spring = 11.6, n = 12, ring = (t: number, y: number, r = R): V => at(-Math.cos(t) * r, y, 1.55 - 0), deep = (t: number, y: number, k = 1): V => at(-Math.cos(t) * R * k, y, 1.52 - Math.sin(t) * 0.001);
+    pane(m, (u, y) => at(u, y, 1.53), N, -R, R, 4.2, spring, linear("a59c88"), R); void deep;
+    for (const k of [0.8, 0.6, 0.4]) pane(m, (u, y) => at(u, y, 1.53 + (1 - k) * 0.03), N, -R * k, R * k, 4.2, spring, [0.2 + k * 0.16, 0.18 + k * 0.145, 0.14 + k * 0.115], R * k);
+    for (let i = 0; i < n; i++) { const p = (i / n) * Math.PI, q = ((i + 1) / n) * Math.PI, o = (t: number): V => { const v = ring(t, spring + Math.sin(t) * (R + 0.35), R + 0.35); return [v[0] + N[0] * 0.15, v[1], v[2] + N[2] * 0.15]; }; beam(m, o(p), o(q), 0.6, stone); }
+    for (const s of [-1, 1]) { drum(2.45 * s, 1.9, [[0.4, 4.2], [0.3, 4.6], [0.27, 10.4], [0.42, 11.2]], stone, 10); slab(2.45 * s - 0.6, 2.45 * s + 0.6, 11.2, 11.7, 2.3, stone, 1.4); }
+    // Attic with the inscription, four statues before it, the arms on top.
+    slab(-C, C, 20.6, 25.2, 1.3, wall); slab(-4.6, 4.6, 21.2, 24.4, 1.55, stone); pane(m, (u, y) => at(u, y, 1.6), N, -4.2, 4.2, 21.5, 24.1, white); for (const y of [22, 22.7, 23.4]) pane(m, (u, v) => at(u, v, 1.62), N, -3.7, 3.7, y, y + 0.22, shade);
+    slab(-C - 0.4, C + 0.4, 25.2, 25.9, 1.8, stone); for (const u of [-10.4, -4.9, 4.9, 10.4]) figure(u, 20.6, 2.1, 4.2);
+    for (const s of [-1, 1]) { slab(Math.min(5 * s, C * s), Math.max(5 * s, C * s), 25.9, 26.2, 1.4, stone, 1); slab(Math.min(5 * s, C * s), Math.max(5 * s, C * s), 27, 27.3, 1.5, stone, 0.9); for (let i = 0; i < 12; i++) drum((5.2 + i * 0.57) * s, 1.2, [[0.1, 26.2], [0.17, 26.5], [0.08, 27]], stone, 6); for (let i = 0; i < 20; i++) drum((C + 0.7 + i * 0.62) * s, 0.8, [[0.1, 20.6], [0.17, 20.95], [0.08, 21.4]], stone, 6); slab(Math.min((C + 0.4) * s, W * s), Math.max((C + 0.4) * s, W * s), 21.4, 21.7, 1, stone, 0.6); figure(3 * s, 25.9, 1.5, 4.6); }
+    drum(0, 1.4, [[1.7, 25.9], [2, 27.4], [1.7, 29], [1.1, 29.8], [1.25, 30.4], [0.7, 31.2], [0, 31.7]], stone, 12);
+    // Rocks in a wild heap along the foot, higher toward the middle, and the three broad basins the water falls through.
+    const rand = (i: number) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+    for (let i = 0; i < 120; i++) { const u = -21 + (i / 119) * 42 + rand(i) - 0.5, near = 1 - Math.min(1, Math.abs(u) / 21), out = rand(i + 400) * (3 + near * 3.4), top = (0.9 + near * 2.9) * (1 - out / 9) * (0.6 + rand(i + 200) * 0.75), r = 0.7 + rand(i + 300) * 1.3; if (Math.abs(u) < 3.4 && out > 2.2) continue; const tilt = (rand(i + 500) - 0.5) * 1.8, lean = (rand(i + 700) - 0.5) * 1.4; beam(m, at(u - tilt, -0.8, 1.2 + out - lean), at(u + tilt, Math.max(0.3, top), 1.2 + out + lean), r * 1.9, rock.map((v) => v * (0.8 + rand(i + 600) * 0.28)) as V, r * (0.5 + rand(i + 800) * 0.7)); }
+    for (const [u, w, r, y] of [[0, 4.2, 2.6, 2.5], [0, 5.8, 3.7, 1.5], [0, 7.2, 5, 0.7]]) { const p = at(u, 0, w), arc = (t: number, y1: number, k = r): V => [p[0] + (Math.cos(t) * ca - Math.sin(t) * sa) * k, low + y1, p[2] + (Math.cos(t) * sa + Math.sin(t) * ca) * k], q = 14; for (let i = 0; i < q; i++) { const t = (i / q) * Math.PI, e = ((i + 1) / q) * Math.PI; beam(m, arc(t, y), arc(e, y), 0.34, stone); const c = [arc(t, y - 0.05), arc(e, y - 0.05), arc(e, y - 1.2, r + 0.12), arc(t, y - 1.2, r + 0.12)], o: V = [Math.cos((t + e) / 2) * ca - Math.sin((t + e) / 2) * sa, 0.1, Math.cos((t + e) / 2) * sa + Math.sin((t + e) / 2) * ca], v = c.map((g) => m.v(g[0] + o[0] * 0.18, g[1], g[2] + o[2] * 0.18, o, 2, 0.62 + (i % 3) * 0.05, 0.72 + (i % 3) * 0.04, 0.76 + (i % 3) * 0.03)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]); const w0 = [arc(t, y), arc(e, y), at(u, y, w)].map((g) => m.v(g[0], g[1], g[2], [0, 1, 0], 2, blue[0], blue[1], blue[2])); m.idx.push(w0[0], w0[2], w0[1], w0[0], w0[1], w0[2]); } }
+    // Oceanus on his shell, two winged horses and the tritons who lead them.
+    drum(0, 3.2, [[1.2, 2], [2, 3.4], [2.3, 4.1], [1.6, 4.3]], stone, 12); figure(0, 4.2, 3.1, 5.8);
+    for (const s of [-1, 1]) {
+      const U = 5.2 * s, y = 2.4, w = 5.4, P = (u: number, h: number, d: number): V => at(U + u * s, y + h, w + d);
+      // Hindquarters low, chest and neck reared up, forelegs striking out, a wing swept back.
+      beam(m, P(-1.1, 0.5, -0.4), P(0.45, 1.75, 0.2), 0.95, white, 0.8); beam(m, P(0.35, 1.6, 0.2), P(0.95, 2.95, 0.5), 0.62, white, 0.34); beam(m, P(0.85, 2.9, 0.45), P(1.5, 2.45, 0.8), 0.36, white, 0.24);
+      beam(m, P(0.5, 1.4, 0.45), P(1.3, 1.7, 0.8), 0.24, white, 0.2); beam(m, P(1.3, 1.7, 0.8), P(1.45, 1.05, 0.95), 0.2, white, 0.15); beam(m, P(0.5, 1.3, 0), P(1.35, 1.15, 0.3), 0.24, white, 0.2); beam(m, P(1.35, 1.15, 0.3), P(1.3, 0.5, 0.4), 0.2, white, 0.15);
+      beam(m, P(-1.1, 0.6, -0.2), P(-1.5, -0.5, 0.1), 0.42, white, 0.3); for (const k of [0, 1, 2]) beam(m, P(0.1 - k * 0.15, 1.8, -0.15), P(-1 - k * 0.35, 3 - k * 0.45, -0.5), 0.26, white, 0.08);
+      figure(U + 2.9 * s, 2, w + 0.2, 2.9);
+    }
   },
   /** Church of Mary Magdalene: white stone and seven gilded onion domes. */
   magdalene(m, b, _ring, low) {

@@ -41,6 +41,9 @@ export const MADE: Made[] = [
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
   { id: "marienbruecke", lat: 47.55508, lon: 10.74937, name: "", clear: 26 }, // the open view from the bridge to Neuschwanstein
+  { id: "sannicolas", lat: 37.18095, lon: -3.59255, name: "", clear: 34 }, // the open terrace facing the Alhambra
+  // The front is 49 m wide and 26 m high to the top of the attic; its place is the front of the palace on the map.
+  { id: "trevi", lat: 41.901063, lon: 12.483249, name: "Trevi Fountain", form: ["trevi", 31, 4, -19.5], rgb: "e2dac8" },
   { id: "carlsbad", lat: 32.17708, lon: -104.44103, name: "Carlsbad Cavern", form: ["cavemouth", 9.5, 30, 250], rgb: "a99f8b", clear: 20 },
   { id: "eiffel", lat: 48.85826, lon: 2.2945, name: "Eiffel Tower", form: ["eiffel", 330, 125, 45], rgb: "7a6650", instead: ["930b868b-1163-4f10-b7ee-d3e3bf82bf7a"] },
   { id: "eiffel-vegas", lat: 36.112454, lon: -115.17218, name: "Eiffel Tower", form: ["eiffel", 164.6, 62, 45], rgb: "7d6a52", instead: ["c10ba3b7-d94b-460e-a7c0-bf0ff38bb651"] },
@@ -100,6 +103,19 @@ export function mount(t: Tags, area: number, [lat, lon]: [number, number]): void
   if (on && /ممر|Arkade|قناطر/.test(name)) { t.form = "arcade"; t.height = 6.4; }
   else if (/^(قبة|כיפת)/.test(name) && area < 130) { t.form = "shrine"; t.height = Math.min(11, 4 + Math.sqrt(area)); }
   else if (on && area < 130 && !t.height) t.height = 4.2;
+}
+/** Heights of the Alhambra's towers in metres. The great towers have published heights (Comares 45 with the slope below it, Vela 27, Homenaje 26); the map says ten metres for all of them. The others are set against photos. */
+const TOWERS: Record<string, number> = { "Torre de Comares": 37, "Torre de la Vela": 27, "Torre del Homenaje": 26, "Torre Quebrada": 22, "Torre de las Armas": 19, "Torre de los Picos": 20, "Torre de la Cautiva": 18, "Torre de las Infantas": 18, "Torre de las Damas": 16, "Torre del Peinador de la Reina": 20, "Torre de Siete Suelos": 14, "Torre de las Cabezas": 13, "Torre Hueca": 16 };
+/** The Alhambra: red rammed earth and brick, square towers with battlements, halls under low tiled roofs. */
+export function granada(t: Tags, area: number, [lat, lon]: [number, number]): void {
+  if (lat < 37.1745 || lat > 37.17795 || lon < -3.5938 || lon > -3.5838) return;
+  const name = String(t["@name"] ?? ""), told = String(t.facade_color ?? "");
+  if (/^(Torre|Puerta|Alcazaba)/.test(name)) { Object.assign(t, { height: TOWERS[name] ?? (name === "Alcazaba" ? 10 : 15), num_floors: 0, facade_color: "#b8875f", facade_material: "stucco", roof_color: "#b08560", battlements: /Damas|Peinador|Vino/.test(name) ? 0 : 1, class: "castle", roof_shape: "flat" }); return; }
+  if (name === "Palacio de Carlos V") { Object.assign(t, { height: 17, facade_material: "stone", facade_color: "#c9ab80", roof_color: "#a5704f" }); return; }
+  if (area < 30) return;
+  if (!told) t.facade_color = "#c79a72";
+  t.facade_material ??= "stucco"; t.roof_color = "#a86f4c"; t.height ??= t.num_floors ? Number(t.num_floors) * 3.4 + 1 : /Santa María/.test(name) ? 14 : area > 90 ? 8.5 : 6;
+  if (area > 60 && !t.roof_shape) t.roof_shape = "hipped";
 }
 export function dress(t: Tags): void {
   const d = DRESS[String(t.id).slice(0, 8)];
