@@ -4,7 +4,7 @@ import { dressed } from "../render/materials";
 import { rgb, type V3 } from "../render/mesh";
 
 export type Season = "summer" | "autumn" | "winter";
-export interface Tree { x: number; y: number; z: number; h: number; r: number; ever: boolean; kind?: number }
+export interface Tree { x: number; y: number; z: number; h: number; r: number; ever: boolean; kind?: number; /** fixed chance, for trees whose coordinates move */ s?: number }
 
 export function seasonAt(d: Date): Season {
   const n = (d.getMonth() + 1) * 100 + d.getDate();
@@ -242,6 +242,14 @@ export class Trees {
     this.centre.value.x = 1e9;
   }
 
+  /** Swaps the whole wood for another. */
+  replace(list: Tree[]): void {
+    const near = new Set<THREE.Object3D>(this.near);
+    for (const o of this.group.children.slice()) if (!near.has(o)) { this.group.remove(o); const g = (o as THREE.Mesh).geometry; for (const k of ["position", "normal", "uv"]) g.deleteAttribute(k); g.index = null; g.dispose(); }
+    this.cells.clear(); this.list.length = 0;
+    this.add(list);
+  }
+
   /** Builds the models for a season and photographs them for the distant copies. */
   setSeason(season: Season, renderer: THREE.WebGLRenderer, mild = false): void {
     if (season === this.season && mild === this.mild) return;
@@ -372,7 +380,7 @@ export class Trees {
     for (const { t, d } of found) {
       if (d >= limit) break;
       const v = variant(t);
-      m.compose(v3(t.x, t.y, t.z), q.setFromAxisAngle(up, hash(Math.round(t.x * 10), Math.round(t.z * 10)) * 6.28), v3(t.r, t.h, t.r));
+      m.compose(v3(t.x, t.y, t.z), q.setFromAxisAngle(up, (t.s ?? hash(Math.round(t.x * 10), Math.round(t.z * 10))) * 6.28), v3(t.r, t.h, t.r));
       this.near[v].setMatrixAt(n[v], m);
       this.near[v].setColorAt(n[v]++, col.setScalar(tone(t)));
     }
@@ -401,6 +409,6 @@ export class Trees {
 
 const variant = (t: Tree) => {
   const kind = t.kind ?? (t.ever ? 1 : 0);
-  return Math.floor(hash(Math.round(t.x * 7), Math.round(t.z * 7), 3) * VARIANTS) + (kind === 4 ? VARIANTS * 4 : kind === 3 ? VARIANTS * 3 : kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
+  return Math.floor((t.s ?? hash(Math.round(t.x * 7), Math.round(t.z * 7), 3)) * VARIANTS) + (kind === 4 ? VARIANTS * 4 : kind === 3 ? VARIANTS * 3 : kind === 2 ? VARIANTS * 2 : kind === 1 || t.ever ? VARIANTS : 0);
 };
-const tone = (t: Tree) => 0.82 + 0.34 * hash(Math.round(t.x * 5), Math.round(t.z * 5), 8);
+const tone = (t: Tree) => 0.82 + 0.34 * (t.s != null ? (t.s * 37) % 1 : hash(Math.round(t.x * 5), Math.round(t.z * 5), 8));

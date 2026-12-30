@@ -20,6 +20,7 @@ function print(lines: string[], ratio: number, back: string, fore: string): [num
   const wide = lines.join("").length > 24 ? 320 : lines.join("").length > 16 ? 256 : 176;
   const w = Math.round(ratio > 1 ? wide : 256 * ratio), h = Math.round(w / ratio);
   if (x + w > SIZE) { x = 0; y += row + 4; row = 0; }
+  if (y + h > SIZE) { x = y = row = 0; placed.clear(); } // full after many miles: start over the oldest signs
   ink.fillStyle = back;
   ink.fillRect(x, y, w, h);
   ink.fillStyle = fore;

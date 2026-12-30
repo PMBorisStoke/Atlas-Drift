@@ -39,7 +39,7 @@ export interface Opening {
   glass?: number; // 0 home, 1 shop, 2 never lit
 }
 
-export interface Band { y0: number; y1: number; open: Opening[]; wall?: Finish; /** projecting string course at the top of the band */ course?: number; courseFinish?: Finish }
+export interface Band { y0: number; y1: number; open: Opening[]; wall?: Finish; /** projecting string course at the top of the band */ course?: number; courseFinish?: Finish; /** a pattern of windows in place of single ones */ grid?: { mat: Mat; bays: number; rows: number } }
 
 /** Glass panes with the extra attributes the interior shader needs. */
 export class GlassBuilder {
@@ -102,6 +102,13 @@ export class WallPen {
 
   band(b: Band, look: Look): void {
     const wall = b.wall ?? look.wall;
+    if (b.grid) {
+      const i = this.m.uv.length, { bays, rows, mat } = b.grid;
+      this.rect(0, b.y0, this.len, b.y1, { mat, color: wall.color });
+      const uv = this.m.uv, y0 = b.y0;
+      for (let k = i; k < uv.length; k += 2) { uv[k] = (uv[k] / this.len) * bays; uv[k + 1] = ((uv[k + 1] - y0) / (b.y1 - y0)) * rows; }
+      return;
+    }
     const open = b.open.filter((q) => q.at - q.w / 2 > 0.05 && q.at + q.w / 2 < this.len - 0.05).sort((a, c) => a.at - c.at);
     if (!this.near) {
       this.rect(0, b.y0, this.len, b.y1, wall);

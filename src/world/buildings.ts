@@ -43,16 +43,28 @@ export function setBuildingLook(gettysburg: boolean, look: typeof LOOK = "mixed"
   else Object.assign(KNOWN, HEROES, CHAMBERSBURG, LANDMARKS);
 }
 const CHUNK = 128;
+const TOWER: Record<string, Mat> = { punched: Mat.Punched, ribbon: Mat.Ribbon, curtain: Mat.Curtain };
 /** Past this the haze has swallowed all but the largest roofs. */
 const HAZE = 2000;
 const NEAR = matchMedia("(pointer: coarse)").matches ? 55 : 85;
+
+let WALL: THREE.Material | null = null, GLASS: THREE.Material | null = null;
 
 export class Buildings {
   readonly group = new THREE.Group();
   readonly solids: Solid[] = [];
   private chunks: { x: number; z: number; r: number; solids: Solid[]; far?: THREE.Group; near?: THREE.Group }[] = [];
-  private wall = surfaceMaterial();
-  private glass = glassMaterial();
+  private wall = WALL ??= surfaceMaterial();
+  private glass = GLASS ??= glassMaterial();
+
+  /** Gives everything back; used for places left behind. */
+  free(): void {
+    this.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+    this.group.clear();
+    this.chunks = [];
+  }
+  /** Whether all that is close has been drawn. */
+  done(x: number, z: number): boolean { return this.chunks.every((c) => c.near || c.far && Math.hypot(c.x - x, c.z - z) - c.r >= NEAR); }
 
   addTile(parts: Part[]): Solid[] {
     // Where the real massing is known from photos it replaces the shapes fitted to the lidar.
@@ -267,6 +279,7 @@ const pick = <T,>(list: T[], h: number): T => list[Math.floor(h * list.length) %
 
 function archetype(s: Solid): "shop" | "fuel" | "house" | "block" | "church" | "warehouse" | "plain" {
   if (s.part.dw != null && !GETTYSBURG) return "house";
+  if (!GETTYSBURG && TOWER[s.part.win ?? ""]) return "block";
   const c = s.part.c ?? "", a = s.part.amenity ?? "";
   if (c === "roof" || a === "fuel") return "fuel";
   if (c === "church" || a === "place_of_worship") return "church";
@@ -556,6 +569,14 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   /** How far the ground at this wall stands above the floor inside; negative where the land falls away. */
   const up = ground - y;
   const kind = GETTYSBURG ? "plain" : archetype(s);
+  if (!GETTYSBURG && TOWER[s.part.win ?? ""] && len > 2.4) {
+    const deep = body - y, storeys = Math.max(2, s.part.n && Math.abs(deep / s.part.n - 3.6) < 1.1 ? s.part.n : Math.round(deep / 3.5)), first = deep > 22 ? 4.6 : 3.9, open: Opening[] = [];
+    if (front && len > 4) {
+      const n = Math.max(1, Math.round(len / 6.5)), u = len / n, d = Math.floor(hash(s.seed, 21) * n);
+      for (let k = 0; k < n; k++) open.push(k === d ? { at: (k + 0.5) * u, sill: 0.05, w: Math.min(2.6, u - 1), h: 2.9, kind: "door", glass: 1 } : { at: (k + 0.5) * u, sill: 0.45, w: u - 0.9, h: first - 1.35, kind: "shop" });
+    }
+    return [{ y0: y, y1: y + first, open }, { y0: y + first, y1: body - 0.4, open: [], grid: { mat: TOWER[s.part.win!], bays: Math.max(1, Math.round(len / (s.part.win === "punched" ? 2.5 : 1.6))), rows: storeys - 1 } }];
+  }
   if (shedSize) {
     const garage = Math.abs(up) < 0.4 && len > 2.8 && s.area > 16 && hash(s.seed, 40) < 0.7 && seed < 0.4;
     return [{ y0: y, y1: body, open: garage ? [{ at: len / 2, sill: Math.max(0, up), w: Math.min(len - 0.7, len > 5.4 ? 4.8 : 2.5), h: Math.min(2.1, body - y - 0.25), kind: "garage" }] : len > 2 && seed > 0.7 && up > -0.4 && up < 0.5 ? [{ at: len / 2, sill: Math.max(0, up), w: 0.9, h: 2, kind: "door" }] : [] }];
