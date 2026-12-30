@@ -1,3 +1,4 @@
+import { opened } from "./arches";
 /**
  * Reads the whole world from public open data, one square of about two kilometres at a time:
  * Overture Maps for streets, buildings, places, water and street furniture; AWS Terrain Tiles for the ground's height;
@@ -140,7 +141,7 @@ function layers(b: Uint8Array): Layer[] {
   const out: Layer[] = [], r = new Reader(b);
   while (r.i < b.length) {
     if (r.int() >> 3 !== 3) { const n = r.int(); r.i += n; continue; }
-    const end = r.int() + r.i, keys: string[] = [], vals: (string | number | boolean)[] = [], spans: [number, number][] = [];
+    const end = r.int() + r.i, keys: string[] = [], vals: (string | number | boolean)[] = [], raw: ([number, number] | null)[] = [], spans: [number, number][] = [];
     let name = "", ext = 4096;
     while (r.i < end) {
       const w = r.int(), f = w >> 3;
@@ -151,7 +152,9 @@ function layers(b: Uint8Array): Layer[] {
       else if (f === 2) spans.push([s, s + n]);
       else if (f === 4) {
         const t = r.int() >> 3, v = new DataView(b.buffer, b.byteOffset);
-        vals.push(t === 1 ? (() => { const g = r.int(); return utf.decode(b.subarray(r.i, r.i + g)); })() : t === 2 ? v.getFloat32(r.i, true) : t === 3 ? v.getFloat64(r.i, true) : t === 7 ? !!r.int() : t === 6 ? (() => { const g = r.int(); return g % 2 ? -(g + 1) / 2 : g / 2; })() : r.int());
+        // Words are read only once something asks for them: most are lists of sources that nobody does.
+        raw.push(t === 1 ? (() => { const g = r.int(); return [r.i, r.i + g] as [number, number]; })() : null);
+        vals.push(t === 1 ? "" : t === 2 ? v.getFloat32(r.i, true) : t === 3 ? v.getFloat64(r.i, true) : t === 7 ? !!r.int() : t === 6 ? (() => { const g = r.int(); return g % 2 ? -(g + 1) / 2 : g / 2; })() : r.int());
       }
       r.i = s + n;
     }
@@ -162,7 +165,7 @@ function layers(b: Uint8Array): Layer[] {
         const w = r.int(), f = w >> 3;
         if (!(w & 7)) { const v = r.int(); if (f === 3) o.type = v; continue; }
         const stop = r.int() + r.i;
-        if (f === 2) while (r.i < stop) { const k = keys[r.int()], v = vals[r.int()]; if (k !== "sources") o.tags[k] = v; }
+        if (f === 2) while (r.i < stop) { const k = keys[r.int()], q = r.int(); if (k === "sources") continue; const w2 = raw[q]; if (w2) { vals[q] = utf.decode(b.subarray(w2[0], w2[1])); raw[q] = null; } o.tags[k] = vals[q]; }
         else if (f === 4) {
           let x = 0, y = 0, cur: number[] = [];
           const flush = () => { if (cur.length) o.parts.push(Float64Array.from(cur)); cur = []; };
@@ -190,6 +193,8 @@ function layers(b: Uint8Array): Layer[] {
 
 // --- Pictures -----------------------------------------------------------------------------------------------------
 
+/** Share of a picture that is pure black. */
+async function black(b: ArrayBuffer): Promise<number> { const d = (await pixels(b, 64)).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 9) n++; return n / 4096; }
 async function pixels(b: ArrayBuffer, w?: number): Promise<ImageData> {
   const img = await createImageBitmap(new Blob([b]), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
   const c = new OffscreenCanvas(w ?? img.width, w ?? img.height), g = c.getContext("2d", { willReadFrequently: true })!;
@@ -328,7 +333,7 @@ function survey(z: number, x: number, y: number): Promise<Float32Array> {
     heights.set(k, p = kept(`dem/${k}`, () => pull(`${HEIGHTS}/${k}.png`, 12000)).then((b) => pixels(b!)).then(({ data: d }) => {
       const h = new Float32Array(65536);
       for (let i = 0; i < 65536; i++) h[i] = d[i * 4] * 256 + d[i * 4 + 1] + d[i * 4 + 2] / 256 - 32768;
-      return h;
+      return z > 12 ? opened(h, z, x, y) : h;
     }));
     p.catch(() => heights.delete(k));
     if (heights.size > 60) heights.delete(heights.keys().next().value!);
@@ -337,6 +342,7 @@ function survey(z: number, x: number, y: number): Promise<Float32Array> {
 }
 
 /** The aerial over a square, in colour and with near infrared, where green leaves shine. */
+let lame = 0; // how often the second service has left us waiting
 export async function aerial(z: number, x: number, y: number, size: number, land: string): Promise<{ rgb: ImageData; nir: ImageData | null } | null> {
   if (land !== "US") {
     const from = PHOTOS[land];
@@ -346,9 +352,19 @@ export async function aerial(z: number, x: number, y: number, size: number, land
   }
   const s = EARTH / 2 ** z, w = -EARTH / 2 + x * s, n = EARTH / 2 - y * s;
   const q = `?bbox=${w},${n - s},${w + s},${n}&bboxSR=3857&imageSR=3857&size=${size},${size}&format=jpg&compressionQuality=60&f=image`;
-  const get = (key: string, more: string) => kept(`naip/${key}/${z}/${x}/${y}/${size}`, () => pull(NAIP + q + more, 9000).then(jpeg).catch(() => pull(NAIP2 + q + more, 9000).then(jpeg)));
+  const get = (key: string, more: string) => kept(`naip/${key}/${z}/${x}/${y}/${size}/b`, async () => {
+    // Either service now and then answers with a black picture instead of an error. Neither covers Alaska and Hawaii.
+    let least = 0.5, best: ArrayBuffer | null = null, blank = 0, last: unknown;
+    for (const from of [NAIP, NAIP2]) {
+      if (from === NAIP2 && lame > 1) break;
+      try { const b = jpeg(await pull(from + q + more, from === NAIP ? 9000 : 5000)), k = await black(b); if (from === NAIP2) lame = 0; if (k < 0.02) return b; blank++; if (k < least) { least = k; best = b; } } catch (e) { last = e; if (from === NAIP2) lame++; }
+    }
+    if (!best && !blank) throw last;
+    return best;
+  });
   const [a, b] = await Promise.all([get("rgb", ""), get("nir3", "&bandIds=3,3,3").catch(() => null)].map((p) => p.catch(() => null)));
-  if (!a) return null;
+  // The whole of Arizona is blank there. The ready-made squares of the national map are half as sharp, but quick.
+  if (!a) { const m = await mosaic("US/rgb", `${PLAIN}/{z}/{y}/{x}`, z, x, y, 2, size).catch(() => null); return m && { rgb: m, nir: null }; }
   return { rgb: await pixels(a, size), nir: b ? await pixels(b, size) : null };
 }
 /** Many ready-made squares put together; null when a good part of them is missing or blank, as past a border. */
@@ -396,14 +412,19 @@ export async function crown(x: number, y: number): Promise<Uint8Array | null> {
     if (crowns.size > 6) crowns.delete(crowns.keys().next().value!);
   }
   const { at, len } = await f, out = new Uint8Array(2048 * 2048), u0 = (x & 15) * 4, v0 = (y & 15) * 4;
-  await Promise.all([0, 1, 2, 3].flatMap((v) => [0, 1, 2, 3].map(async (u) => {
-    const k = (v0 + v) * 64 + u0 + u;
-    if (!len[k]) return;
-    const raw = await kept(`chm/${name}/${k}`, () => pull(url, 12000, [at[k], len[k]]));
-    if (!raw) return;
-    const d = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
-    for (let j = 0; j < 512; j++) out.set(d.subarray(j * 512, j * 512 + 512), (v * 512 + j) * 2048 + u * 512);
-  })));
+  // The four blocks of a row lie side by side in the file and are asked for together.
+  await Promise.all([0, 1, 2, 3].map(async (v) => {
+    const row = [0, 1, 2, 3].map((u) => (v0 + v) * 64 + u0 + u).filter((k) => len[k]);
+    if (!row.length) return;
+    const from = Math.min(...row.map((k) => at[k])), to = Math.max(...row.map((k) => at[k] + len[k])), whole = to - from < 3e6;
+    const all = whole ? await kept(`chm/${name}/r${row[0]}`, () => pull(url, 15000, [from, to - from])) : null;
+    await Promise.all(row.map(async (k) => {
+      const u = k % 64 - u0, raw = all ? all.slice(at[k] - from, at[k] - from + len[k]) : whole ? null : await kept(`chm/${name}/${k}`, () => pull(url, 12000, [at[k], len[k]]));
+      if (!raw) return;
+      const d = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+      for (let j = 0; j < 512; j++) out.set(d.subarray(j * 512, j * 512 + 512), (v * 512 + j) * 2048 + u * 512);
+    }));
+  }));
   return out;
 }
 const jpeg = (b: ArrayBuffer) => { if (new Uint8Array(b)[0] !== 0xff) throw new Error("not a picture"); return b; };
@@ -411,14 +432,21 @@ const jpeg = (b: ArrayBuffer) => { if (new Uint8Array(b)[0] !== 0xff) throw new 
 /** Ready-made aerial squares, used for the far country only. Abroad a satellite picture of the whole world stands in, sharp to half a kilometre. */
 export async function far(z: number, x: number, y: number, land = "US"): Promise<ImageData | null> {
   const from = PHOTOS[land]?.rgb;
+  let own: ImageData | null = null;
   if (land === "US" || z < 9) return kept(`far/${z}/${x}/${y}`, () => pull(`${PLAIN}/${z}/${y}/${x}`, 9000)).then((b) => (b ? pixels(b, 256) : null)).catch(() => null);
-  if (from) { const b = await kept(`far/${land}/${z}/${x}/${y}`, () => pull(from.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), 9000)).catch(() => null); if (b) return pixels(b, 256).catch(() => null); }
+  if (from) { const b = await kept(`far/${land}/${z}/${x}/${y}`, () => pull(from.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), 9000)).catch(() => null); own = b ? await pixels(b, 256).catch(() => null) : null; }
+  // A country's own photos stop at its border and are blank white beyond.
+  const blank = own ? own.data.reduce((n, v, i) => n + (i % 4 === 0 && v > 252 && own!.data[i + 1] > 252 && own!.data[i + 2] > 252 ? 1 : 0), 0) : 0;
+  if (own && blank < 650) return own;
   const d = z - 8, n = 2 ** d, p = await far(8, x >> d, y >> d);
-  if (!p) return null;
+  if (!p) return own;
   const o = new ImageData(256, 256), s = p.data, X = ((x % n) * 256) / n - 0.5, Y = ((y % n) * 256) / n - 0.5;
   for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
     const u = Math.max(0, Math.min(254.999, X + (i + 0.5) / n)), v = Math.max(0, Math.min(254.999, Y + (j + 0.5) / n)), a = u | 0, b = v | 0, q = u - a, w = v - b, k = (b * 256 + a) * 4;
     for (let c = 0; c < 4; c++) o.data[(j * 256 + i) * 4 + c] = (s[k + c] * (1 - q) + s[k + 4 + c] * q) * (1 - w) + (s[k + 1024 + c] * (1 - q) + s[k + 1028 + c] * q) * w;
   }
+  // The satellite picture is far darker and stronger in colour than the ground is seen on foot.
+  for (let i = 0; i < o.data.length; i += 4) { const v = [0, 1, 2].map((c) => 255 * (o.data[i + c] / 255) ** 0.58), m = (v[0] + v[1] + v[2]) / 3; for (let c = 0; c < 3; c++) o.data[i + c] = m + (v[c] - m) * 0.8; }
+  if (own) for (let i = 0; i < own.data.length; i += 4) if (own.data[i] < 253 || own.data[i + 1] < 253 || own.data[i + 2] < 253) o.data.set(own.data.subarray(i, i + 3), i);
   return o;
 }

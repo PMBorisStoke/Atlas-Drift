@@ -62,8 +62,12 @@ function boxes(p: P2[], ang: number): Box[] | null {
   return out.length ? out : null;
 }
 
+/** Height of a neighbour that is not there. Zero would do on dry land, but Jericho, Death Valley and half of Holland lie below the sea. */
+const NONE = -9999;
 export function homes(list: House[], roads: Road[], land: (x: number, z: number) => number, cover: (x: number, z: number) => number, seen: boolean, lat: number, lon: number, shops: Spot[]): Part[] {
   const style = regionOf(lat, lon), W = style.ways, out: Part[] = [], west = !W && lon < -102, sw = style.roofShape === "flat";
+  // Level roofs on houses are the rule around Santa Fe and Taos, common in Tucson and the rest of New Mexico, and rare in Phoenix and Las Vegas.
+  const level = lat > 35.3 && lat < 36.9 && lon > -106.6 && lon < -105 ? 0.88 : lon > -109.05 ? 0.38 : lat < 32.6 ? 0.42 : 0.07;
   const rings = list.map((b) => tidy(b.ring)), grid = new Map<number, number[]>(), key = (x: number, z: number) => Math.floor(x / 12) * 4096 + Math.floor(z / 12);
   rings.forEach((r, k) => {
     const xs = r.map((p) => p[0]), zs = r.map((p) => p[1]);
@@ -106,7 +110,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     const home = !shed && !busy && !b.part && (HOMEY.has(kind) || (!kind || kind === "residential" || kind === "outbuilding") && b.area < 460) && h < 11.5 && b.area < 700;
     if (!h) h = W ? (shed ? 2.8 : W.rise[0]) : shed ? 3 : home ? (west || b.area < 90 ? 4.6 : 7) : busy ? 5.6 : big ? 7 : 6;
     if (!W && row && HOMEY.has(kind) || !W && row && !kind && b.area < 260) h = Math.max(h, b.floors ? 0 : lon > -80 && lat > 38.5 ? 9.2 : 6.3);
-    const glass = String(b.tags.facade_material ?? "").includes("glass"), wc = hex(b.tags.facade_color), mat = String(b.tags.facade_material ?? "");
+    const glass = String(b.tags.facade_material ?? "").includes("glass"), wc = chalk(hex(b.tags.facade_color)), mat = String(b.tags.facade_material ?? "");
     const base: Omit<Part, "p" | "f" | "t" | "a" | "e" | "r" | "y"> = {
       id: b.id, g: 0, name: b.name || undefined, rc: hex(b.tags.roof_color) || b.roof || undefined, wc: wc || undefined, mat: mat || undefined, c: W && /mosque|religious|shrine|temple|synagogue|monastery|ruins|castle|fort|monument|tomb|cathedral|basilica|chapel/.test(kind) && !/wall|kotel|הכותל|muralla|mura /i.test(b.name) ? "shrine" : W && /wall|kotel|הכותל/i.test(b.name) ? "wall" : home ? "house" : busy ? "retail" : kind === "" ? (h > 11 || b.area > 700 ? "commercial" : "") : kind === "outbuilding" ? "shed" : kind, n: b.floors || undefined, rm: String(b.tags.roof_material ?? "") || undefined,
     };
@@ -128,10 +132,10 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       const f: number[] = [];
       ringP.forEach((p, i) => {
         const w = walls.length === ringP.length ? walls[i] : null, q = ringP[(i + 1) % ringP.length], mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2, other = w?.beside ?? -1;
-        const facing = w ? w.to > 0.62 && w.d < 60 && w.beside < 0 : false, nh = other >= 0 ? land(list[other].cx, list[other].cz) + (list[other].h || 6) - 0.3 : 0;
+        const facing = w ? w.to > 0.62 && w.d < 60 && w.beside < 0 : false, nh = other >= 0 ? land(list[other].cx, list[other].cz) + (list[other].h || 6) - 0.3 : NONE;
         f.push(facing ? 1 : 0, nh, land(mx, mz));
       });
-      if (b.yards && ringP === ring) for (const y of b.yards) { const q = tidy(y); if (q.length < 3) continue; (extra.h ??= []).push(q.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)])); for (const [x, z] of q) f.push(0, 0, land(x, z)); }
+      if (b.yards && ringP === ring) for (const y of b.yards) { const q = tidy(y); if (q.length < 3) continue; (extra.h ??= []).push(q.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)])); for (const [x, z] of q) f.push(0, NONE, land(x, z)); }
       return { ...base, p: ringP.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]), y: low, a: 0, e: top, r: ridge, t, f, ...extra };
     };
 
@@ -140,7 +144,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     const roofTag = String(b.tags.roof_shape ?? "");
     // Abroad most sloping roofs go unmapped; how common they are goes by the country, except on very wide or very tall buildings.
     const sloping = !!W && !roofTag && !b.yards && !b.part && b.min < 1 && h < 24 && b.area < 1100 && !/industrial|warehouse|office|supermarket|hangar|roof|mosque|ruins|stadium|parking/.test(kind) && (church && !sw || h1(33) < W.slope[city ? 1 : 0]);
-    const pitched = !b.yards && (W ? sloping || /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) : /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) || (!roofTag && !(sw && !church) && (church || barn || (home && !row) || (shed && b.area > 10) || (!city && b.area < 420 && !/school|industrial|office/.test(kind)))));
+    const pitched = !b.yards && (W ? sloping || /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) : /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) || (!roofTag && !(sw && !church && !(home && !row && h1(34) > level)) && (church || barn || (home && !row) || (shed && b.area > 10) || (!city && b.area < 420 && !/school|industrial|office/.test(kind)))));
     if (W && !base.rc) base.rc = pitched ? W.roofs[Math.floor(h1(34) * W.roofs.length)] : W.tops[Math.floor(h1(34) * W.tops.length)];
     if (!pitched) {
       const tall = W ? h > 27 : h > 13.5 || (b.floors >= 5);
@@ -162,19 +166,21 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       out.push(p);
       return;
     }
-    const ang = axis(ring), rects = boxes(ring, ang), hip = /hip|pyr/.test(roofTag) || (!roofTag && home && style.roofShape === "hip" && h1(8) < 0.75);
-    const pitch = W ? (church ? Math.max(0.6, W.pitch) : W.pitch) : church ? 1.1 : barn ? 0.62 : home || shed ? (style.roofShape === "hip" || west ? 0.4 : 0.62) : 0.4;
+    const ang = axis(ring), rects = boxes(ring, ang), hip = /hip|pyr/.test(roofTag) || (!roofTag && home && (style.roofShape === "hip" && h1(8) < 0.75 || sw && !W && h1(8) < 0.5));
+    const pitch = W ? (church ? Math.max(0.6, W.pitch) : W.pitch) : church ? 1.1 : barn ? 0.62 : home || shed ? (style.roofShape === "hip" || west || sw ? 0.4 : 0.62) : 0.4;
     // One storey or two: the surveyed height is that of the roof's middle.
     const eave = (span: number) => { if (shed) return Math.min(3, Math.max(2.2, h - span * pitch * 0.25)); const raw = h - Math.min(4.6, (span / 2) * pitch) * 0.55; if (W) return Math.max(2.6, raw); return home ? (b.floors ? b.floors * 2.75 : (b.rank >= 0 ? b.rank : h1(12)) < LOW[style.id] ? 2.75 : raw > 8.2 ? 8.2 : 5.5) : Math.max(2.8, raw); };
     const ca = Math.cos(ang), sa = Math.sin(ang), back = (u: number, v: number): P2 => [u * ca - v * sa, u * sa + v * ca];
     const facade = home && !row ? entrance(walls, cover, street, land, seen) : null;
+    // Where both the height and the roof's share of it are mapped, they hold.
+    const rh = Number(b.tags.roof_height) || 0, told = !home && !shed && b.h > 0 && rh > 0.8 && rh < b.h * 0.75 ? rh : 0;
     if (!rects) {
       // An odd outline keeps its walls under a low roof along its longer side.
-      const U = ring.map(([x, z]) => x * ca + z * sa), V = ring.map(([x, z]) => -x * sa + z * ca), du = Math.max(...U) - Math.min(...U), dv = Math.max(...V) - Math.min(...V), span = Math.min(du, dv), e = g + eave(span);
-      out.push(plain(ring, e, "hip", e + Math.min(3.4, (span / 2) * pitch), { a: ang, ax: du > dv ? 0 : 1, ...facade }));
+      const U = ring.map(([x, z]) => x * ca + z * sa), V = ring.map(([x, z]) => -x * sa + z * ca), du = Math.max(...U) - Math.min(...U), dv = Math.max(...V) - Math.min(...V), span = Math.min(du, dv), e = told ? low + b.h - told : g + eave(span);
+      out.push(plain(ring, e, "hip", e + (told || Math.min(3.4, (span / 2) * pitch)), { a: ang, ax: du > dv ? 0 : 1, ...facade }));
       return;
     }
-    const main = rects[0], mainSpan = Math.min(main.u1 - main.u0, main.v1 - main.v0), top = g + eave(mainSpan);
+    const main = rects[0], mainSpan = Math.min(main.u1 - main.u0, main.v1 - main.v0), top = told ? low + b.h - told : g + eave(mainSpan);
     rects.forEach((r, k) => {
       const w = r.u1 - r.u0, d = r.v1 - r.v0, span = Math.min(w, d), wing = k > 0;
       let ax: 0 | 1 = w >= d ? 0 : 1; // the ridge runs along the longer side
@@ -190,13 +196,13 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
           if (Math.abs(r.u0 - o.u1) < 0.1 && lapV > 1) { u0 = r.u0 - deep; ax = 0; break; }
         }
       }
-      const across = ax === 0 ? v1 - v0 : u1 - u0, e = wing && home && r.u1 - r.u0 < 7.5 && top - g > 4 && w * d < 45 ? g + 2.75 : top, ridge = e + Math.min(church ? 9 : 4.6, (across / 2) * pitch);
+      const across = ax === 0 ? v1 - v0 : u1 - u0, e = wing && home && r.u1 - r.u0 < 7.5 && top - g > 4 && w * d < 45 ? g + 2.75 : top, ridge = e + (told ? told * Math.min(1, across / mainSpan) : Math.min(church ? 9 : 4.6, (across / 2) * pitch));
       const q: P2[] = [back(u0, v0), back(u1, v0), back(u1, v1), back(u0, v1)], f: number[] = [];
       let extra: Partial<Part> = {};
       q.forEach((p, i) => {
         const z = q[(i + 1) % 4], mx = (p[0] + z[0]) / 2, mz = (p[1] + z[1]) / 2, len = Math.hypot(z[0] - p[0], z[1] - p[1]), nx = (z[1] - p[1]) / len, nz = -(z[0] - p[0]) / len;
         const inside = wing && within(ring.flat(), mx + nx * 0.5, mz + nz * 0.5), to = street ? (nx * (sx - mx) + nz * (sz - mz)) / (Math.hypot(sx - mx, sz - mz) || 1) : 0, other = inside ? -1 : at(mx + nx * 0.5, mz + nz * 0.5, me);
-        f.push(to > 0.62 && !inside ? 1 : 0, inside ? 999 : other >= 0 && list[other].area > 30 ? land(list[other].cx, list[other].cz) + (list[other].h || 5) - 1.5 : 0, land(mx, mz));
+        f.push(to > 0.62 && !inside ? 1 : 0, inside ? 999 : other >= 0 && list[other].area > 30 ? land(list[other].cx, list[other].cz) + (list[other].h || 5) - 1.5 : NONE, land(mx, mz));
         if (facade) {
           const on = (x: number, y: number) => { const t = ((x - p[0]) * (z[0] - p[0]) + (y - p[1]) * (z[1] - p[1])) / (len * len); return t > -0.02 && t < 1.02 && Math.abs((x - p[0]) * nx + (y - p[1]) * nz) < 0.75 ? t * len : -1; };
           if (facade.gx != null && extra.gx == null && on(facade.gx, facade.gz!) >= 0) extra = { ...extra, gw: i, gx: facade.gx, gz: facade.gz, gs: facade.gs };
@@ -212,7 +218,9 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
   return out;
 }
 
-function hex(v: unknown): string { const s = String(v ?? "").replace("#", "").toLowerCase(); return /^[0-9a-f]{6}$/.test(s) ? s : ""; }
+/** White walls as mapped are never as bright as white light. */
+function chalk(s: string): string { const v = [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); return s && Math.min(...v) > 225 ? "ebe7df" : s; }
+function hex(v: unknown): string { const s = String(v ?? "").replace("#", "").toLowerCase(); return /^[0-9a-f]{6}$/.test(s) ? s : paintOf(s, ""); }
 
 interface Wall { p: P2; q: P2; len: number; nx: number; nz: number; mx: number; mz: number; beside: number; to: number; d: number }
 /** The garage is where paving runs from the street right up to a wall; the front door is on what remains. */

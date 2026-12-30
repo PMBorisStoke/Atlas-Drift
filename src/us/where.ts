@@ -1,3 +1,4 @@
+import { standAt } from "./arches";
 import { countryAt, countryName } from "./lands";
 
 /** Towns with their state or country, and the best known sights: for naming where the visitor is and searching without a network. */
@@ -21,7 +22,7 @@ export function world(base: string): Promise<City[]> {
   return (far ??= fetch(`${base}data/world.json`).then((r) => r.json() as Promise<[string, string, number, number, number, string?, number[]?][]>).then((a) => (abroad = [...abroad, ...a.map(([name, land, lat, lon, pop, note, view]) => ({ name, state: "", land, lat, lon, pop, note, view }))])).catch(() => { far = null; return []; }));
 }
 /** The best spot to see a famous sight from, for someone who picked the sight itself. */
-export const viewOf = (lat: number, lon: number): number[] | undefined => abroad.find((c) => c.view && Math.abs(c.lat - lat) < 3e-4 && Math.abs(c.lon - lon) < 3e-4)?.view;
+export const viewOf = (lat: number, lon: number): number[] | undefined => abroad.find((c) => c.view && Math.abs(c.lat - lat) < 3e-4 && Math.abs(c.lon - lon) < 3e-4)?.view ?? standAt(lat, lon);
 /** Smaller places read from the map as the visitor comes near. */
 export function learn(more: City[]): void { for (const c of more) if (!abroad.some((o) => !o.note && Math.abs(o.lat - c.lat) < 0.06 && Math.abs(o.lon - c.lon) < 0.06 && o.name === c.name)) abroad.push(c); }
 export const placeOf = (c: City): string => c.note ?? (c.land ? landName(c.land, c.name) : STATES[c.state] ?? c.state);

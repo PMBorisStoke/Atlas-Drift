@@ -28,6 +28,7 @@ export function regionOf(lat: number, lon: number): RegionStyle {
     if (lat >= 38.6) return STYLES.norcal;
     return STYLES.socal;
   }
+  if (lat < 23 && lon < -154) return STYLES.florida; // Hawaii: painted walls, hipped roofs, palms
   if (lat >= 42 && lon < -116) return STYLES.pnw;
   if (lat < 37.2 && lon < -109 && lon > -117.5) return STYLES.desert;
   if (lat < 37.5 && lon <= -103 && lon >= -109.2) return STYLES.southwest;

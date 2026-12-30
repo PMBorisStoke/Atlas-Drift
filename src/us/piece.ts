@@ -1,4 +1,6 @@
+import { gates } from "./torii";
 import { ground } from "./data";
+import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
@@ -204,7 +206,8 @@ export async function piece(px: number, py: number): Promise<Piece> {
       void i;
     });
   }
-  const { deck, decks } = spans(country, bridges, land, inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })));
+  const bars: number[] = [];
+  const { deck, decks } = spans(country, bridges, (x, z) => land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars);
 
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
   const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), yards: b.yards?.map((r) => r.map((v, i) => v - (i % 2 ? oz : ox))), cx: b.cx - ox, cz: b.cz - oz }));
@@ -213,14 +216,15 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const floors = new Map<string, number>();
   for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, wideLand(b.ring[i], b.ring[i + 1])); floors.set(b.own, y); }
   for (const b of mine) if (b.own) b.base = floors.get(b.own);
-  const art = new Build(), bars: number[] = [];
+  const art = new Build();
   for (const b of mine) if (b.solid) {
     const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
     if (r.length < 3) continue;
     sculpt(art, b, r, low);
-    if (b.min < 2 && b.h > 1 && b.area > 0.8) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
+  if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
   const parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, shops);
@@ -255,7 +259,15 @@ async function still(P: Place, tx: number, ty: number, raw: Float32Array, cx: nu
   // The sea is surveyed to its bed in places.
   if (mid < 1.6 && mid > -60 && (mid - low > 1.6 || Math.abs(mid) < 1.6)) { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[j * wide + i] = 0.2; base(1.5); return; }
   if (mid - low > 1.6) return;
-  for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const k = j * wide + i; if (raw[k] > mid + 0.25 && isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[k] = mid + 0.25; }
+  // Only the one great water: a pool in a courtyard above a river keeps its own height.
+  const main = new Uint8Array(65536);
+  for (let s = 0; s < 65536; s++) if (!main[s] && isWet(s & 255, s >> 8)) {
+    const body = [s]; main[s] = 1;
+    for (let k = 0; k < body.length; k++) { const c = body[k], i = c & 255, j = c >> 8; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) { const u = i + a, v = j + b, o = v * 256 + u; if (u >= 0 && v >= 0 && u < 256 && v < 256 && !main[o] && isWet(u, v)) { main[o] = 1; body.push(o); } } }
+    if (body.length < 400) for (const c of body) main[c] = 2;
+  }
+  const great = (u: number, v: number) => main[Math.max(0, Math.min(255, v)) * 256 + Math.max(0, Math.min(255, u))] === 1;
+  for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const k = j * wide + i; if (raw[k] > mid + 0.25 && great(cx * N + i - PAD, cy * N + j - PAD)) raw[k] = mid + 0.25; }
   base(mid + 1.5);
 }
 
@@ -298,21 +310,26 @@ async function footing(P: Place, tx: number, ty: number): Promise<void> {
 
 /** Walls and hedges, each stretch on its own footing; town walls carry battlements. */
 function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, ways: Road[], bars: number[]): void {
-  const c = [0, 2, 4].map((i) => (parseInt(w.rgb.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92), stuff = w.kind === "hedge" ? 2 : 3, put = (x: number, y: number, z: number, n: [number, number, number]) => m.v(x, y, z, n, stuff, c[0], c[1], c[2]);
+  const c = [0, 2, 4].map((i) => (parseInt(w.rgb.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92), stuff = w.kind === "hedge" || w.smooth ? 2 : w.kind === "wood" ? 4 : 3, put = (x: number, y: number, z: number, n: [number, number, number]) => m.v(x, y, z, n, stuff, c[0], c[1], c[2]);
   const block = (ax: number, az: number, bx: number, bz: number, half: number, y0: number, ya: number, yb: number) => {
     const l = Math.hypot(bx - ax, bz - az) || 1, ux = (bx - ax) / l, uz = (bz - az) / l, nx = -uz, nz = ux;
     for (const s of [1, -1]) { const n: [number, number, number] = [nx * s, 0, nz * s], x = nx * half * s, z = nz * half * s, v = [put(ax + x, y0, az + z, n), put(bx + x, y0, bz + z, n), put(bx + x, yb, bz + z, n), put(ax + x, ya, az + z, n)]; if (s > 0) m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); else m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); }
     const t = [put(ax + nx * half, ya, az + nz * half, [0, 1, 0]), put(bx + nx * half, yb, bz + nz * half, [0, 1, 0]), put(bx - nx * half, yb, bz - nz * half, [0, 1, 0]), put(ax - nx * half, ya, az - nz * half, [0, 1, 0])];
     m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]);
-    for (const [x, z, y, s] of [[ax, az, ya, -1], [bx, bz, yb, 1]]) { const n: [number, number, number] = [ux * s, 0, uz * s], v = [put(x + nx * half, y0, z + nz * half, n), put(x - nx * half, y0, z - nz * half, n), put(x - nx * half, y, z - nz * half, n), put(x + nx * half, y, z + nz * half, n)]; m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
+    if (!w.yard) for (const [x, z, y, s] of [[ax, az, ya, -1], [bx, bz, yb, 1]]) { const n: [number, number, number] = [ux * s, 0, uz * s], v = [put(x + nx * half, y0, z + nz * half, n), put(x - nx * half, y0, z - nz * half, n), put(x - nx * half, y, z - nz * half, n), put(x + nx * half, y, z + nz * half, n)]; m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
   };
-  const pts = along(w.line.map((v, i) => v - (i % 2 ? oz : ox)), w.kind === "city" ? 5 : 4), foot = pts.map(([x, z, dx, dz]) => { const o = w.kind === "wall" || w.kind === "hedge" ? 0.4 : 3, a = land(x - dz * o, z + dx * o), b = land(x + dz * o, z - dx * o); return [Math.min(a, b), Math.max(a, b)]; });
+  if (w.yard) { const x = (w.line[0] + w.line[2]) / 2 - ox, z = (w.line[1] + w.line[3]) / 2 - oz, r = Math.hypot(w.line[2] - w.line[0], w.line[3] - w.line[1]) / 2; if (!mine(x, z) && !mine(x - r, z) && !mine(x + r, z) && !mine(x, z - r) && !mine(x, z + r)) return; }
+  const pts = along(w.line.map((v, i) => v - (i % 2 ? oz : ox)), w.kind === "city" ? 5 : w.yard ? 3 : 4), foot = pts.map(([x, z, dx, dz]) => { const o = w.kind === "wall" || w.kind === "hedge" || w.kind === "wood" ? 0.4 : 3, a = land(x - dz * o, z + dx * o), b = land(x + dz * o, z - dx * o); return [Math.min(a, b), Math.max(a, b)]; });
   const top = foot.map(([lo, hi]) => (w.kind === "retain" ? Math.max(hi + 0.5, lo + (w.h || 0)) : w.kind === "city" ? Math.max(lo + w.h, hi + 3) : (lo + hi) / 2 + w.h));
+  // Garden walls run on in one piece as long as the ground does.
+  let from = -1; const flush = (to: number) => { if (from >= 0) { const [ax, az] = pts[from], [bx, bz] = pts[to]; block(ax, az, bx, bz, w.thick / 2, Math.min(foot[from][0], foot[to][0]) - 0.6, top[from], top[to]); bars.push(ax, az, bx, bz, w.thick / 2, Math.min(top[from], top[to])); from = -1; } };
   for (let i = 1; i < pts.length; i++) {
     const [ax, az] = pts[i - 1], [bx, bz] = pts[i];
-    if (!mine((ax + bx) / 2, (az + bz) / 2)) continue;
+    if (w.yard && from >= 0 && (i - from > 5 || Math.abs(top[i] - top[i - 1] - (top[i - 1] - top[from]) / (i - 1 - from || 1)) > 0.08 && i - 1 > from)) flush(i - 1);
+    if (!mine((ax + bx) / 2, (az + bz) / 2)) { flush(i - 1); continue; }
     // A street or path through a wall is a gate.
     const mx = (ax + bx) / 2, mz = (az + bz) / 2, reach = Math.hypot(bx - ax, bz - az) / 2, gate = ways.some((r) => { for (let k = 2; k < r.line.length; k += 2) { const ex = r.line[k] - r.line[k - 2], ez = r.line[k + 1] - r.line[k - 1], l = Math.hypot(ex, ez) || 1; if (Math.abs((ex * (bz - az) - ez * (bx - ax)) / l) > reach * 0.7 && toSegment(mx, mz, r.line, k) < reach * 0.8 + Math.min(r.half, 2) * 0.4) return true; } return false; });
+    if (w.yard) { if (gate) flush(i - 1); else { if (from < 0) from = i - 1; if (i === pts.length - 1) flush(i); } continue; }
     if (gate && (w.kind !== "city" || top[i] - foot[i][1] < 5)) continue;
     block(ax, az, bx, bz, w.thick / 2, gate ? Math.max(foot[i - 1][1], foot[i][1]) + 4.2 : Math.min(foot[i - 1][0], foot[i][0]) - 0.6, top[i - 1], top[i]);
     if (!gate) bars.push(ax, az, bx, bz, w.thick / 2, Math.min(top[i - 1], top[i]));
@@ -398,14 +415,47 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
   for (const s of spots) if (s.kind === "street_lamp" && mine(s.x, s.z) && edge(s.x, s.z) > 0.2) out.lamps.push(s.x, land(s.x, s.z) + 0.1, s.z);
 }
 
+/** A watchtower on the Great Wall: the way runs through it, with arched windows to both sides and battlements on top. */
+function tower(m: Build, r: Road, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, bars: number[]): void {
+  const cx = (r.line[0] + r.line[2]) / 2, cz = (r.line[1] + r.line[3]) / 2, R = r.half, ux = (r.line[2] - r.line[0]) / (R * 2), uz = (r.line[3] - r.line[1]) / (R * 2), y = r.deck![0];
+  if (!mine(cx, cz)) return;
+  type V = [number, number, number];
+  const at = (u: number, v: number, h: number): V => [cx + ux * u - uz * v, h, cz + uz * u + ux * v], stone: V = [0.27, 0.24, 0.2], dark: V = [0.02, 0.02, 0.022];
+  const face = (q: V[], n: V, c: V, k = 3) => { const e = [0, 1, 2].map((i) => q[1][i] - q[0][i]), f = [0, 1, 2].map((i) => q[2][i] - q[0][i]), o = (e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2], v = q.map((p) => m.v(p[0], p[1], p[2], n, k, c[0], c[1], c[2])); for (let i = 2; i < v.length; i++) if (o > 0) m.idx.push(v[0], v[i - 1], v[i]); else m.idx.push(v[0], v[i], v[i - 1]); };
+  const box = (u0: number, u1: number, v0: number, v1: number, h0: number, h1: number, c = stone, k = 3) => {
+    const nu: V = [ux, 0, uz], nv: V = [-uz, 0, ux], neg = (n: V): V => [-n[0], 0, -n[2]];
+    face([at(u1, v0, h0), at(u1, v1, h0), at(u1, v1, h1), at(u1, v0, h1)], nu, c, k); face([at(u0, v0, h0), at(u0, v1, h0), at(u0, v1, h1), at(u0, v0, h1)], neg(nu), c, k);
+    face([at(u0, v1, h0), at(u1, v1, h0), at(u1, v1, h1), at(u0, v1, h1)], nv, c, k); face([at(u0, v0, h0), at(u1, v0, h0), at(u1, v0, h1), at(u0, v0, h1)], neg(nv), c, k);
+    face([at(u0, v0, h1), at(u1, v0, h1), at(u1, v1, h1), at(u0, v1, h1)], [0, 1, 0], c, k); face([at(u0, v0, h0), at(u1, v0, h0), at(u1, v1, h0), at(u0, v1, h0)], [0, -1, 0], c, k);
+  };
+  const low = Math.min(...[[-R, -R], [R, -R], [R, R], [-R, R], [0, 0]].map(([a, b]) => { const p = at(a, b, 0); return land(p[0], p[2]); })) - 1.5, T = 0.9, H = y + 4.4, door = 1.15;
+  box(-R, R, -R, R, low, y);
+  for (const s of [-1, 1]) {
+    // The two walls along the way, each with three windows, and the two across it, open in the middle.
+    const v0 = s > 0 ? R - T : -R, v1 = v0 + T, ws = [-R * 0.55, 0, R * 0.55], half = 0.42;
+    box(-R, R, v0, v1, y, y + 1.1); box(-R, R, v0, v1, y + 2.7, H);
+    let from = -R; for (const w of [...ws, R + half]) { box(from, w - half, v0, v1, y + 1.1, y + 2.7); from = w + half; }
+    const u0 = s > 0 ? R - T : -R, u1 = u0 + T;
+    for (const [a, b] of [[-R + T, -door - 1.5], [-door - 0.5, -door], [door, door + 0.5], [door + 1.5, R - T]]) box(u0, u1, a, b, y, y + 2.7);
+    box(u0, u1, -door - 1.5, -door - 0.5, y, y + 1.1); box(u0, u1, door + 0.5, door + 1.5, y, y + 1.1); box(u0, u1, -R + T, R - T, y + 2.7, H);
+    box(u0 - 0.02, u1 + 0.02, -door, door, y + 2.3, y + 2.7);
+  }
+  box(-R, R, -R, R, H, H + 0.4); box(-R - 0.18, R + 0.18, -R - 0.18, R + 0.18, H + 0.1, H + 0.3);
+  const n = Math.max(3, Math.round((R * 2) / 1.7)), g = (R * 2) / n;
+  for (const s of [-1, 1]) { const e0 = s > 0 ? R - 0.45 : -R, e1 = e0 + 0.45; box(-R, R, e0, e1, H + 0.4, H + 1.2); box(e0, e1, -R, R, H + 0.4, H + 1.2); for (let i = 0; i < n; i++) { const a = -R + g * i + g * 0.2, b = a + g * 0.62; box(a, b, e0, e1, H + 1.2, H + 1.95); box(e0, e1, a, b, H + 1.2, H + 1.95); } }
+  void dark;
+  for (const s of [-1, 1]) { const p = at(-R, s * (R - T / 2), 0), q = at(R, s * (R - T / 2), 0); bars.push(p[0], p[2], q[0], q[2], T / 2, H); for (const e of [-1, 1]) { const a = at(e * (R - T / 2), s * door, 0), b = at(e * (R - T / 2), s * R, 0); bars.push(a[0] + (b[0] - a[0]) * 0.05, a[2] + (b[2] - a[2]) * 0.05, b[0], b[2], 0.12, H); } }
+}
+const PATHWAY = /^(footway|path|steps|cycleway|track|bridleway)$/;
 /** Bridges run straight from one bank to the other, high enough over any street below. */
-function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[]): { deck: Sheet | null; decks: Deck[] } {
+function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[]): { deck: Sheet | null; decks: Deck[] } {
   const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
-    const pts = along(r.line, 4), n = pts.length;
+    const pts = along(r.line, r.kind === "rampart" ? 2 : 4), n = pts.length;
     if (n < 2) continue;
+    if (r.kind === "watch") { tower(m, r, land, mine, bars); decks.push({ p: [r.line[0], r.line[1], r.half - 0.8, r.line[2], r.line[3], r.half - 0.8], y: [...r.deck!] }); continue; }
     const L = pts[n - 1][4] || 1, D = r.deck!, y = pts.map((q) => { const k = Math.max(0, Math.min(D.length - 1.0001, (q[4] / L) * (D.length - 1))), i = Math.floor(k); return D[i] + (D[i + 1] - D[i]) * (k - i); });
-    const h = r.half + 0.6, p: number[] = [], ys: number[] = [];
+    const foot = PATHWAY.test(r.kind) && r.half < 2.6, h = r.half + (foot ? 0.15 : 0.6), p: number[] = [], ys: number[] = [];
     for (let i = 0; i < n; i++) p.push(pts[i][0], pts[i][1], h), ys.push(y[i]);
     if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys });
     const colour = 0.62;
@@ -416,6 +466,30 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
       const quad = (A: [number, number, number], B: [number, number, number], C: [number, number, number], D: [number, number, number], nn: readonly [number, number, number], kind: number, c: number) => { const v = [A, B, C, D].map((t) => m.v(t[0], t[1], t[2], nn, kind, c, 0, 0)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
       const ya = y[i - 1], yb = y[i];
       quad(P(a, h, ya), P(b, h, yb), P(b, -h, yb), P(a, -h, ya), UP, 0, 0);
+      if (r.kind === "rampart") {
+        const S = (q: typeof a, o: number, yy: number, w: typeof a, v: number, lo: number, lw: number, nn: readonly [number, number, number], c: readonly number[], flip: boolean) => { const t = [P(q, o, yy), P(w, o, v), P(w, o * (lw === lo ? 1 : 1), lw), P(q, o, lo)].map((e) => m.v(e[0], e[1], e[2], nn, 3, c[0], c[1], c[2])); if (flip) m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]); else m.idx.push(t[0], t[2], t[1], t[0], t[3], t[2]); };
+        { const v = [P(a, h, ya), P(b, h, yb), P(b, -h, yb), P(a, -h, ya)].map((t) => m.v(t[0], t[1], t[2], UP, 2, 0.3, 0.28, 0.24)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
+        const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+        if (list.some((t) => { if (t.kind !== "watch") return false; const x = mx - (t.line[0] + t.line[2]) / 2, z = mz - (t.line[1] + t.line[3]) / 2, ux = (t.line[2] - t.line[0]) / (t.half * 2), uz = (t.line[3] - t.line[1]) / (t.half * 2); return Math.abs(x * ux + z * uz) < t.half - 0.4 && Math.abs(-x * uz + z * ux) < t.half; })) continue; // inside a watchtower
+        for (const s of [-1, 1]) {
+          const nn = [-a[3] * s, 0, a[2] * s] as const, back = [-nn[0], 0, -nn[2]] as const, o = h * s, w = (h - 0.45) * s, A = P(a, o, 0), B = P(b, o, 0), ga = land(A[0], A[2]) - 1.5, gb = land(B[0], B[2]) - 1.5, base = [0.3, 0.27, 0.22], brick = [0.27, 0.24, 0.2];
+          if (ga > ya + 0.9 && gb > yb + 0.9) continue; // the hill stands higher here
+          S(a, o, ya, b, yb, ga, gb, nn, base, s < 0); S(a, o, ya + 0.95, b, yb + 0.95, ya, yb, nn, brick, s < 0); S(a, w, ya + 0.95, b, yb + 0.95, ya, yb, back, brick, s > 0);
+          const top = (p: typeof a, q: typeof a, u: number, v: number) => { const t = [P(p, w, u), P(q, w, v), P(q, o, v), P(p, o, u)]; if (s > 0) t.reverse(); quad(t[0], t[1], t[2], t[3], UP, 1, 0.3); };
+          top(a, b, ya + 0.95, yb + 0.95);
+          // Battlements.
+          const mix = (t: number) => [0, 1, 2, 3, 4].map((e) => a[e] + (b[e] - a[e]) * t) as unknown as typeof a;
+          for (const t of [0.16]) { const e = mix(t), f = mix(t + 0.68), u = ya + (yb - ya) * t, v = ya + (yb - ya) * (t + 0.68), hi = Math.max(u, v) + 1.75; S(e, o, hi, f, hi, u + 0.95, v + 0.95, nn, brick, s < 0); S(e, w, hi, f, hi, u + 0.95, v + 0.95, back, brick, s > 0); top(e, f, hi, hi); for (const [g, y0, d] of [[e, u, -1], [f, v, 1]] as const) { const q = [P(g, w, y0 + 0.95), P(g, o, y0 + 0.95), P(g, o, hi), P(g, w, hi)]; if (s * d > 0) q.reverse(); quad(q[0], q[1], q[2], q[3], [a[2] * d, 0, a[3] * d], 1, 0.5); } }
+          if (ya - ga > 3) { const c = P(a, (h - 0.2) * s, 0), d = P(b, (h - 0.2) * s, 0); bars.push(c[0], c[2], d[0], d[2], 0.25, Math.max(ya, yb) + 1.6); }
+        }
+        continue;
+      }
+      if (foot) { // a light deck with a handrail
+        const w = r.paved ? 0.5 : 0.36, bar = (o: number, lo: number, hi: number, k: number) => { const q = P(a, o, ya + lo), t = P(b, o, yb + lo), v = P(b, o, yb + hi), z = P(a, o, ya + hi), nn = [-a[3], 0, a[2]] as const; quad(q, t, v, z, nn, 1, k); quad(t, q, z, v, [-nn[0], 0, -nn[2]], 1, k); };
+        quad(P(a, -h, ya - 0.35), P(b, -h, yb - 0.35), P(b, h, yb - 0.35), P(a, h, ya - 0.35), [0, -1, 0], 1, w * 0.7);
+        for (const s of [-1, 1]) { bar(h * s, -0.35, 0.06, w); bar(h * s, 1, 1.09, w); bar(h * s, 0.5, 0.55, w); const c = P(b, h * s, yb), e = 0.05, u = [b[2] * e, b[3] * e]; for (const f of [1, -1]) quad([c[0] - u[0] * f, yb, c[2] - u[1] * f], [c[0] + u[0] * f, yb, c[2] + u[1] * f], [c[0] + u[0] * f, yb + 1.05, c[2] + u[1] * f], [c[0] - u[0] * f, yb + 1.05, c[2] - u[1] * f], [-b[3] * f, 0, b[2] * f], 1, w); }
+        continue;
+      }
       quad(P(a, -h, ya - 1.1), P(b, -h, yb - 1.1), P(b, h, yb - 1.1), P(a, h, ya - 1.1), [0, -1, 0], 1, colour);
       for (const s of [-1, 1]) {
         const nn = [-a[3] * s, 0, a[2] * s] as const, o = h * s, w = (h - 0.25) * s, up = 0.85;
@@ -501,17 +575,49 @@ function shade(P: Place, cx: number, cy: number): Uint8Array {
 const rnd = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 /** Trees where the aerial shows a crown: dark, leafy, and as wide as the patch allows. x, y, z, height, radius, kind. */
 function plant(P: Place, ox: number, oz: number, size: number, land: (x: number, z: number) => number, edge: (x: number, z: number) => number, houses: House[], lat: number, lon: number): Float32Array {
-  const out: number[] = [], s = PX / P.size, n = TEX, i0 = Math.round(ox * s), j0 = Math.round(oz * s), west = lon < -100, W = waysOf(lat, lon);
+  const out: number[] = [], wild = W0(lat, lon, land(size / 2, size / 2)), s = PX / P.size, n = TEX, i0 = Math.round(ox * s), j0 = Math.round(oz * s), west = lon < -100, W = waysOf(lat, lon);
   // Close to houses few trees are conifers, and in the heart of a town hardly any.
   const near = new Set<number>(), town = new Set<number>(); if (W) for (const b of houses) { const i = Math.floor(b.cx / 32), j = Math.floor(b.cz / 32); for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const c = (j + v) * 999 + i + u; near.add(c); if (b.h > 13) town.add(c); } }
+  const near0 = new Set<number>(); for (const b of houses) { const i = Math.floor(b.cx / 32), j = Math.floor(b.cz / 32); for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) near0.add((j + v) * 999 + i + u); }
   const add = (x: number, z: number, r: number, deep: boolean) => {
     if (edge(x, z) < 0.5) return;
     if (P.cover[Math.max(0, Math.min(PX - 1, Math.round((z + oz) * s))) * PX + Math.max(0, Math.min(PX - 1, Math.round((x + ox) * s)))] === WATER) return; // dark swell is not a tree
-    const a = rnd(x, z), palmy = lat < 34.6 && lon < -114 || lat < 28.5 && lon > -83, ever = (west ? 0.5 : 0.2) + (lat > 44 ? 0.2 : 0) + (lat > 30 && lat < 36 && lon > -95 ? 0.25 : 0);
-    const kind = W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
-    const h = kind === 2 ? 8 + a * 9 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
+    const a = rnd(x, z), palmy = lat < 34.6 && lon < -114 || lat < 28.5 && lon > -83 || lat < 34.05 && lon < -109.8 || lat < 36.6 && lon < -114 || lat < 23, ever = (west ? 0.5 : 0.2) + (lat > 44 ? 0.2 : 0) + (lat > 30 && lat < 36 && lon > -95 ? 0.25 : 0);
+    const lone = wild && !near0.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)), kind = lone && lon < -102 ? (r > 3.3 ? wild.wide : wild.small) || (rnd(z, x) < 0.12 && lat > 40 ? 1 : 0) : W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
+    const h = kind === 3 ? 2.2 + r * 0.9 + a * 1.4 : kind === 2 ? 8 + a * 9 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
     if (P.high) { let top = 0; const u = Math.round((x + ox) * s), v = Math.round((z + oz) * s), e = Math.max(1, Math.round(r * s * 0.6)); for (let b = -e; b <= e; b++) for (let a = -e; a <= e; a++) if (u + a >= 0 && v + b >= 0 && u + a < PX && v + b < PX) top = Math.max(top, P.high[(v + b) * PX + u + a]); if (top > 2 && top < 70) { const k = Math.max(top, r * 1.25) * (0.95 + a * 0.12); out.push(x, land(x, z), z, k, kind === 2 ? Math.min(r, 2) : r, kind); return; } }
     out.push(x, land(x, z), z, h, kind === 2 ? Math.min(r, 2) : r, kind);
+  };
+  /** Low plants and boulders where the aerial shows them, of the kinds that grow at this height. */
+  const shrubs = () => {
+    if (!P.brush || !wild) return;
+    const here: number[] = [], B1 = P.brush, trod = new Set<number>();
+    for (let i = 0; i < B1.length; i += 3) if (B1[i] >= i0 && B1[i + 1] >= j0 && B1[i] < i0 + n && B1[i + 1] < j0 + n) here.push(i);
+    here.sort((a, b) => B1[b + 2] - B1[a + 2]); here.length = Math.min(here.length, 2600);
+    for (const p of P.paths) for (let i = 2; i < p.line.length; i += 2) { const L = Math.hypot(p.line[i] - p.line[i - 2], p.line[i + 1] - p.line[i - 1]), k = Math.ceil(L) || 1; for (let q = 0; q <= k; q++) { const x = p.line[i - 2] + ((p.line[i] - p.line[i - 2]) * q) / k - ox, z = p.line[i - 1] + ((p.line[i + 1] - p.line[i - 1]) * q) / k - oz; if (x > -2 && z > -2 && x < size + 2 && z < size + 2) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) trod.add((Math.floor(z) + b) * 4096 + Math.floor(x) + a); } }
+    // Sagebrush, grass and creosote are too small for the picture. They fill open ground in drifts, except where it is pale and bare.
+    const seen = here.length, extra: number[] = [];
+    if (lon < -102 && wild.low[0][0] < 12) for (let k = 0; k < 2600 && seen + extra.length / 3 < 2900; k++) {
+      const u = Math.floor(rnd(k, ox + 1) * n), v = Math.floor(rnd(oz + 3, k) * n), i = (j0 + v) * PX + i0 + u, q = (((j0 + v) >> 4) * 128 + ((i0 + u) >> 4)) * 3, l = P.tint[q] * 0.3 + P.tint[q + 1] * 0.59 + P.tint[q + 2] * 0.11;
+      if (P.cover[i] !== SOIL || l > 158 || near0.has(Math.floor(v / s / 32) * 999 + Math.floor(u / s / 32)) || Math.sin(u * 0.021 + v * 0.013) + Math.sin(v * 0.027 - u * 0.009) < -0.5) continue;
+      extra.push(i0 + u, j0 + v, 0.04);
+    }
+    const B0 = P.brush, B = new Float32Array(here.length * 3 + extra.length); here.forEach((i, k) => { B[k * 3] = B0[i]; B[k * 3 + 1] = B0[i + 1]; B[k * 3 + 2] = B0[i + 2]; }); B.set(extra, here.length * 3);
+    for (let i = 0; i < B.length; i += 3) {
+      const u = B[i] - i0 + 0.5, v = B[i + 1] - j0 + 0.5, x = u / s, z = v / s, a = rnd(B[i], B[i + 1]), b = rnd(B[i + 1], B[i]);
+      if (edge(x, z) < 1 || trod.has(Math.floor(z) * 4096 + Math.floor(x))) continue;
+      const at = B[i + 1] * PX + B[i]; if ([0, -3, 3, -3 * PX, 3 * PX].some((o) => P.cover[at + o] === WATER)) continue;
+      const y = land(x, z), slope = Math.hypot(land(x + 2, z) - y, land(x, z + 2) - y) / 2;
+      if (slope > 1.15) continue;
+      let r = 0.55 + Math.min(1, B[i + 2] * 1.7) * 0.75 + a * 0.35, q = (Math.floor((v + j0) / 16) * 128 + Math.floor((u + i0) / 16)) * 3;
+      if (P.cover[B[i + 1] * PX + B[i]] === SOIL && b < 0.04 + slope * 0.5) { const w = 0.8 + a * 0.35, R = r * (0.6 + b * 1.4); out.push(x, y, z, R * (0.7 + a * 0.6), R, 13 + ((Math.min(63, (P.tint[q] * w) >> 2) << 12) | (Math.min(63, (P.tint[q + 1] * w) >> 2) << 6) | Math.min(63, (P.tint[q + 2] * w) >> 2)) / 262144); continue; }
+      if (slope < 0.5 && wild.tall && a < wild.tall[1]) { const t = wild.tall[0]; out.push(x, y, z, t === 5 ? 3 + b * 8 : 2.5 + b * 5, t === 5 ? 0.9 + b * 0.5 : 1.4 + b * 1.8, t); continue; }
+      if (slope < 0.8 && wild.small === 3 && r > 1.12 && b < 0.6) { out.push(x, y, z, 1.7 + b * 3, r * 1.05, 3); continue; }
+      let c = b, kind = wild.low[0][0]; for (const [k, share] of wild.low) if ((c -= share) < 0) { kind = k; break; }
+      if (kind === 10) r = Math.min(r, 0.85);
+      const h = kind === 15 ? 2.6 + a * 2 : kind === 14 ? r * (1 + a) : kind === 11 ? r * (0.95 + a * 0.5) : kind === 16 ? 0.35 + a * 0.35 : kind === 12 ? r * (0.6 + a * 0.6) : r * (0.55 + a * 0.3);
+      out.push(x, y, z, h, kind === 16 ? r * 0.5 : kind === 14 ? r * 0.7 : r, kind);
+    }
   };
   for (const t of P.spots) if (t.kind === "tree" && t.x >= ox && t.z >= oz && t.x < ox + size && t.z < oz + size) add(t.x - ox, t.z - oz, 2.6 + rnd(t.x, t.z) * 1.6, false);
   if (P.tree) {
@@ -530,8 +636,9 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
       if (clash) continue;
       for (let b = Math.max(0, j - q); b <= Math.min(n - 1, j + q); b++) for (let a = Math.max(0, i - q); a <= Math.min(n - 1, i + q); a++) if ((a - i) ** 2 + (b - j) ** 2 <= q * q) used[b * n + a] = 1;
       add((i + 0.5) / s, (j + 0.5) / s, (r + 0.6) / s * 1.12, woods);
-      if (out.length > 6 * 2600) return Float32Array.from(out);
+      if (out.length > 6 * 2600) { shrubs(); return Float32Array.from(out); }
     }
   }
+  shrubs();
   return Float32Array.from(out);
 }

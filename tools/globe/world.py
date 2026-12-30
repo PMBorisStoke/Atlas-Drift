@@ -53,7 +53,12 @@ Machu Picchu|Peru|Inca city in the mountains
 Christ the Redeemer|Rio de Janeiro|Statue on Corcovado
 Chichén Itzá|Mexico|Maya city
 Burj Khalifa|Dubai|Tallest building in the world
-Table Mountain|Cape Town|Flat-topped mountain"""
+Table Mountain|Cape Town|Flat-topped mountain
+Trevi Fountain|Rome|Baroque fountain, 1762
+Alhambra|Granada|Palace and fortress of the Nasrid kings
+Neuschwanstein Castle|Bavaria|Castle of Ludwig II
+Fushimi Inari Shrine|Kyoto|Shrine with rows of red gates
+Great Wall at Mutianyu|China|Restored wall with watchtowers"""
 towns = []
 for f in json.load(open(sys.argv[1]))["features"]:
     p = f["properties"]; lon, lat = f["geometry"]["coordinates"]
@@ -64,7 +69,8 @@ towns.sort(key=lambda t: -t[4])
 # What to ask for where the plain name finds something else.
 ASK = {"Basilica of the Annunciation": "כנסיית הבשורה, נצרת", "Qasr el Yahud": "Al-Maghtas, Jordan", "Great Sphinx of Giza": "أبو الهول, الجيزة", "Versailles Palace": "Château de Versailles, Versailles, France",
        "Pompei Scavi": "Parco Archeologico di Pompei", "Duomo di Firenze": "Cattedrale di Santa Maria del Fiore", "Colosseum": "Colosseo, Piazza del Colosseo"}
-FIXED = {"Western Wall": ("IL", 31.7768, 35.23431), "Pompei Scavi": ("IT", 40.7497, 14.4869)}  # not found by the search; the Western Wall is seen from its square
+FIXED = {"Western Wall": ("IL", 31.7768, 35.23431), "Pompei Scavi": ("IT", 40.7497, 14.4869),
+         "Trevi Fountain": ("IT", 41.90106, 12.48325), "Alhambra": ("ES", 37.1772, -3.5895), "Neuschwanstein Castle": ("DE", 47.55756, 10.74921), "Fushimi Inari Shrine": ("JP", 34.96716, 135.77424), "Great Wall at Mutianyu": ("CN", 40.43451, 116.5632)}  # not found by the search; the Western Wall is seen from its square
 only = set(sys.argv[3].split(";")) if len(sys.argv) > 3 else None
 out = []
 for line in SIGHTS.split("\n"):
