@@ -94,5 +94,17 @@ export const paint = groundMaterial("us-paint", {
 export const deck = groundMaterial("us-deck", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;", fragment: "varying vec4 vA; varying vec2 vP;",
   map: `gloss=.9; vec3 fn=normalize(cross(dFdx(vWorld),dFdy(vWorld))+1e-9); vec2 ft=normalize(vec2(-fn.z,fn.x)+1e-5);
-    diffuseColor.rgb=vA.x>4.5?pattern(0,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP,vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
+    diffuseColor.rgb=vA.x>4.5?pattern(0,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP+vWorld.y*vec2(.62,-.86),vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
 }, { side: THREE.DoubleSide });
+
+const reliefs = new Map<string, THREE.Material>();
+/** A drawing cut into stone: old line drawings of the real carvings, kept as how deep each point is cut. Laid thinly over the wall or column that bears it. */
+export function relief(name: string): THREE.Material {
+  const had = reliefs.get(name); if (had) return had;
+  const t = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}data/relief/${name}.webp`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = false; t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace;
+  const m = groundMaterial("us-relief", {
+    uniforms: { uCut: { value: t } }, vertex: "attribute vec4 a; varying vec4 vA;", begin: "vA=a;", fragment: "varying vec4 vA; uniform sampler2D uCut;",
+    map: `vec2 px=1./vec2(textureSize(uCut,0)); float far=length(fwidth(vA.xy)/px)*.7,near=mix(1.,.62,clamp(far*.12-.1,0.,1.)); float c=min(1.,texture2D(uCut,vA.xy).r*clamp(far*.62,1.,2.6)),lip=clamp(texture2D(uCut,vA.xy+px*vec2(-1.3,-1.6)).r-c,0.,1.); diffuseColor.rgb=c>lip*.5?vec3(.09,.066,.045):vec3(.86,.78,.64); diffuseColor.a=max(c*.8,lip*.34)*near*vA.z;`,
+  }, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6, side: THREE.DoubleSide });
+  m.customProgramCacheKey = () => `us-relief-${name}`; reliefs.set(name, m); return m;
+}

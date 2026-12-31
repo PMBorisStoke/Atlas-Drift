@@ -10,7 +10,7 @@ import { liberty } from "./liberty";
 /** Landmarks are mapped piece by piece: columns, drums, domes, spires. Each is drawn as the solid it is described as. */
 type P2 = [number, number];
 export type V = [number, number, number];
-export interface Sink { v(x: number, y: number, z: number, n: readonly [number, number, number], a: number, b: number, c: number, d: number): number; idx: number[] }
+export interface Sink { v(x: number, y: number, z: number, n: readonly [number, number, number], a: number, b: number, c: number, d: number): number; idx: number[]; carve?(name: string): Sink }
 
 const LOOK: [RegExp, string][] = [[/marble|limestone|plaster|stucco/, "e9e4d8"], [/sandstone/, "cbb692"], [/stone|granite/, "d9d2c3"], [/concrete|cement/, "c2bdb1"], [/brick/, "9a5d4a"], [/copper/, "86a594"], [/gold/, "d3ad45"], [/glass/, "8ea7b4"], [/metal|steel|iron|alumin|zinc/, "8f979b"], [/slate|tar|asphalt|bitumen/, "74777a"], [/wood|timber/, "97765a"], [/tile|terracotta/, "b26a4c"]];
 const NAMES: Record<string, string> = { white: "f2f0ea", black: "26282b", grey: "8f9193", gray: "8f9193", red: "a33b32", green: "4f7a5c", blue: "4a6f96", brown: "7a5a44", beige: "d9cdb2", yellow: "d8bd6a", silver: "b7bcc0", gold: "d3ad45", tan: "cdb896" };

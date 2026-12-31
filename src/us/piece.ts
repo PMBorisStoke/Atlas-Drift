@@ -17,7 +17,7 @@ import { cliffs } from "./petra";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
 import { frontFloors, frontStops } from "./fronts";
-import { HOLLOW } from "./sphinx";
+import { GROUNDS } from "./grounds";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -28,7 +28,7 @@ export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
   /** the level of canal water, on the same grid as `h` */ pool: Float32Array | null; /** terraces and stairs one can stand on */ levels: Level[];
-  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; /** how closed in the ground is, 0 to 255 */ near: Uint8Array; decks: Deck[];
+  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; cuts: [string, Sheet][]; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; /** how closed in the ground is, 0 to 255 */ near: Uint8Array; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
   /** footpaths, squares and lanes for walkers */ walks: Float32Array[]; /** the same with the pavements, each led by half its width, below nought where paved: no grass grows there */ trod: Float32Array[];
   shops: Spot[]; guides: Guide[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
@@ -43,6 +43,9 @@ export class Build {
     this.pos.push(x, y, z); this.nor.push(n[0] * 127, n[1] * 127, n[2] * 127); this.a.push(a, b, c, d);
     return this.pos.length / 3 - 1;
   }
+  /** Drawings cut into the stone, each on a sheet of its own: `a` is how far along and how far down the drawing a corner lies, and how deep it is cut. */
+  cuts: Record<string, Build> = {};
+  carve(name: string): Build { return (this.cuts[name] ??= new Build()); }
   done(): Sheet { return { pos: Float32Array.from(this.pos), nor: Int8Array.from(this.nor), a: Float32Array.from(this.a), idx: Uint32Array.from(this.idx) }; }
 }
 
@@ -101,9 +104,10 @@ export async function piece(px: number, py: number): Promise<Piece> {
     if (cx < -R || cz < -R || cx > size + R || cz > size + R) continue;
     for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const x = (i - PAD) * step, z = (j - PAD) * step; if (Math.hypot(x - cx, z - cz) > R) continue; let d = 1e9; if (within(ring, x, z)) d = 0; else for (let k = 0; k < ring.length; k += 2) { const e = (k + 2) % ring.length; d = Math.min(d, toSegment(x, z, Float64Array.of(ring[k], ring[k + 1], ring[e], ring[e + 1]), 2)); } if (d < 90) h[j * wide + i] = Math.min(h[j * wide + i], b.foot! + Math.max(0, d - 12) * 0.1); }
   }
-  // The survey is too coarse for the hollow in which the Great Sphinx lies.
-  { const k = 2 ** 14, x0 = (((HOLLOW.lon + 180) / 360) * k - P.x) * P.size - ox, z0 = ((0.5 - Math.asinh(Math.tan((HOLLOW.lat * Math.PI) / 180)) / (2 * Math.PI)) * k - P.y) * P.size - oz;
-    if (Math.abs(x0) < size * 2 && Math.abs(z0) < size * 2) for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) for (const q of HOLLOW.floors) if (within(q.ring.map((v, k) => (k % 2 ? z0 - v : x0 + v)), (i - PAD) * step, (j - PAD) * step)) h[j * wide + i] = q.y; }
+  // The survey is too coarse for the floors of some great ruins, which lie in hollows or were cleared level.
+  for (const g of GROUNDS) { const k = 2 ** 14, x0 = (((g.lon + 180) / 360) * k - P.x) * P.size - ox, z0 = ((0.5 - Math.asinh(Math.tan((g.lat * Math.PI) / 180)) / (2 * Math.PI)) * k - P.y) * P.size - oz; if (Math.abs(x0) > size * 2 || Math.abs(z0) > size * 2) continue;
+    const a = (g.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), ring = g.ring.map((v, q) => (q % 2 ? z0 + g.ring[q - 1] * s + v * c : x0 + v * c - g.ring[q + 1] * s));
+    for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (within(ring, (i - PAD) * step, (j - PAD) * step)) h[j * wide + i] = g.y; }
   const H = (i: number, j: number) => h[(j + PAD) * wide + i + PAD];
   const nrm = (x: number, z: number): [number, number, number] => {
     const e = step, g = (a: number, b: number) => bilinear(h, wide, a / step + PAD, b / step + PAD), dx = (g(x + e, z) - g(x - e, z)) / (2 * e), dz = (g(x, z + e) - g(x, z - e)) / (2 * e), l = Math.hypot(dx, 1, dz);
@@ -339,7 +343,7 @@ const h = over(x, z); if (h > y) return h;
   const level2 = quay ? new Float32Array((N + 1) ** 2) : null; if (quay && level2) for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) level2[j * (N + 1) + i] = quay.level(i * step, j * step);
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { trod: paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from([r.paved ? -r.half : r.half, ...r.line])), levels, pool: level2, x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), guides: P.guides.filter((g) => inSquare(g.x - ox, g.z - oz)).map((g) => { let [x, z] = [g.x - ox, g.z - oz]; const a = ((g.heading + 90) * Math.PI) / 180, side = keepsLeft(country) ? -1 : 1; for (let i = 0; i < 12 && edgeAt(x, z) < 0.7; i++) { x -= Math.sin(a) * 0.6 * side; z += Math.cos(a) * 0.6 * side; } return { ...g, x, z }; }).filter((g) => edgeAt(g.x, g.z) >= 0.7 && !P.houses.some((h) => !h.min && within(h.ring, g.x + ox, g.z + oz))), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
+  return { trod: paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from([r.paved ? -r.half : r.half, ...r.line])), levels, pool: level2, x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, cuts: Object.entries(art.cuts).map(([k, b]) => [k, b.done()] as [string, Sheet]), bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), guides: P.guides.filter((g) => inSquare(g.x - ox, g.z - oz)).map((g) => { let [x, z] = [g.x - ox, g.z - oz]; const a = ((g.heading + 90) * Math.PI) / 180, side = keepsLeft(country) ? -1 : 1; for (let i = 0; i < 12 && edgeAt(x, z) < 0.7; i++) { x -= Math.sin(a) * 0.6 * side; z += Math.cos(a) * 0.6 * side; } return { ...g, x, z }; }).filter((g) => edgeAt(g.x, g.z) >= 0.7 && !P.houses.some((h) => !h.min && within(h.ring, g.x + ox, g.z + oz))), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;

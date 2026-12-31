@@ -70,3 +70,10 @@ export function letters(m: Sink, at: (u: number, v: number) => V, n: V, text: st
     u += (g[0] + GAP) * h * k;
   }
 }
+
+/** Lays part of a drawing over an open patch of wall: `rows` of points from the top down, each from the drawing's left to its right; `box` is the part shown, left, top, right, bottom, from 0 to 1 (more repeats it). */
+export function engrave(m: Sink, put: Put, name: string, rows: V[][], box = [0, 0, 1, 1], depth = 1): void {
+  const s = m.carve?.(name); if (!s) return; const W = rows.map((r) => r.map(put)), R = W.length - 1, C = W[0].length - 1;
+  const id = W.map((r, i) => r.map((p, j) => { const a = W[i][Math.min(C, j + 1)], b = W[i][Math.max(0, j - 1)], c = W[Math.max(0, i - 1)][j], d = W[Math.min(R, i + 1)][j]; return s.v(p[0], p[1], p[2], unit(cross(sub(a, b), sub(c, d))), box[0] + ((box[2] - box[0]) * j) / C, box[1] + ((box[3] - box[1]) * i) / R, depth, 0); }));
+  for (let i = 0; i < R; i++) for (let j = 0; j < C; j++) s.idx.push(id[i][j], id[i + 1][j], id[i + 1][j + 1], id[i][j], id[i + 1][j + 1], id[i][j + 1]);
+}

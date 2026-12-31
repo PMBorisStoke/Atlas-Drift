@@ -1,11 +1,11 @@
-import { ball, brick3, limb, skin } from "./carve";
+import { ball, brick3, engrave, limb, skin } from "./carve";
 import type { Front } from "./fronts";
 import type { Stop } from "./fronts3";
 import { linear, type V } from "./sculpt";
 
 /** The Great Sphinx: 73.5 m long and 20.2 m high, cut from living rock in soft and hard beds, its lower parts faced with small blocks since antiquity.
  *  Frame: u north, y up, w east, from the middle of its mapped outline. Lengths, widths and heights are the published and mapped ones; the modelling between them is by eye. */
-const ROCK = linear("c6a97a"), HEAD = linear("b9a07c"), CLAD = linear("cdb48b"), GRANITE = "94796c";
+const ROCK = linear("c6a97a"), HEAD = linear("b9a07c"), CLAD = linear("cdb48b"), GRANITE = "a48c7c";
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 /** A value between the entries of a table that is ordered by its first column. */
 const lie = (t: number[][], x: number, k: number): number => { if (x <= t[0][0]) return t[0][k]; for (let i = 1; i < t.length; i++) if (x <= t[i][0]) { const a = t[i - 1], b = t[i], s = (x - a[0]) / (b[0] - a[0]), q = s * s * (3 - 2 * s); return a[k] + (b[k] - a[k]) * q; } return t[t.length - 1][k]; };
@@ -55,9 +55,11 @@ export function sphinx(f: Front): void {
   // Masonry boxes of Roman or older date against the flanks.
   for (const [u, w, h, a, b] of [[-7, 3.2, 3.4, 1.5, 2.1], [-6.9, -4, 2.2, 1.2, 1.5], [6.9, -2.2, 2.4, 1.2, 1.5], [7.1, 4.6, 1.8, 1, 1.2]]) brick3(m, put, [u, h / 2, w], [a, h / 2, b], CLAD);
   // --- The Dream Stela of Thutmose IV and the low walls of its small open chapel.
-  f.block(-1.09, 1.09, 0, 3.1, 20.7, 21.4, GRANITE); f.flat(-1.09, 1.09, 3, 3.6, 21.4, GRANITE, 0.5); f.flat(-1.09, 1.09, 3, 3.6, 21.38, GRANITE, 0.5); f.block(-0.9, 0.9, 3, 3.38, 20.75, 21.39, GRANITE);
-  for (let i = 0; i < 11; i++) f.flat(-0.94, 0.94, 0.62 + i * 0.145, 0.665 + i * 0.145, 21.415, "7b6257");
-  for (const s of [-1, 1]) { ball(m, put, [s * 0.5, 2.62, 21.42], [0.3, 0.09, 0.04], linear("a17f70")); ball(m, put, [s * 0.76, 2.78, 21.42], [0.07, 0.1, 0.05], linear("a17f70"), 6, 4); f.block(Math.min(s * 0.24, s * 0.8), Math.max(s * 0.24, s * 0.8), 2.34, 2.48, 21.4, 21.43, "a17f70"); f.block(s < 0 ? -2.5 : 1.3, s < 0 ? -1.3 : 2.5, 0, 1.5, 20.6, 21.2, "c4a97e"); f.block(s < 0 ? -2.6 : 2.2, s < 0 ? -2.2 : 2.6, 0, 1.1, 21.2, 24.6, "c4a97e"); }
+  { const R = 1.6, y0 = 3.6 - R, edge: [number, number][] = [[-1.09, 0], ...Array.from({ length: 17 }, (_, i): [number, number] => { const a = (i / 16 - 0.5) * 2 * Math.asin(1.09 / R); return [Math.sin(a) * R, y0 + Math.cos(a) * R]; }), [1.09, 0]];
+    f.tri(edge.slice().reverse(), 21.4, GRANITE); skin(m, put, [edge.map(([u, y]): V => [u, y, 21.4]), edge.map(([u, y]): V => [u, y, 20.7])], linear(GRANITE), () => 0.92, true);
+    // Its scene and text as Lepsius's draughtsman copied them in the 1840s; the lower third is lost.
+    engrave(m, put, "dream", [[-1.09, 1.09].map((u): V => [u, 3.6, 21.41]), [-1.09, 1.09].map((u): V => [u, 3.6 - 2.18 * (1270 / 1024), 21.41])]); }
+  for (const s of [-1, 1]) { f.block(s < 0 ? -2.5 : 1.3, s < 0 ? -1.3 : 2.5, 0, 1.5, 20.6, 21.2, "c4a97e"); f.block(s < 0 ? -2.6 : 2.2, s < 0 ? -2.2 : 2.6, 0, 1.1, 21.2, 24.6, "c4a97e"); }
   head(f);
 }
 const arch = (u: number, half: number, h: number, w: number): V[] => Array.from({ length: 19 }, (_, j): V => { const a = (j / 18) * Math.PI, c = Math.cos(a); return [u + half * Math.sign(c) * Math.abs(c) ** 0.45, h * Math.sin(a) ** 0.5 - (j % 18 ? 0 : 0.3), w]; });
@@ -115,5 +117,3 @@ function head(f: Front): void {
 
 const AROUND: [number, number][] = [[7.4, 39.2], [7.3, 17], [8.6, 12], [6.6, 6], [6.2, -6.4], [9.9, -7.6], [9.8, -31], [5, -36.8], [-5.4, -36.8], [-10.8, -31], [-10.8, -7.6], [-6.2, -6.4], [-6.6, 6], [-8.8, 12], [-7.8, 17], [-7.9, 39.2], [-2.7, 39.2], [-2.6, 20.8], [2.4, 20.8], [2.5, 39.2]];
 export const SPHINX_STOPS = (): Stop[] => [...AROUND.map((p, i): Stop => { const q = AROUND[(i + 1) % AROUND.length]; return [p[0], p[1], q[0], q[1], 0.1, i < 1 || i > 13 ? 3.6 : 9]; }), [-7, 1.2, -7, 5.2, 1.5, 3.4], [-1, 21, 1, 21, 0.4, 3.6]];
-/** Hollows the quarrymen left, and the levelled ground of the two temples before it: corners in metres east and north of its middle, and the height of the floor above the sea. */
-export const HOLLOW = { lat: 29.97526, lon: 31.13758, floors: [{ y: 20.6, ring: [-43, -15, -20, -21, 43, -25, 43, 26, -20, 27, -43, 18] }, { y: 19.2, ring: [43.5, -86, 94, -86, 94, 23, 43.5, 23] }] };

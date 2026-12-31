@@ -8,7 +8,7 @@ const MARBLE = linear("dbd1be"), PALE = linear("e4dccb"), DARK = linear("a89d8a"
 const W = 12.95, D = 3.7;
 type At = (u: number, y: number, w: number) => V;
 
-function carved(m: Sink, put: Put, face: V): { slab: (u0: number, u1: number, y0: number, y1: number, w: number, c: V, w0?: number) => void; frame: (u0: number, u1: number, y0: number, y1: number, t: number, w: number, c: V) => void; ring: (u: number, y: number, r0: number, r1: number, w: number, c: V, a0?: number, a1?: number) => void; disc: (u: number, y: number, r: number, w: number, c: V) => void; man: (u: number, y: number, h: number, o?: Man) => void; horse: (u: number, y: number, h: number, way: number, rider?: boolean) => void; flat: (p: [number, number][], w: number, c: V) => void } {
+export function carved(m: Sink, put: Put, face: V): { slab: (u0: number, u1: number, y0: number, y1: number, w: number, c: V, w0?: number) => void; frame: (u0: number, u1: number, y0: number, y1: number, t: number, w: number, c: V) => void; ring: (u: number, y: number, r0: number, r1: number, w: number, c: V, a0?: number, a1?: number) => void; disc: (u: number, y: number, r: number, w: number, c: V) => void; man: (u: number, y: number, h: number, o?: Man) => void; horse: (u: number, y: number, h: number, way: number, rider?: boolean) => void; flat: (p: [number, number][], w: number, c: V) => void } {
   const flat = (p: [number, number][], w: number, c: V) => { const v = p.map(([u, y]) => { const q = put([u, y, w]); return m.v(q[0], q[1], q[2], face, 2, c[0], c[1], c[2]); }); let a = 0; p.forEach(([x, y], i) => { const q = p[(i + 1) % p.length]; a += x * q[1] - q[0] * y; }); for (let i = 1; i + 1 < v.length; i++) if (a > 0) m.idx.push(v[0], v[i], v[i + 1]); else m.idx.push(v[0], v[i + 1], v[i]); };
   const slab = (u0: number, u1: number, y0: number, y1: number, w: number, c: V, w0 = -0.05) => brick3(m, put, [(u0 + u1) / 2, (y0 + y1) / 2, (w + w0) / 2], [Math.abs(u1 - u0) / 2, (y1 - y0) / 2, Math.abs(w - w0) / 2], c);
   const frame = (u0: number, u1: number, y0: number, y1: number, t: number, w: number, c: V) => { slab(u0 - t, u1 + t, y1, y1 + t, w, c); slab(u0 - t, u1 + t, y0 - t, y0, w, c); slab(u0 - t, u0, y0, y1, w, c); slab(u1, u1 + t, y0, y1, w, c); };
@@ -32,7 +32,7 @@ function carved(m: Sink, put: Put, face: V): { slab: (u0: number, u1: number, y0
   };
   return { slab, frame, ring, disc, man, horse, flat };
 }
-interface Man { kind?: "soldier" | "robe"; w?: number; c?: V; lean?: number; arm?: number; step?: number; shield?: boolean; /** length of a staff, in body heights; from 1.2 up a standard */ pole?: number }
+export interface Man { kind?: "soldier" | "robe"; w?: number; c?: V; lean?: number; arm?: number; step?: number; shield?: boolean; /** length of a staff, in body heights; from 1.2 up a standard */ pole?: number }
 
 const TEXT = ["IMP CAES FL CONSTANTINO MAXIMO", "P F AVGVSTO S P Q R", "QVOD INSTINCTV DIVINITATIS MENTIS", "MAGNITVDINE CVM EXERCITV SVO", "TAM DE TYRANNO QVAM DE OMNI EIVS", "FACTIONE VNO TEMPORE IVSTIS", "REMPVBLICAM VLTVS EST ARMIS", "ARCVM TRIVMPHIS INSIGNEM DICAVIT"];
 const roll = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
