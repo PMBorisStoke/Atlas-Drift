@@ -65,6 +65,28 @@ function boxes(p: P2[], ang: number): Box[] | null {
 
 /** What the laser survey tells of a building: its rectangles with the roof over each, and its usual height above the lowest ground. */
 interface Told { ang: number; boxes: (Box & { roof: Roof | null; /** heights of the points over it */ own: number[] })[]; h: number; sloped: boolean; /** share of the points that the plain shapes explain */ sure: number; /** a single roof over the whole outline */ one: (Box & { roof: Roof }) | null; /** outline not made of right angles */ odd: boolean; /** many levels under one outline, found cell by cell */ steps?: boolean }
+/** A nearly level roof whose rim falls away steeply, as over most of old Paris: the points along a side lie well below those further in. */
+function mansard(b: Box, r: Roof, U: number[], V: number[], Y: number[], inside: (u: number, v: number) => boolean): void {
+  const w = b.u1 - b.u0, d = b.v1 - b.v0, K = 3, mid = (l: number[]) => l.sort((a, c) => a - c)[l.length >> 1];
+  if (r.n < 30 || Math.min(w, d) < 6.5 || r.planes.some(([x, y]) => Math.hypot(x, y) > 0.45)) return;
+  const sides: [number, number, number][] = [];
+  for (const [far, out, plane] of [
+    [(i: number) => U[i] - b.u0, [b.u0 - 0.7, (b.v0 + b.v1) / 2], (e: number) => [K, 0, e]], [(i: number) => b.u1 - U[i], [b.u1 + 0.7, (b.v0 + b.v1) / 2], (e: number) => [-K, 0, e + K * w]],
+    [(i: number) => V[i] - b.v0, [(b.u0 + b.u1) / 2, b.v0 - 0.7], (e: number) => [0, K, e]], [(i: number) => b.v1 - V[i], [(b.u0 + b.u1) / 2, b.v1 + 0.7], (e: number) => [0, -K, e + K * d]],
+  ] as [(i: number) => number, [number, number], (e: number) => [number, number, number]][]) {
+    if (inside(...out)) continue;
+    const rim: number[] = [], deep: number[] = [];
+    for (let i = 0; i < U.length; i++) if (U[i] > b.u0 && U[i] < b.u1 && V[i] > b.v0 && V[i] < b.v1) { const f = far(i); if (f > 0.5 && f < 1.5) rim.push(Y[i]); else if (f > 2.8 && f < 4.6) deep.push(Y[i]); }
+    if (rim.length < 5 || deep.length < 5) continue;
+    const top = mid(deep), low = mid(rim); if (top - low < 1.7 || top - low > 5) continue;
+    sides.push(plane(Math.max(top - 4.6, low - K)));
+  }
+  if (!sides.length) return;
+  const at = (u: number, v: number) => Math.min(...r.planes.map((q) => q[0] * u + q[1] * v + q[2]), ...sides.map((q) => q[0] * u + q[1] * v + q[2]));
+  r.e = Math.min(at(w / 2, 0), at(w / 2, d), at(0, d / 2), at(w, d / 2)); r.r = Math.max(at(w / 2, d / 2), r.e + 0.5);
+  r.planes = [...r.planes, ...sides]; r.t = "hip";
+}
+
 /** Casinos, malls and hospitals: towers, wings and halls in one outline. Cells of the survey that lie level with their neighbours become flat rectangles. */
 function terraces(U: number[], V: number[], Y: number[], all: Box, cell: number, small: number, open: (u: number, v: number) => boolean, hole: (u: number, v: number) => boolean): Told["boxes"] {
   const n = Math.max(1, Math.round((all.u1 - all.u0) / cell)), m = Math.max(1, Math.round((all.v1 - all.v0) / cell)), cu = (all.u1 - all.u0) / n, cv = (all.v1 - all.v0) / m, N = n * m;
@@ -112,7 +134,7 @@ function terraces(U: number[], V: number[], Y: number[], all: Box, cell: number,
   return out;
 }
 /** `upon`: outlines of buildings that are mapped on top of this one, such as a hotel's towers over its casino. */
-function measure(s: Points, ring: P2[], area: number, land: (x: number, z: number) => number, upon: number[][], holes: number[][]): Told | null {
+function measure(s: Points, ring: P2[], area: number, land: (x: number, z: number) => number, upon: number[][], holes: number[][], steep: boolean): Told | null {
   const flat = ring.flat(), xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]), hits = above(s, (x, z) => within(flat, x, z) && !upon.some((r) => within(r, x, z)), [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)], land);
   if (!hits || hits.length / 3 < Math.min(40, area * 0.06)) return null;
   const ang = axis(ring), c = Math.cos(ang), n = Math.sin(ang), U: number[] = [], V: number[] = [], Y: number[] = [];
@@ -143,6 +165,7 @@ function measure(s: Points, ring: P2[], area: number, land: (x: number, z: numbe
     }
     out.push({ ...b, roof, own });
   }
+  if (steep) for (const b of out) if (b.roof) mansard(b, b.roof, U, V, Y, (u, v) => within(flat, u * c - v * n, u * n + v * c));
   const size = (b: Box) => (b.u1 - b.u0) * (b.v1 - b.v0);
   out.sort((a, b) => size(b) - size(a));
   let low = 1e9, sloped = 0, all = 0;
@@ -197,7 +220,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     for (let i = Math.floor((Math.min(...xs) - 1) / 12); i <= (Math.max(...xs) + 1) / 12; i++) for (let j = Math.floor((Math.min(...zs) - 1) / 12); j <= (Math.max(...zs) + 1) / 12; j++) { const q = i * 4096 + j, g = grid.get(q); if (g) g.push(k); else grid.set(q, [k]); }
   });
   // Measured roofs, where the survey has them. Landmarks keep what is mapped or known of them.
-  const told = list.map((b, i) => { const t = laser && !b.part && !b.solid && !b.own && b.min < 1 && b.base === undefined && rings[i].length > 2 && !(b.tags.height && b.h > 40 && /tower|monument|church|cathedral/.test(b.kind)) ? measure(laser, rings[i], b.area, land, b.area < 400 ? [] : list.flatMap((o, j) => (j !== i && o.area < b.area * 0.8 && within(b.ring, o.cx, o.cz) ? [rings[j].flat()] : [])), (b.yards ?? []).map((y) => [...y])) : null; return t && !t.steps && b.h && b.area > 6000 && t.sure < 0.6 ? null : t; });
+  const told = list.map((b, i) => { const t = laser && !b.part && !b.solid && !b.own && b.min < 1 && b.base === undefined && rings[i].length > 2 && !(b.tags.height && b.h > 40 && /tower|monument|church|cathedral/.test(b.kind)) ? measure(laser, rings[i], b.area, land, b.area < 400 ? [] : list.flatMap((o, j) => (j !== i && o.area < b.area * 0.8 && within(b.ring, o.cx, o.cz) ? [rings[j].flat()] : [])), (b.yards ?? []).map((y) => [...y]), !!W) : null; return t && !t.steps && b.h && b.area > 6000 && t.sure < 0.6 ? null : t; });
   if (laser) list = list.map((b, i) => (told[i] ? { ...b, h: told[i]!.h } : b));
   const at = (x: number, z: number, not: number) => { for (const k of grid.get(key(x, z)) ?? []) if (k !== not && !(not >= 0 && list[k].own && list[k].own === list[not].own) && within(rings[k].flat(), x, z)) return k; return -1; };
   const named = roads.filter((r) => r.rank > 0 && r.kind !== "motorway" && r.sub !== "link");
@@ -320,7 +343,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       const tall = W ? h > 27 : h > 13.5 || (b.floors >= 5);
       if (tall && !b.floors) base.n = Math.max(3, Math.round(h / 3.6));
       if (tall && !church && !W) base.win = real?.steps && !/office/.test(kind) && !glass ? "punched" : glass || (!mat && h > 60 && h1(4) < 0.4) || /office/.test(kind) && h1(4) < 0.5 ? "curtain" : h1(5) < 0.24 && !(lon > -78 && lat > 38) ? "ribbon" : "punched";
-      if (W && !glass) { if (base.win === "arcade") { /* keeps its arches */ } else if (tall && !church && !/shrine|wall|civic/.test(base.c ?? "")) base.win = /office/.test(kind) && h > 24 ? "ribbon" : "punched"; }
+      if (W && !glass) { if (base.win === "arcade") { /* keeps its arches */ } else if (tall && !church && !/shrine|wall|civic/.test(base.c ?? "")) base.win = /office/.test(kind) && h > 32 ? "ribbon" : "punched"; }
       else {
       const pale = wc ? "" : paintOf("", mat) || (CIVIC.test(kind) || !kind && b.area > 900 && list.some((o) => o.area > 400 && CIVIC.test(o.kind) && Math.hypot(o.cx - b.cx, o.cz - b.cz) < 120) ? "d8d1c1" : "");
       if (pale && !/brick|glass|wood/.test(mat)) { base.wc = pale; base.mat = "stone"; }
@@ -356,7 +379,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     if (!rects) {
       // An odd outline keeps its walls under a low roof along its longer side.
       const U = ring.map(([x, z]) => x * ca + z * sa), V = ring.map(([x, z]) => -x * sa + z * ca), du = Math.max(...U) - Math.min(...U), dv = Math.max(...V) - Math.min(...V), span = Math.min(du, dv), one = real?.boxes[0].roof, e = one ? Math.max(g + 2.2, one.e) : share ? low + b.h - share : g + eave(span);
-      out.push(plain(ring, e, "hip", one ? Math.max(e + 0.2, one.r) : e + (share || Math.min(3.4, (span / 2) * pitch)), { a: ang, ax: du > dv ? 0 : 1, ...facade }));
+      out.push(plain(ring, e, "hip", one ? Math.max(e + 0.2, one.r) : e + (share || Math.min(3.4, (span / 2) * pitch)), { a: ang, ax: du > dv ? 0 : 1, ...(one && one.t === "hip" && one.planes.length > 1 && real!.boxes.length === 1 ? { pl: lay(one, real!.ang, real!.boxes[0].u0, real!.boxes[0].v0, e - one.e) } : {}), ...facade }));
       return;
     }
     const main = rects[0], mainSpan = Math.min(main.u1 - main.u0, main.v1 - main.v0), top = share ? low + b.h - share : g + eave(mainSpan);

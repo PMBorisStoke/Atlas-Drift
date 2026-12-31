@@ -115,6 +115,66 @@ export async function survey(d: number, x: number, y: number, size: number, ring
   return null;
 }
 
+/**
+ * National surveys of heights that hand out any rectangle as a picture of heights: with all that stands on the ground, and the bare ground.
+ * The ground may instead be given as the height of things above it. N is the picture's side, B its west, south, east and north in web Mercator.
+ */
+const GRIDS: Record<string, { top: string; bare?: string; tall?: string }> = (() => {
+  const nl = (k: string) => `https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=${k}_05m&CRS=EPSG:3857&BBOX=B&WIDTH=N&HEIGHT=N&FORMAT=image/tiff`;
+  const fr = (k: string) => `https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=IGNF_LIDAR-HD_${k}_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93&STYLES=normal&CRS=EPSG:3857&BBOX=B&WIDTH=N&HEIGHT=N&FORMAT=image/geotiff`;
+  return { NL: { top: nl("dsm"), bare: nl("dtm") }, FR: { top: fr("MNS"), tall: fr("MNH") } };
+})();
+/** Whether roofs can be measured in a country, at least in part of it. */
+export const surveyed = (country: string) => country === "US" || country in GRIDS;
+
+/** Reads a picture of heights: one band of 32-bit numbers in strips or tiles, plain or deflated. */
+async function heights(url: string): Promise<{ w: number; h: number; v: Float32Array; bytes: number }> {
+  const r = await fetch(url, { signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(`${r.status}`);
+  const buf = await r.arrayBuffer(), d = new DataView(buf), le = d.getUint16(0) === 0x4949, at = d.getUint32(4, le), tag = new Map<number, number[]>();
+  if (d.getUint16(2, le) !== 42) throw new Error("not a picture of heights");
+  for (let i = 0, n = d.getUint16(at, le); i < n; i++) {
+    const o = at + 2 + i * 12, type = d.getUint16(o + 2, le), c = d.getUint32(o + 4, le), wide = type === 3 ? 2 : type === 4 ? 4 : 0; if (!wide) continue;
+    const from = c * wide > 4 ? d.getUint32(o + 8, le) : o + 8; tag.set(d.getUint16(o, le), Array.from({ length: c }, (_, k) => (wide === 2 ? d.getUint16(from + k * 2, le) : d.getUint32(from + k * 4, le))));
+  }
+  const one = (k: number, or: number) => tag.get(k)?.[0] ?? or, w = one(256, 0), h = one(257, 0), zip = one(259, 1), guess = one(317, 1), tiled = tag.has(322), tw = tiled ? one(322, w) : w, th = tiled ? one(323, h) : Math.min(h, one(278, h));
+  if (one(258, 0) !== 32 || ![1, 8, 32946].includes(zip) || ![1, 2, 3].includes(guess)) throw new Error("unknown kind of picture");
+  const v = new Float32Array(w * h), from = tag.get(tiled ? 324 : 273)!, len = tag.get(tiled ? 325 : 279)!;
+  await Promise.all(from.map(async (o, k) => {
+    let b = new Uint8Array(buf, o, Math.min(len[k], buf.byteLength - o));
+    if (zip !== 1) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    const x0 = tiled ? (k % Math.ceil(w / tw)) * tw : 0, y0 = tiled ? Math.floor(k / Math.ceil(w / tw)) * th : k * th, row = new Uint8Array(tw * 4), q = new DataView(b.buffer, b.byteOffset), p = new DataView(row.buffer);
+    for (let y = 0; y < th && y0 + y < h; y++) {
+      const s = y * tw * 4; if (s + tw * 4 > b.length) break;
+      if (guess === 3) { // bytes of all numbers sorted by weight, each less the one before
+        let a = 0; const c = b.slice(s, s + tw * 4); for (let i = 0; i < c.length; i++) c[i] = a = (a + c[i]) & 255;
+        for (let i = 0; i < tw; i++) for (let j = 0; j < 4; j++) row[i * 4 + j] = c[j * tw + i];
+        for (let x = 0; x < tw && x0 + x < w; x++) v[(y0 + y) * w + x0 + x] = p.getFloat32(x * 4, false);
+      } else { let a = 0; for (let x = 0; x < tw && x0 + x < w; x++) { let n = q.getInt32(s + x * 4, le); if (guess === 2) n = a = (a + n) | 0; p.setInt32(0, n); v[(y0 + y) * w + x0 + x] = p.getFloat32(0); } }
+    }
+  }));
+  return { w, h, v, bytes: buf.byteLength };
+}
+
+/** The same as `survey`, from a national grid of heights. */
+export async function gridded(country: string, d: number, x: number, y: number, size: number, rings: ArrayLike<number>[]): Promise<Points | null> {
+  const src = GRIDS[country]; if (!src || !rings.length) return null;
+  // Ten metres more on every side, for buildings across the edge.
+  const step = EARTH / 2 ** d, more = (10 / size) * step, west = x * step - EARTH / 2 - more, north = EARTH / 2 - y * step + more, side = step + 2 * more, N = Math.round((size + 20) / 0.9);
+  const url = (u: string) => u.replace("BBOX=B", `BBOX=${[west, north - side, west + side, north].map((v) => v.toFixed(2)).join()}`).replace("=N&", `=${N}&`).replace("=N&", `=${N}&`);
+  const [top, low] = await Promise.all([heights(url(src.top)), heights(url((src.bare ?? src.tall)!))]), told = (v: number) => v > -500 && v < 9000;
+  const near = new Uint8Array(N * N), k = (size + 20) / N;
+  for (const r of rings) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); z0 = Math.min(z0, r[i + 1]); z1 = Math.max(z1, r[i + 1]); } for (let j = Math.max(0, Math.floor((z0 + 4) / k)); j <= Math.min(N - 1, (z1 + 16) / k); j++) near.fill(1, Math.max(j * N, j * N + Math.floor((x0 + 4) / k)), Math.max(j * N, Math.min(j * N + N, j * N + Math.ceil((x1 + 16) / k)))); }
+  const px: number[] = [], pz: number[] = [], py: number[] = [], kind: number[] = [], grid = new Map<number, number[]>();
+  for (let j = 0, i = 0; j < N; j++) for (let c = 0; c < N; c++, i++) {
+    if (!near[i] || !told(top.v[i])) continue;
+    const up = src.tall ? low.v[i] : told(low.v[i]) ? top.v[i] - low.v[i] : 9, ground = Math.abs(up) < 0.4;
+    if (up > -500 && up < 1.5 && !ground || ground && (c + j) % 2) continue; // cars, hedges and shrubs say nothing
+    const a = (c + 0.5) * k - 10, b = (j + 0.5) * k - 10, g = spot(a, b), l = grid.get(g); if (l) l.push(px.length); else grid.set(g, [px.length]);
+    px.push(a); pz.push(b); py.push(top.v[i]); kind.push(ground ? 1 : 0);
+  }
+  return px.length < 60 ? null : { name: country, year: 0, bytes: top.bytes + low.bytes, x: Float32Array.from(px), z: Float32Array.from(pz), y: Float32Array.from(py), kind: Uint8Array.from(kind), grid };
+}
+
 /** Outlines on the map were traced from aerials that lean or lie a metre or two off. Moves the points to where most roofs fill their outlines. */
 export function align(s: Points, rings: ArrayLike<number>[], size: number): void {
   const W = Math.ceil(size) + 8, mask = new Uint8Array(W * W), hits: number[] = [], base = new Map<number, number>();

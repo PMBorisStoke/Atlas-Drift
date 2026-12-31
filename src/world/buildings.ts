@@ -831,9 +831,9 @@ function mappedSteps(s: Solid, pen: WallPen, at: number): number {
   return 0;
 }
 
-/** Shops built for the car since the 1960s are one tall storey behind a blank parapet, however high the wall. */
+/** Shops built for the car since the 1960s are one tall storey behind a blank parapet. Higher walls belong to older shops in town, with storeys above. */
 function oneTall(s: Solid): boolean {
-  return !GETTYSBURG && LOOK === "mixed" && (s.part.n ?? 1) < 2 && s.area > 150;
+  return !GETTYSBURG && LOOK === "mixed" && (s.part.n ?? 1) < 2 && s.area > (ABROAD ? 600 : 150) && s.part.e - (s.part.g ?? s.part.y) < (ABROAD ? 8 : 11);
 }
 
 function retailBuilding(s: Solid): boolean {
