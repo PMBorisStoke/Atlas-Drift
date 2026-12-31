@@ -6,7 +6,7 @@ import { dressed } from "../render/materials";
 export interface Lawn { y: number; dx: number; dz: number; r: number; g: number; b: number; tall: number }
 export type Lawns = (x: number, z: number) => Lawn | null | undefined;
 
-const PHONE = matchMedia("(pointer: coarse)").matches, STEP = PHONE ? 0.5 : 0.42, SIDE = PHONE ? 60 : 116, REACH = (SIDE * STEP) / 2;
+const PHONE = matchMedia("(pointer: coarse)").matches, STEP = PHONE ? 0.23 : 0.2, SIDE = PHONE ? 78 : 124, BLADES = PHONE ? 9 : 12, REACH = (SIDE * STEP) / 2;
 
 /** Blades of grass on a carpet that travels with the visitor. Only the strip just come into reach is looked up anew; wind and feet bend them on the graphics card. */
 export class Turf {
@@ -21,8 +21,8 @@ export class Turf {
 
   constructor() {
     const g = new THREE.InstancedBufferGeometry(), p: number[] = [], n: number[] = [];
-    for (let k = 0; k < 11; k++) {
-      const a = k * 2.4, o = Math.sqrt((k + 0.5) / 11) * STEP * 0.8, x = Math.cos(a) * o, z = Math.sin(a) * o, t = hash(k, 3, 5) * 6.28, w = 0.011 + 0.008 * hash(k, 4, 5), h = 0.6 + 0.4 * hash(k, 5, 5), l = 0.05 + 0.05 * hash(k, 6, 5);
+    for (let k = 0; k < BLADES; k++) {
+      const a = k * 2.4, o = Math.sqrt((k + 0.5) / BLADES) * STEP * 0.95, x = Math.cos(a) * o, z = Math.sin(a) * o, t = hash(k, 3, 5) * 6.28, w = 0.015 + 0.011 * hash(k, 4, 5), h = 0.5 + 0.5 * hash(k, 5, 5), l = 0.03 + 0.05 * hash(k, 6, 5);
       p.push(x - Math.cos(t) * w, 0, z - Math.sin(t) * w, x + Math.cos(t) * w, 0, z + Math.sin(t) * w, x - Math.sin(t) * l, h, z + Math.cos(t) * l);
       for (let i = 0; i < 3; i++) n.push(0, 1, 0); // lit like the ground they stand on
     }
@@ -34,7 +34,7 @@ export class Turf {
       s.vertexShader = s.vertexShader
         .replace("#include <common>", "#include <common>\nattribute vec4 spot,hue; attribute vec2 tilt; uniform vec4 uFeet; uniform vec2 uWind; uniform float uTime,uSnow; varying vec4 vBlade;")
         .replace("#include <begin_vertex>", `float ca=cos(spot.w*6.283),sa=sin(spot.w*6.283); vec3 b=vec3(ca*position.x-sa*position.z,position.y,sa*position.x+ca*position.z);
-          float tall=hue.a*(.7+.6*fract(spot.w*7.31))*(1.-smoothstep(${(REACH * 0.62).toFixed(2)},${(REACH * 0.98).toFixed(2)},distance(spot.xz,uFeet.xy)))*(1.-.9*uSnow);
+          float tall=hue.a*(.7+.6*fract(spot.w*7.31))*(1.-smoothstep(${(REACH * 0.55).toFixed(2)},${(REACH * 0.98).toFixed(2)},distance(spot.xz,uFeet.xy)))*(1.-.9*uSnow);
           b.xz=b.xz*vec2(1.)+(b.xz*b.y*min(tall,.4)*.9); vec3 transformed=spot.xyz+vec3(b.x,b.y*tall+dot(b.xz,tilt)-.012,b.z);
           float gust=length(uWind); vec2 wd=uWind/max(gust,.1); float wave=sin(dot(transformed.xz,wd)*.7-uTime*(1.4+gust*.12)+spot.w*1.6)*.6+sin(dot(transformed.xz,wd.yx)*1.9-uTime*3.1+spot.w*5.)*.25;
           transformed.xz+=wd*b.y*b.y*tall*min(gust,12.)*(.022+.03*wave);
@@ -43,7 +43,7 @@ export class Turf {
           vBlade=vec4(hue.rgb,b.y);`)
       s.fragmentShader = s.fragmentShader
         .replace("#include <common>", "#include <common>\nvarying vec4 vBlade;")
-        .replace("#include <color_fragment>", "diffuseColor.rgb=vBlade.rgb*mix(vec3(.80,.86,.86),vec3(1.34,1.26,.98),vBlade.a);")
+        .replace("#include <color_fragment>", "diffuseColor.rgb=vBlade.rgb*mix(vec3(.56,.66,.62),vec3(1.62,1.52,1.02),vBlade.a);")
         .replace("#include <normal_fragment_begin>", "vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;")
         .replace("#include <emissivemap_fragment>", "{ float s=max(dot(normalize(vWorld-cameraPosition),uSunDir),0.); totalEmissiveRadiance+=diffuseColor.rgb*uFogSun*vBlade.a*s*s*.5*(1.-uNight); }");
     });

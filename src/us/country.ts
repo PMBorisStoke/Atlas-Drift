@@ -1,3 +1,4 @@
+import { hash } from "../geo";
 import { Flags } from "./flags";
 import * as THREE from "three";
 import type { Ground } from "../player/walker";
@@ -461,8 +462,9 @@ export class Country implements Ground {
     const e = p.edge[Math.min(M, Math.floor((pz / p.size) * M)) * (M + 1) + Math.min(M, Math.floor((px / p.size) * M))]; if (e >= 0 && e < 0.5) return null;
     const n = Math.sqrt(p.tint.length / 4), u = Math.min(n - 1.001, (px / p.size) * (n - 2) + 0.5), v = Math.min(n - 1.001, (pz / p.size) * (n - 2) + 0.5), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
     const c = [0, 1, 2].map((k) => { const t = (i: number, j: number) => p.tint[(j * n + i) * 4 + k]; return ((((t(i, j) * (1 - a) + t(i + 1, j) * a) * (1 - b) + (t(i, j + 1) * (1 - a) + t(i + 1, j + 1) * a) * b) / 255) ** 2.2) * 1.12 * [1.2, 1.34, 0.84][k]; });
+    const lush = (c[1] / 1.34) / Math.max(1e-4, c[0] / 1.2); if (c[2] / 0.84 > (c[1] / 1.34) * 0.88 || lush < 0.84 + 0.2 * hash(Math.round(x * 9), Math.round(z * 9), 8)) return null; // paving, sand, gravel and bare earth
     const l = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) * 0.14, wild = Math.sin(x * 0.11 + z * 0.05) + Math.sin(z * 0.13 - x * 0.04);
-    return { y, dx, dz, r: c[0] * 0.86 + l, g: c[1] * 0.86 + l, b: c[2] * 0.86 + l, tall: p.parts.length > 40 || (e >= 0 && e < 9) ? 0.07 : 0.17 + 0.05 * wild };
+    return { y, dx, dz, r: c[0] * 0.86 + l, g: c[1] * 0.86 + l, b: c[2] * 0.86 + l, tall: p.parts.length > 40 || (e >= 0 && e < 9) ? 0.12 : 0.24 + 0.07 * wild };
   }
   /** Open paving away from cars and walls. */
   paved(x: number, z: number): boolean {

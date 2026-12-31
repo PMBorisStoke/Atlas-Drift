@@ -92,7 +92,16 @@ const HUMILITY: Draw = (f) => {
   // The buttress, in courses that step back.
   for (let i = 0; i < 20; i++) f.block(-7.9 + i * 0.03, -1.35, i ? i * 0.32 - 0.3 : -2, i * 0.32 + 0.02, 0, 2 - i * 0.092, ["c9b994", "c3b28c", "cdbd98", "bfae8a"][(i * 3) % 4]);
 };
-const FORMS: Record<string, Draw> = { HUMILITY, NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
+/** Prinsengracht 263: brick, three tall sash windows on each floor, and a dark wooden front along the street with the doors of the warehouse, the offices and the stairs. By eye. */
+const ANNE: Draw = (q) => {
+  const f = { block: (a: number, b: number, c: number, d: number, e: number, g: number, k: string) => q.block(a, b, c, d, e, g + 0.12, k), flat: (a: number, b: number, c: number, d: number, w: number, k: string) => q.flat(a, b, c, d, w + 0.12, k) }; // clear of the plain wall's own sills
+  const brick = "6b3f31", k = "1d2622", c = "e9e4d6", g = "39444a", H = 12.9; f.block(-2.93, 2.93, 3.5, H, -0.3, 0.16, brick); f.block(-2.93, 2.93, -0.8, 3.5, -0.3, 0.3, k);
+  f.block(-2.95, 2.95, 3.32, 3.55, 0.1, 0.46, k); f.block(-2.95, 2.95, H - 0.5, H - 0.12, 0.1, 0.34, c); f.block(-2.95, 2.95, H - 0.12, H + 0.1, 0.1, 0.52, c); f.block(-2.93, 2.93, -0.8, 0.18, 0.1, 0.36, "8b8d8a");
+  for (const [y0, y1] of [[4.05, 6.35], [7.15, 9.35], [10.1, 11.9]]) for (const u of [-1.9, 0, 1.9]) { f.block(u - 0.62, u + 0.62, y0 - 0.12, y1 + 0.06, 0.1, 0.2, c); f.flat(u - 0.52, u + 0.52, y0, y1, 0.21, g); for (const v of [-0.18, 0.18]) f.flat(u + v - 0.02, u + v + 0.02, y0, y1, 0.225, c); for (let i = 1; i < 5; i++) { const y = y0 + ((y1 - y0) * i) / 5, t = i === 3 ? 0.045 : 0.02; f.flat(u - 0.52, u + 0.52, y - t, y + t, 0.225, c); } f.block(u - 0.68, u + 0.68, y0 - 0.22, y0 - 0.1, 0.1, 0.3, "b9b2a3"); }
+  // Warehouse doors to the left as one faces the house, then the offices and the stairs.
+  for (const [a, b] of [[-2.7, -1.6], [-1.55, -0.45], [0, 0.95], [1.5, 2.45]]) { f.flat(a, b, 0.18, 2.5, 0.31, "2f3b35"); for (const [y0, y1] of [[0.35, 1.2], [1.35, 2.35]]) f.flat(a + 0.12, b - 0.12, y0, y1, 0.325, y0 > 1 && a > -1 ? g : "26312c"); f.flat(a + 0.04, b - 0.04, 2.62, 3.2, 0.32, g); for (const t of [0.33, 0.66]) f.flat(a + (b - a) * t - 0.015, a + (b - a) * t + 0.015, 2.62, 3.2, 0.33, c); }
+};
+const FORMS: Record<string, Draw> = { ANNE, HUMILITY, NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
 
 const TAJ_ID = "b8313fde-ded1-46f8-9ed6-50198107bfe2";
 const T = 27.17501, U = 78.04215, taj = (e: number, n: number): [number, number] => [T + n / 111320, U + e / (111320 * Math.cos((T * Math.PI) / 180))];
@@ -105,6 +114,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-taj-dome", "TAJ_DOME", ...taj(-7, 3), 0, 30, 73, TAJ_ID, ["82463d8b", "61b48c17"]],
   ["front-pantheon", "PANTHEON_DOOR", 41.898846, 12.476811, 176.6, 11, 14, "822cd1fd-1a37-4301-a86e-74015683d1ee"],
   ["front-fiore", "FIORE", 43.773154, 11.255602, 90, 43, 50, "ba87e752-7c15-41b2-8bdd-8b12888617b9"],
+  ["front-anne", "ANNE", 52.3753225, 4.884046, 119.1, 5.9, 13, "e6ea860d-d9d5-46e3-98ea-bda31ee38fae"],
   ["front-humility", "HUMILITY", 31.7043645, 35.207083, 94.5, 2.4, 8, "33459f99-d648-4c4a-84eb-0c77781febc5"],
 ];
 export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id)!; FORMS[w[1]](new Front(m, b.cx, low, b.cz, w[4])); }

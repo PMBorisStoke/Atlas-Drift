@@ -64,7 +64,7 @@ const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading
 const sound = new Sound(); sound.on = settings.sound; walker.sway = car.sway = settings.sway;
 const pigeons = new Pigeons(); view.scene.add(pigeons.mesh);
 /** still being tried out */
-const GRASS = /[?&]turf/.test(location.search), turf = new Turf(); view.scene.add(turf.mesh);
+const GRASS = !/[?&]turf=0/.test(location.search), turf = new Turf(); view.scene.add(turf.mesh);
 const lawn = (x: number, z: number) => (country ? country.lawn(x, z) : town!.lawn(x, z));
 pigeons.onFlight = (near) => sound.flutter(1 / (1 + near / 6));
 const paving = { free: (x: number, z: number) => (country ? country.paved(x, z) : town!.under(x, z) === "stone"), height: (x: number, z: number) => (country ? country.level(x, z) ?? 0 : town!.heightAt(x, z, 1e6)) };
@@ -453,7 +453,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   if (country) country.update(q.x, q.z, { x: Math.sin(q.heading) * Math.min(750, v * 16), z: -Math.cos(q.heading) * Math.min(750, v * 16) }); else town!.update(q.x, q.z);
   const at = me(); // the origin may just have moved
   pigeons.update(dt, { x: at.x, z: at.z, heading: at.heading, quick: Math.abs(v) }, paving, () => !view.weather || view.weather.rain < 2 ? !country || country.town(at.x, at.z) : false);
-  if (GRASS) turf.update(at.x, at.z, cave || hall || !(country ?? town) ? null : lawn, driving ? 1.5 : 0.7);
+  if (GRASS) turf.update(at.x, at.z, driving || view.weary || cave || hall || !(country ?? town) ? null : lawn);
   nav.update(at.x, at.z, at.y, at.heading, driving, view.camera); pin.update(view.camera);
   if (now - whereAt > 250) {
     whereAt = now;

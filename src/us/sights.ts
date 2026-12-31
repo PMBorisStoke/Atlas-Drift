@@ -26,7 +26,7 @@ async function local(lat: number, lon: number): Promise<Sight[]> {
     const name = latin(english(q.tags)), sure = Number(q.tags.confidence);
     let kind = ""; try { kind = (JSON.parse(String(q.tags.taxonomy)) as { hierarchy?: string[] }).hierarchy?.join(">") ?? ""; } catch { /* no kind given */ }
     const k = KINDS.findIndex(([r]) => r.test(kind));
-    if (k < 0 || !name || sure < 0.9 || q.type !== 1 || /project|festival|apartment|studio|school|academy|rental|\bllc\b|\binc\b|parking/i.test(name)) return [];
+    if (k < 0 || !name || sure < 0.9 || q.type !== 1 || /ripley|body worlds|tussaud|\bwax\b|wondr|\bmoco\b|experience|illusion|selfie|prostitut|erotic|\bsex|project|festival|apartment|studio|school|academy|rental|\bllc\b|\binc\b|parking/i.test(name)) return [];
     const u = Math.floor(x) + i + q.parts[0][0], v = Math.floor(y) + j + q.parts[0][1];
     return [[{ name, note: KINDS[k][1], lat: (Math.atan(Math.sinh(Math.PI * (1 - (2 * v) / n))) * 180) / Math.PI, lon: (u / n) * 360 - 180 }, k, sure]];
   }), () => []));

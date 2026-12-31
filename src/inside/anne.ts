@@ -101,7 +101,7 @@ function landing(b: Build): void {
   part(b, [L1 + 0.17, N], [L1 + 0.17, 1.3], UP - 0.22, H, [[1.5, 0.38, HIDE, HIDE + 1.62]], 0.34, CREAM); b.quad([L1, UP, -1.58], [L1, UP, -0.82], [L1, HIDE, -0.82], [L1, HIDE, -1.58], BROWN);
   rail(b, UP, [[12.9, -1.6], [12.9, 0.35], [13.75, 0.35], [13.75, -1.6]]);
   // The bookcase, swung open on its right side: three shelves of files, a map on the wall above.
-  { const c = Math.cos(0.95), s = Math.sin(0.95), hx = L1 - 0.04, hz = -0.72, P = (u: number, y: number, d: number): V => [hx - s * u - c * d, UP + y, hz - c * u + s * d];
+  { const c = Math.cos(0.75), s = Math.sin(0.75), hx = L1 - 0.04, hz = -0.72, P = (u: number, y: number, d: number): V => [hx - s * u - c * d, UP + y, hz - c * u + s * d];
     const slab = (u0: number, u1: number, y0: number, y1: number, d0: number, d1: number, col: string) => { const q = (a: V, e: V, f: V, g: V) => b.quad(a, e, f, g, col); q(P(u0, y0, d1), P(u1, y0, d1), P(u1, y1, d1), P(u0, y1, d1)); q(P(u0, y0, d0), P(u1, y0, d0), P(u1, y1, d0), P(u0, y1, d0)); for (const u of [u0, u1]) q(P(u, y0, d0), P(u, y0, d1), P(u, y1, d1), P(u, y1, d0)); for (const y of [y0, y1]) q(P(u0, y, d0), P(u1, y, d0), P(u1, y, d1), P(u0, y, d1)); };
     slab(0, 0.92, 0.08, 1.86, 0, 0.03, BROWN); for (const u of [0, 0.89]) slab(u, u + 0.03, 0.05, 1.9, 0, 0.3, BROWN); for (const y of [0.05, 0.62, 1.22, 1.87]) slab(0, 0.92, y, y + 0.03, 0, 0.3, BROWN);
     for (let k = 0; k < 3; k++) for (let i = 0; i < 10; i++) { const u = 0.05 + i * 0.083, r = rnd(k * 20 + i); if (r > 0.86) continue; slab(u, u + 0.072, [0.08, 0.65, 1.25][k], [0.08, 0.65, 1.25][k] + 0.33 + (r > 0.6 ? -0.03 : 0), 0.05, 0.27, ["4b4a45", "5b574c", "3b4148", "6a604e"][Math.floor(r * 40) % 4]); slab(u + 0.018, u + 0.054, [0.2, 0.77, 1.37][k], [0.3, 0.87, 1.47][k], 0.27, 0.273, "cfc5a6"); }
@@ -162,7 +162,7 @@ export const ANNE: Plan = {
   floor: `vec2 q=vec2(m.y/.19,m.x/3.1); float k=floor(q.x); q.y+=h2(vec2(k,3.)); vec2 i=vec2(k,floor(q.y)); float e=min(.5-abs(fract(q.x)-.5),(.5-abs(fract(q.y)-.5))*14.); vec3 s=mix(vec3(.33,.22,.13),vec3(.46,.32,.2),h2(i))*(.82+.3*vn(vec3(m.x*1.3,m.y*14.,k))); return mix(s*.45,s,mix(smoothstep(.01,.05+px*4.,e),.92,smoothstep(.03,.2,px)));`,
   stops: [
     { name: "The front office", note: "Miep Gies, Bep Voskuijl and Johannes Kleiman worked here over the canal and helped the people hidden upstairs", at: [5, 1.2], to: [0.5, 0], pitch: 0, y: 0 },
-    { name: "The movable bookcase", note: "Johan Voskuijl, the warehouse manager, built it in 1942 to hide the way into the Secret Annex", at: [14.15, -2.3], to: [15.5, -0.75], pitch: -4, y: UP },
+    { name: "The movable bookcase", note: "Johan Voskuijl, the warehouse manager, built it in 1942 to hide the way into the Secret Annex", at: [14.08, -1.3], to: [15.6, -1.28], pitch: -8, y: UP },
     { name: "The Frank family's room", note: "Otto, Edith and later Margot slept here. Pencil lines on the wall show how the girls grew, and pins on a map of Normandy follow the Allied landing", at: [19.8, -0.5], to: [23.2, -1.6], pitch: -2, y: HIDE },
     { name: "Anne's room", note: "Anne shared this narrow room with Margot, and from November 1942 with Fritz Pfeffer. She pasted pictures of film stars and royals on the walls and wrote much of her diary here", at: [19.4, 1.65], to: [23.4, 1.5], pitch: 0, y: HIDE },
     { name: "The Van Pels family's room", note: "By day all eight people cooked and ate here. At night it was the bedroom of Hermann and Auguste van Pels", at: [19.3, 0.6], to: [22.4, -1.6], pitch: -6, y: TOP },
