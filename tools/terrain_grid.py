@@ -13,6 +13,9 @@ def load(data):
     a = ndi.gaussian_filter(a, 0.6)
     gx, gz = np.meshgrid(np.arange(X0, X1 + 1, STEP), np.arange(Z0, Z1 + 1, STEP))
     c, w = ~r.transform * local_to_utm(gx, gz)
+    # Beyond its edge the survey would be smeared out flat. A thin rim is fine; anything more means the wrong file (the town's instead of battlefield/).
+    out = ((c < 0) | (w < 0) | (c > r.width) | (w > r.height)).mean()
+    if out > 0.06: raise SystemExit(f"{r.name} leaves {out:.0%} of the map without heights. Use the battlefield folder as its README says.")
     h = ndi.map_coordinates(a, [w - .5, c - .5], order=1, mode="nearest") - BASE
     for x, z, r, y in PADS: k = np.hypot(gx - x, gz - z) < r; h[k] = np.minimum(h[k], y)
     return h
