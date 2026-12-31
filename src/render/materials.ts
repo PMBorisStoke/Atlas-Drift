@@ -12,6 +12,10 @@ export const shared = {
   uNight: { value: 0 },
   /** The wind where the visitor is: metres a second towards the east and the south. */
   uWind: { value: new THREE.Vector2(2.2, 0.8) },
+  /** How much of a town is around, 0 to 1: its many lamps brighten the streets a little, seen or not. */
+  uTown: { value: 0 },
+  /** How wet the streets are, 0 to 1. */
+  uWet: { value: 0 },
   /** How well snow covers what faces up, 0 to 1. */
   uSnow: { value: 0 },
   /** Lamplight baked on a grid: r = strength, g/b = direction to the lamps. */
@@ -35,7 +39,7 @@ const COMMON = /* glsl */ `
 uniform vec3 uSunDir,uFogNear,uFogSun,uZenith; uniform float uFogDensity;
 uniform float uNight; uniform sampler2D uLampMap; uniform vec4 uLampRect; uniform vec3 uLampColor;
 uniform sampler2D uShade; uniform vec4 uShadeRect; uniform float uShadeOn; uniform vec2 uShadeFrom;
-varying vec3 vWorld; uniform float uSnow; float snowKeep=1.;
+varying vec3 vWorld; uniform float uSnow,uWet,uTime,uTown; float snowKeep=1.;
 float hash12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash12(i),hash12(i+vec2(1,0)),f.x),mix(hash12(i+vec2(0,1)),hash12(i+vec2(1,1)),f.x),f.y); }
@@ -51,13 +55,14 @@ vec3 brush(vec3 c,vec3 p,vec3 n){
   return c*mix(vec3(1.07,1.005,.91),vec3(.94,.995,1.09),smoothstep(.2,.8,b)); }
 vec3 lampLight(vec3 p, vec3 n){
   if(uNight<.01) return vec3(0.);
+  vec3 all=vec3(1.,.74,.5)*.17*uTown*uNight*(.7+.3*n.y)*exp(-max(p.y-cameraPosition.y,0.)*.05);
   vec2 uv=(p.xz-uLampRect.xy)/uLampRect.zw;
-  if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return vec3(0.);
+  if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return all;
   vec4 l=texture2D(uLampMap,uv);
   vec2 d=l.gb*2.-1.;
   vec3 dir=normalize(vec3(d.x,.75,d.y));
   float lam=max(dot(n,dir)*.75+.25,0.);
-  return uLampColor*(l.r*l.r*4.*lam*uNight*exp(-max(p.y-cameraPosition.y-3.,0.)*.12));
+  return all+uLampColor*(l.r*l.r*4.*lam*uNight*exp(-max(p.y-cameraPosition.y-3.,0.)*.12));
 }
 float farShade(vec3 p){
   if(uShadeOn<.5) return 1.;
@@ -68,6 +73,16 @@ float farShade(vec3 p){
   float h=texture2D(uShade,uv).r;
   return mix(1.,smoothstep(-.6,.9,p.y-h),far);
 }
+
+// A wet street: darker, and a mirror at a low angle. Light from lamps and shop windows runs down it towards the eye.
+float gloss=0.;
+vec3 shine(vec3 p,vec3 n){
+  vec3 v=normalize(p-cameraPosition); float pool=smoothstep(.52,.72,vnoise(p.xz*.33)*.75+vnoise(p.xz*1.7)*.25),e=mix(.05,.012,pool),far=exp(-distance(p,cameraPosition)*.05);
+  vec3 r=reflect(v,normalize(n+vec3(vnoise(p.xz*9.+uTime*2.)-.5,0.,vnoise(p.xz*9.+37.-uTime*2.)-.5)*e*2.*far)); r.y=max(r.y,.02);
+  float F=min(.03+.97*pow(1.-max(-dot(v,n),0.),5.),.55)*mix(.36,1.,pool);
+  vec3 sky=mix(uFogNear*.62,uZenith*.8+uFogNear*.2,smoothstep(.02,.75,r.y)); vec3 c=sky*F;
+  if(uNight>.01){ vec2 k=r.xz/r.y; float s=0.; for(int i=0;i<3;i++){ vec2 uv=(p.xz+k*(.7+1.3*float(i))-uLampRect.xy)/uLampRect.zw; if(uv.x>0.&&uv.y>0.&&uv.x<1.&&uv.y<1.){ float l=texture2D(uLampMap,uv).r; s+=l*l*l; } } c+=uLampColor*vec3(1.,.8,.55)*s*uNight*(.05+F)*1.5; }
+  return c; }
 `;
 
 const FOG = /* glsl */ `
@@ -155,9 +170,9 @@ function patchCommon(s: Shader): void {
       #endif
       if(uSnow>0.){ float up=inverseTransformDirection(normal,viewMatrix).y+(vnoise(vWorld.xz*.55)-.5)*.5*(1.-uSnow);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.83,.88)*(.95+.08*vnoise(vWorld.xz*.21)),smoothstep(.42,.78,up)*uSnow*snowKeep); }`)
-    .replace("#include <lights_fragment_begin>", LIGHTS)
+    .replace("#include <lights_fragment_begin>", `float slick=gloss*uWet*(1.-uSnow); if(slick>.01){ slick*=smoothstep(.75,.95,inverseTransformDirection(normal,viewMatrix).y); diffuseColor.rgb*=1.-.54*slick; }\n${LIGHTS}`)
     .replace("#include <fog_fragment>", "")
-    .replace("#include <opaque_fragment>", `#include <opaque_fragment>\n${FOG}`);
+    .replace("#include <opaque_fragment>", `if(slick>.01) outgoingLight+=shine(vWorld,inverseTransformDirection(normal,viewMatrix))*slick;\n#include <opaque_fragment>\n${FOG}`);
 }
 
 /** Leaves: dabs of light and dark, ragged edges, and a glow where the sun stands behind them. Works on any material with coloured vertices. */
@@ -184,11 +199,15 @@ export function surfaceMaterial(): THREE.MeshLambertMaterial {
       .replace("#include <uv_vertex>", `vTint=vec4(tint.rgb*tint.rgb,tint.a*tint.a); vMet=uv; vLayer=layer; vRise=rise*.01;`);
     s.fragmentShader = s.fragmentShader
       .replace("//more", `varying vec4 vTint; varying vec2 vMet,vRise; flat varying float vLayer; float nook=1.;\n${PATTERN}`)
-      .replace("#include <map_fragment>", `snowKeep=vLayer>7.5&&vLayer<8.5?.3:1.; diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb);
+      .replace("#include <map_fragment>", `snowKeep=vLayer>7.5&&vLayer<8.5?.3:1.; gloss=vLayer>5.5&&vLayer<8.5?(vLayer>7.5?1.:.6):0.; diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb);
         // Less light reaches a wall down at the ground and up under the eaves.
         if(vRise.x!=0.||vRise.y!=0.){ nook=(1.-.5*exp(-max(vRise.x,0.)*1.1))*(1.-.42*exp(-max(vRise.y,0.)*1.7)*step(-.2,vRise.y)); diffuseColor.rgb*=mix(1.,nook,.4)*mix(.95,1.05,clamp(vRise.x*.1,0.,1.)); }`)
       .replace("#include <emissivemap_fragment>", `if(vLayer>17.5&&uNight>.01){ int L=int(vLayer+.5); vec2 w=fwidth(vMet); float on=step(.66,hash12(floor(vMet*vec2(L==18?1.:.34,1.))+3.));
-        float a=mix(windowOf(L,vMet)*on,.12,clamp(max(w.x,w.y)*2.-.5,0.,1.)); totalEmissiveRadiance+=vec3(1.,.8,.55)*.55*a*uNight; }`)
+        float a=mix(windowOf(L,vMet)*on,.12,clamp(max(w.x,w.y)*2.-.5,0.,1.)); 
+        vec2 cell=floor(vMet*vec2(L==18?1.:.34,1.)),q=fract(vMet); float h=hash12(cell+11.),h2=hash12(cell+23.); // every room its own lamp: some warm, some white, some behind a blind
+        vec3 lamp=mix(mix(vec3(1.,.56,.24),vec3(1.,.78,.48),h),vec3(.86,.94,1.),L==18?step(.9,h2)*.7:step(.62,h2)*.75);
+        float k=mix(1.,(.45+.75*smoothstep(.1,.85,q.y))*mix(1.,.45,step(.55,h2)*step(1.-.7*h,q.y)),clamp(1.3-max(w.x,w.y)*3.,0.,1.));
+        totalEmissiveRadiance+=lamp*(.16+.36*h)*k*a*uNight; }`)
       .replace("#include <aomap_fragment>", `
         reflectedLight.indirectDiffuse*=vTint.a*nook;
         reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,inverseTransformDirection(normal,viewMatrix))*mix(.5,1.,vTint.a);`);
@@ -235,8 +254,8 @@ export function glassMaterial(): THREE.MeshLambertMaterial {
             float e=vWin.x/vWin.z; if(s3<.72&&min(e,1.-e)<mix(.14,.3,s1)) cur=.9;
             if(s2>.45&&vWin.y>vWin.w*(1.-.55*s1)) cur=.95;
           }
-          float on=step(mix(.55,.18,shop),hash12(vec2(vRoom.x,3.3)))*step(vRoom.y,1.5);
-          vec3 lamp=mix(vec3(1.,.72,.42),vec3(1.,.84,.62),shop);
+          vec3 hue=mix(vec3(1.,.66,.36),vec3(1.,.95,.88),hash12(vec2(vRoom.x,7.7))); float on=(.45+.75*s2)*step(mix(.55,.18,shop),hash12(vec2(vRoom.x,3.3)))*step(vRoom.y,1.5);
+          vec3 lamp=mix(hue,vec3(1.,.84,.62),shop);
           vec3 inside=mix(mix(c*.1,cc*.24,cur),mix(c*(lamp*on*1.4+.006),cc*(lamp*on*.8+.02),cur),uNight);
           // Reflection: sky above, a soft dark line of rooftops below. Old panes are never quite flat.
           vec3 r=reflect(v,normalize(N+(vec3(vnoise(vWin.xy*2.+vRoom.x*9.),vnoise(vWin.xy*2.+vRoom.x*17.),.5)-.5)*.05));

@@ -422,6 +422,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   } else { walker.step(move, dt); walker.apply(view.camera); }
   sink(dt);
   const q = me(), v = driving ? car.speed : 0;
+  view.town = country && !hall ? country.lights : town ? 0.4 : 0;
   if (now - clockAt > 30000) refreshTime(now);
   if (country) country.update(q.x, q.z, { x: Math.sin(q.heading) * Math.min(750, v * 16), z: -Math.cos(q.heading) * Math.min(750, v * 16) }); else town!.update(q.x, q.z);
   const at = me(); // the origin may just have moved

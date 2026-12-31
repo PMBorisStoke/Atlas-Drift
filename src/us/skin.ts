@@ -22,7 +22,7 @@ export function soil(cover: Uint8Array, tint: Uint8Array, size: number, beds = f
     vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;",
     begin: "vA=a; vP=position.xz;",
     fragment: /* glsl */ `
-varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint,uNear; uniform float uSize,uBeds,uTime; uniform vec2 uWind; float wet,fall;
+varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint,uNear; uniform float uSize,uBeds; uniform vec2 uWind; float wet,fall;
 vec3 crag1(vec3 p,float s,vec3 land,float px){
   float lump=vnoise(vec2(s*.05,p.y*.05)),k,b;
   s+=9.*vnoise(vec2(p.y*.045,s*.03)); if(uBeds>.5){ b=p.y+5.*vnoise(p.xz*.012)+1.6*vnoise(vec2(s*.07,p.y*.05)); k=.74+.34*vnoise(vec2(b*.11,3.))+.22*vnoise(vec2(b*.62,s*.006))+(vnoise(vec2(b*2.7,s*.05))-.5)*.3*near(px*2.7); k*=1.-.16*smoothstep(.62,.9,vnoise(vec2(s*.11,p.y*.012+9.)));
@@ -38,7 +38,7 @@ vec3 lay(int k,vec2 m,vec3 land){
   return vec3(.028,.052,.056);
 }`,
     map: /* glsl */ `{
-      vec2 m=vP; PF=fwidth(m)+1e-5; vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); if(N.y<0.) N=-N; float cliff=smoothstep(.8,.62,N.y); fall=0.; float px=max(length(dFdx(m)),length(dFdy(m)));
+      vec2 m=vP; PF=fwidth(m)+1e-5; gloss=0.; vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); if(N.y<0.) N=-N; float cliff=smoothstep(.8,.62,N.y); fall=0.; float px=max(length(dFdx(m)),length(dFdy(m)));
       vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12; if(uBeds>.5) land=max(vec3(0.),mix(vec3(dot(land,vec3(.3,.59,.11))),land,1.4)*vec3(1.05,.98,.93));
       float w[5]; w[1]=c.r; w[2]=c.g; w[3]=c.b; w[4]=c.a; w[0]=max(0.,1.-c.r-c.g-c.b-c.a);
       float top=0.; for(int k=0;k<5;k++) top=max(top,w[k]);
@@ -52,10 +52,10 @@ vec3 lay(int k,vec2 m,vec3 land){
       float e=vA.x,aa=px*.7+.004;
       if(vA.z>.5){
         if(vA.w>-.6){ float g=vA.w>8.?0.:max(vA.w,0.),a0=.17+g,a1=a0+(vA.w>8.?5.:1.55); float s=smoothstep(a0-aa,a0+aa,e)*(1.-smoothstep(a1-aa,a1+aa,e));
-          col=mix(col,lay(2,m,land)*(1.-.22*line((e-a0)/1.55,.008,px/1.55)),s*step(-.5,vA.w)); }
-        float s=1.-smoothstep(.16-aa,.16+aa,e); col=mix(col,pattern(16,m,vec3(.38,.365,.335)),s);
+          col=mix(col,lay(2,m,land)*(1.-.22*line((e-a0)/1.55,.008,px/1.55)),s*step(-.5,vA.w)); gloss=s; }
+        float s=1.-smoothstep(.16-aa,.16+aa,e); gloss=max(gloss,s); col=mix(col,pattern(16,m,vec3(.38,.365,.335)),s);
       } else if(vA.z<.5){ float s=1.-smoothstep(.3,1.3,e+(vnoise(m*1.7)-.5)*.8); col=mix(col,pattern(14,m,land*.55+vec3(.12,.11,.095)),s*.85); }
-      snowKeep=1.-wet; float close=texture2D(uNear,uv).r*(1.-wet); nook=1.-.5*close; diffuseColor.rgb=col*(1.-.12*close); }`,
+      gloss=min(1.,.6*gloss+w[1]+.6*w[2])*(1.-wet); snowKeep=1.-wet; float close=texture2D(uNear,uv).r*(1.-wet); nook=1.-.5*close; diffuseColor.rgb=col*(1.-.12*close); }`,
     glow: /* glsl */ `wet*=1.-fall; if(wet>.01){ vec3 v=normalize(vWorld-cameraPosition); vec2 q=vWorld.xz; float k=exp(-distance(vWorld,cameraPosition)*.01);
       float blow=length(uWind); vec2 d=uWind/max(blow,.1),a=q-uWind*uTime*.12,b=q*.55+d.yx*vec2(1.,-1.)*uTime*.16-uWind*uTime*.05; float high=(.05+.014*blow)*k,fine=(.03+.012*blow)*exp(-distance(vWorld,cameraPosition)*.05);
       vec3 nn=normalize(vec3((vnoise(a*.9)+vnoise(b)-1.)*high+(vnoise(a*3.7)-.5)*fine,1.,(vnoise(a*.9+31.)+vnoise(b+17.)-1.)*high+(vnoise(a*3.7+9.)-.5)*fine)); vec3 r=reflect(v,nn); r.y=abs(r.y);
@@ -69,7 +69,7 @@ vec3 lay(int k,vec2 m,vec3 land){
 export const road = groundMaterial("us-road", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;",
   fragment: "varying vec4 vA; varying vec2 vP;",
-  map: /* glsl */ `{ snowKeep=vA.y>.5?.8:.3; vec2 m=vP; float px=max(length(dFdx(m)),length(dFdy(m))); float big=vnoise(m*.045);
+  map: /* glsl */ `{ gloss=vA.y>.5?.25:1.; snowKeep=vA.y>.5?.8:.3; vec2 m=vP; float px=max(length(dFdx(m)),length(dFdy(m))); float big=vnoise(m*.045);
     vec3 col=pattern(8,m,mix(vec3(.128,.128,.130),vec3(.195,.190,.182),big));
 col*=.96+.07*vnoise(m*.35);
     if(vA.w>.5) col=mix(col,pattern(8,m,vec3(.31,.30,.275)),smoothstep(-.5-px,-.46+px,vA.x));
@@ -79,11 +79,11 @@ col*=.96+.07*vnoise(m*.35);
 
 export const paint = groundMaterial("us-paint", {
   vertex: "attribute vec4 a; varying vec4 vA;", begin: "vA=a;", fragment: "varying vec4 vA;",
-  map: `snowKeep=.4; diffuseColor.rgb=vA.x>2.5?pattern(14,vWorld.xz,vec3(.30,.255,.19)):vA.x>1.5?pattern(16,vWorld.xz,vec3(.33,.315,.28)):mix(vec3(.62,.62,.60),vec3(.62,.42,.055),vA.x)*(.78+.3*vnoise(vWorld.xz*6.));`,
+  map: `gloss=.8; snowKeep=.4; diffuseColor.rgb=vA.x>2.5?pattern(14,vWorld.xz,vec3(.30,.255,.19)):vA.x>1.5?pattern(16,vWorld.xz,vec3(.33,.315,.28)):mix(vec3(.62,.62,.60),vec3(.62,.42,.055),vA.x)*(.78+.3*vnoise(vWorld.xz*6.));`,
 }, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
 
 export const deck = groundMaterial("us-deck", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;", fragment: "varying vec4 vA; varying vec2 vP;",
-  map: `vec3 fn=normalize(cross(dFdx(vWorld),dFdy(vWorld))+1e-9); vec2 ft=normalize(vec2(-fn.z,fn.x)+1e-5);
+  map: `gloss=.9; vec3 fn=normalize(cross(dFdx(vWorld),dFdy(vWorld))+1e-9); vec2 ft=normalize(vec2(-fn.z,fn.x)+1e-5);
     diffuseColor.rgb=vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP,vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
 }, { side: THREE.DoubleSide });

@@ -21,6 +21,7 @@ import { closest, laneOf, setHand, type Lane, type Near } from "../world/lanes";
 import { KERB, M, N, plane, type Piece, type Roofs, type Sheet } from "./piece";
 import * as skin from "./skin";
 import { Signals } from "./signals";
+import { Glow, type Shine } from "./glow";
 
 const EARTH = 40075016.685578488, Z = 16, COUNT = 2 ** Z;
 const PHONE = matchMedia("(pointer: coarse)").matches;
@@ -51,6 +52,7 @@ export class Country implements Ground {
   private busy = 0;
   private measuring = false;
   private signals = new Signals();
+  private glow = new Glow();
   private sky: THREE.Object3D | null = null;
   private skyAt = { x: 1e9, z: 1e9, busy: false };
   private farTowers = new Map<string, THREE.Group | null>();
@@ -59,12 +61,13 @@ export class Country implements Ground {
   private woodsDirty = false;
   private woodsAt = 0;
   private flags = new Flags();
-  private lampsAt = { x: 1e9, z: 1e9, n: 0 };
+  private lampsAt = { x: 1e9, z: 1e9, n: 0, s: 0 };
+  /** how much of a town surrounds the visitor, 0 to 1: its lights brighten the night sky */ lights = 0;
   lat = 0; lon = 0;
 
   constructor(private parent: THREE.Scene, private renderer: THREE.WebGLRenderer) {
     for (const w of this.workers) w.onmessage = (e) => { const { id, got, error } = e.data, c = this.calls.get(id); this.calls.delete(id); if (!c) return; if (error) c.no(new Error(error)); else c.ok(got as never); };
-    this.scene.add(this.trees.group, this.brush.group, this.signals.group, this.flags.group);
+    this.scene.add(this.trees.group, this.brush.group, this.signals.group, this.flags.group, this.glow.group);
     parent.add(this.scene);
   }
 
@@ -404,14 +407,26 @@ export class Country implements Ground {
   }
 
   private lamps(x: number, z: number): void {
-    if (Math.hypot(x - this.lampsAt.x, z - this.lampsAt.z) < 120 && this.lampsAt.n === this.built) return;
-    if (shared.uNight.value < 0.01) return;
-    this.lampsAt = { x, z, n: this.built };
-    const list: { x: number; z: number; power: number }[] = [];
+    this.glow.update(this.signals.cycle);
+    if (shared.uNight.value < 0.01 && shared.uWet.value < 0.01) return;
+    if (Math.hypot(x - this.lampsAt.x, z - this.lampsAt.z) < 120 && this.lampsAt.n === this.built && this.lampsAt.s === this.signals.built) return;
+    this.lampsAt = { x, z, n: this.built, s: this.signals.built };
+    const list: { x: number; z: number; power: number; reach?: number }[] = [], shine: Shine[] = [...this.signals.shine];
+    let houses = 0;
     for (const s of this.spots.values()) if (s.p) {
-      for (let i = 0; i < s.p.lamps.length; i += 3) list.push({ x: s.ox + s.p.lamps[i] * s.k - x, z: s.oz + s.p.lamps[i + 2] * s.k - z, power: 1 });
-      for (let i = 0; i < s.p.signals.length; i += 6) list.push({ x: s.ox + s.p.signals[i] * s.k - x, z: s.oz + s.p.signals[i + 2] * s.k - z, power: 1.6 });
+      const { lamps, signals, shops, parts } = s.p;
+      if (Math.hypot(s.ox - x, s.oz - z) < 900) houses += parts.length;
+      for (let i = 0; i < lamps.length; i += 3) {
+        const at = { x: s.ox + lamps[i] * s.k, z: s.oz + lamps[i + 2] * s.k }, y = this.floor(s.p, lamps[i], lamps[i + 2]);
+        list.push({ x: at.x - x, z: at.z - z, power: 1.15 });
+        shine.push({ ...at, y: y + 3.6, ground: y, rgb: [1, 0.72, 0.4], size: 3.2 });
+      }
+      for (let i = 0; i < signals.length; i += 6) list.push({ x: s.ox + signals[i] * s.k - x, z: s.oz + signals[i + 2] * s.k - z, power: 1.6 });
+      // Shop windows light the pavement before them.
+      for (const q of shops) { const a = ((q.dir ?? 0) * Math.PI) / 180; list.push({ x: s.ox + q.x * s.k + Math.sin(a) * 1.6 - x, z: s.oz + q.z * s.k - Math.cos(a) * 1.6 - z, power: 0.5, reach: 11 }); }
     }
+    this.lights = Math.min(1, houses / 900);
+    this.glow.set(shine.filter((l) => Math.hypot(l.x - x, l.z - z) < 460));
     bakeLamps(list.filter((l) => Math.abs(l.x) < 330 && Math.abs(l.z) < 330));
     shared.uLampRect.value.x += x; shared.uLampRect.value.y += z;
   }
