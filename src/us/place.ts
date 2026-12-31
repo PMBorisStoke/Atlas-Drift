@@ -1,7 +1,7 @@
 import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
-import { dress, fallen, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
+import { dress, fallen, mastaba, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
 import { type Cliff, gorge } from "./petra";
 import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
@@ -13,9 +13,11 @@ export const PX = 2048;
 /** Squares of data are zoom 14; each is built in 4 by 4 pieces. */
 export const Z = 14, CUT = 4;
 
+/** Where the piers of a masonry bridge stand: distances along the bridge's own axis. `rows` of statues on its parapets. */
+export interface Arches { x: number; z: number; ux: number; uz: number; piers: number[]; half: number; statues: boolean }
 export interface Road {
   line: Float64Array; kind: string; sub: string; name: string; half: number; oneway: boolean; bridge: boolean; paved: boolean;
-  /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; /** a boardwalk: planks a hand above the ground, all along */ board?: boolean; speed: number;
+  /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; /** a boardwalk: planks a hand above the ground, all along */ board?: boolean; /** masonry arches carry it */ arch?: Arches; speed: number;
   /** ends that meet nothing */ loose: [boolean, boolean]; bulb: [number, number];
 }
 /** Twice the area inside a ring, with its sign telling which way it runs. */
@@ -23,6 +25,7 @@ const turn = (l: Float64Array) => { let s = 0; for (let i = 0, j = l.length - 2;
 export interface House { id: string; ring: Float64Array; h: number; floors: number; kind: string; name: string; tags: Tags; roof: string; cx: number; cz: number; area: number; part: boolean; /** level it stands on, where the survey cannot tell */ foot?: number; /** courtyards */ yards?: Float64Array[]; min: number; /** where its height stands among the homes nearby, 0 lowest to 1 */ rank: number; /** the building this is a piece of, and the ground that whole stands on */ own?: string; base?: number; /** drawn as the bare solid it is mapped as */ solid?: boolean }
 export interface Spot { kind: string; x: number; z: number; name: string; dir?: number; r?: number; /** height of its sign above the ground */ up?: number }
 export const CIVIC = /government|civic|public|courthouse|capitol|museum|library|monument|memorial|townhall|city_hall|entertainment|cathedral|basilica|theatre|university|triumphal_arch|train_station/;
+const nearRing = (l: Float64Array, x: number, z: number) => { let d = 1e9; for (let i = 2; i < l.length; i += 2) d = Math.min(d, toSegment(x, z, l, i)); return d; };
 /** The way the longest side of an outline runs. */
 function axis(l: Float64Array): number { let best = 0, a = 0; for (let i = 0; i < l.length; i += 2) { const j = (i + 2) % l.length, dx = l[j] - l[i], dz = l[j + 1] - l[i + 1], d = Math.hypot(dx, dz); if (d > best) { best = d; a = Math.atan2(dz, dx); } } return a; }
 /** A tower that carries a bridge: its middle, the way it spans the road, half its width and thickness, top, colour. */
@@ -136,6 +139,28 @@ async function make(x: number, y: number): Promise<Place> {
   }
   for (const r of roads) r.len = length(r.line);
 
+  // Old bridges stand on masonry arches. The map tells which, and often where their piers are; otherwise the spans are made even.
+  const footings = layer(base, "infrastructure").filter((q) => q.tags.class === "bridge_support" && !(Number(q.tags.height) > 40)).map((q) => { const l = deep(q.parts[0]); let a = 0, b = 0; for (let i = 0; i < l.length; i += 2) { a += l[i]; b += l[i + 1]; } return [a / (l.length / 2), b / (l.length / 2)]; });
+  for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "bridge") {
+    const t = json<Record<string, string>>(q.tags.source_tags, {}), said = `${t.material ?? ""} ${t["building:material"] ?? ""}`;
+    if (t["bridge:structure"] !== "arch" || /steel|iron|metal|wood/.test(said)) continue;
+    const l = deep(q.parts[0]), a = axis(l), ux = Math.cos(a), uz = Math.sin(a), x = l[0], z = l[1]; let u0 = 1e9, u1 = -1e9;
+    for (let i = 0; i < l.length; i += 2) { const u = (l[i] - x) * ux + (l[i + 1] - z) * uz; u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
+    const long = u1 - u0, wide = Math.abs(turn(l)) / 2 / long, old = /stone|brick|granite|marble|masonry/.test(said) || !!t.historic || !!t.heritage || Number(t.start_date?.slice(0, 4)) < 1880;
+    if (long < 8 || (long > 420 && !old) || wide > 45) continue;
+    const mine = roads.filter((r) => { const p = midway(r.line); return r.bridge && !r.board && (within(l, ...p) || nearRing(l, ...p) < 2.5); }), main = mine.filter((r) => r.rank > 0 || r.half >= 2.6);
+    if (!mine.length) continue;
+    // Pointed cutwaters in the outline give piers away too.
+    const flow = turn(l) > 0 ? 1 : -1, points: number[][] = [];
+    for (let i = 0; i < l.length - 2; i += 2) { const h = (i + l.length - 4) % (l.length - 2), j = i + 2, dx = l[j] - l[h], dz = l[j + 1] - l[h + 1], d = Math.hypot(dx, dz), out = (((l[i] - l[h]) * dz - (l[i + 1] - l[h + 1]) * dx) / (d || 1)) * flow; if (d > 2.5 && d < 12 && out > 1.5 && out < 11 && Math.abs(dx * ux + dz * uz) > d * 0.8) points.push([l[i], l[i + 1]]); }
+    let piers = [...footings, ...points].filter(([a2, b2]) => within(l, a2, b2) || nearRing(l, a2, b2) < 6).map(([a2, b2]) => (a2 - x) * ux + (b2 - z) * uz).sort((a2, b2) => a2 - b2).reduce<number[][]>((w, u) => { const g = w[w.length - 1]; if (g && u - g[0] < 9) g.push(u); else w.push([u]); return w; }, []).map((g) => (g[0] + g[g.length - 1]) / 2);
+    if (piers.length < 2) { const n = Math.max(1, Math.round(long / 21)); piers = Array.from({ length: n - 1 }, (_, i) => u0 + (long * (i + 1)) / n); }
+    const arch: Arches = { x, z, ux, uz, piers: [u0 - 1, ...piers.filter((u) => u > u0 + 4 && u < u1 - 4), u1 + 1], half: main.length ? Math.max(...main.map((r) => r.half)) : wide / 2, statues: /^(Karlův most|Charles Bridge|Ponte Sant'Angelo)$/.test(String(q.tags["@name"])) };
+    // One roadway fills the bridge from parapet to parapet, and its sidewalks need no decks of their own.
+    const abreast = main.some((r) => main.some((o) => { if (o === r) return false; const [a2, b2] = midway(o.line), [c, d] = midway(r.line); return Math.abs(-(a2 - c) * uz + (b2 - d) * ux) > 3 && Math.abs((a2 - c) * ux + (b2 - d) * uz) < (length(o.line) + length(r.line)) / 2; }));
+    if (main.length && !abreast) { arch.half = Math.max(arch.half, wide / 2 - 0.5); for (const r of mine) if (!main.includes(r)) roads.splice(roads.indexOf(r), 1); }
+    for (const r of main.length ? main : mine) r.arch = abreast ? { ...arch, half: r.half } : arch;
+  }
   // Great bridges hang from towers.
   const pylons: Pylon[] = [], cables: Cable[] = [];
   for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "bridge_support" && Number(q.tags.height) > 40) {
@@ -246,6 +271,7 @@ async function make(x: number, y: number): Promise<Place> {
     if ((country === "IL" || country === "PS") && !fallen(...geo(cx, cz))) mount(q.tags, Math.abs(area) / 2, geo(cx, cz));
     if (home) { cx = home.cx; cz = home.cz; } // kept together, whichever square they lie in
     if (KNOWN[String(q.tags.id)]) Object.assign(q.tags, KNOWN[String(q.tags.id)]);
+    if (country === "EG" && !piece && !q.tags["@name"] && !q.tags.height && !q.tags.num_floors && !q.tags.class && mastaba(...geo(cx, cz))) Object.assign(q.tags, { height: 4, facade_color: "#c9b48c", roof_color: "#cbb78f", facade_material: "stone", statue: true });
     const gone = abroad && !piece && !q.tags.height && !q.tags.num_floors && q.tags.class !== "roof" && !q.tags.has_parts ? fallen(...geo(cx, cz)) : 0;
     if (gone) { ruins.push({ ring, cx, cz, area: Math.abs(area) / 2, tags: { height: gone, ...q.tags } }); continue; }
     if (abroad && !piece && (q.tags.columns || q.tags.class === "ruins" || country === "EG" && q.tags.class === "temple") && !q.tags.num_floors) { ruins.push({ ring, cx, cz, area: Math.abs(area) / 2, tags: q.tags }); continue; }
@@ -276,8 +302,10 @@ async function make(x: number, y: number): Promise<Place> {
   const spots: Spot[] = [];
   const point = (q: Feature): [number, number] | null => { const p = deep(q.parts[0]); return p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size ? [p[0], p[1]] : null; };
   for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: english(q.tags) }); }
-  for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) spots.push({ kind: "tree", x: p[0], z: p[1], name: "" }); }
+  for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) { const [a, b] = geo(...p); spots.push({ kind: "tree", x: p[0], z: p[1], name: /cupress/i.test(String(q.tags.source_tags)) || Math.abs(a - 27.17375) < 0.0011 && Math.abs(b - 78.04215) < 0.0003 ? "cypress" : "" }); } }
   const walls: Wall[] = [], great: Float64Array[] = [];
+  // Parapets are drawn with their bridge; as walls they would stand in the river below.
+  const spansOver = layer(base, "infrastructure").filter((q) => q.type === 3 && q.tags.class === "bridge").map((q) => deep(q.parts[0])), onBridge = (l: Float64Array) => { const p = midway(l); return spansOver.some((b) => within(b, ...p) || nearRing(b, ...p) < 1.5); };
   for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class))) {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), kind = q.tags.class === "city_wall" ? "city" : q.tags.class === "hedge" ? "hedge" : q.tags.class === "retaining_wall" ? "retain" : "wall", hex = t["barrier:colour"] ?? t.colour ?? "";
     const h = LOW[String(q.tags.id).slice(0, 8)] || parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
@@ -285,7 +313,7 @@ async function make(x: number, y: number): Promise<Place> {
     if (kind === "city" && country === "CN" && /imperial_chinese|长城/.test(`${q.tags.source_tags} ${q.tags["@name"]}`)) { for (const p of q.parts) great.push(deep(p)); continue; }
     // The west side of the Temple Mount: great dressed blocks of Herod's time below, small stones above, and no battlements.
     if (String(q.tags.id).startsWith("1e51fb2f")) { for (const p of q.parts) walls.push({ line: deep(p), kind, h: 11, thick: 2.2, rgb: "cdbf9f", plain: true }); continue; }
-    for (const p of q.parts) walls.push({ line: deep(p), kind, h: Math.min(40, h || (kind === "city" ? 10 : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
+    for (const p of q.parts) if (!onBridge(deep(p))) walls.push({ line: deep(p), kind, h: Math.min(40, h || (kind === "city" ? 10 : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
   }
   // The outline of the Alhambra is its ring of walls.
   if (country === "ES") for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags["@name"] === "Alhambra") { const l = deep(q.parts[0]); walls.push({ line: Float64Array.from([...l, l[0], l[1]]), kind: "city", h: 9, thick: 1.6, rgb: "b98660", smooth: true }); }

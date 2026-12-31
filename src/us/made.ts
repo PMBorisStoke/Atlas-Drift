@@ -61,6 +61,7 @@ export const MADE: Made[] = [
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
   { id: "manger", lat: 31.70452, lon: 35.2069, name: "", clear: 16 }, // the open square before the Church of the Nativity
+  ...[27.17335, 27.17365, 27.17395, 27.1742].map((lat, i): Made => ({ id: `charbagh${i}`, lat, lon: 78.04215, name: "", clear: 17 })), // the long pool before the Taj Mahal; its cypresses are planted from the map
   { id: "marienbruecke", lat: 47.55508, lon: 10.74937, name: "", clear: 26 }, // the open view from the bridge to Neuschwanstein
   { id: "sannicolas", lat: 37.18095, lon: -3.59255, name: "", clear: 34 }, // the open terrace facing the Alhambra
   // The front is 49 m wide and 26 m high to the top of the attic; its place is the front of the palace on the map.
@@ -97,6 +98,9 @@ const FALLEN: [number, number, number, number][] = [
   [31.7765, 35.23429, 22, 1.4], [31.7756, 35.2346, 39, 2.4], [31.77512, 35.2349, 22, 2], [31.77535, 35.23645, 88, 1.8], [31.7757, 35.23715, 62, 1.8], // the dig below the Temple Mount: Umayyad palaces, Robinson's Arch, Ophel
 ];
 export const fallen = (lat: number, lon: number): number => { for (const [a, b, r, h] of FALLEN) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return h; return 0; };
+/** Fields of flat-topped stone tombs around the pyramids of Giza. The map gives their outlines; four metres is a middling height. */
+const MASTABAS: [number, number, number][] = [[29.9784, 31.1364, 165], [29.9797, 31.1311, 250], [29.9768, 31.1333, 170], [29.9742, 31.1345, 230], [29.9738, 31.1295, 260]];
+export const mastaba = (lat: number, lon: number): boolean => MASTABAS.some(([a, b, r]) => Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r);
 /** Colour of walls and roofs in places built to one scheme. */
 const SCHEME: [number, number, number, Tags][] = [
   // The Forbidden City: vermilion halls under yellow glazed tiles.
