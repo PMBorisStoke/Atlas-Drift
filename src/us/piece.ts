@@ -13,7 +13,7 @@ import type { Part } from "../world/buildings";
 
 /** Triangles ready to draw. `a` holds four small numbers per corner whose meaning depends on the sheet. */
 export interface Sheet { pos: Float32Array; nor: Int8Array; a: Float32Array; idx: Uint32Array }
-export interface Deck { p: number[]; y: number[] }
+export interface Deck { p: number[]; y: number[]; /** planks */ wood?: boolean }
 export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
@@ -482,7 +482,7 @@ function boards(m: Build, pts: ReturnType<typeof along>, half: number, land: (x:
   const quad = (A: [number, number, number], B: [number, number, number], C: [number, number, number], D: [number, number, number], nn: readonly [number, number, number], k: number) => { const v = [A, B, C, D].map((t) => m.v(t[0], t[1], t[2], nn, 2, 0.3 * k, 0.262 * k, 0.215 * k)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
   const p: number[] = [], ys: number[] = [];
   for (let i = 0; i < n; i++) { const c = (side[0][i] - side[1][i]) / 2; p.push(pts[i][0] - pts[i][3] * c, pts[i][1] + pts[i][2] * c, (side[0][i] + side[1][i]) / 2); ys.push(y[i]); }
-  if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys });
+  if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys, wood: true });
   for (let i = 1; i < n; i++) {
     const a = pts[i - 1], b = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (!mine((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;

@@ -279,6 +279,9 @@ export class World implements Ground {
     };
   }
 
+  /** What a foot or a wheel meets at a point. */
+  under(x: number, z: number): "stone" | "asphalt" | "grass" { return Number.isNaN(this.streets.heightAt(x, z, 1e6)) ? "grass" : this.streets.heightAt(x, z, 1e6) > this.terrain.heightAt(x, z) + 0.11 ? "stone" : "asphalt"; }
+
   heightAt(x: number, z: number, from: number): number {
     const s = this.streets.heightAt(x, z, from), y = Number.isNaN(s) ? this.terrain.heightAt(x, z) : s;
     const f = this.solids.heightAt(x, z, from);

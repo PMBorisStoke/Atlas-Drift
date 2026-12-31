@@ -337,6 +337,16 @@ export class Country implements Ground {
   async ready(x: number, z: number): Promise<void> { const u = Math.floor((this.mx + x / this.span) * COUNT), v = Math.floor((this.my + z / this.span) * COUNT); await this.fetch(u, v); }
   /** Whether there is ground to stand on. */
   solid(x: number, z: number): boolean { return !!this.at(x, z); }
+  /** What a foot or a wheel meets at a point. */
+  under(x: number, z: number, y: number): "stone" | "asphalt" | "grass" | "gravel" | "wood" | "water" {
+    const s = this.at(x, z), p = s?.p; if (!s || !p) return "grass";
+    const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k, u = Math.max(0, Math.min(M - 1, Math.floor((px / p.size) * M))), v = Math.max(0, Math.min(M - 1, Math.floor((pz / p.size) * M)));
+    if (y > this.floor(p, px, pz) + 0.12) return p.decks.some((d) => d.wood && d.y.some((h, i) => Math.abs(h - y) < 0.6 && Math.hypot(d.p[i * 3] - px, d.p[i * 3 + 1] - pz) < 14)) ? "wood" : "asphalt";
+    if (p.edge[v * (M + 1) + u] < 0) return "asphalt";
+    const n = Math.sqrt(p.cover.length / 4), a = Math.max(0, Math.min(n - 1, Math.floor((px / p.size) * n))), b = Math.max(0, Math.min(n - 1, Math.floor((pz / p.size) * n))), o = (b * n + a) * 4;
+    if (p.cover[o + 3] > 120) return "water"; if (p.cover[o] > 120) return "asphalt"; if (p.cover[o + 1] > 120) return "stone"; if (p.cover[o + 2] > 120) return "gravel";
+    const w = p.edge[v * (M + 1) + u]; return w >= 0 && w < 3.4 && p.kerb[v * (M + 1) + u] ? "stone" : "grass"; // the sidewalk along a curb
+  }
   /** What could be heard here: how much water, how many trees and how much street lie around. */
   around(x: number, z: number): { water: number; trees: number; street: number } {
     let water = 0, street = 0, all = 0, trees = 0;

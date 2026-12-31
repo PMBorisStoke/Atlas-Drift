@@ -23,6 +23,7 @@ import { Country } from "./us/country";
 import type { Cave } from "./cave/cave";
 import { DOORS, type Door } from "./inside/doors";
 import type { Hall } from "./inside/hall";
+import type { Underfoot } from "./render/sound";
 import { LIFT, MOUTH, STOPS } from "./cave/plan";
 import { find } from "./us/sights";
 import { outdoors, sights, villages } from "./us/look";
@@ -57,8 +58,15 @@ view.onSky = (s, a) => (hall ? hall.setSky(s.sunElevation, a.zenith, a.horizon, 
 let driving = false, probing = false, busy = true, last = 0, clockAt = -1e9, whereAt = 0, placeAt = 0, lookAt = 0, title = "";
 const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading } : { x: walker.x, y: walker.y, z: walker.z, heading: walker.heading });
 
-const sound = new Sound(); sound.on = settings.sound;
+const sound = new Sound(); sound.on = settings.sound; walker.sway = car.sway = settings.sway;
 let around = { water: 0, trees: 0.4, street: 0.3 }, listenAt = 0;
+walker.onStep = (hard, side) => sound.step(underfoot2(walker.x, walker.z, walker.y), hard, side);
+car.onKnock = (hard, what) => sound.knock(hard, what);
+function underfoot2(x: number, z: number, y: number): Underfoot {
+  if (hall) return "stone"; if (cave) return "asphalt";
+  if (view.weather && view.weather.lying > 0.35) return "snow";
+  return country ? country.under(x, z, y) : town ? town.under(x, z) : "grass";
+}
 function listen(now: number): void {
   if (now - listenAt < 700) return;
   listenAt = now;
@@ -336,7 +344,7 @@ menu.onSurprise = async () => {
 };
 nav.onArrive = (g) => walk?.goal === g ? void meet(walk!.stops[walk!.i]) : menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
 let queued = 0;
-menu.onChange = () => { void outside(); sound.on = settings.sound; cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
+menu.onChange = () => { void outside(); sound.on = settings.sound; walker.sway = car.sway = settings.sway; cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
 menu.onToggle = (open) => { input.setEnabled(!open); if (!open) return; sheet.hide(); if (!menu.journeys.length) void world(base).then((w) => { if (w.length) menu.setJourneys(trips(w)); }); };
 menu.onMap = () => openMap();
 
@@ -391,6 +399,7 @@ function frame(now: number): void {
   if (!busy) listen(now);
   view.render(now / 1000);
 }
+let roughAt = 0;
 function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void {
   if (cave) return below(cave, dt, move, now);
   if (hall) return within(hall, dt, move, now);
@@ -400,6 +409,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
     // On a route the car slows for its turns, as long as the wheel is left to it.
     const bend = Math.abs(move.x) < 0.12 && nav.goal ? nav.ahead(car.x, car.z, 8)?.turn ?? 1e9 : 1e9;
     if (bend < 110) limit = Math.min(limit, Math.sqrt(36 + 7 * Math.max(0, bend - 8)));
+    if (now - roughAt > 150) { roughAt = now; car.rough = { stone: 0.45, asphalt: 0.06, grass: 0.8, gravel: 0.7, wood: 0.35, snow: 0.3, water: 0.9 }[underfoot2(car.x, car.z, car.y)]; }
     car.step(move, dt, limit);
     car.apply(view.camera, dt);
   } else { walker.step(move, dt); walker.apply(view.camera); }

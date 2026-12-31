@@ -23,6 +23,9 @@ export class Walker {
   pitch = 0;
   speed = 0;
   travelled = 0;
+  /** whether the view sways with each step */ sway = true;
+  /** called as each foot comes down: how hard, 0 to 1, and which foot */ onStep: (hard: number, side: number) => void = () => {};
+  private phase = 0; private dip = 0; private sink = 0; private lean = 0; private feet = 0;
   private vx = 0;
   private vz = 0;
   private bob = 0;
@@ -57,15 +60,18 @@ export class Walker {
     const top = input.run ? RUN : WALK;
     const s = Math.sin(this.heading);
     const c = Math.cos(this.heading);
-    const wx = (s * input.y + c * input.x) * k * top;
-    const wz = (-c * input.y + s * input.x) * k * top;
-    const rate = m > 0.02 ? 9 : 13;
+    let wx = (s * input.y + c * input.x) * k * top, wz = (-c * input.y + s * input.x) * k * top;
+    // Steep ground is slower: up it a good deal, down it a little.
+    const want = Math.hypot(wx, wz);
+    if (want > 0.1) { const ux = wx / want, uz = wz / want, rise = clamp((this.world.heightAt(this.x + ux * 0.9, this.z + uz * 0.9, this.y + STEP) - this.y) / 0.9, -1, 1), hold = rise > 0 ? 1 / (1 + 1.5 * Math.max(0, rise - 0.04)) : 1 / (1 + 0.8 * Math.max(0, -rise - 0.12)); wx *= hold; wz *= hold; }
+    // A body takes a moment to get going, and a shorter one to stop.
+    const rate = m > 0.02 ? 5.5 : 8;
     this.vx = damp(this.vx, wx, rate, dt);
     this.vz = damp(this.vz, wz, rate, dt);
 
     const dist = Math.hypot(this.vx, this.vz) * dt;
     const n = Math.max(1, Math.ceil(dist / (RADIUS * 0.6)));
-    const from = { x: this.x, z: this.z };
+    const from = { x: this.x, z: this.z }, was = this.y;
     for (let i = 0; i < n; i++) {
       const p = { x: this.x + (this.vx * dt) / n, z: this.z + (this.vz * dt) / n };
       this.world.resolve(p, RADIUS, this.y);
@@ -79,16 +85,24 @@ export class Walker {
     const moved = Math.hypot(this.x - from.x, this.z - from.z);
     this.speed = damp(this.speed, moved / Math.max(dt, 1e-4), 10, dt);
     this.travelled += moved;
-    this.bob = damp(this.bob, Math.min(1, this.speed / WALK), 8, dt);
+    const pace = Math.min(1, this.speed / WALK), haste = clamp((this.speed - WALK) / (RUN - WALK), 0, 1);
+    this.bob = damp(this.bob, pace, 8, dt);
+    // Steps grow longer with speed: about 0.75 m at a walk, 1.4 m at a run.
+    this.phase += (moved * Math.PI) / (0.75 + 0.65 * haste);
+    const f = Math.floor(this.phase / Math.PI);
+    if (f !== this.feet) { this.feet = f; if (pace > 0.12 && moved > 0) this.onStep(0.35 + 0.3 * pace + 0.35 * haste, f % 2 ? 1 : -1); }
+    // The knees give a little on landing from a step down.
+    const drop = Math.max(0, was - this.y) / Math.max(dt, 1e-3); this.sink += ((drop > 1.2 ? -Math.min(0.5, (drop - 1.2) * 0.12) : 0) - this.dip * 90 - this.sink * 14) * dt; this.dip = clamp(this.dip + this.sink * dt, -0.1, 0.05);
+    this.lean = damp(this.lean, clamp((this.vx * c + this.vz * s) / RUN, -1, 1), 5, dt);
   }
 
   apply(camera: THREE.PerspectiveCamera): void {
-    const phase = this.travelled * 4.2;
-    const up = Math.sin(phase * 2) * 0.016 * this.bob;
-    const side = Math.sin(phase) * 0.011 * this.bob;
+    const haste = clamp((this.speed - WALK) / (RUN - WALK), 0, 1), k = this.sway ? this.bob : 0;
+    const up = -(Math.abs(Math.cos(this.phase)) ** 1.4) * (0.032 + 0.03 * haste) * k + 0.016 * k + (this.sway ? this.dip : 0);
+    const side = Math.sin(this.phase) * (0.016 + 0.01 * haste) * k;
     const c = Math.cos(this.heading);
     const s = Math.sin(this.heading);
     camera.position.set(this.x + c * side, this.y + EYE + up, this.z + s * side);
-    camera.rotation.set(this.pitch, -this.heading, 0, "YXZ");
+    camera.rotation.set(this.pitch, -this.heading, this.sway ? -Math.sin(this.phase) * 0.0022 * k - this.lean * 0.012 : 0, "YXZ");
   }
 }
