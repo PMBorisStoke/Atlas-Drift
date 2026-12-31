@@ -48,11 +48,15 @@ vec2 dab(vec2 p){ vec2 i=floor(p),f=p-i,o=step(.5,f)-1.; float best=9.,v=0.;
   for(int j=0;j<2;j++) for(int k=0;k<2;k++){ vec2 c=o+vec2(k,j); vec2 h=vec2(hash12(i+c),hash12(i+c+71.)); vec2 e=c+.22+.56*h-f; float d=dot(e,e); if(d<best){ best=d; v=h.x; } }
   return vec2(v,sqrt(best)); }
 // A painter's hand: washes that drift warm and cool, and strokes laid over them. The average colour stays as it was.
-vec3 brush(vec3 c,vec3 p,vec3 n){
-  float far=distance(p,cameraPosition),k=1./(1.+far*.03); vec2 q=abs(n.y)>.6?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x)+1e-4)),p.y);
+vec3 wash(vec3 c,vec2 q,float k){
   float a=vnoise(q*.21),b=vnoise(q*.13+31.),s=vnoise((q+a*2.4)*vec2(1.1,3.7)+b*3.);
   c*=1.+(a-.5)*.32+(s-.5)*.3*k;
   return c*mix(vec3(1.07,1.005,.91),vec3(.94,.995,1.09),smoothstep(.2,.8,b)); }
+// Walls are painted along whichever of east or south they follow; round things pass softly from one to the other.
+vec3 brush(vec3 c,vec3 p,vec3 n){
+  float k=1./(1.+distance(p,cameraPosition)*.03); if(abs(n.y)>.6) return wash(c,p.xz,k);
+  float w=smoothstep(.3,.7,n.x*n.x/(n.x*n.x+n.z*n.z+1e-5));
+  if(w<.01) return wash(c,p.xy,k); if(w>.99) return wash(c,p.zy,k); return mix(wash(c,p.xy,k),wash(c,p.zy,k),w); }
 vec3 lampLight(vec3 p, vec3 n){
   if(uNight<.01) return vec3(0.);
   vec3 all=vec3(1.,.74,.5)*.17*uTown*uNight*(.7+.3*n.y)*exp(-max(p.y-cameraPosition.y,0.)*.05);

@@ -30,6 +30,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-isaac", "ISAAC", 59.934081, 30.3061444, 143, 98, 101.5, "", ["f05164d7", "d0a02156", "3a44fd3e", "dfe5fd34"]],
   ["front-loc", "LOC", 38.8887, -77.0046, 90, 44, 59, "b5100adc"],
   ["front-sphinx", "SPHINX", 29.975281, 31.13758, 270, 20, 20.2, "", ["014ac039", "5d1c9834", "3d84187d", "14b8ead4"]],
+  ["front-luxor", "LUXOR", 25.6997, 32.639, 214.8, 60, 25, "", ["62f79bc2"]],
   ["front-lincoln", "LINCOLN", 38.889271, -77.050172, 270, 78.4, 30.2, "", ["3a32bbd6", "87c1d911", "21735df0", "ecbe7471", "b91fbc86", "554b4860", "dc67514c", "5f2e7344", "38594154"]],
   ["front-supreme", "PORT:8:14.4:3:19.4:0.95:3:6:e9e4d8", 38.8906256, -77.0051259, 90, 30, 24, "9d69c52f"],
   ["front-reichstag", "PORT:6:12.6:4:19:1:2.6:5.2:d3c3a2", 52.5185973, 13.3753334, 90, 28, 27, "b402b8a3"],
