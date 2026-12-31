@@ -101,6 +101,18 @@ for (const [name, dev] of process.argv[3] === "desktop" ? [] : [["portrait", dev
   ok("desktop: F gets the car and it drives", went > 2, `${went.toFixed(1)} m`);
   await p.screenshot({ path: `${out}/desktop.jpg`, type: "jpeg", quality: 85 });
 }
+{
+  // Away from Gettysburg the roofs around the visitor come from the laser survey.
+  const p = await (await b.newContext({ viewport: { width: 640, height: 400 } })).newPage();
+  p.on("pageerror", (e) => ok("no script errors", false, e.message));
+  await p.goto(`http://127.0.0.1:${srv.address().port}/?live=41.925,-87.7045&hour=14&probe=1`, { waitUntil: "domcontentloaded" });
+  await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 });
+  const real = () => [...atlasLand().spots.values()].reduce((n, s) => n + (s.p?.parts.filter((q) => q.pl).length ?? 0), 0);
+  await p.waitForFunction(`(${real})() > 20`, null, { timeout: 40000 }).catch(() => {});
+  const n = await p.evaluate(real);
+  ok("Chicago: roofs are measured", n > 20, `${n} sloping roofs`);
+  await p.screenshot({ path: `${out}/chicago.jpg`, type: "jpeg", quality: 85 });
+}
 await b.close();
 srv.close();
 process.exit(fail.length ? 1 : 0);

@@ -31,7 +31,8 @@ In the car, leave the wheel alone and it keeps its lane at the street's usual sp
 
 - **Mapped:** streets, lanes, speed limits, bridges, buildings, landmarks' parts, shops and street names (Overture Maps, mostly OpenStreetMap); hills (AWS Terrain Tiles).
 - **Read from aerial photographs** (USDA NAIP, sampled, never shown): trees, lawns, paving, driveways, sidewalks, road width, roof colours.
-- **Assumed:** most wall colours, windows and doors, and heights where nobody mapped one. Mapped heights are often too low.
+- **Measured, in the United States:** roof shapes and heights of the buildings around the visitor, read live from USGS laser surveys (`src/us/survey.ts`). In eight cities the drawn roofs lay typically 0.15 to 0.55 m from the survey, against 0.9 to 1.9 m before. Surveys are from 2007 or later, so newer buildings may differ; some towns, such as Boise and Miami, have none.
+- **Assumed:** most wall colours, windows and doors, and heights where nobody mapped or surveyed one. Mapped heights are often too low.
 
 ### Gettysburg
 
@@ -52,6 +53,7 @@ There are no image textures. A small shader draws brick, stone, bark and grass, 
 - `tools/bake.sh <survey data> <work folder>` turns the Gettysburg source files into `public/data`. A new Gettysburg rebuild needs its own source data and an origin in `tools/frame.py`; the terrain extent is in `tools/terrain_grid.py`, and the hand-made parts are `heroes.ts`, `landmarks.ts`, `markers.ts`, `monuments.ts`, `src/places.ts` and `tools/square.py`.
 - `src/us` builds the rest of the world in web workers: `place.ts` reads the map and the aerial for a square, `piece.ts` makes ground, streets and markings, `homes.ts` the buildings, `sculpt.ts` landmarks mapped piece by piece, `bridges.ts` decks, towers and cables, `far.ts` the horizon. `country.ts` streams them around you and moves the origin along. `sights.ts` asks Wikipedia for sights and Photon for addresses; `src/ui/nav.ts` asks OSRM for directions. None needs a key.
 - Abroad, `lands.ts` holds what differs by country: walls, roofs, side of the road, markings, speed signs and aerial photos. `made.ts` holds well known landmarks put together from published measurements (Eiffel Tower, Stonehenge, the Las Vegas Strip and others), hotel colours, and cities that lie in ruins.
+- `python3 tools/roofs/index.py` lists the laser surveys by area in `public/data/survey.json`. Run it again to pick up new surveys. It needs Shapely.
 - `src/ui/globe.ts` is the globe. Its base pictures and town lists are made by `tools/globe`; closer views are drawn live.
 - `src/world` builds Gettysburg and the buildings both share, `src/player` handles walking, driving and input, `src/ui` is the menu, `src/render` holds the renderer and materials.
 - `node tools/check.mjs <folder for screenshots>` plays the built site as a phone (both ways up) and a computer. It needs Playwright.

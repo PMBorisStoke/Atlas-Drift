@@ -14,7 +14,7 @@ import { panels } from "../us/lands";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
 export interface Part {
-  /** `f` holds three numbers per wall: faces a street, height of the neighbour it touches, highest ground at its foot. */
+  /** `f` holds three numbers per wall: 1 where it faces a street, 2 where it meets another volume of the same building, height of the neighbour it touches, highest ground at its foot. */
   id: string; p: number[]; y: number; t: "flat" | "shed" | "gable" | "hip"; a: number; e: number; r: number; f: number[];
   /** ground floor level; `y` is the lowest ground around the walls */ g?: number; ax?: number; m?: number; n?: number; name?: string; rc?: string; c?: string;
   /** courtyard rings, clockwise, each a flat `[x, z, …]` in centimetres */ h?: number[][];
@@ -22,6 +22,7 @@ export interface Part {
   brand?: string; amenity?: string; office?: string; cuisine?: string;
   /** roof material, window pattern, storefront, and part base height above ground */   rm?: string; win?: string; sf?: number; mh?: number;
   /** Garage wall index, garage centre and front-door centre along that wall, in metres. */ gw?: number; ga?: number; da?: number; gx?: number; gz?: number; /** Width of the paving up to the garage, and the wall with the front door (-1 none), both seen in the survey. */ gs?: number; dw?: number;
+  /** Measured roof planes instead of `t`, `a`, `ax` and `m`: a, b, c of y = a·x + b·z + c, one after the other. */ pl?: number[];
   /** Explicit flat roof tag, kept so inferred suburban houses are not flattened. */ rf?: number;
   /** Storefront bay centres, flat `[x, z, …]` in metres, on the wall facing the lot or street. */ sb?: number[];
   /** Building-name storefront bay, in metres. */ sx?: number; sz?: number;
@@ -71,6 +72,8 @@ export class Buildings {
   /** Whether all that is close has been drawn. */
   /** Whether every building is up in one form or the other. */
   get up(): boolean { return this.chunks.every((c) => c.near || c.far); }
+  /** Whether anything has been drawn yet. */
+  get begun(): boolean { return !!this.work || this.chunks.some((c) => c.near || c.far); }
   done(x: number, z: number): boolean { return this.chunks.every((c) => c.near || c.far && Math.hypot(c.x - x, c.z - z) - c.r >= NEAR); }
 
   addTile(parts: Part[]): Solid[] {
@@ -264,7 +267,8 @@ function solid(part: Part): Solid {
   const rise = part.r - part.e;
   const planes: [number, number, number][] = [];
   const slope = (ax: V2, k: number, from: number) => planes.push([ax[0] * k, ax[1] * k, part.e - k * from]);
-  if (part.t === "flat") planes.push([0, 0, part.e]);
+  if (part.pl) for (let i = 0; i < part.pl.length; i += 3) planes.push([part.pl[i], part.pl[i + 1], part.pl[i + 2]]);
+  else if (part.t === "flat") planes.push([0, 0, part.e]);
   else if (part.t === "shed") slope(tA, rise / w, t0);
   else {
     const mid = part.m ?? 0.5;
@@ -434,7 +438,18 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     if (open && party > Math.max(...line.map((v) => v[1])) - 0.05 && (GETTYSBURG || !front)) continue;
     const from = Math.max(y0, neighbour ? party - 0.4 : y0);
     const body = low;
-    if ((from > part.y + 1 && !spec) || len < 1.6) pen.rect(0, from, len, body, look.wall);
+    if (part.f[fi] === 2 && from > part.y + 1 && body - from > 1.9 && len > 2) {
+      // The part of a taller volume that shows above a lower one of the same building keeps its windows.
+      let y = from;
+      for (const b of layout(s, look, len, false, h, body, seed, shedSize, ground, i)) {
+        if (b.y1 < from + 0.7) continue;
+        const y0 = Math.max(y, b.y0);
+        if (y0 > y) pen.rect(0, y, len, y0, look.wall);
+        pen.band({ ...b, y0, open: b.open.filter((o) => o.kind !== "door" && o.kind !== "garage" && b.y0 + o.sill > y0 + 0.3).map((o) => ({ ...o, sill: b.y0 + o.sill - y0 })) }, look);
+        y = b.y1;
+      }
+      pen.rect(0, y, len, body, look.wall);
+    } else if ((from > part.y + 1 && !spec) || len < 1.6) pen.rect(0, from, len, body, look.wall);
     else {
       info.top = body;
       const bands = spec ? bandsOf(spec, info) : s.hero?.fill ? s.hero.fill(len, floor, body, ground, front) : layout(s, look, len, front, h, body, seed, shedSize, ground, i);
