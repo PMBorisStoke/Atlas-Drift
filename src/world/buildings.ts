@@ -10,6 +10,7 @@ import { CHAMBERSBURG } from "./chambersburg";
 import { signMesh } from "./signs";
 import { retailFloors, shopFasciaY, shopSignBand, shopSignLines, shopSignWidth } from "./shopsign";
 import { regionOf } from "../us/region";
+import { draw, mannerOf, mixOf, oldShare, type Stuff } from "../us/manners";
 import { panels } from "../us/lands";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
@@ -23,6 +24,7 @@ export interface Part {
   /** roof material, window pattern, storefront, and part base height above ground */   rm?: string; win?: string; sf?: number; mh?: number;
   /** Garage wall index, garage centre and front-door centre along that wall, in metres. */ gw?: number; ga?: number; da?: number; gx?: number; gz?: number; /** Width of the paving up to the garage, and the wall with the front door (-1 none), both seen in the survey. */ gs?: number; dw?: number;
   /** Measured roof planes instead of `t`, `a`, `ax` and `m`: a, b, c of y = a·x + b·z + c, one after the other. */ pl?: number[];
+  /** Built against a neighbour. */ row?: number; /** The wall's colour and material are a guess, not mapped. */ gm?: number;
   /** Explicit flat roof tag, kept so inferred suburban houses are not flattened. */ rf?: number;
   /** Storefront bay centres, flat `[x, z, …]` in metres, on the wall facing the lot or street. */ sb?: number[];
   /** Building-name storefront bay, in metres. */ sx?: number; sz?: number;
@@ -386,7 +388,9 @@ function style(s: Solid): Look {
     winW: big ? 1.3 : LOOK === "clapboard" || wood ? 1.08 : 0.92, winH: big ? 1.8 : LOOK === "clapboard" || wood ? 1.78 : 1.62,
     shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (kind === "shop" || s.town || !!s.part.shop) && h(12) < 0.62) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
   };
-  if (s.part.dw != null && kind === "house") {
+  if (region && !region.ways && kind === "house") plain.old = h(42) < oldShare(SITE.lat, SITE.lon, region.id);
+  if (s.part.dw != null && kind === "house" && plain.old) plain.garage = finish(Mat.Plain, pick(["#efece4", "#e9e2d2", "#d9cdb6"], h(17)));
+  if (s.part.dw != null && kind === "house" && !plain.old) {
     plain.garage = finish(Mat.Plain, pick(["#efece4", "#e9e2d2", "#efece4", "#d9cdb6", "#c9b99c", "#7a5c44"], h(17)));
     plain.shutter = undefined;
     plain.lintel = "none";
@@ -399,7 +403,38 @@ function style(s: Solid): Look {
     plain.shutter = !shed && v.leaves && h(6) < v.leaves[0] ? finish(Mat.Plain, pick(v.leaves[1], h(7))) : undefined;
     if (v.bare) plain.lintel = "none";
   }
+  if (region && !region.ways && !adobe && !shed) local(s, plain, kind, h, mat, !!sampled);
   return pueblo() ? puebloStyle(s, plain, h) : plain;
+}
+
+const STUFF: Record<Stuff, [Mat, string[]]> = { brick: [Mat.Brick, BRICKS], painted: [Mat.PaintedBrick, ["#e2ddcf", "#c9b9a0", "#a7a89c"]], wood: [Mat.Clapboard, SIDING], stucco: [Mat.Plaster, ["#d8cfc0", "#e2d6c4"]], stone: [Mat.Ashlar, ["#b9b2a2"]], concrete: [Mat.Concrete, ["#b0aaa0"]], metal: [Mat.Seam, ["#a4a9a8"]] };
+/** What the city is known for, where the map does not say what a building is made of. */
+function local(s: Solid, look: Look, kind: ReturnType<typeof archetype>, h: (k: number) => number, tagged: string, coloured: boolean): void {
+  const rise = s.part.e - (s.part.g ?? s.part.y), m = mannerOf(SITE.lat, SITE.lon), home = kind === "house";
+  if (kind === "fuel" || rise > 27 || TOWER[s.part.win ?? ""] || tagged.includes("glass")) return;
+  const row = !!s.part.row, own = m && kind !== "church" && kind !== "warehouse" && s.area < 1500;
+  if (!own && home) return;
+  const mix = own ? home && !row ? m.homes : !row && kind === "block" || s.area > 420 ? m.blocks ?? m.rows : m.rows : mixOf(kind, SITE.lon < -102);
+  let brick = look.wall.mat === Mat.Brick || look.wall.mat === Mat.PaintedBrick;
+  if (s.part.gm || !tagged && !coloured) {
+    const d = draw(mix, h(31), h(32)), [mat, cols] = STUFF[d.stuff];
+    look.wall = finish(mat, d.colour ?? pick(cols, h(33)));
+    brick = d.stuff === "brick" || d.stuff === "painted";
+    look.lintel = brick || d.stuff === "stone" ? pick(["stone", "arch", "hood"] as const, h(8)) : d.stuff === "wood" ? "wood" : "none";
+    look.lintelFinish = brick ? finish(Mat.Concrete, "#b9b0a0") : look.trim;
+  }
+  if (!own) return;
+  const modern = s.part.dw != null && !look.old;
+  if (m.trim && !modern) { look.trim = finish(Mat.Plain, pick(m.trim, h(34))); if (!brick) look.lintelFinish = look.trim; }
+  const [share, colours] = m.shutters ?? [0.1, ["#20242a"]];
+  look.shutter = s.area < 420 && rise < 16 && !modern && h(35) < share ? finish(Mat.Plain, pick(colours, h(7))) : undefined;
+  if (m.doors) look.door = finish(Mat.Plain, pick(m.doors, h(5)));
+  if (row || kind !== "house") {
+    if (m.lintel) look.lintel = look.wall.mat === Mat.Clapboard ? "wood" : pick(m.lintel, h(8));
+    look.cornice = s.part.t === "flat" && (row || s.area < 900) && h(36) < (m.cornice ?? 0) ? 0.45 + h(37) * 0.2 : 0;
+    look.corniceFinish = m.crown ? finish(Mat.Plain, pick(m.crown, h(38))) : look.trim;
+    if (m.win && s.area < 600) { look.winW = m.win[0] * (0.95 + h(39) * 0.1); look.winH = m.win[1] * (0.95 + h(40) * 0.1); }
+  }
 }
 
 function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuilder, near: boolean, look: Look, floor: number, h: number, parapet: number, shedSize: boolean, hole: boolean): void {
@@ -658,7 +693,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     ] }];
   }
   if (!GETTYSBURG && retailBuilding(s) && len > 3.2) return retailLayout(s, look, len, front, body, wall);
-  if (!GETTYSBURG && kind === "house" && s.part.dw != null) return homeLayout(s, len, front, body, seed, wall);
+  if (!GETTYSBURG && kind === "house" && s.part.dw != null) return homeLayout(s, look, len, front, body, seed, wall);
   if (!GETTYSBURG && kind === "house" && len > 3.2) {
     const region = regionOf(SITE.lat, SITE.lon);
     const tract = region.id === "socal" || region.id === "florida" || region.id === "desert";
@@ -676,7 +711,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
         return Math.hypot(s.part.gx! - (p[0] + dx * t), s.part.gz! - (p[1] + dz * t)) < 0.8;
       })();
       if (f === 0 && (front || s.part.gw === wall || garageHere) && len > 3.4) {
-        const planned = s.part.gw === wall || garageHere;
+        const below = !!s.part.row && len > 5.4 && hash(s.seed, 41) < (mannerOf(SITE.lat, SITE.lon)?.garage ?? 0), planned = s.part.gw === wall || garageHere || below;
         // WallPen measures openings from the wall end; driveway plans measure from the wall start.
         const fromStart = (at: number) => Math.max(0.7, Math.min(len - 0.7, len - at));
         const doorAt = planned && s.part.da != null ? fromStart(s.part.da) : len * (hash(s.seed, 21) < 0.5 ? 0.32 : 0.42);
@@ -707,7 +742,9 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
   const adobeLook = !GETTYSBURG && (LOOK === "adobe" || regionOf(SITE.lat, SITE.lon).look === "adobe");
   const taggedGlass = (s.part.mat || "").includes("glass");
   const tall = !GETTYSBURG && (kind === "block" || (s.part.n ?? 0) >= 4 || body - y > 13 || ["office", "hotel", "apartments"].includes(s.part.c ?? ""));
-  if (tall && !ABROAD && len > 2.4 && !(adobeLook && !taggedGlass)) {
+  // Walk-ups and other small blocks have single windows; bands of glass are for offices.
+  const walkup = s.area < 900 && body - y < 24 && !taggedGlass && s.part.c !== "office";
+  if (tall && !walkup && !ABROAD && len > 2.4 && !(adobeLook && !taggedGlass)) {
     const floors = Math.max(2, Math.round((body - y) / 3.35));
     const bands: Band[] = [];
     for (let f = 0; f < floors; f++) {
@@ -754,6 +791,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
     }
     bands.push({ y0: ground, y1: y, open });
   }
+  const drive = !!s.part.row && front && !shop && len > 5.4 && first > 2.6 && Math.abs(up) < 0.8 && hash(s.seed, 41) < (GETTYSBURG ? 0 : mannerOf(SITE.lat, SITE.lon)?.garage ?? 0);
   const sunk = up > 0.12, walkout = up < -1.4;
   for (let f = 0; f < floors; f++) {
     const y0 = f === 0 ? y : y + first + ((body - y - first) * (f - 1)) / (floors - 1);
@@ -770,6 +808,8 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
         open.push({ at: c, sill: 0.12 + lift, w: 1.05, h: 2.75 - lift, kind: "door", glass: 1 });
         if (side > 0.8) for (const d of [-1, 1]) open.push({ at: c + d * (0.72 + side / 2), sill: 0.55 + lift, w: side, h: Math.min(2.45, bandH - 1) - lift, kind: "shop" });
       }
+    } else if (f === 0 && drive) {
+      open.push({ at: len * 0.24, sill: Math.max(0.12, up + 0.12), w: 1.1, h: Math.min(2.2, bandH - 0.5 - Math.max(0, up)), kind: "door" }, { at: len * 0.68, sill: Math.max(0.03, up), w: 2.6, h: Math.min(2.2, bandH - 0.4 - Math.max(0, up)), kind: "garage" });
     } else for (let k = 0; k < count; k++) {
       const at = (len * (k + 0.5)) / count;
       const isDoor = f === 0 && front && !walkout && bandH - up > 2.1 && k === Math.floor(count * (hash(s.seed, 21) < 0.5 ? 0 : 0.5));
@@ -787,7 +827,7 @@ function layout(s: Solid, look: Look, len: number, front: boolean, h: number, bo
 }
 
 /** A house whose garage, drive and street side are known: wide openings toward the street and the garden, few at the sides. */
-function homeLayout(s: Solid, len: number, front: boolean, body: number, seed: number, wall: number): Band[] {
+function homeLayout(s: Solid, look: Look, len: number, front: boolean, body: number, seed: number, wall: number): Band[] {
   const { part } = s, y = part.g ?? part.y;
   const floors = Math.max(1, Math.min(3, Math.round((body - y) / 2.9)));
   const bands: Band[] = [];
@@ -804,10 +844,15 @@ function homeLayout(s: Solid, len: number, front: boolean, body: number, seed: n
     used.sort((a, b) => a[0] - b[0]);
     let from = 0;
     for (const [a, b] of [...used, [len, len] as [number, number]]) {
-      const room = a - from, n = Math.max(1, Math.round(room / (front ? 4.2 : 4.6)));
+      const room = a - from, n = Math.max(1, Math.round(room / (look.old ? 2.7 : front ? 4.2 : 4.6)));
       if (room > 1.7) for (let k = 0; k < n; k++) {
         const at = from + (room * (k + 0.5)) / n, r = hash(s.seed, Math.round(at * 7) + Math.round(seed * 997), f + 60);
         if (!front && r < 0.3) continue;
+        if (look.old) { // single upright sashes, one above another
+          const h = Math.min(look.winH, tall - 1.05);
+          if (room / n > look.winW + 0.4) open.push({ at, sill: Math.max(0.55, Math.min(2.35, tall - 0.3) - h), w: look.winW, h, kind: "window", shutters: !!look.shutter && front && room / n > look.winW * 2 + 0.3 });
+          continue;
+        }
         const patio = f === 0 && !front && r > 0.86 && room / n > 3.6;
         const w = Math.min(room / n - 0.8, patio ? 2.4 : front ? (r > 0.5 ? 2.3 : 1.7) : r > 0.6 ? 1.5 : 0.9);
         if (w < 0.5) continue;
@@ -833,7 +878,7 @@ function mappedSteps(s: Solid, pen: WallPen, at: number): number {
 
 /** Shops built for the car since the 1960s are one tall storey behind a blank parapet. Higher walls belong to older shops in town, with storeys above. */
 function oneTall(s: Solid): boolean {
-  return !GETTYSBURG && LOOK === "mixed" && (s.part.n ?? 1) < 2 && s.area > (ABROAD ? 600 : 150) && s.part.e - (s.part.g ?? s.part.y) < (ABROAD ? 8 : 11);
+  return !GETTYSBURG && LOOK === "mixed" && (s.part.n ?? 1) < 2 && s.area > (ABROAD ? 600 : 150) && s.part.e - (s.part.g ?? s.part.y) < (ABROAD ? 8 : s.area > 1200 ? 11 : mannerOf(SITE.lat, SITE.lon) && s.part.row ? 5.6 : 7.6);
 }
 
 function retailBuilding(s: Solid): boolean {
@@ -890,10 +935,11 @@ function retailLayout(s: Solid, look: Look, len: number, front: boolean, body: n
         }
       }
     } else if (f > 0) {
-      const count = Math.max(1, look.pitch ? Math.floor((len - 0.7) / look.pitch) : Math.min(front ? 5 : 3, Math.floor((len - 1.1) / 3.2)));
+      const own = !look.pitch && s.area < 900 && !!mannerOf(SITE.lat, SITE.lon), count = Math.max(1, look.pitch || own ? Math.floor((len - 0.7) / (look.pitch ?? 2.3)) : Math.min(front ? 5 : 3, Math.floor((len - 1.1) / 3.2)));
       for (let k = 0; k < count; k++) {
         const at = (len * (k + 0.5)) / count;
         if (look.pitch) open.push(upper(s, look, at, k, front, bandH, f));
+        else if (own) { if (front || hash(s.seed, wall, k + 70) < 0.6) open.push({ at, sill: Math.min(0.8, bandH * 0.26), w: look.winW, h: Math.min(look.winH, bandH - 1.05), kind: "window" }); }
         else open.push({ at, sill: 0.85, w: 1.15, h: Math.min(1.45, bandH - 1.2), kind: "window" });
       }
     } else if (look.pitch && len > 3.4) {
@@ -939,11 +985,13 @@ function dressFront(s: Solid, pen: WallPen, len: number, floor: number, body: nu
   }
   if (kind === "house" && len > 4.2) {
     const region = GETTYSBURG ? null : regionOf(SITE.lat, SITE.lon);
-    const porch = s.part.dw == null && (GETTYSBURG || hash(s.seed, 44) < (region?.porch ?? 0.5));
+    const porch = (s.part.dw == null || look.old && s.part.dw === wall) && !(mannerOf(SITE.lat, SITE.lon) && s.part.row) && (GETTYSBURG || hash(s.seed, 44) < (region?.porch ?? 0.5));
     if (porch) {
-      pen.block(len * 0.28, floor, len * 0.72, floor + 0.12, 0, 1.35, look.trim);
-      pen.block(len * 0.3, floor + 2.25, len * 0.7, floor + 2.38, 0, 1.4, look.trim);
-      for (const x of [len * 0.32, len * 0.68]) pen.block(x - 0.06, floor, x + 0.06, floor + 2.28, 1.15, 1.28, look.trim);
+      // On old houses it often runs along the whole front; otherwise it shelters the door.
+      const whole = look.old && !GETTYSBURG && s.part.gw !== wall && hash(s.seed, 45) < 0.6, at = s.part.dw === wall && s.part.da != null ? Math.max(1.4, Math.min(len - 1.4, len - s.part.da)) : len / 2, half = whole ? len / 2 - 0.15 : s.part.dw === wall ? Math.min(1.5, len * 0.22) : len * 0.22, c = whole ? len / 2 : at;
+      pen.block(c - half, floor, c + half, floor + 0.12, 0, whole ? 1.9 : 1.35, look.trim);
+      pen.block(c - half + 0.1, floor + 2.25, c + half - 0.1, floor + 2.38, 0, whole ? 1.95 : 1.4, look.trim);
+      for (const x of whole ? [-1, -0.34, 0.34, 1].map((k) => c + k * (half - 0.2)) : [c - half * 0.82, c + half * 0.82]) pen.block(x - 0.06, floor, x + 0.06, floor + 2.28, whole ? 1.7 : 1.15, whole ? 1.83 : 1.28, look.trim);
     }
   }
   if (kind === "church" && s.part.c !== "shrine") {

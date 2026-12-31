@@ -265,6 +265,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     const base: Omit<Part, "p" | "f" | "t" | "a" | "e" | "r" | "y"> = {
       id: b.id, g: 0, name: b.name || undefined, rc: hex(b.tags.roof_color) || b.roof || undefined, wc: wc || undefined, mat: mat || undefined, c: W && /mosque|religious|shrine|temple|synagogue|monastery|ruins|castle|fort|monument|tomb|cathedral|basilica|chapel/.test(kind) && !/wall|kotel|הכותל|muralla|mura /i.test(b.name) ? "shrine" : W && /wall|kotel|הכותל/i.test(b.name) ? "wall" : home ? "house" : busy ? "retail" : kind === "" ? (h > 11 || b.area > 700 ? "commercial" : "") : kind === "outbuilding" ? "shed" : kind, n: b.floors || undefined, rm: String(b.tags.roof_material ?? "") || undefined,
     };
+    if (party && b.area <= 520 && !b.part) base.row = 1;
     if (W) {
       const grand = CIVIC.test(kind) || /church|chapel|cathedral|mosque|temple|synagogue|shrine|castle|ruins|palace|fort|monastery/.test(kind);
       const tint = (v: string) => { const k = 0.94 + h1(31) * 0.12; return [0, 2, 4].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(v.slice(i, i + 2), 16) * k))).toString(16).padStart(2, "0")).join(""); };
@@ -340,7 +341,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     const pitched = real ? real.sloped : !b.yards && (W ? sloping || /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) : /gabl|hip|gambrel|mansard|saltbox|pyramid/.test(roofTag) || (!roofTag && !(sw && !church && !(home && !row && h1(34) > level)) && (church || barn || (home && !row) || (shed && b.area > 10) || (!city && b.area < 420 && !/school|industrial|office/.test(kind)))));
     if (W && !base.rc) base.rc = pitched ? W.roofs[Math.floor(h1(34) * W.roofs.length)] : W.tops[Math.floor(h1(34) * W.tops.length)];
     if (!pitched) {
-      const tall = W ? h > 27 : h > 13.5 || (b.floors >= 5);
+      const tall = W ? h > 27 : b.area < 900 && !/office|hotel/.test(kind) && !glass ? h > 23 || b.floors > 6 : h > 13.5 || b.floors >= 5;
       if (tall && !b.floors) base.n = Math.max(3, Math.round(h / 3.6));
       if (tall && !church && !W) base.win = real?.steps && !/office/.test(kind) && !glass ? "punched" : glass || (!mat && h > 60 && h1(4) < 0.4) || /office/.test(kind) && h1(4) < 0.5 ? "curtain" : h1(5) < 0.24 && !(lon > -78 && lat > 38) ? "ribbon" : "punched";
       if (W && !glass) { if (base.win === "arcade") { /* keeps its arches */ } else if (tall && !church && !/shrine|wall|civic/.test(base.c ?? "")) base.win = /office/.test(kind) && h > 32 ? "ribbon" : "punched"; }
@@ -349,9 +350,9 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       if (pale && !/brick|glass|wood/.test(mat)) { base.wc = pale; base.mat = "stone"; }
       else if (tall && !church && !wc) {
         const old = base.win === "punched", c = old ? (lon > -90 && lat > 38 ? ["b8a98f", "8c6a57", "c4b498", "9a8570", "7f5a4a", "ada598", "a57a63", "cbbfa9"] : ["c9bda8", "b5a893", "d3cabb", "a89c8c", "9d7a66"]) : base.win === "curtain" ? ["6f8792", "7f939a", "5e737c", "8a979a", "59666c"] : ["b9b3a6", "a7a59f", "c4bfb3", "8f8a82"];
-        base.wc = c[Math.floor(h1(6) * c.length)];
+        base.gm = 1; base.wc = c[Math.floor(h1(6) * c.length)];
         base.mat = !old ? "concrete" : /^(8c|7f|a5|9d)/.test(base.wc) ? "brick" : "concrete";
-      } else if (!mat && !wc && (!home || row) && h > 6 && !sw) base.mat = lon > -100 && h1(7) < 0.7 ? "brick" : "stucco";
+      } else if (!mat && !wc && (!home || row) && h > 6 && !sw) base.gm = 1, base.mat = lon > -100 && h1(7) < 0.7 ? "brick" : "stucco";
       }
       // Steps in a flat roof: each level stands on its own.
       const steps = real && real.boxes.every((q) => q.roof) ? real.boxes : [];

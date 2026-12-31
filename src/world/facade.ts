@@ -25,6 +25,7 @@ export interface Look {
   sash?: Finish;
   winW: number;
   winH: number;
+  /** A house from before the Second World War, with upright sash windows. */ old?: boolean;
   /** Usual distance between windows, and how far a balcony stands out. */ pitch?: number; deep?: number;
   /** Shopfront joinery; absent means the ground floor has ordinary windows. */
   shop?: Finish;
