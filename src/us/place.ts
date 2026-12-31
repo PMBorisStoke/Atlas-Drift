@@ -25,7 +25,7 @@ export const Z = 14, CUT = 4;
 export interface Arches { x: number; z: number; ux: number; uz: number; piers: number[]; half: number; statues: boolean }
 export interface Road {
   line: Float64Array; kind: string; sub: string; name: string; half: number; oneway: boolean; bridge: boolean; paved: boolean;
-  /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; /** a boardwalk: planks a hand above the ground, all along */ board?: boolean; /** masonry arches carry it */ arch?: Arches; speed: number;
+  /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; /** a boardwalk: planks a hand above the ground, all along */ board?: boolean; /** masonry arches carry it */ arch?: Arches; /** half the width of the whole bridge, sidewalks and all */ broad?: number; speed: number;
   /** ends that meet nothing */ loose: [boolean, boolean]; bulb: [number, number];
 }
 /** Twice the area inside a ring, with its sign telling which way it runs. */
@@ -159,7 +159,16 @@ async function make(x: number, y: number): Promise<Place> {
   const footings = layer(base, "infrastructure").filter((q) => q.tags.class === "bridge_support" && !(Number(q.tags.height) > 40)).map((q) => { const l = deep(q.parts[0]); let a = 0, b = 0; for (let i = 0; i < l.length; i += 2) { a += l[i]; b += l[i + 1]; } return [a / (l.length / 2), b / (l.length / 2)]; });
   for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "bridge") {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), said = `${t.material ?? ""} ${t["building:material"] ?? ""}`;
-    if (t["bridge:structure"] !== "arch" || /steel|iron|metal|wood/.test(said)) continue;
+    if (t["bridge:structure"] !== "arch" || /steel|iron|metal|wood/.test(said)) {
+      // One bridge, one deck: mapped sidewalks beside the roadway do not float next to it.
+      const l = deep(q.parts[0]), a = l.length > 16 ? grain(l) : axis(l), ux = Math.cos(a), uz = Math.sin(a); let u0 = 1e9, u1 = -1e9; for (let i = 0; i < l.length; i += 2) { const u = l[i] * ux + l[i + 1] * uz; u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
+      const long = u1 - u0, wide = Math.abs(turn(l)) / 2 / long; if (long < 15 || long > 900 || wide > 45 || long < wide * 1.2) continue;
+      const lies = (r: Road) => { const e = r.line.length; return Math.abs((r.line[e - 2] - r.line[0]) * ux + (r.line[e - 1] - r.line[1]) * uz) > 0.9 * length(r.line); }, mine = roads.filter((r) => r.bridge && !r.board && lies(r) && within(l, ...midway(r.line))), main = mine.filter((r) => r.rank > 0), side = roads.filter((r) => r.bridge && !r.board && r.rank === 0 && r.half < 2.6 && [0.05, 0.25, 0.5, 0.75, 0.95].some((t) => { const p = midway(stretch(r.line, Math.max(0, t - 0.04), Math.min(1, t + 0.04))); return within(l, ...p) || nearRing(l, ...p) < 1.5; }) && (lies(r) || length(r.line) < 25));
+      const across = main.map((r) => { const [x, z] = midway(r.line); return -x * uz + z * ux; }); if (!main.length || !side.length || Math.max(...across) - Math.min(...across) > 2.5) continue;
+      for (const r of main) if (wide / 2 > r.half + 0.8 && wide / 2 < r.half + 9) r.broad = wide / 2 - 0.4;
+      if (main.every((r) => r.broad)) for (const r of side) roads.splice(roads.indexOf(r), 1);
+      continue;
+    }
     const l = deep(q.parts[0]), a = l.length > 16 ? grain(l) : axis(l), ux = Math.cos(a), uz = Math.sin(a), x = l[0], z = l[1]; let u0 = 1e9, u1 = -1e9;
     for (let i = 0; i < l.length; i += 2) { const u = (l[i] - x) * ux + (l[i + 1] - z) * uz; u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
     const long = u1 - u0, wide = Math.abs(turn(l)) / 2 / long, old = /stone|brick|granite|marble|masonry/.test(said) || !!t.historic || !!t.heritage || Number(t.start_date?.slice(0, 4)) < 1880;
@@ -173,7 +182,7 @@ async function make(x: number, y: number): Promise<Place> {
     if (piers.length < 2) { const n = Math.max(1, Math.round(long / 21)); piers = Array.from({ length: n - 1 }, (_, i) => u0 + (long * (i + 1)) / n); }
     const arch: Arches = { x, z, ux, uz, piers: [u0 - 1, ...piers.filter((u) => u > u0 + 4 && u < u1 - 4), u1 + 1], half: main.length ? Math.max(...main.map((r) => r.half)) : wide / 2, statues: /^(Karlův most|Charles Bridge|Ponte Sant'Angelo)$/.test(String(q.tags["@name"])) };
     // One roadway fills the bridge from parapet to parapet, and its sidewalks need no decks of their own.
-    const abreast = main.some((r) => main.some((o) => { if (o === r) return false; const [a2, b2] = midway(o.line), [c, d] = midway(r.line); return Math.abs(-(a2 - c) * uz + (b2 - d) * ux) > 3 && Math.abs((a2 - c) * ux + (b2 - d) * uz) < (length(o.line) + length(r.line)) / 2; }));
+    const pool = main.length ? main : mine, abreast = pool.some((r) => pool.some((o) => { if (o === r) return false; const [a2, b2] = midway(o.line), [c, d] = midway(r.line); return Math.abs(-(a2 - c) * uz + (b2 - d) * ux) > 3 && Math.abs((a2 - c) * ux + (b2 - d) * uz) < (length(o.line) + length(r.line)) / 2; }));
     // Where the pieces of one bridge were given different heights, the higher ones are right: the low ones were read off the water.
     const parts = mine.map((r) => ({ r, L: length(r.line), n: r.deck?.length ?? 0 })).filter((p) => p.n > 1), bins = Math.max(3, Math.round(long / 12)), seen: number[][] = Array.from({ length: bins + 1 }, () => []), at = (p: number[]) => Math.max(0, Math.min(bins, ((p[0] - x) * ux + (p[1] - z) * uz - u0) / long * bins));
     for (const p of parts) for (let i = 0; i < p.n; i++) seen[Math.round(at(midway(stretch(p.r.line, Math.max(0, i / (p.n - 1) - 0.01), Math.min(1, i / (p.n - 1) + 0.01)))))].push(p.r.deck![i]);
@@ -181,10 +190,10 @@ async function make(x: number, y: number): Promise<Place> {
     const torn = parts.length > 1 && seen.some((v) => v.length > 1 && v[v.length - 1] - v[0] > 2.2), even = best.map((_, i) => { let t = 0, c = 0; for (let k = -2; k < 3; k++) if (best[i + k] !== undefined) { t += best[i + k]; c++; } return t / c; }), curve = (u: number) => { const k = Math.max(0, Math.min(bins - 0.001, u)), i = Math.floor(k); return even[i] + (even[i + 1] - even[i]) * (k - i); };
     if (torn) for (const p of parts) for (let i = 0; i < p.n; i++) p.r.deck![i] = curve(at(midway(stretch(p.r.line, Math.max(0, i / (p.n - 1) - 0.01), Math.min(1, i / (p.n - 1) + 0.01)))));
     // Two one-way roadways and their sidewalks share one bridge: a single deck as wide as all of them.
-    if (abreast && torn) {
+    if (abreast) {
       let v0 = 1e9, v1 = -1e9; for (const { r, L } of parts) { const e = r.line.length, dx = r.line[e - 2] - r.line[0], dz = r.line[e - 1] - r.line[1]; if (L < 12 || Math.abs(dx * ux + dz * uz) < 0.94 * L) continue; for (let i = 0; i < e; i += 2) { const v = -(r.line[i] - x) * uz + (r.line[i + 1] - z) * ux; v0 = Math.min(v0, v - r.half); v1 = Math.max(v1, v + r.half); } }
-      if (v1 - v0 > 6 && v1 - v0 < 34) {
-        const c = (v0 + v1) / 2, half = (v1 - v0) / 2 + 0.4, lead = main.reduce((a2, b2) => length(b2.line) > length(a2.line) ? b2 : a2), n = Math.max(3, Math.round(long / 4)), p = (u: number): [number, number] => [x + ux * u - uz * c, z + uz * u + ux * c];
+      if (v1 - v0 > 6 && v1 - v0 < 42) {
+        const c = (v0 + v1) / 2, half = (v1 - v0) / 2 + 0.4, lead = pool.reduce((a2, b2) => length(b2.line) > length(a2.line) ? b2 : a2), n = Math.max(3, Math.round(long / 4)), p = (u: number): [number, number] => [x + ux * u - uz * c, z + uz * u + ux * c];
         for (const r of mine) roads.splice(roads.indexOf(r), 1);
         roads.push({ ...lead, line: Float64Array.from([...p(u0), ...p((u0 + u1) / 2), ...p(u1)]), half, oneway: false, deck: Float64Array.from({ length: n }, (_, i) => curve((i / (n - 1)) * bins)), len: long, arch: { ...arch, half } });
         continue;

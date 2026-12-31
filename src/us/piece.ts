@@ -264,7 +264,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, wideLand(b.ring[i], b.ring[i + 1])); floors.set(b.own, y); }
   for (const b of mine) if (b.own) b.base = floors.get(b.own);
   const art = new Build();
-  if (quay) quays(P, quay, soil, art, ox, oz, size, step, N, (x, z) => { const f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))]; return land(x, z) + (k && f > 0 && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0); }, inSquare, bridges, bars, country);
+  if (quay) quays(P, quay, soil, art, ox, oz, size, step, N, (x, z) => { const f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))]; return land(x, z) + (k && f > 0 && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0); }, inSquare, country);
   for (let i = mine.length - 1; i >= 0; i--) if (quay && (mine[i].kind === "houseboat" || mine[i].area < 420 && !mine[i].part && quay.wet(mine[i].cx, mine[i].cz))) { const b = mine[i]; mine.splice(i, 1); if (b.area > 12) barge(art, b, quay.level(b.cx, b.cz)); }
   const steps = climbs(mine), levels: Level[] = [];
   for (const b of mine) if (b.solid) {
@@ -350,8 +350,10 @@ async function still(P: Place, tx: number, ty: number, raw: Float32Array, cx: nu
   const low = wet[Math.floor(wet.length * 0.12)], mid = wet[wet.length >> 1];
   // Tower footings are drawn as towers, not as islands.
   const base = (top: number) => { const s = P.size / 256; for (const p of P.pylons) for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const u = cx * N + i - PAD, v = cy * N + j - PAD, k = j * wide + i; if (raw[k] > top && Math.hypot(u * s - p.x, v * s - p.z) < p.wide + 45 && [[9, 0], [-9, 0], [0, 9], [0, -9]].filter(([a, b]) => isWet(u + a, v + b)).length > 1) raw[k] = top; } };
+  // A bank is lower where it meets the water than a cell further in; otherwise the water would seem to climb it.
+  const shore = (y: number, on: (u: number, v: number) => boolean) => { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const u = cx * N + i - PAD, v = cy * N + j - PAD, k = j * wide + i; if (raw[k] > y + 0.8 && raw[k] < y + 5 && !on(u, v) && (on(u + 1, v) || on(u - 1, v) || on(u, v + 1) || on(u, v - 1) || on(u + 1, v + 1) || on(u - 1, v - 1) || on(u + 1, v - 1) || on(u - 1, v + 1))) raw[k] = y + 0.8; } };
   // The sea is surveyed to its bed in places.
-  if (mid < 1.6 && mid > -60 && (mid - low > 1.6 || Math.abs(mid) < 1.6)) { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[j * wide + i] = 0.2; base(1.5); return; }
+  if (mid < 1.6 && mid > -60 && (mid - low > 1.6 || Math.abs(mid) < 1.6)) { for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (isWet(cx * N + i - PAD, cy * N + j - PAD)) raw[j * wide + i] = 0.2; shore(0.2, isWet); base(1.5); return; }
   if (mid - low > 1.6) return;
   // Only the one great water: a pool in a courtyard above a river keeps its own height.
   const main = new Uint8Array(65536);
@@ -362,6 +364,7 @@ async function still(P: Place, tx: number, ty: number, raw: Float32Array, cx: nu
   }
   const great = (u: number, v: number) => main[Math.max(0, Math.min(255, v)) * 256 + Math.max(0, Math.min(255, u))] === 1;
   for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const k = j * wide + i; if (raw[k] > mid + 0.25 && great(cx * N + i - PAD, cy * N + j - PAD)) raw[k] = mid + 0.25; }
+  if (!P.canal) shore(mid + 0.25, great);
   base(mid + 1.5);
 }
 
@@ -642,7 +645,7 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
     if (r.kind === "watch") { tower(m, r, land, mine, bars); decks.push({ p: [r.line[0], r.line[1], r.half - 0.8, r.line[2], r.line[3], r.half - 0.8], y: [...r.deck!] }); continue; }
     if (r.board) { boards(m, along(r.line, 2.5), r.half, land, mine, decks, benches); continue; }
     const L = pts[n - 1][4] || 1, D = r.deck!, y = pts.map((q) => { const k = Math.max(0, Math.min(D.length - 1.0001, (q[4] / L) * (D.length - 1))), i = Math.floor(k); return D[i] + (D[i + 1] - D[i]) * (k - i); });
-    const foot = PATHWAY.test(r.kind) && r.half < 2.6, h = r.arch ? r.arch.half + 0.5 : r.half + (foot ? 0.15 : 0.6), p: number[] = [], ys: number[] = [];
+    const foot = PATHWAY.test(r.kind) && r.half < 2.6, h = r.arch ? r.arch.half + 0.5 : r.broad ? r.broad + 0.6 : r.half + (foot ? 0.15 : 0.6), p: number[] = [], ys: number[] = [];
     for (let i = 0; i < n; i++) p.push(pts[i][0], pts[i][1], h), ys.push(y[i]);
     if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys });
     const colour = 0.62;

@@ -194,12 +194,14 @@ export class Country implements Ground {
     s.free.push(() => { s.houses!.free(); s.next?.free(); s.next = undefined; });
     g.add(s.houses.group);
     const deg = (a: number) => (a * 180) / Math.PI;
+    // Lamps on a bridge stand as high as its deck.
+    const high = new Map<string, number>(); for (let i = 0; i < p.lamps.length; i += 3) if (p.lamps[i + 1] > this.floor(p, p.lamps[i], p.lamps[i + 2]) + 1) high.set(`${p.lamps[i]},${p.lamps[i + 2]}`, p.lamps[i + 1]);
     const f = new Furniture({
       marks: Array.from({ length: p.stops.length / 4 }, (_, i) => ({ kind: "stop", x: p.stops[i * 4], z: p.stops[i * 4 + 2], heading: deg(p.stops[i * 4 + 3]) })),
       junctions: p.signs.map((q) => ({ x: q.x, z: q.z, names: [q.name, q.other], blades: [{ name: q.name, dir: [Math.cos(q.a), Math.sin(q.a)] as [number, number] }, { name: q.other, dir: [-Math.sin(q.a), Math.cos(q.a)] as [number, number] }] })),
       lamps: Array.from({ length: p.lamps.length / 3 }, (_, i) => [p.lamps[i * 3], p.lamps[i * 3 + 2]] as [number, number]),
       shops: [], guides: p.guides,
-    }, (x, z) => this.floor(p, x, z));
+    }, (x, z) => high.get(`${x},${z}`) ?? this.floor(p, x, z));
     this.signs(s, g);
     s.free.push(() => s.boards?.traverse((o) => (o as THREE.Mesh).geometry?.dispose()));
     s.things = f;
@@ -422,7 +424,7 @@ export class Country implements Ground {
       const { lamps, signals, shops, parts } = s.p;
       if (Math.hypot(s.ox - x, s.oz - z) < 900) houses += parts.length;
       for (let i = 0; i < lamps.length; i += 3) {
-        const at = { x: s.ox + lamps[i] * s.k, z: s.oz + lamps[i + 2] * s.k }, y = this.floor(s.p, lamps[i], lamps[i + 2]);
+        const at = { x: s.ox + lamps[i] * s.k, z: s.oz + lamps[i + 2] * s.k }, y = Math.max(lamps[i + 1], this.floor(s.p, lamps[i], lamps[i + 2]));
         list.push({ x: at.x - x, z: at.z - z, power: 1.15 });
         shine.push({ ...at, y: y + 3.6, ground: y, rgb: [1, 0.72, 0.4], size: 3.2 });
       }

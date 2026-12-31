@@ -1,5 +1,5 @@
 /** Canals: water that lies well below the street between upright quay walls, and the houseboats moored on it. */
-import { PX, toSegment, type House, type Place, type Road } from "./place";
+import { PX, type House, type Place, type Road } from "./place";
 import { linear, pane, type Sink, type V } from "./sculpt";
 
 /** A town's canal has streets or houses right along it. Outlines and centre lines of water in metres; `on` tells what lies at a point. */
@@ -55,7 +55,7 @@ export function banks(P: Place, raw: Float32Array, n: number, pad: number, ox: n
 }
 
 /** Water, walls and coping of the canals in a piece. */
-export function quays(P: Place, q: Quay, soil: Sink, art: Sink, ox: number, oz: number, size: number, step: number, n: number, top: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, over: Road[], bars: number[], country: string): void {
+export function quays(P: Place, q: Quay, soil: Sink, art: Sink, ox: number, oz: number, size: number, step: number, n: number, top: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, country: string): void {
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = i * step, z = j * step; let any = false;
     for (let b = 0; b <= 8 && !any; b++) for (let a = 0; a <= 8; a++) if (q.wet(x + (step * a) / 8, z + (step * b) / 8)) { any = true; break; }
@@ -81,8 +81,6 @@ export function quays(P: Place, q: Quay, soil: Sink, art: Sink, ox: number, oz: 
         const c = 0.08, w = 0.62; // a stone cap, a little proud of the wall
         face([[A[0] - nx * c, ya - 0.22, A[1] - nz * c], [B[0] - nx * c, yb - 0.22, B[1] - nz * c], [B[0] - nx * c, yb, B[1] - nz * c], [A[0] - nx * c, ya, A[1] - nz * c]], cap, 2, N);
         face([[A[0] - nx * c, ya, A[1] - nz * c], [B[0] - nx * c, yb, B[1] - nz * c], [B[0] + nx * w, yb, B[1] + nz * w], [A[0] + nx * w, ya, A[1] + nz * w]], cap, 2, [0, 1, 0]);
-        if (over.some((r) => { for (let t = 2; t < r.line.length; t += 2) if (toSegment(cx, cz, r.line, t) < r.half + 1.6) return true; return false; })) continue; // the way onto a bridge
-        bars.push(A[0], A[1], B[0], B[1], 0.1, Math.min(ya, yb) + 1);
       }
     }
   }
