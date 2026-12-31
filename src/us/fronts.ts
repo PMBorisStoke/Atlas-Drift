@@ -1,7 +1,8 @@
 import { MORE, port } from "./fronts2";
-import { stopsOf, WHOLE } from "./fronts3";
+import { floorsOf, stopsOf, WHOLE } from "./fronts3";
 import { FRONTS } from "./frontlist";
 import type { House } from "./place";
+import type { Level } from "./terrace";
 import { linear, pane, turned, type Sink, type V } from "./sculpt";
 
 /** Carved fronts of famous churches, set before the plain walls the map gives. Widths and heights are published or mapped; the finer divisions follow photographs by eye.
@@ -117,3 +118,5 @@ const FORMS: Record<string, Draw> = { ANNE, HUMILITY, NOTRE, PETER, TAJ_FACE, TA
 export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id), k = w?.[1] ?? "CHRIST"; (FORMS[k] ?? MORE[k] ?? WHOLE[k] ?? port(k))(new Front(m, b.cx, low, b.cz, w?.[4] ?? Number(b.tags.turn))); }
 /** Walls of such a monument that stop a walker, as the square keeps them: two ends, half the thickness, top. */
 export function frontStops(b: House, low: number): number[] { const w = FRONTS.find((f) => f[0] === b.id), t = ((w?.[4] ?? 0) * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t); return w ? stopsOf(w[1]).flatMap(([u0, w0, u1, w1, half, top]) => [b.cx + u0 * c - w0 * s, b.cz + u0 * s + w0 * c, b.cx + u1 * c - w1 * s, b.cz + u1 * s + w1 * c, half, low + top]) : []; }
+/** Its floors and steps, as levels one can stand on. */
+export function frontFloors(b: House, low: number): Level[] { const w = FRONTS.find((f) => f[0] === b.id), t = ((w?.[4] ?? 0) * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t); return w ? floorsOf(w[1]).map(([u0, u1, w0, w1, y0, y1]) => { const k = (y1 - y0) / (w1 - w0 || 1), at = (u: number, v: number): [number, number] => [b.cx + u * c - v * s, b.cz + u * s + v * c]; return { ring: Float64Array.from([at(u0, w0), at(u1, w0), at(u1, w1), at(u0, w1)].flat()), a: low + y0 - k * w0 + k * (b.cx * s - b.cz * c), b: -k * s, c: k * c }; }) : []; }

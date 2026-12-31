@@ -32,6 +32,8 @@ const COLOSSEUM: Draw = (f) => {
   const S = (Math.PI * 2) / COL.n, L = [0, 10.5, 22.3, 33.9, 48.5];
   for (let i = 0; i < COL.n; i++) {
     const t0 = (i - 0.5) * S, t1 = (i + 0.5) * S;
+    // The sides of the four ways in, from the passage to the seats.
+    if (wayIn(i)) for (const [t, turn] of [[t0, 0], [t1, 1]]) { const g = G(col(t, RING + 8.6)), h = G(col(t, RING + 13)), v: V[] = [[g[0], low - 3, g[1]], [h[0], low - 3, h[1]], [h[0], low + 20.2, h[1]], [g[0], low + 20.2, g[1]]], k = shade(tuff, 0.85); if (turn) quad(v[1], v[0], v[3], v[2], k); else quad(v[0], v[1], v[2], v[3], k); }
     if (tall(i)) {
       // Doric, Ionic and Corinthian half columns frame the arches; the attic has flat pilasters and a window in every other bay.
       for (let j = 0; j < 3; j++) { const y = L[j], e = L[j + 1]; wall(i, 0, y - (j ? 0 : 2), e, WALL, j === 1 && i % 9 === 4 ? shade(trav, 0.94) : trav, [4.2, j ? y + 1.5 : -0.2, j ? y + 7.95 : 7.05]); if (j) { const [a, b] = bay(i, 0.5).map(G); pierce(m, b, a, low + y + 0.4, low + y + 1.5, 0.5, shade(trav, 1.04), null); } ring(i, 0, e - 2.1, 0.5, 0.35, shade(trav, 1.05)); ring(i, 0, e - 0.55, 0.55, 0.75, shade(trav, 1.08)); }
@@ -53,7 +55,7 @@ const COLOSSEUM: Draw = (f) => {
     top(t0, t1, RING + 1, RING + 8, L[2], L[2], shade(brick, 0.95)); top(t0, t1, RING + 9, RING + 13, 20.4, 20.4, shade(brick, 0.9)); if (!wayIn(i)) top(t1, t0, RING + 2, RING + 9, 8.4, 8.4, dark);
     if (!wayIn(i)) {
       const N = 9, from = RING + 13, to = 47; for (let r = 0; r < N; r++) { const i0 = from + ((to - from) * r) / N, i1 = from + ((to - from) * (r + 1)) / N, y = 19.4 - (r * 16.4) / N - rnd(i, r) * 0.9, z = r + 1 < N ? 19.4 - ((r + 1) * 16.4) / N - rnd(i, r + 1) * 0.9 : -3; const k = shade(r === N - 1 ? trav : seat, 0.88 + rnd(r, i) * 0.12); top(t0, t1, i0, i1, y, y - 0.5, k); const a = G(col(t0, i1)), b = G(col(t1, i1)); quad([a[0], low + z, a[1]], [b[0], low + z, b[1]], [b[0], low + y - 0.5, b[1]], [a[0], low + y - 0.5, a[1]], shade(k, 0.75)); for (const [t, turn] of [[t0, 0], [t1, 1]]) if (wayIn(turn ? i + 1 : i - 1)) { const g = G(col(t, i0)), h = G(col(t, i1)), v: V[] = [[g[0], low - 3, g[1]], [h[0], low - 3, h[1]], [h[0], low + y - 0.5, h[1]], [g[0], low + y, g[1]]]; if (turn) quad(v[0], v[1], v[2], v[3], shade(tuff, 0.8)); else quad(v[1], v[0], v[3], v[2], shade(tuff, 0.8)); } }
-      wall(i, RING + 8.6, -2, 20, 1.2, shade(tuff, 0.85), i % 2 ? [2.4, -0.2, 4.6] : null);
+      wall(i, RING + 8.6, -2, 20, 1.2, shade(tuff, 0.85), null);
       const a = G(col(t0, from)), b = G(col(t1, from)); quad([a[0], low + 19.4, a[1]], [b[0], low + 19.4, b[1]], [b[0], low + 20.4, b[1]], [a[0], low + 20.4, a[1]], shade(brick, 0.8));
     }
   }
@@ -120,8 +122,8 @@ const KARNAK: Draw = (f) => {
   // Third gateway, a stump.
   towerBlock(f, -49, -5, 162, 170, 9, s, false); towerBlock(f, 3, 43, 163, 171, 8, s, false);
 };
-const box = (u0: number, u1: number, d0: number, d1: number, top: number): Stop[] => [[u0, -d0, u1, -d0, 0.1, top], [u1, -d0, u1, -d1, 0.1, top], [u1, -d1, u0, -d1, 0.1, top], [u0, -d1, u0, -d0, 0.1, top]];
-const karnakStops = (): Stop[] => [...box(-58.9, -3.4, -0.6, 11.6, 20), ...box(3.4, 54.1, -0.6, 11.6, 20), ...box(-56.4, -5.1, 94.6, 106.6, 14), ...box(2.5, 42, 94.6, 107.6, 14), ...box(-49, -5, 161.4, 170.6, 6), ...box(3, 43, 162.4, 171.6, 6), ...pillars().map((p): Stop => [p.u, -p.d, p.u + 0.05, -p.d, p.big ? 1.75 : 1.4, 13]), ...[[-52.4, 107, 131.6], [-52.4, 137, 161], [50, 107, 131.6], [50, 137, 161]].map(([u, a, b]): Stop => [u, -a, u, -b, 1.1, 11]),
+const box = (u0: number, u1: number, d0: number, d1: number, top: number): Stop[] => [[u0, -d0, u1, -d0, 0.03, top], [u1, -d0, u1, -d1, 0.03, top], [u1, -d1, u0, -d1, 0.03, top], [u0, -d1, u0, -d0, 0.03, top]];
+const karnakStops = (): Stop[] => [...box(-58.9, -3.4, -0.6, 11.6, 20), ...box(3.4, 54.1, -0.6, 11.6, 20), ...box(-56.4, -5.1, 94.9, 106.6, 14), ...box(2.5, 42, 96.1, 107.5, 14), ...box(-49, -5, 161.4, 170.6, 6), ...box(3, 43, 162.4, 171.6, 6), ...pillars().map((p): Stop => [p.u, -p.d, p.u + 0.05, -p.d, p.big ? 1.75 : 1.4, 13]), ...[[-52.4, 107, 131.6], [-52.4, 137, 161], [50, 107, 131.6], [50, 137, 161]].map(([u, a, b]): Stop => [u, -a, u, -b, 1.1, 11]),
   ...[-1, 1].map((q): Stop => [q * 7.4, 9, q * 7.4, 60.3, 0.9, 1.2]), [6.2, -58, 6.25, -58, 1.8, 15], ...box(-14, -10.6, 89.4, 93, 14)];
 
 // ---- Saint Isaac's in Saint Petersburg, after Montferrand: 101.5 m to the cross, four porches of red granite columns 17 m high.
@@ -157,14 +159,50 @@ const LOC: Draw = (f) => {
   f.body(0, 0, Array.from({ length: 11 }, (_, i): P2 => { const a = (i / 10) * 1.32; return [17.4 * Math.cos(a), 28.6 + 16.4 * Math.sin(a)]; }), g, 32); for (let i = 0; i < 16; i++) for (let j = 0; j < 9; j++) { const a = (j / 10) * 1.32, b = ((j + 1) / 10) * 1.32; f.side(i / 4).block(-0.2, 0.2, 28.6 + 16.4 * Math.sin(a), 28.6 + 16.4 * Math.sin(b), 17.4 * Math.cos(b) - 0.2, 17.4 * Math.cos((a + b) / 2) + 0.24, "86ad9a"); }
   f.body(0, 0, [[4.6, 44], [4.6, 45.6], [3.2, 45.8], [3.2, 51], [4, 51.4], [4, 52], [2.4, 53.6], [0.9, 54.6]], l, 16); for (let i = 0; i < 8; i++) f.side(i / 2).hole(0, 1.2, 46.2, 50.4, 3.25, [k]); f.body(0, 0, [[0.5, 54.4], [0.5, 55.6], [1.2, 56.2], [1.3, 57.2], [0.7, 58.4], [0, 59.4]], gold, 10);
 };
-export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC };
+/** The Elizabeth Tower with Big Ben: 96.3 m, four dials 6.9 m across whose hands show the time in London when the visitor arrives. */
+const BIGBEN: Draw = (f) => {
+  const s = "cdb07c", l = "dcc494", d = "a98d5e", k = "3a3f46", gold = "d9ab3e", iron = "59636e", blue = "27406e", B = 6.1;
+  f.block(-B - 0.5, B + 0.5, -2, 1.4, -B - 0.5, B + 0.5, l); f.block(-B + 0.3, B - 0.3, 0, 51, -B + 0.3, B - 0.3, s);
+  const now = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "numeric", hour12: false }).format(new Date()).split(":").map(Number), min = now[1] / 60, hr = ((now[0] % 12) + min) / 12;
+  for (let i = 0; i < 4; i++) {
+    const q = f.side(i);
+    // Corner buttresses and slim shafts run the whole height; seven tiers of paired lights between them.
+    for (const u of [-B + 0.6, B - 0.6]) { q.block(u - 0.75, u + 0.75, 0, 51, B - 0.5, B + 0.35, l); } for (const u of [-2.9, 0, 2.9]) q.block(u - 0.2, u + 0.2, 6, 50, B - 0.35, B + 0.05, l); for (const u of [-3.85, -1.95, -0.95, 0.95, 1.95, 3.85]) q.block(u - 0.07, u + 0.07, 6, 50, B - 0.32, B - 0.12, l);
+    for (let t = 0; t < 8; t++) { const y = 6 + t * 5.55; q.block(-B - 0.1, B + 0.1, y - 0.45, y, B - 0.4, B + 0.25, l); for (const u of [-4.35, -1.45, 1.45, 4.35]) for (const o of [-0.5, 0.5]) { q.hole(u + o * 0.95, 0.62, y + 0.9, y + 4.7, B - 0.26, [d, k], 1.4); } q.flat(-4.6, 4.6, y + 0.12, y + 0.62, B - 0.27, d); }
+    q.hole(0, 1.7, 1.4, 4.4, B - 0.22, [l, "5a4330"], 1.3); q.block(-B - 0.3, B + 0.3, 49.8, 50.6, B - 0.5, B + 0.55, l); q.row(14, -B, B, (u) => q.block(u - 0.2, u + 0.2, 48.9, 49.8, B - 0.3, B + 0.35, l));
+    // The clock stage stands out over the shaft.
+    const C = 6.7; q.block(-C, C, 50.6, 60.6, 0, C, s); for (const u of [-C + 0.5, C - 0.5]) q.block(u - 0.7, u + 0.7, 50.6, 60.6, C, C + 0.35, l); q.flat(-4.5, 4.5, 51.2, 60.2, C + 0.03, gold); q.flat(-4.3, 4.3, 51.4, 60, C + 0.05, s);
+    const y = 55.7, R = 3.45; q.disc(0, y, R + 0.5, C + 0.08, gold, 40); q.disc(0, y, R + 0.3, C + 0.1, blue, 40); q.disc(0, y, R, C + 0.12, "f3efdf", 40); q.disc(0, y, R * 0.66, C + 0.13, blue, 40); q.disc(0, y, R * 0.64, C + 0.14, "f3efdf", 40);
+    const stick = (a: number, r0: number, r1: number, w: number, o: number, c: string) => { const x = Math.sin(a), z = Math.cos(a); q.tri([[x * r0 - z * w, y + z * r0 + x * w], [x * r0 + z * w, y + z * r0 - x * w], [x * r1 + z * w * 0.6, y + z * r1 - x * w * 0.6], [x * r1 - z * w * 0.6, y + z * r1 + x * w * 0.6]].reverse() as P2[], C + o, c); };
+    for (let h = 0; h < 12; h++) { const a = (h / 12) * Math.PI * 2; stick(a, R * 0.7, R * 0.88, h % 3 ? 0.13 : 0.2, 0.16, blue); stick(a + Math.PI / 12, R * 0.1, R * 0.62, 0.03, 0.16, "b9b49f"); } for (let h = 0; h < 60; h++) stick((h / 60) * Math.PI * 2, R * 0.92, R * 0.985, 0.03, 0.16, blue);
+    stick(hr * Math.PI * 2, -0.5, 1.95, 0.24, 0.2, blue); stick(min * Math.PI * 2, -0.8, 3.1, 0.15, 0.24, blue); q.disc(0, y, 0.28, C + 0.26, gold, 14);
+    for (const u of [-3.75, 3.75]) for (const v of [-3.75, 3.75]) q.disc(u, y + v, 0.42, C + 0.09, gold, 8); q.flat(-4.2, 4.2, 51.25, 51.75, C + 0.07, gold);
+    q.block(-C - 0.3, C + 0.3, 60.6, 61.4, 0, C + 0.45, l); q.row(18, -C, C, (u) => q.block(u - 0.18, u + 0.18, 61.4, 62.3, C - 0.1, C + 0.2, l));
+    // The belfry, then the iron roofs with their gilded dormers and lantern.
+    q.block(-C + 0.7, C - 0.7, 61.4, 66.6, 0, C - 1.2, k); q.row(8, -C + 1.1, C - 1.1, (u) => q.block(u - 0.22, u + 0.22, 61.4, 66.2, C - 1.2, C - 0.5, l)); q.row(7, -4.8, 4.8, (u) => q.hole(u, 1.1, 61.6, 66, C - 1.15, [k], 1.5)); q.block(-C + 0.1, C - 0.1, 66.2, 67.4, 0, C - 0.2, gold);
+    const roof = (y0: number, r0: number, y1: number, r1: number, c: string) => { const a = q.at(-r0, y0, r0), b = q.at(r0, y0, r0), e = q.at(r1, y1, r1), g = q.at(-r1, y1, r1), L = Math.hypot(y1 - y0, r0 - r1), n: V = [q.N[0] * (y1 - y0) / L, (r0 - r1) / L, q.N[2] * (y1 - y0) / L], m = q.sink, w = linear(c), v = [a, b, e, g].map((p) => m.v(p[0], p[1], p[2], n, 2, w[0], w[1], w[2])); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
+    roof(67.4, 6.4, 77.2, 3.1, iron); for (const [y0, w, n] of [[69, 5.86, 5], [72.4, 4.7, 3]] as [number, number, number][]) q.row(n, -w * 0.62, w * 0.62, (u) => { q.block(u - 0.4, u + 0.4, y0, y0 + 1.1, w - 1.4, w + 0.15, gold); q.gable(u, 1.1, y0 + 1.1, 0.8, w + 0.18, gold); q.flat(u - 0.24, u + 0.24, y0 + 0.15, y0 + 1, w + 0.2, k); });
+    q.block(-3.2, 3.2, 77.2, 77.9, 0, 3.2, gold); q.block(-2.2, 2.2, 77.9, 81.6, 0, 2.2, k); q.row(6, -2.5, 2.5, (u) => q.block(u - 0.16, u + 0.16, 77.9, 81.4, 2.2, 2.6, gold)); q.block(-3, 3, 81.4, 82.2, 0, 3, gold); roof(82.2, 2.8, 93, 0.12, iron);
+    for (const u of [-C + 0.3]) q.body(u, C - 0.3, [[0.55, 61], [0.55, 65.4], [0.8, 65.6], [0.08, 69.4], [0, 69.6]], l, 6);
+  }
+  f.body(0, 0, [[0.14, 92.6], [0.45, 93.2], [0.12, 93.8], [0.1, 95.2], [0.35, 95.5], [0, 96.3]], gold, 8);
+};
+export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, BIGBEN };
 const round = (u: number, w: number, r: number, top: number): Stop[] => Array.from({ length: 12 }, (_, i): Stop => { const a = (i / 12) * Math.PI * 2, b = ((i + 1) / 12) * Math.PI * 2; return [u + Math.cos(a) * r, w + Math.sin(a) * r, u + Math.cos(b) * r, w + Math.sin(b) * r, 0.05, top]; });
 const post = (u: number, w: number, r: number, top: number): Stop => [u, w, u + 0.05, w, r, top];
 const STOPS: Record<string, () => Stop[]> = { COLOSSEUM: colosseumStops, KARNAK: karnakStops,
-  ISAAC: () => [...box(-45.6, 45.6, -25, 25, 30), ...box(-18.4, 18.4, -31, 31, 25), ...[-1, 1].flatMap((e) => [...span(8, 17.6).map((u) => post(u, e * 39.2, 1.2, 19)), ...span(8, 16.4).map((u) => post(e * 45.6, u, 1.2, 19))])],
-  PISA: () => round(0, 0, 8.1, 50), CAMPANILE: () => box(-7, 7, -7, 7, 90), SENSO: () => [...box(-20, 20, -19, 19, 12), ...box(-11.6, 11.6, -23.6, -19, 2.8)], CHRIST: () => box(-4.9, 4.9, -4.9, 4.9, 38),
+  ISAAC: () => [...box(-32, 32, -25, 25, 30), ...box(-45.6, 45.6, -16.8, 16.8, 26), ...box(-18.4, 18.4, -31, 31, 25), ...[-1, 1].flatMap((e) => [...span(8, 17.6).map((u) => post(u, e * 39.2, 1, 19)), ...span(8, 16.4).map((u) => post(e * 45.6, u, 1, 19))])],
+  BIGBEN: () => box(-6.4, 6.4, -6.4, 6.4, 90),
+  PISA: () => round(0, 0, 8.1, 50), CAMPANILE: () => box(-7, 7, -7, 7, 90), SENSO: () => [[-20, -19, -20, 19, 0.1, 2.9], [20, -19, 20, 19, 0.1, 2.9], [-20, -19, 20, -19, 0.1, 2.9], [-20, 19, -11.4, 19, 0.1, 2.9], [11.4, 19, 20, 19, 0.1, 2.9], ...[-11.4, 11.4].map((u): Stop => [u, 19, u, 23.6, 0.3, 3.4]), ...box(-15.6, 15.6, -13, 14.4, 13), ...[-1, 1].flatMap((e) => [...span(8, 17.2).map((u) => post(u, e * 15.6, 0.45, 12)), ...span(8, 15).map((u) => post(e * 17.2, u, 0.45, 12))])], CHRIST: () => box(-4.9, 4.9, -4.9, 4.9, 38),
   WH_SOUTH: () => [...round(0, 0, 5.6, 17), ...Array.from({ length: 6 }, (_, i) => { const a = ((-72 + 28.8 * i) * Math.PI) / 180; return post(Math.sin(a) * 7.9, Math.cos(a) * 7.9, 0.65, 15); })], WH_NORTH: () => box(-9, 9, -11.6, 0, 1.6),
 };
 /** Columns of a temple front named by its measures stop a walker one by one. */
-const portStops = (form: string): Stop[] => { const [, n, half, , y1, r, d] = form.split(":").map(Number); return span(n, half).map((u) => post(u, d - r * 1.5, r * 1.2, y1)); };
+const portStops = (form: string): Stop[] => { const [, n, half, y0, y1, r, d] = form.split(":").map(Number); const e = half + r * 2; return [...span(n, half).map((u) => post(u, d - r * 1.5, r * 0.95, y1)), ...[-e, e].map((u): Stop => [u, 0, u, d + 0.4, 0.1, y0 - 0.1])]; };
 export const stopsOf = (form: string): Stop[] => STOPS[form]?.() ?? (form.startsWith("PORT:") ? portStops(form) : []);
+/** Floors and steps to walk on: from u to u, from w to w, and the height at both of the latter. */
+export type Floor = [number, number, number, number, number, number];
+const FLOORS: Record<string, Floor[]> = {
+  SENSO: [[-20, 20, -19, 19, 3, 3], [-11, 11, 19, 23.4, 3, 0]],
+  ISAAC: [-1, 1].flatMap((e): Floor[] => [[-20, 20, e * 31, e * 41.6, 2.52, 2.52], [-20, 20, e * 41.6, e * 44.1, 2.52, 0], [-47.5, 47.5, e * 16.8, e * 25.6, 2.52, 2.52], [-47.5, 47.5, e * 25.6, e * 28.1, 2.52, 0], [Math.min(e * 45.6, e * 47.5), Math.max(e * 45.6, e * 47.5), -25.6, 25.6, 2.52, 2.52], ...[0, 1, 2, 3, 4].map((i): Floor => { const a = e * (47.5 + i * 0.5), b = a + e * 0.5, y = 2.1 - i * 0.42; return [Math.min(a, b), Math.max(a, b), -25.6, 25.6, y, y]; })]),
+};
+export function floorsOf(form: string): Floor[] { if (!form.startsWith("PORT:")) return FLOORS[form] ?? []; const [, , half, y0, , r, d] = form.split(":").map(Number), e = half + r * 2; return [[-e, e, 0, d + 0.4, y0, y0], [-half, half, d + 0.4, d + 3.4, y0, 0]]; }

@@ -16,7 +16,7 @@ import { align, gridded, survey, surveyed } from "./survey";
 import { cliffs } from "./petra";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
-import { frontStops } from "./fronts";
+import { frontFloors, frontStops } from "./fronts";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -250,13 +250,13 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const { deck, decks } = spans(country, bridges, (x, z) => quay?.wet(x, z) ? quay.level(x, z) - 0.5 : land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))));
   // Lamps on a bridge stand on its deck, not in the river.
   const dry = new Set<number>();
-  for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 1.6) { dry.add(i); lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); } }
+  for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 2.8) { dry.add(i); lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); } }
 
   const stones = tombs(P, ox, oz, size, land, inSquare);
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
   // What stands on a bridge that the map draws too narrow would end up in the river.
   const texels = Math.round(Math.sqrt(cover.length / 4)), wet = (x: number, z: number) => cover[(Math.max(0, Math.min(texels - 1, Math.floor((z / size) * texels))) * texels + Math.max(0, Math.min(texels - 1, Math.floor((x / size) * texels)))) * 4 + 3] > 120;
-  for (let i = lamps.length - 3; i >= 0; i -= 3) if (!dry.has(i) && wet(lamps[i], lamps[i + 2])) lamps.splice(i, 3);
+  for (let i = lamps.length - 3; i >= 0; i -= 3) if (!dry.has(i) && (wet(lamps[i], lamps[i + 2]) || quay?.wet(lamps[i], lamps[i + 2]))) lamps.splice(i, 3);
   const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), yards: b.yards?.map((r) => r.map((v, i) => v - (i % 2 ? oz : ox))), cx: b.cx - ox, cz: b.cz - oz }));
   // A palace reaches far beyond this square; the ground under its ends comes from the survey.
   const ground0 = await ground(Z, tx, ty), wideLand = (x: number, z: number) => (x > -4 && z > -4 && x < size + 4 && z < size + 4 ? land(x, z) : bilinear(ground0, 256, ((x + ox) / P.size) * 256 - 0.5, ((z + oz) / P.size) * 256 - 0.5));
@@ -282,7 +282,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     if (dressing) dressWalls(art, b, r, low, dressing, (p, q) => [p, q].every(([x, z]) => { const u = x + ox, v = z + oz; return u < -1 || v < -1 || u > P.size + 1 || v > P.size + 1; }));
     const own = ancientStops(b, r, low);
     if (own) bars.push(...own);
-    else if (b.tags.form === "front") bars.push(...frontStops(b, low));
+    else if (b.tags.form === "front") { bars.push(...frontStops(b, low)); levels.push(...frontFloors(b, low)); }
     else if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb|triumph|front)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
   for (const b of mine) if (b.tags.form === "triumph") for (const [u0, u1] of piers(b.id)) { const c = Math.cos((Number(b.tags.turn) * Math.PI) / 180), s = Math.sin((Number(b.tags.turn) * Math.PI) / 180); bars.push(b.cx + c * u0, b.cz + s * u0, b.cx + c * u1, b.cz + s * u1, TRIUMPHS[b.id].d / 2 + 0.8, land(b.cx, b.cz) + b.h); }

@@ -32,4 +32,5 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-supreme", "PORT:8:14.4:3:19.4:0.95:3:6:e9e4d8", 38.8906256, -77.0051259, 90, 30, 24, "9d69c52f"],
   ["front-reichstag", "PORT:6:12.6:4:19:1:2.6:5.2:d3c3a2", 52.5185973, 13.3753334, 90, 28, 27, "b402b8a3"],
   ["front-karls", "PORT:6:8:2.2:13.2:0.75:2.4:4.4:ece2cf", 48.1985304, 16.3716864, 154, 19, 20, "f98dee03"],
+  ["front-bigben", "BIGBEN", 51.5007004, -0.1245776, 6.4, 13.4, 96.3, "", ["e8b13135", "8ac593da", "fb547d35", "80890688", "febb6d66", "18c0d454", "d1d2d99c"]],
 ];

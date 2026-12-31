@@ -51,7 +51,7 @@ function wall(f: Front, L: number, y0: number, y1: number, c: Clad, jogs = false
     }
   }
   if (c.top === "pins" && y1 - y0 > 6) for (let i = 0; i <= n; i++) { const u = Math.max(-h + 0.5, Math.min(h - 0.5, -h + step * i)), p = c.pin ?? 3, r = 0.1 * p; f.body(u, 0.1, [[r, y1], [r, y1 + p * 0.35], [r * 1.5, y1 + p * 0.37], [r * 0.9, y1 + p * 0.42], [r * 0.12, y1 + p * 0.9], [r * 0.3, y1 + p * 0.94], [0, y1 + p]], c.trim, 5); }
-  const last = c.rows[c.rows.length - 1], more: Row[] = []; if (c.again && last) for (let y = last.y[0] + c.again; y + 6 < y1; y += c.again) more.push({ ...last, y: [y, y + last.y[1] - last.y[0]] });
+  const last = c.rows[c.rows.length - 1], more: Row[] = []; const again = c.again ?? (c.tall && last && y1 - last.y[1] > 7 ? 4.8 : 0); if (again && last) for (let y = last.y[0] + again; y + Math.max(3, last.y[1] - last.y[0] + 1.4) < y1; y += again) more.push({ ...last, y: [y, y + last.y[1] - last.y[0]] });
   for (const q of [...c.rows, ...more]) {
     const [a, b] = q.y; if (a < y0 - 0.1 || b + 0.4 > y1 - cor) continue;
     const pt = q.k === "point" ? 1.35 : 1, w = Math.min(q.w, step * 0.78);
