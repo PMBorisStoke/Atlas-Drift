@@ -156,7 +156,7 @@ function monuments(b: Build): void {
   tomb(b, X(1190), Z(690), [0, -1], { len: 2.1, wide: 0.9, high: 1.15, col: "7d7568", fig: "7d7568", canopy: 2.7 }); // Chaucer's grey marble tomb
   bust(p(1118, 690), [-1, 0], 1.9, true, "ece6da"); b.wall(X(1118) - 0.7, Z(690) - 0.7, X(1118) - 0.7, Z(690) + 0.7); b.wall(X(1118) - 0.7, Z(690) - 0.7, X(1118) + 0.3, Z(690) - 0.7); b.wall(X(1118) - 0.7, Z(690) + 0.7, X(1118) + 0.3, Z(690) + 0.7);
   // Statesmen of the north arm, and memorials down the nave aisles.
-  for (const [x, n] of [[980, 1], [1125, -1]]) for (const y of [105, 180, 254, 326]) { const q: P2 = [X(x), Z(y)]; b.box(q[0] - 0.7, 0, q[1] - 0.7, q[0] + 0.7, 1.9, q[1] + 0.7, "b3a994", Look.Marble, true); b.statue(q[0], q[1], 1.9, 2.3, "e9e2d4", Look.Marble, [n, 0]); }
+  for (const [x, n] of [[980, 1], [1125, -1]]) for (const y of [105, 180, 254]) { const q: P2 = [X(x), Z(y)]; b.box(q[0] - 0.7, 0, q[1] - 0.7, q[0] + 0.7, 1.9, q[1] + 0.7, "b3a994", Look.Marble, true); b.statue(q[0], q[1], 1.9, 2.3, "e9e2d4", Look.Marble, [n, 0]); }
   for (let i = 1; i < 11; i++) for (const [q, n] of [[mid(NW[i], NW[i + 1] ?? NW[i], 0.5), 1], [mid(SW[i], SW[i + 1], 0.5), -1]] as [P2, number][]) if (i < 10 || n < 0) bust([q[0], q[1] + n * 0.4], [0, n], 1.2 + 0.3 * Math.sin(i * 5), (i * 7 + n) % 4 === 0);
   // Chairs, and the chandeliers of Waterford glass given for the Abbey's 900th year.
   for (const s of [-1, 1]) pews(b, X(290), X(640), s > 0 ? 1.3 : -5, s > 0 ? 5 : -1.3, 1.05, "6d4b2b"); for (const x of CH) for (const z of x > 750 ? [0] : [-3.1, 3.1]) { bar(b, (t) => [X(x), 9.2 + t * 21, z], 0.015, 1, "b39a5a", Look.Bronze, 3); b.turned(X(x), z, [[0.02, 6.2], [0.2, 6.5], [0.42, 6.9], [0.44, 7]], "cdb98a", Look.Glow, 10); b.turned(X(x), z, [[0.3, 7.02], [0.36, 7.7], [0.34, 7.8], [0.2, 7.85], [0.24, 8.5], [0.12, 8.6], [0.14, 9], [0.02, 9.2]], "d9c89c", Look.Glow, 10); }
@@ -184,7 +184,7 @@ export const ABBEY: Plan = {
     { name: "The Coronation Chair", note: "Made about 1300. Nearly every monarch since then has been crowned on it", at: [X(138), Z(512)], to: [X(140), Z(543)], pitch: 2 },
     { name: "Isaac Newton", note: "Newton lies beside a globe, on the left of the gilded choir screen. The grave is in the floor just in front", at: [X(638), -2.2], to: [X(676), -3.6], pitch: 14 },
     { name: "The high altar", note: "Kings and queens are crowned here, on a floor of 1268 laid by craftsmen from Rome in glass and purple stone", at: [X(1112), 1], to: [X(1262), 0], pitch: -4 },
-    { name: "Poets' Corner", note: "Chaucer was buried here in 1400, and more than 100 writers followed. Shakespeare has a statue but lies in Stratford", at: [X(1040), Z(610)], to: [X(1085), Z(735)], pitch: -6 },
+    { name: "Poets' Corner", note: "Chaucer was buried here in 1400. More than 100 writers are now buried or remembered around the grave. Shakespeare has a statue but lies in Stratford", at: [X(1040), Z(610)], to: [X(1085), Z(735)], pitch: -6 },
     { name: "Edward the Confessor", note: "The shrine of the king who founded the Abbey, who died in 1066, seen over the ring of royal tombs", at: [X(1365), Z(335)], to: [HUB[0], HUB[1]], pitch: 18 },
     { name: "Henry VII's chapel", note: "Fans of carved stone seem to hang from the roof. Below are the banners of the Knights of the Bath", at: [X(1590), 0.3], to: [X(1850), 0], pitch: 17, y: UP },
     { name: "Elizabeth I", note: "She shares the tomb with her half-sister Mary I. Their cousin, Mary Queen of Scots, lies across the chapel", at: [X(1655), Z(350)], to: [X(1722), Z(338)], pitch: 0, y: UP },
