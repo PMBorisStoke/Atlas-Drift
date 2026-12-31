@@ -3,6 +3,8 @@ import * as THREE from "three";
 import { GETTYSBURG as HOME } from "./destinations";
 import { localAt, setOrigin } from "./geo";
 import { LoadBar } from "./ui/load";
+import { Sound } from "./render/sound";
+import { weatherAt, type Weather } from "./render/weather";
 import { atLocalHour, localClock, setZone } from "./render/sun";
 import { View } from "./render/view";
 import { shared } from "./render/materials";
@@ -53,6 +55,39 @@ view.onSky = (s, a) => (cave ? cave.setSky(s.sunElevation, a.zenith, a.horizon) 
 let driving = false, probing = false, busy = true, last = 0, clockAt = -1e9, whereAt = 0, placeAt = 0, lookAt = 0, title = "";
 const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading } : { x: walker.x, y: walker.y, z: walker.z, heading: walker.heading });
 
+const sound = new Sound(); sound.on = settings.sound;
+let around = { water: 0, trees: 0.4, street: 0.3 }, listenAt = 0;
+function listen(now: number): void {
+  if (now - listenAt < 700) return;
+  listenAt = now;
+  const q = me();
+  around = country && !cave ? country.around(q.x, q.z) : { water: 0, trees: 0.4, street: 0.3 };
+  sound.hear({ ...around, weather: view.weather, sun: view.state.sunElevation, speed: driving ? car.speed : 0, driving, cave: !!cave });
+}
+/** The weather now, eased in so that the light never jumps. */
+let sky: Weather | null = null, skyFor = "", easing = 0;
+async function outside(): Promise<void> {
+  if (cave) return;
+  const p = me(), [lat, lon] = land().latLon(p.x, p.z), key = `${lat.toFixed(1)},${lon.toFixed(1)},${settings.weather},${Math.floor(Date.now() / 9e5)}`;
+  if (key === skyFor) return;
+  skyFor = key;
+  const w = settings.weather ? await weatherAt(lat, lon) : null;
+  if (skyFor !== key) return;
+  if (!w && settings.weather) setTimeout(() => { if (skyFor === key) skyFor = ""; }, 125000);
+  const warm = w && (/^(US|BS|BZ|KY|PW|FM|MH|LR)$/.test(country ? countryAt(lat, lon) : "US") ? `${Math.round(w.celsius * 1.8 + 32)}°F` : `${Math.round(w.celsius)}°C`);
+  menu.setWeather(w ? `${w.text.toLowerCase()}, ${warm}` : settings.weather ? "no report" : "");
+  const from = sky, id = ++easing, t0 = performance.now();
+  sky = w;
+  const fair: Weather = { cloud: 0.4, rain: 0, snow: 0, lying: 0, sight: 24000, wind: 6, from: 270, celsius: 15, text: "", thunder: false }, a = from ?? fair, b = w ?? fair;
+  const step = () => {
+    if (id !== easing) return;
+    const k = busy ? 1 : Math.min(1, (performance.now() - t0) / 2500), mix = (p: number, q: number) => p + (q - p) * k;
+    view.weather = k === 1 ? w : { ...b, cloud: mix(a.cloud, b.cloud), lying: mix(a.lying, b.lying), sight: Math.exp(mix(Math.log(a.sight), Math.log(b.sight))) };
+    refreshTime(performance.now());
+    if (k < 1) setTimeout(step, 120);
+  };
+  step();
+}
 function refreshTime(now: number): void {
   clockAt = now;
   const real = new Date(), date = settings.hour === null ? real : atLocalHour(real, settings.hour), text = localClock(date), m = text.match(/(\d+):(\d+)\s*(AM|PM)/i)!;
@@ -107,6 +142,7 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
   if (countryAt(lat, lon) !== "US") await world(base);
   const spot = how.exact || how.heading !== undefined || how.drive ? undefined : viewOf(lat, lon);
   if (spot) { how = { ...how, heading: Math.atan2((spot[3] - spot[1]) * Math.cos((lat * Math.PI) / 180), spot[2] - spot[0]), pitch: spot[4], exact: true, drive: false }; [lat, lon] = spot; }
+  if (settings.weather) void weatherAt(lat, lon); // asked early, so that it is there on arrival
   const home = inHome(lat, lon);
   view.haze = home ? 1 : 0.36; // the wide view beyond the streets is drawn in clear air, and what is near must match it
   try {
@@ -130,6 +166,7 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
       // The street we were put on can lie a few squares off: wait until there is ground under our feet.
       for (let i = 0; i < 80 && !country.solid(me().x, me().z); i++) { country.update(me().x, me().z); await new Promise((r) => setTimeout(r, 100)); }
     }
+    await Promise.race([outside(), new Promise((r) => setTimeout(r, 1000))]);
     refreshTime(performance.now());
     const q = me();
     land().settle(q.x, q.z);
@@ -291,7 +328,7 @@ menu.onSurprise = async () => {
 };
 nav.onArrive = (g) => walk?.goal === g ? void meet(walk!.stops[walk!.i]) : menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
 let queued = 0;
-menu.onChange = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
+menu.onChange = () => { void outside(); sound.on = settings.sound; cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
 menu.onToggle = (open) => { input.setEnabled(!open); if (!open) return; sheet.hide(); if (!menu.journeys.length) void world(base).then((w) => { if (w.length) menu.setJourneys(trips(w)); }); };
 menu.onMap = () => openMap();
 
@@ -343,6 +380,7 @@ function frame(now: number): void {
   last = now;
   tick(dt, input.sample(dt), now);
   if (raw < 0.25) view.adapt(raw);
+  if (!busy) listen(now);
   view.render(now / 1000);
 }
 function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void {
@@ -368,7 +406,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
     if (driving) pace.textContent = ((c) => (c ? `${Math.round(Math.abs(car.speed) * 2.237)} mph` : `${Math.round(Math.abs(car.speed) * 3.6)} km/h`))(!country || mph(countryAt(country.lat, country.lon)));
   }
   if (now - lookAt > 500) { lookAt = now; look(); }
-  if (now - placeAt > 1500) { placeAt = now; if (country) { boards?.update(country, at.x, at.z); void falls?.update(country, at.x, at.z).catch(() => {}); } describe(); border(at.x, at.z); }
+  if (now - placeAt > 1500) { placeAt = now; if (country) { boards?.update(country, at.x, at.z); void falls?.update(country, at.x, at.z).catch(() => {}); } describe(); border(at.x, at.z); void outside(); }
   if (country && now - doorAt > 400) { doorAt = now; door(at.x, at.z); }
 }
 // --- What is that? -------------------------------------------------------------------------------------------------
@@ -534,7 +572,7 @@ async function start(): Promise<void> {
       refreshTime(0); land().update(x, z); view.render(0); view.render(0);
     },
   } : undefined;
-  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
+  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasSound: sound, atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
   await loadBar.finish();
   document.body.dataset.ready = "1"; document.body.dataset.detail = "1";
