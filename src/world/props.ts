@@ -1,3 +1,4 @@
+import { plant, pots } from "./beds";
 import * as THREE from "three";
 import { surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, type V3 } from "../render/mesh";
@@ -7,9 +8,11 @@ import { sign, signMesh } from "./signs";
 const IRON = finish(Mat.Plain, "#1c2321");
 const WOOD = finish(Mat.Wood, "#7a5a3c");
 
-export interface SquareData { lamps: [number, number][]; flagpole: [number, number]; meters?: [number, number][]; signals?: Signal[] }
+export interface SquareData { lamps: [number, number][]; flagpole: [number, number]; planters?: [number, number][][]; meters?: [number, number][]; signals?: Signal[] }
 /** A signal pole at a corner. `arm` metres reach over the street towards `to` (degrees, 0 = north), with a head on it for each distance; lights face `face`. */
 export interface Signal { x: number; z: number; to: number; arm: number; heads: number[]; face: number; name?: string; side: number }
+
+const POTS: [number, number][] = [[-34.2, -32.3], [-33.3, -32.3], [-32.4, -32.3], [-30.6, -32.3], [-29.7, -32.3]], BIG: [number, number] = [-20.6, -28.6];
 
 /** Street furniture on Lincoln Square and the first blocks. */
 export class Props {
@@ -23,6 +26,10 @@ export class Props {
     const m = new MeshBuilder();
     const post = lampPost();
     const at: number[] = [];
+    plant(m, data.planters ?? [], height);
+    pots(m, POTS, [BIG], height);
+    for (const [x, z] of POTS) this.posts.push({ x, z, r: 0.3 });
+    this.posts.push({ x: BIG[0], z: BIG[1], r: 1 });
     for (const [x, z] of data.lamps) {
       const y = height(x, z);
       m.add(post, [x, y, z], 0);

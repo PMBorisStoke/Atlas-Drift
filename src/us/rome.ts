@@ -1,3 +1,4 @@
+import { constantine } from "./constantine";
 import type { Piece3 } from "./made";
 import type { House } from "./place";
 import { linear, pane, turned, type Sink, type V } from "./sculpt";
@@ -35,6 +36,7 @@ export function triumph(m: Sink, b: House, low: number): void {
   }
   box(from, W, -2, top, D, stone);
   box(-W - 0.3, W + 0.3, top - 0.1, top + 0.5, D + 0.7, stone); box(-W + 0.2, W - 0.2, top + 0.5, T.h - 0.6, D - 0.2, stone); box(-W - 0.1, W + 0.1, T.h - 0.6, T.h, D + 0.25, stone);
+  if (b.id === "constantine") return constantine(m, at, (o, rows, c, n) => turned(m, o[0], low, o[2], rows, c, n), a);
   for (const [n, k] of [[N, D - 0.15], [S, -D + 0.15]] as const) pane(m, (u, y) => at(u, y, k), n, -W * (holes.length > 1 ? 0.86 : 0.4), W * (holes.length > 1 ? 0.86 : 0.4), top + 1.3, T.h - 1.5, shade);
   // Free columns on pedestals, each under its own piece of cornice.
   const foot = T.attic * (holes.length > 1 ? 0.27 : 0.33), r = holes.length > 1 ? 0.45 : 0.34;

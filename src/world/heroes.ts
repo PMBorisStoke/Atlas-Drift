@@ -148,6 +148,22 @@ function hotelPorch(m: MeshBuilder): void {
   sign(m, ["GETTYSBURG HOTEL"], [cx, g + 7.35, z1 + 0.02], [1, 0, 0], 5.3, 0.8, "#2f4a35", "#e8d9a2");
 }
 
+const MAROON = P("#4d1d24"), RAIL = P("#ece6d4");
+/** The covered front of 17 on the Square: maroon posts and beam, and a balcony railing on its flat roof. Its outline is from the aerial, the rest from an open photograph. */
+function shopfront(m: MeshBuilder): void {
+  const g = 32.95, line: [number, number][] = [[-37.6, -35.3], [-35.3, -33], [-28.4, -33], [-28.4, -35.3]], y = g + 3.45;
+  m.poly(line, [], () => y + 0.62, finish(Mat.Slate, "#8b8d8e")); m.poly(line, [], () => y - 0.02, MAROON, false);
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [a, b] = [line[i], line[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), r: V3 = [(b[0] - a[0]) / L, 0, (b[1] - a[1]) / L], d: V3 = [-r[2], 0, r[0]], at = (t: number, h: number): V3 => [a[0] + r[0] * t, h, a[1] + r[2] * t];
+    m.box(at(L / 2, y - 0.02), r, d, L + 0.1, 0.62, 0.14, MAROON); m.box(at(L / 2, y + 0.6), r, d, L + 0.24, 0.1, 0.3, RAIL);
+    for (const [h, t] of [[0.78, 0.07], [1.52, 0.1]]) m.box(at(L / 2, y + h), r, d, L, t, 0.1, RAIL);
+    for (let t = 0.12; t < L - 0.05; t += 0.17) m.box(at(t, y + 0.84), r, d, 0.05, 0.7, 0.05, RAIL, "ub");
+    for (const t of [0, ...(L > 4 ? [L / 3, (2 * L) / 3] : []), L]) m.box(at(t, y + 0.62), r, d, 0.16, 1.1, 0.16, RAIL, "b");
+  }
+  for (const [x, z] of [[-35.2, -33.08], [-31.8, -33.08], [-28.5, -33.08]]) m.box([x, g - 0.3, z], [1, 0, 0], [0, 0, 1], 0.2, 3.8, 0.2, MAROON, "ub");
+  sign(m, ["17 ON THE SQUARE"], [-31.6, y + 0.3, -32.92], [1, 0, 0], 2.7, 0.5, "#e6d6ae", "#3b1c20");
+}
+
 export const HEROES: Record<string, Hero> = {
   // ---- north-east side
   w239252031: { // Gettysburg Hotel
@@ -316,9 +332,14 @@ export const HEROES: Record<string, Hero> = {
     walls: { E: (w) => (w.mid[1] > -40 ? { g: 33, rows: [{ s: 0.8, h: 2, n: 5 }, { s: 4.2, h: 1.8, n: 5, shutters: true }] } : undefined) },
     build: (m, g) => { for (const z of [-37.4, -33.3, -29.2]) dormer(m, g, [-39.1, 41.3, z], [1, 0, 0], 1.35, 1.4, 2.4, WHITE, finish(Mat.Slate, "#5a5a5c")); },
   },
-  w1071356363: { // Mount Hope Estate & Winery
-    look: { wall: B("#b0683f"), trim: P("#7f9aab"), door: P("#3b2a26"), lintel: "stone", lintelFinish: P("#c8bfae"), panes: ONE, cornice: 0.9, corniceFinish: P("#86a3b3") },
-    walls: { S: { g: 32.95, shop: { h: 3.6, f: P("#5b6f7c"), units: 2 }, rows: [{ s: 4.4, h: 1.8, n: 3, awning: P("#6f9ab8") }, { s: 7.8, h: 1.8, n: 3, awning: P("#6f9ab8") }] } },
+  w1071356363: { // Mount Hope Estate & Winery; the shop front with the balcony is "17 on the Square"
+    look: { wall: B("#a4543c"), trim: P("#e8e4d8"), door: P("#3b1c20"), lintel: "stone", lintelFinish: P("#b9a48f"), panes: ONE, cornice: 1.0, corniceFinish: P("#9cc6d4") },
+    walls: { S: { g: 32.95, shop: { h: 3.45, f: MAROON, units: 3 }, rows: [{ s: 4.4, h: 1.9, x: [1.6, 4.8, 8.0] }, { s: 7.9, h: 1.8, x: [1.6, 4.8, 8.0] }],
+      extra: (p, g) => { // blue and white striped awnings, and the stone arch over the middle window
+        for (const y of [6.35, 9.8]) for (const x of [1.6, 4.8, 8.0]) for (let w = x === 4.8 ? 1.15 : 0.8, n = Math.round(w / 0.1), i = 0; i < n; i++) p.awning(x - w + (2 * w * i) / n, x - w + (2 * w * (i + 1)) / n, g + y, 0.95, i % 2 ? WHITE : P("#8fc7dc"), 0.95);
+        for (let i = 0; i < 9; i++) { const a = (Math.PI * (i + 0.5)) / 9, x = 4.8 - Math.cos(a) * 1.0, y = g + 6.4 + Math.sin(a) * 0.85; p.block(x - 0.2, y - 0.17, x + 0.2, y + 0.17, 0, 0.09, P("#b9a48f")); }
+      } } },
+    build: (m) => shopfront(m),
   },
   w239251962: { // The Pub & Restaurant
     look: { wall: finish(Mat.Plaster, "#d9cda6"), trim: WHITE, door: P("#26221f"), shutter: P("#1f2123"), lintel: "none", panes: TWO },
