@@ -94,7 +94,7 @@ export const paint = groundMaterial("us-paint", {
 export const deck = groundMaterial("us-deck", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;", fragment: "varying vec4 vA; varying vec2 vP;",
   map: `gloss=.9; vec3 fn=normalize(cross(dFdx(vWorld),dFdy(vWorld))+1e-9); vec2 ft=normalize(vec2(-fn.z,fn.x)+1e-5);
-    diffuseColor.rgb=vA.x>4.5?pattern(0,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP,vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
+    diffuseColor.rgb=vA.x>4.5?pattern(0,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP+vWorld.y*vec2(.62,-.86),vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
 }, { side: THREE.DoubleSide });
 
 const reliefs = new Map<string, THREE.Material>();
