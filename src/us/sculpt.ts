@@ -1,5 +1,6 @@
 import { ARCHES } from "./arches";
 import type { House } from "./place";
+import { ANCIENT } from "./ancient";
 import { SHELLS } from "./made";
 import { tomb } from "./petra";
 import { front } from "./fronts";
@@ -40,7 +41,7 @@ function ears(p: P2[]): number[] {
 }
 
 export function sculpt(m: Sink, b: House, ring: P2[], low: number): void {
-  if (b.tags.form) { FORMS[String(b.tags.form)](m, b, ring, low); return; }
+  if (b.tags.form) { forms()[String(b.tags.form)](m, b, ring, low); return; }
   if (SHELLS[b.id] && !b.part) { shells(m, b, ring, low); return; }
   const t = b.tags, wall = linear(paintOf(t.facade_color, t.facade_material) || "d6cfc0"), shape = String(t.roof_shape ?? "flat"), round = /dome|onion|round/.test(shape);
   const roof = /dome|onion|cone|pyram|spire/.test(shape) && !t.roof_color ? wall : linear(paintOf(t.roof_color, t.roof_material) || "b9b4a8");
@@ -169,7 +170,9 @@ const swell = (r: number, y: number, h: number, bulge = 0.04): [number, number][
 const onion = (r: number, y: number, h: number): [number, number][] => ([[0.8, 0], [1, 0.09], [1.06, 0.2], [0.98, 0.33], [0.76, 0.47], [0.46, 0.6], [0.22, 0.71], [0.08, 0.82], [0.03, 1]] as [number, number][]).map(([a, b]) => [r * a, y + h * b]);
 const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
-const FORMS: Record<string, Form> = {
+let kept: Record<string, Form> | undefined;
+const forms = (): Record<string, Form> => (kept ??= {
+  ...ANCIENT,
   tomb(m, b, _ring, low) { tomb(m, b, low); },
   front(m, b, _ring, low) { front(m, b, low); },
   triumph(m, b, _ring, low) { triumph(m, b, low); },
@@ -412,4 +415,4 @@ const FORMS: Record<string, Form> = {
     for (const k of [0, 1, 2]) { const a = (k / 3) * Math.PI * 2 + 0.5; for (let i = 0; i < 6; i++) { const f = (v: number): V => { const y = v * 80 / 6, r = 5 + 17 * (1 - v / 6) ** 1.7; return [b.cx + Math.cos(a) * r, low + y, b.cz + Math.sin(a) * r]; }; beam(m, f(i), f(i + 1), 7 - i * 0.4, c, 6.6 - i * 0.4); } }
     t([[5.8, 234], [8, 238], [13, 247], [14, 250]]); t([[14, 250], [19, 259]], glass); t([[19, 259], [20.5, 261]]); t([[20.5, 261], [20.5, 266]], glass); t([[21, 266], [21, 268.5], [13, 271], [13, 279], [9, 281], [9, 290], [3, 294], [2.4, 316], [1.1, 318], [0.6, 350.2], [0, 350.2]]);
   },
-};
+});

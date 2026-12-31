@@ -15,14 +15,22 @@ const tex = (d: Uint8Array, n: number, mips: boolean) => {
 const shadeMap = (d: Uint8Array) => { const n = Math.sqrt(d.length), t = new THREE.DataTexture(d as unknown as Uint8Array<ArrayBuffer>, n, n, THREE.RedFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; };
 
 /** Everything that is not street: kerb, sidewalk, footpath, lawn, paving, bare soil or water, sorted per pixel. */
-export function soil(cover: Uint8Array, tint: Uint8Array, size: number, beds = false, near?: Uint8Array): { mat: THREE.Material; free: () => void } {
+export function soil(cover: Uint8Array, tint: Uint8Array, size: number, beds = false, near?: Uint8Array, from = 0): { mat: THREE.Material; free: () => void } {
   const c = tex(cover, Math.sqrt(cover.length / 4), true), t = tex(tint, Math.sqrt(tint.length / 4), false), o = shadeMap(near ?? new Uint8Array(1));
   const mat = groundMaterial("us-soil", {
-    uniforms: { uCover: { value: c }, uTint: { value: t }, uNear: { value: o }, uSize: { value: size }, uBeds: { value: beds ? 1 : 0 } },
+    uniforms: { uCover: { value: c }, uTint: { value: t }, uNear: { value: o }, uSize: { value: size }, uBeds: { value: beds ? 1 : 0 }, uRip: { value: new THREE.Vector2(-Math.sin((from * Math.PI) / 180), Math.cos((from * Math.PI) / 180)) } },
     vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;",
     begin: "vA=a; vP=position.xz;",
     fragment: /* glsl */ `
-varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint,uNear; uniform float uSize,uBeds; uniform vec2 uWind; float wet,fall;
+varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint,uNear; uniform float uSize,uBeds; uniform vec2 uWind,uRip; float wet,fall;
+// Open sand: ripples across the wind that built the dune, and on a windy day streamers of grains running low over it.
+vec3 dune(vec2 m,vec3 land,vec3 N,float px){
+  float q=dot(m,uRip)+.5*vnoise(m*.8)+1.6*vnoise(m*.17),a=q/.12,b=q/.9+.7*vnoise(m*.5),even=smoothstep(.86,.93,N.y),lit=dot(uSunDir.xz,uRip);
+  float r=cos(6.283*a+.7*sin(6.283*a))*near(px/.12)*.62*(.25+.9*smoothstep(.25,.7,vnoise(m*.31+5.)))+cos(6.283*b+.6*sin(6.283*b))*near(px/.9)*.16*(.4+vnoise(m*.06));
+  vec3 c=land*(.93+.13*vnoise(m*.035)+.05*vnoise(m*.6))*(1.-r*even*(.03*sign(lit)+.2*lit));
+  float w=length(uWind),k=clamp((w-4.5)/6.,0.,1.)*(1.-uWet);
+  if(k>0.){ vec2 d=uWind/w,e=vec2(dot(m,d)-uTime*w*.7,dot(m,vec2(-d.y,d.x))); e.y+=1.4*vnoise(vec2(e.x*.07,e.y*.25)); float s=smoothstep(.46,.78,vnoise(e*vec2(.13,1.7))*.62+vnoise(e*vec2(.35,4.)+9.)*.38)*smoothstep(.25,.65,vnoise(e*vec2(.03,.05)+3.)); c=mix(c,land*1.38+.05,s*k*.8*near(px*.4)); }
+  return c; }
 vec3 crag1(vec3 p,float s,vec3 land,float px){
   float lump=vnoise(vec2(s*.05,p.y*.05)),k,b;
   s+=9.*vnoise(vec2(p.y*.045,s*.03)); if(uBeds>.5){ b=p.y+5.*vnoise(p.xz*.012)+1.6*vnoise(vec2(s*.07,p.y*.05)); k=.74+.34*vnoise(vec2(b*.11,3.))+.22*vnoise(vec2(b*.62,s*.006))+(vnoise(vec2(b*2.7,s*.05))-.5)*.3*near(px*2.7); k*=1.-.16*smoothstep(.62,.9,vnoise(vec2(s*.11,p.y*.012+9.)));
@@ -39,11 +47,11 @@ vec3 lay(int k,vec2 m,vec3 land){
 }`,
     map: /* glsl */ `{
       vec2 m=vP; PF=fwidth(m)+1e-5; gloss=0.; vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); if(N.y<0.) N=-N; float cliff=smoothstep(.8,.62,N.y); fall=0.; float px=max(length(dFdx(m)),length(dFdy(m)));
-      vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); if(vA.y<0.) c=vec4(0.,0.,0.,1.); else if(c.r>.5&&c.a>.5) discard; float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12; if(uBeds>.5) land=max(vec3(0.),mix(vec3(dot(land,vec3(.3,.59,.11))),land,1.4)*vec3(1.05,.98,.93));
+      vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); if(vA.y<0.) c=vec4(0.,0.,0.,1.); else if(c.r>.5&&c.a>.5) discard; float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12; float sand=texture2D(uTint,(uv*n+1.)/(n+2.)).a; cliff*=1.-sand; if(uBeds>.5) land=max(vec3(0.),mix(vec3(dot(land,vec3(.3,.59,.11))),land,1.4)*vec3(1.05,.98,.93));
       float w[5]; w[1]=c.r; w[2]=c.g; w[3]=c.b; w[4]=c.a; w[0]=max(0.,1.-c.r-c.g-c.b-c.a);
       float top=0.; for(int k=0;k<5;k++) top=max(top,w[k]);
       float soft=clamp(px*1.1,.05,1.),sum=0.; vec3 col=vec3(0.); wet=0.;
-      for(int k=0;k<5;k++){ float s=clamp((w[k]-top)/soft+1.,0.,1.)*min(1.,w[k]*9.); if(s>.01){ col+=lay(k,m,land)*s; sum+=s; if(k==4) wet=s; } }
+      for(int k=0;k<5;k++){ float s=clamp((w[k]-top)/soft+1.,0.,1.)*min(1.,w[k]*9.); if(s>.01){ vec3 l=k==3&&sand>.01?mix(sand<.99?lay(3,m,land):land,dune(vWorld.xz,land,N,px),sand):lay(k,m,land); col+=l*s; sum+=s; if(k==4) wet=s; } }
       col/=sum; wet/=sum;
       if(vA.y<-1.5) col=vec3(.045,.30,.36)*(.86+.28*vnoise(vP*1.3+vec2(uTime*.25,-uTime*.2)));
       if(cliff>0.) col=mix(col,crag(vWorld,N,land,px),cliff*(1.-wet));

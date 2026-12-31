@@ -1,3 +1,4 @@
+import { Blow } from "./world/blow";
 import { Pigeons } from "./world/pigeons";
 import { Turf } from "./world/turf";
 import { Pin } from "./ui/pin";
@@ -63,6 +64,8 @@ const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading
 
 const sound = new Sound(); sound.on = settings.sound; walker.sway = car.sway = settings.sway;
 const pigeons = new Pigeons(); view.scene.add(pigeons.mesh);
+const blow = new Blow(); view.scene.add(blow.mesh);
+const dunes = { sand: (x: number, z: number) => country!.sand(x, z), height: (x: number, z: number) => country!.level(x, z) ?? 0 };
 /** still being tried out */
 const GRASS = !/[?&]turf=0/.test(location.search), turf = new Turf(); view.scene.add(turf.mesh);
 const lawn = (x: number, z: number) => (country ? country.lawn(x, z) : town!.lawn(x, z));
@@ -453,6 +456,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   if (country) country.update(q.x, q.z, { x: Math.sin(q.heading) * Math.min(750, v * 16), z: -Math.cos(q.heading) * Math.min(750, v * 16) }); else town!.update(q.x, q.z);
   const at = me(); // the origin may just have moved
   pigeons.update(dt, { x: at.x, z: at.z, heading: at.heading, quick: Math.abs(v) }, paving, () => !view.weather || view.weather.rain < 2 ? !country || country.town(at.x, at.z) : false);
+  blow.update(dt, at, view.renderer.domElement.height, country && !cave && !hall && country.sand(at.x, at.z) ? dunes : null);
   if (GRASS) turf.update(at.x, at.z, driving || view.weary || cave || hall || !(country ?? town) ? null : lawn);
   nav.update(at.x, at.z, at.y, at.heading, driving, view.camera); pin.update(view.camera);
   if (now - whereAt > 250) {

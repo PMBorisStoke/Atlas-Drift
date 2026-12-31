@@ -1,3 +1,4 @@
+import { sandAt } from "./dunes";
 import { hash } from "../geo";
 import { Flags } from "./flags";
 import * as THREE from "three";
@@ -185,7 +186,7 @@ export class Country implements Ground {
       s.free.push(() => b.dispose());
       g.add(o);
     };
-    const ground = skin.soil(p.cover, p.tint, p.size, bedded(this.lat, this.lon), p.near);
+    const ground = skin.soil(p.cover, p.tint, p.size, bedded(this.lat, this.lon), p.near, sandAt(this.lat, this.lon).from);
     s.free.push(ground.free);
     mesh(p.soil, ground.mat); mesh(p.road, skin.road); mesh(p.deck, skin.deck); mesh(p.art, skin.deck); mesh(p.stones, skin.deck); mesh(p.paint, skin.paint, 1);
     s.houses = new Buildings();
@@ -454,10 +455,26 @@ export class Country implements Ground {
   /** The height underfoot for something that is not the visitor, or null where nothing is built yet. */
   level(x: number, z: number, from = 1e6): number | null { if (!this.at(x, z)) return null; const keep = this.last, y = this.heightAt(x, z, from); this.last = keep; return y; }
   /** The grass at a point: short in towns and along streets, longer in open country. */
+  private trodden = new WeakMap<Piece, Map<number, number[]>>();
+  /** Whether a footpath runs over a point of a square. */
+  private onPath(p: Piece, x: number, z: number): boolean {
+    let g = this.trodden.get(p);
+    if (!g) { this.trodden.set(p, g = new Map()); for (const l of p.trod) for (let i = 3; i < l.length; i += 2) { const h = l[0] + 0.15, seg = [l[i - 2], l[i - 1], l[i], l[i + 1], h]; for (let a = Math.floor((Math.min(seg[0], seg[2]) - h) / 8); a <= (Math.max(seg[0], seg[2]) + h) / 8; a++) for (let b = Math.floor((Math.min(seg[1], seg[3]) - h) / 8); b <= (Math.max(seg[1], seg[3]) + h) / 8; b++) { const k = a * 4096 + b, q = g.get(k); if (q) q.push(...seg); else g.set(k, seg.slice()); } } }
+    const q = g.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (!q) return false;
+    for (let i = 0; i < q.length; i += 5) { const dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1], t = Math.max(0, Math.min(1, ((x - q[i]) * dx + (z - q[i + 1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - q[i] - dx * t, z - q[i + 1] - dz * t) < q[i + 4]) return true; }
+    return false;
+  }
+  sand(x: number, z: number): [number, number, number] | null { // the colour of open sand at a place, or null where there is none
+    const s = this.at(x, z), p = s?.p; if (!s || !p) return null;
+    const n = Math.sqrt(p.tint.length / 4), o = (Math.max(0, Math.min(n - 1, Math.round(((z - s.oz) / s.k / p.size) * (n - 2) + 0.5))) * n + Math.max(0, Math.min(n - 1, Math.round(((x - s.ox) / s.k / p.size) * (n - 2) + 0.5)))) * 4;
+    return p.tint[o + 3] > 128 ? [(p.tint[o] / 255) ** 2.2, (p.tint[o + 1] / 255) ** 2.2, (p.tint[o + 2] / 255) ** 2.2] : null;
+  }
   lawn(x: number, z: number): Lawn | null | undefined {
     const s = this.at(x, z), p = s?.p; if (!s || !p) return undefined;
     if (this.under(x, z, -1e6) !== "grass") return null;
-    const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k; if (s.houses?.over(px, pz)) return null;
+    const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k; const g = Math.sqrt(p.cover.length / 4), cu = (px / p.size) * g - 0.5, cv = (pz / p.size) * g - 0.5;
+    for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const o = (Math.max(0, Math.min(g - 1, Math.floor(cv) + j)) * g + Math.max(0, Math.min(g - 1, Math.floor(cu) + i))) * 4; if (Math.max(p.cover[o], p.cover[o + 1], p.cover[o + 2], p.cover[o + 3]) > 24) return null; } // narrow paths too
+    if (s.houses?.over(px, pz) || this.onPath(p, px, pz)) return null;
     const y = this.floor(p, px, pz), dx = (this.floor(p, px + 0.4, pz) - y) / 0.4, dz = (this.floor(p, px, pz + 0.4) - y) / 0.4; if (Math.abs(dx) + Math.abs(dz) > 1.1) return null;
     const e = p.edge[Math.min(M, Math.floor((pz / p.size) * M)) * (M + 1) + Math.min(M, Math.floor((px / p.size) * M))]; if (e >= 0 && e < 0.5) return null;
     const n = Math.sqrt(p.tint.length / 4), u = Math.min(n - 1.001, (px / p.size) * (n - 2) + 0.5), v = Math.min(n - 1.001, (pz / p.size) * (n - 2) + 0.5), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
@@ -495,11 +512,12 @@ export class Country implements Ground {
   resolve(p: { x: number; z: number }, radius: number): void {
     for (const s of this.spots.values()) if (s.houses && p.x > s.ox - 60 && p.z > s.oz - 60 && p.x < s.ox + s.p!.size + 60 && p.z < s.oz + s.p!.size + 60) {
       const q = { x: (p.x - s.ox) / s.k, z: (p.z - s.oz) / s.k };
-      s.houses.resolve(q, radius);
+      s.houses.resolve(q, radius, this.last);
       const w = s.p!.bars;
       for (let i = 0; i < w.length; i += 6) {
-        const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((q.x - w[i]) * dx + (q.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = q.x - w[i] - dx * t, ez = q.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), need = radius + w[i + 4];
-        if (d < need && d > 1e-4 && w[i + 5] > this.last + 0.5) { q.x += (ex / d) * (need - d); q.z += (ez / d) * (need - d); }
+        const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((q.x - w[i]) * dx + (q.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = q.x - w[i] - dx * t, ez = q.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), need = radius + Math.abs(w[i + 4]);
+        // A railing, marked by a minus sign, stops only those who stand behind it, not those who pass below.
+        if (d < need && d > 1e-4 && w[i + 5] > this.last + 0.5 && (w[i + 4] >= 0 || w[i + 5] < this.last + 2.8)) { q.x += (ex / d) * (need - d); q.z += (ez / d) * (need - d); }
       }
       for (const o of s.things?.posts ?? []) { const dx = q.x - o.x, dz = q.z - o.z, d = Math.hypot(dx, dz), need = radius + o.r; if (d < need && d > 1e-4) { q.x = o.x + (dx / d) * need; q.z = o.z + (dz / d) * need; } }
       p.x = s.ox + q.x * s.k; p.z = s.oz + q.z * s.k;
