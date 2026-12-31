@@ -8,12 +8,12 @@ const ring = (o: P2, y: number, r: number, n: number, lobes = 0, deep = 0.12): V
 /** Pictures wound about a column: name, height of its foot and head, how much of the drawing goes round, and where it starts. */
 export type Wound = [string, number, number, number, number];
 /** A papyrus column. `kind`: a closed bud, a bundle of stems, or the open umbel. */
-export function papyrus(m: Sink, put: Put, o: P2, y: number, h: number, r: number, c: V, kind: "bud" | "bundle" | "open", wound: Wound[] = []): void {
-  const lobes = kind === "bundle" ? 8 : 0, n = lobes ? 24 : 14, block = kind === "open" ? 1.05 : 1.12, ab = h * 0.055, H = h - ab;
+export function papyrus(m: Sink, put: Put, o: P2, y: number, h: number, r: number, c: V, kind: "bud" | "bundle" | "open" | "flower", wound: Wound[] = []): void {
+  const lobes = kind === "bundle" ? 8 : 0, n = lobes ? 24 : 14, bloom = kind === "flower", block = kind === "open" ? 1.05 : bloom ? 1.02 : 1.12, ab = h * (bloom ? 0.1 : 0.055), H = h - ab;
   skin(m, put, [[0, 1.42], [0.3, 1.42], [0.34, 1.3]].map(([t, k]) => ring(o, y + t, r * k, n)).concat([ring(o, y + 0.34, 0.02, n)]), c);
-  const line: [number, number][] = kind === "open" ? [[0.02, 0.9], [0.1, 1], [0.6, 0.93], [0.8, 0.86], [0.83, 0.9], [0.88, 1.02], [0.94, 1.32], [0.985, 1.66], [1, 1.7]] : [[0.02, 0.86], [0.08, 0.98], [0.2, 1], [0.66, 0.86], [0.7, 0.86], [0.705, 0.98], [0.74, 1.02], [0.8, 1], [1, 0.76]];
-  skin(m, put, [...line.map(([t, k]) => ring(o, y + H * t, r * k, n, lobes)), ring(o, y + H, 0.02, n)], c, (i, j) => (i === 4 ? 0.8 : 1) * (0.96 + 0.05 * Math.sin(j * 2.1 + o[0])));
-  if (kind !== "open") for (let i = 0; i < 4; i++) skin(m, put, [0, 0.02, 0.07, 0.09].map((d, k) => ring(o, y + H * 0.665 + i * h * 0.0105 + d * h * 0.09, r * (k % 3 ? 0.91 : 0.86), n, lobes)), c, () => 0.9);
+  const line: [number, number][] = bloom ? [[0.02, 0.96], [0.05, 1], [0.7, 0.93], [0.76, 0.93], [0.79, 1.04], [0.84, 1.1], [0.845, 1.2], [0.9, 1.3], [0.905, 1.42], [0.97, 1.72], [1, 1.74]] : kind === "open" ? [[0.02, 0.9], [0.1, 1], [0.6, 0.93], [0.8, 0.86], [0.83, 0.9], [0.88, 1.02], [0.94, 1.32], [0.985, 1.66], [1, 1.7]] : [[0.02, 0.86], [0.08, 0.98], [0.2, 1], [0.66, 0.86], [0.7, 0.86], [0.705, 0.98], [0.74, 1.02], [0.8, 1], [1, 0.76]];
+  const N = bloom ? 32 : n; skin(m, put, [...line.map(([t, k]) => ring(o, y + H * t, r * k, N, bloom && t > 0.77 ? 8 : lobes, bloom ? 0.2 : 0.12)), ring(o, y + H, 0.02, N)], c, (i, j) => (bloom ? (i > 3 && j % 4 === 2 ? 0.78 : i === 4 || i === 6 ? 0.88 : 1) : i === 4 ? 0.8 : 1) * (0.96 + 0.05 * Math.sin(j * 2.1 + o[0])));
+  if (kind !== "open") for (let i = 0; i < 4; i++) skin(m, put, [0, 0.02, 0.07, 0.09].map((d, k) => ring(o, y + H * (bloom ? 0.715 : 0.665) + i * h * 0.0105 + d * h * 0.09, r * ((k % 3 ? 0.91 : 0.86) + (bloom ? 0.07 : 0)), n, lobes)), c, () => 0.9);
   brick3(m, put, [o[0], y + H + ab / 2, o[1]], [r * block, ab / 2, r * block], c);
   for (const [name, a, b, much, from] of wound) { const at = (t: number) => { let i = 1; while (i < line.length - 1 && line[i][0] < t) i++; const p = line[i - 1], q = line[i]; return p[1] + ((q[1] - p[1]) * (t - p[0])) / (q[0] - p[0]); }; engrave(m, put, name, [b, (a + b) / 2, a].map((v) => Array.from({ length: n + 1 }, (_, j): V => { const t = (j / n) * Math.PI * 2, R = r * at(v / H) * 1.004 + 0.012; return [o[0] + Math.sin(t) * R, y + v, o[1] + Math.cos(t) * R]; })), [from, 0, from + much, 1]); }
 }
@@ -27,13 +27,14 @@ export function wall(m: Sink, put: Put, a: P2, b: P2, t: number, y: number, h: n
   for (const [s, g] of [[1, left], [-1, right]] as const) if (g) { const [name, f0, f1, wide] = g, e = s * (1 + 0.03 / t), n = l / ((f1 - f0) * wide), from = Math.abs(Math.round(a[0] + a[1])) % 3 / 3; engrave(m, put, name, [f1, f0].map((v) => (s > 0 ? [1, 0] : [0, 1]).map((q) => P(q, e, y + v))), [from, 0, from + n, 1]); }
 }
 /** One tower of a pylon between `u0` and `u1`, its front at `w`, with leaning faces and slots for flag masts; a picture may cover its front. */
-export function tower(m: Sink, put: Put, u0: number, u1: number, w: number, deep: number, y: number, h: number, c: V, art: [string, number, number, number, number][] = [], masts: number[] = []): void {
+export function tower(m: Sink, put: Put, u0: number, u1: number, w: number, deep: number, y: number, h: number, c: V, art: [string, number, number, number, number][] = [], masts: number[] = [], rear: [string, number, number, number, number][] = []): void {
   const lean = 0.075, P = (s: number, v: number, f: number): V => { const k = v * lean; return [s < 0 ? u0 + k * 0.55 : u1 - k * 0.55, y + v, f > 0 ? w - k : w - deep + k]; }, b = -1;
   face(m, put, [P(-1, b, 1), P(1, b, 1), P(1, h, 1), P(-1, h, 1)], c); face(m, put, [P(1, b, -1), P(-1, b, -1), P(-1, h, -1), P(1, h, -1)], c); face(m, put, [P(1, b, 1), P(1, b, -1), P(1, h, -1), P(1, h, 1)], c); face(m, put, [P(-1, b, -1), P(-1, b, 1), P(-1, h, 1), P(-1, h, -1)], c); face(m, put, [P(-1, h, 1), P(1, h, 1), P(1, h, -1), P(-1, h, -1)], shade(c, 1.05), 2);
   const at = (u: number, v: number, o: number): V => [u, y + v, w - v * lean + o];
   // The round moulding at the corners.
   for (const s of [-1, 1]) limb(m, put, [0, 0.5, 1].map((t): [number, number, number, number] => { const p = P(s, h * t, 1); return [p[0], p[1], p[2], 0.32]; }), c, 8);
   for (const [name, a0, a1, v0, v1] of art) engrave(m, put, name, [v1, (v0 + v1) / 2, v0].map((v) => [a0, (a0 + a1) / 2, a1].map((u) => at(u, v, 0.03))));
+  for (const [name, a0, a1, v0, v1] of rear) engrave(m, put, name, [v1, (v0 + v1) / 2, v0].map((v) => [a1, (a0 + a1) / 2, a0].map((u): V => [u, y + v, w - deep + v * lean - 0.03])));
   for (const u of masts) { skin(m, put, [0, h * 0.72].map((v) => [-1.05, -0.8, 0.8, 1.05].map((x): V => at(u + x, v, 0.06))), shade(c, 0.4), (_, j) => (j % 3 ? 0.55 : 1), true); }
 }
 /** A cavetto cornice over a round moulding, along a front from `a` to `b`. */
@@ -78,4 +79,13 @@ export function king(m: Sink, base: Put, h: number, c: V, how: "seated" | "stand
   for (const s of [-1, 1]) skin(m, put, [[-0.3, 1], [-1.9, 1.12]].map(([y, w]) => [-0.42, -0.14, 0.14, 0.42].map((x): V => [s * 1.05 + x, q + y, z + w])), c, (_, j) => (j % 2 ? 0.84 : 1), true);
   limb(m, put, [[0, q + 1.75, z + 1.12, 0.1], [0, q + 2.15, z + 1.22, 0.16], [0, q + 2.35, z + 1.1, 0.08]], c, 6);
   if (crown) skin(m, put, [[2, 1.02, 1.02], [2.9, 1.12, 1.12], [3, 0.95, 0.95], [3.8, 0.82, 0.82], [4.5, 0.55, 0.55], [4.75, 0.62, 0.62], [5.05, 0.4, 0.4], [5.15, 0.05, 0.05]].map(([y, a, f]) => at(q + y, a, f, a, z - 0.05)), c);
+}
+/** Horus as a falcon with the crowns of both lands, `h` high. */
+export function falcon(m: Sink, base: Put, h: number, c: V): void {
+  const S = h / 5, put: Put = (p) => base([p[0] * S, p[1] * S, p[2] * S]), d = shade(c, 0.8);
+  brick3(m, put, [0, 0.12, 0], [0.85, 0.12, 1.5], c);
+  skin(m, put, [[0.3, 0.3, 0.5, -0.5], [0.8, 0.62, 0.75, -0.55], [1.7, 0.78, 0.85, -0.35], [2.5, 0.72, 0.8, -0.05], [2.9, 0.5, 0.7, 0.05], [3.1, 0.42, 0.62, 0.15], [3.5, 0.45, 0.66, 0.2], [3.85, 0.3, 0.45, 0.15], [3.95, 0.05, 0.05, 0.15]].map(([y, a, f, z]) => Array.from({ length: 16 }, (_, j): V => { const t = (j / 16) * Math.PI * 2; return [Math.sin(t) * a, y, z + Math.cos(t) * f]; })), c);
+  for (const s of [-1, 1]) { skin(m, put, [[2.6, 0.55, 0.25], [1.7, 0.86, -0.2], [0.9, 0.62, -0.75], [0.35, 0.2, -1.2]].map(([y, a, z]) => [-0.45, -0.15, 0.15, 0.45].map((e): V => [s * (a + 0.03 - Math.abs(e) * 0.12), y, z + e * 1.3])), d, (_, j) => (j % 2 ? 0.88 : 1), true); limb(m, put, [[s * 0.3, 1, 0.2, 0.28], [s * 0.3, 0.45, 0.42, 0.2], [s * 0.3, 0.3, 0.8, 0.14]], c, 7); ball(m, put, [s * 0.4, 3.52, 0.5], [0.07, 0.12, 0.13], shade(c, 0.45), 7, 4); }
+  limb(m, put, [[0, 3.5, 0.75, 0.22], [0, 3.42, 1, 0.13], [0, 3.22, 1.06, 0.04]], d, 7);
+  skin(m, put, [[3.75, 0.46, 0.5], [4.1, 0.5, 0.52], [4.15, 0.4, 0.42], [4.6, 0.34, 0.34], [4.85, 0.2, 0.2], [5, 0.16, 0.16], [5.05, 0.02, 0.02]].map(([y, a, f]) => Array.from({ length: 12 }, (_, j): V => { const t = (j / 12) * Math.PI * 2; return [Math.sin(t) * a, y, 0.1 + Math.cos(t) * f]; })), c);
 }

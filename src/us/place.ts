@@ -1,3 +1,4 @@
+import { oldFloors } from "./grounds";
 import { cladOf } from "./clad";
 import { sandAt } from "./dunes";
 import { basins } from "./basin";
@@ -669,6 +670,7 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
     fill(cover, [Float64Array.from(l, (t, k) => { const i = k >> 1, p = (i + n - 1) % n, m = (i + 1) % n, dx = l[m * 2] - l[p * 2], dz = l[m * 2 + 1] - l[p * 2 + 1], d = Math.hypot(dx, dz) || 1, o = 14 * Math.sign(a); return t + (k % 2 ? -dx / d : dz / d) * o; })], s, CONCRETE);
   }
   for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = waste && /^(wetland|grass|grassland|salt|physical)$/.test(c) ? SOIL : KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
+  for (const g of oldFloors(x, y, size)) if (g.bare) { fill(cover, [Float64Array.from(g.ring)], s, SOIL); fill(kept, [Float64Array.from(g.ring)], s, 0); }
   void roads;
   // Colours of open land from a satellite picture of the whole world, sharp to half a kilometre.
   const p = await far(14, x, y, "").catch(() => null), tint = new Uint8Array(TINT * TINT * 3), f = PX / TINT;
