@@ -88,6 +88,7 @@ export class Car {
     for (let i = 0; i + 1 < turn.length; i++) { const j = Math.min(turn.length - 1, i + 4), d = Math.abs(Math.atan2(Math.sin(turn[j] - turn[i]), Math.cos(turn[j] - turn[i]))) / 16; if (d > 0.012) this.bend = Math.min(this.bend, Math.sqrt(3.4 / d + 5 * Math.max(0, i - 1) * 4)); }
   }
   step(input: { x: number; y: number; run: boolean; yaw: number; pitch: number }, dt: number, limit = 1e9): void {
+    if (!(dt > 0)) return;
     const lane = Math.abs(this.speed) > 1 || !input.y ? this.lane(this.x, this.z, this.heading, this.on) : null;
     if (lane) this.on = lane.name;
     if (lane?.pace) this.pace = damp(this.pace, Math.min(TOP, lane.pace + 2), 1.2, dt);
