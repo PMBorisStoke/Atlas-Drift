@@ -89,7 +89,7 @@ WITH MALICE TOWARD NONE WITH CHARITY FOR ALL WITH FIRMNESS IN THE RIGHT AS GOD G
 export const LINCOLN: Plan = {
   id: "lincoln", name: "Inside the Lincoln Memorial", lat: 38.889269, lon: -77.050176, turn: 0,
   about: `<p>Built from the National Park Service's measurements: a middle chamber of 60 by 74 feet, two side chambers of 38 by 63, all 60 feet high, with eight Ionic columns of 50 feet. The statue is 19 feet high on a pedestal of 10 feet. Both speeches can be read in full. The statue's folds and the bronze girders were drawn by eye, and the two murals appear only as colour.</p>`,
-  out: { lat: 38.88927, lon: -77.04975, heading: 270 }, start: { x: D - 1.2, z: 0, to: [-D, 0] }, exit: { x: D + 5, z: 0, r: 1 },
+  out: { lat: 38.88927, lon: -77.049945, heading: 270 }, start: { x: D - 1.2, z: 0, to: [-D, 0] }, exit: { x: D + 5, z: 0, r: 1 },
   open: [{ at: [D + 2, 6, 0], r: 7, face: [-1, 0, 0] }, { at: [-6, H - 0.2, 0], r: 3.4, face: [0, -1, 0], soft: true }, { at: [5, H - 0.2, 0], r: 2.8, face: [0, -1, 0], soft: true }, { at: [0, H - 0.2, W + T + 5.8], r: 2.8, face: [0, -1, 0], soft: true }, { at: [0, H - 0.2, -W - T - 5.8], r: 2.8, face: [0, -1, 0], soft: true }],
   lamps: [[-1.5, 16, 0, 0.9], [-3, 15, 3, 0.35], [0, 14, 17, 0.55], [0, 14, -17, 0.55]], glow: [0.24, 0.2],
   plates: [{ text: SPEECH, w: 15.2, h: 8.5, cols: 3, size: 0.155 }, { text: SECOND, w: 15.2, h: 8.5, cols: 3, size: 0.097 }, { text: "IN THIS TEMPLE\nAS IN THE HEARTS OF THE PEOPLE\nFOR WHOM HE SAVED THE UNION\nTHE MEMORY OF ABRAHAM LINCOLN\nIS ENSHRINED FOREVER", w: 11.3, h: 3.6, size: 0.3, middle: true }],

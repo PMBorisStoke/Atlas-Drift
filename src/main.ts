@@ -54,7 +54,7 @@ let town: World | null = null, country: Country | null = null, stage: THREE.Grou
 let cave: Cave | null = null, hall: Hall | null = null;
 const land = () => (cave ?? hall ?? country ?? town)!;
 const frameOf = { local: (lat: number, lon: number) => (cave ?? hall ?? country)?.local(lat, lon) ?? localAt(lat, lon, HOME.lat, HOME.lon), latLon: (x: number, z: number) => land().latLon(x, z) };
-const walker = new Walker({ heightAt: (x, z, f) => land().heightAt(x, z, f), resolve: (p, r, y) => land().resolve(p, r, y) });
+const walker = new Walker({ heightAt: (x, z, f) => land().heightAt(x, z, f), resolve: (p, r, y) => land().resolve(p, r, y), going: (x, z, y) => (country && !hall && !cave ? country.going(x, z, y) : town && !cave && !hall && town.under(x, z) === "grass" ? "open" : "way") });
 const nav = new Nav(hud, () => frameOf, land);
 const car: Car = new Car(land, (x, z, h, keep) => { const way = nav.ahead(x, z, 5 + Math.abs(car.speed) * 0.5)?.dir; return land().lane(x, z, h, way, way === undefined ? keep : ""); });
 view.scene.add(nav.group, car.group);
@@ -76,7 +76,7 @@ let around = { water: 0, trees: 0.4, street: 0.3 }, listenAt = 0;
 walker.onStep = (hard, side) => sound.step(underfoot2(walker.x, walker.z, walker.y), hard, side);
 car.onKnock = (hard, what) => sound.knock(hard, what);
 function underfoot2(x: number, z: number, y: number): Underfoot {
-  if (hall) return "stone"; if (cave) return "asphalt";
+  if (hall) return hall.plan.tread ?? "stone"; if (cave) return "asphalt";
   if (view.weather && view.weather.lying > 0.35) return "snow";
   return country ? country.under(x, z, y) : town ? town.under(x, z) : "grass";
 }
@@ -465,7 +465,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
     // On a route the car slows for its turns, as long as the wheel is left to it.
     const bend = Math.abs(move.x) < 0.12 && nav.goal ? nav.ahead(car.x, car.z, 8)?.turn ?? 1e9 : 1e9;
     if (bend < 110) limit = Math.min(limit, Math.sqrt(36 + 7 * Math.max(0, bend - 8)));
-    if (now - roughAt > 150) { roughAt = now; car.rough = { stone: 0.45, asphalt: 0.06, grass: 0.8, gravel: 0.7, wood: 0.35, snow: 0.3, water: 0.9 }[underfoot2(car.x, car.z, car.y)]; }
+    if (now - roughAt > 150) { roughAt = now; car.rough = { stone: 0.45, asphalt: 0.06, grass: 0.8, gravel: 0.7, sand: 0.8, wood: 0.35, snow: 0.3, water: 0.9 }[underfoot2(car.x, car.z, car.y)]; }
     car.step(move, dt, limit);
     car.apply(view.camera, dt);
   } else { turning(dt, move); walker.step(move, dt); walker.apply(view.camera); }
@@ -699,7 +699,7 @@ function border(x: number, z: number): void {
 function hint(): void {
   const el = document.createElement("div");
   el.id = "hint";
-  el.textContent = phone ? "Left thumb walks, right thumb looks" : "Click to look around with the mouse. W A S D to walk, Shift to run, F to drive, M for the map, R to report a problem";
+  el.textContent = phone ? "Left thumb walks, right thumb looks" : "Click to look around with the mouse, Tab to free it. W A S D to walk, Shift to run, F to drive, M for the map, R to report a problem";
   hud.append(el);
   const gone = () => { el.style.opacity = "0"; setTimeout(() => el.remove(), 900); removeEventListener("pointerdown", gone); removeEventListener("keydown", gone); };
   setTimeout(gone, 7000);

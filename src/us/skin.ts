@@ -88,7 +88,7 @@ col*=.96+.07*vnoise(m*.35);
 
 export const paint = groundMaterial("us-paint", {
   vertex: "attribute vec4 a; varying vec4 vA;", begin: "vA=a;", fragment: "varying vec4 vA;",
-  map: `gloss=.8; snowKeep=.4; diffuseColor.rgb=vA.x>2.5?pattern(14,vWorld.xz,vec3(.30,.255,.19)):vA.x>1.5?pattern(16,vWorld.xz,vec3(.33,.315,.28)):mix(vec3(.62,.62,.60),vec3(.62,.42,.055),vA.x)*(.78+.3*vnoise(vWorld.xz*6.));`,
+  map: `gloss=.8; snowKeep=.4; diffuseColor.rgb=vA.x>3.5?pattern(14,vWorld.xz,vA.yzw):vA.x>2.5?pattern(14,vWorld.xz,vec3(.30,.255,.19)):vA.x>1.5?pattern(16,vWorld.xz,vec3(.33,.315,.28)):mix(vec3(.62,.62,.60),vec3(.62,.42,.055),vA.x)*(.78+.3*vnoise(vWorld.xz*6.));`,
 }, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
 
 export const deck = groundMaterial("us-deck", {

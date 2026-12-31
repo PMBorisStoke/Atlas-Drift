@@ -23,7 +23,7 @@ export const paintOf = (c: unknown, m: unknown): string => { const s = String(c 
 export const linear = (h: string): V => [0, 2, 4].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92) as V;
 
 /** Triangles of a simple outline, by cutting off ears. */
-function ears(p: P2[]): number[] {
+export function ears(p: P2[]): number[] {
   const out: number[] = [], q = p.map((_, i) => i), turn = (a: P2, b: P2, c: P2) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
   let s = 0; p.forEach((a, i) => { const b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; });
   const sign = Math.sign(s) || 1;

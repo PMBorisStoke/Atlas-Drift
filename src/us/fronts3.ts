@@ -1,7 +1,10 @@
 import { pierce } from "./ancient";
 import type { Front } from "./fronts";
 import { portico, row, span } from "./fronts2";
+import { letters, skin } from "./carve";
 import { linear, type V } from "./sculpt";
+import { PILLARS, valley } from "./hewn";
+import { sphinx, SPHINX_STOPS } from "./sphinx";
 
 /** Great monuments put together whole from published measurements: the Colosseum, and Karnak with its hall of 134 columns.
  *  Same frame as in fronts.ts: u to the visitor's right, y up, w toward the visitor. */
@@ -159,6 +162,41 @@ const LOC: Draw = (f) => {
   f.body(0, 0, Array.from({ length: 11 }, (_, i): P2 => { const a = (i / 10) * 1.32; return [17.4 * Math.cos(a), 28.6 + 16.4 * Math.sin(a)]; }), g, 32); for (let i = 0; i < 16; i++) for (let j = 0; j < 9; j++) { const a = (j / 10) * 1.32, b = ((j + 1) / 10) * 1.32; f.side(i / 4).block(-0.2, 0.2, 28.6 + 16.4 * Math.sin(a), 28.6 + 16.4 * Math.sin(b), 17.4 * Math.cos(b) - 0.2, 17.4 * Math.cos((a + b) / 2) + 0.24, "86ad9a"); }
   f.body(0, 0, [[4.6, 44], [4.6, 45.6], [3.2, 45.8], [3.2, 51], [4, 51.4], [4, 52], [2.4, 53.6], [0.9, 54.6]], l, 16); for (let i = 0; i < 8; i++) f.side(i / 2).hole(0, 1.2, 46.2, 50.4, 3.25, [k]); f.body(0, 0, [[0.5, 54.4], [0.5, 55.6], [1.2, 56.2], [1.3, 57.2], [0.7, 58.4], [0, 59.4]], gold, 10);
 };
+/** The states of 1865, in order of joining, cut over the columns with their years, and the 48 of 1922 around the attic: which side each is on follows a photographed list. Ohio's year is wrong by one on the building, and so it is here. */
+const UNION = "DELAWARE 1787,PENNSYLVANIA 1787,NEW JERSEY 1787,GEORGIA 1788,CONNECTICUT 1788,MASSACHUSETTS 1788,MARYLAND 1788,SOUTH CAROLINA 1788,NEW HAMPSHIRE 1788,VIRGINIA 1788,NEW YORK 1788,NORTH CAROLINA 1789,RHODE ISLAND 1790,VERMONT 1791,KENTUCKY 1792,TENNESSEE 1796,OHIO 1802,LOUISIANA 1812,INDIANA 1816,MISSISSIPPI 1817,ILLINOIS 1818,ALABAMA 1819,MAINE 1820,MISSOURI 1821,ARKANSAS 1836,MICHIGAN 1837,FLORIDA 1845,TEXAS 1845,IOWA 1846,WISCONSIN 1848,CALIFORNIA 1850,MINNESOTA 1858,OREGON 1859,KANSAS 1861,WEST VIRGINIA 1863,NEVADA 1864,NEBRASKA,COLORADO,NORTH DAKOTA,SOUTH DAKOTA,MONTANA,WASHINGTON,IDAHO,WYOMING,UTAH,OKLAHOMA,NEW MEXICO,ARIZONA".split(",").map((s) => { const m = /^(.*?)(?: (\d+))?$/.exec(s)!; return [m[1].replace(/U/g, "V"), Number(m[2] ?? 0)] as const; });
+const roman = (n: number): string => { let o = ""; for (const [v, r] of [[1000, "M"], [500, "D"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]] as const) while (n >= v) { o += r; n -= v; } return o; };
+/** The Lincoln Memorial. Measures of the National Park Service: 36 columns 44 feet high and 7 feet 5 inches thick, building 189 by 118 feet, terrace 257 by 187 feet and 14 high, three great steps of 8 feet together. By eye: the stair's landings, mouldings, wreaths. */
+const LINCOLN: Draw = (f) => {
+  const s = "e7e4da", l = "efece3", d = "bdb9ad", g = "c4beb0", k = "3c3f42", cut = linear("6f6c63"), pink = "c9a99a", FL = 6.7, TOP = 20.1, put = (q: Front) => ([u, y, w]: V): V => q.at(u, y, w);
+  const shaft = (q: Front, u: number, w: number, y0: number, y1: number) => { const r = 1.13, n = 40, row = (y: number, r0: number): V[] => Array.from({ length: n }, (_, i): V => { const a = (i / n) * Math.PI * 2, e = r0 * (i % 2 ? 0.945 : 1); return [u + Math.cos(a) * e, y, w + Math.sin(a) * e]; }); skin(q.sink, put(q), [row(y0, r), row(y0 + (y1 - y0) * 0.4, r * 0.955), row(y1 - 1.5, r * 0.8)], linear(l), (_, j) => (j % 2 ? 0.86 : 1.03)); q.body(u, w, [[r * 0.8, y1 - 1.5], [r * 0.82, y1 - 1.35], [r * 0.8, y1 - 1.2], [r * 1.2, y1 - 0.62]], l, 20); q.block(u - r * 1.24, u + r * 1.24, y1 - 0.62, y1, w - r * 1.24, w + r * 1.24, l); };
+  // Granite terrace, the three great steps and the floor of the colonnade.
+  f.block(-39.2, 39.2, -2, 4.05, -28.5, 28.5, g); for (let i = 0; i < 4; i++) { const q = f.side(i), h = i % 2 ? 28.5 : 39.2, o = i % 2 ? 39.2 : 28.5; q.block(-h - 0.25, h + 0.25, 4.05, 4.45, o - 0.9, o + 0.25, "d0cabc"); for (let y = 0.6; y < 4; y += 0.62) q.flat(-h, h, y, y + 0.035, o + 0.012, "9d978a"); for (let u = -h + 1; u < h; u += 1.9) for (let j = 0; j < 6; j++) q.flat(u + (j % 2) * 0.95, u + (j % 2) * 0.95 + 0.03, j * 0.62 + 0.02, j * 0.62 + 0.6, o + 0.012, "9d978a"); }
+  f.flat(-0.01, 0.01, 0, 0.01, 0, s); for (const [e, y0, y1] of [[2.3, 4.05, 5.08], [1.3, 5.08, 5.89], [0.35, 5.89, FL]]) f.block(-28.9 - e, 28.9 + e, y0, y1, -18.05 - e, 18.05 + e, s);
+  // The stair to the east, between low walls that carry two marble tripods.
+  const steps = (n: number, w0: number, w1: number, y0: number, y1: number) => { for (let i = 0; i < n; i++) f.block(-17.5, 17.5, -1, y0 + ((y1 - y0) * (i + 1)) / n, w0 + ((w1 - w0) * (i + 1)) / n - 1, w0 + ((w1 - w0) * i) / n, i % 2 ? "ddd9ce" : s); };
+  steps(20, 37.5, 31.5, 0, 3.05); f.block(-17.5, 17.5, -1, 3.05, 27.5, 31.52, s); steps(24, 28.5, 20.4, 3.05, FL); f.block(-17.5, 17.5, 0, FL, 17, 20.42, s);
+  for (const e of [-1, 1]) { const a = Math.min(e * 17.5, e * 20.2), b = Math.max(e * 17.5, e * 20.2); f.block(a, b, -1, 5.3, 19, 30.6, s); f.block(a - 0.15, b + 0.15, 5.3, 5.65, 19, 30.8, l); f.block(a, b, -1, 1.7, 30.6, 38.2, g); f.block(a - 0.15, b + 0.15, 1.7, 2, 30.6, 38.4, "d0cabc");
+    const u = e * 18.85, w = 28.9; f.block(u - 0.8, u + 0.8, 5.65, 6.05, w - 0.8, w + 0.8, pink); for (let i = 0; i < 3; i++) { const t = (i / 3) * Math.PI * 2 + 0.5; f.body(u + Math.cos(t) * 0.6, w + Math.sin(t) * 0.6, [[0.2, 6.05], [0.13, 6.3], [0.12, 7.9], [0.2, 8.05]], pink, 8); } f.body(u, w, [[0.3, 6.05], [0.42, 6.5], [0.16, 6.9], [0.2, 7.7], [0.78, 8.1], [0.86, 8.4], [0.8, 8.5], [0.62, 8.55], [0.3, 9]], pink, 18); }
+  // The walls of the hall, open to the east between two columns, with the seated figure far within.
+  const A = 20.5, W = 12.1, o = 6.75; for (const i of [1, 2, 3]) { const q = f.side(i), h = i % 2 ? W : A, r = i % 2 ? A : W; q.block(-h, h, FL, TOP, r - 1.2, r, s); for (let y = FL + 1.1; y < TOP; y += 0.98) q.flat(-h, h, y, y + 0.03, r + 0.012, d); }
+  for (const e of [-1, 1]) { f.block(Math.min(e * o, e * A), Math.max(e * o, e * A), FL, TOP, W - 1.2, W, s); for (let y = FL + 1.1; y < TOP; y += 0.98) f.flat(Math.min(e * o, e * A), Math.max(e * o, e * A), y, y + 0.03, W + 0.012, d); f.flat(Math.min(e * o, e * (o + 0.5)), Math.max(e * o, e * (o + 0.5)), FL, TOP, W + 0.02, l); }
+  f.block(-o, o, 18.9, TOP, W - 1.2, W, s); f.flat(-A + 1, A - 1, FL, TOP, -W + 1.3, "8d897f"); for (const e of [-1, 1]) f.block(e * o - 0.3, e * o + 0.3, FL, TOP, -W + 1.3, W - 1.2, "a5a196"); for (const u of [-2.45, 2.45]) shaft(f, u, W - 0.4, FL, 18.9); f.block(-A, A, FL - 0.1, FL + 0.02, -W, W, "b8b1a4");
+  { const m = "f1efe8", z = -7; f.block(-2.4, 2.4, FL, FL + 3.1, z - 2.6, z + 2.6, l); f.block(-2.2, 2.2, FL + 3.1, FL + 4.9, z - 2.2, z + 0.9, m); for (const e of [-1, 1]) { f.block(e * 1.9 - 0.42, e * 1.9 + 0.42, FL + 3.1, FL + 5.7, z - 1.8, z + 1.2, m); f.body(e * 0.8, z + 1.3, [[0.5, FL + 3.1], [0.42, FL + 5.2], [0, FL + 5.5]], m, 10); f.body(e * 1.25, z - 0.3, [[0.45, FL + 5.6], [0.5, FL + 7], [0.2, FL + 7.6]], m, 9); } f.body(0, z - 0.6, [[1.1, FL + 4.9], [1.15, FL + 6.8], [0.9, FL + 7.4], [0.36, FL + 7.7], [0.42, FL + 8], [0.58, FL + 8.5], [0.52, FL + 8.9], [0, FL + 9.15]], m, 14); }
+  // Colonnade, beam with the 36 states, cornice, and the attic with the 48.
+  let n = 0, t = 0; const at = (h: number, c: number) => span(c, h);
+  for (let i = 0; i < 4; i++) {
+    const q = f.side(i), long = i % 2 === 0, h = long ? 27.7 : 16.85, r = long ? 16.85 : 27.7, c = long ? 12 : 8, us = at(h, c), H = h + 1.05, R = r + 1.05; for (const u of us.slice(0, -1)) shaft(q, u, r, FL, TOP);
+    q.block(-H, H, TOP, TOP + 1.5, R - 2.1, R, s); q.block(-H - 0.08, H + 0.08, TOP + 1.42, TOP + 1.6, R - 2, R + 0.08, l); q.block(-H + 0.04, H - 0.04, TOP + 1.6, TOP + 3.4, R - 2, R - 0.04, s); q.block(-H - 0.35, H + 0.35, TOP + 3.4, TOP + 3.75, R - 2, R + 0.35, l); q.block(-H - 0.75, H + 0.75, TOP + 3.75, TOP + 4.2, R - 3, R + 0.75, l); q.row(Math.round(H * 1.7), -H, H, (u) => q.block(u - 0.16, u + 0.16, TOP + 4.2, TOP + 4.6, R + 0.35, R + 0.62, l)); q.row(Math.round(H * 3), -H, H, (u) => q.block(u - 0.12, u + 0.12, TOP + 3.2, TOP + 3.4, R - 0.04, R + 0.18, l));
+    for (let j = 0; j + 1 < c; j++) { const u = (us[j] + us[j + 1]) / 2, [name, year] = UNION[n++], p = (a: number, b: number): V => q.at(a, b, R + 0.005); letters(q.sink, p, q.N, name, u, TOP + 2.62, 0.52, 3.3, cut); letters(q.sink, p, q.N, roman(year), u, TOP + 2.02, 0.36, 2.9, cut); }
+    for (const u of us) for (const e of [-0.3, 0.3]) { q.disc(u + e, TOP + 2.5, 0.42, R + 0.03, l, 16); q.disc(u + e, TOP + 2.5, 0.27, R + 0.05, d, 14); }
+    const ah = long ? 22 : 13.9, ar = long ? 13.9 : 22, y = TOP + 4.2; q.flat(-H, H, y - 0.02, y, R, l); q.block(-ah, ah, y, 28.9, ar - 1, ar, s); q.block(-ah - 0.15, ah + 0.15, y, y + 0.5, ar - 1, ar + 0.15, l); q.block(-ah - 0.4, ah + 0.4, 29.6, 30.2, ar - 2, ar + 0.4, l); q.block(-ah - 0.1, ah + 0.1, 28.9, 29.6, ar - 1, ar + 0.1, s);
+    const m = long ? 15 : 9, first = i === 0 ? 24 : i === 1 ? 39 : i === 2 ? 0 : 15; for (let j = 0; j < m; j++) { const u = -ah + 1 + ((2 * ah - 2) * (j + 0.5)) / m, w = (2 * ah - 2) / m; letters(q.sink, (a, b) => q.at(a, b, ar + 0.02), q.N, UNION[(first + j) % 48][0], u, 26.1, 0.42, w * 0.86, cut);
+      // Palm garlands hung from eagles' wings.
+      for (let v = 0; v < 8; v++) { const x = -1 + (v + 0.5) / 4, yy = 27.75 - (1 - x * x) * 0.55; q.block(u + x * w * 0.4 - w * 0.055, u + x * w * 0.4 + w * 0.055, yy - 0.16, yy + 0.16, ar, ar + 0.14, l); } q.tri([[u - w / 2 - 0.55, 28.35], [u - w / 2, 27.35], [u - w / 2 + 0.55, 28.35], [u - w / 2, 28.05]], ar + 0.12, l); }
+    void t; void k;
+  }
+  f.block(-28.6, 28.6, TOP + 4.0, TOP + 4.15, -17.8, 17.8, g); f.block(-21.8, 21.8, 29.7, 30, -13.7, 13.7, g); f.block(-26, 26, TOP - 0.05, TOP + 0.05, -15.5, 15.5, l);
+};
 /** The Elizabeth Tower with Big Ben: 96.3 m, four dials 6.9 m across whose hands show the time in London when the visitor arrives. */
 const BIGBEN: Draw = (f) => {
   const s = "cdb07c", l = "dcc494", d = "a98d5e", k = "3a3f46", gold = "d9ab3e", iron = "59636e", blue = "27406e", B = 6.1;
@@ -187,12 +225,14 @@ const BIGBEN: Draw = (f) => {
   }
   f.body(0, 0, [[0.14, 92.6], [0.45, 93.2], [0.12, 93.8], [0.1, 95.2], [0.35, 95.5], [0, 96.3]], gold, 8);
 };
-export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, BIGBEN };
+export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
 const round = (u: number, w: number, r: number, top: number): Stop[] => Array.from({ length: 12 }, (_, i): Stop => { const a = (i / 12) * Math.PI * 2, b = ((i + 1) / 12) * Math.PI * 2; return [u + Math.cos(a) * r, w + Math.sin(a) * r, u + Math.cos(b) * r, w + Math.sin(b) * r, 0.05, top]; });
 const post = (u: number, w: number, r: number, top: number): Stop => [u, w, u + 0.05, w, r, top];
 const STOPS: Record<string, () => Stop[]> = { COLOSSEUM: colosseumStops, KARNAK: karnakStops,
   ISAAC: () => [...box(-32, 32, -25, 25, 30), ...box(-45.6, 45.6, -16.8, 16.8, 26), ...box(-18.4, 18.4, -31, 31, 25), ...[-1, 1].flatMap((e) => [...span(8, 17.6).map((u) => post(u, e * 39.2, 1, 19)), ...span(8, 16.4).map((u) => post(e * 45.6, u, 1, 19))])],
-  BIGBEN: () => box(-6.4, 6.4, -6.4, 6.4, 90),
+  LINCOLN: () => [...span(12, 27.7).flatMap((u) => [post(u, 16.85, 0.95, 20), post(u, -16.85, 0.95, 20)]), ...span(8, 16.85).slice(1, -1).flatMap((w) => [post(27.7, w, 0.95, 20), post(-27.7, w, 0.95, 20)]), ...box(-20.5, 20.5, -12.1, 12.1, 20),
+    ...[-1, 1].flatMap((e): Stop[] => [[e * 17.5, 20.6, e * 17.5, 30.6, 0.05, 5.6], [e * 20.2, 28.5, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 17.5, 38.3, 0.05, 1.95], [e * 20.2, 30.6, e * 20.2, 38.3, 0.05, 1.95], [e * 17.5, 38.3, e * 20.2, 38.3, 0.05, 1.95], [e * 20.2, 28.6, e * 39.3, 28.6, 0.05, 4], [e * 39.3, 28.6, e * 39.3, -28.6, 0.05, 4], [e * 20.2, 20.4, e * 31.2, 20.4, 0.05, 6.4], [e * 31.2, 20.4, e * 31.2, -20.4, 0.05, 6.4], [e * 20.2, 20.4, e * 20.2, 28.6, 0.05, 5.6]]), [-39.3, -28.6, 39.3, -28.6, 0.05, 4], [-31.2, -20.4, 31.2, -20.4, 0.05, 6.4]],
+  SPHINX: () => [...SPHINX_STOPS(), ...PILLARS.map(([e, n]) => post(n - 2.3, e, 0.55, 3))], BIGBEN: () => box(-6.4, 6.4, -6.4, 6.4, 90),
   PISA: () => round(0, 0, 8.1, 50), CAMPANILE: () => box(-7, 7, -7, 7, 90), SENSO: () => [[-20, -19, -20, 19, 0.1, 2.9], [20, -19, 20, 19, 0.1, 2.9], [-20, -19, 20, -19, 0.1, 2.9], [-20, 19, -11.4, 19, 0.1, 2.9], [11.4, 19, 20, 19, 0.1, 2.9], ...[-11.4, 11.4].map((u): Stop => [u, 19, u, 23.6, 0.3, 3.4]), ...box(-15.6, 15.6, -13, 14.4, 13), ...[-1, 1].flatMap((e) => [...span(8, 17.2).map((u) => post(u, e * 15.6, 0.45, 12)), ...span(8, 15).map((u) => post(e * 17.2, u, 0.45, 12))])], CHRIST: () => box(-4.9, 4.9, -4.9, 4.9, 38),
   WH_SOUTH: () => [...round(0, 0, 5.6, 17), ...Array.from({ length: 6 }, (_, i) => { const a = ((-72 + 28.8 * i) * Math.PI) / 180; return post(Math.sin(a) * 7.9, Math.cos(a) * 7.9, 0.65, 15); })], WH_NORTH: () => box(-9, 9, -11.6, 0, 1.6),
 };
@@ -202,6 +242,7 @@ export const stopsOf = (form: string): Stop[] => STOPS[form]?.() ?? (form.starts
 /** Floors and steps to walk on: from u to u, from w to w, and the height at both of the latter. */
 export type Floor = [number, number, number, number, number, number];
 const FLOORS: Record<string, Floor[]> = {
+  LINCOLN: [[-29.25, 29.25, -18.4, 18.4, 6.7, 6.7], [-17.5, 17.5, 18.4, 20.4, 6.7, 6.7], [-17.5, 17.5, 20.4, 28.5, 6.7, 3.05], [-17.5, 17.5, 28.5, 31.5, 3.05, 3.05], [-17.5, 17.5, 31.5, 37.5, 3.05, 0], [-39.2, 39.2, -28.5, -18.4, 4.05, 4.05], [-39.2, -29.25, -18.4, 18.4, 4.05, 4.05], [29.25, 39.2, -18.4, 18.4, 4.05, 4.05], [-39.2, -20.2, 18.4, 28.5, 4.05, 4.05], [20.2, 39.2, 18.4, 28.5, 4.05, 4.05]],
   SENSO: [[-20, 20, -19, 19, 3, 3], [-11, 11, 19, 23.4, 3, 0]],
   ISAAC: [-1, 1].flatMap((e): Floor[] => [[-20, 20, e * 31, e * 41.6, 2.52, 2.52], [-20, 20, e * 41.6, e * 44.1, 2.52, 0], [-47.5, 47.5, e * 16.8, e * 25.6, 2.52, 2.52], [-47.5, 47.5, e * 25.6, e * 28.1, 2.52, 0], [Math.min(e * 45.6, e * 47.5), Math.max(e * 45.6, e * 47.5), -25.6, 25.6, 2.52, 2.52], ...[0, 1, 2, 3, 4].map((i): Floor => { const a = e * (47.5 + i * 0.5), b = a + e * 0.5, y = 2.1 - i * 0.42; return [Math.min(a, b), Math.max(a, b), -25.6, 25.6, y, y]; })]),
 };

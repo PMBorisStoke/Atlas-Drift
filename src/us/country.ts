@@ -350,15 +350,19 @@ export class Country implements Ground {
   /** Whether there is ground to stand on. */
   solid(x: number, z: number): boolean { return !!this.at(x, z); }
   /** What a foot or a wheel meets at a point. */
-  under(x: number, z: number, y: number): "stone" | "asphalt" | "grass" | "gravel" | "wood" | "water" {
+  under(x: number, z: number, y: number): "stone" | "asphalt" | "grass" | "gravel" | "wood" | "water" | "sand" {
     const s = this.at(x, z), p = s?.p; if (!s || !p) return "grass";
     const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k, u = Math.max(0, Math.min(M - 1, Math.floor((px / p.size) * M))), v = Math.max(0, Math.min(M - 1, Math.floor((pz / p.size) * M)));
-    if (y > this.floor(p, px, pz) + 0.12) return p.decks.some((d) => d.wood && d.y.some((h, i) => Math.abs(h - y) < 0.6 && Math.hypot(d.p[i * 3] - px, d.p[i * 3 + 1] - pz) < 14)) ? "wood" : "asphalt";
+    if (y > this.floor(p, px, pz) + 0.12) return p.decks.some((d) => d.wood && d.y.some((h, i) => Math.abs(h - y) < 0.6 && Math.hypot(d.p[i * 3] - px, d.p[i * 3 + 1] - pz) < 14)) ? "wood" : p.decks.some((d) => d.y.some((h, i) => Math.abs(h - y) < 0.8 && Math.hypot(d.p[i * 3] - px, d.p[i * 3 + 1] - pz) < 25)) ? "asphalt" : "stone";
     if (p.edge[v * (M + 1) + u] < 0) return "asphalt";
     const n = Math.sqrt(p.cover.length / 4), a = Math.max(0, Math.min(n - 1, Math.floor((px / p.size) * n))), b = Math.max(0, Math.min(n - 1, Math.floor((pz / p.size) * n))), o = (b * n + a) * 4;
-    if (p.cover[o + 3] > 120) return "water"; if (p.cover[o] > 120) return "asphalt"; if (p.cover[o + 1] > 120) return "stone"; if (p.cover[o + 2] > 120) return "gravel";
+    const way = this.onPath(p, px, pz); if (way) return way === 2 ? "stone" : "gravel";
+    if (p.cover[o + 3] > 120) return "water"; if (p.cover[o] > 120) return "asphalt"; if (p.cover[o + 1] > 120) return "stone"; if (p.cover[o + 2] > 120) return this.sand(x, z) ? "sand" : "gravel";
     const w = p.edge[v * (M + 1) + u]; return w >= 0 && w < 3.4 && p.kerb[v * (M + 1) + u] ? "stone" : "grass"; // the sidewalk along a curb
   }
+  /** How the ground walks here. */
+  going(x: number, z: number, y: number): "way" | "sand" | "open" { const u = this.under(x, z, y); return u === "sand" ? "sand" : u === "grass" || u === "gravel" && !this.onWay(x, z) ? "open" : "way"; }
+  private onWay(x: number, z: number): boolean { const s = this.at(x, z), p = s?.p; return !!s && !!p && this.onPath(p, (x - s.ox) / s.k, (z - s.oz) / s.k) > 0; }
   /** What could be heard here: how much water, how many trees and how much street lie around. */
   around(x: number, z: number): { water: number; trees: number; street: number } {
     let water = 0, street = 0, all = 0, trees = 0;
@@ -458,13 +462,14 @@ export class Country implements Ground {
   level(x: number, z: number, from = 1e6): number | null { if (!this.at(x, z)) return null; const keep = this.last, y = this.heightAt(x, z, from); this.last = keep; return y; }
   /** The grass at a point: short in towns and along streets, longer in open country. */
   private trodden = new WeakMap<Piece, Map<number, number[]>>();
-  /** Whether a footpath runs over a point of a square. */
-  private onPath(p: Piece, x: number, z: number): boolean {
+  /** Whether a footpath runs over a point of a square: 1 unpaved, 2 paved. */
+  private onPath(p: Piece, x: number, z: number): 0 | 1 | 2 {
     let g = this.trodden.get(p);
-    if (!g) { this.trodden.set(p, g = new Map()); for (const l of p.trod) for (let i = 3; i < l.length; i += 2) { const h = l[0] + 0.15, seg = [l[i - 2], l[i - 1], l[i], l[i + 1], h]; for (let a = Math.floor((Math.min(seg[0], seg[2]) - h) / 8); a <= (Math.max(seg[0], seg[2]) + h) / 8; a++) for (let b = Math.floor((Math.min(seg[1], seg[3]) - h) / 8); b <= (Math.max(seg[1], seg[3]) + h) / 8; b++) { const k = a * 4096 + b, q = g.get(k); if (q) q.push(...seg); else g.set(k, seg.slice()); } } }
-    const q = g.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (!q) return false;
-    for (let i = 0; i < q.length; i += 5) { const dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1], t = Math.max(0, Math.min(1, ((x - q[i]) * dx + (z - q[i + 1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - q[i] - dx * t, z - q[i + 1] - dz * t) < q[i + 4]) return true; }
-    return false;
+    if (!g) { this.trodden.set(p, g = new Map()); for (const l of p.trod) for (let i = 3; i < l.length; i += 2) { const h = Math.abs(l[0]) + 0.15, seg = [l[i - 2], l[i - 1], l[i], l[i + 1], l[0]]; for (let a = Math.floor((Math.min(seg[0], seg[2]) - h) / 8); a <= (Math.max(seg[0], seg[2]) + h) / 8; a++) for (let b = Math.floor((Math.min(seg[1], seg[3]) - h) / 8); b <= (Math.max(seg[1], seg[3]) + h) / 8; b++) { const k = a * 4096 + b, q = g.get(k); if (q) q.push(...seg); else g.set(k, seg.slice()); } } }
+    const q = g.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (!q) return 0;
+    let on: 0 | 1 = 0;
+    for (let i = 0; i < q.length; i += 5) { const dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1], t = Math.max(0, Math.min(1, ((x - q[i]) * dx + (z - q[i + 1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - q[i] - dx * t, z - q[i + 1] - dz * t) < Math.abs(q[i + 4]) + 0.15) { if (q[i + 4] < 0) return 2; on = 1; } }
+    return on;
   }
   sand(x: number, z: number): [number, number, number] | null { // the colour of open sand at a place, or null where there is none
     const s = this.at(x, z), p = s?.p; if (!s || !p) return null;
