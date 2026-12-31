@@ -277,6 +277,8 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       if (glass) { base.mat = mat; if (!wc) base.wc = undefined; }
     }
     base.g = Math.max(low + 0.12, Math.min(high + 0.15, low + 1.1 + (high - low) * 0.5));
+    // On a slope, shops and town houses open level with their own street, whatever the ground does behind them.
+    if ((busy || row || W) && high - low > 0.7) { const face = walls.filter((w) => w.beside < 0 && w.to > 0.62 && w.len > 2.5).sort((m, k) => m.d - k.d || k.len - m.len), near = face.filter((w) => w.d < face[0].d + 2.5); if (near.length) { let y = 0, l = 0; for (const w of near) { y += land(w.mx, w.mz) * w.len; l += w.len; } base.g = Math.max(low + 0.05, Math.min(high + 0.15, y / l + 0.12)); } }
     // A house stands on a pad cut into its slope: the eaves tell how low the floor lies.
     if (real) base.g = Math.max(low + 0.12, Math.min(base.g, (real.one?.roof ?? real.boxes[0].roof!).e - 2.45));
     const g = base.g!;
