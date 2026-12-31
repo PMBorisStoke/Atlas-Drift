@@ -1,0 +1,7 @@
+Alabaster Historic District	d	44.1885	-83.5706
+Cooke Hydroelectric Plant	d	44.4725	-83.5717
+Defer Elementary School	b	44.8123	-83.017
+PEWABIC (propeller) Shipwreck Site	s	44.9654	-83.1029
+Second Arenac County Courthouse	b	44.0474	-83.8538
+Sturgeon Point Light Station	b	44.71	-83.2723
+Tawas Point Light Station	b	44.2536	-83.4493

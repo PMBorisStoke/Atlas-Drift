@@ -1,0 +1,36 @@
+Central Utah Relocation Center (Topaz)	S	39.4107	-112.7793
+Eureka Historic District	d	39.9509	-112.1148
+Mammoth Historic District	d	39.9305	-112.1127
+Beck No. 2 Mine	b	39.9438	-112.0974
+Centennial-Eureka Mine	t	39.9438	-112.1225
+Charcoal Kilns	s	39.9736	-112.0674
+Deseret Relief Society Hall	b	39.2899	-112.6528
+Diamond Cemetery	s	39.8811	-112.1086
+Eagle and Blue Bell Mine	s	39.9133	-112.1175
+Eureka City Cemetery	s	39.945	-112.1472
+Eureka Lilly Headframe	s	39.9288	-112.1191
+Fitch Cemetery	s	39.9372	-112.1527
+Fort Deseret	t	39.2649	-112.6543
+Grand Central Mine	b	39.9369	-112.1161
+Gunnison Massacre Site	s	39.2798	-112.7793
+Hinckley High School Gymnasium	b	39.3262	-112.669
+Knight Grain Elevator	s	39.9426	-112.195
+Knightsville School Foundation	s	39.9536	-112.0977
+Lime Kilns	s	39.9777	-112.0777
+Millard Academy	b	39.3267	-112.6693
+Peter Quarnberg House	b	39.2432	-112.1062
+Princess Recreation Hall, The-Lynndyl LDS Meetinghouse	b	39.519	-112.374
+Robins, Merien, and Rosabelle, House	b	39.2486	-112.1063
+Scipio Cooperative Mercantile Institution Building	b	39.2469	-112.1036
+Scipio Town Hall	b	39.2459	-112.1042
+Showers Mine and Headframe	s	39.8902	-112.0947
+Silver City Cemetery	s	39.9021	-112.134
+Sunbeam Mine	t	39.9091	-112.1152
+Thuesen-Petersen House	b	39.2416	-112.1042
+Tintic Smelter Site	s	39.917	-112.1402
+Topaz War Relocation Center Site	s	39.4146	-112.7764
+US Post Office, Eureka Main	b	39.9547	-112.119
+Union Pacific Railroad Depot	b	39.9172	-112.1052
+Van's Hall	b	39.3521	-112.5825
+Water Lily Shaft	s	39.9844	-112.0544
+Yankee Headframe	s	39.9477	-112.0977

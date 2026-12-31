@@ -1,0 +1,154 @@
+Allen House	d	36.6094	-87.3708
+Allensville Historic District	d	36.7164	-87.0682
+Archibald D. Fort Hill and Butterfield House	d	36.0816	-87.7921
+Beech Grove	d	36.0234	-87.023
+Cadiz Downtown Historic District	d	36.8623	-87.8369
+Cadiz Main Street Residential District	d	36.8649	-87.833
+Charlotte Courthouse Square Historic District	d	36.1786	-87.3393
+Clarksville Architectural District	d	36.5275	-87.3605
+Clarksville Industrial District	d	36.5232	-87.3655
+Dog Hill Architectural District	d	36.5242	-87.3598
+East 7th Street Historic District	d	36.8638	-87.4814
+Elkton Commercial Historic District	d	36.8096	-87.1543
+Fort Donelson National Battlefield	d	36.4902	-87.8528
+Glenwood Historic District	d	36.5264	-87.3392
+Guthrie Historic District	d	36.6478	-87.1651
+Hopkinsville Commercial Historic District	d	36.8658	-87.4877
+Hopkinsville Residential Historic District	d	36.8599	-87.492
+Hopkinsville Residential Historic District	d	36.8619	-87.4914
+Hopkinsville Warehouse Historic District	d	36.8617	-87.4859
+Johnsonville Historic District	d	36.0591	-87.9755
+Latham Alumni Mooreland Historic District	d	36.8546	-87.4966
+Leech, Larkins Farm	d	36.165	-87.325
+Maple Grove Farm	d	36.4468	-87.7957
+McCauley Hill Farm	d	36.4576	-87.276
+Miller Family Farm	d	36.2014	-87.3604
+Neblett Place Farm	d	36.2004	-87.3171
+Alfred A. Robb House	b	36.5362	-87.3598
+Allen House	b	36.6036	-87.371
+Attucks High School	b	36.8691	-87.4781
+Bell Witch Cave	s	36.5915	-87.0555
+Bethel Baptist Church	b	36.8436	-87.2986
+Bethlehem Methodist Church and Cemetery	s	36.4641	-87.2777
+Beverly School	b	36.7619	-87.5247
+Blue Lantern Farm	b	36.8738	-87.5216
+Boatright House	b	36.847	-87.4487
+Bradshaw House	b	36.7622	-87.522
+Brick Inn	b	36.8018	-87.9682
+C.A. Baldwin Farmstead	b	36.7671	-87.5131
+Cadiz Masonic Lodge No. 121 F. and A.M.	b	36.8626	-87.8377
+Campbell House	b	36.8584	-87.5635
+Catholic Church and Rectory	b	36.529	-87.3508
+Cedar Grove	b	36.6542	-87.3767
+Cheatham County Courthouse	b	36.2748	-87.0636
+Christopher H. Smith House	b	36.5346	-87.3638
+Church Hill Grange Hall	b	36.7996	-87.5745
+Clarksville Federal Building	b	36.526	-87.3587
+Clarksville Foundry and Machine Works Office	b	36.5257	-87.3612
+Clarksville High School	b	36.5253	-87.349
+Clarksville Methodist Church	b	36.529	-87.3568
+Cloverlands	b	36.639	-87.3265
+Confederate Memorial Fountain in Hopkinsville	o	36.8668	-87.488
+Confederate Monument of Cadiz	o	36.8618	-87.8378
+Country Woman's Club	b	36.568	-87.3025
+Cox House	b	36.8184	-87.6727
+Dalton Brick Company	b	36.8563	-87.4969
+Dickson County War Memorial Building	b	36.0742	-87.3905
+Dickson Post Office	b	36.0778	-87.3883
+Dr. Bankie Oliver and Mamie Moore House	b	36.8637	-87.4766
+Dr. Edward S. Stewart House	b	36.8429	-87.3028
+Drouillard House	b	36.2636	-87.3602
+Dunlop House	b	36.5264	-87.3534
+Dunlop Milling Company	b	36.5318	-87.3421
+E. H. Higgins House	b	36.8654	-87.469
+E. W. Walker House	b	36.8645	-87.4716
+Edwards Hall	b	36.8039	-87.1519
+Elk Grove Farm	b	36.7604	-87.4603
+Elliott Place	b	36.6587	-87.6286
+Emerald Hill	b	36.5305	-87.3615
+Enochs Mill	b	36.0784	-87.6866
+Erin Limekilns	t	36.3178	-87.7147
+Fairelond	b	36.8625	-87.4748
+Farmers and Merchants Bank Building	b	36.1051	-87.2202
+First National Bank of Dickson	b	36.0764	-87.3887
+First Presbyterian Church	b	36.5292	-87.3586
+First Presbyterian Church Manse	b	36.5293	-87.3579
+Forbes, Mabry House	b	36.5353	-87.3606
+Frank K. Yost House	b	36.8622	-87.4763
+Freeman Chapel C.M.E. Church	b	36.869	-87.4856
+Genoa	b	36.7192	-87.5317
+George and Nellie White Smith House	b	36.8612	-87.8399
+Glen Burnie	b	36.6833	-87.3917
+Glen Raven	b	36.5328	-87.0714
+Golden Hill Cemetery	s	36.5032	-87.3416
+Grace Episcopal Church	b	36.8665	-87.4858
+Gray's Inn	s	36.6462	-87.1992
+Great Western Furnace	t	36.6401	-87.9756
+Greyhound Half, Way House	b	36.0827	-87.7918
+Guildfield Missionary Baptist Church	b	36.6404	-87.1719
+Halbrook Hotel	b	36.0751	-87.3894
+Henry Hollister House	b	36.3822	-87.6744
+Hopkinsville L & N Railroad Depot	b	36.8637	-87.4852
+Hopper Court	b	36.8594	-87.4897
+Hugh M. McAdoo House	b	36.0841	-87.7934
+Idlewild	b	36.6873	-87.231
+J. B. Knight House	b	36.8591	-87.4864
+James N. Nolan House	b	36.0881	-87.7936
+Jefferson Davis Monument	t	36.842	-87.3005
+John C. Gary House	b	36.8126	-87.5292
+John Gray Springhouse	b	36.8121	-87.1591
+John McCaughan House	b	36.902	-87.7561
+Johnson, Hach House	b	36.5245	-87.347
+Judge Joseph Crockett House	b	36.8607	-87.4885
+Kingston Springs Hotel and Buildings	b	36.0952	-87.113
+Lafayette Methodist Church	b	36.6603	-87.6573
+Latham Confederate Monument	o	36.8753	-87.4814
+Lonesome	b	36.0498	-87.3197
+Madison Street Methodist Church	b	36.5264	-87.1552
+Maplewood	b	36.7391	-87.3411
+McClellen House	b	36.887	-87.3333
+McReynolds House	b	36.8071	-87.155
+Milliken Memorial Community House	b	36.8104	-87.1558
+Monroe Dalton House	b	36.8636	-87.4822
+Montgomery Bell CCC Camp SP-5/NP-15	s	36.0831	-87.2838
+Mt. Olive Cemetery	s	36.5103	-87.3538
+Northington, Beach House	b	36.5258	-87.3543
+Oak Top	b	36.5227	-87.3374
+Oakland/Henry House	b	36.8179	-87.6013
+Old Post House	b	36.6348	-87.436
+Port Royal Road	t	36.557	-87.1426
+Poston Block	b	36.5279	-87.3621
+Poston House	b	36.8674	-87.4784
+Promise Land School	b	36.2099	-87.3316
+Quarry Limekiln	t	36.3171	-87.7131
+Red River Blockhouse Number 1	s	36.5894	-87.0828
+Reynoldsburg, Paris Road	t	36.1005	-87.9775
+Rich Grove	b	36.7729	-87.437
+Richard C. Napier House	b	36.2209	-87.3652
+Ritter House	b	36.8282	-87.4822
+Riverview	b	36.5037	-87.3808
+Ruskin Colony Grounds	b	36.1609	-87.5195
+Samuel Rexinger House	b	36.5319	-87.3528
+Samuel Stacker House	b	36.4613	-87.7954
+Sanford Wilson House	b	36.4395	-87.2188
+Sevier Station	b	36.5438	-87.3747
+Simon French House	b	36.6527	-87.3589
+Smith-Hoffman House	b	36.5427	-87.3783
+Smokehouse on Riverside Creek	b	36.8647	-87.5808
+St. Elmo School	b	36.7041	-87.4033
+St. James Episcopal Church	b	36.2628	-87.3578
+St. Peter African Methodist Church	b	36.5283	-87.354
+Sulphur Fork Bridge	t	36.5542	-87.1404
+Thomas Dawson House	b	36.721	-87.686
+Tip Top	b	36.5249	-87.337
+Todd County Courthouse	b	36.8096	-87.154
+Trinity Church and Rectory	b	36.5279	-87.3575
+V. R. Harris House	b	36.3169	-87.701
+W. L. Reeves House	b	36.8033	-87.1484
+Wessyngton	b	36.5013	-87.004
+Western Lunatic Asylum	b	36.8651	-87.451
+White Chapel	b	36.5621	-87.2278
+Whitehall	b	36.5971	-87.4161
+Whitepath and Fly Smith Gravesite	s	36.8522	-87.4713
+Woodlawn	b	36.7691	-87.4605
+Woodstock	b	36.6443	-87.3123

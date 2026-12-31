@@ -1,0 +1,8 @@
+Bethany Lutheran Church	b	48.6937	-111.6457
+Conrad City Hall	b	48.1695	-111.9477
+Kevin Depot	b	48.7456	-111.9676
+Marias River Bridge	t	48.4293	-111.8914
+Pugsley Bridge	t	48.2914	-111.0462
+Rainbow Conoco	b	48.5063	-111.8595
+Shelby Town Hall	b	48.5045	-111.8551
+US Customs Building	b	48.9982	-111.9594

@@ -1,0 +1,31 @@
+Downtown Altus Historic District	d	34.6384	-99.3344
+Downtown Mangum Historic District	d	34.874	-99.5049
+Quanah Commercial Historic District	d	34.2982	-99.7389
+Altus Junior College Library	b	34.6395	-99.3171
+Citizens Bank Tower	b	34.6002	-99.7273
+Cross S Ranch Headquarters	b	34.4848	-99.4367
+Doan's Adobe House	b	34.344	-99.2559
+Elmer and Lela Garnett House	b	34.6411	-99.3248
+Frazer Cemetery	s	34.6322	-99.3699
+Fullerton Dam	t	34.6243	-99.4913
+Gould Community Building	b	34.6701	-99.7731
+Greer County Courthouse	b	34.8729	-99.5052
+Harmon County Courthouse	b	34.6846	-99.9187
+Hollis City Hall and Jail	b	34.6827	-99.9177
+Hotel Franklin	b	34.874	-99.5069
+J. D. Laney House	b	34.3391	-99.0737
+Jackson County Courthouse	b	34.6385	-99.3346
+Jackson County Courthouse and Jail	b	34.6385	-99.3346
+Jay Buckle Springs	s	34.9603	-99.6952
+Mangum Armory	b	34.8727	-99.5032
+Mangum Community Building	b	34.8727	-99.5071
+Olustee Public Library and Park	b	34.5481	-99.4232
+Perryman Ranch Headquarters	b	34.7108	-99.5252
+Plaza Theater	b	34.1533	-99.283
+Quanah, Acme and Pacific Depot	b	34.2874	-99.748
+Ramona Theatre	b	34.3891	-99.0183
+Tillman County Courthouse	b	34.3914	-99.0172
+Tipton Orphans Home	b	34.5123	-99.1416
+United States Post Office Hollis	b	34.6826	-99.92
+W. C. Baker House	b	34.6392	-99.3308
+Wichita Falls & Northwestern Railroad Passenger Depot	b	34.6326	-99.3345

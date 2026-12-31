@@ -1,0 +1,520 @@
+Christ Church Lutheran	B	44.9436	-93.2234
+F. Scott Fitzgerald House	B	44.9413	-93.1249
+Fort Snelling	D	44.8927	-93.1877
+Frank B. Kellogg House	B	44.9372	-93.1268
+James J. Hill House	B	44.9451	-93.109
+National Farmers' Bank	B	44.0852	-93.2255
+O. E. Rolvaag House	B	44.4632	-93.1724
+Peavey-Haglin Experimental Concrete Grain Elevator	T	44.943	-93.3445
+Pillsbury A Mill	B	44.9839	-93.2529
+Veblen Farmstead	B	44.3485	-93.0467
+Washburn A Mill Complex	D	44.9789	-93.2112
+Caponi Art Park	d	44.8052	-93.1532
+Carleton Airport	d	44.4745	-93.0156
+Carver Historic District	d	44.7635	-93.6272
+Cedar Square West	d	44.9609	-93.2484
+Chicago, Milwaukee and St. Paul Railroad Grade Separation	d	44.9509	-93.2777
+Chicago, Milwaukee, St. Paul and Pacific Depot, Freight House and Train Shed	d	44.9799	-93.2619
+Church of the Most Holy Trinity (Catholic)	d	44.5159	-93.4599
+Country Club Historic District	d	44.9169	-93.3414
+Crane Island Historic District	d	44.9007	-93.6626
+Dodd Road Discontiguous District	d	44.3664	-93.5778
+Excelsior Commercial Historic District	d	44.9034	-93.5665
+Faribault Historic Commercial District	d	44.2929	-93.2683
+First Presbyterian Church of Oak Grove Cemetery	d	44.815	-93.2894
+Fort Snelling National Cemetery	d	44.8678	-93.2122
+Healy Block Residential Historic District	d	44.9459	-93.2734
+Henderson Commercial Historic District	d	44.5284	-93.907
+Hiawatha Golf Course	d	44.9209	-93.2393
+Historic Hill District	d	44.9426	-93.1302
+Hopkins Commercial Historic District	d	44.9245	-93.4115
+Irvine Park Historic District	d	44.9414	-93.1077
+Jacob Schmidt Brewing Company Historic District	d	44.9293	-93.1238
+Jordan Historic District	d	44.6653	-93.6256
+King Oscar's Settlement	d	44.7291	-93.6746
+Lowertown Historic District	d	44.9489	-93.0865
+Milwaukee Avenue Historic District	d	44.961	-93.2395
+Minneapolis Brewing Company	d	44.9999	-93.2705
+Minneapolis Pioneers and Soldiers Memorial Cemetery	d	44.9502	-93.2449
+Minneapolis Warehouse Historic District	d	44.987	-93.2768
+Minnehaha Historic District	d	44.9139	-93.2047
+Minnesota Soldiers' Home Historic District	d	44.9131	-93.2049
+Minnesota State Public School for Dependent and Neglected Children	d	44.0918	-93.2394
+Montgomery Commercial Historic District	d	44.4371	-93.5813
+Nokomis Knoll Residential Historic District	d	44.9074	-93.2513
+North Front Street Commercial District	d	44.1701	-93.9999
+Northern Pacific Railway Company Como Shops Historic District	d	44.9728	-93.1557
+Northfield Commercial Historic District	d	44.4568	-93.1603
+Northrop Mall Historic District	d	44.975	-93.2355
+Owatonna Commercial Historic District	d	44.0849	-93.2263
+Pillsbury Academy Campus Historic District	d	44.0792	-93.2268
+Prospect Park Residential Historic District	d	44.9667	-93.2116
+Shakopee Historic District	d	44.808	-93.4955
+St. Paul, Minneapolis, & Manitoba Railway Company Shops Historic District	d	44.9628	-93.1004
+St. Peter Commercial Historic District	d	44.3247	-93.957
+Stevens Square Historic District	d	44.9649	-93.2756
+University of Minnesota Old Campus Historic District	d	44.9783	-93.236
+Walnut Street Historic District	d	44.7869	-93.6001
+Waseca Commercial Historic District	d	44.0779	-93.5072
+Washburn-Fair Oaks Mansion District	d	44.9615	-93.2756
+West Summit Avenue Historic District	d	44.9416	-93.1769
+Woodland Park District	d	44.9479	-93.1233
+3M Administration Building	b	44.9646	-93.0628
+Abbott Hospital	b	44.9655	-93.2756
+Abraham Bisson House	b	44.658	-93.7084
+Adam Weyer Wagon Shop	b	44.2925	-93.2671
+Administration Building, Minnesota State Public School For Dependent and Neglected Children	b	44.0897	-93.2384
+Adolf Muench House	b	44.9559	-93.0732
+Advance Thresher/Emerson-Newton Implement Company	b	44.9769	-93.2587
+Albertine and Fred Heck House	b	44.8426	-93.5649
+Alexander Faribault House	b	44.2908	-93.2669
+Alexander Ramsey House	b	44.9417	-93.104
+All Saints Church, Episcopal	b	44.4552	-93.1581
+Allemarinda and James Wyer House	b	44.9017	-93.5626
+Amhoist Tower	b	44.9445	-93.0958
+Amos B. Coe House	b	44.966	-93.2731
+Andrew Peterson Farmstead	b	44.864	-93.7251
+Andrew R. McGill House	b	44.979	-93.1902
+Ann Charlotte and Jacob Hinkel House	b	44.9802	-93.0786
+Anne C. and Frank B. Semple House	b	44.9631	-93.2797
+Anthony, Sr. Yoerg House	b	44.9333	-93.0947
+Archibald Mill	s	44.43	-93.2061
+Architects and Engineers Building	b	44.9708	-93.2739
+Arlington Hills Library	b	44.9746	-93.0839
+Arthur Dehn House	b	44.2238	-93.5749
+Arthur and Edith Lee House	b	44.9196	-93.2641
+Assumption School	b	44.9479	-93.0997
+August F. Poehler House	b	44.5284	-93.9095
+Ault Store	b	44.4287	-93.2026
+B. O. Cutter House	b	44.9828	-93.2409
+Bardwell-Ferrant House	b	44.956	-93.2667
+Basilica of St. Mary, Catholic	b	44.973	-93.2862
+Batchelder's Block	b	44.2916	-93.2687
+Benjamin Brunson House	b	44.9577	-93.0802
+Bennett-McBride House	b	44.9457	-93.2733
+Berry, Frank A., and Elizabeth, House	b	44.2933	-93.2737
+Blair Flats	b	44.9464	-93.1162
+Blue Earth County Courthouse	b	44.1637	-93.9995
+Bonde Farmhouse	b	44.3524	-93.0798
+Bridge No. 4846 (1)	t	44.3065	-93.959
+Bridge No. 8096	t	44.4641	-93.1538
+Bridge No. 90646	t	44.9118	-93.3392
+Bridge No. L-5573	t	44.1338	-93.2441
+Bridges No. L-5853 and 92247	t	44.9783	-93.1465
+Brinkhaus Saloon Livery Barn	b	44.7873	-93.6007
+Broadway Bridge	t	44.3247	-93.9531
+Brooks, Edward, Sr. and Markell, House	b	44.9464	-93.1986
+Burbank-Livingston-Griggs House	b	44.9411	-93.1184
+Butler Brothers Company	b	44.975	-93.268
+Buzza Company Building	b	44.9509	-93.2924
+C.S.P.S. Hall	b	44.9353	-93.1163
+Cahill School	b	44.9119	-93.3501
+Calhoun Beach Club	b	44.9529	-93.3109
+Calvary Baptist Church	b	44.9555	-93.2801
+Calvary Lutheran Church	b	44.932	-93.2622
+Cameron Transfer and Storage Company Building	b	44.9872	-93.2805
+Cappelen Memorial Bridge	t	44.9647	-93.2214
+Carson H. Cosgrove House	b	44.4589	-93.9159
+Carufel, Louis, and E. LaRose, House	b	44.2869	-93.2756
+Casiville Bullard House	b	44.98	-93.1322
+Cassius Buck House	b	44.2885	-93.2702
+Cathedral of Our Merciful Saviour	b	44.2968	-93.2712
+Cathedral of Our Merciful Saviour and Guild House	b	44.2967	-93.2707
+Cedar Avenue Bridge	t	44.9753	-93.246
+Center Building, Minnesota Hospital for The Insane	b	44.3057	-93.9781
+Central Presbyterian Church	b	44.9501	-93.0959
+Chamber of Commerce	b	44.9776	-93.2638
+Chamber of Commerce Building	b	44.9776	-93.2638
+Chapel of the Good Sheperd	b	44.3015	-93.261
+Charles H. Burwell House	b	44.9415	-93.4479
+Charles J. Martin House	b	44.9678	-93.2963
+Charles Maiser House	b	44.8507	-93.7861
+Charles Schwartz House and Barn	b	44.3934	-93.948
+Charles Thompson Memorial Hall	b	44.95	-93.1777
+Charles W. Schneider House	b	44.9712	-93.0268
+Charles and Grace Parker House	b	44.9152	-93.2911
+Chaska Historical Marker	s	44.7828	-93.6119
+Chicago, Milwaukee, St. Paul and Pacific Depot	b	44.937	-93.3581
+Christiania Lutheran Free Church	b	44.5648	-93.2383
+Church of St. Agnes, Catholic	b	44.9598	-93.1235
+Church of St. Bernard, Catholic	b	44.976	-93.1078
+Church of St. Casimir, Catholic	b	44.9753	-93.0608
+Church of St. Hubertus, Catholic	b	44.8617	-93.5304
+Church of St. Stephen (Catholic)	b	44.9607	-93.2711
+Church of St. Thomas	b	44.5993	-93.8992
+Church of St. Wenceslaus, Catholic	b	44.544	-93.5743
+Church of the Advent	b	44.639	-93.1422
+Church of the Annunciation, Catholic	b	44.5154	-93.287
+Church of the Assumption, Catholic	b	44.9478	-93.0991
+Church of the Holy Communion, Episcopal	b	44.3266	-93.9557
+Church of the Holy Cross, Episcopal	b	44.4257	-93.2039
+Church of the Incarnation and Rectory	b	44.9337	-93.2826
+Cole, Gordon, and Kate D. Turner, House	b	44.2922	-93.2704
+Coliseum Building and Hall	b	44.9487	-93.2327
+Colorado Street Bridge	t	44.9348	-93.0845
+Commerce Building	b	44.945	-93.0934
+Como Park Conservatory	t	44.9821	-93.1513
+Como-Harriet Streetcar Line and Trolley	t	44.933	-93.3084
+Coney Island of the West	s	44.8618	-93.7848
+Congregational Church of Faribault	b	44.2932	-93.2727
+Cormack McCall House	b	44.2945	-93.2552
+Daniel F. Akin House	b	44.6715	-93.1718
+Daniel S. Piper House	b	44.167	-93.2461
+David Luckert House	b	44.9493	-93.1208
+Dayton's Department Store	b	44.9766	-93.2728
+Degree of Honor Protective Association Building	b	44.9451	-93.0924
+Den Svenska Evangeliska Lutherska Christdala Forsamlingen	b	44.4331	-93.3575
+Derham Hall and Our Lady of Victory Chapel, College of St. Catherine	b	44.9257	-93.1842
+District No. 22 School	b	44.6926	-93.7064
+District No. 72 School	b	44.4846	-93.1447
+Dr. John H. Adair House	b	44.0862	-93.2201
+Dr. Oscar Owre House	b	44.9579	-93.3058
+Dr. Ward Beebe House	b	44.9412	-93.1855
+Dr. William W. Mayo House	b	44.4622	-93.915
+Drew H. Lord House	b	44.4575	-93.158
+Dwight H. and Clara M. Watson House	b	44.9337	-93.0863
+E. H. Lewis House	b	44.7843	-93.6043
+Early Shakopee Houses	b	44.7985	-93.5216
+East Lake Branch Library	b	44.9488	-93.229
+Eder-Baer House	b	44.7836	-93.6047
+Edward T. Archibald House	b	44.4261	-93.2044
+Edwin H. Hewitt House	b	44.963	-93.2749
+Edwin S. Drake Farmhouse	b	44.4254	-93.1622
+Eitel Hospital	b	44.9689	-93.2814
+Elbert L. Carpenter House	b	44.9665	-93.284
+Elisha and Lizzie Morse Jr. House	b	44.961	-93.2812
+Elizabeth C. Quinlan House	b	44.9687	-93.2942
+Elysian Public School	b	44.2009	-93.674
+Emil J. Oberhoffer House	b	44.7028	-93.3172
+Emile Amblard Guest House	b	44.8511	-93.7893
+Emily and Stephen Schumacher House	b	44.3277	-93.956
+Episcopal Church of the Transfiguration	b	44.6244	-93.7632
+Episcopal Rectory	b	44.297	-93.2706
+Euclid View Flats	b	44.9539	-93.0665
+Eugene J. Carpenter House	b	44.9664	-93.2832
+Eugene Saint Julien Cox House	b	44.3323	-93.9613
+Excelsior Public School	b	44.9014	-93.5649
+Exchange Bank Building	b	44.6394	-93.1455
+Ezra Abbott House	b	44.0851	-93.2188
+Faribault City Hall	b	44.2926	-93.2704
+Faribault Furniture Company	b	44.2952	-93.2673
+Faribault Viaduct	t	44.2907	-93.2669
+Faribault Water Works	b	44.2982	-93.2821
+Faribault Woolen Mill Company	b	44.3088	-93.2728
+Farmer Seed and Nursery Company	b	44.2948	-93.2816
+Farmers Union Central Exchange Second Headquarters Building	b	44.9085	-93.0503
+Farmers Union Grain Terminal Association Headquarters	b	44.9913	-93.1684
+Farmers and Mechanics Savings Bank	b	44.9776	-93.2701
+Farmers and Mechanics Savings Bank	b	44.9787	-93.2678
+Finch, Vanslyck and McConville Dry Goods Company Building	b	44.9498	-93.0872
+Fire Station No. 19	b	44.9762	-93.2265
+Fire Station No. 19	b	44.9195	-93.1666
+First Baptist Church of St. Paul	b	44.9528	-93.09
+First Church of Christ Scientist	b	44.9683	-93.2663
+First Congregational Church	b	44.9852	-93.243
+First National Bank	b	44.5431	-93.5767
+First National Bank, Soo Line Building	b	44.978	-93.2691
+Fitzpatrick Building	b	44.9479	-93.0971
+Flour Exchange Building	b	44.9788	-93.2656
+Floyd B. Olson House	b	44.9145	-93.3042
+Fort Snelling-Mendota Bridge	t	44.8881	-93.1789
+Foshay Tower	b	44.9745	-93.2714
+Foss and Wells House	b	44.6565	-93.6266
+Fowler Methodist Episcopal Church	b	44.9625	-93.2927
+Franklin Branch Library	b	44.963	-93.2558
+Frederick A. Donahower House	b	44.3201	-93.9608
+Frederick E. DuToit House	b	44.7838	-93.6062
+Frederick Greiner House	b	44.7871	-93.597
+Frederick Spangenberg House	b	44.9302	-93.1944
+Frieda and Henry J. Neils House	b	44.9583	-93.3176
+Geldner Sawmill	t	44.2752	-93.7483
+George R. Newell House	b	44.9649	-93.2801
+George W. Baird House	b	44.9128	-93.337
+George W. Taylor House	b	44.4605	-93.9138
+George W. Wentworth House	b	44.8987	-93.072
+George W. and Nancy B. Van Dusen House	b	44.9639	-93.2798
+German Evangelical Salem Church	b	44.4854	-93.7881
+Germania Bank Building	b	44.9453	-93.0945
+Gethsemane Episcopal Church	b	44.9723	-93.2681
+Gideon H. Pond House	b	44.8123	-93.2716
+Giesen-Hauser House	s	44.9509	-93.0671
+Girls' Dormitory Administration Building Minnesota School for the Deaf	b	44.3064	-93.2597
+Glen Lake Children's Camp	b	44.8875	-93.4679
+Goodsell Observatory, Carleton College	b	44.4618	-93.1527
+Grace Evangelical Lutheran Church	b	44.9728	-93.2307
+Grain Belt Beer Sign	o	44.9861	-93.2635
+Great Northern Implement Company	b	44.9771	-93.2596
+Great Northern Railroad Depot	b	44.9684	-93.5178
+H. Alden Smith House	b	44.9727	-93.281
+Hamline Methodist Episcopal Church	b	44.9657	-93.1649
+Hamm Building	b	44.9465	-93.0963
+Harriet Island Pavilion	b	44.9379	-93.1081
+Harry F. Legg House	b	44.9669	-93.2647
+Harry W. Jones House	b	44.9103	-93.2776
+Hauge Lutheran Church	b	44.2555	-93.0217
+Heman Gibbs Farmstead	b	44.9923	-93.1885
+Hendrik and Marrigje (Marri) Oskam House	b	44.8783	-93.3893
+Hennepin Theatre	b	44.9767	-93.2777
+Henry A. Swift House	b	44.3194	-93.9616
+Henry H. Sibley House	b	44.8879	-93.1659
+Henry Hale Memorial Library, Hamline Branch	b	44.9759	-93.1661
+Herald Block	b	44.7847	-93.6017
+Herman Schroeder House and Livery	b	44.801	-93.518
+Highland Park Tower	t	44.9189	-93.1654
+Hilltop Hall	b	44.4401	-93.5814
+Hinkle-Murphy House	b	44.97	-93.2658
+Hoffman Apiaries	b	44.1679	-93.6737
+Holman Field Administration Building	b	44.9419	-93.0649
+Holmes Street Bridge	t	44.7998	-93.527
+Holz Family Farmstead	b	44.788	-93.1156
+Hooper-Bowler-Hillstrom House	b	44.6267	-93.7656
+Hope Engine Company No. 3	b	44.9411	-93.108
+Horace Hills Irvine House	b	44.9411	-93.1428
+Horatio P. Van Cleve House	b	44.9861	-93.2458
+Hospital, State School for the Feeble Minded	b	44.2823	-93.2581
+Hotel Broz	b	44.543	-93.58
+Hudson Wilson House	b	44.2915	-93.2702
+Indian Mounds Park Mound Group	s	44.9477	-93.0567
+Intercity Bridge	t	44.9178	-93.2041
+Interlachen Bridge	t	44.9313	-93.3088
+J. Carsten and Magaretha Harms Farmhouse	b	44.7522	-93.8067
+J.I. Case Building	b	44.9773	-93.2585
+Jacob Hebeisen Hardware Store	b	44.7329	-93.9676
+Janesville Free Public Library	b	44.1176	-93.7078
+Johann Schimmelpfennig Farmstead	b	44.7775	-93.8777
+John A. Johnson House	b	44.3297	-93.9544
+John C. Nutting House	b	44.4577	-93.1563
+John G. and Minnie Gluek House and Carriage House	b	44.9577	-93.2902
+John Gottlieb Pfeiffer House	b	44.3015	-93.2729
+John Hutchinson House	b	44.2918	-93.3359
+John Knotz House	b	44.7681	-93.7812
+John Lohmar House	b	44.9946	-93.292
+John M. Armstrong House	b	44.9459	-93.103
+John N. and Elizabeth Taylor Clinton Cottrell House	b	44.2911	-93.2711
+John R. Andrews House	b	44.2851	-93.9095
+John R. Cummins Farmhouse	b	44.8299	-93.4491
+John Rinshed House	b	44.3823	-93.9479
+John W. Aughenbaugh House	b	44.0791	-93.4949
+Johnston Hall, Seabury Divinity School	b	44.289	-93.2571
+Jonathan Taylor Grimes House	b	44.9223	-93.3319
+Jonathon L. and Elizabeth H. Wadsworth Noyes House	b	44.2916	-93.2698
+Jordan Brewery Ruins	b	44.6633	-93.6255
+Julius A. Coller House	b	44.803	-93.5246
+Justus Ramsey Stone House	b	44.9427	-93.1043
+Kasota Township Hall	b	44.2924	-93.9652
+Kasota Village Hall	b	44.2914	-93.9669
+Krank Manufacturing Company	b	44.957	-93.1795
+Lake Harriet Methodist Episcopal Church	b	44.9231	-93.3147
+Lake Street Sash and Door Company	b	44.9297	-93.2248
+Laketown Moravian Brethren's Church	b	44.8688	-93.6775
+Lakewood Cemetery Memorial Chapel	b	44.9363	-93.2991
+Lauer Flats	b	44.9342	-93.1154
+Laura Baker School	b	44.4573	-93.1473
+Laurel Apartments	b	44.9742	-93.2845
+Le Sueur County Courthouse and Jail	b	44.3883	-93.7322
+Le Sueur Public School	b	44.4596	-93.9091
+Lena O. Smith House	b	44.9318	-93.2682
+Lincoln Bank Building	b	44.9794	-93.2762
+Linden Hills Branch Library	b	44.9249	-93.3164
+Little Sisters of the Poor Home for the Aged	b	44.9989	-93.2654
+Lock and Dam No. 2	s	44.956	-93.2092
+Long Meadow Bridge	t	44.832	-93.2421
+Lonsdale Public School	b	44.4787	-93.4305
+Loren L. Chadwick Cottages	b	44.9304	-93.314
+Lumber Exchange Building	b	44.9799	-93.2719
+Luther Memorial Church	b	44.8947	-93.0532
+M. P. Holman House	b	44.2915	-93.2727
+MINNEHAHA (steamboat)	t	44.9031	-93.5747
+Malcolm Willey House	b	44.9611	-93.2084
+Manhattan Building	b	44.9474	-93.0902
+Masonic Temple	b	44.9793	-93.2735
+Maternity Hospital	b	44.9803	-93.3215
+McLeod and Smith Inc. Headquarters	b	44.9909	-93.2512
+Mendota Historic District	b	44.8887	-93.1682
+Mendota Road Bridge	t	44.9253	-93.1115
+Merchants National Bank	b	44.9483	-93.0892
+Methodist Episcopal Church	b	44.384	-93.9479
+Mickey's Diner	b	44.9474	-93.0981
+Minneapolis Armory	b	44.9751	-93.2635
+Minneapolis City Hall-Hennepin County Courthose	b	44.9773	-93.2653
+Minneapolis Fire Department Repair Shop	b	44.9887	-93.2575
+Minneapolis Public Library, North Branch	b	44.9984	-93.2935
+Minneapolis St. Paul Rochester & Dubuque Electric Traction Company Depot	b	44.7225	-93.2986
+Minneapolis YMCA Central Building	b	44.976	-93.2752
+Minnehaha Grange Hall	b	44.912	-93.3501
+Minnesota Boat Club Boathouse on Raspberry Island	b	44.942	-93.0917
+Minnesota Building	b	44.9393	-93.1003
+Minnesota Historical Society Building	b	44.9546	-93.1001
+Minnesota Linseed Oil Company	b	44.9761	-93.2544
+Minnesota Milk Company Building	b	44.9575	-93.1161
+Minnesota Mutual Life Insurance Company Building	b	44.9482	-93.1011
+Minnesota State Capitol	b	44.9553	-93.1019
+Minnetonka Beach Water Tower	t	44.9402	-93.5837
+Minnetonka Town Hall	b	44.9378	-93.4478
+Mock Cigar Factory and House	b	44.8507	-93.7867
+Moline, Milburn and Stoddard Company	b	44.9834	-93.2746
+Morristown Feed Mill	b	44.2412	-93.4405
+Mudbaden Sulphur Springs Company	b	44.6935	-93.6159
+Needham-Hayes House	b	44.3824	-93.9439
+Nerstrand City Hall	b	44.3416	-93.0681
+New Main, Augsburg Seminary	b	44.9657	-93.2419
+New Market Hotel and Store	b	44.5733	-93.3523
+Nicollet County Bank	b	44.3244	-93.9571
+Nicollet County Courthouse and Jail	b	44.3218	-93.9582
+Nicollet House Hotel	b	44.3253	-93.9565
+Noerenberg Estate Barn	b	44.9548	-93.5943
+Northern Federal Building	b	44.9464	-93.095
+Northstar Center	b	44.9765	-93.2697
+Northwestern Knitting Company Factory	b	44.9804	-93.2886
+Northwestern National Life Insurance Company Home Office	b	44.9699	-93.2858
+Norway Lutheran Church	b	44.9849	-93.1958
+Norwegian Evangelical Lutheran Church	b	44.956	-93.1043
+Norwood Methodist Episcopal Church	b	44.7699	-93.9278
+Noyes Hall, State School for the Deaf	b	44.2968	-93.2614
+O'Donnell Shoe Company Building	b	44.9544	-93.0917
+Ogden Apartment Hotel	b	44.9728	-93.2774
+Oheyawahe-Pilot Knob	s	44.8767	-93.1692
+Olaf Lee House	b	44.9697	-93.0804
+Old Federal Courts Building	b	44.9454	-93.0969
+Old Main, Gustavus Adolphus College	b	44.3229	-93.9705
+Old Main, Macalester College	b	44.9387	-93.1685
+Old Main, St. Olaf College	b	44.4596	-93.1801
+Osborn Building	b	44.9462	-93.0943
+Osmund Osmundson House	b	44.3439	-93.0649
+Ottawa Township Hall	b	44.3834	-93.9463
+Owatonna City and Firemen's Hall	b	44.0836	-93.2264
+Owatonna Free Public Library	b	44.0855	-93.223
+Paul Mohrbacher House	b	44.7697	-93.7812
+Payne Avenue State Bank	b	44.9724	-93.0741
+Peavey Plaza	s	44.9742	-93.2758
+Pence Automobile Company Building	b	44.9772	-93.2761
+Peter Gideon Farmhouse	b	44.9042	-93.592
+Phelps Library, Shattuck School	b	44.3027	-93.2623
+Phi Gamma Delta Fraternity House	b	44.9811	-93.2394
+Philip Guettler House	b	44.7688	-93.7793
+Philo C. Bailey House	b	44.0787	-93.503
+Pierce and Walter Butler House	b	44.9418	-93.1571
+Pilgrim Baptist Church	b	44.9527	-93.1307
+Pioneer and Endicott Buildings	b	44.9472	-93.0897
+Plymouth Building	b	44.9807	-93.2731
+Prospect Park Water Tower and Tower Hill Park	s	44.9688	-93.2129
+Queene Avenue Bridge	t	44.9244	-93.3113
+Rand Tower	b	44.9821	-93.276
+Rau/Strong House	b	44.9294	-93.0845
+Reuben Freeman House	b	44.8174	-93.0232
+Reverend James Dobbin House	b	44.3114	-93.2642
+Rice County Courthouse and Jail	b	44.2939	-93.2717
+Riley Lucas Bartholomew House	b	44.8772	-93.2884
+Riverside Hangar	b	44.9434	-93.0614
+Riverview Branch Library	b	44.93	-93.0847
+Robert Street Bridge	t	44.9447	-93.0882
+Rochat-Louise-Sauerwein Block	b	44.9337	-93.1059
+Rock Island Depot	b	44.2941	-93.2653
+Roosevelt Branch Library	b	44.9269	-93.2293
+Roscoe P. Ward House	b	44.0772	-93.4965
+Roselawn Chapel and Administration Building	b	44.9923	-93.1357
+Salvation Army Women's Home and Hospital	b	44.9779	-93.1629
+Sam S. Shubert Theatre	b	44.9796	-93.2733
+Sam S. Shubert Theatre and Shubert Building	b	44.9509	-93.0974
+Sarah and Thomas Montogomery House	b	44.3254	-93.964
+Schmid Farmhouse Ruin	s	44.8969	-93.6705
+Schornstein Grocery and Saloon	b	44.9534	-93.0666
+Sciver Block Building	b	44.456	-93.1606
+Scoville Memorial Library, Carleton College	b	44.4599	-93.1558
+Sears, Roebuck and Company Mail-Order Warehouse and Retail Store	b	44.9493	-93.2611
+Seha Sorghum Mill	b	44.1937	-93.6494
+Serbian Home	b	44.8848	-93.0376
+Seventh Street Improvement Arches	t	44.9565	-93.0773
+Shattuck Historic District	b	44.3015	-93.2609
+Shumway Hall and Morgan Refectory, Shattuck School	b	44.3025	-93.2601
+Sibley County Courthouse, 1879	b	44.5284	-93.9095
+Simons Building and Livery Barn	b	44.7858	-93.6019
+Skinner Memorial Chapel, Carleton College	b	44.4601	-93.1545
+Smith-Cosgrove House	b	44.4595	-93.9172
+Sound 80	b	44.957	-93.2327
+St. Agatha's Conservatory of Music and Arts	b	44.9493	-93.0964
+St. Anthony Park Branch Library	b	44.9799	-93.1925
+St. Joseph's Academy	b	44.949	-93.1153
+St. Joseph's Hospital Nurses Home	b	44.9513	-93.0851
+St. Mary's Church of the Purification, Catholic	b	44.72	-93.5413
+St. Mary's Hall	b	44.2954	-93.2631
+St. Matthew's School	b	44.9312	-93.0856
+St. Paul Cathedral, Catholic	b	44.947	-93.109
+St. Paul City Hall and Ramsey County Courthouse	b	44.9443	-93.0936
+St. Paul Municipal Grain Terminal	t	44.9408	-93.1001
+St. Paul Public/James J. Hill Reference Library	b	44.9439	-93.0969
+St. Paul Union Depot	b	44.9509	-93.0812
+St. Paul Union Depot	b	44.9475	-93.0859
+St. Paul Women's City Club	b	44.9438	-93.0948
+St. Peter Armory	b	44.3224	-93.958
+St. Peter Carnegie Library	b	44.3224	-93.9581
+St. Peter Central School	b	44.3255	-93.9619
+St. Stefan's Romanian Orthodox Church	b	44.8955	-93.0391
+Station 13 Minneapolis Fire Department	b	44.9271	-93.2467
+Station 28 Minneapolis Fire Department	b	44.9248	-93.3135
+Steele County Courthouse	b	44.0835	-93.2238
+Steensland Library, St. Olaf College	b	44.4596	-93.1807
+Stewart Memorial Presbyterian Church	b	44.9451	-93.2758
+Stockyards Exchange	b	44.8911	-93.0336
+Strunk-Nyssen House	b	44.7886	-93.5573
+Strutwear Knitting Company Building	b	44.9716	-93.2572
+Summer Branch Library	b	44.9849	-93.2947
+Superior Packing Company Plant	b	44.9598	-93.1915
+Swan Turnblad House	b	44.9551	-93.266
+Swinford Townhouses and Apartments	b	44.9752	-93.282
+The Woman’s Club of Minneapolis	b	44.9678	-93.2848
+Theodore Wirth House, Administration Building	b	44.9312	-93.292
+Theopold Mercantile Co. Wholesale Grocery Building	b	44.2937	-93.2664
+Thirty-sixth Street Branch Library	b	44.9373	-93.2706
+Thomas Bridget Shanahan McMahon House	b	44.2902	-93.2587
+Thomas McCall House	b	44.289	-93.2747
+Thomas Scott Buckham Memorial Library	b	44.2899	-93.268
+Thompson Flats	b	44.9723	-93.2858
+Thompson Summer House	b	44.9389	-93.6
+Tifereth B' nai Jacob Synagogue-First Church of God in Christ	b	44.9868	-93.3012
+Timothy J. McCarthy Building	b	44.2937	-93.2695
+Traverse des Sioux	s	44.3536	-93.9489
+Trinity Chapel, Episcopal	b	44.3823	-93.9479
+Triune Masonic Temple	b	44.9493	-93.1802
+Trondhjem Norwegian Lutheran Church	b	44.4642	-93.4025
+Twin City Rapid Transit Company Steam Power Plant	t	44.9808	-93.2493
+Union Hotel	b	44.218	-93.5674
+Union Presbyterian Church	b	44.3208	-93.9623
+United Church Seminary	b	44.9847	-93.1966
+United States Bedding Company	b	44.9579	-93.191
+United States Post Office	b	44.983	-93.2646
+United States Post Office and Custom House	b	44.947	-93.087
+University Hall-Old Main, Hamline University	b	44.9653	-93.1657
+Valley Grove	b	44.3615	-93.1009
+Vienna and Earl Apartment Buildings	b	44.9431	-93.1292
+Vincent and Elizabeth Lieb House	b	44.2881	-93.2744
+W. J. Armstrong Company Wholesale Grocers	b	44.0765	-93.5091
+W. Roby Allen Oral Home School	b	44.2865	-93.2593
+Waconia City Hall	b	44.8491	-93.7866
+Walker Branch Library	b	44.9499	-93.298
+Walsh Building	b	44.9509	-93.0906
+Waseca County Courthouse	b	44.0798	-93.5078
+Washburn A Mill	b	44.9847	-93.2683
+Washburn Park Water Tower	t	44.9107	-93.2842
+Waterford Bridge	t	44.4874	-93.1285
+Wayzata Section House	b	44.9682	-93.5103
+Wencl Kajer Farmstead	b	44.5748	-93.3922
+Wendelin Grimm Farmstead	s	44.8881	-93.7201
+Wesley Methodist Episcopal Church	b	44.9696	-93.2761
+West Main Street Houses	b	44.8504	-93.7931
+West Union	b	44.7162	-93.7691
+Westerman Lumber Office and House	b	44.4376	-93.5807
+Westminster Presbyterian Church	b	44.9716	-93.2758
+White Castle Building No. 8	b	44.9433	-93.2885
+Wiliam Martin House	b	44.428	-93.2042
+William Gray Purcell House	b	44.9593	-93.3007
+William R. Wolf House	b	44.0781	-93.5005
+William and Catherine Davern Farm House	b	44.9059	-93.173
+Willis Hall, Carleton College	b	44.4606	-93.156
+Winter Saloon	b	44.7672	-93.9278
+Woodbury Fisk House	b	44.9864	-93.2481
+Woodland Park Baptist Church	b	44.9447	-93.1362
+Young America City Hall	b	44.7818	-93.9128
+Zieglers Ford Bridge	t	44.0291	-93.9934
+Zinsmaster Baking Company Building	b	44.95	-93.2658
+Zoar Moravian Church	b	44.8186	-93.7308

@@ -1,0 +1,49 @@
+Carver Courts LA-4	d	30.2548	-93.1944
+Clark Courts LA-4-3	d	30.2599	-93.1927
+DeRidder Commercial Historic District	d	30.8476	-93.2862
+Navy Park Historic District	d	30.1081	-93.7326
+Ryan Street Historic District	d	30.2301	-93.2168
+Seward Plantation	d	30.8527	-93.7535
+1937 Iowa High School	b	30.2373	-93.012
+603 Pujo Street	b	30.2308	-93.2119
+Addie L. and A.T. Odom Homestead	b	30.9715	-93.7066
+All Saints Episcopal Church	b	30.4489	-93.4366
+Beauregard Parish Courthouse	b	30.8463	-93.2872
+Beauregard Parish Jail	b	30.8463	-93.2891
+Beauregard Parish Training School	b	30.8427	-93.2725
+Blake-Beaty-Orton House	b	30.919	-93.9997
+Burks House	b	30.7544	-93.5409
+Calcasieu Marine Bank	b	30.2281	-93.2173
+Calcasieu Parish Courthouse	b	30.2261	-93.2184
+Cash Grocery and Sales Company Warehouse	b	30.2291	-93.2145
+Cathedral of the Immaculate Conception	b	30.2265	-93.2169
+Charleston Hotel	b	30.2292	-93.2172
+Cow Bayou Swing Bridge	t	30.0481	-93.8201
+DeQuincy Colored High School Gym	b	30.4454	-93.4263
+DeRidder USO Building	b	30.8407	-93.2884
+Deweyville Swing Bridge	t	30.3058	-93.7433
+Episcopal Church of the Good Shepherd	b	30.2307	-93.2097
+First Street School	b	30.8481	-93.2899
+First United Methodist Church	b	30.8486	-93.2892
+Hudson River Lumber Company General Manager's House	b	30.8447	-93.2867
+Jackson House	b	30.4368	-93.4328
+Jasper County Courthouse	b	30.9215	-93.9994
+Joseph and Annie Lucas House	b	30.0954	-93.7402
+Kansas City Southern Depot	b	30.452	-93.4459
+Lutcher Memorial Church Building	b	30.0935	-93.738
+Lyons House	b	30.1892	-93.5813
+McNeese State University Auditorium	b	30.18	-93.2193
+Muller's Department Store	b	30.231	-93.2169
+Muller's Department Store	b	30.231	-93.2163
+Newton County Courthouse	b	30.8478	-93.76
+Noble Building	b	30.2276	-93.2167
+Old Lake Charles City Hall	b	30.226	-93.2171
+Shady Grove School and Community Building	b	30.8059	-93.1758
+Sills House	b	30.8459	-93.2888
+Sims House	b	30.0898	-93.7384
+Talbert, Pierson Grave Shelters	t	30.8903	-93.0504
+Toy House	b	30.8459	-93.2882
+Turner-White-McGee House	b	30.8048	-93.9144
+W. H. Stark House	b	30.0929	-93.7353
+Waters Pierce Oil Company Stable Building	b	30.2265	-93.2196
+West Log House	b	30.5535	-93.7524

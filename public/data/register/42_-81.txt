@@ -1,0 +1,38 @@
+Girard Commercial Historic District	d	42.0008	-80.3179
+Lawrence Park Historic District	d	42.206	-80.0166
+Lovell Manufacturing Company	d	42.1237	-80.0785
+Mercyhurst College	d	42.1048	-80.0542
+West 21st Street Historic District	d	42.1147	-80.0801
+West Park Place	d	42.1316	-80.0865
+West Sixth Street Historic District	d	42.1272	-80.0917
+Boston Store	b	42.1273	-80.0853
+C.F. Adams Building	b	42.13	-80.0835
+Cashier's House	b	42.13	-80.0858
+Cashiers House and Coach House	b	42.1322	-80.0858
+Charles Manning Reed Mansion	b	42.129	-80.0873
+Dickson Tavern	b	42.1346	-80.0875
+Erie Armory	b	42.1325	-80.0777
+Erie Federal Courthouse and Post Office	b	42.1295	-80.0844
+Erie Land Lighthouse	b	42.1437	-80.0629
+Erie Masonic Temple	b	42.1272	-80.0852
+Federal Row	b	42.1316	-80.0826
+Jackson Koehler Eagle Brewery	b	42.1153	-80.0721
+John Hill House	b	42.1277	-80.0902
+Main Library	b	42.129	-80.0837
+Manchester School No. 3	b	42.0352	-80.1359
+Mayer Building	b	42.1209	-80.0791
+Modern Tool Company	b	42.1323	-80.0893
+Nicholson House and Inn	b	42.0705	-80.1846
+Old Customshouse	b	42.1301	-80.0859
+Park Dinor	b	42.1504	-80.0141
+Pierre S. V. Hamot House	b	42.1323	-80.086
+Presque Isle Light	b	42.1658	-80.1154
+Qhandlery Corner	b	42.1314	-80.0864
+Sturgeon House	b	42.0284	-80.254
+Thayer, Thompson House	b	42.122	-80.0973
+The Weber House	b	42.1207	-80.119
+U.S.S. NIAGARA	t	42.1353	-80.0895
+Villa Maria Academy	b	42.1204	-80.1009
+Warner Theater	b	42.1269	-80.0848
+Watson-Curtze Mansion	b	42.1265	-80.0931
+Wright’s Block	b	42.1307	-80.0858

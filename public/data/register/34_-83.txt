@@ -1,0 +1,274 @@
+Armistead Burt House	B	34.1812	-82.3829
+Fort Hill	B	34.6778	-82.8391
+Ninety Six National Historic Site	D	34.1556	-82.0174
+Parker High School Auditorium	B	34.8593	-82.4154
+Abbeville Historic District	d	34.179	-82.3838
+Abbeville Historic District	d	34.1842	-82.3788
+Abbeville Historic District	d	34.1832	-82.3887
+Anderson College Historic District	d	34.5139	-82.6385
+Anderson Downtown Historic District	d	34.5009	-82.6504
+Anderson Downtown Historic District	d	34.5046	-82.6499
+Anderson Historic District	d	34.5013	-82.648
+Apalache Mill	d	34.9668	-82.2091
+Arial Mill	d	34.8434	-82.6415
+Benson Street, Forest Avenue Residential Historic District	d	34.349	-82.9316
+Cedar Springs Historic District	d	34.0811	-82.3024
+Clemson University Historic District I	d	34.6802	-82.8344
+Clemson University Historic District II	d	34.678	-82.8388
+Col. Elias Earle Historic District	d	34.8635	-82.4022
+Dunean Mill Historic District	d	34.8268	-82.4224
+Easley Mill	d	34.8232	-82.6072
+East Park Historic District	d	34.8592	-82.392
+Elberton Commercial Historic District	d	34.1098	-82.8667
+Elberton Commercial Historic District	d	34.1101	-82.8679
+Elberton Residential Historic District	d	34.1076	-82.8658
+Erskine College-Due West Historic District	d	34.3304	-82.3892
+Forest Avenue Historic District	d	34.1128	-82.876
+Franklin Street, College Avenue Residential Historic District	d	34.3532	-82.929
+Gray Court Downtown Historic District	d	34.6075	-82.1141
+Greer Downtown Historic District	d	34.9379	-82.2292
+Greer Mill	d	34.935	-82.2385
+Hampton-Pinckney Historic District	d	34.8565	-82.4057
+Hampton-Pinckney Historic District Extension	d	34.857	-82.4058
+Hartwell Commercial Historic District	d	34.3528	-82.9326
+Hurricane Tavern	d	34.8024	-82.1245
+James M. Davis House	d	34.8624	-82.2248
+Judson Mill	d	34.8368	-82.427
+Laurens Historic District	d	34.4989	-82.0188
+McPhail Angus Farm	d	34.5571	-82.9461
+Mount Carmel Historic District	d	34.0096	-82.508
+Newry Historic District	d	34.7263	-82.9075
+North Anderson Historic District	d	34.5221	-82.6621
+Old Cokesbury and Masonic Female College and Conference School	d	34.2823	-82.2287
+Owings Historic District	d	34.6313	-82.1337
+Paris Mountain State Park Historic District	d	34.9424	-82.39
+Pelzer Manufacturing Company and Mill Village Historic District	d	34.6452	-82.4603
+Pendleton Cotton Mill	d	34.6464	-82.7784
+Pendleton Historic District	d	34.6568	-82.8118
+Pettigru Street Historic District	d	34.8505	-82.3886
+Ram Cat Alley Historic District	d	34.6853	-82.9521
+Reedy River Industrial District	d	34.8472	-82.4014
+Seneca Historic District	d	34.6846	-82.9578
+South Harper Historic District	d	34.4929	-82.0156
+Startex Finishing Company	d	34.9277	-82.0981
+Tullyton	d	34.6068	-82.2322
+West End Commercial Historic District	d	34.8446	-82.4042
+Witham Cotton Mills Village Historic District	d	34.3508	-82.9359
+Woodside Cotton Mill Village Historic District	d	34.8569	-82.3469
+Abbeville County Courthouse	b	34.1777	-82.3782
+Abbeville County Training School	b	34.1818	-82.3695
+Abbeville Opera House	b	34.1779	-82.3782
+Adams, Matheson House	b	34.3517	-82.9407
+Albright, Dukes House	b	34.4905	-82.0178
+Alexander Stephens Skelton House	b	34.3486	-82.9423
+Alexander-Cleveland House	b	34.1874	-82.7368
+Alexander-Hill House	b	34.7968	-82.9302
+Allen Dial House	b	34.4769	-82.1013
+Allen Temple A.M.E. Church	b	34.8416	-82.409
+Allie M. Best House	b	34.3508	-82.9415
+American Cigar Factory	b	34.8485	-82.3988
+Anderson's Mill	b	34.8832	-82.0115
+Archibald Mewborn House	b	34.2454	-82.957
+Arthur Barnwell House	b	34.8551	-82.2279
+Asa Chandler House	b	34.0963	-82.8446
+Ashtabula	b	34.6789	-82.7568
+Augustus Belton and Margaret Wheeler Groce House	b	34.9516	-82.121
+Ball Williams Copeland House	b	34.5003	-82.0247
+Barratt House	b	34.111	-82.1279
+Belton Depot	b	34.5225	-82.4947
+Belton Standpipe	t	34.5226	-82.4916
+Beth Israel Synagogue	b	34.858	-82.3979
+Boone, Douthit House	b	34.606	-82.7304
+Borden Ice Cream Factory	b	34.8546	-82.4094
+Brandon Mill	b	34.8443	-82.432
+Broad Margin	b	34.8732	-82.3905
+Brushy Creek	b	34.81	-82.3919
+Burdette Building	b	34.7376	-82.2551
+Burdette Building	b	34.7375	-82.255
+C. Granville Wyche House	b	34.8129	-82.384
+Caldwell-Johnson-Morris Cottage	b	34.4987	-82.647
+Calhoun Mill	b	34.0348	-82.4753
+Cannon Building	b	34.6937	-82.1995
+Carolina Supply Company	b	34.8488	-82.4012
+Central High School	b	34.7228	-82.7809
+Central Roller Mills	b	34.7266	-82.7847
+Chamber of Commerce Building	b	34.8483	-82.3999
+Chamberlain-Kay House	b	34.5239	-82.4911
+Chandler, Linder House	b	34.3555	-82.9353
+Charles H. Duckett House	b	34.4963	-82.0282
+Charles I. Kidd House	b	34.3536	-82.9362
+Charlton Hall Plantation House	b	34.4945	-82.1683
+Christ Church (Episcopal) and Churchyard	b	34.8509	-82.3942
+Clemson College Sheep Barn	b	34.6768	-82.8303
+Cureton-Huff House	b	34.6933	-82.334
+Davenport Apartments	b	34.8493	-82.3953
+Davenport House	b	34.9362	-82.2268
+Denver Downs Farmstead	b	34.5807	-82.7257
+Donalds Grange No. 497	b	34.3684	-82.3517
+Dove Creek Baptist Church	b	34.0724	-82.9514
+Downtown Baptist Church	b	34.8527	-82.4024
+Dr. Owen Meredith House	b	34.345	-82.9255
+Dr. Samuel Marshall Orr House	b	34.5001	-82.6607
+Dr. William Claudius Irby House	b	34.4941	-82.0182
+E.W. Montgomery Cotton Warehouse	b	34.8356	-82.4136
+Earle R. Taylor House and Peach Packing Shed	b	34.9496	-82.2619
+Earle Town House	b	34.8636	-82.4064
+Easley High School Auditorium	b	34.83	-82.6
+Edgewood School	b	34.1786	-82.02
+Elbert County Courthouse	b	34.1101	-82.8688
+Elberton Depot	b	34.1133	-82.8663
+Ellison Flour Mill	b	34.693	-82.2014
+Emory Edward Satterfield House	b	34.3542	-82.9385
+F.W. Welborn House	b	34.6977	-82.2027
+Fairview Presbyterian Church	b	34.6438	-82.2513
+Faith Cabin Library at Anderson County Training School	b	34.654	-82.7876
+Faith Cabin Library at Seneca Junior College	b	34.6822	-82.8615
+First National Bank	b	34.8494	-82.4108
+First Presbyterian Church of Woodruff	b	34.7387	-82.0405
+Fountain Fox Beattie House	b	34.8528	-82.3943
+Fountain Inn High School	b	34.6961	-82.2039
+Fountain Inn Principal's House and Teacherage	b	34.6982	-82.1924
+Franklin Light and Power Company Steam Generating Station	s	34.3556	-82.9459
+Gilfillin and Houston Building	b	34.8502	-82.3966
+Gilreath's Mill	b	34.9731	-82.2788
+Gray Court, Owings School	b	34.62	-82.123
+Greenville County Courthouse	b	34.8488	-82.4003
+Greenville Elks Lodge	b	34.852	-82.3975
+Greenville Gas and Electric Light Company	b	34.8464	-82.3962
+Greenville Pepsi-Cola Bottling Plant	b	34.8758	-82.405
+Greenville Presbyterian Church	b	34.3475	-82.3039
+Greer Depot	b	34.9363	-82.2258
+Greer Post Office	b	34.9374	-82.3267
+Griffin, Christopher House	b	34.8852	-82.708
+H. E. Fortson House	b	34.3586	-82.9281
+Hagood Mill	b	34.9271	-82.722
+Hagood, Mauldin House	b	34.8853	-82.7054
+Hanover House	b	34.6766	-82.8309
+Harbison College President's Home	b	34.1959	-82.3846
+Hart County Jail	b	34.3549	-82.9333
+Hartwell City School	b	34.3496	-82.9288
+Hartwell Methodist Episcopal Church, South	b	34.3528	-82.9356
+Hester Store	b	34.8985	-82.5361
+Holly Springs School	b	34.5782	-82.3968
+Hopkins Farm	b	34.6591	-82.3088
+Horton, Vickery House	b	34.3579	-82.9308
+Hugh Aiken House	b	34.8767	-82.3904
+Imperial Hotel	b	34.8514	-82.4019
+Irby-Henderson-Todd House	b	34.4913	-82.031
+Isaqueena	b	34.8621	-82.3733
+J. Warren Smith House	b	34.7859	-82.6961
+J. Wesley Brooks House	b	34.1385	-82.1299
+J.C. Stribling Barn	b	34.6687	-82.7958
+Jackson Morrison House	b	34.3624	-82.9246
+James A. Fulmer House	b	34.6954	-82.202
+James C. Self House	b	34.1941	-82.1814
+James Dunklin House	b	34.4979	-82.0232
+John Calvin Owings House	b	34.494	-82.0284
+John Roland Temple House	b	34.3501	-82.9412
+John Underwood House	b	34.3425	-82.9393
+John Wesley Methodist Episcopal Church	b	34.8479	-82.3986
+Josiah Kilgore House	b	34.8551	-82.3918
+Kendrick, Matheson House	b	34.3489	-82.9422
+Kennedy Street School	b	34.4983	-82.6426
+Kinard House	b	34.1735	-82.0294
+Lander College Old Main Building	b	34.1985	-82.1644
+Lanneau-Norwood House	b	34.833	-82.3926
+Laurens County Courthouse	b	34.4957	-82.0165
+Laurens Historic District	b	34.4942	-82.0276
+Lawrence L. Richardson House	b	34.7318	-82.2558
+Liberty Colored High School	b	34.7898	-82.6897
+Lindsay Cemetery	s	34.3003	-82.416
+Louie James House	b	34.9405	-82.2346
+Lower Long Cane Associate Reformed Presbyterian Church	b	34.0162	-82.3491
+Lyde Irby Darlington House	b	34.495	-82.018
+Magnolia Cemetery	s	34.1912	-82.1543
+McBee Methodist Church	b	34.7668	-82.3526
+McBride's Office Supply	b	34.8689	-82.3752
+McCurry, Kidd House	b	34.3548	-82.9398
+McDowell House	b	34.6977	-82.2048
+McMakin's Tavern	b	34.9733	-82.1517
+McMullan, Vickery Farm	b	34.3609	-82.929
+Meyer Saul House	b	34.3554	-82.9357
+Mills Mill	b	34.8278	-82.4105
+Monaghan Mill	b	34.8671	-82.4241
+Moore-Kinard House	b	34.0885	-82.0426
+Morgan House	b	34.7223	-82.7803
+Mt. Pisgah A.M.E. Church	b	34.1915	-82.1532
+New Hope Farm	b	34.9398	-82.072
+Nicholls-Crook House	b	34.7826	-82.0225
+Nickels-Milam House	b	34.4265	-82.0048
+Obediah Shirley House	b	34.452	-82.4137
+Octagon House	b	34.4993	-82.0012
+Old Greenwood Cemetery	s	34.1975	-82.1531
+Old Greenwood High School	b	34.1856	-82.1579
+Old Pickens Jail	b	34.8809	-82.7057
+Old Pickens Presbyterian Church	b	34.7916	-82.8864
+Old Pilgrim Baptist Church Cemetery and Kilgore Family Cemetery	s	34.7928	-82.1981
+Old Stone Church and Cemetery	b	34.664	-82.8163
+Oolenoy Baptist Church Cemetery	s	34.9946	-82.6419
+Patrick Calhoun Family Cemetery	t	34.0621	-82.4457
+Patterson, Turner Homeplace	b	34.3545	-82.9072
+Pearl J. Jones House	b	34.3454	-82.9434
+Pelzer Community Building	b	34.6435	-82.464
+Pelzer Presbyterian Church	b	34.6423	-82.4593
+Piedmont Mill Stores Building	b	34.7034	-82.4612
+Poe Hardware and Supply Company	b	34.8486	-82.4275
+Poinsett Hotel	b	34.8488	-82.4003
+Pure Oil Service Station	b	34.353	-82.9339
+R. Perry Turner House	b	34.9416	-82.2252
+Ralph Banks Place	b	34.2279	-82.8608
+Ralph Gaines House	b	34.2031	-82.8089
+Ralph John Ramer House	b	34.5138	-82.6407
+Ralph Teasley House	b	34.3535	-82.9384
+Reedy River Falls Historic Park and Greenway	s	34.8439	-82.4016
+Reedy River Falls Historic Park and Greenway	s	34.8447	-82.4009
+Reidville Academy Faculty House	b	34.8604	-82.1141
+Richland Cemetery	s	34.8559	-82.3948
+Robert G. Turner House	b	34.9428	-82.2248
+Robert J. and Lula Ginn House	b	34.5019	-82.6607
+Robert Quillen Office and Library	b	34.695	-82.2004
+Rock Gym	b	34.1108	-82.8718
+Roscoe Conklin Linder House	b	34.3515	-82.9411
+Rucker House	b	34.1639	-82.789
+Seneca Cotton Mill	b	34.6803	-82.933
+Sheriff Mill Complex	b	34.7887	-82.569
+Simpsonville Baptist Church	b	34.7393	-82.2526
+Sitgreaves House	b	34.4899	-82.0281
+Southern Bleachery and Print Works	b	34.9203	-82.2883
+Southern Railway Depot	b	34.1748	-82.0246
+Spring Park Inn	b	34.9621	-82.4412
+Springwood Cemetery	s	34.856	-82.3904
+St. Andrew's Episcopal Church	b	34.8433	-82.4098
+State Theatre	b	34.1919	-82.1614
+Stony Point	b	34.279	-82.1257
+Stradley and Barr Dry Goods Store	b	34.8506	-82.3991
+Structural Science Building	b	34.6749	-82.8385
+Sullivan House	b	34.5037	-82.2212
+Sunnyside	b	34.1854	-82.1521
+Sylvania	b	34.0103	-82.2397
+T. Q. Donaldson House	b	34.8318	-82.3952
+Tabernacle Cemetery	s	34.2665	-82.1838
+Teasley, Holland House	b	34.354	-82.938
+Temple, Skelton House	b	34.3497	-82.9412
+The Oaks	b	34.2572	-82.0845
+Thomas William Teasley House	b	34.3533	-82.9381
+Triangle Building	b	34.8467	-82.4276
+Trinity Episcopal Church and Cemetery	b	34.1807	-82.3788
+U.S. Post Office and Courthouse	b	34.8477	-82.3962
+United States Post Office and Court House	b	34.502	-82.6479
+Upper Long Cane Cemetery	s	34.2048	-82.3911
+Vance-Maxwell House	b	34.1952	-82.1589
+Vickery Gulley Blackwell House	b	34.3537	-82.9321
+Ware Shoals Inn	b	34.3941	-82.2469
+West End Commercial Historic District	b	34.8446	-82.4029
+Whitehall	b	34.8641	-82.402
+William Bates House	b	34.8484	-82.234
+William Dunlap Simpson House	b	34.4957	-82.0248
+William and Harriet Wilkins House	b	34.8304	-82.406
+Williams, Ligon House	b	34.8793	-82.617
+Wilson, Clary House	b	34.4946	-82.0181
+Woodburn	b	34.6408	-82.7961
+Woodruff High School	b	34.7393	-82.0344
+Woodson Farmstead	b	34.7879	-82.4862
+Working Benevolent Temple and Professional Building	b	34.8473	-82.3988
+Young Place	b	34.3332	-82.3987

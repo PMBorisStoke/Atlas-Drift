@@ -1,0 +1,75 @@
+Rogers Dry Lake	S	34.964	-117.861
+Abraham Lincoln Elementary School	d	34.0702	-117.753
+Edison Historic District	d	34.0577	-117.7545
+Fox Fullerton Theatre Complex	d	34.1935	-117.9271
+Galleano Winery	d	34.0111	-117.5422
+Highland Historic District	d	34.1288	-117.2093
+Hofer Ranch	d	34.0488	-117.5855
+Intercultural Council Houses	d	34.0956	-117.7053
+Lincoln Park Historic District	d	34.0689	-117.7488
+Mill Creek Zanja	d	34.0642	-117.1192
+Redlands Santa Fe Depot District	d	34.0591	-117.1835
+Rubel Castle Historic District	d	34.1519	-117.8553
+Russian Village District	d	34.0914	-117.7077
+Scripps College for Women	d	34.1056	-117.7095
+Smiley Park Historic District	d	34.0519	-117.1838
+A. K. Smiley Public Library	b	34.0542	-117.184
+Antelope Valley Indian Museum	b	34.6503	-117.8499
+Atchison, Topeka and Santa Fe Railway Passenger and Freight Depot	b	34.1048	-117.3094
+Atchison, Topeka, and Santa Fe Railroad Station	b	34.0941	-117.7169
+Auerbacher Home	b	34.0213	-117.1503
+Azusa Civic Center	b	34.1343	-117.9058
+Barbara Greenwood Kindergarten	b	34.0754	-117.7554
+Barton Villa	b	34.0495	-117.2169
+Beverly Ranch	b	34.044	-117.1887
+Bono's Restaurant and Deli	b	34.1064	-117.4689
+Brossart, John F. and Julia House	b	34.1467	-117.9988
+Carnegie Public Library Building	b	34.0688	-117.3236
+Charles E. Straight House	b	34.1175	-117.7686
+City Transfer and Storage Company Warehouse	b	34.0588	-117.188
+Cucamonga Service Station	b	34.1069	-117.5941
+DeWenter Mansion, Guest House and Grounds	b	34.1519	-117.7572
+Dr. Orville S. Ensign House	b	34.0609	-117.6529
+Euclid Avenue	t	34.1502	-117.6514
+First Christian Church of Rialto	b	34.1027	-117.3699
+Fontana Farms Company Ranch House, Camp No. 1	b	34.0928	-117.4419
+Frankish Building	b	34.0625	-117.6511
+Glendora Bougainvillea	s	34.1407	-117.8605
+Harvey House Railroad Depot	b	34.9048	-117.0247
+Helen Goodwin Renwick House	b	34.0959	-117.7152
+John A. Rowland House	b	34.0107	-117.9576
+John Rains House	b	34.1112	-117.6108
+Judson and Brown Ditch	t	34.0866	-117.1218
+Kimberly Crest	b	34.0378	-117.1733
+La Casa Alvarado	b	34.0738	-117.7561
+La Casa Primera de Rancho San Jose	b	34.0751	-117.755
+La Puente Valley Woman's Club	b	34.0218	-117.9522
+Mayfair Hotel	b	34.0571	-117.7498
+Moyse Building	b	34.0147	-117.6906
+Old San Antonio Hospital	b	34.0994	-117.6603
+Ontario Baseball Park	b	34.0764	-117.628
+Ontario State Bank Block	b	34.0616	-117.6514
+Ontario and San Antonio Heights Waiting Station	b	34.152	-117.6705
+Pacific Electric Etiwanda Depot	b	34.1267	-117.524
+Padua Hills Theatre	b	34.151	-117.7016
+Peter Drucker House	b	34.1103	-117.7253
+Phillips Mansion	b	34.056	-117.7963
+Pitzer House	b	34.1214	-117.7371
+Pomona City Stable	b	34.0592	-117.7595
+Pomona Fox Theater	b	34.0567	-117.7507
+Pomona YMCA Building	b	34.06	-117.7497
+Redlands Central Railway Company Car Barn	b	34.0567	-117.1755
+Robert J. Dunn House	b	34.0301	-117.1589
+Sam and Alfreda Maloof Compound	b	34.1612	-117.6158
+San Antonio Heights Grove House	b	34.0904	-117.384
+San Bernardino County Court House	b	34.1055	-117.2914
+San Dimas Hotel	b	34.1075	-117.8072
+Shady Point	b	34.2623	-117.1834
+Temple Mansion	b	34.02	-117.9656
+US Post Office, Downtown Station	b	34.1087	-117.2916
+US Post Office, Redlands Main	b	34.0549	-117.1856
+Upland Public Library	b	34.0988	-117.6494
+Wigwam Village No. 7	b	34.1071	-117.3492
+Workman Adobe	b	34.02	-117.9651
+Workman Family Cemetery	t	34.0186	-117.9634
+Ygnacio Palomares Adobe	b	34.0922	-117.7429

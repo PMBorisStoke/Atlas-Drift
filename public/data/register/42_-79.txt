@@ -1,0 +1,355 @@
+Buffalo State Asylum for the Insane	B	42.9299	-78.8831
+Buffalo and Erie County Historical Society	B	42.9355	-78.8761
+Darwin D. Martin House	B	42.9362	-78.848
+EDWARD M. COTTER (fireboat)	T	42.8722	-78.8728
+Holland Land Office	B	42.9993	-78.1908
+Kleinhans Music Hall	B	42.9017	-78.8832
+Millard Fillmore House	B	42.7689	-78.6223
+Prudential Building	B	42.8832	-78.8768
+Roycroft Campus, Copper Shop	B	42.7671	-78.618
+St. Paul's Episcopal Cathedral	B	42.8829	-78.8759
+USS THE SULLIVANS (destroyer)	T	42.8776	-78.8804
+Allentown Historic District	d	42.9005	-78.88
+American Radiator Company Factory Complex	d	42.9461	-78.8755
+Angelica Park Circle Historic District	d	42.3067	-78.0149
+Attica Market and Main Historic District	d	42.8665	-78.2838
+Bedford Corners Historic District	d	42.0542	-78.3095
+Buffalo Veterans Hospital Historic District	d	42.9512	-78.812
+Cattaraugus Village Commercial Historic District	d	42.3317	-78.8682
+Central Avenue Historic District	d	42.9016	-78.6701
+Chandler Street Industrial Buildings	d	42.943	-78.8901
+Commercial Buildings at 136-142 SENECA STREET	d	42.88	-78.8712
+Delaware Avenue Historic District	d	42.9062	-78.8733
+Delaware Park-Front Park System	d	42.9184	-78.8783
+East Hill Historic District	d	42.5104	-78.6556
+East Main, Mechanic Streets Historic District	d	42.5087	-78.6659
+Ellicottville Historic District	d	42.2775	-78.673
+Elmwood Historic District East	d	42.9211	-78.8699
+Elmwood Historic District, West	d	42.9156	-78.8776
+Exchange Street Historic District	d	42.8649	-78.2799
+Fargo Estate Historic District	d	42.9004	-78.8884
+Fiddlers Green Historic District	d	42.5098	-78.6663
+Forest Lawn Cemetery	d	42.9286	-78.862
+Genesee County Courthouse Historic District	d	42.9983	-78.1872
+Hamburg Main Street Historic District	d	42.7182	-78.8341
+Hamlin Park Historic District	d	42.9273	-78.8475
+J.N. Adam AM&A Historic District	d	42.8862	-78.8735
+Kensington Gardens Apartment Complex	d	42.943	-78.8
+Market Street Historic District	d	42.9373	-78.9006
+Monument Circle Historic District	d	42.7436	-78.1303
+Niagara Machine and Tool Works Factory	d	42.9183	-78.8349
+Oak Hill Park Historic District	d	42.0812	-78.4343
+Our Lady of Victory National Shrine and Basilica Historic District	d	42.8258	-78.823
+Our Mother of Good Counsel Roman Catholic Church Complex	d	42.7981	-78.8232
+Park Square Historic District	d	42.3373	-78.4573
+Parkside East Historic District	d	42.9383	-78.8515
+Parkside West Historic District	d	42.9377	-78.8679
+Perry Downtown Historic District	d	42.7183	-78.0021
+Pierce Arrow Factory Complex	d	42.9432	-78.8728
+Prospect Hill Historic District	d	42.9034	-78.8958
+Randolph Historic District	d	42.1649	-78.98
+Silver Lake Institute Historic District	d	42.6994	-78.0218
+South Street Historic District	d	42.2147	-78.2751
+St. John Kanty Roman Catholic Church Complex	d	42.8956	-78.8208
+St. Rose of Lima Roman Catholic Church Complex	d	42.9531	-78.8395
+St. Teresa's Roman Catholic Church Complex	d	42.8581	-78.8119
+St. Thomas Aquinas Roman Catholic Church Complex	d	42.8509	-78.8151
+Stafford Village Four Corners Historic District	d	42.9818	-78.0735
+Sts. Peter and Paul Orthodox Church Complex	d	42.8887	-78.8068
+Union and State Streets Historic District	d	42.0775	-78.4305
+University Heights-Summit Park-Berkshire Terrace Historic District	d	42.9469	-78.8211
+University Park Historic District	d	42.9589	-78.8236
+West Village Historic District	d	42.892	-78.8799
+Winspear Extension Historic District	d	42.9484	-78.8095
+Wyoming Village Historic District	d	42.8276	-78.0864
+20th Century Club	b	42.9023	-78.8726
+33, 61 Emerson Place Row	b	42.9131	-78.8603
+Albright-Knox Art Gallery	b	42.9323	-78.8757
+Alden State Bank	b	42.9004	-78.4962
+Aldrich & Ray Manufacturing Company Building	b	42.9249	-78.8975
+Alexander Classical School	b	42.9023	-78.2592
+Allegany Council House	b	42.1511	-78.7738
+Alling & Cory Buffalo Warehouse	b	42.8849	-78.8694
+American Grain Complex	b	42.864	-78.864
+Annunciation School	b	42.9219	-78.8882
+Arcade Center Farm	b	42.5456	-78.4033
+Arcade and Attica Railroad	b	42.5974	-78.4057
+Augustus A. Smith House	b	42.8644	-78.278
+Austin Street Police Athletic League (PAL) Center	b	42.9415	-78.8928
+Automobile Club of Buffalo	b	42.9807	-78.5981
+BUFFALO PUBLIC SCHOOL #75 (PS 75)	b	42.8829	-78.8514
+Baker Memorial Methodist Episcopal Church	b	42.7696	-78.6215
+Bank of East Aurora	b	42.7676	-78.6106
+Bank of Gowanda	b	42.4626	-78.9358
+Barcalo Manufacturing Company Factory	b	42.8675	-78.8654
+Barna C. Roup House	b	42.7174	-78.0016
+Batavia Cemetery	s	42.9935	-78.171
+Batavia Club	b	42.9977	-78.1817
+Beardsley, Oliver House	b	42.0785	-78.4263
+Belmont Grange #1243	b	42.2251	-78.0399
+Belmont Hotel	b	42.2234	-78.033
+Belmont Literary and Historical Society Free Library	b	42.2235	-78.0356
+Belvidere	b	42.2656	-78.0346
+Berkeley Apartments	b	42.8919	-78.8762
+Birge, Horton House	b	42.8973	-78.8746
+Blessed Trinity Roman Catholic Church Buildings	b	42.9327	-78.8339
+Boarding House at 72-74 Sycamore Street	b	42.889	-78.8672
+Bolivar Free Library	b	42.0653	-78.1675
+Brisbane Building	b	42.885	-78.874
+Bruce, Briggs Brick Block	b	42.8992	-78.6669
+Bryant Fleming House	b	42.8341	-78.0922
+Bryant Hill Cemetery	s	42.3053	-78.6016
+Buffalo City Hall	b	42.8867	-78.8791
+Buffalo Electric Vehicle Company Building	b	42.9075	-78.8793
+Buffalo Envelope Company Building	b	42.8793	-78.8705
+Buffalo Gas Light Company Works	b	42.8859	-78.883
+Buffalo General Electric Complex	b	42.91	-78.9006
+Buffalo Harbor South Entrance Light	t	42.8334	-78.8673
+Buffalo Lounge Company Building	b	42.8755	-78.8563
+Buffalo Main LIght	b	42.8804	-78.8957
+Buffalo Meter Company Building	b	42.9459	-78.8303
+Buffalo North Breakwater South End Light	t	42.8804	-78.8957
+Buffalo Public School #24 (PS 24)	b	42.9043	-78.8373
+Buffalo Public School #32-PS 32	b	42.8837	-78.8619
+Buffalo Public School #63 (PS 63)	b	42.9475	-78.8247
+Buffalo Public School #92-PS 92	b	42.9087	-78.8264
+Buffalo Public School No. 44 (PS44)	b	42.8947	-78.8242
+Buffalo Public School No. 51	b	42.9414	-78.9027
+Buffalo Public School No. 57 (PS 57)	b	42.8929	-78.8349
+Buffalo Public School No. 77 (PS 77)	b	42.8949	-78.8824
+Buffalo Seminary	b	42.9266	-78.8745
+Buffalo Smelting Works	b	42.9381	-78.9058
+Buffalo State Hospital	b	42.9299	-78.8847
+Buffalo Tennis and Squash Club	b	42.9074	-78.8772
+Buffalo Trunk Manufacturing Company Building	b	42.8958	-78.8608
+Buffalo Zoo Entrance Court	b	42.9425	-78.8514
+Buffalo, Rochester & Pittsburgh Railroad Station	b	42.5089	-78.6755
+Buffalo, Rochester and Pittsburgh Railway Station	b	42.761	-78.7511
+Building Kamman The	b	42.8779	-78.8489
+Building at 1389 Delaware Avenue	b	42.9219	-78.8671
+Burt, F.N., Company Factory "C"	b	42.9249	-78.8983
+C.W. Miller Livery Stable	b	42.8915	-78.8759
+CLARA BROWN (sloop)	t	42.8769	-78.8815
+Caneadea Bridge	t	42.385	-78.1493
+Cattaraugus County Memorial and Historical Building	b	42.2515	-78.8011
+Cazenovia Park-South Park System	t	42.8405	-78.8175
+Centerville Town Hall	b	42.479	-78.2495
+Chapel of Our Lady Help of Christians	b	42.9261	-78.7537
+Charles Berrick’s Sons Florida Street Houses	b	42.9205	-78.8556
+Christ Episcopal Church	b	42.2528	-78.0749
+Citizens National Bank	b	42.5089	-78.6676
+Clark, Lester House	b	42.9001	-78.668
+Col. William Kelly House	b	42.9171	-78.8747
+Colonial Flats and Annex	b	42.8951	-78.8748
+Colored Musicians Club	b	42.8865	-78.8679
+Commercial Row at Broadway and Michigan Avenue	b	42.8866	-78.8671
+Community of True Inspiration Residence	b	42.8352	-78.7501
+Concordia Cemetery	s	42.909	-78.8193
+Concrete, Central Elevator	t	42.8604	-78.8552
+Conklin Mountain House	b	42.0775	-78.4255
+Connecticut Street Armory	b	42.904	-78.894
+Continental Baking Company Factory	b	42.9087	-78.8285
+Corpus Christi R.C. Church Complex	b	42.8915	-78.8358
+County and City Hall	b	42.8842	-78.8782
+Cuba Cemetery	s	42.2217	-78.2693
+D. D. Martin House Complex	b	42.9364	-78.8477
+Dayton House	b	42.9379	-78.9013
+DePew Lodge No. 823, Free and Accepted Masons	b	42.899	-78.6664
+Delaware Avenue Medical Center	b	42.9187	-78.8677
+Delaware Avenue Methodist Episcopal Church	b	42.8936	-78.8752
+Delaware, Lackawanna, and Western (DL&W) Train Shed	b	42.8735	-78.876
+Depew High School	b	42.8581	-78.8119
+Dr. John J. Nowak House	b	42.8977	-78.6635
+Durham Memorial A.M.E. Zion Church	b	42.8833	-78.8684
+E. & B. Holmes Machinery Company Building	b	42.87	-78.8688
+E.M. & Sons Company Hager Building	b	42.8869	-78.8686
+East Otto Union School	b	42.3911	-78.7543
+Eberhardt Mansion	b	42.959	-78.8697
+Eberz House	b	42.9391	-78.9019
+Edgar W. Howell House	b	42.9129	-78.8722
+Edward A. Diebolt House	b	42.9649	-78.8229
+Edwin M. and Emily S. Johnston House	b	42.9171	-78.8748
+Ellicottville Town Hall	b	42.2754	-78.6733
+Engine House # 2 and Hook & Ladder # 9	b	42.9042	-78.8862
+Engine House No. 28	b	42.8899	-78.8047
+Entranceway at Main Street at Darwin Drive	t	42.9636	-78.7781
+Entranceway at Main Street at High Park Boulevard	t	42.9665	-78.7998
+Entranceway at Main Street at Lafayette Boulevard	t	42.9619	-78.7607
+Entranceway at Main Street at LeBrun Road	t	42.9662	-78.7975
+Entranceway at Main Street at Roycroft Boulevard	t	42.9622	-78.7799
+Entranceway at Main Street at Westfield Road and Ivyhurst Road	t	42.9664	-78.8014
+Entranceways at Main Street at Lamarck Drive and Smallwood Drive	t	42.9624	-78.7741
+Epworth Hall	b	42.6981	-78.0209
+F.N. Burt Company Factory	b	42.8797	-78.8569
+Faith Missionary Baptist Church	b	42.9179	-78.8428
+Fedders Manufacturing Company Factory	b	42.9304	-78.8966
+First Congregational Church of Otto	b	42.3556	-78.8274
+First Free Will Baptist Church of Pike	b	42.5567	-78.156
+First Methodist Episcopal Church of Perry	b	42.7195	-78.0049
+First Presbyterian Church	b	42.9986	-78.1792
+First Unitarian Church of Buffalo	b	42.9159	-78.8766
+First Universalist Church of Portageville	b	42.5679	-78.0449
+Fosdick-Masten Park High School	b	42.9029	-78.8601
+Friendship Free Library	b	42.209	-78.135
+Gamel Hexadecagon Barn	b	42.5775	-78.9273
+Garret Club	b	42.9178	-78.8725
+Garrison Cemetery	s	42.9469	-78.7304
+Gates Circle Medical Building	b	42.9211	-78.867
+General Electric Tower	b	42.8887	-78.8727
+Genesee County Courthouse	b	42.9978	-78.1869
+George and Gladys Scheidemantel House	b	42.7655	-78.6214
+Gladden Windmill	t	42.2353	-78.8954
+Graycliff	b	42.7127	-78.9723
+H.J. Meldrum Company Building	b	42.8886	-78.8748
+Harlow C. Curtiss Building	b	42.8913	-78.8757
+Hellenic Orthodox Church of the Annunciation	b	42.9109	-78.8719
+Herman B. VanPeyma House	b	42.8976	-78.6613
+Hollywood Theater	b	42.4631	-78.9366
+Hotel Lafayette	b	42.8869	-78.8727
+Houk Manufacturing Co.	b	42.9451	-78.8795
+House at 218 Dearborn Street	b	42.9372	-78.9016
+House at 520 Hostageh Road	b	42.0172	-78.471
+Illinois Alcohol Company Building	b	42.9232	-78.8986
+Ingleside Home	b	42.9192	-78.863
+Iroquois Door Company Building	b	42.8751	-78.8541
+J.W. Ruger & Deck Bros. Building	b	42.874	-78.868
+James and Fanny How House	b	42.9164	-78.8741
+Java School No. 1	b	42.674	-78.4362
+Jefferson Street Cemetery	s	42.2724	-78.6684
+John J. Aiken House	b	42.3005	-78.6784
+John Kam Company Malt House & Kiln House	b	42.8965	-78.8694
+John Richardson House	b	42.8967	-78.6579
+Johnson-Jolls Complex	b	42.7578	-78.7439
+Keller Opera House	b	42.2169	-78.276
+Kimble-Nellé House	b	42.4642	-78.9387
+King, Martin Luther, Jr., Park	t	42.9058	-78.8407
+Kreiner Malt House and Grain Elevator	b	42.8699	-78.8516
+Lafayette Avenue Presbyterian Church	b	42.9229	-78.8762
+Lafayette Flats	b	42.9199	-78.8936
+Lafayette High School	b	42.9208	-78.8845
+Lancaster District School No. 6	b	42.8835	-78.6398
+Lancaster Municipal Building	b	42.9002	-78.6704
+Laurel and Michigan Avenues Row	b	42.91	-78.8622
+Liebler, Rohl Gasoline Station	b	42.8995	-78.6661
+Linde Air Products Factory	b	42.9102	-78.8701
+Lustron House Westchester Deluxe Model M02 #01310	b	42.6782	-78.8639
+M. Wile and Company Factory Building	b	42.8945	-78.8683
+Macedonia Baptist Church	b	42.8862	-78.8673
+Manze Block	b	42.897	-78.8875
+McKinney Stables of Empire City Farms	b	42.2111	-78.2706
+Meteor Manufacturing Corporation Building	b	42.9128	-78.8646
+Middlebury Academy	b	42.8275	-78.0893
+Miller, Mackey House	b	42.9004	-78.669
+Monarch Knitting Company Factory	b	42.9091	-78.8199
+Monroe Motor Car Company Building and the Main Garage Company Building	b	42.9211	-78.8591
+New York Central Terminal	b	42.8894	-78.8281
+Newberry Building	b	42.997	-78.1826
+Niagara Hall	b	42.9061	-78.8961
+Niagara Lithograph Company	b	42.9121	-78.9005
+Norstar Building	b	42.8891	-78.8739
+North Lyndon Schoolhouse	b	42.331	-78.3542
+North Park Branch Library	b	42.9481	-78.8681
+Old Allegany County Courthouse	b	42.3053	-78.0157
+Olean Armory	b	42.0782	-78.4282
+Olean Public Library	b	42.0768	-78.4302
+Olean School #10	b	42.0755	-78.4345
+Orator F. Woodward Cottage	b	42.6986	-78.0197
+Packard Motor Car Showroom and Storage Facility	b	42.9098	-78.8663
+Parke Apartments	b	42.9206	-78.8687
+Perry Village Hall	b	42.7193	-78.0008
+Pfeiffer, Wheeler American Chestnut Cabin	b	42.0938	-78.3254
+Playter-King-Felthousen House	b	42.9007	-78.891
+Portville Free Library	b	42.0391	-78.34
+Public School No. 60	b	42.9513	-78.9033
+Rail and Titsworth Canal Warehouse	b	42.3427	-78.1256
+Reformed Mennonite Church, Former	b	42.9608	-78.7594
+Rev. J. Edward, Sr. Nash House	b	42.8859	-78.8666
+Richmond Avenue Methodist-Episcopal Church	b	42.9171	-78.8813
+Richmond Memorial Library	b	42.9978	-78.1769
+Rider-Hopkins Farm and Olmstead Camp	b	42.533	-78.5109
+Riverside Park	t	42.9561	-78.9087
+Robert T. Coles House and Studio	b	42.9271	-78.8471
+Robertson, Cataract Electric Building	b	42.8904	-78.8792
+Sacred Heart Roman Catholic Church and Convent	b	42.8819	-78.8493
+Saint James' Episcopal Church	b	42.9998	-78.1754
+Salem Welsh Church	b	42.4868	-78.3582
+Sardinia Old Town Hall	b	42.551	-78.5084
+Sattler Theater	b	42.8899	-78.855
+Saturn Club	b	42.9107	-78.87
+Schaefer and Brother Malt House	b	42.8986	-78.8916
+School 13	b	42.889	-78.8702
+Scobey Power Plant and Dam	b	42.4798	-78.6985
+Seneca Plumbing and Heating Company Building	b	42.9529	-78.8208
+Seth M. Gates House	b	42.7407	-78.1349
+Shea's Buffalo Theater	b	42.8916	-78.8733
+Shea's Seneca Building	b	42.8536	-78.8067
+Sibley and Holmwood Candy Factory and Witkop and Holmes Headquarters	b	42.8805	-78.8701
+Simeon B. Robbins House	b	42.3378	-78.4561
+Sinclair, Rooney & Co. Building	b	42.8867	-78.8725
+Smith-Henry Building	b	42.8938	-78.8735
+Sommers, John P. House	b	42.9002	-78.6682
+South Buffalo North Side Light	t	42.8353	-78.8672
+South Side Bank of Buffalo	b	42.8524	-78.8067
+Spaulding, Sidway Boathouse	b	42.9712	-78.9771
+Spencer Kellogg & Sons Elevator	b	42.8712	-78.8736
+St. Andrew's Episcopal Church	b	42.9509	-78.8274
+St. Andrew's Evangelical Lutheran Church Complex	b	42.8881	-78.8466
+St. Francis Xavier Roman Catholic Parish Complex	b	42.9377	-78.9
+St. Mary of the Angels Motherhouse Complex	b	42.9725	-78.7475
+St. Matthias Episcopal Church Complex	b	42.7685	-78.6207
+St. Paul’s Roman Catholic Church Complex	b	42.9639	-78.8709
+St. Stephen's Episcopal Church Complex	b	42.0769	-78.4275
+St. Stephen's Roman Catholic Church Complex	b	42.8929	-78.8349
+Stone Farmhouse	b	42.9233	-78.8511
+Taylor Signal Company, General Railway Signal Company	b	42.9447	-78.8791
+Temple B'Nai Israel	b	42.0782	-78.4273
+Temple Beth Zion	b	42.9063	-78.8712
+The Baptist Church of Springville	b	42.5116	-78.6665
+The Buffalo Club	b	42.8949	-78.8763
+The Calumet	b	42.8922	-78.8747
+The Great Atlantic and Pacific Tea Company Warehouse	b	42.878	-78.8554
+The Huyler Building	b	42.8965	-78.8758
+The Karnak Flats	b	42.8933	-78.8814
+The Little Genesee Schoolhouse-Genesee District No. 1 School	b	42.0237	-78.2102
+The Mentholatum Company Building	b	42.9213	-78.899
+The Rae Flats and The Raleigh	b	42.8945	-78.8743
+The Virginia	b	42.8949	-78.8824
+The Zink Block	b	42.9078	-78.8881
+Theodore Roosevelt Inaugural National Historic Site	b	42.9016	-78.8608
+Thomas Indian School- Infirmary	b	42.54	-78.997
+Tishman Building	b	42.8882	-78.8736
+Tonawanda Municipal Building	b	42.9654	-78.8695
+Trico Plant No. 1	b	42.895	-78.8692
+Trinity Church	b	42.7399	-78.1339
+Trinity Episcopal Church	b	42.8948	-78.8749
+Turner Brothers' Building, American Household Storage Company	b	42.8946	-78.8833
+U.S. Post Office	b	42.8816	-78.8726
+US Post Office, Attica	b	42.8638	-78.2805
+US Post Office, Depew	b	42.9039	-78.69
+US Post Office, Lancaster	b	42.9003	-78.6711
+US Post Office, Little Valley	b	42.2492	-78.7983
+US Post Office, Olean	b	42.0771	-78.4303
+US Post Office, Springville	b	42.5097	-78.6657
+US Post Office, Warsaw	b	42.7396	-78.1329
+USS CROAKER (submarine)	t	42.8803	-78.8819
+University Presbyterian Church	b	42.9547	-78.8225
+Villa Maria Motherhouse Complex	b	42.9103	-78.7984
+Visco Meter Factory-Buerk Tool Factory	b	42.942	-78.8801
+Warren Hull House	b	42.9464	-78.6232
+Warsaw Academy	b	42.7388	-78.1326
+Wayne, The and The Waldorf Apartments	b	42.904	-78.869
+Wellman House	b	42.2063	-78.1367
+West End Historic District	b	42.5105	-78.6705
+Westminster House Club House	b	42.8916	-78.8517
+William Dorsheimer House	b	42.8962	-78.8751
+William E. Wheeler House	b	42.0408	-78.339
+Williamsville Christian Church	b	42.9635	-78.7422
+Williamsville Junior and Senior High School	b	42.9696	-78.7309
+Williamsville Water Mill Complex	b	42.9635	-78.7321
+Wollenberg Grain and Seed Elevator	t	42.8997	-78.8215
+Wood and Brooks Company Factory Complex	b	42.9638	-78.8942
+Woodlawn Avenue Row	b	42.9138	-78.8621
+Yeomans House	b	42.7681	-78.6026
+Young Men's Christian Association Central Building	b	42.8876	-78.8756
+Ziegele-Phoenix Refrigeration House and Office	b	42.8965	-78.8694
+Zuidema, Idsardi House	b	42.8985	-78.6621

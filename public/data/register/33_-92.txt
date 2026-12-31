@@ -1,0 +1,134 @@
+Rohwer Relocation Center Memorial Cemetery	D	33.7664	-91.2803
+Arkansas City Commercial District	d	33.6055	-91.2036
+Dumas Commercial Historic District	d	33.8896	-91.4922
+Gamwyn Park Historic District	d	33.3915	-91.0489
+Greenville Commercial Historic District	d	33.4219	-91.0654
+Greenville Commercial Historic District	d	33.411	-91.0634
+Hamburg Commercial Historic District	d	33.228	-91.7974
+Kemp Cotton Gin Historic District	d	33.7635	-91.2767
+Lake Village Commercial Historic District	d	33.3332	-91.2829
+Monticello Commercial Historic District	d	33.6264	-91.7908
+Monticello North Main Street Historic District	d	33.6349	-91.791
+Ridgeway Hotel Historic District	d	33.6306	-91.7899
+Rosedale Historic District	d	33.858	-91.0277
+Star City Commercial Historic District	d	33.9418	-91.8458
+Washington Avenue-Main Street Historic District	d	33.4034	-91.0515
+A. Landi General Merchandise Building	b	33.0919	-91.2107
+AMPCO Manufacturing Plant	b	33.8656	-91.0183
+American Legion Post No. 127 Building	b	33.1104	-91.2639
+Arkansas A&M College 4th District Faculty House	b	33.5894	-91.8152
+Arkansas Agricultural and Mechanical College Student Union	b	33.5917	-91.8128
+Arkansas City High School	b	33.6102	-91.2015
+Armitage Herschell Carousel	t	33.4042	-91.0538
+Ashley County Courthouse	b	33.2274	-91.7962
+Bank of Tillar	b	33.7124	-91.4535
+Bank of Washington	b	33.4117	-91.0624
+Belmont	b	33.2693	-91.0332
+Bethel Cemetery	s	33.2138	-91.922
+Carlton House	b	33.326	-91.2831
+Champ Grubbs House	b	33.5129	-91.9342
+Chicot County Courthouse	b	33.3334	-91.282
+Crenshaw, Burleigh House	b	33.5288	-91.4366
+Crossett Experimental Forest Building No. 2	b	33.0344	-91.9395
+Crossett Experimental Forest Building No. 6	b	33.0329	-91.9388
+Crossett Experimental Forest Building No. 8	b	33.0334	-91.9386
+Crossett Methodist Church	b	33.1307	-91.9619
+Crossett Municipal Auditorium	b	33.1213	-91.9612
+Crossett Municipal Building	b	33.1283	-91.9616
+Crossett Post Office	b	33.1341	-91.961
+Crossroads Fire Tower	t	33.233	-91.9245
+Crow House	b	33.9371	-91.8474
+Dante House	b	33.8819	-91.488
+Dean House	b	33.2396	-91.513
+Dermott Bank & Trust Company Building	b	33.5282	-91.4337
+Desha County Courthouse	b	33.6094	-91.2025
+Dickinson, Moore House	b	33.6098	-91.2037
+Doe's Eat Place	b	33.4155	-91.0561
+Dr. A. G. Anderson House	b	33.1093	-91.2615
+Dr. E.P. McGehee Infirmary	b	33.3287	-91.2848
+Dr. J. D. Watts House	b	33.8882	-91.4942
+Dr. M. C. Hawkins House	b	33.1207	-91.5483
+Dr. Robert George Williams House	b	33.1214	-91.549
+Drew County Courthouse	b	33.6267	-91.7916
+Edward C. Crossett Youth Center	b	33.1321	-91.9674
+Eudora City Hall	b	33.1104	-91.2618
+Fine Arts Building	b	33.5897	-91.8118
+Finlay House	b	33.4132	-91.0617
+First Baptist Church	b	33.0901	-91.269
+First National Bank of Greenville	b	33.411	-91.0631
+First United Methodist Church	b	33.2248	-91.7979
+Frank Tillar Memorial Methodist Episcopal Church, South	b	33.7104	-91.4538
+Garvin Cavaness House	b	33.623	-91.7918
+Grace Episcopal Church	b	33.8563	-91.0275
+Gregory Dipping Vat	t	33.3141	-91.3321
+Griffin-Spragins House	b	33.2966	-91.1349
+Hamburg Cemetery Historic Section	s	33.2254	-91.7874
+Hamburg Presbyterian Church	b	33.2256	-91.7945
+Harden Family Cemetery	s	33.2736	-91.2773
+Hollywood	b	33.6398	-91.0048
+Hotchkiss House	b	33.6315	-91.7943
+Hubert & Ionia Furr House	b	33.6088	-91.2016
+Jay Lewis House	b	33.6371	-91.4093
+Jerome Elementary School No. 22	b	33.4032	-91.469
+John P. Fisher House	b	33.2386	-91.5379
+John Tushek Building	b	33.3314	-91.2825
+Junius R. Ward House	b	33.1037	-91.0473
+Lake Village Confederate Monument	o	33.3311	-91.2848
+Lake Village Post Office	b	33.3303	-91.2834
+Lakeport Plantation	b	33.2569	-91.1555
+Lambert House	b	33.6265	-91.793
+Leavenworth-Wasson-Carroll House	b	33.3987	-91.0524
+Lincoln County Courthouse	b	33.9397	-91.8446
+Linden	b	33.0489	-91.0306
+Live Oak Cemetery	s	33.3834	-91.0559
+Look See Tree	s	33.7861	-91.7498
+M.E. Davis House	b	33.5298	-91.4411
+McGehee City Jail	b	33.6287	-91.3958
+McGehee National Guard Armory	b	33.6135	-91.3846
+McGehee Post Office	b	33.6308	-91.3976
+McKennon, Shea House	b	33.8872	-91.4942
+Merchants & Farmers Bank	b	33.8875	-91.4916
+Missouri Pacific Railway Van Noy Eating House	b	33.63	-91.3952
+Monticello Confederate Monument	o	33.6346	-91.798
+Monticello Post Office	b	33.6294	-91.7922
+Mound Cemetery	s	33.6203	-91.2009
+Mount Holly	b	33.0951	-91.0368
+Mt. Zion Presbyterian Church	b	33.7921	-91.8387
+Naff House	b	33.2385	-91.503
+New Hope Missionary Baptist Church Cemetery, Historic Section	s	33.3302	-91.2869
+Old Delta Democrat Times Building	b	33.4122	-91.0648
+Old Piney Cemetery	s	33.645	-91.6465
+Oscar Crow House	b	33.939	-91.8474
+Pacific Railroad Depot Missouri McGehee	b	33.6285	-91.3952
+Parkdale Baptist Church, AS0051	b	33.1229	-91.5493
+Parkdale Methodist Church	b	33.12	-91.5496
+Parker House	b	33.9148	-91.8472
+Parnell, Sharpe House	b	33.6309	-91.398
+Portland United Methodist Church	b	33.2413	-91.5116
+Pugh House	b	33.2386	-91.5136
+R.A., II Pickens House	b	33.8438	-91.4814
+Robert Lee Hardy House	b	33.6269	-91.7908
+Rohwer Relocation Center Site	s	33.7743	-91.2798
+Rough and Ready Cemetery	s	33.6139	-91.7893
+Saline Cemetery	s	33.6216	-91.9085
+Sam Epstein House	b	33.3262	-91.2831
+Science Building	b	33.5915	-91.8138
+Scott Memorial Methodist Episcopal Church	b	33.1126	-91.2622
+Selma Methodist Church	b	33.6979	-91.5699
+Selma Rosenwald School	b	33.6752	-91.5662
+St. Mary's Episcopal Church	b	33.6277	-91.7907
+Star City Confederate Memorial	o	33.9418	-91.846
+Sumner, White Dipping Vat	t	33.3514	-91.654
+Taylor Log House and Site	b	33.7698	-91.5512
+Temple Meir Chayim	b	33.6287	-91.3998
+Thane House	b	33.6073	-91.1999
+Trippe Holly Grove Cemetery	s	33.6021	-91.3481
+Veasey, DeArmond House	b	33.5114	-91.8587
+W. R. Bunckley House	b	33.2232	-91.7368
+Walter, Sr. Sillers House	b	33.8596	-91.0307
+Washington County Courthouse	b	33.4078	-91.0527
+Watson House	b	33.2271	-91.7945
+Watson-Sawyer House	b	33.2237	-91.7935
+Weinberg House	b	33.0394	-91.06
+Wetherbee House	b	33.4106	-91.0601
+Xenophon Overton Pindall Law Office	b	33.6061	-91.2032

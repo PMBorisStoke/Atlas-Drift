@@ -1,0 +1,11 @@
+Port Orford Coast Guard Station	d	42.7408	-124.5116
+Cape Blanco Lighthouse	b	42.837	-124.5635
+Central Building	b	42.0515	-124.283
+Gold Beach Ranger Station	b	42.4018	-124.4202
+HUME, MARY D.	t	42.4215	-124.4194
+Patrick Hughes House	b	42.8423	-124.5382
+Peter John Lindberg House	b	42.746	-124.4956
+Port Orford City Jail	b	42.7444	-124.4927
+Rogue River Bridge No. 01172	t	42.4272	-124.4133
+Sixes Hotel	b	42.8173	-124.4804
+Wheeler Ridge Japanese Bombing Site	s	42.0781	-124.1124

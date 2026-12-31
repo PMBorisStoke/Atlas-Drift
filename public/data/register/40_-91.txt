@@ -1,0 +1,70 @@
+Old Main, Knox College	B	40.9434	-90.3707
+King, Moses, Brick and Tile Works	d	40.4359	-90.7965
+LaHarpe Historic District	d	40.5834	-90.9698
+Macomb Courthouse Square historic District	d	40.462	-90.6706
+Monmouth Courthouse Commercial Historic District	d	40.9119	-90.648
+Vermont Historic District	d	40.3138	-90.4269
+Walnut Grove Farm	d	40.9225	-90.2652
+Alexis Phelps House	b	40.9334	-90.9501
+Babylon Bend Bridge	t	40.585	-90.3481
+Beardstown Grand Opera House	b	40.0175	-90.4343
+Bernadotte Bridge	t	40.4037	-90.3209
+Buckeye Bridge	t	40.5319	-90.3113
+Carr House	b	40.9123	-90.6434
+Charles Emmor McCormick House	b	40.2958	-90.4347
+Chicago, Burlington & Quincy Railroad Station	b	40.5566	-90.029
+Clarence Kleinkopf Round Barn	b	40.4551	-90.8114
+Daniel O'Connell House	b	40.2953	-90.4262
+Dickson Mounds	s	40.3514	-90.107
+Duncan Mills Bridge	t	40.3406	-90.1895
+Duvall, Ash Farmstead	b	40.578	-90.1402
+E. B. Colwell and Company Department Store	b	40.9102	-90.6486
+East Waterford School	b	40.3502	-90.1154
+Edith Chipman House	b	40.2953	-90.4291
+Edward Hamer House	b	40.2967	-90.4292
+Elsworth Snowden House	b	40.2958	-90.4335
+Harvey Lee Ross House	b	40.2891	-90.4282
+Havana Public Library	b	40.2992	-90.0626
+Havana Water Tower	t	40.3006	-90.0588
+Henry H. Page House	b	40.2963	-90.4261
+Hover Stapleford Whitney House	b	40.2975	-90.4273
+Indian Ford Bridge	t	40.6904	-90.2901
+Ivory Quinby House	b	40.9171	-90.648
+Joab Mershon House	b	40.2934	-90.4331
+Knox College Alumni Hall	b	40.9554	-90.3696
+Knox County Courthouse and Hall of Records	b	40.9083	-90.2843
+Knox County Jail	b	40.9087	-90.2851
+LaHarpe City Hall	b	40.5833	-90.9673
+Lamoine Hotel	b	40.46	-90.67
+London Mills Bridge	t	40.7101	-90.2668
+Lucinda Hunter House	b	40.2908	-90.4274
+May (Carns) and John E. Brewer House	b	40.9086	-90.6474
+McDonough County Courthouse	b	40.4592	-90.6662
+Meetinghouse of the Central Congregational Church	b	40.947	-90.371
+Minnie Stewart House	b	40.9164	-90.6347
+Oak Hill Cemetery	s	40.4025	-90.1565
+Odd Fellows Opera Block	b	40.6267	-90.3046
+Ogden-Fettie Site	s	40.342	-90.1175
+Oquawka Wagon Bridge	t	40.8942	-90.9493
+Parlin Library	b	40.5567	-90.0316
+Patterson Hamer House	b	40.2936	-90.4313
+Patton Block Building	b	40.913	-90.6492
+Phoenix Opera House Block	b	40.1204	-90.5628
+Pike, Sheldon House	b	40.908	-90.6449
+Robert Dilworth House	b	40.2943	-90.4197
+Sarah Martin House	b	40.9085	-90.6488
+Seville Bridge	t	40.4857	-90.3429
+South Fulton Churchhouse	b	40.1959	-90.3572
+South Henderson Church and Cemetery	b	40.8725	-90.9129
+St. James Episcopal Church	b	40.3989	-90.1423
+Table Grove Community Church	b	40.367	-90.4254
+Tartar's Ferry Bridge	t	40.4462	-90.3504
+Ulysses G. Orendorff House	b	40.557	-90.0426
+Vermont Masonic Hall	b	40.295	-90.4275
+Welling-Everly Horse Barn	b	40.4333	-90.5348
+Western Illinois State Normal School Building	b	40.4642	-90.6836
+White Oak Hall	b	40.1089	-90.5192
+William Franklin and Rebecca Durell House	b	40.294	-90.4321
+William Hoopes House	b	40.296	-90.4291
+William S. Bailey House	b	40.4601	-90.669
+William S., Jr. Weir House	b	40.9123	-90.6439

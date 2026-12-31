@@ -1,0 +1,36 @@
+Lahaina Historic District	D	20.8728	-156.6818
+Loaloa Heiau	S	20.6403	-156.1215
+Piilanihale Heiau	T	20.8037	-156.04
+Hana Belt Road	d	20.8964	-156.2215
+Wailuku Civic Center Historic District	d	20.8872	-156.5044
+Bank of Hawaii, Haiku Branch	b	20.9811	-156.3219
+Chee Kung Tong Society Building	b	20.8902	-156.5052
+Frank and Theresa Gomes House	b	20.8463	-156.3147
+Fred C. Baldwin Memorial Home	b	20.8851	-156.3428
+Haiku Mill	s	20.9273	-156.3299
+Hale Pa'i	b	20.8914	-156.6597
+Halekii-Pihana Heiau	s	20.9055	-156.492
+Hardy House	b	20.8487	-156.3209
+Henry Perrine Baldwin High School	b	20.8928	-156.4911
+Holy Ghost Catholic Church	b	20.7647	-156.3368
+Iao Theater	b	20.8906	-156.5021
+Ka'ahumanu Avenue, Naniloa Drive Overpass	t	20.8869	-156.4933
+Kaahumanu Church	b	20.8938	-156.4975
+Kahului Railroad Administration Building	b	20.893	-156.4646
+Kalepolepo Fishpond	s	20.7639	-156.4596
+Kaupo School	b	20.638	-156.1227
+Keanae School	b	20.8528	-156.1386
+Ket Hing Society Building	b	20.7066	-156.3502
+King Kamehameha III's Royal Residential Complex	s	20.8672	-156.6719
+Ma'alaea General Store	b	20.7922	-156.5117
+Makawao Union Church	b	20.8925	-156.351
+Maui Jinsha Mission	b	20.9049	-156.4851
+Old Bailey House	b	20.8877	-156.5075
+Paia School	b	20.9	-156.3538
+Puunene School	b	20.8625	-156.4489
+The Bookkeeper's House, Pioneer Mill-Lahaina Ice Co.	b	20.8622	-156.6705
+Wai'ale Drive Bridge	t	20.891	-156.4988
+Waihee Church	b	20.9319	-156.5123
+Wailuku School	b	20.885	-156.5054
+William K. Kaluakini House	b	20.8647	-156.6711
+Wo Hing Society Building	b	20.8779	-156.6804

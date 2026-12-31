@@ -1,0 +1,28 @@
+Halcyon Historic District	d	35.1031	-120.5953
+John Price House	d	35.1479	-120.6398
+Morro Bay State Park Trailer and Tent Campground	d	35.3464	-120.84
+San Luis Obispo Light Station	d	35.1619	-120.7577
+Administration Building, Atascadero Colony	b	35.4897	-120.6671
+Ah Louis Store	b	35.2827	-120.6647
+Arroyo Grande IOOF Hall	b	35.1223	-120.5782
+Atascadero Printery	b	35.4921	-120.6666
+Bank of Italy	b	35.6275	-120.69
+Brewster-Dutra House	b	35.6329	-120.6946
+Caledonia Adobe	b	35.7386	-120.6999
+Call, Booth House	b	35.6277	-120.6942
+Corral de Piedra	s	35.1936	-120.6255
+Dana Adobe	b	35.0277	-120.5288
+Eight Mile House	b	35.3671	-120.639
+Lincoln School	b	35.6681	-120.8561
+Monday Club of San Luis Obispo	b	35.2884	-120.6512
+Myron Angel House	b	35.2759	-120.6618
+Pacific Coast Railway Company Grain Warehouse	b	35.2728	-120.6659
+Paso Robles Almond Growers Association Warehouse	b	35.6204	-120.6864
+Paso Robles Carnegie Library	b	35.626	-120.6898
+Pereira Octagon Barn	b	35.2366	-120.6797
+Robert Jack House	b	35.2773	-120.6657
+San Luis Obispo Carnegie Library	b	35.2802	-120.665
+The Powerhouse	b	35.2991	-120.6635
+Tognini and Ghezzi Building	b	35.4494	-120.9049
+Tribune, Republic Building	b	35.2757	-120.6567
+William Shipsey House	b	35.2858	-120.6501

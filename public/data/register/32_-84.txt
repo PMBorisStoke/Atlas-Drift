@@ -1,0 +1,139 @@
+Johnston-Hay House	B	32.8407	-83.6343
+Raines-Carmichael House	B	32.8415	-83.6385
+Byron Historic District	d	32.6556	-83.7593
+Cherokee Brick and Tile Company	d	32.78	-83.6239
+Cherokee Heights District	d	32.8387	-83.6667
+Davis-Felton Plantation	d	32.3885	-83.8216
+Dooly County Campground	d	32.1142	-83.8343
+East Macon Historic District	d	32.8463	-83.6132
+East Main Street Residential District	d	32.4559	-83.9369
+Everett Square Historic District	d	32.5553	-83.8901
+Fort Hill Historic District	d	32.8528	-83.614
+Fort Valley Downtown and Railroad Historic District	d	32.5544	-83.8983
+Georgia Industrial Home	d	32.844	-83.7116
+Hawkinsville Commercial and Industrial Historic District	d	32.285	-83.4675
+Ingleside Historic District	d	32.8605	-83.679
+Lilly Historic District	d	32.1488	-83.8781
+Macon Historic District	d	32.8358	-83.6473
+Macon Railroad Industrial District	d	32.8289	-83.6254
+Marshallville Commercial District	d	32.4569	-83.9211
+Napier Heights Historic District	d	32.8348	-83.6582
+North Highlands Historic District	d	32.8569	-83.6228
+Ocmulgee National Monument	d	32.8337	-83.5995
+Old Clinton Historic District	d	32.9983	-83.5605
+Pleasant Hill Historic District	d	32.8476	-83.6475
+Shirley Hills Historic District	d	32.8598	-83.6309
+Shirley Hills Historic District	d	32.8689	-83.6341
+The Pines	d	32.6849	-83.346
+Tindall Heights Historic District	d	32.8244	-83.6439
+Vienna Historic District	d	32.0939	-83.7937
+Vineville Historic District	d	32.849	-83.6593
+West Main Street Residential District	d	32.457	-83.9501
+A.L. Miller High School and A.L. Miller Junior High School	b	32.8339	-83.658
+Ambrose Baber House	b	32.8392	-83.6262
+Billy Place	b	32.4223	-83.9653
+Bleckley County Courthouse	b	32.3876	-83.3554
+Candler Library Building	b	32.8731	-83.7187
+Cannonball House	b	32.8395	-83.6315
+Capt. R. J. Anderson House	b	32.8318	-83.6522
+Central City Park Bandstand	t	32.8333	-83.6151
+Charles L. Bowden Golf Course	s	32.8584	-83.569
+Christ Episcopal Church	b	32.8385	-83.6264
+Cochran Municipal Building and School	b	32.3873	-83.3546
+County Training School	b	32.0917	-83.7838
+Cowles House	b	32.8424	-83.6345
+Crawford County Courthouse	b	32.7245	-83.998
+Crawford County Jail	b	32.7244	-83.9955
+Dasher-Stevens House	b	32.8332	-83.6389
+Davis-Guttenberger-Rankin House	b	32.8466	-83.6597
+DeWitt McCrary House	b	32.8438	-83.6165
+Dodge County Courthouse	b	32.201	-83.1762
+Dodge County Jail	b	32.2035	-83.1758
+Domingos House	b	32.8413	-83.6394
+Dooly County Courthouse	b	32.0911	-83.7975
+Eastman Bus Station	b	32.1951	-83.1749
+Elam-Camp House	b	32.8833	-83.3368
+Ellamae Ellis League House	b	32.8708	-83.632
+Emerson-Holmes Building	b	32.8372	-83.6274
+First Presbyterian Church	b	32.8383	-83.6296
+Goodall House	b	32.8365	-83.6378
+Grand Opera House	b	32.8387	-83.6283
+Great Hill Place	b	32.9467	-83.817
+Green-Poe House	b	32.8376	-83.6334
+Hatcher-Groover-Schwartz House	b	32.8405	-83.6374
+Hawkinsville City Hall-Auditorium	b	32.2828	-83.4686
+Hawkinsville Public School	b	32.2788	-83.4741
+Henry Alexander Hunt High School Gymnasium	b	32.5454	-83.8849
+Hillcrest	b	32.3941	-83.3515
+Holt-Peeler-Snow House	b	32.8415	-83.638
+James A. Everett House	b	32.5969	-83.8917
+James and Olive Porter House	b	32.8722	-83.7135
+James, Lemuel and Mary House	b	32.9694	-83.4735
+Jean Leroy Bywaters Building	b	32.5398	-83.8963
+Jerry Cowles Cottage	b	32.8741	-83.7045
+John Chapman Plantation	b	32.6712	-83.307
+Joseph and Mary Jane League House	b	32.9635	-83.6346
+Judge Clifford Anderson House	b	32.8364	-83.6381
+Lamson-Richardson School	b	32.4472	-83.9443
+Lassiter House	b	32.8425	-83.6379
+Leonard, Akin House	b	32.1001	-83.7916
+Leroy Napier House	b	32.8383	-83.655
+Log Dogtrot House	b	32.4961	-83.6011
+Lustron House at 3498 McKenzie Drive	b	32.848	-83.6825
+Luther Williams Field	b	32.829	-83.614
+Macon Railway and Light Company Substation	b	32.845	-83.6314
+Massee Lane	b	32.4911	-83.9369
+Mechanics Engine House No. 4	b	32.8289	-83.6327
+Mercer University Administration Building	b	32.8318	-83.6482
+Mercer University, Hardman Hall	b	32.8384	-83.6392
+Merritt, Ragan House	b	32.2791	-83.4673
+Militia Headquarters Building	b	32.8373	-83.6275
+Monroe Street Apartments	b	32.8385	-83.6435
+Montpelier Female Institute	b	32.871	-83.8842
+Municipal Auditorium	b	32.8373	-83.6312
+Munroe-Dunlap-Snow House	b	32.8368	-83.6362
+Munroe-Goolsby House	b	32.8475	-83.655
+Myrick's Mill	b	32.785	-83.3686
+New Perry Hotel	b	32.4568	-83.7333
+Odom Collins Strickland House	b	32.8237	-83.6396
+Old Macon Library	b	32.8378	-83.6287
+Old U.S. Post Office and Federal Building	b	32.8371	-83.6254
+Peabody School	b	32.191	-83.1799
+Peach County Courthouse	b	32.5534	-83.888
+Pulaski County Courthouse	b	32.2829	-83.4691
+R. J. Taylor Memorial Hospital	b	32.2834	-83.4721
+Railroad Overpass at Ocmulgee	t	32.8411	-83.5997
+Randolph-Whittle House	b	32.841	-83.6383
+Richland Baptist Church	b	32.631	-83.4005
+Riverside Cemetery	s	32.852	-83.638
+Robert Findlay House	b	32.8317	-83.6336
+Rock Rogers House	b	32.8429	-83.6388
+Rose Hill Cemetery	t	32.8487	-83.6342
+Sanders Hill	b	32.539	-83.1652
+Sidney Lanier Cottage	b	32.8374	-83.6364
+Slate House	b	32.8423	-83.6315
+Small House	b	32.8475	-83.6558
+Solomon-Curd House	b	32.8387	-83.6303
+Solomon-Smith-Martin House	b	32.8464	-83.6627
+St. Joseph's Catholic Church	b	32.8368	-83.6336
+St. Thomas African Methodist Episcopal Church	b	32.2891	-83.473
+Stovall-George-Woodward House	b	32.0913	-83.7916
+Strother's Farm	b	32.4884	-83.9258
+Taylor Hall	b	32.2754	-83.4716
+The Georgia Post Building	b	32.7258	-83.9959
+Thomas C. Burke House	b	32.8411	-83.6365
+Twiggs County Courthouse	b	32.6877	-83.3457
+Vienna High and Industrial School	b	32.0929	-83.7833
+Villa Albicini	b	32.8738	-83.7113
+W. G. Lee Alumni House	b	32.8312	-83.6467
+Walter R. Holt House	b	32.8539	-83.6875
+Warner Robins Depot	b	32.62	-83.6
+Wilkes Knob Plantation	b	32.4767	-83.8773
+William H. Byrom House	b	32.2012	-83.9067
+William Hamilton Felton House	b	32.4485	-83.9494
+William Pitt Eastman House	b	32.2005	-83.181
+William and Jane Levitt House	b	32.8649	-83.6838
+Williamson Mausoleum at Orphans Cemetery	o	32.2075	-83.2165
+Willingham-Hill-O'Neal Cottage	b	32.8387	-83.6394
+Willow Lake	b	32.4794	-83.8944
+Wimberly Plantation	b	32.6352	-83.3715

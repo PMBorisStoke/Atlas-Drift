@@ -1,0 +1,61 @@
+Arrow Rock	D	39.0675	-92.9452
+George Caleb Bingham House	B	39.0709	-92.9432
+Bethel Historic District	d	39.8789	-92.0238
+Central Methodist College Campus Historic District	d	39.1495	-92.7082
+Dalton Vocational School Historic District	d	39.4057	-92.9929
+Fayette Courthouse Square Historic District	d	39.1465	-92.6833
+Fayette Residential Historic District	d	39.1491	-92.6894
+Glasgow Commercial Historic District	d	39.2266	-92.847
+Moberly Commercial Historic District	d	39.4227	-92.4391
+New Franklin Commercial Historic District	d	39.0191	-92.737
+Salisbury Square Historic District	d	39.4208	-92.8016
+South Main Street Historic District	d	39.1439	-92.6811
+Albert Bishop Chance House and Gardens	b	39.2101	-92.1346
+Alfred W. Morrison House	b	39.1344	-92.6935
+Arrow Rock State Historic Site Bridge	t	39.0684	-92.9444
+Arrow Rock State Historic Site Grave Shelter	t	39.0684	-92.9444
+Arrow Rock State Historic Site Lookout Shelter	b	39.0711	-92.9426
+Arrow Rock State Historic Site Open Shelter	b	39.0679	-92.942
+Arrow Rock Tavern	b	39.0675	-92.9452
+Benjamin House	b	39.6898	-92.0466
+Blees Military Academy	b	39.7207	-92.4666
+Boonslick State Park	s	39.0836	-92.8791
+Burkholder, O'Keefe House	b	39.4144	-92.4418
+Campbell Chapel African Methodist Episcopal Church	b	39.2266	-92.8416
+Cedar Grove	b	39.0099	-92.7995
+Chariton County Jail and Sheriff's Residence	b	39.4329	-92.9419
+Chatol	b	39.2048	-92.1351
+Christian Church	b	39.7142	-92.9525
+Coleman Hall	b	39.1486	-92.6863
+Commerce Bank	b	39.4196	-92.4384
+Dr. Uriel S. Wright Office	b	39.147	-92.6838
+Edwin and Nora Payne Bedford House	b	39.1443	-92.7965
+Elim	b	39.8695	-92.003
+Fabrishous and Sarah A. Thomas House	b	39.4228	-92.7983
+Fayette City Park Swimming Pool	b	39.1519	-92.6951
+Finks-Harvey Plantation	b	39.3223	-92.7533
+First Presbyterian Church	b	39.4358	-92.9371
+Gardner and Tinsley Filling Station	s	39.768	-92.7486
+Glasgow Presbyterian Church	b	39.2268	-92.8435
+Glasgow Public Library	b	39.2261	-92.8435
+Greenwood	b	39.0637	-92.7512
+Harris-Chilton-Ruble House	b	39.02	-92.7413
+Harrisburg School, Ancient Landmark Masonic Lodge Number 356 A.F. & A.M.	b	39.143	-92.4621
+Hebron	b	39.8904	-92.0301
+Inglewood	b	39.2299	-92.8384
+Johnson Morrow House	b	39.7621	-92.6261
+Macon County Courthouse and Annex	b	39.7422	-92.4728
+Marceline Masonic Lodge #481	b	39.7156	-92.9506
+Marceline Mercantile & Supply Company	b	39.7158	-92.9484
+Moberly Junior High School	b	39.4191	-92.4438
+Moberly Municipal Auditorium	b	39.419	-92.4383
+Mount Zion Church and Cemetery	b	39.0712	-92.1792
+Oakwood	b	39.1482	-92.6761
+Prior Jackson Homeplace	b	39.1343	-92.6892
+Redding-Hill House	b	39.437	-92.9369
+St. Mary's Episcopal Church	b	39.1461	-92.6851
+Thomas Hickman House	b	39.0208	-92.7604
+Union Covered Bridge	t	39.4329	-92.1025
+Uptown Theatre	b	39.7146	-92.9506
+Wardell House	b	39.7423	-92.4772
+William B. Sappington House	b	39.04	-92.986

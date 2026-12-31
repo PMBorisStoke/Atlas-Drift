@@ -1,0 +1,168 @@
+14th Street West Historic District	d	38.4125	-82.4807
+Ashland Commercial Historic District	d	38.4819	-82.6401
+Barboursville Historic District	d	38.4094	-82.2947
+Bath Avenue Historic District	d	38.4765	-82.643
+Downtown Huntington Historic District	d	38.4193	-82.4419
+Downtown Huntington Historic District	d	38.4194	-82.4429
+Downtown Ironton Historic District	d	38.5354	-82.6821
+Fifth and Lawrence Streets Residential District	d	38.5387	-82.6845
+Front Street District	d	38.5776	-82.8344
+Gallipolis Historic District	d	38.8083	-82.2045
+Gallipolis Public Square and Garden Lots Historic District	d	38.8075	-82.2041
+Hawthorne Historic District	d	38.4057	-82.4431
+Louisa Commercial Historic District	d	38.1166	-82.603
+Louisa Residential Historic District	d	38.1153	-82.605
+Morris Memorial Hospital for Crippled Children	d	38.4252	-82.1046
+Mortimer Place Historic District	d	38.4098	-82.438
+Ninth Street West Historic District	d	38.4126	-82.4704
+Point Pleasant Historic District	d	38.8455	-82.1383
+Rankin Historic District	d	38.5358	-82.6804
+Ritter Park Historic District	d	38.4065	-82.4373
+Second Street Historic District	d	38.7313	-82.9919
+South Greenup District	d	38.5762	-82.8382
+West Main Street District	d	38.5789	-82.8385
+Aaron Kinney House	b	38.7475	-82.9885
+Alexander Bagby House	b	38.4744	-82.644
+Anderson Brothers Department Store	b	38.7324	-82.9968
+Asbury House	b	38.434	-82.0186
+Ashland Armory	b	38.4686	-82.6312
+Ashland Coal and Iron Railroad Office	b	38.4828	-82.6441
+Ashland Coal and Iron Railroad Store	b	38.4836	-82.6453
+Ashland Tuberculosis Hospital	b	38.4533	-82.6692
+Atkins, Carter House	b	38.1154	-82.6017
+Baltimore and Ohio Railroad Depot	b	38.4235	-82.4424
+Barnett Hospital and Nursing School	b	38.4175	-82.4373
+Bennett Schoolhouse Road Covered Bridge	t	38.8293	-82.8072
+Bennett's Mill Covered Bridge	t	38.6307	-82.9269
+Bethel Memorial Park Cemetery	s	38.4002	-82.3905
+Big Sandy Milling Company	b	38.1168	-82.6065
+Bigelow United Methodist Church	b	38.7339	-82.9991
+Brumberg Building	b	38.5338	-82.6847
+Burlington 37 Cemetery	s	38.4114	-82.5199
+Cabell County Courthouse	b	38.4197	-82.4462
+Camp Mad Anthony Wayne	b	38.3683	-82.5129
+Campbell-Hicks House	b	38.42	-82.4391
+Capt. Freese House	b	38.1206	-82.6063
+Carnegie Public Library	b	38.4199	-82.4432
+Catlett House	b	38.417	-82.6004
+Catlettsburg National Bank	b	38.4174	-82.5973
+Catlettsburg, Kentucky, Chesapeake and Ohio Railway Depot	b	38.4191	-82.5991
+Chesapeake High School	b	38.4226	-82.4863
+Chesapeake and Ohio 1308 Steam Locomotive	t	38.4052	-82.477
+Crump and Field Grocery Company	b	38.4806	-82.6408
+Culbertson House	b	38.4736	-82.6454
+Davis Mill	b	38.8247	-82.3693
+Douglass Junior and Senior High School	b	38.4144	-82.4314
+Dunlow Norfolk & Western Railway Depot	b	38.0228	-82.4316
+Eastham House	b	38.791	-82.0644
+Elk River Coal and Lumber Company #10 Steam Locomotive	t	38.4236	-82.4408
+Eugene McKinley Memorial Pool	t	38.7434	-82.9929
+Evangelical Church of Christ	b	38.7344	-82.9983
+Evans House	b	38.9661	-82.4338
+F. W. Erlich House	b	38.5215	-82.6703
+First Christian Church of Ashland	b	38.4785	-82.6385
+First Congregational Church of Ceredo	b	38.3967	-82.5596
+First Presbyterian Church	b	38.4783	-82.6397
+First United Methodist Church	b	38.1146	-82.6056
+First United Methodist Church	b	38.4073	-82.5979
+Fort Gay High School	b	38.1168	-82.5937
+Foster Memorial Home	b	38.4128	-82.4667
+Fred M. Vinson Birthplace	b	38.1151	-82.6016
+Freeman Estate	b	38.401	-82.4419
+Garred House, Chapel, and Burial Vault	b	38.0171	-82.6559
+Garrison, Memphis Tennessee House	b	38.4154	-82.4257
+Gatewood	b	38.8092	-82.2032
+Gen. Albert Gallatin Jenkins House	b	38.5867	-82.2493
+General U.S. Grant Bridge	t	38.7306	-82.9968
+General U.S. Grant Bridge	t	38.7249	-82.998
+George H. Gharky House	b	38.7329	-82.9989
+George McComas House	b	38.4083	-82.2899
+Grand Army of the Republic Memorial Hall	b	38.5374	-82.6853
+Greenlawn Cemetery Chapel	b	38.7439	-82.9844
+Greenup Masonic Lodge	b	38.5779	-82.8367
+Harvey House	b	38.4235	-82.4373
+Henry Clay Hotel	b	38.4775	-82.6379
+Henry and Julia Hoard Stark House	b	38.3977	-82.5623
+Horseshoe Mound	s	38.7433	-82.977
+Huntington High School	b	38.4138	-82.4431
+Hurth Hotel	b	38.7321	-82.9966
+Indian Mounds in Central Park	s	38.4749	-82.6286
+Jacob Savageot House and Saloon	b	38.481	-82.6391
+Jesse Stuart House	b	38.5507	-82.8371
+Johnson Road Covered Bridge	t	38.9587	-82.7876
+Johnston, Meek House	b	38.4153	-82.4544
+Joseph G. Reed Company	b	38.7315	-82.9989
+Joseph S. Miller House	b	38.4	-82.5662
+KY 2541 Bridge	t	38.5805	-82.8402
+Kenwood	b	38.4028	-82.445
+Kouns, Hoffman House	b	38.5758	-82.8329
+Labold House and Gardens	b	38.7333	-82.9987
+Lewis-Capehart-Roseberry House	b	38.8768	-82.1345
+Liggett and Myers Tobacco Company	b	38.4342	-82.4087
+Lincoln National Bank	b	38.2764	-82.1063
+Lon Rogers House	b	38.4717	-82.6387
+Louisa United Methodist Church	b	38.1154	-82.6022
+Macedonia Church	b	38.4397	-82.5295
+Maplewood	b	38.4226	-82.474
+Marlow Theatre	b	38.5342	-82.6851
+Marshall University Memorial Fountain	o	38.4228	-82.4291
+Martin Hilton House	b	38.4742	-82.6463
+Marting Hotel	b	38.534	-82.6858
+Masonic Temple, Watts, Ritter, Wholesale Drygoods Company Building	b	38.4229	-82.4408
+McConnell House, Law Office, and Slave Quarters	b	38.5525	-82.7893
+McKee House	b	38.5746	-82.8297
+Memorial Arch	o	38.4065	-82.4626
+Methodist Episcopal Church South	b	38.5769	-82.8343
+Meyer House	b	38.733	-82.9988
+Middleport Public Library	b	38.9992	-82.0515
+Miller, Knight House	b	38.5411	-82.2985
+Mud River Covered Bridge	t	38.431	-82.1394
+Nando Felty Saloon	b	38.4811	-82.6393
+Norfolk And Western Railroad Depot	b	38.5342	-82.6864
+Oak Hill Welsh Congregational Church	b	38.8957	-82.569
+Ohev Sholom Temple	b	38.4122	-82.4398
+Ohio Hospital For Epileptics Stone Water Towers	b	38.8216	-82.1868
+Old Lawrence County Jail	b	38.4073	-82.5284
+Old Main, Marshall University	b	38.4232	-82.4305
+Oldtown Covered Bridge	t	38.4314	-82.8948
+Olive Furnace	t	38.7622	-82.6304
+Our House	b	38.8093	-82.2016
+Paramount Theatre	b	38.4795	-82.6429
+Point Pleasant Battleground	s	38.8393	-82.1405
+Portsmouth Fire Department No. 1	b	38.7355	-82.9988
+Prichard House	b	38.4087	-82.4473
+Purdum, Tracy House	b	38.7332	-82.9994
+Ricketts House	b	38.406	-82.4121
+Rotary Park Bridge	t	38.4188	-82.3941
+Russell Railroad YMCA	b	38.5338	-82.6978
+Scottown Covered Bridge	t	38.5478	-82.3801
+Second Presbyterian Church	b	38.7364	-82.9896
+Selby Shoe Company Building	b	38.5229	-82.6751
+Simms School Building	b	38.4139	-82.426
+Smithland Farm	b	38.7815	-82.0499
+St. James AME Church	b	38.4801	-82.6449
+Streich Apartments	b	38.7363	-82.9984
+Thomas Carroll House	b	38.429	-82.39
+Thornburg House	b	38.4097	-82.2942
+Timothy Fields House	b	38.4744	-82.644
+Tripp, Bauer Building	b	38.8167	-82.7263
+U.S. Post Office and Courthouse	b	38.419	-82.4436
+US Post Office, Ashland	b	38.4785	-82.6383
+Van Kitchen House	b	38.2375	-82.992
+Vesuvius Furnace	t	38.6055	-82.6301
+Vesuvius Furnace, Stone Bridge	t	38.6048	-82.6307
+Wagnalls Memorial	b	38.8022	-82.8054
+Warnock House	b	38.5775	-82.8373
+Wayne County World War I Memorial	o	38.2212	-82.4424
+West Virginia Colored Children's Home	b	38.4094	-82.3735
+William C. Johnston House And General Store	b	38.4062	-82.5306
+William H. Grant House	b	38.9998	-82.0567
+William Newman House	b	38.7315	-82.9982
+Wilson Mail Pouch Barn	b	38.7857	-82.0132
+Wood Old Homestead	b	38.8826	-82.3674
+Worthington House	b	38.5682	-82.832
+Wurtland Union Church	b	38.5504	-82.7813
+Yatesville Covered Bridge	s	38.1447	-82.6846
+Z. D. Ramsdell House	b	38.3973	-82.555
+Zachary Taylor Wellington House	b	38.4263	-82.3898
+Zottman House	b	38.7295	-82.9859

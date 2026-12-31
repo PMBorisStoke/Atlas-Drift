@@ -1,0 +1,36 @@
+George and Mary Koch Farm	d	45.2323	-96.7225
+Larson's Hunters Resort	d	45.8248	-96.5719
+Ortonville Commercial Historic District	d	45.3059	-96.4464
+Alberta Teachers House	b	45.5758	-96.0481
+Appleton City Hall	b	45.1998	-96.0191
+Big Stone City Hall	b	45.2936	-96.4636
+Big Stone County Courthouse	b	45.3045	-96.4442
+Brown Earth Presbyterian Church	b	45.1221	-96.7722
+Browns Valley Carnegie Public Library	b	45.6489	-96.829
+Chicago, Milwaukee, St. Paul and Pacific Depot	b	45.4597	-96.4374
+Chicago, Milwaukee, and St. Paul Depot	b	45.8047	-96.5002
+Emil and Hannah Johnson House	b	45.2274	-96.6391
+First Congregational Church of Milbank	b	45.2252	-96.6278
+First National Bank of Milbank	b	45.2202	-96.6365
+First State Bank Building	b	45.0142	-96.5713
+Fort Wadsworth Agency and Scout Headquarters Building	b	45.5925	-96.6881
+Gethsemane Episcopal Church	b	45.2032	-96.0041
+Graceville Historical Marker	s	45.5682	-96.4504
+Grant County Courthouse	b	45.2175	-96.6358
+Hart School #3	b	45.7501	-96.8887
+Herman Friewald Barn	b	45.2408	-96.4733
+Hollands Grist Mill	t	45.2224	-96.6188
+James A. and Ida Bell Gold House	b	45.2974	-96.4647
+Lac qui Parle County Courthouse	b	45.015	-96.1931
+Louis Nigg Barn	b	45.5746	-96.9247
+Louisburg School	b	45.1686	-96.1713
+Madison Carnegie Library	b	45.0125	-96.1935
+Madison City Hall	b	45.0125	-96.1926
+Milbank Carnegie Library	b	45.2252	-96.6384
+New Effington Hospital	b	45.8537	-96.9185
+New Effington Rest Stop Tipi	o	45.9078	-96.8644
+Odessa Jail	b	45.2601	-96.3292
+Ortonville Free Library	b	45.3085	-96.4481
+St. Pauli Norwegian Evangelical Lutheran Church	b	45.4261	-96.4312
+Swedish Lutheran Church of Strandburg	b	45.04	-96.7751
+Walla Lutheran Church	b	45.8656	-96.8898

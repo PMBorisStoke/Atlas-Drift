@@ -1,0 +1,238 @@
+Humpback Bridge	T	37.8007	-80.0469
+The Greenbrier	D	37.7928	-80.3265
+Alderson Historic District	d	37.7264	-80.6437
+Anderson-Doosing Farm	d	37.3309	-80.1946
+Blacksburg Historic District	d	37.232	-80.412
+Blue Bend Forest Camp	d	37.921	-80.2686
+Cambria Historic District	d	37.142	-80.4062
+Christiansburg Downtown Historic District	d	37.1302	-80.4112
+Cook's Mill	d	37.5452	-80.6869
+Craig County Poor Farm	d	37.4263	-80.2844
+Deitz Farm	d	37.9108	-80.6697
+Doe Creek Farm	d	37.3292	-80.5788
+Downtown Salem Historic District	d	37.2939	-80.057
+Draper Historic District	d	37.0032	-80.7459
+Dublin Historic District	d	37.108	-80.6877
+East Main Street Historic District	d	37.1331	-80.4057
+East Radford Historic District	d	37.1383	-80.5576
+Greater Newport Rural Historic District	d	37.3192	-80.517
+Hinton Historic District	d	37.6752	-80.8856
+Hopkins Mountain Historic District	d	37.9611	-80.2635
+Kentland Farm Historic and Archeological District	d	37.1897	-80.5796
+Kentland Farm Historic and Archeological District	d	37.1922	-80.5769
+Lafayette Historic District	d	37.2356	-80.211
+Lewisburg Historic District	d	37.8086	-80.4422
+Luke Mountain Historic District	d	37.7947	-80.0035
+Lynnside Historic District	d	37.6372	-80.244
+Madison Farm Historic and Archeological District	d	37.184	-80.235
+Maple Street Historic District	d	37.8051	-80.4497
+Miller, Southside Residential Historic District	d	37.2225	-80.4077
+Narrows Commercial Historic District	d	37.33	-80.812
+New Castle Historic District	d	37.5039	-80.1094
+New Castle Historic District	d	37.5022	-80.1117
+New Deal Resources in Babcock State Park Historic District	d	37.993	-80.9826
+New Deal Resources in Greenbrier State Forest Historic District	d	37.7399	-80.3359
+Newbern Historic District	d	37.0741	-80.6906
+Newport Historic District	d	37.2938	-80.4956
+Nickell Homestead and Mill	d	37.6915	-80.5015
+North Broad Street Historic District	d	37.2964	-80.0603
+North Fork Valley Rural Historic District	d	37.282	-80.3026
+Pearisburg Historic District	d	37.3266	-80.7348
+Pence Springs Hotel Historic District	d	37.686	-80.7194
+Pickaway	d	37.6404	-80.5134
+Piedmont Camp Meeting Grounds Historic District	d	37.1042	-80.2169
+Prices Fork Historic District	d	37.2093	-80.491
+Prices Fork Historic District	d	37.206	-80.4925
+Pulaski Historic Commercial District	d	37.0479	-80.7805
+Pulaski Historic Residential District	d	37.0536	-80.7819
+Pulaski South Historic Residential and Industrial District	d	37.0439	-80.7851
+Reed's Mill	d	37.6675	-80.4562
+Riner Historic District	d	37.0664	-80.4397
+Roanoke Veterans Administration Hospital Historic District	d	37.2816	-80.0163
+Ronceverte Historic District	d	37.7505	-80.4667
+Salt Sulphur Springs Historic District	d	37.571	-80.5692
+Samuel Gwinn Plantation	d	37.6487	-80.7262
+Shawsville Historic District	d	37.1691	-80.2545
+Slusser-Ryan Farm	d	37.2924	-80.393
+Snowville Historic District	d	37.0345	-80.5608
+South Church Street Historic District	d	37.7989	-80.4528
+South Franklin Street Historic District	d	37.1279	-80.4064
+Stonega Historic District	d	37.1383	-80.5576
+Trump, Lilly Farmstead	d	37.6995	-80.8997
+Union Historic District	d	37.5963	-80.5406
+West Radford Commercial Historic District	d	37.1338	-80.5744
+William Gaston, Jr. Caperton House	d	37.5928	-80.5131
+117 5th Ave	b	37.6747	-80.888
+Academy Street School	b	37.2934	-80.0613
+Adam Wall House	b	37.2078	-80.4676
+Alderson Bridge	t	37.7249	-80.643
+Alexander McVeight Miller House	b	37.7316	-80.6344
+Alleghany Springs Springhouse	t	37.1287	-80.2633
+Amiss, Palmer House	b	37.2267	-80.4072
+Andrew Johnston House	b	37.3283	-80.736
+Arbuckle's Fort	s	37.7639	-80.6091
+Arbuckle, Alexander W., I, House	b	37.8616	-80.4232
+Argabrite House	b	37.7298	-80.636
+Arnheim	b	37.1365	-80.5687
+Back Creek Farm	b	37.1692	-80.7148
+Barnett House	b	37.211	-80.2331
+Barracks No. 1	b	37.2309	-80.4197
+Beirne Byrnside Johnson House	b	37.5751	-80.5384
+Bell Howard Feather House	b	37.0672	-80.4087
+Belle Aire	b	37.2637	-80.0176
+Belle-Hampton	b	37.1807	-80.6617
+Bellevue	b	37.4276	-80.2525
+Big Spring Baptist Church	b	37.2155	-80.2248
+Bishop House	b	37.038	-80.5552
+Blacksburg Motor Company, Inc.	b	37.2288	-80.4113
+Blair Apartments	b	37.2895	-80.0627
+Blankenship Farm	b	37.1844	-80.3646
+Blue Sulphur Springs Pavilion	t	37.8291	-80.6413
+Bowman Farm	b	37.1082	-80.024
+Bowstring Truss Bridge	t	37.2412	-80.2242
+Bowyer, Trollinger Farm	b	37.0673	-80.5064
+Brig. Gen. John Echols House	b	37.5926	-80.5419
+Calfee Athletic Field	b	37.0399	-80.7759
+Calfee Training School	b	37.0486	-80.7868
+Cambria Freight Station	b	37.1413	-80.4039
+Chapel of the Immaculate Conception of the Blessed Virgin Mary	b	37.9586	-80.4499
+Christiansburg Presbyterian Church	b	37.1286	-80.4111
+Claremont Elementary School	b	37.0509	-80.7594
+Clarence Campbell House	b	37.5902	-80.5236
+Col. James Graham House	b	37.652	-80.7309
+Confederate Cemetery at Lewisburg	s	37.8021	-80.4514
+Cooper's Mill	b	37.6061	-80.9777
+Craig Healing Springs	b	37.4851	-80.2922
+Crockett Springs Cottage	b	37.0936	-80.2535
+Cromer House	b	37.052	-80.5261
+Currie House	b	37.2239	-80.3939
+Dalton Theatre Building	b	37.0468	-80.7796
+David S. Creigh House	b	37.7707	-80.4756
+Dr. John Hughart House	b	37.9719	-80.9364
+Dry Pond School	b	37.4867	-80.729
+Earhart House	b	37.1957	-80.3662
+Edgar A. Long Building	b	37.1426	-80.417
+Edgemont Church	b	37.1077	-80.4788
+Elmhurst	b	37.7807	-80.3962
+Elmwood	b	37.5958	-80.5395
+Evans House	b	37.2954	-80.0597
+Evans House No. 2	b	37.2133	-80.4782
+Fairview	b	37.7125	-80.1998
+Fairview District Home	b	37.0953	-80.7194
+Fotheringay	b	37.1788	-80.2431
+Frank Lawrence House	b	37.0524	-80.3179
+George Earhart House	b	37.207	-80.362
+Giles County Courthouse	b	37.3268	-80.7348
+Glencoe	b	37.1323	-80.5802
+Gov. Samuel Price House	b	37.8044	-80.4439
+Gravel Hill Christian Church	b	37.3871	-80.36
+Grayson, Gravely House	b	37.0435	-80.5625
+Graysontown Methodist Church	b	37.0371	-80.5609
+Greenbrier County Courthouse and Lewis Spring	b	37.8032	-80.446
+Guerrant House	b	37.054	-80.358
+Halwyck	b	37.132	-80.5488
+Hart Motor Company	b	37.2977	-80.0332
+Hartland	b	37.8018	-80.4746
+Harvey House	b	37.1281	-80.57
+Haven B. Howe House	b	37.0573	-80.6204
+Herns Mill Covered Bridge	t	37.8326	-80.5048
+Hokes Mill Covered Bridge	t	37.6973	-80.5249
+Homeplace	b	37.9121	-80.3817
+Hornbarger Store	b	37.1639	-80.4858
+Indian Creek Covered Bridge	t	37.5472	-80.5727
+Ingles Ferry	b	37.1125	-80.5843
+James Charlton Farm	b	37.0983	-80.4981
+James Withrow House	b	37.804	-80.4432
+James Wylie House	b	37.7968	-80.2975
+John A. North House	b	37.8032	-80.4484
+John Grayson House	b	37.048	-80.5576
+John Hoge House	b	37.1788	-80.6301
+John Wesley Methodist Church	b	37.7995	-80.4449
+Johnsville Meetinghouse	b	37.3154	-80.2478
+Jordan's Chapel	b	37.5462	-80.9604
+Joseph McDonald Farm	b	37.2266	-80.4738
+Keister House	b	37.2405	-80.417
+La Riviere	b	37.1166	-80.5947
+Laurel Creek Covered Bridge	t	37.5612	-80.6265
+Linkous, Kipps House	b	37.2077	-80.4586
+Lone Oaks	b	37.2489	-80.0046
+Main Campus Complex, Roanoke College	b	37.2958	-80.0554
+McClung's Price Place	b	37.896	-80.4286
+McNeer House	b	37.5738	-80.5672
+McVitty Home	b	37.2918	-80.0675
+Meadow River Lumber Building	b	37.7775	-80.4624
+Michael Kinzer House	b	37.2337	-80.4587
+Miller, Pence Farm	b	37.5274	-80.6423
+Monterey	b	37.2949	-80.0534
+Montgomery Primitive Baptist Church	b	37.1837	-80.4108
+Morlunda	b	37.8317	-80.4908
+Mountain Home	b	37.7735	-80.3526
+Mt. Tabor Baptist Church	b	37.8019	-80.4472
+Nealy Gordon Farm	b	37.1946	-80.3017
+New Dublin Presbyterian Church	b	37.1224	-80.6887
+Oakhurst Links	s	37.8285	-80.2796
+Odd Fellows Hall	b	37.2361	-80.4208
+Old Christiansburg Industrial Institute	b	37.1393	-80.4056
+Old Roanoke County Courthouse	b	37.2938	-80.0544
+Old Stone Church	b	37.8014	-80.4483
+Old Sweet Springs	b	37.6289	-80.2413
+Organ Cave	s	37.7203	-80.436
+Peacock-Salem Launderers and Cleaners	b	37.2906	-80.0556
+Persinger House	b	37.7179	-80.0592
+Phillips, Ronald House	b	37.227	-80.4134
+Phlegar Building	b	37.1296	-80.4081
+Pilot School	b	37.0502	-80.3628
+Pleasant Grove	b	37.2705	-80.1418
+Pompey Callaway House	b	37.2166	-80.2299
+Preston House	b	37.2895	-80.0906
+Pulaski County Courthouse	b	37.0485	-80.7813
+Pulaski High School	b	37.0522	-80.7724
+Q.M. Pyne Store	b	37.2877	-80.6183
+Rehoboth Church	b	37.5902	-80.5064
+Renick Farm	b	37.9834	-80.3509
+Rife House	b	37.1774	-80.2367
+Rockwood	b	37.1145	-80.7018
+Rupert School	b	37.9652	-80.6872
+Salem Post Office	b	37.2932	-80.0564
+Salem Presbyterian Church	b	37.2931	-80.057
+Salem Presbyterian Parsonage	b	37.2935	-80.0514
+Sam Black Church	b	37.8987	-80.6304
+Shannon Cemetery	s	37.218	-80.7413
+Smithfield	b	37.2239	-80.4322
+Snowville Christian Church	b	37.0343	-80.5599
+Solitude	b	37.2263	-80.4269
+Southwest Virginia Holiness Association Camp Meeting	b	37.2877	-80.0538
+Spring Valley Farm	b	37.6843	-80.4573
+Spring Valley Farm	b	37.6837	-80.4582
+St. Albans Hospital	b	37.1398	-80.5779
+St. Colman's Roman Catholic Church and Cemetery	b	37.7657	-80.9209
+Stone Manse	b	37.7978	-80.3791
+Stuart Manor	b	37.7662	-80.4994
+Summers County Courthouse	b	37.6724	-80.8911
+Sunset Hill	b	37.7139	-80.6363
+Supreme Court Library Building	b	37.8034	-80.4477
+Surface House	b	37.139	-80.4081
+Sweet Chalybeate Springs	b	37.6446	-80.2411
+Tayloe Rogers House	b	37.2588	-80.0333
+The Oaks	b	37.133	-80.4049
+The People's Bank of Eggleston	b	37.2881	-80.6187
+Thomas Hall House	b	37.0778	-80.5119
+Trinity United Methodist Church	b	37.1887	-80.3687
+Tuckwiller Tavern	b	37.8226	-80.4789
+Tuscawilla	b	37.7833	-80.4497
+US Post Office, Christiansburg	b	37.1303	-80.4091
+Valley Railroad Bridge	t	37.3041	-80.0449
+Valleydale Packers Inc.	b	37.2821	-80.0453
+Virginian Railway Underpass	t	37.1995	-80.364
+Waiteville School	b	37.4714	-80.4199
+Walker's Creek Presbyterian Church	b	37.1944	-80.8387
+Walker's Creek Presbyterian Church	s	37.1936	-80.8393
+Wallace, Sr. Estill House	b	37.5262	-80.6285
+Walnut Grove	b	37.6027	-80.5413
+Walnut Grove Farm	b	37.1713	-80.2365
+Walnut Spring	b	37.2283	-80.4895
+Whitethorn	b	37.2086	-80.4508
+William Barnett House	b	37.1431	-80.2666
+Williams-Brown House and Store	b	37.2941	-80.0517
+Wood Hall	b	37.8163	-80.0723
+Yellow Sulphur Springs	b	37.1778	-80.3966

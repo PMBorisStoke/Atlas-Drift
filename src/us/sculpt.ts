@@ -4,6 +4,7 @@ import { SHELLS } from "./made";
 import { tomb } from "./petra";
 import { front } from "./fronts";
 import { triumph } from "./rome";
+import { liberty } from "./liberty";
 
 /** Landmarks are mapped piece by piece: columns, drums, domes, spires. Each is drawn as the solid it is described as. */
 type P2 = [number, number];
@@ -76,6 +77,17 @@ export function sculpt(m: Sink, b: House, ring: P2[], low: number): void {
     else { let len = 0; for (let i = 0; i < n; i++) { const a = p[i], c = p[(i + 1) % n], l = Math.hypot(c[0] - a[0], c[1] - a[1]); if (l > len) { len = l; ux = -(c[1] - a[1]) / l; uz = (c[0] - a[0]) / l; } } }
     const W = p.map(([x, z]) => x * ux + z * uz), w0 = Math.min(...W), w1 = Math.max(...W), Y = W.map((w) => eave + (rise * (w - w0)) / (w1 - w0 || 1)), l = Math.hypot(w1 - w0, rise) || 1, k: V = [-ux * rise / l, (w1 - w0) / l, -uz * rise / l];
     for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = p[i], c = p[j], o = out(i); if (Y[i] < eave + 0.01 && Y[j] < eave + 0.01) continue; const v = [put(a[0], eave, a[1], o, wall), put(c[0], eave, c[1], o, wall), put(c[0], Y[j], c[1], o, wall), put(a[0], Y[i], a[1], o, wall)]; tri(v[0], v[2], v[1]); tri(v[0], v[3], v[2]); }
+    if (t.steps) {
+      // Treads and risers, cut from the outline strip by strip.
+      const N = Math.max(1, Math.round(rise / 0.16)), clip = (q: P2[], w: number, s: number): P2[] => q.flatMap((a, i) => { const c = q[(i + 1) % q.length], A = (a[0] * ux + a[1] * uz - w) * s, C = (c[0] * ux + c[1] * uz - w) * s, r: P2[] = A >= 0 ? [a] : []; if (A >= 0 !== C >= 0) { const f = A / (A - C); r.push([a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f]); } return r; });
+      for (let q = 0; q < N; q++) {
+        const a = w0 + ((w1 - w0) * q) / N, y = eave + (rise * (q + 1)) / N, s = clip(clip(p, a, 1), a + (w1 - w0) / N, -1); if (s.length < 3) continue;
+        const v = s.map(([x, z]) => put(x, y, z, [0, 1, 0], roof)); for (let i = 1; i + 1 < v.length; i++) tri(v[0], v[i + 1], v[i]);
+        const f = s.filter(([x, z]) => Math.abs(x * ux + z * uz - a) < 1e-4 + (q ? 0 : 0.05)).sort((g, h) => g[0] * uz - g[1] * ux - (h[0] * uz - h[1] * ux)); if (f.length < 2) continue;
+        const g = f[0], h = f[f.length - 1], o: V = [-ux, 0, -uz], dark = roof.map((c) => c * 0.8) as V, lo = y - rise / N, r = [put(g[0], lo, g[1], o, dark), put(h[0], lo, h[1], o, dark), put(h[0], y, h[1], o, dark), put(g[0], y, g[1], o, dark)]; tri(r[0], r[1], r[2]); tri(r[0], r[2], r[3]);
+      }
+      return;
+    }
     const base = p.map(([x, z], i) => put(x, Y[i], z, k, roof)), e = ears(p); for (let i = 0; i < e.length; i += 3) tri(base[e[i]], base[e[i + 2]], base[e[i + 1]]);
     return;
   }
@@ -161,6 +173,7 @@ const FORMS: Record<string, Form> = {
   tomb(m, b, _ring, low) { tomb(m, b, low); },
   front(m, b, _ring, low) { front(m, b, low); },
   triumph(m, b, _ring, low) { triumph(m, b, low); },
+  liberty(m, b, _ring, low) { liberty(m, b, low); },
   /** A natural arch, or a boulder on its pillar, in beds of sandstone. */
   stone(m, b) {
     const A = ARCHES.find((q) => q.id === b.id)!, a = (A.turn * Math.PI) / 180, ux = Math.sin(a), uz = -Math.cos(a), vx = Math.sin(a - Math.PI / 2), vz = -Math.cos(a - Math.PI / 2), base = linear(A.rgb).map((k) => k * 1.25) as V;

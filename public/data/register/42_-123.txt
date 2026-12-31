@@ -1,0 +1,157 @@
+Crater Lake Superintendent's Residence	B	42.9003	-122.1375
+Jacksonville Historic District	D	42.3133	-122.9668
+Ashland Downtown Historic District	d	42.1969	-122.7137
+Ashland Railroad Addition Historic District	d	42.1971	-122.7083
+Buckhorn Mineral Springs Resort	d	42.1053	-122.5307
+Eagle Point National Cemetery	d	42.4618	-122.7867
+Hillcrest Orchard Historic District	d	42.3318	-122.8216
+Lithia Park	d	42.1969	-122.7192
+Medford Downtown Historic District	d	42.3273	-122.8754
+Medford IOOF Cemetery	d	42.3227	-122.8526
+Michael Hanley Farmstead	d	42.336	-122.9335
+Munson Valley Historic District	d	42.8963	-122.1354
+Munson Valley Historic District	d	42.8986	-122.1362
+Rim Drive Historic District	d	42.9407	-122.0886
+Rim Village Historic District	d	42.9103	-122.1445
+Siskiyou, Hargandine Historic District	d	42.1923	-122.7098
+Skidmore Academy Historic District	d	42.201	-122.7199
+South Oakdale Historic District	d	42.3182	-122.8756
+Tiller Ranger Station	d	42.9277	-122.9489
+Union Creek Historic District	d	42.9107	-122.4471
+A.S.V. Carpenter and Helen Bundy House	b	42.3415	-122.9606
+Alfred Evan Reames House	b	42.3213	-122.8802
+Amos and Vera Nininger House	b	42.1953	-122.715
+Andrew J. Fredenburg House	b	42.3228	-122.8737
+Antelope Creek Covered Bridge	s	42.472	-122.8003
+Ashland Cemetery	s	42.1938	-122.7049
+Ashland Depot Hotel, South Wing	b	42.1978	-122.7056
+Ashland Masonic Lodge Building	b	42.1969	-122.7155
+Ashland Municipal Powerhouse	b	42.1689	-122.7139
+Ashland Oregon National Guard Armory	b	42.1987	-122.7131
+BPOE Lodge No. 1168	b	42.3343	-122.8737
+Baldwin Beach House	b	42.1941	-122.7117
+Barclay, Klum House	b	42.194	-122.7011
+Barnum Hotel	b	42.3284	-122.8749
+Beeson, Foss Ranch	b	42.2333	-122.7931
+Big Elk Guard Station	b	42.3588	-122.3578
+Boslough-Claycomb House	b	42.193	-122.7123
+Butte Falls Ranger Station	b	42.5409	-122.5645
+C. E. "Pop" Gates House	b	42.3304	-122.8566
+Camp White Station Hospital Administration Building	b	42.4396	-122.8399
+Carter-Fortmiller House	b	42.193	-122.7084
+Central Point Public School	b	42.3712	-122.9119
+Chappell-Swedenburg House	b	42.1885	-122.699
+Citizen's Banking & Trust Co. Building	b	42.1953	-122.7123
+Col. William H. Silsby House	b	42.1959	-122.7096
+Comfort Station No. 68	b	42.9116	-122.1466
+Comfort Station No. 72	b	42.9111	-122.1485
+Cooley, Neff Warehouse	b	42.3287	-122.8768
+Corning Court Ensemble	b	42.3274	-122.8646
+Crater Lake Lodge	b	42.91	-122.1405
+Dead Indian Soda Springs Shelter	t	42.338	-122.4515
+Domingo Perozzi House	b	42.1955	-122.7174
+Dr. Charles T. and Mary Sweeney House	b	42.3524	-122.885
+Dr. E. B. Pickel Rental House	b	42.3235	-122.8813
+Dr. John F. and Mary Reddy House	b	42.3302	-122.8543
+Dutchman Peak Lookout	b	42.0434	-122.891
+E. C. Kane House	b	42.1968	-122.7092
+E. Raymond Driver House	b	42.3773	-122.9565
+E. V. Carter House	b	42.1936	-122.7081
+Eddings-Provost House	b	42.1928	-122.7112
+Eden Valley Orchard	b	42.2887	-122.8483
+Edgar F. Hafer House	b	42.3246	-122.8784
+Edward Charles Faber House	b	42.3769	-122.9147
+Emil and Alice Applegate Peil House	b	42.1965	-122.7169
+Enders Building	b	42.1953	-122.7117
+First Baptist Church	b	42.1951	-122.7129
+First National Bank, Vaupel Store and Oregon Hotel Buildings	b	42.1964	-122.7144
+Fish Lake Shelter	t	42.3937	-122.318
+Fluhrer Bakery Building	b	42.3248	-122.8765
+Fordyce Roper House, Southern Oregon Hospital	b	42.1948	-122.7117
+Frank Chamberlain Clark House	b	42.3284	-122.847
+Frank E. Bybee House	b	42.3248	-122.9432
+Frederic E. Furry House	b	42.3053	-122.8205
+G. M. and Kate Grainger House	b	42.1971	-122.7171
+George A. Hover House	b	42.2633	-122.8411
+George Taverner House	b	42.1888	-122.7006
+Glenview Orchard Ensemble	b	42.2793	-122.8702
+H. B. Carter House	b	42.1928	-122.7106
+H. Chandler and Alice B. Egan House	b	42.353	-122.8224
+Hamilton and Edith Patton House	b	42.3324	-122.8434
+Hanscom Hall	b	42.2439	-122.786
+Hargadine Cemetery	s	42.2096	-122.7274
+Harry L. Whited House	b	42.2026	-122.7195
+Harry and Eleanor Holmes House	b	42.3248	-122.8398
+Henry, Jr. Van Hoevenberg House	b	42.505	-122.9945
+Honeymoon Creek Snow, Survey Cabin	b	42.668	-122.1984
+Humboldt Pracht House	b	42.1937	-122.7138
+IOOF Building	b	42.1971	-122.7161
+Imnaha Guard Station	b	42.7035	-122.3326
+Isaac Woolen House	b	42.1991	-122.7174
+Jackson County Courthouse	b	42.323	-122.878
+Jacksonville-to-Fort Klamath Military Wagon Road	s	42.4866	-122.4466
+John McCall House	b	42.1977	-122.7147
+John Orth House	b	42.3136	-122.9684
+John P. Walker House	b	42.1959	-122.6893
+John W. Merritt House and Store	b	42.3745	-122.9171
+John and Charlotte Pelton House	b	42.1973	-122.7114
+Lake of the Woods Ranger Station, Work Center	b	42.3858	-122.2271
+Lee-Janouch House	b	42.3276	-122.8588
+Liberty Building	b	42.3248	-122.8874
+Lithia Springs Hotel	b	42.1955	-122.7132
+Lodgepole Guard Station	b	42.654	-122.3786
+Lost Creek Bridge	t	42.4224	-122.7499
+Madden, McCaskey House	b	42.3645	-122.9499
+Malmgren Garage	b	42.2444	-122.7864
+Mathias Welch House	b	42.3763	-122.9176
+Medford Carnegie Library	b	42.3235	-122.8768
+Medford Central Firehall	b	42.327	-122.8737
+Medford Geneva, Minnesota Historic District	b	42.3292	-122.8649
+Medford Grocery Company Warehouse	b	42.3235	-122.8708
+Medford Plaza Apartments	b	42.3216	-122.8754
+Medford Southern Pacific Railroad Passenger Depot	b	42.3275	-122.8747
+Mountain House	b	42.1257	-122.6095
+Mountain View Cemetery	s	42.1854	-122.6824
+Mt. Stella Lookout	b	42.9372	-122.4349
+Nils Ahlstrom House	b	42.1959	-122.7062
+Orlando Coolidge House	b	42.1993	-122.7174
+Parker Meadows Shelter	t	42.6011	-122.3248
+Patrick Dunn Ranch	b	42.1653	-122.6422
+Patrick F. McManus House	b	42.2727	-122.816
+Peerless Rooms Building	b	42.1975	-122.7077
+Point Comfort Lodge	b	42.4717	-122.0906
+Prospect Hotel	b	42.7508	-122.4879
+Putnam, Neff House	b	42.3308	-122.8501
+Reginald Parsons Dead Indian Lodge	b	42.2261	-122.4154
+Rich Gulch Diggings	s	42.3091	-122.9811
+Richard Posey Campbell House	b	42.1993	-122.7183
+Robert Vinton Beall House	b	42.3532	-122.9101
+Robert and Ruth Lucas House and Mary E. Rose House	b	42.1949	-122.7059
+Rogue Elk Hotel	b	42.6621	-122.758
+Root, Banks House	b	42.3239	-122.8827
+S. and Sarah J. Pedigrift House	b	42.2038	-122.7232
+Schuler Apartment Building	b	42.3244	-122.8781
+Shone-Charley House	b	42.3275	-122.878
+Sinnott Memorial Building No. 67	t	42.9115	-122.1436
+Snowy Butte Flour Mill	b	42.474	-122.7983
+Sophenia Ish Baker House	b	42.3311	-122.893
+Sparta Building	b	42.328	-122.8707
+Talent Elementary School	b	42.2466	-122.7896
+Tayler, Phipps Building	b	42.3268	-122.8722
+Trinity Episcopal Church	b	42.1953	-122.7108
+U.S. Post Office and Courthouse	b	42.321	-122.8758
+Victor and Bertha Bursell House	b	42.3606	-122.9295
+W. H. Atkinson House	b	42.1987	-122.7171
+Wagner Creek School	b	42.2123	-122.7919
+Walter Bowne House	b	42.343	-122.9528
+Washington Elementary School	b	42.3187	-122.8844
+Watchman Lookout Station No. 68	b	42.9111	-122.1485
+West Side Feed and Sale Stable	b	42.3246	-122.8743
+Whaleback Snow, Survey Cabin	b	42.9112	-122.581
+Whittle Garage Building	b	42.1976	-122.7144
+Wilkinson-Swem Building	b	42.327	-122.8719
+William Bybee House	b	42.3213	-122.9654
+William McCredie House	b	42.3557	-122.9455
+Willow Prairie Cabin	b	42.4061	-122.3929
+Women's Civic Improvement Clubhouse	b	42.196	-122.7165
+Wrangle Gap Shelter	t	42.0505	-122.8561

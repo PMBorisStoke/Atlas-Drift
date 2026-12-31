@@ -1,0 +1,76 @@
+Nacogdoches Downtown Historic District	d	31.6073	-94.656
+San Augustine Commercial Historic District	d	31.5303	-94.1103
+San Augustine Residential Historic District	d	31.5294	-94.1083
+Sterne, Hoya Historic District	d	31.6011	-94.6516
+Virginia Avenue Historic District	d	31.5999	-94.6607
+Washington Square Historic District	d	31.6081	-94.65
+Zion Hill Historic District	d	31.606	-94.6479
+A. C. Kennedy Runnells House	b	31.3398	-94.7224
+A. F. and Myrtle Perry Pitmann House	b	31.3339	-94.7381
+Abercrombie, Cavanaugh House	b	31.3421	-94.7252
+Adolphus Sterne House	b	31.6002	-94.6509
+Aldridge Sawmill	s	31.0419	-94.2791
+Angelina River Bridge	t	31.4572	-94.7262
+Banks, Ogg House	b	31.3393	-94.7226
+Behannon, Kenley House	b	31.338	-94.7274
+Binion, Casper House	b	31.3419	-94.7334
+Bowers, Felts House	b	31.341	-94.7451
+Boynton, Kent House	b	31.3312	-94.7304
+Byus, Kirkland House	b	31.3411	-94.7336
+C. W. Archie Perry Hallmark House	b	31.3347	-94.7385
+Capt. Thomas William Blount House	b	31.5325	-94.1678
+Clark, Whitton House	b	31.3581	-94.7553
+Concord School	b	31.9374	-94.6024
+Corstone Sales Company	b	31.3383	-94.7289
+Dr. Edward Percy Abney House	b	31.3353	-94.736
+Dunham Hill	b	31.2858	-94.5918
+Durst, Taylor House	b	31.6058	-94.655
+Eugene H. Blount House	b	31.6188	-94.6533
+Everitt, Cox House	b	31.3393	-94.7327
+Ezekiel Cullen House	b	31.5267	-94.108
+Fenley Commercial Building	b	31.339	-94.7285
+G. E. Lawrence House	b	31.3135	-94.7085
+Gibbs, Flournoy House	b	31.1419	-94.5407
+Hayter Office Building	b	31.6032	-94.6556
+Henry G. Temple House	b	31.178	-94.7879
+Horn-Polk House	b	31.5318	-94.1204
+Houston Brookshire Yeates House	b	31.3431	-94.7248
+Howard Walker House	b	31.3094	-94.7209
+Hoya Land Office Building	b	31.6025	-94.656
+Humason, Pinkerton House	b	31.3427	-94.7338
+J. H. Kurth House	b	31.3561	-94.7469
+Keltys Worker Housing	b	31.3419	-94.7945
+Kurth, Glover House	b	31.3551	-94.7542
+Long Bell Lufkin Land Buck House	b	31.3363	-94.7167
+Mangham-McIlwain Building	b	31.716	-94.605
+Maria A. Davidson Apartments	b	31.602	-94.6551
+Marsh, Smith House	b	31.342	-94.7359
+Matthew Cartwright House	b	31.529	-94.1054
+McClendon, Abney Hardware Company	b	31.3392	-94.7283
+McGilbert House	b	31.359	-94.748
+Monte Verdi Plantation	b	31.9049	-94.873
+Newsom, Moss House	b	31.3415	-94.734
+Oil Springs Oil Field Discovery Well	s	31.4725	-94.4676
+Old Cotton Exchange Building	b	31.6034	-94.6539
+Old Federal Building, Federal Courthouse	b	31.3387	-94.7264
+Old Nacogdoches University Building	b	31.6069	-94.6515
+Old Post Office Building	b	31.6029	-94.6551
+Parker, Bradshaw House	b	31.3397	-94.735
+Pines Theatre	b	31.3387	-94.7289
+R. A. Kennedy J. M. Lowrey House	b	31.34	-94.723
+Rastus, Read House	b	31.3203	-94.7275
+Roberts Building	b	31.6022	-94.6549
+Roland Jones House	b	31.6038	-94.653
+Russell, Arnold House	b	31.3273	-94.7289
+S. W. Henderson Bridges House	b	31.3588	-94.7494
+San Augustine County Courthouse and Jail	b	31.5299	-94.1112
+Shelby County Courthouse	b	31.7949	-94.1816
+Shelby County Courthouse Square	b	31.7952	-94.1817
+Southern Pacific Railroad Depot	b	31.6052	-94.6592
+Standley House	b	31.3173	-94.7232
+Stephen William and Mary Price Blount House	b	31.6055	-94.6508
+Texas Highway Department Complex	b	31.3562	-94.7187
+Tol Barret House	b	31.536	-94.6671
+Walter C. Trout White House	b	31.3357	-94.7345
+William Garrett Plantation House	b	31.5354	-94.1399
+Woodmen of the World Building	b	31.6025	-94.6539

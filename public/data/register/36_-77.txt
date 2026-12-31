@@ -1,0 +1,297 @@
+Cape Henry Lighthouse	T	36.9258	-76.0082
+Chowan County Courthouse	B	36.0603	-76.608
+Cupola House	B	36.0576	-76.6096
+Drydock No. 1	T	36.8206	-76.293
+Hayes Plantation	B	36.0502	-76.6019
+LIGHTSHIP No. 101, PORTSMOUTH	T	36.837	-76.2962
+St. Luke's Church	B	36.9406	-76.5855
+Thoroughgood House	B	36.8934	-76.1129
+Ahoskie Downtown Historic District	d	36.2866	-76.9869
+Ahoskie Historic District	d	36.2864	-76.986
+Albermarle and Chesapeake Canal Historic District	d	36.7263	-76.1088
+Ballentine Place Historic District	d	36.8685	-76.2531
+Belvidere Historic District	d	36.2706	-76.5366
+Berkley North Historic District	d	36.8354	-76.2819
+C. S. Brown School Auditorium	d	36.3853	-76.938
+Cedar Hill Cemetery	d	36.7378	-76.58
+Centreville, Fentress Historic District	d	36.7	-76.1802
+Chesapeake Beach Historic District	d	36.9154	-76.1262
+Chesterfield Heights Historic District	d	36.8433	-76.2569
+Chuckatuck Historic District	d	36.8617	-76.5784
+Colerain Historic District	d	36.2019	-76.7674
+Colonial Place	d	36.8862	-76.2879
+Craddock Historic District	d	36.8036	-76.3196
+Cruser Place Historic District	d	36.8842	-76.2825
+Dismal Swamp Canal	d	36.4488	-76.3286
+Downtown Norfolk Financial Historic District	d	36.8456	-76.289
+Downtown Norfolk Historic District	d	36.8528	-76.2901
+Downtown Norfolk Historic District	d	36.849	-76.2906
+Downtown Portsmouth Historic District	d	36.8366	-76.3042
+Driver Historic District	d	36.8256	-76.5027
+East End Historic District	d	36.2938	-76.9739
+Edenton Cotton Mill Historic District	d	36.0582	-76.6013
+Edenton Historic District	d	36.0571	-76.6042
+Edenton Station, United States Fish and Fisheries Commission	d	36.0559	-76.6268
+Elizabeth City Historic District	d	36.2996	-76.2232
+Elizabeth City Industrial Historic District	d	36.3021	-76.2184
+Elmwood Cemetery	d	36.8621	-76.2804
+Episcopal Cemetery	d	36.2963	-76.2202
+Fort Norfolk	d	36.8569	-76.3063
+Fort Wool	d	36.9869	-76.3012
+Franklin Historic District	d	36.6859	-76.932
+Franklin Historic District	d	36.6785	-76.9275
+Ghent Historic District	d	36.857	-76.2976
+Granby Street Suburban Institutional Corridor	d	36.9078	-76.2794
+Harrellsville Historic District	d	36.302	-76.7926
+Hertford Historic District	d	36.1912	-76.4671
+Hertford West Historic District	d	36.1905	-76.4782
+Hicks Field	d	36.0651	-76.6053
+Holland Historic District	d	36.6836	-76.7751
+Isle of Wight County Courthouse Complex	d	36.9081	-76.7088
+Ivy Hill Cemetery	d	36.9898	-76.6325
+Jamestown Exposition Site Buildings	d	36.9529	-76.3138
+Joseph Freeman Farm	d	36.5381	-76.7919
+L & J Gardens Neighborhood Historic District	d	36.8758	-76.1879
+Lafayette Residence Park	d	36.8764	-76.2678
+Newport News Downtown Historic District	d	36.9817	-76.433
+Nike-Ajax Missile Launch Site N-75L	d	36.9621	-76.5626
+Norfolk Auto Row Historic District	d	36.8583	-76.2881
+Norfolk Auto Row Historic District	d	36.8555	-76.2916
+Norfolk Cultural and Convention Center	d	36.8532	-76.2868
+Norfolk and Western Railroad Historic District	d	36.8733	-76.2897
+North Ghent	d	36.8632	-76.2982
+Northside Historic District	d	36.307	-76.2213
+Oaklette Historic District	d	36.8284	-76.2376
+Oceana Neighborhood Historic District	d	36.8411	-76.0163
+Old Neck Historic District	d	36.1996	-76.422
+Park Place Historic District	d	36.877	-76.2891
+Park View Historic District	d	36.8432	-76.3107
+Pleasant Ridge School Historic District	d	36.6828	-76.0225
+Port Norfolk Historic District	d	36.849	-76.3361
+Portsmouth Olde Towne Historic District	d	36.8386	-76.3026
+Portsmouth Olde Towne Historic District	d	36.8393	-76.3022
+Riverside Historic District	d	36.2956	-76.2097
+Riverview	d	36.8842	-76.2791
+Saint Mary's Catholic Cemetery	d	36.875	-76.2805
+Seashore State Park Historic District	d	36.9065	-76.0241
+Shepard Street, South Road Street Historic District	d	36.2946	-76.221
+Smithfield Historic District	d	36.9829	-76.634
+Somerton Historic District	d	36.5728	-76.7498
+South Norfolk Historic District	d	36.8176	-76.2754
+Stuart Gardens Apartments	d	36.9793	-76.4025
+Suffolk Historic District	d	36.7313	-76.5811
+Suffolk Historic District	d	36.7314	-76.5825
+Suffolk Historic District	d	36.7366	-76.5817
+Suffolk Historic District	d	36.7281	-76.582
+Sunray Agricultural Historic District	d	36.7763	-76.4201
+Talbot Park Apartments	d	36.9099	-76.2779
+The Suffolk Peanut Company	d	36.7244	-76.59
+Truxtun Historic District	d	36.8169	-76.3292
+Virginia National Bank Headquarters Historic District	d	36.8455	-76.2896
+Walker-Wilkins-Bloxom Warehouse Historic District	d	36.9765	-76.4288
+West End Historic District	d	36.7296	-76.5929
+West End Historic District	d	36.7306	-76.5898
+West Freemason Street Area Historic District	d	36.8528	-76.2936
+West Point Cemetery	d	36.8615	-76.2849
+Whaleyville Historic District	d	36.5909	-76.6839
+Williamston-Woodland Historic District	d	36.8663	-76.2838
+Winfall Historic District	d	36.2201	-76.4619
+Winona	d	36.881	-76.2693
+Winton Historic District	d	36.3917	-76.9353
+Woodhurst Neighborhood Historic District	d	36.877	-76.0338
+Abigarlos	b	36.8505	-76.3711
+Ahoskie School	b	36.2891	-76.9909
+Albania	b	36.0605	-76.6185
+Allmand-Archer House	b	36.8512	-76.2928
+American Cigar Company	b	36.8559	-76.2706
+Ashland	b	36.0896	-76.7693
+Athol	b	36.0122	-76.5601
+Attucks Theatre	b	36.8564	-76.2788
+Barker House	b	36.0565	-76.6095
+Basic Construction Company Headquarters Building	b	36.9789	-76.4349
+Bay Point Farm	b	36.8456	-76.5163
+Belvidere	b	36.269	-76.5463
+Benbury-Frinks House	b	36.061	-76.611
+Bertie Memorial Hospital	b	36.0002	-76.9534
+Bethlehem Baptist Church	b	36.2773	-76.8855
+Boush-Tazewell House	b	36.898	-76.3134
+Boykin's Tavern	b	36.9077	-76.7092
+Briarwood	b	36.8627	-76.0133
+Buckland	b	36.4729	-76.7675
+Building at 216 Bank Street	b	36.7292	-76.5799
+CApe Henry (Second Tower) Light Station	t	36.9267	-76.0063
+Caleb Grandy House	b	36.3527	-76.1658
+Camden County Courthouse	b	36.3302	-76.1713
+Camden County Jail	b	36.3291	-76.1747
+Cedar Grove Cemetery	s	36.8391	-76.3078
+Christ and St. Luke's Church	b	36.8597	-76.2979
+Church of the Holy Trinity	b	36.1873	-76.4664
+Col. Josiah Parker Family Cemetery	s	36.9761	-76.5358
+Commodore Theatre	b	36.835	-76.3019
+Confederate Monument	o	36.8353	-76.3009
+Cornland School	b	36.6139	-76.378
+Cove Grove	b	36.184	-76.417
+Cullen and Elizabeth Jones House	b	36.1832	-76.6901
+Cullins-Baker House	b	36.2949	-76.65
+Culong	b	36.367	-76.073
+Currituck County Courthouse and Jail	b	36.4502	-76.0165
+Deane House	b	36.3337	-76.8666
+Dr. Roscius P. and Mary Mitchell Thomas House and Outbuildings	b	36.3101	-76.8902
+East Suffolk Complex	b	36.7252	-76.5638
+Edenton Peanut Factory	b	36.061	-76.5183
+Elizabeth City Cotton Mills	b	36.3068	-76.2324
+Elizabeth City Water Plant	b	36.3161	-76.2258
+Elmwood	b	36.0021	-76.726
+Elmwood	b	36.0079	-76.9798
+Elmwood Plantation	b	36.3939	-76.6992
+Epworth United Methodist Church	b	36.8519	-76.2909
+Eure, Roberts House	b	36.4066	-76.7523
+Ferry Plantation House	b	36.864	-76.1179
+First Baptist Church	b	36.8528	-76.2841
+First Baptist Church, Newport News	b	36.9799	-76.4328
+First Calvary Baptist Church	b	36.8562	-76.2778
+Flyway Club	b	36.5429	-76.0028
+Fort Nelson Chapter of the Daughters of the American Revolution Chapter House	b	36.8332	-76.3636
+Four Square	b	36.9652	-76.6917
+Francis Land House	b	36.8416	-76.08
+Franklin High School Gymnasium and Agricultural & Shop Building	b	36.6778	-76.9227
+Freeman House	b	36.5507	-76.755
+Freemason Street Baptist Church	b	36.8504	-76.287
+Gates County Courthouse	b	36.4043	-76.7536
+Glebe Church	b	36.8248	-76.4966
+Godwin, Knight House	b	36.8616	-76.5774
+Golden Asro and Ruth Holley Frinks House	b	36.0666	-76.6084
+Gray Gables	b	36.3907	-76.9327
+Great Bridge Battle Site	s	36.7252	-76.2401
+Green Hill	b	36.9012	-76.0542
+Greenfield Plantation	b	36.0538	-76.4422
+Greenlawn Cemetery	s	36.9976	-76.4032
+Henry Saunders House	b	36.805	-76.708
+Hotel Warwick	b	36.9769	-76.4317
+Hurdle Hardware Building	b	36.2991	-76.2193
+Isaac White House	b	36.0433	-76.4596
+J. Eugene Diggs House	b	36.8519	-76.2604
+J. Thomas Newsome House	b	36.99	-76.4047
+James A. Fields House	b	36.985	-76.4215
+James Blair Junior High School	b	36.8683	-76.2966
+James Iredell House	b	36.0607	-76.6066
+Joel E. Harrell Son	b	36.7445	-76.5583
+Jonathan Hill Jacocks House	b	36.1467	-76.2659
+Joseph Jordan House	b	36.9723	-76.7618
+Keeling House	b	36.9005	-76.0792
+Kenmure	b	36.8528	-76.2967
+King Parker House	b	36.3977	-76.992
+Lafayette Grammar and High School	b	36.877	-76.2647
+Lamb-Ferebee House	b	36.3518	-76.196
+Lambert's Point Knitting Mill (122-0934)	b	36.8865	-76.2954
+Land's End	b	36.1118	-76.2216
+Medical Arts Building	b	36.9799	-76.4341
+Milford	b	36.3593	-76.2158
+Mill Neck School	b	36.511	-76.9849
+Mitchell, Ward House	b	36.2751	-76.5677
+Monticello Arcade	b	36.8474	-76.2906
+Monumental Methodist Church	b	36.8359	-76.3024
+Moore Hall	b	36.2842	-76.2125
+Morgan House	b	36.4132	-76.3336
+Moses Myers House	b	36.8502	-76.2876
+Mount Sinai Baptist Church	b	36.6392	-76.829
+Mulberry Hill	b	36.0106	-76.5359
+Myers-White House	b	36.1238	-76.4688
+Nansemond County Training School	b	36.6396	-76.8041
+Newbold-White House	b	36.1668	-76.4372
+Newland Road Site	s	36.3738	-76.2894
+Newport News Middle Ground Light Station	t	36.9451	-76.3915
+Newport News Public Library	b	36.9821	-76.434
+Noland Company Building	b	36.9823	-76.4263
+Norfolk Academy	b	36.852	-76.2849
+Norfolk Azalea Garden	s	36.9037	-76.2062
+Norfolk City Hall	b	36.8473	-76.2888
+Norfolk Fire Department Station No. 12	b	36.9162	-76.3071
+Norfolk Southern Passenger Station	b	36.3026	-76.2381
+Oak Crest	b	36.6712	-76.8848
+Oak Grove Cemetery	s	36.2857	-76.2227
+Old Brick House	b	36.3335	-76.2208
+Old Donation Church	b	36.8668	-76.1287
+Old Isle of Wight Courthouse	b	36.9819	-76.632
+Old Norfolk City Hall	b	36.8467	-76.2904
+Old Portlock School #5	b	36.7873	-76.2812
+P.D., Jr. Gwaltney House	b	36.9816	-76.628
+Pembroke Hall	b	36.0581	-76.6114
+Pembroke Manor	b	36.8524	-76.1336
+Perquimans County Courthouse	b	36.1893	-76.465
+Phillips Farm	b	36.8779	-76.5838
+Phoenix Bank of Nansemond	b	36.7267	-76.5784
+Pleasant Hall	b	36.8278	-76.1623
+Pleasant Plains School	b	36.3535	-76.9798
+Poplar Hall	b	36.8457	-76.2111
+Portsmouth Community Library	b	36.8323	-76.3139
+Portsmouth Courthouse	b	36.8355	-76.3012
+Portsmouth Naval Hospital	b	36.848	-76.3049
+Professional Building	b	36.7281	-76.583
+Pythian Castle	b	36.8338	-76.3011
+Quarters A, B, and C, Norfolk Naval Shipyard	b	36.8265	-76.2972
+Queen Street Baptist Church	b	36.8555	-76.2839
+Reid's Grove School	b	36.4183	-76.758
+Riddick House	b	36.5296	-76.94
+Riddick House	b	36.7371	-76.5822
+Riverside Apartments	b	36.9913	-76.4385
+Robert Tynes House	b	36.965	-76.6628
+Roberts H. Jernigan House	b	36.2809	-76.9793
+Roberts-Carter House	b	36.3614	-76.7165
+Rountree Family Farm	b	36.4435	-76.7542
+Samuel Eley House	b	36.7894	-76.6599
+Samuel Nixon House	b	36.2176	-76.4955
+Sandy Point	b	36.013	-76.5213
+Seaboard Air Line Railway Building	b	36.8547	-76.2913
+Seaboard Coastline Building	b	36.8348	-76.2967
+Security Storage and Safe Deposit Company Warehouse	b	36.8541	-76.3003
+Shaw House	b	36.409	-76.0906
+Shea Terrace Elementary School	b	36.8421	-76.3242
+Shelton Plantation House	b	36.0826	-76.6299
+Shirley Hall	b	36.8736	-76.0074
+Skinner Fletcher Nixon House and Outbuildings	b	36.1961	-76.4289
+Smith's Pharmacy	b	36.9931	-76.4088
+Southern Bagging Company	b	36.8657	-76.2837
+Speight House and Cotton Gin	b	36.126	-76.608
+St. John's African Methodist Episcopal Church	b	36.8518	-76.2824
+St. John's Church	b	36.8575	-76.5612
+St. Mary's Church	b	36.847	-76.282
+St. Paul's Catholic Church	b	36.8376	-76.3034
+St. Paul's Church	b	36.8476	-76.2856
+St. Paul's Episcopal Church and Churchyard	b	36.0618	-76.6091
+St. Peter's Episcopal Church	b	36.8438	-76.2734
+St. Vincent de Paul Catholic Church	b	36.9833	-76.432
+Stockton	b	36.216	-76.318
+Strawberry Hill	b	36.0613	-76.5964
+Sunbury High School	b	36.447	-76.5996
+Susan J. Armistead Moore House	b	36.0306	-76.5375
+Sutton-Newby House	b	36.1879	-76.3819
+Talbot Hall	b	36.9034	-76.2871
+Taylor-Whittle House	b	36.8516	-76.2923
+The Elms	b	36.6797	-76.9336
+The Hermitage	b	36.0868	-76.733
+The Hermitage	b	36.8888	-76.1204
+Thomas Murray House	b	36.828	-76.2132
+Trinity Episcopal Church	b	36.8348	-76.3012
+Twin Houses	b	36.4093	-76.0974
+U.S. Customhouse	b	36.8459	-76.2924
+US Post Office and Courthouse	b	36.8537	-76.2884
+USS WISCONSIN (BB-64) battleship	t	36.8503	-76.295
+Upper Wolfsnare	b	36.8406	-76.0387
+Virginia Bank and Trust Building	b	36.8463	-76.293
+Virginia Ice & Freezing Corporation Cold Storage Warehouse	b	36.8567	-76.3062
+Wallaceton	b	36.6138	-76.3782
+Weblin House	b	36.8747	-76.1706
+Wells Theatre	b	36.849	-76.2901
+Wessington House	b	36.0577	-76.6099
+Whittaker Memorial Hospital	b	36.9896	-76.4122
+William Rand Tavern	b	36.9822	-76.632
+William Riley Abbott House	b	36.4325	-76.2987
+William Scott Farmstead	b	36.8139	-76.7078
+Willoughby-Baylor House	b	36.8496	-76.2855
+Wilson Walker House and Walker-Snowden Store	b	36.4489	-76.0159
+Windsor Castle Farm	b	36.9769	-76.6251
+Wishart-Boush House	b	36.8727	-76.1297
+Woodhouse House	b	36.7304	-76.0507
+Woods Hill	s	36.6834	-76.9592
+Zion Methodist Church	b	36.8783	-76.304

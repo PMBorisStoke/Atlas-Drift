@@ -1,0 +1,32 @@
+Colorado National Monument Visitor Center Complex	d	39.1025	-108.7304
+Cross Land and Fruit Company Orchards and Ranch	d	39.0911	-108.4817
+Department of Energy Grand Junction Office	d	39.0432	-108.5734
+Grand Valley Diversion Dam	d	39.1889	-108.2821
+North Seventh Street Historic Residential District	d	39.0725	-108.5608
+Rim Rock Drive Historic District	d	39.0763	-108.7136
+Saddlehorn Utility Area Historic District	d	39.1015	-108.7387
+Battlement Mesa Schoolhouse	b	39.4348	-108.0292
+Clifton Community Center and Church	b	39.0915	-108.4498
+Colorado River Bridge	t	39.3389	-108.1939
+Convicts' Bread Oven	o	39.2005	-108.1919
+De Beque House	b	39.3304	-108.2185
+Denver and Rio Grande Western Railroad Depot	b	39.0641	-108.5699
+Devils Kitchen Picnic Shelter	b	39.0327	-108.6337
+Fruita Bridge	t	39.1369	-108.7313
+Fruita Museum	b	39.1497	-108.7298
+Handy Chapel	b	39.0695	-108.5694
+Harry and Lilly Phillips House	b	39.1724	-108.7334
+Herbert and Edith Crissey House	b	39.1123	-108.3525
+Hotel St. Regis	b	39.0661	-108.5663
+IOOF Hall	b	39.3335	-108.2147
+Kettle-Jens House	b	39.077	-108.4592
+Land's End Observatory	b	39.0251	-108.2242
+Loma Community Hall	b	39.1988	-108.8138
+Margery Building	b	39.0672	-108.564
+Saddlehorn Caretaker's House and Garage	b	39.1015	-108.7336
+Saddlehorn Comfort Station	b	39.1048	-108.7405
+Serpents Trail	t	39.032	-108.6393
+Stranges Grocery	b	39.0647	-108.5689
+TBM Avenger Aircraft N53503	t	39.1178	-108.5252
+U.S. Post Office	b	39.0686	-108.5658
+Wasson, McKay Place	b	39.449	-108.0521

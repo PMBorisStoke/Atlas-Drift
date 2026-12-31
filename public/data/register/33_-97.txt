@@ -1,0 +1,101 @@
+Samuel T. Rayburn House	B	33.5698	-96.2074
+Allen Water Station	d	33.1185	-96.6658
+Bonham VA Hospital	d	33.5853	-96.1656
+Denison Commercial Historic District	d	33.7529	-96.5403
+Durant Downtown Historic District	d	33.9923	-96.3781
+Fairview H&TC Railroad Historic District	d	33.1478	-96.6428
+Farmersville Commercial Historic District	d	33.1622	-96.3601
+Lake Fannin Organizational Camp	d	33.778	-96.1576
+McKinney Commercial Historic District	d	33.1978	-96.615
+McKinney Cotton Mill Historic District	d	33.1836	-96.6116
+McKinney Residential Historic District	d	33.201	-96.6205
+Pilot Point Commercial Historic District	d	33.3961	-96.9612
+Plano Downtown Historic District	d	33.1396	-96.4197
+A. G. Wilson House	b	33.2016	-96.6269
+A. M. Scott House	b	33.1967	-96.6263
+Ammie Wilson House	b	33.019	-96.7313
+Aston Building	b	33.1629	-96.3597
+Ben Hill House	b	33.2023	-96.6286
+Beverly, Harris House	b	33.1936	-96.6223
+Blanton School	b	33.3702	-96.0637
+Bloomfield Academy Site	s	33.7995	-96.3839
+Board, Everett House	b	33.2022	-96.6236
+Bryan County Courthouse	b	33.9928	-96.3815
+Burrus, Finch House	b	33.2009	-96.6269
+Capt. Noble Allan Birge House	b	33.6452	-96.6182
+Carriage Point	s	33.9854	-96.4547
+Celina Public School	b	33.3246	-96.7888
+Central Christian Church	b	33.1388	-96.1086
+Clendenen-Carleton House	b	33.5814	-96.1796
+Cline, Bass House	b	33.2028	-96.6262
+Colbert's Ferry Site	s	33.8205	-96.5225
+Collin County Mill and Elevator Company	b	33.1976	-96.6096
+Crouch, Perkins House	b	33.1983	-96.6068
+Davis, Hill House	b	33.2055	-96.6167
+E. W. Kirkpatrick House and Barn	b	33.1894	-96.6225
+Eisenhower Birthplace	b	33.7484	-96.5337
+Ernst Martin Kohl Building	b	33.755	-96.5318
+Estes House	b	33.2047	-96.6212
+F. C. Faires House	b	33.1925	-96.6134
+Faires, Bell House	b	33.1946	-96.6129
+Farmersville Masonic Lodge No. 214, A.F. and A.M	b	33.1655	-96.3601
+Foote, Crouch House	b	33.1946	-96.6178
+George Braun House	b	33.7594	-96.5371
+Gough, Hughston House	b	33.1974	-96.627
+Greenville Masonic Lodge No. 335 A.F. & A.M.	b	33.1384	-96.107
+H. L. Davis House	b	33.2036	-96.6212
+Hall Furniture Building	b	33.6442	-96.6096
+Heard, Craig House	b	33.1989	-96.6168
+Hill, Webb Grain Elevator	t	33.1966	-96.6098
+House at 1303 W. Louisiana	b	33.1967	-96.6278
+House at 201 N. Graves	b	33.1987	-96.6299
+House at 301 E. Lamar	b	33.2007	-96.6176
+House at 610 Tucker	b	33.2029	-96.6275
+House at 704 Parker	b	33.1927	-96.6224
+Houses at 406 and 408 Heard	b	33.2047	-96.6184
+Hunt County Courthouse	b	33.1394	-96.1064
+J. H. Taylor House	b	33.1987	-96.6269
+J. L. Wilson Building	b	33.9908	-96.3802
+J. P. Nenney House	b	33.2021	-96.6176
+J. R. Coggins House	b	33.1946	-96.6219
+J. S. Dowell House	b	33.1932	-96.6226
+Jim B. Goodner House	b	33.1951	-96.6152
+Joe E. Dulaney House	b	33.1948	-96.6131
+John B. Hill House	b	33.2029	-96.6212
+John C. Rhea House	b	33.204	-96.6212
+John H. Bingham House	b	33.1902	-96.6141
+John H. Ferguson House	b	33.2028	-96.6176
+John Johnson House	b	33.1937	-96.6131
+John R. Brown House	b	33.2018	-96.6176
+Joseph Field Dulaney House	b	33.1945	-96.6131
+Katy Depot	b	33.1404	-96.1124
+L. A. Scott House	b	33.1968	-96.6212
+McKinney Cotton Compress Plant	b	33.2005	-96.6065
+Moran Hill House	b	33.1983	-96.6269
+Mrs. J. C. King House	b	33.1965	-96.6081
+Newsome, King House	b	33.1967	-96.6077
+Old McKinney Hospital	b	33.1908	-96.6214
+Old Sherman Public Library	b	33.6347	-96.6071
+Post Office Building	b	33.1401	-96.1105
+R. F. Newsome House	b	33.2023	-96.6275
+R. L. Waddill House	b	33.2006	-96.6129
+Robert E. Lee School	b	33.9896	-96.3861
+Robert Lee Williams Public Library	b	33.9934	-96.3791
+Roberta School Campus	b	33.9282	-96.3039
+S. H. Fox House	b	33.2028	-96.6257
+Saigling House	b	33.0211	-96.7025
+Sam Neathery House	b	33.1991	-96.6269
+Sam Rayburn Library and Museum	b	33.5783	-96.1877
+Sherman US Post Office and Courthouse	b	33.6391	-96.6095
+State Highway 78 Bridge at the Red River	t	33.753	-96.1961
+Texas Pool	t	33.0123	-96.7219
+Texas and Pacific Railroad Depot	b	33.5735	-96.1773
+Thomas Johnson House	b	33.1947	-96.6152
+Thomas W. Wiley House	b	33.1967	-96.6171
+Thompson House	b	33.1967	-96.6272
+U. P. Clardy House	b	33.2001	-96.6243
+Umphress, Taylor House	b	33.4159	-96.5735
+W. D. Smith House	b	33.2033	-96.6212
+W. R. Hill House	b	33.2026	-96.6213
+Washington Hotel	b	33.1411	-96.1078
+William and Medora Camp House	b	33.143	-96.1078

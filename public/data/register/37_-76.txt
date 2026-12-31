@@ -1,0 +1,61 @@
+Eyre Hall	D	37.3134	-75.977
+Pear Valley	B	37.3969	-75.9224
+Accomac Historic District	d	37.7202	-75.6696
+Assateague Beach Coast Guard Station	d	37.8643	-75.3678
+Chatham	d	37.4554	-75.9292
+Crisfield Historic District	d	37.9823	-75.8497
+Eastville Historic District	d	37.3535	-75.9359
+Eyreville	d	37.3204	-75.9814
+Northampton County Courthouse Historic District	d	37.3531	-75.9465
+Northampton Lumber Company Historic District	d	37.473	-75.8586
+Onancock Historic District	d	37.7128	-75.7461
+Saxis Island Historic District	d	37.9297	-75.722
+Tangier Island Historic District	d	37.8102	-75.9885
+Tangier Island Historic District	d	37.8322	-75.9906
+Almshouse Farm at Machipongo	b	37.4043	-75.9056
+Arbuckle Place	b	37.8743	-75.527
+Assateague Lighthouse	t	37.8637	-75.368
+Bank Building	b	37.7112	-75.7016
+Benjamin's Department Store	b	37.5336	-75.8219
+Bowman's Folly	b	37.6958	-75.6247
+Brownsville	b	37.4696	-75.8283
+Bunting Place	b	37.622	-75.6924
+Cape Charles Light Station	t	37.1229	-75.9062
+Capt. Leonard Tawes House	b	37.9756	-75.8448
+Captain Timothy Hill House	b	37.9469	-75.353
+Central High School	b	37.6011	-75.777
+Cessford	b	37.3499	-75.948
+Cokesbury Church	b	37.7141	-75.7522
+Debtors' Prison	b	37.72	-75.6709
+Eastville Mercantile	b	37.3546	-75.9456
+Edmund Bayly House	b	37.5746	-75.8913
+Glebe of Hungar's Parish	b	37.461	-75.9632
+Hills Farm	b	37.782	-75.7041
+Hopkins and Brother Store	b	37.7124	-75.7553
+Hungars Church	b	37.4463	-75.924
+James Brown's Dry Goods Store	b	37.3519	-75.9472
+John W. Chandler House	b	37.5323	-75.8226
+Kendall Grove	b	37.383	-75.9427
+Kerr Place	b	37.7129	-75.747
+Locustville Academy	b	37.6579	-75.6752
+Make Peace	b	37.974	-75.8201
+Mason House	b	37.8336	-75.6535
+Nelson Homestead	b	37.9915	-75.827
+Oak Grove	b	37.3817	-75.9549
+Pitts Neck	b	37.9707	-75.6271
+Pocomoke Farm	s	37.9326	-75.6352
+Reward	b	37.9573	-75.6573
+Samuel D. Outlaw Blacksmith Shop	b	37.7101	-75.7341
+Selma	b	37.359	-75.9419
+Shepherd's Plain	b	37.6283	-75.84
+St. George's Church	b	37.634	-75.8108
+St. James Church	b	37.7174	-75.6723
+Stratton Manor	b	37.2622	-75.9836
+Vaucluse	b	37.431	-75.979
+Ward Brothers' House and Shop	b	37.9704	-75.8446
+Watkins Point Farm	b	37.9809	-75.7909
+Wessells Root Cellar	b	37.8984	-75.626
+Westerhouse House	b	37.4497	-75.9695
+Wharton Place	b	37.8493	-75.5337
+Willowdale	b	37.5592	-75.7612
+Winona	b	37.4462	-75.9341

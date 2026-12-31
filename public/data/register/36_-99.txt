@@ -1,0 +1,44 @@
+Acre Family Barn	b	36.0411	-98.6026
+Alfalfa County Courthouse	b	36.7552	-98.3565
+Aline IOOF Lodge No. 263	b	36.5098	-98.4498
+Alva Armory	b	36.8066	-98.6614
+Bank of Drummond	b	36.3	-98.0369
+Bank of Nashville	b	36.666	-98.0509
+Branson Building	b	36.8035	-98.6674
+Building at 405-407 College Avenue	b	36.8043	-98.6674
+Building at 409 College Avenue	b	36.8043	-98.6674
+Building at 500 Flynn Street	b	36.8049	-98.6657
+Cantonment	s	36.1	-98.6176
+Carmen IOOF Home	b	36.5952	-98.4624
+Carmen IOOF Lodge No. 84	b	36.5793	-98.4587
+Carrier Congregational Church	b	36.4771	-98.0229
+Central National Bank	b	36.8043	-98.6674
+Cherokee Armory	b	36.7563	-98.3561
+Cherokee Friends Church	b	36.757	-98.3542
+Cherokee IOOF Lodge No. 219	b	36.7564	-98.3572
+Dewey County Courthouse	b	36.0385	-98.9645
+Fairview Community Center	b	36.2687	-98.4779
+Farmers' Exchange Elevator	t	36.5326	-98.1546
+Farmers' Federation Elevator	t	36.7565	-98.3599
+First Congregational Church	b	36.5857	-98.8779
+First United Methodist Church	b	36.272	-98.4776
+Hotel Bell	b	36.8054	-98.6659
+Hotel Cherokee	b	36.758	-98.3581
+I.O.O.F. Hall	b	36.8035	-98.6668
+Ingersoll Tile Elevator	t	36.7971	-98.3893
+Kavanaugh and Shea Building	b	36.8043	-98.6674
+Major County Courthouse	b	36.269	-98.4743
+McAllister House	b	36.1479	-98.9222
+Nickel Ensor McClure House	b	36.8022	-98.6785
+Okeene Flour Mill	b	36.1174	-98.3203
+Okeene Service Station	b	36.1161	-98.3168
+Old Plant Office Building, U.S. Gypsum Co.	b	36.0558	-98.4752
+Old Salt Works	s	36.0177	-98.4535
+Science Hall	b	36.7966	-98.6686
+Seiling Milling Company	b	36.1488	-98.9621
+Shinn Family Barn	b	36.0856	-98.2435
+Sod House	b	36.4714	-98.4234
+Sooner Co-op Association Elevator (West)	t	36.1177	-98.3205
+Stine Building	b	36.8034	-98.6671
+Waynoka Sante Fe Depot and Harvey House	b	36.5834	-98.8834
+Waynoka Telephone Exchange Building	b	36.5834	-98.8806

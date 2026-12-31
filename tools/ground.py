@@ -155,14 +155,14 @@ flat(ring, "ring", CURB + .32)
 for R, s in ((r1, 1), (r0, -1)): wall(Point(rx, rz).buffer(R, 24).exterior, "ring", CURB, CURB + .32, s)
 flat(rim_p, "stone", CURB + .42); flat(bed_p, "grass", CURB + .36)
 for p in planters:
-    q = shapely.geometry.polygon.orient(p, 1); wall(q.exterior, "stone", CURB - .02, CURB + .42, 1 if not p.contains(Point(0, 0)) else 1)
-    wall(shapely.geometry.polygon.orient(p.buffer(-.38, join_style=2), 1).exterior, "stone", CURB + .3, CURB + .42, -1)
+    q = shapely.geometry.polygon.orient(p, 1); wall(q.exterior, "stone", CURB - .02, CURB + .42, -1)
+    wall(shapely.geometry.polygon.orient(p.buffer(-.38, join_style=2), 1).exterior, "stone", CURB + .3, CURB + .42, 1)
 
 for g, top in ((back, CURB), (walk_sq, CURB), (road_sq, 0)):       # close the open edge of the square down into the grass
     for p in polys(g):
         c = np.array(shapely.geometry.polygon.orient(p, 1).exterior.coords)
         for a, b in zip(c[:-1], c[1:]):
-            if any(abs(abs(a[k]) - B) < .05 and abs(a[k] - b[k]) < .05 for k in (0, 1)): wall(LineString([a, b]), "lot", -.9, top, 1)
+            if any(abs(abs(a[k]) - B) < .05 and abs(a[k] - b[k]) < .05 for k in (0, 1)): wall(LineString([a, b]), "lot", -.9, top, -1)
 
 CELL = 8
 print("town"); c02 = lambda x, z: CURB + 0 * x
@@ -173,7 +173,7 @@ flat(avenue, "avenue", .035); flat(lots, "lot", .03); flat(foot, "walk", .045); 
 def skirt(g, kind, top):                              # edges run down into the grass
     for p in polys(g):
         q = shapely.geometry.polygon.orient(p, 1)
-        for r in [q.exterior, *q.interiors]: wall(r, kind, -.3, top, 1)
+        for r in [q.exterior, *q.interiors]: wall(r, kind, -.3, top, -1)
 skirt(avenue, "avenue", .035); skirt(foot, "walk", .045); skirt(lots, "lot", .03); skirt(dirt, "track", .03); skirt(walk, "walk", .02 + CURB)
 
 CELL = 8
@@ -232,4 +232,4 @@ for name, o in sheets.items():
         chunks.append((name, int(ox), int(oz), u[order, :3], u[order, 3:8], new[inv]))
 print("tris", {n: sum(len(c[5]) // 3 for c in chunks if c[0] == n) for n in sheets})
 pickle.dump({"chunks": chunks, "cover": cover.astype(np.uint8)}, open(f"{OUT}/ground.pkl", "wb"))
-json.dump({"lamps": S.LAMPS, "trees": S.TREES + [(*t, "street") for t in ST.TREES], "meters": ST.METERS, "signals": ST.SIGNALS, "flagpole": S.FLAGPOLE}, open(f"{OUT}/square.json", "w"))
+json.dump({"lamps": S.LAMPS, "trees": S.TREES + [(*t, "street") for t in ST.TREES], "meters": ST.METERS, "signals": ST.SIGNALS, "flagpole": S.FLAGPOLE, "planters": S.PLANTERS}, open(f"{OUT}/square.json", "w"))

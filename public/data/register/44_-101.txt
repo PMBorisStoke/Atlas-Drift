@@ -1,0 +1,46 @@
+Fort Pierre Chouteau Site	S	44.3913	-100.3836
+La Verendrye Site	S	44.3553	-100.3782
+Oahe Addition Historic District	d	44.3788	-100.3581
+Pierre Hill Residential Historic District	d	44.3725	-100.3489
+South Dakota State Capitol Complex	d	44.3663	-100.3434
+American Legion Community Hall	b	44.3548	-100.3716
+Brink-Wagner House	b	44.3786	-100.3487
+Capa Bridge	t	44.0701	-100.9366
+Celina and Albert Goddard House	b	44.3638	-100.3317
+Central Block	b	44.3654	-100.3558
+Chicago and North Western Railroad Bridge	t	44.3736	-100.3705
+Crawford-Pettyjohn House	b	44.3636	-100.3363
+Dr. William and Elizabeth Blackburn House	b	44.3623	-100.3273
+Farr House	b	44.3715	-100.3493
+Gaylord Sumner House	b	44.3478	-100.3713
+George McMillen House	b	44.3707	-100.3499
+Henry M. McDonald House	b	44.3633	-100.3254
+Hilger Block	b	44.3679	-100.3556
+Horner, Hyde House	b	44.3693	-100.3519
+Hughes County Courthouse	b	44.3693	-100.3508
+Hyde Buildings	b	44.3688	-100.3518
+I. W. Goodner House	b	44.3788	-100.3501
+Immanuel Lutheran Church	b	44.0958	-100.7269
+Jacob D. Goosen Barn	b	44.7094	-100.0231
+Jefferson Davis Carr House	b	44.3547	-100.3762
+John E. and Ruth Hipple House	b	44.3692	-100.348
+Judge C. D. Meade House	b	44.3703	-100.3511
+Karcher Block	b	44.3658	-100.3548
+Karcher-Sahr House	b	44.3691	-100.3463
+Kenneth R. Scurr House	b	44.365	-100.3272
+L. E. Snyder House	b	44.7054	-100.0655
+Methodist Episcopal Church	b	44.3712	-100.3538
+Oahe Chapel	b	44.4582	-100.3861
+Old Fort Pierre School	b	44.3547	-100.3757
+Peter Hansen House	b	44.3729	-100.3363
+Pierre American Legion Cabin	b	44.3638	-100.3571
+Pierre Masonic Lodge	b	44.6416	-100.3599
+Pringle House	b	44.3677	-100.3371
+Rowe House	b	44.3644	-100.3359
+Soldiers & Sailors World War Memorial	b	44.3662	-100.3473
+South Dakota State Capitol	b	44.385	-100.3522
+St. Charles Hotel	b	44.3682	-100.3506
+Stephens-Lucas House	b	44.3686	-100.3457
+Stockgrowers Bank Building	b	44.3544	-100.3699
+Sully County Courthouse	b	44.7059	-100.066
+United Church of Christ, Congregational	b	44.3536	-100.3751

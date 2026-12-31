@@ -1,0 +1,69 @@
+Buckhannon Central Residential Historical District	d	38.9926	-80.2254
+Camp Caesar	d	38.408	-80.487
+Downtown Buckhannon Historic District	d	38.9971	-80.2327
+Downtown Richwood Historic District	d	38.2248	-80.5355
+Edgefield	d	38.0001	-80.3558
+Helvetia	d	38.7066	-80.2027
+New Deal Resources in Holly River State Park Historic District	d	38.6738	-80.3347
+New Deal Resources in Kumbrabow State Forest Historic District	d	38.6373	-80.0847
+New Deal Resources in Watoga State Park Historic District	d	38.1119	-80.1367
+Sutton Downtown Historic District	d	38.6645	-80.7083
+Agnes Howard Hall	b	38.9895	-80.22
+Annamede	b	38.8768	-80.4431
+Beaver Mill	b	38.329	-80.6651
+Brock Hotel	b	38.2835	-80.8448
+Burnsville Bridge	t	38.8554	-80.6568
+Capt. John Halstead Farm	b	38.3347	-80.939
+Carnifex Ferry State Park	s	38.2082	-80.9387
+Cedarville School	b	38.8405	-80.8187
+Cunningham House and Outbuildings	b	38.793	-80.5609
+Dr. Flavius Brown House	b	38.2771	-80.8499
+Droop Mountain Battlefield	s	38.1119	-80.2737
+Duck Run Cable Suspension Bridge	t	38.9272	-80.791
+Fidler's Mill	b	38.7991	-80.2303
+Frank and Anna Hunter House	b	38.2208	-80.1007
+French Creek Presbyterian Church	b	38.8851	-80.3017
+Gassaway Depot	b	38.6712	-80.7764
+Gilmer County Poor Farm Infirmary	b	38.9506	-80.8297
+Glenville Truss Bridge	t	38.9329	-80.8388
+Great Chestnut Lodge	b	38.0103	-80.9707
+Huntersville Old County Jail	b	38.1909	-80.0169
+Huntersville Presbyterian Church	b	38.1897	-80.018
+IOOF Lodge Building	b	38.2778	-80.0938
+James B. Carden House	b	38.2865	-80.8595
+Job's Temple	b	38.9322	-80.9625
+John E. Arbuckle House	b	38.9352	-80.8353
+Little Kanawha Valley Bank	b	38.9338	-80.836
+Locust Creek Covered Bridge	t	38.0796	-80.25
+Lowther Store	b	38.678	-80.3918
+Marlinton Chesapeake and Ohio Railroad Station	b	38.2227	-80.0925
+Marlinton Opera House	b	38.2226	-80.0944
+Martin Hamilton House	b	38.2874	-80.8601
+Mason, Drennen House	b	38.2674	-80.9921
+McNeel Mill	b	38.1574	-80.1816
+Michael Smith House	b	38.8109	-80.801
+Mollohan Mill	b	38.682	-80.471
+Morton House	b	38.4759	-80.4087
+Nicholas County Bank	b	38.2809	-80.8506
+Nicholas County Courthouse	b	38.2627	-80.8512
+Nicholas County High School	b	38.281	-80.8574
+Old Sutton High School	b	38.6668	-80.7072
+Pearl Buck House	b	38.1421	-80.205
+Pleasant Green Methodist Episcopal Church	b	38.1439	-80.1897
+Pocahontas County Courthouse and Jail	b	38.2179	-80.0882
+Pocahontas Times Print Shop	b	38.2233	-80.0947
+Richard Beard House	b	38.0878	-80.2372
+Ruddell General Store	b	38.9339	-80.8376
+See Mail Pouch Barn	b	38.5975	-80.0167
+Seebert Lane Colored School	b	38.1483	-80.1937
+Southern Methodist Church Building	b	38.9935	-80.2335
+St. Bernard Church and Cemetery	b	38.9931	-80.5926
+Stouts Mill Bridge	t	38.8964	-80.7315
+Tyree Stone Tavern	b	38.0118	-80.9049
+Upper Glady School	b	38.8165	-80.4071
+Walkersville Covered Bridge	t	38.8586	-80.4605
+Weston and Gauley Bridge Turnpike	s	38.8405	-80.5227
+Whiting House	b	38.9326	-80.8365
+William Edgar Haymond House	b	38.6643	-80.7091
+William Post Mansion	b	38.996	-80.2266
+Windy Run Grade School	b	38.5992	-80.7239

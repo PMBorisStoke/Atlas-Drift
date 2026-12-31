@@ -1,0 +1,23 @@
+Hanford B Reactor	T	46.6303	-119.6473
+Gold Coast Historic District	d	46.2983	-119.2716
+Sacajawea State Park	d	46.1996	-119.0406
+Benton County Courthouse	b	46.2034	-119.7705
+Beverly Railroad Bridge	t	46.8312	-119.9494
+Cornell Farmstead	b	46.2432	-119.896
+Denver and Rio Grande Western Railroad Business Car No. 101	o	46.8383	-119.0511
+Franklin County Courthouse	b	46.237	-119.0957
+Grandview Herald Building	b	46.2557	-119.9016
+Grandview High School	b	46.2552	-119.9128
+Grandview Road, Yellowstone Trail	t	46.2503	-119.9983
+Grandview State Bank	b	46.2546	-119.9023
+Howay, Dykstra House	b	46.2552	-119.8993
+J. W. Carey House	b	46.1957	-119.8025
+James Moore House	b	46.2284	-119.1356
+Kennewick Fruit & Produce Company Building	b	46.2099	-119.1208
+Kurtzman Park Mini Station	b	46.2314	-119.0752
+Mabton High School	b	46.2121	-119.9913
+Morningstar Baptist Church	b	46.2282	-119.0718
+Morse House	b	46.2559	-119.8971
+Pasco Carnegie Library	b	46.2328	-119.093
+Post Office and Federal Office Building	b	46.2777	-119.2769
+US Post Office, Prosser Main	b	46.2041	-119.7704

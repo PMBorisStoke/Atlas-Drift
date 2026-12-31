@@ -1,0 +1,252 @@
+Canterbury Shaker Village	D	43.3553	-71.49
+Daniel Webster Family Home	B	43.4063	-71.6523
+Franklin Pierce Homestead	B	43.1172	-71.9495
+Joy Farm	B	43.9168	-71.1871
+Lucknow	D	43.7419	-71.3031
+Lucknow	D	43.7414	-71.3045
+Ashland Gristmill and Dam	d	43.6958	-71.6302
+Bald Peak Colony Club	d	43.6969	-71.3274
+Bear Brook State Park Civilian Conservation Corps (CCC) Camp Historic District	d	43.1582	-71.3784
+Bennington Village Historic District	d	43.0045	-71.926
+Blossom Hill and Calvary Cemeteries	d	43.2211	-71.5546
+Camp Mowglis	d	43.6945	-71.7655
+Camp Ossipee	d	43.7438	-71.5509
+Center Sandwich Historic District	d	43.8087	-71.4384
+Central Square Historic District	d	43.5916	-71.7359
+Centre Harbor Village Historic District	d	43.7009	-71.4624
+Chocorua Island Chapel	d	43.7537	-71.5431
+Chocorua Lake Basin Historic District	d	43.8981	-71.2353
+Concord Civic District	d	43.2069	-71.5394
+Concord Historic District	d	43.4454	-71.6357
+Contoocook Mills Industrial District	d	43.1134	-71.894
+Contoocook Mills Industrial District	d	43.1134	-71.8933
+Deerfield Center Historic District	d	43.1335	-71.243
+Dorchester Common Historic District	d	43.757	-71.9494
+Downtown Concord Historic District	d	43.206	-71.5369
+East Andover Village Center Historic District	d	43.4596	-71.747
+Franklin Falls Historic District	d	43.4451	-71.6468
+Goffstown Main Street Historic District	d	43.0191	-71.5999
+Hebron Village Historic District	d	43.6946	-71.8033
+Hersey Farms Historic District	d	43.4752	-71.7358
+Lower Corner Historic District	d	43.7926	-71.4137
+Monument Square Historic District	d	43.451	-71.2109
+Murray Hill Summer Home District	d	43.5415	-71.799
+New Hampshire Veterans' Association Historic District	d	43.6063	-71.4617
+Old Deerfield Center Historic District	d	43.1431	-71.2569
+Page Belting Company Mills	d	43.2172	-71.5386
+Pittsfield Center Historic District	d	43.3056	-71.3247
+Plymouth Historic District	d	43.7572	-71.6876
+Rockywold, Deephaven Camps	d	43.7733	-71.5411
+Sanbornton Square Historic District	d	43.4906	-71.6064
+Shepard Hill Historic District	d	43.7242	-71.5721
+Suncook Village Commercial, Civic Historic Distrct	d	43.1314	-71.4527
+The Flint Estate	d	43.0845	-71.9774
+Tilton Downtown Historic District	d	43.443	-71.5899
+True Farm	d	43.7772	-71.5554
+Wakefield Village Historic District	d	43.5695	-71.0294
+Waterloo Historic District	d	43.2886	-71.8522
+Webster Estate	d	43.76	-71.558
+2 1/2 Beacon Street	b	43.2115	-71.5426
+Allenstown Meeting House	b	43.1605	-71.381
+Alton Bay Railroad Station	b	43.4734	-71.2377
+Amasa Farrier Boardinghouse	b	43.2927	-71.1285
+Amos Chase House and Mill	b	43.1089	-71.7499
+Ashland Junior High School	b	43.6973	-71.6345
+Ashland Railroad Station	b	43.6906	-71.634
+Ashland Town Hall	b	43.6969	-71.6321
+Baptist New Meeting House	b	43.4147	-71.9795
+Bay Meeting House and Vestry	b	43.5382	-71.5361
+Beede Farm	b	43.7933	-71.4792
+Belknap, Sulloway Mill	b	43.5276	-71.4686
+Belmont Public Library	b	43.4436	-71.4821
+Bement Covered Bridge	t	43.2643	-71.9532
+Benjamin Franklin Prescott House	b	43.0505	-71.0981
+Benjamin Rowe House	b	43.5436	-71.4023
+Bennett Farm	b	43.171	-71.7927
+Bog Bridge	t	43.4305	-71.8692
+Boscawen Academy and Much-I-Do-Hose House	b	43.3176	-71.6219
+Boscawen Public Library	b	43.3193	-71.6249
+Bradbury Jewell House	b	43.911	-71.3617
+Bradford Center Meetinghouse	b	43.2394	-71.9697
+Bradford Town Hall	b	43.2693	-71.9611
+Brewster Memorial Hall	b	43.5849	-71.2099
+Bristol Town Hall	b	43.5924	-71.7355
+Brookfield Town Hall	b	43.5604	-71.0672
+Busiel, Seeburg Mill	b	43.5274	-71.4687
+Caleb Whittaker Place	b	43.0463	-71.741
+Canaan Chapel	b	43.2027	-71.1006
+Capt. Enoch Remick House	b	43.8612	-71.2697
+Carroll County Court House	b	43.6851	-71.1174
+Centre Congregational Church	b	43.4255	-71.4136
+Chamberlin House	b	43.2034	-71.538
+Chapel of the Holy Cross	b	43.7587	-71.6749
+Charles E. Tilton Mansion	b	43.4439	-71.5905
+Charles S. Hall House	b	43.2256	-71.3462
+Colonial Theatre Complex	b	43.5283	-71.4702
+Concord Gas Light Company, Oil Tank Storage Building	t	43.1963	-71.5307
+Contoocook Railroad Depot	b	43.2227	-71.7126
+Conway Public Library	b	43.9785	-71.1175
+Cook Memorial Library	b	43.8596	-71.2654
+Cotton Mountain Community Church	b	43.6145	-71.0858
+Dalton Covered Bridge	t	43.2769	-71.8114
+Dame School	b	43.1208	-71.1024
+Dana Meeting House	b	43.6428	-71.6329
+Dimond Hill Farm	b	43.1954	-71.617
+District No. 2 Schoolhouse	b	43.5747	-71.034
+District No. 9 Schoolhouse	b	43.53	-71.3961
+Donald D. Tuttle House	b	43.1963	-71.5639
+Dorchester Community Church	b	43.7572	-71.9498
+Dr. Solomon M. Whipple House	b	43.4136	-71.9842
+Dudley Gilman Homestead	b	43.5086	-71.477
+Durgin Bridge	t	43.856	-71.3642
+Eagle Hotel	b	43.2072	-71.5363
+Early Settlers Meeting House	b	43.6788	-71.0283
+Endicott Hotel	b	43.2041	-71.5354
+Endicott Rock	s	43.6056	-71.4556
+Evangelical Baptist Church	b	43.5294	-71.4718
+Farmington Town Pound	s	43.3591	-71.0797
+Farrington House	b	43.2032	-71.545
+Federal Building	b	43.5306	-71.4714
+First Baptist Church of Gilmanton	b	43.3811	-71.3535
+First Congregational Church	b	43.3889	-71.0652
+First Congregational Church	b	43.4548	-71.2218
+First Congregational Church of Boscawen	b	43.3219	-71.6286
+First Free Will Baptist Church	b	43.6709	-71.0078
+First Free Will Baptist Church and Vestry	b	43.6951	-71.6327
+First Free Will Baptist Church in Meredith	b	43.6468	-71.537
+First Freewill Baptist Church	b	43.5192	-71.1994
+Frank Pierce Carpenter House	b	43.0048	-71.4653
+Franklin Pierce House	b	43.2004	-71.5336
+Free Will Baptist Church	b	43.3998	-71.1586
+Freese's Tavern	b	43.755	-71.3968
+Gale Memorial Library	b	43.5299	-71.4708
+Gen. John Stark House	b	43.0084	-71.4662
+Gershom Durgin House	b	43.443	-71.7701
+Gilmanton Academy	b	43.4251	-71.4134
+Gilmanton Iron Works Library	b	43.4173	-71.2976
+Goffstown Congregational Church	b	43.0196	-71.6003
+Goffstown Covered Railroad Bridge	t	43.0178	-71.5989
+Goffstown High School	b	43.0195	-71.5978
+Goffstown Public Library	b	43.0206	-71.5999
+Goodell Company Mill	b	43.0274	-71.9379
+Gordon, Nash Library	b	43.6055	-71.652
+Gov. Frank West Rollins House	b	43.214	-71.5282
+Gov. John Butler Smith House	b	43.1165	-71.8959
+Grasmere Schoolhouse #9 and Town Hall	b	43.0218	-71.5455
+H. Styles Bridges House	b	43.2399	-71.5387
+Hall Memorial Library	b	43.4418	-71.5929
+Hansen's Annex	b	43.8072	-71.4387
+Henniker Town Hall	b	43.1757	-71.8225
+Henry J. Crippen House	b	43.2127	-71.54
+Hill Center Church	b	43.5231	-71.7007
+Hillsborough Railroad Bridge	t	43.1134	-71.8952
+Holderness Free Library	b	43.7321	-71.5877
+Holderness Inn	b	43.7316	-71.5896
+Hopkinton Railroad Covered Bridge	t	43.2231	-71.7136
+House by the Side of the Road	b	43.4475	-71.5895
+Howe, Quimby House	b	43.1589	-71.7007
+Jacob Noyes Block	b	43.1307	-71.4512
+John J. Morrill Store	b	43.5479	-71.4059
+John W. Busiel House	b	43.53	-71.4706
+Jonathan Barnes House	b	43.1477	-71.9334
+Kalil House	b	43.0214	-71.4654
+Keniston Bridge	t	43.4352	-71.8361
+Kimball Castle	b	43.5824	-71.3789
+Laconia District Court	b	43.5238	-71.4693
+Laconia Passenger Station	b	43.5294	-71.472
+Leavitt Farm	b	43.2326	-71.4804
+Lewis, Jr. Downing House	b	43.203	-71.5378
+Libby Museum	b	43.6144	-71.2584
+Loudon Town Hall	b	43.3326	-71.4305
+Lower Intervale Grange #321	b	43.7236	-71.676
+Lower Warner Meetinghouse	b	43.2747	-71.7986
+Madison School, District No. 1	b	43.8964	-71.1529
+Matthew Harvey House	b	43.373	-71.9556
+Memorial Arch of Tilton	t	43.4399	-71.5876
+Meredith Public Library	b	43.6544	-71.4992
+Merrimack County Bank	b	43.2116	-71.5384
+Merrimack County Courthouse	b	43.2099	-71.5385
+Millville School	b	43.1973	-71.574
+Minot, Sleeper Library	b	43.5906	-71.7381
+Morrill, Lassonde House	b	43.3075	-71.6131
+Moultonborough Town House	b	43.7521	-71.3997
+New Durham Meetinghouse and Pound	b	43.4238	-71.1278
+New Durham Town Hall	b	43.4341	-71.1648
+New England Masonic Charitable Institute	b	43.7395	-71.0114
+New Hampshire Savings Bank Building	b	43.2067	-71.5367
+New Hampton Community Church	b	43.6065	-71.648
+New Hampton Town House	b	43.6243	-71.6282
+North Holderness Freewill Baptist Church, Holderness Historical Society Building	b	43.7495	-71.6154
+North Sandwich Meeting House	b	43.8616	-71.3656
+North Weare Schoolhouse	b	43.1111	-71.7485
+North Wilmot Union Meetinghouse	b	43.4915	-71.9423
+Northfield Union Church	b	43.3707	-71.6156
+Northwood Congregational Church	b	43.2174	-71.2085
+Old Grafton County Courthouse	b	43.7581	-71.6886
+Old North Cemetery	s	43.2149	-71.5448
+Old Post Office	b	43.2065	-71.5396
+Old Webster Meeting House	b	43.3299	-71.7171
+Oscar Foss Memorial Library	b	43.3394	-71.2601
+Ossian Wilbur Goss Reading Room	b	43.5493	-71.466
+Owls Head	b	43.6786	-71.791
+Parker's Store	b	43.0263	-71.6278
+Pembroke Mill	b	43.1304	-71.4544
+Pickering House	b	43.5846	-71.2091
+Pillsbury Memorial Hall	b	43.3341	-71.9531
+Pineground Bridge	t	43.2574	-71.3696
+Pleasant View Home	b	43.1854	-71.5566
+Potter Place Railroad Station	b	43.4384	-71.8555
+Raymond Boston and Maine Railroad Depot	b	43.036	-71.1808
+Rectory St. John's Church and Parish Hall	b	43.5575	-71.0287
+Reuben Foster House and Cleaves, Perley, House	b	43.2099	-71.5403
+Robie's Country Store	b	43.0979	-71.4658
+Rolfe Barn	b	43.2833	-71.5892
+Rowell's Covered Bridge	t	43.1919	-71.7608
+Russell, Colbath House	b	43.9964	-71.3398
+Salisbury Academy Building	b	43.3803	-71.7147
+Second Free Baptist Church	b	43.455	-71.2201
+Smith Meeting House	b	43.4161	-71.3629
+Smyth Public Library	b	43.0632	-71.3023
+Smyth Tower	b	43.0123	-71.4426
+South Danbury Christian Church	b	43.4828	-71.8862
+South Sutton Meeting House	b	43.3206	-71.9349
+Square Schoolhouse	b	43.1031	-71.1089
+St. Mark's Episcopal Church	b	43.6969	-71.6321
+Stanley Tavern	b	43.1914	-71.6736
+Stark Park	s	43.0168	-71.4703
+Strafford Union Academy	b	43.2688	-71.1226
+Sullivan House	b	43.0209	-71.4635
+Sulphite Railroad Bridge	t	43.4454	-71.6357
+Swallow Boathouse	b	43.6957	-71.406
+Tilton Island Park Bridge	t	43.4424	-71.5865
+Town Hall	b	43.8076	-71.4378
+Town House	b	43.1332	-71.243
+Trinity Church	b	43.7568	-71.6692
+Tuftonboro United Methodist Church	b	43.6958	-71.2207
+US Post Office, Laconia Main	b	43.5269	-71.4739
+Union Chapel	b	43.1127	-71.9437
+Union Church	b	43.5631	-71.1769
+Union Hotel	b	43.4924	-71.0243
+Union Railroad Station and Freight Shed	b	43.4917	-71.0235
+United Baptist Church of Lakeport	b	43.5489	-71.4629
+Upham, Walker House	b	43.2075	-71.5384
+Wakefield House	b	43.5683	-71.0285
+Wakefield Public Library	b	43.5692	-71.0296
+Wakefield Town Hall and Opera House	b	43.5541	-71.03
+Washington Mooney House	b	43.6146	-71.6409
+Waterloo Covered Bridge	t	43.2879	-71.8569
+Watson Academy	b	43.0434	-71.0752
+Weare Town House	b	43.096	-71.7302
+Webster Congregational Church	b	43.33	-71.7161
+Weston Observatory	b	43.0011	-71.4387
+Whipple House	b	43.6951	-71.6321
+White Farm	b	43.1893	-71.5583
+White Meetinghouse	b	43.8587	-71.0745
+White Park	s	43.207	-71.5475
+Whittier Bridge	t	43.8205	-71.1994
+William H. Long Memorial	b	43.1909	-71.6714
+William K. Eastman House	b	43.9787	-71.1226
+William Parker Straw House	b	43.0074	-71.4686
+Windermere	b	43.6345	-71.3428
+Wolfeboro Centre Community Church	b	43.6193	-71.1702
+Zimmerman House	b	43.0217	-71.4626

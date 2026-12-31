@@ -1,0 +1,97 @@
+Lapham-Patterson House	B	30.8463	-83.983
+Boston Historic District	d	30.7933	-83.7947
+Brookwood North Historic District	d	30.8525	-83.2886
+Corbett Farm	d	30.6942	-83.1084
+Dawson Street Residential Historic District	d	30.8449	-83.9814
+Dewey City Historic District	d	30.841	-83.9986
+Dixie Plantation	d	30.6311	-83.6965
+East End Historic District	d	30.8335	-83.9692
+East End Historic District	d	30.8321	-83.9678
+East End Historic District	d	30.8401	-83.274
+Fairview Historic District	d	30.8309	-83.2851
+Fletcherville Historic District	d	30.8314	-83.9824
+Glenwood Historic District	d	30.8502	-83.9688
+Gordon Avenue Historic District	d	30.8226	-83.974
+Hahira Commercial Historic District	d	30.9912	-83.3733
+MacIntyre Park and MacIntyre Park High School	d	30.8464	-83.9727
+Madison County Training School	d	30.46	-83.4286
+Metcalfe Historic District	d	30.7016	-83.9887
+Mill Creek Plantation	d	30.7689	-83.9253
+Monticello Historic District	d	30.5467	-83.8695
+North Patterson Street Historic District	d	30.8419	-83.2845
+Paradise Park Historic District	d	30.833	-83.973
+Paradise Park Historic District	d	30.8324	-83.9759
+Quitman Historic District	d	30.7895	-83.558
+Southside Historic District	d	30.8258	-83.2719
+Stevens Street Historic District	d	30.8427	-83.99
+Thomasville Commercial Historic District	d	30.8418	-83.9811
+Thomasville Commercial Historic District	d	30.8379	-83.9814
+Tockwotton-Love Place Historic District	d	30.8409	-83.9723
+Valdosta Commercial Historic District	d	30.8318	-83.2784
+Valdosta Commercial Historic District	d	30.8357	-83.2796
+Asa May House	b	30.4146	-83.911
+Augustine Hansell House	b	30.8373	-83.9711
+B'nai Israel Synagogue and Cemetery	b	30.8518	-83.9876
+Barber-Pittman House	b	30.8356	-83.2796
+Bethany Congregational Church	b	30.8205	-83.9862
+Bethel School	b	30.6137	-83.8377
+Bethlehem Primitive Baptist Church and Cemetery	b	30.7678	-83.5984
+Birdwood	b	30.8155	-83.9648
+Bishop, Andrews Hotel	b	30.4691	-83.63
+Brooks County Courthouse	b	30.7857	-83.5601
+Brooks County Jail	b	30.784	-83.5614
+Burch-Mitchell House	b	30.8415	-83.9665
+Carnegie Library of Valdosta	b	30.8307	-83.2827
+Church of the Good Shepherd	b	30.8397	-83.988
+Converse-Dalton House	b	30.8334	-83.2799
+Crestwood	b	30.8701	-83.3022
+Cross Roads School	b	30.8351	-83.6655
+Dasher High School	b	30.8202	-83.2692
+Denham-Lacy House	b	30.5435	-83.8736
+Dial-Goza House	b	30.4704	-83.4126
+Dr. Chandler Holmes Smith House	b	30.4706	-83.4131
+Dr. David Brandon House	b	30.8402	-83.9829
+East Side School	b	30.8441	-83.9742
+Ephraim Ponder House	b	30.8389	-83.9821
+Eudora Plantation	b	30.7343	-83.5491
+Ewell Brown General Store	b	30.6835	-83.1814
+First Baptist Church	b	30.4687	-83.418
+First Methodist Episcopal Church, South	b	30.119	-83.5818
+First Presbyterian Church	b	30.8343	-83.2693
+Girardeau House	b	30.552	-83.5506
+Gordon Avenue Apartments	b	30.8305	-83.9763
+Hardy Bryan House	b	30.8403	-83.9817
+Henry Gray Turner House and Grounds	b	30.7791	-83.5492
+Hollywood Plantation	b	30.8209	-83.9557
+Jefferson County Jail	b	30.5479	-83.8724
+Jennings High School	b	30.6033	-83.0927
+Joe M. Beutell House	b	30.8483	-83.9712
+Jordan, Beggs House	b	30.4709	-83.4154
+Judge Henry William and Francesca Hopkins House	b	30.8376	-83.9864
+Letchworth Mounds Archeological Site	s	30.5191	-83.9906
+Liberty Baptist Church	b	30.7241	-83.728
+Lowndes County Courthouse	b	30.8326	-83.2791
+Lyndhurst Plantation	b	30.588	-83.6532
+Martha Poe Dogtrot House	b	30.6931	-83.8492
+Millpond Plantation	b	30.8047	-83.9696
+Monticello High School	b	30.5447	-83.8751
+Old Howard Academy	b	30.5518	-83.8646
+Old Perry Post Office	b	30.1169	-83.5808
+Old Taylor County Jail	b	30.1203	-83.5812
+Palmer House	b	30.5438	-83.8711
+Palmer, Perkins House	s	30.543	-83.8767
+Palmer-Perkins House	b	30.5443	-83.8751
+Park Front	b	30.8321	-83.9718
+Perkins Opera House	b	30.5449	-83.8707
+Ramsey Harris Norris House	b	30.7889	-83.5676
+St. Mary's Episcopal Church	b	30.4699	-83.4137
+Statenville Consolidated School	b	30.7029	-83.0246
+Sunset Hill Cemetery	s	30.8428	-83.291
+The Crescent	b	30.8396	-83.2838
+Thomas County Courthouse	b	30.8393	-83.9818
+Thomasville Depot	b	30.834	-83.984
+Turnbull-Ritter House	b	30.475	-83.9051
+W.T. Davis Building	b	30.4679	-83.4132
+Wardlaw-Smith House	b	30.4701	-83.415
+Wirick-Simmons House	b	30.5463	-83.8699
+Wright House	b	30.8316	-83.9818

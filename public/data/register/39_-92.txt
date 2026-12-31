@@ -1,0 +1,95 @@
+James Beauchamp Clark House	B	39.3415	-91.191
+Mark Twain Boyhood Home	B	39.7122	-91.358
+Arthur Simmons Stables Historic District	d	39.1643	-91.8904
+Barry Historic District	d	39.6946	-91.0404
+Broadway District	d	39.7095	-91.3562
+Central Park Historic District	d	39.7097	-91.36
+Culbertson-Head Farmstead	d	39.7961	-91.5112
+Downtown Quincy Historic District	d	39.9325	-91.4082
+Georgia Street Historic District	d	39.4496	-91.0486
+Ilasco Historic District	d	39.6709	-91.3094
+Lock and Dam No. 21 Historic District	d	39.9059	-91.4317
+Lock and Dam No. 22 Historic District	d	39.6396	-91.2487
+Maple Avenue Historic District	d	39.7089	-91.3664
+Mark Twain Historic District	d	39.7119	-91.3572
+North Main Street Historic District	d	39.7112	-91.3563
+North Third Street Historic District	d	39.4544	-91.0495
+Quincy East End Historic District	d	39.9315	-91.3894
+Quincy Northwest Historic District	d	39.9457	-91.4041
+South Side German Historic District	d	39.9278	-91.4012
+South Side German Historic District	d	39.9193	-91.3987
+Woodland Cemetery	d	39.9208	-91.4103
+Audrain County Courthouse	b	39.1726	-91.8831
+Benjamin Horr House	b	39.71	-91.3577
+Bethel Chapel AME Church	b	39.4496	-91.0507
+Buildings at 207, 209 South Main St.	b	39.7085	-91.3548
+Capt. George and Attella Barnard House	b	39.4423	-91.065
+Charles Bacon House	b	39.4491	-91.0539
+City Market	b	39.4516	-91.0464
+Clemens Field	t	39.7077	-91.3565
+Coca-Cola Bottling Company Building	b	39.9384	-91.3772
+Davidson Building	b	39.7094	-91.3551
+Digel Block	b	39.7084	-91.3543
+Dryden-Louthan House	b	39.7945	-91.5193
+Ebert-Dulany House	b	39.7068	-91.3538
+Eighth and Center Streets Baptist Church	b	39.708	-91.3634
+Ephraim J. Wilson Farm Complex	b	39.7631	-91.4883
+Ernest M. Wood Office and Studio	b	39.9326	-91.4029
+Fall Creek Stone Arch Bridge	t	39.7851	-91.3023
+Farmers and Merchants Bank Building	b	39.6539	-91.735
+Federal Building	b	39.7082	-91.3593
+Gardner House	b	39.7961	-91.5224
+Goodman, Stark House	b	39.4538	-91.0503
+Gov. Lloyd Crow Stark House and Carriage House	b	39.4446	-91.0585
+Green Double House	b	39.7087	-91.3565
+Greenlawn Methodist Church and Cemetery	b	39.4797	-91.6862
+Hafner Grocery Warehouse	b	39.7094	-91.3536
+Hannibal Lime Company Office	b	39.7049	-91.3597
+Hannibal Old Police Station and Jail	b	39.7077	-91.3574
+Hendren Farm	b	39.7498	-91.441
+Hock Building	b	39.7099	-91.358
+Holmes-Dakin Building	b	39.7092	-91.355
+James B. Brown House	b	39.6696	-91.3808
+John Garth House	b	39.6697	-91.4087
+John Wood Mansion	b	39.9274	-91.396
+Levi Barkley House	b	39.7345	-91.4977
+Lincoln School	b	39.3049	-91.4928
+Louisiana Chicago & Alton Railroad Depot	b	39.4469	-91.044
+Louisiana Public Library	b	39.4505	-91.0477
+Luce-Dyer House	b	39.4511	-91.0486
+Marion County Courthouse	b	39.7083	-91.3644
+Marion County Jail and Jailor's House	b	39.7988	-91.5247
+Mark Twain Birthplace Cabin	b	39.5135	-91.7517
+Mark Twain Hotel	b	39.7091	-91.3548
+Mark Twain State Park Picnic Shelter at Buzzard's Roost	b	39.4731	-91.7936
+Massie Variety Store	b	39.6385	-91.0961
+Merritt Violette House	b	39.4935	-91.7851
+Morgan-Wells House	b	39.931	-91.409
+One Thirty North Eighth Building	b	39.9328	-91.4029
+Paris Male Academy	b	39.4822	-91.9946
+Peter J. Sowers House	b	39.7979	-91.5203
+Pike County Hospital	b	39.4423	-91.0646
+Quincy National Cemetery	s	39.9322	-91.3556
+Ralls County Courthouse and Jail-Sheriff's House	b	39.5859	-91.4004
+Richard F. Newcomb House	b	39.9324	-91.3901
+Riverview Park	s	39.7256	-91.3723
+Robert Elliott's Wholesale Grocery	b	39.7086	-91.3563
+Robert Masterson House	b	39.7674	-91.4722
+Robert W. Gardner House	b	39.9359	-91.4061
+Rockcliffe Mansion	b	39.708	-91.3659
+Ross House	b	39.1684	-91.8894
+S.J. Lesem Building	b	39.935	-91.4122
+Saverton School	b	39.6425	-91.2664
+Speigle House	b	39.7967	-91.5245
+St. Elizabeth Hospital	b	39.704	-91.3811
+St. John's Episcopal Church	b	39.2495	-91.0082
+St. Jude's Episcopal Church	b	39.6545	-91.7348
+St. Paul Catholic Church	b	39.5036	-91.6061
+St. Peter's Catholic Church	b	39.6197	-91.6042
+Standard Printing Company	b	39.7101	-91.3574
+State Savings Loan and Trust	b	39.9319	-91.409
+U.S. Post Office and Courthouse	b	39.9337	-91.4028
+Villa de Kathrine	b	39.9258	-91.413
+Walker-Woodward-Schaffer House	b	39.7869	-91.5231
+Washington School	b	39.638	-91.7367
+William S. Warfield House	b	39.9315	-91.3898

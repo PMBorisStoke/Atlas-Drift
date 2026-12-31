@@ -1,0 +1,17 @@
+Lower Cimarron Spring	S	37.4041	-101.37
+Grant County Courthouse District	d	37.5801	-101.356
+Point of Rocks, Middle Spring Santa Fe Trail Historic District	d	37.1226	-101.9443
+Brown Barn	b	37.3389	-101.6745
+Brown Hotel	b	37.4262	-101.6813
+Deerfield State Bank	b	37.9799	-101.133
+Deerfield Texaco Service Station	b	37.9801	-101.133
+Finney County Point of Rocks	s	37.9072	-101.721
+Indian Mound	s	37.8972	-101.3396
+Lower Cimarron Spring	s	37.41	-101.3663
+Menno Community Hall	b	37.7945	-101.5644
+Morton County WPA Bridge	t	37.3182	-101.8988
+Northup Theater	b	37.9841	-101.7526
+Santa Fe Trail, Cimarron National Grassland Segment 3	s	37.1328	-101.8813
+Santa Fe Trail, Cimarron National Grassland Segment 4	s	37.1498	-101.8361
+Santa Fe Trail, Cimarron National Grassland Segment 5	s	37.1766	-101.766
+Santa Fe Trail, Kearny County Segment 1	s	37.9766	-101.1846

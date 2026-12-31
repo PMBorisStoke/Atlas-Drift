@@ -1,0 +1,15 @@
+Meyers Falls Power Plant Historic District	d	48.5961	-118.0571
+Ansorge Hotel	b	48.8837	-118.5987
+Barstow Bridge	t	48.7845	-118.1255
+Chief Joseph Memorial	o	48.1688	-118.9773
+Columbia River Bridge at Kettle Falls	t	48.6259	-118.1181
+Creaser Hotel	b	48.6487	-118.7349
+Curlew Bridge	t	48.8855	-118.6014
+Curlew School	b	48.8805	-118.599
+Fairweather, Trevitt House	b	48.6485	-118.6413
+Ferry County Courthouse	b	48.6496	-118.7344
+Jesse W. & Elizabeth Slagle House	b	48.6465	-118.7372
+Orient Bridge	t	48.8663	-118.1988
+St. Paul's Mission	b	48.6274	-118.1069
+U.S. Inspection Station, Ferry, Washington	b	48.9995	-118.7616
+U.S. Inspection Station, Laurier, Washington	b	48.9994	-118.2242

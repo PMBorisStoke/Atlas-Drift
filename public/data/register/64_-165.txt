@@ -1,0 +1,3 @@
+Council City and Solomon River Railroad	d	64.5462	-164.4366
+Cape Nome Roadhouse	b	64.4428	-164.9773
+Solomon Roadhouse	b	64.5587	-164.4421

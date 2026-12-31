@@ -1,0 +1,34 @@
+Louis Brandeis House	B	41.6734	-69.9835
+Collins Cottages Historic District	d	41.7996	-69.9815
+Eastham Center Historic District	d	41.8306	-69.9755
+Fort Hill Rural Historic District	d	41.8191	-69.9633
+Marconi, RCA Wireless Receiving Station	d	41.7033	-69.9803
+Old Town Center Historic District	d	41.8361	-69.976
+Old Village Historic District	d	41.6747	-69.95
+Spring Grove Cemetery	d	41.6563	-69.0835
+Anthony and Allison Sirna Studio	b	41.9582	-69.9941
+Brick Block	b	41.6796	-69.956
+Bridge Road Cemetery	s	41.826	-69.9809
+Chatham Light Station	t	41.6677	-69.9568
+Chatham Railroad Depot	b	41.6858	-69.9618
+Chatham Windmill	t	41.6763	-69.9587
+Cove Burying Ground	s	41.8113	-69.9709
+Edward Penniman House and Barn	b	41.8186	-69.9657
+Eldredge Public Library	b	41.6813	-69.9585
+French Cable Hut	b	41.8595	-69.9515
+French Cable Station	b	41.7879	-69.9874
+Half Way House	b	41.6743	-69.9472
+Marconi Wireless Station Site	s	41.914	-69.9717
+Monomoy Point Lighthouse	b	41.5596	-69.9936
+Nauset Beach Light	t	41.8542	-69.9512
+Old Harbor U.S. Life Saving Station	b	41.6979	-69.929
+Peter Kugel House	b	41.9422	-69.9986
+Pond Hill School	b	41.9171	-69.9986
+Port Royal House	b	41.6824	-69.9596
+Samuel and Minette Kuhn House	b	41.9442	-69.9981
+Sankaty Head Light	t	41.2837	-69.9679
+Sea Call Farm	b	41.7874	-69.9806
+The Beacon	t	41.8452	-69.951
+Three Sisters of Nauset (Twin Lights)	t	41.8451	-69.9595
+Universalist Society Meetinghouse	b	41.7832	-69.9773
+Vera and Laszlo Tisza House	b	41.9597	-69.9977

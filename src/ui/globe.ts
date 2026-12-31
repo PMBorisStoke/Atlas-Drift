@@ -2,10 +2,13 @@ import * as THREE from "three";
 import { placeOf, type City } from "../us/where";
 import { sights, type Sight } from "../us/sights";
 import type { Pick } from "./menu";
+import type { Lane } from "./globe.worker";
 
 const R = 6371, RAD = Math.PI / 180, FOV = 40;
 /** How deep the drawn squares go, and the height in km below which each depth is wanted. */
-const LEVELS: [number, number][] = [[7, 1700], [9, 420], [11, 95], [13, 24]];
+const LEVELS: [number, number][] = [[7, 1700], [9, 420], [11, 95], [13, 24], [15, 4.4]];
+/** as near as the map comes, in km */
+const LOW = 0.55;
 const PHONE = matchMedia("(pointer: coarse)").matches;
 
 /** Place on a globe of radius one: y is north. */
@@ -16,12 +19,12 @@ export function onGlobe(lat: number, lon: number, r = 1, out = new THREE.Vector3
 const latOf = (v: number) => Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) / RAD, rowOf = (lat: number) => (1 - Math.asinh(Math.tan(lat * RAD)) / Math.PI) / 2;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), mix = (a: number, b: number, t: number) => a + (b - a) * t, step = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-interface Tile { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; born: number; seen: number; z: number; failed?: number }
-interface Label { el: HTMLElement; at: THREE.Vector3; rank: number; from: number; to: number; w: number; h: number; pick?: Pick; seen: boolean }
+interface Tile { lanes?: Label[]; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null; born: number; seen: number; z: number; failed?: number }
+interface Label { el: HTMLElement; at: THREE.Vector3; rank: number; from: number; to: number; w: number; h: number; pick?: Pick; seen: boolean; /** a street: which way it runs, and how long its straight is in km */ turn?: number; long?: number }
 interface Tools { towns: () => Promise<City[]>; name: (lat: number, lon: number) => string; find: (text: string) => Promise<Pick[]> }
 
 /** light on the ground: by day as painted, by night dim and blue, warm along the edge between them */
-const LIGHT = `uniform vec3 uSun; vec3 lit(vec3 c, vec3 n){ float s=dot(n,uSun), d=smoothstep(-.18,.22,s); vec3 night=c*vec3(.30,.38,.60)+vec3(.0,.006,.02); c=mix(night,c,d); return c+vec3(.30,.12,.02)*c*exp(-pow(s*9.,2.)); }`;
+const LIGHT = `uniform vec3 uSun; uniform float uDay; vec3 lit(vec3 c, vec3 n){ if(uDay>.99) return c; float s=mix(dot(n,uSun),1.,uDay), d=smoothstep(-.18,.22,s); vec3 night=c*vec3(.30,.38,.60)+vec3(.0,.006,.02); c=mix(night,c,d); return c+vec3(.30,.12,.02)*c*exp(-pow(s*9.,2.)); }`;
 
 /**
  * The world map: a globe that turns under the finger, comes closer as one zooms, and is flown down from to walk.
@@ -41,12 +44,14 @@ export class Globe {
   private camera = new THREE.PerspectiveCamera(FOV, 1, 1e-5, 20);
   private uSun = { value: new THREE.Vector3(0, 0, 1) };
   private uTime = { value: 0 };
+  /** close up the map is read, not looked at: then it is bright at any hour */
+  private uDay = { value: 0 };
   private uHigh = { value: 1 };
   private tiles = new Map<string, Tile>();
   private queue: { key: string; z: number; x: number; y: number; q: number }[] = [];
   private busy = 0;
   private workers: Worker[] = [];
-  private calls = new Map<number, (r: { got?: ImageBitmap; error?: string }) => void>();
+  private calls = new Map<number, (r: { got?: ImageBitmap; names?: Lane[]; error?: string }) => void>();
   private ids = 0;
   private labels: Label[] = [];
   private pin: THREE.Vector3 | null = null;
@@ -90,7 +95,7 @@ export class Globe {
     const flat = { depthTest: false, depthWrite: false, toneMapped: false } as const;
     const load = (n: string) => { const t = new THREE.TextureLoader().load(`${this.base}data/map/${n}`); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.wrapS = n === "world.webp" ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; return t; };
     const ball = new THREE.SphereGeometry(1, 128, 96).rotateY(-Math.PI / 2);
-    const land = new THREE.Mesh(ball, new THREE.ShaderMaterial({ ...flat, transparent: true, uniforms: { uWorld: { value: load("world.webp") }, uUsa: { value: load("usa.webp") }, uSun: this.uSun },
+    const land = new THREE.Mesh(ball, new THREE.ShaderMaterial({ ...flat, transparent: true, uniforms: { uDay: this.uDay, uWorld: { value: load("world.webp") }, uUsa: { value: load("usa.webp") }, uSun: this.uSun },
       vertexShader: "varying vec3 n; void main(){ n=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
       fragmentShader: `varying vec3 n; uniform sampler2D uWorld,uUsa; ${LIGHT}
         void main(){ vec3 p=normalize(n); float lon=atan(p.x,p.z), lat=asin(clamp(p.y,-1.,1.)); vec2 g=vec2(degrees(lon),degrees(lat));
@@ -198,7 +203,7 @@ export class Globe {
   private to(lat: number, lon: number, alt: number, ms: number): Promise<void> {
     this.flight?.done();
     lon = this.lon + ((((lon - this.lon) % 360) + 540) % 360) - 180;
-    alt = Math.max(1.6, Math.min(16000, alt));
+    alt = Math.max(LOW, Math.min(16000, alt));
     const far = Math.hypot(lat - this.lat, (lon - this.lon) * Math.cos(lat * RAD)) * 111, top = Math.min(9000, far * 1.1), hump = Math.max(0, Math.log(top / Math.max(this.alt, alt)));
     this.v = { lat: 0, lon: 0, zoom: 0 };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) ms = Math.min(ms, 350);
@@ -227,7 +232,7 @@ export class Globe {
       const a = (-dx * k) / Math.max(0.25, Math.cos(this.lat * RAD)), b = dy * k * tilted();
       this.lon += a; this.lat = Math.max(-80, Math.min(84, this.lat + b));
       this.v.lon = mix(this.v.lon, a * 60, 0.35); this.v.lat = mix(this.v.lat, b * 60, 0.35); this.down.t = performance.now();
-      if (n === 2) { const [q, r] = [...this.touch.values()], w = Math.hypot(q.x - r.x, q.y - r.y); if (this.down.wide) this.alt = Math.max(1.6, Math.min(16000, this.alt * (this.down.wide / w))); this.down.wide = w; }
+      if (n === 2) { const [q, r] = [...this.touch.values()], w = Math.hypot(q.x - r.x, q.y - r.y); if (this.down.wide) this.alt = Math.max(LOW, Math.min(16000, this.alt * (this.down.wide / w))); this.down.wide = w; }
     });
     const up = (e: PointerEvent) => {
       if (!this.touch.delete(e.pointerId)) return;
@@ -284,26 +289,27 @@ export class Globe {
 
   // --- Every frame ----------------------------------------------------------------------------------------------------
   resize(): void { this.camera.aspect = innerWidth / Math.max(1, innerHeight); this.camera.updateProjectionMatrix(); }
-  /** Looks straight down from space, and leans forward closer to the ground. */
-  private tilt(): number { return 0.85 * (1 - step(Math.log(12), Math.log(1500), Math.log(this.alt))); }
+  /** Looks straight down from space, leans forward over the mountains, and levels out again to read the streets. */
+  private tilt(): number { const a = Math.log(this.alt); return 0.85 * (1 - step(Math.log(40), Math.log(1500), a)) * (this.diving ? 1 : step(Math.log(18), Math.log(110), a)); }
 
   frame(now: number): void {
     if (!this.open) return;
     const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.uTime.value = now / 1000;
     const f = this.flight;
     if (f) {
-      const t = Math.min(1, (now - f.t) / f.ms), e = ease(t), turn = f.hump ? ease(step(0.08, 0.8, t)) : e;
+      const t = Math.max(0, Math.min(1, (now - f.t) / f.ms)), e = ease(t), turn = f.hump ? ease(step(0.08, 0.8, t)) : e;
       this.lat = mix(f.a[0], f.b[0], turn); this.lon = mix(f.a[1], f.b[1], turn);
       this.alt = Math.exp(mix(Math.log(f.a[2]), Math.log(f.b[2]), e) + f.hump * Math.sin(Math.PI * e) ** 1.2);
       if (t >= 1) { this.flight = null; f.done(); }
     } else if (!this.touch.size) {
       const k = Math.exp(-dt * 3.2);
       this.lat = Math.max(-80, Math.min(84, this.lat + this.v.lat * dt)); this.lon += this.v.lon * dt; this.v.lat *= k; this.v.lon *= k;
-      this.alt = Math.max(1.6, Math.min(16000, this.alt * Math.exp(this.v.zoom * dt))); this.v.zoom *= Math.exp(-dt * 7);
+      this.alt = Math.max(LOW, Math.min(16000, this.alt * Math.exp(this.v.zoom * dt))); this.v.zoom *= Math.exp(-dt * 7);
       if (this.diving) this.lat += dt * 0.0012;
     }
     this.lon = ((((this.lon + 180) % 360) + 360) % 360) - 180;
     if (f) { const s = Math.round((f.a[1] - this.lon) / 360); if (s) { f.a[1] -= s * 360; f.b[1] -= s * 360; } }
+    this.uDay.value = this.diving ? 0 : 1 - step(Math.log(30), Math.log(400), Math.log(this.alt));
     this.uHigh.value = step(300, 1500, this.alt);
     const c = this.camera, at = onGlobe(this.lat, this.lon), up = at.clone(), north = onGlobe(this.lat + 0.01, this.lon).sub(at).normalize(), a = this.alt / R, t = this.tilt();
     north.addScaledVector(up, -north.dot(up)).normalize();
@@ -332,7 +338,7 @@ export class Globe {
         for (let y = Math.floor(v - reach - ahead); y <= v + reach; y++) for (let x = Math.floor(u - reach); x <= u + reach; x++) {
           if (y < 0 || y >= n) continue;
           const la2 = latOf((y + 0.5) / n), lo2 = ((x + 0.5) / n) * 360 - 180;
-          if (la2 < 17 || la2 > 72 || lo2 > -64 || (z === 7 && (la2 < 23.5 || la2 > 50.5 || lo2 < -126.6))) continue;
+          if (z === 7 && (la2 < 23.5 || la2 > 50.5 || lo2 < -126.6 || lo2 > -64)) continue; // painted ahead for the United States only
           const key = `${z}/${x}/${y}`, t = this.tiles.get(key);
           if (t) { t.seen = now; if (!t.failed || now - t.failed < 15000) continue; }
           this.queue.push({ key, z, x, y, q: Math.hypot(x + 0.5 - u, y + 0.5 - v) + (z === 7 ? 0 : 1) });
@@ -348,21 +354,21 @@ export class Globe {
       if (now - t.seen > (t.z === 7 ? 60000 : 9000) && (m || t.failed)) this.drop(k, t);
     }
   }
-  private drop(k: string, t: Tile): void { if (t.mesh) { this.scene.remove(t.mesh); t.mesh.geometry.dispose(); (t.mesh.material.uniforms.map.value as THREE.Texture).dispose(); t.mesh.material.dispose(); } this.tiles.delete(k); }
+  private drop(k: string, t: Tile): void { for (const l of t.lanes ?? []) { l.el.remove(); this.lanes.delete(l); } if (t.mesh) { this.scene.remove(t.mesh); t.mesh.geometry.dispose(); (t.mesh.material.uniforms.map.value as THREE.Texture).dispose(); t.mesh.material.dispose(); } this.tiles.delete(k); }
   private async lay({ key, z, x, y }: { key: string; z: number; x: number; y: number }): Promise<void> {
     const t: Tile = { mesh: null, born: 0, seen: performance.now(), z };
     this.tiles.set(key, t); this.busy++;
     try {
       const img = z === 7 ? await fetch(`${this.base}data/map/7/${x}_${y}.webp`).then((r) => { if (!r.ok) throw new Error("none"); return r.blob(); }).then((b) => createImageBitmap(b))
-        : await new Promise<ImageBitmap>((ok, no) => { this.calls.set(++this.ids, (r) => (r.got ? ok(r.got) : no(new Error(r.error)))); this.workers[(x + y) & 1].postMessage({ id: this.ids, z, x, y }); });
+        : await new Promise<ImageBitmap>((ok, no) => { this.calls.set(++this.ids, (r) => { if (!r.got) return no(new Error(r.error)); t.lanes = r.names?.map(([text, u, v, turn, long, up]) => { const n = 2 ** z, el = document.createElement("span"); el.className = "lane"; el.textContent = text; return { el, at: onGlobe(latOf((y + v) / n), ((x + u) / n) * 360 - 180), rank: up, from: z === 13 ? LEVELS[4][1] * 0.9 : 0, to: up, w: text.length * 6.4 + 6, h: 15, seen: false, turn, long: long / 1000 }; }); ok(r.got); }); this.workers[(x + y) & 1].postMessage({ id: this.ids, z, x, y }); });
       if (this.tiles.get(key) !== t || !this.open) { img.close(); this.tiles.delete(key); return; }
       const n = 2 ** z, S = z === 7 ? 12 : 6, mid = onGlobe(latOf((y + 0.5) / n), ((x + 0.5) / n) * 360 - 180), p: number[] = [], uv: number[] = [], ix: number[] = [], q = new THREE.Vector3();
       for (let j = 0; j <= S; j++) for (let i = 0; i <= S; i++) { onGlobe(latOf((y + j / S) / n), ((x + i / S) / n) * 360 - 180, 1, q); p.push(q.x - mid.x, q.y - mid.y, q.z - mid.z); uv.push(i / S, j / S); if (i < S && j < S) { const k = j * (S + 1) + i; ix.push(k, k + S + 1, k + 1, k + 1, k + S + 1, k + S + 2); } }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
       const map = new THREE.Texture(img); map.flipY = false; map.colorSpace = THREE.NoColorSpace; map.anisotropy = 8; map.needsUpdate = true; map.onUpdate = () => img.close();
-      const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { map: { value: map }, a: { value: 0 }, far: { value: z === 7 ? 1 : 0 }, mid: { value: mid }, uSun: this.uSun }, vertexShader: "varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: `varying vec2 u; uniform sampler2D map; uniform float a,far; uniform vec3 mid; ${LIGHT} void main(){ vec3 c=texture2D(map,u).rgb; float sea=1.-smoothstep(.03,.07,distance(c,vec3(.42,.616,.725))); gl_FragColor=vec4(lit(c,mid),a*(1.-.6*sea*far)); }` }));
+      const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { map: { value: map }, a: { value: 0 }, far: { value: z === 7 ? 1 : 0 }, mid: { value: mid }, uSun: this.uSun, uDay: this.uDay }, vertexShader: "varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: `varying vec2 u; uniform sampler2D map; uniform float a,far; uniform vec3 mid; ${LIGHT} void main(){ vec3 c=texture2D(map,u).rgb; float sea=1.-smoothstep(.03,.07,distance(c,vec3(.42,.616,.725))); gl_FragColor=vec4(lit(c,mid),a*(1.-.6*sea*far)); }` }));
       m.position.copy(mid); m.renderOrder = 2 + (z - 7) / 2; this.scene.add(m);
-      t.mesh = m; t.born = performance.now();
+      t.mesh = m; t.born = performance.now(); for (const l of t.lanes ?? []) this.lanes.add(l);
     } catch { t.failed = performance.now(); } finally { this.busy--; }
   }
 
@@ -384,6 +390,22 @@ export class Globe {
       if (!l.seen) { l.seen = true; l.w = l.el.offsetWidth || l.w; l.h = l.el.offsetHeight || l.h; }
       if (kept.length >= most) break;
     }
+    // Street names lie along their streets, once each, where there is room.
+    if (!this.el.classList.contains("brief") && this.alt < 14) {
+      const one = h / (2 * this.alt * Math.tan((FOV / 2) * RAD)), used = new Set<string>(); let n = 0;
+      for (const l of [...this.lanes].sort((a, b) => Number(b.seen) - Number(a.seen) || b.rank - a.rank)) {
+        if (n >= most * 1.7) break;
+        if (this.alt > l.to || this.alt < l.from || l.long! * one < l.w * 0.85 || used.has(l.el.textContent!)) continue;
+        const s = put(l.at); if (!s || s.x < 20 || s.x > w - 20 || s.y < 64 || s.y > h - 20) continue;
+        // A slanting name is covered by a row of small boxes.
+        const a = l.turn! * RAD, k = Math.max(1, Math.round(l.w / 15)), row = Array.from({ length: k }, (_, i) => { const t = ((i + 0.5) / k - 0.5) * l.w; return [s.x + Math.cos(a) * t - 9, s.y + Math.sin(a) * t - 9, s.x + Math.cos(a) * t + 9, s.y + Math.sin(a) * t + 9] as [number, number, number, number]; });
+        if (row.some((b) => boxes.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]))) continue;
+        boxes.push(...row); kept.push(l); used.add(l.el.textContent!); n++;
+        if (!l.el.isConnected) this.layer.append(l.el);
+        l.el.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-50%) rotate(${l.turn!.toFixed(1)}deg)`;
+        if (!l.seen) { l.seen = true; l.w = l.el.offsetWidth || l.w; }
+      }
+    }
     for (const l of this.showing) if (!kept.includes(l)) { l.el.remove(); l.seen = false; }
     this.showing = kept;
     // Close to a town its sights are named as well.
@@ -392,6 +414,7 @@ export class Globe {
       if (key !== this.sightKey) { this.sightKey = key; void sights(this.lat, this.lon).then((s) => this.pinSights(s), () => { this.sightKey = ""; this.labelAt = now + 0; }); }
     }
   }
+  private lanes = new Set<Label>();
   private known = new Set<string>();
   private pinSights(list: Sight[]): void {
     const at = this.labels.findIndex((l) => l.to <= 700);

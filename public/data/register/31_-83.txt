@@ -1,0 +1,33 @@
+63rd Army Air Forces Contract Pilot School (Primary)	d	31.48	-82.8527
+Downtown Douglas Historic District	d	31.5077	-82.8509
+Downtown Waycross Historic District	d	31.211	-82.3585
+Eleventh District A & M School, South Georgia College Historic District	d	31.4965	-82.8558
+Gaskin Avenue Historic District	d	31.5124	-82.8446
+Waycross Historic District	d	31.2067	-82.3556
+Alma Depot	b	31.543	-82.4693
+Appling County Courthouse	b	31.7781	-82.3492
+Atkinson County Courthouse	b	31.2975	-82.8528
+Bacon County Courthouse	b	31.5413	-82.4626
+Bacon County School	b	31.545	-82.4625
+Bank of Surrency	b	31.7245	-82.1985
+Blackshear Depot	b	31.3027	-82.2411
+C. W. Deen House	b	31.7807	-82.3482
+Carter Ritch Martin House	b	31.664	-82.0254
+Citizens Banking Company	b	31.7773	-82.3486
+Clinch County Courthouse	b	31.0368	-82.7486
+Clinch County Jail	b	31.0372	-82.7487
+First African Baptist Church and Parsonage	b	31.2101	-82.3433
+Jeff Davis County Courthouse	b	31.8627	-82.6007
+Lonnie A. Pope House	b	31.511	-82.8525
+Lott Cemetery	s	31.2224	-82.3547
+Manor School	b	31.1065	-82.5743
+Obediah Barber Homestead	b	31.0904	-82.3457
+Pace House	b	31.8678	-82.5963
+Phoenix Hotel	b	31.2091	-82.3603
+Pierce County Courthouse	b	31.3065	-82.2429
+Pierce County Jail	b	31.3028	-82.2404
+Rabinowitz Building	b	31.5429	-82.4669
+U.S. Post Office and Courthouse	b	31.2094	-82.3619
+Union Banking Company Building	b	31.5089	-82.8501
+United States Post Office, Baxley, Georgia	b	31.7782	-82.3499
+Woodland	b	31.9971	-82.6413

@@ -1,0 +1,189 @@
+Harriet Taylor Upton House	B	41.2395	-80.8222
+Joshua Reed Giddings Law Office	B	41.7406	-80.769
+William H. McGuffey Boyhood Home Site	S	41.1166	-80.5589
+Arlington Avenue District	d	41.1078	-80.6529
+Ashtabula County Courthouse Group	d	41.7386	-80.7698
+Ashtabula Harbour Commercial District	d	41.8996	-80.7994
+Ashtabula Main Avenue Historic District	d	41.8665	-80.7821
+Big Bend Historical Area	d	41.2954	-80.3239
+Brookfield Center Historic District	d	41.2334	-80.568
+Clark Wells Strouss House	d	41.1722	-80.6311
+Crandall Park, Fifth Avenue Historic District	d	41.1262	-80.6523
+Forest Glen Estates Historic District	d	41.0546	-80.6689
+Fowler Center Historic District	d	41.311	-80.6559
+Greenville Commercial Historic District	d	41.4072	-80.3887
+Gustavus Center Historic District	d	41.462	-80.6653
+Idora Park	d	41.0725	-80.6851
+Kidd's Mills Covered Bridge Historic District	d	41.3547	-80.3972
+Meadville Downtown Historic District	d	41.6396	-80.1503
+Mesopotamia Village District	d	41.4611	-80.9549
+Mill Creek Park Historic District	d	41.0659	-80.6882
+New Hamburg Historical Area	d	41.3216	-80.3358
+Newport Village Allotment Historic District	d	41.0564	-80.6648
+Newton Falls Downtown Historic District	d	41.1884	-80.9772
+North Hill Historic District	d	41.014	-80.3426
+South Main Street District	d	41.0219	-80.6115
+South Main Street District	d	41.0237	-80.6133
+Warren Commercial Historic District	d	41.2389	-80.82
+Wick Avenue Historic District	d	41.1067	-80.6438
+Wick Avenue Historic District	d	41.1071	-80.6446
+Wick Park Historic District	d	41.1156	-80.6485
+Wick Park Historic District	d	41.1161	-80.6432
+Windsor Corners District	d	41.5371	-80.9346
+Youngstown Country Club	d	41.147	-80.6335
+Youngstown Sheet and Tube Company Housing	d	41.0693	-80.5863
+Academy Hall	b	41.8739	-80.1277
+Alexander P. and James S. Waugh House	b	41.4024	-80.3251
+Almon G. McCorkle House	b	41.1663	-80.8444
+Amos Kelly House	b	41.8016	-80.0587
+Ashtabula Harbor Light	t	41.9184	-80.7956
+Ashtabula Post Office and Federal Building	b	41.8651	-80.7814
+Austintown Log House	b	41.0618	-80.732
+Baldwin-Reynolds House	b	41.6477	-80.1518
+Baltimore & Ohio Railroad Terminal	b	41.1027	-80.6583
+Banks Covered Bridge	t	41.0906	-80.2859
+Bently Hall	b	41.6487	-80.1472
+Blakeslee Log Cabin	b	41.8448	-80.7691
+Bridge in East Fallowfield Township	t	41.5352	-80.3369
+Bridge in French Creek Township	t	41.4715	-80.0184
+Bridge in West Mead Township	t	41.5891	-80.1502
+Brown-Wing House	b	41.464	-80.8748
+Brownwood	b	41.4609	-80.8555
+Burt Building	b	41.1019	-80.6546
+Butler Institute Of American Art	b	41.1055	-80.6459
+Cambridge Springs Bridge	t	41.8065	-80.0612
+Castle Block	b	41.8651	-80.7853
+Central Tower Building	b	41.0999	-80.6501
+Chalker High School	b	41.3106	-80.959
+Charles Brown Gothic Cottage	b	41.4601	-80.8693
+Charles Harshman House	b	41.3266	-80.9441
+Charles Ruggles House	b	41.0217	-80.7614
+Christiana Lindsey House	b	41.2255	-80.2351
+City Hall Annex	b	41.0982	-80.6502
+Clarence Darrow Octagon House	b	41.4498	-80.5845
+Col. Erastus House House	b	41.6835	-80.7809
+Col. William Hubbard House	b	41.8997	-80.8046
+Congregational Church Of Austinburg	b	41.7713	-80.8562
+Congregational-Presbyterian Church	b	41.4481	-80.5847
+Conneaut Harbor West Breakwater Light	t	41.9799	-80.5578
+Conneaut Light Station Keeper's Dwelling	b	41.9669	-80.5518
+Conrad Neff House	b	41.0245	-80.7204
+Daniel Vaughn Homestead	b	41.1011	-80.9852
+David Cummins Octagon House	b	41.9412	-80.557
+Dr. J. R. Mosier Office	b	41.7127	-80.229
+Dr. John W. Seely House	b	41.2126	-80.7398
+Dr. Peter Allen House	b	41.4548	-80.5944
+Dunlap-Burnett-Moss House	b	41.1468	-80.7661
+Eagle Cliff Hotel	b	41.8611	-80.9444
+East Market Street School	b	41.2367	-80.8102
+Edward Saeger House	b	41.7187	-80.1479
+Elam Jones Public House	b	41.3119	-80.5682
+Eliphalet Austin House	b	41.7754	-80.8552
+Erie Terminal Building, Commerce Plaza Building	b	41.1018	-80.6509
+Federal Building	b	41.1008	-80.6508
+First National Bank Building	b	41.1004	-80.6497
+First Presbyterian Church	b	41.2389	-80.8228
+First Universalish Church of Sharpsville	b	41.2665	-80.4755
+Forest Lawn Memorial Park	s	41.0442	-80.6684
+Francis E. Harmon House	b	41.8744	-80.7753
+Frank H. Buhl Mansion	b	41.2324	-80.4994
+Gallagher Building	b	41.0996	-80.6513
+George J., Jr. Renner House	b	41.1133	-80.6495
+Gibson House	b	41.4847	-80.4397
+Greene Township Center	b	41.4613	-80.7621
+Griggs Grange No. 1467	b	41.7887	-80.7128
+Gudgeonville Covered Bridge	t	41.9818	-80.2659
+Harpersfield Covered Bridge	t	41.7563	-80.9442
+Harrington Covered Bridge	t	41.8688	-80.4289
+Harwood Block	b	41.9441	-80.5557
+Helen Chapel	b	41.1018	-80.6378
+Henry H. Stambaugh Memorial Auditorium	b	41.1137	-80.6521
+Henry II Barnhisel House	b	41.1644	-80.7054
+Hotel Ashtabula	b	41.864	-80.7824
+Independent Congregational Church	b	41.6373	-80.1501
+James Ward Packard House	b	41.2393	-80.7939
+Jared P. Kirtland House	b	41.0241	-80.6182
+Jay's Lunch	b	41.1016	-80.6528
+Jefferson Town Hall	b	41.7387	-80.768
+Jeremiah Sturgeon Chapel	b	41.1687	-80.111
+John Henderson House	b	41.6079	-80.612
+John Stark Edwards House	b	41.2342	-80.8164
+John Wesley Mason Gothic Cottage	b	41.2462	-80.9759
+Johnston's Tavern	b	41.1499	-80.2224
+Jonas J. Pierce House	b	41.266	-80.4697
+Judge Eben Newton House	b	41.0277	-80.7601
+Judge Henry Shippen House	b	41.6372	-80.1477
+Judge William Shaw Anderson House	b	41.0988	-80.8039
+Kilpi Hall	b	41.9654	-80.5551
+Kinsman House	b	41.2384	-80.8221
+Kress Building	b	41.1008	-80.6453
+L. W. Peck House	b	41.715	-80.8464
+Lake Hamilton Dam	t	41.0369	-80.5916
+Lake Shore & Michigan Southern Railroad Station	b	41.7393	-80.7618
+Lake Shore And Michigan Southern Passenger Depot	b	41.9498	-80.5589
+Lanterman Mill	b	41.0668	-80.682
+Legal Arts Centre	b	41.0989	-80.6497
+Liberty G. Raymond Tavern and Barn	b	41.4623	-80.7381
+Liberty Theatre	b	41.1011	-80.6514
+Lowellville Railroad Station	b	41.0354	-80.5369
+Mahoning County Courthouse	b	41.0989	-80.6507
+Mahoning National Bank Building	b	41.0994	-80.6502
+Masonic Temple	b	41.1025	-80.6473
+McCrory Building	b	41.1001	-80.6353
+McKelvey, Higbee Co. Buildings	b	41.1015	-80.6519
+McKinley Memorial	b	41.181	-80.766
+McLain-Gillmer House	b	41.2418	-80.8246
+Mercer County Court House	b	41.2267	-80.2135
+Michael Cahill House	b	41.0	-80.8031
+Mill Creek Park Suspension Bridge	t	41.0733	-80.6889
+Mother of Sorrows Church	b	41.8958	-80.8036
+New Lyme Institute	b	41.5827	-80.7834
+New Lyme Town Hall	b	41.5861	-80.7783
+Newton Falls Covered Bridge	t	41.188	-80.9713
+Newton Falls United Service Organization (USO) Center	b	41.1835	-80.9754
+Niles Masonic Temple	b	41.1819	-80.7662
+Ohio One, Ohio Edison	b	41.0988	-80.6492
+Old Mahoning County Courthouse	b	41.0217	-80.7611
+Our Lady of Mount Carmel Church	b	41.0995	-80.6422
+Peggy Ann Building	b	41.0998	-80.6509
+Poland Center School	b	41.0238	-80.5666
+Quaker Bridge	t	41.4258	-80.3727
+Rayen School	b	41.1025	-80.6361
+Realty Building	b	41.0995	-80.649
+Republic Iron and Steel Office Building	b	41.0959	-80.6519
+Reuben McMillan Free Library	b	41.1029	-80.6387
+Richard Garlick House	b	41.1461	-80.6432
+Riverside Hotel	b	41.808	-80.0498
+Rock Creek School	b	41.6629	-80.858
+Roueche House	b	41.6425	-80.1511
+Ruter Hall	b	41.6483	-80.1462
+S. R. Thompson House	b	41.1186	-80.3333
+Schulte-United Building-G.C. Murphy’s Building	b	41.1003	-80.6506
+Scottish Rite Cathedral	b	41.0048	-80.3446
+Shandy Hall	b	41.782	-80.9826
+Southern Park Stable	b	41.0014	-80.6579
+Southington Township School	b	41.3086	-80.9574
+St. James Episcopal Church	b	41.0235	-80.6499
+St. John's Episcopal Church	b	41.1035	-80.6459
+Stambaugh Building	b	41.0999	-80.6486
+State Theater	b	41.1012	-80.6522
+Strouss, Hirschberg Company	b	41.1003	-80.6354
+Swift-Kinsman House	b	41.45	-80.5887
+The Cleveland Hotel	b	41.9462	-80.5552
+Tod Homestead Cemetery Gate	b	41.1287	-80.6659
+Trumbull County Courthouse	b	41.2371	-80.8189
+Ward-Thomas House	b	41.1738	-80.7647
+Warner Theater	b	41.1022	-80.653
+Warren Public Library	b	41.2376	-80.8182
+Wells Building	b	41.101	-80.652
+Welsh Congregational Church	b	41.1037	-80.6342
+Wendell August Forge	b	41.166	-80.0641
+West Federal Street Young Men’s Christian Association	b	41.1109	-80.6647
+West Fifth Street Bridge	t	41.9004	-80.7978
+White Bridge	t	41.0269	-80.6132
+Wick Building	b	41.1005	-80.6503
+William Woodrow House	b	41.2911	-80.8456
+Windsor Mills Christ Church Episcopal	b	41.536	-80.9617
+Wiswell Road Covered Bridge	t	41.5332	-80.9638
+YWCA Building	b	41.1038	-80.6485
+Youngstown Foundry and Machine East Boardman Works	b	41.0963	-80.6438

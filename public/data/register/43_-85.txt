@@ -1,0 +1,65 @@
+Alden B. Dow House and Studio	B	43.625	-84.253
+Herbert H. Dow House	B	43.6163	-84.2473
+Alma Downtown Historic District	d	43.3816	-84.6589
+Clare Downtown Historic District	d	43.8191	-84.7692
+Grist Mill Bridge, Dam and Mill Site	d	43.0897	-84.4084
+Ithaca Downtown Historic District	d	43.2916	-84.6067
+Mount Pleasant Downtown Historic District	d	43.6037	-84.7758
+Oliver Street Historic District	d	43.002	-84.1716
+St. John the Baptist Catholic Church Complex	d	43.0925	-84.8472
+Alden Hanson House	b	43.6249	-84.2458
+Alfred Williams House	b	43.0033	-84.1722
+Amos Gould House	b	43.0045	-84.1715
+Ball Road, Little Salt Creek Bridge	t	43.5169	-84.5588
+Benjamin Franklin Gates House	b	43.1884	-84.2769
+Benjamin Williams House	b	43.0039	-84.1718
+Bradley House	b	43.6286	-84.2678
+Butterfield Cobblestone House	b	43.188	-84.0414
+Calvin A. and Alta Koch Campbell House	b	43.6227	-84.2495
+Center Road, Tittabawassee River Bridge	t	43.3936	-84.0149
+Charles MacCallum House	b	43.6337	-84.2413
+Charles and Mary Kempf Penhaligen House	b	43.6332	-84.2408
+Christian-Ellis House	b	43.0028	-84.1729
+Clare Congregational Church	b	43.8198	-84.7695
+Donald L. Conner House	b	43.6266	-84.2326
+Donald and Louise Clark Irish House	b	43.6334	-84.2504
+Doughty House	b	43.606	-84.7742
+Dr. Charles H. MacLachlan Sanitarium and House	b	43.386	-84.7464
+Earl Stein House	b	43.6179	-84.2515
+East Ward School	b	43.0018	-84.5489
+Edwin Todd House	b	43.0029	-84.1743
+Eugene Jacobs House	b	43.005	-84.173
+F. W. Lewis House	b	43.6278	-84.2308
+Frederick Frieseke Birthplace and Boyhood Home	b	43.0044	-84.173
+George Greene House	b	43.6333	-84.2416
+George Pardee House	b	43.003	-84.1722
+George and Martha Hitchcock House	b	43.8364	-84.8647
+Giles J. Gibbs Building, Sugar Bowl	b	43.0019	-84.5582
+Gratiot County Courthouse	b	43.291	-84.6047
+House at 314 W. King St.	b	43.005	-84.1739
+Howard Ball House	b	43.6248	-84.2437
+James T. Pardee House	b	43.6191	-84.2515
+John S. Whitman House	b	43.6245	-84.2353
+John Shelp Cobblestone House	b	43.1584	-84.4643
+Joseph A. Cavanagh House	b	43.6153	-84.2489
+Leigh Christian House	b	43.0036	-84.1718
+Lincoln Road, Pine River Bridge	t	43.3793	-84.833
+Main Street Building, United Church of Ovid	b	43.0071	-84.3712
+Michigan Condensed Milk Factory	b	43.6048	-84.7818
+Midland County Courthouse	b	43.614	-84.2473
+Mount Pleasant Indian Industrial Boarding School	b	43.6203	-84.7939
+Mr. and Mrs Frank Boonstra House	b	43.6241	-84.2409
+Mr. and Mrs. Louis P. Butenschoen House	b	43.6247	-84.2415
+Mr. and Mrs. Robert C. Reinke House	b	43.6368	-84.2217
+Nathan Ayres House	b	43.0031	-84.1729
+North Saginaw Road, Salt River Bridge	t	43.6782	-84.3944
+Odd Fellows Hall	b	43.6121	-84.2435
+Oscar C. Diehl House	b	43.6201	-84.2496
+Parents' and Children's Schoolhouse	b	43.624	-84.245
+Parshallburg Bridge	t	43.1441	-84.1352
+Robert E. and Barbara Schwartz House	b	43.6342	-84.2657
+Selden Miner House	b	43.005	-84.1754
+Sheldon Heath House	b	43.6248	-84.2445
+St. John's Episcopal Church	b	43.5998	-84.7779
+Sylvester Opdyke House	b	43.0046	-84.1758
+Wright Opera house Block Complex	b	43.3813	-84.6613

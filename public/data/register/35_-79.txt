@@ -1,0 +1,413 @@
+Bentonville Battleground State Historic Site	S	35.3077	-78.3219
+Bull Durham Tobacco Factory	B	35.994	-78.9042
+Christ Episcopal Church	B	35.7809	-78.6373
+Christ Episcopal Church	B	35.7811	-78.6597
+Market House	B	35.0529	-78.8775
+North Carolina Mutual Life Insurance Company Building	B	35.9956	-78.9002
+North Carolina State Capitol	B	35.7832	-78.6386
+American Tobacco Company Manufacturing Plant	d	35.9959	-78.9045
+Apex Historic District	d	35.7315	-78.8479
+Apex Historic District	d	35.738	-78.8494
+Apex Historic District	d	35.7326	-78.8511
+Apex Historic District	d	35.7293	-78.8497
+Averasboro Battlefield Historic District	d	35.2606	-78.6665
+Battery Heights Historic District	d	35.7775	-78.6152
+Benson Historic District	d	35.3826	-78.5478
+Berry O'Kelly Historic District	d	35.7929	-78.6948
+Bloomsbury Historic District	d	35.8114	-78.6473
+Boylan Heights	d	35.7748	-78.6508
+Brooklyn Historic District	d	35.5068	-78.3476
+Cameron Park	d	35.7871	-78.6551
+Cameron Village Historic District	d	35.796	-78.6566
+Capitol Area Historic District	d	35.7807	-78.6371
+Capitol Heights Historic District	d	35.7929	-78.6214
+Carpenter Historic District	d	35.8225	-78.8638
+Cary Historic District	d	35.7864	-78.7816
+City Cemetery	d	35.7807	-78.6321
+Clayton Historic District	d	35.6543	-78.4576
+College Heights Historic District	d	35.9735	-78.9049
+Crabtree Creek Recreational Demonstration Area	d	35.8594	-78.7584
+Cross Creek Cemetery Number One	d	35.0549	-78.8728
+Depot Historic District	d	35.7788	-78.6436
+Dix Hill	d	35.7695	-78.6538
+Downtown Durham Historic District	d	35.9955	-78.8996
+Downtown Garner Historic District	d	35.7088	-78.608
+Downtown Selma Historic District	d	35.5383	-78.2825
+Downtown Smithfield Historic District	d	35.5111	-78.346
+Downtown Wake Forest Historic District	d	35.9802	-78.5097
+Dunn Commercial Historic District	d	35.3104	-78.6097
+Durham Cotton Mills Village Historic District	d	35.9769	-78.8822
+East Durham Historic District	d	35.9924	-78.8803
+Erwin Commercial Historic District	d	35.3275	-78.6749
+Faison Historic District	d	35.1172	-78.1385
+Fayetteville Downtown Historic District	d	35.0537	-78.8763
+Fayetteville Street Historic District	d	35.7793	-78.6396
+Fayetteville Veterans Administration Hospital Historic District	d	35.0891	-78.8761
+Forest Hills Historic District	d	35.983	-78.9146
+Four Oaks Commercial Historic District	d	35.4468	-78.4291
+Fuquay Springs Historic District	d	35.5788	-78.8016
+Fuquay Springs Historic District	d	35.5807	-78.7985
+Glen Royall Mill Village Historic District	d	35.9894	-78.503
+Glenwood	d	35.7941	-78.646
+Glenwood, Brooklyn Historic District	d	35.7943	-78.6466
+Golden Belt Historic District	d	35.9912	-78.8887
+Green Level Historic District	d	35.7862	-78.9031
+Hayes Barton Historic District	d	35.8041	-78.6492
+Haymount District	d	35.0577	-78.8884
+Haymount Historic District	d	35.0572	-78.8918
+Henry H. and Bettie S. Knight Farm	d	35.8022	-78.4929
+Hi-Mount Historic District	d	35.8117	-78.6293
+Holloway Street District	d	35.9955	-78.8917
+Hood, Anderson Farm	d	35.798	-78.4066
+Isabelle Bowen Henderson House and Gardens	d	35.7871	-78.6623
+Ivy Burne	d	35.2671	-78.7328
+John Chavis Memorial Park	d	35.771	-78.6306
+Johnson Jones Ballentine Historic District	d	35.6106	-78.7734
+Lakewood Park Historic District	d	35.9875	-78.9255
+Liberty Row	d	35.0525	-78.8774
+Loftin Farm	d	35.1547	-78.0242
+Longview Gardens Historic District	d	35.7835	-78.5994
+Lucama Municipal Historic District	d	35.6441	-78.009
+Madonna Acres Historic District	d	35.7945	-78.6148
+Maiden Lane Historic District	d	35.7889	-78.6629
+Market House Square District	d	35.0526	-78.8785
+Meadowbrook Country Club	d	35.6625	-78.5689
+Moore Square Historic District	d	35.778	-78.6373
+Mordecai Place Historic District	d	35.7955	-78.6314
+Morehead Hill Historic District	d	35.9926	-78.9131
+Morehead Hill Historic District	d	35.9909	-78.913
+Mount Hope Cemetery	d	35.7669	-78.6455
+Mount Olive Historic District	d	35.1964	-78.0666
+New Hill Historic District	d	35.6813	-78.9407
+North Smithfield Historic District	d	35.5147	-78.3442
+Oak View	d	35.7699	-78.5723
+Oakwood Historic District	d	35.79	-78.631
+Oakwood Historic District	d	35.7809	-78.6337
+Oakwood Historic District	d	35.7884	-78.6351
+Oakwood Historic District	d	35.7835	-78.6294
+Pilot Mill	d	35.7954	-78.6379
+Purefoy, Dunn Plantation	d	35.9612	-78.5379
+Purefoy, Dunn Plantation	d	35.9609	-78.5386
+Roanoke Park Historic District	d	35.8043	-78.6407
+Rochester Heights Historic District	d	35.7573	-78.6277
+Spring Hope Historic District	d	35.9445	-78.1105
+St. Mary's College	d	35.7828	-78.6518
+Stokesdale Historic District	d	35.9822	-78.8981
+Summer Villa and the McKay-Salmon House	d	35.4061	-78.8647
+Thirteen Oaks	d	35.2206	-78.3964
+Vanguard Park Historic District	d	35.8072	-78.6386
+Varina Commercial Historic District	d	35.5933	-78.7942
+Wake Forest Historic District	d	35.9827	-78.513
+Walnut Hill Historic District	d	35.735	-78.4448
+Warsaw Historic District	d	35.002	-78.0925
+Wendell Boulevard Historic District	d	35.7867	-78.3695
+Wendell Commercial Historic District	d	35.7814	-78.3706
+West End Cemeteries Historic District	d	35.9932	-78.9196
+West Raleigh Historic District	d	35.7955	-78.6759
+West Selma Historic District	d	35.5422	-78.2887
+Zebulon Historic District	d	35.8259	-78.3166
+Adams, Edwards House	b	35.7486	-78.7311
+Agriculture Building	b	35.7815	-78.6393
+Alford Leslie Mims House	b	35.6525	-78.8368
+Alpheus Jones House	b	35.864	-78.5468
+Andrews-Duncan House	b	35.7847	-78.6363
+Apex City Hall	b	35.7326	-78.8507
+Apex Union Depot	b	35.7321	-78.8501
+Asher W. Bizzell House	b	35.2096	-78.4161
+Atkinson-Smith House	b	35.714	-78.2378
+Atlantic Coast Line Railroad Station	b	35.0552	-78.8844
+Baker Farm	b	35.9498	-78.3136
+Barge's Tavern	b	35.0609	-78.878
+Bartlett Mangum House	b	35.977	-78.9359
+Beaver Dam	b	35.8132	-78.4851
+Belden-Horne House	b	35.061	-78.8782
+Ben, Wiley Hotel	b	35.5811	-78.7996
+Bennett Bunn Plantation	b	35.8386	-78.2832
+Boyette Slave House	b	35.6306	-78.1756
+Boylan Apartments	b	35.7827	-78.6511
+Briggs Hardware Building	b	35.7776	-78.6395
+Brownlea	b	35.0525	-78.9145
+Bryan Whitfield Herring Farm	b	35.167	-78.1266
+Buckner Hill House	b	35.0835	-78.0867
+Bullock, Dew House	b	35.7407	-78.1119
+Calvin Wray Lawrence House	b	35.7188	-78.9397
+Camp Ground Methodist Church	b	35.0679	-78.9724
+Cape Fear and Yadkin Valley Railway Passenger Depot	b	35.0523	-78.8819
+Capehart House	b	35.9414	-78.5673
+Capital Club Building	b	35.7773	-78.6402
+Caraleigh Mills	b	35.7618	-78.6533
+Carolina Coach Garage and Shop	b	35.7771	-78.6318
+Carolina Power and Light Company Car Barn and Automobile Garage	b	35.7825	-78.6453
+Carolina Theater	b	35.0544	-78.884
+Carr Patrick Herring House	b	35.0009	-78.3277
+Cherrydale	b	35.0187	-78.2013
+Clayton Banking Company Building	b	35.6499	-78.4577
+Clayton Graded School and Clayton Grammar School, Municipal Auditorium	b	35.6539	-78.4603
+Cleveland School	b	35.5686	-78.5285
+Clyde R. Hoey Administration Building	b	35.9747	-78.9003
+Cool Spring Place	b	35.0524	-78.8748
+Cool Springs	b	35.2343	-78.8747
+Crabtree Jones House	b	35.8235	-78.6244
+Cumberland County Courthouse	b	35.0515	-78.8788
+Davis, Adcock Store	b	35.6033	-78.8389
+Dodd-Hinsdale House	b	35.7799	-78.6406
+Dr. Calvin Jones House	b	35.9844	-78.5076
+Dr. Elmo N. Lawrence House	b	35.7528	-78.6677
+Dr. Ezekiel Ezra Smith House	b	35.0465	-78.8821
+Dr. Hassell Brantley House	b	35.9459	-78.108
+Dr. Hubert Benbury Haywood House	b	35.7888	-78.6359
+Dr. Lawrence Branch Young House	b	35.9279	-78.4575
+Dr. M.T. Pope House	b	35.7735	-78.6383
+Dr. Nathan M. Blalock House	b	35.5952	-78.6466
+Dr. Thomas H. Avera House	b	35.8188	-78.4027
+Dr. William C. Verdery House	b	35.0572	-78.9041
+Duke Memorial United Methodist Church	b	35.9977	-78.9091
+Durham Hosiery Mill	b	35.9889	-78.8924
+Durham Hosiery Mills Dye House	b	35.9973	-78.8898
+Durham Hosiery Mills No. 2, Service Printing Company Building	b	35.9898	-78.8976
+Edenwood	b	35.6742	-78.6607
+Edgar Allan Poe House	b	35.0542	-78.8796
+Ellerslie	b	35.2308	-78.8751
+Ellington-Ellis Farm	b	35.6723	-78.4789
+Elmwood	b	35.7817	-78.6487
+Emmanuel AME Church	b	35.9947	-78.9186
+Estey Hall	b	35.7715	-78.637
+Evans Metropolitan AME Zion Church	b	35.0535	-78.8812
+Everitt P. Stevens House	b	35.5594	-78.2967
+Fadum House	b	35.8222	-78.664
+Faison Cemetery	s	35.1159	-78.1322
+Falcon Tabernacle	b	35.1939	-78.6476
+Falls of the Neuse Manufacturing Company	b	35.9389	-78.5786
+Fayetteville Ice and Manufacturing Company:Plant and Engineer's House	b	35.0602	-78.8829
+Fayetteville Mutual Insurance Company Building	b	35.0539	-78.8813
+Fayetteville Women's Club and Oval Ballroom	b	35.0483	-78.878
+Federal Building	b	35.7774	-78.6442
+First Baptist Church	b	35.0542	-78.8796
+First Presbyterian Church	b	35.0535	-78.8753
+Forestville Baptist Church	b	35.9603	-78.52
+Francis Pugh House	b	35.0095	-78.3021
+Frank H. Stedman House	b	35.0585	-78.9048
+Frank and Mary Smith House	b	35.5767	-78.6853
+Free Church of the Good Shepherd	b	35.7807	-78.6324
+Fuquay Mineral Spring	s	35.58	-78.8005
+Fuquay Springs High School	b	35.5868	-78.7937
+Fuquay Springs Teacherage	b	35.586	-78.7928
+Fuquay-Varina Woman's Club Clubhouse	b	35.5925	-78.7927
+G. Dewey and Elma Arndt House	b	35.8096	-78.6693
+Garland Scott and Toler Moore Tucker House	b	35.7904	-78.6343
+Gen. William C. Lee House	b	35.3075	-78.6138
+George and Neva Barbee House	b	35.8251	-78.3177
+Golden Belt Historic District	b	35.9889	-78.8908
+Goldsboro Union Station	b	35.3849	-78.0039
+Goodwin Farm Complex	b	35.7201	-78.9604
+Graves-Fields House	b	35.7951	-78.6611
+Green, Hartsfield House	b	35.9173	-78.3822
+Greystone	b	35.9923	-78.9086
+Grosvenor Gardens Apartments	b	35.7816	-78.6547
+Gully Mill	b	35.0563	-78.8412
+Hannah's Creek Primitive Baptist Church	b	35.4102	-78.5053
+Harmony Plantation	b	35.8654	-78.4423
+Harper House	b	35.302	-78.3232
+Harriet Tubman YWCA	b	35.9826	-78.9005
+Harris Marshall Richardson House	b	35.7817	-78.6343
+Harry Fitzhugh Lee House	b	35.3844	-78.0028
+Harwell Hamilton and Jean Bangs Harris House and Office	b	35.8311	-78.6592
+Hastings-McKinnie House	b	35.4623	-78.1563
+Hawkins-Hartness House	b	35.8054	-78.6156
+Hay Street Methodist Church	b	35.0532	-78.874
+Haywood Hall	b	35.7808	-78.6358
+Heartsfield, Perry Farm	b	35.9161	-78.3918
+Heck-Andrews House	b	35.8054	-78.6158
+Heck-Wynne Heck-Lee and Heck-Pool Houses	b	35.7829	-78.6325
+Henry L. Kamphoefner House	b	35.8228	-78.6625
+Henry McLean House	b	35.0566	-78.8969
+Herman Green House	b	35.7096	-78.689
+Hermitage Hall	b	35.7862	-78.6215
+Hillside Park High School	b	35.9843	-78.9022
+Holly Springs Masonic Lodge	b	35.6539	-78.8321
+Holt-Harrison House	b	35.0563	-78.8924
+Hood Brothers Building	b	35.5112	-78.3465
+Hood, Strickland House	b	35.5061	-78.3473
+Howard, Royal House	b	35.0164	-78.5032
+Isaac Williams House	b	35.248	-78.3817
+Isaac Williams House	b	35.2463	-78.3795
+Ivey, Ellington House	b	35.789	-78.7819
+J. Beale Johnson House	b	35.6116	-78.7552
+J. S. Dorton Arena	b	35.7938	-78.7097
+James Archibald Campbell House	b	35.4078	-78.7497
+James Mangum House	b	35.8284	-78.9897
+Jesse Penny House and Outbuildings	b	35.7114	-78.7014
+Joel Lane House	b	35.7779	-78.6506
+Johm C. and Binford Carr House	b	35.9489	-78.9557
+John A. Mason House	b	35.8254	-78.9936
+John A. McKay House and Manufacturing Company	b	35.3057	-78.6124
+John A. Oates House	b	35.0575	-78.8762
+John Davis House	b	35.0552	-78.8957
+John E. Patterson House	b	35.0616	-78.8837
+John E. Wilson House	b	35.2605	-78.5078
+John Sprunt Hill House	b	35.9887	-78.91
+John T. and Mary Turner House	b	35.7981	-78.66
+Johnston County Courthouse	b	35.5113	-78.3474
+Jonas McPhail House and McPhail, Annie, Store	b	35.3724	-78.4158
+Kemp B. Johnson House	b	35.5997	-78.7632
+Kenneth L. Howard House	b	35.3075	-78.6159
+Kenneth McKinnon House	b	35.704	-78.9273
+Kyle House	b	35.0559	-78.8765
+Lane-Bennett House	b	35.8714	-78.7405
+Lea Laboratory	b	35.9814	-78.5115
+Lebanon	b	35.2599	-78.6711
+Leigh Farm	b	35.9225	-78.983
+Leonard Hall	b	35.7739	-78.6317
+Leonidas L. Polk House	b	35.7884	-78.6357
+Leonidas R. Wyatt House	b	35.7788	-78.6329
+Lewis-Smith House	b	35.7857	-78.6353
+Liberty Warehouse Nos. 1 and 2	b	35.8412	-78.9049
+Livingston Oates Farm	b	35.0702	-78.2575
+Lovett Lee House	b	35.1729	-78.2166
+Lumsden-Boone Building	b	35.7774	-78.6395
+M & O Chevrolet Company	b	35.0532	-78.8843
+Mae and Philip Rothstein House	b	35.8011	-78.6514
+Mahler and Carolina Trust Buildings	b	35.7773	-78.6395
+Mansard Roof House	b	35.0561	-78.8789
+Marion Butler Birthplace	b	35.0416	-78.4602
+Marshall Kornegay House and Cemetery	b	35.2105	-78.2022
+Mary Duke Biddle Estate	b	35.9826	-78.9195
+Mary Elizabeth Hospital	b	35.7957	-78.6299
+Masonic Temple Building	b	35.7743	-78.6365
+Masonic Temple Building	b	35.7785	-78.6388
+Massey Hill High School	b	35.0311	-78.8948
+Matsumoto House	b	35.8155	-78.6749
+Maxwell House	b	35.0218	-78.7228
+McCall House	b	35.0552	-78.8939
+Melvin, Dr. Wayman C. House	b	35.2726	-78.7405
+Merrimon, Wynne House	b	35.7863	-78.6357
+Midway Plantation House and Outbuildings	b	35.8265	-78.4953
+Montford Hall	b	35.7765	-78.6508
+Mordecai House	b	35.7928	-78.6331
+Mordecai Place Historic District	b	35.7911	-78.6351
+Morgan School	b	35.8219	-78.1368
+Morrisville Christian Church	b	35.8268	-78.8278
+Mount Olive High School (Former)	b	35.2004	-78.0728
+Nancy Jones House	b	35.799	-78.8025
+Nimocks House	b	35.0504	-78.8757
+Noah Edward Edgerton House	b	35.5363	-78.2967
+Norburn Terrace	b	35.7939	-78.6294
+North Carolina Agricultural Experiment Station Cottage	b	35.7919	-78.6719
+North Carolina Executive Mansion	b	35.7857	-78.635
+North Carolina School for the Blind and Deaf Dormitory	b	35.7829	-78.6429
+North Carolina State Fair Commercial & Education Buildings	b	35.7946	-78.7076
+North Durham County Prison Camp (Former)	b	35.1304	-78.9334
+Nowell-Mayerburg-Oliver House	b	35.5376	-78.2862
+O'Kelly's Chapel	b	35.8656	-78.9446
+Oak Grove	b	35.2502	-78.69
+Oak Grove Cemetery	s	35.7885	-78.6983
+Oakforest	b	35.9422	-78.524
+Oaky Grove	b	35.74	-78.4372
+Oberlin Cemetery	s	35.7969	-78.6583
+Occidental Life Insurance Company Building	b	35.7988	-78.6566
+Odd Fellows Building	b	35.778	-78.6397
+Old Bluff Presbyterian Church	b	35.184	-78.7234
+Orange Street School	b	35.0642	-78.88
+Page-Walker Hotel	b	35.7887	-78.7793
+Panther Branch School	b	35.6332	-78.6408
+Paschal House	b	35.8282	-78.663
+Paul and Ellen Welles House	b	35.8118	-78.6814
+Peace College Main Building	b	35.7893	-78.6381
+Pearce-Stallings-Massey House	b	35.8797	-78.2701
+Perry Farm	b	35.8524	-78.4024
+Perry, Cherry House	b	35.1976	-78.0701
+Phoenix Masonic Lodge No. 8	b	35.0561	-78.8796
+Pigford House	b	35.0446	-78.3244
+Pine Hall	b	35.8218	-78.5494
+Pine Street Creamery, (Former)	b	35.7858	-78.6468
+Powell House	b	35.9235	-78.5423
+Prince Charles Hotel	b	35.0547	-78.883
+Princeton Graded School	b	35.47	-78.1682
+Professional Building	b	35.7784	-78.6407
+Pugh House	b	35.8207	-78.8368
+Pullen Park Carousel	t	35.7797	-78.6642
+Purefoy-Chappell House and Outbuildings	b	35.9639	-78.5178
+Raleigh Banking and Trust Company Building	b	35.7777	-78.6395
+Raleigh Bonded Warehouse	b	35.8028	-78.6277
+Raleigh Electric Company Power House	b	35.7825	-78.6465
+Raleigh National Cemetery	s	35.7737	-78.6204
+Raleigh Water Tower	b	35.7793	-78.6447
+Raleigh Water Works and E.B. Bain Water Treatment Plant	b	35.7579	-78.6422
+Rev. M.L. Latta House	b	35.7982	-78.6628
+Rev. Plummer T. Hall House	b	35.797	-78.6608
+Richard B. Harrison School	b	35.5381	-78.291
+Richard B. Haywood House	b	35.7857	-78.6378
+Riley Hill School	b	35.8598	-78.4162
+Ritcher House	b	35.8056	-78.6772
+Robert Herring House	b	35.0009	-78.3245
+Robert Strange Country House	b	35.0918	-78.8742
+Robert Williams House	b	35.088	-78.8154
+Rogers-Bagley-Daniels-Pegues House	b	35.7722	-78.6372
+Royal Baking Company	b	35.794	-78.6882
+Royall Cotton Mill Commissary	b	35.9895	-78.5011
+Rufus J. Ivey House	b	35.8599	-78.5529
+Samuel Bartley Holleman House	b	35.6188	-78.9096
+Sanders-Hairr House	b	35.6129	-78.5345
+Scarborough House	b	35.9782	-78.9001
+Seaboard Coast Line Railroad Company Office Building	b	35.786	-78.6453
+Sedberry-Holmes House	b	35.0513	-78.8755
+Shiloh Primitive Baptist Church	b	35.406	-78.211
+Sir Walter Raleigh Hotel	b	35.7754	-78.6398
+Small House	b	35.8165	-78.6649
+Small, G. Milton, and Associates, Office Building	b	35.7897	-78.6735
+Smithfield Masonic Lodge	b	35.5145	-78.3472
+Solomon and Henry Weil Houses	b	35.3818	-78.9992
+South Brick House	b	35.9786	-78.5118
+Southerland, Burnette House	b	35.1977	-78.0674
+Spring Hill	b	35.7728	-78.6757
+St. Ambrose Episcopal Church	b	35.7566	-78.625
+St. John's Episcopal Church	b	35.0551	-78.8769
+St. Joseph's African Methodist Episcopal Church	b	35.9858	-78.8979
+St. Joseph's Episcopal Church	b	35.056	-78.8777
+St. Mary's Chapel	b	35.7818	-78.6528
+St. Matthews School	b	35.8604	-78.5611
+St. Paul A.M.E. Church	b	35.7817	-78.6453
+Stallings-Carpenter House	b	35.6906	-78.4574
+State Bank of North Carolina	b	35.7832	-78.6372
+Summerville Presbyterian Church and Cemetery	b	35.4029	-78.8551
+Sunnyside	b	35.7777	-78.3624
+Taylor's Mill	b	35.7837	-78.3284
+Taylor-Utley House	b	35.0564	-78.896
+The Capitol	b	35.0551	-78.8789
+Thompson House	b	35.9697	-78.5686
+Thorbiskope	b	35.2329	-78.8974
+Tucker Carriage House	b	35.782	-78.6503
+Turner and Amelia Smith House	b	35.5791	-78.6937
+U.S. Post Office	b	35.0535	-78.8812
+US Post Office, Former	b	35.5104	-78.3442
+US Post Office, Former	b	35.1974	-78.0667
+Union Station	b	35.5326	-78.2802
+Utley, Council House	b	35.6636	-78.767
+Valentine, Wilder House	b	35.9393	-78.1324
+Venable Tobacco Company Prizery and Receiving Room	b	35.9932	-78.8993
+Venable Tobacco Company Warehouse	b	35.9922	-78.8998
+W. E. B. DuBois School	b	35.9853	-78.5007
+Wachovia Building Company Contemporary Ranch House	b	35.7949	-78.6546
+Waddill's Store	b	35.0536	-78.88
+Wakefield Dairy Complex	b	35.9579	-78.5683
+Wakelon School	b	35.8312	-78.3205
+Walnut Hill Cotton Gin	b	35.733	-78.4546
+Walter R. and Eliza Smith Moore House	b	35.5522	-78.5284
+Washington Graded and High School	b	35.7694	-78.6441
+Watson, Sanders House	b	35.4691	-78.326
+Wayland E. Poole House	b	35.692	-78.5503
+Wayland H. and Mamie Burt Stevens House	b	35.5896	-78.7909
+Westlawn	b	35.0594	-78.9059
+Whitaker Rogers Haywood House	b	35.8975	-78.5081
+White-Holman House	b	35.7796	-78.6361
+William A. Curtis House	b	35.7808	-78.6273
+William A. Jeffreys House	b	35.9563	-78.3945
+William E. Faison House	b	35.1592	-78.1714
+William E. Smith House	b	35.5357	-78.2866
+William McDiarmid House	b	35.0478	-78.879
+William Wright Faison House	b	35.081	-78.0595
+William and Barbara Mutschler House	b	35.9971	-78.5289
+Williams Grove School	b	35.5078	-78.7348
+Williamson Page House	b	35.8233	-78.8248
+Wood-Rains Cotton Gin	b	35.4668	-78.1606
+Yates Mill	b	35.7188	-78.6881

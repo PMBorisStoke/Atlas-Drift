@@ -1,0 +1,160 @@
+Arkansas Tuberculosis Sanatorium Historic District	d	35.0987	-93.9112
+Booneville Commercial Historic District	d	35.141	-93.9219
+Clarksville Commercial Historic District	d	35.4733	-93.4667
+Dardanelle Commercial Historic District	d	35.2224	-93.1537
+Gray Spring Recreation Area, Forest Service Road 1003 Historic District	d	35.6725	-93.9056
+John W. White House	d	35.2821	-93.1468
+Mt. Nebo State Park Cabins Historic District	d	35.2254	-93.2558
+Old Town Historic District	d	35.2744	-93.1372
+Ozark Courthouse Square Historic District	d	35.4861	-93.8269
+Paris Commercial Historic District	d	35.2948	-93.7301
+Pottsville Commercial Historic District	d	35.252	-93.0474
+Russellville Downtown Historic District	d	35.2793	-93.1354
+Spring Lake Recreation Area Historic District	d	35.1555	-93.4265
+Altus Well Shed, Gazebo	t	35.4461	-93.7623
+American Legion Post No. 121	b	35.2759	-93.7343
+Anhalt Barn	b	35.2989	-93.4797
+Bank of Booneville Building	b	35.1406	-93.9216
+Big Piney Creek Bridge	t	35.6771	-93.2363
+Booneville Methodist Episcopal Church South	b	35.1428	-93.9223
+Brearley Cemetery Historic Section	s	35.222	-93.1715
+Bristow Hotel	b	35.4863	-93.8261
+Bunch, Walton Post #22 American Legion Hut	b	35.4714	-93.4582
+Burnett Springs	s	35.2163	-93.6428
+Cabin Creek Bridge	t	35.4201	-93.3947
+Cannon Creek Bridge	t	35.9072	-93.9459
+Capt. Archibald S. McKennon House	b	35.4729	-93.4654
+Caraway Hall, Arkansas Tech University	b	35.2925	-93.134
+Center Cross School	b	35.4374	-93.7884
+Center Valley Well House	t	35.3297	-93.0859
+Chicago, Rock Island, and Pacific Railroad Depot	b	35.1298	-93.7097
+Clarksville Confederate Monument	o	35.468	-93.4778
+Clarksville High School Building No. 1	b	35.4714	-93.4725
+Clarksville National Guard Armory	b	35.4764	-93.4668
+College Street Bridge	t	35.4343	-93.6853
+Confederate Mothers Memorial Park	o	35.2586	-93.141
+Cove Creek Bridge	t	35.193	-93.6235
+Cove Creek Tributary Bridge	t	35.2421	-93.6396
+Cove Lake Bathhouse	b	35.229	-93.6294
+Cove Lake Spillway Dam, Bridge	t	35.233	-93.6292
+Dardanelle Agriculture and Post Office	b	35.2207	-93.1474
+Dardanelle Confederate Monument	o	35.2241	-93.1565
+Davis House	b	35.4671	-93.466
+Dover to Clarksville Road Road , Hickeytown Road Segment	t	35.4191	-93.1218
+Dr. Hudson Sanitarium Agricultural Building Historic District	b	35.9953	-93.2034
+Dr. John Grace House and Hospital	b	35.103	-93.4441
+Dr. Stephen N. Chism House	b	35.2175	-93.9399
+Dunlap House	b	35.4709	-93.4605
+Edward Taylor McConnell House	b	35.4691	-93.466
+Elizabeth Hall	b	35.2841	-93.4091
+Enterprise School	b	35.9882	-93.9243
+Evelyn Gill Walker House	b	35.2918	-93.7334
+Fair View School	b	35.3536	-93.2116
+Farmer's State Bank	b	35.2901	-93.4213
+Farmers and Merchants Bank, Masonic Lodge	b	35.14	-93.9216
+First Christian Church	b	35.2799	-93.1321
+First Christian Church	b	35.2916	-93.7282
+First Methodist Episcopal Church, South	b	35.4869	-93.8295
+First Presbyterian Church	b	35.221	-93.155
+First Presbyterian Church	b	35.4725	-93.4661
+Franklin County Courthouse	b	35.4865	-93.8268
+Franklin County Jail	b	35.4851	-93.8271
+Freeborn T. Lasater House	b	35.2895	-93.4186
+Fremont Stokes House	b	35.4661	-93.4631
+German, American Bank	b	35.4464	-93.7618
+Girls' Domestic Science and Arts Building, Arkansas Tech University	b	35.2927	-93.1346
+Harmony Presbyterian Church	b	35.5506	-93.5706
+Harris Creek Bridge	t	35.1627	-93.1717
+Henry R. Koen Forest Service Building	b	35.2788	-93.1389
+Hughes Hall, Arkansas Tech University	b	35.2923	-93.139
+Jack Creek Bathhouse	b	35.0344	-93.8457
+John Gabriel Fort House	b	35.2074	-93.7349
+Johnson County Courthouse	b	35.471	-93.465
+Johnson County Line-Ozark-Crawford County Line Road, Altus Segment	t	35.4753	-93.7806
+Kimball House	b	35.1365	-93.1573
+Latimore Tourist Home	b	35.2785	-93.1407
+Liberty Schoolhouse	b	35.2004	-93.5097
+Little Buffalo River Bridge	t	35.9688	-93.2271
+Little Rock to Cantonment Gibson Road, Short Mountain Segment	t	35.3116	-93.7443
+Logan County Courthouse, Eastern District	b	35.2924	-93.7303
+Logan County Courthouse, Southern Judicial District	b	35.0689	-93.9205
+MacLean Hall	b	35.4767	-93.4652
+Magazine City Hall, Jail	b	35.1505	-93.8091
+Main Street Bridge	t	35.2888	-93.4204
+McKennon House	b	35.4702	-93.4606
+Merle Whitman Tourist Cabin	b	35.4889	-93.8221
+Methodist Episcopal Church, South	b	35.2202	-93.1544
+Methodist Episcopal Church, South	b	35.2939	-93.7296
+Mountain View School	b	35.2756	-93.1705
+Mt. Nebo State Park Cabin No. 60	b	35.2148	-93.2571
+Mt. Nebo State Park Cabin No. 61	b	35.2152	-93.2581
+Mt. Nebo State Park Cabin No. 62	b	35.2176	-93.2583
+Mt. Nebo State Park Cabin No. 63	b	35.2182	-93.2583
+Mt. Nebo State Park Cabin No. 64	b	35.2209	-93.2575
+Mt. Nebo State Park Cabin No. 65	b	35.2213	-93.257
+Mt. Nebo State Park, Pavilion	b	35.2204	-93.2506
+Mulberry River Bridge	t	35.6717	-93.8297
+Munger House	b	35.4766	-93.2506
+N. E. Dickerson Store	b	35.6891	-93.5733
+New Blaine School	b	35.285	-93.4217
+New Liberty School	b	35.2816	-93.3622
+Norristown Cemetery	s	35.243	-93.1505
+O'Kane, Jacobs House	b	35.4429	-93.7615
+Oark School, Methodist Church	b	35.6912	-93.5711
+Old Arkansas 22, Dardanelle Segment	t	35.2487	-93.1978
+Old Arkansas Highway 22	t	35.288	-93.4208
+Old Logan County Jail	b	35.2936	-93.732
+Our Lady of Perpetual Help Church	b	35.4524	-93.7585
+Ozone School	b	35.6391	-93.4417
+Pacific Depot Missouri Altus	b	35.4467	-93.7627
+Pacific Depot Missouri Clarksville	b	35.4718	-93.4688
+Pacific Depot Missouri Ozark	b	35.485	-93.8255
+Pacific Depot Missouri Russellville	b	35.2804	-93.1354
+Paris Post Office	b	35.2942	-93.7298
+Park Hill	b	35.2857	-93.7264
+Pennington House	b	35.4732	-93.4693
+Petit Jean River Bridge	t	35.0967	-93.8011
+Pettigrew School	b	35.8179	-93.65
+Physical Education Building, Arkansas Tech University	b	35.2935	-93.1364
+Pioneer House	b	35.4631	-93.4465
+Potts Inn	b	35.2484	-93.0452
+Pottsville Citizen's Bank	b	35.2499	-93.046
+Pottsville Dipping Vat	t	35.2523	-93.0467
+Powder Magazine	t	35.0023	-93.7189
+Raymond Munger Memorial Chapel, University of the Ozarks	b	35.4773	-93.4678
+Reed Cemetery	s	35.2687	-93.1483
+Riggs, Hamilton American Legion Post No. 20	b	35.28	-93.136
+Russellville Masonic Temple	b	35.2775	-93.1354
+Russellville Public Library	b	35.2756	-93.1334
+Russellville West Overpass	t	35.303	-93.1706
+Saint Anthony's Catholic Church	b	35.3133	-93.8821
+Schriver House	b	35.3023	-93.6505
+Short Mountain Creek Bridge	t	35.3116	-93.7438
+Smith Creek Bridge	t	35.412	-93.8793
+Smith Hospital	b	35.298	-93.7307
+Spring Lake Bridge	t	35.1511	-93.4319
+St. Paul Lutheran School	b	35.4789	-93.2814
+St. Paul School Building	b	35.8247	-93.7665
+Steamboat House	b	35.2262	-93.1572
+Sulphur Springs Cemetery	s	35.1929	-93.3262
+Tankersley, Stewart House	b	35.4907	-93.6101
+Taylor Hill Hotel	b	35.4382	-93.6711
+Thomas J. Hankins House	b	35.724	-93.0968
+Thomas James Cotton House	b	35.2201	-93.1561
+Threlkeld House	b	35.291	-93.1324
+Tolbert E. Gill House	b	35.292	-93.7336
+Troy Lasater Service Station	b	35.2891	-93.4199
+U.S. 64 Horsehead Creek Bridge	t	35.435	-93.6061
+US 64, Old, Scotia Segment	t	35.3334	-93.2911
+Union Church and School	b	35.3253	-93.665
+Union School	b	35.6364	-93.3287
+Villines Mill	b	35.9891	-93.3996
+Voorhees School	b	35.4763	-93.4686
+W. J. White House	b	35.2826	-93.1486
+Wiederkehr Wine Cellar	b	35.549	-93.7514
+William H. Norwood House	b	35.2827	-93.1482
+Williams House and Associated Farmstead	b	35.8476	-93.7494
+Williamson Hall, Arkansas Tech University	b	35.2904	-93.137
+Wilson Hall, Arkansas Tech University	b	35.2925	-93.1375
+Wilson House	b	35.2738	-93.131
+Yell County Courthouse	b	35.2241	-93.1565

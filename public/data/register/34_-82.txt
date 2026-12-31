@@ -1,0 +1,342 @@
+Ainsley Hall House	B	34.0096	-81.029
+Chapelle Administration Building	B	34.011	-81.0208
+First Baptist Church	B	34.0057	-81.0332
+South Carolina State Hospital, Mills Building	B	34.0146	-81.0332
+South Carolina Statehouse	B	34.0007	-81.0326
+Alta Vista-Camp Fornance-Newman Park Historic District	d	34.0237	-81.0501
+Arcadia Mill No.1	d	34.9569	-81.9914
+Bellevue Historic District	d	34.02	-81.0387
+Boundary Street-Newberry Cotton Mills Historic District	d	34.2712	-81.6253
+Brattonsville Historic District	d	34.8679	-81.1773
+Buffalo Mill Historic District	d	34.7255	-81.683
+Caldwell Street Historic District	d	34.2719	-81.6174
+Chapin Commercial Historic District	d	34.1665	-81.3499
+Charlotte Avenue, Aiken Avenue Historic District	d	34.936	-81.0241
+Chester Historic District	d	34.7092	-81.2111
+Chester Historic District	d	34.7072	-81.2148
+Clinton Commercial Historic District	d	34.4736	-81.8806
+College Street Historic District	d	34.2809	-81.6212
+Colonial Village Apartments	d	34.0324	-81.0333
+Columbia Canal	d	34.0117	-81.0594
+Columbia Commercial Historic District	d	34.0082	-81.0359
+Columbia Commercial Historic District	d	34.0066	-81.0348
+Columbia Historic District I	d	34.0112	-81.0384
+Columbia Historic District II	d	34.0118	-81.0338
+Columbia Historic District II	d	34.011	-81.0312
+Converse College Historic District	d	34.9553	-81.9175
+Converse Heights Historic District	d	34.9525	-81.9112
+Duncan Park Stadium	d	34.9365	-81.9128
+East Main Street, Douglass Heights Historic District	d	34.7162	-81.6122
+Eau Claire Municipal Complex	d	34.0396	-81.0419
+Elmwood Park Historic District	d	34.0147	-81.0419
+Elmwood Park Historic District	d	34.0125	-81.043
+Fant Colvin Durham Farm Complex	d	34.582	-81.2621
+Five Points Historic District	d	34.0007	-81.017
+Forest Hills Historic District	d	34.0128	-81.003
+Glenn Springs Historic District	d	34.8201	-81.8288
+Hampton Heights Historic District	d	34.9423	-81.9316
+Harrington Street Historic District	d	34.282	-81.6153
+Highland Park Manufacturing Plant and Cotton Oil Complex	d	34.9211	-81.0113
+Hill Complex Historic District	d	34.9526	-81.3365
+Liberty Universalist Church and Feasterville Academy Historic District	d	34.5037	-81.3598
+Little Mountain Historic District	d	34.1976	-81.4131
+Main Street Historic District	d	34.2805	-81.6101
+Marion Street Area Historic District	d	34.921	-81.0285
+Melrose Heights-Oak Lawn-Fairview Historic District	d	34.0059	-81.0007
+Middleburg Park Historic District	d	34.0165	-81.0038
+Newberry College Historic District	d	34.2856	-81.6217
+Newberry Historic District	d	34.2754	-81.6175
+Newberry Historic District	d	34.275	-81.6186
+Newberry Historic District	d	34.2747	-81.6249
+Old Shandon Historic District	d	34.0033	-81.0041
+Pacolet Mills Historic District	d	34.9206	-81.7438
+Reid Street, North Confederate Avenue Area Historic District	d	34.9243	-81.0218
+Rock Hill Downtown Historic District	d	34.9258	-81.0244
+Rock Hill Printing and Finishing Company	d	34.9332	-81.0305
+Rockton and Rion Railroad Historic District	d	34.3162	-81.1499
+Saluda Factory Historic District	d	34.0201	-81.09
+Sharon Downtown Historic District	d	34.9517	-81.3414
+South Street, South Church Street Historic District	d	34.713	-81.6225
+South Street, South Church Street Historic District	d	34.7116	-81.6209
+Spartanburg Historic District	d	34.95	-81.9332
+Spartanburg Historic District	d	34.9501	-81.931
+Union Downtown Historic District	d	34.7151	-81.6248
+Union Downtown Historic District	d	34.7162	-81.6227
+University Neighborhood Historic District	d	34.0014	-81.0223
+Vincent Street Historic District	d	34.276	-81.6274
+West Boundary Street Historic District	d	34.2672	-81.6247
+West Gervais Street Historic District	d	34.0	-81.0388
+White Oak Historic District	d	34.4748	-81.1173
+Winthrop College Historic District	d	34.9403	-81.0294
+Wofford College Historic District	d	34.9588	-81.935
+A.P. Williams Funeral Home	b	34.0069	-81.0248
+Afro, American Insurance Company Building	b	34.9221	-81.0356
+Albion	b	34.4562	-81.243
+Alexander House	b	34.9509	-81.9244
+Alston House	b	34.0046	-81.0234
+American Legion Building	b	34.9344	-81.9139
+Anderson House	b	34.9318	-81.0259
+Antisdel Chapel	b	34.012	-81.0201
+Arcade Building	b	34.0035	-81.0344
+Arcadia Mill No. 2	b	34.9578	-81.9992
+Arnett Hall	b	34.0109	-81.02
+Arsenal Hill	b	34.0082	-81.0421
+Babcock Building, South Carolina State Hospital	b	34.015	-81.0306
+Ballentine-Shealy House	b	34.1049	-81.3819
+Balwearie	b	34.4542	-81.2444
+Battle of Blackstock's Historic Site	s	34.6756	-81.8211
+Bethel A.M.E. Church	b	34.007	-81.034
+Bethesda Presbyterian Church	b	34.8979	-81.1754
+Beverly Apartments	b	34.0076	-81.0311
+Bishop William Wallace Duncan House	b	34.9552	-81.9378
+Bivings, Converse House	b	34.9429	-81.8365
+Bleachery Water Treatment Plant	b	34.9352	-81.0314
+Bob Lemmon House	b	34.329	-81.1757
+Bob Russell Realty Building	b	34.0111	-81.0403
+Bonham House	b	34.0082	-81.6979
+Building at 1210, 1214 Main Street	b	34.0012	-81.0351
+Building at 1644 Main Street	b	34.0077	-81.0362
+Building at 1722, 1724 Main Street	b	34.0086	-81.0368
+Butler Family Cemetery	s	34.0657	-81.7257
+Caldwell-Hampton-Boylston House	b	34.0091	-81.043
+Camp Hill	b	34.7896	-81.8163
+Canal Dime Savings Bank	b	34.0058	-81.0355
+Carolina Life Insurance Company	b	34.0045	-81.0291
+Carroll Rosenwald School	b	34.8608	-81.1348
+Carver Theatre	b	34.0103	-81.0215
+Catholic Presbyterian Church	b	34.5991	-81.0352
+Cedar Bluff	b	34.6632	-81.7426
+Central Graded School	b	34.7177	-81.6212
+Central Methodist Church	b	34.9526	-81.933
+Champion and Pearson Funeral Home	b	34.0024	-81.0382
+Chapel of Hope	b	34.0173	-81.0335
+Chesnut Cottage	b	34.0077	-81.0267
+Chester City Hall and Opera House	b	34.7032	-81.2129
+Church of the Advent	b	34.9498	-81.9242
+Cleveland Law Range	b	34.9509	-81.9343
+Clinton Chapel AME Zion Church	b	34.7141	-81.6263
+Coateswood	b	34.2746	-81.6143
+Columbia City Hall	b	34.009	-81.0373
+Columbia Electric Street Railway, Light & Power Substation	b	34.0033	-81.0366
+Columbia Township Auditorium	b	34.0097	-81.0277
+Concord Presbyterian Church	b	34.5244	-81.1691
+Consolidated Building	b	34.0034	-81.0343
+Converse Mill	b	34.9939	-81.8368
+Corinth Baptist Church	b	34.7166	-81.6249
+Cornwell Inn	b	34.6076	-81.1781
+Cousins House	b	34.2612	-81.61
+Cross Keys House	b	34.6343	-81.774
+Culp House	b	34.7194	-81.6219
+Daniel Morgan Monument	o	34.9497	-81.9319
+Davis Plantation	b	34.3773	-81.3168
+Debruhl-Marshall House	b	34.0106	-81.0338
+Dr. Cyril O. Spann Medical Office	b	34.0104	-81.0181
+Dr. John Glenn House	b	34.2475	-81.2516
+Dr. Matilda A. Evans House	b	34.0111	-81.0222
+Dr. W.W. and Mary Fennell House	b	34.9265	-81.0188
+Dr. Walter Brice House and Office	b	34.5048	-81.2444
+Drayton Mill	b	34.973	-81.9091
+Duncan's Creek Presbyterian Church	b	34.5218	-81.8079
+Eau Claire Town Hall and Survey Publishing Company Building	b	34.0395	-81.052
+Ebenezer Academy	b	34.9671	-81.0515
+Ebenezer Associate Reformed Presbyterian Church	b	34.3193	-81.2607
+Ebenezer Lutheran Chapel	b	34.0115	-81.0356
+Efird's Department Store	b	34.0067	-81.036
+Elmwood Cemetery	s	34.015	-81.0531
+Ensor-Keenan House	b	34.0447	-81.042
+Episcopal Church of the Nativity	b	34.7076	-81.6188
+Evans, Russell House	b	34.9523	-81.9097
+Evins-Bivings House	b	34.9598	-81.9407
+Fair Forest Hotel	b	34.7156	-81.6221
+Fair-Rutherford and Rutherford Houses	b	34.0072	-81.0232
+Fairfield County Memorial Hospital	b	34.3725	-81.0998
+Federal Land Bank Building	b	34.0064	-81.032
+Finley High School	b	34.711	-81.2014
+First National Bank	b	34.0038	-81.0342
+First Presbyterian Church	b	34.0039	-81.0306
+First Presbyterian Church	b	34.9237	-81.025
+Fishdam Ford	t	34.596	-81.422
+Folk, Holloway House	b	34.2679	-81.4198
+Fonti Flora Plantation	b	34.4019	-81.3456
+Foster's Tavern	b	34.9218	-81.8871
+Francis B. Higgins House	b	34.2735	-81.6156
+Frank Evans High School	b	34.9493	-81.9269
+Frederick Nance House	b	34.2675	-81.6251
+Fremont School	b	34.9605	-81.9462
+Furman Institution Faculty Residence	b	34.3483	-81.1228
+Gallman High School	b	34.2661	-81.6218
+George Mower House	b	34.2737	-81.5937
+Golightly-Dean House	b	34.8746	-81.8824
+Good Samaritan, Waverly Hospital	b	34.0102	-81.0184
+Gov. Thomas B. Jeter House	b	34.7218	-81.6272
+Greyhound Bus Depot	b	34.0081	-81.0353
+Hale-Elmore-Seibels House	b	34.0129	-81.0312
+Hampton-Preston House	b	34.0104	-81.0293
+Hannah Rosenwald School	b	34.1811	-81.6339
+Harden Street Substation	b	34.0148	-81.0236
+Harriet M. Cornwell Tourist House	b	34.0077	-81.0452
+Hart House	b	34.9915	-81.2365
+Hatton House	b	34.2698	-81.4219
+Hermon Presbyterian Church	b	34.9234	-81.0339
+Herndon Terrace	b	34.7246	-81.629
+High Point	b	34.2465	-81.2487
+Hightower Hall	b	34.8815	-81.181
+Hillside	b	34.601	-81.4762
+Holman’s Barber Shop	b	34.0022	-81.0104
+Hope Rosenwald School	b	34.2701	-81.3646
+Horry-Guignard House	b	34.0019	-81.027
+Hotel Oregon	b	34.9528	-81.9362
+House of Peace Synagogue	b	34.0023	-81.0375
+Howard Junior High School	b	34.2161	-81.5424
+Hunstanton	b	34.3518	-81.0863
+Ike Reighley House	b	34.2794	-81.6061
+Jacob Bedenbaugh House	b	34.2302	-81.4695
+Jacob Wingard Dreher House	b	34.0703	-81.2408
+James Phinney House	b	34.7638	-81.1167
+Jammie Seay House	b	34.9305	-81.9414
+John Jacob Calhoun Koon Farmstead	b	34.1154	-81.2059
+John Solomon Hendrix House	b	34.0041	-81.2856
+Judge Thomas Dawkins House	b	34.7187	-81.6207
+Ketchin Building	b	34.376	-81.0854
+Kincaid-Anderson House	b	34.3196	-81.2421
+Kirkland, B. B., Seed and Distributing Company	b	34.001	-81.0386
+Kress Building	b	34.0057	-81.0353
+Kumler Hall	b	34.7076	-81.1884
+Lace House	b	34.0089	-81.0439
+Ladson Presbyterian Church	b	34.0093	-81.0351
+Lando School	b	34.7769	-81.0121
+Leevy’s Funeral Home	b	34.0101	-81.025
+Lever Building	b	34.0068	-81.0364
+Levi J. Coppin Hall	b	34.0099	-81.0172
+Lewis Inn	b	34.7768	-81.1376
+Little River Baptist Church	b	34.3106	-81.275
+Logan School	b	34.0122	-81.0449
+Lutheran Theological Seminary Building: Beam Dormitory	b	34.0424	-81.0342
+Mann-Simons Cottage	b	34.0119	-81.0343
+Mary H. Wright Elementary School	b	34.9345	-81.9267
+Marysville School	b	34.9185	-81.7574
+Mayfair	b	34.262	-81.2925
+McCorkle-Fewell-Long House	b	34.9418	-81.0265
+McMaster School	b	34.0023	-81.026
+McWhirter House	b	34.8332	-81.6814
+Means House	b	34.8096	-81.7151
+Meng House	b	34.719	-81.6232
+Merridun	b	34.7196	-81.6298
+Modjeska Monteith Simkins House	b	34.0139	-81.0358
+Montgomery Building	b	34.9521	-81.9326
+Monticello Methodist Church	b	34.3498	-81.2989
+Monticello Store and Post Office	b	34.3532	-81.2994
+Moon-Dominick House	b	34.2223	-81.8449
+Moore-Mann House	b	34.0075	-81.0284
+Mount Olivet Presbyterian Church	b	34.4653	-81.0338
+Mount Prospect Baptist Church	b	34.9294	-81.0353
+Mountain Shoals Plantation	b	34.6527	-81.9636
+Mt. Zion Institute High School	b	34.3844	-81.0836
+Mulberry Chapel Methodist Church	b	34.9324	-81.6536
+Musgrove's Mill Historic Battle Site	s	34.6049	-81.8517
+Nathaniel Gist House	b	34.7029	-81.4795
+National Loan and Exchange Bank Building	b	34.0037	-81.0345
+New Hope A.R.P. Church and Session House	b	34.5094	-81.2462
+Newberry County Memorial Hospital	b	34.284	-81.6063
+Newberry Opera House	b	34.2768	-81.6226
+North Carolina Mutual Building	b	34.003	-81.0379
+North Columbia Fire Station No. 7	b	34.0208	-81.0421
+Nuckolls, Jefferies House	b	34.9298	-81.6574
+Oakland Mill	b	34.2964	-81.6262
+Old Courthouse	b	34.2754	-81.6209
+Old Stone House	b	34.3969	-81.1978
+Osborne Wells House	b	34.2826	-81.6267
+Owen Building	b	34.0054	-81.0312
+Pacific Community Association Building	b	34.1211	-81.0345
+Pacolet Mill Office	b	34.9206	-81.7417
+Pacolet Mills Cloth Room and Warehouse	b	34.9199	-81.7424
+Padgett's Creek Baptist Church	b	34.6276	-81.7482
+Palmetto Building	b	34.0041	-81.0346
+Palmetto Theater	b	34.9503	-81.9296
+People's Free Library of South Carolina	b	34.8046	-81.2412
+People's National Bank Building	b	34.9257	-81.0267
+Pinckneyville	s	34.5124	-81.4693
+Pine Grove Rosenwald School	b	34.0624	-81.1226
+Pine Street Elementary School	b	34.9442	-81.9106
+Pomaria	b	34.2542	-81.3854
+Preston C. Lorick House	b	34.0084	-81.0261
+Price's Post Office	b	34.776	-81.9699
+Prosperity Cemetery	s	34.2002	-81.5298
+R.L. and Annie Sturgis House	b	34.9215	-81.0193
+Randolph Cemetery	s	34.0095	-81.054
+Richland County Health Center	b	34.0057	-81.0236
+Robinson, Hiller House	b	34.1659	-81.3555
+Rock Hill Body Company	b	34.9314	-81.0379
+Rock Hill Cotton Factory	b	34.9289	-81.0279
+Rock Hill Cotton Factory	b	34.9286	-81.0272
+Romer Building	b	34.0035	-81.0248
+Rose Hill	b	34.602	-81.6586
+Rural Point	b	34.366	-81.0765
+Ruth's Beauty Parlor	b	34.0073	-81.0181
+Sadler Store	b	34.9874	-81.2462
+Saluda Theatre	b	34.0013	-81.771
+Schuyler Apartments	b	34.9451	-81.9288
+Shivar Springs Bottling Company Cisterns	t	34.4887	-81.4206
+Sidney Park Colored Methodist Episcopal Church	b	34.0074	-81.0373
+Sims High School	b	34.702	-81.6106
+Smith's Tavern	b	34.8608	-81.9463
+South Carolina Archives Building	b	34.0008	-81.0283
+South Carolina Governor's Mansion	b	34.0081	-81.0434
+South Carolina Memorial Garden	s	34.01	-81.0444
+South Carolina State Armory	b	34.0013	-81.0358
+South Carolina State Library	b	34.0011	-81.0276
+St. James Rosenwald School	b	34.9887	-81.4138
+St. John's Lutheran Church	b	34.2534	-81.3716
+St. Michael's Evangelical Lutheran Church	b	34.0715	-81.2415
+St. Peter's Roman Catholic Church	b	34.0055	-81.0379
+Stevens, Dorn Farmstead	b	34.021	-81.8935
+Stokes-Mayfield House	b	34.9343	-81.0276
+Stone Manufacturing Company	b	34.0312	-81.0415
+Strom Thurmond Federal Building and U.S. Courthouse	b	34.0093	-81.0402
+Summer Brothers Stores	b	34.2733	-81.6221
+Supreme Court of South Carolina Building	b	34.0019	-81.0324
+Sylvan Building	b	34.0052	-81.0351
+Taylor House	b	34.0016	-81.0279
+The Oaks	b	34.3543	-81.1788
+Thomas Woodrow Wilson Boyhood Home	b	34.0082	-81.0272
+Thornwell-Presbyterian College Historic District	b	34.4675	-81.881
+Tillman Hall	b	34.9385	-81.0295
+Timberhouse	b	34.2603	-81.6039
+Tocaland	b	34.3406	-81.0715
+Town Clock	b	34.3806	-81.0862
+Town Theatre	b	34.0001	-81.0306
+Trinity Episcopal Church	b	34.001	-81.031
+US Courthouse	b	34.0088	-81.0379
+US Post Office and Courthouse	b	34.9251	-81.0256
+Union Community Hospital	b	34.7145	-81.6253
+Union County Jail	b	34.7154	-81.627
+Union High School, Main Street Grammar School	b	34.7163	-81.6199
+Union National Bank Building	b	34.0016	-81.0333
+United States Post Office and Court House	b	34.9516	-81.9331
+Vaughn's Stage Coach Stop	b	34.31	-81.0331
+Veterans Administration Regional Office	b	34.0089	-81.0393
+W. B. Smith Whaley House	b	34.0033	-81.0275
+W. L. Hill Store	b	34.9515	-81.338
+Wade Hampton State Office Building	b	34.0015	-81.032
+Walker Hall	b	34.9104	-81.8799
+Walnut Grove Plantation	b	34.8259	-81.9599
+Walter Scott Montgomery House	b	34.9474	-81.9162
+Wardlaw Junior High School	b	34.0128	-81.0424
+Washington Street United Methodist Church	b	34.0054	-81.0312
+Webb, Coleman House	b	34.1487	-81.8426
+Wells Japanese Garden	t	34.2785	-81.6195
+Wesley Methodist Church	b	34.0041	-81.0301
+White House	b	34.926	-81.0215
+William Dixon Fowler House	b	34.8126	-81.84
+Williams House	b	34.8891	-81.2121
+Williams Place	b	34.7528	-81.876
+Wilson House	b	34.9935	-81.242
+Withers Building	b	34.8413	-81.0281
+Witherspoon-Hunter House	b	34.9973	-81.2434
+Woodland Plantation	b	34.6228	-81.4954
+Woodrow Memorial Presbyterian Church	b	34.0095	-81.018
+York County Courthouse	b	34.9941	-81.242
+York Graded School	b	34.9902	-81.2401
+Zimmerman House	b	34.0055	-81.0277
+Zimmerman School	b	34.0059	-81.028
+Zion Baptist Church	b	34.0023	-81.0412

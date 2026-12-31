@@ -1,0 +1,6 @@
+Clark Hotel	b	31.0401	-104.8317
+First Presbyterian Church	b	31.0425	-104.8348
+Guadalupe Ranch	b	31.9076	-104.8005
+Pinery Station	s	31.894	-104.8175
+Wallace E. Pratt House	b	31.9614	-104.7593
+Wallace Pratt Lodge	b	31.9837	-104.7811

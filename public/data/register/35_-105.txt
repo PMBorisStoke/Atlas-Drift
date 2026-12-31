@@ -1,0 +1,8 @@
+Conchas Dam Historic District	d	35.3963	-104.1954
+Park Springs Ranch Headquarters Complex	d	35.2656	-104.9309
+Tipton, Black Willow Ranch Historic District	d	35.793	-104.9253
+Abandoned Route 66, Cuervo to NM 156	t	35.0101	-104.4322
+Bell Ranch Headquarters	b	35.5289	-104.0938
+Richardson Store	b	35.0954	-104.0651
+Route 66, State maintained from Montoya to Cuervo	t	35.0705	-104.2131
+Variadero Bridge	t	35.3893	-104.4598

@@ -1,0 +1,336 @@
+Aztalan	S	43.0687	-88.8614
+Dr. Fisk Holbrook Day House	B	43.0532	-88.0129
+Little White Schoolhouse	B	43.8439	-88.8365
+Barton Historic District	d	43.4423	-88.1817
+Block C Historic District	d	43.0114	-88.2308
+Central State Hospital Historic District	d	43.6236	-88.7371
+Church Street Historic District	d	43.0515	-88.0102
+Clyman Street Historic District	d	43.1873	-88.7192
+College Avenue Historic District	d	43.0031	-88.2281
+Cyrus Davis Davis Brothers Farmhouse	d	43.1598	-88.1627
+Cyrus Davis Farmstead	d	43.1582	-88.1613
+Downtown Historic District	d	43.0112	-88.2321
+East Broadway Historic District	d	43.0046	-88.212
+East Capitol Drive Historic District	d	43.1051	-88.3375
+East Division Street, Sheboygan Street Historic District	d	43.7806	-88.4394
+Frank Koehler House and Office	d	43.1777	-88.1162
+Garwin A. Mace House	d	43.1803	-88.1165
+Holy Hill	d	43.2454	-88.3273
+Honey Creek Parkway	d	43.0381	-88.0087
+Hoos, Rowell House	d	43.1805	-88.1136
+Huron Street Historic District	d	43.9686	-88.9477
+Kissel's Addition Historic District	d	43.3159	-88.3808
+Kissel's Wheelock Addition Historic District	d	43.3142	-88.3739
+Kopperud Park Residential Historic District	d	43.0215	-88.0079
+Laflin Avenue Historic District	d	43.001	-88.2298
+Lake Mills Downtown Commercial Historic District	d	43.0789	-88.9118
+Linden Street Historic District	d	43.773	-88.4482
+Madison Street Historic District	d	43.0142	-88.237
+Main Street Commercial Historic District	d	43.0053	-88.807
+Main Street Commercial Historic District	d	43.1948	-88.7238
+Main Street Historic District	d	43.4955	-88.5445
+Main Street Historic District	d	43.1794	-88.1131
+McCall Street Historic District	d	43.0053	-88.2237
+McCall Street Historic District	d	43.0049	-88.2245
+Milwaukee County School of Agriculture and Domestic Economy Historic District	d	43.0502	-88.0361
+Mulberry Street Residential Historic District	d	43.08	-88.9073
+Nashotah House Theological Seminary	d	43.0486	-88.2545
+North Main Street Historic District	d	43.7816	-88.4471
+North Washington Street Historic District	d	43.1982	-88.7287
+Richards Hill Residential Historic District	d	43.1882	-88.7088
+Ripon College Historic District	d	43.8446	-88.8423
+Siebken's Resort	d	43.8305	-88.0177
+South Main Street Historic District	d	43.776	-88.447
+South Main Street Residential Historic District	d	43.0765	-88.9141
+South Washington Street Historic District	d	43.1919	-88.7282
+Southwest Historic District	d	43.8394	-88.8423
+St. John's Military Academy	d	43.0644	-88.4061
+St. Matthias Mission	d	43.5789	-88.1748
+Statesan Historic District	d	43.0245	-88.3901
+Tygert Street Historic District	d	43.8482	-88.8345
+Waterloo Downtown Historic District	d	43.184	-88.9903
+Watson Street Commercial Historic District	d	43.8452	-88.8387
+Waupun Commercial Historic District	d	43.6333	-88.7304
+Wauwatosa Avenue Residential Historic District	d	43.0562	-88.0075
+West Bend Downtown Historic District	d	43.4247	-88.1835
+Wisconsin Avenue Historic District	d	43.0099	-88.2313
+Wisconsin State Prison Historic District	d	43.6298	-88.7327
+Aetna Station No. 5	b	43.7841	-88.4463
+Albert F. Solliday House	b	43.194	-88.729
+Albert R. Baer House	b	43.1812	-88.116
+Alexander Cook House	b	43.0152	-88.2339
+Alexander Herschel and Pauline G. McMicken House	b	43.0168	-88.0084
+Amity Leather Products Company Factory	b	43.4148	-88.1804
+Andrew Barnes House	b	43.1808	-88.1187
+Andrew Frame House	b	43.008	-88.2313
+Annunciation Greek Orthodox Church	b	43.0976	-88.0301
+Arcadian Bottling Works	b	43.0121	-88.2223
+Arlington Apartments	b	43.0063	-88.2319
+Bank of Hartland	b	43.1048	-88.347
+Baptist Church	b	43.8441	-88.8377
+Barton Elementary School	b	43.4436	-88.1854
+Beals and Torrey Shoe Co. Building	b	43.1901	-88.7267
+Beaumont Hotel	b	43.4965	-88.5447
+Becker and Schafer Store Building	b	43.0133	-88.226
+Beckwith House Hotel	b	43.9687	-88.9469
+Berlin High School	b	43.9692	-88.9387
+Berlin Post Office	b	43.9675	-88.9476
+Bishopstead	b	43.073	-88.4185
+Black Oak School	b	43.9449	-88.5824
+Brandon Village Hall and Library	b	43.7351	-88.7825
+Brandt House	b	43.1916	-88.722
+Burr Oak Tavern	b	43.1046	-88.3426
+C. A. Welch House	b	43.0242	-88.2189
+Camillia Smith House	b	43.0089	-88.2362
+Carl Gottlieb Heins House	b	43.9123	-88.0323
+Casper M. Sanger House	b	43.0027	-88.2218
+Ceresco Site	s	43.8485	-88.8521
+Chapel of St. Mary the Virgin	b	43.0825	-88.4262
+Charles E., Sr. Nelson House	b	43.0085	-88.2318
+Charles Merten House	b	43.0134	-88.219
+Charles Robinson House	b	43.7761	-88.0863
+Charles T. and Gertrude Rietz House	b	43.5572	-88.025
+Chicago and Northwest Railroad Passenger Station	b	43.1944	-88.7348
+Chicago and Northwestern Railroad Depot	b	43.7761	-88.4537
+Chicago and Northwestern Railroad Passenger Depot	b	43.0056	-88.2326
+Christ Evangelical Church	b	43.2505	-88.1554
+Christian Turck House	b	43.2711	-88.0807
+City of Waterloo Carousel	t	43.1803	-88.9848
+Clarence Peck Residence	b	43.116	-88.5001
+Club Harbor	b	43.9142	-88.314
+Convent St. John of God Roman Catholic Church and School	b	43.5133	-88.1098
+Copeland, Ryder Company	b	43.0016	-88.8128
+Covered Bridge	t	43.3377	-88.0046
+Daniel C. Van Brunt House	b	43.4514	-88.6364
+Dansk Evangelical Lutheran Kirke	b	43.1026	-88.3528
+Deacon West Octagon House	b	43.0877	-88.265
+Delafield Fish Hatchery	b	43.0611	-88.4072
+Dodge County Historical Museum	b	43.4562	-88.8362
+Dousman Inn	b	43.0363	-88.1077
+Dr. Alfred L. Castleman House	b	43.0223	-88.438
+Dr. F. C. Elliot House	b	43.0057	-88.237
+Dr. Volney L. Moore House	b	43.0134	-88.2246
+Edwin H. Galloway House	b	43.7547	-88.4354
+El Dorado Apartments	b	43.7771	-88.4521
+Elizabeth Hoos House	b	43.1815	-88.113
+Elkhart Lake Road Race Circuits	t	43.8345	-88.0287
+Emil and Flora Stoppenbach House	b	43.0055	-88.8052
+End of the Trail	o	43.6379	-88.7308
+Enoch Gardner and Mary Caroline Koch Needham House	b	43.0163	-88.0722
+Enoch J. Fargo House	b	43.0814	-88.9076
+Eureka Lock and Lock Tender's House	t	43.9958	-88.8718
+Everett P. Barrett House	b	43.0024	-88.212
+Ferdinand C. Hartwig House	b	43.205	-88.7457
+Ferdinand Schulze House	b	43.3474	-88.5958
+First Baptist Church	b	43.0094	-88.2312
+First Baptist Church of Fond du Lac	b	43.7765	-88.4483
+First Congregational Church	b	43.0067	-88.2215
+First Congregational Church	b	43.1051	-88.3435
+First Congregational Church	b	43.8451	-88.8406
+First German Reformed Church	b	43.0095	-88.2351
+First Kindergarten	b	43.1844	-88.7073
+First Methodist Church	b	43.0095	-88.2156
+Fountain Inn	b	43.458	-88.8398
+Fox Lake Railroad Depot	b	43.561	-88.9088
+Frank H. Putney House	b	43.0095	-88.2298
+Fuermann, August, Jr., and Eliza, House	b	43.1911	-88.7231
+Gadow's Mill	b	43.4425	-88.1811
+Garwin Mace Lime Kilns	t	43.1773	-88.1131
+George A. Kissel House	b	43.3176	-88.3758
+George Dwinnell House	b	43.0031	-88.2363
+George H. and Frances Daubner House	b	43.0591	-88.1198
+George Lawrence Jr. Clarke House	b	43.1052	-88.0725
+George N. Cobb House	b	43.0508	-88.5233
+George and Mary Agnes Dana House	b	43.7794	-88.4412
+Glenbeulah Mill/Grist Mill	b	43.7963	-88.0437
+Gooseville Mill/Grist Mill	b	43.5877	-88.0208
+Grand View Health Resort	b	43.0205	-88.2341
+Green Lake County Courthouse	b	43.8454	-88.9607
+Green Lake Village Hall	b	43.8461	-88.9595
+Greenfield School	b	43.0114	-88.0177
+Gustave Pabst Estate	b	43.0522	-88.4658
+Hadfield Company Lime Kilns	t	43.0387	-88.2147
+Hannah Pratt House	b	43.0082	-88.2249
+Harold Hornburg House	b	43.1032	-88.344
+Hartland Railroad Depot	b	43.1003	-88.3494
+Hawks Inn	b	43.0596	-88.4072
+Hemlock, David, J., House	b	43.008	-88.231
+Henry and Mary Schuttler House	b	43.121	-88.4948
+Herbert Hoeltz House	b	43.1775	-88.1053
+Herman C. Timm House	b	43.9502	-88.0853
+Hollenstein Wagon and Carriage Factory	b	43.4961	-88.5424
+Horicon State Bank	b	43.4517	-88.6314
+Hotel Calumet	b	43.7769	-88.4532
+Hotel Retlaw	b	43.7794	-88.434
+Hotel Rogers	b	43.4571	-88.8367
+Independent Order of Odd Fellows Lodge No. 89	b	43.8055	-88.6771
+J. H. Fiebing House	b	43.0586	-88.0105
+J. P. Luther Company Glove Factory	b	43.9676	-88.9482
+Jackson House	b	43.1076	-88.3466
+Jacob Schunk Farmhouse	b	43.2068	-88.1023
+Jacob Voigt House	b	43.229	-88.0079
+Jacob Woodruff House	b	43.8479	-88.8472
+Jefferson Fire Station	b	43.0043	-88.8061
+Jefferson High School	b	43.0043	-88.8125
+Jefferson Public Library	b	43.0034	-88.8077
+Johann Zimmer Farmhouse	b	43.1883	-88.1028
+John A. Pratt House	b	43.1787	-88.1042
+John Hustis House	b	43.3468	-88.6016
+John Reichert Farmhouse	b	43.2735	-88.0042
+John Scott Horner House	b	43.8456	-88.8338
+Joseph Fabacker House	b	43.0167	-88.234
+Kendall, Blankenburg House	b	43.7741	-88.4454
+Kiel Mill	b	43.9122	-88.0268
+Kliese Housebarn	b	43.2066	-88.6677
+Kneeland, Walker House	b	43.0554	-88.0042
+Koelsch Funeral Home	b	43.0146	-88.0117
+Koepsel House	b	43.3457	-88.1012
+L. D. Fargo Public Library	b	43.0808	-88.9107
+Lain-Estburg House	b	43.0096	-88.2301
+LeRoy A. Henze House	b	43.1787	-88.1063
+Leander F. Frisby House	b	43.4207	-88.1812
+Little White Schoolhouse	b	43.8529	-88.8575
+Lizard Mound State Park	s	43.4636	-88.1395
+Longfellow School	b	43.8481	-88.8334
+Louis Kissel House	b	43.3176	-88.374
+Louis Yanke Saloon	b	43.0127	-88.2344
+Lowell Damon House	b	43.0562	-88.008
+Marcellus Pedrick House	b	43.8407	-88.8397
+Martin K. Dahl House	b	43.6293	-88.7455
+McClelland, Kasuboski House	b	43.9145	-88.9019
+Meissner Store	b	43.2241	-88.52
+Menomonee Falls City Hall	b	43.1778	-88.1168
+Menomonee Golf Club	b	43.1509	-88.0767
+Messer, Mayer Mill	b	43.2645	-88.2565
+Michael Wick Farmhouse and Barn	b	43.1479	-88.0775
+Michael and Margaritha Beck Farmstead	b	43.0136	-88.675
+Miller-Davidson House	b	43.1908	-88.1057
+Milwaukee County Home for Dependent Children, Administriation Building	b	43.0462	-88.0315
+Montgomery and Nancy Tallmadge House	b	43.7797	-88.4384
+Moose Temple	b	43.7774	-88.4477
+Moreland Boulevard Pump House and Reservoir	b	43.0089	-88.2502
+Morey, Andrews House	b	43.0232	-88.2575
+Morey, Lewis House	b	43.028	-88.2584
+Morey, Seidens House	b	43.028	-88.2596
+Morris Cutler House	b	43.0037	-88.2344
+Mount Hope Evangelical Lutheran Church	b	43.006	-88.0206
+Muirdale Tuberculosis Sanatorium	b	43.0436	-88.0444
+Nathan Strong Park Historic District	b	43.9695	-88.9444
+National Guard Armory 127th Regiment Infantry Company G	b	43.1048	-88.5008
+National Hotel	b	43.0118	-88.2301
+Nelson F. Beckwith House	b	43.9685	-88.9433
+Neosho Village Hall	b	43.309	-88.5181
+Nickell, William, A., House	b	43.0091	-88.22
+Northern Casket Company Building	b	43.7799	-88.4549
+Northwestern Hotel	b	43.0058	-88.2323
+O'Brien, Peuschel Farmstead	b	43.2453	-88.003
+Oconomowoc City Hall	b	43.1107	-88.4969
+Oconomowoc Depot	b	43.1093	-88.4985
+Oconomowoc High School	b	43.1062	-88.4906
+Octagon House	b	43.1847	-88.7077
+Octagon House	b	43.7711	-88.4484
+Okauchee House	b	43.1123	-88.4392
+Old Waukesha County Courthouse	b	43.0124	-88.2272
+Otto P. Kissel House	b	43.316	-88.3765
+Palm Tree Road Bridge	t	43.8124	-88.1646
+Paramount Knitting Company Mill	b	43.4543	-88.8426
+Patrick J. Buckley House	b	43.0142	-88.2268
+Pearl C. Norton House	b	43.0569	-88.0102
+Perry Grace House	b	43.0063	-88.2364
+Pioneer Aztalan Site	s	43.0722	-88.8609
+Pokrandt Blacksmith Shop	b	43.0028	-88.9697
+Puerner Block-Breunig's Brewery	b	43.005	-88.8194
+Putney Block	b	43.011	-88.2318
+Ralph C. Bailie House	b	43.1108	-88.3445
+Resthaven Hotel	b	43.0133	-88.2203
+Richard C. Smith House	b	43.0022	-88.802
+Ritger Wagonmaking and Blacksmith Shop	b	43.371	-88.3341
+Robert O. Jones House	b	43.0026	-88.2371
+Robinson-Herrling Sawmill	s	43.7783	-88.0857
+Rudolph and Louise Ebert House	b	43.781	-88.4394
+Saint Bernard's Chruch Complex	b	43.1942	-88.729
+Saint John Evangelical Lutheran Church	b	43.5644	-88.1831
+Samuel D. James House	b	43.0106	-88.2272
+Sarah Belle Van Buren House	b	43.105	-88.3483
+Saxonia House	b	43.4995	-88.0566
+Schoenicke Barn	b	43.254	-88.584
+Schwartz Ballroom	b	43.3103	-88.3772
+Schwartz Family Home	b	43.3196	-88.3749
+Schweiger Industries Plant III	b	43.0064	-88.8089
+Sen. William Blair House	b	43.014	-88.2368
+Sheboygan Valley Land and Lime Company	b	43.8543	-88.0305
+Sign of the Willows	b	43.1047	-88.3464
+Silurian Mineral Springhouse	b	43.0098	-88.2232
+Sisson's Peony Gardens	s	43.8093	-88.6755
+Smith School	b	43.9998	-88.543
+Solomon and Josette Juneau House	b	43.5167	-88.451
+St. Agnes Convent and School	b	43.438	-88.1861
+St. Andrew's Church	b	43.575	-88.5501
+St. Augustine Catholic Church and Cemetery	b	43.3843	-88.0412
+St. John Chrysostom Church	b	43.0636	-88.4054
+St. John the Baptist Catholic Church	b	43.8768	-88.2906
+St. Joseph's Catholic Church Complex	b	43.0075	-88.2271
+St. Joseph's Roman Catholic Church	b	43.2411	-88.7878
+St. Joseph's School	b	43.7755	-88.4433
+St. Mark's Episcopal Church	b	43.458	-88.8347
+St. Mary School	b	43.7812	-88.4504
+St. Matthias Episcopal Church	b	43.0127	-88.2267
+St. Paul's Episcopal Church	b	43.1913	-88.7235
+St. Peter's Church	b	43.4548	-88.0864
+St. Peter's Episcopal Church	b	43.8443	-88.8344
+St. Wenceslaus Roman Catholic Church	b	43.1612	-88.9212
+Stephen Warren House	b	43.1045	-88.3434
+Sunnyhill Home	b	43.0532	-88.0129
+Swan House and Vita Spring Pavilion	b	43.4572	-88.8319
+Sylvanus Wade House	b	43.7767	-88.0851
+The Recording Angel	o	43.6388	-88.7336
+Theodore I. and Margaret Morey House	b	43.0296	-88.2586
+Third Street Bridge	t	43.1821	-88.1144
+Thomas B. Hart House	b	43.0518	-88.0105
+Thomas Camp Farmhouse	b	43.1656	-88.1638
+Thrasher's Opera House	b	43.8445	-88.9597
+Tischer, Wilhelm Blacksmith Shop	b	43.2938	-88.094
+Totten-Butterfield House	b	43.0082	-88.2313
+Trapp Filling Station	b	43.103	-88.3509
+Van Brunt Memorial School	b	43.4496	-88.628
+Villa Laun	b	43.8241	-88.0308
+Villa Von Baumbach	b	43.8299	-88.0267
+Village Park Bandstand	t	43.1755	-88.1188
+Visitation Convent Complex	b	43.0434	-88.0742
+W. H. Boller Meat Market and Residence	b	43.5913	-88.4403
+Wadhams Gas Station	b	43.012	-88.0076
+Wallace, Jagdfeld Octagon House	b	43.779	-88.4537
+Walter L. Peck House	b	43.1225	-88.5133
+Walter S. Chandler House	b	43.0028	-88.2291
+Warren B. George House	b	43.0374	-88.0009
+Washington County Courthouse and Jail	b	43.4201	-88.183
+Waukesha Post Office	b	43.011	-88.2303
+Waukesha Pure Food Company	b	43.0046	-88.2388
+Waupun Post Office	b	43.6344	-88.7294
+Waupun Public Library	b	43.6325	-88.73
+Wauwatosa Arcade Building	b	43.0609	-88.0022
+Wauwatosa Cemetery Chapel	b	43.0637	-88.0098
+Wauwatosa Woman's Club Clubhouse	b	43.0523	-88.0069
+West Allis Post Office	b	43.0168	-88.0055
+West Bend Chicago and North Western Depot	b	43.425	-88.1809
+West Bend Post Office	b	43.4246	-88.1838
+West Bend Theater	b	43.4239	-88.1825
+Weyenberg Shoe Factory	b	43.4646	-88.8321
+White Limestone School	b	43.4983	-88.5462
+Widmer' s Cheese Cellars	b	43.5175	-88.453
+Willard Greenfield Farmstead	b	43.4645	-88.7025
+William F. Jahn Farmstead	b	43.2353	-88.0031
+William G. Mann House	b	43.007	-88.2347
+William I Cole House	b	43.778	-88.436
+William L. Kissel House	b	43.3164	-88.3771
+William P. Sloan House	b	43.0124	-88.2292
+William and Annie McDermott House	b	43.7758	-88.4387
+Williams Free Library	b	43.4558	-88.8368
+Willis Hopkins House	b	43.0342	-88.017
+Wing Park Golf Course	s	43.8529	-88.3397
+Winnebago Cheese Company	b	43.779	-88.4557
+Wisconsin Industrial School for Boys	b	43.0021	-88.2408
+Wisconsin Power and Light Berlin Power Plant	b	43.9695	-88.951
+Zion Congregational Church	b	43.691	-88.7959
+Zion Evangelical Lutheran Church	b	43.1016	-88.3532
+Zirbel, Hildebrandt Farmstead	b	43.4338	-88.4618

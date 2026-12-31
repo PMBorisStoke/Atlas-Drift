@@ -1,0 +1,36 @@
+Anadarko Downtown Historic District	d	35.0758	-98.2433
+Bridgeport Hill, Hydro OK 66 Segment	d	35.5427	-98.3806
+Darlington Agency Site	d	35.5753	-98.0092
+Fort Reno	d	35.5623	-98.0352
+McLain Rogers Park	d	35.5059	-98.9744
+New Cordell Courthouse Square Historic District	d	35.2916	-98.9897
+Anadarko Armory	b	35.0733	-98.2543
+Blaine County Courthouse	b	35.8462	-98.411
+Bridgeport Bridge	t	35.5419	-98.3203
+Broadway Hotel	b	35.6655	-98.8838
+Clinton Armory	b	35.507	-98.9757
+Cordell Carnegie Public Library	b	35.2926	-98.9897
+Crawford House	b	35.5195	-98.9764
+Cronkhite Ranch House	b	35.9365	-98.4534
+First Baptist Church (Colored)	b	35.0782	-98.2373
+First National Bank of Custer City	b	35.6653	-98.8838
+Fort Cobb Site	s	35.0962	-98.4169
+Gillespie Building	b	35.6308	-98.3172
+J. H. Wagner House	b	35.8497	-98.4145
+J. J. Pyeatt's General Store	b	35.6655	-98.8833
+Jesse Chisholm Grave Site	s	35.7267	-98.2915
+Noble Hotel	b	35.8449	-98.4128
+Owl Blacksmith Shop	b	35.5248	-98.71
+Provine Service Station	b	35.537	-98.574
+Public Water Trough	t	35.6311	-98.3154
+Randlett Park	s	35.0744	-98.2554
+Rock Island Passenger Station	b	35.077	-98.2397
+Rock Mary	s	35.4598	-98.4259
+Science Building	b	35.5354	-98.7064
+Thomas Community Building	b	35.7456	-98.7489
+Thompson Benton Ferguson House	b	35.8489	-98.4173
+United States Post Office Watonga	b	35.8455	-98.4132
+Washita County Courthouse	b	35.2909	-98.9899
+Watonga Armory	b	35.8441	-98.416
+Weatherford Armory	b	35.5252	-98.7102
+Y Service Station and Cafe	b	35.4825	-98.9801

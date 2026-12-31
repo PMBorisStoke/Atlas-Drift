@@ -1,0 +1,30 @@
+Berkley Square	d	36.1908	-115.149
+Camp Lee Canyon	d	36.3089	-115.6734
+El Cortez Hotel and Casino	d	36.1709	-115.1394
+John S. Park Historic District	d	36.1535	-115.146
+Las Vegas High School Historic District	d	36.1645	-115.1395
+Las Vegas High School Neighborhood Historic District	d	36.1631	-115.1405
+Railroad Cottage Historic District	d	36.1641	-115.1479
+Spanish Trail, Old,, Mormon Road Historic District	d	36.3142	-115.0074
+Woodlawn Cemetery	d	36.1875	-115.1286
+Clark Avenue Railroad Underpass	t	36.1772	-115.144
+Green Shack	b	36.1578	-115.1154
+Harrison's Guest House	b	36.1821	-115.1497
+Hidden Forest Cabin	b	36.6317	-115.2189
+Huntridge Theater	b	36.1579	-115.136
+Jay Dayton Smith House	b	36.161	-115.1449
+Kyle Ranch	b	36.2047	-115.1399
+LULAC Multi-Purpose Senior Center	b	36.1686	-115.1295
+Las Vegas Grammar School	b	36.1813	-115.1462
+Las Vegas Grammar School	b	36.1647	-115.1475
+Las Vegas High School Academic Building and Gymnasium	b	36.1654	-115.1397
+Las Vegas Mormon Fort	b	36.1803	-115.1333
+Leroy and Carrie Christensen House	b	36.1873	-115.1487
+Little Church of the West	b	36.0916	-115.1742
+Morelli House	b	36.1669	-115.1388
+Mormon Well Spring	s	36.6441	-115.0967
+Moulin Rouge Hotel	b	36.1777	-115.1526
+The "Welcome to Fabulous Las Vegas" Sign	o	36.0835	-115.1735
+Tule Springs Ranch	b	36.3209	-115.2683
+U.S. Post Office and Courthouse	b	36.1728	-115.1413
+Washington School	b	36.1954	-115.1321

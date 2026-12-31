@@ -1,0 +1,75 @@
+Fort Concho Officers’ Quarters 7	B	31.4536	-100.4288
+Angelo Heights Historic District	d	31.4558	-100.4568
+Aztec Cleaners and Laundry Building	b	31.461	-100.4383
+Building at 113, 119 East Concho	b	31.4607	-100.4328
+C. A. Broome House	b	31.4587	-100.4457
+C. C. Walsh House	b	31.4601	-100.452
+Clayton House	b	31.4504	-100.4436
+Coke County Jail	b	31.8947	-100.4886
+Collyns House	b	31.4662	-100.451
+Develin House	b	31.452	-100.4437
+Dr. Herbert A. Wardlaw House	b	31.4591	-100.4423
+Dr. M. M. Woodward House	b	31.485	-100.4528
+Eckert House	b	31.4678	-100.4386
+Emmanuel Episcopal Church	b	31.4624	-100.4411
+Eola School	b	31.4024	-100.0891
+First Presbyterian Church	b	31.4643	-100.442
+Frederick Beck Farm	b	31.4623	-100.4179
+Freeze Building	b	31.4595	-100.4385
+Greater St. Paul AME Church	b	31.4654	-100.4428
+Hagelstein Commercial Building	b	31.4549	-100.4342
+Harris Drug Store	b	31.4617	-100.436
+Hilton Hotel	b	31.4623	-100.4343
+Holcomb, Blanton Print Shop	b	31.4626	-100.4377
+House at 1017 South David	b	31.4513	-100.4436
+House at 123 Allen	b	31.459	-100.4316
+House at 1325 South David	b	31.4477	-100.4438
+House at 140 Allen	b	31.4591	-100.4311
+House at 1621 North Chadbourne	b	31.4771	-100.4466
+House at 221 North Magdalen	b	31.4678	-100.4355
+House at 405 Preusser	b	31.4663	-100.43
+House at 419 West Avenue C	b	31.4542	-100.4412
+House at 421 West Twohig	b	31.4585	-100.444
+House at 427 West Twohig	b	31.4584	-100.4444
+House at 521 West Highland Boulevard	b	31.4605	-100.4429
+House at 715 Austin	b	31.4538	-100.4449
+House at 731 Preusser	b	31.4663	-100.4245
+Household Furniture Co.	b	31.4615	-100.4347
+Iglesia Santa Maria	b	31.4426	-100.4349
+Irion County Courthouse	b	31.2799	-100.7946
+J. B. Blakeney House	b	31.4589	-100.4448
+J. J. Rackley Building	b	31.4617	-100.4358
+J. T. and Minnie McClelland House	b	31.4515	-100.4453
+J. Thiele Building	b	31.5986	-100.1836
+John C. Westbrook House	b	31.4548	-100.4384
+John and Anton Willeke House	b	31.4651	-100.4215
+John, Jr. Willeke House	b	31.4653	-100.4209
+John, Sr. Willeke House	b	31.4653	-100.4218
+Lone Wolf Crossing Bridge	t	31.4461	-100.4255
+Mason, Hughes House	b	31.4575	-100.4526
+Masonic Lodge 570	b	31.4623	-100.4341
+Monogram Square	b	31.458	-100.4414
+Montgomery Ward Building	b	31.4628	-100.4373
+Municipal Swimming Pool	b	31.4569	-100.4334
+Murrah House	b	31.4604	-100.4404
+O. C. Fisher Federal Building	b	31.4615	-100.4345
+Oakes Hotel Building	b	31.4612	-100.4337
+Princess Ice Cream Co.	b	31.4609	-100.4408
+R. A. Hall House	b	31.4597	-100.4404
+R. Wilbur Brown House	b	31.4597	-100.4526
+Roosevelt Hotel	b	31.4654	-100.4376
+S. L. Henderson House	b	31.4484	-100.4476
+San Angelo City Hall	b	31.4649	-100.4396
+San Angelo National Bank Building	b	31.461	-100.4362
+San Angelo National Bank, Johnson and Taylor, and Schwartz and Raas Buildings	b	31.4606	-100.4345
+San Angelo Telephone Company Building	b	31.4615	-100.4366
+Santa Fe Passenger Depot	b	31.4539	-100.4351
+Santa Fe Railway Freight Depot	b	31.4547	-100.4342
+Shepperson House	b	31.467	-100.4262
+Sterling City Gulf, Colorado & Santa Fe Railway Passenger Depot	b	31.8424	-100.9845
+Texas Highway Department Building, Warehouse and Motor Vehicle Division	b	31.4451	-100.4191
+Tom Green County Courthouse	b	31.4629	-100.4392
+Tom Green County Jail	b	31.4633	-100.4398
+Twin Mountain Fence Company	b	31.4124	-100.5431
+West Texas Utilities Office	b	31.4626	-100.4358
+William Schneemann House	b	31.4671	-100.4249

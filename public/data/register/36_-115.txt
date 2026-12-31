@@ -1,0 +1,11 @@
+Hoover Dam	T	36.0172	-114.7363
+Boulder Dam Park Museum	b	36.5315	-114.4408
+Desert Valley Museum	b	36.8041	-114.0688
+LDS Moapa Stake Office Building	b	36.5403	-114.4444
+Mesquite High School Gymnasium	b	36.8051	-114.0557
+Overton Gymnasium	b	36.542	-114.4479
+Parley Hunt House	b	36.7757	-114.1173
+Sand Hollow Wash Bridge	t	36.8279	-114.0005
+Spanish Trail, Old,, Mormon Road Historic District	s	36.6809	-114.518
+St. Thomas Memorial Cemetery	s	36.5207	-114.4358
+Thomas Leavitt House	b	36.7709	-114.1278

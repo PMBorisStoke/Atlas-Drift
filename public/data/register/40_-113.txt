@@ -1,0 +1,39 @@
+Bingham Canyon Open Pit Copper Mine	S	40.5161	-112.1444
+Copperton Historic District	d	40.566	-112.1
+Magna Commercial Downtown Historic District	d	40.7116	-112.1064
+Tooele City Downtown Historic District	d	40.5316	-112.2997
+Alex and Mary Alice Johnson House	b	40.5997	-112.4639
+Anderson, Clark Farmstead	b	40.6027	-112.4777
+Benson Mill	b	40.6508	-112.2972
+Black Rock Site	s	40.7251	-112.2279
+Camp Floyd Site	s	40.2572	-112.1047
+Cedar Fort School	b	40.3269	-112.1061
+Clover Ward LDS Meetinghouse	b	40.3392	-112.4613
+Copperton Community Methodist Church	b	40.5733	-112.0969
+Davis, David E. House	b	40.3366	-112.44
+Empress Theatre	b	40.711	-112.1084
+Fairfield District School	b	40.2615	-112.0907
+Fielding Garr Ranch	b	40.9254	-112.1673
+Grantsville First Ward Meetinghouse	b	40.6019	-112.4732
+Grantsville School and Meetinghouse	b	40.6021	-112.4737
+Hilda Erickson House	b	40.5996	-112.4717
+Iosepa Settlement Cemetery	s	40.5402	-112.7333
+James and Penninah Wrathall House	b	40.6001	-112.4701
+John C. Sharp House	b	40.0878	-112.4348
+John T. Rich House	b	40.6018	-112.4724
+Johnson Hall, Deseret Mercantile Building	b	40.6	-112.4644
+Lawrence Brothers and Company Store	b	40.3712	-112.2572
+Lincoln Highway Bridge	s	40.1827	-112.9239
+Magna Community Baptist Church	b	40.7073	-112.1043
+Ophir Town Hall	b	40.3701	-112.2537
+Peter Clegg House	b	40.5303	-112.296
+Reddick Hotel-Ophir LDS Meetinghouse	b	40.3696	-112.2552
+Stagecoach Inn	b	40.2613	-112.0935
+Stockton Jail	b	40.4538	-112.3638
+Stockton School	b	40.4515	-112.3599
+The Kirk Hotel	b	40.5304	-112.3003
+Thomas N. Taylor House	b	40.2238	-112.9595
+Tooele Carnegie Library	b	40.531	-112.2974
+Tooele County Courthouse and City Hall	b	40.5309	-112.2977
+Tooele Valley Railroad Complex	b	40.5311	-112.2888
+Utah Copper Company Mine Superintendent's House	b	40.5655	-112.0988

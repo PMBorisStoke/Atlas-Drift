@@ -1,0 +1,3 @@
+Atascosa County Courthouse	b	28.9198	-98.546
+Frederick and Sallie Lyons House	b	28.9662	-98.4871
+Live Oak County Jail	b	28.4489	-98.1013

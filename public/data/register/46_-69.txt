@@ -1,0 +1,14 @@
+Larsson, Noak Historic District	d	46.9472	-68.1021
+Anders and Johanna Olsson Farm	b	46.9716	-68.1746
+Benjamin C. Wilder House	b	46.7888	-68.1559
+Former Town Office and Jail	b	46.0096	-68.2704
+Gray Memorial United Methodist Church and Parsonage	b	46.8603	-68.0167
+Gustaf Adolph Lutheran Church	b	46.9387	-68.1201
+Island Falls Opera House	b	46.0087	-68.2697
+Nicholas P. Clase House	b	46.9417	-68.1222
+Oakfield Station	b	46.0979	-68.1553
+Pehr J. Jacobson House	b	46.954	-68.1414
+Presque Isle National Bank	b	46.6804	-68.015
+Timmerhuset	b	46.9528	-68.1448
+US Post Office, Presque Isle Main	b	46.6814	-68.0182
+William Sewall House	b	46.0082	-68.2692

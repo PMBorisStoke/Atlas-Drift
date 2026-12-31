@@ -1,0 +1,58 @@
+Bayfield Historic District	d	46.8129	-90.8168
+Chapple and MacArthur Avenues Residential Historic District	d	46.5815	-90.8867
+East Third Street Residential Historic District	d	46.6751	-90.8903
+Fifield Place Historic District	d	46.5934	-90.8838
+Montreal Company Location Historic District	d	46.427	-90.2295
+Shaw Point Historic District	d	46.9635	-90.9381
+West Second Street Historic District	d	46.5904	-90.8856
+ANTELOPE (schooner-barge) Shipwreck	s	46.7818	-90.4565
+Annala Round Barn	b	46.418	-90.1615
+Ashland County Courthouse	b	46.591	-90.8854
+Ashland Harbor Breakwater Light	t	46.6281	-90.8704
+Bank of Washburn	b	46.6734	-90.8915
+Bass Island Brownstone Company Quarry	s	46.8322	-90.7558
+Bass Island Brownstone Company Quarry	s	46.8315	-90.7546
+Bayfield County Courthouse	b	46.677	-90.8931
+Bayfield Fish Hatchery	b	46.7861	-90.8637
+Beaser School	b	46.5811	-90.8939
+Booth Cooperage	b	46.8125	-90.8127
+Chicago and Northwestern Railroad Depot	b	46.4557	-90.1703
+Christ Episcopal Church	b	46.8127	-90.8187
+Coole Park Manor	b	46.7655	-90.7836
+Copper Falls State Park	s	46.3795	-90.6447
+Copper Peak	s	46.5986	-90.088
+Ellis School	b	46.5941	-90.8728
+Frank, Jr. Boutin House	b	46.8139	-90.8138
+Glidden State Bank	b	46.1375	-90.5745
+Gogebic County Courthouse	b	46.4822	-90.0532
+Hokenson Fishing Dock	b	46.9465	-90.8916
+Ironwood Carnegie Library	b	46.4553	-90.1675
+Ironwood City Hall	b	46.4544	-90.1662
+Ironwood Theatre Complex	b	46.454	-90.1695
+La Pointe Indian Cemetery	s	46.7722	-90.7822
+La Pointe Light Station	b	46.7785	-90.7894
+Lewis C. and Caroline Wilmarth House	b	46.5853	-90.8872
+MARQUETTE (shipwreck)	s	46.8338	-90.4299
+Main Street, Black River Bridge	t	46.4737	-90.0015
+Manitou Camp	b	46.9554	-90.6766
+Marion Park Pavilion	b	46.1318	-90.5901
+Mellen City Hall	b	46.3272	-90.6598
+Memorial Building	b	46.4556	-90.1659
+Memorial Hall	b	46.5797	-90.8737
+Old Ashland Post Office	b	46.5888	-90.8896
+Old Bayfield County Courthouse	b	46.8129	-90.8204
+Old Iron County Courthouse	b	46.4478	-90.1833
+Plummer Mine Headframe	t	46.4068	-90.2921
+Pureair Sanatorium	b	46.791	-90.8475
+Security Savings Bank	b	46.5904	-90.885
+Sevona Cabin	b	46.9635	-90.9373
+Shaw Farm	b	46.963	-90.9344
+Solomon S. Curry House	b	46.4558	-90.1617
+Soo Line Depot	b	46.5888	-90.8842
+Springstead	b	46.0213	-90.1241
+Union Depot	b	46.5856	-90.889
+Wakefield Hall	b	46.5806	-90.8737
+Washburn Public Library	b	46.6727	-90.8953
+West Bay Club	b	46.9723	-90.9768
+Wheeler Hall, Northland College	b	46.5805	-90.8744
+Wilmarth School	b	46.5836	-90.8803

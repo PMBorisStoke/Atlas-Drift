@@ -1,0 +1,91 @@
+Lincoln Boyhood National Memorial	D	38.1198	-86.9974
+West Baden Springs Hotel	B	38.5679	-86.6187
+Bedford Courthouse Square Historic District	d	38.8621	-86.484
+Bedford Northside Residential Historic District	d	38.8632	-86.4899
+Blue River Quaker Settlement Rural Historic District	d	38.6378	-86.0596
+Brandenburg Commercial District	d	38.0032	-86.1695
+Brownstown Courthouse Square Historic District	d	38.8792	-86.0417
+Corydon Historic District	d	38.2125	-86.123
+Corydon Historic District	d	38.2126	-86.1237
+Evangelische Lutherische Emanuels Kirche	d	38.4665	-86.823
+Ferdinand Historic District	d	38.223	-86.8628
+French Lick Springs Hotel	d	38.5552	-86.6217
+Helton, Mayo Farm	d	38.8867	-86.4516
+Huntingburg Commercial Historic District	d	38.2959	-86.9548
+Jasper Downtown Historic District	d	38.3918	-86.9304
+Jenkins Place	d	38.657	-86.4479
+Loogootee Commercial Historic District	d	38.6784	-86.9153
+Mitchell Downtown Historic District	d	38.7339	-86.4744
+Orleans Historic District	d	38.6631	-86.4541
+Otis Park and Golf Course	d	38.8591	-86.4566
+Paoli Historic District	d	38.5573	-86.468
+Salem Downtown Historic District	d	38.6064	-86.0993
+Shoals Historic District	d	38.6667	-86.791
+St. Ferdinand Parish Historic District	d	38.2235	-86.8606
+Zahn Historic District	d	38.8585	-86.4826
+Beck's Mill	b	38.538	-86.155
+Beck's Mill Bridge	t	38.5372	-86.1544
+Bedford Southern Indiana Railroad Passenger Depot	b	38.863	-86.4845
+Blue River Friends Hicksite Meeting House and Cemetery	b	38.6202	-86.0717
+C. S. Norton Mansion	b	38.8624	-86.491
+Campbell-Gill House	b	38.4861	-86.0186
+Carr High School	b	38.8399	-86.2235
+Cavanaugh Bridge	t	38.7635	-86.1365
+Convent Immaculate Conception Historic District	b	38.2239	-86.8512
+Corydon Battle Site	s	38.2004	-86.1293
+Dixie Garage	b	38.5635	-86.6143
+Dr. Alois Wollenmann House	b	38.2254	-86.8611
+Dubois County Courthouse	b	38.3915	-86.9311
+Edward Yeakel House	b	38.0023	-86.1687
+First Baptist Church	b	38.6069	-86.0993
+First Baptist Church	b	38.5636	-86.6127
+Frank Wheeler Hotel	b	38.9735	-86.1337
+French Lick Methodist Episcopal Church	b	38.5483	-86.6206
+Goff-Baskett House	b	38.006	-86.1769
+Gramelspacher-Gutzweiler House	b	38.3951	-86.9311
+Green Hill Cemetery	s	38.8573	-86.4865
+Hay-Morrison House	b	38.6053	-86.0972
+Homestead Hotel	b	38.5667	-86.6137
+Huffman Mill Covered Bridge	t	38.1039	-86.7769
+Huntingburg Town Hall and Fire Engine House	b	38.295	-86.957
+Indiana Desk Company	b	38.3962	-86.9277
+Indiana Limestone Company Building	b	38.8752	-86.4834
+Jackson County Courthouse	b	38.8804	-86.0413
+Jasper High School Gymnasium	b	38.3919	-86.934
+John Opel House	b	38.369	-86.9064
+Jones-Willis House	b	38.0019	-86.1697
+Joseph Jackson Hotel	b	38.8442	-86.0978
+Kintner House Hotel	b	38.2104	-86.1262
+Kintner-McGrain House	b	38.2181	-86.1257
+Louis H. Sturm Hardware Store	b	38.3908	-86.9304
+Lynd School	b	38.5672	-86.3229
+Madden School	b	38.8726	-86.4697
+Martin County Courthouse	b	38.6698	-86.7975
+Meade County Clerk Office-Rankin House	b	38.0037	-86.1667
+Meade County Jail	b	38.0046	-86.168
+Medora Covered Bridge	t	38.8184	-86.1469
+Mitchell Opera House	b	38.7344	-86.4742
+Newberry Friends Meeting House	b	38.5651	-86.5009
+Old Clifty Church	b	38.9767	-86.7611
+Old Union Church and Cemetery	b	38.5489	-86.9562
+Orange County Courthouse	b	38.5564	-86.4685
+Oxford Hotel	b	38.5678	-86.6143
+Richardson House	b	38.005	-86.1771
+Richland, Plummer Creek Covered Bridge	t	38.9929	-86.9379
+Rickenbaugh House	b	38.1883	-86.6123
+Scotland Hotel	b	38.9131	-86.9038
+Shields' Mill Covered Bridge	t	38.9154	-86.0034
+Shiloh Meeting House and Cemetery	b	38.3982	-86.9824
+Shindler-Stetson House	b	38.6618	-86.4459
+St. Boniface Church	b	38.1114	-86.8355
+St. Joseph Catholic Church	b	38.3956	-86.9323
+St. Theresa Roman Catholic Church	b	38.0302	-86.4388
+The Maples Farm	b	38.5761	-86.5659
+Thomas Elwood Lindley House	b	38.557	-86.4863
+Thomas Newby Braxtan House	b	38.5579	-86.4681
+Washington County Courthouse	b	38.6056	-86.1007
+Washington County Jail and Sheriff's Residence	b	38.6049	-86.1004
+West Baden National Bank	b	38.5669	-86.6147
+William A. Ragsdale House	b	38.859	-86.46
+William Proctor House	b	38.3686	-86.3278
+Williams Bridge	t	38.7968	-86.6651

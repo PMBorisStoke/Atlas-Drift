@@ -1,0 +1,43 @@
+Broad View Ranch Historic District	d	43.276	-95.9008
+Duncan, Duitsman Farm Historic District	d	43.3933	-95.9358
+Grand Avenue Historic Commercial District	d	43.1446	-95.1455
+Gull Point State Park, Area A	d	43.3711	-95.1683
+Gull Point State Park, Area B	d	43.3729	-95.1624
+Iowa Lakeside Laboratory Historic District	d	43.3829	-95.1821
+Mini-Wakan State Park Historic District	d	43.5013	-95.101
+North Grand Avenue Residential Historic District	d	43.1521	-95.1456
+Pikes Point State Park Shelter and Steps	d	43.416	-95.162
+4-H Club Building, Murray County Fairgrounds	b	43.9825	-95.7562
+Adams-Higgins House	b	43.1501	-95.1456
+Antlers Hotel	b	43.4251	-95.102
+Avoca Public School	b	43.9471	-95.6476
+Carnegie Library	b	43.1797	-95.8542
+Chicago, Milwaukee, St. Paul, and Pacific Depot	b	43.8695	-95.6008
+Church of St. Adrian, Catholic	b	43.6329	-95.933
+Church of St. Kilian (Catholic)	b	43.7891	-95.8688
+Church of the Sacred Heart (Catholic)	b	43.7947	-95.3174
+Citizens' National Bank	b	43.6203	-95.5972
+Clay County Courthouse	b	43.1419	-95.1481
+Cottonwood County Courthouse	b	43.866	-95.1171
+Dinehart-Holt House	b	43.9849	-95.7549
+District No. 92 School	b	43.5662	-95.0355
+Dr. E. A. Kilbride Clinic	b	43.6234	-95.5996
+First National Bank	b	43.8637	-95.4996
+George D. Dayton House	b	43.6228	-95.5937
+George M. Moore Farmstead	b	43.5147	-95.0795
+Gerome Clark House	b	43.3307	-95.0679
+Hotel Thompson	b	43.6201	-95.5965
+Little Sioux River Bridge	t	43.1629	-95.1704
+Nobles County War Memorial Building	b	43.6217	-95.5956
+O'Brien County Courthouse	b	43.0868	-95.6275
+Okoboji Bridge	t	43.2608	-95.2298
+Osceola County Courthouse	b	43.4021	-95.7479
+Pillsbury Point State Park	t	43.3678	-95.1411
+Sioux City and St. Paul Railroad Section House	b	43.8457	-95.4663
+Slade Hotel	b	43.6371	-95.9331
+Spencer High School and Auditorium	b	43.1429	-95.1431
+Spirit Lake Massacre Log Cabin	b	43.3764	-95.1296
+Spirit Lake Public Library	b	43.4221	-95.1017
+Trappers Bay State Park Picnic Shelter	b	43.4537	-95.3347
+Worthington Armory and Community Building	b	43.6171	-95.5973
+Worthington Band Shell	t	43.6202	-95.6068

@@ -1,0 +1,2 @@
+Point Reyes Light Station	d	37.9986	-123.0168
+Farallone Islands	s	37.7566	-123.1028

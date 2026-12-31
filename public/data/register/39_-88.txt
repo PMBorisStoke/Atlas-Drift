@@ -1,0 +1,162 @@
+Eugene V. Debs House	B	39.4718	-87.4055
+West Union Bridge	T	39.8551	-87.3358
+Brazil Downtown Historic District	d	39.5233	-87.1272
+Bridgeton Historic District	d	39.6487	-87.1768
+Clinton Downtown Historic District	d	39.6595	-87.3986
+Collett Park	d	39.4943	-87.4062
+Collett Park Neighborhood Historic District	d	39.4964	-87.4058
+Country Club of Terre Haute	d	39.3913	-87.3833
+Farington's Grove Historic District	d	39.4575	-87.4105
+Highland Lawn Cemetery	d	39.48	-87.3449
+Linton Commercial Historic District	d	39.0342	-87.165
+Marshall Business Historic District	d	39.3927	-87.6953
+Meridian, Forest Historic District	d	39.5288	-87.1285
+Ohio Boulevard, Demming Park Historic District	d	39.4668	-87.361
+Palestine Commercial Historic District	d	39.0019	-87.6129
+Rea Park	d	39.424	-87.4022
+Rockville Historic District	d	39.7643	-87.2313
+Rocky Edge	d	39.394	-87.3886
+Saint Mary-of-the-Woods Historic District	d	39.5111	-87.4607
+Shakamak State Park Historic District	d	39.1763	-87.238
+Sullivan Courthouse Square Historic District	d	39.0953	-87.4079
+Tide Water Pumping Station	d	39.2548	-87.0562
+Turkey Run State Park	d	39.8936	-87.208
+Twelve Points Historic District	d	39.4921	-87.399
+Wabash Avenue, East Historic District	d	39.4663	-87.4073
+Wabash Avenue-East Historic District	d	39.4665	-87.407
+Wabash Avenue-West Historic District	d	39.4669	-87.4112
+Ajax Metal Company Plant	b	39.9658	-87.1349
+Allen Chapel African Methodist Episcopal Church	b	39.4598	-87.4143
+Aqueduct Bridge	t	39.3266	-87.1794
+Arch in the Town of Marshall	t	39.8476	-87.1876
+Archer House Hotel	b	39.391	-87.6944
+Asher Morton Farmstead	b	39.539	-87.6439
+Beeson Bridge	t	39.8597	-87.1969
+Bethany Congregational Church	b	39.467	-87.4459
+Big Rocky Fork Bridge	t	39.6756	-87.1017
+Billie Creek Bridge	t	39.7613	-87.2066
+Booker T. Washington School	b	39.4543	-87.398
+Bowsher Ford Bridge	t	39.9299	-87.3518
+Bridgeton Bridge	t	39.6494	-87.1762
+Building at 23, 27 S. Sixth Street	b	39.4658	-87.4101
+Building at 510, 516 Ohio Street	b	39.4658	-87.4108
+Building at 810 Wabash Avenue	b	39.4667	-87.4054
+Butternut Hill	b	39.4758	-87.352
+Carr's Hall	b	39.4644	-87.4127
+Catlin Bridge	t	39.7917	-87.2382
+Center Ridge Cemetery	s	39.0932	-87.4214
+Citizens' Trust Company Building	b	39.466	-87.4101
+Clay County Courthouse	b	39.5247	-87.1196
+Clay County Hospital	b	39.5288	-87.1117
+Condit House	b	39.4684	-87.4089
+Conley's Ford Bridge	t	39.6594	-87.1329
+Cox Ford Bridge	t	39.8853	-87.2237
+Crooks Bridge	t	39.7243	-87.1897
+Dr. Arthur W. Allen Home	b	39.0187	-87.7276
+Eaglefield Place	b	39.5473	-87.0154
+Edgar County Courthouse	b	39.6117	-87.6957
+Ehrmann Building	b	39.4667	-87.4032
+Elder-Pyle House	b	39.8043	-87.4951
+Eugene Covered Bridge	t	39.9691	-87.4732
+Feeder Dam Bridge	t	39.3359	-87.1135
+Fife Opera House	b	39.0023	-87.6132
+Fire Station No. 9	b	39.4475	-87.4054
+First Congregational Church	b	39.3935	-87.6968
+First Congregational Church	b	39.4657	-87.4091
+First National Bank	b	39.4664	-87.4108
+France Hotel	b	39.6111	-87.6935
+Frank Senour Round Barn	b	39.3353	-87.3195
+George Seybold House	b	39.8758	-87.0444
+Greenwood Elementary School	b	39.4407	-87.4157
+Harlan Hall	b	39.3895	-87.695
+Harry Evans Bridge	t	39.6621	-87.2944
+Henry Clay Moss House	b	39.6153	-87.6949
+Hill Crest Community Center	b	39.6737	-87.4069
+Hippodrome Theatre	b	39.4654	-87.4058
+House at 823 Ohio Street	b	39.4653	-87.4049
+Indiana Theatre	b	39.4653	-87.4073
+Jackson Bridge	t	39.8802	-87.2824
+Jeffers Bridge	t	39.3586	-87.1423
+Jeffries Ford Bridge	t	39.6302	-87.2084
+John B. Harper House	b	39.0022	-87.6113
+John W. Lewis House	b	39.3867	-87.6951
+Joseph Finney House	b	39.8598	-87.2717
+Kennedy-Hoffa House	b	39.4171	-87.076
+Lancelot C. Ewbank House	b	39.9232	-87.2158
+Leatherwood Station Bridge	t	39.8151	-87.2989
+Linton Public Library	b	39.0344	-87.1648
+Linton Township High School and Community Building	b	39.3084	-87.5121
+Lusk Home and Mill Site	s	39.8915	-87.1856
+Manly-McCann House	b	39.3869	-87.6965
+Mansfield Bridge	t	39.6756	-87.1017
+Mansfield Roller Mill	b	39.6769	-87.1017
+Markle House and Mill Site	b	39.5276	-87.3468
+Marshall Bridge	t	39.8835	-87.3263
+McAllister Bridge	t	39.7094	-87.1916
+Mecca Bridge	t	39.7291	-87.3249
+Melcher Bridge	t	39.7889	-87.335
+Merom Site and Fort Azatlan	s	39.0625	-87.5701
+Merom-Gill Township Carnegie Library	b	39.0566	-87.5649
+Mill Creek Bridge	t	39.9085	-87.3607
+Miller-Parrott Baking Company Building	b	39.4689	-87.3933
+Narrows Bridge	t	39.8911	-87.1853
+Neet Bridge	t	39.7018	-87.1983
+Nevins Bridge	t	39.6846	-87.2125
+New Goshen District No. 2 School	b	39.5823	-87.4625
+Newport Covered Bridge	t	39.8912	-87.4334
+Old Stone Arch Bridge	t	39.3702	-87.7581
+Old Stone Arch, National Road	t	39.387	-87.7083
+Paris Carnegie Public Library	b	39.6113	-87.6953
+Paris Elks Lodge No. 812 Building	b	39.6106	-87.6936
+Paris High School and Gymnasium	b	39.6088	-87.6955
+Paul Dresser Birthplace	b	39.4567	-87.4173
+Philip D., III Armour House	b	39.5851	-87.8185
+Phillips Bridge	t	39.7722	-87.3225
+Pine Grove Community Club	b	39.6896	-87.7238
+Portland Mills Bridge	t	39.8608	-87.0888
+Possom Bottom Covered Bridge	t	39.7972	-87.4535
+Richard Lieber Log Cabin	b	39.8845	-87.2068
+Robert L. Dulaney House	b	39.3955	-87.6979
+Rockville Chautauqua Pavilion	b	39.7597	-87.2351
+Roseville Bridge	t	39.6524	-87.2937
+Rush Creek Bridge	t	39.8988	-87.3147
+Sage-Robinson-Nagel House	b	39.452	-87.4101
+Salem Methodist Episcopal Church	b	39.732	-87.3993
+Shaw, Van Gilder House	b	39.6076	-87.6915
+Shelburn Interurban Depot, THI&E Interurban Depot	b	39.1778	-87.3942
+Sherman Building	b	39.0953	-87.4087
+Sim Smith Bridge	t	39.7734	-87.3312
+Spruce Street A. M. E. Church & Parsonage	b	39.4742	-87.3886
+Star Building	b	39.4653	-87.4097
+State Bank of Indiana, Branch of (Memorial Hall)	b	39.4697	-87.4148
+State Normal Library	b	39.4699	-87.4084
+State Sanitorium Bridge	t	39.7657	-87.1618
+Streibich Blacksmith Shop	b	39.7981	-87.9711
+Sullivan County Courthouse	b	39.095	-87.4079
+Sullivan County Poor Home	b	39.0974	-87.3826
+T.C. Steele Boyhood Home	b	39.8757	-87.0444
+Terminal Arcade	b	39.4667	-87.4048
+Terre Haute City Hall	b	39.466	-87.4157
+Terre Haute Fire Station No. 8	b	39.4689	-87.3885
+Terre Haute Masonic Temple	b	39.4692	-87.4061
+Terre Haute Post Office and Federal Building	b	39.4673	-87.4076
+Terre Haute YMCA Building	b	39.4642	-87.4097
+Thorpe Ford Bridge	t	39.6372	-87.2649
+US Post Office, Brazil	b	39.5238	-87.1259
+Union Christian College	b	39.051	-87.5647
+Vermillion County Courthouse	b	39.8846	-87.4094
+Vermillion County Jail and Sheriff's Residence	b	39.8576	-87.4063
+Vigo County Courthouse	b	39.466	-87.4146
+Vigo County Home for Dependent Children	b	39.4877	-87.3058
+W. H. York Round Barn	b	39.9443	-87.3957
+Wabash Avenue East Historic District	b	39.4675	-87.4063
+Wabash Township Graded School	b	39.725	-87.3319
+Wallace Covered Bridge	t	39.985	-87.1443
+Wesley Foundation Student Center	b	39.4701	-87.4067
+Wilkins Mill Bridge	t	39.8984	-87.233
+William B. & Laura Guthrie House	b	39.8728	-87.2337
+William E. and Carolyn Davis House	b	39.7664	-87.2286
+William Hill Polygonal Barn	b	39.8136	-87.2514
+Williams-Warren-Zimmerman House	b	39.4576	-87.4123
+Woodrow Wilson Junior High School	b	39.4639	-87.3799
+Zacke Cox Bridge	t	39.6953	-87.2858

@@ -1,0 +1,54 @@
+Buchanan Street Historic District	d	36.5705	-89.1964
+Bulls Gap Historic District	d	36.2538	-89.0876
+Dyersburg Courthouse Square Historic District	d	36.0313	-89.3851
+East Main Street and Exchange Street Historic District	d	36.4254	-89.0502
+Gordon, Oak Streets Historic District	d	36.0399	-89.3832
+Old Hickman Historic District	d	36.5726	-89.1953
+Railroad Park	d	36.4255	-89.0445
+Troy Avenue Historic District	d	36.0435	-89.3854
+Washington Avenue and Florida Avenue Historic District	d	36.4239	-89.0605
+Alexander McMillan House	b	36.0104	-89.767
+Ballard County Courthouse	b	36.9652	-89.0888
+Bank of Dyersburg	b	36.0327	-89.3853
+Bruce High School	b	36.0243	-89.377
+Caldwell Lustron House	b	36.4239	-89.0464
+Caldwell, Hopson House	b	36.3761	-89.4806
+Capitol Theatre	b	36.4253	-89.0567
+Carnegie Library	b	36.5715	-89.1858
+Caruthersville Water Tower	t	36.1944	-89.6583
+Charles and Bettie Birthright House	b	36.4507	-89.9676
+Cole-Boston House	b	36.1099	-89.2374
+Columbus-Belmont Civil War State Park	s	36.7675	-89.1076
+Confederate Memorial Gateway in Hickman	o	36.5585	-89.1778
+Confederate Monument	t	36.4205	-89.0474
+Deering Building	b	36.4258	-89.0568
+Delmo Community Center	b	36.3318	-89.825
+Dexter Gymnasium	b	36.7903	-89.9641
+Edward Moody King House	b	36.0344	-89.391
+Fulton County Courthouse	b	36.5717	-89.1941
+Henry Miller House	b	36.8892	-89.9258
+Houser House	b	36.4284	-89.0713
+Howardville School	b	36.5679	-89.6027
+Hunter, Dawson House	b	36.5985	-89.5232
+Illinois Central Railroad Station and Freight Depot	b	36.8727	-89.0119
+Jacob Swank House	b	36.922	-89.3709
+Latta House	b	36.042	-89.3851
+Lincoln School	b	36.8745	-89.6051
+Marshall Hotel	b	36.8759	-89.5886
+McCutchen Theatre	b	36.9235	-89.3496
+Missouri Pacific Depot	b	36.8475	-89.3578
+Moore House	b	36.9229	-89.3501
+Mt. Zion Colored Methodist Episcopal Church	b	36.4282	-89.0446
+Neville-Patterson-Lamkin House	b	36.7892	-89.0113
+Newbern Illinois Central Depot	b	36.1124	-89.2624
+Obion County Courthouse	b	36.4233	-89.0593
+Pleasant Hill Cemetery	s	36.0462	-89.4841
+Russell Hotel	b	36.9235	-89.349
+Sikeston St. Louis, Iron Mountain and Southern Railway Depot	b	36.8764	-89.5898
+Stoddard County Courthouse	b	36.8847	-89.9293
+Thomas Chapel C.M.E. Church	b	36.5716	-89.1891
+Thomas Leroy Bransford House	b	36.4316	-89.0491
+Trimble House	b	36.9711	-89.0887
+US Post Office	b	36.4228	-89.058
+Union City Armory	b	36.4263	-89.0606
+Union City, Mobile and Ohio Railroad Depot	b	36.4243	-89.0554

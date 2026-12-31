@@ -1,0 +1,95 @@
+Chief Plenty Coups (Alek, Chea, Ahoosh) House	S	45.4291	-108.5483
+Pictograph Cave	S	45.7373	-108.432
+Pompey's Pillar	S	45.9957	-108.0055
+Billings Historic District	d	45.7842	-108.4997
+Billings Old Town Historic District	d	45.7814	-108.5032
+Billings Townsite Historic District	d	45.7822	-108.5026
+Black Otter Trail	d	45.8012	-108.4937
+Cedarvale	d	45.0988	-108.2261
+Joliet Residential Historic District	d	45.4854	-108.9691
+Laurel Downtown Historic District	d	45.6721	-108.7722
+North Elevation Historic District	d	45.7897	-108.5194
+Pioneer Park	d	45.7876	-108.5257
+Riverside Park, Laurel	d	45.6538	-108.7555
+Abraham and Carrie Erb House	b	45.6699	-108.7763
+Acme Building	b	45.783	-108.5046
+Armour Cold Storage	b	45.7806	-108.5039
+Arnold Graf House	b	45.7972	-108.5326
+Austin North House	b	45.7864	-108.5121
+Babcock Theatre Building	b	45.7826	-108.5066
+Bad Pass Trail	s	45.0662	-108.2555
+Baker and Lovering Store	b	45.4849	-108.9702
+Baldwin Building	b	45.3919	-108.9078
+Billings Chamber of Commerce Building	b	45.7848	-108.506
+Billings Communal Mausoleum	b	45.7679	-108.5612
+Billings First Congregational Church	b	45.7845	-108.507
+Billings West Side School	b	45.7777	-108.5263
+Bluewater Creek Bridge	t	45.3697	-108.882
+Boothill Cemetery	s	45.8025	-108.4806
+Bridger Coal Company House	b	45.2961	-108.9175
+Bridger Opera House	b	45.2956	-108.9116
+Caroline Lockhart Ranch	b	45.138	-108.2406
+Carpenter Paper Company	b	45.7858	-108.4964
+Christian Yegen House	b	45.7739	-108.5106
+Corey House	b	45.2961	-108.9065
+Crystal Ice & Fuel Company	b	45.7856	-108.4978
+Dr. Carl Marcus House	b	45.2946	-108.9158
+Dr. Theodore J. Benson House	b	45.3923	-108.9095
+Dude Rancher Lodge	b	45.7845	-108.5094
+Electric Building	b	45.7845	-108.5067
+Ewing-Snell Ranch	b	45.0839	-108.2643
+Farmers Trading Company	b	45.2948	-108.9145
+Fire Hall	b	45.4846	-108.9702
+Fire House No. 2	b	45.7775	-108.504
+Forsman House	b	45.2931	-108.9089
+Francis Rahrer House	b	45.3932	-108.9117
+Frank Brooder House	b	45.394	-108.9109
+Fratt-Link House	b	45.7799	-108.5202
+Fromberg Concrete Arch Bridge	t	45.3919	-108.8949
+Fromberg High School	b	45.3931	-108.9122
+Fromberg Methodist, Episcopal Church	b	45.3927	-108.9097
+Fromberg Opera House	b	45.393	-108.9075
+Garfield School	b	45.7764	-108.5086
+Gebo Barn	b	45.3542	-108.906
+Gebo Cemetery	s	45.4034	-108.9237
+Glidden House	b	45.2963	-108.9068
+Glidden Mercantile	b	45.296	-108.9144
+Harold and Marion Ruth House	b	45.8059	-108.483
+Heatherington Boarding House	b	45.2961	-108.9121
+Hester E. Suydam Boarding House	b	45.3919	-108.9098
+House on Railroad Avenue	b	45.4861	-108.9707
+Huntley Bridge	t	45.9058	-108.3191
+Huntley Project Office	b	45.9502	-108.1449
+I. D. O'Donnell House	b	45.7804	-108.5181
+IOOF Hall and Fromberg Co-operative Mercantile Building	b	45.3919	-108.9093
+James F. Battin Federal Building (Courthouse & Federal Office Building)	b	45.7854	-108.5056
+John Blewett House	b	45.3916	-108.9022
+John Gibson House	b	45.392	-108.9106
+Joliet Bridge	t	45.4872	-108.9763
+Joliet High School	b	45.4875	-108.9737
+Kate Fratt Memorial Parochial School	b	45.7814	-108.5117
+L and L Building	b	45.7813	-108.5027
+Masonic Temple	b	45.7835	-108.5076
+McKinley Elementary School	b	45.7864	-108.5164
+McMullen Hall	b	45.7967	-108.5217
+Methodist Episcopal Church and Parsonage	b	45.2957	-108.9168
+Montana National Bank	b	45.7832	-108.5064
+Mossman Overpass	t	45.6845	-108.7148
+Northern Hotel	b	45.7821	-108.5053
+Northern Pacific Railroad Depot, Fromberg	b	45.392	-108.9064
+Nutting Rental	b	45.294	-108.9161
+Oliver Building	b	45.7815	-108.5038
+Parmly Billings Memorial Library	b	45.7806	-108.5057
+Peter Yegen House	b	45.7741	-108.5104
+Prescott Commons	b	45.7978	-108.5529
+Raymond Hough House	b	45.2931	-108.9158
+Rock Creek State Bank	b	45.4844	-108.9708
+Sage Creek Ranger Station	b	45.2088	-108.5582
+Samuel Greenblatt House	b	45.3919	-108.9102
+Southern Hotel	b	45.4846	-108.97
+Stoltz House	b	45.629	-108.9129
+T. W. Smith House	b	45.4887	-108.9634
+Tracy McCall House	b	45.3932	-108.9095
+US Post Office and Courthouse, Billings	b	45.7828	-108.5035
+United Methodist Episcopal Church	b	45.6304	-108.9151
+Wool Warehouse	b	45.2957	-108.9096

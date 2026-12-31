@@ -1,0 +1,79 @@
+Central Park, North Main Street Historic District	d	43.0683	-92.679
+Forestville Townsite, Meighan Store	d	43.6483	-92.2131
+Mayowood Historic District	d	43.9955	-92.5163
+Osage Commercial Historic District	d	43.2841	-92.8117
+Sherman Nursery Company Historic District	d	43.0658	-92.6885
+Whitewater Avenue Commercial Historic District	d	43.9722	-92.0694
+Wildwood Park Historic District	d	43.0636	-92.6935
+Wykoff Commercial Historic District	d	43.7071	-92.2685
+A. B. C. Dodd House	b	43.0653	-92.6685
+Allis Barn	b	43.7109	-92.0326
+Alvin Miller House	b	43.0679	-92.6846
+Arthur W. Wright House	b	43.67	-92.9774
+Bohemian Savings Bank	b	43.2181	-92.0908
+Booth Post No. 130, Grand Army of the Republic Hall	b	43.7041	-92.573
+Bridge No. 5722	t	43.688	-92.3903
+Bridge No. L4770	t	43.7399	-92.0942
+Cedar Valley Seminary	b	43.286	-92.8138
+Charles City Junior-Senior High School	b	43.0676	-92.6724
+Charles Henry Parr House	b	43.0731	-92.6821
+Charles Walter Hart House	b	43.0558	-92.6598
+Chatfield Public Library	b	43.8447	-92.1873
+Chickasaw County Courthouse	b	43.16	-92.3137
+Chickasaw Octagon House	b	43.0364	-92.4997
+Christoph Krause Farmstead	b	43.9586	-92.1383
+Coan House	b	43.9844	-92.2334
+Commercial House Hotel	b	43.6779	-92.3901
+Cook Farm	b	43.0308	-92.6449
+Cook-Hormel House	b	43.6711	-92.9941
+Cresco Opera House	b	43.3534	-92.1346
+Daniel Dayton House	b	43.5795	-92.0706
+Dr. Salsbury's Laboratories, Main Office and Production Laboratory Building	b	43.063	-92.679
+Ephraim Steffens House	b	43.6913	-92.3922
+Exchange State Bank	b	43.706	-92.5712
+Eyota Farmers Cooperative Creamery Association	b	43.9862	-92.2267
+Fillmore County Jail and Carriage House	b	43.6709	-92.0852
+First Lutheran Church	b	43.38	-92.9256
+First National Bank of Adams	b	43.5674	-92.7188
+First State Bank of LeRoy	b	43.5101	-92.5038
+Floyd County Court House	b	43.0656	-92.6817
+Francis H. Bartlett House	b	43.7058	-92.2684
+Freund Store	b	43.5053	-92.7695
+George H. Haven House	b	43.847	-92.1865
+Howard County Courthouse	b	43.3739	-92.1176
+James C. Fellows House	b	43.3679	-92.5524
+John Foley House	b	43.0645	-92.3137
+John G. Bush House	b	43.9748	-92.1364
+Kellow House	b	43.3757	-92.1213
+Lawrence Bridge	t	43.0829	-92.0525
+LeRoy Public Library	b	43.5113	-92.5038
+Lime Springs Mill Complex	b	43.465	-92.2795
+Lovell, Ellen, M., House	b	43.8466	-92.1859
+Lucius and Maria Clinton Lane House	b	43.0136	-92.673
+Main Street Bridge	t	43.0632	-92.6765
+Milo White House	b	43.8505	-92.1886
+Milwaukee Elevator	t	43.6691	-92.0794
+Mitchell County Courthouse	b	43.2825	-92.814
+Mitchell Powerhouse and Dam	t	43.3184	-92.8811
+Nathaniel Cobb and Lucetia Baily Deering House	b	43.2845	-92.8139
+Our Savior’s Lutheran Church	b	43.2886	-92.8087
+Paramount Theater	b	43.67	-92.9737
+Parsons Block and Hall	b	43.6874	-92.3911
+Pietenpol, Bernard H., Workshop and Garage	b	43.5881	-92.2885
+Pleasant Grove Masonic Lodge	b	43.8699	-92.3845
+Polygonal Barn, New Oregon Township	b	43.2255	-92.1275
+Preston Brewery	b	43.6739	-92.0776
+Preston Overlook	s	43.6735	-92.0741
+Saint Ansgar Public School	b	43.3773	-92.9234
+Samuel Thompson Dickson House	b	43.8432	-92.1911
+Spotts Round Barn	b	43.0611	-92.7268
+Spring Valley Carnegie Library	b	43.6867	-92.3908
+Spring Valley Mausoleum	b	43.6826	-92.3802
+Spring Valley Methodist Episcopal Church	b	43.688	-92.3932
+St. Charles City Bakery	b	43.9727	-92.0647
+Trinity Episcopal Church	b	43.97	-92.0662
+Tunnel Mill	b	43.7627	-92.3577
+Union Presbyterian Church	b	43.4797	-92.81
+Walnut Grove School	b	43.2296	-92.9197
+William Strong House	b	43.6602	-92.1588
+William Strong House	b	43.6927	-92.3953

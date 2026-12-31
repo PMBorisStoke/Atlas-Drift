@@ -1,0 +1,14 @@
+Boynton Street Historic District	d	44.9052	-66.9865
+Fort Sullivan	d	44.9077	-66.988
+McCurdy Smokehouse	d	44.8609	-66.9829
+West Quoddy Lifesaving Station	d	44.8177	-66.9657
+Boynton High School, Former	b	44.9054	-66.9901
+Central Congregational Church	b	44.9041	-66.9872
+Chaloner House	b	44.8617	-66.9845
+Daniel Young House	b	44.8609	-66.987
+Eastport Historic District	b	44.9046	-66.9846
+Jeremiah Fowler House	b	44.8604	-66.9866
+Lubec Channel Light Station	t	44.8421	-66.9767
+Peavey Memorial Library	b	44.9056	-66.9847
+Todd House	b	44.9116	-66.9852
+West Quoddy Head Light Station	t	44.8152	-66.9495

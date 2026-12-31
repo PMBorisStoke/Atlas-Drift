@@ -1,0 +1,46 @@
+East Side Downtown Historic District	d	42.8618	-112.4468
+Idaho State University Neighborhood Historic District	d	42.8665	-112.4385
+Lincoln, Johnson Avenues Residential Historic District	d	42.8586	-112.4558
+Old Town Residential Historic District	d	42.8591	-112.4514
+Pocatello Historic District	d	42.8624	-112.4516
+Pocatello Warehouse Historic District	d	42.8583	-112.4403
+Pocatello Westside Residential Historic District	d	42.8652	-112.4586
+Samaria Historic District	d	42.1138	-112.3351
+A. F. R. Building	b	42.8652	-112.4544
+American Falls East Shore Power Plants	b	42.776	-112.8751
+American Falls Reservoir Flooded Townsite	s	42.7949	-112.8655
+American Legion Malad Post 65	b	42.1114	-112.1441
+Bethany Deaconess Hospital	b	42.7839	-112.8489
+Bethel Baptist Church	b	42.8688	-112.4465
+Brady Memorial Chapel	b	42.8555	-112.4298
+Church of the Assumption	b	42.8699	-112.4469
+Co-Op Block and J. N. Ireland Bank	b	42.1864	-112.2457
+D. L., Sr. Evans Bungalow	b	42.19	-112.2456
+H. O. Harkness Stable Building	b	42.6558	-112.1925
+Idaho State University Administration Building	b	42.8619	-112.4336
+Jedd Jones House	b	42.1908	-112.2447
+John Hood House	b	42.8659	-112.4388
+L.D.S. Ward Building	b	42.6177	-112.015
+Lava High School Gymnasium	b	42.6165	-112.0152
+Malad Second Ward Tabernacle	b	42.1851	-112.2488
+McCammon State Bank Building	b	42.6538	-112.1946
+Oneida County Courthouse	b	42.1865	-112.2437
+Oneida Milling and Elevator Company Grain Elevator	t	42.7846	-112.8685
+Pocatello Carnegie Library	b	42.8606	-112.4532
+Pocatello Federal Building	b	42.8611	-112.4507
+Power County Courthouse	b	42.7829	-112.8495
+Quinn Apartments	b	42.8612	-112.4543
+Rice-Packard House	b	42.8631	-112.4568
+Richard and Winnie Warwas House	b	42.7814	-112.8539
+Riverside Inn	b	42.6199	-112.0086
+St. John's Episcopal Church	b	42.7822	-112.8521
+St. Joseph's Catholic Church	b	42.8628	-112.4571
+Standrod House	b	42.865	-112.4574
+Sullivan-Kinney House	b	42.8579	-112.4496
+Trinity Episcopal Church	b	42.863	-112.453
+United Presbyterian Church	b	42.1862	-112.2436
+Walter Sparks House	b	42.7818	-112.8504
+Whitestone Hotel	b	42.6196	-112.0094
+William A. Hyde House	b	42.8693	-112.445
+William Davie House	b	42.7811	-112.8547
+Woolley Apartments	b	42.8617	-112.4558

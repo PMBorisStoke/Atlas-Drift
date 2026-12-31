@@ -1,0 +1,12 @@
+Trevino, Uribe Rancho	B	27.0451	-99.4437
+Barrio Azteca Historic District	d	27.505	-99.4998
+Fort McIntosh	d	27.5099	-99.5228
+San Augustin de Laredo Historic District	d	27.5026	-99.506
+San Ygnacio Historic District	d	27.0469	-99.4442
+Corralitos Ranch	s	27.1197	-99.4309
+Hamilton Hotel	b	27.5067	-99.508
+Laredo US Post Office, Court House and Custom House	b	27.5065	-99.5072
+Pan-American Courts and Cafe	b	27.5293	-99.5038
+San Francisco Ranch	s	27.0582	-99.4354
+U.S. Inspection Station, Laredo, Texas	b	27.4997	-99.5067
+Webb County Courthouse	b	27.5074	-99.5058

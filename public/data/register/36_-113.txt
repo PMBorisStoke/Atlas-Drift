@@ -1,0 +1,35 @@
+El Tovar Hotel	B	36.0575	-112.1377
+Grand Canyon Lodge	D	36.1996	-112.0531
+Grand Canyon Park Operations Building	B	36.055	-112.1376
+Grand Canyon Power House	B	36.0557	-112.1407
+Grand Canyon Railroad Station	B	36.0561	-112.1371
+Grand Canyon Village Historic District	D	36.0561	-112.1397
+Grand Canyon Village Historic District	D	36.0563	-112.1404
+Mary Jane Colter Buildings (Hopi House, The Lookout, Hermit's Rest, and the Desert View Watchtower)	D	36.0584	-112.1784
+El Tovar Stables	d	36.0555	-112.1418
+Grand Canyon Inn and Campground	d	36.21	-112.061
+Pipe Spring National Monument	d	36.8619	-112.7306
+Pipe Spring National Monument Historic District	d	36.8631	-112.7401
+Water Reclamation Plant	d	36.0488	-112.1562
+Big House	b	36.9097	-112.7603
+Big Springs Lookout Tower	t	36.5934	-112.335
+Big Springs Ranger Station	b	36.6034	-112.3505
+Brow Monument	o	36.5909	-112.3992
+Buckey O'Neill Cabin	b	36.0572	-112.1412
+Cooper Ridge Lookout Tree	s	36.7466	-112.2189
+Corral Lake Lookout Tree	s	36.605	-112.267
+Dry Park Lookout Cabin and Storage Sheds	b	36.4525	-112.2383
+Fracas Lookout Tree	s	36.6608	-112.2718
+Grand Canyon North Rim Headquarters	b	36.215	-112.0626
+Hermits Rest Concession Building	b	36.0611	-112.2118
+Horace M. Albright Training Center	b	36.0511	-112.1354
+Jacob Lake Lookout Tower	t	36.6998	-112.2137
+Jacob Lake Ranger Station	b	36.7063	-112.2319
+Kane Ranch Headquarters	s	36.5473	-112.0039
+Little Mountain Lookout Tree	s	36.5896	-112.3589
+Ranger's Dormitory	b	36.0555	-112.1371
+Superintendent's Residence	b	36.0561	-112.1355
+Tater Point Lookout Tree	s	36.5395	-112.1022
+Telephone Hill Lookout Tree	s	36.5473	-112.1766
+Tipover Lookout Tree	s	36.3656	-112.1393
+Trans-Canyon Telephone Line, Grand Canyon National Park	t	36.1245	-112.0798

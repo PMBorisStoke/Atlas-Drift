@@ -1,0 +1,175 @@
+American Firebrick Company	d	47.5596	-117.2105
+Browne's Addition Historic District	d	47.6562	-117.4416
+City of Cheney Historic District	d	47.4887	-117.5766
+Corbin Park Historic District	d	47.685	-117.4194
+Desmet Avenue Warehouse Historic District	d	47.6676	-117.4097
+East Downtown Historic District	d	47.6595	-117.4163
+Felts Field Historic District	d	47.6807	-117.3209
+Fort George Wright Historic District	d	47.6792	-117.4755
+Hillyard Historic Business District	d	47.7044	-117.3648
+Hutton Settlement	d	47.7005	-117.2662
+Hutton Settlement District	d	47.7019	-117.2603
+Little Falls Hydroelectric Power Plant	d	47.8315	-117.9178
+Long Lake Hydroelectric Power Plant	d	47.8361	-117.8396
+Manito Park and Boulevard	d	47.6357	-117.4108
+Marycliff-Cliff Park Historic District	d	47.6462	-117.4206
+Millwood Historic District	d	47.6873	-117.2863
+Mission Avenue Historic District	d	47.6719	-117.4027
+Mount Saint Michael	d	47.7325	-117.3395
+Nettleton's Addition Historic District	d	47.6699	-117.4439
+Nine Mile Hydroelectric Power Plant Historic District	d	47.7758	-117.5458
+Ninth Avenue Historic District	d	47.6477	-117.4355
+Peaceful Valley Historic District	d	47.6592	-117.4358
+Rockwood Historic District	d	47.6391	-117.4008
+Tekoa Grain Company Elevator & Flathouse	d	47.2228	-117.1469
+Washington State Normal School at Cheney Historic District	d	47.4908	-117.5798
+West Downtown Historic Transportation Corridor	d	47.6562	-117.4277
+Alonzo and Louise Barnett House	b	47.6741	-117.4254
+American Legion Cenotaph – Riverside Park Cemetery	t	47.6623	-117.4636
+Amman	b	47.6568	-117.4347
+Atlas E Missile Site 9	s	47.796	-117.8301
+Bellevue House Bump Block Hawthorne Hotel	b	47.6543	-117.4239
+Benewah Milk Bottle	b	47.653	-117.4325
+Breslin	b	47.6488	-117.4159
+California Ranch	b	47.5579	-117.1949
+Cambern Dutch Shop Windmill	b	47.6451	-117.3899
+Campbell House	b	47.6568	-117.4469
+Canfield, George and Nellie. House	b	47.6692	-117.4569
+Central Schoolhouse (District No. 49)	b	47.7885	-117.7136
+Central Service Station	b	47.236	-117.3697
+Central Steam Heat Plant	b	47.6554	-117.4242
+Cheney Interurban Depot	b	47.488	-117.5749
+Cheney Odd Fellows Hall	b	47.4866	-117.5759
+City Ramp Garage	b	47.6568	-117.4193
+Clark Mansion	b	47.6551	-117.4452
+Clayton School	b	47.9957	-117.5658
+Clemmer Theater	b	47.657	-117.4251
+Coeur d'Alene Park	s	47.6537	-117.445
+Columbia Building	b	47.6563	-117.4208
+Commercial Block	b	47.6565	-117.4287
+Coolidge, Rising House	b	47.6471	-117.4327
+Corbet, Aspray House	b	47.6497	-117.4238
+Courthouse US Post Office and Custom House	b	47.6745	-117.406
+Courthouse and Federal Office Building	b	47.6585	-117.4258
+Cowley Park	s	47.6493	-117.4119
+Daniel C. and Anna Corbin House	b	47.6503	-117.4209
+Davenport Hotel	b	47.657	-117.4241
+David Lowe House	b	47.4877	-117.5782
+Dodd House	b	47.651	-117.3949
+Dodson Building	b	47.6578	-117.4156
+Dr. Charles and Elsie Thomas House	b	47.6699	-117.4588
+Dr. Hans & Rosaleen Moldenhauer House	b	47.6481	-117.4249
+Dr. Robert and Jessie Bell House	b	47.6491	-117.4251
+Dybdall Gristmill	b	47.3535	-117.5666
+Eben and Cynthia Palmer Farmstead	b	47.7378	-117.3154
+Edwin A. Smith House	b	47.6705	-117.4563
+Edwin H. Hanford House	b	47.1257	-117.2246
+Eldridge Building	b	47.6565	-117.432
+Empire State Building	b	47.6577	-117.4252
+Finch House	b	47.6573	-117.4478
+First Congregational Church of Spokane	b	47.6522	-117.4174
+Five Mile Prairie School	b	47.7386	-117.4556
+Fox Theater	b	47.6568	-117.4271
+Frank and Maude Tuell House	b	47.6366	-117.4185
+Franklin Elementary School	b	47.6408	-117.3715
+Frequency Changing Station	b	47.6516	-117.3883
+Fuller, W. P., and Company Warehouse	b	47.6674	-117.4086
+Garland Theater	b	47.6937	-117.4256
+George and Blanche Christiansen House	b	47.6361	-117.3903
+Germond Block	b	47.6593	-117.4258
+Glover House	b	47.6482	-117.4169
+Grace Baptist Church	b	47.6651	-117.4353
+Gus and Florence Ehrenberg House	b	47.6453	-117.3745
+Gustav Meese Building	b	47.6697	-117.438
+Hallett House	b	47.5731	-117.6748
+Ham-McEachern House	b	47.2829	-117.1577
+Harry and Catherine Bleeker House	b	47.673	-117.4465
+Harvey and Mary Bauer House	b	47.6576	-117.4245
+Hill, Hilscher House	b	47.641	-117.4326
+Hillyard High School	b	47.7063	-117.3688
+Holley-Mason Building	b	47.6551	-117.4209
+Holy Names Academy Building	b	47.6687	-117.3923
+Hotel Collins	b	47.6542	-117.4223
+Hotel Upton	b	47.6475	-117.4327
+Hutton Building	b	47.6569	-117.4176
+Italian Rock Ovens	t	47.4492	-117.5953
+J. C. Barron Flour Mill	b	47.1302	-117.2419
+J. W. Binkley House	b	47.6502	-117.4359
+James and Corinne Williams House	b	47.6376	-117.43
+John A. Finch Memorial Nurses Home	b	47.6657	-117.4554
+John A. Finch School	b	47.6916	-117.4529
+John R. Rogers High School	b	47.7002	-117.386
+John and Mary Ralston House	b	47.6715	-117.4481
+Kemp & Hebert Building	b	47.6596	-117.4184
+Kenneth and Edna Brooks House	b	47.6465	-117.4219
+Kiesow-Gentsch House	b	47.6339	-117.4216
+Knickerbocker	b	47.6513	-117.4205
+Knight House	b	47.6743	-117.4457
+Koerner House	b	47.6387	-117.3709
+Latah School	b	47.2835	-117.1564
+Lawrence and Lydia Weaver House	b	47.6412	-117.4197
+Levesque-Majer House	b	47.6387	-117.4345
+Levi and May Arkwright Hutton House	b	47.6398	-117.3788
+Lewis & Clark High School	b	47.652	-117.4202
+Lewis and Clark High School	b	47.643	-117.4202
+Littlebrook	b	47.8098	-117.4091
+Louise Chandler Anderson House	b	47.6275	-117.4071
+Luther P. and Jane Marie Turner House	b	47.6795	-117.3732
+Marshall Bridge	t	47.5667	-117.4933
+Mary Queen of Heaven Roman Catholic Church	b	47.3024	-117.976
+Masonic Hall	b	47.0901	-117.0455
+Masonic Temple	b	47.6578	-117.4301
+Max Steinke Barn	b	47.1155	-117.6748
+McKinley School	b	47.6586	-117.3817
+McMillen-Dyar House	b	47.6439	-117.403
+Miller Block	b	47.6576	-117.4239
+Monroe Street Bridge	t	47.661	-117.4266
+Montvale Block	b	47.6565	-117.4264
+Mount Spokane Vista House	b	47.9237	-117.1122
+Muzzy, Shine House	b	47.6713	-117.4325
+Natatorium Carousel	o	47.6608	-117.4204
+Oakesdale City Hall	b	47.1281	-117.2423
+Opportunity Township Hall	b	47.657	-117.2418
+Otis Hotel	b	47.6566	-117.4283
+Parkade	b	47.6587	-117.4205
+Peyton Building and Peyton Annex	b	47.6595	-117.4244
+Pleasant View School II	b	47.6906	-117.0024
+R. C. McCroskey House	b	47.0127	-117.1431
+Ralston and Sarah Wilbur House	b	47.6405	-117.3727
+Review Building	b	47.6577	-117.4263
+Richardson, Jackson House	s	47.67	-117.459
+Ridpath Hotel	b	47.657	-117.42
+Robinwood Aparments	b	47.6491	-117.416
+Roosevelt Apartments	b	47.6495	-117.4175
+Roosevelt Hall	b	47.5716	-117.6971
+Rosalia Railroad Bridge	t	47.2208	-117.3576
+Rosebush House	b	47.6873	-117.2849
+Royal Riblet House	b	47.6977	-117.2501
+Salvation Army Building	b	47.6588	-117.4158
+San Marco	b	47.6575	-117.4309
+Schade Brewery	b	47.6609	-117.4025
+Sears, Roebuck Department Store	b	47.6594	-117.4253
+Seehorn, Lang Building	b	47.6554	-117.4248
+Spokane & Inland Empire Railroad Car Facility	b	47.6607	-117.3971
+Spokane City Hall Building	b	47.6597	-117.4226
+Spokane Club Building, Legion Building	b	47.6583	-117.4177
+Spokane County Courthouse	b	47.665	-117.4289
+Spokane Fire Station No. 3	b	47.6691	-117.4269
+Spokane Flour Mill	b	47.6624	-117.4214
+Spokane Public Library	b	47.6783	-117.4263
+Spokane Public Library	b	47.6566	-117.3749
+Spokane Public Library	b	47.6721	-117.4016
+Spokane Public Library	b	47.6567	-117.4327
+Spokane River Bridge at Long Lake Dam	t	47.8386	-117.8523
+Spokane Sash and Door Company Flats	b	47.6664	-117.4322
+Steptoe Battlefield Site	s	47.2295	-117.365
+Sunset Boulevard Bridge	t	47.6498	-117.4478
+Sutton Barn	b	47.4857	-117.5887
+The Globe Hotel	b	47.6594	-117.4107
+Victor & Jean Piollet House	b	47.6431	-117.4215
+Washington Street Bridge	t	47.6633	-117.4179
+West Valley High School	b	47.6814	-117.2852
+Whitten Block	b	47.6576	-117.4237
+William O. and Stella M. Seligman House	b	47.6343	-117.4073
+William and Ella Warner House	b	47.6301	-117.407
+William and Margaret Solby House	b	47.6388	-117.3913

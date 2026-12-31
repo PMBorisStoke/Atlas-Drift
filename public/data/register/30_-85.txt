@@ -1,0 +1,125 @@
+Fort San Marcos de Apalache	S	30.1553	-84.2102
+San Luis de Apalache	S	30.452	-84.3194
+Bainbridge Commercial Historic District	d	30.9064	-84.5759
+Bainbridge Residential Historic District	d	30.9053	-84.5734
+Billingsley Farm	d	30.5174	-84.0851
+Box Hall Plantation	d	30.83	-84.0163
+Brinson Family Historic District	d	30.9769	-84.7373
+Cairo Commercial Historic District	d	30.8777	-84.2088
+Calhoun Street Historic District	d	30.4472	-84.279
+Chaires Community Historic District	d	30.4373	-84.1183
+Chattahoochee Historic District	d	30.7001	-84.8446
+Dickey, Birdsong Plantation	d	30.6988	-84.1918
+Greenwood Plantation	d	30.8555	-84.0155
+Killearn Plantation Archeological and Historic District	d	30.5282	-84.2555
+Lloyd Historic District	d	30.4795	-84.0214
+Lloyd Historic District	d	30.4796	-84.0227
+Los Robles Historic District	d	30.4617	-84.2753
+Magnolia Heights Historic District	d	30.4421	-84.2681
+Melrose and Sinkola Plantations	d	30.793	-84.0546
+Park Avenue Historic District	d	30.4435	-84.2806
+Pebble Hill Plantation	d	30.775	-84.0857
+Quincy Historic District	d	30.592	-84.5749
+Roberts Farm Historic and Archeological District	d	30.5356	-84.1564
+Smoky Hollow Historic District	d	30.4366	-84.272
+Tall Timbers Plantation	d	30.6619	-84.2279
+Tallahassee Historic District Zones I And II	d	30.4465	-84.2794
+Wakulla Springs Archeological and Historic District	d	30.2325	-84.2766
+Allen Mercantile Company	b	30.8757	-84.4316
+Averitt, Winchester House	b	30.5928	-84.0418
+Bannerman Plantation	b	30.6488	-84.2835
+Bellevue	b	30.4126	-84.3447
+Blackwood, Harwood Plantations Cemetery	s	30.4871	-84.3501
+Bo Lynn's Grocery	b	30.1551	-84.2039
+Bradley's Country Store Complex	b	30.5966	-84.116
+Brokaw-McDougall House	b	30.4459	-84.2763
+Camp House	b	30.4722	-84.2539
+Carnegie Library	b	30.4278	-84.2862
+Caroline Brevard Grammar School	b	30.436	-84.279
+Cascades Park	s	30.4363	-84.2764
+Covington House	b	30.4619	-84.2749
+Curry Hill Plantation	b	30.8873	-84.4701
+D. B. Anderson and Company Building	b	30.9749	-84.0539
+David S. Walker Library	b	30.4417	-84.2801
+Decatur County Courthouse	b	30.9069	-84.5768
+Dennis, Coxetter House	b	30.4784	-84.023
+Dezell House	b	30.567	-84.7438
+Dr. Malcolm Nicholson Farmhouse	b	30.6111	-84.4705
+E. B. Shelfer House	b	30.5905	-84.5753
+E. C. Love House	b	30.5908	-84.5791
+Ebenezer African Methodist Episcopal Church and School	b	30.8846	-84.3292
+Evergreen Congregational Church and School	b	30.728	-84.1368
+Exchange Bank Building	b	30.4405	-84.2804
+Fire Station No. 2	b	30.4566	-84.2798
+First African Missionary Baptist Church	b	30.9044	-84.5745
+First Presbyterian Church	b	30.4426	-84.2823
+Flavius C. Coles Farmhouse	b	30.4314	-84.2779
+Florida Governor's Mansion	b	30.4496	-84.2826
+Florida State Capitol	b	30.438	-84.2813
+Gaither House	b	30.4227	-84.2835
+Gallie's Hall and Buildings	b	30.44	-84.2817
+George H. Sampson Hall	b	30.4273	-84.2851
+Goodwood	b	30.4582	-84.2577
+Gov. John W. Martin House	b	30.4353	-84.2636
+Greene, Lewis House	b	30.4404	-84.29
+Greenwood Cemetery	s	30.4608	-84.2953
+Hosford School and Gymnasium	b	30.389	-84.7976
+J. W. Callahan House	b	30.9013	-84.5751
+Jacksonville, Pensacola and Mobile Railroad Company Freight Depot	b	30.4334	-84.2906
+Jake Gaither Golf Course	s	30.4023	-84.2958
+John Gilmore Riley House	b	30.4395	-84.2774
+John Lee McFarlin House	b	30.5909	-84.5726
+Joshua Davis House	b	30.6888	-84.7222
+Judge P. W. White House	b	30.591	-84.576
+Leon County Health Unit Building	b	30.4353	-84.2785
+Leon High School	b	30.4464	-84.2737
+Lewis House	b	30.4897	-84.3127
+Lichgate on High Road	b	30.4607	-84.3223
+Lloyd Railroad Depot	b	30.478	-84.0218
+Lloyd Woman's Club	b	30.4778	-84.0272
+Lloyd-Bond House	b	30.4783	-84.0232
+Los Robles Gate	t	30.4585	-84.2768
+Meridian Road	t	30.6154	-84.2693
+Miccosukee Methodist Church	b	30.5937	-84.0411
+Mount Beasor Primitive Baptist Church	b	30.0938	-84.5157
+Natural Bridge Battlefield	s	30.287	-84.1512
+Northside High School	b	30.6374	-84.4121
+Ochlocknee Missionary Baptist Church and Cemetery	b	30.757	-84.0924
+Old City Waterworks	b	30.4357	-84.278
+Old Fort Braden School	b	30.4258	-84.5346
+Old Philadelphia Presbyterian Church	b	30.6438	-84.5772
+Old Sopchoppy High School Gymnasium	b	30.0584	-84.4927
+Old Wakulla County Courthouse	b	30.1753	-84.3762
+Panacea Mineral Springs	s	30.0347	-84.3902
+Pisgah United Methodist Church	b	30.5517	-84.1635
+Planter's Exchange, Inc.	b	30.6246	-84.4171
+Pope’s Museum	b	30.9825	-84.1604
+Quincy Library	b	30.5912	-84.5769
+Quincy Woman's Club	b	30.5911	-84.5808
+Rollins House	b	30.5433	-84.3279
+Ruge Hall	b	30.4394	-84.2929
+San Pedro y San Pablo de Patale	s	30.4687	-84.15
+Sasser Farm	b	30.7867	-84.2388
+Sneads Community House and Old Pump	b	30.7078	-84.9253
+Sollner, Wall House	b	30.4823	-84.1209
+Sopchoppy Depot	b	30.0614	-84.4908
+Sopchoppy School	b	30.0581	-84.495
+St. John's Episcopal Church	b	30.4439	-84.2803
+St. Marks Lighthouse	b	30.0737	-84.1789
+Stockton-Curry House	b	30.5899	-84.5745
+Strickland School	b	30.6681	-84.1815
+Strickland, Herold House	b	30.5943	-84.0465
+Susina Plantation	b	30.7223	-84.1693
+Taylor House	b	30.4482	-84.2874
+The Columns	b	30.4425	-84.2832
+The Grove	b	30.4505	-84.282
+Tookes House	b	30.4459	-84.2863
+U.S. Arsenal, Officers Quarters	b	30.7069	-84.8366
+Union Bank	b	30.4377	-84.2799
+Van Brunt House	b	30.5951	-84.046
+Wahnish Cigar Factory and Tobacco Warehouse	b	30.4341	-84.2884
+Williams House	b	30.4346	-84.288
+Willoughby Gregory House	b	30.5582	-84.6119
+Winterle House (1111 Paul Russell Rd)	b	30.4049	-84.2657
+Woman's Club of Tallahassee	b	30.4608	-84.2753
+Woman's Working Band House	b	30.4491	-84.2929

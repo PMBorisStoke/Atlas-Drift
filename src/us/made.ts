@@ -47,6 +47,7 @@ function citadel(): Piece3[] {
   return [...out, b(6, 0, 13, 4), b(4, 13, 23.5), b(5.6, 23.5, 24, 12), b(5.8, 24, 25, 12), b(2.8, 25, 29), b(3, 29, 31, 12, "dome", 1.7), b(0.3, 31, 32.4, 6)];
 }
 export const MADE: Made[] = [
+  { id: "liberty", lat: 40.689252, lon: -74.044534, name: "Statue of Liberty", form: ["liberty", 93, 11, 147], rgb: "86ab99", own: "901ab1bd-6c20-4da2-b411-e1141adcfa9c" },
   { id: "citadel", lat: 31.7761, lon: 35.2281, name: "Tower of David", pieces: citadel() },
   ...FRONTS.map(([id, , lat, lon, turn, wide, h, own, instead]): Made => ({ id, lat, lon, name: "", form: ["front", h, wide, turn], rgb: "ddd2bf", own, instead })),
   { id: "severus", lat: 41.892834, lon: 12.484739, name: "Arch of Septimius Severus", form: ["triumph", 20.9, 23.3, -53.9], rgb: "ddd2bf", instead: ["1593ffbb-b20f-42c5-9480-8e79fdc6f8b5"] },

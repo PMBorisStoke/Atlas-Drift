@@ -1,0 +1,112 @@
+Dixie Coca-Cola Bottling Company Plant	B	34.2046	-84.3692
+Etowah Mounds	S	34.1265	-84.8063
+New Echota	D	34.54	-84.9018
+ATCO-Goodyear Mill and Mill Village Historic District	d	34.1799	-84.8182
+Acworth Downtown Historic District	d	34.0664	-84.6791
+Adairsville Historic District	d	34.3688	-84.9315
+Archibald Smith House	d	34.0241	-84.3599
+Ball Ground Historic District	d	34.3385	-84.3776
+Big Shanty Village Historic District	d	34.025	-84.6153
+Calhoun Downtown Historic District	d	34.5027	-84.9515
+Canton Commercial Historic District	d	34.2367	-84.4903
+Canton Historic District	d	34.235	-84.4869
+Cartersville Downtown Historic District	d	34.1651	-84.7965
+Chatsworth Downtown Historic District	d	34.7683	-84.7679
+Cherokee Street Historic District	d	34.0266	-84.6102
+Collins Avenue Historic District	d	34.0672	-84.686
+Copperhill Historic District	d	34.99	-84.3696
+Crown Mill Historic District	d	34.7851	-84.9725
+Dalton Commercial Historic District	d	34.7719	-84.9682
+Dalton Commercial Historic District	d	34.772	-84.9681
+Daniel M. Davis House	d	34.514	-84.0638
+Fowler Family Farm	d	34.1544	-84.2106
+Georgia Marble Company and Tate Historic District	d	34.4154	-84.3868
+Lake Acworth Beach and Bathhouse	d	34.0616	-84.6832
+McCarty Subdivision Historic District	d	34.7602	-84.9719
+Murray County High School Historic District	d	34.7775	-84.7882
+Newtown Historic District	d	34.9941	-84.371
+North Erwin Street Historic District	d	34.166	-84.7973
+North Main Street Historic District	d	34.0261	-84.6207
+North Wall Street Historic District	d	34.1668	-84.7951
+Nottely Hydroelectric Project	d	34.9581	-84.0841
+Pine Log Methodist Church, Campground, and Cemetery	d	34.3497	-84.7259
+Pleasant Valley Historic District	d	34.8558	-84.7376
+Roswell Historic District	d	34.0159	-84.3602
+Smith and Douglas Family Houses	d	34.2344	-84.8458
+Spring Place Historic District	d	34.7626	-84.8167
+Summers Street Historic District	d	34.02	-84.6138
+Suwanee Historic District	d	34.0569	-84.0728
+Thornton Avenue, Murray Hill Historic District	d	34.769	-84.9757
+A.D. Strickland Store	b	34.8211	-84.8794
+Ainsworth E. Blunt House	b	34.7667	-84.9718
+Alfred W. Roberts House	b	34.3435	-84.3793
+Barrington Hall	b	34.0133	-84.3638
+Bartow County Courthouse	b	34.1659	-84.7979
+Benham Place	b	34.2039	-84.8213
+Bethel AME Church	b	34.0686	-84.678
+Blue Ridge Depot	b	34.8656	-84.3246
+Bona Allen House	b	34.1239	-84.0001
+Bona Allen Shoe and Horse Collar Factory	b	34.1142	-84.0118
+Boyd and Sallie Gilleland House	b	34.416	-84.1193
+Buford Public School Auditorium	b	34.1214	-84.0101
+Bulloch Hall	b	34.0153	-84.3678
+Cagle House	b	34.3901	-84.4356
+Calhoun Depot	b	34.5019	-84.9532
+Camp McDonald	s	34.0226	-84.6187
+Canton Cotton Mills No. 2	b	34.2437	-84.4842
+Canton Wholesale Company Building	b	34.2454	-84.4843
+Cartecay Methodist Church and Cemetery	b	34.6444	-84.3898
+Carter's Quarters	b	34.6581	-84.714
+Cassville Post Office	b	34.2497	-84.8528
+Center & Abernathy Store Building	b	34.9884	-84.3709
+Cherokee County Courthouse	b	34.2376	-84.4913
+Copperhill Historic District	s	34.9928	-84.372
+Corra White Harris House, Study, and Chapel	b	34.3716	-84.7574
+Crescent Farm	b	34.2369	-84.4985
+Cumming Bandstand	t	34.2068	-84.1394
+Cumming Cemetery	s	34.2051	-84.1378
+Cumming Public School, Cumming High School	b	34.2082	-84.1368
+Dawson County Courthouse	b	34.4214	-84.1189
+Dawson Couty Jail	b	34.4214	-84.1202
+Fannin County Courthouse	b	34.8639	-84.3272
+First Presbyterian Church	b	34.1643	-84.7997
+Fort Mountain	s	34.7853	-84.7058
+Freeman-Hurt House	b	34.5523	-84.7043
+Gilmer County Courthouse	b	34.6951	-84.4833
+Grand Theater	b	34.1664	-84.7954
+Griffeth, Pendley House	b	34.4648	-84.3912
+Hiram Butler House	b	34.01	-84.6293
+Isaac Roberts House	b	34.0032	-84.3492
+James W. Baugh Homeplace	b	34.8676	-84.3237
+John Quincy Allen House	b	34.1227	-84.0011
+Masonic Lodge No. 238	b	34.7659	-84.968
+Methodist Cemetery	s	34.0301	-84.3577
+Mineral Bluff Depot	b	34.913	-84.2796
+Murray County Courthouse	b	34.767	-84.7704
+Newtown Elementary School	b	34.0206	-84.2689
+Noble Hill School	b	34.2433	-84.8545
+Old Bartow County Courthouse	b	34.1671	-84.7961
+Pickens County Courthouse	b	34.4708	-84.4287
+Pickens County Jail	b	34.4697	-84.4312
+Pool's Mill Covered Bridge	t	34.289	-84.243
+Prater's Mill	b	34.8962	-84.9224
+Raburn, Casteel House	b	34.9082	-84.01
+Rebecca Latimer Felton House	b	34.2062	-84.7983
+Red Clay Council Ground	s	34.9943	-84.9487
+Roselawn	b	34.1654	-84.8027
+Sam Jones Memorial United Methodist Church	b	34.1663	-84.7977
+Simeon and Jane Rucker Log House	b	34.0788	-84.3397
+Stephen D. Cowen House	b	34.0734	-84.6549
+Tarleton Moore House	b	34.0701	-84.6865
+Tate Gymnasium	b	34.4179	-84.3807
+Tate House	b	34.4137	-84.3722
+The General	t	34.0237	-84.6144
+Thomas A. Berry House	b	34.7758	-84.963
+Thorton Building	b	34.0784	-84.3785
+Valley View	b	34.1399	-84.8676
+Vann House	b	34.764	-84.843
+Western and Atlantic Depot	b	34.7722	-84.9674
+William C. Martin House	b	34.7711	-84.9707
+William Taylor House	b	34.5815	-84.9433
+Woodstock Depot	b	34.1006	-84.5192
+Wright Hotel	b	34.7677	-84.7683

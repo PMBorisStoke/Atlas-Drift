@@ -1,0 +1,164 @@
+Butler Place Historic District	d	32.7514	-97.3179
+Byron Farmstead	d	32.7686	-97.724
+Central Handley Historic District	d	32.7332	-97.2192
+Chandor Gardens	d	32.754	-97.8081
+Cleburne Downtown Historic District	d	32.3468	-97.3853
+Cotton Belt Railroad Industrial Historic District	d	32.9336	-97.0792
+Eighth Avenue Historic District	d	32.7401	-97.3443
+Elizabeth Boulevard Historic District	d	32.7167	-97.338
+Fairmount, Southside Historic District	d	32.7246	-97.3401
+Fairmount, Southside Historic District	d	32.726	-97.3362
+Farrington Field and Public Schools Gymnasium	d	32.4445	-97.2135
+Fort Worth Botanic Garden	d	32.7385	-97.3618
+Fort Worth Stockyards Historic District	d	32.7914	-97.3475
+Glen Rose Downtown Historic District	d	32.2351	-97.7558
+Grand Avenue Historic District	d	32.773	-97.3614
+Grapevine Commercial Historic District	d	32.9371	-97.0788
+Grapevine Commercial Historic District	d	32.936	-97.079
+Grapevine Commercial Historic District	d	32.938	-97.0784
+Hillsboro Residential Historic District	d	32.0134	-97.122
+Hood County Courthouse Historic District	d	32.4429	-97.7843
+Jennings-Vickery Historic District	d	32.7433	-97.3302
+Leuda, May Historic District	d	32.7373	-97.3292
+Marine Commercial Historic District	d	32.7783	-97.3467
+Near Southeast Historic District	d	32.7334	-97.239
+Oakdale Park	d	32.2413	-97.7465
+Oakhurst Historic District	d	32.7844	-97.3161
+Oakwood Cemetery Historic District	d	32.7692	-97.3487
+Old Town Historic District	d	32.7414	-97.1033
+Original Town Residential Historic District	d	32.9371	-97.0753
+Pioneers Rest Cemetery	d	32.7657	-97.3285
+Smith Ranch	d	32.2301	-97.4082
+South Center Street Historic District	d	32.7319	-97.1069
+South Main Street Historic District	d	32.7443	-97.3264
+The Woman's Club of Fort Worth	d	32.7388	-97.34
+Thomas J. and Elizabeth Nash Farm	d	32.9367	-97.0858
+Weatherford Downtown Historic District	d	32.7601	-97.7971
+Will Rogers Memorial Center	d	32.7459	-97.3659
+Alexander Hogg School	b	32.737	-97.329
+Allen Chapel AME Church	b	32.7591	-97.3275
+American Airways Hanger and Administration Building	b	32.8237	-97.3561
+Andrew "Cap" and Emma Doughty Bratton House	b	32.5629	-97.1388
+Arlington Post Office	b	32.7364	-97.1085
+Armour Laboratory Building	b	32.7896	-97.3439
+Baker, Carmichael House	b	32.4444	-97.786
+Barnard's Mill	b	32.2318	-97.7566
+Bedford School	b	32.8463	-97.1509
+Blackstone Hotel	b	32.7538	-97.3302
+Botts, Fowler House	b	32.5654	-97.146
+Bryce Building	b	32.7512	-97.3304
+Buchanan-Hayter-Witherspoon House	b	32.563	-97.139
+Burk Burnett Building	b	32.7542	-97.3312
+Cleburne Carnegie Library	b	32.3486	-97.3864
+Col. Monroe M. Shipe House	b	32.1051	-97.7068
+Dr. Arvel and Faye Ponton House	b	32.7307	-97.3565
+Eddleman-McFarland House	b	32.7472	-97.3428
+Eldred W. Foster House	b	32.7972	-97.4864
+Electric Building	b	32.7515	-97.3332
+Elizabeth and Jack Knight House	b	32.7108	-97.372
+F. W. Woolworth Building	b	32.7535	-97.3315
+Fair Building	b	32.7512	-97.3316
+Farmers National Bank	b	32.0105	-97.1312
+Farmers and Mechanics National Bank	b	32.7545	-97.3305
+First Christian Church	b	32.7525	-97.3323
+First National Bank Building	b	32.7545	-97.3308
+Flatiron Building	b	32.7505	-97.3297
+Fort Worth Club Building, 1916	b	32.7448	-97.3308
+Fort Worth Elks Lodge 124	b	32.753	-97.3349
+Fort Worth High School	b	32.7357	-97.3299
+Fort Worth National Bank	b	32.7522	-97.3301
+Fort Worth Public Market	b	32.7443	-97.338
+Fort Worth Recreation Building	b	32.7433	-97.3274
+Fort Worth US Courthouse	b	32.749	-97.3341
+Fort Worth Warehouse and Transfer Company Building	b	32.7441	-97.3238
+Fortune Arms Apartments	b	32.7544	-97.3364
+Fountain G. and Mary Oxsheer House	b	32.7382	-97.3372
+Gebhardt Bakery	b	32.0119	-97.1293
+Granbury Elementary School	b	32.4428	-97.794
+Grimes Garage	b	32.0123	-97.1299
+Grimes House	b	32.0129	-97.1144
+Gulf, Colorado and Sante Fe Railroad Passenger Station	b	32.7492	-97.3241
+Hamilton Apartments	b	32.7098	-97.3312
+Henderson Street Bridge	b	32.7587	-97.3412
+Heritage Park Plaza	s	32.7601	-97.3346
+Hill County Courthouse	b	32.0113	-97.1309
+Hill County Jail	b	32.0142	-97.1297
+Hillsboro Cotton Mills	b	32.0129	-97.1351
+Hotel Texas	b	32.7529	-97.3286
+Hotel Texas	b	32.7526	-97.3294
+Hutcheson-Smith House	b	32.7403	-97.1095
+Inspiration Point Shelter House	b	32.7965	-97.4103
+J. T. Baker Farmstead	b	32.16	-97.3892
+J.L. Sealy Building	b	32.7382	-97.3259
+James E. Guinn School	b	32.732	-97.3213
+Joe E. Turner House	b	32.1729	-97.0919
+Johnson County Courthouse	b	32.3472	-97.3861
+Johnson-Elliott House	b	32.7255	-97.332
+Joiner, Long House	b	32.3399	-97.3916
+Katy Freight Depot	b	32.7428	-97.323
+Knights of Pythias Building	b	32.7549	-97.3317
+Kress Building	b	32.7536	-97.3313
+Lester H. and Mabel Bryant Chorn House	b	32.5635	-97.1394
+Lily B. Clayton Elementary School	b	32.7264	-97.3483
+M. A. Benton House	b	32.7255	-97.3404
+Markeen Apartments	b	32.7422	-97.3285
+Marshall R. Sanguinet House	b	32.7373	-97.3909
+Masonic Temple	b	32.7472	-97.3384
+Meredith Hart House	b	32.239	-97.3579
+Miller Manufacturing Company Building	b	32.7433	-97.3252
+Missouri-Kansas-Texas Company Railroad Station	b	32.0128	-97.1315
+Montgomery Ward and Company Building	b	32.7541	-97.3263
+Morning Chapel Colored Methodist Episcopal Church	b	32.7584	-97.3254
+Neil P. Anderson Building	b	32.751	-97.3326
+Nolan River Bridge 303-A of the Gulf, Colorado and Santa Fe Railway	t	32.1543	-97.3938
+North Fort Worth High School	b	32.7812	-97.357
+Oil & Gas Building	b	32.7517	-97.332
+Old Continental State Bank	b	32.9993	-97.2292
+Old Rock Saloon	b	32.0105	-97.1306
+Our Lady of Victory Academy	b	32.7032	-97.3334
+Our Mother of Mercy Catholic Church and Parsonage	b	32.7327	-97.3184
+Our Mother of Mercy School	b	32.7351	-97.3192
+Paddock Viaduct	t	32.7601	-97.335
+Parker County Courthouse	b	32.759	-97.7974
+Parker-Browne Company Building	b	32.7458	-97.3166
+Petroleum Building	b	32.7546	-97.332
+Pollock-Capps House	b	32.7471	-97.3428
+Ralph Sandiford and Julia Boisseau Man House	b	32.5643	-97.1482
+Ridglea Theatre	b	32.7287	-97.4145
+Riverside Baptist Church	b	32.7736	-97.3029
+Riverside Public School	b	32.7583	-97.3055
+Rogers-O'Daniel House	b	32.7098	-97.3476
+Roy A. and Gladys Westbrook House	b	32.7224	-97.3596
+Saint James Second Street Baptist Church	b	32.7595	-97.3247
+Sanger Brothers Building	b	32.7543	-97.3323
+Sanger Brothers Building (1925)	b	32.7541	-97.3312
+Shannon's Funeral Home	b	32.7345	-97.2863
+Sinclair Building	b	32.754	-97.3312
+Somervell County Courthouse	b	32.235	-97.7558
+South Side Masonic Lodge No. 1114	b	32.7302	-97.3381
+St. Mary of the Assumption Church	b	32.7304	-97.3303
+St. Patrick Cathedral Complex	b	32.7491	-97.3296
+Stephen F. Austin Elementary School	b	32.7414	-97.3328
+Sturgis National Bank	b	32.0105	-97.1303
+Sycamore Creek Bridge	t	32.7312	-97.2973
+Tabernacle Baptist Church	b	32.7249	-97.3179
+Tarlton Building	b	32.0115	-97.1293
+Tarrant County Courthouse	b	32.7573	-97.333
+Texas & Pacific Steam Locomotive No. 610	t	32.7891	-97.3445
+Texas Garden Clubs, Inc., Headquarters	b	32.7406	-97.364
+Texas and Pacific Terminal Complex	b	32.746	-97.3303
+Thomas and Marjorie Shaw House	b	32.7177	-97.3569
+U.S. Post Office	b	32.0099	-97.1303
+US Post Office	b	32.7462	-97.3293
+Van Zandt Cottage	b	32.7459	-97.3592
+Vandergriff Building	b	32.7432	-97.1061
+Vaught House	b	32.735	-97.1158
+W.I. Cook Memorial Hospital	b	32.7475	-97.3395
+Waggoner, W. T. Building	b	32.7516	-97.3307
+Wallace, Hall House	b	32.5617	-97.1425
+Western Union Building	b	32.0119	-97.1293
+Westover Manor	b	32.7421	-97.4043
+Wharton-Scott House	b	32.738	-97.3425
+William J. Bryce House	b	32.7399	-97.3933
+Wright Building	b	32.3481	-97.3862
+Wright-Henderson-Duncan House	b	32.4353	-97.7949

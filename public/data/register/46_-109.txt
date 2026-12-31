@@ -1,0 +1,9 @@
+Lavina School Historic District	d	46.2932	-108.9353
+Adams Hotel	b	46.2953	-108.9384
+Antelope Stage Station	b	46.0439	-108.7322
+Howard Lepper Memorial Hall	b	46.8331	-108.4004
+Lavina State Bank	b	46.2944	-108.9382
+N-Bar Ranch	b	46.8544	-108.9391
+Roundup Central School	b	46.4473	-108.5442
+Slayton Mercantile Co.	b	46.2965	-108.9388
+St. Benedict's Catholic School	b	46.4465	-108.5431

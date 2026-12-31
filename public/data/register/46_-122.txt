@@ -1,0 +1,54 @@
+Longmire Buildings	B	46.7488	-121.8118
+Mount Rainier National Park	D	46.7584	-121.7019
+Paradise Inn	B	46.7867	-121.7338
+Yakima Park Stockade Group	D	46.9144	-121.6435
+Camp Muir	d	46.8354	-121.7327
+Longmire Historic District	d	46.7501	-121.8109
+Nisqually Entrance Historic District	d	46.7411	-121.9172
+Paradise Historic District	d	46.7863	-121.7358
+Sunrise Historic District	d	46.9147	-121.6413
+White River Entrance	d	46.9021	-121.5551
+Bumping Lake Cabin No. 16	b	46.8629	-121.3141
+Bumping Lake Resort	b	46.8764	-121.3021
+Chinook Pass Entrance Arch	t	46.8722	-121.5157
+Christine Falls Bridge	t	46.7808	-121.7797
+Edgar Rock Lodge	b	46.921	-121.0521
+Edith Creek Chlorination House	t	46.7938	-121.7328
+Gobbler's Knob Fire Lookout	b	46.7941	-121.9146
+Gothen Creek Ranger Station	b	46.0894	-121.4846
+Huckleberry Creek Patrol Cabin	b	46.9947	-121.6188
+Indian Bar Trail Shelter	b	46.8257	-121.6398
+Indian Henry's Patrol Cabin	b	46.794	-121.8402
+Ipsut Creek Patrol Cabin	b	46.9777	-121.8329
+La Wis Wis Guard Station No. 1165	b	46.6765	-121.5845
+Lake George Patrol Cabin	b	46.7932	-121.9031
+Longmire Campground Comfort Station No. L-302	b	46.7461	-121.8127
+Longmire Campground Comfort Station No. L-303	b	46.7447	-121.8126
+Longmire Campground Comfort Station No. L-304	b	46.7431	-121.8134
+Mowich Lake Patrol Cabin	b	46.9346	-121.8624
+Mt. Fremont Fire Lookout	b	46.9336	-121.6757
+Narada Falls Bridge	t	46.7751	-121.7464
+Narada Falls Comfort Station	b	46.7757	-121.7457
+North Fork Guard Station No. 1142	b	46.4533	-121.7866
+North Mowich Trail Shelter	b	46.9152	-121.894
+Ohanapecosh Comfort Station No. O-302	b	46.7366	-121.566
+Ohanapecosh Comfort Station No. O-303	b	46.736	-121.5682
+Peter L. and Emma Hershey Homestead	b	46.7609	-121.9913
+Randle Ranger Station, Work Center	b	46.5353	-121.9591
+Shriner Peak Fire Lookout	b	46.8136	-121.5305
+Silver Creek Ranger Station	b	46.9895	-121.5355
+South Puyallup River Bridge	t	46.8079	-121.8919
+St. Andrews Creek Bridge	t	46.8359	-121.9055
+St. Andrews Patrol Cabin	b	46.836	-121.904
+Summerland Trail Shelter	b	46.8652	-121.659
+Sunrise Comfort Station	b	46.9109	-121.6602
+Sunset Park Patrol Cabin	b	46.8827	-121.8996
+Sunset Park Trail Shelter	b	46.883	-121.8981
+Tahoma Vista Comfort Station	b	46.7951	-121.8819
+Three Lakes Patrol Cabin	b	46.7639	-121.4736
+Tipsoo Lake Comfort Station	b	46.8702	-121.5203
+Tolmie Peak Fire Lookout	b	46.9577	-121.8815
+Trout Lake Tourist Club	b	46.0039	-121.5406
+White River Bridge	t	46.898	-121.6191
+White River Mess Hall and Dormitory	b	46.9021	-121.5555
+White River Patrol Cabin	b	46.9025	-121.6388

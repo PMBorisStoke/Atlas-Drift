@@ -1,0 +1,63 @@
+Hull-Rust-Mahoning Open Pit Iron Mine	T	47.4498	-92.9501
+Soudan Iron Mine	S	47.8253	-92.2387
+Anna and Mikko Pyhala Farm	d	47.6628	-92.186
+Chisholm Commercial Historic District	d	47.4891	-92.8824
+East Howard Street Commercial Historic District	d	47.4276	-92.9416
+Elias and Lisi Aho Historic Farmstead	d	47.6566	-92.1507
+Flint Creek Farm Historic District	d	47.8627	-92.8096
+Gregorius and Mary Hanka Historic Farmstead	d	47.6876	-92.2017
+Height of Land Portage	d	47.6187	-92.3026
+Hibbing Disposal Plant	d	47.4257	-92.9153
+Listening Point	d	47.9026	-92.013
+Matt and Emma Hill Historic Farmstead	d	47.6558	-92.332
+Mesaba Co-operative Park	d	47.3909	-92.7924
+Mike and Mary Matson Historic Farmstead	d	47.6804	-92.2048
+Stuntz Bay Boathouse Historic District	d	47.828	-92.2384
+Virginia Commercial Historic District	d	47.5229	-92.5333
+Alango School	b	47.7737	-92.7928
+Alex Seitaniemi Housebarn	b	47.7069	-92.1377
+Andrew G. Anderson House	b	47.4278	-92.9296
+Androy Hotel	b	47.4273	-92.9363
+B'nai Abraham Synagogue	b	47.5185	-92.5364
+Bruce Mine Headframe	t	47.4736	-92.8614
+Buhl Public Library	b	47.496	-92.7762
+Buhl Village Hall	s	47.4955	-92.7778
+Charles Lenont House	b	47.5252	-92.539
+Church of St. John the Baptist (Catholic)	b	47.5203	-92.5345
+Church of St. Joseph (Catholic)	b	47.0836	-92.7771
+Church of the Holy Family (Catholic)	b	47.4642	-92.5384
+Coates House	b	47.5149	-92.5388
+Delvic Building	b	47.4269	-92.9416
+Duluth and Iron Range Railroad Company Passenger Station	b	47.8063	-92.2792
+Duluth, Winnipeg, and Pacific Depot	b	47.5232	-92.5411
+E. J. Longyear First Diamond Drill Site	t	47.5569	-92.1179
+Emmett Butler House	b	47.4205	-92.944
+Erick and Kristina Nelimark Sauna	b	47.6627	-92.196
+Eveleth Recreation Building	b	47.4645	-92.5416
+Finnish Apostolic Lutheran Church of Embarrass	b	47.659	-92.2239
+Finnish Sauna	b	47.5226	-92.5318
+First National Bank of Gilbert	b	47.4897	-92.4671
+Hartley Building	b	47.694	-92.0725
+Hibbing City Hall	b	47.4266	-92.9373
+Hibbing High School	b	47.4251	-92.9326
+Hotel Glode	b	47.4647	-92.5379
+Jukola Boardinghouse	b	47.5252	-92.5345
+LaSalle Apartments	b	47.5243	-92.5382
+LeMoine Building	b	47.9685	-92.8234
+Lincoln School Building	b	47.5244	-92.5342
+Mitchell-Tappan House	b	47.4251	-92.9384
+Olcott Park Electric Fountain and Rock Garden	o	47.5281	-92.5511
+Saints Peter and Paul Church, Ukranian Catholic	b	47.4836	-92.8789
+Sons of Italy Hall	b	47.4273	-92.9334
+St. Louis County 4-H Club Camp	b	47.4742	-92.3469
+St.Louis County District Courthouse	b	47.5209	-92.5379
+Tower Fire Hall	b	47.8051	-92.275
+Valon Tuote Raittiusseura	b	47.5262	-92.5326
+Virginia Brewery	b	47.5211	-92.5427
+Virginia Recreation Building	b	47.5226	-92.5354
+Virginia-Rainy Lake Lumber Company Manager's Residence	b	47.5192	-92.5382
+Virginia-Rainy Lake Lumber Company Office	b	47.5209	-92.5438
+W. Bailey House	b	47.4631	-92.5331
+W. T. Bailey House	b	47.5149	-92.538
+Waino Tanttari Field Hay Barn	b	47.7107	-92.1619
+Western Bohemian Fraternal Union Hall	b	47.048	-92.7459

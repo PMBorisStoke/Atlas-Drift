@@ -1,0 +1,181 @@
+Pueblo Grande Ruin	D	33.4435	-111.983
+Taliesin West	B	33.6065	-111.8396
+Borden Homes Historic District	d	33.4186	-111.912
+Boyce Thompson Southwestern Arboretum	d	33.2749	-111.1614
+Burgess Lateral Historic District	d	33.4994	-111.9768
+Chandler Commercial Historic District	d	33.303	-111.8425
+Date Palm Manor Historic District	d	33.4062	-111.9411
+Evergreen Historic District	d	33.4268	-111.836
+Florence Townsite Historic District	d	33.0344	-111.3868
+Fort McDowell	d	33.6378	-111.6784
+Fraser Fields Historic District	d	33.4193	-111.8124
+Hayden Flour Mill	d	33.4309	-111.9401
+Hohokam-Pima National Monument	d	33.1871	-111.9153
+Moeur Park	d	33.4365	-111.9424
+Park of the Canals	d	33.445	-111.8164
+Robson Historic District	d	33.4214	-111.8382
+Roosevelt Addition Historic District	d	33.429	-111.9492
+Salt River Project Diversion and Conveyance System Historic District	d	33.3048	-111.9964
+Sands North Townhouses Historic District	d	33.5362	-111.9248
+Silk Stocking Neighborhood Historic District	d	33.3101	-111.8403
+Temple Historic District	d	33.412	-111.821
+Theodore Roosevelt Dam National Register District	d	33.6655	-111.1283
+Tomlinson Estates Historic District	d	33.4164	-111.9155
+Town and Country Scottsdale Residential Historic District	d	33.4742	-111.9246
+University Park Historic District	d	33.4131	-111.9343
+Village Grove 1-6 Historic District	d	33.4715	-111.9358
+West Second Street Historic District	d	33.4197	-111.8352
+West Second Street Historic District	d	33.4221	-111.8352
+West Side, Clark Addition Historic District	d	33.4193	-111.843
+Wilbur Street Historic District	d	33.4187	-111.8253
+1931 Tempe Bridge	t	33.4304	-111.9402
+Administration/Science Building	b	33.4209	-111.9333
+Adrian Pierson House	b	33.0356	-111.3791
+Alchesay Canyon Bridge	t	33.668	-111.1591
+Alhambra Hotel	b	33.4141	-111.8337
+Alma Ward Meeting House	b	33.4168	-111.8494
+Ammo Bunker (S-1007)	t	33.2953	-111.6794
+Ammo Bunker (S-1008)	t	33.2942	-111.6785
+Andre Building	b	33.4261	-111.9396
+Andronico Lorona Second House	b	33.0348	-111.3814
+Angulo, Hostetter House	b	33.4192	-111.825
+Arizona Army National Guard Arsenal	b	33.4686	-111.9698
+B. B. Moeur Activity Building	b	33.4178	-111.936
+B. H. Scudder Rental House	b	33.4196	-111.9405
+Bartlett Dam	t	33.8182	-111.6318
+Beadle House No. 11	b	33.5244	-111.9882
+Borden Milk Co. Creamery and Ice Factory	b	33.4194	-111.9158
+Boulder Creek Bridge	t	33.5337	-111.4237
+Buckhorn Baths Motel	b	33.4166	-111.7019
+Butte-Cochran Charcoal Ovens	t	33.1044	-111.1651
+Byron Redden House	b	33.419	-111.9427
+C. D. Henry House	b	33.0303	-111.3895
+C. P. Mullen House	b	33.4197	-111.9401
+C. T. Hayden House	b	33.4293	-111.94
+Carminatti, Perham House	b	33.0357	-111.3835
+Cave Creek Service Station	b	33.8321	-111.9482
+Chandler High School	b	33.3084	-111.8429
+Charles H. Pratt House	b	33.5057	-111.9729
+Civil Engineering Maintenance Shop	b	33.304	-111.6799
+Colton, Albert and Freeman, H. H., House	b	33.0245	-111.3896
+David and Gladys Wright House	b	33.5014	-111.9691
+Demountable Hangar	t	33.3113	-111.6704
+Devil's Canyon Bridge	t	33.3276	-111.0323
+Dome House	b	33.8401	-111.926
+Dr. George Huffman House	b	33.0309	-111.3828
+Dr. George M. and Esther A. Brockway House	b	33.0287	-111.3911
+Dr. Lucius Charles Alston House	b	33.4238	-111.8305
+E. M. White Dairy Barn	b	33.4149	-111.9082
+Edward L. Jones House	b	33.5175	-111.9388
+Elias-Rodriguez House	b	33.4293	-111.9243
+Elliott House	b	33.4183	-111.9411
+Encarnacion Avenenti House	b	33.0311	-111.3859
+Falcon Field World War II Aviation Hangers	b	33.455	-111.7305
+Farmer-Goodwin House	b	33.4214	-111.9529
+First Florence Courthouse	b	33.0424	-111.3952
+First Presbyterian Church of Florence	b	33.031	-111.3852
+Fish Creek Bridge	t	33.5373	-111.2969
+Flagpole	o	33.3071	-111.6799
+Florence Union High School	b	33.0225	-111.3884
+Frank Titus House	b	33.4623	-111.9095
+Frank and Emma Avery House	b	33.4969	-111.9864
+Frankenberg House	b	33.4216	-111.9369
+Frankenberg House	b	33.4036	-111.8928
+George Ellis House	b	33.5255	-111.9166
+Gilbert Elementary School	b	33.3493	-111.7902
+Glaus House	b	33.5243	-111.9437
+Gonzales-Martinez House	b	33.4295	-111.9434
+Goodwin Building	b	33.4248	-111.9402
+Gov. Benjamin B. Moeur House	b	33.4234	-111.9384
+Grady Gammage Memorial Auditorium	b	33.4165	-111.9377
+Guadalupe Cemetery	s	33.3825	-111.9558
+Harrington-Birchett House	b	33.4234	-111.936
+Harry Walker House	b	33.4234	-111.9371
+Harvey, Niemeyer House	b	33.0294	-111.3877
+Hiatt House	b	33.4189	-111.9435
+Horse Mesa Dam	t	33.5909	-111.3439
+Horseshoe Dam	t	33.9835	-111.7099
+Housing Storage Supply Warehouse	b	33.304	-111.681
+Hugh Laird House	b	33.421	-111.9437
+Hunt Bass Hatchery Caretaker's House	b	33.4518	-111.9475
+Hunt's Tomb	t	33.4537	-111.9451
+Industrial Arts Building	b	33.4205	-111.9351
+Irving School	b	33.4189	-111.831
+James S. Melquides E. Douglass House	b	33.0241	-111.3832
+James and Mary McGee House	b	33.0316	-111.3834
+Kiva Craft Center	b	33.4981	-111.9273
+L. Ron Hubbard House	b	33.5169	-111.9862
+Lehi School	b	33.4584	-111.8134
+Lewis and Pranty Creek Bridge	t	33.5251	-111.3073
+Littlefield, Inez and Davis, Bea, House	b	33.0273	-111.3863
+Louise Lincoln Kerr House and Studio	b	33.5277	-111.9284
+Lowell Redden House	b	33.3413	-111.9332
+Magma Hotel	b	33.2939	-111.0965
+Main Building, Tempe Normal School	b	33.4205	-111.9339
+Manjarres House	b	33.0348	-111.3811
+Matthews Hall	b	33.42	-111.936
+McCullough-Price House	b	33.2978	-111.9024
+Mesa Journal, Tribune FHA Demonstration Home	b	33.4199	-111.8378
+Mesa Woman's Club	b	33.4199	-111.8345
+Mormon Flat Bridge	t	33.5388	-111.4433
+Mormon Flat Dam	t	33.5535	-111.4429
+Morrow-Hudson House	b	33.3999	-111.9177
+N. Clyde Pierce House	b	33.487	-111.9839
+Neil H. Gates House	b	33.5044	-111.9538
+Niels Petersen House	b	33.3934	-111.9617
+Our Lady of Perpetual Help Mission Church	b	33.492	-111.9242
+P. C. Warner First House	b	33.0371	-111.3854
+Pinal County Courthouse	b	33.0323	-111.3855
+Pine Creek Bridge	t	33.5985	-111.2029
+Ponderosa II	b	33.4037	-111.6829
+President's House	b	33.4204	-111.9328
+Queen Creek Bridge	t	33.2965	-111.0893
+Queen Creek Bridge	t	33.2878	-111.3291
+Railroad Steam Wrecking Crane and Tool Car	t	33.2702	-111.8359
+Ramon Arballo House	b	33.0357	-111.3828
+Rancho Joaquina House	b	33.4854	-111.9695
+Rittenhouse Elementary School	b	33.263	-111.6343
+Roald Amundsen Pullman Private Railroad Car	t	33.5369	-111.9219
+Robert Scott House	b	33.4403	-111.7818
+Rose Eisendrath House	b	33.4451	-111.9344
+Roy Hackett House	b	33.4261	-111.941
+Sacaton Dam Bridge	t	33.0887	-111.6869
+Samuel C. Long House	b	33.4242	-111.9386
+San Marcos Hotel	b	33.3039	-111.8415
+San Tan Canal Bridge	t	33.0917	-111.687
+Sandra Day O'Connor House	b	33.4418	-111.9332
+Sarah and Jack Harelson House	b	33.5172	-111.9848
+Scottsdale Grammar School	b	33.4925	-111.9234
+Scottsdale North	b	33.4397	-111.9273
+Selleh House	b	33.4172	-111.9401
+Sirrine House	b	33.4195	-111.8324
+Southern Pacific Railroad Locomotive No. SP 2562 and Tender No. 8365	t	33.2702	-111.8359
+Spangler, Wilbur House	b	33.4179	-111.8342
+Squaw Peak Inn	b	33.5656	-111.9847
+St. Mary's Church, Our Lady of Mount Carmel Catholic Church	b	33.4221	-111.9353
+Stewart Mountain Dam	t	33.5666	-111.5361
+Stoneman Road Military Trail Segment	s	33.8154	-111.9052
+Strauch House	b	33.4184	-111.8345
+Suhwaro Hotel	b	33.3049	-111.8423
+Sunflower Ranger Staiton	b	33.8946	-111.4827
+Tempe Beach Stadium	t	33.4298	-111.943
+Tempe Butte	s	33.43	-111.9342
+Tempe Concrete Arch Highway Bridge	t	33.4351	-111.9428
+Tempe Double Butte Cemetery Pioneer Section	s	33.4062	-111.9704
+Tempe Hardware Building	b	33.4258	-111.9396
+Tempe Woman's Club	b	33.4152	-111.94
+Thomas Fulbright House	b	33.0306	-111.384
+Tonto National Monument Visitor Center	b	33.6469	-111.1137
+Tonto National Monument, Lower Ruin (AZ U:8:047A ASM)	s	33.6444	-111.1163
+Tonto National Monument, Upper Ruin (AZ U:8:048 ASM)	s	33.6409	-111.1163
+Tovrea Castle	b	33.4492	-111.9724
+Truman, Randall House	b	33.027	-111.3879
+Tubercular Cabin	b	33.8292	-111.9482
+Tucson, Cornelia and Gila Bend Railroad Caboose No. 15	t	33.2708	-111.8365
+Valley Field Riding and Polo Club	b	33.4746	-111.9456
+Vienna Bakery	b	33.4261	-111.9389
+W. A. Moeur House	b	33.4206	-111.9425
+W. Y. Price House	b	33.03	-111.3896
+Water Pump Station and Water Tower	t	33.3048	-111.6815
+Webster Auditorium	b	33.4598	-111.9423
+el chaparral	b	33.3005	-111.5852

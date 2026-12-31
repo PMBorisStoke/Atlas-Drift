@@ -1,0 +1,99 @@
+Chinook Point	S	46.2555	-123.9199
+Fort Astoria	S	46.1882	-123.8273
+Lightship WAL-604, COLUMBIA	T	46.1904	-123.8239
+Astoria Downtown Historic District	d	46.1896	-123.8313
+Astoria Marine Construction Company Historic District	d	46.147	-123.864
+Fort Columbia	d	46.2549	-123.9179
+Shively, McClure Historic District	d	46.1861	-123.8273
+Skamokawa Historic District	d	46.2869	-123.4472
+Uniontown, Alameda Historic District	d	46.1899	-123.8521
+Albert W. Ferguson House	b	46.186	-123.8247
+American Veterans Building, Hoquiam	b	46.9778	-123.8852
+Andrew Young House	b	46.1926	-123.8011
+Astor Building	b	46.1886	-123.8298
+Astoria City Hall	b	46.1883	-123.8385
+Astoria Column	t	46.1813	-123.8175
+Astoria Elks Building	b	46.1879	-123.8321
+Astoria Fire House No. 2	b	46.191	-123.8103
+Astoria Victory Monument	b	46.1899	-123.8477
+Astoria Wharf and Warehouse Company	b	46.1917	-123.8393
+Benjamin Young House and Carriage House	b	46.1925	-123.8023
+Boistfort High School	b	46.5496	-123.1333
+Capt. George Flavel House and Carriage House	b	46.191	-123.8353
+Capt. J. H. D. Gray House	b	46.186	-123.8245
+Captain George Conrad Flavel House	b	46.1868	-123.8272
+Carnegie Library	b	46.9771	-123.8872
+Charles Stevens House	b	46.1871	-123.8287
+Christian Leinenweber House	b	46.1919	-123.8047
+Claquato Church	b	46.643	-123.0215
+Clatskanie IOOF Hall	b	46.1054	-123.2052
+Clatsop County Courthouse	b	46.188	-123.8324
+Clatsop County Jail (Old)	b	46.1887	-123.8355
+Columbia River Gillnet Boat	t	46.2659	-123.6554
+Columbia River Quarantine Station	b	46.2707	-123.829
+Daniel Knight Warren House	b	46.1688	-123.9221
+Deep River Pioneer Lutheran Church	b	46.3595	-123.6832
+Delphi School	b	46.9794	-123.0199
+Edward & Laura Hulbert House	b	46.9779	-123.8281
+Erickson, Larsen Ensemble	b	46.1911	-123.8094
+F. Arnold Polson House and Polson, Alex, Grounds	b	46.9786	-123.8804
+Ferdinand Fisher House	b	46.1864	-123.8305
+Fort Clatsop National Memorial	b	46.1346	-123.8783
+Fort Stevens	s	46.2029	-123.9674
+Gate School	b	46.8385	-123.1392
+George C. and Winona Flavel House	b	46.1858	-123.8347
+Goodwin, Wilkinson Farmhouse	b	46.0868	-123.9166
+Grace Episcopal Church and Rectory	b	46.1868	-123.8264
+Grays River Covered Bridge	t	46.3547	-123.5809
+Gustavus Holmes House	b	46.1906	-123.8057
+Holy Cross Polish National Catholic Church	b	46.5676	-123.3003
+Hoquiam Olympic Stadium	b	46.9775	-123.8587
+Hoquiam River Bridge	t	46.9753	-123.8769
+Hoquiam's Castle	b	46.9843	-123.889
+Hotel Morck	b	46.9729	-123.8188
+Jaaska House and Warehouse	b	46.8072	-123.1238
+John Hobson House	b	46.1898	-123.8377
+John Jacob Astor Hotel	b	46.189	-123.8285
+John N. Griffin House	b	46.1859	-123.8264
+Jonas and Maria Lovisa Erickson Farmstead	b	46.7954	-123.1562
+Joseph Lytle Home	b	46.9841	-123.8912
+Judge C. H. Page House	b	46.1868	-123.829
+Judge Charles W. Hodgdon House	b	46.9854	-123.8888
+Julia Butler Hansen House	b	46.2031	-123.3845
+Lachlin McTaggert House	b	46.9782	-123.894
+Latourette, Charles, David, House	b	46.0209	-123.9192
+Lumber Exchange Building	b	46.6661	-123.8117
+Martin Foard House	b	46.1863	-123.8241
+Masonic Temple, Hoquiam	b	46.9769	-123.8885
+Miller, Brewer House	b	46.828	-123.0062
+Neil Cooney Mansion	b	46.9504	-123.7697
+Noonan, Norblad House	b	46.1861	-123.8251
+Norris Staples House	b	46.1838	-123.8283
+Old Grace Episcopal Church Rectory	b	46.1867	-123.8259
+Pacific County Courthouse	b	46.6625	-123.8104
+Peter L. Cherry House	b	46.1864	-123.8396
+Peter and Maria Larson House	b	46.1908	-123.8097
+Pioneer Church	b	46.2014	-123.3836
+Raymond Public Library	b	46.6941	-123.7304
+Raymond Theater	b	46.6863	-123.7298
+Rev. William S. Gilbert House	b	46.1862	-123.8321
+Robert Rensselaer Bartlett House	b	46.1829	-123.8269
+Rochester Elementary School	b	46.8223	-123.0962
+Russell House	b	46.6629	-123.7832
+SIERRA (motor ship)	t	46.9751	-123.8019
+Sea Lyft	b	46.0216	-123.9186
+Seventh Street Theater	b	46.9775	-123.8854
+South Bend Carnegie Public Library	b	46.6664	-123.8142
+State Training School for Girls Administration Building	b	46.7917	-123.0288
+Stella Blacksmith Shop	b	46.1914	-123.1215
+Svenson Blacksmith Shop	b	46.1889	-123.8232
+Thomas J. Flippin House	b	46.1006	-123.2083
+Tokeland Hotel	b	46.7083	-123.9845
+US Post Office and Custom House	b	46.1885	-123.8325
+US Post Office, Hoquiam Main	b	46.9747	-123.8878
+US Post Office, Montesano Main	b	46.9792	-123.6023
+US Post Office, Raymond Main	b	46.6863	-123.7317
+USS LCI-713 (Landing Craft)	t	46.1966	-123.7975
+Union Fishermen's Cooperative Packing Company Alderbrook Station	b	46.1971	-123.7822
+Warren Investment Company Housing Group	b	46.1865	-123.8316
+Willapa Bay Boathouse	b	46.7053	-123.9672

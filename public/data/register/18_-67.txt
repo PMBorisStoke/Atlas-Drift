@@ -1,0 +1,231 @@
+Caguana Ceremonial Ball Courts Site	S	18.2976	-66.7813
+Casa Dra. Concha Melendez Ramirez	B	18.4557	-66.0671
+La Fortaleza	B	18.4665	-66.1188
+Acueducto de San Juan	d	18.3903	-66.0573
+Bacardi Distillery	d	18.4595	-66.1421
+Carretera # 4	d	18.1119	-66.1619
+Carretera Central	d	18.1952	-66.0547
+Carretera Num. 6	d	18.4371	-66.7132
+Comerio Hydroelectric Development	d	18.2757	-66.2081
+Distrito Historico del Viejo San Juan, Old San Juan Historic District	d	18.4688	-66.1149
+El Cortijo	d	18.1825	-66.3095
+El Falansterio de Puerta de Tierra	d	18.4665	-66.0956
+Hacienda Buena Vista	d	18.0941	-66.6562
+Hacienda Fortuna	d	18.0807	-66.809
+Hacienda de Carlos Vassallo	d	18.4124	-66.2633
+Instituto Loaiza Cordero para Ninos Ciegos Historic District-Distrito Historico Instituto Loaiza Cordero para Ninos Ciegos	d	18.4462	-66.0747
+Linea Avanzada	d	18.4661	-66.0882
+National Astronomy and Ionosphere Center	d	18.3467	-66.7532
+Porto Rico Irrigation Service	d	18.0864	-66.5032
+Puerta de Tierra Historic District-Distrito Histórico de Puerta de Tierra	d	18.4638	-66.1001
+Puerto Rico National Cemetery	d	18.4181	-66.1709
+Residencia Luis Munoz Marin	d	18.3904	-66.028
+San Juan National Historic Site	d	18.4695	-66.1244
+Sistema de riego de las tres haciendas	d	18.0121	-66.3906
+Vivero de Peces de Maricao	d	18.1687	-66.9873
+Zona Historica de San Juan	d	18.4553	-66.0909
+Acueducto Alfonso XII	t	18.0214	-66.6143
+Aguayo Aldea Vocational High School	b	18.2349	-66.0302
+Albergue Caritativo Tricoche	b	18.0234	-66.6151
+Alcaldia de Caguas	b	18.2373	-66.0359
+Antiguo Casino Camuyano	b	18.4868	-66.8451
+Antiguo Casino de Puerto Rico	b	18.4687	-66.1109
+Antiguo Cuartel Militar Espanol de Ponce	b	18.0179	-66.6084
+Antiguo Hospital Militar Espanol de Ponce	b	18.022	-66.6144
+Arenas Bridge	t	18.137	-66.1379
+Armstrong-Toro House	b	18.0141	-66.6144
+Ayuntamiento de Adjuntas	b	18.1619	-66.7235
+Banco Credito y Ahorro Ponceno	b	18.0141	-66.6129
+Banco de Ponce	b	18.0131	-66.6129
+Berta Sepulveda House	b	18.0786	-66.9594
+Biblioteca Carnegie	b	18.469	-66.1089
+Blanco Bridge	t	18.23	-66.7171
+Brunet, Calaf Residence	b	18.4303	-66.4924
+Calle Gonzalo Marin No. 61	b	18.4738	-66.7144
+Cambalache Bridge	t	18.4562	-66.702
+Carcel de Puerta de Tierra	b	18.4631	-66.0939
+Casa Agostini	b	18.0371	-66.8472
+Casa Alcaldia de Arecibo	b	18.4744	-66.7151
+Casa Alcaldia de Ponce, City Hall	b	18.0135	-66.6138
+Casa Alonso	b	18.4468	-66.3862
+Casa Blanca	b	18.0826	-66.3514
+Casa Cordova	b	18.4744	-66.7129
+Casa Dr. Agustin Stahl Stamm	b	18.4005	-66.1547
+Casa Dr. Bailey K. Ashford	b	18.455	-66.0694
+Casa Franceschi Antongiorgi	b	18.0365	-66.8487
+Casa Gonzalez Cuyar	b	18.4482	-66.064
+Casa Klumb	b	18.4021	-66.0347
+Casa Natal Dr. Jose Celso Barbosa	b	18.4009	-66.1553
+Casa Natal de Luis Munoz Rivera	b	18.1898	-66.3076
+Casa Paoli	b	18.0117	-66.6122
+Casa Serrallés	b	18.0126	-66.6107
+Casa Ulanga	b	18.4743	-66.7122
+Casa Vigil	b	18.4	-66.0497
+Casa Vives	b	18.0151	-66.6135
+Casa de Espana	b	18.4701	-66.1073
+Casa de la Diosa Mita	b	18.4743	-66.7184
+Casa de la Masacre	b	18.0116	-66.6133
+Casa del Rey	b	18.4637	-66.2601
+Casino de Ponce	b	18.0126	-66.6131
+Casona Cesari	b	18.0362	-66.2514
+Castillo de Serralles	b	18.0287	-66.6176
+Cathedral Nuestra Senora de Guadalupe of Ponce	b	18.0144	-66.614
+Cayey Bridge	t	18.0032	-66.1149
+Cementerio Antiguo de Ponce	s	18.0212	-66.6212
+Cementerio Catolico San Vicente de Paul	s	18.0189	-66.6343
+Cementerio Masonico de la Resp. Logia Igualdad Num. 23 de Sabana Grande	s	18.0784	-66.9668
+Central High School	b	18.4509	-66.0697
+Chalet Amill	b	18.0387	-66.8501
+Church Inmaculada Conception of Vega Alta	b	18.4147	-66.3294
+Church Nuestra Senora de la Asuncion of Cayey	b	18.1153	-66.1655
+Church Nuestra Senora de la Candelaria y San Matias of Manati	b	18.4299	-66.4921
+Church Nuestra Senora de la Concepcion y San Fernando of Toa Alta	b	18.3909	-66.2471
+Church Nuestra Senora del Carmen of Hatillo	b	18.4888	-66.8255
+Church San Blas de Illescas of Coamo	b	18.0832	-66.3562
+Church San Jose of Aibonito	b	18.1415	-66.2664
+Church San Juan Bautista of Maricao	b	18.1835	-66.9795
+Church San Juan Bautista y San Ramon Nonato of Juana Diaz	b	18.0556	-66.5053
+Church San Miguel Arcangel of Utuado	b	18.268	-66.6992
+Church San Sebastian Martir of San Sebastian	b	18.3393	-66.9906
+Church Santa Cruz of Bayamon	b	18.4014	-66.1557
+Church Santa Maria del Rosario of Vega Baja	b	18.4471	-66.3866
+Church of San Isidro Labrador and Santa Maria de la Cabeza of Sabana Grande	b	18.0821	-66.9595
+Church of San Mateo de Cangrejos of Santurce	b	18.4473	-66.0633
+Colegio de las Madres del Sagrado Corazon	b	18.4572	-66.0789
+Condado Vanderbilt Hotel	b	18.4604	-66.0755
+Corregimiento Plaza Theater	b	18.4747	-66.7148
+Daniel Webster School	b	18.0512	-66.7213
+De Luxe Florida	b	18.3635	-66.5601
+Del Treinta Bridge	t	18.1666	-66.8634
+Dona Antonia Ramirez Residencia	b	18.4317	-66.2722
+Edificio Aboy	b	18.4568	-66.0808
+Edificio Comunidad de Orgullo Gay de Puerto Rico	b	18.4006	-66.0519
+Edificio Oliver	b	18.4753	-66.715
+Edificio Patio Espanol	b	18.4686	-66.1169
+Edificio Victory Garden	b	18.3829	-66.0668
+Edificio del Valle	b	18.4538	-66.075
+El Capitolio de Puerto Rico	b	18.4695	-66.1059
+Ermita Nuestra Senora de la Candelaria del Plantaje	b	18.4467	-66.1636
+Ernesto Memorial Chapel	b	18.4347	-66.8541
+Escuela Brambaugh	b	18.468	-66.0954
+Escuela Graduado Jose Celso Barbosa	b	18.4685	-66.101
+Escuela Guillermo Esteves	b	18.3005	-66.2482
+Escuela Ruiz Belvis	b	18.4501	-66.0772
+Eugenio Maria de Hostos School	b	18.249	-66.9895
+Farmacia Serra	b	18.4025	-66.1544
+Faro de Arecibo	b	18.477	-66.6953
+Faro de Morro	t	18.4709	-66.1236
+Federico Degetau Consolidated Rural School	b	18.4458	-66.6654
+Fernando Luis Toro Casa	b	18.0204	-66.6059
+Figueroa Apartments	b	18.4599	-66.0866
+Filardi House	b	18.0362	-66.8501
+Font-Ubides House	b	18.0121	-66.6116
+Fortin de San Geronimo de Boqueron	s	18.4609	-66.0845
+Franklin Delano Roosevelt Graded School	b	18.4717	-66.7194
+Gautier Benitez High School	b	18.2305	-66.0362
+General Mendez Vigo Bridge	t	18.0638	-66.3742
+General Norzagaray Bridge	t	18.3546	-66.0915
+Gonzalo Marin 101	b	18.4736	-66.715
+Gran Logia Espiritual Numero 1	b	18.4485	-66.0643
+Hacienda Azucarera La Esperanza, House	b	18.4716	-66.5197
+Hacienda La Sabana	b	18.454	-66.8839
+Hacienda Los Torres	b	18.2986	-66.8706
+Hacienda San Francisco	b	18.0785	-66.9623
+Hacienda Santa Rita	b	18.009	-66.8832
+Hermitage Church of Nuestra Senora de Valvanera of Coamo	b	18.0821	-66.3592
+Hiram Bithorn Municipal Stadium	t	18.4184	-66.071
+Hotel Normandie	b	18.4645	-66.0875
+House at 659 Concordia Street	b	18.4549	-66.0822
+House at 659 La Paz Street	b	18.4554	-66.0827
+House at 663 La Paz Street	b	18.4582	-66.0828
+House at 665 McKinley Street	b	18.4578	-66.0839
+Iglesia Parroquial de San Pedro Apostol de Toa Baja	b	18.4454	-66.2548
+Iglesia Parroquial de San Pedro Martir de Guaynabo	b	18.359	-66.1078
+Iglesia de la Santisma Trinidad	b	18.0096	-66.6126
+Jacinto Lopez Martinez Grammar School	b	18.4624	-66.2614
+James Fenimore Cooper Graded School	b	18.0794	-66.9589
+Jose Fontan School	b	18.3271	-66.409
+Juana Rodriguez Morales House	b	18.1159	-66.1662
+La Bolero	b	18.1816	-66.1616
+La Colectiva Tabacalera	b	18.4304	-66.492
+La Giralda	b	18.4587	-66.0852
+La Liendre Bridge	t	18.1372	-66.1305
+La Perla Auditorium and Public Library	b	18.012	-66.6118
+La Plata Community Center	b	18.1545	-66.2334
+Las Cabanas Bridge	t	18.1796	-66.7365
+Lassise-Schettini House	b	18.0854	-66.9587
+Logia Masonica Hijos de la Luz	b	18.0347	-66.8482
+Logia Union y Amparo No. 44	b	18.2365	-66.0341
+Luis Munoz Rivera Park	s	18.4657	-66.0906
+Manati Bridge at Mata de Platano	t	18.3614	-66.4786
+Maria Davila Semidey School	b	18.005	-66.0167
+Marques de la Serna Bridge	t	18.4053	-66.1553
+Martin Pena Bridge	t	18.4352	-66.0586
+Mavilla Bridge	t	18.352	-66.2973
+Mercado de las Carnes	b	18.0182	-66.6129
+Miami Building	b	18.4628	-66.0814
+Miguel C. Godreau Casa	b	18.0148	-66.6185
+Missionary Society of the Methodist Episcopal Church	b	18.0129	-66.6155
+Mr. & Mrs. Clark Foreman Mountain Retreat	b	18.1375	-66.6942
+Mural "La Famila"	o	18.4374	-66.055
+Nebot, Zaldo de, Residencia	b	18.0121	-66.6135
+Nuestra Senora de Lourdes Chapel	b	18.459	-66.0849
+Observation Tower	b	18.1441	-66.98
+Oficina de Telegrafo y Telefono	b	18.3599	-66.1105
+Oppenheimer House	b	18.0121	-66.6116
+Padre Inigo Bridge	t	18.0814	-66.354
+Padre Nazario School	b	18.0178	-66.79
+Palacio del Marques de las Claras	b	18.4741	-66.7142
+Parque de Bombas Maximiliano Merced	b	18.2557	-66.1046
+Parque de Bombas de Ponce	b	18.0143	-66.6137
+Paseo Victor Rojas	t	18.4745	-66.7114
+Pauteon Otero-Martinez	b	18.4476	-66.3923
+Pico Pomar Residence	b	18.0829	-66.3559
+Plata Bridge	t	18.306	-66.2112
+Plaza del Mercado de Manati	b	18.4298	-66.4931
+Polvorin de Miraflores	b	18.4523	-66.0939
+Ponce High School	b	18.0143	-66.6097
+Ponce Public School 1913	b	18.0076	-66.6148
+Ponce YMCA Building	b	18.008	-66.6177
+Primera Iglesia Bautista de Caguas	b	18.2365	-66.0332
+Public Health Unit at Yauco	b	18.0353	-66.8533
+Puente Blanco	t	18.4887	-66.9259
+Puente No. 6	t	18.297	-66.0567
+Puente Rio lnabón	t	18.0052	-66.5534
+Puente de Trujillo Alto	t	18.3592	-66.0032
+Puente de las Calabazas	t	18.0898	-66.3129
+Puerto Rico Ilustrado, Edificio El Mundo	b	18.4667	-66.1166
+Puerto Rico Island Penitentiary	b	18.3912	-66.0704
+Quinta Vendrell	b	18.1486	-66.6909
+Rafael Balseiro Maceira School	b	18.4537	-66.5388
+Rafael Cordero Graded School	b	18.4508	-66.081
+Rafael M. Labra High School	b	18.4528	-66.0741
+Residencia Aboy, Lompre	b	18.4571	-66.0805
+Residencia Don Andres Hernandez	b	18.4632	-66.261
+Residencia Gonzalez Vivaldi	b	18.0386	-66.8478
+Residencia de Senoritas Universidad de Puerto Rico; Rio Piedras	b	18.4025	-66.0469
+Rio Hondo Bridge	t	18.2115	-66.2429
+Rio Maton Bridge	t	18.1425	-66.2114
+Rio Piedras Bridge	t	18.3977	-66.0553
+Rosaly, Batiz House	b	18.0126	-66.619
+Rum Pilot Plant	b	18.3979	-66.0629
+Salazar, Candal House	b	18.0145	-66.6114
+San Antonio Railroad Bridge	t	18.4611	-66.0864
+Sanctuary of Blessed Martin de Porres	b	18.4437	-66.1331
+Santa Elena Hacienda	b	18.4258	-66.2514
+School Church Convent and Parish House of San Agustin	b	18.4681	-66.0987
+School of Tropical Medicine	b	18.4706	-66.1064
+Subira House	b	18.0168	-66.6158
+Superintendent of Lighthouses' Dwelling	b	18.4645	-66.1314
+Teatro Iberia	b	18.1758	-66.162
+Teatro Ideal	b	18.0375	-66.848
+Teatro Liberty	b	18.4759	-66.9392
+Templo del Maestro	b	18.4628	-66.09
+US Custom House	b	18.4653	-66.1153
+US Post Office and Courthouse	b	18.4637	-66.1147
+University of Puerto Rico Tower and Quadrangle	b	18.405	-66.0492
+Villa Julita	b	18.1446	-66.2573
+Villa Victoria	b	18.4545	-66.0801
+Villaronga House	b	18.0151	-66.6165
+Walter Mc K. Jones School	b	18.1288	-66.4916
+Washington Irving Graded School	b	18.1616	-66.7221

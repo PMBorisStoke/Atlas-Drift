@@ -1,0 +1,221 @@
+Army Medical Department Museum	B	29.4495	-98.4626
+Espada Aqueduct	T	29.3293	-98.4557
+Hangar 9	B	29.344	-98.4439
+Jose Antonio Navarro House Complex	B	29.4232	-98.4974
+Majestic Theatre	B	29.4263	-98.4904
+Mission Concepcion	B	29.3909	-98.4914
+Randolph Field Historic District	D	29.5339	-98.2796
+Spanish Governor's Palace	B	29.4249	-98.4957
+The Alamo	B	29.4254	-98.4861
+Alamo Plaza Historic District	d	29.4258	-98.4863
+Arnold-Rauch-Brandt Homestead	d	29.7278	-98.2137
+Billy Mitchell Village	d	29.3874	-98.5586
+Blanco Historic District	d	29.1952	-98.4268
+Blue Star Street Industrial Historic District	d	29.409	-98.4967
+Brackenridge Park	d	29.487	-98.4732
+Bungalow Colony Historic District	d	29.3806	-98.5609
+Castroville Historic District	d	29.3582	-98.878
+Central New Braunfels Historic District	d	29.702	-98.1237
+Charles V. Bellinger House; and Greater Corinth Baptist Church and Community Center	d	29.414	-98.4607
+Comal Power Plant	d	29.7099	-98.1339
+Comfort Historic District	d	29.9687	-98.9106
+Comfort Historic District	d	29.9709	-98.9109
+Fischer Historic District	d	29.9846	-98.2621
+Fort Sam Houston National Cemetery	d	29.4766	-98.4242
+Four Winns Ranch	d	29.9713	-98.1096
+Gruene Historic District	d	29.7395	-98.1031
+Heermann Store	d	29.2313	-98.598
+Heidemann Ranch	d	29.6908	-98.7025
+Herff-Rozelle Farm	d	29.7793	-98.7127
+Honey Creek Historic District	d	29.8445	-98.5048
+Institute of Texan Cultures	d	29.4167	-98.4822
+Kappelmann-Mayer Ranch	d	29.7424	-98.3954
+Kelly Field Historic District	d	29.3832	-98.5717
+King William Historic District	d	29.415	-98.4938
+La Villita Historic District	d	29.421	-98.489
+Lavaca Historic District	d	29.4148	-98.4871
+Main Plaza	d	29.7031	-98.1246
+Main and Military Plazas Historic District	d	29.4251	-98.4942
+Merchants Ice and Cold Storage Company	d	29.4253	-98.4772
+Miraflores Park	d	29.4668	-98.4678
+Mission Parkway	d	29.3612	-98.4739
+Mission Valley School and Teacherage	d	29.7208	-98.2028
+Monte Vista Residential Historic District	d	29.4595	-98.4925
+Old San Antonio City Cemeteries Historic District	d	29.4202	-98.4653
+Pape-Borchers Homestead	d	29.7324	-98.1921
+R.L. White Ranch	d	29.6461	-98.7553
+San Antonio Downtown and River Walk Historic District	d	29.4314	-98.4837
+San Antonio Missions National Historical Park	d	29.3331	-98.4576
+Sisterdale Valley District	d	29.9811	-98.718
+South Alamo Street-South Mary's Street Historic District	d	29.4111	-98.4914
+Southern Pacific Depot Historic District	d	29.4217	-98.4783
+Specht’s Store and Schmidt’s Gin	d	29.7367	-98.4972
+St. John's Seminary	d	29.3916	-98.4908
+Stations of the Cross and Grotto at the Shrine of St. Anthony de Padua	d	29.5033	-98.4707
+The Quadrangle	d	29.4425	-98.4622
+Trinity University Historic District	d	29.4633	-98.4839
+Walzem Homestead	d	29.7289	-98.2027
+Wimberley Downtown Square Historic District	d	29.996	-98.0955
+A. H. Halff House	b	29.4424	-98.4957
+Alamo Methodist Church	b	29.4113	-98.4929
+Alamo National Bank Building	b	29.4237	-98.4891
+Alamo National Bank Building	b	29.4264	-98.4923
+Alamo Portland and Roman Cement Works	s	29.4607	-98.477
+Alamo Stadium and Gymnasium	b	29.4651	-98.4799
+Andreas Breustedt House	b	29.7089	-98.0962
+Anhalt Hall	b	29.8126	-98.4786
+Aue Stagecoach Inn	b	29.665	-98.6288
+Aurora Apartment Hotel	b	29.4413	-98.496
+Aztec Theater	b	29.4247	-98.491
+Barnes, Laird House	b	29.4495	-98.5872
+Barr Building	b	29.4282	-98.4874
+Base Administration Building	b	29.5369	-98.2824
+Ben Milam Statue	o	29.4261	-98.4997
+Bexar County Courthouse	b	29.4232	-98.4935
+Borden’s Creamery	b	29.4469	-98.4816
+Brady Building, Empire Theater	b	29.4261	-98.491
+Brauntex Theater	b	29.7011	-98.1265
+Brooke Army Medical Center	b	29.4665	-98.4495
+Buckeye Park Gate	t	29.4812	-98.522
+Buick Motor Company	b	29.4344	-98.4811
+Builders Exchange Building	b	29.429	-98.4916
+Burns Building	b	29.4268	-98.4883
+Bushnell	b	29.4621	-98.4875
+Calcasieu Building	b	29.4279	-98.4873
+Carl Hilmar Guenther House	b	29.4115	-98.4958
+Carl W.A. Groos House	b	29.7014	-98.1239
+Casa de Dios (House of God)	b	29.4531	-98.4837
+Central Fire Station	b	29.7008	-98.1258
+Central Trust Company Building	b	29.4265	-98.4898
+Charles de Montel House	b	29.3684	-98.902
+Chinese Sunken Garden Gate	o	29.4628	-98.4775
+Church of Nuestra Senora de la Candelaria y Guadalupe	b	29.4245	-98.4943
+City Public Service Company Building	b	29.4256	-98.4918
+City of San Antonio Municipal Auditorium	b	29.4311	-98.4883
+Comal County Courthouse	b	29.704	-98.1247
+Comal Hotel and Klein-Kuse House	b	29.7047	-98.1233
+Dan's Meat Market and Saloon	b	29.3566	-98.8781
+David J. and May Bock Woodward House	b	29.4501	-98.4994
+Devine Opera House	b	29.1383	-98.9057
+Dionicio Rodriguez Bridge in Brackenridge Park	t	29.4667	-98.4688
+Dubuis Hall	b	29.4674	-98.4663
+Edward and Texanna Tewes House	b	29.4677	-98.1032
+Emil Elmendorf House	b	29.4329	-98.4728
+Ethel Wilson Harris House	b	29.3634	-98.48
+Faust Street Bridge	t	29.6993	-98.1061
+Faust-Frueholz House and Medical Building	b	29.7013	-98.1217
+Fence at Alamo Cement Company	t	29.4977	-98.479
+First National Bank of San Antonio	b	29.4247	-98.4903
+First Protestant Church	b	29.7011	-98.1229
+Floore Country Store	b	29.5799	-98.6909
+Floresville Chronicle-Journal Building	b	29.1325	-98.1591
+Forshage Holz Krueger Building	b	29.6997	-98.1281
+Fountain at Alamo Cement Company	t	29.4977	-98.4794
+Fourth Ward School	b	29.4171	-98.4867
+Friedrich Complex	b	29.4211	-98.4711
+Garcia-Garza House	b	29.428	-98.4954
+Gazebo for Alber Steves	t	29.9683	-98.883
+George Washington Carver Library and Auditorium	b	29.4223	-98.4728
+Goad Motor Company Building	b	29.4337	-98.4906
+Guadalupe Hotel	b	29.7031	-98.1252
+Gunter Hotel	b	29.4285	-98.4914
+Gustav Uhl House and Store	b	29.4311	-98.4813
+Hays Street Bridge	t	29.4323	-98.4802
+Heimann Building	b	29.4291	-98.5048
+Herrera Ranch	b	29.2887	-98.6117
+Hiram Partee House	b	29.4521	-98.4975
+Hotel Faust	b	29.7103	-98.1238
+Huebner, Onion Homestead and Stagecoach Stop	b	29.4962	-98.6171
+Hugo & Schmeltzer Company Warehouse	b	29.4248	-98.4781
+Hygieostatic Bat Roost	t	29.9709	-98.8864
+International & Great Northern Railroad Passenger Station	b	29.429	-98.5052
+Jacala Restaurant	b	29.4521	-98.487
+James Butler Bonham Elementary School	b	29.4142	-98.4892
+James C. Lane House	b	29.9975	-98.0971
+Johann and Anna Heidgen House	b	29.428	-98.4827
+John R. Dobie House	b	29.9969	-98.0931
+John S. Harrison House	b	29.578	-98.3056
+Jose Antonio Navarro Elementary School	b	29.4198	-98.5026
+Joseph Dienger Building	b	29.7948	-98.7322
+Kabelmacher House	b	29.7956	-98.476
+Kendall County Courthouse and Jail	b	29.7947	-98.7308
+Kendall Inn	b	29.7941	-98.7336
+Korus Farmstead	b	29.1114	-98.4848
+Krause House	b	29.3073	-98.6657
+L. B. Clegg House	b	29.4442	-98.4951
+L. T. Wright House	b	29.395	-98.4855
+Landmark Inn Complex	b	29.3548	-98.8748
+Lerma's Nite Club	b	29.4461	-98.525
+Light House	b	29.4773	-98.4698
+Lindheimer House	b	29.7005	-98.1185
+Livingston, Hess House	b	29.4561	-98.4964
+Maverick Building	b	29.4077	-98.4882
+Maverick, Carter House	b	29.4306	-98.4877
+Medina Dam	t	29.5405	-98.9343
+Menger Soap Works	b	29.4288	-98.4967
+Milam Building	b	29.4278	-98.493
+Mission San Francisco de la Espada	b	29.3181	-98.45
+Mission San Francisco de la Espada	t	29.318	-98.4499
+Mission San Juan Capistrano	b	29.3325	-98.455
+Monastery of Our Lady of Charity	b	29.4183	-98.4493
+Monkey House/Commissary (San Antonio Zoo)	b	29.4627	-98.4735
+Mueller Bridge	t	29.3532	-98.0747
+Old Lone Star Brewery	b	29.4371	-98.4817
+Old Lone Star Brewery	b	29.4369	-98.4813
+Otto Brinkmann House	b	29.968	-98.9093
+Otto Meerscheidt House	b	29.4086	-98.4907
+Our Lady of Mount Carmel and St. Therese Church	b	29.4461	-98.5254
+Pershing House	b	29.445	-98.4685
+Plehwe Complex	b	29.6652	-98.6363
+Poe Motor Company	b	29.4334	-98.4813
+Post Chapel, Fort Sam Houston	b	29.4485	-98.4589
+Prospect Hill Missionary Baptist Church	b	29.4263	-98.5057
+Rainbow Theater	b	29.3567	-98.8776
+Reinbolt Hall at St. Mary's University	b	29.4529	-98.5617
+Riley's Tavern	b	29.8063	-98.0236
+Robert B. Green Memorial Hospital	b	29.4313	-98.5027
+Robert E. Lee Hotel	b	29.4276	-98.4939
+Robert Hall House	b	29.5702	-98.3788
+Sacred Heart Conventual Chapel	b	29.4256	-98.5439
+Saint Anthony Hotel	b	29.4274	-98.489
+Saint Joseph's Chapel	b	29.6472	-98.219
+San Antonio Casino Club Building	b	29.4249	-98.4886
+San Antonio Drug Company	b	29.4239	-98.491
+San Antonio Loan and Trust Building	b	29.4247	-98.4902
+San Antonio National Cemetery	s	29.4227	-98.4681
+San Antonio Water Works Pump Station No. 2	b	29.4488	-98.4769
+San Jose Mission National Historic Site	b	29.3632	-98.4792
+San Pedro Springs Park	s	29.4474	-98.5012
+Schroeder-Yturri House	b	29.4222	-98.4824
+Scottish Rite Cathedral	b	29.4277	-98.4873
+Selma Stagecoach Stop and Post Office	b	29.5824	-98.3055
+Smith, Young Tower	b	29.4232	-98.491
+Southern Pacific Railroad Passenger Station	b	29.4203	-98.4782
+St. Louis Hall at St. Mary's University	b	29.453	-98.5614
+St. Mark's Episcopal Church	b	29.429	-98.4889
+Staacke Brothers Building	b	29.4242	-98.4897
+State Highway 3-A Bridge at Cibolo Creek	t	29.5014	-98.1867
+Stephen Klein House	b	29.7029	-98.1235
+Stevens Building	b	29.4242	-98.489
+Sweet Home Vocational and Agricultural High School	b	29.4611	-98.0387
+The Fairmount Hotel	b	29.4205	-98.4884
+The Havana	b	29.4306	-98.4898
+The Toltec	b	29.4324	-98.4881
+The Wedgwood	b	29.5177	-98.508
+Thiele House and Thiele Cottage	b	29.4299	-98.4827
+Thomas H. Franklin House	b	29.4508	-98.4938
+Thomas Jefferson High School	b	29.4656	-98.5381
+Travelers Hotel	b	29.4281	-98.4872
+Treue Der Union Monument	o	29.9698	-98.9139
+Trolley Stop in Alamo Heights	t	29.4737	-98.4635
+U.S. San Antonio Arsenal	b	29.4084	-98.4964
+University of the Incarnate Word Administration Building	b	29.4684	-98.463
+Ursuline Academy	b	29.4312	-98.4916
+Voelcker-Sueltenfuss House	b	29.8718	-98.5804
+Vogel Belt Complex	b	29.4243	-98.4958
+Whitehall	b	29.3153	-98.058
+William J., Jr. Morrison House	b	29.4282	-98.4714
+Wilson County Courthouse and Jail	b	29.1336	-98.1571
+Winters, Wimberley House	b	29.9982	-98.0985
+Ximenes Chapel	b	29.4345	-98.5038
+Yturri, Edmunds House	b	29.3981	-98.4874

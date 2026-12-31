@@ -1,0 +1,144 @@
+Bernhard Warkentin Homestead	D	38.0078	-97.5029
+Parker Carousel	T	38.9114	-97.2089
+Whiteford (Price) Archeological Site	S	38.8619	-97.5266
+Abilene City Park Historic District	d	38.9198	-97.2277
+Abilene Downtown Historic District	d	38.9172	-97.2151
+Bethany Lutheran Church and Parsonage	d	38.5773	-97.6755
+Coronado Heights	d	38.6128	-97.7035
+Downtown Core North Historic District	d	38.0563	-97.9313
+Downtown Core South Historic District	d	38.0524	-97.9313
+Houston Whiteside Historic District	d	38.0548	-97.9212
+McKinley Residential Historic District	d	38.0431	-97.3421
+Naroma Court Historic District	d	38.9226	-97.2147
+Newton Main Street Historic District I	d	38.0468	-97.3455
+Newton Main Street Historic District II	d	38.05	-97.3458
+Peabody Downtown Historic District	d	38.1665	-97.1072
+Pray Farmstead(s)	d	38.6159	-97.1981
+Vine Street Historic District	d	38.9188	-97.2238
+1927 Hillsboro Water Tower	t	38.3541	-97.207
+A. B. Seelye House	b	38.9266	-97.2129
+A. J. Schwartz House	b	38.8403	-97.6014
+ATSF Steam Locomotive No. 3415	t	38.9112	-97.2195
+Abilene Historic District #1	b	38.9173	-97.2136
+Abilene Union Pacific Railroad Freight Depot	b	38.9162	-97.2173
+Abilene Union Pacific Railroad Passenger Depot	b	38.9165	-97.2153
+Anton Pearson House and Studio	b	38.5675	-97.6755
+Berger House	b	38.9269	-97.2115
+Bergtholdt House	b	38.0093	-97.504
+Bernard’s Restaurant and Catering	b	38.0267	-97.908
+Berquist & Nelson Drugstore Building	b	38.5738	-97.6761
+Bethel College Administration Building	b	38.0746	-97.3425
+Bown-Corby School	b	38.351	-97.0215
+Brewer Scout Cabin	b	38.9176	-97.3706
+Brookville Grade School	b	38.7731	-97.8705
+C. H. Lebold House	b	38.9156	-97.2237
+Canton Township Carnegie Library	b	38.3881	-97.4268
+Carnegie Library	b	38.0441	-97.3454
+Christ Cathedral	b	38.8394	-97.6109
+Clareen, Peterson Restaurant Building	b	38.5741	-97.6762
+Coleman House	b	38.0337	-97.3378
+D. G. Smith Building	b	38.9148	-97.218
+David Goerz House	b	38.0723	-97.3384
+David R. Gorden House	b	38.9184	-97.2166
+Donaldson and Hosmer Building	b	38.3483	-97.0195
+E.H. Hoag House	b	38.0514	-97.3486
+Eisenhower Home	b	38.9125	-97.2119
+Elgin Hotel	b	38.349	-97.0201
+Eliason Barn	b	38.6834	-97.3629
+Elms Hotel	b	38.9149	-97.2152
+Emerson Coulson House	b	38.9235	-97.21
+Farmers State Bank	b	38.5732	-97.6754
+Flanders, Lee House and Carriage House	b	38.8381	-97.611
+Fox Theater	b	38.0544	-97.9303
+Fox, Watson Theater Building	b	38.8385	-97.6099
+Frank D. Wolcott House	b	38.0759	-97.9336
+G.W. Norris House	b	38.0658	-97.9287
+Garfield Elementary School	b	38.9218	-97.2159
+H.D. Lee Company Complex	b	38.8446	-97.6084
+Halstead Santa Fe Depot	b	38.0058	-97.505
+Hamlin Block	b	38.0499	-97.9321
+Hans Hanson House	b	38.5568	-97.8319
+Heinrich H. Schroeder Barn	b	38.2676	-97.3886
+Hill Grade School	b	38.3483	-97.0153
+Hjerpe Grocery	b	38.5739	-97.6754
+Hobbs Creek Truss Leg Bedstead Bridge	t	38.6382	-97.3833
+Hoffman and Lamb Buildings	b	38.9049	-97.1171
+Hoke Building	b	38.0532	-97.9304
+Holmberg and Johnson Blacksmith Shop	b	38.5743	-97.6757
+Hotel Stamey	b	38.0586	-97.9322
+Hotel Sunflower	b	38.9164	-97.2171
+Hutchinson Public Carnegie Library	b	38.0598	-97.9311
+Inman I.O.O.F. Hall	b	38.2319	-97.7756
+J. S. Schroeder Building	b	38.165	-97.1039
+J.J. Krehbiel and Company Carriage Factory	b	38.0489	-97.3436
+Jacob S. Engle House	b	38.9294	-97.2144
+Jairus Neal House	b	38.0459	-97.3408
+John H. Prescott House	b	38.83	-97.6114
+John Johntz House	b	38.918	-97.2196
+John P. O. Graber House	b	38.0815	-97.9274
+John R. Wright House	b	38.3706	-97.6706
+John W. Birchmore House	b	38.9293	-97.2151
+Johnson House	b	38.5808	-97.6789
+Kelly Mills	b	38.0486	-97.9312
+Kuns, Collier House	b	38.367	-97.6699
+Lakeside Park Band Shell	t	38.3722	-97.6526
+Lakewood Park Bridge	t	38.8411	-97.5899
+Lincoln School	b	38.049	-97.3512
+Litts, Dieter House	b	38.922	-97.2167
+Lost Springs	s	38.5668	-97.0129
+Lowell School	b	38.8143	-97.611
+Marion County Courthouse	b	38.3472	-97.0196
+Masonic Temple	b	38.8348	-97.6095
+McPherson County Courthouse	b	38.3699	-97.6688
+McPherson Opera House	b	38.3672	-97.6667
+McPherson, Community Building	b	38.3702	-97.6659
+Mead, Rogers House	b	38.917	-97.2247
+Mennonite Settler Statue	o	38.0459	-97.3566
+Mount Barbara	b	38.8397	-97.5812
+National Bank of America	b	38.8403	-97.6093
+Newton Stadium	t	38.0447	-97.3568
+North Gypsum Creek Truss Leg Bedstead Bridge	t	38.5367	-97.4778
+Oak Lawn Farm Dairy Barn	b	38.0066	-97.0965
+Old Peabody Library	b	38.1671	-97.106
+Old Railroad Savings and Loan Building	b	38.0477	-97.3446
+P.J. Lindquist Building	b	38.5726	-97.6761
+Paul Laurence Dunbar School	b	38.8454	-97.6039
+Peabody City Park	s	38.1657	-97.114
+Peabody Township Carnegie Library	b	38.1696	-97.1081
+Perring Building	b	38.9171	-97.2147
+Pioneer Adobe House	b	38.3476	-97.2066
+Pioneer Hall, Kansas Wesleyan University	b	38.8135	-97.6094
+Power Plant No. 1	s	38.3683	-97.671
+Ranson Hotel	b	38.1486	-97.8468
+Reno County Courthouse	b	38.0548	-97.9347
+Rock Island Depot	b	38.9106	-97.2133
+Roosevelt, Lincoln Junior High School	b	38.8396	-97.617
+Rosberg-Holmgren-Clareen Block	b	38.574	-97.6762
+Samuel A. Brown House	b	38.0485	-97.3478
+Santa Fe Depot	b	38.0496	-97.3444
+Santa Fe Trail, Marion County Trail Segments	s	38.4609	-97.2734
+Santa Fe Trail, Rice County Segment 2	s	38.3035	-97.9574
+Smoky Hill Trail and Butterfield Overland Despatch Segment	s	38.9708	-97.0351
+Smoky Valley Roller Mill	b	38.5776	-97.6777
+Soldiers and Sailors Memorial	o	38.0533	-97.9301
+St. John's Episcopal Church	b	38.9201	-97.2134
+St. Theresa's Catholic Church	b	38.0592	-97.9275
+Station Little Arkansas	s	38.3028	-97.9368
+Swedish Pavilion	b	38.5672	-97.6745
+Teichgraeber, Runbeck House	b	38.5659	-97.675
+Terminal Station	b	38.0545	-97.9294
+The Norton Apartments	b	38.8407	-97.5933
+Trinity Evangelical Lutheran Church	b	38.9182	-97.2168
+US Post Office and Federal Building, Salina	b	38.8403	-97.6114
+US Post Office, Halstead	b	38.0024	-97.5064
+US Post Office, Hutchinson	b	38.0542	-97.9276
+US Post Office, Lindsborg	b	38.5742	-97.6643
+Union Electric Warehouse	b	38.9138	-97.2169
+United Building	b	38.9175	-97.2171
+Versteeg, Swisher House	b	38.9101	-97.2042
+W. H. Morgan House	b	38.1669	-97.1068
+Wall, Ratzlaff House	b	38.1346	-97.7694
+Warkentin House	b	38.0433	-97.34
+Warkentin Mill	b	38.0453	-97.3454
+William F. and Ida G. Schaeffler House	b	38.3542	-97.2008
+Wirkler-Krehbiel House	b	38.0744	-97.3457

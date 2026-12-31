@@ -1,0 +1,127 @@
+Arkansas Post National Memorial	D	34.0209	-91.3485
+Louisiana Purchase Survey Marker	S	34.6468	-91.0515
+DeWitt Commercial Historic District	d	34.2972	-91.3356
+Fargo Training School Historic District	d	34.9509	-91.1727
+Holly Grove Historic District	d	34.596	-91.2012
+Lake Dick	d	34.2542	-91.8409
+Lick Skillet Railroad Work Station Historic District	d	34.8879	-91.1918
+Lonoke Downtown Historic District	d	34.7851	-91.8996
+Stuttgart Commercial Historic District	d	34.5001	-91.5521
+Wingmead	d	34.6777	-91.5147
+A.M. Bohnert Rice Plantation Pump #2 Engine	o	34.045	-91.3732
+Abramson House	b	34.5916	-91.198
+American Legion Hut, Des Arc	b	34.9761	-91.4947
+Anderson Boarding House	b	34.6956	-91.3169
+Antioch Missionary Baptist Church Cemetery	s	34.3953	-91.9835
+Arkansas 11, Old, Kauffman Road Segment	t	34.3847	-91.5396
+Arkansas County Courthouse, Northern District	b	34.4999	-91.5517
+Arkansas County Courthouse, Southern District	b	34.2952	-91.3351
+Bank of Carlisle	b	34.7834	-91.7469
+Bank of Clarendon	b	34.6964	-91.3187
+Bateman-Griffith House	b	34.6991	-91.3166
+Bedford Brown Bethell House	b	34.9752	-91.4944
+Bethel House	b	34.9756	-91.4945
+Black Oak Cemetery	s	34.7815	-91.5801
+Bondi Brothers Store	b	34.696	-91.3176
+Bounds Building	b	34.6965	-91.3174
+Brinkley Concrete Streets	t	34.8838	-91.1955
+Camp Nelson Confederate Cemetery	o	34.9462	-91.9804
+Capps House	b	34.5012	-91.1331
+Carlisle Rock Island Depot	b	34.7828	-91.7462
+Carver Gymnasium	b	34.7825	-91.8962
+Castleberry Hotel	b	34.7876	-91.4586
+Central Texas Gravel Locomotive #210	t	34.2296	-91.9851
+Clarendon Methodist-Episcopal Church South	b	34.6982	-91.317
+Crocketts Bluff Hunting Lodge	b	34.4481	-91.2207
+Cumberland Presbyterian Church	b	34.6951	-91.3123
+Cummins Prison Chapel	b	34.0528	-91.5849
+DODX Guard Car #G-56	t	34.2298	-91.9851
+Dairyman's Bank Building	b	34.783	-91.7477
+De Valls Bluff Waterworks	t	34.7829	-91.4632
+DeWitt Post Office	b	34.2951	-91.3373
+Des Arc High School Home Economics Building	b	34.9773	-91.4998
+Eagle House	b	34.7826	-91.9017
+Ellas-McKay House	b	34.696	-91.3133
+Ellis and Charlotte Williamson House	b	34.8984	-91.201
+Ewan Building	b	34.6967	-91.3186
+First Christian Church	b	34.7855	-91.9013
+First Presbyterian Church	b	34.9774	-91.498
+First Presbyterian Church	b	34.7816	-91.9003
+First United Methodist Church	b	34.2951	-91.3379
+Frith-Plunkett House	b	34.9769	-91.5034
+Gazzola and Vaccaro Building	b	34.8874	-91.193
+Goldman and Son Store	b	34.6956	-91.318
+Halliburton House	b	34.2987	-91.3376
+Highway 79 Bridge	t	34.6839	-91.3263
+Immanuel High School, AR0280	b	34.4017	-91.3221
+Island of Hope Chapel	b	34.438	-91.9103
+J. M. Bransford House	b	34.7796	-91.9005
+James A. Walls House	b	34.5958	-91.1941
+Jefferies Building	b	34.6953	-91.3176
+Jefferies-Craptree House	b	34.6987	-91.3166
+Joe P. Eagle and D. R. Boone Building	b	34.7838	-91.9004
+Kocourek and Son Hardware	b	34.7811	-91.5804
+L.A. Black Rice Milling Association Inc. Office	b	34.2927	-91.3406
+Lair House	b	34.5954	-91.1963
+Lo Beele House	b	34.8898	-91.1966
+Lonoke Confederate Monument	o	34.7859	-91.8995
+Lonoke County Courthouse	b	34.7861	-91.8991
+Manning, Lee and Moore Law Office	b	34.6961	-91.3187
+Marston House	b	34.6956	-91.3124
+Maxwell Street Bridge	t	34.2993	-91.3371
+Memphis to Little Rock Road, Henard Cemetery Road Segment	t	34.9894	-91.1537
+Merchants and Planters Bank	b	34.6931	-91.3136
+Midland Depot	b	34.6878	-91.3102
+Monroe County Bank Building	b	34.887	-91.194
+Monroe County Courthouse	b	34.6926	-91.3143
+Moore-Jacobs House	b	34.6978	-91.3137
+Morris House	b	34.7936	-91.9153
+Mount Zion Missionary Baptist Church	b	34.8823	-91.1942
+New South Inn	b	34.6877	-91.3083
+North Jackson Street Bridge	t	34.3019	-91.3408
+North Washington Street Bridge	t	34.3025	-91.3335
+Oak Grove Cemetery	s	34.9799	-91.502
+Old Gillett Jail	b	34.1192	-91.3792
+Orth C. Galloway House	b	34.7007	-91.313
+Paul and Ella Buerkle House	b	34.4932	-91.5519
+Prairie County Courthouse	b	34.7833	-91.4623
+Prairie County Courthouse	b	34.9776	-91.4943
+Rice Family Cemetery	s	34.0429	-91.6122
+Riceland Hotel	b	34.5004	-91.5524
+Rock Island Depot	b	34.784	-91.9007
+Rock Island Depot	b	34.7807	-91.5793
+Roselawn	b	34.3074	-91.8595
+Rusher Hotel	b	34.8876	-91.1924
+Sears House	b	34.9847	-91.9621
+Sherrill Methodist Episcopal Church, South	b	34.3875	-91.9523
+Shull House	b	34.7801	-91.9015
+Smith House	b	34.9112	-91.1093
+St. Charles Battle Monument	o	34.374	-91.1356
+St. Charles Battle Site	s	34.3781	-91.1262
+St. Elizabeth's Catholic Church	b	34.7836	-91.4595
+St. John the Baptist Catholic Church	b	34.8854	-91.1931
+St. Louis Southwestern Railway (Cotton Belt Route) Relief Train	t	34.2291	-91.986
+St. Louis Southwestern Railway (Cotton Belt Route) Steam Locomotive #336	t	34.2271	-91.9847
+St. Louis Southwestern Railway Steam Locomotive #819	t	34.2272	-91.9849
+St. Peter's Cemetery	s	34.2307	-91.7798
+Standard Ice Company Building	b	34.498	-91.5523
+Standard Oil Company of Louisiana Oil Depot	b	34.7863	-91.91
+Taylor Field	t	34.2163	-91.9914
+The Elms	b	34.3041	-91.8426
+Thomas Sloan Boyd House	b	34.7821	-91.902
+Tichnor Rice Dryer and Storage Building	b	34.1381	-91.2688
+Trimble House	b	34.7794	-91.8999
+Trimble, McCrary House	b	34.7794	-91.9029
+Tucker School	b	34.4356	-91.9559
+US Post Office, Stuttgart	b	34.4999	-91.554
+United States Army Snow Plow #SN-87	t	34.2299	-91.9855
+United States Post Office	b	34.8883	-91.1948
+W. P. Fletcher House	b	34.7874	-91.9055
+Wabash Alloys Locomotive	t	34.2293	-91.9852
+Wabbaseka Methodist Episcopal Church, South	b	34.3601	-91.7979
+Walls Farm Barn and Corn Crib	b	34.5241	-91.874
+Walls House	b	34.7803	-91.9034
+Warrens Bridge	t	34.3359	-91.0117
+Wheat House	b	34.7787	-91.8999
+William Black Family House	b	34.8854	-91.1956
+Woodlawn School Building	b	34.9228	-91.8752

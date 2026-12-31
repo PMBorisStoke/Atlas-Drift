@@ -1,0 +1,5 @@
+Brown-Dorsey House	b	31.9989	-102.0723
+Fred and Juliette Turner House	b	31.9936	-102.0919
+Midland Tower	b	31.9975	-102.0765
+Vaughn Building	b	31.9988	-102.0785
+White-Pool House	b	31.8419	-102.3646

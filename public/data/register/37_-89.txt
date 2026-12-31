@@ -1,0 +1,75 @@
+California Apartments	d	37.0839	-88.6363
+Golconda Historic District	d	37.3765	-88.4856
+Jefferson Street, Fountain Avenue Residential District	d	37.0843	-88.6183
+Jefferson Street-Fountain Avenue Residential District	d	37.0801	-88.6204
+Kentucky Hydroelectric Project	d	37.0103	-88.2608
+Lower Town Neighborhood District	d	37.0895	-88.6043
+Mantle Rock Archeological District	d	37.3542	-88.4273
+Marion Veterans Administration Hospital Historic District	d	37.7263	-88.9548
+Old Eddyville Historic District	d	37.0478	-88.0758
+Paducah Downtown Commercial District	d	37.0891	-88.597
+Paducah Downtown Commercial District	d	37.0873	-88.5952
+Paducah Market House District	d	37.0873	-88.5952
+Paducah Northside Historic District	d	37.0887	-88.615
+Saline County Poor Farm	d	37.7197	-88.5541
+Shawnee Steam Plant	d	37.1483	-88.7798
+Wallace Park Neighborhood Historic District	d	37.0673	-88.6402
+Anderson-Smith House	b	37.051	-88.653
+Artelia Anderson Hall	b	37.0594	-88.5809
+Augusta Tilghman High School	b	37.0814	-88.6032
+Battery Rock	s	37.5302	-88.0818
+Camp Mather, Camp Logan	b	37.7074	-88.1787
+Cave-In-Rock	s	37.4674	-88.1587
+Chattanooga Nashville and St. Louis Railway Office and Freight House	b	37.085	-88.595
+Confederate Monument in Paducah	o	37.086	-88.6233
+Crenshaw House	b	37.7304	-88.2926
+Ed. M. Stotlar House	b	37.7328	-88.9397
+Eldorado City Hall	b	37.8124	-88.4423
+Elijah P. Curtis House	b	37.1514	-88.7341
+Fohs Hall	b	37.3339	-88.0789
+Fort Massac Site	s	37.1475	-88.7099
+Fort Star	s	37.1342	-88.4013
+Frances School Gymnasium	b	37.2185	-88.1451
+Franklin County Jail	b	37.997	-88.9226
+Fredonia Cumberland Presbyterian Church	b	37.2101	-88.0585
+Gen. George T. Wood House	b	37.2719	-88.146
+Goddard Chapel	b	37.7433	-88.931
+Gower House	b	37.1436	-88.4048
+Grace Episcopal Church	b	37.0841	-88.6037
+Harrisburg City Hall	b	37.7391	-88.5389
+Home of the Friendless	b	37.0876	-88.6172
+Hotel Irvin Cobb	b	37.0853	-88.6007
+Hotel Metropolitan	b	37.0823	-88.3967
+Illinois Iron Furnace	t	37.4995	-88.3279
+John Dupont House	b	37.5772	-88.7712
+Johnson County Courthouse	b	37.4166	-88.8967
+Kenmil Place	b	37.0584	-88.6495
+Lincoln School	b	37.0777	-88.5992
+Livingston County Courthouse and Clerk's Offices	b	37.1409	-88.4039
+Lloyd Tilghman Memorial	o	37.0819	-88.6196
+MAMIE S. BARRETT (towboat)	t	37.0077	-88.017
+Market House	b	37.0872	-88.5953
+Masonic Hall, Federal Commissary Building	b	37.1403	-88.4068
+Masonic Temple	b	37.0806	-88.5994
+Mayor David A. Yeiser House	b	37.089	-88.6022
+Oak Hill	b	37.0306	-88.3477
+Paducah Coca-Cola Bottling Plant	b	37.0729	-88.6377
+People's First National Bank and Trust Company Building	b	37.0871	-88.5968
+Pettit Building	b	37.0886	-88.6131
+Richard Olive House	b	37.1396	-88.4038
+Rose Hotel	b	37.4452	-88.3044
+Saint Mary Academy Complex	b	37.0882	-88.5998
+Saline Island	s	37.5854	-88.1361
+St. Francis DeSales Roman Catholic Church	b	37.0856	-88.6
+State Bank	b	37.6966	-88.1352
+State Road-Hill Cemetery Segment	t	37.1848	-88.0241
+The Angles	b	37.0598	-88.6471
+Thomas Lawson House	b	37.0041	-88.2364
+Tilghman, Woolfolk House	b	37.0844	-88.601
+Union Station School	b	37.0392	-88.6056
+Vienna Public Library	b	37.4138	-88.8964
+West Frankfort City Hall	b	37.8987	-88.9266
+Westminster Presbyterian Church	b	37.0732	-88.6306
+Weston Bluff Skirmish Site	s	37.4768	-88.0685
+Williamson County Jail	b	37.7306	-88.9281
+Willis Allen House	b	37.7268	-88.9275

@@ -1,0 +1,66 @@
+Downtown Ellensburg Historic District	d	46.9965	-120.5466
+Fort Simcoe State Park	d	46.3433	-120.8353
+Fruit and Produce Row Historic District	d	46.6045	-120.5108
+Old North Yakima Historic District	d	46.6028	-120.5078
+Olmstead Place State Park	d	46.9798	-120.4712
+Yakima Valley Transportation Company	d	46.6037	-120.5563
+A. E. Howard House	b	46.6099	-120.5101
+A. E. Larson Building	b	46.6021	-120.5049
+Albert Nelson Farmstead	b	46.9713	-120.6118
+Alexander McAllister House	b	46.5497	-120.4809
+Alexander Miller House	b	46.6072	-120.5071
+Brooker, Taylor House	b	46.6008	-120.498
+Buckeye Ranch House	b	46.7985	-120.8897
+Capitol Theatre	b	46.6024	-120.5023
+Carbonneau Mansion	b	46.5913	-120.5726
+Carmichael, Loudon House	b	46.5973	-120.5279
+Charles Wilcox House	b	46.6013	-120.5309
+Chicago, Milwaukee, St. Paul & Pacific Railroad, Kittitas Depot	b	46.9841	-120.4193
+Daniel Goodman House	b	46.5911	-120.509
+Donald House	b	46.6064	-120.5069
+Donald, Wapato Bridge	t	46.4659	-120.3986
+Dr. Edmond West House	b	46.596	-120.5307
+Dr. Paschal and Agnes Gray House	b	46.9711	-120.5498
+E. William Brackett House	b	46.5926	-120.5442
+Edward B. Moore House	b	46.5967	-120.5068
+Elizabeth Loudon Carmichael House	b	46.5516	-120.4773
+First Baptist Church	b	46.6042	-120.4989
+Francis Mineau House	b	46.6078	-120.4987
+Fred and Elizabeth Young House	b	46.5912	-120.5398
+H. M. Gilbert House	b	46.5974	-120.5375
+H. W. Potter House	b	46.5989	-120.499
+Harrison Dills House	b	46.5973	-120.5308
+James Gleed Barn	b	46.6615	-120.6047
+James Greene House	b	46.6088	-120.4949
+James Knuppenburg House	b	46.6026	-120.493
+James Richey House	b	46.6064	-120.5015
+James Sharp House	b	46.607	-120.4946
+John J. Miller House	b	46.5977	-120.5222
+Kamiakin's Gardens	s	46.5295	-120.826
+LaFramboise Farmstead	b	46.5769	-120.4302
+Larson, Hellieson House	b	46.6068	-120.502
+Lund Building	b	46.6021	-120.5075
+Masonic Temple	b	46.6034	-120.5018
+Mattoon Cabin	b	46.4518	-120.3576
+Northern Pacific Railway Passenger Depot	b	46.9943	-120.5581
+O.J. Gendron Ranch	b	46.5592	-120.417
+Powell House	b	46.6017	-120.4929
+Reuben Sweet House	b	46.5978	-120.5279
+Rosedell	b	46.5977	-120.5338
+Rupert Card House	b	46.5995	-120.5254
+Shoudy House	b	46.9968	-120.551
+St. Joseph's Mission	b	46.5316	-120.7596
+Teapot Dome Service Station	b	46.3875	-120.2352
+Toppenish, Zillah Bridge	t	46.3997	-120.2814
+U. S. Post Office and Courthouse	b	46.6019	-120.5021
+US Post Office, Sunnyside Main	b	46.3235	-120.011
+US Post Office, Toppenish Main	b	46.3757	-120.3122
+Union Pacific Freight Building	b	46.6011	-120.51
+W. P. Sawyer House And Orchard	b	46.4538	-120.3573
+William Lindsey House	b	46.6088	-120.4968
+William N. Irish House	b	46.5966	-120.5464
+William Watt House	b	46.5964	-120.5301
+Winfield Perrin House	b	46.5977	-120.5504
+Yakima Indian Agency Building	b	46.3789	-120.315
+Yakima Valley Filipino Community Hall	b	46.4467	-120.4216
+Young Women's Christian Association Building	b	46.6048	-120.5003

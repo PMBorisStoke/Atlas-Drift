@@ -1,0 +1,17 @@
+Fort Yellowstone	D	44.8418	-110.7618
+Lake Hotel	B	44.5498	-110.4009
+Madison Museum	B	44.6422	-110.8621
+Madison Norris and Fishing Bridge Museums	D	44.6642	-110.6617
+Norris Museum/Norris Comfort Station	B	44.7261	-110.7065
+Obsidian Cliff	S	44.8113	-110.7023
+Old Faithful Inn	B	44.4597	-110.8311
+Grand Loop Road Historic District	d	44.7155	-110.6316
+Lake Fish Hatchery Historic District	d	44.5493	-110.4043
+Lamar Buffalo Ranch	d	44.8921	-110.2404
+Mammoth Hot Springs Historic District	d	44.9782	-110.6983
+Old Faithful Historic District	d	44.4536	-110.8366
+Roosevelt Lodge Historic District	d	44.9132	-110.4164
+Huckleberry Mountain Fire Lookout	b	44.0825	-110.598
+Obsidian Cliff Kiosk	t	44.8222	-110.7346
+Queen's Laundry Bath House	b	44.5637	-110.8705
+US Post Office, Yellowstone Main	b	44.9769	-110.6987

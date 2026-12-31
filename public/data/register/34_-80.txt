@@ -1,0 +1,150 @@
+Alpheus Victor and Martha Cooper Bethea Farmstead	d	34.4238	-79.4474
+Bennettsville Historic District	d	34.6176	-79.6799
+Cashua Street, Spring Street Historic District	d	34.3075	-79.8661
+Cheraw Historic District	d	34.6992	-79.8855
+Clio Historic District	d	34.5804	-79.5479
+Coulter Memorial Academy Historic District	d	34.7011	-79.8853
+Darlington Downtown Historic District	d	34.3032	-79.8712
+Darlington Industrial Historic District	d	34.3009	-79.8648
+Dillon Downtown Historic District	d	34.417	-79.3714
+Fairmont Commercial Historic District	d	34.4979	-79.1128
+Florence Downtown Historic District	d	34.1976	-79.766
+Florence Downtown Historic District	d	34.1974	-79.768
+Galivants Ferry Historic District	d	34.0519	-79.2441
+Humphrey, Williams Plantation	d	34.7028	-79.0589
+Latimer High and Elementary School	d	34.3312	-79.4266
+Latta Downtown Historic District	d	34.3377	-79.4323
+Latta Historic District No. 1	d	34.3415	-79.4338
+Latta Historic District No. 2	d	34.3394	-79.4297
+Laurinburg Commercial Historic District	d	34.7768	-79.4622
+Lumberton Commercial Historic District	d	34.6199	-79.0087
+Main Street Commercial Historic District	d	34.8846	-79.6994
+Manship Farmstead	d	34.6604	-79.5979
+Marion Historic District	d	34.1788	-79.3967
+Marion Historic District	d	34.18	-79.3966
+Maxton Historic District	d	34.7382	-79.3492
+Mullins Commercial Historic District	d	34.2055	-79.255
+Oaklyn Plantation	d	34.2837	-79.7833
+Raeford Historic District	d	34.9789	-79.223
+Rockingham Historic District	d	34.9432	-79.763
+Roper McLaurin McColl Farmstead	d	34.6221	-79.5595
+Rowland Main Street Historic District	d	34.5373	-79.2932
+Shaw Family Farms	d	34.8757	-79.3958
+St. Andrews Presbyterian College	d	34.744	-79.4822
+West Broad Street Historic District	d	34.2978	-79.8733
+A. H. Buchan Company Building	b	34.2038	-79.253
+Alfred Rowland House	b	34.6298	-79.0159
+Appin	b	34.6057	-79.7216
+Appin	b	34.6051	-79.7173
+Arthur Goodson House	b	34.3451	-79.8536
+Asbury Methodist Church	b	34.5752	-79.1925
+Ashpole Presbyterian Church	b	34.55	-79.3101
+Baker Sanatorium	b	34.6269	-79.0081
+Bank of Pee Dee Building	b	34.9402	-79.7734
+Bennettsville Historic District	b	34.6179	-79.683
+Blooming Grove	b	34.2687	-79.714
+Bonnie Shade	b	34.1853	-79.7942
+Carnegie Public Library	b	34.3049	-79.8751
+Carolina Theatre	b	34.6193	-79.008
+Catfish Creek Baptist Church	b	34.3653	-79.493
+Centenary Methodist Church	b	34.4927	-79.2514
+Central School	b	34.7705	-79.4608
+Charles S. McCullough House	b	34.3002	-79.8766
+Cheraw & Darlington Railroad Depot	b	34.5373	-79.8151
+Christ Episcopal Church	b	34.2424	-79.1929
+Clarence McCall House	b	34.3096	-79.8626
+Claussen House	b	34.1317	-79.6285
+Covington Plantation House	b	34.897	-79.8035
+Darlington Memorial Cemetery	s	34.2976	-79.8565
+Darlington Theatre	b	34.3028	-79.8719
+Dew Barn	b	34.2845	-79.3578
+Dillard Barn	b	34.1679	-79.2356
+Dillon County Courthouse	b	34.4182	-79.3753
+Dillon Graded School and Dillon Public School	b	34.4211	-79.3739
+Dr. Evan Alexander Erwin House	b	34.7699	-79.3547
+E. Hervey Evans House	b	34.7755	-79.4665
+Early Cotton Press	t	34.3365	-79.5195
+Ebony Guest House	b	34.2064	-79.7612
+Edmund H. Deas House	b	34.2957	-79.8626
+First Baptist Church	b	34.3	-79.8697
+Flora MacDonald College	b	34.8185	-79.1768
+Florence National Cemetery	s	34.1848	-79.7541
+Florence Public Library	b	34.1921	-79.7682
+Gregg, Wallace Farm Tenant House	b	34.2019	-79.6516
+Griffin Motor Company	b	34.2013	-79.7689
+H. C. Watson House	b	34.9327	-79.7773
+Hamer Hall	b	34.4866	-79.3263
+Hannah Pickett Mill No. 1	b	34.9174	-79.7609
+Hoke County Courthouse	b	34.9807	-79.2217
+Hopewell Presbyterian Church and Hopewell Cemetery	b	34.1289	-79.6238
+Humphrey-Williams House	b	34.7024	-79.0622
+Imperial Tobacco Company Building	b	34.2059	-79.2497
+James W. Dillon House	b	34.4188	-79.3742
+James W. Hamer House	b	34.4715	-79.4105
+Japonica Hall	b	34.506	-79.8595
+Jennings-Brown House	b	34.6016	-79.6817
+Joel Allen House	b	34.4118	-79.4924
+John Blue House	b	34.7574	-79.4987
+John Hayes Farmstead	b	34.3377	-79.5246
+John L. Hart House	b	34.3451	-79.8518
+John W. Lide House	b	34.3527	-79.8592
+Julius A. Dargan House	b	34.2998	-79.8775
+Laurel Hill Presbyterian Church	b	34.833	-79.4641
+Liberty Warehouse	b	34.203	-79.2507
+Luther Henry Caldwell House	b	34.6225	-79.0107
+Mag Blue House	b	34.7695	-79.512
+Magnolia	b	34.62	-79.6765
+Manne Building	b	34.3023	-79.8714
+Manufacturers Building	b	34.9394	-79.7728
+Marion High School	b	34.1852	-79.4011
+Marlboro County Training School	b	34.6097	-79.6929
+McLaurin House	b	34.5834	-79.5324
+McMillan House	b	34.3369	-79.4348
+McRae-McQueen House	b	34.7195	-79.455
+Meekins Barn	b	34.3737	-79.2671
+Mrs. B. F. Williamson House	b	34.3068	-79.8711
+Mt. Olive Baptist Church	b	34.2105	-79.2499
+Mt. Zion Rosenwald School	b	34.1795	-79.6426
+Neal and Dixon's Warehouse	b	34.2026	-79.2525
+Nelson Hudson House	b	34.2989	-79.8775
+Old Ebenezer Church	b	34.289	-79.3859
+Old Main, Pembroke State University	b	34.6852	-79.2017
+Pegues Place	b	34.8012	-79.9102
+Pembroke High School, Former	b	34.6862	-79.2043
+Philadelphus Presbyterian Church	b	34.7646	-79.1792
+Planters Building	b	34.6192	-79.0076
+Powell House	b	34.3119	-79.0405
+Poynor Junior High School	b	34.1934	-79.7654
+Rankin-Harwell House	b	34.2321	-79.1461
+Rasor and Clardy Company Building	b	34.2038	-79.2541
+Red Doe	b	34.175	-79.6472
+Richmond County Courthouse	b	34.9376	-79.7737
+Richmond Temperance and Literary Society Hall	b	34.8871	-79.3931
+Roberdel Mill No. 1 Company Store	b	34.9718	-79.7443
+Robert Nancy Monroe House	b	34.886	-79.4843
+Robert Smalls School	b	34.7038	-79.8834
+Robertson-Easterling-McLaurin House	b	34.676	-79.7558
+Robeson County Agricultural Building	b	34.6228	-79.0093
+Rockingham County Courthouse	b	34.9377	-79.7736
+Roseville Plantation	b	34.2773	-79.7013
+Rowland Depot	b	34.5367	-79.293
+Seaboard Air Line Passenger Depot	b	34.8837	-79.6991
+Selkirk Farm	b	34.4681	-79.5039
+Slave Houses, Gregg Plantation	b	34.1913	-79.1513
+Smith Barn	b	34.3423	-79.2527
+Smith-Cannon House	b	34.1349	-79.9429
+South Carolina Western Railway Station	b	34.3037	-79.8688
+St. David's Episcopal Church and Cemetery	b	34.6957	-79.8792
+St. Paul's Methodist Church	b	34.4774	-79.4019
+Stewart-Hawley-Malloy House	b	34.7454	-79.4156
+Surles, W.R. Memorial Library	b	34.4765	-79.0375
+Thomas J. Gill House	b	34.7756	-79.4636
+U. S. Post Office and Federal Building	b	34.9363	-79.7728
+U.S. Post Office	b	34.1972	-79.7685
+US Post Office, Lumberton	b	34.6214	-79.0082
+Villa Nova	b	34.7739	-79.4247
+White Plains	b	34.3567	-79.8832
+Wilds Hall	b	34.3183	-79.8424
+Wilds, Edwards House	b	34.2986	-79.8756
+Williams-Powell House	b	34.3754	-79.0499
+Woodlawn	b	34.2267	-79.7334

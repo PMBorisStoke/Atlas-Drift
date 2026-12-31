@@ -1,0 +1,24 @@
+Murphy Trail and Bridge	d	38.3438	-109.8717
+Wolfe Ranch Historical District	d	38.7378	-109.521
+Apache Motel	b	38.5709	-109.5433
+Arthur Taylor House	b	38.5927	-109.5635
+Cave Springs Cowboy Camp	s	38.1595	-109.7543
+Courthouse Wash Pictographs	s	38.6072	-109.5804
+D.C.C. & P. Inscription "B"	s	38.188	-109.8874
+Dalton Wells CCC Camp, Moab Relocation Center	s	38.7128	-109.7002
+Denis Julien Inscription	s	38.5635	-109.9847
+Dewey Bridge	t	38.8118	-109.3031
+Elk Mountain Mission Fort Site	s	38.5886	-109.5632
+John Henry Shafer House	b	38.5649	-109.5441
+Julien Incription Panel	s	38.823	-109.6506
+Julien Inscription	s	38.1545	-109.9261
+Lost Canyon Cowboy Camp	s	38.137	-109.7595
+Moab Cabin	b	38.5726	-109.5468
+Moab LDS Church	b	38.5742	-109.546
+Neck and Cabin Springs Grazing Area	b	38.4501	-109.8314
+Old Spanish Trail	t	38.6124	-109.6215
+Orlando W. Warner House	b	38.5621	-109.533
+Pinhook Battleground	s	38.5754	-109.3161
+Ringhoffer Inscription	s	38.7901	-109.6887
+Rock House, Custodian's Residence	b	38.6178	-109.616
+Star Hall	b	38.5736	-109.5473

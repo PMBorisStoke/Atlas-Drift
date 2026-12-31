@@ -1,0 +1,8 @@
+Weippe Prairie	S	46.3666	-115.9359
+Fenn Ranger Station	d	46.102	-115.5468
+Big Cedar School	b	46.0815	-115.8138
+Brown's Creek CCC Camp Barracks	b	46.3759	-115.937
+Mallard Peak Lookout	b	46.9379	-115.5249
+Pierce Courthouse	b	46.4903	-115.7976
+State Bank of Kooskia	b	46.14	-115.9786
+Weippe Community Hall	b	46.2239	-115.561

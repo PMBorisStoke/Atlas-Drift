@@ -1,0 +1,13 @@
+Crookston Commercial Historic District	d	47.774	-96.6065
+Ada Village Hall	b	47.2998	-96.5169
+Caledonia Bridge	t	47.4573	-96.8844
+Cathedral of the Immaculate Conception	b	47.7744	-96.6043
+Church of St. Peter, Catholic	b	47.7925	-96.4481
+Congregational Church of Ada	b	47.2982	-96.5122
+Crookston Carnegie Public Library	b	47.7737	-96.605
+E. C. Davis House	b	47.7826	-96.6053
+Norman County Courthouse	b	47.2987	-96.5131
+Ost Valle Bridge	t	47.7883	-96.9828
+Red Lake County Courthouse	b	47.8844	-96.2756
+Red River Trail: Goose Lake Swamp Section	s	47.9752	-96.4741
+Zion Lutheran Church	b	47.4557	-96.7903

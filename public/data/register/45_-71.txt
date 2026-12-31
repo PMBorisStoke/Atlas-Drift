@@ -1,0 +1,6 @@
+Birch Island House	b	45.5876	-70.4262
+Coplin Plantation Schoolhouse	b	45.0924	-70.498
+Moose River Congregational Church	b	45.64	-70.2613
+Ora Blanchard House	b	45.1422	-70.4444
+Samuel Holden House	b	45.6512	-70.2644
+U.S. Inspection Station, Coburn Gore, Maine	b	45.3764	-70.8073

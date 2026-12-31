@@ -1,0 +1,11 @@
+Albion Normal School Campus	d	42.4136	-113.5847
+Oakley Historic District	d	42.2427	-113.8837
+Oregon Trail Historic District	d	42.6615	-113.0646
+Rupert Town Square Historic District	d	42.6207	-113.6737
+Albion Methodist Church	b	42.413	-113.5782
+Cassia County Courthouse	b	42.5345	-113.7927
+Empire School	b	42.5759	-113.6579
+Minidoka Dam and Power Plant	t	42.6709	-113.484
+Register Rock	o	42.6526	-113.0171
+Swanger Hall	b	42.4132	-113.5837
+Wilson Theater	b	42.6175	-113.6743

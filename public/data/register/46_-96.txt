@@ -1,0 +1,24 @@
+Phelps Mill Historic District	d	46.3802	-95.8206
+Commercial Hotel	b	46.4394	-95.1378
+Craigie Flour Mill Historical Marker	s	46.3736	-95.6516
+Detroit Lakes Carnegie Library	b	46.8159	-95.8325
+Detroit Lakes City Park	s	46.8072	-95.843
+District No. 182 School	b	46.3687	-95.8629
+Eagle Bend High School	b	46.1653	-95.0427
+Edgewater Beach Cottages	b	46.8043	-95.8414
+First Baptist Church	b	46.2811	-95.714
+Graystone Hotel	b	46.8193	-95.8464
+Hewitt Public School	b	46.3277	-95.0839
+Holmes Block	b	46.8189	-95.8455
+Homer E. Sargent House	b	46.8151	-95.8476
+Hubbard County Courthouse	b	46.9199	-95.0639
+Lewis House and Medical Office	b	46.3199	-95.4452
+Northern Pacific Passenger Depot	b	46.8198	-95.8461
+Northern Pacific Passenger Depot	b	46.4422	-95.1382
+Ole and Anne Foss House	b	46.2879	-95.8677
+Park Rapids Jail	b	46.9212	-95.0604
+Perham Village Hall and Fire Station	b	46.5938	-95.5713
+Phelps Mill	b	46.3807	-95.8209
+Prospect House	b	46.2876	-95.7151
+Trinity Lutheran Church	b	46.3215	-95.4477
+Wadena Fire and City Hall	b	46.44	-95.1365

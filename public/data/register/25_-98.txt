@@ -1,0 +1,30 @@
+Fort Brown	D	25.8995	-97.4907
+Palmito Ranch Battlefield	S	25.953	-97.2657
+Resaca de la Palma Battlefield	S	25.9385	-97.4867
+Brownsville Freight Depot and Warehouse District	d	25.9023	-97.505
+Central Brownsville Historic District	d	25.9024	-97.497
+Augustine Celaya House	b	25.9034	-97.5052
+Browne-Wagner House	b	25.9067	-97.5065
+Brownsville City Cemetery and Hebrew Cemetery	s	25.9095	-97.5007
+Brownsville City Hall and Market House	b	25.9024	-97.4975
+Cameron County Courthouse	b	25.904	-97.4955
+Celaya, Creager House	b	25.9065	-97.5024
+Charles Stillman House	b	25.9007	-97.4963
+Cleta Friedman and Harry W. Hollowell House	b	25.9035	-97.5038
+Fernandez and Laiseca Building	b	25.9035	-97.4957
+Hicks-Gregg House	b	25.9185	-97.5155
+Immaculate Conception Church	b	25.9023	-97.4962
+La Madrilena	b	25.9058	-97.4964
+La Nueva Libertad	b	25.9028	-97.4941
+Lillian and George K. Aziz Essey House	b	25.9173	-97.5159
+M.E. and Estela Cueto Garcia House	b	25.9169	-97.5031
+Manautou House	b	25.9092	-97.5063
+McNair House	b	25.919	-97.4978
+Miguel Fernandez Hide Yard	b	25.903	-97.497
+Morris, Browne House	b	25.9068	-97.5059
+Old Brulay Plantation	b	25.8545	-97.4003
+Old Cameron County Jail	b	25.9035	-97.4928
+Rio Grande Valley Gas Company Building	b	25.9116	-97.5098
+Samuel Wallace Brooks House	b	25.9041	-97.5032
+Southern Pacific Railroad Passenger Depot	b	25.9075	-97.4991
+The Gem	b	25.9001	-97.4976

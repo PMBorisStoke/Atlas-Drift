@@ -1,0 +1,3 @@
+Camp Horn Monument	o	32.9187	-113.5661
+El Camino Del Diablo	t	32.0746	-113.3878
+Mohawk Valley School	b	32.7517	-113.9804

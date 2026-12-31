@@ -1,0 +1,8 @@
+Golconda School	b	40.9526	-117.4892
+Humboldt County Courthouse	b	40.9663	-117.7373
+Humboldt River Bridge	t	40.9764	-117.7391
+Martin Hotel	b	40.9707	-117.7316
+US Post Office, Winnemucca Main	b	40.9724	-117.7348
+W. C. Record House	b	40.9733	-117.7378
+Winnemucca Grammar School	b	40.97	-117.7346
+Winnemucca Hotel	b	40.9743	-117.7383

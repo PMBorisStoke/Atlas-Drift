@@ -1,0 +1,33 @@
+Phelps Dodge General Office Building	B	31.442	-109.9119
+San Bernardino Ranch	D	31.3376	-109.2793
+Bisbee Historic District	d	31.4428	-109.9163
+Bisbee Residential Historic District	d	31.4518	-109.9281
+Camp Naco Historic District	d	31.3428	-109.9523
+Douglas Historic District	d	31.3459	-109.5541
+Douglas Residential Historic District	d	31.3453	-109.5471
+Douglas Sonoran Historic District	d	31.3466	-109.5423
+Warren Historic District	d	31.415	-109.8797
+Barfoot Lookout Complex	b	31.9165	-109.2737
+Bisbee Woman's Club Clubhouse	b	31.4402	-109.917
+Cima Park Fire Guard Station	b	31.8616	-109.2825
+Douglas Municipal Airport Runway	t	31.344	-109.5068
+Douglas Underpass	t	31.3504	-109.5553
+El Paso and Southwestern Railroad Passenger Depot, Douglas	b	31.3495	-109.5564
+El Paso and Southwestern Railroad YMCA	b	31.3444	-109.5573
+Evergreen Cemetery	s	31.4322	-109.8912
+Gadsden Hotel	b	31.3455	-109.5547
+Geronimo Surrender Site	s	31.5998	-109.0739
+Grand Theatre	b	31.3453	-109.5604
+John Treu House	b	31.4128	-109.8798
+Monte Vista Lookout Cabin	b	31.8252	-109.3153
+Muheim House	b	31.4465	-109.9131
+Naco Border Station	b	31.3349	-109.9484
+Our Lady of Victory Catholic Church	b	31.9042	-109.8226
+Pearce General Store	b	31.9046	-109.8217
+Portal Ranger Station	b	31.899	-109.162
+Rustler Park Fire Guard Station	b	31.9028	-109.2786
+Silver Peak Lookout Complex	b	31.9057	-109.1994
+St. Patrick's Roman Catholic Church	b	31.4447	-109.9225
+U.S. Inspection Station, Douglas, Arizona	b	31.3346	-109.5598
+US Post Office and Customs House, Douglas Main	b	31.3449	-109.5533
+Walter Douglas House	b	31.4182	-109.8776

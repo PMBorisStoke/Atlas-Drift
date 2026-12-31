@@ -1,0 +1,20 @@
+Manfred Historic District	d	47.6959	-99.7494
+Ralph Hall Farm District	d	47.495	-99.1412
+Wells County Fairgrounds	d	47.6443	-99.6253
+Beiseker Mansion	b	47.6489	-99.6218
+Eddy County Courthouse	b	47.6804	-99.1346
+Foster County Courthouse	b	47.455	-99.1262
+Harvey High School	b	47.7689	-99.9321
+Harvey Power Plant	b	47.7655	-99.9207
+Hurd Round House	b	47.4429	-99.9318
+New Rockford Bridge	t	47.6856	-99.1351
+Robinson Hall	b	47.1429	-99.7817
+Sheyenne Bar	b	47.827	-99.1194
+Sylvanus Marriage Octagonal Barn	b	47.6139	-99.0976
+Thomas Nichols Putnam House	b	47.4497	-99.1192
+US Post Office, Carrington	b	47.4503	-99.1252
+US Post Office, New Rockford	b	47.6808	-99.1396
+Vang Evangelical Lutheran Church	b	47.6953	-99.7508
+Viking Lutheran Church	b	47.8622	-99.4901
+Wells County Courthouse	b	47.6489	-99.6251
+West Antelope Bridge	t	47.8868	-99.3852

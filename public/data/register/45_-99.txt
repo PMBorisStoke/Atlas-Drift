@@ -1,0 +1,52 @@
+Aberdeen Commercial Historic District	d	45.4628	-98.4882
+Aberdeen Highlands Historic District	d	45.4816	-98.4886
+Aberdeen Historic District	d	45.4632	-98.4825
+Markham Farmstead	d	45.2004	-98.209
+Alonzo Ward Hotel	b	45.4639	-98.4885
+Anna Herron Farm	b	45.3864	-98.197
+Art Karl Farm	b	45.3861	-98.4119
+Augustana Swedish Lutheran Church	b	45.6011	-98.001
+Aurland United Norwegian Lutheran Church	b	45.7705	-98.4148
+Bierman Barn	b	45.2709	-98.7556
+Brown County Courthouse	b	45.4645	-98.4865
+Brown Hall	b	45.7334	-98.4975
+Chicago, Milwaukee, St. Paul and Pacific Railroad Depot	b	45.4656	-98.4892
+Conde Municipal Building	b	45.1579	-98.098
+Dakota Farmer Building	b	45.4522	-98.4888
+Easton's Castle	b	45.4686	-98.5045
+First Congregational Church	b	45.0503	-98.0966
+First Presbyterian Church of Groton	b	45.4488	-98.0992
+First United Methodist Church	b	45.4599	-98.487
+Foght, Murdy House	b	45.4551	-98.4883
+George Pfutzenreuter House	b	45.8816	-98.153
+Great Northern Railway Passenger and Freight Depot	b	45.465	-98.4858
+Gustav and Mary Werth House	b	45.4813	-98.4744
+John H. Firey House	b	45.4614	-98.4807
+Margaret and Maurice Lamont House	b	45.4604	-98.4808
+Martilla-Pettingel and Gorder General Merchandise Store	b	45.8325	-98.5051
+Masonic Temple	b	45.4598	-98.488
+McGregor House	b	45.4601	-98.4823
+McKenzie, Cassels House	b	45.451	-98.0973
+McPherson County Courthouse	b	45.7234	-98.9399
+Melchior Ryman Farm	b	45.2871	-98.559
+Minneapolis and St. Louis Railroad Depot	b	45.4537	-98.4884
+Modern Woodmen of America Hall	b	45.2431	-98.5633
+Paul and Fredriika Geranen Farm	b	45.85	-98.4137
+Plana School	b	45.53	-98.3094
+Savo Hall-Finnish National Society Hall	b	45.8798	-98.4143
+Simmons House	b	45.4502	-98.4888
+South Dakota Dept. of Transportation Bridge No. 07-009-060	t	45.8519	-98.7065
+South Dakota Dept. of Transportation Bridge No. 07-220-454	t	45.2703	-98.288
+South Dakota Dept. of Transportation Bridge No. 07-268-030	t	45.8931	-98.1762
+South Dakota Dept. of Transportation Bridge No. 07-304-414	t	45.3385	-98.0955
+South Dakota Dept. of Transportation Bridge No. 25-380-142	t	45.0389	-98.7985
+South Dakota Dept. of Transportation Bridge No. 58-120-231	t	45.9552	-98.4716
+South Dakota Dept. of Transportation Bridge No. 58-140-224	t	45.8871	-98.4244
+Trinity Episcopal Church	b	45.4486	-98.0988
+Turton Jail	b	45.0486	-98.0992
+US Post Office and Courthouse, Aberdeen	b	45.4627	-98.4868
+Welsh Presbyterian Church	b	45.5189	-98.3112
+Western Union Building	b	45.4644	-98.4879
+William C. and Anna Krueger Barn	b	45.5753	-98.7596
+William G. Bickelhaupt House	b	45.4545	-98.4837
+Wylie Park Pavilion	b	45.4894	-98.5163

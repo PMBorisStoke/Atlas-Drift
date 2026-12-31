@@ -1,0 +1,231 @@
+Academic Hall	B	37.0204	-76.3358
+Bacon's Castle	B	37.1115	-76.7198
+Brandon	B	37.2575	-76.9928
+Bruton Parish Church	B	37.2715	-76.703
+Building 14 Officer’s Quarters	B	37.0125	-76.3069
+Carter's Grove	B	37.2083	-76.6246
+Christ Church	B	37.6806	-76.4234
+Eight-Foot High Speed Tunnel	T	37.0823	-76.3412
+Full Scale Tunnel	T	37.083	-76.3414
+George W. Watkins School	B	37.5147	-76.981
+Holly Knoll	B	37.3876	-76.6442
+James Semple House	B	37.2701	-76.6928
+Lunar Landing Research Facility	T	37.1016	-76.3895
+Mount Airy	B	37.9725	-76.7944
+Peyton Randolph House	B	37.2728	-76.6998
+Rendezvous Docking Simulator	O	37.0858	-76.3777
+Sabine Hall	B	37.9422	-76.7865
+Variable Density Tunnel	T	37.0788	-76.3438
+Williamsburg Historic District	D	37.2723	-76.6992
+Wren Building, College of William and Mary	B	37.2709	-76.7095
+Wythe House	B	37.272	-76.7027
+Aberdeen Gardens	d	37.0343	-76.4056
+Cape Charles Historic District	d	37.2705	-76.015
+Chandler Court and Pollard Park Historic District	d	37.268	-76.7097
+Chippokes Plantation	d	37.1393	-76.7249
+Christchurch School	d	37.6138	-76.5475
+College Terrace Historic District	d	37.2761	-76.716
+Colonial National Historical Park	d	37.2169	-76.5274
+Cumberland	d	37.5345	-76.9794
+Gloucester County Courthouse Square Historic District	d	37.4149	-76.5295
+Gloucester Downtown Historic District	d	37.4132	-76.5231
+Gwynn's Island Historic District	d	37.4963	-76.2908
+Hampton Downtown Historic District	d	37.0266	-76.3443
+Heathsville Historic District	d	37.9197	-76.4734
+Hilton Village	d	37.0319	-76.4614
+Irvington	d	37.6595	-76.4232
+Jamestown National Historic Site	d	37.2115	-76.7784
+King and Queen Courthouse Green Historic District	d	37.6706	-76.8779
+King and Queen Courthouse Green Historic District	d	37.6728	-76.8776
+Kingsmill Plantation	d	37.228	-76.6807
+Lancaster Court House Historic District	d	37.7703	-76.4644
+Mathews County Courthouse Square	d	37.4335	-76.3221
+Merchants Square and Resort Historic District	d	37.2716	-76.7018
+Millers Tavern Rural Historic District	d	37.8468	-76.9619
+NASA Langley Research Center (LaRC) Historic District	d	37.0913	-76.3724
+North End Historic District	d	37.002	-76.4421
+Oak Grove Baptist Church Historic District	d	37.3045	-76.6857
+Occupacia-Rappahannock Rural Historic District	d	37.9958	-76.8329
+Old Wythe Historic District	d	37.0052	-76.3636
+Pasture Point Historic District	d	37.0343	-76.3414
+Phoebus Historic District	d	37.0192	-76.3203
+Reedville Historic District	d	37.8428	-76.2764
+Saluda Historic District	d	37.6067	-76.5995
+Sibley's and James Store Historic District	d	37.4355	-76.3203
+Tappahannock Historic District	d	37.9281	-76.8588
+Toano Historic District	d	37.3802	-76.8036
+Town of Surry Historic District	d	37.1399	-76.8368
+Union Zion Baptist Church and Pole Bridge Cemetery	d	37.4027	-76.4423
+Urbanna Historic District	d	37.6362	-76.5748
+Victoria Boulevard Historic District	d	37.0199	-76.3468
+Village of Morattico Historic District	d	37.7927	-76.6219
+West Point Historic District	d	37.5327	-76.7964
+Abingdon Church	b	37.3338	-76.5134
+Abingdon Glebe House	b	37.3775	-76.5402
+Airville	b	37.3872	-76.504
+Amblers	b	37.2258	-76.7882
+Armistead House	b	37.2741	-76.7063
+B. Williams & Co. Store	b	37.4041	-76.3451
+Belle Isle Manor House	b	37.7816	-76.6029
+Billups House	b	37.4415	-76.2861
+Blandfield	b	37.9975	-76.9509
+Bluff Point Graded School No. 3	b	37.7106	-76.3366
+Buckroe Beach Carousel	t	37.0239	-76.3435
+Burgh Westra	b	37.4198	-76.4535
+CLAUD W. SOMERS (skipjack)	t	37.8438	-76.2762
+Cape Charles Rosenwald School	b	37.2632	-76.0097
+Cappahosic House	b	37.3806	-76.6329
+Causey's Mill	b	37.0587	-76.4834
+Chamberlin Hotel	b	37.0009	-76.3129
+Chapel of the Centurion	b	37.0043	-76.3076
+Chelsea	b	37.5989	-76.8329
+Cherry Walk	b	37.8608	-76.952
+Chinn House	b	37.9582	-76.7628
+Christ Church	b	37.6095	-76.5464
+Claughton, Wright House	b	37.9948	-76.5127
+Clifton	b	37.7138	-76.369
+Coan Baptist Church	b	37.9253	-76.5139
+Cobbs Hall	b	37.7439	-76.3394
+Custis Tombs	s	37.229	-76.0036
+Daily Press Building	b	37.0146	-76.4495
+Dam No. One Battlefield Site	s	37.1857	-76.5415
+Deer Chase	b	37.5749	-76.5401
+Ditchley	b	37.7338	-76.3379
+Dixon	b	37.5856	-76.7908
+ELVA C (Deck Boat)	t	37.8441	-76.2759
+Endview Plantation	b	37.2115	-76.5691
+F.D. CROCKETT (log deck boat)	t	37.5556	-76.3226
+Farnham Church	b	37.8861	-76.6251
+First Baptist Church	b	37.274	-76.7111
+Fort Crafford	b	37.1285	-76.6178
+Fort Huger	s	37.1104	-76.6599
+Four Mile Tree	b	37.2024	-76.858
+Fox Hill Plantation	b	37.7546	-76.5427
+Glebe House of Southwark Parish	b	37.1414	-76.9047
+Gloucester Women's Club	b	37.4123	-76.5195
+Grace Church	b	37.2361	-76.5076
+Grace Episcopal Church	b	37.7066	-76.3795
+Greenfield	b	37.679	-76.3586
+Hampton City Hall	b	37.0262	-76.3441
+Hampton National Cemetery	s	37.0205	-76.3291
+Hampton National Guard Armory	b	37.0313	-76.3454
+Herbert House	b	37.0162	-76.3432
+Hesse	b	37.5147	-76.3688
+Hewick	b	37.6413	-76.5873
+Hickory Neck Church	b	37.3931	-76.8041
+Hillsborough	b	37.7155	-76.9846
+Hockley	b	37.4013	-76.4648
+Holley Graded School	b	37.9621	-76.5191
+Howland Chapel School	b	37.8712	-76.4565
+Hundley Hall and Hoskins Country Store	b	37.8581	-76.8184
+Hurstville	b	37.7651	-76.3239
+ISLAND BELLE	t	37.9964	-76.0285
+James Mills Storehouse	b	37.6365	-76.5726
+Julius Rosenwald High School,	b	37.8588	-76.2822
+Kempsville	b	37.5612	-76.637
+Kenwood	b	37.4171	-76.5541
+Kirkland Grove Campground	b	37.9009	-76.4856
+Kiskiack	b	37.2426	-76.5649
+Lands End	b	37.3269	-76.4262
+Lanesville Christadelphian Church	b	37.6144	-76.9788
+Lansdowne	b	37.6367	-76.5765
+Lee Hall	b	37.2002	-76.5759
+Lee Hall Depot	b	37.1967	-76.5726
+Lee's Mill Earthworks	s	37.1676	-76.5531
+Linden Farm	b	37.8918	-76.6338
+Little England	b	37.2539	-76.4749
+Little England Chapel	b	37.0131	-76.3527
+Locustville	b	37.6814	-76.5033
+Lower Church	b	37.5523	-76.4596
+Lowland Cottage	b	37.4024	-76.4683
+Margots	b	37.3113	-76.8893
+Mattaponi Church	b	37.7188	-76.8862
+Matthew Jones House	b	37.1603	-76.6028
+Matthew Whaley School	b	37.2761	-76.704
+Melville	b	37.1424	-76.7896
+Methodist Tabernacle	b	37.422	-76.2964
+Mica School	b	37.3276	-76.9264
+Middlesex County Courthouse	b	37.6361	-76.5757
+Middlesex County Courthouse	b	37.6067	-76.5947
+Monte Verde	b	37.816	-76.7627
+New Kent Ordinary	b	37.5187	-76.9785
+New Point Comfort Lighthouse	b	37.3011	-76.2777
+Newington Archaeological Site	s	37.6723	-76.9031
+Norge Train Depot	b	37.3769	-76.7715
+Oakley	b	37.9184	-76.4741
+Old Brick Church	s	37.1086	-76.7355
+Old Custom House	b	37.2344	-76.5077
+Old Point Comfort Lighthouse	b	37.0018	-76.3065
+Pinewoods	b	37.2725	-76.8278
+Piney Grove	b	37.3734	-76.9781
+Pleasant Point	b	37.174	-76.7756
+Pop Castle	b	37.6417	-76.4251
+Pope Sessions Sheild House	b	37.2341	-76.5067
+Poplar Grove Mill and House	b	37.3995	-76.3337
+Poplar Hill	b	37.0348	-76.6814
+Poplar Springs	b	37.3808	-76.9703
+Porto Bello	b	37.3014	-76.6453
+Powhatan	b	37.2644	-76.7707
+Prospect	b	37.6004	-76.4444
+Quarters 1	b	37.0049	-76.3056
+Quarters 17	b	37.0031	-76.4208
+Reuben Clark House	b	37.0146	-76.3196
+Rice's Hotel	b	37.9169	-76.473
+Rich Neck Farm	b	37.126	-76.7511
+Richmond County Courthouse	b	37.9582	-76.758
+Riverlawn	b	37.4119	-76.3412
+Roaring Spring	b	37.4326	-76.5315
+Rosegill	b	37.6304	-76.5665
+SIELE (motor yacht)	t	37.6633	-76.4333
+Sandwich	b	37.6392	-76.572
+Scott House	b	37.0229	-76.3501
+Shalango	b	37.8248	-76.3203
+Shiloh School	b	37.7683	-76.3304
+Simon Reid Curtis House	b	37.1959	-76.5719
+Site 44GL103, Quest End	s	37.3627	-76.4699
+Smith Point Light Station	t	37.8798	-76.1837
+Spring Hill	b	37.4347	-76.9961
+Springdale	b	37.4242	-76.3277
+Springfield	b	37.9239	-76.481
+St. Clare Walker School	b	37.6044	-76.5621
+St. John's Church	b	37.026	-76.3467
+St. John's Church	b	37.6162	-76.9212
+St. Mary's Whitechapel	b	37.7424	-76.5478
+St. Stephen's Church	b	37.9193	-76.4735
+Sunnyside	b	37.9146	-76.4673
+Surry County Courthouse Complex	b	37.1374	-76.8349
+Sweet Hall	b	37.5709	-76.9026
+T.C. Walker House	b	37.4132	-76.5219
+Temple Sinai	b	37.0572	-76.4819
+The Academy	b	37.9207	-76.4747
+The Anchorage	b	37.7904	-76.3384
+The Lane Hotel	b	37.4361	-76.3217
+Thimble Shoal Light Station	t	37.0173	-76.2397
+Thomas James Store, Old	b	37.436	-76.3203
+Timberneck House	b	37.2962	-76.5354
+Toddsbury	b	37.4344	-76.4544
+Troop 111 Boy Scout Cabin	b	37.247	-76.3208
+Upper Church, Stratton Major Parish	b	37.6033	-76.7704
+Versailles	b	37.8874	-76.352
+Verville	b	37.7199	-76.4774
+Walter Reed Birthplace	b	37.3885	-76.5881
+Walter Reed Birthplace	b	37.3885	-76.5882
+Ware Neck Store and Post Office	b	37.4033	-76.459
+Ware Parish Church	b	37.423	-76.5077
+Warner Hall	b	37.3407	-76.4766
+Warren House	b	37.1639	-76.8218
+Warwick County Courthouses	b	37.1299	-76.5422
+Werowocomoco Archeological Site	s	37.4126	-76.655
+White Hall	b	37.4051	-76.8035
+White Hall	b	37.3699	-76.4711
+William H. Trusty House	b	37.0217	-76.3245
+Williamsburg Inn	b	37.2694	-76.6977
+Wilton	b	37.5296	-76.4233
+Windsor Castle	b	37.3779	-76.8543
+Windsor Shades	b	37.5706	-76.9091
+Wolf Trap Light Station	t	37.2303	-76.1897
+Woodford	b	37.8328	-76.6716
+Woodlawn	b	37.852	-76.9193
+Woodville School	b	37.325	-76.515
+Wormeley Cottage	b	37.6358	-76.5778
+Zion Poplars Baptist Church	b	37.3993	-76.5066

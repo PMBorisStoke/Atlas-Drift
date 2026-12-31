@@ -1,0 +1,281 @@
+Coach Barn	B	44.3937	-73.2631
+Elkanah Watson House	B	44.5249	-73.4053
+Emma Willard House	B	44.0077	-73.1739
+Fort Crown Point	D	44.0269	-73.4295
+Fort St. Frederic	S	44.0051	-73.4191
+John Brown Farm and Gravesite	D	44.2532	-73.9714
+Plattsburgh Bay	D	44.6981	-73.4332
+Rokeby	B	44.2228	-73.2348
+TICONDEROGA	T	44.3753	-73.2323
+Valcour Bay	S	44.6239	-73.4306
+Asgaard Farm	d	44.4224	-73.6744
+Au Sable Forks Historic District	d	44.4402	-73.6783
+Ballard Farm	d	44.711	-73.1291
+Battery Street Historic District	d	44.4749	-73.2169
+Battery Street Historic District	d	44.4743	-73.2147
+Battery Street Historic District	d	44.4731	-73.2152
+Brinkerhoff Street Historic District	d	44.6971	-73.4563
+Bristol Downtown Historic District	d	44.1325	-73.0772
+Buell Street, Bradley Street Historic District	d	44.4794	-73.2078
+Camp Dudley Road Historic District	d	44.1581	-73.4163
+Camp Marbury Historic District	d	44.2005	-73.3568
+Central Vermont Railroad Headquarters	d	44.8124	-73.0867
+Charlotte Center Historic District	d	44.3152	-73.2376
+Church Street Historic District	d	44.4804	-73.2123
+City Hall Park Historic District	d	44.4767	-73.2135
+Court Street Historic District	d	44.6982	-73.4581
+Dan Johnson Farmstead	d	44.433	-73.0559
+Downtown Essex Junction Commercial Historic District	d	44.4935	-73.1092
+Essex Village Historic District	d	44.3143	-73.3512
+Field Farm	d	44.2267	-73.1975
+Fort Ethan Allen Historic District	d	44.5064	-73.1485
+Giles Chittenden Farmstead	d	44.4515	-73.0459
+Hamlet of Schuyler Falls Historic District	d	44.6272	-73.5595
+Hand-Hale Historic District	d	44.2155	-73.5889
+Head of Church Street Historic District	d	44.4808	-73.2129
+Hinesburg Town Forest	d	44.3279	-73.0409
+Keene Valley Country Club	d	44.1909	-73.7853
+Keeseville Historic District	d	44.5054	-73.4823
+Lakeside Development	d	44.4601	-73.2201
+LeClair Avenue Historic District	d	44.4944	-73.1902
+Ligonier Point Historic District	d	44.4173	-73.3709
+Main Street-College Street Historic District	d	44.4793	-73.2048
+Middlebury Village Historic District	d	44.0091	-73.1681
+Mount Philo State Park	d	44.278	-73.213
+Murray, Isham Farm	d	44.3934	-73.0944
+North Street Historic District	d	44.4844	-73.2145
+Pearl Street Historic District	d	44.4807	-73.2065
+Putnam Camp	d	44.1586	-73.7622
+Redstone Historic District	d	44.4703	-73.1982
+Sand Bar State Park	d	44.6273	-73.2399
+Shelburne Falls Historic District	d	44.3709	-73.2173
+Shelburne Village Historic District	d	44.3819	-73.2273
+Sheldon, Owens Farm	d	44.3476	-73.3771
+South Hero Village Historic District	d	44.6456	-73.3037
+South Union Street Historic District	d	44.4722	-73.2073
+South Willard Street Historic District	d	44.4742	-73.2054
+St. Albans Historic District	d	44.8128	-73.0834
+Sutton Farm	d	44.4233	-73.1736
+The Heights	d	44.0054	-73.1814
+United States Oval Historic District	d	44.6874	-73.4475
+Vergennes Historic District	d	44.1695	-73.2521
+Vergennes Residential Historic District	d	44.1664	-73.2518
+Wells-Richardson District	d	44.4766	-73.2146
+Westport Historic District	d	44.1792	-73.4395
+Whiteface Veterans Memorial Highway Complex	d	44.3824	-73.8865
+Williston Village Historic District	d	44.438	-73.0708
+Williston Village Historic District	d	44.4372	-73.0656
+Winooski Falls Mill District	d	44.4896	-73.1872
+Winooski Falls Mill Historic District	d	44.4889	-73.1861
+Winooski Falls Mills Historic District	d	44.4922	-73.1916
+Abraham Aiken House	b	44.3434	-73.3624
+Addison Baptist Church	b	44.0885	-73.3025
+Addison Town Hall	b	44.0889	-73.3029
+Adsit Log House	b	44.4216	-73.376
+Alice T. Miner Colonial Collection	b	44.8883	-73.435
+Apartment Building at 27 and 31 Peru Street and 29 Johnson Street	b	44.4845	-73.2159
+AuSable Chasm Bridge	t	44.5248	-73.463
+Ausable Club	b	44.152	-73.7806
+Beer's Bridge	t	44.1697	-73.782
+Bottum Farm	b	44.147	-73.1597
+Bridge 26	t	44.073	-73.1937
+Burlington Breakwater	t	44.4755	-73.2255
+Burlington Montgomery Ward Building	b	44.4789	-73.2123
+Burlington Traction Company	b	44.4913	-73.2058
+Camp Intermission	b	44.3485	-73.923
+Capts. Louis and Philomene Daniels House	b	44.17	-73.2594
+Carnegie Building of the Fletcher Free Library	b	44.4771	-73.2103
+Carpenter's Flats Bridge	t	44.5588	-73.4486
+Central Powerhouse	b	44.0897	-73.5366
+Champlain School	b	44.457	-73.215
+Charles C. Platt Homestead	b	44.7085	-73.4608
+Charles R. Palmer House	b	44.4892	-73.2038
+Chimney Point Tavern	b	44.0346	-73.4211
+Church of St. Dismas, the Good Thief	b	44.7247	-73.7221
+Church of the Nazarene	b	44.3021	-73.4016
+Cicero Goddard Peck House	b	44.3319	-73.1102
+City Hall	b	44.6992	-73.4522
+Clemmons Farm	b	44.321	-73.2585
+Clinton County Courthouse Complex	b	44.6989	-73.4532
+Congregational Church, Grand Isle	b	44.7226	-73.2956
+Converse Hall	b	44.4784	-73.1944
+Cotton Free Library	b	44.065	-73.2154
+D & H Railroad Complex	b	44.6979	-73.4447
+D'Youville Academy	b	44.6995	-73.4573
+Daniel Webster Robinson House	b	44.4765	-73.2037
+Delaware & Hudson Railroad Depot	b	44.0425	-73.4582
+Delaware and Hudson Railroad Bridge	t	44.5555	-73.4343
+District No. 2 School	b	44.7563	-73.1563
+District School No. 1	b	44.1269	-73.3644
+District School No. 8 School	b	44.7309	-73.1174
+Double-Span Metal Pratt Truss Bridge	t	44.5003	-73.485
+Douglas & Jarvis Patent Parabolic Truss Iron Bridge	t	44.9343	-73.0476
+Dumas Tenements	b	44.4911	-73.1911
+Duplex at 22, 26 Johnson Street	b	44.4842	-73.2169
+Duplex at 73-75 Sherman Street	b	44.4838	-73.2181
+East Monkton Church	b	44.2047	-73.1097
+Edgewater Farm	b	44.4017	-73.3841
+Edward Wells House	b	44.4744	-73.2025
+Essex County Fairgrounds	b	44.1867	-73.4487
+Essex County Home and Farm	b	44.257	-73.4104
+Essex County Municipal Complex	b	44.2147	-73.5949
+Ethan Allen Engine company No. 4	b	44.4766	-73.2129
+Ethan Allen Homestead	b	44.5128	-73.2315
+Evarts-McWilliams House	b	44.7823	-73.1423
+Fairfax Covered Bridge	t	44.6636	-73.0104
+Fairfield Street School	b	44.8086	-73.0787
+First Baptist Church	b	44.4841	-73.223
+First Congregational Church and Cemetery	b	44.2781	-73.5676
+First Congregational Church of Swanton	b	44.9171	-73.122
+First Congregational and Presbyterian Society Church of Westport	b	44.2306	-73.4587
+First Methodist Church of Burlington	b	44.4768	-73.2108
+First Presbyterian Church	b	44.6972	-73.4541
+Flat Rock Camp	b	44.3763	-73.3707
+Follett House	b	44.4767	-73.2174
+Fort Brown Site	s	44.6887	-73.4498
+GENERAL BUTLER (shipwreck)	s	44.472	-73.2279
+Gen. Samuel Strong House	b	44.1639	-73.2579
+Georgia Plain Baptist Church	b	44.7208	-73.1669
+Giroux Furniture Company Building	b	44.8126	-73.0853
+Glen Dale	b	44.003	-73.2091
+Gordon, Center House	b	44.6876	-73.337
+Grand Isle County Courthouse	b	44.8186	-73.2896
+Grassemount	b	44.4767	-73.2031
+Graves Mansion	b	44.4396	-73.6806
+Halpin Covered Bridge	t	44.05	-73.1406
+Hathaway's Tavern	b	44.8226	-73.0808
+Hawkins Hall	b	44.6973	-73.4672
+Hawley's Ferry House	b	44.2407	-73.2974
+Henry's Garage	b	44.0473	-73.4607
+Heyworth, Mason Industrial Building	b	44.5806	-73.5244
+Hoag Gristmill and Knight House Complex	b	44.2437	-73.0683
+Holmes Creek Covered Bridge	t	44.333	-73.2941
+Hopkins Cottage	b	44.3146	-73.792
+Houghton House	b	44.8075	-73.0842
+House at 44 Front Street	b	44.483	-73.2203
+House at 56 Cornelia Street	b	44.6995	-73.4522
+Howard Mortuary Chapel	b	44.4935	-73.2297
+Hubbard Hall	b	44.2156	-73.5921
+Hurricane Mountain Fire Observation Station	t	44.2149	-73.695
+Hyde Log Cabin	b	44.7251	-73.2804
+Ira Hill House	b	44.8778	-73.3386
+John B. Carpenter House	b	44.7006	-73.4728
+John Strong House	b	44.0547	-73.4116
+Keene Valley Library	b	44.1904	-73.7861
+Keith and Branch Ford Motors Factory and Showroom	b	44.3383	-73.7749
+Kemp, Shepard House	b	44.6825	-73.0895
+Kent-Delord House	b	44.7033	-73.4518
+Kessel Park Inn	b	44.4772	-73.4137
+Knights of Columbus Building (Old Town Hall)	b	44.0153	-73.1689
+L'Ecole Saintes-Anges	b	44.8116	-73.0941
+Lake View Grange No. 970	b	44.1878	-73.435
+Lampson School	b	44.0917	-73.1093
+LeFarriere House	b	44.4889	-73.2102
+Lee Tracy House	b	44.3818	-73.2278
+Lucy Ruggles House	b	44.475	-73.1997
+Lyon Mountain Railroad Station	b	44.7265	-73.9104
+Lyon Street School	b	44.6089	-73.459
+Martin Chittenden House	b	44.4577	-73.0198
+Martin L. Kelsey House	b	44.4812	-73.214
+McNeil Homestead	b	44.3034	-73.3009
+Methodist Episcopal Church	b	44.9187	-73.1245
+Methodist Episcopal Church of Isle La Motte	b	44.8769	-73.3376
+Methodist Episcopal Church of Winooski	b	44.4912	-73.1874
+Miller Homestead	b	44.5245	-73.5601
+Mintzer House	b	44.4891	-73.21
+Monkton Borough Baptist Church	b	44.2319	-73.1366
+Monkton Town Hall	b	44.2538	-73.1244
+Moquin's Bakery	b	44.4871	-73.2163
+Moran Municipal Generation Station	b	44.4814	-73.2233
+Morgan Horse Farm	b	44.0456	-73.185
+Moriah Town Office Building	b	44.049	-73.4618
+Mount Moriah Presbyterian Church	b	44.048	-73.4603
+Mt. Van Hoevenberg Olympic Bobsled Run	t	44.2176	-73.9261
+New Haven Junction Depot	b	44.1234	-73.1829
+Normand House	b	44.4888	-73.2103
+North-Sprague Farm	b	44.2663	-73.4483
+Notman Bridge	t	44.1915	-73.7844
+O.J. WALKER (shipwreck)	s	44.4788	-73.2405
+Octagonal Schoolhouse	b	44.3039	-73.4018
+Old Ohavi Zedex Synagogue	b	44.4884	-73.2069
+Old State Road Bridge	t	44.5236	-73.4598
+Old Stone Barracks	b	44.6808	-73.4446
+Old Stone House	b	44.4913	-73.1831
+Old Stone Row	b	44.0089	-73.1756
+PHOENIX (Shipwreck)	s	44.5531	-73.3307
+Palmer Brook Bridge	t	44.4437	-73.6743
+Parish of the Holy Trinity	b	44.9173	-73.1238
+Paul Marshall House	b	44.6998	-73.4522
+Peru Community Church	b	44.5787	-73.5272
+Poke-O-Moonshine Mountain Fire Observation Station	t	44.3879	-73.5076
+Port Henry Fire Department Building	b	44.049	-73.4618
+Porter Screen Company	b	44.3309	-73.1864
+Pulp Mill Covered Bridge	t	44.0248	-73.1776
+Quinlan's Covered Bridge	t	44.2764	-73.1841
+Ranney Bridge	t	44.182	-73.7836
+Rembrandt Hall	b	44.5021	-73.477
+Richwood Estate	b	44.8634	-73.0963
+Robarge, John B. Duplex	b	44.4843	-73.2169
+Roberge, Desautels Apartment House	b	44.4865	-73.2128
+Rockledge	b	44.8781	-73.0711
+Roswell Butler House	b	44.5096	-73.0843
+Rouses Point Railroad Station	b	44.9949	-73.3711
+Rutland Railroad Pumping Station	b	44.9748	-73.31
+S. F. Vilas Home for Aged & Infirmed Ladies	b	44.699	-73.4668
+Saltus Grocery Store	b	44.4883	-73.2075
+Samuel Paddock Strong House	b	44.1614	-73.2609
+Sequin Covered Bridge	t	44.289	-73.1503
+Sherman Free Library	b	44.0477	-73.4601
+Slater Bridge	t	44.1587	-73.7775
+Sloop Island Canal Boat	s	44.3127	-73.3081
+Solomon Goodrich Homestead	b	44.7417	-73.1147
+South Hero Inn	b	44.6451	-73.3032
+South Starksboro Friends Meeting House and Cemetery	b	44.1674	-73.0143
+South Stone School House	b	44.8519	-73.3439
+St. Albans Town Hall	b	44.8084	-73.1385
+St. John the Baptist R. C. Church and Rectory	b	44.6955	-73.4544
+St. John's Episcopal Churdh	b	44.9301	-73.0483
+Stannard House	b	44.4807	-73.2153
+Starksboro Village Meeting House	b	44.2258	-73.0572
+Stone Arch Bridge	t	44.5053	-73.4807
+Stone Mill	b	44.0181	-73.1704
+Strand Theater	b	44.6968	-73.4547
+Swanton Covered Railroad Bridge	t	44.9344	-73.0478
+Swanton School	b	44.9163	-73.1235
+Swing Bridge	t	44.5037	-73.4824
+Tahawus Masonic Lodge	b	44.4406	-73.6507
+Tavern on Mutton Hill	b	44.3251	-73.237
+The Point Historic District	b	44.6995	-73.4459
+The Uplands	b	44.1995	-73.7921
+The Willsboro School	b	44.3668	-73.3896
+Tomlinson House	b	44.5028	-73.4776
+U.S. Post Office and Customhouse	b	44.4758	-73.2119
+US Post Office, Lake Placid	b	44.2852	-73.9835
+Union Church	b	44.0927	-73.109
+Union Meetinghouse	b	44.2061	-73.2454
+United States Post Office and Custom House	b	44.8093	-73.084
+Valcour Island Lighthouse	b	44.6235	-73.4315
+Van Ornam & Murdock Block	b	44.0484	-73.4595
+Vergennes Station House	b	44.181	-73.2489
+W. G. Wilcox House	b	44.7022	-73.4473
+W. W. Hartwell House & Dependencies	b	44.6964	-73.4584
+Walton Bridge	t	44.2448	-73.7977
+Warner Home	b	44.8194	-73.0764
+Wells Memorial Library	b	44.3396	-73.7733
+Wells-Jackson Carriage House Complex	b	44.4749	-73.2044
+Wellscroft	b	44.344	-73.7723
+Werrenrath Camp	b	44.7574	-73.8004
+Wesleyan Methodist Church	b	44.0648	-73.2154
+West Milton Bridge	t	44.6322	-73.1713
+Willard Manufacturing Company Building	b	44.8105	-73.086
+William Bailey House	b	44.7008	-73.4644
+William Fitzgerald Block	b	44.4843	-73.2173
+Williston Congregational Church	b	44.4389	-73.0727
+Willsboro Congregational Church	b	44.3637	-73.3926
+Wilmington Bridge	t	44.389	-73.8173
+Winooski Block	b	44.4917	-73.1859
+Winooski River Bridge	t	44.4234	-73.0166
+Winslow-Turner Carriage House	b	44.699	-73.474
+Winterbotham Estate	b	44.4758	-73.2057
+Witherbee Memorial Hall	b	44.0882	-73.5278
+Z. Ritchie House	b	44.7007	-73.457

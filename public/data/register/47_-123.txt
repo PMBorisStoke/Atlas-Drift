@@ -1,0 +1,547 @@
+ADVENTURESS	T	47.681	-122.408
+ARTHUR FOSS (tugboat)	T	47.6282	-122.3369
+Building 50	B	47.5619	-122.632
+DUWAMISH	T	47.6282	-122.3366
+FIREBOAT NO.1	T	47.2823	-122.4806
+Fort Nisqually Factor's House	B	47.3038	-122.533
+Panama Hotel	B	47.5999	-122.326
+Pioneer Building, Pergola, and Totem Pole	D	47.6021	-122.3336
+Port Gamble Historic District	D	47.8537	-122.5834
+RELIEF (lightship)	T	47.6282	-122.3367
+Seattle Electric Company Georgetown Steam Plant	B	47.5408	-122.3177
+VIRGINIA V	T	47.6282	-122.3371
+American Lake Veterans Hospital	d	47.1432	-122.5698
+Ballard Avenue Historic District	d	47.6667	-122.3836
+Browns Point Lighthouse and Keeper's Cottage	d	47.3058	-122.4436
+Buckley's Addition Historic District	d	47.2622	-122.4707
+Camp Six	d	47.303	-122.5285
+Chittenden Locks and Lake Washington Ship Canal	d	47.6581	-122.3618
+College Park Historic District	d	47.2638	-122.4793
+Columbia City Historic District	d	47.5594	-122.2874
+Covenant Beach Bible Camp	d	47.4076	-122.3296
+Covington Electrical Substation, Bonneville Power Administration	d	47.3487	-122.1212
+DuPont Village Historic District	d	47.0973	-122.6306
+Ellsworth Storey Cottages Historic District	d	47.5874	-122.2892
+Fort Lawton	d	47.6597	-122.4155
+Fort Steilacoom	d	47.1778	-122.5659
+Fort Ward Historic District	d	47.582	-122.5323
+Fort Ward Historic District	d	47.5861	-122.5212
+Gas Works Park	d	47.6458	-122.3888
+Harvard-Belmont District	d	47.6291	-122.3232
+Hewitt Avenue Historic District	d	47.9803	-122.2049
+Hospital Reservation Historic District	d	47.5623	-122.6454
+Lake Washington Boulevard	d	47.644	-122.3039
+Marine Reservation Historic District	d	47.5632	-122.6465
+McChord Field Historic District	d	47.1351	-122.4866
+Millionaire’s Row Historic District	d	47.627	-122.3146
+Montlake Historic District	d	47.6435	-122.304
+Mount Baker Park Historic District	d	47.5776	-122.2889
+Naval Air Station (NAS) Seattle	d	47.6848	-122.2584
+North Slope Historic District	d	47.2643	-122.4646
+Officers' Row Historic District	d	47.5627	-122.6389
+Old City Hall Historic District	d	47.2572	-122.4396
+Olympia Downtown Historic District	d	47.0442	-122.9005
+Pike Place Public Market Historic District	d	47.6114	-122.3427
+Pioneer Square, Skid Road Historic District	d	47.5973	-122.3343
+Pioneer Square-Skid Road District	d	47.601	-122.3327
+Pioneer Square-Skid Road District	d	47.6011	-122.3331
+Point Robinson Light Station	d	47.388	-122.3762
+Puget Sound Radio Station Historic District	d	47.5632	-122.6408
+Quilcene Ranger Station	d	47.8234	-122.877
+Ravenna-Cowen North Historic District	d	47.6726	-122.307
+Redmond City Park	d	47.6748	-122.1168
+Roanoke Park Historic District	d	47.6455	-122.3211
+Rucker Hill Historic District	d	47.9733	-122.2224
+Saint Edward Seminary	d	47.7325	-122.2542
+Seattle Chinatown Historic District	d	47.599	-122.3253
+Snohomish Historic District	d	47.9137	-122.0956
+South Capitol Neighborhood Historic District	d	47.0317	-122.9009
+South J Street Historic District	d	47.2558	-122.4514
+Stadium-Seminary Historic District	d	47.2687	-122.455
+Steilacoom Historic District	d	47.1737	-122.6026
+Swalwell Block and Adjoining Commercial Buildings	d	47.9794	-122.1917
+Tumwater Historic District	d	47.0194	-122.9034
+Twanoh State Park	d	47.3741	-122.9749
+Union Depot-Warehouse Historic District	d	47.245	-122.4383
+Volunteer Park	d	47.6307	-122.3162
+Walker Cut Stone Company	d	47.109	-122.0311
+Wallingford-Meridian Streetcar Historic District	d	47.6637	-122.333
+Washington State Capitol Historic District	d	47.0367	-122.9044
+Wedge Historic District	d	47.2587	-122.4557
+Weyerhaeuser South Bay Log Dump Rural Historic Landscape	d	47.1409	-122.8459
+White Center Fieldhouse and Caretaker Cottage	d	47.5116	-122.3521
+Wright Park and Seymour Conservatory	d	47.2607	-122.4488
+12th Avenue South Bridge	t	47.5958	-122.3173
+1411 Fourth Avenue Building	b	47.6092	-122.3363
+14th Avenue South Bridge	t	47.5702	-122.3519
+1600 East John Street Apartments	b	47.6217	-122.3123
+1926 Model Brick Home	b	47.6434	-122.3029
+A.L. Palmer Building	b	47.5951	-122.3349
+Aaron, Sr. Neely Mansion	b	47.3006	-122.1779
+Adjutant General's Residence	b	47.1253	-122.5639
+Admiral's House, 13th Naval District	b	47.6326	-122.3888
+Agate Pass Bridge	t	47.7123	-122.5661
+Agen Warehouse	b	47.6056	-122.3388
+Alaska Trade Building	b	47.6106	-122.3423
+Albers Brothers Mill	b	47.2455	-122.4341
+Alden Hatch Steele House	b	47.0396	-122.8979
+Alderton School	b	47.1699	-122.2298
+Alfredo & Susan Lytle Arreguin House and Studio	b	47.6868	-122.3013
+Allen House Hotel	b	47.0458	-122.8965
+American Legion Hall	b	47.0427	-122.9036
+Anderson Island School	b	47.1588	-122.7051
+Andrew & Bertha Skansie Net Shed and House	b	47.3329	-122.582
+Andrew Carnegie Library	b	47.8109	-122.3768
+Annobee Apartments	b	47.2612	-122.455
+Arboretum Sewer Trestle	t	47.6424	-122.299
+Arctic Building	b	47.6038	-122.3318
+Arletta School	b	47.2896	-122.6635
+Assay Office	b	47.606	-122.325
+Auburn Post Office	b	47.308	-122.2276
+Auburn Public Library	b	47.3092	-122.2284
+Aurora Avenue Bridge	t	47.6527	-122.3474
+Bainbridge Island Filipino Community Hall	b	47.6362	-122.5538
+Balfour Dock Building	b	47.2596	-122.4384
+Ballard Bridge	t	47.6629	-122.3762
+Ballard Carnegie Library	b	47.6688	-122.3829
+Ballard-Howe House	b	47.6297	-122.3577
+Ballast Island	s	47.6005	-122.3368
+Barnes Building	b	47.6136	-122.3463
+Bates, Tanner Farm	b	47.7803	-122.1862
+Bay View Brewery	b	47.5777	-122.3219
+Beacon Hill School	b	47.5806	-122.3116
+Bell Apartments	b	47.6139	-122.3468
+Black Diamond Cemetery	s	47.3108	-122.0165
+Blue Mouse Theatre	b	47.2714	-122.4898
+Boatman-Ainsworth Hose	b	47.1551	-122.5169
+Bon Marche Department Store	b	47.6115	-122.3386
+Bothell Pioneer Cemetery	s	47.7587	-122.1953
+Bowes Building	b	47.2554	-122.4386
+Brandes House	b	47.5772	-122.0551
+Bremerton Elks Temple Lodge No. 1181 Building	b	47.5664	-122.6265
+Building No. 105, Boeing Airplane Company	b	47.5181	-122.2964
+Building at 1602 South G Street	b	47.2472	-122.445
+Building at 712, 716 Sixth Avenue	b	47.2572	-122.4472
+Butler, Jackson House	b	47.9877	-122.2125
+Butterworth Building	b	47.6106	-122.3423
+C. J. Lord Mansion	b	47.0298	-122.902
+C.O. Lynn Co. Funeral Home	b	47.2578	-122.4461
+Cabin No. 97	b	47.2934	-122.5301
+Calhoun Hotel	b	47.6138	-122.343
+Calvin and Pamela Hale House	b	47.0518	-122.8846
+Cambridge Apartments	b	47.6114	-122.3297
+Camlin Hotel	b	47.6106	-122.3333
+Camp Major Hopkins	b	47.6325	-122.4965
+Capital Boulevard Crossing	t	47.0138	-122.9032
+Capital Savings and Loan Association	b	47.0444	-122.8994
+Caroline Kline Galland House	b	47.6156	-122.3106
+Central Elementary School	b	47.2563	-122.4458
+Century 21-Washington State Coliseum	b	47.6221	-122.354
+Chamber's Prairie, Ruddell Pioneer Cemetery	s	47.0091	-122.8076
+Charles F. Nelson House	b	47.4183	-122.5416
+Charles P. and Ida Dose House	b	47.5859	-122.2946
+Charles Patnude House	b	47.0422	-122.8849
+Charles W. Orton House	b	47.187	-122.222
+Charles and Idalia Fratt House	b	47.9941	-122.2122
+Charles and Mary Louise Curran House	b	47.221	-122.5609
+Chelsea Family Hotel	b	47.6278	-122.3661
+Chief Sealth International High School	b	47.5305	-122.3662
+Chinese Baptist Church	b	47.5982	-122.3199
+Christ Episcopal Church	b	47.1907	-122.2992
+Christian Congregation Church of Port Ludlow	b	47.9368	-122.7005
+City Waterway Bridge	t	47.2538	-122.4336
+Cloverfields	b	47.0206	-122.8864
+Cobb Building	b	47.6175	-122.3352
+Coder-Coleman House	b	47.5715	-122.6258
+Coke Ovens	t	47.1022	-122.0403
+Coliseum Theater	b	47.6112	-122.3352
+Colman Automotive Building	b	47.6148	-122.3265
+Colman Building	b	47.6037	-122.3354
+Colman Park & Dose Terrace Stairs	s	47.5863	-122.289
+Colonial Hotel	b	47.6059	-122.3377
+Colonnade Hotel	b	47.6098	-122.3404
+Colvos Store	b	47.4652	-122.4926
+Commerce Building	b	47.9795	-122.2057
+Community Center and War Memorial Building	b	47.9822	-122.2074
+Conrad F. & Annie K. Beutel House	b	47.2694	-122.463
+Continental Hotel	b	47.6072	-122.3345
+Cornish School	b	47.6255	-122.3231
+Cowen Park Bridge	t	47.6711	-122.3136
+Cushman Substation	b	47.2673	-122.4964
+Cushman Substation	b	47.267	-122.488
+Custer School	b	47.181	-122.5392
+Daniel R. Bigelow House	b	47.0498	-122.8909
+Daughters of the American Revolution-Rainier Chapter House	b	47.6253	-122.3221
+David Dadisman House	b	47.2741	-122.7605
+Davidson House	b	47.1739	-122.5977
+De La Mar Apartments	b	47.6265	-122.3589
+Dieringer School	b	47.2408	-122.227
+Dockton Hotel	b	47.3707	-122.4619
+Doe-Kag-Wats	s	47.7501	-122.4949
+Dofflemyer Point Light	t	47.1404	-122.9072
+Dr. Johan and Louise Wenberg House	b	47.5531	-122.0301
+Dr. José Rizal Park	s	47.5929	-122.3186
+Dr. Reuben Chase House	b	47.7572	-122.1903
+Dr. Trueblood House	b	47.6802	-122.2066
+Duckabush River Bridge	t	47.69	-122.8991
+Dunn Gardens	s	47.7274	-122.3651
+EQUATOR (schooner)	t	47.9977	-122.2151
+Eagles Auditorium Building	b	47.611	-122.3321
+Earl Oatman House	b	47.8174	-122.7407
+East 34th Street Bridge	t	47.2383	-122.4331
+Ebenezer Congregational Church	b	47.384	-122.8285
+El Rio Apartment Hotel	b	47.6161	-122.335
+Eliza Ferry Leary House	b	47.6337	-122.3201
+Elks Building	b	47.0426	-122.9017
+Ellsworth Storey Residences	b	47.6216	-122.2866
+Emma Smith DeVoe House	b	47.1363	-122.4316
+Engine House No. 11	b	47.2229	-122.421
+Engine House No. 13	b	47.2703	-122.4887
+Engine House No. 4	b	47.2383	-122.4305
+Engine House No. 8	b	47.2183	-122.4489
+Engine House No. 9	b	47.2562	-122.4734
+Erick Gustave Sanders Mansion	b	47.3546	-122.265
+Everett Carnegie Library	b	47.9777	-122.204
+Everett City Hall	b	47.9774	-122.2075
+Everett Fire Station No. 2	b	47.9804	-122.2039
+Everett High School	b	47.9852	-122.2092
+Ezra Meeker Mansion	b	47.1912	-122.2909
+F. W. Schmidt House	b	47.0234	-122.8847
+F.W. Woolworth Company Store	b	47.4799	-122.207
+F/V Tordenskjold (West Coast Halibut Schooner)	t	47.6281	-122.3364
+Fairfax Bridge	t	47.0412	-122.0416
+Faust, Ryan House	b	47.7634	-122.2
+Federal Office Building	b	47.6041	-122.3362
+Federal Office Building	b	47.6046	-122.3352
+Federal Reserve Bank of San Francisco, Seattle Branch	b	47.6077	-122.3358
+Fir Lodge	b	47.5785	-122.4111
+Fire Alarm Station	b	47.2594	-122.4458
+Fire Station No. 1	b	47.2588	-122.4457
+Fire Station No. 10	b	47.1903	-122.4414
+Fire Station No. 14	b	47.2859	-122.5002
+Fire Station No. 15	b	47.2752	-122.3976
+Fire Station No. 18	b	47.6683	-122.3829
+Fire Station No. 2	b	47.2361	-122.4403
+Fire Station No. 23	b	47.6087	-122.3085
+Fire Station No. 25	b	47.6134	-122.3221
+Fire Station No. 5	b	47.2505	-122.4565
+Fireboat Station	b	47.2543	-122.432
+First Methodist Episcopal Church	b	47.6053	-122.3312
+First Methodist Protestant Church of Seattle	b	47.6195	-122.3116
+Floral Hall	b	47.9589	-122.2198
+Ford Motor Company Assembly Plant	b	47.5611	-122.3429
+Fort Nisqually Site	s	47.1089	-122.6638
+Fourth Church of Christ, Scientist	b	47.6088	-122.3299
+Fox Island School	b	47.254	-122.6215
+Frank B. Cooper Elementary School	b	47.5636	-122.3627
+Frank Rudkin House	b	47.047	-122.8896
+Frederick H. Murray House	b	47.2587	-122.4582
+Frederick W. Winters House	b	47.5915	-122.1932
+Freeway Park	s	47.61	-122.3308
+Fremont Bridge	t	47.6477	-122.3499
+Fremont Building	b	47.6501	-122.3506
+Frink Park	s	47.599	-122.2909
+Funk House	b	47.0478	-122.8886
+Gaffney's Lake Wilderness Lodge	b	47.3789	-122.0385
+General Administration Building	b	47.0385	-122.9025
+George and Irene Matzen House	b	47.628	-122.3616
+Georgia, Pacific Plywood Company Office	b	47.0503	-122.9015
+Glencove Hotel	b	47.3467	-122.7316
+Globe Building, Beebe Building and Hotel Cecil	b	47.605	-122.3368
+Grand Pacific Hotel	b	47.6057	-122.3374
+Guiry and Schillestad Building	b	47.6119	-122.3442
+Haddaway Hall	b	47.2878	-122.4953
+Hamilton-Worthington House	b	47.8283	-122.8776
+Hanna Rover House	b	47.9729	-122.7711
+Hannah Lewis House	b	47.6401	-122.3163
+Hans Swanson House	b	47.9387	-122.7054
+Harry Vanderbilt Wurdemann House	b	47.7552	-122.2759
+Harstine Island Community Hall	b	47.2762	-122.8873
+Hawthorne Square	b	47.6657	-122.3506
+Helmer and Selma Steen House	b	47.4564	-122.4744
+Henry A. and Birdella Rhodes House	b	47.2636	-122.4593
+Henry Drum House	b	47.2635	-122.4461
+Henry H. Dearborn House	b	47.6109	-122.3253
+Henry McCleary House	b	47.0298	-122.9012
+Henry Owen Shuey House	b	47.6673	-122.3104
+Herbert Williams House	b	47.2108	-122.2322
+Highland Apartments	b	47.6277	-122.3184
+Hoge Building	b	47.6031	-122.3334
+Hollywood Farm	b	47.7298	-122.1509
+Holy Trinity Orthodox Church	b	47.1073	-122.0462
+Holyoke Building	b	47.6055	-122.336
+Home School	b	47.2747	-122.7654
+Home of the Good Shepherd	b	47.6642	-122.3324
+Hotel Sorrento	b	47.609	-122.3268
+House at 1510 Tacoma Avenue South	b	47.2479	-122.4436
+House at 1610 South G Street	b	47.247	-122.4452
+House at 2314 South Ainsworth Avenue	b	47.2389	-122.4561
+House at 2326 South L Street	b	47.2378	-122.45
+House at 605 South G Street	b	47.2577	-122.4468
+House at 708, 710 South 8th Street	b	47.2552	-122.4492
+House at 802, 804 South G Street	b	47.2554	-122.447
+Hull Building	b	47.6141	-122.3482
+Immanuel Lutheran Church	b	47.6207	-122.332
+Interlake Public School	b	47.6609	-122.3359
+Interrorem Guard Station, Olympic National Forest	b	47.6803	-122.994
+Iron Pergola	t	47.6018	-122.334
+Issaquah Depot	b	47.5311	-122.0353
+Issaquah Sportsmen's Club	b	47.5265	-122.0264
+J. H. Lotz House	b	47.1925	-122.3073
+J. S. Graham Store	b	47.6098	-122.3398
+JOHN N. COBB (fisheries research vessel)	t	47.69	-122.2573
+Jackson Hall Memorial Community Hall	b	47.6454	-122.6818
+James G. Eddy House and Grounds	b	47.6196	-122.241
+James G. Eddy House and Grounds	t	47.6196	-122.241
+James W. Clise House	b	47.6615	-122.1215
+James W. Jr. & Janie Washington Home & Studio	b	47.6182	-122.2983
+James and Pat Chiarelli House	b	47.703	-122.3199
+Jeffers Studio	b	47.0439	-122.9003
+Jesse C. Bowles House	b	47.5806	-122.285
+Jim and Betty Eng House	b	47.5293	-122.2875
+John B. Allen School	b	47.6774	-122.3533
+John F. Yuncker House	b	47.2584	-122.4471
+Joseph Kraus House	b	47.5778	-122.2861
+Joshua Sears Building	b	47.6807	-122.2098
+Jovita Land Company Model Home, Corbett House	b	47.2756	-122.2769
+Judge James T. Ronald House	b	47.5985	-122.2941
+Julian and Marajane Barksdale House	b	47.7256	-122.2818
+Keeler's Korner	b	47.8499	-122.2928
+Keewaydin Clubhouse	b	47.5954	-122.2441
+King Street Station	b	47.5988	-122.3307
+Kirkland Woman's Club	b	47.6785	-122.2084
+Knights of Columbus Hall - Council No. 676	b	47.6131	-122.3225
+LOTUS (motor vessel)	t	47.0492	-122.9046
+Lakeview School	b	47.5418	-122.2219
+Lakewold	s	47.146	-122.5375
+Leamington Hotel and Apartments	b	47.605	-122.3323
+Liggett Building	b	47.6099	-122.3363
+Lilly Kirk House	b	47.7705	-122.209
+Long Lake Recreation Hall	b	47.02	-122.7858
+Longbranch School Gymnasium	b	47.218	-122.7597
+Longfellow Elementary School	b	47.9682	-122.2034
+Loomis House	b	47.6828	-122.2113
+Lord, Heuston House	b	47.2757	-122.4778
+Louis S. Marsh House	b	47.6656	-122.2057
+Luigi and Aurora Pagani House	b	47.3064	-122.0075
+Lyon Building	b	47.602	-122.3311
+M. V. VASHON	t	47.6024	-122.3483
+MV KALAKALA (ferry)	t	47.2774	-122.39
+MV WESTWARD (Wooden Motor Vessel)	t	47.6278	-122.335
+Magnolia Public Library	b	47.6453	-122.4014
+Manley, Thompson Ford Agency	b	47.252	-122.4439
+Mary Olson Farm	b	47.346	-122.2051
+Masonic Hall- Port Orchard	b	47.541	-122.6366
+Masonic Lodge Building	b	47.6806	-122.2093
+Masonic Temple Building, Temple Theater	b	47.2619	-122.4454
+Masonic Temple-Auburn	b	47.3073	-122.2255
+McCabe Building	b	47.9788	-122.1887
+McIlvaine Apartments	b	47.2531	-122.4587
+McMillin Bridge	t	47.13	-122.2365
+McMillin School	b	47.1411	-122.2359
+Medical Dental Building	b	47.6146	-122.3381
+Meyer House	b	47.0545	-122.893
+Midway School	b	47.3049	-122.5888
+Monte Cristo Hotel	b	47.978	-122.2096
+Montlake Bridge	t	47.6473	-122.3047
+Moore Theatre and Hotel	b	47.6117	-122.341
+Mottman Building	b	47.0449	-122.9019
+Mount Baker Park Improvement Club Clubhouse	b	47.5779	-122.288
+Mount Baker Park and Boulevard	s	47.5805	-122.2888
+Mount Baker Ridge Tunnel	t	47.59	-122.2885
+Mount Zion Baptist Church	b	47.6161	-122.3069
+Mukai Cold Process Fruit Barrelling Plant	b	47.4431	-122.4726
+Mukilteo Light Station	b	47.9504	-122.3077
+Munson, Herbert and Barbara House	b	47.1433	-122.5329
+Nathaniel Orr House and Orchard	b	47.173	-122.5964
+National Bank of Tacoma	b	47.2526	-122.438
+National Building	b	47.6048	-122.3374
+National Guard Armory - Olympia	b	47.0445	-122.8892
+Naval Military Hangar, University Shell House	b	47.6478	-122.3001
+Naval Reserve Armory	b	47.6294	-122.3378
+Nettie J. and Henry J. Asberry House	b	47.2498	-122.4539
+New Richmond Hotel	b	47.6017	-122.3302
+New Washington Hotel	b	47.6112	-122.3407
+Nihon Go Gakko	b	47.2477	-122.4428
+Nihon Go Gakko	b	47.5979	-122.3119
+Nippon Kan	b	47.6012	-122.3252
+Nisqually Power Substation	b	47.2388	-122.4375
+Nisqually School	b	47.0616	-122.711
+North 21st Street Bridge	t	47.2672	-122.4709
+North 23rd Street Bridge	t	47.2777	-122.4717
+North Creek School	b	47.7914	-122.1812
+Northern Bank and Trust Building	b	47.6104	-122.3362
+Northern Life Tower	b	47.6079	-122.3353
+Northern Pacific Office Building	b	47.2574	-122.4393
+Nuclear Reactor Building	b	47.6547	-122.3075
+Old Capitol Building	b	47.0429	-122.8994
+Old City Hall	b	47.2573	-122.4398
+Old Georgetown City Hall	b	47.5475	-122.3159
+Old Main	b	47.1461	-122.4404
+Old Public Safety Building	b	47.6021	-122.3278
+Olympia National Bank	b	47.0444	-122.9012
+Olympia Public Library	b	47.0426	-122.8986
+Olympic Hotel	b	47.6083	-122.3343
+Oscar Blomeen House	b	47.3109	-122.2275
+PIRATE (R-Class Sloop)	t	47.6269	-122.3229
+Pacific Brewing and Malting Company	b	47.2381	-122.4376
+Pacific Coast Company House No. 75	b	47.538	-122.157
+Pacific National Bank Building	b	47.2511	-122.438
+Pantages Theatre	b	47.255	-122.4401
+Paramount Theatre	b	47.6134	-122.3313
+Park Department, Division of Playgrounds	b	47.604	-122.3217
+Parkland Lutheran Children's Home	b	47.1441	-122.4312
+Patton Bridge	t	47.2882	-122.1606
+Perkins Building	b	47.2626	-122.436
+Peter Kirk Building	b	47.6817	-122.2091
+Peter Smith Farm, Donation Land Claim	b	47.1453	-122.4623
+Phillips House	b	47.6127	-122.324
+Pickering Farm	b	47.5496	-122.051
+Pierre P. Ferry House	b	47.6339	-122.3201
+Pioneer Hall	b	47.6345	-122.2773
+Point Defiance Lodge	b	47.305	-122.5173
+Point Defiance Streetcar Station	b	47.307	-122.5179
+Point Elliott Treaty Monument	o	47.9481	-122.3046
+Point No Point Light Station	b	47.9122	-122.5267
+Priory Church of the Blessed Sacrament and School	b	47.6665	-122.3189
+Purdy Bridge	t	47.3928	-122.6284
+Puyallup Fish Hatchery	b	47.182	-122.3137
+Pythian Temple	b	47.2547	-122.4409
+Queen Anne Club	b	47.6334	-122.3567
+Queen Anne High School	b	47.6317	-122.3522
+Queen Anne Post Office and Regional Headquarters	b	47.5991	-122.3343
+Queen Anne Public School	b	47.6319	-122.3639
+R. D. Merrill House	b	47.6275	-122.3218
+Radio Station KGY	b	47.0588	-122.9038
+Rainier Club	b	47.6059	-122.332
+Ravenna Park Bridge	t	47.6718	-122.307
+Raymond-Ogden Mansion	b	47.6082	-122.2882
+Rector Hotel	b	47.6031	-122.3319
+Red Shield Inn	b	47.0971	-122.6017
+Redelsheimer, Ostrander House	b	47.6207	-122.281
+Reinhart, Young House	b	47.0475	-122.8905
+Rhodes Medical Arts Building	b	47.2559	-122.4416
+Rhodesleigh	b	47.1592	-122.5353
+Rialto Theater	b	47.2549	-122.4411
+Richard A. Ballinger House	b	47.6175	-122.2834
+Roland Hartley House	b	47.9865	-122.2115
+Rucker House	b	47.9729	-122.2236
+Ryan House	b	47.2029	-122.2386
+S.S. SAN MATEO	t	47.6064	-122.3425
+SAND MAN (Tug Boat)	t	47.0234	-122.8847
+SCHOONER MARTHA	t	47.6272	-122.3357
+Samuel Hill House	b	47.6306	-122.3217
+Samuel Hyde House	b	47.6318	-122.2847
+Sandberg, Schoenfeld Buildings	b	47.249	-122.4777
+Schmitz Park Bridge	t	47.5772	-122.4034
+Schultz Apartments	b	47.2509	-122.4503
+Seattle Art Museum	b	47.6302	-122.3143
+Seattle Naval Hospital Chapel	b	47.7427	-122.3102
+Seattle Public Library	b	47.6509	-122.3481
+Seattle Public Library	b	47.6337	-122.3627
+Seattle Public Library	b	47.6816	-122.3269
+Seattle Public Library	b	47.6652	-122.3177
+Seattle Public Library	b	47.5599	-122.287
+Seattle Public Library	b	47.5827	-122.3849
+Seattle Yacht Club, Main Station	b	47.6471	-122.31
+Seattle, Chief of the Suquamish, Statue	o	47.6184	-122.3474
+Shafer Building	b	47.6121	-122.3354
+Shawnee House	b	47.3822	-122.4838
+Shelbanks	b	47.5756	-122.6827
+Showboat Theatre	b	47.6493	-122.3118
+Sigma Kappa Mu Chapter House	b	47.6617	-122.3043
+Skinner Building	b	47.6094	-122.3337
+Slavonian Hall	b	47.2743	-122.4679
+Snohomish County Courthouse	b	47.9773	-122.2067
+Sorenson House	b	47.7562	-122.2065
+Sprague Building	b	47.2491	-122.437
+St. Peter's Episcopal Church	b	47.2741	-122.4637
+Steilacoom Catholic Church	b	47.171	-122.5948
+Stimson-Green House	b	47.6118	-122.325
+Stoecker, Richard & Lydia	b	47.046	-122.8789
+Stuart House and Gardens	b	47.6295	-122.2324
+Summit School	b	47.6135	-122.3258
+Sunset Telephone & Telegraph Building	b	47.2528	-122.4424
+Supply Laundry Building	b	47.6229	-122.3307
+Swalwell Cottage	b	47.9811	-122.1925
+TOURIST II (auto ferry)	t	47.6744	-122.2089
+Tacoma Building	b	47.2626	-122.436
+Tacoma Downtown Station US Post Office Federal Building	b	47.2529	-122.4375
+Tacoma Mausoleum	b	47.209	-122.4756
+Tacoma Narrows Bridge Ruins	s	47.2697	-122.5547
+Temple de Hirsch	b	47.6132	-122.3123
+The Auditorium Dance Hall	b	47.2522	-122.4439
+The Yellowstone Road	t	47.6679	-122.0974
+Thornewood	b	47.1298	-122.5504
+Thurston County Courthouse	b	47.0376	-122.9
+Times Building	b	47.6128	-122.3378
+Town Square	s	47.0428	-122.9007
+Tracy House	b	47.4322	-122.3507
+Triangle Hotel and Bar	b	47.5968	-122.334
+Trinity Parish Church	b	47.6052	-122.3264
+Trueman and Virginia Schmidt House	b	47.0223	-122.8939
+Tugboat Parthia	t	47.0503	-122.8962
+Tukwila School	b	47.4721	-122.2582
+Tumwater Methodist Church	b	47.0141	-122.907
+Turner-Koepf House	b	47.5835	-122.3132
+U.S. Courthouse	b	47.6072	-122.3312
+U.S. Immigrant Station and Assay Office	b	47.5951	-122.327
+U.S. Marine Hospital	b	47.5943	-122.317
+U.S. Post Office	b	47.0415	-122.9012
+U.S. Post Office and Customshouse	b	47.9776	-122.2088
+US Immigration Building	b	47.6076	-122.3401
+US Post Office, Bremerton Main	b	47.5677	-122.6266
+US Post Office, Port Townsend Main	b	47.568	-122.7643
+USCG-11 (united states coast guard patrol vessel)	t	47.6345	-122.3278
+Uncas School	b	47.9836	-122.8835
+Union Mills Superintendent's House	b	47.0329	-122.7749
+Union Passenger Station	b	47.246	-122.4362
+Union Stables	b	47.612	-122.346
+Union Station	b	47.5986	-122.3284
+United Shopping Tower	b	47.6104	-122.3385
+University Bridge	t	47.6532	-122.3201
+University Heights School	b	47.6659	-122.3138
+University National Bank Building	b	47.6614	-122.3128
+University of Washington Faculty Club	b	47.6556	-122.3041
+Untitled Earthwork-Johnson Pit #30	s	47.4078	-122.2838
+Van Trojen House	b	47.995	-122.8119
+Vashon Hardware Store	b	47.4471	-122.4607
+Victorian Apartments	b	47.5984	-122.315
+WAWONA (schooner)	t	47.6451	-122.3404
+Wagner Houseboat	t	47.6456	-122.347
+Walker Apartment Hotel	b	47.2586	-122.4435
+Wallingford Fire and Police Station	b	47.6614	-122.3372
+Ward House	b	47.6131	-122.3286
+Washington Athletic Club	b	47.6114	-122.3278
+Washington Building	b	47.254	-122.4394
+Washington Hall	b	47.6046	-122.3158
+Washington School	b	47.2734	-122.4878
+Washington State Library	b	47.0344	-122.9049
+Washington Street Public Boat Landing Facility	t	47.6009	-122.3229
+West Point Light Station	t	47.662	-122.4357
+Whitman Elementary School	b	47.213	-122.4368
+Wilke Farmhouse	b	47.6365	-122.3529
+Wilkeson Arch	t	47.1103	-122.052
+Wilkeson Community House	b	47.1041	-122.0466
+Wilkeson School	b	47.1016	-122.0429
+Will H. Thompson House	b	47.5902	-122.2917
+William Bisson House	b	47.1397	-122.0984
+William E. Boeing House	b	47.7471	-122.3728
+William Harper Thorton House	b	47.755	-122.2135
+William Parsons House	b	47.6447	-122.3217
+William Ross Rust House	b	47.2663	-122.4626
+William Volker Building	b	47.6183	-122.3428
+William and Minna Bloch House	b	47.6282	-122.3129
+Windham Apartments	b	47.6168	-122.3434
+Winnifred Street Bridge	t	47.2976	-122.5133
+Winningham Farm	b	47.7908	-122.1831
+Wollochet, Point Fosdick School	b	47.2686	-122.5843
+Women's Club	b	47.0397	-122.8994
+Women's University Club of Seattle	b	47.6076	-122.3316
+Woodbrook Hunt Club	b	47.1196	-122.5227
+Woodinville School	b	47.7541	-122.1628
+Woolrey-Koehler Hop Kiln	b	47.0978	-122.2239
+Y.M.C.A. Building	b	47.2569	-122.4426
+YWCA Building, Seattle	b	47.608	-122.3327
+Ye College Inn	b	47.6571	-122.313
+ZODIAC (schooner)	t	47.6322	-122.3285

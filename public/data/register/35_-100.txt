@@ -1,0 +1,25 @@
+Washita Battlefield National Historic Site	S	35.6494	-99.7062
+Break O'Day Farm	d	35.7609	-99.8858
+Downtown Hobart Historic District	d	35.0248	-99.093
+Sayre Downtown Historic District	d	35.2915	-99.6398
+Antelope Hills	s	35.9065	-99.8824
+Beckham County Courthouse	b	35.2915	-99.6366
+Canute Service Station	b	35.4217	-99.2806
+Casa Grande Hotel	b	35.4119	-99.4045
+Davison Silo	t	35.996	-99.59
+Dorroh-Trent House	b	35.6352	-99.3773
+First National Bank	b	35.1611	-99.866
+Grand Town Site	s	35.9823	-99.7957
+Hedlund Motor Company Building	b	35.4097	-99.4046
+Hobart City Hall	b	35.026	-99.0928
+Hobart Public Library	b	35.0263	-99.093
+Hobart Rock Island Depot	b	35.0226	-99.0923
+J.W. Danner House	b	35.2951	-99.6397
+Kiowa County Courthouse	b	35.0251	-99.0923
+Magnolia Service Station	b	35.219	-99.9918
+Sayre Champlin Service Station	b	35.291	-99.6411
+Sayre City Park	s	35.2747	-99.6459
+Sayre Rock Island Depot	b	35.2931	-99.6391
+Storm House	b	35.411	-99.4128
+West Winds Motel	b	35.2153	-99.8734
+Whited Grist Mill	b	35.4057	-99.404

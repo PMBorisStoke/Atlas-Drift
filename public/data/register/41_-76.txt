@@ -1,0 +1,137 @@
+Terence V. Powderly House	B	41.4184	-75.6747
+Bear Creek Village Historic District	d	41.186	-75.756
+Callicoon Downtown Historic District	d	41.7664	-75.0564
+Damascus Historic District	d	41.7107	-75.0704
+Equinunk Historic District	d	41.8557	-75.2271
+Honesdale Residential Historic District	d	41.5823	-75.2587
+Lackawanna Avenue Commercial Historic District	d	41.4078	-75.6649
+Lackawanna Mills and Scranton Button Historic District	d	41.3944	-75.6747
+Lackawanna and Western Railroad Yard Delaware Dickson Manufacturing Co. Site	d	41.4073	-75.67
+Milanville Historic District	d	41.6714	-75.063
+Montrose Historic District	d	41.8372	-75.8773
+Pocono Manor Historic District	d	41.1016	-75.3729
+Promised Land State Park Whittaker Lodge District	d	41.3124	-75.1909
+Promised Land State Park Whittaker Lodge District	d	41.3124	-75.1906
+Ravina	d	41.8713	-75.2075
+River Street Historic District	d	41.2485	-75.8844
+St. Joseph's Seminary	d	41.7704	-75.0574
+Tunkhannock Historic District	d	41.5404	-75.9489
+Waverly Historic District	d	41.5276	-75.7049
+Ad-Lin Building	b	41.4081	-75.661
+Albright Memorial Building	b	41.4109	-75.6594
+Anthony Manny House	b	41.8149	-75.087
+Arlington Hotel	b	41.6084	-75.0608
+Ashley Planes	t	41.1919	-75.9029
+Bell Telephone Company of Pennsylvania – Wilkes-Barre Central Office	b	41.2432	-75.8844
+Bellemonte Silk Mill	b	41.4718	-75.1721
+Bethany Presbyterian Church	b	41.615	-75.2872
+Bridge in City of Wilkes-Barre	t	41.2602	-75.8669
+Bridge in Dreher Township	t	41.2883	-75.3308
+Bridge in Gibson Borough	t	41.7422	-75.6305
+Bridge in Nicholson Township	t	41.6048	-75.823
+Callicoon Methodist Church and Parsonage	b	41.7669	-75.0552
+Callicoon National Bank	b	41.7663	-75.0586
+Capt. Jacob Shoemaker House	b	41.0808	-75.0315
+Carbondale City Hall and Courthouse	b	41.5724	-75.5032
+Catlin Hall, Wilkes College	b	41.2467	-75.8864
+Central Railroad of New Jersey Freight Station	b	41.4116	-75.6709
+Central Railroad of New Jersey Station	b	41.2421	-75.8793
+Century Club of Scranton	b	41.4117	-75.6555
+Cochecton Presbyterian Church	b	41.7071	-75.0642
+Cochecton Railroad Station	b	41.7178	-75.0458
+Cold Spring Farm Springhouse	b	41.0623	-75.0187
+Comerford Theater	b	41.2449	-75.8816
+Delaware, Lackawanna and Western Railroad Station	b	41.4054	-75.6615
+Denison House	b	41.2994	-75.8625
+Dickson Works	b	41.4137	-75.662
+Dime Bank Building	b	41.4085	-75.6651
+Drake, Curtis House	b	41.709	-75.0513
+Ellery Calkins House	b	41.7075	-75.0634
+Erie Railroad Station	b	41.9453	-75.608
+Eugene Dorflinger Estate	b	41.5258	-75.2029
+Finch Building	b	41.4117	-75.6615
+First Church of Christ, Scientist	b	41.409	-75.6601
+Florence Apartments	b	41.4129	-75.6563
+Fort Pittston School	b	41.3302	-75.7871
+Forty Fort Meetinghouse	b	41.2846	-75.8714
+George W. Guthrie School	b	41.2561	-75.8626
+German Presbyterian Church and Hortonville Cemetery	b	41.7726	-75.028
+Grand Army of the Republic Building	b	41.4109	-75.6649
+Hankins District No. One Schoolhouse	b	41.8164	-75.0825
+Hankins Stone Arch Bridge	t	41.8165	-75.0915
+Harrison Avenue Bridge	t	41.4	-75.6514
+Hill's Sawmill	b	41.7525	-75.193
+Hotel Delaware	b	41.9882	-75.1342
+James Madison School	b	41.4083	-75.6529
+John Michael Farm	b	41.0351	-75.0565
+John Turn Farm	b	41.0584	-75.0232
+Joseph Cassese House	b	41.4131	-75.6462
+Kingston Armory	b	41.2531	-75.8911
+Kirk House	b	41.6077	-75.0567
+Lacawac	b	41.3794	-75.2924
+Lackawanna County Courthouse and John Mitchell Monument	b	41.4081	-75.6625
+Lackawanna Iron and Coal Company Furnace	t	41.4046	-75.6621
+Lord House	b	41.3677	-75.0632
+Lordville Presbyterian Church	b	41.8698	-75.2155
+Lower Shavertown Covered Bridge	t	41.9234	-75.0132
+Luzerne County Courthouse	b	41.2514	-75.8791
+Luzerne County Fresh Air Camp	b	41.0129	-75.9952
+Luzerne Presbyterial Institute	b	41.3109	-75.8411
+Market Street Bridge	t	41.2487	-75.885
+Masonic Temple and Scottish Rite Cathedral	b	41.4107	-75.66
+McClintock Hall	b	41.2479	-75.8845
+Memorial Presbyterian Church	b	41.2503	-75.8761
+Millanville, Skinners Falls Bridge	t	41.6697	-75.0582
+Municipal Building and Central Fire Station, 340	b	41.41	-75.6609
+Narrowsburg Methodist Church	b	41.6052	-75.0622
+North Scranton Junior High School	b	41.4284	-75.6471
+O'Connor, J.S., American Rich Cut Glassware Factory	b	41.4755	-75.171
+Octagon Stone Schoolhouse	b	41.495	-75.4312
+Old Cochecton Cemetery	s	41.7113	-75.0491
+Page House	b	41.6836	-75.0476
+Parkside Chapel	b	41.0989	-75.2491
+Parsonage Road Historic District	b	41.7088	-75.0607
+Patriotic Order Sons of America Washington Camp 422	b	41.2751	-75.3315
+Paupack School	b	41.4078	-75.2274
+Peters House	b	41.0934	-75.0019
+Promised Land State Park, Bear Wallow Cabins	b	41.3195	-75.2131
+Reilly's Store	b	41.7085	-75.0621
+Riverside Cemetery	s	41.8472	-75.1263
+Rock Valley School	b	41.8924	-75.0844
+Roger Williams Public School No. 10	b	41.3941	-75.6654
+Schoonover Mountain House	b	41.0791	-75.013
+Scranton Armory	b	41.4153	-75.6523
+Scranton Chamber of Commerce Building	b	41.4124	-75.6612
+Scranton Electric Building	b	41.409	-75.6617
+Scranton Lace Company	b	41.4299	-75.6586
+Shrawder-Sittig House	b	41.0132	-75.1109
+Silkman House	b	41.438	-75.6553
+Silver Lake Bank	b	41.8317	-75.8748
+Silver Lake Schoolhouse #1	b	41.9036	-75.9161
+St. James Church and Rectory	b	41.7651	-75.0525
+St. John the Evangelist Roman Catholic Church and School Building	b	41.2582	-75.8672
+St. Luke’s Episcopal Church & Throop Memorial Parish House	b	41.4095	-75.664
+St. Peter's Cathedral Complex	b	41.4107	-75.6634
+Starlight Station, New York, Ontario, and Western Railway	b	41.9039	-75.3292
+Starrucca Viaduct	t	41.9642	-75.5836
+Steamtown National Historic Site	s	41.4062	-75.6657
+Stegmaier Brewery	b	41.2424	-75.876
+Stoehr and Fister Building	b	41.4071	-75.6619
+Susquehanna County Courthouse Complex	b	41.8345	-75.876
+Swetland Homestead	b	41.3016	-75.8525
+Sylvanus Mulford House	b	41.832	-75.8759
+Ten Mile River Baptist Church	b	41.5602	-75.0162
+Tripp Family Homestead	b	41.4267	-75.6696
+Tunkhannock Viaduct	t	41.6252	-75.7764
+Turn Store and the Tinsmith's Shop	b	41.0923	-75.0026
+Tusten Stone Arch Bridge	t	41.5562	-75.0191
+U.S. Post Office and Court House	b	41.4084	-75.6633
+Valleau Tavern	b	41.7104	-75.0539
+Weiss Hall	b	41.2465	-75.8864
+West End Wheelmen's Club	b	41.24	-75.8961
+Wilkes-Barre Silk Company Mill	b	41.2343	-75.8724
+Wilmot House	b	41.6129	-75.2838
+Wilmot Mansion	b	41.6131	-75.2847
+Wyoming Monument	o	41.3037	-75.8456
+Wyoming Seminary	b	41.2635	-75.8981
+Zion Lutheran Church	b	41.0406	-75.0382

@@ -1,0 +1,8 @@
+Brockway Mountain Drive	d	47.4653	-87.9919
+Copper Harbor Light Station	d	47.4762	-87.8603
+Fort Wilkins	d	47.4755	-87.8723
+Keweenaw Mountain Lodge and Golf Course Complex	d	47.4583	-87.909
+Gull Rock Light Station	b	47.417	-87.6638
+Manitou Island Light Station	t	47.4198	-87.5874
+Stannard Rock Lighthouse	b	47.1835	-87.2182
+US 41, Fanny Hooe Creek Bridge	t	47.4668	-87.8719

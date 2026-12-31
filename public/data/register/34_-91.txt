@@ -1,0 +1,89 @@
+Centennial Baptist Church	B	34.5256	-90.5908
+Beech Street Historic District	d	34.5293	-90.5944
+Cherry Street Historic District	d	34.527	-90.5853
+Circle G Ranch	d	34.9594	-90.0931
+Coahoma Community College	d	34.2553	-90.5693
+Eliza Miller Junior and Senior High School	d	34.557	-90.6603
+Friars Point Historic District	d	34.3728	-90.6376
+Lakeview Resettlement Project Historic District	d	34.4297	-90.7981
+Maple Hill Cemetery	d	34.5435	-90.5916
+Marianna Commercial Historic District	d	34.7745	-90.7569
+Marks Downtown Historic District	d	34.2568	-90.2727
+Phillips County Penal Farm Historic District	d	34.5518	-90.8032
+Tunica Historic District	d	34.687	-90.3773
+Turner Historic District	d	34.492	-90.9568
+Alcazar Hotel, New	b	34.2015	-90.5736
+Allin House	b	34.5273	-90.5918
+Almer Store	b	34.5284	-90.5889
+Altman House	b	34.5297	-90.5973
+Battery A Site, Battle of Helena	s	34.5378	-90.5927
+Battery B Site, Battle of Helena	s	34.5339	-90.5976
+Battery C Site	s	34.5251	-90.5941
+Battery D	s	34.5183	-90.5895
+Bobo Senior High School Building	b	34.1993	-90.5787
+Centennial Baptist Church	b	34.5256	-90.5908
+Chicago Mill Company Office Building	b	34.5443	-90.6561
+Coolidge House	b	34.5296	-90.5933
+Crenshaw House	b	34.503	-90.1934
+Denison House	b	34.5458	-90.6405
+Dockery House	b	34.8032	-90.0106
+Donelson House	b	34.029	-90.7814
+Dr. Alfred A. and Adele Berger House	b	34.5365	-90.6299
+Dr. Tandy and Sarah Harrison House	b	34.0064	-90.0567
+E. S. Ready House	b	34.532	-90.5927
+Elks Club	b	34.7733	-90.76
+Estevan Hall	b	34.5141	-90.5938
+Faust House	b	34.5435	-90.6339
+Federal Building, United States Post Office and Court House	b	34.5288	-90.5877
+First Baptist Church	b	34.5573	-90.9124
+First Presbyterian Church	b	34.5278	-90.591
+Gemmill-Faust House	b	34.5389	-90.6336
+Gen. Robert E. Lee Monument	o	34.7739	-90.7571
+Helena Aero Tech Hangars	b	34.5713	-90.6718
+Helena Confederate Cemetery	o	34.5417	-90.5929
+Helena Depot	b	34.5219	-90.5858
+Helena Library and Museum	b	34.5284	-90.5887
+Helena World Building	b	34.5257	-90.5881
+Henry and Cornelia Ford Farm	b	34.6201	-90.708
+Highway A-1. Forrest City Segment	t	34.9967	-90.8236
+Hughes Water Tower	t	34.951	-90.4727
+James C. Tappan House	b	34.5296	-90.5939
+Jerome Bonaparte Pillow House	b	34.5291	-90.592
+John A. Plummer House	b	34.7812	-90.7621
+John Clark House	b	34.2066	-90.5746
+Keesee House	b	34.5219	-90.5919
+Kitchens, Richard L., Post No. 41	b	34.5279	-90.5879
+Lamb-Fish Bridge	t	34.0225	-90.1923
+Lee County Courthouse	b	34.7747	-90.7571
+Lee Grocery Store	b	34.3083	-90.8517
+Maj. James Alexander Tappan House	b	34.5331	-90.5913
+Marianna Missouri, Pacific Depot	b	34.7707	-90.7609
+Marianna National Guard Armory	b	34.773	-90.7591
+Marianna Waterworks	b	34.7769	-90.7656
+Mayo House	b	34.558	-90.9123
+McClintock House	b	34.7653	-90.7602
+McClintock House	b	34.7751	-90.7605
+Moore-Hornor House	b	34.5255	-90.6024
+Myers House	b	34.5409	-90.6335
+Myrtle Hall Branch Library for Negroes	b	34.1957	-90.5608
+Nelson House	b	34.5396	-90.6336
+Perry Street Historic District	b	34.529	-90.5894
+Phillips County Courthouse	b	34.5285	-90.5852
+Prairie Plantation House	b	34.3064	-90.6535
+Richardson, Turner House	b	34.5861	-90.7883
+Robertson, Yates House	b	34.7863	-90.0233
+Sidney H. Horner House	b	34.5282	-90.5906
+Spirit of the American Doughboy Monument, Helena	o	34.5285	-90.5852
+Springhill Cemetery	s	34.8165	-90.0016
+St. Mary's Catholic Church	b	34.5247	-90.592
+Temple Beth El Cemetery	s	34.5465	-90.59
+The Riverside Hotel	b	34.2029	-90.5696
+WROX Building	b	34.2015	-90.5748
+West House	b	34.5275	-90.5926
+White House	b	34.5326	-90.599
+William A. Short House	b	34.5183	-90.592
+William H. Grey Gravesite	s	34.5419	-90.596
+William Nicholas Straub House	b	34.527	-90.5921
+Woolworth Building	b	34.2037	-90.5744
+Yazoo Pass Levee	s	34.4498	-90.5502
+Yazoo and Mississippi Valley Passenger Depot	b	34.201	-90.5709

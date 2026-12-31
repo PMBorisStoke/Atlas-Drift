@@ -1,0 +1,120 @@
+Downtown Lafayette Civic Center	d	30.2225	-92.0181
+Freetown-Port Rico Historic District	d	30.2181	-92.011
+Grand Coteau Historic District	d	30.43	-92.0409
+Lafayette Central Business District	d	30.2243	-92.0182
+Mills, Kennedy, and Hopkins Additions	d	30.2315	-92.0212
+Oil Center Historic District	d	30.2062	-92.0146
+Opelousas Historic District	d	30.5337	-92.0834
+Shrine of Our Mother of Mercy Catholic Church and School	d	30.2424	-92.2742
+Sterling Grove Historic District	d	30.2329	-92.0114
+Washington Historic District	d	30.6169	-92.0594
+505 N. Parkerson Avenue	b	30.2134	-92.3677
+A La Bonne Veillee	b	30.0383	-92.0283
+Academy of the Sacred Heart	b	30.431	-92.0374
+Alexandre Latiolais House	b	30.2862	-92.0001
+Alexandre Mouton House	b	30.2209	-92.021
+Alexis LaTour House	b	30.687	-92.2705
+Allen Parish Courthouse	b	30.6204	-92.768
+Angelus	b	30.2316	-92.6545
+Arlington Plantation House	b	30.6468	-92.0721
+Bailey Hotel	b	30.9537	-92.1855
+Bailey Theatre	b	30.9549	-92.1851
+Bank of Gueydan	b	30.0245	-92.5127
+Bank of Scott	b	30.2359	-92.0947
+Bank of Ville Platte	b	30.6883	-92.2745
+Bayou Rouge Baptist Church	b	30.9553	-92.1032
+Brandt House	b	30.2292	-92.0202
+Britt Place	b	30.9683	-92.5631
+Bunche Library	b	30.2473	-92.2706
+Burleigh House	b	30.4125	-92.0483
+Calkins, Orvis House	b	30.235	-92.8233
+Camp Claiborne Regimental Chapel	b	30.2301	-92.0085
+Camp Hamilton House	b	30.2314	-92.6339
+Charles H. Mouton House	b	30.2322	-92.0099
+Chretien Point Plantation	b	30.3913	-92.0985
+Colorado Southern Railroad Depot	b	30.2063	-92.3861
+Daigle House	b	30.2219	-92.0221
+David L. and Jeanette Ross May House	b	30.2122	-92.3815
+Derouen House	b	30.2232	-92.6599
+Dominique LaLanne House and Store	b	30.6149	-92.0559
+Dr. Joseph Angel Villien House	b	30.1063	-92.1281
+Edward Benjamin Dubuisson House	b	30.5379	-92.0828
+Elizabeth Hospital Building	b	30.865	-92.7956
+Ellis Hoffpauir House	b	30.1823	-92.4644
+Elrose	b	30.218	-92.0211
+Elton United Methodist Church	b	30.479	-92.692
+Emile L. Jr. Daboval House	b	30.2359	-92.2663
+Evangeline Bank and Trust Company	b	30.6898	-92.2776
+Evangeline Hotel	b	30.2273	-92.0169
+F. R. Jaenke House	b	30.232	-92.6572
+First United Methodist Church	b	30.2224	-92.0169
+Fontenot, Alexandre, fils, House	b	30.6754	-92.142
+Frithland	b	30.9388	-92.1904
+Funk House	b	30.2255	-92.6595
+Genius Brothers Building	b	30.4874	-92.8503
+Gordon Hotel	b	30.2238	-92.0187
+Hebert House	b	30.0251	-92.7705
+Homeplace	b	30.6792	-92.0576
+Hope Lodge #145	b	30.2239	-92.0182
+Ilgenhurst	b	30.2237	-92.6614
+Istre Cemetery Grave Houses	s	30.1159	-92.5648
+J. Arthur Roy House	b	30.2174	-92.0196
+J. E. Foster House	b	30.2246	-92.6607
+Jean Marie Laran House	b	30.6863	-92.2678
+Jennings Carnegie Public Library	b	30.2263	-92.664
+Jennings Post Office	b	30.2228	-92.6596
+Joseph D. Bernard House	b	30.2477	-92.2701
+LaFleur House	b	30.6797	-92.1562
+Labyche-Estorge House	b	30.5377	-92.0849
+Lafayette Coca-Cola Bottling Plant	b	30.233	-92.0314
+Lafayette Elementary School	b	30.2245	-92.0285
+Lafayette Hardware Store	b	30.2237	-92.0196
+Lamorandier-Prudhomme-Jackson House	b	30.5847	-92.0615
+Landry Plantation House	b	30.0814	-92.0714
+Le Vieux Presbytere	b	30.4062	-92.2156
+LeBlanc House	b	30.0383	-92.0283
+Liberty Theatre	b	30.4931	-92.4165
+Lone Pine	b	30.9453	-92.1029
+Louis J. and Marie Amelia Arceneaux House	b	30.2935	-92.0329
+Martin Donato House	b	30.5544	-92.0688
+Michel Prudhomme House	b	30.5444	-92.0764
+Midland Branch Railroad Depot	b	30.4938	-92.415
+Montet House	b	30.3659	-92.0342
+More Mileage Gas Station	b	30.2259	-92.6578
+Moundville Plantation House	b	30.6439	-92.0728
+Mouton House	b	30.5364	-92.0867
+Narrows Plantation House	b	30.0549	-92.6946
+Oak Hall	b	30.8916	-92.2118
+Oakwold Plantation House	b	30.9528	-92.1228
+Old Federal Building	b	30.533	-92.0828
+Old Guaranty Bank Building	b	30.2257	-92.019
+Old Lafayette City Hall	b	30.2223	-92.0202
+Opelousas City Hall	b	30.5341	-92.0841
+Our Lady of the Assumption School	b	30.3259	-92.0421
+Plaisance School	b	30.6189	-92.1325
+Poiret Place	b	30.6262	-92.1315
+Ray Homestead	b	30.5348	-92.0863
+S. A. Pennington House	b	30.4789	-92.6951
+Sidney Martin House	b	30.2787	-92.0124
+Silas J. Fenton House	b	30.3635	-92.9194
+St. Anthony of Padua Catholic Church	b	30.9528	-92.188
+St. Cecilia School	b	30.1521	-92.3818
+St. John's Cathedral	b	30.2227	-92.0241
+St. Landry Catholic Church	b	30.5431	-92.0793
+St. Landry Lumber Company	b	30.5357	-92.088
+St. Mary's Assumption Church	b	30.9866	-92.0549
+St. Paul Baptist Church, Morehead School	b	30.5511	-92.8244
+St. Theresa Catholic Church and School	b	30.2099	-92.3757
+Starvation Point	b	30.6506	-92.0634
+Strand Theatre	b	30.2205	-92.6555
+Sunset High School	b	30.4133	-92.0651
+T. C. Mahaffey House	b	30.2275	-92.6589
+Tate House	b	30.7361	-92.2382
+Texas and Pacific Railroad Depot	b	30.9552	-92.1847
+Trappey’s Cannery	b	30.2137	-92.0022
+Twitchell House	b	30.2279	-92.6595
+Venus House	b	30.5314	-92.0749
+Vermilion Inn	b	30.205	-92.0206
+Ville Platte Post Office	b	30.6891	-92.2765
+White's Chapel United Methodist Church	b	30.8337	-92.2034
+Wier House	b	30.5343	-92.0812

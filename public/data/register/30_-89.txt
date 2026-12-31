@@ -1,0 +1,242 @@
+Beauvoir	B	30.394	-88.9694
+Fort Morgan Casemates	B	30.2298	-88.018
+Government Street Presbyterian Church	B	30.6896	-88.0444
+Mobile City Hall	B	30.6896	-88.0395
+USS ALABAMA (battleship)	T	30.6819	-88.0144
+USS DRUM (submarine)	T	30.6807	-88.0166
+Africatown Historic District	d	30.7363	-88.0595
+Ashland Place Historic District	d	30.6912	-88.0945
+Automobile Alley Historic District	d	30.691	-88.0537
+Automobile Alley Historic District	d	30.6929	-88.0475
+Bellingrath Gardens and Home	d	30.4322	-88.1399
+Biloxi Downtown Historic District	d	30.3949	-88.8879
+Biloxi Downtown Historic District	d	30.3967	-88.8888
+Biloxi Veterans Administration Medical Center	d	30.4135	-88.9454
+Chickasaw Shipyard Village Historic District	d	30.7688	-88.0714
+Church Street East Historic District	d	30.6909	-88.0403
+Church Street East Historic District	d	30.6888	-88.0444
+Church Street Historic District	d	30.6864	-88.0424
+Common Street District	d	30.6876	-88.0574
+Convent and Academy of the Visitation	d	30.6944	-88.0939
+Davis, Oak Grove District	d	30.8616	-88.1873
+De Tonti Square Historic District	d	30.6963	-88.0464
+Front Street Historic District	d	30.363	-88.5632
+Gautier Beachfront Historic District	d	30.38	-88.6277
+Grand Bay Historic District	d	30.4766	-88.3422
+Greater Biloxi Subdivision	d	30.3958	-88.9535
+Indian Springs Historic District	d	30.4182	-88.8281
+International Ship Building Company	d	30.353	-88.5576
+Krebsville Historic District	d	30.3807	-88.5556
+Lafayette Heights Historic District	d	30.6949	-88.0706
+Lameuse Street Historic District	d	30.4052	-88.8873
+Leinkauf Historic District	d	30.6791	-88.0704
+Lover's Lane Historic District	d	30.4169	-88.8428
+Lower Dauphin Street Commercial District	d	30.6906	-88.0488
+Lower Dauphin Street Commercial District	d	30.6917	-88.0443
+Lower Dauphin Street Commercial District	d	30.6919	-88.0458
+Lower Dauphin Street Historic District	d	30.6911	-88.044
+Lower Dauphin Street Historic District	d	30.6906	-88.0458
+Marble Springs Historic District	d	30.4189	-88.8256
+Maysville Historic District	d	30.6697	-88.0765
+Midtown Historic District	d	30.6861	-88.082
+Moss Point Historic District	d	30.2477	-88.3331
+Oakdale Historic District	d	30.6634	-88.0602
+Oakleigh Garden Historic District	d	30.6825	-88.0597
+Oakleigh Garden Historic District	d	30.6812	-88.0565
+Oakleigh Garden Historic District	d	30.6787	-88.0568
+Old Dauphin Way Historic District	d	30.6913	-88.0703
+Old Ocean Springs Historic District	d	30.4105	-88.8277
+Orange Avenue Historic District	d	30.3716	-88.557
+Reynoir Street Historic District	d	30.4168	-88.8949
+Scranton Historic District	d	30.3661	-88.5578
+The Campground	d	30.697	-88.066
+West Central Historic District	d	30.3963	-88.8987
+West Central Historic District	d	30.3969	-88.8979
+Wilmer Hall	d	30.6969	-88.1313
+A. F. Dantzler House	b	30.413	-88.558
+Adam Gautier House	b	30.3773	-88.559
+Agnes V. Krebs House	b	30.347	-88.5512
+Aimwell Baptist Church	b	30.6996	-88.0532
+Amelia Stewart House	b	30.6906	-88.0883
+Anna C. Brash House	b	30.3465	-88.5504
+Arthur VanderSys House	b	30.6896	-88.0896
+Attaya House	b	30.4089	-88.8294
+Azalea Court Apartments	b	30.6782	-88.083
+Barton Academy	b	30.6894	-88.0497
+Battle House Royale	b	30.6932	-88.041
+Beal-Gaillard House	b	30.6991	-88.133
+Bellevue	b	30.345	-88.5281
+Bertuccini House and Barbershop	b	30.4114	-88.8279
+Biloxi Garden Center	b	30.4121	-88.8828
+Biloxi Lighthouse	t	30.3944	-88.9012
+Bishop Manor Estate	b	30.4505	-88.2599
+Bishop Portier House	b	30.69	-88.045
+Bledsoe House	b	30.3967	-88.9124
+Blue Bird Hardware and Seed	b	30.6941	-88.106
+Bond House	b	30.3971	-88.8938
+Bragg-Mitchell House	b	30.6924	-88.0863
+Brisk & Jacobson Store	b	30.6925	-88.0398
+Brunet-Fourchy House	b	30.3945	-88.8884
+Building at 707 Krebs Avenue	b	30.3682	-88.5573
+Caldwell School	b	30.6931	-88.0573
+Capt. F. L. Clinton House	b	30.3634	-88.5551
+Capt. Herman H., Sr. Colle House	b	30.3701	-88.5612
+Capt. Willie Bodden House	b	30.3733	-88.5555
+Carlen House	b	30.684	-88.0864
+Carolina Hall	b	30.6917	-88.1435
+Carter, Callaway House	b	30.4138	-88.8239
+Cavellero House	b	30.691	-88.0451
+Center-Gaillard House	b	30.7017	-88.1349
+Chandeleur Light	t	30.048	-88.8717
+Charles Denby, Sr. Garrison House	b	30.8142	-88.1318
+Charnley-Norwood Guest House	b	30.3957	-88.8093
+Clemens House	b	30.3946	-88.8876
+Cochran, Cassanova House	b	30.4139	-88.8282
+Col. Alfred E. Lewis House	b	30.3608	-88.6399
+Coley Building	b	30.6938	-88.0401
+Colle Company Housing	b	30.3701	-88.5604
+Collins-Marston House	b	30.6933	-88.1514
+Collins-Robinson House	b	30.6951	-88.152
+Convent of Mercy	b	30.6889	-88.0527
+Cudabac, Gantt House	b	30.4119	-88.5388
+D'Iberville Apartments	b	30.6942	-88.0896
+Dahm House	b	30.691	-88.0461
+Dauphin Island School	b	30.2546	-88.1143
+Dave Patton House	b	30.6998	-88.0632
+Davis Avenue Branch, Mobile Public Library	b	30.6954	-88.0526
+Davis Avenue Recreation Center	b	30.6999	-88.066
+DeGroote Folk House	b	30.6759	-88.5048
+DeJean House	b	30.3698	-88.5606
+Denby House	b	30.6889	-88.0491
+Dr. Gilbert R. Sr. Mason Medical Office	b	30.4033	-88.8908
+Dr. Joseph A. Tabor House	b	30.3699	-88.5586
+E. Barq Pop Factory	b	30.3961	-88.8779
+Emanuel AME Church	b	30.6907	-88.0515
+Emanuel Building	b	30.6941	-88.0412
+Ernest Megginson House	b	30.6905	-88.0894
+Eugene Gautier House	b	30.372	-88.5542
+Evergreen Cemetery	s	30.4137	-88.8222
+Fire Station No. 5	b	30.6903	-88.0484
+First National Bank	b	30.6936	-88.0406
+Fort Conde-Charlotte	s	30.6884	-88.0402
+Fort Gaines	b	30.2485	-88.0755
+Fort Massachusetts	t	30.2107	-88.9741
+French Warehouse Site	s	30.2365	-88.8898
+Gates-Daves House	b	30.6874	-88.0754
+Gautier School	b	30.3899	-88.6314
+George Fearn House	b	30.6784	-88.0824
+George Frentz House	b	30.3737	-88.5592
+George Leatherbury House	b	30.3799	-88.2511
+George Levy House	b	30.6894	-88.0894
+George Thompson House	b	30.3697	-88.5591
+Georgia Cottage	b	30.6965	-88.1002
+Glenn Swetman House	b	30.3955	-88.9325
+Greene-Marston House	b	30.6868	-88.0885
+Griffin House	b	30.4215	-88.5584
+Gulf Coast Center for the Arts	b	30.3943	-88.8867
+Gulf, Mobile, and Ohio Passenger Terminal	b	30.7004	-88.0456
+Gunston Hall	b	30.3944	-88.9381
+Hansen, Dickey House	b	30.4013	-88.8207
+Hawthorn House	b	30.6996	-88.0884
+Hiram B. Austin House	b	30.4198	-88.1041
+House at 1112 Bowen Avenue	b	30.4116	-88.8258
+House at 1410 Bowen Avenue	b	30.4023	-88.8226
+House at 638 East Howard Avenue	b	30.3961	-88.883
+Hunter House	b	30.6908	-88.049
+International Longshoreman's Association Hall	b	30.6944	-88.0496
+Isle Dauphine Club	b	30.2467	-88.1177
+J. E. Paterson House	b	30.6896	-88.089
+Jacob Magee House	b	30.8218	-88.1636
+Jacob VanderSys House	b	30.6899	-88.0894
+James Arthur Morrison House	b	30.694	-88.1497
+James Krebs House	b	30.378	-88.7528
+John C. Nelson House	b	30.3607	-88.5548
+Joseph Jossen House	b	30.6933	-88.0441
+Joseph M. Walker House	b	30.6885	-88.0889
+Kirkbride House	b	30.6882	-88.0397
+Krebs Manor	b	30.3718	-88.5596
+Laura Westphal House	b	30.3683	-88.557
+Lemuel D. Herrick House	b	30.3616	-88.5559
+Lena Olsen House	b	30.3458	-88.5504
+Leonard Levin House	b	30.3452	-88.5504
+Louisville and Nashville Railroad Depot	b	30.3669	-88.5597
+Louisville and Nashville Railroad Depot at Ocean Springs	b	30.4154	-88.8269
+Magnolia Cemetery including Mobile National Cemetery	s	30.6747	-88.0625
+Magnolia Hotel	b	30.3946	-88.8892
+Martin Horst House	b	30.6894	-88.0468
+Martin Lindsey House	b	30.6069	-88.0593
+Mayor Ebb Ford House	b	30.3683	-88.556
+Meaher-Zoghby House	b	30.6909	-88.0461
+Metzger House	b	30.6903	-88.0476
+Middle Bay Light	t	30.4363	-88.0179
+Miller-O'Donnell House	b	30.6646	-88.0568
+Mobile City Hospital	b	30.6924	-88.056
+Mobile Seamen's Club Building	b	30.6986	-88.0448
+Monterey Place	b	30.6842	-88.0742
+Mt. Olive Missionary Baptist Church No.1	b	30.7002	-88.0688
+Murphy High School	b	30.6825	-88.0863
+Nativity BVM Cathedral	b	30.3973	-88.8912
+Nelson Tenement	b	30.3704	-88.5563
+Neville House	b	30.6917	-88.0449
+O'Keefe, Clark Boarding House	b	30.4123	-88.8134
+Oakleigh	b	30.6809	-88.0603
+Ocean Springs Community Center	b	30.4108	-88.8275
+Old Farmers and Merchants State Bank	b	30.4139	-88.8277
+Old Ocean Springs High School	b	30.4122	-88.8204
+Old Pascagoula High School	b	30.3623	-88.5565
+Old Spanish Fort	b	30.3803	-88.5581
+Pascagoula Central Fire Station No. 1	b	30.3665	-88.5583
+Pascagoula Street Railroad and Power Company	b	30.372	-88.5537
+Paterson House	b	30.6781	-88.0792
+Peoples Bank of Biloxi	b	30.3961	-88.8867
+Pfau-Creighton Cottage	b	30.6983	-88.1277
+Phillipi House	b	30.6921	-88.0456
+Pincus Building	b	30.6921	-88.0408
+Protestant Children's Home	b	30.6874	-88.0555
+Raphael Semmes House	b	30.6869	-88.0523
+Redding House	b	30.3958	-88.8877
+Robert L. Spotswood House	b	30.6927	-88.1502
+Roberts House	b	30.6863	-88.1507
+Ross Knox House	b	30.6882	-88.1499
+Round Island Lighthouse	t	30.2918	-88.5865
+Saenger Theater	b	30.3971	-88.8901
+Saint Francis Xavier Roman Catholic Church	b	30.7093	-88.0802
+Saint John's Episcopal Church	b	30.4115	-88.8313
+Saint Joseph's Roman Catholic Church	b	30.69	-88.0539
+Saint Matthew's Catholic Church	b	30.663	-88.0578
+Saint Paul's Episcopal Chapel	b	30.6982	-88.139
+Saint Vincent de Paul	b	30.6825	-88.045
+Sand Island Light	t	30.1878	-88.0506
+Scherer House	b	30.3949	-88.8881
+Scottish Rites Temple	b	30.6914	-88.0461
+Seashore Campground School	b	30.3957	-88.92
+Sodality Chapel	b	30.6919	-88.137
+South Lafayette Street Creole Cottages	b	30.6855	-88.0714
+Spanish-Mexican Consul (Borho Hs)	b	30.3757	-88.5562
+Spring Hill College Quadrangle	b	30.6933	-88.137
+St. Francis Street Methodist Church	b	30.6918	-88.0445
+St. Louis Street Missionary Baptist Church	b	30.6911	-88.0509
+St. Mary's By the River	b	30.3967	-88.5528
+State Street A.M.E. Zion Church	b	30.6939	-88.05
+Stewartfield	b	30.694	-88.1423
+Stone Street Baptist Church	b	30.6962	-88.0513
+Stone Street Cemetery	s	30.7095	-88.0739
+Suter House	b	30.3973	-88.8988
+Tanner Farmhouse	b	30.8355	-88.364
+Thomas Isaac Keys House	b	30.4133	-88.8257
+Trinity Episcopal Church	b	30.6867	-88.0858
+Tschiener House	b	30.6896	-88.0616
+Turner, Todd Motor Company	b	30.6922	-88.0485
+U. J. Cleveland House	b	30.6782	-88.0381
+U.S. Marine Hospital	b	30.6913	-88.0545
+U.S. Post Office, Courthouse, and Customhouse	b	30.3963	-88.8856
+U.S.S. CAIRO	t	30.3585	-88.5622
+U.S.S. TECUMSEH	t	30.2318	-88.0259
+United States Court House and Custom House	b	30.6938	-88.0429
+Vancleave Cottage	b	30.4125	-88.8243
+Vickers and Schumacher Buildings	b	30.6884	-88.0514
+Wade Askew House	b	30.6881	-88.0894
+Walter Anderson House	b	30.4036	-88.8213
+Walter Gautier House	b	30.347	-88.5512
+Weems House	b	30.6918	-88.0629
+William Hughes House	b	30.3602	-88.5559

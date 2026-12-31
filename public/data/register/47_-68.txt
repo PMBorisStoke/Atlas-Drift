@@ -1,0 +1,4 @@
+Acadian Historic Buildings	b	47.2049	-67.99
+Fortunat O. Michaud House	b	47.1579	-67.9374
+Governor Brann School	b	47.1189	-67.9627
+Roosevelt School	b	47.1191	-67.8924

@@ -1,0 +1,11 @@
+Ole Crogen Farm District	d	48.8834	-100.5295
+Alfred and Clara Sevareid House	b	48.0615	-100.9312
+Elliott Bridge	t	48.4074	-100.3962
+Granville State Bank	b	48.2672	-100.8346
+Hotel Berry	b	48.06	-100.9321
+Lower Souris National Wildlife Refuge Airplane Hangar	b	48.6128	-100.7198
+McHenry County Courthouse	b	48.343	-100.404
+Norway Lutheran Church and Cemetery	b	48.1822	-100.6145
+Old Main, North Dakota School of Forestry	b	48.8342	-100.4407
+Swedish Zion Lutheran Church	b	48.9881	-100.622
+Westgaard Bridge	t	48.1142	-100.8096

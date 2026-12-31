@@ -1,0 +1,100 @@
+Grace Methodist Church	B	45.2906	-111.9392
+Three Forks of the Missouri	B	45.9052	-111.5363
+B, K Ranch	d	45.277	-111.3246
+Bon Ton Historic District	d	45.6787	-111.0425
+Bozeman Brewery Historic District	d	45.6882	-111.0282
+Cooper Park Historic District	d	45.6759	-111.0448
+Elkhorn Ranch Historic District	d	45.0612	-111.1911
+Jefferson Canyon Highway Historic District	d	45.8337	-111.8559
+Lewis and Clark Caverns Historic District	d	45.836	-111.8657
+Lindley Place Historic District	d	45.6769	-111.0334
+Main Street Historic District	d	45.6789	-111.0351
+Montana State University Historic District	d	45.6688	-111.0511
+North Tracy Avenue Historic District	d	45.6848	-111.0375
+Northern Pacific, Story Mill Historic District	d	45.6927	-111.0208
+Pony Historic District	d	45.6591	-111.8955
+Shenango Work Station	d	45.4581	-111.244
+South Tracy Avenue Historic District	d	45.6712	-111.0379
+South Tracy, South Black Historic District	d	45.6756	-111.0374
+Strawberry Mine Historic District	d	45.6641	-111.9375
+Thexton Ranch	d	45.2814	-111.7647
+Adams Block	b	45.8933	-111.5521
+Airway Radio Station	b	45.8848	-111.5633
+Anderson School	b	45.598	-111.1046
+Beall Park Community Center	b	45.6837	-111.0348
+Belgrade City Hall and Jail	b	45.7759	-111.1767
+Blackmore Apartments	b	45.6779	-111.0342
+Bohart House	b	45.6853	-111.0292
+Bozeman Armory	b	45.6801	-111.038
+Bozeman Carnegie Library	b	45.6801	-111.0342
+Bozeman Sheet Metal Works	b	45.6788	-111.0396
+Bozeman YMCA	b	45.6782	-111.038
+Brandenburg House	b	45.6807	-111.0396
+Bridger Arms Apartments	b	45.6781	-111.0425
+Burr Fisher House	b	45.6716	-111.0387
+Busch House	b	45.6839	-111.0297
+Charles Lundwall Building	b	45.6814	-111.0402
+Colburn House	b	45.6808	-111.0451
+Cottonwood School	b	45.6332	-111.1272
+Crail Ranch Buildings	b	45.2686	-111.3206
+Dokken, Nelson Funeral Home	b	45.6782	-111.0393
+Dr. Don L. Byam House	b	45.3073	-111.9685
+Dry Creek School	b	45.8744	-111.225
+Emerson School	b	45.6783	-111.0403
+Emil Ketterer House	b	45.6801	-111.0401
+Federal Building and US Post Office-Bozeman	b	45.678	-111.0363
+Finney House	b	45.3077	-111.969
+First Baptist Church	b	45.6777	-111.0398
+First Presbyterian Church	b	45.6781	-111.0387
+Gallatin County Courthouse	b	45.6798	-111.0419
+Gallatin County High School	b	45.6788	-111.0425
+Gallatin County Jail	b	45.6797	-111.0425
+Gallatin Gateway Inn	b	45.5937	-111.1993
+Gallatin Valley Seed Company	b	45.6773	-111.029
+Gifford House	b	45.6779	-111.0399
+Graf Building	b	45.6688	-111.0411
+Hamill Apartments	b	45.6792	-111.0316
+Hamill House	b	45.6772	-111.031
+Harris House	b	45.6801	-111.0438
+Hines House	b	45.6711	-111.0431
+Holy Rosary Church Rectory	b	45.6789	-111.0406
+Hotel Baxter	b	45.6794	-111.0778
+House at 22 West Lamme	b	45.6808	-111.038
+House at 714 North Tracy	b	45.6882	-111.0367
+House at 818 South Eighth	b	45.6707	-111.0348
+Jack Bartlett House	b	45.6688	-111.0505
+Jesse R. Green Homestead	b	45.985	-111.3698
+Johnson House	b	45.6839	-111.2651
+Kolble House	b	45.6728	-111.0354
+Litening Gas	b	45.679	-111.0312
+Little Bear School	b	45.5461	-111.166
+MISCO Grain Elevator	t	45.6873	-111.0277
+Madison Buffalo Jump State Monument	s	45.7957	-111.4646
+Methodist Episcopal Church	b	45.8952	-111.5508
+Methodist Episcopal Church	b	45.678	-111.0393
+Newman House	b	45.6836	-111.0297
+Panton House	b	45.6713	-111.0342
+Pass Creek School	b	45.9776	-111.0986
+Peterson House	b	45.6833	-111.029
+Pine Butte School	b	45.6704	-111.2492
+Powder House	b	45.6563	-111.8769
+R. T. Barnett and Company Building	b	45.6784	-111.0375
+Rea School	b	45.672	-111.125
+Reese Creek School	b	45.8746	-111.0803
+Rouse House	b	45.6781	-111.0297
+Ruby Theatre	b	45.893	-111.5525
+Sacajawea Hotel	b	45.8954	-111.5515
+Samuel Lewis House	b	45.6756	-111.0339
+Spanish Creek School	b	45.4908	-111.3313
+Spieth Houses	b	45.6819	-111.0338
+Spieth and Krug Brewery	b	45.6815	-111.0322
+Springhill School	b	45.839	-111.0352
+St. James Episcopal Church and Rectory	b	45.6777	-111.0375
+Stateler Memorial Methodist Church	b	45.8254	-111.6451
+Story Mansion	b	45.6708	-111.0397
+Story Motor Company	b	45.6796	-111.0401
+Thomas Quaw House	b	45.7765	-111.1751
+Three Valleys State Bank	b	45.893	-111.5526
+Trident School	b	45.9494	-111.474
+Upper Madison School	b	45.7438	-111.4694
+Westgate Village Shopping Center	b	45.6714	-111.0511

@@ -1,0 +1,158 @@
+First Baptist Church	B	39.2337	-85.8722
+First Christian Church	B	39.2029	-85.919
+Irwin Union Bank and Trust	B	39.2037	-85.9214
+Mabel McDowell Elementary School	B	39.2014	-85.8933
+North Christian Church	B	39.2296	-85.9142
+Brookville Historic District	d	39.4246	-85.008
+Cambridge City Historic District	d	39.8123	-85.1693
+Central Batesville Historic District	d	39.2987	-85.2233
+Columbus Historic District	d	39.2064	-85.9182
+Connersville Downtown Historic District	d	39.6434	-85.1384
+Cumberland Historic District	d	39.7772	-85.9558
+Dr. John Arnold Farm	d	39.6385	-85.3533
+East Hill Cemetery	d	39.6058	-85.4337
+Edinburgh Commercial Historic District	d	39.3542	-85.9663
+Elnora Daugherty Farm	d	39.1278	-85.8617
+Greenfield Courthouse Square Historic District	d	39.7856	-85.7688
+Greenfield Residential Historic District	d	39.7865	-85.7687
+Greensburg Downtown Historic District	d	39.3379	-85.484
+Henry County Memorial Park	d	39.9501	-85.3872
+Hope Historic District	d	39.3023	-85.769
+Indiana Soldiers' and Sailors' Children's Home	d	39.7692	-85.5158
+Jabez Reeves Farmstead	d	39.7402	-85.4891
+Knightstown Historic District	d	39.7973	-85.5259
+Maurice W. Manche Farmstead	d	39.7403	-85.6084
+Metamora Historic District	d	39.4475	-85.1342
+New Castle Commercial Historic District	d	39.9316	-85.3707
+North Vernon Downtown Historic District	d	39.0089	-85.6216
+Oaklandon Historic District	d	39.877	-85.9574
+Oldenburh Historic District	d	39.3419	-85.2023
+Roberts Park	d	39.6721	-85.1236
+Rushville Commercial Historic District	d	39.6091	-85.4445
+Shelbyville Commercial Historic District	d	39.5245	-85.7751
+South Walnut Street Historic District	d	39.3517	-85.9667
+State Street Historic District	d	39.0025	-85.6239
+Toner Historic District	d	39.3543	-85.9578
+Versailles Courthouse Square Historic District	d	39.0729	-85.2524
+Walnut Street Historic District	d	39.0036	-85.6269
+West Side Historic District	d	39.526	-85.7811
+Whitewater Canal Historic District	d	39.4664	-85.1244
+Annadale	b	39.0108	-85.6207
+Archibald M. Kennedy House	b	39.638	-85.4007
+Bartholomew County Courthouse	b	39.2012	-85.9214
+Beechwood (Isaac Kinsey House)	b	39.7542	-85.151
+Booker T. Washington School	b	39.6148	-85.4365
+Bright B. Harris House	b	39.3404	-85.4831
+Bromwell Wire Works	b	39.3442	-85.4895
+Browne, Rafert House	b	39.9388	-85.8539
+Busching Covered Bridge	t	39.0677	-85.238
+Canal House	b	39.64	-85.1395
+Carnegie Hall of Moores Hill College	b	39.1121	-85.0923
+Center Township Grade and High School	b	39.742	-85.429
+Central House	b	39.2052	-85.3284
+Champ's Ford Bridge	t	39.3199	-85.6746
+Champe Witt Myers House	b	39.8105	-85.2019
+Charles Barr House	b	39.789	-85.7704
+Christopher Apple House	b	39.8701	-85.9594
+Clover Ford Iron Bridge	t	39.5263	-85.7533
+Collin's Ford Bridge	t	39.0081	-85.3706
+Columbus City Hall	b	39.2032	-85.9202
+Conklin-Montgomery House	b	39.8126	-85.1644
+Cooper-Alley House	b	39.421	-85.6731
+County Line Bridge	t	39.7098	-85.633
+D.W. Heagy Farm	b	39.1705	-85.9563
+David Aikens House	b	39.1742	-85.93
+Dearborn County Asylum for the Poor	b	39.1505	-85.0341
+Decatur County Courthouse	b	39.3371	-85.4837
+Doddridge Chapel and Cemetery	b	39.751	-85.0557
+Dublin Friends Meeting House	b	39.8113	-85.2099
+Durbin Hotel	b	39.608	-85.4459
+Edward's Ford Bridge	t	39.0337	-85.4606
+Elias Conwell House	b	39.2065	-85.3305
+Elias Hinshaw House	b	39.7954	-85.5282
+Elmhurst	b	39.6314	-85.1457
+Evans Lustron House	b	39.2197	-85.9026
+Fall Creek Meeting House	b	39.9931	-85.7063
+Fayette County Courthouse	b	39.6408	-85.1405
+Fernando G. Taylor House	b	39.0716	-85.2508
+Forsythe Covered Bridge	t	39.5173	-85.5305
+Fortville Carnegie Library	b	39.9347	-85.8499
+Fortville Methodist Episcopal Church	b	39.9347	-85.8492
+Franklin County Seminary	b	39.4194	-85.0087
+Furnas Mill Bridge	t	39.3822	-85.998
+Gen. William Grose House	b	39.926	-85.3692
+George Rudicel Polygonal Barn	b	39.4243	-85.7035
+Greensburg Carnegie Public Library	b	39.3398	-85.4859
+Guyer Opera House	b	39.807	-85.3533
+Hagerstown I.O.O.F. Hall	b	39.9111	-85.1603
+Hall-Crull Octagonal House	b	39.7441	-85.3861
+Haw Creek Leather Company	b	39.1994	-85.9213
+Henry County Courthouse	b	39.931	-85.3709
+Henry F. Whitelock House and Farm	b	39.9628	-85.5436
+Henry Henley Public Library	b	39.7396	-85.5716
+Irwin Union Bank and Trust, Eastbrook Plaza Branch	b	39.2236	-85.8925
+James F. Harcourt House	b	39.5042	-85.5351
+James Marr House and Farm	b	39.2562	-85.8806
+James Whitcomb Riley House	b	39.7852	-85.7733
+James and Annetta Daugherty House and Barn	b	39.1409	-85.9104
+Jane Ross Reeves Octagon House	b	39.8923	-85.5793
+Jerman School	b	39.3424	-85.4868
+John & Caroline Stonebraker House	b	39.9099	-85.1626
+John Hamilton House	b	39.5246	-85.7801
+John K. Gowdy House	b	39.6136	-85.4436
+John Wood Farmstead	b	39.4791	-85.5414
+Junction Railroad Depot	b	39.6741	-85.7025
+Knights of Pythias Building and Theatre	b	39.3382	-85.4847
+Knightstown Academy	b	39.8	-85.5247
+Knightstown, Old, and Glen Cove Cemeteries	s	39.8035	-85.5333
+Lackey-Overbeck House	b	39.8118	-85.1617
+Liberty Township Schoolhouse No. 2	b	39.4975	-85.6674
+Lilly Biological Laboratories	b	39.7808	-85.7976
+Lincoln Park School	b	39.7884	-85.777
+Lockheed PV-2 Harpoon No. 37396	t	39.8418	-85.9039
+Lora B. Pearson School	b	39.5175	-85.7787
+McEwen-Samuels-Marr House	b	39.2018	-85.9188
+McKinley School	b	39.2159	-85.9121
+Melodeon Hall	b	39.6084	-85.4461
+Messick Masonic Temple	b	39.5203	-85.7773
+Middletown Bridge	t	39.4621	-85.6518
+Milan Masonic Lodge No. 31	b	39.1268	-85.1316
+Moore's Hill United Methodist Church	b	39.1131	-85.0876
+Moscow Covered Bridge	t	39.485	-85.5546
+Mount Pleasant Beech Church and Beech Cemetery	b	39.7612	-85.579
+New Hope Bridge	t	39.2596	-85.9219
+Newkirk Mansion	b	39.641	-85.1452
+Newsom, Marr Farm	b	39.155	-85.8841
+Norris Ford Covered Bridge	t	39.6335	-85.4164
+Offutt Covered Bridge	t	39.6601	-85.5393
+Old Timbers	b	39.0049	-85.3906
+Oliver P. Morton House	b	39.8173	-85.0005
+Otter Creek Covered Bridge	t	39.0852	-85.4101
+Porter Pool Bathhouse	b	39.5279	-85.7713
+Pugh Ford Bridge	t	39.3337	-85.8712
+Richsquare Friends Meetinghouse and Cemetery	b	39.8528	-85.3412
+Ripley County Courthouse	b	39.0719	-85.2516
+Rufus and Amanda Black House	b	39.7792	-85.8412
+Rush County Bridge No. 188	t	39.5029	-85.4668
+Rush County Courthouse	b	39.6079	-85.444
+Scipio Covered Bridge	t	39.0846	-85.7203
+Shelby County Courthouse	b	39.5231	-85.7775
+Shelbyville High School	b	39.5149	-85.7797
+Smith Covered Bridge	t	39.6553	-85.4094
+St. George Lutheran Church	b	39.3642	-85.8946
+St. Paul Methodist Episcopal Church	b	39.6099	-85.444
+Stockheughter Covered Bridge	t	39.3332	-85.2807
+Straber Ford Bridge	b	39.1481	-85.3625
+Strauther Pleak Round Barn	b	39.3744	-85.5003
+The Hermitage	b	39.4226	-85.0046
+The Huddleston House Tavern	b	39.8114	-85.1842
+Thomas Ranck Round Barn	b	39.7139	-85.0443
+Trinity Episcopal Church & Parish House	b	39.6414	-85.1372
+Tyson United Methodist Church	b	39.0719	-85.2538
+Versailles School and Tyson Auditorium	b	39.0717	-85.2553
+Walker Hill Farm	b	39.0287	-85.0031
+Walnut Ridge Friends Meetinghouse	b	39.7281	-85.6132
+Wendell Lewis Willkie House	b	39.6128	-85.4481
+Westport Covered Bridge	t	39.1669	-85.5465
+William Lowry House	b	39.7308	-85.1867
+William R. Gant Farm	b	39.1505	-85.8844

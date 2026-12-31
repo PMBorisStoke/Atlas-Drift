@@ -1,0 +1,46 @@
+Antonia Saez School	b	18.1512	-65.8303
+Bano Grande	t	18.3015	-65.7854
+Baño de Oro	t	18.3003	-65.7865
+Bordeaux	b	18.361	-65.017
+Bridge No. 122	t	18.1859	-65.7297
+Casa Alcaldia de Maunabo	b	18.0069	-65.8997
+Casa Alcaldia de Vieques	b	18.1488	-65.4413
+Casa Augusto Delerme	b	18.1493	-65.4415
+Casa Delerme, Anduze No. 2	b	18.1488	-65.4415
+Casa Roig	b	18.1489	-65.8266
+Casa de Jaime Puig Lemoine	b	18.1479	-65.4427
+Ceiba Fire Station	b	18.2655	-65.6473
+Church Dulce Nombre de Jesus of Humacao	b	18.1501	-65.8262
+Church Nuestra Senora del Rosario of Naguabo	b	18.2121	-65.7363
+Church San Jose of Gurabo	b	18.1738	-65.9709
+Church Santiago Apostol of Fajardo	b	18.3249	-65.6529
+Church of San Fernando of Carolina	b	18.3811	-65.9564
+Cueva del Indio	s	18.1952	-65.873
+Cárcel Municipal de Juncos	b	18.2264	-65.9234
+Delerme, Anduze House	b	18.1478	-65.441
+Edificio Alcaldia	b	18.3811	-65.9574
+Estate Botany Bay	b	18.358	-65.0316
+Faro Isla de Culebritas	t	18.3005	-65.2182
+Faro de Vieques	b	18.1547	-65.4438
+Faro de las Cabezas de San Juan	t	18.3813	-65.618
+Fuerte de Vieques	b	18.1453	-65.4427
+Guzman Family Pantheon	b	18.1523	-65.8278
+Hacienda Casa del Frances	b	18.0994	-65.4735
+Humacao Customs House	b	18.1649	-65.7446
+Humacao District Courthouse	b	18.1495	-65.8242
+Jose Miguel Gallardo School	b	18.2271	-65.9238
+Las Tumbas de J. J. Maria le Guillou	s	18.1517	-65.4318
+Mt. Britton Tower	t	18.3009	-65.7927
+Nuestra Senora de las Mercedes de San Miguel de Hato Grande	b	18.1903	-65.9608
+Palmira Lopez de Pereyo House	b	18.1505	-65.8221
+Parroquia del Espiritu Santo y San Patricio	b	18.4313	-65.883
+Rafael Acevedo House	b	18.1492	-65.4428
+Residencia Machin-Ramos	b	18.1903	-65.9611
+Smaine, Ortiz House	b	18.1462	-65.4409
+US Custom House	b	18.334	-65.6306
+Venus Hill	s	18.3514	-65.9291
+Vieques Pharmacy	b	18.1486	-65.4414
+Villa Del Mar	b	18.1897	-65.7135
+Villaran Bridge	t	18.3793	-65.8922
+Williams Products Corporation	b	18.37	-65.7183
+Yabucoa Fire Station	b	18.0511	-65.877

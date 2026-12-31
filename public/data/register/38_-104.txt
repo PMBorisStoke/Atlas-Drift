@@ -1,0 +1,19 @@
+Bent's Old Fort National Historic Site	D	38.0456	-103.4304
+Boggsville	d	38.0446	-103.2084
+Boggsville	d	38.043	-103.2105
+Fort Lyon	d	38.0787	-103.132
+Fort Lyon National Cemetery	d	38.085	-103.177
+Hotel Holly, Haswell Hotel	d	38.4531	-103.1634
+Adobe Stables, Arkansas Valley Fairgrounds	b	38.0596	-103.7161
+Art Building	b	38.0555	-103.7025
+Bent County Courthouse and Jail	b	38.0641	-103.2205
+Bent County High School	b	38.0656	-103.2323
+Carnegie Public Library	b	38.0497	-103.7193
+Crowley School	b	38.1948	-103.8534
+Las Animas Post Office	b	38.0661	-103.223
+Manzanola United Methodist Church (MUMC)	b	38.1067	-103.867
+North La Junta School	b	38.0007	-103.5308
+Rocky Ford Post Office	b	38.0551	-103.7204
+Santa Fe Railway Manzanola Depot	b	38.1098	-103.8669
+Swink School	b	38.0137	-103.6282
+Valley View-Hillcrest Cemetery	s	38.039	-103.709

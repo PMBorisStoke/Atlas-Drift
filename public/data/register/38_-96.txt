@@ -1,0 +1,166 @@
+Black Jack Battlefield	S	38.7661	-95.1296
+Haskell Institute	D	38.9405	-95.2321
+Banner Hereford Farm	d	38.716	-95.6432
+Barnes-Hoskinson Farmstead	d	38.8446	-95.1815
+Breezedale Historic District	d	38.942	-95.2364
+Downtown Ottawa Historic District	d	38.615	-95.2682
+East Lawrence Industrial Historic District	d	38.9707	-95.2289
+Historic Ottawa Central Business District	d	38.6188	-95.2684
+Johnson Block Historic District	d	38.9686	-95.2494
+Kansas Homestead of Thomas McQuill(i)an	d	38.7626	-95.2564
+Knud Anderson Farmstead	d	38.8446	-95.1526
+Lawrence's Downtown Historic District	d	38.9681	-95.2361
+Luther Severy & Son Stock Farm	d	38.5509	-95.9478
+North Rhode Island Street Historic Residential District	d	38.9649	-95.2333
+O'Sullivan, John and Anna Farmstead	d	38.8428	-95.4782
+Old West Lawrence Historic District	d	38.9712	-95.2415
+Oread Historic District	d	38.9649	-95.2385
+Oregon-California Trail Segments	d	38.9782	-95.3591
+South Rhode Island and New Hampshire Street Historic Residential District	d	38.9602	-95.2338
+Sowers-Crawford Farms Historic District	d	38.7576	-95.3849
+Sunflower Village Historic District	d	38.945	-95.0034
+Topeka Cemetery, Mausoleum Row	d	38.1414	-95.6221
+Trinity Lutheran Historic District	d	38.9606	-95.2343
+University of Kansas East Historic District	d	38.9591	-95.2429
+University of Kansas Historic District	d	38.9614	-95.2462
+Vinland Fair Association Fairgrounds	d	38.8428	-95.179
+Willow Springs Santa Fe Trail Segment and DAR Marker	d	38.8189	-95.2963
+Akers House	b	38.9536	-95.2421
+Anderson County Courthouse	b	38.2807	-95.2303
+Andrew Jackson (A.J.) and Mary Carrol Griffin House	b	38.9715	-95.2327
+Appanoose Church of the Brethren and Cemetery	b	38.738	-95.4644
+Arvonia School	b	38.4802	-95.871
+Arvonia Township Hall	b	38.4803	-95.8695
+Atchison, Topeka, and Santa Fe Pratt Truss Bridge	t	38.5053	-95.6355
+Bailey Hall	b	38.9578	-95.2463
+Baldwin City School and Auditorium-Gymnasium	b	38.7805	-95.188
+Barnes Apple Barn	b	38.8428	-95.1816
+Benedict House	b	38.9665	-95.24
+Beni Israel Cemetery	s	38.9283	-95.1128
+Blacksmith Creek Bridge	s	38.9967	-95.8414
+Burlington Carnegie Free Library	b	38.1962	-95.734
+Calvinistic Methodist Church	b	38.4811	-95.8703
+Carey's Ford Bridge	t	38.5207	-95.0338
+Case Library	b	38.7776	-95.1891
+Charles & Elizabeth Haskell French House	b	38.9567	-95.2308
+Charles Duncan House	b	38.967	-95.2501
+Charles Pilla House	b	38.9477	-95.0983
+Chewning House	b	38.9618	-95.2529
+Chicken Creek Bridge	t	38.8529	-95.3434
+Clearfield School, District 58	b	38.828	-95.1009
+Cleo F. Miller House	b	38.4156	-95.8625
+Clinton School District 25	b	38.9211	-95.3903
+Coal Creek Library	b	38.8404	-95.1712
+Cohn/Gardner-Hill & Company Store	b	38.946	-95.0987
+Col. James Blood House	b	38.9651	-95.2398
+Delaware Cemetery	s	38.9644	-95.0934
+Dietrich Cabin	b	38.6108	-95.2678
+Double Hyperbolic Paraboloid House	b	38.9465	-95.247
+Douglas County Courthouse	b	38.9634	-95.2355
+Dr. Frederic D. Morse House	b	38.9645	-95.2391
+Dyche Hall, University of Kansas	b	38.9587	-95.2442
+Edward House House	b	38.9538	-95.2357
+Eight Mile Creek Warren Truss Bridge	t	38.6311	-95.2857
+Eldridge House Hotel	b	38.9715	-95.2351
+Elmwood Stock Farm Barn	b	38.8222	-95.3174
+England Farm	b	38.9995	-95.591
+First Methodist Church of Eudora	b	38.9463	-95.0961
+First Methodist Episcopal Church	b	38.7758	-95.1884
+First Methodist Episcopal Church	b	38.966	-95.2368
+First Presbyterian Church	b	38.9416	-95.2645
+Franklin County Courthouse	b	38.6133	-95.2677
+Friends’ Place	b	38.9564	-95.2301
+George K. Mackie House	b	38.9486	-95.2365
+George Malcom Beal House	b	38.9543	-95.2427
+George and Annie Bell House	b	38.9652	-95.2518
+Green Hall, University of Kansas	b	38.958	-95.2446
+Handel T. Martin House	b	38.9525	-95.2421
+Hartford Collegiate Institute	b	38.3089	-95.9572
+Holy Family Catholic Church	b	38.9431	-95.0956
+Horace G. Lyons House	b	38.956	-95.5842
+Hugh M. and Rachel A. Brook House	b	38.0891	-95.0005
+James H. Ransom House	b	38.6136	-95.2716
+John McCarthy House	b	38.7706	-95.0022
+John N. Roberts House	b	38.9599	-95.2367
+John Palmer Usher House	b	38.9575	-95.2401
+Judge James Hanway House	b	38.4292	-95.0913
+Judge Nelson T. Stephens House	b	38.9898	-95.2493
+Karnes Stone Barn	b	38.8338	-95.5919
+Kibbee Farmstead	b	38.9566	-95.2233
+Klock's Grocery & Independent Laundry	b	38.9673	-95.2438
+Lone Star Lake Civilian Conservation Corps (CCC) Camp	s	38.8375	-95.3754
+Lone Star Lake Dam	t	38.8402	-95.3825
+Lucy Hobbs Taylor Building	b	38.9682	-95.2382
+Ludington House	b	38.9542	-95.24
+Lyman Reid House	b	38.6141	-95.2732
+Lyndon Carnegie Library	b	38.6074	-95.6829
+Malin, James and Pearl House	b	38.9605	-95.2539
+Marion Springs School	b	38.7842	-95.3337
+McCauley Bridge	t	38.8969	-95.8151
+Middle Creek Tributary Bridge	t	38.4922	-95.3762
+Mugan, Olmstead House	b	38.9689	-95.2545
+Neosho River Bridge	t	38.3088	-95.9479
+Ninth Street Missionary Baptist Church	b	38.9677	-95.2409
+Oak Hill Cemetery	s	38.9585	-95.2127
+Old Castle Hall, Baker University	b	38.7772	-95.1847
+Old Lawrence City Hall	b	38.9642	-95.2347
+Old Lawrence City Library	b	38.9678	-95.2375
+Old Santa Fe Railroad Depot	b	38.6205	-95.2695
+Oregon-California Trail Segments	s	38.9782	-95.3591
+Osage City Santa Fe Depot	b	38.6364	-95.8275
+Osage County Courthouse	b	38.6103	-95.6836
+Ottawa High School and Junior High School	b	38.6104	-95.269
+Ottawa Library	b	38.6043	-95.2622
+Parmenter Memorial Hall	b	38.7784	-95.1877
+Plaza Theater	b	38.1968	-95.7393
+Pleasant Valley School District #2	b	38.7243	-95.147
+Plymouth Congregational Church	b	38.9666	-95.2375
+Priestly House	b	38.9572	-95.2385
+Ralph and Cloyd Achning House	b	38.9678	-95.2475
+Rapp School District No. 50	b	38.652	-95.913
+Reuter Organ Company Buildings	b	38.9724	-95.2345
+Robert H. Miller House	b	38.9497	-95.2215
+Roberts-Luther-Mitchell House	b	38.9594	-95.2362
+Ross Row Houses	b	38.1622	-95.643
+S. T. Zimmerman House	b	38.9789	-95.2313
+Sage Inn	b	38.9647	-95.9383
+Saint Luke African Methodist Episcopal Church	b	38.9674	-95.2309
+Samuel A. Riggs House	b	38.9567	-95.2289
+Samuel Hunt Grave	s	38.7542	-95.9258
+Samuel J. Tipton House	b	38.2934	-95.4909
+Santa Fe Depot	b	38.7746	-95.2009
+Santa Fe Depot	b	38.9712	-95.2304
+Santa Fe Trail, Douglas County Trail Segments	s	38.767	-95.1297
+Schuyler Grade School	b	38.7615	-95.8376
+Sennett and Bertha Kirk House	b	38.2813	-95.2431
+Shelley-Tipton House	b	38.2807	-95.2565
+Silkville	b	38.4404	-95.4871
+Snow House	b	38.9624	-95.2318
+Spencer's Crossing Bridge	t	38.3776	-95.1479
+Spooner Hall, University of Kansas	b	38.9585	-95.2469
+Star Block	b	38.6349	-95.8265
+Star Cash Grocery Store and Residence	b	38.84	-95.1827
+Stoebener Barn	b	38.773	-95.3479
+Stony Point Evangelical Lutheran Church	b	38.8251	-95.2107
+Strong Fernand House	b	38.9623	-95.2536
+Strong Hall	b	38.9598	-95.2469
+Tauy Baptist Church	b	38.6808	-95.2113
+Tauy Creek Bridge	t	38.6647	-95.2233
+Tauy Jones Hall	b	38.604	-95.2634
+Tauy Jones House	b	38.6643	-95.2208
+Thomas Arch Bridge	t	38.875	-95.7616
+Trail Park and Trail Park DAR Marker	s	38.7928	-95.1869
+US Post Office, Burlington	b	38.1943	-95.7362
+US Post Office, Lawrence	b	38.9715	-95.2352
+Union Church Building	b	38.9058	-95.8166
+United Presbyterian Center	b	38.9616	-95.2425
+Upper Wakarusa River Crossing	s	38.9136	-95.2375
+Vinland Fair Association Fairgrounds Exhibit Building	b	38.8427	-95.1666
+Vinland Grange Hall	b	38.8393	-95.1824
+Vinland Presbyterian Church	b	38.8404	-95.1818
+Wakarusa Hotel	b	38.8848	-95.6963
+Walnut Creek Bridge	t	38.6885	-95.0851
+Wellsville Bank Building	b	38.719	-95.0821
+William A. Quayle House	b	38.7845	-95.1856
+Witter S. McCurdy House	b	38.9731	-95.2458
+Zimmerman Steel Company	b	38.9495	-95.2268

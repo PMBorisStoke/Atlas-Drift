@@ -1,0 +1,43 @@
+Cape Canaveral Air Force Station	D	28.5013	-80.5867
+Barton Avenue Residential District	d	28.3313	-80.7203
+Launch Complex 39, Pad A	d	28.6092	-80.6044
+Launch Complex 39, Pad B	d	28.6281	-80.6211
+Rockledge Drive Residential District	d	28.3383	-80.7213
+Titusville Commercial District	d	28.6124	-80.8074
+Valencia Subdivision Residential District	d	28.337	-80.7224
+Aladdin Theater	b	28.3556	-80.7261
+Central Instrumentation Facility	b	28.5243	-80.656
+City Point Community Church	b	28.4233	-80.7528
+Cocoa Junior High School	b	28.3543	-80.7388
+Cocoa Post Office	b	28.3538	-80.7265
+Community Chapel of Melbourne Beach	b	28.0688	-80.5634
+Crawlerway	t	28.602	-80.6333
+Doris Leeper House	b	28.9031	-80.8174
+Dr. George E. Hill House	b	28.396	-80.7191
+Florida Power and Light Company Ice Plant	b	28.5705	-80.6039
+Green Gables	b	28.0846	-80.6053
+Headquarters Building	b	28.5244	-80.6508
+Hotel Mims	b	28.6652	-80.846
+Imperial Towers Apartments	b	28.5834	-80.8006
+J.R. Field Homestead	b	28.3986	-80.7171
+James Wadsworth Rossetter House	b	28.1286	-80.626
+Judge George Robbins House	b	28.6077	-80.8063
+La Grange Church and Cemetery	b	28.6401	-80.8274
+Launch Complex 39	s	28.6088	-80.6275
+Launch Control Center	b	28.5854	-80.6494
+Melbourne Beach Pier	t	28.0684	-80.5678
+Missile Crawler Transporter Facilities	o	28.5918	-80.6368
+Moulton, Wells House	b	28.9091	-80.821
+Old St. Luke's Episcopal Church and Cemetery	b	28.4576	-80.7174
+Operations and Checkout Building	b	28.524	-80.6462
+Porcher House	b	28.3628	-80.7253
+Press Site, Clock and Flag Pole	o	28.5824	-80.6452
+Pritchard House	b	28.6105	-80.8077
+Seminole Rest	s	28.8703	-80.8371
+Spell House	b	28.6023	-80.8059
+St. Gabriel's Episcopal Church	b	28.608	-80.8106
+St. Joseph's Catholic Church	b	28.0337	-80.5863
+Vehicle Assembly Building, High Bay and Low Bay	b	28.5858	-80.6511
+Village Improvement Association Hall	b	28.8628	-80.8502
+Wager House	b	28.6083	-80.806
+William H. Gleason House	b	28.1353	-80.629

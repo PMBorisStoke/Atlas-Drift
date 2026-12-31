@@ -1,0 +1,261 @@
+El Centro Espanol de Tampa	B	27.9603	-82.4419
+El Centro Espanol of West Tampa	B	27.9617	-82.4833
+Tampa Bay Hotel	B	27.9467	-82.4641
+Ybor City Historic District	D	27.9651	-82.4416
+Armada Road Multi-Family District	d	27.0974	-82.4504
+Bacheller, Brewer Model Home Estate	d	27.3256	-82.5318
+Bay Pines Veterans Administration Home and Hospital Historic District	d	27.8091	-82.7772
+Bispham, Wilson Historic District	d	27.2866	-82.5314
+Braden Castle Park Historic District	d	27.4995	-82.5301
+Burns Court Historic District	d	27.3346	-82.5398
+Central, Cocoanut Historic District	d	27.3528	-82.5444
+Curry Houses Historic District	d	27.4962	-82.5494
+Downtown Sarasota Historic District	d	27.3382	-82.5408
+Downtown St. Petersburg Historic District	d	27.7771	-82.64
+Eagle Point Historic District	d	27.1093	-82.4458
+Edgewood Historic District	d	27.0966	-82.431
+Edson Keith Estate	d	27.2711	-82.5325
+Harbor Oaks Residential District	d	27.9565	-82.8035
+Hyde Park Historic Districts	d	27.9389	-82.4742
+John Nolen Plan of Venice Historic District	d	27.0961	-82.4444
+Kenwood Historic District	d	27.7792	-82.6719
+Lamolithic Historic District	d	27.2692	-82.5553
+Laurel Park Historic District	d	27.3342	-82.5356
+Midway Subdivision Historic District	d	27.4111	-82.5456
+Newtown Historic District	d	27.3581	-82.5353
+North Franklin Street Historic District	d	27.9544	-82.46
+North Shore Historic District	d	27.7905	-82.6339
+Oaklawn and St. Louis Cemeteries Historic District	d	27.9546	-82.4574
+Overtown Historic District	d	27.3865	-82.5429
+Palmetto Beach Historic District	d	27.9493	-82.4307
+Palmetto Historic District	d	27.5162	-82.5773
+Pass-A-Grille Historic District	d	27.6992	-82.7371
+Pass-a-Grille Historic District	d	27.689	-82.7373
+Rigby's La Plaza Historic District	d	27.3247	-82.5342
+Roser Park Historic District	d	27.7603	-82.6422
+Round Lake Historic District	d	27.7841	-82.6433
+Seminole Heights Residential District	d	27.9975	-82.4574
+St. Petersburg Lawn Bowling Club	d	27.7762	-82.6407
+Tampa Heights Historic District	d	27.9668	-82.4579
+Upper North Franklin Street Commercial District	d	27.9616	-82.46
+Venezia Park Historic District	d	27.0928	-82.4479
+Waters and Elsa Burrows Historic District	d	27.2019	-82.4955
+West Tampa Historic District	d	27.9632	-82.4838
+Whitfield Estates Lantana Avenue Historic District	d	27.4134	-82.5693
+A.M. Lamb House	b	27.7184	-82.4619
+A.P. Dickman House	b	27.7175	-82.4358
+Alexander Hotel	b	27.7714	-82.6409
+American National Bank Building	b	27.3354	-82.5434
+Anderson-Frank House	b	27.9396	-82.463
+Appleby Building	b	27.3404	-82.5404
+Austin House	b	27.4047	-82.5703
+Bacon and Tomlin, Inc.	b	27.3343	-82.5415
+Bay Haven School	b	27.3619	-82.5514
+Bay Isle Commercial Building	b	27.9263	-82.4535
+Bee Ridge Woman's Club	b	27.2817	-82.484
+Blackburn Point Bridge	t	27.1799	-82.4945
+Blalock House	b	27.0972	-82.4495
+Boone House	b	27.7776	-82.6417
+Bradenton Carnegie Library	b	27.4964	-82.5756
+Bradenton Woman's Club	b	27.4953	-82.5786
+Bryson, Crane House	b	27.3778	-82.5593
+Burns Realty Company, Karl Bickel House	b	27.3373	-82.5469
+Ca d' Zan	b	27.3837	-82.5619
+Capt. W. F. Purdy House	b	27.3648	-82.5566
+Casa Coe da Sol	b	27.7779	-82.7458
+Casa De Muchas Flores	b	27.7867	-82.7524
+Casa Del Mar	b	27.3194	-82.5743
+Central High School	b	27.778	-82.6681
+Centro Asturiano	b	27.9619	-82.4507
+Charles E. Leigh House	b	27.3168	-82.5734
+Chidsey Library	b	27.3441	-82.5469
+Christy Payne Mansion	b	27.3282	-82.5402
+Circulo Cubano de Tampa	b	27.9611	-82.4448
+City Waterworks	b	27.3452	-82.5393
+Civitan Beach House	b	27.8393	-82.8389
+Cleveland Street Post Office	b	27.9659	-82.797
+Corrigan House	b	27.3785	-82.5625
+Cortez Historic District	b	27.468	-82.6845
+Crisp Building	b	27.3369	-82.531
+DeMarcay Hotel	b	27.3348	-82.5406
+DeSoto National Memorial	s	27.5245	-82.6436
+Dennis Hotel	b	27.7704	-82.6256
+Domestic Science and Manual Training School	b	27.7731	-82.6394
+Don Ce Sar Hotel	b	27.7093	-82.7372
+Donald Roebling Estate	b	27.9579	-82.8046
+Dr. C. B. Wilson House	b	27.3349	-82.5383
+Dr. Joseph Halton House	b	27.339	-82.5445
+Dr. Walter Kennedy House	b	27.3316	-82.5328
+Duette School	b	27.5892	-82.1244
+Earle House	b	27.3738	-82.5621
+Edwards Theatre	b	27.337	-82.5437
+Egbert Reasoner House	b	27.4469	-82.5259
+Egmont Key	s	27.5928	-82.7636
+El Pasaje	b	27.9619	-82.4444
+El Patio Apartments	b	27.3405	-82.5268
+El Vernona Apartments-Broadway Apartments	b	27.34	-82.548
+El Vernona Hotel, John Ringling Hotel	b	27.3374	-82.5469
+Episcopal House of Prayer	b	27.967	-82.4555
+F.A. DeCanizares House	b	27.3367	-82.546
+Federal Office Building	b	27.9565	-82.4542
+Field Estate	b	27.2872	-82.5395
+First Federal Savings and Loan Association of Tampa	b	27.9485	-82.4587
+First Methodist Church of St. Petersburg	b	27.7755	-82.6374
+Floridan Hotel	b	27.952	-82.4482
+Fort Desoto Batteries	t	27.6151	-82.7363
+Fort Homer W. Hesterly National Guard Armory	b	27.9507	-82.4837
+Frances-Carlton Apartments	b	27.3366	-82.5458
+Frank and Matilda Binz House	b	27.378	-82.5599
+George McA. Miller House	b	27.714	-82.4345
+George Schueler House	b	27.3182	-82.5734
+George, Sr. Guida House	b	27.9588	-82.4966
+Glover School	b	27.943	-82.079
+Green, Richman Arcade	b	27.7716	-82.6434
+Gulfport Casino	b	27.7375	-82.7078
+H.B. William House	b	27.3199	-82.5375
+Harding Circle Historic District	s	27.3201	-82.577
+Hilton Leech House and Amagansett Art School	b	27.3167	-82.536
+Hotel Venice	b	27.1006	-82.4528
+House at 100 West Davis Boulevard	b	27.9302	-82.4568
+House at 116 West Davis Boulevard	b	27.9286	-82.4574
+House at 124 Baltic Circle	b	27.9302	-82.4588
+House at 125 Baltic Circle	b	27.9302	-82.4582
+House at 131 West Davis Boulevard	b	27.9275	-82.4576
+House at 132 Baltic Circle	b	27.9298	-82.4584
+House at 161 Bosporous Avenue	b	27.9261	-82.457
+House at 190 Bosporous Avenue	b	27.9255	-82.4574
+House at 200 Corsica Avenue	b	27.9257	-82.4604
+House at 202 Blanca Avenue	b	27.9271	-82.4614
+House at 220 Blanca Avenue	b	27.9257	-82.4606
+House at 301 Caspian Street	b	27.9244	-82.4594
+House at 36 Aegean Avenue	b	27.9347	-82.4593
+House at 36 Columbia Drive	b	27.9349	-82.4571
+House at 418 Blanca Avenue	b	27.9217	-82.4589
+House at 507 Jackson Drive	b	27.3169	-82.575
+House at 53 Aegean Avenue	b	27.9331	-82.4589
+House at 59 Aegean Avenue	b	27.9327	-82.4589
+House at 710 Armada Road South	b	27.0981	-82.4467
+House at 827 Mandalay Avenue	b	27.9947	-82.8267
+House at 84 Adalia Avenue	b	27.9312	-82.4609
+House at 97 Adriatic Avenue	b	27.9323	-82.4601
+Huggins-Stengel Field	s	27.7858	-82.6409
+Hutchinson House	b	27.9413	-82.4627
+Ingleside	b	27.9886	-82.6902
+Isaac Sr. Gardner House	b	27.9643	-82.4628
+J. G. Whitfield Estate	b	27.3601	-82.5546
+Jackson Rooming House	b	27.9541	-82.4514
+James Henry House	b	27.7837	-82.6508
+John & Florence McKeage House	b	27.7706	-82.7408
+John C. Williams House	b	27.7655	-82.6396
+John M. Beasley House	b	27.4036	-82.5709
+Johnson Chapel Missionary Baptist Church	b	27.1307	-82.4481
+Johnson Helm House	b	27.4497	-82.5379
+Johnson, Schoolcrafy Building	b	27.1049	-82.4516
+Johnson-Wolff House	b	27.8666	-82.5258
+Judah P. Benjamin Memorial	b	27.523	-82.5262
+Kreissle Forge	b	27.401	-82.5648
+L.D. Reagin House	b	27.3368	-82.5464
+Lafayette Street Bridge	t	27.9466	-82.461
+LeClaire Apartments	b	27.9231	-82.4933
+Leiman House	b	27.9359	-82.4715
+Leonard Reid House	b	27.3442	-82.5415
+Levillain, Letton House	b	27.0976	-82.4495
+Little Salt Springs	s	27.0751	-82.2331
+Louis Johnson Building	b	27.9156	-82.7885
+Lucienne Nielsen House	b	27.1745	-82.4947
+Maine Colony Historic District	b	27.2806	-82.5189
+Manatee County Courthouse	b	27.4946	-82.5729
+Manatee County Courthouse (Original)	b	27.4945	-82.5475
+Markowitz House	b	27.3274	-82.5857
+Masonic Temple No. 25	b	27.9485	-82.4509
+Maurice and Thelma Rothman House	b	27.7834	-82.7489
+Meacham Elementary School	b	27.9557	-82.4529
+Miakka School House	b	27.3199	-82.2696
+Michigan Avenue Bridge	t	27.9668	-82.4756
+Mount Olive African Methodist Episcopal Church	b	27.9693	-82.7981
+Municipal Auditorium, Recreation Club	b	27.3433	-82.5477
+Nokomis Beach Pavilion	b	27.1262	-82.4705
+North Ward School	b	27.9752	-82.7993
+Old Belleair Town Hall	b	27.9351	-82.8038
+Old Hillsborough County High School	b	27.9677	-82.4624
+Old People's Home	b	27.9617	-82.4465
+Old Pinellas County Courthouse	b	27.9622	-82.8011
+Old School House	b	27.9471	-82.4651
+Old Tampa Children's Home	b	27.9746	-82.4596
+Old Tampa Free Public Library	b	27.9607	-82.4605
+Old Union Depot Hotel	b	27.953	-82.4512
+Osprey School	b	27.2018	-82.4912
+Out of Door School	b	27.2861	-82.5603
+Palace of Florence Apartments	b	27.9342	-82.4577
+Palmerin Hotel	b	27.9297	-82.4558
+Palmetto Armory	b	27.5185	-82.5739
+Paul M. Souder House	b	27.4053	-82.5696
+Paul Rudolph Sarasota High School Addition	b	27.3249	-82.5279
+Peninsular Fruit Company Building	b	27.8637	-82.6376
+Perry Harvey Sr. Park Skateboard Bowl	t	27.957	-82.4554
+Potter House	b	27.7645	-82.6356
+Regina Shipwreck Site	s	27.4711	-82.7025
+Reid, Woods House	b	27.4129	-82.5681
+Revere Quality Institute House	b	27.3023	-82.5587
+Richardson House	b	27.4987	-82.578
+Roosevelt Elementary School	b	27.9166	-82.4977
+Rosemary Cemetery	s	27.3453	-82.5433
+Roth Cigar Factory	b	27.3348	-82.5406
+Rufus P. Jordan House	b	27.4381	-82.6818
+S.H. Kress Building	b	27.3363	-82.5418
+S.H. Kress and Co. Building	b	27.951	-82.4591
+S.H. Kress and Company Building	b	27.7713	-82.64
+SS AMERICAN VICTORY (Victory ship)	t	27.9453	-82.4441
+Sanderling Beach Club	b	27.241	-82.5318
+Sanitary Public Market	b	27.7904	-82.6382
+Sarasota County Chamber of Commerce Building	b	27.3419	-82.5474
+Sarasota County Courthouse	b	27.336	-82.5304
+Sarasota Garden Center	b	27.3417	-82.5478
+Sarasota Herald Building	b	27.3317	-82.5384
+Sarasota High School	b	27.3252	-82.5292
+Sarasota Times Building	b	27.337	-82.5461
+Sarasota Woman's Club	b	27.3367	-82.5453
+Scott Commercial Building	b	27.334	-82.5383
+Seagate	b	27.3919	-82.565
+Snell Arcade	b	27.7715	-82.6387
+South Side School	b	27.3085	-82.5313
+South Ward School	b	27.9584	-82.8002
+Southwick, Harmon House	b	27.3277	-82.5327
+Spanish Apartments	b	27.9359	-82.4595
+St. Andrews Episcopal Church	b	27.9511	-82.4563
+St. Paul Lutheran Church	b	27.322	-82.5243
+St. Petersburg Public Library	b	27.7751	-82.6402
+St. Petersburg Woman's Club	b	27.7931	-82.636
+Stevens, Gilchrist House	b	27.404	-82.5702
+Stovall House	b	27.8968	-82.4897
+Studebaker Building	b	27.7639	-82.6381
+Sunset Hotel	b	27.7714	-82.7409
+T. C. Taliaferro House	b	27.9414	-82.4642
+Tampa City Hall	b	27.9475	-82.4573
+Tampa Theater and Office Building	b	27.9502	-82.4587
+Tampania House	b	27.9461	-82.5052
+Terra Ceia Village Improvement Association Hall	b	27.573	-82.5815
+Thoms House	b	27.3775	-82.5599
+Triangle Inn	b	27.0953	-82.4477
+Turkey Creek High School, Historic	b	27.9467	-82.1712
+U.S. Courthouse Federal Building Downtown Postal Station	b	27.95	-82.4572
+U.S. Post Office	b	27.7718	-82.6389
+U.S. Post Office-Federal Building	b	27.3361	-82.5383
+U.S.S. NARCISSUS (tugboat) Shipwreck	t	27.6254	-82.7998
+Umbrella House	b	27.3289	-82.5841
+Union Railroad Station	b	27.9526	-82.4508
+Valencia Hotel and Arcade	b	27.0997	-82.4469
+Veillard House	b	27.7763	-82.6398
+Venice Depot	b	27.1008	-82.4402
+Villa Serena Apartments	b	27.4156	-82.5686
+Vinoy Park Hotel	b	27.7786	-82.6292
+Warm Mineral Springs	s	27.06	-82.2603
+Warm Mineral Springs Building Complex	b	27.0591	-82.2611
+Warm Mineral Springs Motel	b	27.0494	-82.2617
+Whitfield Estates, Broughton Street Historic District	b	27.4054	-82.5699
+William E. Curtis House	b	27.9881	-82.4625
+William J. Burns House	b	27.319	-82.5741
+William Martin Armistead House	b	27.317	-82.5395
+Woman's Club of Palmetto	b	27.5167	-82.5745
+Worth's Block	b	27.3363	-82.5408
+Ybor Factory Building	b	27.9609	-82.4451

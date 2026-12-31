@@ -1,0 +1,231 @@
+Assay Office	B	43.6128	-116.1965
+Almon W. and Dr. Mary E. Spaulding Ranch	d	43.6395	-116.2761
+Barber Dam and Lumber Mill	d	43.5624	-116.1221
+Boise Capitol Area District	d	43.6174	-116.2004
+Boise Historic District	d	43.6148	-116.2007
+Caldwell Historic District	d	43.6666	-116.688
+Delamar Historic District	d	43.0261	-116.8377
+Diversion Dam and Deer Flat Embankments	d	43.5777	-116.7127
+Firebird Raceway	d	43.7691	-116.4691
+Fort Boise	d	43.6226	-116.1822
+Fort Street Historic District	d	43.6232	-116.202
+Harrison Boulevard Historic District	d	43.6332	-116.2091
+Hyde Park Historic District	d	43.6303	-116.2035
+Lower Main Street Commercial Historic District	d	43.6174	-116.2046
+Meridian Speedway	d	43.6064	-116.391
+Mittleider Farmstead Historic District	d	43.568	-116.3868
+Nampa Historic District	d	43.5782	-116.5589
+North Caldwell Historic District	d	43.6673	-116.6844
+Old Idaho State Penitentiary	d	43.5978	-116.1543
+Old Nampa Neighborhood Historic District	d	43.5797	-116.5696
+Owyhee Motorcycle Club	d	43.679	-116.2042
+Silver City Historic District	d	43.0221	-116.7076
+South Eighth Street Historic District	d	43.6133	-116.2068
+State Street Historic District	d	43.6153	-116.1943
+Warm Springs Avenue Historic District	d	43.6072	-116.1824
+West Warm Springs Historic District	d	43.612	-116.1954
+A. H. Stewart House	b	43.7862	-116.9437
+A. K. Steunenberg House	b	43.669	-116.6839
+Ada Odd Fellows Temple	b	43.6159	-116.2052
+Ada Theater	b	43.6149	-116.2023
+Adolph Schreiber House	b	43.6191	-116.1962
+Aiken's Hotel	b	43.695	-116.3532
+Albert Beck House	b	43.6235	-116.2014
+Alexander House	b	43.6157	-116.1946
+Alexanders	b	43.6163	-116.2043
+Alva Fleharty House	b	43.6216	-116.2001
+Anduiza Hotel	b	43.6139	-116.2026
+Anton Goreczky House	b	43.6375	-116.1961
+Artesian Water Co. Pumphouse and Wells	b	43.6045	-116.1636
+Aurelius and Dorothy Buckner House	b	43.6296	-116.2119
+Axel Nixon House	b	43.6211	-116.1989
+Bernard's Ferry	s	43.3847	-116.6647
+Bishop Daniel S. Tuttle House	b	43.619	-116.1997
+Bishop Funsten House	b	43.6032	-116.1628
+Blatchley Hall	b	43.6525	-116.6753
+Boise City National Bank	b	43.6164	-116.2031
+Boise City-Silver City Road, Fick Property Segment	s	43.4596	-116.4578
+Boise High School Campus	b	43.6208	-116.2019
+Boise Junior College Administration Building	b	43.6036	-116.2046
+Boise Junior High School	b	43.6258	-116.204
+Boise River and Canal Bridge	t	43.6887	-116.6871
+Boulevard Mo-tel	b	43.6068	-116.211
+Brunzell House	b	43.6211	-116.201
+Bushnell, Fisher House	b	43.6966	-116.3593
+C. C. Cavanah House	b	43.6118	-116.1942
+C. H. Waymire Building	b	43.63	-116.2037
+Caldwell Carnegie Library	b	43.6622	-116.6862
+Caldwell Odd Fellow Home for the Aged	b	43.6665	-116.6733
+Caldwell Residential Historic District	b	43.6585	-116.683
+Capitol Boulevard Memorial Bridge	t	43.6088	-116.2082
+Carnegie Public Library	b	43.6193	-116.2004
+Carrie Adell Strahorn Memorial Library	b	43.6528	-116.677
+Catholic Church of the Sacred Heart	b	43.874	-116.4985
+Charles Paynton House	b	43.6253	-116.1979
+Charles and Martha Villeneuve House	b	43.6888	-116.4486
+Chinese Odd Fellows Building	b	43.6134	-116.203
+Christ Chapel	b	43.6032	-116.1937
+Christian Church	b	43.6208	-116.2007
+Clara Hill House	b	43.6144	-116.392
+Cole School and Gymnasium	b	43.6188	-116.2752
+Collister School	b	43.6557	-116.244
+Congregation Beth Israel Synagogue	b	43.6205	-116.204
+Corilla J. and Orlando Robbins House	b	43.615	-116.1996
+Cyrus Jacobs House	b	43.6135	-116.2023
+Daniel F. Murphy House	b	43.6287	-116.1985
+Dr. James Davies House	b	43.6214	-116.2039
+Dr. John and Elaine Phillips House	b	43.5951	-116.2226
+E. F. Hunt House	b	43.6127	-116.3923
+E. H. Dewey Stores	b	43.5798	-116.5615
+Eagle Adventist Schoolhouse	b	43.7058	-116.3717
+Edward Welch House	b	43.6071	-116.1781
+Eichelberger Apartments	b	43.6207	-116.2001
+Elks Temple	b	43.6182	-116.2023
+Ellen Houlder Farm	b	43.6834	-116.988
+Emerson and Lucretia Sensenig House	b	43.6224	-116.2104
+Emmett Presbyterian Church	b	43.8729	-116.4978
+F. F. Beale House	b	43.6569	-116.6793
+F. T. Bliss House	b	43.8731	-116.496
+Farmers and Merchants Bank	b	43.5796	-116.5612
+Father Lobell House	b	43.1397	-116.9213
+Federal Building and U.S. Courthouse	b	43.6209	-116.1941
+First Baptist Church of Emmett	b	43.8747	-116.4985
+Forty-Four and Sixty-Six Service Station	b	43.6312	-116.2216
+Franklin School	b	43.6023	-116.2449
+Fred Hottes House	b	43.6192	-116.1954
+Fred Reiger Houses	b	43.621	-116.1908
+Friedline Apartments	b	43.6223	-116.2071
+GAR Hall	b	43.6185	-116.1996
+Garfield School	b	43.5896	-116.1935
+Gem County Courthouse	b	43.8751	-116.4953
+George Obendorf Gothic Arch Truss Barn	b	43.7205	-116.923
+Green Lantern Saloon	b	43.8763	-116.9942
+Guernsey Dairy Milk Depot	b	43.6294	-116.2202
+H. A. Schmelzel House	b	43.62	-116.1968
+H. C. Burnett House	b	43.6136	-116.1947
+H. E. McElroy House	b	43.6229	-116.1995
+H. H. Bryant Garage	b	43.6159	-116.2079
+H. K. Fritchman House	b	43.6234	-116.2034
+H. R. Neitzel House	b	43.6211	-116.2002
+Halbert F. and Grace Neal House	b	43.6118	-116.3936
+Henry Coffin House	b	43.6239	-116.2065
+Henry W. and Ida Frost Dorman House	b	43.6547	-116.6971
+Hopffgarten House	b	43.5914	-116.1954
+Horse Barn	b	43.6032	-116.5256
+Hotel Western	b	43.8757	-116.9937
+Idaho Building	b	43.6168	-116.2018
+Idaho National Guard Armory	b	43.614	-116.1848
+Idaho State Forester's Building	b	43.6096	-116.2084
+Idaho State Sanitarium Administration Building	b	43.6024	-116.5312
+Idanha Hotel	b	43.6165	-116.2057
+Immanuel Evangelical Lutheran Church	b	43.6211	-116.2023
+Immanuel Methodist Episcopal Church	b	43.6304	-116.2049
+J. Gordon and Barbara J. Brookover House	b	43.5835	-116.2398
+J. H. Gakey House	b	43.6241	-116.2061
+J. M. Johnson House	b	43.6217	-116.2013
+J. N. Wallace House	b	43.6229	-116.2036
+John A. O'Farrell Cabin	b	43.6191	-116.1943
+John A. O'Farrell House	b	43.6185	-116.1917
+John C. Rice House	b	43.6586	-116.682
+John Daly House	b	43.6217	-116.2002
+John Green Mausoleum	b	43.6101	-116.2319
+John Haines House	b	43.6219	-116.2004
+John Parker House	b	43.6198	-116.1986
+John Regan American Legion Hall	b	43.605	-116.1985
+John Tourtellotte Building	b	43.6181	-116.2042
+Joseph Bown House	b	43.5759	-116.1574
+Joseph Chitwood House	b	43.5965	-116.1952
+Joseph Kinney Mausoleum	b	43.6095	-116.2287
+Judge Charles P. McCarthy House	b	43.6253	-116.2055
+Kieldson Double House	b	43.6158	-116.1975
+Lilyquist, Christianson Building	b	43.4904	-116.4186
+Lockman, Jacob P. House	b	43.5826	-116.5616
+Longfellow School	b	43.6287	-116.199
+Louis Stephan House	b	43.635	-116.2111
+Lowell Municipal Pool	b	43.6348	-116.2239
+Lowell School	b	43.6338	-116.2241
+M. J. Marks House	b	43.6222	-116.201
+MacMillan Chapel	b	43.6488	-116.3336
+Marion Allsup House	b	43.6286	-116.2001
+Melba I.O.OF. Lodge Hall	b	43.3752	-116.5298
+Mercy Hospital	b	43.57	-116.5624
+Meridian Exchange Bank	b	43.6104	-116.3903
+Methodist Episcopal Church	b	43.8747	-116.4997
+Middleton Substation	b	43.7062	-116.6175
+Minnie Preist Dunton House	b	43.6219	-116.1997
+Mitchell Hotel	b	43.6156	-116.2073
+Moore-Cunningham House	b	43.6067	-116.1824
+Morris Hill Cemetery Mausoleum	b	43.6073	-116.2301
+Mountain Home Baptist Church	b	43.1405	-116.9213
+Mountain States Telephone and Telegraph Company Building	b	43.6115	-116.3937
+Mrs. A. F. Rossi House	b	43.5965	-116.203
+Nampa American Legion Chateau	b	43.5759	-116.5571
+Nampa City Hall	b	43.578	-116.5613
+Nampa Department Store	b	43.5868	-116.5585
+Nampa Depot	b	43.5795	-116.5589
+Nampa First Methodist Episcopal Church	b	43.5761	-116.5626
+Nampa Presbyterian Church	b	43.5759	-116.558
+Nampa Valley Grange No.131	b	43.5849	-116.5695
+Nampa and Meridian Irrigation District Office	b	43.5764	-116.5565
+Nathan Smith House	b	43.5822	-116.1944
+New Plymouth Congregational Church	b	43.9695	-116.8206
+Ninth Street Bridge	t	43.6093	-116.2091
+Noble Horse Barn	b	43.2173	-116.7529
+O. F. Short House	b	43.7018	-116.3622
+Oregon Short Line Railway Depot	b	43.8764	-116.5014
+Oregon Trail	s	43.5624	-116.1562
+Orton H. Wiley House	b	43.5637	-116.566
+Orville Jackson House	b	43.6939	-116.3543
+Owyhee County Courthouse	b	43.2169	-116.5513
+Peckham Barn	b	43.6837	-116.9102
+Pedro Echevarria House	b	43.6555	-116.259
+Pierce Park School	b	43.6659	-116.2692
+Pierce-Borah House	b	43.6588	-116.3035
+Poison Creek Stage Station	b	43.5022	-116.9383
+R. K. Davis House	b	43.6218	-116.2018
+R.H. and Jessie Bell House	b	43.6117	-116.3904
+Reclamation Service Boise Project Office	b	43.611	-116.1939
+Roosevelt School	b	43.6099	-116.1827
+Rosedale Odd Fellows Temple	b	43.5915	-116.1939
+Roswell Grade School	b	43.7488	-116.9614
+Sacred Hearts of Jesus and Mary Church	b	43.7876	-116.9382
+Samuel Hays House	b	43.6196	-116.197
+Schick, Ostolasa Farmstead	b	43.723	-116.249
+Sonner, Osier Farmstead Historic District	b	43.7214	-116.405
+South Boise Fire Station	b	43.5822	-116.1944
+South Municipal Pool	b	43.5954	-116.2193
+St Paul Missionary Baptist Church	b	43.6101	-116.193
+St. Alphonsus' Hospital Nurses' Home and Heating Plant/Laundry	b	43.6167	-116.1952
+St. John's Cathedral	b	43.6215	-116.1986
+St. John's Cathedral Block	b	43.6216	-116.1986
+St. Mary's Catholic Church	b	43.6643	-116.6924
+St. Mary's Catholic Church	b	43.6314	-116.2219
+St. Mary's Episcopal Church	b	43.874	-116.4978
+St. Paul's Rectory and Sisters' House	b	43.5709	-116.5635
+Star Camp	b	43.6947	-116.4946
+Sterry Hall	b	43.6538	-116.6767
+Swan Falls Dam and Power Plant	t	43.243	-116.3806
+Sweet Methodist Episcopal Church	b	43.969	-116.3277
+T. J. Jones Apartments	b	43.6227	-116.1999
+Thomas E. Logan House	b	43.6103	-116.2046
+Thomas K. Little House	b	43.6689	-116.6857
+Thompson, Al and Son's, Feed and Seed Company	b	43.8757	-116.9948
+Tolleth House	b	43.613	-116.3906
+US Post Office, Caldwell Main	b	43.6653	-116.6869
+US Post Office, Nampa Main	b	43.5792	-116.5866
+Union Block and Montandon Buildings	b	43.6163	-116.2021
+Union Pacific Mainline Depot	b	43.6021	-116.214
+Ustick School	b	43.6317	-116.3234
+Vinsonhaler Blacksmith Shop	b	43.876	-116.9948
+W. A. Simpson House	b	43.6242	-116.1995
+W. E. Jefferson House	b	43.6243	-116.1978
+W. Scott Neal House	b	43.6128	-116.1914
+Walter Abbs House	b	43.6225	-116.1994
+Wellman Apartments	b	43.6187	-116.1955
+Whitney School	b	43.5888	-116.2249
+William Dunbar House	b	43.6255	-116.2066
+William Sidenfaden House	b	43.6213	-116.2007
+William Whitehead House	b	43.6549	-116.2382
+Willis Mickle House	b	43.6271	-116.1979
+Wolters Double Houses	b	43.6206	-116.1981
+Zurcher Apartments	b	43.621	-116.2143

@@ -1,0 +1,4 @@
+Grand Portage National Monument	d	47.986	-89.754
+Johns Hotel	d	47.8785	-89.2328
+New Feldtmann Fire Tower	t	47.861	-89.093
+Rock of Ages Light Station	b	47.8595	-89.3252

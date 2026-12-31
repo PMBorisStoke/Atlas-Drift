@@ -1,0 +1,8 @@
+Fannie Quigley House	b	63.5399	-150.9888
+Kantishna Roadhouse	b	63.5242	-150.959
+Little Annie Mine and Camp Site	s	63.5439	-150.9489
+Lower Toklat River Ranger Cabin No. 18	b	63.805	-150.256
+Moose Creek Ranger Cabin No. 19	b	63.4825	-150.617
+Peter Nelson Cabin Site	s	63.5458	-150.8788
+Toklat Ranger Station, Pearson Cabin No. 4	b	63.5179	-150.0481
+Upper Toklat River Cabin No. 24	b	63.5186	-150.0482

@@ -1,0 +1,109 @@
+Confederate State Capitol	B	33.7787	-93.6782
+Elkins' Ferry	S	33.9367	-93.3528
+Poison Spring State Park	S	33.6471	-93.0182
+Prairie De Ann Battlefield	S	33.8262	-93.4394
+Cross and Nelson Hall Historic District	d	33.2923	-93.2362
+Dolph Camp, Bussey and Peace Halls Historic District	d	33.2905	-93.2339
+Greene-Talbot-Talley Halls Historic District	d	33.2929	-93.2363
+Hope Historic Commercial District	d	33.6683	-93.5922
+Magnesia Springs Campground	d	33.347	-93.1812
+Magnolia Colored School Historic District	d	33.264	-93.2436
+Magnolia Commercial Historic District	d	33.269	-93.2408
+Nashville Commercial Historic District	d	33.9444	-93.8476
+North Elm Street Historic District	d	33.6722	-93.5937
+North Washington Street Historic District	d	33.6705	-93.5998
+Prescott Commercial Historic District	d	33.8041	-93.3816
+Southwestern Proving Ground Airport Historic District	d	33.7217	-93.6508
+Southwestern Proving Ground Officers Quarters Historic District	d	33.7318	-93.6218
+Washington Historic District	d	33.6823	-93.6467
+Arkansas Highway 57 Bridge	t	33.4128	-93.0697
+Averitt House	b	33.3473	-93.9644
+Bill Clinton Birthplace	b	33.6673	-93.5967
+Brundidge Building	b	33.6677	-93.5925
+Camden to Washington Road-Rosston Segment	t	33.5953	-93.1481
+Carolina Methodist Church	b	33.592	-93.1688
+Columbia County Courthouse	b	33.2671	-93.2409
+Columbia County Jail	b	33.2655	-93.2417
+Confederate Section, Old Rondo Cemetery	s	33.4465	-93.9677
+Conway Cemetery	s	33.1032	-93.6841
+Couch, Marshall House	b	33.2657	-93.245
+D. L. McRae House	b	33.7992	-93.3775
+De Ann Cemetery Historic Section	s	33.8105	-93.3925
+Dennis and Christine Garrison House	b	33.4128	-93.0697
+Dr. H. A. Longino House	b	33.2668	-93.2435
+E. S. Greening House	b	33.6712	-93.5813
+Elbert W. Holt House	b	33.9597	-93.8531
+Emmet Methodist Church	b	33.7295	-93.4712
+Ephesus Cemetery	s	33.7408	-93.4673
+First Methodist Church	b	33.3585	-93.579
+First Presbyterian Church	b	33.3617	-93.4946
+First Presbyterian Church	b	33.6631	-93.5898
+Flavius Holt House	b	33.9518	-93.8459
+Foster House	b	33.6667	-93.5846
+Frog Level	b	33.2787	-93.3505
+Garrett Whiteside Hall	b	33.9503	-93.8499
+Goodlett Gin	b	33.7802	-93.6781
+Grandison D. Royston House	b	33.7718	-93.7793
+Greek Amphitheatre	t	33.2908	-93.2345
+Green Cemetery	s	33.4326	-93.0987
+Gulf Oil Company Filling Station	b	33.3626	-93.5003
+Gurdon Jail	b	33.9199	-93.154
+Harvey C. Couch School	b	33.2202	-93.1536
+Hempstead County Courthouse	b	33.6646	-93.5989
+Henry McKenzie House	b	33.7999	-93.3783
+Holt-Poindexter Store Building	b	33.4524	-93.0236
+Hoo Hoo Monument	o	33.9204	-93.154
+Hope Girl Scout Little House	b	33.6587	-93.6069
+Horace Estes House	b	33.9168	-93.147
+Howard County Courthouse	b	33.9479	-93.8477
+June Sandidge House	b	33.9225	-93.1448
+Kate Turner House	b	33.2669	-93.2483
+Kiblah School	b	33.0534	-93.8672
+King-Whatley Building	b	33.3565	-93.5774
+Lafayette County Courthouse	b	33.3575	-93.5769
+Lafayette County Training School	b	33.3532	-93.4882
+Lester And Haltom No. 1 Well Site	s	33.4286	-93.0125
+Little Missouri River Bridge	t	33.9028	-93.3099
+McNeil Overpass	t	33.3483	-93.2008
+McRae House	b	33.6679	-93.5793
+Memphis, Paris, and Gulf Depot	b	33.8757	-93.9113
+Mineral Springs Waterworks	t	33.8751	-93.9216
+Missouri Pacific Depot	b	33.7958	-93.3895
+Moscow Methodist Church and Cemetery	s	33.7785	-93.3668
+Mt. Prospect Methodist Church	b	33.3693	-93.0758
+Nashville American Legion Building	b	33.9338	-93.8505
+Nashville Post Office	b	33.9454	-93.8464
+Nevada County Courthouse	b	33.8	-93.3807
+Oak Grove Missionary Baptist Church	b	33.8326	-93.6111
+Okolona Colored High School Gymnasium	b	33.996	-93.3404
+Old Alexander House	b	33.3234	-93.1407
+Old Arkansas 2, Mayton Segment	t	33.3966	-93.7413
+Overstreet Hall	b	33.2896	-93.2361
+Ozmer House	b	33.2879	-93.2204
+P.D. Burton House	b	33.3581	-93.579
+Pacific Railroad Depot Missouri Gurdon	b	33.9206	-93.1521
+Pacific Railroad Depot Missouri Hope	b	33.6689	-93.5924
+Peoples Bank and Loan Building	b	33.3569	-93.5777
+Prescott & Northwestern Railroad Caboose No. 3	t	33.8004	-93.3832
+Prescott City Hall	b	33.8023	-93.3822
+Prescott City Jail	b	33.8044	-93.3823
+President's House	b	33.2978	-93.2332
+Ronoake Baptist Church	b	33.9444	-93.1471
+Saint Paul Methodist Church Cemetery. Historic Section	s	33.8472	-93.7516
+Southwestern Proving Ground Building No. 129	b	33.7396	-93.6065
+Southwestern Proving Ground Building No. 4	t	33.7484	-93.6075
+Southwestern Proving Ground Building No. 5	t	33.7478	-93.6061
+St. Mark's Episcopal Church	b	33.6666	-93.5926
+T. C. McRae House	s	33.7979	-93.3778
+The Rushton Clinic	b	33.271	-93.2408
+Triplett Company Building	b	33.3565	-93.5802
+US 67 Bridge over Little Missouri River	t	33.8801	-93.3046
+US 67, Old, Mandeville	t	33.494	-93.9525
+W. H. Allen House	b	33.1921	-93.0239
+Waldo Water Tower	t	33.3533	-93.2823
+Ward, Jackson House	b	33.6696	-93.5953
+Washington Confederate Monument	o	33.7752	-93.6914
+William H. Smith House	b	33.1201	-93.0535
+Willow Oak Acres Horse Barn	b	33.8103	-93.444
+Womack-Parker House	b	33.9539	-93.8467
+Wynn, Price House	b	33.3635	-93.7236

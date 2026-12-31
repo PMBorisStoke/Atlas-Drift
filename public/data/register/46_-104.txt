@@ -1,0 +1,12 @@
+Billings County Courthouse	b	46.9128	-103.5226
+Chateau de Mores	b	46.9125	-103.5321
+De Mores Memorial Park	s	46.9145	-103.5256
+De Mores Packing Plant Ruins	s	46.9172	-103.5277
+Emma Petznick and Otto Schade House	b	46.184	-103.4012
+Fort Dilts	s	46.2786	-103.7763
+H-T Ranch	b	46.4895	-103.5326
+Initial Rock	s	46.8079	-103.4113
+Mystic Theatre	b	46.297	-103.9252
+Peaceful Valley Ranch	b	46.9588	-103.504
+St. Mary's Catholic Church	b	46.9145	-103.5226
+Von Hoffman House	b	46.914	-103.5218

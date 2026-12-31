@@ -1,0 +1,36 @@
+Cushman Hydroelectric Project Historic District	d	47.3997	-123.1974
+Cushman No. 1 Hydroelectric Power Plant	d	47.4207	-123.2223
+Cushman No. 2 Hydroelectric Power Plant	d	47.3833	-123.181
+Eagle Ranger Station	d	47.9722	-123.8632
+Elkhorn Guard Station	d	47.8732	-123.4696
+Graves Creek Ranger Station	d	47.571	-123.5793
+Kestner Homestead	d	47.5108	-123.819
+North Fork Quinault Ranger Station	d	47.5758	-123.6484
+Olympus Guard Station	d	47.8784	-123.7656
+Schafer State Park	d	47.0997	-123.4696
+Botten Cabin	b	47.7638	-123.4557
+Canyon Creek Shelter	b	47.0522	-123.8059
+Dodger Point Fire Lookout	t	47.8745	-123.5095
+Elk Lick Lodge	b	47.8571	-123.4703
+Enchanted Valley Chalet	b	47.675	-123.3905
+Goldsborough Creek Bridge	t	47.2093	-123.1006
+Happy Four Shelter	b	47.8682	-123.8294
+Hayes River Fire Cache	t	47.8094	-123.4539
+High Steel Bridge	t	47.3678	-123.2801
+Humes Ranch Cabin	b	47.9479	-123.5455
+Humes Ranch Cabin	b	47.9497	-123.5469
+Hyak Shelter	b	47.9241	-123.972
+Lake Quinault Lodge	b	47.4669	-123.8484
+Malaney, O'Neill House	b	47.2525	-123.0168
+Mason County Courthouse	b	47.2158	-123.1039
+Michael's Cabin	b	47.9532	-123.5542
+North Fork Sol Duc Shelter	b	47.9988	-123.763
+North Hamma Hamma River Bridge	t	47.5395	-123.0438
+Old McCleary Hotel	b	47.0623	-123.2698
+Ole Mickelson Cabin	b	47.4646	-123.8545
+Pelton Creek Shelter	b	47.7022	-123.7648
+Shelton Public Library and Town Hall	b	47.2131	-123.1043
+Simpson Logging Company Locomotive No. 7 and Peninsular Railway Caboose No. 700	t	47.2129	-123.1021
+South Hamma Hamma River Bridge	t	47.5363	-123.0425
+Three Forks Shelter	b	47.9154	-123.2469
+Vance Creek Bridge	t	47.3348	-123.3207

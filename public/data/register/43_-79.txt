@@ -1,0 +1,89 @@
+Cobblestone Historic District	D	43.2875	-78.1893
+Ascension Roman Catholic Church Complex	d	43.0333	-78.8753
+Bacon, Harding Farm	d	43.2747	-78.1886
+Batavia Veterans Administration Hospital	d	43.0136	-78.1976
+Childs Historic District	d	43.2859	-78.1933
+Fancher World War II Memorial	d	43.244	-78.0915
+Forsyth-Warren Farm	d	43.2152	-78.7556
+High and Locust Streets Historic District	d	43.1644	-78.6856
+Lockport Industrial District	d	43.1741	-78.6922
+Lowertown Historic District	d	43.181	-78.6756
+Main Street Historic District	d	43.2198	-78.3871
+Mt. Albion Cemetery	d	43.2403	-78.1545
+North Main, Bank Streets Historic District	d	43.2502	-78.1924
+Orleans County Courthouse Historic District	d	43.2458	-78.1928
+Sweeney Estate Historic District	d	43.0286	-78.8673
+Thirty Mile Point Light	d	43.3748	-78.4861
+Allan Herschell Carousel Factory	b	43.03	-78.873
+Amzi Bradley Farmstead	b	43.2745	-78.523
+Benjamin C. Moore Mill	b	43.1708	-78.6925
+Bewley Building	b	43.1708	-78.6904
+Boxwood Cemetery	s	43.2343	-78.3961
+Carnegie Library	b	43.0265	-78.869
+Clarendon Stone Store	b	43.1959	-78.0645
+Cobblestone Inn	b	43.2743	-78.3331
+Col. William M. and Nancy Ralston Bond House	b	43.1713	-78.6986
+Cold Springs Cemetery	s	43.183	-78.6558
+Conkey House	b	43.1621	-78.6691
+Constant Riley W. Bixby House	b	43.2573	-78.4933
+Crowley Chase Keep House	b	43.166	-78.6848
+DAY PECKINPAUGH, (canal motorship)	t	43.165	-78.7033
+District #10 Schoolhouse	b	43.2816	-78.4885
+Dole House	b	43.1698	-78.6974
+First Baptist Church	b	43.2865	-78.7079
+Gaines District No. 2 Cobblestone Schoolhouse	b	43.2571	-78.2239
+Gibbs House	b	43.1714	-78.698
+Gifford-Walker Farm	b	43.129	-78.0145
+Harrington Colbblestone Farmhouse and Barn Complex	b	43.249	-78.5255
+Harrison Radiator Corporation Factory	b	43.1692	-78.6876
+Hillside Cemetery	s	43.2184	-78.0288
+Hopkins House	b	43.1776	-78.6938
+House at 8 Berkley Drive	b	43.1575	-78.6877
+Hubbard Chase Williams House	b	43.166	-78.6831
+J. Eshelman and Company Store	b	43.0107	-78.6374
+Jackson Blood Cobblestone House	b	43.3169	-78.3888
+Johann Williams Farm	b	43.0915	-78.9429
+Kibler High School	b	43.0117	-78.881
+Maloney House	b	43.1726	-78.7036
+Medina Armory	b	43.2221	-78.392
+Merchant Bacon Moss House	b	43.1681	-78.6943
+Millville Cemetery	s	43.1899	-78.324
+Morse Cobblestone Farmhouse	b	43.2805	-78.7985
+Mount Pleasant	b	43.0128	-78.343
+Nathan, Jr. Comstock House	b	43.1908	-78.6791
+Newton, Philo Cobblestone House	b	43.2236	-78.5343
+Niagara County Courthouse and County Clerk's Office	b	43.1694	-78.7006
+North Bergen Presbyterian Church	b	43.123	-78.0151
+North Ridge United Methodist Church	b	43.2123	-78.8276
+Oakfield High School	b	43.0656	-78.2691
+Odd Fellows Hall	b	43.2254	-78.0244
+Payjack Chevrolet Building	b	43.2245	-78.3877
+Payne Avenue High School	b	43.0405	-78.872
+Peter D. Walter House	b	43.1713	-78.698
+Pound-Hitchens House	b	43.1531	-78.7087
+Rich, Twinn Octagon House	b	43.0221	-78.4954
+Riviera Theatre	b	43.0239	-78.877
+Servoss House	b	43.2189	-78.4308
+Skinner, Tinkham House	b	43.1865	-78.1946
+Spillman Motor Company Complex Herschell The	b	43.0252	-78.8736
+Stevens-Sommerfeldt House	b	43.1472	-78.0687
+Stickney House	b	43.1724	-78.6923
+T.O. Castle and Son General Store	b	43.2076	-78.325
+The Dick Block	b	43.0256	-78.8777
+Thomas Oliver House	b	43.1656	-78.6754
+Tonawanda (25th Separate Company) Armory	b	43.0442	-78.8725
+Tousley, Church House	b	43.2527	-78.1932
+Town of Niagara District School No. 2	b	43.1216	-78.9506
+US Post Office, Akron	b	43.021	-78.4737
+US Post Office, Albion	b	43.0202	-78.498
+US Post Office, Lockport	b	43.1711	-78.6881
+US Post Office, Medina	b	43.2205	-78.3884
+US Post Office, Middleport	b	43.2113	-78.4767
+US Post Office, North Tonawanda	b	43.0247	-78.8728
+US Post Office, Tonawanda	b	43.0169	-78.8794
+Union Station	b	43.1739	-78.6853
+Van Horn Mansion	b	43.3138	-78.714
+Watson House	b	43.1799	-78.7018
+White, Pound House	b	43.1663	-78.6918
+William Taylor House	b	43.2078	-78.4759
+William V. N. Barlow House	b	43.2396	-78.1964

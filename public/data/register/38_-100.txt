@@ -1,0 +1,40 @@
+Fort Larned National Historic Site	D	38.1667	-99.222
+Brungardt-Dreiling Farmstead	d	38.8587	-99.1388
+Chestnut Street Historic District	d	38.8721	-99.3309
+Justus Bissing, Jr. Historic District	d	38.8756	-99.3369
+Babbitt, Doerr House	b	38.1782	-99.1034
+Chestnut Street Historic District	b	38.8738	-99.3408
+Coon Creek Crossing on the Santa Fe Trail (Wet Route)	s	38.0646	-99.261
+Drees House	b	38.8783	-99.3259
+Ellis Congregational Church	b	38.9405	-99.5607
+First Presbyterian Church	b	38.871	-99.331
+Fort Fletcher Stone Arch Bridge	t	38.7981	-99.0778
+Fort Hays	b	38.8634	-99.3333
+Gallagher House	b	38.8783	-99.3464
+George Grant Villa	b	38.9841	-99.1084
+Henry Tilley House	b	38.6369	-99.9328
+Hodgeman County Courthouse	b	38.0842	-99.8929
+J.A. Mermis House	b	38.8761	-99.3322
+JG Edwards Building	b	38.1792	-99.098
+Lion Block	b	38.4541	-99.9076
+Lone Star School, District 64	b	38.5233	-99.2218
+Memorial City Hall	b	38.9383	-99.56
+Merchants Bank of Ellis	b	38.9336	-99.5579
+Miller Farmstead	b	38.5383	-99.2327
+Ness County Bank	b	38.4541	-99.9057
+Ness County Bridge FS-450	t	38.2907	-99.7384
+Ooten House	b	38.1893	-99.1042
+Papes Barn	b	38.8107	-99.5569
+Patterson House	b	38.1814	-99.1094
+Pawnee River Tributary Bridge	t	38.3225	-99.6955
+Phillip Hardware Store	b	38.8711	-99.3314
+Rush County Courthouse	b	38.5301	-99.3113
+Sand Creek Tributary Stone Arch Bridge	t	38.5618	-99.3474
+St. Fidelis Catholic Church	b	38.8565	-99.1507
+St. Joseph's Church and Parochial School	b	38.8746	-99.3324
+T. S. Haun House	b	38.0834	-99.8968
+Township Line Bridge	t	38.2051	-99.4602
+Walnut Creek Tributary Bridge	t	38.6967	-99.0418
+Walter P. Chrysler House	b	38.9366	-99.5607
+Washington Grade School	b	38.867	-99.3345
+Wilcox School, District 29	b	38.7982	-99.893

@@ -1,0 +1,4 @@
+John Osterman Gas Station	b	35.5288	-113.4259
+Kingman Army Air Forces Flexible Gunnery School Radio Tower	t	35.2587	-113.9445
+Peach Springs Trading Post	b	35.5289	-113.4277
+Schoolhouse at Truxton Canyon Training School	b	35.3867	-113.6609

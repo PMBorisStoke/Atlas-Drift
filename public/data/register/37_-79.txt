@@ -1,0 +1,166 @@
+Bremo Plantation	D	37.7306	-78.3281
+Robert Russa Moton High School	B	37.2915	-78.3974
+Sayler's Creek Battlefield	S	37.3259	-78.2393
+Appomattox Court House National Historical Park	d	37.3837	-78.7958
+Appomattox Historic District	d	37.354	-78.829
+Batesville Historic District	d	37.9962	-78.7228
+Bear Creek Lake State Park	d	37.5313	-78.2717
+Belvidere	d	37.8168	-78.006
+Blackstone Historic District	d	37.0759	-78.003
+Brookneal Historic District	d	37.0476	-78.939
+Buckingham Courthouse Historic District	d	37.5532	-78.5485
+Buckingham Female Collegiate Institute Historic District	d	37.5832	-78.3736
+Cartersville Historic District	d	37.6676	-78.09
+Charlotte Court House Historic District	d	37.0581	-78.6434
+Covesville Historic District	d	37.8883	-78.7266
+Crewe Commercial Historic District	d	37.1754	-78.1261
+Cumberland Court House Historic District	d	37.4982	-78.2446
+Farmville Historic District	d	37.3025	-78.3972
+Fluvanna County Courthouse Historic District	d	37.8623	-78.2655
+Four Locust Farm	d	37.0706	-78.4792
+Hampden-Sydney College Historic District	d	37.2435	-78.4584
+Harris Farm	d	37.9635	-78.3808
+High Bridge	d	37.3146	-78.3199
+Holiday Lake 4-H Educational Center	d	37.3909	-78.6398
+Holliday Lake State Park	d	37.3988	-78.6392
+Hyde Park	d	37.125	-78.1675
+Inverness	d	37.1794	-78.1865
+Keysville Historic District	d	37.0403	-78.4871
+Lovingston Historic District	d	37.7648	-78.8659
+Muddy Creek Mill	d	37.649	-78.0832
+Norwood-Wingina Rural Historic District	d	37.6429	-78.7804
+Riverside Farm	d	37.7482	-78.9832
+Robert Russa Moton Boyhood Home	d	37.3203	-78.2605
+Rock Cliff	d	37.6516	-78.7444
+Schuyler Historic District	d	37.7898	-78.7043
+Scottsville Historic District	d	37.8004	-78.4955
+Scottsville Historic District	d	37.8003	-78.4911
+Scottsville Tire Cord Plant	d	37.7956	-78.5011
+Shipman Historic District	d	37.724	-78.8439
+South Rockfish Valley Rural Historic District	d	37.9016	-78.8888
+Southern Albemarle Rural Historic District	d	37.8949	-78.524
+Twin Lakes State Park	d	37.1767	-78.2763
+Alexander Hill Baptist Church	b	37.6557	-78.6138
+Ampthill	b	37.6955	-78.1009
+Appomatix River Bridge	t	37.3839	-78.7891
+Arrowhead	b	37.6423	-78.7499
+Arrowhead	b	37.9805	-78.5943
+Bechelbronn	b	37.0729	-78.1751
+Bellair	b	37.8885	-78.5217
+Bentivar	b	37.2722	-78.4614
+Blenheim	b	37.2209	-78.9517
+Blenheim	b	37.931	-78.4898
+Blenheim	b	37.2267	-78.9534
+Blenheim	b	37.5138	-78.0841
+Bolling Island	b	37.6566	-78.0492
+Bon Aire	b	37.6811	-78.7197
+Bremo Slave Chapel	b	37.7172	-78.2971
+Briery Church	b	37.0898	-78.4787
+Bryn Arvon and Gwyn Arvon	b	37.6903	-78.3511
+Buckingham Training School	b	37.5371	-78.4628
+Buffalo Presbyterian Church	b	37.2406	-78.6008
+Burke's Tavern	b	37.1954	-78.238
+Cartersville Bridge	t	37.6702	-78.087
+Carver-Price School	b	37.361	-78.8259
+Cat Rock Sluice of the Roanoke Navigation	s	37.0432	-78.9602
+Charles Irving Thornton Tombstone	o	37.4927	-78.3132
+Charlotte County Courthouse	b	37.0559	-78.6374
+Chellowe	b	37.4852	-78.4146
+Christ Church Glendower	b	37.8537	-78.5335
+Cliffside	b	37.8034	-78.4995
+Clifton	b	37.6755	-78.1294
+Cocke's Mill House and Mill Site	b	37.9082	-78.6165
+Cove Presbyterian Church	b	37.8771	-78.7147
+Crossroads Tavern	b	37.9574	-78.6605
+Cumberland County Courthouse	b	37.4971	-78.2448
+Debtor's Prison	b	37.229	-78.4429
+Edge Hill	b	37.5041	-78.9244
+Edgemont	b	37.905	-78.6151
+Edgewood	b	37.6887	-78.7078
+Elk Hill	b	37.8766	-78.9088
+Elk Hill	b	37.7168	-78.0853
+Esmont	b	37.8436	-78.6062
+Estouteville	b	37.8839	-78.5716
+Falkland	b	37.131	-78.4085
+Farmer House	b	37.2862	-78.156
+First Baptist Church	b	37.3028	-78.3927
+French's Tavern	b	37.4937	-78.0834
+Geddes	b	37.6659	-78.9874
+Gilliam-Irving Farm	b	37.291	-78.6603
+Glen Arvon	b	37.707	-78.2428
+Glen Burnie	b	37.8674	-78.2571
+Grace Church	b	37.4835	-78.3287
+Gravel Hill	b	37.037	-78.7448
+Greenfield	b	37.0695	-78.5832
+Guerrant House	b	37.7287	-78.3911
+Guthrie Hall	b	37.8505	-78.6102
+Hamilton High School	b	37.6584	-78.1272
+Haw Branch	b	37.4111	-78.0213
+High Meadows	b	37.8095	-78.4988
+Highland	b	37.9803	-78.4548
+Howard's Neck Plantation	b	37.681	-78.0877
+Ingleside	b	37.3695	-78.1606
+Keysville Railroad Station	b	37.0395	-78.4852
+Laughton	b	37.8967	-78.1121
+Limestone	b	37.9882	-78.3573
+Longwood House	b	37.2919	-78.3796
+Lovingston High School	b	37.7504	-78.8799
+Major James Woods House	b	37.8922	-78.8674
+Maple Roads	b	37.0638	-78.5216
+Melrose	b	37.7392	-78.3621
+Mill Hill	b	37.8792	-78.9245
+Millbrook	b	37.1	-78.1315
+Mitchell's Brick House Tavern	b	37.719	-78.9124
+Montezuma	b	37.6486	-78.801
+Monticola	b	37.7426	-78.647
+Morven	b	37.9655	-78.476
+Morven	b	37.6593	-78.0988
+Mosby Tavern	b	37.5651	-78.0373
+Mount Ida	b	37.8508	-78.4917
+Mount Walla	b	37.8006	-78.4917
+Mountain Grove	b	37.8358	-78.6438
+Mountain Hall	b	37.2092	-78.0919
+Mountain View Farm	b	37.643	-78.9858
+Mt. Torry Furnace	t	37.9455	-78.9644
+Needham	b	37.3225	-78.3849
+Nelson County Courthouse	b	37.7598	-78.8579
+Nottoway County Courthouse	b	37.1281	-78.0798
+Oak Hill	b	37.4946	-78.313
+Oak Ridge Railroad Overpass	t	37.7032	-78.8708
+Oakridge	b	37.0853	-78.0897
+Old Prince Edward County Clerk's Office	b	37.2289	-78.4422
+Perry Hill	b	37.5643	-78.6321
+Peter Francisco House	b	37.4862	-78.3673
+Pine Grove Elementary School	b	37.5628	-78.1332
+Pine Knot	b	37.8508	-78.523
+Plain Dealing	b	37.8609	-78.5313
+Pleasant Grove	b	37.8744	-78.2918
+Point of Fork Plantation	b	37.7538	-78.177
+Red Hill	b	37.0321	-78.8953
+Redlands	b	37.921	-78.5261
+Rivanna Farm	b	37.7358	-78.2078
+River Bluff	b	37.88	-78.9091
+Ryan Hall Elementary School	b	37.7226	-78.852
+Seay's Chapel Methodist Church	b	37.7448	-78.3607
+Second Union School	b	37.7647	-78.0525
+Soldier's Joy	b	37.6417	-78.7319
+Somerset	b	37.5503	-78.087
+Stanton Family Cemetery	s	37.6564	-78.3946
+Sunny Bank	b	37.9207	-78.6464
+Sunnyfields	b	37.9932	-78.4529
+The Anchorage	b	37.9744	-78.6162
+The Oaks	b	37.8761	-78.083
+The Rectory	b	37.857	-78.5344
+Tinsley Tavern	b	37.7628	-78.0988
+Trenton	b	37.5297	-78.2847
+Tusculum	b	37.6364	-78.9972
+WSVS Radio Station	b	37.1959	-78.1673
+Walker House	b	37.7709	-78.5591
+Watkins House	b	37.0748	-78.5063
+West Cote	b	37.7346	-78.6519
+Western View	b	37.7352	-78.3554
+Westview	b	37.0282	-78.8631
+Wintergreen County Store	b	37.885	-78.8988
+Woodfork	b	37.1025	-78.6647
+Woodside	b	37.5491	-78.549
+Worsham High School	b	37.2305	-78.4468

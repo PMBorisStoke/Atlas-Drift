@@ -1,0 +1,837 @@
+Aubrey R. Watzek House	B	45.5153	-122.7283
+Pioneer Courthouse	B	45.5187	-122.6783
+Portland Skidmore/Old Town Historic District	D	45.5224	-122.6724
+Alphabet Historic District	d	45.5274	-122.6936
+Aurora Colony Historic District	d	45.2336	-122.7596
+Basalt Cobblestone Quarries District	d	45.8432	-122.7613
+Beaverton Downtown Historic District	d	45.4873	-122.8051
+Camp Namanu	d	45.4503	-122.2316
+Canemah Historic District	d	45.3466	-122.6232
+Clark County Poor Farm, Southwestern Washington Experiment Station	d	45.6784	-122.6499
+East Portland Grand Avenue Historic District	d	45.519	-122.6606
+East Portland Grand Avenue Historic District	d	45.5189	-122.6605
+Eastmoreland Historic District	d	45.4745	-122.6339
+Halprin Open Space Sequence	d	45.5127	-122.6801
+Irvington Historic District	d	45.5408	-122.641
+John and Magdalena Davis Farm	d	45.2564	-122.5903
+Kenton Commercial Historic District	d	45.5827	-122.6867
+King's Hill Historic District	d	45.5216	-122.6981
+Ladd's Addition Historic District	d	45.5093	-122.6502
+Laurelhurst Historic District	d	45.525	-122.6261
+Lewisville Park	d	45.819	-122.54
+Lone Fir Cemetery	d	45.5183	-122.6416
+Mount Tabor Park	d	45.512	-122.5961
+Mount Tabor Park Reservoirs Historic District	d	45.5117	-122.5962
+Oak Hills Historic District	d	45.5407	-122.832
+Officers Row, Fort Vancouver Barracks	d	45.6283	-122.6607
+Peacock Lane Historic District	d	45.5177	-122.6217
+Portland New Chinatown, Japantown Historic District	d	45.5253	-122.6746
+Portland Thirteenth Avenue Historic District	d	45.527	-122.6872
+Portland Yamhill Historic District	d	45.5172	-122.6738
+Portland Zoo Railway Historic District	d	45.5119	-122.7093
+Rocky Butte Scenic Drive Historic District	d	45.5447	-122.572
+Silverton Commercial Historic District	d	45.0052	-122.7832
+South Park Blocks	d	45.5136	-122.684
+South Portland Historic District	d	45.5011	-122.6787
+St. Helens Downtown Historic District	d	45.8646	-122.7997
+St. Paul Historic District	d	45.2108	-122.9772
+Terwilliger Parkway	d	45.495	-122.6846
+Vancouver National Historic Reserve Historic District	d	45.6245	-122.6649
+Washington Park Reservoirs Historic District	d	45.5195	-122.7033
+Washington School for the Blind	d	45.6399	-122.6473
+Willamette Falls Neighborhood Historic District	d	45.3427	-122.655
+Willamette National Cemetery	d	45.4599	-122.534
+99W Drive-in Theatre	s	45.3048	-122.948
+A. G. Long House	b	45.5118	-122.6937
+A. H. Maegly House	b	45.5221	-122.7063
+Abraham Tichner House	b	45.5208	-122.7067
+Adam and Johanna Feldman House	b	45.4668	-122.7674
+Alan and Barbara Goldsmith House	b	45.5026	-122.716
+Albany Quadrangle	b	45.4517	-122.6682
+Albers Brothers Milling Company	b	45.5312	-122.6759
+Albert H. Tanner House	b	45.5282	-122.6976
+Albert and Letha Green House and Barn	b	45.8091	-122.5479
+Albertina Kerr Nursery	b	45.5261	-122.6432
+Alco Apartments	b	45.5238	-122.6114
+Alderway Building	b	45.5203	-122.6793
+Alexander B. and Anna Balch Hamilton House	b	45.5348	-122.7076
+Alexander D. McDougall House	b	45.5397	-122.721
+Alexander and Cornelia Lewthwaite House	b	45.5168	-122.6965
+Alfred C. and Nettie Ruby House	b	45.5251	-122.6233
+Alfred H. and Mary E. Smith House	b	45.5068	-122.6991
+Alfred J. and Georgia A. Armstrong House	b	45.5558	-122.6603
+Alfred Webb Investment Properties	b	45.5164	-122.6501
+Alice Druhot House	b	45.5147	-122.6949
+Alice Henderson Strong House	b	45.5118	-122.701
+Aloha Farmhouse	b	45.512	-122.879
+Ambassador Apartments	b	45.5156	-122.6806
+Amboy United Brethren Church	b	45.9121	-122.4544
+American Apartment Building	b	45.5287	-122.6944
+American Can Company Complex	b	45.5383	-122.7062
+Anderson, Beletski Prune Farm	b	45.7169	-122.7134
+Andreas Graf House	b	45.5106	-122.2076
+Andrew J. and Anna B. Johnston Farmstead	b	45.3448	-122.423
+Andrew Jackson and Sarah Jane Masters House	b	45.4888	-122.8896
+Andrew P. Wilson House	b	45.4422	-122.6344
+Anna Lewis Mann Old People's Home	b	45.5304	-122.6312
+Annand, Loomis House	b	45.5146	-122.697
+Arleta Branch Library	b	45.4905	-122.5971
+Arlington Club	b	45.5178	-122.6819
+Arminius Hotel	b	45.5201	-122.6829
+Arndt Prune Dryer	b	45.7788	-122.6933
+Arnold-Park Log Home	b	45.4391	-122.6861
+Arthur Champlin Spencer and Margaret Fenton Spencer House	b	45.5106	-122.6965
+Arthur H. Devers House	b	45.531	-122.6949
+Auditorium and Music Hall	b	45.5166	-122.6757
+August Olson House	b	45.5406	-122.6508
+Augustus Fanno Farmhouse	b	45.4585	-122.7934
+Auto Freight Transport Building of Oregon and Washington	b	45.5155	-122.6662
+Auto Rest Garage	b	45.5181	-122.6833
+Ayer-Shea House	b	45.5286	-122.6897
+Bagdad Theatre	b	45.5116	-122.6255
+Balch Gulch Bridge	t	45.5356	-122.7126
+Balfour, Gutherie Building	b	45.5224	-122.6788
+Ball, Ehrman House	b	45.5105	-122.6993
+Ballou & Wright Company Building	b	45.5255	-122.6824
+Bank of California Building	b	45.5212	-122.6771
+Bank of Woodburn	b	45.1417	-122.8577
+Barber Block	b	45.5188	-122.6601
+Barnhart, Wright House	b	45.542	-122.6465
+Baruh, Zell House	b	45.5014	-122.7095
+Bates-Seller House	b	45.5257	-122.7003
+Bay E, West Ankeny Car Barns	b	45.5232	-122.6381
+Beatrice Morrow and E.D. Cannady House	b	45.5408	-122.6389
+Bedell Building	b	45.5198	-122.6778
+Bell Station Store	b	45.4557	-122.5926
+Belle Ainsworth Jenkins Estate	b	45.4609	-122.8911
+Belle Court Apartments	b	45.5239	-122.691
+Benson Hotel	b	45.5308	-122.6785
+Bernard and Emma Goldsmith House	b	45.5335	-122.7011
+Bertha M. and Marie A. Green House	b	45.5083	-122.7031
+Beth Israel School	b	45.5181	-122.6865
+Biltmore Apartments	b	45.5262	-122.6926
+Bishop's House	b	45.5202	-122.6739
+Bishopcroft of the Episcopal Diocese of Oregon	b	45.5094	-122.6977
+Blaine Smith House	b	45.5167	-122.6091
+Blake McFall Company Building	b	45.5224	-122.6632
+Bohnsen Cottages	b	45.5096	-122.6986
+Boschke, Boyd House	b	45.5394	-122.6431
+Bretnor Apartments	b	45.5297	-122.6927
+Brick House Beautiful	b	45.5251	-122.622
+Broadway Bridge	t	45.532	-122.6746
+Broadway Building	b	45.5194	-122.6797
+Broadway Hotel	b	45.5232	-122.6771
+Brown Apartments	b	45.5204	-122.6867
+Buck Apartment Building	b	45.5258	-122.6945
+Buckler-Henry House	b	45.5038	-122.642
+Buena Vista Social Clubhouse	b	45.3606	-122.5933
+Burke-Clark House	b	45.5296	-122.7049
+Burkes-Belluschi House	b	45.5282	-122.7093
+Burnside Bridge	t	45.5231	-122.6673
+Burrell Heights Apartments	b	45.5114	-122.6357
+Buyers Building	b	45.519	-122.6753
+Bybee-Howell House	b	45.6414	-122.8187
+C. A. Landenberger House	b	45.5266	-122.6894
+C. D. Johnson House	b	45.5296	-122.7042
+C. Hunt and Gertrude McClintock Lewis House	b	45.4408	-122.6533
+C. K. Henry Building	b	45.5211	-122.6753
+C. S. "Sam" Jackson Log House	b	45.3888	-122.4997
+C.J. Livingston House	b	45.5265	-122.7055
+Cake Nicolai Olson House	b	45.5365	-122.6464
+Calumet Hotel	b	45.5197	-122.6802
+Calvary Lutheran Church & Parsonage	b	45.0046	-122.7804
+Calvary Presbyterian Church	b	45.515	-122.6857
+Cameo Theatre	b	45.3001	-122.9767
+Campbell Court Hotel	b	45.4131	-122.8114
+Campbell Hotel	b	45.5266	-122.6977
+Campbell Townhouses	b	45.5281	-122.6887
+Capt. George Raabe House	b	45.5148	-122.6501
+Capt. Herbert Holman House	b	45.5321	-122.7001
+Capt. John C. Ainsworth House	b	45.3287	-122.6045
+Cardwell, Parrish House	b	45.4698	-122.6742
+Cardwell-Holman House	b	45.5285	-122.7028
+Carl C. Jantzen Estate	b	45.3424	-122.6875
+Caroline W. and M. Louise Flanders House	b	45.5048	-122.7024
+Casper Zorn Farmhouse	b	45.2453	-122.8861
+Catherine White House	b	45.512	-122.6908
+Cedar Creek Grist Mill	b	45.938	-122.5827
+Central Building, Public Library	b	45.5191	-122.6832
+Champoeg Cemetery	s	45.2389	-122.8762
+Charles C. Babcock House	b	45.3603	-122.6005
+Charles Crook House	b	45.5673	-122.6671
+Charles David Latourette House	b	45.356	-122.6082
+Charles E. Johnson Building	b	45.541	-122.6602
+Charles F. Adams House	b	45.5257	-122.6995
+Charles F. Berg Building	b	45.5197	-122.6796
+Charles Hunter Hamlin House	b	45.4869	-122.3734
+Charles J. and Elsa Schnabel House	b	45.5212	-122.6997
+Charles K. Spaulding House	b	45.3019	-122.9718
+Charles O. Sigglin Flats	b	45.5178	-122.6498
+Charles O. and Carie C. Blakely House	b	45.5209	-122.6432
+Charles Piggott House	b	45.5063	-122.6873
+Charles Piper Building	b	45.5117	-122.6226
+Charles Shorey House	b	45.5224	-122.9752
+Charles and Fae Olson House	b	45.4914	-122.4336
+Chemawa Indian School Site	s	45.0018	-122.9954
+Christine Becker House	b	45.5324	-122.7029
+Chumasero, Smith House	b	45.6305	-122.6741
+Clara and Samuel B. Weinstein House	b	45.4037	-122.7087
+Clarence E. Francis House	b	45.452	-122.6505
+Clarence H. Jones House	b	45.522	-122.6465
+Clarissa McKeyes Inman House	b	45.5289	-122.7109
+Clark County Courthouse	b	45.6303	-122.6776
+Clarke, Mossman House	b	45.537	-122.7111
+Claude Hayes Miller House	b	45.4755	-122.5289
+Clovelly Garden Apartments	b	45.5679	-122.6617
+Clyde Hotel	b	45.5223	-122.6825
+Cohn, Sichel House	b	45.5286	-122.6969
+Coleman, Scott House	b	45.5376	-122.649
+Commodore Hotel	b	45.5218	-122.6883
+Concord Building	b	45.5198	-122.6737
+Cora Bryant Wheeler House	b	45.5146	-122.6983
+Corbett Brothers Auto Storage Garage	b	45.5223	-122.6774
+Corkish Apartments	b	45.5031	-122.6793
+Cornelius Hotel	b	45.5187	-122.6818
+Costanzo Family House	b	45.5044	-122.6857
+Cotillion Hall	b	45.5226	-122.6847
+Couch Family Investment Development	b	45.5281	-122.6891
+Covington House	b	45.6527	-122.6666
+Cox-Williams House	b	45.8621	-122.797
+Cumberland Apartments	b	45.5149	-122.6837
+Damascus School	b	45.416	-122.4588
+Daniel Albright Farm	b	45.0696	-122.6596
+Daniel C. and Katie A. McDonald House	b	45.5234	-122.6349
+Daniel J. Malarkey House	b	45.5074	-122.7026
+Darcelle XV	b	45.5248	-122.6731
+David Campbell Memorial	o	45.5229	-122.6901
+David Cole House	b	45.5824	-122.6826
+David T. and Nan Wood Honeyman House	b	45.5173	-122.6978
+David and Marianne Ott House	b	45.4825	-122.4048
+Davis Block	b	45.5412	-122.6748
+Day Building	b	45.5254	-122.6936
+Dayton Apartment Building	b	45.5254	-122.6936
+DeWitt Clinton Latourette House	b	45.3571	-122.6002
+Dean’s Beauty Salon and Barber Shop	b	45.5367	-122.6633
+Del Rey Apartments	b	45.527	-122.6397
+Digman, Zidell House	b	45.5205	-122.7116
+Donald and Ruth McGraw House	b	45.4394	-122.6598
+Doriot, Rider Log House	b	45.4131	-122.8114
+Douglas Building	b	45.5123	-122.628
+Dr. A. E. and Phila Jane Rockey House	b	45.4506	-122.6605
+Dr. A. S. Nichols House	b	45.5129	-122.6974
+Dr. Charles G. and Lucinda McBride Caples Farmstead	b	45.8904	-122.8085
+Dr. Edward and Anne McLean House	b	45.3643	-122.6072
+Dr. Forbes Barclay House	b	45.3575	-122.6055
+Dr. Frank B. Kistner House	b	45.5023	-122.7329
+Dr. Harry M. Hendershott House	b	45.5289	-122.707
+Dr. Henry J. Minthorn House (Herbert Hoover House)	b	45.2996	-122.9688
+Dr. Herbert H. Hughes House	b	45.4974	-122.4446
+Dr. Herbert S. Nichols House	b	45.5134	-122.6971
+Dr. Homer H. Harris House	b	45.4945	-122.7004
+Dr. J. J. Rosenberg House	b	45.5155	-122.6975
+Dr. James Rosenfeld House	b	45.5116	-122.6991
+Dr. John D. Marshall Building	b	45.54	-122.6669
+Dr. K. A. J. and Cora Mackenzie House	b	45.5272	-122.6926
+Dr. Leo Ricen House	b	45.5317	-122.7054
+Dr. Noble Wiley Jones House	b	45.5185	-122.6971
+Dr. Walter Black House	b	45.4008	-122.6721
+Durham, Jacobs House	b	45.5209	-122.6952
+E. J. O'Donnell House	b	45.5042	-122.7348
+East Portland Branch, Public Library of Multnomah County	b	45.5177	-122.6542
+Eastman-Shaver House	b	45.5258	-122.705
+Edward D. Dupont House	b	45.5132	-122.6303
+Edward D. Kingsley House	b	45.5119	-122.6998
+Edward H. and Bertha R. Keller House	b	45.5497	-122.6351
+Edward Schulmerich House	b	45.5223	-122.9805
+Electric Building	b	45.5201	-122.6788
+Elizabeth B. Gowanlock House	b	45.5168	-122.6363
+Elizabeth Clark House	b	45.3568	-122.6031
+Elizabeth Ducey House	b	45.5307	-122.7074
+Elks Building	b	45.6289	-122.6721
+Elks Temple	b	45.5207	-122.6826
+Elliott House	b	45.5619	-122.688
+Elliott R. Corbett House	b	45.4336	-122.662
+Elm Street Apartments	b	45.508	-122.6976
+Elmer and Linnie Miller House	b	45.5392	-122.6644
+Emanuel and Christina Anderson House	b	45.4862	-122.4171
+Emerson Apartments	b	45.5617	-122.6667
+Enterprise Planing Mill	b	45.5157	-122.6656
+Envoy Apartment Building	b	45.5228	-122.6997
+Equitable Building	b	45.521	-122.6779
+Ernest G. Swigert House	b	45.5282	-122.7135
+Ernest Haycox Estate	b	45.5047	-122.725
+Erwin Charles Hackett House	b	45.3644	-122.5972
+Eugene Apartments	b	45.5254	-122.6932
+Eugenia Apartments	b	45.5139	-122.6517
+Evergreen Hotel	b	45.6251	-122.6719
+F. E. Bowman Apartments	b	45.5372	-122.6485
+F. M. Knight Building	b	45.5161	-122.6304
+Failing Office Building	b	45.5191	-122.677
+Fairmount Hotel	b	45.5365	-122.7047
+Fairview City Jail	b	45.5393	-122.4334
+Farrell Building	b	45.5874	-122.4062
+Fernwood Pioneer Cemetery	s	45.2948	-122.9604
+First Church of Christ, Scientist	b	45.5251	-122.6899
+First Congregational Church	b	45.5165	-122.6819
+First Congregational Church of Oregon City	b	45.3549	-122.6048
+First National Bank	b	45.5206	-122.6639
+First Presbyterian Church of Portland	b	45.5211	-122.6844
+First Regiment Armory Annex	b	45.5243	-122.6817
+First Unitarian Church of Portland	b	45.5185	-122.6856
+Flatiron Building	b	45.5228	-122.6838
+Fogelbo House	b	45.4566	-122.7668
+Fort Vancouver National Historic Site	s	45.6242	-122.6613
+Frances Building and Echo Theater	b	45.512	-122.626
+Francis Ermatinger House	b	45.3594	-122.6031
+Francis Marion Stokes Fourplex	b	45.5329	-122.6978
+Francis R. Chown House	b	45.5199	-122.6946
+Frank C. Barnes House	b	45.5471	-122.6274
+Frank C. Stettler House	b	45.5296	-122.7045
+Frank E. Dooly House	b	45.5291	-122.7049
+Frank J. and Maude Louise Cobbs Estate	b	45.5091	-122.7031
+Frank M. Warren House	b	45.5291	-122.7044
+Frank Silas Doernbecher House	b	45.5376	-122.6427
+Franklin Hotel	b	45.5225	-122.6851
+Franklin W. Farrer House	b	45.5154	-122.6366
+Fred E. Taylor House	b	45.5307	-122.7095
+Fred Harlow House	b	45.5381	-122.3825
+Fred O. Miller House	b	45.5391	-122.6415
+Fred Tunturi House	b	45.5599	-122.6629
+Fred Vonder Ahe House and Summer Kitchen	b	45.1427	-122.5804
+Frederick Ambruster Cottage	b	45.5376	-122.6604
+Frederick Bents House	b	45.2495	-122.8081
+Frederick Torgler Building	b	45.5408	-122.6748
+Frederick Turner Fourplex	b	45.5333	-122.6427
+Frederick and Grace Greenwood House	b	45.5217	-122.7065
+Fried-Durkheimer House	b	45.5075	-122.6852
+Frigidaire Building	b	45.5225	-122.6632
+Fruit and Flower Mission	b	45.5144	-122.6877
+G.G. Gerber Building	b	45.5245	-122.6819
+Gallon House Bridge	t	45.0321	-122.7981
+Gaston, Strong House	b	45.5201	-122.6953
+Gatehouse, Portland City Reservoir No. 2	b	45.4974	-122.6014
+Genoa Building	b	45.5163	-122.6362
+George Earle Chamberlain House	b	45.5376	-122.646
+George F. Heusner House	b	45.5254	-122.6927
+George H. Williams Townhouses	b	45.524	-122.6895
+George Lincoln Storey House	b	45.3533	-122.5935
+George P. Lent Investment Properties	b	45.5087	-122.6589
+George Pipes House	b	45.5098	-122.7017
+George Rogers House	b	45.413	-122.6627
+George W. and Hetty A. Bowers House	b	45.5257	-122.6445
+German Baptist Old People’s Home	b	45.5288	-122.5796
+Giesy, Failing House	b	45.5134	-122.6997
+Gilbert Building	b	45.5171	-122.6764
+Glenwood School	b	45.7182	-122.5831
+Golden West Hotel	b	45.5253	-122.6779
+Grace Kern House	b	45.5165	-122.6969
+Grand Central Public Market	b	45.5168	-122.6571
+Grand Stable Building and Adjacent Commercial Building	b	45.5197	-122.6737
+Gresham Carnegie Library	b	45.5005	-122.4304
+Groat, Gates House	b	45.5236	-122.6437
+Gustav Freiwald House	b	45.5359	-122.6501
+Gustave Bartman House	b	45.5094	-122.6536
+H. C. Wortman House	b	45.5203	-122.6985
+H. L. and Gretchen Hoyt Corbett House	b	45.4385	-122.6638
+H. Russell Albee House	b	45.5219	-122.6283
+H. and Company Liebes Building	b	45.5196	-122.6797
+H.C. Keck House, Mt. Olivet Parsonage	b	45.5392	-122.6652
+Hall, Chaney House	b	45.4488	-122.6467
+Hamilton Building	b	45.5192	-122.6752
+Hancock Street Fourplex	b	45.5363	-122.651
+Hanthorn Apartments	b	45.5175	-122.686
+Harlow Block	b	45.5264	-122.6781
+Harmon-Neils House	b	45.5292	-122.7051
+Harold Wass Ray House	b	45.5305	-122.9219
+Harrison Court Apartments	b	45.5109	-122.6817
+Harry A. and Ada Green House	b	45.5236	-122.6306
+Harry T. Nicolai House	b	45.5284	-122.7057
+Harvey Cross House	b	45.3576	-122.6043
+Hawthorne Bridge	t	45.5132	-122.6705
+Hazel Hall House	b	45.5239	-122.6972
+Heathman Hotel	b	45.5177	-122.6813
+Heintz, Albert, Oscar, and Linda, House	b	45.5082	-122.702
+Henry B. Dickson House	b	45.5378	-122.6442
+Henry B. Miller House	b	45.5403	-122.6445
+Henry C. Leutgert Building	b	45.5397	-122.6646
+Henry C. and Wilhemina Bruening House	b	45.566	-122.6672
+Henry E. Dosch House	b	45.4873	-122.7064
+Henry E. Dosch Investment Property	b	45.5254	-122.6895
+Henry Hahn House	b	45.5303	-122.7055
+Henry Heisen House	b	45.8248	-122.4937
+Henry Kuehle Investment Property	b	45.5211	-122.6536
+Henry M. Grant House	b	45.5357	-122.7138
+Henry Sensel Building	b	45.5116	-122.6271
+Herbert and Elizabeth Malarkey House	b	45.5093	-122.6962
+Herman Anthony Farm	b	45.2956	-122.6555
+Herman Vetter House	b	45.5145	-122.6034
+Heye H. and Eva Meyer Farmstead	b	45.721	-122.6201
+Hiberian Hall	b	45.5409	-122.6641
+Hidden Houses	b	45.6313	-122.6724
+Hill Hotel	b	45.5235	-122.6976
+Hiram A. Straight House	b	45.3746	-122.5836
+Historic City Hall	b	45.3601	-122.6109
+Hollywood Theatre	b	45.5356	-122.6206
+Holt-Saylor-Liberto House	b	45.4967	-122.6792
+Honeyman Hardware Company Building	b	45.5269	-122.6806
+Horace Baker Log Cabin	b	45.3902	-122.4965
+Horace L. Dibble House	b	45.1423	-122.5798
+Hotel Alder	b	45.5194	-122.6766
+Hotel Alma	b	45.5227	-122.6834
+House of Providence	b	45.6295	-122.668
+Howard's Gristmill	b	45.2246	-122.582
+Hryszko Brothers Building	b	45.5409	-122.6755
+Hulda Klager Lilac Gardens	b	45.8973	-122.7532
+Imbrie Farm	b	45.5491	-122.9005
+Imperial Garage	b	45.5216	-122.6746
+Imperial Hotel	b	45.5207	-122.6783
+International Harvester Company Warehouse	b	45.5151	-122.6651
+Ira F. Powers Building	b	45.5171	-122.6754
+Iron Workers' Cottage	b	45.4128	-122.6634
+Irving Street Bowman Apartments	b	45.5277	-122.6926
+Irvington Bowman Apartments	b	45.5362	-122.6494
+Irvington Tennis Club	b	45.5395	-122.6435
+Isaac Neuberger House	b	45.5271	-122.7105
+Isam White House	b	45.5251	-122.6924
+Italian Gardeners and Ranchers Association Market Building	b	45.5132	-122.6619
+J. C. Braly House	b	45.5312	-122.7096
+J. F. Watkins House	b	45.4808	-122.7605
+J. G. Edwards House	b	45.5091	-122.7048
+J. J. and Hazel Parker House	b	45.534	-122.7113
+J. K. Gill Company Building	b	45.5203	-122.6763
+J. O. Frye House	b	45.5215	-122.7121
+J. S. Bradley House	b	45.5119	-122.6981
+J.C. Penney Building	b	45.3001	-122.974
+J.H. Peterson Machine Shop	b	45.5354	-122.6882
+Jacob H. and Etna M. Cook House	b	45.517	-122.6053
+Jacob Kamm House	b	45.518	-122.6948
+Jacob Zimmerman House	b	45.5486	-122.4871
+Jacobs-Wilson House	b	45.5207	-122.5974
+Jacques and Amelia Reinhart House	b	45.4676	-122.6324
+James B. Stephens House	b	45.5095	-122.6538
+James C. and Mary A. Costello House	b	45.5376	-122.6446
+James E. Wheeler House	b	45.5086	-122.6955
+James Grant Watts House	b	45.7561	-122.8768
+James Hickey House	b	45.4742	-122.6337
+James Milne House	b	45.3535	-122.6089
+James S. Polhemus House	b	45.5215	-122.6494
+Jantzen Knitting Mills Company Building	b	45.5271	-122.6458
+Jeanne Manor Apartment Building	b	45.5145	-122.6842
+Jefferson Substation	b	45.5137	-122.6754
+Jennie Bramhall House	b	45.5602	-122.6631
+Jensen Investment Company Building	b	45.5406	-122.6611
+Jesse Edwards House	b	45.2975	-122.9725
+Jesse H. Settlemier House	b	45.1473	-122.8609
+Jessie M. Raymond House	b	45.5147	-122.6347
+Jewish Shelter Home	b	45.4931	-122.6764
+Jim Creek Bridge	t	45.9958	-122.5166
+Jim Pepper House	b	45.5486	-122.5514
+Johan Poulsen House	b	45.501	-122.66
+John A. and Hattie Mae Keating House	b	45.5097	-122.7021
+John A., Jr. Sprouse House	b	45.5294	-122.7086
+John D. Kennedy Elementary School	b	45.5644	-122.6301
+John Deere Plow Company Building	b	45.5173	-122.6635
+John E. G. Povey House	b	45.5372	-122.6521
+John Eben Young House	b	45.5219	-122.6952
+John F. and John H. Broetje House	b	45.4231	-122.6308
+John M. Wallace Fourplex	b	45.5156	-122.6261
+John M. and Elizabeth Bates House No. 1	b	45.5042	-122.6985
+John M. and Elizabeth Bates House No. 2	b	45.4034	-122.7229
+John M. and Elizabeth Bates House No. 3	b	45.4035	-122.7223
+John M. and Elizabeth Bates House No. 4	b	45.4044	-122.7181
+John Mock House	b	45.5757	-122.7123
+John P. and Mary Kiggins House	b	45.6295	-122.668
+John Palmer House	b	45.5548	-122.6751
+John Quincy Adams and Elizabeth Young House	b	45.5269	-122.8009
+John Roffler House	b	45.5906	-122.4056
+John Stanger House	b	45.6064	-122.5785
+John Stauffer House and Barn	b	45.1957	-122.7966
+John Sweek House	b	45.3844	-122.7648
+John T. Smith House	b	45.3033	-122.9723
+John V. G. Posey House	b	45.4365	-122.6573
+John Virginius and Annice Bennes House	b	45.5247	-122.7062
+John W. Tigard House	b	45.4146	-122.7832
+John Yeon Speculative House	b	45.577	-122.7077
+John and Carolena Heimuller Farmstead	b	45.755	-122.897
+John and Elizabeth Kinsman House	b	45.4003	-122.605
+John and Ellen Bowman House	b	45.5421	-122.6481
+John and Sarah Sheffield House	b	45.5185	-122.6181
+Jones Cash Store	b	45.5169	-122.6647
+Josef Jacobberger House	b	45.5126	-122.692
+Joseph Bergman House	b	45.5268	-122.6953
+Joseph Gaston House	b	45.5115	-122.6924
+Joseph Goodman House	b	45.5248	-122.6921
+Joseph Henry Moser Barn	b	45.0053	-122.7781
+Joseph Jacobberger Country House	b	45.499	-122.7344
+Joseph Kendall House	b	45.5025	-122.6225
+Joseph R. Bowles House	b	45.5131	-122.6965
+Joseph and Virginia Chambers Farmstead	b	45.3128	-122.9271
+Journal Building	b	45.5187	-122.6798
+Judge Charles Henry and Mary Bidwell Carey House	b	45.4491	-122.6591
+Judge Columbia Lancaster House	b	45.8632	-122.7491
+June D. Drake House	b	45.005	-122.7823
+Juniper House	b	45.522	-122.6453
+Kenton Hotel	b	45.5832	-122.6872
+Kiernan House	b	45.4816	-122.6914
+Kiggins Theater	b	45.6293	-122.6714
+Kirk, John W., and Thomas F., House	b	45.2082	-122.9666
+Kline, Moses, and Ida, House	b	45.5104	-122.697
+Kraft-Brandes-Culberston Farmstead	b	45.2871	-122.7077
+Kress Building	b	45.5188	-122.6773
+L. B. Menefee House	b	45.5102	-122.6947
+Ladd Carriage House	b	45.5148	-122.6822
+Ladd Estate Company Model House	b	45.4207	-122.6759
+Lake Oswego Hunt Club Ensemble	b	45.414	-122.7056
+Lake Oswego Odd Fellows Hall	b	45.4138	-122.6622
+Lambert School	b	45.7795	-122.6832
+Lane, Miles Standish Company Printing Plant	b	45.5334	-122.6896
+Lauer Apartment Building	b	45.5255	-122.6886
+Laurelhurst Manor Apartments	b	45.5219	-122.6327
+Laurelhurst Park	s	45.5215	-122.6261
+Lawrence D. Bailey House	b	45.4223	-122.6503
+Leslie M. Scott House	b	45.5147	-122.6351
+Levi Hexter House	b	45.5212	-122.6989
+Lewis H. Mills House	b	45.5281	-122.6932
+Lewis T. Gilliland House	b	45.5405	-122.641
+Lewis and Elizabeth Van Vleet House	b	45.5245	-122.6635
+Lewthwaite, Moffatt House	b	45.3599	-122.6124
+Lindquist Apartment House	b	45.528	-122.6384
+Linnea Hall	b	45.5276	-122.6935
+Lipman, Wolfe and Company Building	b	45.5198	-122.6773
+Lombard Automobile Buildings	b	45.5243	-122.678
+Louis J. Bader House and Garden	b	45.5199	-122.6267
+Louis Pfunder House	b	45.5113	-122.6984
+Louis and Bessie Tarpley House	b	45.5286	-122.7035
+Louis and Elizabeth Woerner House	b	45.5505	-122.6378
+Louise Adams House	b	45.0034	-122.7858
+Louise Home Hospital and Residence Hall	b	45.5283	-122.4956
+Luepke Florist	b	45.6311	-122.673
+Lumbermen's Building	b	45.521	-122.6765
+M. E. Blanton House	b	45.4909	-122.8514
+Macksburg Lutheran Church	b	45.2135	-122.6568
+Magnus and Emma Ek House	b	45.0018	-122.7791
+Malcolm McDonald House	b	45.5274	-122.9047
+Mallory Avenue Christian Church	b	45.5589	-122.664
+Mallory Hotel	b	45.5209	-122.6877
+Manning, Kamna Farm	b	45.5506	-122.9794
+Mark A. M. Ashley House	b	45.5321	-122.709
+Markle-Pittock House	b	45.5072	-122.6986
+Marquam Manor	b	45.4994	-122.6906
+Marshall Dana House	b	45.4088	-122.6492
+Marshall, Wells Company Warehouse No. 2	b	45.5297	-122.6859
+Martin Luther Pipes House	b	45.5061	-122.7044
+Martin Parelius Fourplex	b	45.5195	-122.6373
+Martin, George W. and Hannah,, John B. and Minnie Hosford House	b	45.5413	-122.6623
+Mary J. G. Smith House	b	45.5282	-122.6977
+Mathieson, Worthington House	b	45.4092	-122.6702
+Matthew J. and Florence Lynch House and Garden	b	45.5208	-122.7071
+Maud and Belle Ainsworth House	b	45.5077	-122.7017
+Maurice Crumpacker House	b	45.4329	-122.6583
+Maurice Seitz House	b	45.5109	-122.6924
+McAvinney Fourplex	b	45.537	-122.6481
+McDougall, Campbell House	b	45.5398	-122.7223
+McLoughlin House National Historic Site	b	45.3582	-122.6012
+McLoughlin Promenade	s	45.3553	-122.6096
+Medical Arts Building	b	45.5169	-122.6834
+Meier & Frank Warehouse	b	45.5275	-122.6857
+Meier and Frank Building	b	45.5193	-122.6778
+Meier and Frank Delivery Depot	b	45.5254	-122.6857
+Melcher Robbins Schatz Farmstead	b	45.358	-122.7262
+Melinda E. Morgan House	b	45.5359	-122.7141
+Memorial Coliseum	b	45.5323	-122.6696
+Miller Cemetery Church	b	45.0391	-122.7295
+Milton W. Smith House	b	45.4981	-122.6757
+Minthorn Hall	b	45.304	-122.9679
+Mizpah Presbytarian Church of East Portland	b	45.5052	-122.6466
+Mohawk Building	b	45.5179	-122.6754
+Monastery of the Precious Blood	b	45.514	-122.5847
+Montgomery Ward & Company	b	45.5285	-122.7081
+Morgan Building	b	45.5206	-122.6797
+Morris Marks House	b	45.5136	-122.6918
+Morrison Bridge	t	45.5178	-122.6691
+Morton Matthew McCarver House	b	45.3362	-122.6101
+Mount Hood Masonic Temple	b	45.5638	-122.672
+Mt. Olivet Baptist Church	b	45.5356	-122.6644
+Multnomah County Courthouse	b	45.5164	-122.6783
+Multnomah County Poor Farm	b	45.5378	-122.4076
+Multnomah Falls Lodge and Footpath	b	45.5766	-122.1158
+Multnomah Hotel	b	45.5221	-122.6739
+Multnomah School	b	45.4682	-122.71
+Murton E. and Lillian DeGuire House	b	45.0116	-122.7806
+Nathan Loeb House	b	45.5282	-122.6963
+Nathaniel West Buildings	b	45.5175	-122.661
+Natt and Christena McDougall House	b	45.54	-122.721
+Neighborhood House	b	45.5012	-122.6796
+Neighbors of Woodcraft Building	b	45.5209	-122.6864
+Nettie Krouse Fourplex	b	45.5134	-122.644
+New Fliedner Building	b	45.5215	-122.6816
+New Heathman Hotel	b	45.5172	-122.6811
+New Houston Hotel	b	45.525	-122.6762
+New Imperial Hotel	b	45.5168	-122.6724
+New Logus Block	b	45.5188	-122.661
+Nicholas O. Walden House	b	45.3426	-122.6538
+Nicholas-Lang House	b	45.5121	-122.6973
+Normandale Field	s	45.5309	-122.6059
+North Bank Depot Buildings	b	45.5275	-122.6823
+Northrop Primary School	b	45.6239	-122.638
+Northwest Fence and Wire Works	b	45.526	-122.6544
+Northwestern Electric Company, Alberta Substation	b	45.5591	-122.6376
+Northwestern National Bank Building	b	45.5193	-122.6791
+O. L. Price House	b	45.5095	-122.7044
+O.K. Jeffery Aircraft Factory	b	45.535	-122.6303
+Odd Fellows Building	b	45.5179	-122.6834
+Old Scotch Church	b	45.5728	-122.9946
+Old Woodburn City Hall	b	45.1442	-122.8557
+Olds, Wortman and King Department Store	b	45.5203	-122.6814
+Ole and Polly Oleson Farmhouse	b	45.4808	-122.7471
+Olive and Ellsworth Hyland Apartments	b	45.5212	-122.6871
+Oliver and Margaret Jeffrey House	b	45.5517	-122.6345
+Olsen and Weygandt Building	b	45.5351	-122.6505
+Olympic Apartment Building	b	45.5279	-122.6905
+Olympic Cereal Mill	b	45.5189	-122.6638
+Oregon City Carnegie Library	b	45.3552	-122.6055
+Oregon City Masonic Lodge	b	45.3587	-122.6108
+Oregon City Municipal Elevator	t	45.3571	-122.6078
+Oregon Cracker Company Building	b	45.5265	-122.6766
+Oregon Iron Company Furnace	t	45.4109	-122.6607
+Oregon Portland Cement Building	b	45.513	-122.6645
+Oregon State Bank Building	b	45.536	-122.6198
+Oriental Apartments	b	45.5078	-122.6272
+Ormonde Apartment Building	b	45.5254	-122.6932
+Osborn Hotel	b	45.5213	-122.6609
+Osco C. Roehr House	b	45.4164	-122.6742
+Otho Poole House	b	45.5257	-122.7101
+Otis Elevator Company Building	b	45.525	-122.6808
+Otto W. and Ida L. Nelson House	b	45.5213	-122.6507
+PORTLAND (Steam Tug)	s	45.5205	-122.6696
+PT-658 (motor torpedo boat)	o	45.5966	-122.7287
+Pacific Building	b	45.5181	-122.6786
+Pacific Coast Biscuit Company Building	b	45.5244	-122.6826
+Pacific Hardware and Steel Company Warehouse	b	45.5415	-122.697
+Packard Service Building	b	45.5243	-122.6986
+Page and Son Apartments	b	45.5229	-122.6577
+Palestine Lodge	b	45.4901	-122.5964
+Pallay Apartments	b	45.5155	-122.6591
+Pallay Building	b	45.5251	-122.6734
+Paramount Theatre	b	45.5168	-122.6811
+Parkview Apartments	b	45.5272	-122.6485
+Patton Home	b	45.5565	-122.6775
+Paul Bunyan Statue	t	45.5837	-122.6865
+Paul C. Murphy House	b	45.523	-122.6255
+Paul F. Murphy House	b	45.5289	-122.7122
+Paulson, Gregory House	b	45.2964	-122.973
+Pearson Mortuary	b	45.5422	-122.6626
+Peck Bros. and Bartle Tire Service Company Building	b	45.5169	-122.6772
+Percy A. Smith House	b	45.4363	-122.6602
+Peter Jeppesen House	b	45.5533	-122.6745
+Peter Taylor House and Haehlen, Gotlieb, House	b	45.5125	-122.6783
+Peter and Bertha Soderberg House	b	45.013	-122.7935
+Philip Buehner House	b	45.512	-122.6063
+Philip Foster Farm	b	45.3585	-122.3553
+Phoenix Pharmacy	b	45.489	-122.5944
+Pierre Rossiter and Charlotte Hines House	b	45.442	-122.6557
+Pipes Family House	b	45.5451	-122.6568
+Pittock Block	b	45.5215	-122.6805
+Pittock House	b	45.6225	-122.4296
+Pittock Mansion	b	45.5248	-122.7315
+Pomeroy Farm	b	45.8407	-122.4594
+Portland Art Museum	b	45.5163	-122.6836
+Portland Buddhist Church	b	45.5253	-122.6809
+Portland City Hall	b	45.5151	-122.6791
+Portland Cordage Company Building	b	45.5309	-122.6846
+Portland Fire Station No. 17	b	45.5288	-122.7003
+Portland Fire Station No. 23	b	45.5087	-122.6588
+Portland Fire Station No. 7	b	45.5191	-122.6546
+Portland Garden Club	b	45.5204	-122.6981
+Portland Golf Club Clubhouse and Golf Course	b	45.4731	-122.7617
+Portland Police Block	b	45.5211	-122.6732
+Portland Public Service Building	b	45.5174	-122.6803
+Portland Railway, Light and Power Sellwood Division Carbarn Office and Clubhouse	b	45.4589	-122.655
+Portland Sanitarium Nurses' Quarters	b	45.5158	-122.6016
+Portland Van and Storage Building	b	45.5341	-122.6713
+Postal Building	b	45.5195	-122.6747
+Postal Employees Credit Union	b	45.5194	-122.656
+Powers, Ira F., Warehouse and Factory	b	45.5258	-122.6643
+Prager, Lombard House	b	45.5248	-122.6931
+Public Service Building and Garage	b	45.5175	-122.6791
+Queen of Angels Priory	b	45.0626	-122.8005
+R. S. Smith Motor Company Building	b	45.3959	-122.2602
+Rachel Louise Hawthorne House	b	45.5155	-122.6536
+Rae Selling Berry Garden and House	s	45.4423	-122.6619
+Railway Exchange Building and Huber's Restaurant	b	45.5203	-122.675
+Raymond and Catherine Fisher House	b	45.6005	-122.6484
+Reed, Wells House	b	45.5315	-122.6436
+Regent Apartments	b	45.5251	-122.692
+Rex Arms Apartments	b	45.517	-122.653
+Rice-Gates House	b	45.5173	-122.986
+Richard B. Petzold Building	b	45.358	-122.6078
+Richard Petzold House	b	45.3559	-122.6066
+Richard and Helen Rice House	b	45.5751	-122.9486
+Rinehart Building	b	45.547	-122.6681
+River Mill Hydroelectric Project	t	45.3003	-122.3516
+Robert F. Lytle House	b	45.5366	-122.6426
+Rock Corral on the Barlow Road	s	45.3832	-122.0656
+Rock Creek Methodist Church	b	45.1587	-122.7143
+Roome, Stearns House	b	45.5381	-122.6531
+Roosevelt Hotel	b	45.5177	-122.6825
+Rosamond Coursen and Walter R. Reed House	b	45.52	-122.6951
+Rose City Electric Automobile Garage	b	45.524	-122.692
+Rose City Golf Clubhouse	b	45.5399	-122.5912
+Roy E. and Hildur L. Amundsen House	b	45.5009	-122.4429
+Roy and Leola Gangware House	b	45.5046	-122.7265
+Rufus C. Holman House	b	45.5122	-122.6997
+Rutherford House	b	45.5522	-122.6569
+Salerno Apartments	b	45.5258	-122.6416
+Sam Brown House	b	45.1057	-122.8868
+Samuel Cobb House	b	45.513	-122.6054
+Samuel G. Reed House	b	45.5086	-122.7026
+Samuel W. King House	b	45.5201	-122.6946
+San Farlando Apartments	b	45.5122	-122.6357
+Santa Barbara Apartments	b	45.5116	-122.6444
+Sara Store	b	45.7566	-122.7127
+Schanen-Zolling House	b	45.4709	-122.7491
+Selling Building	b	45.5196	-122.6784
+Sellwood Branch YMCA	b	45.4646	-122.6513
+Senate Court Apartments	b	45.5244	-122.6436
+Sengstake Building	b	45.5272	-122.6785
+Seufert House	b	45.5421	-122.6501
+Seven Hundred Five Davis Street Apartments	b	45.5242	-122.6952
+Seward Hotel	b	45.5207	-122.6821
+Shaver, Bilyeu House	b	45.401	-122.7719
+Sherlock Building	b	45.5208	-122.6744
+Sherrard, Fenton House	b	45.4309	-122.655
+Shipley, Cook Farmstead	b	45.3923	-122.6914
+Shogren, Fred A., May, and Ann, House	b	45.5258	-122.599
+Shute-Meierjurgen Farmstead	b	45.555	-122.937
+Simon Abraham Duplex	b	45.5368	-122.6595
+Simon Benson House	b	45.5121	-122.6854
+Slocum House	b	45.6351	-122.6754
+Smithson and McKay Brothers Blocks	b	45.5412	-122.6769
+Sovereign Hotel	b	45.5156	-122.6805
+Spalding Building	b	45.5198	-122.6748
+Spies, Robinson House	b	45.5402	-122.6481
+Spokane, Portland and Seattle Railroad Warehouse	b	45.5359	-122.6882
+Spokane, Portland and Seattle Railway Steam Locomotive	t	45.4914	-122.6458
+Sprague-Marshall-Bowie House	b	45.5283	-122.6973
+Springdale School	b	45.5194	-122.3295
+St. James Lutheran Church	b	45.5157	-122.6836
+St. John's Episcopal Church	b	45.4652	-122.6613
+St. Johns Signal Tower Gas Station	b	45.589	-122.7525
+St. Mary's Roman Catholic Church	b	45.0674	-122.7939
+St. Patrick's Roman Catholic Church and Rectory	b	45.5348	-122.691
+St. Paul Roman Catholic Church	b	45.2118	-122.9783
+Stanley C. E. Smith House	b	45.4361	-122.6584
+Stevens Building	b	45.5209	-122.6802
+Stratton-Cornelius House	b	45.5224	-122.6962
+Swedish Evangelical Mission Covenant Church	b	45.5262	-122.6882
+Sweeney, Straub and Dimm Printing Plant	b	45.527	-122.688
+Swetland Building	b	45.5197	-122.6766
+Tannler, Armstrong House	b	45.5434	-122.6185
+Telegram Building	b	45.522	-122.6835
+Temple Beth Israel	b	45.5261	-122.6908
+Terminal Sales Building	b	45.5204	-122.6847
+Thaddeus Fisher House	b	45.5161	-122.6312
+The Dekum	b	45.5194	-122.675
+The Town Club	b	45.5212	-122.6951
+Theodore B. Wilcox Country Estate	b	45.4963	-122.7294
+Thomas Graham Building	b	45.5189	-122.6014
+Thomas J. Autzen House	b	45.5516	-122.6405
+Thomas M. and Alla M. Paterson House	b	45.5835	-122.6869
+Thomas Michos House	b	45.4887	-122.7455
+Thomas Prince House	b	45.5505	-122.6356
+Thompson Court Apartments	b	45.5391	-122.6544
+Trenkmann Houses	b	45.5277	-122.6887
+Trevett-Nunn House	b	45.5257	-122.6995
+Trinity Place Apartments	b	45.5239	-122.6916
+Troutdale Methodist Episcopal Church	b	45.5355	-122.387
+Troy Laundry Building	b	45.5207	-122.6549
+Tudor Arms Apartments	b	45.5236	-122.6894
+U.S. Courthouse	b	45.5162	-122.6783
+U.S. Customhouse	b	45.525	-122.6781
+U.S. National Bank Building	b	45.6259	-122.6715
+U.S. Post Office	b	45.5269	-122.678
+US National Bank Building	b	45.5214	-122.6779
+US Post Office, Camas Main	b	45.5865	-122.4061
+US Post Office, St. John's Station	b	45.5903	-122.7566
+US Post Office, Vancouver Main	b	45.6308	-122.6746
+USS BLUEBACK (submarine)	t	45.5079	-122.6671
+Union Block	b	45.3	-122.9731
+Union Station	b	45.5291	-122.6767
+United States Post Office (Scappoose)	b	45.7594	-122.8787
+University Club	b	45.5153	-122.6811
+Vancouver Avenue First Baptist Church	b	45.5459	-122.6676
+Vancouver Public Library	b	45.6332	-122.6713
+Vancouver Telephone Building	b	45.6299	-122.6724
+Vancouver-Portland Bridge	t	45.6064	-122.682
+Venersborg School	b	45.7732	-122.4236
+Victor H. and Marta Jorgensen House	b	45.5092	-122.7043
+View Point Inn	b	45.5327	-122.2488
+Villa St. Clara Apartments	b	45.5191	-122.6854
+Villa St. Rose	b	45.5722	-122.6728
+Virgil and Beulah Crum House	b	45.5433	-122.6181
+Visitors Information Center	b	45.515	-122.6737
+Vista Avenue Viaduct	t	45.5192	-122.6979
+Vista House	b	45.5396	-122.2445
+W. B. Ayer House	b	45.5287	-122.6908
+W. Leland James House	b	45.4847	-122.6902
+W. R. Mackenzie House	b	45.5201	-122.6958
+W. S. Salmon House	b	45.5159	-122.6527
+W. S. and Gladys Boutwell House	b	45.4174	-122.6869
+Waldo Block	b	45.5194	-122.6739
+Walter B. & Myrtle E. Honeyman House	b	45.5308	-122.7063
+Walter F. Burrell House	b	45.5117	-122.677
+Walter F. Burrell House	s	45.5117	-122.677
+Walter Rosenfeld Estate	b	45.3962	-122.5479
+Walter S. Zimmerman House	b	45.5077	-122.6992
+Walter V. Smith House	b	45.5137	-122.6986
+Washington High School	b	45.5189	-122.652
+Waverley Country Club Clubhouse	b	45.4508	-122.6602
+Weinhard Brewery Complex	b	45.5233	-122.6838
+Weist Apartments	b	45.5244	-122.6988
+Wells Fargo Building	b	45.5216	-122.6775
+Wells, Guthrie House	b	45.518	-122.5948
+West Coast Woods Model Home	b	45.5754	-122.7071
+West Hall	b	45.5718	-122.7245
+West Union Baptist Church	b	45.5736	-122.9066
+West's Block	b	45.5179	-122.6609
+Wheeldon Annex	b	45.5181	-122.6828
+Wheeldon Apartment Building	b	45.518	-122.6814
+Whidden, Kerr House and Garden	b	45.4413	-122.652
+White, Kellogg House	b	45.3312	-122.6114
+Whitney and Gray Building and Jake's Famous Crawfish Restaurant	b	45.5224	-122.6833
+Wickersham Apartments	b	45.5259	-122.689
+Wilcox Building	b	45.5202	-122.6776
+Wilhelmina Mohle House	b	45.517	-122.629
+Willamette Falls Locks	t	45.3542	-122.617
+Willamette River (Oregon City) Bridge (No. 357)	t	45.3592	-122.6098
+William A. Haseltine House	b	45.538	-122.6322
+William Albert and Anna May Bristow Parrish Farmstead	b	45.2881	-122.9268
+William B. Holden House	s	45.5152	-122.5994
+William B. Holden House	b	45.5148	-122.5995
+William Barlow House	b	45.2523	-122.7177
+William Bittle Wells House	b	45.511	-122.6932
+William Case Farm	b	45.2225	-122.8805
+William D. Fenton House	b	45.5181	-122.6492
+William E. Brainard House	b	45.5172	-122.6081
+William F. Mangels Four-Row Carousel	t	45.508	-122.7109
+William Gedamke House	b	45.4976	-122.4177
+William H. Lewis Model House	b	45.5324	-122.71
+William Hatchette Vaughan House	b	45.1708	-122.5524
+William Henry Shobert House	b	45.8109	-122.7405
+William Knight House	b	45.2578	-122.696
+William L. Holmes House	b	45.3416	-122.6011
+William O. Munsell House	b	45.5179	-122.6504
+William Riley Scheurer House	b	45.2621	-122.8434
+William Shindler House	b	45.4467	-122.6287
+William and Annie MacMaster House	b	45.5206	-122.6984
+Williams Avenue YWCA	b	45.5379	-122.667
+Wilson, Chambers Mortuary	b	45.5625	-122.6706
+Wilson, South House	b	45.5247	-122.709
+Windischar's General Blacksmith Shop	b	45.0678	-122.7968
+Woodlark Building	b	45.5206	-122.6802
+Yale Bridge	t	45.9609	-122.373
+Yale Union Laundry Building	b	45.517	-122.6554
+Yeon Building	b	45.5195	-122.6768
+Zimmerman, Rudeen House	b	45.5474	-122.6281
+Zion Lutheran Church	b	45.5197	-122.692
+Zula Linklater House	b	45.5243	-122.9874

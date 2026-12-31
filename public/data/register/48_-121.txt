@@ -1,0 +1,17 @@
+Golden West Lodge Historic District	d	48.3085	-120.6557
+High Bridge Ranger Station Historic District	d	48.38	-120.8377
+Bridge Creek Cabin, Ranger Station	b	48.4303	-120.8721
+Bridge Creek Shelter	b	48.431	-120.8666
+Buckner Cabin	b	48.3349	-120.7001
+Courtney Cabin	b	48.365	-120.7506
+Deer Lick Cabin	b	48.8999	-120.9807
+Early Winters Ranger Station Work Center	b	48.5946	-120.4313
+Flick Creek Shelter	b	48.2752	-120.6296
+George Miller House	b	48.3135	-120.6565
+Guy Waring Cabin	b	48.4766	-120.1819
+High Bridge Shelter	b	48.381	-120.839
+Lucerne Guard Station	b	48.2024	-120.5903
+Purple Point, Stehekin Ranger Station House	b	48.3074	-120.6553
+Rock Cabin	b	48.5783	-120.9977
+Stehekin School	b	48.3411	-120.6978
+Sulphide, Frisco Cabin	s	48.4761	-120.7098

@@ -1,0 +1,7 @@
+CHUGACH (Ranger Boat)	t	56.809	-132.9716
+Chief Shakes Historic Site	b	56.4657	-132.3806
+ETOLIN CANOE	s	56.1762	-132.4499
+F/V CHARLES W (Schooner)	t	56.8111	-132.9624
+JUDITH ANN (Riverboat)	t	56.3236	-132.3476
+Saint Philip's Episcopal Church	b	56.4727	-132.3803
+Sons of Norway Hall	b	56.8102	-132.9591

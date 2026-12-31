@@ -1,0 +1,8 @@
+Mount McKinley National Park Road Historic District	d	63.5722	-149.6322
+Ewe Creek Ranger Cabin No. 8	b	63.8	-149.3474
+Igloo Creek Cabin No. 25	b	63.6093	-149.5844
+Lower East Fork Ranger Cabin No. 9	b	63.8003	-149.9834
+Sanctuary River Cabin No. 31	b	63.722	-149.4732
+Sushana River Ranger Cabin No. 17	b	63.7982	-149.7494
+Upper East Fork Cabin No. 29	b	63.5579	-149.7806
+Upper Windy Creek Ranger Cabin No. 7	b	63.4359	-149.026

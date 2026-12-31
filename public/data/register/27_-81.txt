@@ -1,0 +1,63 @@
+Okeechobee Battlefield	S	27.2152	-80.7818
+Pelican Island National Wildlife Refuge	S	27.7945	-80.4292
+Zora Neale Hurston House	B	27.461	-80.3435
+Fellsmere Historic District	d	27.7706	-80.6028
+Old Town Sebastian Historic District East	d	27.8165	-80.4691
+Old Town Sebastian Historic District, West	d	27.8167	-80.4728
+Osceola Park Historic Residential District	d	27.637	-80.408
+St. Lucie Village Historic District	d	27.4892	-80.3359
+Arcade Building	b	27.4472	-80.3268
+Archie Smith Wholesale Fish Company	b	27.8299	-80.4744
+Bamma Vickers Lawson House	b	27.8137	-80.468
+Burn Brae Plantation, Krueger House	b	27.1967	-80.232
+Captain Hammond House	b	27.3638	-80.3425
+Casa Caprona	b	27.4833	-80.3515
+Cresthaven	b	27.4459	-80.3234
+Driftwood Inn and Restaurant	b	27.6511	-80.355
+Fellsmere Public School	b	27.7669	-80.603
+First Methodist Episcopal Church	b	27.7691	-80.6009
+First Methodist Episcopal Church, South	b	27.245	-80.8313
+Fort Pierce Old Post Office	b	27.4472	-80.3273
+Fort Pierce Site	s	27.4367	-80.3203
+Frank and Stella Heiser House	b	27.7964	-80.6079
+Freedman-Raulerson House	b	27.2378	-80.8303
+Gate House	b	27.0361	-80.1041
+Georges Valentine Shipwreck Site	s	27.2006	-80.1523
+Golden Gate Building	b	27.1655	-80.219
+Hallstrom House	b	27.5713	-80.375
+House of Refuge at Gilbert's Bar	b	27.1995	-80.1654
+Immokolee	b	27.4824	-80.41
+Indian River County Courthouse	b	27.6401	-80.3996
+Jorgensen's General Store	b	27.9291	-80.5269
+Judge Henry F. Gregory House	b	27.6408	-80.3934
+Jules Frere House	b	27.4245	-80.3349
+Jungle Trail	t	27.7646	-80.4108
+Lyric Theatre	b	27.1992	-80.2544
+Maher Building	b	27.6385	-80.4001
+Marian Fell Library	b	27.7711	-80.6034
+McKee Jungle Gardens	s	27.6092	-80.3812
+Moores Creek Bridge	t	27.4508	-80.3254
+Mount Elizabeth Archeological Site	s	27.228	-80.213
+Old Fort Pierce City Hall	b	27.4481	-80.326
+Old Martin County Court House	b	27.2008	-80.2453
+Old Palmetto Hotel	b	27.6359	-80.3985
+Old St. Anastasia Catholic School	b	27.4474	-80.3329
+Old Vero Beach Community Building	b	27.6403	-80.399
+Olympia School	b	27.0599	-80.1311
+Pueblo Arcade	b	27.64	-80.3999
+Riverside	b	27.8383	-80.4798
+Royal Park Arcade	b	27.6396	-80.3944
+Ryburn Apartments	b	27.6424	-80.4327
+Sebastian Grammar and Junior High School	b	27.8176	-80.4757
+Seminole Inn	b	27.0245	-80.4692
+St. Lucie High School	b	27.4436	-80.3335
+Stuart Welcome Arch	t	27.2256	-80.2201
+Sunrise Theatre	b	27.4464	-80.3236
+Theodore Hausmann Estate	b	27.633	-80.4255
+Treasure Hammock Ranch Farmstead	t	27.6644	-80.4958
+Tuckahoe	b	27.2283	-80.213
+URCA DE LIMA (shipwreck)	s	27.5033	-80.2981
+Vero Beach Diesel Power Plant	b	27.6373	-80.397
+Vero Beach Woman's Club	b	27.6401	-80.3999
+Vero Railroad Station	b	27.643	-80.3988
+Vero Theatre	b	27.6391	-80.3991

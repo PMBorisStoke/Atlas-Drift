@@ -1,0 +1,13 @@
+Alderman School District No. 78	b	47.0896	-98.0035
+Fort Totten	b	47.9775	-98.9935
+Grace City Bridge	t	47.5441	-98.8316
+Griggs County Courthouse	b	47.442	-98.1246
+Ladbury Church	b	47.2259	-98.075
+McHenry Railroad Loop	t	47.5783	-98.5974
+Midland Continental Railroad Depot	b	47.1707	-98.4596
+Nels Ophaug Barn	b	47.8582	-98.0998
+Nesheim Bridge	t	47.7374	-98.2186
+Northern Lights Masonic Lodge	b	47.4433	-98.1235
+Old Settler's Pavilion	b	47.8723	-98.3559
+Oscar-Zero Missile Alert Facility	b	47.4978	-98.1259
+Romness Bridge	t	47.5728	-98.094

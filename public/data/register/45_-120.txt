@@ -1,0 +1,15 @@
+Arlington Hotel	b	45.7425	-119.1964
+Bank of Echo Building	b	45.7422	-119.1952
+Echo City Hall	b	45.7418	-119.1953
+Echo Methodist Church	b	45.7429	-119.1947
+Gilliam and Bisbee Building	b	45.3531	-119.5532
+Hardman I.O.O.F. Lodge Hall	b	45.1711	-119.684
+Heppner Hotel	b	45.3543	-119.5529
+J.H. Koontz Building	b	45.7425	-119.1966
+James Edwards Building	b	45.7422	-119.194
+James H. and Cynthia Koontz House	b	45.7447	-119.1967
+Joseph Cunha Farmstead	b	45.7412	-119.2024
+Morrow County Courthouse	b	45.3534	-119.5501
+Oregon Trail, Wells Springs Segment	s	45.643	-119.6907
+St. Peter's Roman Catholic Church	b	45.7399	-119.2012
+Umatilla Masonic Lodge Hall	b	45.7417	-119.1964

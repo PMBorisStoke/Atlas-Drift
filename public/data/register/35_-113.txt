@@ -1,0 +1,22 @@
+Grand Canyon Airport Historic District	d	35.8471	-112.09
+Grand Canyon Railway	d	35.6184	-112.2095
+Seligman Commercial Historic District	d	35.3266	-112.8752
+Williams Historic Business District	d	35.2513	-112.1896
+Williams Residential Historic District	d	35.247	-112.1875
+Abandoned Route 66, Ash Fork Hill	t	35.2204	-112.3522
+Ash Fork Maintenance Camp #1	b	35.2227	-112.4918
+Ash Fork Steel Dam	t	35.2253	-112.4158
+Barney Flat Historic Railroad Logging Landscape	s	35.1576	-112.1483
+Camp Clover Ranger Station	b	35.2369	-112.2197
+Cottage Hotel	b	35.3277	-112.877
+DelSue Motor Inn	b	35.251	-112.185
+First Methodist Episcopal Church and Parsonage	b	35.3297	-112.1889
+Laws Spring	s	35.4268	-112.0692
+Little Hell Canyon Bridge	t	35.0799	-112.4067
+Moqui Ranger Station	b	35.988	-112.1211
+Negrette House	b	35.2487	-112.1929
+Rural Route 66, Parks	t	35.2638	-112.0465
+Rural Route 66, Pine Springs	t	35.2162	-112.2816
+Summit Mountain Lookout Tree	s	35.1309	-112.1329
+Tusayan Lookout Tree	s	35.9712	-112.1371
+Urban Route 66, Williams	t	35.2489	-112.1928

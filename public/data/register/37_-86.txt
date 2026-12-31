@@ -1,0 +1,349 @@
+Burks' Distillery	D	37.6472	-85.3504
+Bardstown Historic District	d	37.8121	-85.4655
+Bardstown Historic District	d	37.8121	-85.4667
+Battle of Munfordville Site	d	37.2595	-85.8908
+Battle of Tebbs Bend	d	37.2434	-85.3724
+Battle of Tebbs Bend	d	37.2402	-85.3322
+Bethlehem Academy Historic District	d	37.7009	-85.9961
+Bloomfield Historic District	d	37.9129	-85.3175
+Camp Branch Historic District	d	37.9839	-85.3237
+Camp Crescendo	d	37.8537	-85.703
+Campbellsville Historic Commercial District	d	37.3413	-85.3434
+Campbellsville Residential Historic District	d	37.349	-85.3371
+Cave City Commercial District	d	37.1383	-85.9588
+Columbia Commercial Historic District	d	37.1027	-85.3063
+Cottage Grove Historic District	d	37.8187	-85.4519
+Downtown Greensburg Historic District	d	37.2613	-85.5024
+Elizabethtown Courthouse Square and Commercial District	d	37.6978	-85.8636
+Fort Sands	d	37.7582	-85.8076
+Glendale Historic District	d	37.6026	-85.9061
+Gravel Switch Historic District	d	37.5839	-85.0551
+Grundy Houses	d	37.7527	-85.2757
+Hamilton Farm	d	37.7671	-85.3227
+Hazel Hill	d	37.6579	-85.9109
+Henrytown Historic District	d	37.1834	-85.9086
+Hodgenville Commercial Historic District	d	37.5739	-85.7406
+Hodgenville Commercial Historic District	d	37.5743	-85.7408
+Horse Cave Historic District	d	37.1794	-85.906
+Isaac Miller Farm	d	37.9503	-85.4006
+Isaac Tate Farm	d	37.2547	-85.3694
+Josiah Phillips House	d	37.524	-85.8951
+Kalarama Saddlebred Horse Farm	d	37.6949	-85.2065
+Lebanon Historic Commercial District	d	37.5695	-85.2528
+Lebanon Junction Historic District	d	37.8332	-85.7311
+Lincoln Boyhood Home	d	37.6116	-85.6381
+Loretto Historic District	d	37.7081	-85.3974
+Loretto Motherhouse	d	37.664	-85.3984
+Mackville Historic District	d	37.7391	-85.071
+Montgomery Avenue Historic District	d	37.6986	-85.8491
+North Race Street Historic District	d	37.0016	-85.9101
+North Race Street Historic District	d	37.0	-85.9127
+Richards, Murray House	d	37.5729	-85.8695
+Sisters of Charity of Nazareth Historic District	d	37.8503	-85.4727
+Springfield Historic Commercial District	d	37.6854	-85.222
+Springfield Main Street Historic District	d	37.6839	-85.2188
+St. Joseph Cathedral and College Complex	d	37.8109	-85.4709
+St. Mary's College Historic District	d	37.5702	-85.3447
+Stader Hotel	d	37.8095	-85.9824
+Sulphur Well Historic District	d	37.1005	-85.6334
+T. W. Samuels Distillery Historic District	d	37.9015	-85.5589
+Vine Grove Historic District	d	37.8102	-85.9839
+Walnut Groves Farm	d	37.9315	-85.3249
+Walnut Street Historic District	d	37.6868	-85.2198
+West Point Historic District	d	37.9987	-85.9474
+Wigwam Village No. 2	d	37.1446	-85.9451
+Willisburg Historic District	d	37.8157	-85.1238
+Aaron Atherton House	b	37.6259	-85.6155
+Abraham Ditto House	b	37.9997	-85.9454
+Abraham Lincoln Birthplace National Historic Site	b	37.5324	-85.7267
+Abraham Lincoln Statue	o	37.5738	-85.7405
+Adair County Courthouse	b	37.1028	-85.3061
+Adam Monin House	b	37.5686	-85.8973
+Albert Goodin House	b	37.6152	-85.7849
+Aliceton Camp Meeting Ground	b	37.5898	-85.0302
+Alvey Cox House	b	37.2701	-85.9009
+Anderson House	b	37.1936	-85.3859
+Andrew McCoy House	b	37.1382	-85.9619
+Applegate, Fisher House	b	37.9995	-85.9473
+Archibald Scott Mayes House	b	37.6611	-85.1661
+Ashe House	b	37.6014	-85.9054
+Baldwin's Tourist Court Residence, Office	b	37.81	-85.4722
+Bank of the Commonwealth	b	37.987	-85.7173
+Barrett-Blakeman House	b	37.2638	-85.505
+Battle of Tebb's Bend Monument	o	37.2304	-85.3472
+Beech Fork Bridge, Mackville Road	t	37.7044	-85.1459
+Beechfork Presbyterian Church	b	37.7539	-85.1749
+Beechwold	b	37.809	-85.4539
+Ben Johnson House	b	37.8283	-85.4607
+Benjamin Helm House	b	37.6941	-85.8631
+Benjamin Pile House	b	37.8165	-85.2815
+Bland, Overall House	b	37.5815	-85.9296
+Bonnieville Elementary School	b	37.3813	-85.9026
+Bradfordsville Christian Church	b	37.4934	-85.1528
+Brents-Lisle House	b	37.2292	-85.5046
+Brown House	b	37.5591	-85.5448
+Brown Pusey House Community Center	b	37.6942	-85.857
+Bruntwood	b	37.8209	-85.4638
+Buffalo School	b	37.509	-85.6976
+Campbellsville School, Stadium and Athletic Field	b	37.3375	-85.3487
+Capt. Andrew Offutt Monument	o	37.5733	-85.2416
+Cartwright Creek Bridge	t	37.6594	-85.273
+Chapline Building	b	37.2714	-85.935
+Chenault House	b	37.574	-85.9725
+Chestnut Grove	b	37.6168	-85.9172
+Chewning House	b	37.2371	-85.6264
+Christ Episcopal Church	b	37.6952	-85.8581
+Christopher Columbus Christie House	b	37.1905	-85.3884
+Clay Hill	b	37.4302	-85.3654
+Clel Purdom House	b	37.5793	-85.1283
+Clements House	b	37.7041	-85.2531
+Cobblestone Path	t	37.81	-85.4628
+Cocanougher House	b	37.6577	-85.1018
+Col. Robert A. Smith Monument	o	37.2575	-85.8962
+Confederate Monument of Bardstown	o	37.8244	-85.4615
+Court Clerk's Office-County & Circuit	b	37.2604	-85.5013
+Covington Institute Teachers' Residence	b	37.6829	-85.2156
+Creal Store	b	37.4279	-85.6369
+Culpeper	b	37.8002	-85.4399
+Daniel Brackett House	b	37.4481	-85.9586
+Daniel Motley Williams House	b	37.3531	-85.4911
+Daniel Trabue House	b	37.1001	-85.3036
+David Edwards House	b	37.115	-85.5559
+David H. Smith House	b	37.5722	-85.7374
+David Hilliard House	b	37.2486	-85.4408
+David L. May House	b	37.6958	-85.8563
+Ditto, Prewitt House	b	37.9996	-85.9463
+Doe Run Trestle	t	37.7778	-85.2944
+Dorsey Beeler House	b	37.68	-85.5967
+Dr. Abel House	b	37.6107	-85.9615
+Dr. Lewis Barrett House	b	37.2723	-85.8892
+Dr. Nathan Gaither House	b	37.1041	-85.3075
+Dr. Robert B. Pusey House	b	37.6954	-85.8578
+Dr. Thompson House	b	37.7219	-85.0997
+Duncan Coombs Brown Farmhouse	b	37.9373	-85.2874
+Duncan House	b	37.6862	-85.2217
+Durham Sanders House	b	37.4324	-85.3896
+Ebenezer School	b	37.2108	-85.4423
+Ed Cusick House	b	37.7166	-85.3665
+Edelen House	b	37.7144	-85.3875
+Edgewood	b	37.806	-85.4713
+Edward S. Ferrill House	b	37.5118	-85.6958
+Edwards House	b	37.1281	-85.5354
+Elijah Creel House	b	37.2571	-85.4975
+Eliza Vertrees House	b	37.6951	-85.8583
+Elizabethtown Armory	b	37.6991	-85.8563
+Elizabethtown City Cemetery	s	37.6863	-85.8559
+Elmore-Carter House	b	37.3224	-85.505
+Elmwood	b	37.6782	-85.2264
+Embry Chapel Church	b	37.6947	-85.8579
+Emory-Blakeman-Penick House	b	37.2559	-85.4619
+F. A. Smith House	b	37.2706	-85.8915
+Farmer's Bank of Mackville	b	37.7281	-85.0665
+Federal House	b	37.2591	-85.5024
+Fields' House	b	37.7036	-85.3183
+First Baptist Church	b	37.6945	-85.8582
+First Presbyterian Church	b	37.6605	-85.8588
+Fort Duffield	s	37.9933	-85.942
+Francis Cowherd House	b	37.3114	-85.5122
+Frankfort and Cincinnati Model 55 Rail Car	t	37.6563	-85.5926
+Gardner House	b	37.2382	-85.9955
+George Conner House	b	37.7598	-85.3439
+George W. Smith House	b	37.6324	-85.9204
+George Woodard House	b	37.6957	-85.8495
+Glenn Cottage Tract	b	37.8186	-85.294
+Goose Creek Foot Bridge	t	37.26	-85.5001
+Greensburg Academy	b	37.2614	-85.5049
+Greensburg Bank Building	b	37.2604	-85.5015
+Greensburg Cumberland Presbyterian Church	b	37.2627	-85.5032
+Gregory, Barlow Place	b	37.7816	-85.2617
+Groves-Cabell House	b	37.1839	-85.4262
+Gullian Gerig's Mill	b	37.0255	-85.9646
+Guthrie, May House	b	37.5535	-85.0234
+H.M. Smith General Merchandise and Fonthill Post Office	b	37.0829	-85.0015
+Hagan House	b	37.6475	-85.8787
+Hance Hamilton House	b	37.7543	-85.7062
+Hart County Courthouse	b	37.2722	-85.8904
+Hart County Deposit Bank and Trust Company Building	b	37.2726	-85.8916
+Hatchett Tobacco Barn	b	37.7662	-85.2087
+Haycraft Inn	b	37.8101	-85.9245
+Haynes Mason House	b	37.4952	-85.9303
+Heller Hotel	b	37.6653	-85.9335
+Helm Place	b	37.7101	-85.8728
+Henry Crist House	b	37.9561	-85.5692
+Henry Duncan House	b	37.9185	-85.317
+Hodgenville Christian Church	b	37.5737	-85.7409
+Hodgenville Women's Club	b	37.5729	-85.7398
+Holiday Inn of Bardstown	b	37.7865	-85.487
+Holy Rosary Church	b	37.7131	-85.3874
+Horatio Wintersmith House	b	37.6957	-85.859
+Howard Brothers' Store	b	37.5725	-85.5921
+Isaacs House and Farmstead	b	37.5519	-85.037
+J. Roy Bond House	b	37.6932	-85.864
+Jacob Hiestand House	b	37.3441	-85.3675
+Jacob Van Meter House	b	37.6172	-85.9292
+James Allen's Inn	b	37.2604	-85.5015
+James Caldwell House	b	37.2655	-85.3667
+Janice Holt and Henry Giles Log House	b	37.2053	-85.1475
+John B. Helm House	b	37.693	-85.8609
+John C. Allen House	b	37.3114	-85.5122
+John Chandler House	b	37.3645	-85.4017
+John D. Bland House	b	37.511	-85.9143
+John Field House	b	37.1015	-85.3062
+John Litsey House	b	37.7735	-85.2126
+John Pope House	b	37.6855	-85.2198
+John R. Barber House	b	37.7137	-85.2639
+John Raine House	b	37.5243	-85.8898
+John S. Kelley House	b	37.8066	-85.4715
+John Stone House	b	37.9034	-85.3123
+John Stuart House	b	37.5767	-85.8514
+John Thomas House	b	37.7858	-85.2547
+Johnson's Chapel AME Church	b	37.6843	-85.2165
+Jonathan Hills House	b	37.6945	-85.857
+Jonathan, Jr. Cowherd House	b	37.3367	-85.4225
+Joseph Kirkpatrick Springhouse	b	37.586	-85.702
+Keltner House	b	37.194	-85.3782
+Kendrick, Croake House	b	37.7804	-85.3023
+Kentucky and Indiana Bank	b	37.999	-85.9463
+L & N Passenger Depot	b	37.2604	-85.4989
+Larue County Jail	b	37.5727	-85.7399
+Larue-Layman House	b	37.6952	-85.8575
+Lebanon Junior High School and Lebanon High School	b	37.5721	-85.2531
+Lebanon National Cemetery	s	37.5535	-85.2683
+Leonard A. Spalding House	b	37.5714	-85.2496
+Levi J. Smith House	b	37.6994	-85.2506
+Lincoln Heritage House	b	37.7191	-85.8728
+Livesay House	b	37.2692	-85.4267
+Long Lick Creek Bridge	t	37.8107	-85.2126
+Louisville and Nashville Combine Car Number 665	s	37.6569	-85.5926
+Louisville, Nashville Turnpike Segment	t	37.9601	-85.9577
+MT. BRODERICK Pullman Lounge-Obs-Sleeping Car	t	37.6563	-85.5926
+Maple Grove	b	37.665	-85.1762
+Maple Hill	b	37.6133	-85.9086
+Maplehurst	b	37.6226	-85.9098
+Mattingly House	b	37.8081	-85.4245
+McClain Hotel	b	37.5098	-85.7006
+McKinney-Helm House	b	37.8759	-85.8547
+Mears House	b	37.3017	-85.5158
+Melton House	b	37.5995	-85.953
+Memorial Elementary School	b	37.2719	-85.7738
+Merchant's Hotel	b	37.3409	-85.3451
+Miller, Blanton House	b	37.6271	-85.5789
+Montgomery House	b	37.2743	-85.6402
+Montgomery's Mill	b	37.2733	-85.5538
+Montgomery-Sandidge House	b	37.237	-85.4924
+Mordecai Lincoln House	b	37.7483	-85.2097
+Morrison Lodge	b	37.6949	-85.8577
+Mount Zion Covered Bridge	t	37.828	-85.2564
+Mt. Gilead Baptist Church	b	37.1705	-85.3823
+Mud Brick House in Greensburg	b	37.2687	-85.4985
+Munford Inn	b	37.2705	-85.9014
+Munfordville Baptist Church	b	37.2713	-85.8947
+Munfordville Presbyterian Church and Green River Lodge No.88	b	37.2715	-85.8921
+Munfordville School	b	37.2712	-85.8923
+My Old Kentucky Home	b	37.8022	-85.4559
+Nall House	b	37.6666	-85.7898
+Nancy Lincoln Inn	b	37.5299	-85.7364
+Napoleon Wallace House	b	37.1837	-85.6235
+Nelson County Jail	b	37.8091	-85.4675
+New Haven Battlefield Site	s	37.6627	-85.6014
+New Sherwood Hotel	b	37.6574	-85.5935
+Newell B. McClaskey House	b	37.9233	-85.2711
+Nicholas Carter House	b	37.6261	-85.759
+Nolin Banking Company	b	37.5606	-85.9031
+Nolynn Baptist Church	b	37.5602	-85.7901
+Old Courthouse	b	37.2606	-85.5011
+Old Kentucky Home Motel	b	37.8112	-85.4748
+Old L & N Station	b	37.8144	-85.4649
+Old Talbott Tavern	b	37.8089	-85.4674
+Old Wash Place	b	37.96	-85.0243
+Parkview Motel Kurtz Restaurant and Bardstown Office	b	37.8085	-85.4572
+Parrot House	b	37.6943	-85.1807
+Pat Lyddan House	b	37.7907	-85.2576
+Pearce, Wheeler Farm	b	37.3135	-85.7169
+Penn's Store	b	37.5498	-85.028
+Penniston House	b	37.6932	-85.864
+Philip Arnold House	b	37.6921	-85.8475
+Philpot House	b	37.1462	-85.6019
+Quigley, G. F., and Son Grocery	b	37.0929	-85.8806
+R. H. Thomas House	b	37.5041	-85.7315
+R. H. Wilson House	b	37.262	-85.499
+Ray, Wakefield House	b	37.82	-85.2912
+Richard Skees House	b	37.5741	-85.9824
+Richard, Jr. Berry House	b	37.7696	-85.1924
+Richards, Hamm House	b	37.5741	-85.8756
+Riverview School	b	37.9991	-85.4885
+Road Run School	b	37.6785	-85.3506
+Round Stone Smokehouse	b	37.759	-85.3152
+Samuel B. Thomas House	b	37.6979	-85.8621
+Samuel Robertson House	b	37.6955	-85.8604
+Sandidge House	b	37.2253	-85.6616
+Saunders, Boyd House	b	37.5699	-85.7424
+School No. 20	b	37.6473	-85.7183
+School No. 24	b	37.5756	-85.7939
+Silvester Johnson House and Business	b	37.6587	-85.5933
+Simms, Edelen House	b	37.6347	-85.1776
+Simms, Mattingly House	b	37.703	-85.1644
+Simmstown	b	37.6347	-85.1855
+Simpson Log House	b	37.2585	-85.6118
+Spalding Hall, St. Joseph's College	b	37.8114	-85.4711
+Springfield Armory	b	37.6866	-85.2203
+Springfield Baptist Church	b	37.6864	-85.2208
+Springfield Graded School	b	37.6818	-85.2144
+St. Catherine of Sienna Convent	b	37.7081	-85.2606
+St. Dominic's Catholic Church	b	37.6874	-85.225
+St. Joseph Church	b	37.5219	-85.3887
+St. Joseph Proto Cathedral	b	37.8108	-85.4712
+St. Rose Roman Catholic Church Complex	b	37.6934	-85.2631
+St. Thomas Roman Catholic Church and Howard-Flaget House	b	37.7669	-85.4836
+Stark House	b	37.6475	-85.8787
+State Theatre	b	37.6942	-85.8603
+Stephen Cooke Brown House	b	37.7612	-85.1722
+Stephen Rawlings House	b	37.7017	-85.8461
+Stiles McDougal House	b	37.623	-85.9787
+Stone House on Buffalo Creek	b	37.8413	-85.5197
+T. I. McElroy House	b	37.6617	-85.1837
+T. Jeremiah Beam House	b	37.931	-85.6532
+Tatham Springs	b	37.8639	-85.1244
+Taylor County Clerk's Office	b	37.3414	-85.3456
+Thomas H. Hamilton House	b	37.7157	-85.2695
+Thomas H. Williams House	b	37.8	-85.2115
+Thomas Patterson House	b	37.5382	-85.7975
+Thomas Walters House	b	37.4776	-85.7419
+Tonieville Store	b	37.6099	-85.7959
+Tucker Kendrick Barber House	b	37.7655	-85.3099
+Turner, S. F., and Company Steam Flouring and Grist Mill	b	37.6882	-85.2298
+US Bullion Depository, Fort Knox, Kentucky	b	37.8839	-85.9658
+US Post Office, Elizabethtown	b	37.6942	-85.8586
+Unknown Confederate Soldier Monument in Horse Cave	o	37.1938	-85.9269
+W. T. Kerrick House	b	37.699	-85.8509
+Walnut Groves Farm	b	37.9233	-85.3207
+Walter Burch House	b	37.62	-85.6067
+Walton Manor Cottage	b	37.7037	-85.2539
+Washington County Courthouse	b	37.6852	-85.221
+Webbs Female Academy	b	37.2591	-85.6023
+West Point Hotel	b	37.9975	-85.9463
+White-Penick House	b	37.2589	-85.499
+Whitlock Log Cabin	b	37.1587	-85.5371
+Wickland	b	37.8141	-85.4521
+William Blackwell House	b	37.6855	-85.2223
+William Bland House	b	37.6138	-85.9707
+William Bush House	b	37.7287	-85.8345
+William C. McChord House	b	37.6861	-85.2217
+William Caldwell Kitchen	b	37.7176	-85.1805
+William H. Herndon House	b	37.2588	-85.5029
+William Hobson House	b	37.2593	-85.4988
+William Johnson Wood House	b	37.0963	-85.7629
+William Miller House	b	37.575	-85.7429
+William Montgomery House	b	37.6965	-85.853
+William Phillips House	b	37.5335	-85.8183
+William Sprigg House	b	37.5654	-85.9795
+William Tichenor House	b	37.5055	-85.9022
+William Wilson House	b	37.7006	-85.845
+Willisburg Central Bank and Post Office	b	37.8084	-85.1247
+Wilson McElroy House	b	37.6845	-85.2163
+Wilson Motel	b	37.8168	-85.4647
+Wilson Samuels House	b	37.8852	-85.5318
+Woodson Lewis House	b	37.2608	-85.5019
+Woodward House	b	37.2148	-85.5581
+Zachariah Riney House	b	37.7494	-85.9693
+Zion Meetinghouse and School	b	37.0505	-85.2622

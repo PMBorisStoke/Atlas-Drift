@@ -1,0 +1,16 @@
+Atlanta Historic District	d	43.8019	-115.1293
+Atlanta Ranger Station Historic District	d	43.8058	-115.1288
+Idaho City	d	43.8303	-115.8343
+Placerville Historic District	d	43.9439	-115.9475
+South Boise Historic Mining District	d	43.7001	-115.2554
+Arrowrock Dam	t	43.5954	-115.9227
+Atlanta Dam and Power Plant	t	43.8033	-115.1633
+F. P. Ake Building	b	43.1307	-115.694
+Featherville School	b	43.609	-115.2595
+KwikCurb Diner	b	43.1246	-115.6912
+Mountain Home Carnegie Library	b	43.1323	-115.6923
+Mountain Home High School	b	43.1336	-115.6884
+Mountain Home Hotel	b	43.1302	-115.6965
+Pedro Anchustegui Pelota Court	t	43.1302	-115.6972
+St. James Episcopal Church	b	43.1333	-115.694
+Turner Hotel	b	43.1293	-115.6937

@@ -1,0 +1,122 @@
+African House	B	31.6	-92.9672
+Magnolia Plantation	B	31.5501	-92.9407
+Marksville Prehistoric Indian Site	S	31.1251	-92.0481
+Alexandria Garden District	d	31.3005	-92.4591
+Alexandria Post-War Suburbs Historic District	d	31.2992	-92.472
+Alexandria Veterans Administration Hospital Historic District	d	31.3557	-92.4367
+Central Louisiana State Hospital Historic District	d	31.3275	-92.4401
+Crowell Sawmill Historic District	d	31.0058	-92.5586
+Downtown Alexandria Commercial Historic District	d	31.3111	-92.4452
+Hotel Lesage	d	31.5167	-92.7135
+Huey P. Long Memorial Hospital	d	31.3201	-92.4395
+Inglewood Plantation Historic District	d	31.2293	-92.4196
+Marksville Commercial Historic District	d	31.128	-92.0655
+McNutt Rural Historic District	d	31.3131	-92.6444
+St. Augustine Catholic Church and Cemetery	d	31.5877	-92.9777
+Alexander State Forest Headquarters Building	b	31.1412	-92.4748
+Alexandria Hall, Louisiana College	b	31.3254	-92.4267
+Alexandria National Cemetery, Rostrum	o	31.3221	-92.4327
+Alexis Cloutier House	b	31.5409	-92.918
+Alfred H. Bordelon House	b	31.1293	-92.0635
+Arna Wendell Bontemps House	b	31.3096	-92.443
+Badin-Roque House	b	31.6021	-92.9733
+Bailey's Dam Site	s	31.3257	-92.4521
+Bayouside	b	31.3135	-92.6441
+Bennett Plantation House	b	31.2212	-92.4198
+Bentley Hotel	b	31.3122	-92.4453
+Blanchard House	b	31.3826	-92.7011
+Bland House	b	31.309	-92.4428
+Bohemian Community Hall	b	31.3518	-92.3338
+Bolton High School	b	31.2936	-92.4557
+Boyce Methodist Church	b	31.3903	-92.6684
+Breithaupt-Moseley House	b	31.627	-92.038
+C.A. Schnack Jewelry Co. Store	b	31.3112	-92.4453
+Carnahan House	b	31.3916	-92.6689
+Carnahan Store	b	31.5444	-92.9163
+Carter-Carraway House	b	31.6866	-92.1325
+Central Bank and Trust Co.	b	31.0588	-92.1219
+Central Bank and Trust Company, Mansura	b	31.0581	-92.0491
+Central Louisiana State Hospital Dairy Barn	b	31.3337	-92.4409
+Chickama	b	31.1106	-92.4269
+China Grove	b	31.3136	-92.6353
+Colfax Jail	b	31.5193	-92.7126
+Commercial Building	b	31.3108	-92.4438
+Cook House	b	31.3068	-92.4611
+Cottingham House	b	31.3283	-92.4258
+Dr. Jules Charles Des Fosse House	b	31.0622	-92.0516
+Dr. Thomas A., Sr. Roy House	b	31.0592	-92.0495
+Earl Roberts House	b	31.5142	-92.7122
+Eden	b	31.3315	-92.6785
+Emmanuel Baptist Church	b	31.3119	-92.4474
+Ethridge House	b	31.5212	-92.7137
+First Methodist Church	b	31.3105	-92.4484
+First United Methodist Church	b	31.2941	-92.4658
+Fort Buhlow	s	31.3187	-92.4492
+Fort DeRussy	s	31.1791	-92.0593
+Fort Randolph	s	31.3149	-92.4484
+Gemiluth Chassodim Synagogue	b	31.2999	-92.4551
+Geneva	b	31.3142	-92.5134
+George Parker Long House	b	31.9272	-92.6273
+Good Pine Lumber Company Building	b	31.6911	-92.1484
+Guaranty Bank, Park Avenue Branch	b	31.3087	-92.4569
+Gum Springs Recreation Area	s	31.8998	-92.7799
+Hemenway Furniture Co. Building	b	31.3123	-92.4463
+Hope	b	31.312	-92.6515
+Hypolite Bordelon House	b	31.1252	-92.0677
+Island Home	b	31.3306	-92.6764
+J.E. Byram House	b	31.2943	-92.464
+Jacquitte Vallery Cabin	b	31.496	-92.9084
+James Wade Bolton House	b	31.3099	-92.4421
+Jerry Jones House	b	31.6064	-92.9856
+Joffrion House	b	31.1311	-92.0644
+Jones House	b	31.5834	-92.9616
+Kateland	b	31.4517	-92.6918
+Kent Plantation House	b	31.3035	-92.4828
+Lamourie Lock	t	31.1295	-92.4069
+Lecompte High School	b	31.0898	-92.4034
+Longview	b	31.329	-92.6779
+Louisiana Railway and Navigation Company Depot	b	31.0567	-92.0508
+Loyd Hall Plantation	b	31.0345	-92.3552
+Masonic Building	b	31.3103	-92.4451
+Masonic Home for Children	b	31.2597	-92.4781
+Mayer Hirsch House	b	31.3085	-92.7351
+McGill, Dr. Robert E.	b	31.2932	-92.4639
+McNeely House	b	31.5129	-92.7121
+McNutt School	b	31.3065	-92.6584
+Meeker Sugar Refinery	b	31.059	-92.3786
+Melady House	b	31.3315	-92.5112
+Morgan Walker House	b	31.2575	-92.4723
+Mt. Olivet Episcopal Church and Cemetery	b	31.3183	-92.4395
+Myrtle Groves Huie Dellmon House	b	31.3085	-92.4435
+Myrtlewood	b	31.3457	-92.4224
+Old Alexandria Public Library	b	31.3089	-92.4453
+Old LSU Site	s	31.3588	-92.4374
+Old Pineville Town Hall	b	31.3223	-92.4346
+Pegram Plantation House	b	31.0987	-92.4295
+Phillips School	b	31.753	-92.7674
+Rapides Bank and Trust Company Building	b	31.3122	-92.4442
+Rapides Cemetery	s	31.3169	-92.4419
+Rapides Opera House	b	31.3108	-92.4436
+Rapides Parish Library	b	31.3093	-92.4442
+Rosalie Plantation Sugar Mill	b	31.2022	-92.4115
+Rose Cottage	b	31.331	-92.438
+Rugg Elementary School	b	31.2952	-92.4628
+Shiloh Baptist Church	b	31.3069	-92.4477
+Sparrow Lane Bridge	t	31.4663	-92.6114
+St. Francis Xavier Cathedral	b	31.3125	-92.448
+St. Francis Xavier Cathedral Complex	b	31.3125	-92.4482
+St. John Baptist Church	b	31.131	-92.4103
+St. Matthew High School	b	31.6251	-92.9886
+St. Maurice Methodist Church	b	31.7597	-92.9581
+St. Paul Lutheran Church	b	31.0877	-92.0482
+St. Philip's Episcopal Church	b	31.3885	-92.6679
+Tioga Commissary	b	31.3831	-92.4289
+Trinity Episcopal Church	b	31.0225	-92.2898
+Trout, Good Pine School	b	31.691	-92.1676
+Tyrone Plantation	b	31.3122	-92.5563
+US Post Office and Courthouse, Alexandria	b	31.3107	-92.7612
+Veterans Administration Medical Center	b	31.3561	-92.4371
+Wade H., Sr. Jones House	b	31.0549	-92.3851
+Walnut Grove	b	31.0103	-92.2583
+Welcek Farmstead	b	31.2774	-92.3149
+White Sulphur Springs	s	31.6014	-92.2702

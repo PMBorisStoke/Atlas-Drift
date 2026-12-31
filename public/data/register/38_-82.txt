@@ -1,0 +1,142 @@
+Buffalo Town Square Historic District	d	38.6178	-81.9801
+Burning Springs Complex	d	38.9888	-81.3196
+Clendenin Historic District	d	38.49	-81.3484
+Downtown Charleston Historic District	d	38.3516	-81.6339
+E. B. Hawkins House	d	38.053	-81.0991
+East End Historic District	d	38.3424	-81.6186
+East End Historic District	d	38.3396	-81.6187
+Edgewood Historic District	d	38.3688	-81.6446
+Elk City Historic District	d	38.3607	-81.6427
+Elm Grove	d	38.7224	-81.9548
+Fayetteville Historic District	d	38.053	-81.1054
+Five Corners Historic District	d	38.362	-81.6493
+Gen. John McCausland House	d	38.656	-81.978
+Grosscup Road Historic District	d	38.3437	-81.6378
+Kanawha State Forest Historic District	d	38.2624	-81.6527
+Kay Moor	d	38.0485	-81.0641
+Lockwood Historic District	d	38.2582	-81.0284
+Luna Park Historic District	d	38.3607	-81.6513
+Malden Historic District	d	38.2979	-81.5599
+Maplewood	d	38.6803	-81.971
+Nellis Historic District	d	38.1552	-81.7382
+New Deal Resources in Hawk's Nest State Park Historic District	d	38.1239	-81.1269
+Nuttallburg Coal Mining Complex and Town Historic District	d	38.0531	-81.0433
+Pratt Historic District	d	38.2096	-81.3811
+Ravenswood "Old Town" Historic District	d	38.9478	-81.7567
+Ripley Historic District	d	38.8203	-81.7099
+Spencer Commercial Historic District	d	38.8028	-81.3505
+Spring Hill Cemetery Historic District	d	38.3543	-81.6147
+St. Albans Main Street Historic District	d	38.3866	-81.8372
+St. Albans Railroad Industry Historic District	d	38.3876	-81.8329
+West Virginia Capitol Complex	d	38.335	-81.6138
+West Virginia State University Faculty House Historic District	d	38.3775	-81.7697
+African Zion Baptist Church	b	38.2996	-81.557
+Albert S. Heck Mansion	b	38.8134	-81.369
+Alberts Chapel	b	38.8062	-81.0613
+Altamont Hotel	b	38.0526	-81.1016
+Armstrong House	b	38.8201	-81.7143
+Bank of St. Albans Building	b	38.3864	-81.8389
+Barnes-Wellford House	b	38.3384	-81.641
+Beni Kedem Shrine Temple	b	38.3552	-81.6408
+Bird Haven	b	38.3367	-81.6429
+Booker T. Washington High School	b	38.2013	-81.3712
+Boone County Courthouse	b	38.0666	-81.8188
+Bougemont Complex	b	38.3404	-81.634
+Breezemont	b	38.3633	-81.6377
+Briarwood	b	38.337	-81.635
+Buffalo Church	b	38.966	-81.4209
+Calhoun County High School	b	38.9197	-81.0935
+Canty House	b	38.3791	-81.7674
+Carter G. Woodson School	b	38.3825	-81.8368
+Cedar Grove	b	38.2214	-81.4279
+Charleston Baptist Temple	b	38.3454	-81.6288
+Charleston City Hall	b	38.3507	-81.6387
+Charleston Municipal Auditorium	b	38.3529	-81.6398
+Charmco Building	b	38.3484	-81.624
+Chesapeake and Ohio Depot	b	38.3464	-81.6381
+Chilton House	b	38.3871	-81.8398
+Chrystal Water and Power Company, Spencer Water and Ice Company	b	38.8006	-81.3519
+Clerc, Carson House	b	38.8286	-81.7086
+Col. Henry Hewitt Wood House	b	38.3	-81.5627
+Contentment	b	38.135	-81.1029
+Couch-Artrip House	b	38.7031	-81.9677
+Cox-Morton House	b	38.3476	-81.6447
+Cox-Parks House	b	38.3465	-81.645
+Craik-Patton House	b	38.3317	-81.5859
+Crawford-Gardner House	b	38.3453	-81.6426
+Dalgain	b	38.3383	-81.6374
+Daniel Boone Hotel	b	38.3516	-81.6321
+Danner-Fletcher House	b	38.3479	-81.6458
+Dutch Hollow Wine Cellars	t	38.3735	-81.7407
+East Hall	b	38.3796	-81.7685
+Ebenezer Chapel	b	38.2417	-81.5662
+Edwards William H. & William S., House	b	38.2036	-81.4654
+Elizabeth Harden Gilmore House	b	38.3508	-81.6271
+Faber Double, Crib Barn	b	38.6205	-81.6656
+Fayette County Courthouse	b	38.0536	-81.1035
+Fayetteville Esso Station	b	38.052	-81.1023
+Felix G. Hansford House	b	38.2056	-81.3941
+Garnet High School	b	38.3511	-81.63
+Gauley Bridge Railroad Station	b	38.1648	-81.1961
+Gen. John McCausland House	b	38.6574	-81.9705
+Glen Ferris Inn	b	38.1503	-81.2146
+Good Shepherd Church	b	38.2104	-81.456
+Halfway House	b	38.1346	-81.095
+Holley Hills Estate	b	38.2483	-81.8055
+Holly Grove Mansion	b	38.3362	-81.615
+Honorable Joseph Marcellus McWhorter House	b	38.8003	-81.3514
+Hutchinson-Parsons-Fulk Mail Pouch Barn	b	38.929	-81.6458
+James W. Hoge House	b	38.5331	-81.8903
+James Weimer House	b	38.3841	-81.8339
+Kanawha & Michigan Railway Depot Warehouse	b	38.3521	-81.6277
+Kanawha County Courthouse	b	38.351	-81.6392
+Kearse Theater	b	38.3512	-81.635
+Laidley-Summers-Quarrier House	b	38.3685	-81.6505
+Laurel Hill District School	b	38.7827	-81.4281
+Little Brick Church	b	38.2175	-81.4259
+Littlepage Stone Mansion	b	38.3762	-81.6659
+Loewenstein and Sons Hardware Building	b	38.3505	-81.6345
+MacFarland House	b	38.3432	-81.6301
+Madison National Bank	b	38.064	-81.8226
+Main Building	b	38.1794	-81.3252
+Maple Terrace Court and Walton Apartments	b	38.3451	-81.6274
+Mattie V. Lee Home	b	38.3518	-81.6307
+McAndrews-Gallaher House	b	38.3461	-81.6475
+New River Gorge Bridge	t	38.0706	-81.0824
+Old Clay County Courthouse	b	38.4602	-81.0833
+Otterbein Church	b	38.8317	-81.7933
+Page-Vawter House	b	38.137	-81.1014
+Plaza Theatre	b	38.35	-81.6355
+Putnam County Courthouse	b	38.5338	-81.8919
+Rankin Octagonal Barn	b	38.946	-81.6954
+Robey Theatre	b	38.7303	-81.3513
+Samuel Starks House	b	38.3506	-81.6304
+Samuel, Sr. Shrewsbury House	b	38.2376	-81.544
+Sarvis Fork Covered Bridge	t	38.9215	-81.6444
+Simpson Memorial Methodist Episcopal Church	b	38.3518	-81.6288
+Smith, Giltinan House	b	38.3443	-81.6306
+Soldiers and Sailors Memorial Building	b	38.0521	-81.1053
+South Charleston Mound	t	38.3688	-81.6966
+Spencer Presbyterian Church	b	38.8005	-81.3521
+St. Albans Chesapeake and Ohio Railroad Depot	b	38.3879	-81.8323
+St. Albans Post Office	b	38.3866	-81.8357
+St. John's Episcopal Church	b	38.3471	-81.632
+St. Mark's Episcopal Church	b	38.3885	-81.8386
+St. Paul Baptist Church	b	38.3846	-81.8386
+Staats Mill Covered Bridge	t	38.7429	-81.626
+Sterrett Brothers' Dry Goods Store	b	38.3494	-81.6355
+Stoneleigh	b	38.3382	-81.6383
+Summers House	b	38.3405	-81.6375
+Sunrise	b	38.3457	-81.6411
+The Beeches	b	38.3819	-81.8301
+Thomas-McJunkin-Love House	b	38.3408	-81.6396
+Tiskelwah School	b	38.3686	-81.6583
+United Carbon Building	b	38.3463	-81.6343
+W. E. II Chilton House	b	38.3326	-81.6442
+West Virginia Schools for the Colored Deaf & Blind	b	38.3789	-81.7715
+William E. Mohler House	b	38.3853	-81.8366
+William S. Gilliland Log Cabin and Cemetery	b	38.3298	-81.6465
+Winfield Toll Bridge	t	38.5369	-81.8981
+Wood Lemley Sayer House	b	38.9486	-81.7602
+Woodrums' Building	b	38.3505	-81.6373
+Young, Noyes House	b	38.3341	-81.6179

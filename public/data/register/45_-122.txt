@@ -1,0 +1,79 @@
+Bonneville Dam Historic District	D	45.6399	-121.9465
+Bonneville Dam Historic District	D	45.634	-121.9553
+Columbia River Highway Historic District	D	45.616	-121.8151
+Timberline Lodge	B	45.331	-121.7113
+Barlow Road	d	45.2536	-121.6558
+Clackamas Lake Ranger Station Historic District	d	45.1046	-121.7458
+Cloud Cap-Tilly Jane Recreation Area Historic District	d	45.4153	-121.6467
+Mt. Hood Railroad Linear Historic District	d	45.6248	-121.57
+Trevitt's Addition Historic District	d	45.6029	-121.1908
+Wasco Warehouse & Milling Company Hydroelectric Project Historic District	d	45.2428	-121.0963
+Appleton Log Hall	b	45.8098	-121.2762
+Balch Hotel	b	45.4503	-121.131
+Bennett-Williams House	b	45.6023	-121.1935
+Butler Bank	b	45.7084	-121.5135
+Cascade Locks Marine Park	t	45.67	-121.8942
+Cascade Locks Work Center	b	45.6818	-121.8448
+Clark Thompson House	b	45.6743	-121.8842
+Cliff Lodge	b	45.7103	-121.5442
+Cloud Cap Inn	b	45.4035	-121.6548
+Columbia Gorge Hotel	b	45.7116	-121.5543
+Dalles Carnegie Library	b	45.6001	-121.1838
+Davidson, Childs House	b	45.7086	-121.5184
+Dr. J. A. Reuter House	b	45.5969	-121.1829
+E. L. Smith Building	b	45.7087	-121.5132
+Edward F. Sharp Residential Ensemble	b	45.5992	-121.1821
+Edward French House	b	45.601	-121.1873
+Edward J. DeHart House	b	45.7128	-121.5464
+Edward and Isabelle Underwood Farm, Five Oaks Farm	b	45.7448	-121.5315
+Ernest S. and Clara C. Colby House	b	45.7099	-121.5243
+First National Bank of Hood River	b	45.7091	-121.5136
+First Wasco County Courthouse	b	45.6037	-121.1884
+Fort Dalles Surgeon's Quarters	b	45.5962	-121.2049
+Fulton, Taylor House	b	45.5978	-121.1841
+Government Mineral Springs Guard Station	b	45.881	-121.9942
+Granada Theater	b	45.5653	-121.186
+Heilbronner Block	b	45.7094	-121.5136
+Heimrich, Seufert House	b	45.5963	-121.1863
+Hood River County Library and Georgiana Smith Park	b	45.7087	-121.5157
+Hood River High School	b	45.7046	-121.5276
+Hugh Glenn House	b	45.5979	-121.1887
+IOOF, Paris Fair Building	b	45.7083	-121.5228
+Indian Shaker Church and Gulick Homestead	b	45.6058	-121.1341
+J. E. Slade House	b	45.7077	-121.5236
+Jefferson Mosier House	b	45.6822	-121.3952
+John C. Duckwall House	b	45.7085	-121.519
+John L. Thompson House	b	45.6026	-121.1863
+John and Murta Van Dellen House	b	45.597	-121.1841
+Joseph D. and Margaret Kelly House	b	45.5971	-121.1782
+Lester and Hazel Murphy House	b	45.7074	-121.5218
+Lewis Anderson House, Barn and Granary	b	45.5956	-121.1977
+Malcolm A. Moody House	b	45.5964	-121.1934
+Martin and Carrie Hill House	b	45.6579	-121.5129
+Maupin Section Foreman's House	b	45.1683	-121.0844
+Miles B. and Eleanor Potter House	b	45.6925	-121.5581
+Mt. Hood Hotel Annex	b	45.709	-121.5114
+Mt. Hood School House	b	45.5391	-121.5668
+Oak Grove Schoolhouse	b	45.6584	-121.588
+Oregon Trail, Barlow Road Segment	s	45.3636	-121.9852
+Oregon, Washington Railroad & Navigation Company Passenger Station	b	45.7098	-121.5117
+Orlando Humason House	b	45.5974	-121.1871
+Orrin B. Hartley House	b	45.7077	-121.5229
+Parkdale Ranger Station	b	45.5199	-121.5905
+Region Six Personnel Training Station	b	45.8022	-121.9293
+Ries, Thompson House	b	45.519	-121.5961
+Robert and Mabel Loomis House	b	45.7083	-121.5228
+Rock Fort Campsite	s	45.607	-121.1882
+Shaw, Dumble House	b	45.7071	-121.52
+Silcox Hut	b	45.3445	-121.7096
+Simpson Copple House	b	45.7051	-121.5207
+St. John the Evangelist Roman Catholic Church	b	45.352	-121.9564
+St. Peter's Roman Catholic Church	b	45.6026	-121.1879
+The Dalles Civic Auditorium	b	45.5998	-121.1821
+US Post Office	b	45.6023	-121.1848
+Upper Sandy Guard Station Cabin	b	45.3792	-121.7841
+Valley Theater	b	45.5195	-121.5951
+Waucoma Hotel	b	45.7094	-121.5125
+Whitcomb Cabin	b	45.9633	-121.3438
+Wilbur and Evelyn Reid's Alderbrook Lodge	b	45.3305	-121.9125
+Zigzag Ranger Station	b	45.3436	-121.9412

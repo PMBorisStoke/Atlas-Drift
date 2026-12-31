@@ -1,0 +1,6 @@
+Minong	d	48.0027	-88.8513
+Tobin Harbor Historic District	d	48.1678	-88.4518
+Edisen Fishery	b	48.0895	-88.5826
+Ojibway Fire Tower	t	48.1086	-88.6099
+Passage Island Light Station	b	48.2241	-88.3659
+Rock Harbor Lighthouse	b	48.0891	-88.5793

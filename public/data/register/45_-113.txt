@@ -1,0 +1,41 @@
+Meade Hotel	B	45.1514	-112.9811
+Basin Creek Park Historic District	d	45.8579	-112.5485
+Birch Creek CCC Camp	d	45.4143	-112.8575
+Canyon Creek Charcoal Kilns	d	45.6834	-112.8695
+Dillon City Hall Historic District	d	45.2183	-112.6357
+Harding Way Historic District	d	45.8521	-112.4288
+Hermsmeyer Ferris Fenton	d	45.4484	-112.232
+Madison County Fairgrounds	d	45.542	-112.3371
+The Bridges of Poindexter Slough Historic District	d	45.1825	-112.679
+Van Camp, Tash Ranch	d	45.1836	-112.6944
+William F. Henneberry Homestead	d	45.0783	-112.7909
+Wise River Ranger Station	d	45.7904	-112.9423
+Andrus Hotel	b	45.2166	-112.6374
+Barrett Hospital	b	45.2076	-112.6423
+Beaverhead Rock-Lewis and Clark Expedition	s	45.3894	-112.4599
+Big Hole Pumpstation	b	45.7639	-112.7878
+Browne's Bridge	t	45.5473	-112.6932
+Canyon Resort Airways Beacon	t	45.0701	-112.8108
+Castle Rock Lodge	b	45.8953	-112.5792
+Christ Episcopal Church and Rectory	b	45.4536	-112.1967
+Clark's Lookout, August 13, 1805	s	45.2349	-112.6333
+Dillon City Library	b	45.2165	-112.6378
+Doncaster Round Barn	b	45.5701	-112.3137
+H. D. Rossiter Building	b	45.4557	-112.1969
+Hawthorne Grade School	b	45.9745	-112.4887
+Hecla House	b	45.6034	-112.9297
+Homestake Airway Beacon	t	45.9077	-112.415
+Hotel Metlen	b	45.2182	-112.6328
+Longfellow Grade School	b	45.9795	-112.5158
+Madison Grade School	b	45.9898	-112.5358
+Martin Barrett House	b	45.2108	-112.6412
+Matt's Place Drive-In	b	45.9917	-112.5391
+Modern Hotel	b	45.8719	-112.1007
+Montana State Normal School	b	45.2091	-112.6403
+Oregon Short Line Passenger Depot	b	45.2167	-112.6392
+Robbers Roost	b	45.3924	-112.1476
+Saint Mary of the Assumption	b	45.3541	-112.1081
+Silver Bow County Poor Farm Hospital	b	45.9844	-112.4868
+Socialist Hall	b	45.994	-112.5135
+US Post Office, Dillon Main	b	45.2158	-112.6382
+William O'Brien House	b	45.4545	-112.1952

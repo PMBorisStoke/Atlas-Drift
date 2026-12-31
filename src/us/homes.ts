@@ -421,7 +421,42 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       out.push({ ...base, p: q.flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)]), y: low, a: ang, ax, m: 0.5, e, r: ridge, t: hipped ? "hip" : "gable", f, ...extra });
     });
   });
+  close(out);
   return out;
+}
+
+/** What stands against each wall, checked against the volumes as they were really built. A wall is left out only where
+ *  another building covers it over its whole length; anywhere else one could look right through the house. */
+function close(parts: Part[]): void {
+  const C = 10, grid = new Map<number, number[]>(), rings = parts.map((p) => { const r: P2[] = []; for (let i = 0; i < p.p.length; i += 2) r.push([p.p[i] / 100, p.p[i + 1] / 100]); return r; }), flat = rings.map((r) => r.flat());
+  const roofs = parts.map((p, k): [number, number, number][] => {
+    if (p.pl) return Array.from({ length: p.pl.length / 3 }, (_, i) => [p.pl![i * 3], p.pl![i * 3 + 1], p.pl![i * 3 + 2]]);
+    if (p.t === "flat") return [[0, 0, p.e]];
+    const c = Math.cos(p.a), s = Math.sin(p.a), U = rings[k].map(([x, z]) => x * c + z * s), V = rings[k].map(([x, z]) => -x * s + z * c), u: P2 = [c, s], v: P2 = [-s, c], [T, t, O, o] = p.ax === 1 ? [U, u, V, v] as const : [V, v, U, u] as const;
+    const t0 = Math.min(...T), t1 = Math.max(...T), w = t1 - t0 || 1, up = p.r - p.e, m = p.m ?? 0.5, face = (a: P2, k2: number, from: number): [number, number, number] => [a[0] * k2, a[1] * k2, p.e - k2 * from];
+    if (p.t === "shed") return [face(t, up / w, t0)];
+    return [face(t, up / (m * w), t0), face(t, -up / ((1 - m) * w), t1), ...(p.t === "hip" ? [face(o, up / (w / 2), Math.min(...O)), face(o, -up / (w / 2), Math.max(...O))] : [])];
+  });
+  rings.forEach((r, k) => {
+    const x = r.map((q) => q[0]), z = r.map((q) => q[1]);
+    for (let i = Math.floor(Math.min(...x) / C); i <= Math.floor(Math.max(...x) / C); i++) for (let j = Math.floor(Math.min(...z) / C); j <= Math.floor(Math.max(...z) / C); j++) { const q = i * 4096 + j, g = grid.get(q); if (g) g.push(k); else grid.set(q, [k]); }
+  });
+  /** How high other buildings reach at a point, if they stand on the ground there. */
+  const cover = (x: number, z: number, me: number, y: number) => {
+    let h = NONE;
+    for (const k of grid.get(Math.floor(x / C) * 4096 + Math.floor(z / C)) ?? []) if (k !== me && !parts[k].mh && !parts[k].h?.length && parts[k].y < y + 1.5 && within(flat[k], x, z)) h = Math.max(h, Math.min(...roofs[k].map((q) => q[0] * x + q[1] * z + q[2])));
+    return h;
+  };
+  parts.forEach((p, me) => {
+    const r = rings[me]; let area = 0; r.forEach((a, i) => { const b = r[(i + 1) % r.length]; area += a[0] * b[1] - b[0] * a[1]; });
+    const side = area > 0 ? 1 : -1;
+    r.forEach((a, i) => {
+      if (!(p.f[i * 3 + 1] > NONE)) return;
+      const b = r[(i + 1) % r.length], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz) || 1, nx = (dz / len) * side * 0.12, nz = (-dx / len) * side * 0.12, n = Math.max(2, Math.ceil(len / 0.9)); let h = 1e9;
+      for (let k = 0; k <= n && h > NONE; k++) { const t = Math.max(0.05, Math.min(len - 0.05, (k / n) * len)) / len; h = Math.min(h, cover(a[0] + dx * t + nx, a[1] + dz * t + nz, me, p.y)); }
+      p.f[i * 3 + 1] = h; if (h <= NONE && p.f[i * 3] === 2) p.f[i * 3] = 0;
+    });
+  });
 }
 
 /** The part of an outline that lies inside a rectangle. */

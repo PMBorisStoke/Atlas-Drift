@@ -1,0 +1,4 @@
+Kuchamaa	d	32.5797	-116.6896
+Desert View Tower	s	32.6592	-116.0999
+Edgemoor Farm Dairy Barn	b	32.8435	-116.9701
+US Inspection Station, Tecate	b	32.5768	-116.6274

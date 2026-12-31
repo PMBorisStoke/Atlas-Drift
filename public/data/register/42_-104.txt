@@ -1,0 +1,14 @@
+Fort Robinson and Red Cloud Agency	D	42.6697	-103.4552
+Chadron Commercial Historic District	d	42.8312	-103.0011
+Dawes County Courthouse	d	42.8325	-103.3314
+Harold J. Cook Homestead Cabin	d	42.4149	-103.7402
+Sioux County Courthouse	d	42.6889	-103.8832
+Army Theatre	b	42.6664	-103.4664
+Co-operative Block Building	b	42.6849	-103.4134
+Crites Hall	b	42.8202	-103.0008
+Edna Work Hall	b	42.8205	-103.0025
+Hotel Chadron	b	42.8321	-103.001
+Library	b	42.82	-103.0028
+Miller Hall	b	42.8641	-103.0012
+Sparks Hall	b	42.8196	-103.0005
+US Post Office, Crawford	b	42.6872	-103.4133

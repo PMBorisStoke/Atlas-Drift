@@ -65,6 +65,8 @@ async function look(X: number, Y: number, n: number, lat: number, us: boolean): 
 
   const hikes: (Hike & { d: number })[] = [];
   for (const [name, parts] of lines) {
+    // Lanes for bicycles and named pavements in a city are streets, not walks.
+    if (/cycle|bike|\b(?:street|avenue|boulevard|alley|road|drive|esplanade|promenade|connector|sidewalk|bridge|northwest|northeast|southwest|southeast|[NS][EW])\b/i.test(name)) continue;
     const w = route(parts, m, roads); if (!w || w.long < 260) continue;
     const way = w.way.map(([u, v]) => geo(u, v)), [a, b] = way[0];
     // What it climbs or drops, from the heights along it.
@@ -75,7 +77,7 @@ async function look(X: number, Y: number, n: number, lat: number, us: boolean): 
   }
   if (!hikes.length && !views.length) return null;
   hikes.sort((a, b) => a.d - b.d); views.sort((a, b) => a.k * 1500 + a.d - (b.k * 1500 + b.d));
-  return { park, hikes: hikes.slice(0, 40), views: views.slice(0, 30) };
+  return { park, hikes: hikes.slice(0, 24), views: views.slice(0, 30) };
 }
 
 /** What kind of sight a thing on the map is, and how far down the list it belongs. */
@@ -83,7 +85,7 @@ function sort(layer: string, t: Tags): [string, number] | null {
   const k = String(t.class ?? ""), name = english(t);
   if (!name || name.length > 60) return null;
   if (/\barch$|natural bridge/i.test(name) && /^(land|infrastructure)$/.test(layer) && !/viewpoint|information|parking|bridge$/.test(k)) return ["Natural arch", 0];
-  if (k === "viewpoint" && !/trail$|closed/i.test(name)) return ["Overlook", 1];
+  if (k === "viewpoint" && !/trail$|closed|^(?:scenic )?(?:overlook|viewpoint|viewing (?:area|platform|deck)|view|lookout|vista|vista point|observation (?:deck|platform|point))$/i.test(name)) return ["Overlook", 1];
   if (k === "waterfall") return ["Waterfall", 0];
   if (k === "geyser") return ["Geyser", 0];
   if (k === "hot_spring") return ["Hot spring", 1];

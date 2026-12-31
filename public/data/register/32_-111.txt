@@ -1,0 +1,184 @@
+Sierra Bonita Ranch	B	32.511	-110.0399
+Agua Caliente Ranch Rural Historic Landscape	d	32.2819	-110.7302
+Aldea Linda Residential Historic District	d	32.2124	-110.8716
+Armory Park Historic Residential District	d	32.2165	-110.9674
+Armory Park Historic Residential District	d	32.2147	-110.9662
+Barrio Anita	d	32.2368	-110.9804
+Barrio El Hoyo Historic District	d	32.2139	-110.976
+Barrio El Membrillo Historic District	d	32.2178	-110.979
+Barrio Libre	d	32.2133	-110.9726
+Barrio San Antonio	d	32.2171	-110.9532
+Barrio Santa Rosa	d	32.2092	-110.971
+Binghampton Rural Historic Landscape	d	32.2796	-110.918
+Blenman, Elm Historic District	d	32.2462	-110.9342
+Broadmoor Historic District	d	32.218	-110.9321
+Casitas de Castilian Historic District	d	32.311	-110.9814
+Catalina Townhouses Historic District	d	32.3198	-110.9295
+Catalina Vista Historic District	d	32.2488	-110.9412
+Colonia Solana Residential Historic District	d	32.2187	-110.9227
+Colossal Cave Preservation Park Historic District	d	32.0598	-110.6311
+DeGrazia Gallery in the Sun Historic District	d	32.3299	-110.8924
+Downtown Tucson Historic District	d	32.2223	-110.9695
+El Encanto Estates Residential Historic District	d	32.2259	-110.9227
+El Montevideo Historic District	d	32.2273	-110.9122
+El Montevideo Historic District	d	32.2264	-110.9114
+El Montevideo Neighborhood Residential Historic District	d	32.228	-110.9119
+El Presidio Historic District	d	32.2255	-110.9765
+Feldman's Historic District	d	32.2392	-110.9629
+Feldman's Historic District	d	32.2411	-110.9659
+Fourth Avenue Commercial Historic District	d	32.2272	-110.9657
+Ghost Ranch Lodge	d	32.2618	-110.9859
+Harold Bell Wright Estates	d	32.2361	-110.8565
+Indian House Community Residential Historic District	d	32.2288	-110.865
+Indian Ridge Historic District	d	32.2584	-110.8457
+Iron Horse Expansion Historic District	d	32.2239	-110.9631
+Jefferson Park Historic District	d	32.2485	-110.9533
+Marist College Historic District	d	32.2211	-110.9721
+Menlo Park Historic District	d	32.2261	-110.9884
+Miracle Mile Historic District	d	32.2464	-110.9796
+Orchard River Garden Park	d	32.2591	-110.8693
+Pie Allen Historic District	d	32.2263	-110.9568
+Pie Allen Historic District	d	32.2262	-110.9568
+Rancho Linda Vista	d	32.6038	-110.7963
+Rincon Heights Historic District	d	32.2274	-110.9502
+Sam Hughes Neighborhood Historic District	d	32.2337	-110.9361
+Sam Hughes Neighborhood Historic District	d	32.2319	-110.934
+San Clemente Historic District	d	32.2212	-110.9065
+San Rafael Estates	d	32.225	-110.856
+Schilling Ranch Historic District	d	32.331	-110.1201
+Steam Pump Ranch	d	32.4069	-110.9515
+Sunshine Mile Historic District	d	32.2202	-110.9419
+Tucson Community Center Historic District	d	32.2212	-110.9731
+Tucson Veterans Administration Hospital Historic District	d	32.1822	-110.9655
+Tucson Warehouse Historic District	d	32.2236	-110.9692
+University of Arizona Campus Agricultural Center	d	32.2809	-110.9456
+University of Arizona Campus Historic District	d	32.2313	-110.9523
+Valley of the Moon	d	32.2769	-110.9346
+West University Historic District	d	32.2319	-110.9619
+Wilshire Heights Historic District	d	32.2148	-110.8706
+Winterhaven Historic District	d	32.2703	-110.9315
+Acadia Ranch	b	32.6091	-110.764
+All Saint's Church	b	32.6093	-110.7659
+American Flag Post Office Ranch	b	32.5801	-110.7207
+American Smelting and Refining Company Southwestern Department Headquarters	b	32.237	-110.97
+Antonio Matus House and Property	b	32.2481	-110.986
+Arizona Daily Star Building	b	32.2238	-110.9727
+Arizona Hotel	b	32.2244	-110.9693
+Arizona Inn	b	32.242	-110.9393
+Arthur C. and Helen Neel Hall House	b	32.2972	-110.9415
+Arthur Olaf and Helen S. Anderson House	b	32.3064	-110.9315
+Betty-Jean Wilson House	b	32.3042	-110.9418
+Boudreaux, Robison House	b	32.2211	-110.9931
+Bray, Valenzuela House	b	32.2236	-110.989
+Carrillo Sosa Fremont House	b	32.2195	-110.9743
+Casa Juan Paisano	b	32.315	-110.9211
+Catalina American Baptist Church	b	32.2471	-110.9271
+Catalina Foothills Estates Apartments	b	32.3223	-110.9325
+Catalina Foothills Estates Job 265 House	b	32.3024	-110.9306
+Catalina Foothills Estates Job No. 399 House	b	32.2981	-110.9321
+Cavalry Corrals	s	32.2581	-110.8751
+Charles S. Todd House	b	32.2368	-110.7464
+Cienega Bridge	t	32.0199	-110.646
+Copper Bell Bed and Breakfast	b	32.2212	-110.9932
+Cordova House	b	32.2237	-110.9748
+Coronado Hotel	b	32.2237	-110.9652
+Deep Well Ranch	b	32.2572	-110.715
+Dodson, Esquivel House	b	32.2314	-110.989
+Don Martin Apartment House	b	32.2261	-110.9626
+Donald S. and Elizabeth E. Johnson House	b	32.3003	-110.9334
+Dr. Howard Paul Harrenstein House	b	32.2982	-110.9339
+Dr. William Austin Cannon House	b	32.2362	-110.9542
+Drexel House	b	32.3068	-110.9277
+El Conquistador Water Tower	t	32.2205	-110.9191
+El Dorado Lodge	b	32.2385	-110.8545
+El Encanto Apartments	b	32.2259	-110.9227
+El Paso and Southwestern Railroad Depot	b	32.2315	-110.9781
+El Tiradito	s	32.2148	-110.9781
+First Hittinger Block	b	32.2236	-110.9699
+First Joesler House	b	32.2412	-110.9205
+Fort Lowell Park	s	32.2589	-110.8718
+Fourth Avenue Underpass	t	32.2229	-110.9657
+Fox Commercial Building	b	32.2237	-110.9724
+Fox Theatre	b	32.2237	-110.9724
+Gist Residence	b	32.2259	-110.8729
+Gordon Residence	b	32.319	-110.9367
+Harold Bell Wright Estate	b	32.2354	-110.8536
+Haynes Building	b	32.2294	-110.9667
+Herbert and Irma Woollen House	b	32.2968	-110.9271
+Hotel Congress	b	32.2242	-110.9674
+J. C. Penney, Chicago Store	b	32.2237	-110.9693
+J.H. Smith Grocery Store and Filling Station	b	32.0274	-110.0377
+Jacobson House	b	32.3088	-110.9367
+James P. and Sarah Adams House	b	32.3032	-110.9361
+Jean and Paul Bauder House	b	32.295	-110.9278
+Joesler-Loerpabel House	b	32.2255	-110.9071
+John P. and Helena S. Corcoran House	b	32.3071	-110.9415
+John Spring Neighborhood Historic District	b	32.2328	-110.975
+Julian, Drew Building	b	32.221	-110.9665
+Kannally Ranch	b	32.6095	-110.7337
+La Casa del High Jinks	b	32.5712	-110.7391
+Lemmon Rock Lookout House	b	32.435	-110.7895
+Levi H. Manning House	b	32.2232	-110.9789
+Lewis D.W. Hall House	b	32.3044	-110.9256
+Lowell Ranger Station	b	32.3109	-110.8184
+Manning Cabin	b	32.2076	-110.5531
+McFadden, Phillip G. House	b	32.3013	-110.9347
+Men's Gymnasium, University of Arizona	b	32.231	-110.95
+Nellie Mae Kellogg Van Schaick House	b	32.2842	-110.9039
+Officer's Quarters	b	32.2581	-110.8751
+Old Adobe Patio	b	32.2206	-110.9715
+Old Library Building	b	32.2324	-110.9557
+Old Main, University of Arizona	b	32.232	-110.9534
+Old Vail Post Office	b	32.0478	-110.7125
+Owen Homesite	b	32.2758	-110.9505
+P.W. Fletcher House	b	32.2979	-110.9405
+Pascua Cultural Plaza	s	32.2512	-110.9854
+Paul Laurence Dunbar School	b	32.2657	-110.9794
+Pima County Courthouse	b	32.2233	-110.9731
+Post Trader's Store and Riallito House	b	32.2607	-110.8775
+Post Trader's Storehouse	b	32.2613	-110.8783
+Power's Cabin	b	32.594	-110.3458
+Professor George E. P. Smith House	b	32.2362	-110.9539
+Quartermaster Storehouse	b	32.2624	-110.8765
+Quartermaster's Corrals	s	32.2602	-110.8758
+Ramada House	b	32.3072	-110.9307
+Rancho Solano	b	32.567	-110.8485
+Rebeil Block	b	32.2236	-110.9706
+Rialto Building	b	32.2236	-110.9674
+Rialto Theatre	b	32.2236	-110.9674
+Rillito Racetrack, Chute	t	32.2901	-110.9589
+Ronstadt House	b	32.2293	-110.9688
+Ronstadt, Sims Adobe Warehouse	b	32.2243	-110.9796
+Sabedra, Huerta House	b	32.235	-110.9792
+San Pedro Chapel	b	32.2611	-110.8804
+Santa Cruz Catholic Church	b	32.2064	-110.9689
+Schwalen, Gomez House	b	32.2248	-110.9877
+Shrine of Santa Rita in the Desert	b	32.0497	-110.7115
+Site No. HD 13-11	s	32.2614	-110.8779
+Site No. HD 13-13	s	32.2607	-110.8775
+Site No. HD 13-4	b	32.2601	-110.877
+Site No. HD 4-8A	s	32.2619	-110.8781
+Site No. HD 5-26	s	32.2624	-110.8765
+Site No. HD 7-0A	s	32.2624	-110.8765
+Site No. HD 7-13	s	32.2617	-110.8744
+Site No. HD 9-28	s	32.2617	-110.8712
+Site Nos. HD 12-4/12-8	b	32.2624	-110.8765
+Site Nos. HD 5-28/5-25	s	32.2632	-110.8762
+Site Nos. HD 9-11/9-2	s	32.2635	-110.8732
+Sixth Avenue Underpass	t	32.225	-110.9686
+Solomon Warner House and Mill	b	32.2145	-110.9886
+Southern Pacific Railroad Locomotive No. 1673	o	32.2334	-110.9346
+St. Michael and All Angels Episcopal Church	b	32.2291	-110.8571
+St. Philip's in the Hills Episcopal Church	b	32.2896	-110.9441
+Stephen and Persis Hart Browne Congdon House	b	32.26	-110.8869
+Stone Avenue Underpass	t	32.2271	-110.9717
+Tucson Medical Center	b	32.2511	-110.8791
+Type A at 2101 E. Water St	b	32.2527	-110.9414
+Type B at 2019 E. Water St	b	32.5233	-110.9421
+U.S. Post Office and Courthouse	b	32.2214	-110.97
+University Heights Elementary School	b	32.2378	-110.9571
+Valley National Bank Building	b	32.2236	-110.9717
+Velasco House	b	32.2189	-110.9703
+Villa Catalina	b	32.2371	-110.9286
+West Peak Lookout Tower	t	32.7377	-110.0382
+Winkelman Bridge	t	32.9851	-110.7724

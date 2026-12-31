@@ -1,6 +1,7 @@
 import { closest, laneOf, type Lane, type Near, type Way } from "./lanes";
 import * as THREE from "three";
 import { clamp } from "../geo";
+import type { Lawn } from "./turf";
 import type { Atmosphere } from "../render/sky";
 import type { SkyState } from "../render/sun";
 import { shared } from "../render/materials";
@@ -279,6 +280,13 @@ export class World implements Ground {
     };
   }
 
+  /** The grass at a point: mown around the town, longer on the battlefield. */
+  lawn(x: number, z: number): Lawn | null {
+    if (this.under(x, z) !== "grass" || this.buildings.over(x, z)) return null;
+    const t = this.terrain, y = t.heightAt(x, z); if (this.solids.heightAt(x, z, y + 1) > y + 0.05) return null;
+    const c = [0, 0, 0, 0]; t.tint(x, z, c); if (c[3] !== Mat.Grass) return null;
+    return { y, dx: (t.heightAt(x + 0.4, z) - y) / 0.4, dz: (t.heightAt(x, z + 0.4) - y) / 0.4, r: c[0], g: c[1], b: c[2], tall: Math.hypot(x, z) < 520 ? 0.07 : 0.16 + 0.04 * (Math.sin(x * 0.11 + z * 0.05) + Math.sin(z * 0.13 - x * 0.04)) };
+  }
   /** What a foot or a wheel meets at a point. */
   under(x: number, z: number): "stone" | "asphalt" | "grass" { return Number.isNaN(this.streets.heightAt(x, z, 1e6)) ? "grass" : this.streets.heightAt(x, z, 1e6) > this.terrain.heightAt(x, z) + 0.11 ? "stone" : "asphalt"; }
 

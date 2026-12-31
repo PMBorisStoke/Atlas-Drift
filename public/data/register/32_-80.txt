@@ -1,0 +1,145 @@
+Charleston Historic District	D	32.7857	-79.9367
+Cigar Factory	B	32.798	-79.9332
+Circular Congregational Church and Parish House	B	32.7791	-79.9309
+Clark Mills Studio	B	32.7763	-79.9297
+Col. John Stuart House	B	32.7744	-79.9335
+College of Charleston	B	32.7839	-79.9373
+Denmark Vesey House	B	32.7823	-79.941
+Dubose Heyward House	B	32.7741	-79.9287
+Edward Rutledge House	B	32.7763	-79.9337
+Exchange and Provost	B	32.7768	-79.9269
+Farmers' and Exchange Bank	B	32.7777	-79.927
+Fireproof Building	B	32.7768	-79.9318
+Gov. John Rutledge House	B	32.7763	-79.9334
+Heyward-Washington House	B	32.7759	-79.9293
+Hibernian Hall	B	32.7774	-79.9315
+Huguenot Church	B	32.7807	-79.929
+Joseph Manigault House	B	32.7888	-79.9353
+Kahal Kadosh Beth Elohim Synagogue	B	32.7824	-79.9326
+Market Hall and Sheds	B	32.7805	-79.9312
+Miles Brewton House	B	32.7727	-79.9327
+Nathaniel Russell House	B	32.7741	-79.9312
+Old Marine Hospital	B	32.778	-79.937
+Powder Magazine	B	32.7793	-79.9304
+Robert Barnwell Rhett House	B	32.7863	-79.9423
+Robert Brewton House	B	32.7746	-79.9293
+Robert William Roper House	B	32.771	-79.9284
+Simmons-Edwards House	B	32.7727	-79.934
+Snee Farm, Charles Pinckney National Historic Site	B	32.8439	-79.823
+St. Michael's Episcopal Church	B	32.7763	-79.9306
+St. Philip's Episcopal Church	B	32.7793	-79.929
+USS LAFFEY	T	32.7898	-79.9076
+USS YORKTOWN (CV-10)	T	32.7907	-79.9084
+Unitarian Church	B	32.7786	-79.9344
+William Aiken House and Associated Railroad Structures	D	32.7898	-79.9374
+William Blacklock House	B	32.7831	-79.9395
+William Gibbes House	B	32.7709	-79.9328
+Atlanticville Historic District	d	32.7652	-79.8335
+Boone Hall Plantation House and Historic Landscape	d	32.8546	-79.8227
+Cainhoy Historic District	d	32.928	-79.8325
+Charleston Cemeteries Historic District	d	32.816	-79.9464
+Charleston Historic District	d	32.7857	-79.9369
+Charleston Historic District	d	32.7779	-79.9328
+Charleston Naval Hospital Historic District	d	32.866	-79.9752
+Charleston Navy Yard Historic District	d	32.8624	-79.9659
+Charleston Navy Yard Officers' Quarters Historic District	d	32.8703	-79.9694
+Charleston Old and Historic District	d	32.7811	-79.9255
+Charleston's French Quarter District	d	32.7793	-79.9278
+Fort Moultrie Quartermaster and Support Facilities Historic District	d	32.7598	-79.8516
+Fort Sumter National Monument	d	32.7643	-79.8746
+Fort Sumter National Monument	d	32.7577	-79.8666
+Hampton Park Terrace Historic District	d	32.797	-79.9541
+Magnolia Cemetery	d	32.8196	-79.9411
+Moultrieville Historic District	d	32.7611	-79.8594
+Mount Pleasant Historic District	d	32.7876	-79.8783
+Phillips Community Historic District	d	32.8868	-79.8139
+Porter Military Academy	d	32.7868	-79.9475
+Robert Mills Manor	d	32.779	-79.9375
+Secessionville Historic District	d	32.7048	-79.9418
+Slave Street, Smokehouse, and Allee, Boone Hall Plantation	d	32.8559	-79.8239
+Sullivan's Island Historic District	d	32.7593	-79.846
+U.S. Coast Guard Historic District	d	32.7578	-79.8422
+Wehaken	d	32.8056	-79.993
+William Enston Home	d	32.8019	-79.9484
+Andrew B. Murray Vocational School	b	32.7743	-79.9424
+Battery Cheves	t	32.7382	-79.9058
+Battery Gadsden	t	32.7601	-79.8396
+Battery LeRoy	t	32.7141	-79.9808
+Battery No. 1	t	32.7146	-79.9781
+Battery No. 5	t	32.7086	-79.9548
+Battery Thomson	t	32.7592	-79.8409
+Battery Tynes	t	32.7246	-79.9897
+Bethel Methodist Church	b	32.7839	-79.9412
+Blake Tenements	b	32.7769	-79.9318
+Branford-Horry House	b	32.7747	-79.9313
+Castle Pinckney	t	32.7737	-79.9113
+Central Baptist Church	b	32.7884	-79.9409
+Charleston Consolidated Railway, Electric and Gas Company Car House	b	32.8051	-79.9469
+Charleston Naval Hospital	b	32.8587	-79.9776
+Charleston Old and Historic District	b	32.7811	-79.9255
+Christ Church	b	32.8439	-79.8137
+Citizens and Southern National Bank of South Carolina	b	32.7769	-79.9297
+Cleland Kinloch and Burnet R. Maybank Huger House	b	32.7723	-79.9333
+Coming Street Cemetery	s	32.7899	-79.9426
+Cook's Old Field Cemetery	s	32.8422	-79.8027
+Dianna Brown Antique Shop	b	32.7782	-79.9305
+Dock Street Theatre	b	32.778	-79.9296
+Dr. John B. Patrick House	b	32.76	-79.8432
+Emanuel African Methodist Episcopal Church	b	32.7876	-79.9332
+Engineering-Management Building	b	32.8657	-79.9704
+Faber House	b	32.7952	-79.9334
+Farmfield Plantation House	b	32.7751	-79.9932
+Florence Crittenton Home	b	32.8035	-79.9548
+Fort Johnson/Powder Magazine	s	32.7508	-79.9002
+Fort Palmetto	t	32.8233	-79.7653
+Fort Pringle	t	32.7139	-79.9851
+Fort Trenholm	t	32.7081	-79.9961
+General Asbestos and Rubber Company (GARCO) Main Mill	b	32.8834	-79.9748
+Giovanni Sottile House	b	32.7798	-79.9421
+Gov. Thomas Bennett House	b	32.7816	-79.9472
+Gov. William Aiken House	b	32.7914	-79.9349
+Greek Orthodox Church of the Holy Trinity	b	32.7981	-79.9484
+H. L. HUNLEY (submarine)	s	32.7335	-79.7665
+Host of America Motel	b	32.8532	-79.9727
+Isaac Jenkins Mikell House	b	32.7809	-79.942
+Jackson Street Freedman's Cottages	b	32.7991	-79.9416
+James Nicholson House	b	32.7869	-79.9454
+James Sparrow House	b	32.7892	-79.9447
+James Stocker Simmons House	b	32.7831	-79.9434
+Jonathan Lucas House	b	32.7827	-79.9482
+Josiah Smith Tennent House	b	32.7989	-79.9349
+Lowndes Grove	b	32.8019	-79.9667
+Lucas Family Cemetery	s	32.7959	-79.8716
+Marine Barracks, Charleston Navy Yard	b	32.8633	-79.9741
+Marshlands Plantation House	b	32.7504	-79.9008
+McCrady's Tavern and Long Room	b	32.7782	-79.9271
+McLeod Plantation	b	32.7635	-79.9737
+Morris Island Lighthouse	t	32.6954	-79.8836
+Oakland Plantation House	b	32.8666	-79.7548
+Old Bethel United Methodist Church	b	32.7843	-79.9422
+Old Charleston Jail	b	32.7785	-79.9372
+Old Courthouse	b	32.7851	-79.8638
+Old Slave Mart	b	32.7775	-79.9299
+Otranto Plantation Indigo Vats	t	32.984	-79.9322
+Pine Tree Hotel	b	32.6732	-79.9823
+Presqui'ile	b	32.7956	-79.9331
+Read Building	b	32.7929	-79.9414
+Seashore Farmers' Lodge No. 767	b	32.6816	-79.9674
+Site of Old Charles Towne	s	32.8092	-79.9859
+Sixth Naval District Training Aids Library	b	32.8051	-79.9504
+South Carolina National Bank of Charleston	b	32.7772	-79.9274
+South Carolina State Arsenal	b	32.7875	-79.9362
+Spring Street Methodist Church	b	32.792	-79.944
+St. Mark's Episcopal Church	b	32.7871	-79.9426
+St. Mary's Roman Catholic Church	b	32.7819	-79.9326
+Standard Oil Company Headquarters	b	32.8216	-79.9512
+Stiles-Hinson House	b	32.7519	-79.9291
+Sword Gate Houses	b	32.7738	-79.934
+Thomas Rose House	b	32.7735	-79.9293
+U.S. Customhouse	b	32.7807	-79.9267
+U.S. Post Office and Courthouse	b	32.7761	-79.9315
+Unnamed Battery No. 1	t	32.7211	-79.935
+W. Gresham Meggett High and Elementary School	b	32.7058	-79.9745
+West Point Rice Mill	b	32.779	-79.951
+White Church	b	32.9604	-79.8578
+William Robb House	b	32.7874	-79.947

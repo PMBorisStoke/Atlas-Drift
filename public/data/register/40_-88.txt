@@ -1,0 +1,64 @@
+Chicago Board of Trade Building	B	40.9772	-87.6235
+Attica Downtown Historic District	d	40.2947	-87.2496
+Attica Main Street Historic District	d	40.293	-87.2464
+Brady Street Historic District	d	40.2911	-87.2491
+Clinton F. Hesler Farm	d	40.0609	-87.2155
+Covington Courthouse Square Historic District	d	40.1368	-87.3972
+Covington Residential Historic District	d	40.1387	-87.3943
+Danville Branch, National Home for Disabled Volunteer Soldiers Historic District	d	40.1264	-87.5863
+Fountain Park Chautauqua	d	40.7793	-87.1619
+Old East Historic District	d	40.2897	-87.2449
+Oxford Town Square Historic District	d	40.5198	-87.2494
+Rensselaer Courthouse Square Historic District	d	40.9377	-87.1514
+Watseka Downtown Historic District	d	40.7759	-87.7339
+Adams Building	b	40.1274	-87.6298
+Andrew Brier House	b	40.359	-87.3478
+Benton County Courthouse	b	40.6172	-87.3152
+Bethel Church and Graveyard	b	40.2963	-87.1776
+Cades Mill Covered Bridge	t	40.0641	-87.3125
+Carnegie Library of Covington	b	40.1405	-87.3946
+Charles Halleck Student Center	b	40.9212	-87.1602
+Dale Building	b	40.1482	-87.6299
+Danville Public Library	b	40.1294	-87.6298
+David & Sarah Nowels House	b	40.9408	-87.1512
+David S. Heath House	b	40.5196	-87.2517
+First National Bank Building	b	40.1226	-87.6302
+Fischer Theater	b	40.1278	-87.642
+Fithian House	b	40.1274	-87.6358
+Fountain County Clerk's Building	b	40.139	-87.3969
+Fountain County Courthouse	b	40.1368	-87.3971
+Fowler Theatre	b	40.6178	-87.3228
+Fraser & Isham Law Office	b	40.6175	-87.3191
+George Ade House	b	40.8639	-87.3225
+Glenwood School	b	40.6022	-87.8625
+Goodland, Grant Township Public Library	b	40.765	-87.2931
+Holland Apartments	b	40.1302	-87.6303
+Hoopes-Cunningham Mansion	b	40.4665	-87.6655
+Hoopeston Carnegie Public Library	b	40.4705	-87.6649
+Hugh and Leona Rank House	b	40.913	-87.1598
+James and Lucinda McDonald House	b	40.2911	-87.2421
+Jasper County Courthouse	b	40.9358	-87.1508
+Kent House and Hitchens House	b	40.2818	-87.2889
+Marshall M. Milford House	b	40.2925	-87.2447
+Newton County Courthouse	b	40.7697	-87.4444
+Old Iroquois County Courthouse	b	40.7744	-87.7357
+Oren F. and Adelia Parker House	b	40.9342	-87.1549
+Oxford Community Mausoleum	b	40.5183	-87.2587
+Prairie Dell Meetinghouse	b	40.8285	-87.6456
+Presbyterian Church Building	b	40.519	-87.2505
+Remington Water Tower and Town Hall	t	40.7619	-87.1507
+Rensselaer Carnegie Library	b	40.9379	-87.1533
+Rob Roy Covered Bridge	t	40.2405	-87.2574
+Schwietermann Hall	b	40.9193	-87.1565
+Scott, Lucas House	b	40.941	-87.4553
+Seller's Standard Station and Pullman Diner	b	40.9463	-87.4499
+St. Joseph Indian Normal School	b	40.9214	-87.1511
+St. Mary's Church	b	40.9525	-87.6532
+Stone Arch Bridge	t	40.1245	-87.6177
+United States Post Office and Court House	b	40.1286	-87.6295
+Van Reed Farmstead	b	40.394	-87.3534
+Veedersburg Clover Leaf Route Depot	b	40.1133	-87.2595
+Veedersburg First Christian Church	b	40.1141	-87.2631
+Warren County Courthouse	b	40.288	-87.2941
+Watseka Union Depot	b	40.7754	-87.737
+William C. B. Sewell House	b	40.1377	-87.3941

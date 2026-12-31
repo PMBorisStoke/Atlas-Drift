@@ -1,0 +1,84 @@
+St. Croix Boom Company House and Barn	B	45.0864	-92.785
+St. Croix Boom Site	S	45.0844	-92.7856
+St. Croix Recreational Demonstration Area	D	45.9539	-92.6182
+Angel's Hill Historic District	d	45.4012	-92.6698
+Center City Historic District	d	45.3942	-92.8168
+Franconia Historic District	d	45.368	-92.6982
+Interstate State Park CCC/WPA/Rustic Style Campground	d	45.394	-92.6695
+Interstate State Park WPA/Rustic Style Historic District	d	45.3997	-92.651
+Marine on St. Croix Historic District	d	45.1987	-92.7757
+New Richmond Commercial Historic District	d	45.1216	-92.5374
+New Richmond East Side Historic District	d	45.1216	-92.5338
+New Richmond West Side Historic District	d	45.1245	-92.5428
+Osceola Commercial Historic District	d	45.3212	-92.706
+St. Croix Recreational Demonstration Area	d	45.9539	-92.6182
+State Prison Historic District	d	45.0268	-92.7876
+Stillwater Commercial Historic District	d	45.0613	-92.8061
+Albert Lammers House	b	45.0445	-92.8066
+Alvah A. Heald House	b	45.3236	-92.7033
+Benjamin B. Sheffield House	b	45.1547	-92.7585
+Burnett County Abstract Company	b	45.7778	-92.6838
+Capt. Austin Jenks House	b	45.0515	-92.81
+Charles A. Victor House	b	45.3893	-92.8482
+Chicago, Milwaukee and St. Paul Freight House	b	45.0549	-92.8044
+Cumberland Public Library	b	45.534	-92.0219
+Cushing Land Agency Building	b	45.4103	-92.6439
+Daniels Town Hall	b	45.7689	-92.4779
+Dr. Frank W. Epley Office	b	45.1207	-92.5366
+Erick J. Thompson House	b	45.1214	-92.5417
+Ezra, Jr. Glover House	b	45.1219	-92.5318
+First Baptist Church	b	45.3218	-92.7061
+First English Lutheran Church	b	45.1287	-92.5421
+Frank A. Larson House	b	45.3882	-92.8506
+Frederic Depot	b	45.66	-92.4685
+Geiger Building, Old Polk County Courthouse	b	45.3209	-92.706
+Grant House	b	45.6844	-92.9614
+Gustaf Anderson House	b	45.3899	-92.8426
+Hay Lake School	b	45.2322	-92.8197
+Henry Stussi House	b	45.0806	-92.8457
+Ivory McKusick House	b	45.0602	-92.8095
+J. C. Carlson House	b	45.6829	-92.9611
+Jacobson House and Mill Site	b	45.7593	-92.5629
+Johannes Erickson House	b	45.2318	-92.8208
+John Copas House	b	45.2309	-92.7631
+John Daubney House	b	45.4096	-92.6506
+John Lindstrom Round Barn	b	45.3819	-92.4312
+John Nicholas and Hermina Thelen House	b	45.0742	-92.7749
+John and Martin Mower House and Arcola Mill Site	b	45.1386	-92.7517
+Joseph Mielke House	b	45.1214	-92.5412
+Lamar Community Center	b	45.4238	-92.5695
+Lewis Farmhouse	b	45.0458	-92.6254
+Log Cabin	b	45.0351	-92.8019
+Louis C. and Augusta Kriesel Farmstead	b	45.0647	-92.7742
+Marcus Sears Bell Farm	b	45.1105	-92.5351
+Marine Mill Site	s	45.1975	-92.7683
+Minneapolis, St. Paul and Sault Saint Marie Railway Depot	b	45.3174	-92.7086
+Minnesota Territorial-State Prison Warden's House	b	45.0616	-92.8074
+Moody Barn	b	45.302	-92.8707
+Moritz Bergstein Shoddy Mill and Warehouse	b	45.0364	-92.7929
+Mortimer Webster House	b	45.0532	-92.8044
+Munch-Roos House	b	45.4038	-92.6514
+Nelson School	b	45.0468	-92.8039
+New Richmond News Building	b	45.1219	-92.5384
+New Richmond Roller Mills Co.	b	45.124	-92.5392
+Paul Munch House	b	45.371	-92.6937
+Pest House	b	45.0799	-92.8054
+Point Douglas to Superior Military Road: Deer Creek Section	t	45.508	-92.7215
+Point Douglas-St. Louis River Road Bridge	t	45.0756	-92.8291
+Polk County Courthouse	b	45.452	-92.4525
+Roscoe Hersey House	b	45.0523	-92.809
+Sayer House	b	45.5859	-92.9745
+Seven Pines Lodge	b	45.6965	-92.3835
+Soo Line Depot	b	45.1264	-92.54
+St. Croix Falls Auditorium	b	45.4125	-92.6444
+St. Croix Lumber Mills, Stillwater Manufacturing Company	b	45.0596	-92.8074
+St. Mary's Rectory	b	45.5386	-92.0224
+Stillwater Bridge	t	45.0564	-92.8035
+Stillwater Overlook	s	45.0405	-92.7957
+Taylors Falls Public Library	b	45.4029	-92.6527
+Thomas Henry Thompson House	b	45.4114	-92.6443
+Washington County Courthouse	b	45.0505	-92.8052
+William H. Kell House	b	45.1214	-92.5345
+William J. Bernd House	b	45.1235	-92.5361
+William J. Bernd House	b	45.1214	-92.5354
+William Sauntry House and Recreation Hall	b	45.0612	-92.8127

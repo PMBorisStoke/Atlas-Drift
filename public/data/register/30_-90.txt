@@ -1,0 +1,60 @@
+Rocket Propulsion Test Complex	T	30.3667	-89.5853
+Broadmoor Place Historic District	d	30.3782	-89.0709
+Central Gulfport Historic District	d	30.3743	-89.0877
+Cuevas Rural Historic District	d	30.3578	-89.216
+Gulf Gardens Historic District	d	30.3717	-89.1051
+Gulfport Harbor Square Commercial Historic District	d	30.3685	-89.0927
+Gulfport Veterans Administration Medical Center Historic District	d	30.3798	-89.0575
+Holly Bluff on-the-Jordan	d	30.395	-89.426
+Main Street Historic District	d	30.3159	-89.3435
+Old Bay St. Louis Historic District	d	30.3195	-89.3284
+Soria City Historic District	d	30.3748	-89.0793
+Southwest Gulfport Historic District	d	30.3646	-89.1068
+Sycamore Street Historic District	d	30.3089	-89.3442
+Teddy Avenue Residential Historic District	d	30.2787	-89.779
+Washington Street Historic District	d	30.307	-89.3417
+410 State Street	b	30.3144	-89.3359
+Albert Salmen House	b	30.2692	-89.7859
+Arcade Theater	b	30.2733	-89.784
+Bogalusa City Hall	b	30.7861	-89.8602
+Bogalusa Coca Cola Bottling Plant	b	30.7895	-89.8653
+Bogalusa Railroad Station	b	30.7903	-89.8607
+Bouey Moore Homestead	b	30.7966	-89.9923
+Building at 242 St. Charles Street	b	30.3031	-89.3431
+Camp Salmen House	b	30.2937	-89.8233
+Fort Macomb	b	30.0645	-89.8043
+Fort Pike	b	30.1663	-89.7369
+Francois Cousin House	b	30.3107	-89.936
+Francois Cousin House	b	30.2742	-89.8364
+Fritz Salmen House	b	30.2697	-89.7868
+G. B. Dantzler House	b	30.3722	-89.0733
+George Austin McHenry House	b	30.7083	-89.1383
+Gulfport Army Air Field Hangar	b	30.4051	-89.0627
+Gulfport-Harrison County Public Library	b	30.3683	-89.0855
+H.S. and Mattie M. Walker House	b	30.3655	-89.1
+Haaswood Store	b	30.3292	-89.7449
+Hewes Building	b	30.3679	-89.0932
+House at 5098 MS 604	b	30.2427	-89.6085
+J.W. Randolph School	b	30.319	-89.2506
+Kimble House	b	30.3192	-89.2388
+Lacombe School	b	30.3159	-89.9436
+Lincoln Beach	s	30.0701	-89.9519
+New Orleans and Northeastern, New Orleans and Great Northern Railroad Depot	b	30.2785	-89.7826
+Robert "Bob" Hicks House	b	30.7708	-89.8461
+Robert D. Magee House	b	30.9841	-89.9332
+Salmen House	b	30.2672	-89.7884
+Second Street Historic District	b	30.3729	-89.0751
+Shaw Homestead	b	30.6939	-89.3509
+St. Matthew Evangelical Lutheran Church	b	30.3674	-89.099
+Sullivan House	b	30.7801	-89.869
+Tammany House	b	30.5342	-89.9492
+The Hermitage	b	30.5425	-89.6933
+The New York	b	30.9159	-89.168
+Thomas and Melinda Benton House	b	30.4243	-89.0721
+US Post Office	b	30.7788	-89.8666
+US Post Office and Customhouse	b	30.3668	-89.0925
+W. J. Quarles House and Cottage	b	30.3513	-89.1509
+Waveland Elementary School	b	30.2861	-89.3842
+Webb School/Gulf Coast Community Action Agency	b	30.3043	-89.3387
+William and Mary McGee House	b	30.254	-89.611
+Williams Cemetery	s	30.311	-89.9325

@@ -1,0 +1,395 @@
+Cooleemee	B	35.8534	-80.4101
+Hinton Rowan Helper House	B	35.9071	-80.6045
+Reed Gold Mine	D	35.2816	-80.4601
+Academy Hill Historic District	d	35.778	-80.8903
+Albert McCoy Farm	d	35.3674	-80.8861
+Allison Woods	d	35.8966	-80.8195
+Badin Historic District	d	35.404	-80.1111
+Barber Farm	d	35.7167	-80.6448
+Bost Mill Historic District	d	35.3269	-80.5025
+Boxwood Lodge	d	35.8132	-80.5131
+Brooklyn-South Square Historic District	d	35.6641	-80.4688
+Croft Historic District	d	35.3461	-80.8229
+Daniel Isenhour House and Farm	d	35.4983	-80.3801
+Davidson Historic District	d	35.5082	-80.8472
+Dilworth Historic District	d	35.2104	-80.8495
+Dilworth Historic District	d	35.2067	-80.8574
+Downtown Albemarle Historic District	d	35.35	-80.1991
+Downtown Mocksville Historic District	d	35.8946	-80.5618
+East Broad Street-Davie Avenue Historic District	d	35.7886	-80.882
+Elizabeth Historic District	d	35.2165	-80.8183
+Ellis Street Graded School Historic District	d	35.6736	-80.4675
+Erlanger Mill Village Historic District	d	35.8403	-80.2562
+Eugene Wilson Hodges Farm	d	35.2741	-80.7045
+Five Points Historic District	d	35.3505	-80.1944
+Fort Mill Downtown Historic District	d	35.008	-80.944
+Fort Mill Manufacturing Company Mill No. 2	d	35.0032	-80.9446
+Fulton Heights Historic District	d	35.6623	-80.4908
+Garfield and Green Streets Historic District	d	35.7786	-80.8808
+Green Morris Farm	d	35.0503	-80.7997
+Hayes, Byrum Store and House	d	35.1702	-80.963
+Henry Turner House and Caldwell-Turner Mill Site	d	35.8629	-80.727
+Highland Cotton Mills Village Historic District	d	35.9363	-80.0108
+Highland Park Manufacturing Company Mill No. 3	d	35.2458	-80.8095
+Hope Valley Historic District	d	35.9664	-80.058
+Hopewell Presbyterian Church and Cemetery	d	35.366	-80.8983
+John Bunyan Green Farm	d	35.2172	-80.49
+John F. Ewart Farm	d	35.4128	-80.8237
+John Phifer Farm	d	35.7817	-80.7237
+Kesler Manufacturing Co.-Cannon Mills Co. Plant No. 7 Historic District	d	35.6786	-80.4634
+Knox Farm Historic District	d	35.723	-80.7469
+Lexington Industrial Historic District	d	35.8176	-80.2574
+Lexington Residential Historic District	d	35.8273	-80.2597
+Logan Neighborhood Historic District	d	35.4018	-80.5815
+Matthews Commercial Historic District	d	35.1165	-80.7219
+McElwee Houses	d	35.7865	-80.8874
+Mitchell College Historic District	d	35.7862	-80.9037
+Mooresville Historic District	d	35.5849	-80.812
+Mooresville Mill Village Historic District	d	35.5746	-80.8181
+Mount Gilead Downtown Historic District	d	35.2135	-80.0021
+Mount Pleasant Collegiate Institute Historic District	d	35.4024	-80.4365
+Mount Pleasant Historic District	d	35.4027	-80.4345
+Mount Vernon	d	35.7887	-80.6449
+Myers Park Historic District	d	35.1967	-80.832
+Narrows Dam and Power Plant Complex	d	35.4192	-80.0918
+North Charlotte Historic District	d	35.2476	-80.8038
+North Long Street-Park Avenue Historic District	d	35.6672	-80.4613
+North Main Street Historic District	d	35.9029	-80.5537
+North Main Street Historic District	d	35.6775	-80.4549
+North Union Street Historic District	d	35.4145	-80.5875
+Oakwood Historic District	d	35.9567	-80.0131
+Pee Dee Avenue Historic District	d	35.3539	-80.1857
+Pfeiffer Junior College Historic District	d	35.4852	-80.2846
+Pharrsdale Historic District	d	35.1914	-80.8217
+Pineville Commercial Historic District	d	35.0857	-80.8912
+Pineville Mill Village Historic District	d	35.0979	-80.8947
+Potts Plantation	d	35.483	-80.8268
+Randolph Street Historic District	d	35.8811	-80.0793
+Robert Harvey Morrison Farm and Pioneer Mills Gold Mine	d	35.2626	-80.5871
+Salem Street Historic District	d	35.8892	-80.0835
+Salisbury Historic District	d	35.666	-80.4784
+Salisbury Historic District	d	35.6663	-80.469
+Salisbury Historic District	d	35.6686	-80.469
+Salisbury Railroad Corridor Historic District	d	35.669	-80.4653
+Salisbury Railroad Corridor Historic District	d	35.6692	-80.4641
+Salisbury Street Historic District	d	35.8903	-80.5649
+Salisbury VA Hospital Historic District	d	35.6844	-80.4896
+Second Street Historic District	d	35.3523	-80.1981
+Shaver Rental Houses District	d	35.6701	-80.4712
+Sherrod Park	d	35.9694	-80.0074
+South Broad Street Row	d	35.5807	-80.8167
+South Race Street Historic District	d	35.7783	-80.8931
+South Union Street Courthouse and Commercial Historic District	d	35.4096	-80.5802
+South Union Street Historic District	d	35.4049	-80.5755
+Spears House	d	35.2546	-80.603
+Spencer Historic District	d	35.6928	-80.4344
+Statesville Commercial Historic District	d	35.7856	-80.9048
+Steele Creek Presbyterian Church and Cemetery	d	35.1843	-80.9567
+Stonewall Jackson Training School Historic District	d	35.3651	-80.5986
+Terrell Historic District	d	35.5691	-80.9758
+Thomasville Downtown Historic District	d	35.8842	-80.0818
+Thrift Mill, Former	d	35.2773	-80.9445
+Union Street North, Cabarrus Avenue Commercial Historic District	d	35.4107	-80.5813
+Uptown Lexington Historic District	d	35.824	-80.2538
+Uptown Suburbs Historic District	d	35.9758	-80.0297
+Wesley Heights Historic District	d	35.2339	-80.8629
+West Badin Historic District	d	35.411	-80.1236
+West High Street Historic District	d	35.9556	-80.0112
+Winston-Salem Tobacco Historic District	d	35.201	-80.2478
+Yadkin College Historic District	d	35.8764	-80.381
+A. E. Taplin Apartment Building	b	35.9678	-80.0196
+Adderton - Badgett House	b	35.5683	-80.1455
+Addison Apartments	b	35.2141	-80.8445
+Albemarle Graded School-Central Elementary School	b	35.3528	-80.1959
+Alexander Long House	b	35.7029	-80.4201
+Andrew Carnegie Library	b	35.671	-80.483
+Archibald Henderson Law Office	b	35.6676	-80.472
+Back Creek Presbyterian Church and Cemeterey	b	35.651	-80.7064
+Banks, Mack House	b	35.0033	-80.9382
+Barber-Scotia College	b	35.4066	-80.5857
+Barringer Hotel	b	35.2301	-80.8387
+Beallmont	b	35.7475	-80.3394
+Beaver Dam Plantation House	b	35.4756	-80.8177
+Beck's Reformed Church Cemetery	s	35.7582	-80.2255
+Bell Building	b	35.6686	-80.4696
+Benjamin W. Davidson House	b	35.3959	-80.8758
+Bernhardt House	b	35.6652	-80.4677
+Bethany Reformed and Lutheran Church Cemetery	s	35.8429	-80.1153
+Bethel Church Arbor	t	35.241	-80.5365
+Bethesda Presbyterian Church, Session House and Cemetery	b	35.721	-80.8052
+Beulah Church of Christ Cemetery	s	35.8882	-80.2785
+Biddle Memorial Hall, Johnson C. Smith University	b	35.2436	-80.8569
+Billingsville School	b	35.1962	-80.808
+Bishop John C. Kilgo House	b	35.2299	-80.8084
+Boger, Hartsell Farm	b	35.3147	-80.5164
+Boyden High School	b	35.6648	-80.4845
+Brummell's Inn	b	35.949	-80.1049
+Cabarrus County Courthouse	b	35.4106	-80.5808
+Calvin H. Wiley School	b	35.6628	-80.4865
+Cana Store and Post Office	b	35.9735	-80.577
+Capt. John, Jr. Koonts Farm	b	35.8464	-80.3814
+Carolina Casket Company	b	35.9484	-80.0166
+Carolina School Supply Company Building (Former)	b	35.2282	-80.8602
+Carolina Transfer and Storage Company Building, (Former)	b	35.2291	-80.8615
+Cedar Grove	b	35.3946	-80.8984
+Center Arbor	b	35.9119	-80.6204
+Center Street A.M.E. Zion Church	b	35.7791	-80.885
+Centre Presbyterian Church, Session House and Cemeteries	b	35.5523	-80.855
+Chairman Blake House	b	35.4978	-80.8481
+Chapel Hill Church Tabernacle	b	35.5536	-80.071
+Charles R. Jonas Federal Building	b	35.2303	-80.8467
+Charlotte Coca-Cola Bottling Company Plant, Former	b	35.2287	-80.8642
+Charlotte Fire Station No. 4	b	35.2313	-80.8453
+Charlotte Supply Company Building	b	35.2265	-80.8505
+China Grove Roller Mill	b	35.5711	-80.5779
+Christ Episcopal Church	b	35.7323	-80.6651
+Church Street School	b	35.8894	-80.089
+City Memorial Hospital and Nurses' Home	b	35.8743	-80.0792
+City Motor Company	b	35.6642	-80.4737
+Cleveland School	b	35.7351	-80.6691
+Coddle Creek Associate Reformed Presbyterian Church, Session House and Cemetery	b	35.5107	-80.7676
+Col. Silas Alexander Sharpe House	b	35.7815	-80.8869
+Coleman-Franklin-Cannon Mill	b	35.3869	-80.589
+Commercial Building at 500 North Tryon Street	b	35.2302	-80.8383
+Community Building	b	35.6684	-80.4684
+Cornelius House	b	35.6302	-80.8704
+Corriher Grange Hall	b	35.6011	-80.6951
+Cramer Company Complex Parks Former	b	35.2098	-80.8609
+Crane Company Building (Former)	b	35.2283	-80.8637
+Damascus Baptist Church Arbor	b	35.9346	-80.9784
+Davidson House	b	35.7488	-80.9155
+Davie County Courthouse	b	35.8938	-80.5612
+Davie County Jail	b	35.8932	-80.5606
+Dr. C. S. Grayson House	b	35.9682	-80.0149
+Dr. Walter Pharr Craven House	b	35.3466	-80.8961
+Dr. William Rainey Holt House	b	35.821	-80.2572
+East Avenue Tabernacle Associated Reformed Presbyterian Church	b	35.2195	-80.8342
+East Spencer Graded School	b	35.6832	-80.4333
+Eastover	b	35.609	-80.5436
+Ebenezer Academy, Bethany Presbyterian Church and Cemetery	b	35.8622	-80.8444
+Edgar S. and Madge Temple House	b	35.6927	-80.5055
+Edward M. Rozzell House	b	35.3365	-80.9647
+Eli Moore House	b	35.9817	-80.0608
+Elizabeth Lawrence House and Garden	b	35.18	-80.8433
+Ella Brown Cannon House	b	35.6693	-80.4746
+Emanuel United Church of Christ Cemetery	s	35.8429	-80.1153
+Enterprise Building	b	35.9595	-80.0075
+Ervin Building	b	35.2007	-80.7722
+Espy Watts Brawley House	b	35.6	-80.8081
+Eumenean Hall, Davidson College	b	35.5001	-80.8473
+Fair Grove Methodist Church Cemetery	s	35.8515	-80.0781
+Falls-Hobbs House	b	35.6199	-80.889
+Farmville Plantation	b	35.7396	-80.7648
+Favoni, Harris, Dr. Charles and William Shakespeare House	b	35.3902	-80.7204
+Feimster House	b	35.8738	-80.9772
+Fire Station No. 2	b	35.2169	-80.8518
+First Congregational Church	b	35.3993	-80.4276
+First Presbyterian Church	b	35.2291	-80.8438
+First Reformed Church	b	35.8236	-80.2519
+Foard, Tatum House	b	35.7932	-80.5224
+Fort Dobbs	s	35.8214	-80.8827
+Frank Ramsay McNinch House	b	35.161	-80.8191
+Frederick Apartments	b	35.2317	-80.8393
+Fritz Seifart House	b	35.2007	-80.8152
+Fulton United Methodist Church	b	35.886	-80.4187
+Gaither House	b	35.9437	-80.744
+Gem Theatre	b	35.498	-80.6247
+Gen. William Kerr House	b	35.548	-80.7242
+George E. Barnhardt House	b	35.824	-80.4833
+George Houston House	b	35.5233	-80.842
+George Matthias Bernhardt House	b	35.5092	-80.4272
+Gladstone Academy	b	35.4822	-80.2882
+Good Hope Methodist Church Cemetery	s	35.9293	-80.3362
+Grace A.M.E. Zion Church	b	35.2233	-80.8418
+Grace Episcopal Church	b	35.8205	-80.257
+Grace Evangelical and Reformed Church	b	35.5209	-80.4213
+Granite Quarry School	b	35.6159	-80.4351
+Grier-Rea House	b	35.1169	-80.7788
+Griffith-Sowers House	b	35.7173	-80.5717
+Grimes Brothers Mill	b	35.8254	-80.2544
+Grimes Mill	b	35.673	-80.4654
+Grimes School	b	35.8334	-80.2559
+Grimes-Crotts Mill	b	35.9209	-80.3704
+Grinnell Company, General Fire Extinquisher Company Complex	b	35.2285	-80.8664
+Guilford County Office and Court Building	b	35.954	-80.0052
+Haden Place	b	35.767	-80.3596
+Hall Family House	b	35.683	-80.6635
+Hambley, Wallace House	b	35.6666	-80.4781
+Hamilton C. Jones III House	b	35.2016	-80.8214
+Hamilton Everhart Farm	b	35.9301	-80.2241
+Hampton House	b	35.947	-80.3715
+Hardee Apartments	b	35.9693	-80.0148
+Hargrave House	b	35.605	-80.7692
+Harper House	b	35.8603	-80.0154
+Harrington-Dewar House	b	35.5702	-80.0134
+Harvey Jeremiah Peeler House	b	35.4974	-80.6232
+Hedrick's Grove Reformed Church	b	35.7719	-80.1797
+Henry Connor Bost House	b	35.7677	-80.5117
+Henry Eccles House	b	35.8524	-80.7279
+Henry Fletcher and Carrie Allison Long House	b	35.7889	-80.8909
+Henry Shoaf Farm	b	35.8356	-80.2805
+Hezekiah Alexander House	b	35.2322	-80.7664
+Highland Park Mill No. 1	b	35.2345	-80.8278
+Hodges Business College	b	35.8389	-80.5036
+Holland-Summers House	b	35.9188	-80.9006
+Holly Bend	b	35.3843	-80.964
+Home Federal Building	b	35.2264	-80.8435
+Hoskins Mill	b	35.2637	-80.8862
+Hotel Charlotte	b	35.2287	-80.8453
+Huntersville Colored High School	b	35.3982	-80.8346
+Independence Building	b	35.2276	-80.843
+Ingleside	b	35.4024	-80.9145
+Iredell County Courthouse	b	35.7835	-80.8885
+Isaiah Wilson Snugs House, and Marks House	b	35.3511	-80.1959
+J. C. Siceloff House	b	35.9694	-80.0149
+J.C. Price High School	b	35.6771	-80.4957
+James A. Blakeney House	b	35.0402	-80.8178
+James Buchanan Duke House	b	35.2014	-80.8273
+Jersey Baptist Church Cemetery	s	35.7328	-80.3118
+Jersey Settlement Meeting House	b	35.7321	-80.3114
+Jesse Clement House	b	35.889	-80.5589
+John Carlyle and Anita Sherrill House	b	35.6577	-80.7276
+John Edward Belle Shutt House and Outbuildings	b	35.9359	-80.4089
+John Fisher House	b	35.7257	-80.4366
+John H. Adams House	b	35.9697	-80.0153
+John Henry Welborn House	b	35.8194	-80.2579
+John M. White House	b	35.0101	-80.947
+John Price Carr House	b	35.2212	-80.8332
+John Steele House	b	35.6744	-80.4583
+John Stigerwalt House	b	35.5188	-80.5174
+John Washington McKinney House	b	35.0609	-80.8045
+Johnson-Neel House	b	35.5963	-80.8863
+Johnston Building	b	35.2264	-80.845
+Joseph Sykes Brothers Company Building	b	35.2193	-80.8602
+Julius Clegg Hall House and Grounds	b	35.3556	-80.1981
+Junior Order United American Mechanics National Orphans Home	b	35.7645	-80.2741
+Kerr Mill	b	35.5198	-80.4223
+Key Memorial Chapel	b	35.782	-80.8959
+Kilby Hotel	b	35.9614	-80.0003
+Kimberlee Apartments	b	35.1756	-80.8481
+King-Flowers-Keaton House	b	35.8936	-80.9504
+Knox, Johnstone House	b	35.7338	-80.6825
+Lane's Chapel Methodist Church and Cemetery	b	35.4798	-80.1085
+Latta Arcade	b	35.2256	-80.8457
+Latta House	b	35.3546	-80.9312
+Lentz Hotel	b	35.4029	-80.437
+Lexington Memorial Hospital	b	35.81	-80.2487
+Liddell-McNinch House	b	35.2317	-80.8396
+Louise Cotton Mill	b	35.2239	-80.8176
+Lucy and J. Vassie Wilson House	b	35.974	-80.0272
+Lyerly Building for Boys	b	35.5701	-80.4295
+Mack, Belk House	b	35.0067	-80.9347
+Main Building, Mitchell College	b	35.7829	-80.894
+Maxwell Chambers House	b	35.6691	-80.4723
+Mayes House	b	35.1906	-80.848
+McClelland-Davis House	b	35.8311	-80.9245
+McCurdy Log House	b	35.3175	-80.5421
+McGuire, Setzer House	b	35.8803	-80.5705
+McNeely-Strachan House	b	35.668	-80.474
+Mecklenburg County Courthouse	b	35.2213	-80.8374
+Mecklenburg Investment Company Building	b	35.223	-80.8419
+Meek House	b	35.4616	-80.67
+Melrose Hosiery Mill No. 1	b	35.9483	-80.019
+Merchants and Farmers National Bank Building	b	35.2267	-80.842
+Michael Braun House	b	35.6224	-80.4409
+Mill Hill	b	35.4768	-80.6995
+Mills House	b	35.0066	-80.9433
+Mitchell House	b	35.8776	-80.0936
+Monroe Street School	b	35.6732	-80.4849
+Mooresville Water Pump and Filter Plant	b	35.5885	-80.8145
+Mor-Val Hosiery Mill	b	35.6346	-80.1132
+Morrison-Campbell House	b	35.9672	-80.7348
+Morrison-Mott House	b	35.7892	-80.8901
+Morrocroft	b	35.1598	-80.8226
+Mount Ebal Methodist Protestant Church	b	35.6262	-80.0677
+Mount Mourne	b	35.5389	-80.8492
+Mount Zion Baptist Church	b	35.6711	-80.467
+Napoleon Bonaparte McCanless House	b	35.6606	-80.476
+Nation Ford Road	t	35.0147	-80.9446
+National Guard Armory	b	35.0095	-80.939
+Neal Somers Alexander House	b	35.2271	-80.7471
+Nebel Knitting Mill, Former	b	35.2116	-80.8603
+Norcott Mill-Cannon Mills Company Plant No. 10	b	35.3985	-80.6007
+Norwood School	b	35.7146	-80.9337
+O. Arthur Kirkman House and Outbuildings	b	35.9532	-80.0116
+O. Arthur Kirkman House and Outbuildings	b	35.9538	-80.0114
+Odell-Locke-Randolph Cotton Mill	b	35.4187	-80.5902
+Old Davidson County Courthouse	b	35.8251	-80.2534
+One Plaza Center	b	35.5726	-80.0018
+Opera House, Starnes Jewelers Building	b	35.3504	-80.1988
+Orient Manufacturing Company, Chadwick, Hoskins No. 3	b	35.2034	-80.8311
+Overcarsh House	b	35.2328	-80.8413
+Owen-Harrison House	b	35.6532	-80.6605
+Philanthropic Hall, Davidson College	b	35.4993	-80.8462
+Philip Carey Building	b	35.2278	-80.8395
+Philip Sowers House	b	35.7922	-80.4614
+Pilgrim Reformed Church Cemetery	s	35.8528	-80.2174
+Providence Presbyterian Church and Cemetery	b	35.0707	-80.7712
+R.F. Outen Pottery	b	35.1153	-80.729
+Ramah Presbyterian Church and Cemetery	b	35.4395	-80.8025
+Ramsay, Sr., John E. and Jean Anne Ferrier, House	b	35.6841	-80.4648
+Ramsey Farm	b	35.7991	-80.8629
+Randle House	b	35.2629	-80.1035
+Rankin-Sherrill House	b	35.6577	-80.7278
+Reid Farm	b	35.5709	-80.1977
+Reid Memorial Presbyterian Church	b	35.5866	-80.8093
+Rev. John E. Pressley House	b	35.5062	-80.7619
+Richfield Milling Company	b	35.4659	-80.2608
+Riley Everhart Farm and General Store	b	35.893	-80.2747
+Robinson Rock House Ruin and Plantation Site	s	35.263	-80.7072
+Rocky River Presbyterian Church	b	35.307	-80.6001
+Rosedale	b	35.2574	-80.7931
+Salisbury National Cemetery	s	35.6611	-80.4736
+Salisbury Southern Railroad Passenger Depot	b	35.6674	-80.4659
+Samuel J. McElroy House	b	35.3698	-80.9024
+Savona Mill	b	35.2413	-80.8672
+Seaboard Air Line Railroad Passenger Station	b	35.2341	-80.8328
+Shadrach Lambeth House	b	35.8569	-80.055
+Shuping's Mill Complex	b	35.5512	-80.4832
+Sidney and Ethel Grier House	b	35.0623	-80.762
+Sigmon Grubb Weisiger House	b	35.6875	-80.5015
+Siloam School	b	35.3362	-80.7388
+Smith Clinic	b	35.8817	-80.0807
+Snow Creek Methodist Church and Burying Ground	b	35.9107	-80.92
+Southern Asbestos Company Mills	b	35.2393	-80.8445
+Southern Railway Passenger Car Number 1211	t	35.686	-80.436
+Southern Railway Spencer Shops	s	35.6875	-80.434
+Speas Vinegar Company	b	35.2514	-80.8122
+Spring Hill Methodist Protestant Church Cemetery	s	35.9711	-80.0554
+Springfield Plantation House	b	35.0484	-80.9278
+Spurgeon House	b	35.9878	-80.0886
+St. Andrew's Episcopal Church and Cemetery	b	35.7874	-80.5619
+St. Luke's Lutheran Church Cemetery	s	35.8169	-80.3753
+St. Mark's Episcopal Church	b	35.3477	-80.8805
+St. Mark's Episcopal Church	b	35.3478	-80.8807
+St. Stephen United Methodist Church	b	35.8238	-80.2511
+T. Austin and Ernestine L. Finch House	b	35.8829	-80.0798
+Textile Mill Supply Company Building	b	35.2215	-80.8583
+Third Creek Presbyterian Church and Cemetery	b	35.7614	-80.6841
+Thomas Marcellus Denning House	b	35.3561	-80.1984
+Thomas and Latitia Gluyas House	b	35.3442	-80.9007
+Thomasville Railroad Passenger Depot	b	35.8824	-80.0836
+Thornwell, Elliott House	b	35.0069	-80.9435
+Thyatira Presbyterian Church, Cemetery, and Manse	b	35.6514	-80.637
+Tomlinson Chair Manufacturing Company Complex	b	35.9552	-80.0089
+Tompkins, Daniel A., Company Machine Shop, Former	b	35.211	-80.8598
+Turner Neill Lester House	b	35.6499	-80.963
+Tyro Tavern	b	35.8065	-80.3766
+U.S. Post Office and County Courthouse	b	35.7832	-80.8873
+Union Storage and Warehouse Company Building	b	35.2285	-80.8584
+United States Post Office and Court House-Statesville	b	35.7843	-80.8904
+Unity Presbyterian Church Complex	b	35.011	-80.9369
+VanLandingham Estate	b	35.2298	-80.8083
+Victoria	b	35.2239	-80.8101
+Waddle-Click Farm	b	35.78	-80.7416
+Waggoner Graveyard	s	35.9225	-80.1958
+Walter McCanless House	b	35.6833	-80.4688
+Watkins Chapel AME Zion Church	b	35.5947	-80.8067
+White Oak Plantation	b	35.2488	-80.6907
+Wiley and Elizabeth Forbus House	b	35.9677	-80.0615
+William Elliott White House	b	35.016	-80.9501
+William T. Alexander House	b	35.3232	-80.7347
+Wilson House	b	35.0087	-80.9437
+Wood Grove	b	35.6807	-80.6741
+Wood Lawn	b	35.5184	-80.8347
+Zion Lutheran Church	b	35.5279	-80.4498

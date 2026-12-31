@@ -1,0 +1,191 @@
+Fort Loudoun	S	35.5968	-84.2038
+X-10 Reactor, Oak Ridge National Laboratory	T	35.9282	-84.3175
+Apalachia Hydroelectric Project	d	35.1737	-84.3533
+Burra Burra Mine Historic District	d	35.0358	-84.3792
+Buzzard's Roost Historic District	d	35.0336	-84.3842
+Centenary Avenue Historic District	d	35.169	-84.877
+Chilhowee Hydroelectric Development	d	35.5467	-84.0499
+Cleveland Commercial Historic District	d	35.1598	-84.8759
+Concord Village Historic District	d	35.8671	-84.1378
+Cornstalk Heights Historic District	d	35.935	-84.5462
+Craigs Chapel AME Zion Church	d	35.6495	-84.1727
+Cumberland Homesteads Historic District	d	35.9077	-84.979
+Ducktown Historic District	d	35.0378	-84.382
+Etowah Historic District	d	35.326	-84.5305
+Fort Loudon Hydroelectric Project	d	35.7905	-84.2513
+Hardwick Farms	d	35.2095	-84.8341
+Harshaw Chapel and Cemetery	d	35.0853	-84.0335
+Henry Farm	d	35.6742	-84.1107
+Hiwassee Hydroelectric Project	d	35.1491	-84.1808
+Isabella Managers' Row	d	35.0246	-84.3601
+John J. Craig Quarry Historic District	d	35.7754	-84.1089
+Kingston Avenue Historic District	d	35.8663	-84.6837
+Knoxville Southern Railroad Historic District	d	35.1773	-84.3873
+Louisville Historic District	d	35.8236	-84.0509
+Melton Hill Hydroelectric Project	d	35.8846	-84.3102
+Ocoee No. 1 Hydroelectric Station	d	35.0946	-84.6477
+Ocoee No. 3 Hydroelectric Project	d	35.0616	-84.4801
+Ocoee Street Historic District	d	35.1708	-84.871
+Reliance Historic District	d	35.1906	-84.5036
+Roane Street Commercial Historic District	d	35.9349	-84.5502
+Tennessee Military Institute Residential Historic District	d	35.613	-84.4652
+Valley View Farm	d	35.904	-84.6071
+Watts Barr Hydroelectric Project	d	35.6196	-84.7833
+Akins House	b	35.524	-84.134
+Albert Lenoir House	b	35.7391	-84.3724
+Alexander H. Keith House	b	35.4378	-84.615
+Alexander Hamil Hosue	b	35.7125	-84.0675
+Alexander Patterson House	b	35.6531	-84.6808
+Andy Wood Log House and Willie Wood Blacksmith Shop	b	35.3531	-84.9283
+Avery Russell House	b	35.881	-84.1613
+Bear Creek Road Checking Station	b	35.9994	-84.2429
+Beth Salem Presbyterian Church	b	35.3906	-84.5692
+Bethel Cemetery	s	35.8711	-84.5173
+Bethel Valley Road Checking Station	b	35.9871	-84.2172
+Big Sewee Creek Bridge	t	35.5937	-84.7127
+Birchwood School	b	35.3582	-84.9915
+Blair's Ferry Storehouse	b	35.7409	-84.3333
+Bowman House	b	35.7143	-84.2541
+Boyd, Harvey House	b	35.8347	-84.1798
+Bradford Rymer Barn	b	35.2965	-84.9531
+Brick Mill Site	s	35.6586	-84.1058
+Broad Street United Methodist Church	b	35.1524	-84.8759
+Cannon-Calloway House	b	35.6976	-84.3788
+Central Headframe	t	35.0211	-84.382
+Charles Owen House	b	35.6087	-84.463
+Charleston Cumberland Presbyterian Church	b	35.2849	-84.754
+Cherokee County Courthouse	b	35.0868	-84.0329
+Clear Springs Cumberland Presbyterian Church	b	35.2703	-84.6895
+Cleveland Southern Railway Depot	b	35.1569	-84.873
+Cleveland to Charleston Concrete Highway	t	35.2874	-84.7514
+Clover Hill Mill	b	35.7043	-84.0502
+Cloyd's Creek Presbyterian Church	b	35.698	-84.1601
+Col. Gideon Morgan House	b	35.8724	-84.5164
+Cooke, Kefauver House	b	35.5112	-84.3577
+Copeland House	b	35.0846	-84.6693
+Craigmiles Hall	b	35.1603	-84.8751
+Cumberland Presbyterian Church of Loudon	b	35.7412	-84.339
+Decatur Methodist Church	b	35.5128	-84.7918
+Dr. D. W. Holloway House	b	35.7044	-84.6934
+Dunbar Public School	b	35.7374	-84.3365
+Ebenezer Mill	b	35.9236	-84.0734
+Elijah Cate House	b	35.5089	-84.5632
+Elisha Sharp House	b	35.643	-84.6731
+Englewood Water Tower	t	35.4277	-84.4857
+Etowah Carnegie Library	b	35.3241	-84.5261
+Etowah Depot	b	35.3235	-84.5243
+Ewing House	b	35.6677	-84.727
+Feezell Barn	b	35.6428	-84.6884
+Fillauer Brothers Building	b	35.16	-84.8762
+First Presbyterian Church	b	35.6026	-84.4635
+First Presbyterian Church	b	35.1623	-84.8735
+First United Presbyterian Church	b	35.4466	-84.5963
+Freels Cabin	b	35.9635	-84.2236
+G. W. Shiflett Barn	b	35.3103	-84.9148
+George Jones Memorial Baptist Church	b	35.9393	-84.3727
+Georgetown Road	s	35.299	-84.9563
+Greenback Depot	b	35.6632	-84.1716
+Hair Conrad Cabin	b	35.1632	-84.9101
+Hardwick Woolen Mills	b	35.1558	-84.8758
+Harriman City Hall	b	35.934	-84.5519
+Hastings-Locke Ferry	s	35.5376	-84.8779
+Henegar House	b	35.2868	-84.7547
+Henry House	b	35.6709	-84.1069
+Hezekiah Kizer House	b	35.7138	-84.1518
+Hotpoint Living-Conditioned Home	b	35.9387	-84.0307
+Hutsell Truss Bridge	t	35.6136	-84.6876
+Isaac Yearout House	b	35.75	-84.0069
+Jacob L. Grubb Store	b	35.3939	-84.9004
+James Cowan House	b	35.3766	-84.9335
+James M. Pardue House	b	35.6031	-84.4667
+James R. Gettys House	b	35.5915	-84.6779
+James R. Gettys Mill	b	35.5922	-84.6783
+James Turk Griffith House	b	35.6485	-84.6881
+James W. Chesnutt House	b	35.4255	-84.4881
+Jim Godsey House	b	35.5252	-84.8516
+John A. Turley House	b	35.4454	-84.5877
+John Franklin Cobb House	b	35.002	-84.0842
+John Hackney House	b	35.7574	-84.1316
+John Hackney Mill Site	s	35.7574	-84.1316
+John M. Black Cabin	b	35.648	-84.6324
+John M. Rorex House	b	35.6585	-84.1049
+John McConnell House	b	35.6911	-84.1399
+John McCroskey House	b	35.6099	-84.3536
+John Stewart House	b	35.5496	-84.7722
+Kings Mill Bridge	t	35.5779	-84.7595
+Knollwood	b	35.934	-84.0087
+Lackey Russell Prater House	b	35.8345	-84.1088
+Langston Clark Barn	b	35.6376	-84.0011
+Lenoir City Company	b	35.7904	-84.265
+Lenoir Cotton Mill Warehouse	b	35.7893	-84.2569
+Loudon County Courthouse	b	35.7413	-84.3361
+M.A. Helm House	b	35.3975	-84.6083
+MacPherson House	b	35.6745	-84.6425
+Macklin Kerr House	b	35.6056	-84.1238
+Marcus Warren House	b	35.7957	-84.0573
+Mary Cochrane Barn	b	35.6976	-84.0646
+Mason Place	b	35.7505	-84.3422
+Mason Temple, Church of God in Christ	b	35.1217	-84.0488
+Maxwell, Kirby House	b	35.8856	-84.0404
+McClatchey-Gettys Farm	b	35.327	-84.7041
+McCollum Farm	b	35.6505	-84.2034
+McKenzie Windmill	t	35.3564	-84.9153
+Meigs County Bank	b	35.5156	-84.7896
+Meigs County Courthouse	b	35.5149	-84.79
+Miser Station Store	b	35.7783	-84.0913
+Molyneux Chevrolet Company, Rockwood Fire Department Building	b	35.8689	-84.687
+Monroe County Courthouse	b	35.52	-84.3628
+Mount Zion Church	b	35.6246	-84.6467
+Nancy Ward Tomb	o	35.1644	-84.6804
+National Campground	b	35.6876	-84.2233
+New Bethel Baptist Church	b	35.9337	-84.3052
+Niota Depot	b	35.5149	-84.546
+Oak Grove Methodist Church	b	35.6324	-84.7699
+Oak Ridge Turnpike Checking Station	b	35.9805	-84.3341
+Ocoee Hydroelectric Plant No. 2	b	35.0889	-84.5083
+Old College	b	35.4453	-84.5922
+P. M. Craigmiles House	b	35.1558	-84.8787
+People's Bank of Friendsville	b	35.7601	-84.1339
+Pleasant L. Matthews House	b	35.2774	-84.9659
+Polk County Courthouse	b	35.1734	-84.6533
+Post Oak Springs Christian Church	b	35.8738	-84.6337
+R. H. Johnson Stable	b	35.6803	-84.6691
+Rattlesnake Springs	s	35.245	-84.7723
+Rice-Marler House	b	35.4785	-84.8351
+Roane County Courthouse	b	35.8717	-84.5158
+Robert H. Smith Law Office	b	35.516	-84.7888
+Robert Lafayette Cooper House	b	35.0871	-84.0304
+Robinson Mill	b	35.7233	-84.3224
+Rockwood Post Office	b	35.8685	-84.6873
+S. S. Eaves House	b	35.5458	-84.8005
+Sam Hutsell House	b	35.6128	-84.6875
+Samuel Cleage House	b	35.4901	-84.5799
+Samuel Frazier House	b	35.7401	-84.1163
+Samuel George House	b	35.8416	-84.0018
+Sanda Hosiery Mills	b	35.1579	-84.8716
+Scott Hooper Garage	b	35.3559	-84.9155
+Scott Mansion	b	35.3883	-84.2882
+Shaddon Mill Site	s	35.606	-84.1724
+Smith-Kefauver House	b	35.5209	-84.3645
+Southwest Point	s	35.8614	-84.5284
+Sperry, Smith House	b	35.9139	-84.7964
+St. Luke's Episcopal Church	b	35.1613	-84.8747
+Statesview	b	35.9054	-84.0752
+Stickley House	b	35.5192	-84.366
+Surprise Truss Bridge	t	35.6475	-84.6326
+Tellico Blockhouse Site	s	35.6001	-84.203
+Tennessee Highway Patrol Buildings	b	35.86	-84.6811
+Tipton-Fillauer House	b	35.1602	-84.8766
+Trew General Merchandise Store	b	35.2819	-84.6078
+Trinity United Methodist Church	b	35.4469	-84.5938
+U.S. Post Office	b	35.1605	-84.8742
+W. J. Hughes Business House	b	35.1595	-84.8757
+War Memorial Building	b	35.7923	-84.2667
+William H. Griffitts House	b	35.6745	-84.2276
+William Henderson House	b	35.824	-84.0946
+William J. Fowler Mill and House	b	35.6431	-84.3118
+William Lowry House	b	35.4438	-84.5894
+William Wiggins House	b	35.174	-84.6531
+Wilson, Orme, and Company Storehouse	b	35.742	-84.3347
+Winton, John House	b	35.8244	-84.2145
+“See Rock City” Barn	b	35.8629	-84.9224

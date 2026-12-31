@@ -1,0 +1,199 @@
+Elmshaven	D	38.5374	-122.4786
+Jack London Ranch	B	38.3544	-122.5394
+Luther Burbank House and Garden	B	38.4359	-122.7117
+Mare Island Naval Shipyard	D	38.0915	-122.2659
+Petaluma Adobe	B	38.2558	-122.5847
+Sonoma Plaza	D	38.2922	-122.4565
+Aetna Springs Resort	d	38.6534	-122.4868
+Benicia Arsenal	d	38.0506	-122.1353
+Benicia City Cemetery	d	38.0588	-122.1553
+Beringer Brothers, Los Hermanos Winery	d	38.5119	-122.4808
+China Camp	d	38.0019	-122.4622
+Contra Costa County Courthouse Block	d	38.0193	-122.1342
+Glen Oaks Ranch	d	38.3726	-122.5073
+Hamilton Army Air Field Discontiguous Historic District	d	38.0542	-122.5152
+Hercules Village	d	38.0175	-122.2901
+Madrona Knoll Rancho District	d	38.6045	-122.8863
+Napa Abajo, Fuller Park Historic District	d	38.2942	-122.2885
+Napa County Infirmary	d	38.2884	-122.2982
+Olema Valley Dairy Ranches Historic District	d	38.0255	-122.7476
+Petaluma Historic Commercial District	d	38.2355	-122.6403
+Pierce Ranch	d	38.1904	-122.9526
+Pleasants Ranch	d	38.465	-122.0488
+Point Reyes Peninsula Dairy Ranches Historic District	d	38.0694	-122.8975
+RCA Point Reyes Receiving Station	d	38.0965	-122.9488
+Railroad Square District	d	38.4375	-122.722
+Saint Vincent's Hill Historic District	d	38.1058	-122.2595
+Schramsberg Vineyard	d	38.5523	-122.5406
+Sonoma Plaza	d	38.2859	-122.4608
+St. Helena Historic Commercial District	d	38.5046	-122.4692
+St. Helena Public Cemetery	d	38.4924	-122.4757
+Station KPH, Marconi Wireless Telegraph Company of America	d	38.1441	-122.8784
+The Last Resort Historic District	d	38.0169	-122.703
+Vallejo Old City Historic District	d	38.1022	-122.2516
+Walters Ranch	d	38.5383	-122.8696
+Alexandria Hotel and Annex	b	38.2983	-122.285
+Alfred L. Tubbs Winery	b	38.6011	-122.5978
+Atkinson House	b	38.4537	-122.4145
+Bale Mill	b	38.5413	-122.5093
+Bank of Napa	b	38.2992	-122.2859
+Bank of Pinole	b	38.0056	-122.2901
+Belden-Birkhofer House	b	38.4995	-122.9889
+Benicia Capitol State Historic Park	b	38.0502	-122.1589
+Benicia Southern Pacific Railroad Passenger Depot	b	38.0446	-122.162
+Bernardo Fernandez House	b	38.0114	-122.2954
+Borland House	b	38.0191	-122.1347
+Buena Vista Vineyards, Buena Vista Vinicultural Society	b	38.2994	-122.4243
+Buford House	b	38.2985	-122.295
+Building H-71, Mare Island	b	38.0978	-122.2709
+Canon School	b	38.749	-122.1056
+Capt. George Pinkham House	b	38.294	-122.2836
+Capt. N. H. Wulff House	b	38.2945	-122.2834
+Carneros Creek Bridge on Old Sonoma Road	t	38.2566	-122.3405
+Carr House	b	38.0468	-122.1589
+Cayetano Juarez Adobe	b	38.2885	-122.275
+Charles Krug Winery	b	38.5175	-122.4812
+Charles Rovegno House	b	38.4055	-122.3665
+Charles Trower House	b	38.2978	-122.2908
+Chateau Chevalier	b	38.5147	-122.5109
+Chateau Pacheteau	b	38.5637	-122.5797
+Churchill Manor	b	38.2929	-122.2841
+City Hall	b	38.1026	-122.2568
+Cnopius House	b	38.4453	-122.7137
+Comstock House	b	38.4475	-122.7179
+Contra Costa County Hall of Records	b	38.0186	-122.133
+Crooks Mansion	b	38.0518	-122.1622
+Cunningham-Hembree Estate	b	38.5525	-122.8107
+Daniel Webster Harrier House	b	38.1067	-122.2536
+De Turk Round Barn	b	38.441	-122.7251
+Dixie Schoolhouse	b	38.0292	-122.5465
+Dr. Edwin Henessey House	b	38.3043	-122.2902
+Edward G. Manasse House	b	38.2934	-122.285
+Eliza G. Yount House	b	38.2913	-122.2921
+Ellis, Martin House	b	38.2453	-122.6299
+Eshcol Winery	b	38.3604	-122.3324
+Far Niente Winery	b	38.4257	-122.4031
+Fashion Shop and Stephen Porcella House	b	38.1145	-122.5667
+First National Bank	b	38.2992	-122.2856
+First Presbyterian Church	b	38.2962	-122.2868
+First Street Bridge	t	38.3016	-122.2793
+Flamingo Hotel	b	38.4516	-122.6886
+Free Public Library of Petaluma	b	38.2326	-122.6398
+Freestone Store	b	38.3733	-122.9181
+French Laundry	b	38.4044	-122.365
+Garnett Creek Bridge on CA 29	t	38.593	-122.5914
+Garnett Creek Bridge on Greenwood Avenue	t	38.6034	-122.5894
+George A. Strout House	b	38.4029	-122.8289
+George E. Goodman Mansion	b	38.2937	-122.2834
+George E., Jr. Goodman House	b	38.2936	-122.2857
+Geyserville Union School	b	38.7078	-122.9074
+Gold Ridge Farm	s	38.3975	-122.8348
+Goodman Library	b	38.2981	-122.2871
+Gordon Building	b	38.2988	-122.2868
+Greystone Cellars	b	38.5144	-122.4851
+Groezinger Wine Cellars	b	38.4014	-122.3633
+Guerneville Bridge	t	38.501	-122.9955
+Hackett House	b	38.2971	-122.2964
+Hatt Building	b	38.2961	-122.2827
+Healdsburg Carnegie Library	b	38.6202	-122.8672
+Healdsburg Memorial Bridge	t	38.6039	-122.8607
+Helios Ranch	b	38.4769	-122.4364
+Hicks House	b	38.4374	-122.866
+Hinds Hotel	b	38.3722	-122.9157
+Hotel Chauvet	b	38.3621	-122.5263
+Hotel La Rose	b	38.4379	-122.7206
+J.C. Weinberger Winery	b	38.518	-122.4906
+James H. Francis House	b	38.5766	-122.5825
+James H. and Frances E. Laughlin House	b	38.5128	-122.7851
+John Lee Webber House	b	38.4043	-122.3637
+John Ramos Sherry House, Depot Saloon	b	38.507	-122.4708
+Joseph Fischer House	b	38.05	-122.1592
+Judge Augustus C. Palmer House	b	38.5773	-122.5805
+Kreuzer Ranch	b	38.2871	-122.2358
+LCS-102 (landing craft support)	t	38.1008	-122.269
+Larkmead Winery	b	38.5591	-122.5223
+Lisbon Winery	b	38.3039	-122.2899
+Llano Road Roadhouse	b	38.3579	-122.7688
+Manasse Mansion	b	38.2926	-122.2843
+Martinez City Library	b	38.0177	-122.1332
+Martinez Downtown Post Office	b	38.0201	-122.1341
+Martinez Grammar School Annex	b	38.014	-122.1353
+Masonic Temple, Naval Lodge No. 87, Free and Accepted Masons	b	38.1041	-122.258
+Maxwell Creek Bridge on Hardin Road	t	38.6015	-122.3712
+McDonald Mansion	b	38.4503	-122.7052
+Memorial Hall	b	38.0547	-122.2107
+Migliavacca House	b	38.295	-122.2882
+Milliken Creek Bridge	t	38.3254	-122.2741
+Monte Vista and Diamond Mountain Vineyard	b	38.5492	-122.5806
+Mount View Hotel	b	38.5795	-122.5777
+Napa County Courthouse Plaza	b	38.2974	-122.2857
+Napa Opera House	b	38.2997	-122.2856
+Napa River Bridge on Zinfandel Lane	t	38.4955	-122.5406
+Napa Valley Railroad Depot	b	38.5798	-122.5783
+Nichelini Winery	b	38.499	-122.2935
+Nicholas Carriger Estate	b	38.2968	-122.5118
+Noyes Mansion	b	38.2975	-122.2931
+Oakville Grocery	b	38.4374	-122.4026
+Old Masonic Hall	b	38.0523	-122.1577
+Old Napa Register Building	b	38.2987	-122.2871
+Old Petaluma Opera House	b	38.2349	-122.642
+Old Post Office	b	38.4417	-122.7181
+Orange Lawn	b	38.2887	-122.4456
+Park Apartments	b	38.4352	-122.7119
+Pena Adobe	b	38.3371	-122.0153
+Petaluma Silk Mill	b	38.2364	-122.6307
+Petaluma Woman’s Club	b	38.2314	-122.6408
+Petaluma and Santa Rosa Railway Powerhouse	b	38.4012	-122.823
+Philip Sweed House	b	38.2363	-122.6462
+Point Reyes Naval Radio Compass Station	b	38.0362	-122.9936
+Pope Street Bridge	t	38.5112	-122.4558
+Port Costa School	b	38.0447	-122.189
+Rhine House	b	38.5101	-122.4913
+Rosenburg's Department Store	b	38.4411	-122.7121
+Rumsey Town Hall	b	38.8885	-122.2377
+STAMBOUL (Whaling Bark)	s	38.0615	-122.1581
+Saint Helena Southern Pacific Railroad Depot	b	38.5074	-122.4715
+Sam Brannan Cottage	b	38.5823	-122.5773
+Sam Kee Laundry Building	b	38.301	-122.2873
+Samuel Martin House	b	38.236	-122.1265
+Schreiber, Brock, Boathouse and Beach	b	38.102	-122.856
+Sebastopol Depot of the Petaluma and Santa Rosa Railway	b	38.4008	-122.8231
+Semorile Building	b	38.2992	-122.2849
+Sonoma Depot	b	38.2962	-122.4577
+Sonoma Grammar School	b	38.2916	-122.4522
+Sonoma State Home, Main Building	b	38.349	-122.5197
+Sonoma Valley Woman's Club	b	38.2904	-122.4552
+Special Internal Revenue Bonded Warehouse, First District, No. 13	b	38.5047	-122.4672
+St. Helena Catholic Church	b	38.5036	-122.4702
+St. Helena High School	b	38.4973	-122.4617
+St. Helena Public Library	b	38.5043	-122.4708
+Station KPH Operating Station	b	38.1441	-122.8784
+Suisun Masonic Lodge No. 55	b	38.2381	-122.0405
+Suscol House	b	38.24	-122.2693
+Swartz Creek Bridge on Aetna Springs Road	t	38.6533	-122.4766
+Sweet House	b	38.4448	-122.7166
+Taylor, Duckworth and Company Foundry Building	b	38.5049	-122.4692
+Temelec	b	38.2665	-122.5
+The Gables	b	38.3935	-122.6928
+Thomas Earl House	b	38.2993	-122.2911
+Tocaloma Bridge	t	38.0503	-122.7599
+Tomales Presbyterian Church and Cemetery	b	38.2453	-122.9072
+Tucker House	b	38.0152	-122.1415
+US Post Office, Napa Franklin Station	b	38.2987	-122.2885
+US Post Office, Petaluma	b	38.2318	-122.6378
+USCGC STORIS (cutter)	t	38.0863	-122.0853
+Vallejo City Hall and County Building Branch	b	38.1028	-122.2563
+Vallejo Estate	b	38.2977	-122.4625
+Veterans Home of California Chapel	b	38.3919	-122.3651
+Von Pfister General Store	b	38.0471	-122.1613
+W. H. Lumsden House	b	38.4464	-122.7179
+Wasserman House	b	38.4505	-122.7175
+Watson School	b	38.3558	-122.9389
+Wednesday Club of Suisun	b	38.1409	-122.0222
+William Andrews House	b	38.2951	-122.2919
+William Hood House	b	38.4434	-122.5778
+William Tell Saloon and Hotel	b	38.5035	-122.4685
+Williams Smith House	b	38.2973	-122.295
+Winship-Smernes Building	b	38.299	-122.285
+York House	b	38.2977	-122.2937
+Yountville Grammar School	b	38.4038	-122.3616

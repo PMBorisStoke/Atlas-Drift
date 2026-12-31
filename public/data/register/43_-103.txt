@@ -1,0 +1,6 @@
+Wounded Knee Battlefield	S	43.1401	-102.3648
+Josef and Marie Kudrna Homestead and Ranch	d	43.7526	-102.4416
+Minuteman Missile National Historic Site	s	43.9316	-102.1599
+Quinn Methodist Church	b	43.9893	-102.1278
+Red Shirt Bridge	t	43.6675	-102.8708
+South Dakota Department of Transportation Bridge No. 52-575-383	t	43.9668	-102.9089

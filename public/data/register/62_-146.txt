@@ -1,0 +1,3 @@
+Gakona Historic District	d	62.3022	-145.3054
+Gakona Roadhouse	b	62.3023	-145.3031
+Valdez Trail, Copper Bluff Segment	s	62.0218	-145.3683

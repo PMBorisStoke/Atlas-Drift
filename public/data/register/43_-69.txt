@@ -1,0 +1,2 @@
+Matinicus Rock Light Station	d	43.7859	-68.8539
+Mount Desert Light Station	d	43.967	-68.9514

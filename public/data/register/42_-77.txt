@@ -1,0 +1,383 @@
+Elizabeth Cady Stanton House	B	42.9127	-76.7881
+Harriet Tubman Home for the Aged	B	42.9158	-76.5656
+Jethro Wood House	B	42.7378	-76.6323
+Morrill Hall, Cornell University	B	42.4488	-76.4853
+Newtown Battlefield	S	42.0336	-76.7254
+Rose Hill	B	42.8614	-76.9375
+Willard Memorial Chapel, Welch Memorial Hall	B	42.9369	-76.5638
+William H. Seward House	B	42.9292	-76.5664
+Aurora Village-Wells College Historic District	d	42.7529	-76.7004
+Berkshire Village Historic District	d	42.3065	-76.1869
+Chemung County Courthouse Complex	d	42.0906	-76.8015
+Church Street, Congress Street Historic District	d	42.7102	-76.4188
+Clinton-Columbia Historic District	d	42.0929	-76.8153
+Cornell Heights Historic District	d	42.4557	-76.4866
+Covert Historic District	d	42.5739	-76.683
+Crooked Lake Outlet Historic District	d	42.6775	-76.9624
+Cyrus Gates Farmstead	d	42.2479	-76.0409
+De Witt Park Historic District	d	42.442	-76.4982
+Drovers Inn and Round Family Residence	d	42.0913	-76.0543
+Dryden Historic District	d	42.4892	-76.2956
+Dundee Village Historic District	d	42.5238	-76.9738
+East Hill Historic District	d	42.4151	-76.4871
+Elmira Civic Historic District	d	42.0911	-76.8024
+Elmira College Old Campus	d	42.0984	-76.8148
+Forest Home Historic District	d	42.452	-76.4688
+Genesee Park Historic District	d	42.8712	-76.983
+Geneva Downtown Commercial Historic District	d	42.8674	-76.9821
+Hanover Square Historic District	d	42.1677	-76.8209
+Horseheads 1855 Extension Historic District	d	42.1635	-76.8203
+Ithaca Downtown Historic District	d	42.4398	-76.4979
+Lavender Hill Commune	d	42.3114	-76.5411
+Main Street Historic District	d	42.5964	-76.0924
+Maple Avenue Historic District	d	42.0851	-76.7945
+Montour Falls Historic District	d	42.3452	-76.8493
+Mosher Farmstead	d	42.7598	-76.672
+Mount Saviour Monastery	d	42.0904	-76.9417
+Near Westside Historic District	d	42.0902	-76.8149
+Nichols Park	d	42.2117	-76.4969
+North Main Street Historic District	d	42.7153	-76.4217
+Old Homer Village Historic District	d	42.6377	-76.1808
+Owego Central Historic District	d	42.1033	-76.2601
+Randall Farm	d	42.5854	-76.18
+Riverside Cemetery	d	42.0876	-76.1592
+Sherwood Equal Rights Historic District	d	42.7623	-76.6213
+Skaneateles Historic District	d	42.9548	-76.4283
+South Main Street Historic District	d	42.8594	-76.9832
+South Street Area Historic District	d	42.93	-76.5626
+St. Francis de Sales Parish Complex	d	42.8736	-76.9796
+St. Stephen's Roman Catholic Church Complex	d	42.8671	-76.9892
+Stewart Park	d	42.4582	-76.5071
+Tompkins Street Historic District	d	42.5958	-76.1876
+Tompkins Street/Main Street Historic District	d	42.597	-76.1839
+Warren E. Eaton Motorless Flight Facility	d	42.1237	-76.9016
+Water, Wall, and Pine Streets Lenticular Truss Bridges	d	42.638	-76.1763
+Waterloo Downtown Historic District	d	42.9051	-76.8635
+Watkins Glen Commercial Historic District	d	42.3834	-76.8736
+Women's Rights National Historic Park	d	42.909	-76.8122
+Women's Rights National Historical Park	d	42.9117	-76.7879
+179 Front St, Owego Central Historic District	b	42.1027	-76.2617
+1883 Barn	b	42.3065	-76.6722
+A. F. Chapman House	b	42.3816	-76.8745
+Aaron Wilson House	b	42.6479	-76.8307
+Alexander Eustace House	b	42.0869	-76.7957
+Almeron Durkee House	b	42.8343	-76.6955
+Amelia Bloomer House	b	42.9097	-76.7905
+Andrew Dickson White House	b	42.4483	-76.4821
+Angus Cobblestone Farmhouse and Barn Complex	b	42.7345	-76.9735
+Ashcroft	b	42.8537	-76.9856
+Auburn Button Works and Logan Silk Mills	b	42.9299	-76.5643
+Augustus Howland House	b	42.7613	-76.6476
+Aurora Steam Grist Mill	b	42.7542	-76.7038
+Bailey Hall	b	42.4496	-76.4802
+Belcher Family Homestead and Farm	b	42.2846	-76.1905
+Belcher, Holden Farm	b	42.1912	-76.2047
+Belhurst Castle	b	42.8388	-76.9761
+Belt, Gaskin House	b	42.9222	-76.5756
+Bement, Billings House	b	42.2361	-76.1788
+Benton-Sherwood House	b	42.6001	-76.1743
+Biggs Memorial Hospital Cottage	b	42.4712	-76.54
+Blewer Farm	b	42.1981	-76.2326
+Boardman House	b	42.417	-76.4584
+Borodino District School #8	b	42.8611	-76.3375
+Borodino Hall	b	42.8587	-76.3384
+Brick Tavern Stand	b	42.3477	-76.8449
+Brook Farm	b	42.9166	-76.43
+Buildings at 104-116 West Water St.	b	42.09	-76.8053
+CG 40300 (motor lifeboat)	t	42.4455	-76.5131
+Caldwell Hall	b	42.4496	-76.4782
+Calvin A. Buffington House	b	42.3043	-76.1844
+Cascadilla School Boathouse	b	42.4604	-76.5088
+Case Memorial-Seymour Library	b	42.9288	-76.5714
+Cayuga County Courthouse and Clerk's Office	b	42.9299	-76.5688
+Cayuga Preventorium	b	42.5218	-76.5574
+Chapman Sutton Howland House	b	42.2727	-76.174
+Charles Chauncy Dwight House	b	42.9415	-76.5679
+Charles Howland William H. Chase House	b	42.8461	-76.6898
+Chemung Canal Bank Building	b	42.0884	-76.8
+Chemung District School No. 10	b	42.0307	-76.7156
+Chemung Railway Depot, Horseheads	b	42.1665	-76.8238
+Christ Episcopal Church	b	42.015	-76.7273
+Christ Evangelical and Reformed Church	b	42.8145	-76.7972
+Christopher Willis House	b	42.6849	-76.9506
+Church of the Good Shepherd	b	42.9451	-76.1615
+Clinton Hall	b	42.4399	-76.4998
+Clinton House	b	42.4401	-76.4994
+Cobblestone Farmhouse at 1027 Stone Church Rd.	b	42.9762	-76.8843
+Cobblestone Farmhouse at 1111 Stone Church Roach	b	42.9755	-76.8825
+Cobblestone Farmhouse at 1229 Birdsey Road	b	42.9687	-76.8641
+Community Place	b	42.9829	-76.4545
+Comstock Hall	b	42.4496	-76.4789
+Coon Family Log Cabin	b	42.2916	-76.9613
+Cortland County Courthouse	b	42.5989	-76.1766
+Cortland County Poor Farm	b	42.6278	-76.1417
+Cortland Fire Headquarters	b	42.5992	-76.1791
+Cortland Free Library	b	42.6017	-76.1779
+Crescent Corset Company	b	42.5941	-76.1792
+Dan Bradley House	b	42.9766	-76.3396
+Daniel Chamberlain House	b	42.2727	-76.174
+Daniel Supplee Cobblestone Farmhouse	b	42.5511	-76.9723
+David and Mary Kinne Farmstead	b	42.6928	-76.8439
+Deke House	b	42.4446	-76.4873
+Dennis-Newton House	b	42.4434	-76.5016
+Deodatus Royce House	b	42.3239	-76.1836
+District No. 2 School, Caroline and Dryden	b	42.3945	-76.3498
+District Number 7 School	b	42.3044	-76.253
+Dr. Henry Spence Cobblestone Farmhouse and Barn Complex	b	42.5563	-76.9464
+Dr. Hovey Everett House	b	42.0404	-76.6926
+Dr. John Ives House	b	42.9908	-76.0673
+Dr. Sylvester Willard Mansion	b	42.9276	-76.5748
+Dryden District School No. 5	b	42.474	-76.431
+Dundee Methodist Church	b	42.5264	-76.9764
+East Berkshire United Methodist Church	b	42.3068	-76.1447
+East Genoa Methodist Episcopal Church	b	42.6456	-76.5048
+East Robert Hall	b	42.4486	-76.4779
+Edith B. Ford Memorial Library	b	42.6773	-76.8215
+Ellis Methodist Episcopal Church	b	42.4168	-76.383
+Elmira Coca-Cola Bottling Company Works	b	42.0894	-76.8157
+Elmira Heights Village Hall	b	42.1295	-76.8213
+Emmanuel Epsicopal Church	b	42.08	-76.8026
+Enfield Falls Mill and Miller's House	b	42.4017	-76.59
+Erste Deutsche Evangelische Kirche	b	42.0908	-76.7985
+Evergreen Cemetery	s	42.1094	-76.2641
+Ezra A. Huntington House	b	42.9357	-76.5651
+Farmers and Merchants Bank	b	42.8677	-76.9836
+Farrand, Pierson House	b	42.2696	-76.1739
+Fernow Hall	b	42.4488	-76.4754
+Fire Station No. 4	b	42.105	-76.8069
+First Baptist Church	b	42.8712	-76.9871
+First Baptist Church of Interlaken	b	42.6164	-76.7252
+First Baptist Church of Watkins Glen	b	42.3806	-76.8698
+First Congregational Church	b	42.3017	-76.1881
+First Methodist Episcopal Church of Tioga Center	b	42.0839	-76.3477
+First Presbyterian Church	b	42.904	-76.8605
+First Presbyterian Church	b	42.7352	-76.1461
+First Presbyterian Church	b	42.5245	-76.9767
+First Presbyterian Church	b	42.2139	-76.4922
+First Presbyterian Church Complex	b	42.5991	-76.1776
+First Presbyterian Church of Hector	b	42.5003	-76.8728
+First Presbyterian Church of Springport	b	42.8437	-76.6909
+First Presbyterian Church of Ulysses	b	42.5414	-76.659
+First Presbyterian Church of Watkins Glen	b	42.3803	-76.8705
+Fourth Ward School	b	42.9106	-76.789
+Gen. Orrin Hutchinson House	b	42.9948	-76.2155
+Geneva Armory	b	42.8671	-76.9851
+Geneva Hall and Trinity Hall, Hobart & William Smith College	b	42.8583	-76.9821
+George W. Johnson Park Carousel	o	42.1112	-76.0506
+George Washington School	b	42.0976	-76.8212
+Gilbert E. Purple House	b	42.2268	-76.1885
+Glen Haven District No. 4 School and Public Library	b	42.7608	-76.2674
+Glenwood Cemetery	s	42.6327	-76.1935
+Glenwood Cemetery and Mausoleum	s	42.0095	-76.5516
+Goff, Way and Brand Leaf Tobacco Warehouse	b	42.0924	-76.8021
+Grace Episcopal Church	b	42.0037	-76.539
+Groton High School	b	42.588	-76.3664
+Halsey Valley Grand Army of the Republic Meeting Hall	b	42.141	-76.4409
+Harriet Tubman Grave	s	42.9247	-76.5743
+Harriet Tubman House	b	42.9117	-76.5618
+Hatheway Homestead	b	42.6178	-76.0194
+Hayt's Chapel and Schoolhouse	b	42.4689	-76.5451
+Hazelhurst	b	42.9461	-76.4186
+Henry Allen House	b	42.7131	-76.4208
+Hermon Camp House	b	42.5387	-76.6614
+Hiawatha Farm	b	42.0919	-76.2124
+Highland Park Carousel	o	42.1249	-76.0292
+Himrod Baptist Church	b	42.5894	-76.9545
+Hiram Lay Cobblestone Farmhouse	b	42.971	-76.7742
+Hope Cemetery and Mausoleum	s	42.2112	-76.19
+House at 15 East Cayuga Street	b	42.7136	-76.4206
+House at 17 Aurora Street	b	42.7104	-76.4229
+House at 18 Aurora Street	b	42.7108	-76.4229
+House at 20 Aurora Street	b	42.7108	-76.4232
+House at 21 West Cayuga Street	b	42.7136	-76.4237
+House at 31 West Cayuga Street	b	42.7138	-76.4252
+House at 36 South Main Street	b	42.7078	-76.4214
+House at 37 West Cayuga Street	b	42.7139	-76.4264
+House at 46 South Main Street	b	42.7069	-76.4213
+Howell, F. M., and Company	b	42.0866	-76.8007
+Howland Cobblestone Store	b	42.7612	-76.621
+Hunt House	b	42.9061	-76.8442
+Hutchinson Homestead	b	42.9146	-76.7252
+Ithaca Gas and Electric Corporation Building	b	42.4388	-76.4988
+J. B. Royce House and Farm Complex	b	42.3285	-76.1794
+J. Ball House	b	42.2981	-76.1858
+James C. Beecher House	b	42.1064	-76.2457
+James Russell Webster House	b	42.9063	-76.8589
+James and Lydia Canning Fuller House	b	42.9447	-76.4392
+Jamieson and McKinney Block	b	42.4389	-76.4988
+Jennings-Marvin House	b	42.4916	-76.2995
+Jephtha Earl Cobblestone Farmhouse	b	42.7577	-76.978
+Job and Deborah Otis House	b	42.7628	-76.6149
+John Briggs House	b	42.6353	-77.0
+John Graves Cobblestone Farmhouse	b	42.9573	-76.8729
+John McGeer House	b	42.7104	-76.4226
+John Noyes House	b	42.5226	-76.9267
+John Settle Farm	b	42.2098	-76.1271
+John W. Jones Court	b	42.096	-76.8059
+John W. Jones House	b	42.1076	-76.8237
+John W. McCarty House	b	42.2312	-76.3404
+John, Jr. Brand House	b	42.0853	-76.7973
+John, Sr. Brand House	b	42.0865	-76.7955
+Johnson City Square Deal Arch	t	42.0949	-76.057
+Jones, Hannah and George W. House	b	42.6733	-76.824
+Julius and Harriet Bull House	b	42.9038	-76.751
+Kelsey-Davey Farm	b	42.9848	-76.3895
+Knapp House	b	42.2234	-76.1831
+Lacy-Van Vleet House	b	42.4903	-76.3015
+Lakeside Park	s	42.9029	-76.5368
+Lakeview Cemetery	s	42.9433	-76.4404
+Lattin-Crandall Octagon Barn	b	42.3119	-76.7675
+Lawrence Memorial Chapel and Cemetery	b	42.3677	-76.744
+Lebbeus Ford House	b	42.3111	-76.1932
+Lee School	b	42.328	-76.8409
+Lehigh Valley Railroad Station	b	42.4413	-76.511
+Levi Ball House	b	42.3255	-76.182
+Lipe Farm	b	42.2006	-76.1652
+Little York Pavilion	b	42.7102	-76.1526
+Llenroc	b	42.4468	-76.4919
+Lodi Methodist Church	b	42.6126	-76.8224
+Logan Methodist Church	b	42.4875	-76.8283
+Luther Clarke House	b	42.4903	-76.3004
+Lyman P. Akins House	b	42.3147	-76.2486
+M'Clintock House	b	42.9053	-76.8615
+Maine Central School	b	42.194	-76.0638
+Maple Lawn Farm	b	42.261	-76.1837
+Mentz Church	b	42.9981	-76.6772
+Methodist Episcopal Church	b	42.4908	-76.297
+Methodist Episcopal Church of Jacksonville	b	42.5091	-76.6145
+Miles Raplee House	b	42.6175	-76.9241
+Miller Block and Townhouse	b	42.0825	-76.8053
+Montour Falls Union Grammar School	b	42.3518	-76.8431
+Moravia Union Cemetery	s	42.702	-76.4173
+Morris Clinton House	b	42.211	-76.1801
+Morse Farm	b	42.7062	-76.4188
+Mottville Cemetery	s	42.9779	-76.4446
+Nathaniel Bishop Collins House	b	42.3113	-76.184
+Nester House	b	42.8488	-76.9797
+New Hope Mills Complex	b	42.799	-76.3465
+Newfield Covered Bridge	t	42.3631	-76.5904
+Newwark Valley Municipal Building and Tappan, Spaulding Memorial Library	b	42.2238	-76.1834
+Nichols High School	b	42.0206	-76.3647
+North Street Friends Meetinghouse	b	42.7635	-76.6508
+Nowland House	b	42.2195	-76.1869
+Owasco Reformed Church	b	42.8566	-76.4649
+Park Church	b	42.0893	-76.8088
+Patterson, Hooper Family Cemetery	s	42.1107	-76.0069
+Peck Memorial Library	b	42.4411	-76.033
+Peleg and Eunice White House	b	42.7294	-76.642
+Pentacostal Holy Temple Church of Jesus Christ	b	42.1074	-76.8083
+Peter Yawger House	b	42.8904	-76.7075
+Platt-Cady Mansion	b	42.022	-76.3663
+Polaski King House	b	42.9923	-76.153
+Pratt House	b	42.0956	-76.8038
+Presbyterian Church of McGraw	b	42.5957	-76.0955
+Quarry Farm	b	42.1116	-76.7848
+Queen's Castle	b	42.551	-76.8815
+Reuel E. Smith House	b	42.9419	-76.4344
+Rice Hall	b	42.4482	-76.4741
+Riverside Cemetery	s	42.0313	-76.6755
+Riverside Cemetery	s	42.0936	-76.0584
+Robert Akins House	b	42.3021	-76.1876
+Robert Ingersoll Birthplace	b	42.684	-76.9561
+Roberts Hall	b	42.4487	-76.4786
+Rockwell House	b	42.4906	-76.3024
+Rogues Harbor Inn	b	42.5398	-76.5051
+Rufus and Flora Bates House	b	42.4403	-76.4921
+Sager House	b	42.7139	-76.4231
+Saint Mark's Church	b	42.9912	-76.0722
+Saint Paul's Church	b	42.9057	-76.8595
+Sand Beach Church	b	42.9028	-76.5474
+Schines Auburn Theatre	b	42.9313	-76.5653
+Schuyler County Courthouse Complex	b	42.3768	-76.8709
+Scotchtown Cemetery	s	42.179	-76.6981
+Second Baptist Society of Ulysses	b	42.543	-76.6621
+Second Tompkins County Courthouse	b	42.4419	-76.5463
+Seneca County Courthouse Complex at Ovid	b	42.6769	-76.8216
+Seneca Knitting Mill	b	42.9157	-76.7921
+Sennett Federated Church and Parsonage	b	42.996	-76.5332
+Shepard Family Houses	b	42.9455	-76.4317
+Shepard Settlement Cemetery	s	42.997	-76.3946
+Silk Street Bridge	t	42.2174	-76.1937
+Simon Ritter Cobblestone Farmhouse	b	42.7826	-76.7742
+Slocum and Hannah Howland House	b	42.7633	-76.6222
+Smith Observatory and Dr. William R. Brooks House	b	42.8728	-76.9904
+Smith's Opera House	b	42.8667	-76.984
+Southwood Two-Teacher School	b	42.9952	-76.109
+Southworth House	b	42.4923	-76.2974
+Southworth Library	b	42.4907	-76.2991
+St. James AME Zion Church	b	42.4378	-76.5046
+St. James Episcopal Church	b	42.3821	-76.8709
+St. John's Episcopal	b	42.3027	-76.2542
+St. Matthew's Episcopal Church	b	42.1649	-76.8196
+St. Patrick's Parochial Residence, Convent and School	b	42.0933	-76.8109
+St. Paul's Church	b	42.1026	-76.265
+St. Peter's Episcopal Church Complex	b	42.9299	-76.5712
+St. Thomas' Episcopal Church	b	42.3943	-76.3452
+Stage Coach Inn	b	42.444	-76.0989
+Starkey United Methodist Church	b	42.5363	-76.9341
+State Theater	b	42.4393	-76.4996
+Stephen Ball House	b	42.3011	-76.1871
+Stone Hall	b	42.4486	-76.4792
+Stowell House	b	42.0928	-76.8019
+Tarbell Building	b	42.4421	-76.0324
+Teal Park	s	42.1641	-76.8194
+Tefft, Steadman House	b	42.9884	-76.3394
+Telluride House	b	42.4481	-76.4867
+The George and Theodora Bragg House	b	42.0956	-76.7981
+The Huntington Building	b	42.9103	-76.8056
+Thomas Bennett Curtis House	b	42.5507	-76.9304
+Thompson AME Zion Church	b	42.9233	-76.5759
+Tibbetts-Rumsey House	b	42.4397	-76.5023
+Tioga Centre General Store	b	42.0571	-76.3476
+Tioga County Courthouse	b	42.1025	-76.2622
+Trinity Church	b	42.09	-76.808
+Truxton Depot	b	42.7108	-76.0301
+Tuthill, Green House	b	42.7066	-76.4212
+US Post Office, Cortland	b	42.5983	-76.1805
+US Post Office, Endicott	b	42.1005	-76.0484
+US Post Office, Former, and Federal Courthouse	b	42.9304	-76.5697
+US Post Office, Geneva	b	42.8675	-76.9849
+US Post Office, Homer	b	42.6457	-76.1791
+US Post Office, Ithaca	b	42.4411	-76.4963
+US Post Office, Owego	b	42.1027	-76.2612
+US Post Office, Seneca Falls	b	42.9118	-76.798
+US Post Office, Waterloo	b	42.9043	-76.8624
+US Post Office, Watkins Glen	b	42.3792	-76.8723
+US Post Office, Waverly	b	42.0021	-76.5401
+Unitarian Universalist Church	b	42.6016	-76.1777
+United Methodist Church	b	42.9079	-76.8608
+Uriah Hair House	b	42.5311	-76.9753
+Vesper Cliff	b	42.0986	-76.2785
+Vestal Central School	b	42.087	-76.0505
+Wade Farm	b	42.1884	-76.2101
+Waits Methodist Episcopal Church and Cemetery	b	42.0076	-76.2686
+Wall Street Methodist Episcopal Church	b	42.9353	-76.5782
+Washington Street Cemetery	s	42.8626	-76.9905
+Washingtonian Hall	b	42.1109	-76.004
+Waterloo High School	b	42.9049	-76.8679
+Waterloo Library	b	42.9057	-76.8607
+Watkins Glen Grand Prix Course, 1948-1952	t	42.3727	-76.8917
+Watkins Glen High School	b	42.3776	-76.8687
+Waverly Junior and Senoir High School	b	42.0041	-76.5379
+Waverly Village Hall	b	42.0009	-76.5391
+Wesleyan Methodist Church	b	42.9627	-76.8459
+West Dryden Methodist Episcopal Church	b	42.5173	-76.4147
+West Endicott Hose Company No. 1	b	42.103	-76.074
+West Endicott Park Carousel	o	42.0982	-76.0729
+West High School	b	42.9267	-76.5788
+West Newark Congregational Church and Cemetery	b	42.2425	-76.2355
+West Newark School House	b	42.2419	-76.2363
+Willard Asylum for the Chronic Insane	b	42.6795	-76.8795
+William Austin House	b	42.5444	-76.6667
+William H. Burton House	b	42.9045	-76.861
+William Hoster House	b	42.8389	-76.8135
+William Huffman Cobblestone House	b	42.9849	-76.969
+William J. Greenman House	b	42.6061	-76.1774
+William Richardson House	b	42.8861	-76.6787
+William S. Gerity House	b	42.0934	-76.8039
+William Swortz House	b	42.5486	-76.9732
+William and Mary Hosmer House	b	42.9323	-76.576
+Wing Hall	b	42.447	-76.4716
+Woodlawn Cemtery and Woodlawn National Cemetery	s	42.1101	-76.8276
+Young, Leach Cobblestone Farmhouse and Barn Complex	b	42.6383	-76.9399
+Zimmerman House	b	42.1623	-76.8198

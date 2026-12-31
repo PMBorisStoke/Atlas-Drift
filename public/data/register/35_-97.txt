@@ -1,0 +1,129 @@
+Boley Historic District	D	35.4937	-96.4832
+Bell Street Historic District	d	35.3284	-96.9222
+Chandler Baseball Camp	d	35.707	-96.9031
+Klingensmith Park Amphitheater	d	35.8326	-96.4022
+Ozark Trails Section of Route 66	d	35.7242	-96.7151
+Sapulpa Downtown Historic District	d	35.9988	-96.1124
+St. Paul Baptist Church and Cemetery	d	35.5645	-96.9225
+West Sapulpa Route 66 Roadbed	d	35.9932	-96.1612
+Aaron Drumright House	b	35.9856	-96.6068
+Abe Lincoln Trading Company	b	35.3973	-96.1871
+Aldridge Hotel	b	35.329	-96.9224
+Barnard Elementary School	b	35.2544	-96.9338
+Beard Cabin	b	35.3319	-96.922
+Beard Motor Company	b	35.8355	-96.3882
+Berryhill Building	b	35.9984	-96.1133
+Billington Building	b	35.3287	-96.9336
+Bon Ton House	b	35.7508	-96.6577
+Boston Store	b	35.7008	-96.8755
+Bridge No. 18 at Rock Creek	t	35.9937	-96.1366
+Bristow Firestone Service Station	b	35.8355	-96.3906
+Bristow Motor Company Building	b	35.8371	-96.391
+Bristow Presbyterian Church	b	35.8327	-96.3935
+Bristow Tire Shop	b	35.831	-96.3916
+Chandler Armory	b	35.7096	-96.877
+Chandler Bookstore	b	35.7034	-96.8755
+Chandler High School	b	35.7052	-96.8824
+Christian K. Usher Lustron House	b	35.9832	-96.7575
+Clapp-Cunningham Building	b	35.6996	-96.8756
+Conklin House	b	35.7027	-96.8825
+Crane Motor Company Building	b	35.7028	-96.8804
+Creek County Courthouse	b	35.9984	-96.1107
+Creek Masonic Lodge No. 226	b	35.8363	-96.3909
+Crescent School	b	35.5064	-96.8502
+Cushing American Legion Building	b	35.9783	-96.7699
+Cushing Armory	b	35.9783	-96.767
+Davenport Broadway Avenue Brick Street	t	35.7027	-96.7651
+Depew Route 66 Segment	t	35.7889	-96.5599
+Dustin Agricultural Building	b	35.2697	-96.0295
+Fairview School	b	35.5364	-96.9025
+First Presbyterian Church of Chandler	b	35.7028	-96.883
+First United Methodist Church of Drumright	b	35.9892	-96.6023
+Flynt Building	b	35.7029	-96.8803
+George Hughes House	b	35.7508	-96.6568
+Gillespie Drilling Company Building	b	35.9815	-96.776
+Governors Mansion	b	35.3358	-96.927
+Graham Hotel	b	35.7494	-96.6547
+H. T. Douglas Mansion and Garage	b	35.3546	-96.9218
+Hadley House	b	35.7528	-96.6578
+Holdenville Armory	b	35.0866	-96.3839
+Holdenville City Hall	b	35.0838	-96.4021
+Home Stake Oil and Gas Company Building	b	35.2239	-96.6677
+Hotel Aldridge	b	35.1568	-96.4911
+Hotel Cushing	b	35.9802	-96.7708
+Hotel Lincoln	b	35.7492	-96.6574
+House Building	b	35.8351	-96.3907
+Isparhecher House and Grave	b	35.7376	-96.1308
+J. Coody Johnson Building	b	35.1594	-96.4912
+J. W. Fulkerson House	b	35.9883	-96.5957
+Jackson Brown House	b	35.1481	-96.4904
+Jackson, Barnett, No. 11 Oil Well	s	35.9739	-96.5848
+James W. Stroud House	b	35.7478	-96.6533
+John E. Turner House	b	35.0831	-96.3953
+John Frank House	b	35.9858	-96.1031
+Johnson House	b	35.7056	-96.881
+Joseph Carpenter House	b	35.7518	-96.6555
+Kerfoot House	b	35.3386	-96.9244
+Lake Okmulgee Dam Spillway Cascade	t	35.6222	-96.0592
+Levering Mission	b	35.2487	-96.1931
+Little Deep Fork Creek Bridge	t	35.8137	-96.4354
+Luke D. Berry House	b	35.9798	-96.7655
+Marshal William M. Tilghman Homestead	b	35.7298	-96.912
+Mascho Building and Public Privy	b	35.7031	-96.8755
+McClung House	b	35.9907	-96.1144
+Meeker Town Hall	b	35.5038	-96.9026
+Mekasukey Academy	s	35.1904	-96.722
+Midlothian School	b	35.6376	-96.925
+Moses Keokuk House	b	35.749	-96.656
+Moss School Gymnasium	b	35.0719	-96.2303
+National Guard Statistical Building	b	35.7034	-96.8866
+Nuckolls House	b	35.3547	-96.9205
+Nuyaka Mission	b	35.6498	-96.1631
+Okemah Armory	b	35.4358	-96.3076
+Okfuskee County Courthouse	b	35.4333	-96.3041
+Old Stroud School	b	35.7537	-96.6812
+Oleson-Crane Building	b	35.7029	-96.8755
+Phillips 66 Station No. 1423	b	35.7054	-96.8815
+Pottawatomie County Courthouse	b	35.331	-96.9228
+Prague City Hall and Jail	b	35.4882	-96.6853
+Rock Cafe	b	35.7487	-96.6544
+Rosenwald Hall	b	35.1742	-96.6098
+Sacred Heart Mission Site	s	35.0017	-96.8175
+Santa Fe Depot	b	35.3281	-96.9161
+Santa Fe Depot	b	35.9889	-96.5983
+Seminole County Courthouse	b	35.158	-96.4911
+Seminole High School	b	35.2279	-96.6779
+Seminole Municipal Building	b	35.2268	-96.669
+Seminole Whipping Tree	s	35.1578	-96.4913
+Shawnee Friends Mission	b	35.2972	-96.9286
+Silas L. Brown House	b	35.1582	-96.4869
+Sinclair Loading Rack	t	35.2142	-96.6361
+Southwestern Bell Telephone Building	b	35.7534	-96.6565
+Spaulding School Gymnasium, Auditorium	b	35.0117	-96.4419
+Spring Dell School	b	35.6256	-96.8921
+Squirrel Creek Bridge	t	35.302	-96.9304
+St. Cloud Hotel	b	35.698	-96.8759
+St. George Episcopal Church	b	35.8336	-96.3931
+St. Gregory's Abbey and College	b	35.3676	-96.9542
+St. Stephen's Episcopal Church	b	35.7024	-96.8829
+State National Bank Building	b	35.3276	-96.9233
+Strother Memorial Chapel	b	35.2341	-96.6856
+Stroud Trading Company Building	b	35.7494	-96.6553
+Tank Farm Loop Route 66 Roadbed	t	35.9109	-96.3135
+Texaco Service Station	b	35.831	-96.3936
+The Bassett House	b	35.9745	-96.7571
+Tidal School	b	35.9629	-96.5847
+Van-Sanford Apartments	b	35.2282	-96.6713
+W. E. Grisso Mansion	b	35.2469	-96.6637
+Walker House	b	35.351	-96.9231
+Walter Hadley House	b	35.7529	-96.6585
+Washington School	b	35.987	-96.6033
+Weleetka Town Hall and Jail	b	35.3358	-96.1364
+Wetumka Armory	b	35.2357	-96.2441
+Wetumka Cemetery Pavilion and Fence	b	35.2372	-96.2104
+Wewoka Switch and Side Tracks	t	35.1601	-96.4878
+Wheeler No. 1 Oil Well	s	35.9995	-96.5975
+William Alfred Mensch Building	b	35.7488	-96.656
+Wilson School	b	35.508	-96.0353
+Wolcott Building	b	35.7027	-96.8755
+ZCBJ Lodge No. 46	b	35.4776	-96.6834

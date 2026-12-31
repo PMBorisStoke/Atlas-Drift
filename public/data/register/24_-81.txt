@@ -1,0 +1,15 @@
+Alligator Reef Light	t	24.8536	-80.6186
+Angustias Shipwreck Site	s	24.7905	-80.8625
+Chaves Shipwreck Site	s	24.9368	-80.5826
+El Gallo Indiano Shipwreck Site	s	24.8111	-80.7657
+El Infante Shipwreck Site	s	24.7026	-80.4799
+El Rubi Shipwreck Site	s	24.9253	-80.5149
+Florida Keys Memorial	o	24.9171	-80.6362
+Herrara Shipwreck Site	s	24.9063	-80.5921
+Matecumbe Methodist Church	b	24.9173	-80.6356
+Matecumbe Methodist Church Cemetery	s	24.9164	-80.6338
+SAN PEDRO (shipwreck)	s	24.8554	-80.6765
+San Francisco Shipwreck Site	s	24.82	-80.757
+Sueco de Arizon Shipwreck Site	s	24.7784	-80.8883
+Tres Puentes Shipwreck Site	s	24.8942	-80.5835
+USCG Cutter DUANE	t	24.9916	-80.3812

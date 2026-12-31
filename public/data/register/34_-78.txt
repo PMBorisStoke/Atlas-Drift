@@ -1,0 +1,63 @@
+USS NORTH CAROLINA (BB-55) National Historic Landmark	T	34.2368	-77.9426
+Avirett, Stephens Plantation	d	34.8521	-77.5359
+Bank of Onslow and Jacksonville Masonic Temple	d	34.7507	-77.4313
+Brookwood Historic District	d	34.2356	-77.9194
+Brunswick Town Historic District	d	34.0419	-77.9454
+Burgaw Historic District	d	34.5522	-77.9262
+Carolina Heights Historic District	d	34.24	-77.9277
+Carolina Heights Historic District	d	34.2389	-77.9327
+Carolina Place Historic District	d	34.2355	-77.9224
+Catherine Lake Historic District	d	34.8175	-77.5617
+Futral Family Farm	d	34.8082	-77.6365
+Kenansville Historic District	d	34.961	-77.9637
+Kenansville Historic District	d	34.9579	-77.9693
+Market Street Mansion District	d	34.2371	-77.9272
+Masonboro Sound Historic District	d	34.1793	-77.8481
+Mill Avenue Historic District	d	34.7494	-77.4341
+Orton Plantation	d	34.0504	-77.951
+Pelletier House and Wantland Spring	d	34.7516	-77.4335
+Richlands Historic District	d	34.9002	-77.5469
+Shelter Neck Historic District	d	34.6435	-77.8609
+Southwest Historic District	d	34.7417	-77.5053
+Sunset Park Historic District	d	34.205	-77.9468
+Swansboro Historic District	d	34.6875	-77.1204
+Taylor Farm	d	34.9231	-77.5322
+Tinga Nursery	d	34.2992	-77.9171
+Venters Farm Historic District	d	34.8646	-77.5468
+Wallace Commercial Historic District	d	34.736	-77.9925
+Westbrook-Ardmore Historic District	d	34.2349	-77.9259
+Wilmington Historic District	d	34.2366	-77.9394
+Alum Spring	s	34.7988	-77.5656
+Audubon Trolley Station	t	34.2156	-77.896
+Bannerman House	b	34.6022	-77.7902
+Bellamy Mansion, Slave Quarters	b	34.2377	-77.9532
+Belvidere Plantation House	b	34.3865	-77.6482
+Bracebridge Hall	b	34.7607	-77.5436
+Bradley, Latimer Summer House	b	34.2155	-77.8307
+Burgaw Depot	b	34.5502	-77.9284
+City Hall/Thalian Hall	b	34.2374	-77.9464
+Delgrado School	b	34.2295	-77.9223
+Federal Building and Courthouse	b	34.2354	-77.9497
+Gabriel's Landing	b	34.2165	-77.8215
+Gov. Samuel Ashe Grave	s	34.4784	-77.8522
+James Walker Nursing School Quarters	b	34.2411	-77.9362
+Joy Lee Apartment Building and Annex	b	34.0374	-77.8912
+Mount Lebanon Chapel and Cemetery	b	34.2141	-77.8261
+Needham Whitfield Herring House	b	34.9581	-77.9806
+Orton Plantation	b	34.0602	-77.9462
+Palo Alto Plantation	b	34.8002	-77.2138
+Pender County Courthouse	b	34.5508	-77.9257
+Poplar Grove	b	34.3201	-77.7657
+SS. Peter and Paul's Russian Orthodox Greek Catholic Church	b	34.5147	-77.9148
+Sanderson House	b	34.9793	-77.2777
+Sloop Point	b	34.4163	-77.5983
+St. Philip's Church Ruins	b	34.0394	-77.9469
+US Naval Ordnance Testing Facility Assembly Building	b	34.3675	-77.6299
+US Naval Ordnance Testing Facility Control Tower	b	34.3662	-77.6288
+US Naval Ordnance Testing Facility Observation Tower No. 2	b	34.3816	-77.6126
+USS NORTH CAROLINA	t	34.2364	-77.9538
+W. Stokes Boney House	b	34.7424	-77.9856
+William Edward Mattocks House	b	34.6874	-77.1179
+William Hooper School (Former)	b	34.2215	-77.9424
+Wilmington National Cemetery	s	34.2381	-77.9255
+Yopps Meeting House	b	34.5585	-77.404

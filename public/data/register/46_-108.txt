@@ -1,0 +1,8 @@
+Vananda Historic District	d	46.392	-107.003
+Big Horn River Bridge	t	46.1471	-107.4674
+Hornaday Camp	s	46.97	-107.4002
+Ingomar Public School	b	46.5772	-107.3719
+J. A. Bookman General Store	b	46.5776	-107.374
+Sanders Gynmasium and Community Hall	b	46.2904	-107.1022
+Wiley, Clark & Greening Bank	b	46.5776	-107.374
+Yucca Theatre	b	46.2927	-107.2341

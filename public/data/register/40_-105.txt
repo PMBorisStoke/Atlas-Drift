@@ -1,0 +1,33 @@
+Artesia Farm	d	40.4537	-104.8346
+Bee Farm	d	40.6721	-104.9964
+Dearfield	d	40.2881	-104.26
+Elmer and Etta Ball Ranch	d	40.6241	-104.4132
+Greeley Downtown	d	40.4237	-104.6926
+Milne Farm	d	40.4814	-104.707
+SLW Ranch	d	40.4175	-104.5109
+White, Plumb Farm	d	40.4226	-104.7455
+Aaron James Eaton House	b	40.5279	-104.7127
+Amanda K. Alger Memorial Methodist Episcopal Church	b	40.529	-104.714
+Anderson Barn	b	40.3363	-104.9555
+Clubhouse, Student Union	b	40.4097	-104.6924
+Daniels School	b	40.3306	-104.8249
+First Baptist Church	b	40.4215	-104.6947
+First Methodist Episcopal Church	b	40.4785	-104.9043
+Fort Vasquez	s	40.1944	-104.8208
+Glazier House	b	40.4168	-104.6948
+Greeley High School	b	40.4148	-104.7026
+Greeley High School and Grade School	b	40.4252	-104.6957
+Greeley Junior High School	b	40.4161	-104.6912
+Greeley Masonic Temple	b	40.4242	-104.6947
+Greeley Tribune Building	b	40.4246	-104.6899
+Greeley Union Pacific Railroad Depot	b	40.424	-104.6886
+Harvey J. Parish House	b	40.3362	-104.9142
+Jared L. Brush Barn	b	40.3523	-104.9036
+Joseph A. Woodbury House	b	40.4257	-104.6972
+Little Thompson River Bridge	t	40.3008	-104.9795
+Meeker Memorial Museum	b	40.4173	-104.6919
+Nettleton, Mead House	b	40.4182	-104.6929
+Old Trail School	b	40.2261	-104.0722
+Ottesen Grain Company Feed Mill	b	40.0862	-104.8088
+Weld County Courthouse	b	40.4237	-104.693
+Windsor Town Hall	b	40.4806	-104.9043

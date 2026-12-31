@@ -1,0 +1,152 @@
+Burglund Heights	d	31.2569	-90.4524
+Crystal Springs Historic District	d	31.9884	-90.359
+Downtown Brookhaven Historic District	d	31.5797	-90.4443
+Drake Hill Historic District	d	31.96	-90.9883
+Gallman Historic District	d	31.9321	-90.3916
+Holmesville Historic District	d	31.2028	-90.3069
+Kramertown-Railroad Historic District	d	31.2429	-90.4493
+Marchetti Farm	d	31.8532	-90.4037
+McComb Downtown Historic District	d	31.2441	-90.4527
+Myrtle Street Historic District	d	31.1472	-90.461
+River Road	d	31.4894	-90.0326
+Southtown Historic District	d	31.1429	-90.4613
+States Area Neighborhood Historic District	d	31.2416	-90.4594
+A. L. Smith House	b	31.5953	-90.1023
+A.E. Moreton Jr. House	b	31.5733	-90.4475
+Alexander Teen Center	b	31.5711	-90.4339
+Alford-Little House	b	31.7934	-90.146
+Amite County Courthouse	b	31.1577	-90.8107
+Amite Female Seminary	b	31.1604	-90.8056
+Armstrong-Lee House	b	31.5075	-90.0327
+Bahala Creek Bridge	t	31.705	-90.2001
+Bank of Summit	b	31.2837	-90.4674
+Berryhill House	b	31.1457	-90.458
+Bethany Institute	b	31.0989	-90.9885
+Bethany Presbyterian Church	b	31.102	-90.9865
+Blantonia Plantation House	b	31.8018	-90.932
+Blum House	b	31.6269	-90.8959
+Boyd-Cothern House	b	31.3597	-90.2249
+Brentwood	b	31.2453	-90.4476
+Brookhaven City Hall	b	31.5776	-90.4443
+Brookhaven Manufacturing Corporation	b	31.587	-90.4358
+Buckley House	b	31.7359	-90.0038
+Buena Vista Cotton Gin	s	31.9615	-90.9734
+Buie Building	b	31.1437	-90.4576
+Building at 306 South Jackson Street	b	31.5774	-90.4457
+Building at 801 Chinquepin Street	b	31.9552	-90.978
+C. H. Parsons House	b	31.9885	-90.3592
+Cannon House	b	31.5145	-90.0358
+Capt. Jack C. Hardy House	b	31.5722	-90.4473
+Carraway House	b	31.1487	-90.4592
+Catholic Cemetery	s	31.9559	-90.9788
+Chamberlain-Hunt Academy Historic District	b	31.9457	-90.987
+Charles Morris Huber House	b	31.9917	-90.3531
+Charles Walton Beam House	b	31.4198	-90.6822
+China Grove Methodist Church	b	31.2093	-90.0578
+Claremont	b	31.9499	-90.9926
+Clear Springs Recreation Area	s	31.4247	-90.9875
+Col. William James Willing House	b	31.9831	-90.358
+Collina	b	31.9544	-90.9903
+Cook House	b	31.8591	-90.3968
+Copiah County Courthouse	b	31.8618	-90.3931
+Crane-Mason House	b	31.486	-90.2402
+Decatur N. Butler House	b	31.1963	-90.8318
+Depot	b	31.1441	-90.4578
+Douglas House	b	31.6483	-90.1751
+Dr. Robert W. Rea House	b	31.7004	-90.3981
+Dr. William Little House	b	31.698	-90.3965
+Eddiceton Bridge	t	31.4927	-90.7892
+Emile Cohn House	b	31.5739	-90.447
+Everette-Gottig-Bilbo House	b	31.147	-90.4599
+Felder-Richmond House	b	31.146	-90.5929
+First Methodist Church	b	31.5787	-90.4457
+Fox House	b	31.654	-90.1262
+Foxx, Cox House	b	31.439	-90.4553
+Franklin County Courthouse	b	31.4725	-90.893
+Gatesville Bridge	t	31.9963	-90.2239
+George Chadwick House	b	31.1495	-90.4571
+George H. Collins House	b	31.1233	-90.1405
+George Washington Copley House	b	31.9856	-90.3621
+George Webb House	b	31.1847	-90.8253
+Golden West Cemetery	s	31.9575	-90.9918
+Gunnell House	b	31.4267	-90.2405
+Hampton Lea House	b	31.1051	-90.6069
+Hargrave House	b	31.7513	-90.5821
+Hartman Funeral Home	b	31.577	-90.4439
+Hilliard House	b	31.6655	-90.1232
+Holmes House	b	31.1479	-90.4585
+Homochitto River Bridge	t	31.7135	-90.667
+Hystercine Rankin House	b	31.853	-90.9873
+Idlewild	b	31.9502	-90.9874
+Illinois Central Railroad Passenger Depot	b	31.8611	-90.3944
+Inez Hotel	b	31.5795	-90.4416
+Isaac Newton Ellis House	b	31.8554	-90.397
+James Samuel Rea House	b	31.6983	-90.4012
+Jenkins H. Welch House	b	31.8807	-90.4158
+Jewish Cemetery	s	31.9562	-90.9792
+Johnson-White House	b	31.648	-90.1851
+June and Nora Thompson House	b	31.7272	-90.0208
+Knapp-Stephens House	b	31.6508	-90.0245
+Lanier House	b	31.1481	-90.4595
+Lawrence County Courthouse	b	31.5541	-90.1048
+Liberty Presbyterian Church	b	31.1589	-90.8093
+Longino House	b	31.5538	-90.1029
+Lucien Bridge	t	31.5114	-90.6665
+Magnolia Manor	b	31.0048	-90.4754
+Market Street-Suburb Ste. Mary Historic District	b	31.9584	-90.9829
+McGehee House	b	31.2514	-90.7986
+McGregor	b	31.9424	-90.9771
+Mississippi Mills Packing and Shipping Rooms	b	31.7015	-90.3972
+Monticello Consolidated School	b	31.5541	-90.1081
+Mount Hope	b	31.8788	-90.5773
+Mt. Moriah School	b	31.0573	-90.0953
+Mullendore House	b	31.1491	-90.4579
+New Orleans Great Northern Railroad Depot	b	31.5556	-90.1127
+New Orleans and Great Northern Railroad Depot, Tylertown	b	31.1152	-90.1408
+Norwood-TWL Building	b	31.1442	-90.4586
+Old Brickyard Place	b	31.9694	-90.9914
+Old Depot Restaraunt and Lounge	b	31.9556	-90.9877
+Old Wesson Public School Building	b	31.7025	-90.3894
+Paxton House	b	31.6205	-90.5738
+Pearl River Bridge on Mississippi Highway 28	t	31.8755	-90.1382
+Phillip Henry Enochs House	b	31.1804	-90.4468
+Pinewood	b	31.0374	-90.8057
+Pleasant Valley Methodist Church	b	31.7607	-90.5538
+Port Gibson High School (Old)	b	31.9512	-90.9879
+Port Gibson Oil Works Mill Building	b	31.9653	-90.9903
+Price-Stephens House	b	31.6671	-90.058
+R. T. Scherck House	b	31.5748	-90.4439
+Robbins House	b	31.4144	-90.1044
+Robert D. Moreton House	b	31.573	-90.4469
+Robert L. Covington House	b	31.8566	-90.3973
+Rogers House	b	31.5465	-90.0015
+Sherman Line Rosenwald School	b	31.1338	-90.549
+Simmons House	b	31.1498	-90.4608
+Spinks Plantation	b	31.152	-90.5385
+Stogner House	b	31.1492	-90.4574
+Stringer House	b	31.6967	-90.0482
+Tabernacle Methodist Church	b	31.9106	-90.4714
+Tanglewood	b	31.341	-90.3309
+Tanglewood	b	31.1342	-90.3788
+The Annex	b	31.1451	-90.4586
+Theodore L. McGehee Plantation House	b	31.3106	-90.5724
+Thomas Batchelor House	b	31.0458	-90.8775
+Tynes House	b	31.417	-90.1676
+US Post Office	b	31.5785	-90.445
+US Post Office, Crystal Springs	b	31.9861	-90.3571
+US Post Office, Hazlehurst	b	31.8616	-90.3958
+US Post Office, Magnolia	b	31.1452	-90.4587
+Union Church Presbyterian Church	b	31.6834	-90.7908
+Union Station	b	31.579	-90.4429
+Walthall County Courthouse and Jail	b	31.117	-90.1414
+Walthall County Training School	b	31.0706	-90.1464
+Wesson Presbyterian Church	b	31.6988	-90.3972
+Westbrook Cotton Gin	b	31.156	-90.8072
+White-Alford House	b	31.2314	-90.4382
+Wilford Zachariah Lea House	b	31.1803	-90.7799
+William Frederick Holmes House	b	31.2419	-90.4551
+Wilson House	b	31.488	-90.2324
+Winston Wilkinson House	b	31.273	-90.8507
+Wintergreen Cemetery	s	31.9516	-90.9793
+Yazoo And Mississippi Valley Depot	b	31.9018	-90.8932
+Youngblood Bridge	t	31.6334	-90.8144

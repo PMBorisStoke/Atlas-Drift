@@ -1,0 +1,49 @@
+Ardmore Historic Commercial District	d	34.1761	-97.1277
+Ardmore Historic Commercial District	d	34.172	-97.1293
+Dornick Hills Country Club	d	34.2214	-97.137
+Lake Murray State Park	d	34.0984	-97.0843
+Oklahoma City University	d	34.6024	-97.556
+Pauls Valley Historic District	d	34.7406	-97.22
+Antioch Dependent School District #15	b	34.725	-97.4121
+Ardmore Carnegie Library	b	34.1708	-97.1355
+Ardmore Municipal Auditorium	b	34.1742	-97.1308
+Beaty School	b	34.7207	-97.2826
+Bethel Missionary Baptist Church	b	34.4824	-97.4616
+Black Theater of Ardmore	b	34.1704	-97.123
+Brady Cabin	b	34.4227	-97.4296
+Brittain, Garvin House	b	34.5072	-97.9578
+Carter County Courthouse	b	34.1721	-97.13
+Central Park Bandstand	t	34.1739	-97.1346
+Choctaw, Oklahoma and Gulf Railroad Viaduct	t	34.1808	-97.1186
+Davis Santa Fe Depot	b	34.5035	-97.1219
+Douglass High School Auditorium	b	34.1804	-97.1227
+Dunbar School	b	34.1697	-97.1208
+Duncan Armory	b	34.5061	-97.9655
+Duncan Public Library	b	34.5053	-97.9566
+Erin Springs Mansion	b	34.8084	-97.6048
+Eskridge Hotel	b	34.6433	-97.1697
+Fort Arbuckle Site	s	34.5276	-97.2503
+Galt, Franklin Home	b	34.2156	-97.1358
+Garvin County Courthouse	b	34.7405	-97.222
+H. C. Chrislip House	b	34.5112	-97.965
+Hardy Murphy Coliseum	b	34.162	-97.1203
+Hargis-Mitchell-Cochran House	b	34.643	-97.1691
+Harris Palace Store	b	34.8742	-97.0534
+Healdton Armory	b	34.2337	-97.4873
+Healdton Oil Field Bunk House	b	34.2174	-97.4096
+Initial Point	o	34.5067	-97.2472
+Johnson Home	b	34.215	-97.1349
+Johnson Hotel and Boarding House	b	34.4951	-97.9515
+Louis B. Simmons House	b	34.5064	-97.9578
+Marlow Armory	b	34.6472	-97.9639
+Montgomery-Linam House	b	34.6506	-97.9584
+Moore-Settle House	b	34.6429	-97.1643
+Oklahoma, New Mexico and Pacific Railroad Depot	b	34.1764	-97.1269
+Old Santa Fe Railroad Bridge	t	34.9203	-97.0515
+Patterson Hospital	b	34.5013	-97.9594
+Rock Island Passenger Station	b	34.1628	-97.9994
+Santa Fe Depot of Lindsay	b	34.8373	-97.6029
+Sayre-Mann House	b	34.1687	-97.1362
+Turner House	b	34.1719	-97.1476
+W.T. Foreman House	b	34.5039	-97.9578
+Zaneis School Teacher's Dormitory	b	34.1725	-97.4998

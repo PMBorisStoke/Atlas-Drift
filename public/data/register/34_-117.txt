@@ -1,0 +1,10 @@
+Cow Camp	d	34.0379	-116.1673
+Desert Queen Mine	d	34.0243	-116.0703
+Keys Desert Queen Ranch	d	34.0444	-116.1668
+New City of Mentalphysics Historic District	d	34.1382	-116.3638
+Pioneertown Mane Street Historic District	d	34.1572	-116.4963
+Alf's Blacksmith Shop	b	34.8646	-116.8867
+Barker Dam	t	34.0315	-116.1454
+Henry Washington Survey Marker	o	34.1203	-116.9304
+Integratron	t	34.2936	-116.4039
+Wall Street Mill	b	34.0363	-116.1336

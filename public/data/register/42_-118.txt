@@ -1,0 +1,4 @@
+Camp Three Forks	s	42.7105	-117.0161
+Charbonneau,Jean Baptiste, Memorial and Inskip Station RuinS	s	42.8665	-117.3385
+Pelota Fronton	t	42.9729	-117.0518
+Sheep Ranch Fortified House	b	42.9196	-117.5468

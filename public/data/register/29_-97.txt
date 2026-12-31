@@ -1,0 +1,67 @@
+Colorado County Courthouse Historic District	d	29.6979	-96.5406
+Dubina Historic District	d	29.7294	-96.8354
+Eagle Lake Commercial Historic District	d	29.5887	-96.3331
+Fayette County Courthouse Square Historic District	d	29.9051	-96.8773
+Fayetteville Historic District	d	29.9076	-96.675
+Linn Street Historic District	d	29.316	-96.1002
+Mier Expedition and Dawson's Men Monument and Tomb	d	29.889	-96.877
+San Felipe de Austin Historic and Archeological District	d	29.8066	-96.096
+West Milam Street Mercantile Historic District	d	29.3125	-96.1063
+Wharton County Courthouse Historic Commercial District	d	29.3108	-96.1016
+Ascension of Our Lord Catholic Church	b	29.5844	-96.9858
+Austin County Courthouse	b	29.9504	-96.2574
+Austin County Jail	b	29.9494	-96.2577
+Bedstead Truss Bridge	t	29.6759	-96.9111
+Bellville Turnverein	b	29.9461	-96.247
+Ben and Mary Davis House	b	29.31	-96.098
+Bolton, Outlar House	b	29.316	-96.1009
+Church of the Guardian Angel	b	29.6258	-96.0572
+Church of the Immaculate Conception of Blessed Virgin Mary	b	29.448	-96.9972
+Colorado County Courthouse	b	29.706	-96.5399
+Colorado River Bridge	t	29.3087	-96.1038
+Dr. Green Davidson House	b	29.3154	-96.1015
+E. Clyde and Mary Elliott House	b	29.3164	-96.0935
+East Navidad River Bridge	t	29.6827	-96.8631
+Edwin Hawes House	b	29.3137	-96.0969
+Edwin, Jr. Hawes House	b	29.3098	-96.0978
+F. F. Dannon House	b	29.3135	-96.1049
+Fayette County Courthouse and Jail	b	29.9047	-96.8783
+George C. and Annie Gifford House	b	29.3132	-96.1053
+Gerard A. Harrison House	b	29.3108	-96.0957
+Harrison, Dennis House	b	29.3108	-96.1037
+Harrison, Hastedt House	b	29.7089	-96.5377
+Henry B. Garrett House	b	29.3159	-96.0976
+Henry L. Kreische Brewery and House	b	29.8891	-96.872
+House at 401 North Richmond	b	29.3157	-96.1011
+House at 512 North Resident	b	29.3153	-96.0956
+J. H. Speaker House	b	29.3124	-96.0951
+John A. and Sophie Garrett House	b	29.3128	-96.0948
+Joseph Andrew Hamilton House	b	29.3052	-96.1025
+Kahn and Stanzel Building	b	29.4452	-96.9436
+Lavaca County Courthouse	b	29.4449	-96.9429
+Lay-Bozka House	b	29.4424	-96.9466
+Louis F. Worthing House	b	29.3154	-96.0933
+Merrell, Roten House	b	29.3149	-96.0909
+Moran, Moore House	b	29.3148	-96.094
+Moses Bernstein House	b	29.3262	-96.0971
+Nathaniel W. Faison House	b	29.8992	-96.8727
+Nativity of Mary, Blessed Virgin Catholic Church	b	29.7174	-96.9275
+Nettie Elkins House	b	29.3139	-96.0983
+Old First Methodist Episcopal Church South	b	29.3129	-96.0987
+Old Masonic Hall	b	29.951	-96.2581
+Roesler House	b	29.9758	-96.4378
+Schulenburg Cotton Compress	t	29.6789	-96.9128
+Sengelmann Hall and City Meat Market Building	b	29.6819	-96.906
+Simon Pytlovany House	b	29.7129	-96.8391
+St. James Episcopal Church	b	29.9079	-96.8738
+St. John the Baptist Catholic Church	b	29.787	-96.8587
+St. John's Evangelical Lutheran Church	b	29.3158	-96.0943
+Stafford Bank and Opera House	b	29.706	-96.5403
+State Highway 3 Bridge at the Colorado River	t	29.7062	-96.536
+State Highway 71 Bridge at the Colorado River	t	29.9019	-96.8846
+Stephen F. Austin Elementary School	b	29.3127	-96.0918
+Texas and New Orleans Railroad Bridge	t	29.3076	-96.1067
+Texas and New Orleans Railroad Depot	b	29.3132	-96.1061
+Wiley J. Croom House	b	29.3107	-96.0986
+Willie, Jr. Banker House	b	29.3133	-96.0874
+Zapp Building	b	29.9042	-96.677

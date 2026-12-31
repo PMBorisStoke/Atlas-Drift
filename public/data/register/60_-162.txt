@@ -1,0 +1,3 @@
+First Mission House	b	60.7944	-161.7655
+St. Jacob's Church	b	60.7066	-161.7666
+St. Nicholas Russian Orthodox Church	b	60.8116	-161.4359

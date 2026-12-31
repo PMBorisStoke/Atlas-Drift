@@ -1,0 +1,55 @@
+Commercial Historic District	d	46.9216	-116.9012
+Fort Russell Neighborhood Historic District	d	46.7354	-116.9816
+Kendrick Downtown Historic District	d	46.6135	-116.6524
+Nez Perce National Historical Park	d	46.3352	-116.3539
+Nob Hill Historic District	d	46.9198	-116.8972
+Orofino Historic District	d	46.476	-116.2518
+Troy Downtown Historic District	d	46.7368	-116.7683
+Workers' Neighborhood Historic District	d	46.9225	-116.8966
+Abram A. Adams House	b	46.5767	-116.7094
+American Legion Cabin	b	46.9211	-116.8903
+American Women's League Chapter House	b	46.4752	-116.4218
+Axel Bohman House	b	46.7405	-116.7724
+Bank of Juliaetta	b	46.5779	-116.7071
+Bethany Memorial Chapel	b	46.6643	-116.6237
+Boarding House	b	46.9243	-116.9006
+Bovill Opera House	b	46.8613	-116.3959
+Cordelia Lutheran Church	b	46.6649	-116.9058
+Cox Barn	b	46.6081	-116.7153
+Deary Garage	b	46.7997	-116.5611
+First Lapwai Bank	b	46.4031	-116.8065
+First Methodist Church	b	46.7325	-116.9976
+First Presbyterian Church	b	46.4035	-116.8034
+First Presbyterian Church	b	46.2045	-116.0066
+Four-Room House	b	46.9261	-116.8999
+Freeze Community Church	b	46.9562	-116.9604
+Garfield School	b	46.4152	-116.9906
+Genesee Exchange Bank	b	46.5509	-116.924
+Harry and Fern Campbell House	b	46.7361	-116.7684
+Hotel Bovill	b	46.8609	-116.3963
+Hotel Rietmann	b	46.734	-116.7671
+James F. Bridwell House	b	46.2272	-116.0289
+James V. and Sophia Baker House	b	46.0474	-116.3512
+Joseph A. Terteling House	b	46.9261	-116.9012
+Kendrick Fraternal Temple	b	46.6159	-116.651
+Mason Cornwall House	b	46.7321	-116.9883
+Moscow Carnegie Library	b	46.7331	-116.9984
+Moscow High School	b	46.7416	-116.9971
+Moscow Post Office and Courthouse	b	46.7326	-116.9997
+Nordby Farmstead	b	46.5652	-116.9097
+Ole Bohman House	b	46.7405	-116.7724
+Russell Lawrence Farmstead	b	46.8013	-116.4928
+Sperry Bridge	t	46.6124	-116.6579
+St. Gertrude's Convent and Chapel	b	46.0335	-116.3913
+St. Joseph's Catholic Church	b	46.8584	-116.3959
+St. Joseph's Mission	b	46.3147	-116.7104
+State Bank of Kamiah	b	46.2271	-116.0276
+Sue McBeth Cabin	b	46.2048	-116.0071
+Thomas Kirby House	b	46.6141	-116.6456
+Three-Room House	b	46.9252	-116.8986
+Troy Hospital	b	46.736	-116.7671
+Twenty-One Ranchhouse	b	46.224	-116.8591
+US Post Office, Orofino Main	b	46.4803	-116.2527
+Vollmer Building	b	46.5509	-116.9222
+W. J. McConnell House	b	46.733	-116.9968
+White Spring Ranch	b	46.5782	-116.9491

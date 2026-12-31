@@ -1,0 +1,360 @@
+Barracks, Virginia Military Institute	B	37.7909	-79.4356
+Carter Glass House	B	37.4153	-79.1471
+Cyrus McCormick Farm and Workshop	D	37.936	-79.2161
+Lee Chapel, Washington and Lee University	B	37.7875	-79.4419
+Natural Bridge	S	37.6279	-79.5448
+Poplar Forest	B	37.3495	-79.2716
+The Homestead	D	37.9979	-79.8307
+Virginia Military Institute Historic District	D	37.7906	-79.4367
+Washington and Lee University Historic District	D	37.7876	-79.4422
+Altavista Downtown Historic District	d	37.1097	-79.29
+American Viscose Plant Historic District	d	37.255	-79.922
+Bedford Historic District	d	37.3368	-79.5207
+Bellevue Rural Historic District	d	37.3651	-79.3717
+Belmont Historic District	d	37.2692	-79.9333
+Booker T. Washington National Monument	d	37.1153	-79.7317
+Boones Mill Historic District	d	37.113	-79.9463
+Brightwells Mill Complex	d	37.2745	-79.0259
+Brownsburg Historic District	d	37.9299	-79.32
+Buchanan Historic District	d	37.5315	-79.6786
+Buena Vista Downtown Historic District	d	37.7345	-79.3551
+Buffalo Forge (081-0003)	d	37.6875	-79.4363
+Cahas Mountain Rural Historic District	d	37.1372	-79.9813
+Camp Alkulana Historic District	d	37.9918	-79.6155
+Camp Mont Shenandoah Historic District	d	37.9867	-79.6444
+Cifax Rural Historic District	d	37.4208	-79.4093
+Clifford, New Glasgow Historic District	d	37.6329	-79.024
+Clifton Forge Commercial Historic District	d	37.8163	-79.8248
+Clifton Forge Historic District	d	37.8231	-79.8215
+Collins Ferry Historic District	d	37.0444	-79.0391
+Court House Hill, Downtown	d	37.4154	-79.1448
+Court House Hill, Downtown Historic District	d	37.4139	-79.1476
+Court House Hill-Downtown Historic District	d	37.4124	-79.1409
+Covington Historic District	d	37.7931	-79.9951
+Daniel's Hill Historic District	d	37.4232	-79.1459
+Diamond Hill Historic District	d	37.4094	-79.1394
+Diamond Hill Historic District	d	37.4084	-79.1416
+Douthat State Park Historic District	d	37.8894	-79.8114
+Elks National Home	d	37.3431	-79.5363
+English Gardens	d	37.272	-79.9863
+Federal Hill Historic District	d	37.4116	-79.1475
+Fifth Street Historic District	d	37.4148	-79.1489
+Fincastle Historic District	d	37.4996	-79.8745
+Flat Creek Rural Historic District	d	37.2367	-79.2679
+Gainsboro Historic District	d	37.2769	-79.9434
+Galt's Mill Complex	d	37.4541	-79.0182
+Garland Hill Historic District	d	37.418	-79.1512
+George Washington Rader House	d	37.4507	-79.8323
+Glasgow Historic District	d	37.6337	-79.4501
+Grandin Road Commercial Historic District	d	37.2656	-79.9764
+Green Hill	d	37.0683	-79.0677
+Greyledge	d	37.5719	-79.6642
+Henry Street Historic District	d	37.2751	-79.942
+Jordan's Point Historic District	d	37.7926	-79.4297
+Kemper Street Industrial Historic District	d	37.4023	-79.1551
+Kenmore Farm	d	37.5862	-79.0738
+Kennedy, Lunsford Farm	d	37.9362	-79.2693
+Kennedy, Lunsford Farm	d	37.9412	-79.263
+Kennedy, Wade's Mill Historic District	d	37.9488	-79.2861
+Kennedy-Wade Mill	d	37.9505	-79.2863
+Lexington Historic District	d	37.7873	-79.438
+Longdale Furnace Historic District	d	37.8101	-79.6834
+Lower Basin Historic District	d	37.4178	-79.1437
+Lower Basin Historic District	d	37.4156	-79.1389
+Mead’s Tavern	d	37.3017	-79.2809
+Melrose, Rugby Historic District	d	37.2893	-79.9542
+Norfolk and Western Railway Company Historic District	d	37.2733	-79.9418
+Norwich Historic District	d	37.2721	-79.9807
+Pharsalia	d	37.8013	-79.0287
+Piedmont Mill Historic District	d	37.0957	-79.8547
+Pierce Street Historic District	d	37.4017	-79.1517
+Powell Hook Moorman Farm	d	37.1408	-79.6793
+Presbyterian Orphans Home	d	37.4486	-79.1963
+Reynolds Property	d	37.5895	-79.6181
+Riverland Historic District	d	37.2599	-79.9321
+Rivermont Historic District	d	37.4361	-79.1696
+Rivermont Historic District	d	37.4312	-79.1582
+Roanoke City Market Historic District	d	37.272	-79.9392
+Roanoke City Market Historic District	d	37.2718	-79.9376
+Roanoke Downtown Historic District	d	37.272	-79.9472
+Roanoke Downtown Historic District	d	37.2709	-79.9424
+Roanoke Downtown Historic District	d	37.313	-79.9433
+Roanoke River and Railroad Historic District	d	37.2621	-79.9433
+Roanoke Warehouse Historic District	d	37.2732	-79.9434
+Rosedale Historic District	d	37.7956	-79.9997
+Salem Avenue, Roanoke Automotive Commercial Historic District	d	37.2725	-79.9534
+Salem Avenue, Roanoke Automotive Commercial Historic District	d	37.2725	-79.9508
+Salem Avenue-Roanoke Automotive Commercial Historic District	d	37.2711	-79.9494
+Scott-Hutton Farm	d	37.7849	-79.552
+Southwest Historic District	d	37.269	-79.9566
+Speed the Plough	d	37.5352	-79.1914
+St. Luke's Episcopal Church	d	37.5583	-79.255
+Sweet Briar College Historic District	d	37.555	-79.0801
+Thompson's Mill-Amherst Mill Complex	d	37.5767	-79.049
+Twelfth Street Industrial Historic District	d	37.4096	-79.1442
+Vinton Downtown Historic District	d	37.2795	-79.8977
+Wasena Historic District	d	37.2635	-79.961
+William Byrd High School Historic District	d	37.2831	-79.9016
+Academy of Music	b	37.4171	-79.1454
+Alexander-Withrow House	b	37.7855	-79.4417
+Allied Arts Building	b	37.4147	-79.144
+Amherst Baptist Church	b	37.583	-79.0486
+Anderson House	b	37.4779	-79.9664
+Annandale	b	37.596	-79.5784
+Anne Spencer House	b	37.4039	-79.1519
+Apartment Building on Windsor Avenue and Brunswick St.	b	37.2649	-79.9802
+Armstrong Elementary School	b	37.4295	-79.1604
+Ashwood School	b	37.9727	-79.8493
+Avenel	b	37.3379	-79.5243
+Aviary	b	37.4023	-79.1628
+Avoca	b	37.1302	-79.2697
+Barton Lodge	b	37.9986	-79.8343
+Bear Mountain Indian Mission School	b	37.5729	-79.127
+Bedford Historic Meetinghouse	b	37.3348	-79.5254
+Bedford Training School	b	37.3317	-79.525
+Bellevue	b	37.3647	-79.3691
+Belmont Methodist, Episcopal Church	b	37.2691	-79.9302
+Big Otter Mill	b	37.3909	-79.5037
+Black Horse Tavern, Bellvue Hotel and Office	b	37.3461	-79.9148
+Blandome	b	37.7843	-79.4385
+Blue Ridge Hall	b	37.4731	-79.7947
+Boones Mill Depot	b	37.1159	-79.9473
+Booth, Lovelace House	b	37.1717	-79.8656
+Boude-Deaver House	b	37.7802	-79.4467
+Bowyer, Holladay House	s	37.4393	-79.9066
+Boxley Building	b	37.27	-79.9403
+Boxley, Sprinkle House	b	37.2448	-79.9503
+Bragassa Toy Store	b	37.4115	-79.1419
+Breckinridge Mill	b	37.4988	-79.9108
+Breckinridge Mill Complex	b	37.4988	-79.9108
+Brick House	b	37.6457	-79.0212
+Brook Hill Farm	b	37.3691	-79.3714
+Brown-Swisher Barn	b	37.9748	-79.3808
+Bryan Jr. McDonald House	b	37.4468	-79.965
+Buena Vista	b	37.2646	-79.9248
+Buena Vista Colored School	b	37.7441	-79.3531
+Burrell Memorial Hospital	b	37.2827	-79.9606
+Callaway Evergreen Deyerle House	b	37.0155	-79.972
+Callie Furnace	t	37.7771	-79.8237
+Campbell Avenue Complex	b	37.2717	-79.9433
+Campbell County Courthouse	b	37.2773	-79.1007
+Campbell County Training School	b	37.2787	-79.0896
+Carlin's Amoco Station	b	37.2901	-79.9334
+Carnegie Hall	b	37.3989	-79.1825
+Caryswood	b	37.233	-79.2527
+Cedar Hill	b	37.7189	-79.3966
+Cedar Hill Church and Cemeteries	b	37.7424	-79.5346
+Centerview	b	37.4085	-79.1616
+Chapel Hill	b	37.7204	-79.4129
+Church Hill	b	37.8417	-79.3587
+City of Roanoke Fire Station No. 5	b	37.2791	-79.9589
+Clifton	b	37.7919	-79.4193
+Clifton Furnace	t	37.8097	-79.7971
+Clover Mount	b	37.9999	-79.207
+Col Alto	b	37.7805	-79.4388
+Colonial National Bank	b	37.2772	-79.9473
+Colony House Motor Lodge	b	37.2362	-79.969
+Columbian Paper Company	b	37.7443	-79.3658
+Court Street Baptist Church	b	37.4163	-79.147
+Covington High School	b	37.7838	-79.9919
+Crystal Spring Steam Pumping Station	t	37.2498	-79.9441
+Dameron Cottage	b	37.5782	-79.0578
+DeJarnette's Tavern	b	37.0131	-79.0058
+DeWitt-Wharton Manufacturing Company	b	37.4049	-79.1544
+Diamond Hill Baptist Church	b	37.4095	-79.1433
+Doyle Florist Inc.-H.R. Schenkel Inc. Greenhouse Range	b	37.3906	-79.1657
+Dr. Robert Walker Johnson House and Tennis Court	b	37.412	-79.1503
+Dulwich Manor	b	37.574	-79.0416
+EL Bethel Methodist Church	b	37.6454	-79.2209
+Echols Farm	b	37.6327	-79.4368
+Edgewood	b	37.641	-79.1571
+Edgewood	b	37.5838	-79.0554
+Elk Hill	b	37.4081	-79.3469
+Elon Village Library	b	37.5139	-79.1944
+Emmanuel Baptist Church	b	37.6615	-79.1445
+Falling Spring Presbyterian Church Manse	b	37.6867	-79.4521
+Fancy Farm	b	37.3985	-79.5562
+Fancy Hill	b	37.6903	-79.4862
+Federal Hill	b	37.3109	-79.2842
+Fire Station No. 1	b	37.2701	-79.9398
+First Baptist Church	b	37.412	-79.1423
+First Baptist Church of Covington, Virginia	b	37.7866	-79.9931
+First Baptist Church, Lexington	b	37.786	-79.4407
+First National Bank	b	37.2722	-79.9409
+Forest Hill	b	37.7044	-79.085
+Fort Early and Jubal Early Monument	s	37.39	-79.1732
+Fudge House	b	37.7785	-79.9928
+Gainsboro Branch of the Roanoke City Public Library	b	37.2773	-79.9412
+Gish Mill	b	37.2835	-79.8995
+Glasgow Historic District	b	37.6351	-79.4508
+Glen Maury	b	37.7303	-79.3626
+Glencoe	b	37.5148	-79.8524
+Goshen Land Company Bridge	t	37.9855	-79.4939
+Graham Hall, Virginia University of Lynchburg	b	37.3949	-79.1529
+Greenfield Kitchen and Quarters	b	37.4398	-79.9065
+Guy Burks Hagen House	b	37.3394	-79.5231
+Gwin Dudley Home Site	s	37.0475	-79.6887
+Haines Chapel and Cemetery	b	37.8904	-79.1544
+Hamilton Schoolhouse	b	37.7019	-79.5967
+Hanshill	b	37.4726	-79.1552
+Harrison School	b	37.2794	-79.9481
+Harshbarger House	b	37.3219	-79.9377
+Hawthorne Hall	b	37.5251	-79.8917
+Hays Creek Mill	b	37.9356	-79.3437
+Hickory Hill	b	37.6663	-79.4781
+Hill Grove School	b	37.068	-79.2494
+Hite Store	b	37.7184	-79.0669
+Holland, Duncan House	b	37.1205	-79.7113
+Hollins College Quadrangle	b	37.355	-79.942
+Hope Dawn	b	37.5009	-79.2305
+Hopwood Hall	b	37.3982	-79.1826
+Hotel Roanoke	b	37.2742	-79.9395
+Huntingdon	b	37.3083	-79.939
+Hunton Branch YMCA	b	37.4068	-79.1485
+Ingalls Field	b	37.9479	-79.8282
+J. W. Wood Building	b	37.4161	-79.1404
+James Alexander House	b	37.9654	-79.2032
+Jefferson School	b	37.8177	-79.819
+John Craghead House	b	37.1028	-79.6489
+John D. Ballard House	b	37.3394	-79.52
+John Marshall Warwick House	b	37.4133	-79.1432
+John Moore House	b	37.8615	-79.5515
+Jones Memorial Library	b	37.4224	-79.1608
+Jubal A. Early House	b	37.1624	-79.8803
+Kentucky Hotel	b	37.4146	-79.1505
+Lauderdale	b	37.4899	-79.7776
+Lawson, H.L., & Son Warehouse	b	37.2724	-79.9332
+Level Loop	b	37.9329	-79.3338
+Lexington Presbyterian Church	b	37.7839	-79.4429
+Lexington and Covington Turnpike Toll House	b	37.7867	-79.4541
+Liberty Hall	b	37.3062	-79.3135
+Locust Grove	b	37.441	-79.2495
+Locust Hill	b	37.732	-79.401
+Locust Hill	b	37.11	-79.2504
+Locust Level	b	37.3858	-79.7383
+Lucy Addison High School	b	37.2831	-79.9402
+Lylburn Downing School	b	37.7863	-79.4235
+Lynch's Brickyard House	b	37.4127	-79.1498
+Lynchburg Courthouse	b	37.4137	-79.1443
+Lynchburg Hosiery Mill No. 1	b	37.3983	-79.1628
+Lynchburg Hospital	b	37.4202	-79.1556
+Lynchburg Sta-Kleen Bakery	b	37.4109	-79.1531
+Macedonia Methodist Church	b	37.7723	-79.2274
+Madison Heights Elementary School	b	37.431	-79.1221
+Main Hall, Randolph-Macon Women's College	b	37.4369	-79.1723
+Maple Hall	b	37.845	-79.363
+Margaret E. Poague House	b	37.6621	-79.5106
+Marlbrook	b	37.6534	-79.4983
+Massie House	b	37.8786	-79.9205
+Millboro School	b	37.9786	-79.6032
+Miller-Claytor House	b	37.437	-79.1634
+Monterey	b	37.3098	-79.9121
+Montview	b	37.3529	-79.1783
+Mount Airy	b	37.1057	-79.4169
+Mount Moriah Baptist Church And Cemetery	b	37.3043	-79.8907
+Mountain View	b	37.269	-79.9637
+Mountain View Farm	b	37.8668	-79.4827
+Mulberry Grove	b	37.9233	-79.3059
+Mulberry Hill	b	37.7901	-79.4498
+Mustoe House	b	37.9214	-79.8907
+Natural Bridge Historic District	b	37.3822	-79.3329
+New London Academy	b	37.3081	-79.3057
+New Prospect Church	b	37.4264	-79.5454
+New Providence Presbyterian Church	b	37.9517	-79.3026
+Nininger's Mill	b	37.4017	-79.9184
+Norfolk & Western Class A No. 1218 Locomotive	t	37.2731	-79.9462
+Norfolk & Western Class J No. 611 Locomotive	t	37.2731	-79.9462
+Norfolk & Western Railway Freight Station	b	37.2749	-79.9471
+Norfolk Southern Six Mile Bridge No. 58	t	37.3932	-79.0614
+Oak Grove	b	37.1178	-79.2259
+Oak Lawn	b	37.4842	-79.1494
+Oak Spring Farm	b	37.9055	-79.2331
+Oakland Grove Presbyterian Church	b	37.8019	-79.8601
+Old City Cemetery	s	37.4157	-79.1568
+Old Courthouse	b	37.7347	-79.354
+Old Providence Stone Church	b	37.9615	-79.2268
+Old Rectory	b	37.4031	-79.3377
+Old Stone House	b	37.9268	-79.7325
+Old Tombstone	o	37.34	-79.9406
+Olive Branch Missionary Baptist Church	b	37.2486	-79.6258
+Otterburn	b	37.3686	-79.4973
+Parry McCluer High School	b	37.7369	-79.3517
+Patrick Henry Hotel	b	37.2687	-79.9521
+Paxton House	b	37.8774	-79.2788
+Phoenix Bridge	t	37.6491	-79.8311
+Pleasant View	b	37.3485	-79.3625
+Point of Honor	b	37.4203	-79.1438
+Prospect Hill	b	37.4921	-79.8727
+Pyramid Motors	b	37.4156	-79.1514
+Quarles-Walker House	b	37.3007	-79.5028
+Red Hill Farm	b	37.5597	-79.2673
+Rivermont	b	37.4248	-79.147
+Rivermont School	b	37.8041	-79.9882
+Roanoke Apartments	b	37.2656	-79.9684
+Roanoke City Firehouse No. 6	b	37.2694	-79.9265
+Roanoke City Health Center	b	37.2704	-79.9557
+Roanoke Star	t	37.251	-79.9324
+Roaring Run Furnace	t	37.7079	-79.893
+Rockbridge Inn	b	37.6557	-79.5369
+Roland E. Cook Elementary School	b	37.2769	-79.8956
+Rosedale	b	37.3773	-79.2316
+Rosedale	b	37.3767	-79.2288
+Rothsay	b	37.3666	-79.2851
+Royster C. Parr House	b	37.6795	-79.0761
+Saint Paul's Vestry House	b	37.4149	-79.1443
+Saint Stephen's Episcopal Church	b	37.3779	-79.3082
+Salvation Army Citadel	b	37.2736	-79.9564
+Sammynick	b	37.3509	-79.5365
+Samuel Miller House	b	37.366	-79.2129
+Sandusky House	b	37.3801	-79.1966
+Santillane	b	37.4941	-79.8803
+Scott Zion Baptist Church	b	37.4457	-79.0681
+Shady Grove	b	37.1731	-79.0482
+South River Friends Meetinghouse	b	37.3731	-79.1921
+Southern Seminary Main Building	b	37.7402	-79.3503
+Springdale	b	37.742	-79.4195
+St. Andrew's Roman Catholic Church	b	37.2782	-79.9412
+St. John's Episcopal Church	b	37.2668	-79.9413
+St. Paul's Church	b	37.4152	-79.1472
+Starkey School	b	37.202	-79.9989
+Stone House	b	37.7761	-79.4591
+Stonewall Jackson House	b	37.785	-79.4412
+Stono	b	37.7904	-79.4302
+Sunnyside	b	37.78	-79.4607
+Susie G. Gibson High School	b	37.3275	-79.5256
+Sweet Briar House	b	37.5574	-79.0828
+T. C. Walker School	b	37.9985	-79.5937
+Tankersley Tavern	b	37.7938	-79.4283
+Taylor-Kinnear Farm	b	37.8167	-79.3612
+The Coffee Pot	b	37.2433	-79.9911
+The Glebe	b	37.6238	-79.0129
+The Grove	b	37.311	-79.2692
+The Yard	b	37.9927	-79.8341
+Thomas D. Kinzie House	b	37.3959	-79.8983
+Thomas Methodist Episcopal Chapel	b	37.3806	-79.6269
+Thorn Hill	b	37.7654	-79.4671
+Three Otters	b	37.3571	-79.5449
+Timber Ridge Presbyterian Church	b	37.8426	-79.3584
+Twin Oaks Farm	b	37.4299	-79.6306
+Tyro Mill	b	37.8181	-79.0053
+Varney's Falls Dam	t	37.5825	-79.5988
+Villa Heights	b	37.2923	-79.9789
+Vine Forest	b	37.6253	-79.5784
+Virginia Can Company, S.H. Heironimus Warehouse	b	37.2651	-79.938
+Virginia Episcopal School	b	37.4534	-79.1902
+Virginia Manor	b	37.6185	-79.4858
+Virginian Railway Passenger Station	b	37.2598	-79.9408
+W.N. Seay House	b	37.7434	-79.3532
+Walnut Hill	b	37.2714	-79.2196
+Waverly	b	37.1196	-79.7909
+Western Hotel	b	37.4159	-79.1489
+Wheatland Manor	b	37.5046	-79.8061
+White Reid Philbin House	b	37.7856	-79.4455
+William Mackey House	b	37.838	-79.3442
+William Phaup House	b	37.4135	-79.1513
+Willson House	b	37.7989	-79.5065
+Wiloma	b	37.5146	-79.8892
+Wilson Warehouse	b	37.5274	-79.6822
+Winton	b	37.6411	-79.0264
+Woodbourne	b	37.3722	-79.2756
+Woodson's Mill	b	37.7217	-79.0636

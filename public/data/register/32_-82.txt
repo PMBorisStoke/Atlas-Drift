@@ -1,0 +1,121 @@
+Andrew Low House	B	32.073	-81.0925
+Central of Georgia Depot and Trainshed	D	32.0761	-81.0996
+Central of Georgia Railway Company Shop Property	D	32.0676	-81.102
+Fort James Jackson	B	32.0821	-81.0361
+Green-Meldrim House	B	32.074	-81.0947
+Owens-Thomas House	B	32.0774	-81.0894
+Paint and Coach Shop	B	32.0768	-81.1025
+Savannah Historic District	D	32.0764	-81.0924
+Telfair Academy	B	32.079	-81.0952
+William Scarbrough House	B	32.0805	-81.099
+Ardsley Park-Chatham Crescent Historic District	d	32.0489	-81.096
+Bonaventure Cemetery	d	32.0451	-81.0451
+Brier Creek Battlefield	d	32.8068	-81.4587
+Carver Village Historic District	d	32.0721	-81.1224
+Cuyler, Brownville Historic District	d	32.0602	-81.107
+Daffin Park, Parkside Place Historic District	d	32.0446	-81.0825
+Downtown Millen Historic District	d	32.803	-81.9398
+Dr. John C. Nevil House	d	32.2856	-81.877
+Dr. Madison Monroe Holland House	d	32.4478	-81.7839
+East Main Street Commercial Historic District	d	32.4496	-81.6755
+East Vine Street Warehouse and Depot District	d	32.448	-81.6748
+Eastside Historic District	d	32.0612	-81.0845
+Ebenezer Townsite and Jerusalem Lutheran Church	d	32.3762	-81.1813
+Fairway Oaks-Greenview Historic District	d	32.0208	-81.0928
+Gordonston Historic District	d	32.0565	-81.0642
+Guyton Historic District	d	32.3367	-81.3924
+Kensington Park-Groveland Historic District	d	32.0244	-81.1036
+Magnolia Park Historic District	d	32.0167	-81.0833
+Mitchell J. Green Plantation	d	32.2501	-81.8746
+North College Street Residential Historic District	d	32.454	-81.7852
+North Main Street Commercial Historic District	d	32.4494	-81.7833
+Pembroke Historic District	d	32.1371	-81.6227
+Pine Gardens Historic District	d	32.0656	-81.0537
+Reiser, Zoller Farm	d	32.4146	-81.2819
+Savannah Avenue Historic District	d	32.4447	-81.7735
+Savannah Victorian Historic District	d	32.0655	-81.0976
+Savannah Victorian Historic District	d	32.0658	-81.098
+Savannah and Ogeechee Canal	d	32.0748	-81.205
+Sol Akins Farm	d	32.4083	-81.8028
+South Main Street Historic District	d	32.4487	-81.7833
+South Main Street Residential Historic District	d	32.4406	-81.7833
+Springfield Historic District	d	32.3714	-81.3117
+Stewart Stores	d	32.5383	-81.9317
+Thomas Square Streetcar Historic District	d	32.0584	-81.0991
+Upper Lott's Creek Primitive Baptist Church and Cemetery	d	32.4902	-81.973
+West Main Street Commercial Historic District	d	32.4489	-81.7841
+Allendale Training School	b	32.9999	-81.3014
+American Legion Hut	b	32.8722	-81.1172
+Antioch Christian Church	b	32.9476	-81.4151
+Ash Farmhouse	b	32.4965	-81.5278
+Atlantic Greyhound Bus Terminal	b	32.0801	-81.0976
+Bank of Hampton	b	32.8665	-81.1083
+Bryan County Courthouse	b	32.1336	-81.6106
+Bulloch County Courthouse	b	32.4494	-81.7828
+Charity Hospital	b	32.0604	-81.1079
+Church of the Heavenly Rest	b	32.7105	-81.3107
+Cohasset	b	32.9329	-81.0772
+Donehoo, Brannen House	b	32.4431	-81.7711
+Dr. James A. Stewart House	b	32.5397	-81.931
+Dr. James W. Daniel House	b	32.1635	-81.9051
+Drayton Arms Apartments	b	32.0764	-81.0918
+Drouillard, Maupas House	b	32.0533	-81.0988
+Effingham County Courthouse	b	32.3774	-81.3177
+Effingham County Jail	b	32.3743	-81.3159
+Erwin House	b	32.9544	-81.4137
+Evans County Courthouse	b	32.1618	-81.9075
+Federal Building and U.S. Courthouse	b	32.0782	-81.093
+First Bryan Baptist Church	b	32.082	-81.0993
+George W. DeLoach House	b	32.1554	-81.9333
+Georgia Welcome Center	b	32.938	-81.5173
+Gifford Rosenwald School	b	32.8639	-81.2376
+Glen Echo	b	32.1354	-81.4644
+Gravel Hill Plantation	b	32.6397	-81.2963
+Gravel Hill Plantation	b	32.9679	-81.3882
+Hampton Colored School	b	32.8681	-81.1206
+Hampton County Courthouse	b	32.7758	-81.1089
+Hampton County Jail	b	32.8674	-81.1107
+Harris-Murrow-Trowell House	b	32.5178	-81.5303
+Hattie J. Peeples House	b	32.8507	-81.0814
+Hill Hall at Savannah State College	b	32.0241	-81.0565
+Isaiah Davenport House	b	32.0774	-81.0882
+J.C. Richardson House	b	32.5867	-81.1974
+Jaeckel Hotel	b	32.4486	-81.7812
+James Alonzo Brannen House	b	32.4463	-81.7828
+Jenkins County Courthouse	b	32.8043	-81.9391
+John A. McDougald House	b	32.4458	-81.7841
+John Lawton House	b	32.7549	-81.2414
+Kiah Museum	b	32.0593	-81.1056
+Laurel Grove-North Cemetery	s	32.0654	-81.1079
+Laurel Grove-South Cemetery	s	32.0612	-81.1147
+Lawtonville Baptist Church	b	32.7548	-81.2383
+Lebanon Plantation	b	32.0062	-81.2115
+Massie Common School House	b	32.0702	-81.0924
+McCanaan Missionary Baptist Church and Cemetery	b	32.9844	-81.7022
+Millen High School	b	32.8056	-81.9421
+New Hope AME Church	b	32.3424	-81.3915
+Norris Hotel,	b	32.4511	-81.7824
+Oak Grove	b	32.9151	-81.2167
+Oliver Sturges House	b	32.0793	-81.0899
+Palmetto Theatre	b	32.87	-81.1069
+Robertville Baptist Church	b	32.5863	-81.1993
+Roselawn	b	32.9829	-81.3473
+Samuel Shepard Lines House	b	32.9376	-81.5954
+Savannah Pharmacy and Fonvielle Office Building	b	32.0651	-81.0994
+Savannah Powder Magazine	b	32.0479	-81.1632
+Savannah Water Works Pump House	b	32.0702	-81.1133
+Seaborn Goodall House	b	32.8216	-81.6243
+Slotin Building	b	32.0809	-81.0972
+Smyrna Baptist Church	b	32.9368	-81.3521
+Springfield Terrace School	b	32.0731	-81.1155
+St. Philip AME Church	b	32.0705	-81.1013
+Statesboro City Hall and Fire Station	b	32.4498	-81.7821
+The Pineland	b	32.6151	-81.2413
+Tillman School	b	32.5061	-81.1389
+Two Pierpont Circle	b	32.0551	-81.0668
+U.S. Customhouse	b	32.0806	-81.0909
+US Post Office, Statesboro	b	32.4478	-81.7831
+Virginia Durant Young House	b	32.9601	-81.2387
+W. B. Hodgson Hall	b	32.0705	-81.0967
+William G. Raines House	b	32.4466	-81.7839
+William W. Olliff Farm	b	32.2908	-81.9431

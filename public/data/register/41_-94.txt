@@ -1,0 +1,289 @@
+Fort Des Moines Provisional Army Officer Training School	D	41.5236	-93.6188
+Terrace Hill	B	41.5832	-93.6492
+Acadian Manor Historic District	d	41.5849	-93.6553
+Ashby Manor Historic District	d	41.6252	-93.6726
+Bates Park Historic District	d	41.6052	-93.6236
+Byal Orchard Historic District	d	41.8113	-93.2465
+Camp Dodge Pool District	d	41.7033	-93.7096
+Chariton Cemetery Historic District	d	41.0043	-93.3112
+Chautauqua Park Historic District	d	41.6132	-93.6353
+Civic Center Historic District	d	41.5855	-93.6161
+Colfax Spring City Commercial Historic District	d	41.6775	-93.246
+College Corner Commercial Historic Business District	d	41.6277	-93.6205
+Dayton Stagecoach Inn and Tavern Historic District	d	41.8267	-93.9767
+Drake University Campus Historic District	d	41.6008	-93.6525
+East Des Moines Commercial Historic District	d	41.5911	-93.6109
+East Des Moines Industrial Historic District	d	41.5868	-93.6132
+F.W. Fitch Company Historic District	d	41.5832	-93.6368
+First Avenue East Historic District	d	41.6993	-93.0473
+First Avenue West Historic District	d	41.6995	-93.0598
+Fred Maytag Park Historic District	d	41.6907	-93.0562
+Goddard Bungalow Court Historic District	d	41.6014	-93.6364
+Greenwood Park Plats Historic District	d	41.5884	-93.6407
+Highland Park Historic Business District at Euclid and Sixth Avenues	d	41.6284	-93.6244
+Ingersoll Place Plat Historic District	d	41.5872	-93.6536
+Iowa State Fair and Exposition Grounds Historic District	d	41.5951	-93.5528
+Kingman Place Historic District	d	41.6016	-93.652
+Knoxville Veterans Administration Hospital Historic District	d	41.3237	-93.1196
+Knoxville WPA Athletic Field Historic District	d	41.3191	-93.109
+Lake Ahquabi State Park, Bathhouse Area (Area B)	d	41.2902	-93.5904
+Lake Ahquabi State Park, Picnic Area (Area A)	d	41.2905	-93.5846
+Linden Heights Historic District	d	41.574	-93.6776
+Lucas County Courthouse Square Historic District	d	41.0143	-93.3079
+Mansion Flynn Farm and Barn	d	41.6227	-93.7771
+Middlesex Plat Historic District	d	41.5948	-93.6609
+Newens Sanitary Dairy Historic District	d	41.6002	-93.6479
+Newton Downtown Historic District	d	41.6999	-93.0555
+Osceola Commercial Historic District	d	41.0342	-93.7668
+Owl's Head Historic District	d	41.5829	-93.6558
+Polk County Homestead and Trust Company Addition Historic District	d	41.6081	-93.6274
+Prospect Park Second Plat Historic District	d	41.6133	-93.6285
+Richard L. and Verda M. Alleman Farm Historic District	d	41.8506	-93.6545
+Riverview Park Plat Historic District	d	41.6122	-93.6236
+Robert William Andrew Feller Farmstead	d	41.546	-93.9083
+Sherman Hill Historic District	d	41.5922	-93.6409
+Sherman Hill Historic District	d	41.5902	-93.6401
+Sixth and Forest Historic District	d	41.6046	-93.6259
+St. Joseph's Roman Catholic Church and Cemetery Historic District	d	41.2034	-93.3083
+Sylvan Theater Historic District	d	41.5806	-93.6803
+The Oaklands Historic District	d	41.6098	-93.6233
+Valley Junction Commercial Historic District	d	41.5712	-93.7059
+Veneman's Bungalow Court Historic District	d	41.601	-93.6079
+Washington and Elizabeth Miller Tract-Center-Soll Community Historic District	d	41.5881	-93.666
+West Ninth Streetcar Line Historic District	d	41.6086	-93.63
+Woodland Place Historic District	d	41.5901	-93.6515
+A. J. Stephens House	b	41.0155	-93.3198
+Abraham Lincoln High School	b	41.5619	-93.6264
+Albert Baird Cummins House	b	41.584	-93.6503
+Allen Hazen Water Tower	t	41.6164	-93.6838
+American Republic Insurance Company Headquarters Building	b	41.59	-93.6253
+Anson O. Reynolds House	b	41.5957	-93.6521
+Anthony M. McColl House	b	41.8534	-93.9223
+Apperson-Iowa Motor Car Company Building	b	41.5843	-93.6355
+Argonne Building	b	41.5847	-93.6409
+August H. Bergman House	b	41.6989	-93.0457
+Ayrshire Apartments	b	41.6106	-93.6253
+Big Creek Bridge	t	41.8924	-93.7505
+Big Creek Bridge 2	t	41.8926	-93.7507
+Big Creek Schoolhouse	b	41.7707	-93.7145
+Boyt Company Building	b	41.5852	-93.6217
+Bryn Mawr Apartments	b	41.5852	-93.6564
+Burlington Chicago and Quincy Freight House, Chariton	b	41.0185	-93.3107
+Burlington Railroad Overpass	t	41.0408	-93.3659
+Burns United Methodist Church	b	41.5936	-93.6282
+Byron A. Beeson House	b	41.6057	-93.6247
+Byron and Ivan Boyd House	b	41.5854	-93.6807
+C. H. Baker Double House	b	41.6088	-93.6255
+Calamus Creek Bridge	t	41.8845	-93.3818
+Capt. Nicholas W. and Emma Johnson House	b	41.6	-93.6452
+Carl and Ulrika Dalander Cassel House	b	41.8756	-93.8256
+Caviness, Carl L., Post 102, American Legion	b	41.0148	-93.3088
+Chaffee, Hunter House	b	41.6111	-93.6279
+Chariton City Hall and Fire Station	b	41.0156	-93.3088
+Chariton Free Public Library	b	41.0176	-93.306
+Chariton Herald, Patriot Building	b	41.0175	-93.3063
+Chariton Masonic Temple	b	41.0142	-93.3067
+Charles H. and Lena May Weitz House	b	41.6046	-93.6244
+Chicago, Burlington and Quincy Depot	b	41.0391	-93.7651
+Clemens Automobile Company Building	b	41.5852	-93.6286
+Coal Creek Bridge	t	41.4289	-93.3464
+Coal Ridge Baptist Church and Cemetery	b	41.3779	-93.0211
+Cottage Grove Avenue Presbyterian Church	b	41.5961	-93.6522
+Court Avenue Bridge	t	41.5857	-93.6177
+Crane Building	b	41.5841	-93.636
+Crawford House	b	41.5847	-93.6476
+Cunningham Bridge	t	41.4017	-93.8613
+D.S. Chamberlain Building	b	41.5849	-93.6338
+David W. Smouse Opportunity School	b	41.5913	-93.655
+Davidson Bros. Company Warehouse and Manufacturing Building	b	41.5844	-93.6202
+DeVotie Baker Hollingsworth Block	b	41.5926	-93.1187
+Des Moines Art Center	b	41.5833	-93.6813
+Des Moines Building	b	41.5871	-93.6127
+Des Moines Saddlery Company Building	b	41.5853	-93.6212
+Des Moines Western Railway Freight House	b	41.588	-93.6091
+Devotie Baker Hollingsworth Block	b	41.5909	-93.6106
+Dickinson Webster House	b	41.0367	-93.7675
+Dobbin Round Barn	b	41.985	-93.1997
+Dr. Anna E. and Andrew A. Johnstone House	b	41.6112	-93.6284
+Dr. John B. and Anna M. Hatton House	b	41.6102	-93.6274
+Dr. Richard and Paulina Stuart House	b	41.5971	-93.6512
+E. R. Hays House	b	41.321	-93.0972
+Earle & LeBosquet Block	b	41.5851	-93.6218
+East Indian Creek Bridge	t	41.9752	-93.3872
+Edward B. and Nettie E. Evans House	b	41.6046	-93.643
+Elliott Furniture Company	b	41.5881	-93.1195
+Elmwood, The- The Oaks-The Birches	b	41.5849	-93.6482
+Emerson Hough Elementary School	b	41.7032	-93.045
+Equitable Life Insurance Company of Iowa Building	b	41.5868	-93.6252
+F. A. Benham House	b	41.5901	-93.6427
+F.E. Haley Double House	b	41.6016	-93.6266
+Farmhouse, Olmsted Family	b	41.6334	-93.7131
+Financial Center Office Building	b	41.3508	-93.3731
+Fire Station No. 4	b	41.5975	-93.6278
+Firestone District Office and Warehouse	b	41.6267	-93.5891
+First Methodist Episcopal Church	b	41.5891	-93.6312
+First United Methodist Church	b	41.0168	-93.308
+Fish and Game Pavilion and Aquarium	b	41.5962	-93.5561
+Fleming Building	b	41.5846	-93.6298
+Flynn, Griffin Building	b	41.5865	-93.6259
+Francis M. Kirkham House	b	41.5959	-93.6497
+Franklin Apartments	b	41.611	-93.6253
+G.W. Jones Building	b	41.5844	-93.6359
+George B. Peak House	b	41.5979	-93.647
+George H and Alice Spaulding Cowles House	b	41.0341	-93.7694
+George and Susan Guiberson Armstrong House	b	41.3879	-93.9734
+German Evangelical Reformed Church	b	41.8175	-93.0195
+Goode, Lowry W., and Hattie N., First North Des Moines House	b	41.6111	-93.6267
+Grand View College (Old Main)	b	41.6207	-93.6043
+Greek Orthodox Church of Saint George	b	41.5987	-93.6638
+Grocers Wholesale Company Building	b	41.5827	-93.6279
+Hallett Flat, Rawson & Co. Apartment Building	b	41.5851	-93.6339
+Hammond Bridge	t	41.1776	-93.0142
+Hawkeye Insurance Company Building	b	41.5856	-93.6217
+Hawkeye Transfer Company Warehouse	b	41.5809	-93.6241
+Henry Wallace House	b	41.5913	-93.6398
+Henry and Elizabeth Adkinson Evans House	b	41.3118	-93.9927
+Henshie, Briggs Row House	b	41.5868	-93.6331
+Herndon Hall	b	41.5841	-93.6444
+Herring Motor Car Company Building	b	41.5843	-93.6293
+Herrold Bridge	t	41.722	-93.7499
+Hill McClelland Bell House	b	41.598	-93.6518
+Hogan and Martha A. Runkle Queen House	b	41.3015	-93.8976
+Hohberger Building	b	41.59	-93.6111
+Holliwell Covered Bridge	t	41.3226	-93.9594
+Home Federal Savings and Loan Association of Des Moines Building	b	41.5882	-93.6257
+Home of Marshall's Horseradish	b	41.6076	-93.6208
+Homestead Building	b	41.5878	-93.6216
+Hoosier Row School	b	41.3059	-93.6174
+Hotel Charitone	b	41.0175	-93.3068
+Hotel Fort Des Moines	b	41.5843	-93.6296
+Hotel Kirkwood	b	41.5874	-93.6093
+Hotel Randolph	b	41.5852	-93.6215
+Hoyt Sherman Place	b	41.5886	-93.638
+Hubbell Building	b	41.5856	-93.6288
+Hubbell Warehouse	b	41.5802	-93.6216
+I.O.O.F. (International Order of Odd Fellows) Valley Junction Lodge Hall No. 604	b	41.572	-93.7092
+Imes Covered Bridge	t	41.2882	-93.7991
+Indianola Carnegie Library	b	41.3628	-93.5619
+Indianola High School	b	41.3629	-93.5627
+Iowa Commission for the Blind Building	b	41.5913	-93.6232
+Iowa Ford Tractor Company Repair and Warehouse Building	b	41.5835	-93.6326
+Iowa State Capitol	b	41.5912	-93.6041
+Iowa State Historical Building	b	41.5928	-93.6028
+Iowa-Des Moines National Bank Building	b	41.5856	-93.6243
+J. G. and Regina Long House	b	41.5232	-93.1245
+J. V. Banta House	b	41.0113	-93.8006
+J.T. and Mollie Crozier House	b	41.0275	-93.3032
+James Norman Hall House	b	41.6785	-93.2388
+James Sansom Carpenter House	b	41.6072	-93.5504
+Jasper County Courthouse	b	41.7	-93.0544
+Jay Norwood and Genevieve Pendleton Darling House	b	41.5825	-93.6541
+John P. Simmons House	b	41.6022	-93.657
+John S. and Elizabeth Beem Holmes Barn	b	41.2833	-93.9541
+Jordan House	b	41.56	-93.7349
+Josiah Andrews House	b	41.5994	-93.6537
+Julius Scheibe Cottage	b	41.6079	-93.6286
+Kromer Flats	b	41.6047	-93.6254
+Lake Ahquabi State Park, Refectory Area (Area C)	b	41.2885	-93.5904
+Lampson P. Sherman House	b	41.597	-93.6522
+Larnerd Case House	b	41.6113	-93.5554
+Liberty Building	b	41.5875	-93.6253
+Lucas County Courthouse	b	41.0154	-93.307
+Lustron House #02437	b	41.6054	-93.7041
+Mack, International Motor Truck Corporation Building	b	41.5832	-93.6312
+Mahnke House	b	41.5872	-93.6535
+Maish House	b	41.5919	-93.6398
+Marcellus Luther and Julia Protzman Temple House	b	41.0294	-93.766
+Marion County Courthouse	b	41.3184	-93.097
+Mary A. and Caleb D. Scott House	b	41.5954	-93.6521
+Masonic Temple of Des Moines	b	41.5859	-93.6301
+Methodist Deaconess Institute, Esther Hall	b	41.589	-93.6301
+Miles and Elizabeth Smith Kellogg House	b	41.3298	-93.9873
+Miller Bridge	t	41.4125	-93.9429
+Minnie Y. and Frank P. Mattes House	b	41.6038	-93.6654
+Morgan Bridge	t	41.171	-93.9322
+Mrs. Marian D. Vail Prof. Charles Noyes Kinney House	b	41.5971	-93.6527
+Mulcahy Barn	b	41.9841	-93.2909
+Municipal Building	b	41.589	-93.6164
+Murillo Flats	b	41.5873	-93.6389
+National Biscuit Company Building	b	41.5843	-93.6282
+Naylor House	b	41.5947	-93.6293
+Nellie and Thomas Knotts House	b	41.5957	-93.6516
+Norman Apartment Building	b	41.6007	-93.6596
+Northwestern Hotel	b	41.5881	-93.6122
+O. E. Payne House	b	41.0294	-93.3035
+Octagon Barn, Otter Township	b	41.2685	-93.4434
+Octagon Round Barn, Indian Creek Township	b	41.9499	-93.4518
+Odenweller, F. F., James P. and Nettie Morey House	b	41.6022	-93.6573
+Osceola Masonic Block	b	41.0366	-93.7656
+Palmyra Methodist Episcopal Church	b	41.4344	-93.4351
+Paul J. and Ida Trier House	b	41.6861	-93.6893
+Perry and Brainard Block	b	41.6082	-93.6255
+Plymouth Place	b	41.5868	-93.6735
+Polk County Courthouse	b	41.5847	-93.6234
+Professor Charles O. Denny House	b	41.5977	-93.651
+Public Library of Des Moines	b	41.5877	-93.619
+Ralph Rollins House	b	41.56	-93.6441
+Red Bridge	t	41.5411	-93.0209
+Rees Gabriel House	b	41.6091	-93.6096
+Register and Tribune Building	b	41.5839	-93.6356
+Rev. R. W. and Fannie E. Keeler House	b	41.6057	-93.6308
+Richard T. C. Lord and William V. Wilcox House	b	41.5961	-93.6504
+Ruan Center & Carriers Building	b	41.5873	-93.6261
+Rumely, Des Moines Drug Company Building	b	41.5829	-93.6213
+Saint John's Roman Catholic Church	b	41.5918	-93.6433
+Salisbury House	b	41.5795	-93.6716
+Samuel A. and Margaret Stevenson House	b	41.5983	-93.6589
+Sargent's Garage	b	41.6075	-93.6255
+Savery Hotel	b	41.5875	-93.6231
+Schmitt and Henry Manufacturing Company	b	41.5821	-93.6252
+Science Hall	b	41.3649	-93.5738
+Scottish Rite Consistory Building	b	41.5913	-93.6252
+Seth Richards Commercial Block	b	41.5853	-93.6085
+Sheldahl First Norwegian Evangelical Lutheran Church	b	41.8662	-93.6952
+Skunk River Bridge	t	41.9866	-93.5871
+Southeast Water Trough	t	41.5827	-93.5996
+Southwest Fifth St. Bridge	t	41.577	-93.6196
+St. Ambrose Cathedral and Rectory	b	41.5886	-93.6256
+St. Anthony’s Church	b	41.5726	-93.617
+St. Boniface Catholic Church	b	41.6127	-93.8828
+St. Patrick's Church	b	41.4272	-93.7918
+St. Paul's Episcopal Church	b	41.59	-93.6292
+St. Stephen's Episcopal Church	b	41.7012	-93.0503
+Standard Glass and Paint Company Building	b	41.5837	-93.6286
+Studebaker Corporation Branch Office Building	b	41.5823	-93.6358
+Susie P. Turner Double House	b	41.6048	-93.6283
+Syndicate Block	b	41.5895	-93.6109
+Taft, West Warehouse	b	41.5851	-93.6217
+Teachout Building	b	41.59	-93.6111
+Terrace Hill	b	41.5831	-93.6489
+The Lexington	b	41.59	-93.6408
+The Maine	b	41.6093	-93.6253
+The New Lawn	b	41.6018	-93.6253
+Theodore Roosevelt High School	b	41.5927	-93.6794
+Thomas Arthur House	b	41.7067	-93.0498
+Thomas I. Stoner House	b	41.5964	-93.6937
+Trent, Beaver House	b	41.6117	-93.6253
+Trinity Methodist Episcopal Church	b	41.6077	-93.6285
+U.S. Post Office	b	41.5739	-93.7046
+United Presbyterian Church, Summerset	b	41.4711	-93.5607
+Universalist Church	b	41.6712	-93.3615
+Val-Air Ballroom	b	41.5855	-93.7065
+Valley Auto Co.-Morgan Auto Co. Garage	b	41.5738	-93.7087
+Valley Junction-West Des Moines City Hall and Engine House	b	41.5708	-93.7083
+Walnut Tire and Battery Co., Globe Publishing Company Building	b	41.5839	-93.6356
+Walter M. Bartlett Double House	b	41.6043	-93.6257
+Warfield, Pratt and Howell Company Warehouse	b	41.5856	-93.6181
+West Chester	b	41.5839	-93.6647
+Wherry Block	b	41.6079	-93.6262
+William A. and Etta Baum Cottage	b	41.6081	-93.628
+William Anzi Nichols House	b	41.3449	-93.9995
+William B. Hayes House	b	41.6074	-93.622
+William H. and Alice Bailey House	b	41.6122	-93.6253
+William Kennison Wood House	b	41.9209	-93.4064
+William O. and Mattie M. Coffee House	b	41.584	-93.6738
+William Ogburn House	b	41.2509	-93.9222
+William W. and Elizabeth J. Ainsworth House	b	41.6023	-93.6273
+Williamson School	b	41.0894	-93.2602
+Youngerman Block	b	41.5856	-93.6215
+Younker Brothers Department Store	b	41.5856	-93.6262

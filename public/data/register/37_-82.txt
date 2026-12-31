@@ -1,0 +1,91 @@
+Pocahontas Mine No. 1	D	37.3077	-81.3475
+Beckley Courthouse Square Historic District	d	37.7773	-81.187
+Bluefield Commercial Historic District	d	37.2531	-81.2698
+Bluefield Downtown Commercial Historic District	d	37.2687	-81.2208
+Bluefield Green Book Historic District	d	37.2738	-81.2165
+Bramwell Additions Historic District	d	37.3281	-81.3138
+Bramwell Additions Historic District	d	37.3275	-81.3121
+Bramwell Historic District	d	37.3242	-81.3108
+Burke's Garden Central Church And Cemetery	d	37.0922	-81.3351
+Burke's Garden Rural Historic District	d	37.1016	-81.3398
+Clynchdale	d	37.0813	-81.476
+Country Club Hill Historic District	d	37.2461	-81.2338
+Jefferson Street Historic District	d	37.2534	-81.2167
+Maiden Spring	d	37.0421	-81.6883
+Mercer Street Historic District	d	37.3705	-81.0872
+Mount Hope Historic District	d	37.8969	-81.1651
+Mullens Historic District	d	37.5837	-81.3845
+Old Kentucky Turnpike Historic District	d	37.0893	-81.7639
+Pocahontas Historic District	d	37.3096	-81.3448
+Richlands Historic District	d	37.095	-81.7849
+Sophia Historic District	d	37.7096	-81.2518
+South Bluefield Historic District	d	37.259	-81.214
+Tazewell Avenue Historic District	d	37.0958	-81.8059
+Tazewell Historic District	d	37.1159	-81.5229
+Tazewill Historic District	d	37.1181	-81.5208
+Thurmond Historic District	d	37.9582	-81.0775
+Upper Oakhurst Historic District	d	37.263	-81.2059
+Virginian Railway Yard Historic District	d	37.3786	-81.0863
+Welch Commercial Historic District	d	37.4329	-81.5855
+Alexander St. Clair House	b	37.2329	-81.3147
+Algoma Coal and Coke Company Store	b	37.4195	-81.4263
+Ashland Company Store	b	37.4092	-81.3537
+Bank of Glen Jean	b	37.9284	-81.1551
+Beckley Feed and Hardware Company	b	37.7736	-81.1939
+Beckley Mill Site	s	37.7715	-81.1265
+Capt. James Moore Homestead	s	37.2688	-81.3938
+Carter Coal Company Store	b	37.3338	-81.6744
+Carter Coal Company Store	b	37.3872	-81.6515
+Chafin House	b	37.8447	-81.9859
+Chimney Rock Farm	b	37.0776	-81.6089
+Clinch Valley Roller Mills	b	37.0883	-81.7659
+Col. William Henderson French House	b	37.3963	-81.0265
+Crockett's Cove Presbyterian Church	b	37.0263	-81.0373
+Dr. James W. Hale House	b	37.3687	-81.0983
+Dr. Robert B. McNutt House	b	37.3672	-81.1025
+Easley House	b	37.2505	-81.2366
+Empire Coal Company Store	b	37.4121	-81.4744
+First Baptist Church of Bluefield	b	37.2638	-81.2024
+George Oscar Thompson House	b	37.0724	-81.5556
+Hancock House	b	37.2761	-81.2205
+Hatfield Cemetery	s	37.7068	-81.9951
+Henrietta Dismukes Hospital Nurses Home	b	37.428	-81.5058
+Hindman Ben Franklin	b	37.349	-81.8532
+Honaker Commercial Historic District	b	37.0163	-81.9744
+Houston Coal Company Store	b	37.43	-81.5088
+Itmann Company Store and Office	b	37.574	-81.4176
+James Ellwood Jones House	b	37.3652	-81.3734
+James Wynn House	b	37.1143	-81.5192
+John Harriman House	b	37.3154	-81.4357
+John J. Lincoln House	b	37.3853	-81.4125
+Junius Marcellus Updyke Farm	b	37.1317	-81.0218
+Little Beaver Dam	t	37.7549	-81.0682
+McDowell County Courthouse	b	37.4327	-81.584
+Mercer County Courthouse	b	37.3656	-81.103
+Mountain Glen	b	37.004	-81.33
+Municipal Building	b	37.2678	-81.2227
+New River Company General Office Building	b	37.8965	-81.1655
+New Salem Baptist Church	b	37.7635	-81.3006
+Oak Hill High School	b	37.9748	-81.1488
+Oak Hill Railroad Depot	b	37.9774	-81.1492
+Page Coal and Coke Company Store	b	37.3492	-81.4645
+Peerless Coal Company Store	b	37.4176	-81.4905
+Pocahontas Fuel Company Store	b	37.3704	-81.3845
+Pocahontas Fuel Company Store	b	37.3757	-81.3631
+Pocahontas Fuel Company Store and Office Buildings	b	37.2912	-81.4236
+President's House, Bluefield State College	b	37.2679	-81.2358
+Prince Brothers General Store, Berry Store	b	37.8562	-81.0635
+Princeton Post Office	b	37.3697	-81.0984
+Sharon Lutheran Church and Cemetery	b	37.0163	-81.3494
+Tazewell Depot	b	37.1327	-81.5263
+U.S. Coal and Coke Company	b	37.3516	-81.5472
+Walter McDonald Sanders House	b	37.2388	-81.2597
+Whipple Company Store	b	37.9588	-81.1658
+Whitesville School	b	37.9839	-81.5356
+Wildwood	b	37.7709	-81.1866
+Williams House	b	37.0934	-81.7985
+Wolf Creek Bridge	t	37.2435	-81.1022
+World War Memorial	s	37.4253	-81.5064
+Wright-Hunter Cemetery	s	37.7651	-81.1713
+Wyco Church	b	37.6005	-81.3434
+Wyoming County Courthouse and Jail	b	37.5838	-81.5376

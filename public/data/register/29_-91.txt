@@ -1,0 +1,286 @@
+1520 Josephine Street	B	29.9309	-90.0832
+730-734 St. Philip Street	B	29.9593	-90.0638
+DELTA QUEEN (Steamboat)	T	29.9344	-90.0609
+Edward Douglass White House	B	29.8245	-90.9116
+Gallier Hall	B	29.9466	-90.0715
+Gallier House	B	29.9617	-90.0613
+George Washington Cable House	B	29.9266	-90.0872
+Hermann-Grima House	B	29.9573	-90.0676
+Homeplace Plantation House	B	29.9708	-90.4085
+Jackson Square	T	29.9575	-90.0631
+James H. Dillard House	B	29.9354	-90.1262
+Lafitte's Blacksmith Shop	B	29.9611	-90.0636
+Longue Vue House and Gardens	B	29.977	-90.1232
+Louisiana State Bank Building	B	29.9559	-90.0669
+Madame John's Legacy	B	29.9594	-90.0631
+Madewood	B	29.9294	-90.9943
+New Orleans Cotton Exchange Building	B	29.9521	-90.0714
+Nicholas Girod House	B	29.956	-90.065
+Old Ursuline Convent	B	29.9606	-90.0608
+Pontalba Buildings	B	29.9581	-90.0625
+St. Alphonsus Church	B	29.9309	-90.0737
+St. Mary's Assumption Church	B	29.9294	-90.0748
+St. Patrick's Church	B	29.8466	-90.0704
+The Cabildo	B	29.9576	-90.0639
+The Presbytere	B	29.9582	-90.0633
+U.S. Court of Appeals, Fifth Circuit	B	29.948	-90.0793
+U.S. Customhouse	B	29.952	-90.0663
+U.S. Mint, New Orleans Branch	B	29.9613	-90.058
+Algiers Point Historic District	d	29.9491	-90.0504
+Barataria Unit of Jean Lafitte Historical Park Historic District	d	29.7812	-90.1303
+Bayou Boeuf Settlement	d	29.8692	-90.5962
+Edgewood Park Historic District	d	29.9987	-90.0516
+Hollygrove Historic District	d	29.9657	-90.1214
+Houma Historic District	d	29.5956	-90.7221
+Houses at 3014-3038 Leonidas Street	d	29.9644	-90.1199
+Iberville Public Housing Development Historic District	d	29.9586	-90.0729
+Laurel Valley Sugar Plantation	d	29.8091	-90.7688
+Lower Central Business District	d	29.9532	-90.0737
+Lower Garden District	d	29.9345	-90.0712
+Lykes Brothers Steamship Company Historic District	d	29.9292	-90.0668
+Magnolia Street Housing Project	d	29.9385	-90.0928
+McDonoghville Historic District	d	29.9315	-90.0506
+Mid-City Historic District	d	29.9673	-90.0909
+New Orleans Lower Central Business District	d	29.9516	-90.0657
+St. Louis Cemetery No. 1	d	29.9594	-90.0714
+Tulane University of Louisiana	d	29.9393	-90.1221
+U.S. Army Supply Base New Orleans	d	29.96	-90.0313
+U.S. Naval Station Algiers Historic District	d	29.9496	-90.0635
+U.S. Quarantine Station	d	29.9426	-90.0156
+Upper Central Business District	d	29.9463	-90.0716
+Upper Central Business District	d	29.9449	-90.0734
+1023-1025 Thalia Street	b	29.9345	-90.0712
+1124 Barracks Street	b	29.9785	-90.0801
+1309 Harmony Street	b	29.9262	-90.0876
+1911 Burgundy Street	b	29.9662	-90.0539
+2037 First Street	b	29.9415	-90.086
+2117-2119 Franklin Avenue	b	29.9759	-90.0523
+2131-33 General Pershing St	b	29.9322	-90.0942
+217 Verret Street	b	29.9527	-90.0495
+2520 Short Street	b	29.9566	-90.1276
+260 Audubon Blvd.	b	29.9567	-90.1132
+3032 N. Rampart Street	b	29.9686	-90.0393
+3100 Octavia Street	b	29.9489	-90.1063
+313 N. Murat Street	b	29.9718	-90.0975
+4526 Elba Street	b	29.953	-90.105
+549 Angela Street	b	29.9525	-90.0076
+610 N. Hennessey Street	b	29.9795	-90.0924
+717-715 Camp Street	b	29.9534	-90.0716
+740-742 Friscoville Avenue	b	29.952	-90.0014
+748 Camp Street	b	29.946	-90.0707
+811 Louque Place	b	29.9905	-90.1096
+811 Pleasant Street	b	29.9237	-90.0805
+933 Deslonde Street	b	29.9589	-90.0206
+A.P., Sr. Tureaud House	b	29.9838	-90.0614
+Adolph Meyer School	b	29.9443	-90.0363
+Agudath Achim Anshe Sfard Synagogue	b	29.9343	-90.0819
+Aldrich-Genella House	b	29.9268	-90.1068
+Alfred C. Priestley Junior High School	b	29.9538	-90.1302
+All Saints Church and School	b	29.9408	-90.0522
+American Chicle Company Building	b	29.9623	-90.1176
+Arabella Station	b	29.9208	-90.1175
+Ardoyne Plantation House	b	29.6494	-90.8195
+Argyle	b	29.573	-90.7512
+Armitage	b	29.7644	-90.8166
+Bank of Lafourche Building	b	29.7975	-90.8204
+Bank of Lockport	b	29.6465	-90.5381
+Bank of Louisiana	b	29.9554	-90.0668
+Bank of New Orleans (BNO) Building	b	29.9539	-90.0737
+Bayou Boeuf Elementary School	b	29.8698	-90.594
+Bernard, L.J. Hardware Store	b	29.914	-90.1434
+Blue Plate Building	b	29.9595	-90.1055
+Bohn Motor Company Automobile Dealership	b	29.9529	-90.1
+Bouverans Plantation House	b	29.631	-90.5089
+Breaux House	b	29.7964	-90.8192
+Bristow Tower	b	29.9373	-90.1053
+Building at 108 Green Street	b	29.7979	-90.8204
+Building at 225 Baronne Street	b	29.9547	-90.0727
+Buildings at 445-447-449 South Rampart	b	29.9509	-90.075
+Bullitt-Longenecker House	b	29.9287	-90.0951
+Camp Parapet Powder Magazine	t	29.9611	-90.1557
+Canal Ford	b	29.9593	-90.0769
+Carver Theater	b	29.967	-90.0768
+Castle Family House	b	29.9703	-90.0705
+Chanticleer Gift Shop	b	29.7971	-90.8188
+Charity Hospital of New Orleans	b	29.9555	-90.0788
+Chatchie Plantation House	b	29.7743	-90.7678
+Citizens Bank of Lafourche	b	29.7965	-90.8213
+Clifford Percival Smith House	b	29.5999	-90.719
+Confederate Memorial Hall	b	29.9435	-90.0816
+Congo Square	s	29.9612	-90.0685
+Conrad A. Buchler House	b	29.9147	-90.1435
+Criminal Courts Building	b	29.9616	-90.0936
+Curtis, Nathaniel C., Jr. & Frances, House	b	29.9338	-90.1168
+Daigleville School	b	29.5973	-90.7023
+Dansereau House	b	29.7961	-90.8219
+David Crockett Fire Hall and Pumper	b	29.919	-90.0629
+Desire Plantation House	b	29.9445	-90.6971
+Destrehan Plantation	b	29.9455	-90.3654
+Dew Drop Inn	b	29.9369	-90.0917
+Dorvin House	b	29.9886	-90.4208
+Dryades Branch Library	b	29.9361	-90.0845
+Ducros Plantation House	b	29.7538	-90.8181
+Duplantier Family Tomb	o	29.9611	-90.0754
+Eagle Saloon Building	b	29.9516	-90.075
+Ed Martin Seafood Company Factory and House	b	29.9136	-90.1438
+Factors Row and Thiberge Buildings	b	29.9508	-90.0721
+Federal Building	b	29.9475	-90.0707
+Federal Fibre Mills Building	b	29.9406	-90.0662
+Felix-Block Building	b	29.9739	-90.2469
+Fifth District High School	b	29.5916	-90.722
+First National Life Insurance Building	b	29.9455	-90.0768
+Flint, Goodridge Hospital of Dillard University	b	29.9364	-90.0947
+Ford Motor Company Assembly Plant	b	29.9481	-90.0035
+Francis T. Nicholls Junior College Main Building	b	29.7945	-90.8014
+French Market-Old Vegetable Market	b	29.9594	-90.0603
+Frost House	b	29.7965	-90.8214
+Gem Theater	b	29.9522	-90.0975
+Gen. Beauregard Equestrain Statue	o	29.9841	-90.0899
+General Laundry Building	b	29.9684	-90.0814
+Gibson Methodist Episcopal Church	b	29.6852	-90.9878
+Golden Meadow High School	b	29.3884	-90.2649
+Grand Theatre	b	29.7966	-90.8198
+Grant-Black House	b	29.9267	-90.0974
+Graugnard Farms Plantation House	b	29.9912	-90.8353
+Greenville Hall	b	29.9372	-90.1275
+Gretna Post Office	b	29.9163	-90.0628
+Guy J. and Rose Caruso D'Antonio House	b	29.983	-90.0729
+Harahan Elementary School	b	29.9382	-90.1964
+Hart House	b	29.9372	-90.1185
+Harvey Andrew, Sr. Peltier House	b	29.7978	-90.8145
+Hennen Building	b	29.9528	-90.0715
+Henry Jones Cottage	b	29.9794	-90.0174
+Herman Albert Cook House	b	29.5972	-90.7289
+Houma Elementary School	b	29.5926	-90.7237
+House at 816 Jackson Street	b	29.7944	-90.8231
+Howard Memorial Library	b	29.943	-90.0713
+Huey P. Long Mansion	b	29.9434	-90.1197
+International Trade Mart	b	29.9489	-90.0639
+Iroquois Theater	b	29.9529	-90.0752
+Isaacs, Williams Mansion	b	29.9266	-90.1105
+Jean Baptiste Thibodaux House	b	29.7352	-90.6327
+Jean Louis Rabassa House	b	29.9619	-90.068
+Jean Marie Saux Building	b	29.9833	-90.0977
+John Hancock Building	b	29.9429	-90.0733
+Julia Street Row	b	29.9455	-90.0713
+Jung Hotel	b	29.9571	-90.0761
+Karnofsky Tailor Shop, House	b	29.9509	-90.075
+Kenner Town Hall	b	29.9755	-90.2481
+Kerner House	b	29.9291	-90.051
+LaBarre House	b	29.9266	-90.9998
+LaBranche Plantation Dependency	b	29.9503	-90.3161
+Lafayette Cemetery No. 1	s	29.9288	-90.0854
+Lafcadio Hearn House	b	29.9598	-90.0777
+Lafitte Avenue Project Buildings C-47, E-45 and No. 46	b	29.9661	-90.0782
+Lafourche Parish Courthouse	b	29.7974	-90.8197
+Lake Lawn Cemetery, Joseph A. Walker Tomb	o	29.9825	-90.1176
+Lamartina Building	b	29.7974	-90.8213
+Lambert House	b	29.9971	-90.813
+Lapeyrouse Grocery	b	29.3076	-90.647
+LeBeuf Plantation House	b	29.9492	-90.0308
+LeCarpentier-Beauregard-Keyes House	b	29.961	-90.0611
+Ledet House	b	29.7528	-90.7127
+Leeds Iron Foundry	b	29.9428	-90.068
+Lefort House	b	29.7679	-90.7655
+Louis Sincer House	b	29.9419	-90.072
+Louisiana Coca-Cola Bottling Company Plant	b	29.9589	-90.1017
+Louisiana Superdome	b	29.9507	-90.0809
+Lowe-Forman House	b	29.922	-90.1132
+Macheca Building	b	29.954	-90.071
+Magnolia	b	29.7154	-90.8193
+Magnolia Lane Plantation House	b	29.9498	-90.1528
+Manresa House of Retreats/Jefferson College	b	29.9939	-90.8204
+Mary Louise Kennedy Genella House	b	29.9248	-90.1094
+Mather House	b	29.996	-90.8133
+Maylie's Restaurant	b	29.9507	-90.0744
+McCulla House	b	29.7978	-90.8148
+McDonogh 19 Elementary School	b	29.9608	-90.0126
+McDonogh School No. 6	b	29.9229	-90.1076
+Merchants and Planters Bank	b	29.6473	-90.5388
+Merieult House	b	29.957	-90.0658
+Methodist Home Hospital	b	29.9241	-90.0806
+Montegut School	b	29.4777	-90.5557
+Murray Henderson Elementary School	b	29.9341	-90.0403
+Médard Nelson Home and School	b	29.964	-90.0633
+Napoleon Street Branch Library	b	29.9213	-90.1012
+National American Bank Building	b	29.9524	-90.0706
+New Orleans City Park Carousel and Pavilion	t	29.9877	-90.0992
+New Orleans Jazz National Historical Park	s	29.9508	-90.0653
+New Orleans and Carrollton Railroad, Carrollton Transit Station	b	29.9446	-90.0951
+Newberger House	b	29.9329	-90.1197
+Norwegian Seamen's Church	b	29.9354	-90.076
+ODECO Building	b	29.9583	-90.0773
+Odd Fellows Hall	b	29.9759	-90.41
+Odd Fellows Rest Cemetery	s	29.9815	-90.1109
+Oil and Gas Building	b	29.956	-90.0743
+Old Handleman Building	b	29.9385	-90.0808
+Old Jefferson Parish Courthouse	b	29.9167	-90.0654
+Old Meat Market-Old Meat Market	b	29.9398	-90.0622
+One Shell Square	b	29.9503	-90.0712
+Orange Grove Plantation House	b	29.5888	-90.8232
+Ormond Plantation House	b	29.9544	-90.3869
+Orpheum Theatre	b	29.9547	-90.0726
+Our Lady of Lourdes Parish Complex	b	29.9348	-90.1037
+Our Lady of Peace Catholic Church	b	29.9467	-90.6823
+Pan-American Life Insurance Company Building	b	29.9648	-90.085
+Park View Guest House	b	29.9359	-90.1258
+Peltier House	b	29.7964	-90.8188
+Percy, Lobdell Building	b	29.7962	-90.825
+Perseverance Benevolent and Mutual Aid Society Hall	b	29.9707	-90.0634
+Perseverance Hall	b	29.9631	-90.0679
+Pitot House	b	29.9819	-90.0892
+Pitre, Vic House	b	29.9111	-90.1453
+Plaza Tower	b	29.9444	-90.0763
+Polmer Store	b	29.6423	-90.814
+Promised Land	b	29.7956	-90.0043
+Raziano House	b	29.9818	-90.2459
+Residence Plantation House	b	29.5983	-90.6894
+Rice House	b	29.9227	-90.0957
+Rienzi Plantation House	b	29.8003	-90.8191
+Riviere Building	b	29.7972	-90.8204
+Riviere House	b	29.7977	-90.8188
+Robichaux House	b	29.7971	-90.8165
+Rosenwald Hall	b	29.9978	-90.0657
+Saenger Theatre	b	29.9561	-90.0729
+Saenger Theatre	b	29.9561	-90.0731
+Saint Joseph's Co-Cathedral and Rectory	b	29.7934	-90.8199
+Schwegmann Bros. Giant Supermarket No. 1	b	29.9694	-90.057
+Shell Building	b	29.9557	-90.073
+Simon Hernsheim House	b	29.9274	-90.0962
+Sister Stanislaus Memorial Building	b	29.9551	-90.0805
+Sommerville-Kearney House	b	29.9254	-90.0911
+Southdown Plantation	b	29.5882	-90.7312
+Southern Pacific Steam Locomotive #745	t	29.9636	-90.1451
+Southern Railway Freight Office	b	29.9598	-90.0706
+St. Bernard Market	b	29.9738	-90.0658
+St. Claude General Hospital	b	29.9671	-90.0399
+St. George Plantation House	b	29.7391	-90.8078
+St. James AME Church	b	29.9612	-90.0786
+St. John's Episcopal Church and Cemetery	b	29.7938	-90.8235
+St. Joseph Church-Convent of the Most Holy Sacrament Complex	b	29.9145	-90.0612
+St. Peter A.M.E. Church	b	29.9237	-90.1041
+St. Philomene Catholic Church and Rectory	b	29.8394	-90.9547
+St. Vincent De Paul Roman Catholic Church	b	29.9648	-90.0461
+Standard Coffee Company Warehouse and Factory	b	29.9624	-90.0544
+Stewart Building	b	29.999	-90.1244
+Straight University Boarding House and Dining Hall	b	29.9718	-90.0689
+TECUMSEH (towboat)	t	29.9547	-90.0621
+Tewell House	b	29.9256	-90.1056
+Texaco Building	b	29.9599	-90.0752
+Texaco Service Station	b	29.9674	-90.0445
+The Governor House Motor Hotel	b	29.9584	-90.0778
+The Rault Center	b	29.9534	-90.0745
+Touro-Shakspeare Home	b	29.9418	-90.0285
+Treme Market	b	29.9632	-90.0719
+Turner's Hall	b	29.9488	-90.0744
+Turpin-Kofler-Buja House	b	29.929	-90.0784
+Union Bethel A.M.E. Church	b	29.9442	-90.0825
+Vives House	b	29.7931	-90.8226
+Walker House	b	29.9354	-90.0782
+Wesley House	b	29.5982	-90.7094
+White Rock Saloon	b	29.9582	-90.0725
+Whitney National Bank (Poydras Branch)	b	29.9501	-90.0699
+William Frantz School	b	29.9766	-90.0333
+Xavier University Main Building, Convent and Library	b	29.9662	-90.1073
+Young Men's Protective League Union Benevolent Association Hall	b	29.9656	-90.1571
+Zephirin, Sr. Toups House	b	29.7237	-90.7704

@@ -1,0 +1,19 @@
+Dawson, Carpenter Ranch	d	40.4972	-107.1744
+Kimsey, Bolten Ranch Rural Historic Landscape	d	40.5149	-107.2467
+Meeker Historic District	d	40.0378	-107.9145
+Pyramid Guard Station	d	40.1529	-107.2245
+Coal Creek School	b	40.0313	-107.8173
+Craig School #2	b	40.5192	-107.5469
+First National Bank Building	b	40.5145	-107.5475
+Foidel Canyon School	b	40.3566	-107.0555
+Hayden Co-Operative Elevator Company	t	40.4967	-107.2574
+Hayden Depot	b	40.4964	-107.2606
+Hayden Rooming House	b	40.4922	-107.2593
+Hotel Meeker	b	40.0373	-107.913
+Lay School	b	40.5274	-107.8817
+Marcia (pullman car)	t	40.5143	-107.5428
+Meeker I.O.O.F. Lodge, Valentine Lodge No. 47	b	40.0394	-107.9119
+Solandt Memorial Hospital	b	40.4932	-107.2569
+St. James Episcopal Church	b	40.0387	-107.9108
+State Armory	b	40.5157	-107.5476
+Vanatta Apartments	b	40.5171	-107.5476

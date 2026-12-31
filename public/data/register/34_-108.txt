@@ -1,0 +1,17 @@
+Acoma	D	34.8959	-107.5855
+San Esteban del Rey Mission	B	34.8979	-107.5843
+Aragon House	b	34.1156	-107.246
+Atchison, Topeka and Santa Fe Railway Depot	b	34.1179	-107.2439
+Bank of Magdalena	b	34.1175	-107.2439
+Clemens Ranchhouse	b	34.0844	-107.23
+Gutierrez House	b	34.1171	-107.2395
+Hall Hotel	b	34.117	-107.2422
+Hilton House	b	34.1208	-107.2342
+Ilfeld Warehouse	b	34.1183	-107.2444
+Lewellen House	b	34.1175	-107.2395
+MacDonald Merchandise Building	b	34.1161	-107.2449
+MacTavish House	b	34.1143	-107.2443
+Magdaline House	b	34.1171	-107.239
+Main Street Commercial Building	b	34.1176	-107.2439
+Salome Store	b	34.1161	-107.2457
+Salome Warehouse	b	34.1165	-107.2457

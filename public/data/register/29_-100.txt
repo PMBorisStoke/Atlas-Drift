@@ -1,0 +1,13 @@
+John Nance Garner House	B	29.2125	-99.7927
+D'Hanis Historic District	d	29.3315	-99.2609
+River Oaks Courts	d	29.8019	-99.2548
+Uvalde Downtown Historic District	d	29.2099	-99.7866
+Bandera County Courthouse and Jail	b	29.7258	-99.0725
+First National Bank	b	29.2116	-99.7855
+Grand Opera House	b	29.2103	-99.7867
+Jureczki House	b	29.7204	-99.0756
+Langford, B.F., Jr. and Mary Hay, House	b	29.7286	-99.0707
+Nicolas Street School	b	29.2041	-99.7935
+Saathoff House	b	29.3981	-99.0091
+State Highway 3 Bridge at the Nueces River	t	29.2059	-99.9022
+Woolls Building	b	29.9447	-99.0372

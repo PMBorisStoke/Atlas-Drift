@@ -1,0 +1,40 @@
+Carthage Historic District	d	32.7415	-89.5338
+Downtown Brandon Historic District	d	32.2736	-89.9878
+Downtown Philadelphia Historic District	d	32.7717	-89.1105
+Forest Downtown Historic District	d	32.3647	-89.474
+Newton West Church Historic District	d	32.3232	-89.1697
+Pearl Street Historic District	d	32.2759	-89.9906
+Philadelphia Historic District	d	32.7693	-89.1065
+Piney Woods Country Life School Historic District	d	32.0671	-89.9952
+Roosevelt State Park	d	32.3142	-89.6789
+South College Street Historic District	d	32.2566	-89.9892
+14332 Rippy Road	b	32.2159	-89.1189
+Alabama and Vicksburg Railroad Depot	b	32.3203	-89.1624
+Boler's Inn	b	32.5728	-89.1214
+Booker T. Washington High School	b	32.7792	-89.1192
+Brandon Cemetery	s	32.2755	-89.9923
+Eureka Masonic College	b	32.9737	-89.9865
+Hebron Academy	b	32.2308	-89.9439
+Hillsboro Methodist Church and Cemetery	b	32.4544	-89.5128
+Jordan House	b	32.7379	-89.5306
+Lake Railroad Station	b	32.3432	-89.3283
+Long Moss Plantation House	b	32.6584	-89.9711
+Martin Cocke Jackson House	b	32.2719	-89.981
+McElroy-Hoye House	b	32.3212	-89.159
+Mollie Clark House	b	32.8847	-89.9754
+Montrose Presbyterian Church	b	32.1234	-89.2366
+Moore Lookout Tower	t	32.3187	-89.4971
+Mt. Zion Methodist Church	b	32.7595	-89.0279
+Neshoba County Fair Historic District	s	32.7142	-89.2136
+Newton County American Legion Post No. 89 Hut	b	32.4175	-89.0999
+Old Jasper County Jail	b	32.0301	-89.0366
+Old US Post Office (Philadelphia)	b	32.7708	-89.1089
+Rankin County Confederate Monument	o	32.2762	-89.9869
+Rankin County Courthouse	b	32.2737	-89.9865
+Robinson Road (190-191-3M)	t	32.7104	-89.7087
+Shrock House	b	32.889	-89.8731
+Stevens-Buchanan House	b	32.2688	-89.989
+Turcotte House	b	32.1835	-89.9161
+Tye House	b	32.8874	-89.9784
+U.S. Post Office	b	32.7377	-89.5346
+US Post Office, Forest	b	32.3628	-89.4727

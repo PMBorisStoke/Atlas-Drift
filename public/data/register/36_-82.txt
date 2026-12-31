@@ -1,0 +1,155 @@
+Ripshin	B	36.6961	-81.4073
+A.J. Wright Farm	d	36.503	-81.9287
+A.S. Cooper Farm	d	36.2768	-81.5496
+Abingdon Historic District	d	36.713	-81.9738
+Abingdon Historic District	d	36.7101	-81.9704
+Alfred Johnson Farm	d	36.4957	-81.8008
+Ben Farthing Farm	d	36.2395	-81.8233
+Crossnore School Historic District	d	36.0235	-81.9294
+Depot Square Historic District	d	36.7076	-81.9801
+Downtown Chilhowie Historic District	d	36.7983	-81.6812
+Downtown Main Street Historic District	d	36.1596	-81.1462
+Downtown Sparta Historic District	d	36.5058	-81.1203
+Downtown Wilkesboro Historic District	d	36.1487	-81.151
+Emory and Henry College	d	36.773	-81.832
+Flat Top Estate	d	36.1584	-81.7027
+Glade Spring Commercial Historic District	d	36.7923	-81.7713
+Grassy Creek Historic District	d	36.5652	-81.3864
+Green Park Historic District	d	36.1237	-81.6603
+Hungry Mother State Park Historic District	d	36.8836	-81.5312
+Kimberling Lutheran Cemetery	d	36.9175	-81.3046
+Lansing Historic District	d	36.5004	-81.5099
+Linville Historic District	d	36.0671	-81.8704
+Marion Historic District	d	36.8368	-81.5177
+Marion Historic District	d	36.8328	-81.5212
+Maymead Farm	d	36.431	-81.8179
+Patterson School Historic District	d	36.0226	-81.5187
+Retirement and the Muster Grounds	d	36.7032	-81.9933
+Saltville Historic District	d	36.8772	-81.7644
+Smithfield	d	36.9559	-81.9834
+St. John's Lutheran Church and Cemetery	d	36.9617	-81.101
+Thompson's Bromine and Arsenic Springs	d	36.5025	-81.3956
+Todd Historic District	d	36.3096	-81.5977
+Traphill Historic District	d	36.3478	-81.0227
+Valle Crucis Episcopal Mission	d	36.1979	-81.7969
+Valle Crucis Historic District	d	36.2074	-81.7718
+Vardell Family Cottages Historic District	d	36.1267	-81.678
+West Jefferson Historic District	d	36.4022	-81.4924
+Wytheville Historic District	d	36.9469	-81.0803
+Zion Evangelical Lutheran Church Cemetery	d	36.8413	-81.2224
+A.C. Beatie House	b	36.7983	-81.6854
+Abijah Thomas House	b	36.7744	-81.57
+Abingdon Bank	b	36.7129	-81.9695
+Alleghany County Courthouse	b	36.506	-81.1206
+Ashe County Courthouse	b	36.4211	-81.4702
+Ashe County Memorial Hospital	b	36.4175	-81.4796
+Aspenvale Cemetery	s	36.8147	-81.64
+Avery County Courthouse	b	36.0868	-81.9267
+Avery County Jail	b	36.087	-81.9266
+Banner Elk Hotel	b	36.1606	-81.8719
+Banner Elk School	b	36.1626	-81.8699
+Baptist Chapel Church and Cemetery	b	36.5476	-81.4448
+Benjamin Hubbard House	b	36.0913	-81.2071
+Blair Farm	b	36.203	-81.6481
+Blue Ridge Tourist Court	b	36.2195	-81.6491
+Bollinger, Hartley House	b	36.1388	-81.67
+Bower-Cox House	b	36.4454	-81.3642
+Brinegar Cabin	b	36.4185	-81.1455
+Brook Hall	b	36.7621	-81.8026
+Brookside Farm and Mill	b	36.6193	-81.2262
+Brown-Cowles House and Cowles Law Office	b	36.1493	-81.1502
+Butler House	b	36.4721	-81.8018
+Chilhowie Methodist Episcopal Church	b	36.8025	-81.682
+Cicero Pennington Farm	b	36.5653	-81.4879
+Clark-Miller Roller Mill	b	36.5063	-81.5213
+Cockerham Mill	b	36.4225	-81.3956
+Cove Creek High School	b	36.2634	-81.7853
+Crabtree-Blackwell Farm	b	36.8176	-81.8535
+Crossnore Presbyterian Church	b	36.0183	-81.9296
+Daniel Boone Hotel	b	36.2185	-81.6824
+Dr. Wiley Wagner Vaught Office	b	36.4098	-81.809
+Dr. William H. Pitts House	b	36.7125	-81.9678
+Dula, Horton Cemetery	s	36.0626	-81.4153
+East Tennessee & Western North Carolina Railroad Locomotive No. 12	t	36.1708	-81.6473
+Edmondson Hall	b	36.7625	-81.8644
+Edwin Cochran Guy House	b	36.087	-81.9304
+Elbert Crouse Farmstead	b	36.4319	-81.1486
+Elk Park School	b	36.1615	-81.9802
+Elkland School Gymnasium	b	36.3154	-81.5997
+Federal Building	b	36.1472	-81.3538
+Fort Defiance	b	36.0129	-81.5043
+Glendale Springs Inn	b	36.3452	-81.3808
+Gragg House	b	36.1167	-81.7774
+Grayson County Courthouse	b	36.6228	-81.1517
+Green Park Inn	b	36.1187	-81.6605
+Greer, R. T., and Company	b	36.8339	-81.5157
+Greer, R.T., and Company Root and Herb Warehouse	b	36.2787	-81.5538
+H.L. Bonham House	b	36.7954	-81.6814
+Haller-Gibboney Rock House	b	36.9506	-81.0844
+Harmon School	b	36.3633	-81.3217
+Henderson Building, Southwestern State Hospital	b	36.8334	-81.5119
+Holbrook Farm	b	36.3437	-81.0572
+Hotel Lincoln	b	36.8333	-81.5193
+J. L. Hemphill House	b	36.1472	-81.1645
+J. T. Ferguson Store	b	36.1483	-81.151
+Jarvis House	b	36.5595	-81.0117
+John M. Pierce House	b	36.5313	-81.3492
+John Smith Miller House	b	36.266	-81.664
+John W. Tucker House	b	36.5228	-81.5521
+Johnson-Hubbard House	b	36.1484	-81.1508
+Jones House	b	36.2185	-81.6833
+Kettlefoot Fire Lookout Tower	b	36.4268	-81.8667
+Konnarock Training School	b	36.6714	-81.6111
+Lansing School	b	36.5008	-81.5053
+Lincoln Heights School	b	36.1482	-81.1298
+Lincoln Theatre	b	36.8336	-81.5191
+Long Meadow	b	36.5018	-81.8557
+Loretto	b	36.9575	-81.08
+Mariah's Chapel	b	36.0593	-81.4295
+Marion Male Academy	b	36.8313	-81.5262
+Mast Farm	b	36.2065	-81.7707
+Mast General Store	b	36.2079	-81.7798
+Miller Homestead	b	36.4925	-81.5572
+Milligan Shuford Wise and Theron Colbert Dellinger Houses	b	36.0202	-81.9298
+Mont Calm	b	36.7076	-81.9733
+Morrison Farm and Store	b	36.5662	-81.7596
+Norfolk & Western Railway Depot	b	36.8486	-81.5115
+Old Stone Tavern	b	36.8644	-81.4366
+Old Wilkes County Jail	b	36.149	-81.1523
+Perry, Shepherd Farm	b	36.5104	-81.5653
+Preston House	b	36.871	-81.7617
+Preston House	b	36.8062	-81.6193
+Randall Memorial Building, Former	b	36.1319	-81.6776
+Reed Creek Mill	b	36.936	-81.0745
+Rhea House	b	36.444	-81.7967
+Riverside	b	36.0567	-81.4319
+Robert Chester and Elsie H. Lowe House	b	36.1543	-81.865
+Robert Cleveland Log House	b	36.1485	-81.1513
+Robert L. Doughton House	b	36.4106	-81.265
+Rural Retreat Depot	b	36.8938	-81.2764
+Samuel Cox House	b	36.4747	-81.3139
+Scott, Walker House	b	36.8837	-81.7227
+Smyth County Community Hospital	b	36.8515	-81.5078
+Southern Railway Depot	b	36.1588	-81.1456
+Southwestern State Hospital Tubercular Building	b	36.8344	-81.5094
+St. John's Episcopal Church	b	36.9528	-81.0815
+St. Paul's Episcopal Church and Cemetery	b	36.1494	-81.1549
+Stephen G. Bourne House	b	36.7375	-81.0782
+Thomas B. Finley House	b	36.1615	-81.1508
+Thomas B. Finley Law Office	b	36.1491	-81.151
+US Post Office, Boone	b	36.2199	-81.6859
+Walter James Lenoir House	b	36.0158	-81.5032
+Ward Family House	b	36.2474	-81.8223
+Weaving Room of Crossnore School	b	36.0239	-81.9303
+Westglow	b	36.1386	-81.7138
+White's Mill	b	36.768	-81.9883
+Wilkes County Courthouse	b	36.1489	-81.1517
+Wilkes Hosiery Mills	b	36.1655	-81.1421
+Wilkesboro Presbyterian Church	b	36.1484	-81.1496
+Wilkesboro-Smithey Hotel	b	36.1487	-81.1509
+William Hagler House	b	36.0599	-81.4081
+William Waddell House	b	36.5692	-81.4379
+William Weaver House	b	36.5038	-81.3247
+Wilson, Vines House	b	36.292	-81.8492
+Worth's Chapel	b	36.4651	-81.621
+Wythe County Poorhouse Farm	b	36.9818	-81.0281

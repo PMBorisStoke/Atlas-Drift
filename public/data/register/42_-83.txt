@@ -1,0 +1,72 @@
+Edsel and Eleanor Ford House	B	42.4567	-82.8735
+HURON (lightship)	T	42.9893	-82.4266
+Pewabic Pottery	B	42.3614	-82.9816
+St. Clair River Tunnel	T	42.9583	-82.4104
+Academy of the Sacred Heart	d	42.3943	-82.8937
+Assumption of the Blessed Virgin Mary Church Complex	d	42.4279	-82.9811
+Beverly Road Historic District	d	42.3884	-82.9015
+Clinton Grove Cemetery	d	42.6034	-82.9037
+Grosse Pointe High School	d	42.3911	-82.9024
+Grosse Pointe Yacht Club	d	42.435	-82.8735
+Indian Village Historic District	d	42.3628	-82.9973
+Jeffferson, Chalmers Historic Business District	d	42.3743	-82.9424
+Kolping Park and Chapel	d	42.6507	-82.8152
+Marine City Water Works	d	42.7168	-82.4913
+Military Road Historic District	d	42.9769	-82.4247
+Saint Matthew Parish	d	42.4115	-82.9425
+West Village District	d	42.3556	-82.9979
+Alden Park Towers	b	42.3516	-82.9944
+Alger Theater	b	42.4037	-82.9371
+Amity Lodge No. 335 Temple-Spiritual Israel Church and Its Army Temple	b	42.3645	-82.9869
+Anna Scripps Whitcomb Conservatory	b	42.3442	-82.9844
+Arthur M. Parker House	b	42.3528	-82.9933
+Cadieux School	b	42.3839	-82.9119
+Carl E. and Alice Candler Schmidt House	b	42.4051	-82.8883
+Charles J. and Ingrid V. (Frendberg) Koebel House	b	42.4049	-82.8993
+Christ Church Chapel	b	42.3914	-82.9006
+Colony Tower Complex	b	42.6324	-82.6033
+Detroit Naval Armory	b	42.3485	-82.9975
+Detroit Yacht Club	b	42.3498	-82.9739
+Edwin Denby High School	b	42.4264	-82.957
+Erin, Warren Fractional District No. 2 Schoolhouse	b	42.4647	-82.9643
+Federal Building	b	42.9748	-82.426
+First Congregational Church	b	42.8136	-82.7602
+Frederick K. Stearns House	b	42.3519	-82.995
+Grace Ingersoll McGraw House	b	42.3846	-82.9076
+Grand Trunk Western Railroad Depot	b	42.9987	-82.426
+Grand Trunk Western Railroad, Mount Clemens Station	b	42.5992	-82.8917
+Grosse Pointe Central Library	b	42.3938	-82.9055
+Grosse Pointe Memorial Church	b	42.3888	-82.8993
+Harrington Hotel	b	42.9728	-82.4244
+Hibbard Apartment Building	b	42.3574	-82.987
+Howard Block	b	42.9764	-82.4247
+Hurlbut Memorial Gate	t	42.361	-82.9814
+Indian Trail Road, Belle River Bridge	t	42.775	-82.5493
+John T. Woodhouse House	b	42.4068	-82.8883
+Ladies of the Maccabees Building	b	42.9833	-82.4247
+LeRoy Smith House	b	42.6419	-82.5139
+Luther Burbank Elementary School	b	42.4423	-82.9594
+Marine City City Hall	b	42.7202	-82.4916
+Mount Clemens Public Library	b	42.5996	-82.8804
+Ossian H. Sweet House	b	42.3702	-82.9845
+Paul Harvey Deming House	b	42.3918	-82.8943
+Pere Gabriel Richard Elementary School	b	42.3952	-82.905
+Pilgrim and Puritan Apartment Complex	b	42.3576	-82.9844
+River Terrace Apartments	b	42.3488	-82.9961
+Russell A., Jr. Alger House	b	42.3869	-82.8971
+Saint Paul Catholic Church Complex	b	42.395	-82.8939
+Seventh Street, Black River Bridge	t	42.9763	-82.4275
+St. Clair Flats South Channel Range Lights	t	42.5375	-82.6947
+St. Clair Inn	b	42.8278	-82.4844
+The Kean	b	42.3576	-82.9867
+Vanity Ballroom Building	b	42.3783	-82.9501
+Vernier Street, Swan Creek Bridge	t	42.6806	-82.6581
+Wadhams Road, Pine River Bridge	t	42.8715	-82.5577
+Ward-Holland House	b	42.724	-82.4892
+Warren Township District No. 4 School	b	42.4997	-82.9754
+Whittier Hotel	b	42.3547	-82.9896
+Wilbur F. Davidson House	b	42.9653	-82.425
+William B. and Mary Chase Stratton House	b	42.3785	-82.9232
+William Hawkins Ferry House	b	42.4419	-82.8746
+William and Margot Kessler House	b	42.3835	-82.9153
+Wolcott Mill	b	42.767	-82.9274

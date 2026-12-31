@@ -1,0 +1,59 @@
+El Dorado Historic District	d	37.8173	-96.8502
+Eureka Downtown Historic District	d	37.8205	-96.2941
+Amos H. Gish Building	b	37.8149	-96.85
+Augusta Theater	b	37.6772	-96.9793
+Beaumont Hotel	b	37.6556	-96.5329
+Beaumont St. Louis and San Francisco Railroad Retention Pond	s	37.6512	-96.5323
+Beaumont St. Louis and San Francisco Railroad Water Tank	t	37.6551	-96.5311
+Bradford Hotel	b	37.127	-96.1871
+Butler County Courthouse	b	37.817	-96.8519
+C. N. James Cabin	b	37.6647	-96.9796
+Cedar Creek Bridge	s	37.0095	-96.2557
+Cowley County National Bank Building	b	37.2404	-96.9968
+East Badger Creek Culvert	t	37.2154	-96.9091
+El Dorado Carnegie Library	b	37.8167	-96.855
+El Dorado Missouri Pacific Depot	b	37.8216	-96.8494
+Elk County Courthouse	b	37.4694	-96.2616
+Elk Falls High School Gymnasium	b	37.3738	-96.1942
+Elk Falls Pratt Truss Bridge	t	37.3742	-96.1842
+Esch's Spur Bridge	t	37.1354	-96.7814
+Eureka Atchison, Topeka and Santa Fe Railroad Depot	b	37.8252	-96.2897
+Eureka Carnegie Library	b	37.8249	-96.2901
+First Presbyterian Church	b	37.2381	-96.9959
+First Presbyterian Church of De Graff	b	37.9806	-96.8621
+Grace Methodist Episcopal Church	b	37.2468	-96.9779
+Greenwood Cemetery and Mausoleum	s	37.8236	-96.2725
+Greenwood Hotel	b	37.8215	-96.2936
+Grenola Mill and Elevator	b	37.3484	-96.4497
+Hewins Park Pavilion	b	37.0979	-96.4911
+Howard National Bank	b	37.4698	-96.2632
+James T. Oldham House	b	37.8148	-96.8568
+John Moyle Building	b	37.6778	-96.9791
+L.C. Adam Mercantile Building	b	37.1055	-96.4987
+Little Walnut River Pratt Truss Bridge	t	37.5962	-96.9236
+Loomis-Parry House	b	37.6824	-96.9789
+Magnolia Ranch	b	37.1343	-96.9232
+Muddy Creek Bridge	t	37.5341	-96.9515
+Niotaze Methodist Episcopal Church	b	37.0702	-96.0151
+North Branch Otter Creek Bridge	t	37.6911	-96.3798
+Otter Creek Bridge	t	37.1553	-96.4988
+Paul Jones Building	b	37.8172	-96.2866
+Pettit Cleaners Building	b	37.2414	-96.996
+Ray L. Smith House	b	37.8177	-96.8603
+Robertson House	b	37.8243	-96.2837
+Silver Creek Bridge	t	37.201	-96.8432
+St. John's Lutheran College Girls Dormitory	b	37.2434	-96.9812
+St. John's Lutheran College, Baden Hall	b	37.243	-96.9788
+US Post Office, Augusta	b	37.6759	-96.9777
+US Post Office, Eureka	b	37.8224	-96.2977
+Viets Block	b	37.6759	-96.9791
+W. P. Hackney House	b	37.2393	-96.9923
+W.H. Coffin House	b	37.2384	-96.992
+Weigle Barn	b	37.2863	-96.8113
+West Dormitory, St. John's College	b	37.2306	-96.7775
+Westside Service Station and Riverside Motel	b	37.8172	-96.2983
+Wilmer House	b	37.2408	-96.9815
+Winfield Fox Theatre	b	37.2389	-96.9976
+Winfield National Bank Building	b	37.2401	-96.9975
+Winfield Public Carnegie Library	b	37.2387	-96.9968
+Yingling Brothers Auto Company	b	37.8141	-96.8501

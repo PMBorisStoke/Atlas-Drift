@@ -1,0 +1,70 @@
+Gen. John J. Pershing Boyhood Home	B	39.7881	-93.1691
+Chillicothe Commercial Historic District	d	39.7922	-93.5532
+Chillicothe Industrial Home for Girls	d	39.7896	-93.5619
+Commercial Community Historic District	d	39.1868	-93.8812
+Courthouse Square Historic District	d	39.7945	-93.5529
+Highland Avenue Historic District	d	39.1854	-93.8863
+Isiah Mansur Farmstead Historic District	d	39.4151	-93.8869
+Machpelah Cemetery	d	39.1781	-93.8753
+Mt. Carmel Historic District	d	39.2112	-93.215
+Old Neighborhoods Historic District	d	39.1874	-93.8759
+Wentworth Military Academy	d	39.1873	-93.8734
+A. Ray Taylor House	b	39.9133	-93.9641
+Alexander and Elizabeth Aull Graves House	b	39.1755	-93.8657
+Allen Spratt Aull House	b	39.1749	-93.8659
+Anderson House and Lexington Battlefield	s	39.1935	-93.8802
+Baity Hall	b	39.1079	-93.1899
+Buckner House	b	39.1227	-93.1904
+Carroll County Court House	b	39.3582	-93.4965
+Carroll County Sheriff's Quarters and Jail	b	39.3575	-93.4969
+Chicago and Alton Depot	b	39.1254	-93.1985
+Chicago and Alton Railroad Depot at Higginsville	b	39.0732	-93.7285
+Confederate Chapel, Cemetery and Cottage	b	39.0986	-93.7295
+Cumberland Presbyterian Church	b	39.1849	-93.8795
+D. W. B. and Julia Waddell Tevis House	b	39.1786	-93.8789
+David John House	b	39.185	-93.8565
+Daviess County Courthouse	b	39.9153	-93.9625
+Daviess County Rotary Jail and Sheriff's Residence	b	39.9154	-93.9642
+Dougherty Auditorium	b	39.2783	-93.9793
+Douglass School	b	39.0786	-93.7208
+Farmers Bank Building	b	39.3028	-93.6768
+First Presbyterian Church	b	39.1209	-93.1942
+Fitzgibbon Hospital	b	39.1144	-93.1898
+Forest Grove Cemetery	s	39.2011	-93.8641
+Free Will Baptist Church of Pennytown	b	39.0164	-93.18
+George A. Murrell House	b	39.0381	-93.0738
+George Johnson House	b	39.1852	-93.8546
+Grace Episcopal Church and Building	b	39.7916	-93.5398
+Henry Blosser House	b	39.1901	-93.2917
+Hicklin Hearthstone	b	39.1864	-93.8291
+Hicklin School	b	39.1848	-93.8251
+House at 1413 Lafayette St.	b	39.1869	-93.8776
+Houx-Hoefer-Rehkop House	b	39.0759	-93.7188
+James M. Dinwiddie House	b	39.1923	-93.7019
+John E. Cheatham House	b	39.1725	-93.8794
+Lafayette County Courthouse	b	39.185	-93.8805
+Linn County Courthouse	b	39.8793	-93.1893
+Linn County Jail and Sheriff's Residence	b	39.8792	-93.1886
+Linwood Lawn	b	39.1653	-93.8486
+Locust Creek Covered Bridge	t	39.7917	-93.2344
+Locust Hill	b	39.4378	-93.1105
+Minatree Catron House	b	39.1802	-93.799
+Napoleon Buck House	b	39.197	-93.536
+Neff Tavern Smokehouse	b	39.0966	-93.0443
+Plum Grove School	b	39.8134	-93.2013
+Ray County Courthouse	b	39.2789	-93.9771
+Ray County Poor Farm	b	39.2727	-93.9891
+Robinson, William, P., House	b	39.1613	-93.8402
+Saline County Courthouse	b	39.1209	-93.1966
+Santa Fe Trail, Grand Pass Trail Segments	s	39.1952	-93.4416
+Santa Fe Trail, Saline County Trail Segments	s	39.1883	-93.2405
+Switzer, P.A. Residence	b	39.7464	-93.9959
+Theodore Gosewisch House	b	39.1578	-93.892
+Thomas Shelby House	b	39.1799	-93.7861
+Thomas Talbot and Rebecca Walton Smithers Stramcke House	b	39.1401	-93.8826
+U.S. Post Office	b	39.3561	-93.4921
+Van Meter State Park Combination Building	b	39.2648	-93.2682
+Van Meter State Park Shelter Building	b	39.2658	-93.2692
+Waddell House	b	39.1839	-93.8749
+Watkins House	b	39.2766	-93.9794
+Wilcoxson and Company Bank	b	39.3577	-93.496

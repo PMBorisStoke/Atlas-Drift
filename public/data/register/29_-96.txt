@@ -1,0 +1,317 @@
+Apollo Mission Control Center	B	29.5583	-95.0887
+San Jacinto Battlefield	S	29.7515	-95.0827
+Space Environment Simulation Laboratory	T	29.5608	-95.0883
+U.S.S. TEXAS	T	29.7562	-95.0897
+Bayou Brae Historic District	d	29.5263	-95.0767
+Boulevard Oaks Historic District	d	29.7274	-95.4049
+Broadacres Historic District	d	29.7274	-95.3974
+Courtlandt Place Historic District	d	29.7434	-95.3831
+East Columbia Historic District	d	29.1413	-95.6183
+Freedmen's Town Historic District	d	29.7559	-95.3817
+Houston National Cemetery	d	29.931	-95.4472
+Idylwood Historic District	d	29.7206	-95.3101
+Independence Heights Residential Historic District	d	29.8159	-95.3972
+Main Street/Market Square Historic District	d	29.764	-95.3612
+Myers, Spalti Manufacturing Plant	d	29.7628	-95.3472
+Near Northside Historic District	d	29.7818	-95.3665
+Old Sixth Ward Historic District	d	29.7665	-95.3785
+San Felipe Courts Historic District	d	29.7599	-95.3792
+W-K-M Company, Inc. Historic District	d	29.7507	-95.3408
+West Eleventh Place Historic District	d	29.7255	-95.3921
+Westmoreland Historic District	d	29.7414	-95.3843
+Willow Street Pump Station	d	29.7676	-95.3574
+1879 Houston Waterworks	t	29.7642	-95.3696
+1884 Houston Cotton Exchange Building	b	29.7638	-95.3613
+500 Jefferson Building	b	29.7529	-95.3739
+A. S. Cleveland House	b	29.7439	-95.383
+Alden B. Dow Office and Lake Jackson City Hall	b	29.0416	-95.4492
+All Saints Roman Catholic Church	b	29.7886	-95.3965
+Allbach House	b	29.8048	-95.3949
+Almeda Road Bridge over Brays Bayou	t	29.7146	-95.3824
+Alvin Gulf, Colorado and Santa Fe Railway Passenger Depot	b	29.4246	-95.2431
+Ammon Underwood House	b	29.1391	-95.6177
+Andrew Jackson and Margaret Cullinan Wray House	b	29.7235	-95.3933
+Angelo and Lillian Minella House	b	29.7315	-95.3166
+Annunciation Church	b	29.7566	-95.3571
+Antioch Missionary Baptist Church	b	29.7557	-95.3652
+Arthur B. Cohn House	b	29.7546	-95.3572
+Austin Copeland House I	b	29.7879	-95.3944
+Austin Copeland House II	b	29.7881	-95.3944
+Aviary at the Houston Zoo	t	29.7167	-95.3922
+B. Ray and Charlotte Woods House	b	29.7833	-95.8274
+Banta House	b	29.8037	-95.3973
+Barker House	b	29.7997	-95.3972
+Battelstein's	b	29.7583	-95.3643
+Bayou Bend	b	29.7579	-95.4204
+Beaconsfield	b	29.7558	-95.3727
+Ben C. and Jenetter Cyrus House	b	29.8182	-95.3928
+Benjamin Apartments	b	29.7465	-95.37
+Bethel Baptist Church	b	29.7514	-95.3761
+Borgstrom House	b	29.7963	-95.3958
+Brazoria Bridge	t	29.0543	-95.5571
+Burge House	b	29.802	-95.3985
+Burnett House	b	29.7904	-95.3986
+C. L. Neuhaus House	b	29.7439	-95.3826
+Cameron Iron Works	b	29.7447	-95.3392
+Charles E. Coombs House	b	29.7901	-95.3934
+Charles Johnson House	b	29.8183	-95.3959
+Charles Roessler House	b	29.7848	-95.3949
+Cheek-Neal Coffee Company Building	b	29.7562	-95.3518
+Christ Church	b	29.7598	-95.361
+Christensen Castle	b	29.376	-95.0965
+City National Bank Building	b	29.7588	-95.3645
+Clarke & Courts Building	b	29.7558	-95.3942
+Cleveland Harding Sewall House	b	29.7522	-95.4303
+Countryman House	b	29.7873	-95.394
+Cummings House	b	29.7966	-95.3978
+D. C. McCollum House	b	29.8083	-95.4048
+D. D. Peden House	b	29.7224	-95.393
+David A. Carden House	b	29.8004	-95.4108
+DePelchin Faith Home	b	29.7491	-95.3828
+Dexter House	b	29.8007	-95.4
+Downtown Houston Post Office, Processing and Distribution Center	b	29.7662	-95.3647
+Dr. B. F. Coop House	b	29.7991	-95.3979
+Dr. Billie V. Ellis House	b	29.7986	-95.3985
+Dr. James M. and Dove Stewart House	b	29.7889	-95.8329
+Dr. Penn B. Thornton House	b	29.7995	-95.4025
+Duncan, Charles W., Sr. and Mary, House	b	29.7526	-95.4373
+Eaton House	b	29.78	-95.3959
+Edward Albert Palmer Memorial Chapel and Autry House	b	29.7162	-95.3965
+Eldorado Ballroom	b	29.7344	-95.3654
+Elkins House	b	29.7871	-95.3918
+Ella Lewis Store and Rental Houses	b	29.8174	-95.3959
+Emil Lindenburg House	b	29.7979	-95.3969
+Ewart H. and Lillian Lightfoot House	b	29.7395	-95.3868
+Ezekial and Mary Jane Miller House	b	29.7436	-95.384
+Ezzell House	b	29.7938	-95.401
+Farnsworth & Chambers Building	b	29.7089	-95.3169
+Fayette C. Lowry House	b	29.8044	-95.3968
+Fire Engine House No. 9	b	29.7757	-95.3516
+First City National Bank	b	29.7563	-95.3649
+First Evangelical Church	b	29.7404	-95.3758
+Forrest A. Nairn House	b	29.7922	-95.3974
+Fort Bend County Courthouse	b	29.5815	-95.7617
+Forum of Civics	b	29.7418	-95.4181
+Fred J. Heyne House	b	29.7404	-95.3848
+Gazebo for James Richard Marmion	t	29.0431	-95.6447
+George L. Burlingame House	b	29.794	-95.3962
+Gerloff House	b	29.7926	-95.3962
+Ghent W. Rogers House	b	29.7922	-95.3949
+Gillette House	b	29.798	-95.3954
+Glenn W. Morris House	b	29.8025	-95.397
+Gulf Building	b	29.7681	-95.364
+Harris County Courthouse of 1910	b	29.7612	-95.3596
+Hartley House	b	29.8007	-95.401
+Hawkins House	b	29.7896	-95.3982
+Heights Boulevard Esplanade	t	29.7696	-95.3974
+Heights Christian Church	b	29.8011	-95.3985
+Heights State Bank Building	b	29.7686	-95.4484
+Heights Theater	b	29.8032	-95.4029
+Henry G. and Annie B. Green House	b	29.4501	-95.9942
+Henry Hicks McCain House	b	29.79	-95.3998
+Henry Smith Statue	o	29.0471	-95.5704
+Hermann Park Municipal Golf Clubhouse	b	29.7142	-95.3887
+Hill Street Bridge over Buffalo Bayou	t	29.7615	-95.3437
+Hogg Building	b	29.7626	-95.364
+Hollyfield Laundry and Cleaners,	b	29.7425	-95.4036
+Holy Rosary Catholic Church	b	29.5533	-95.8168
+House at 1111 Heights Boulevard	b	29.7912	-95.3983
+House at 112 W. 4th Street	b	29.7782	-95.3981
+House at 1210 Harvard Street	b	29.7931	-95.3963
+House at 1217 Harvard	b	29.7934	-95.3968
+House at 122 East Fifth Street	b	29.7797	-95.3967
+House at 1220 Harvard	b	29.7933	-95.3962
+House at 1222 Harvard Street	b	29.7934	-95.3962
+House at 1227 Rutland Street	b	29.7934	-95.4013
+House at 1230 Oxford Street	b	29.7938	-95.3923
+House at 1237 Rutland Street	b	29.7938	-95.4013
+House at 1304 Cortlandt Street	b	29.7946	-95.3953
+House at 1343 Allston Street	b	29.7959	-95.4004
+House at 1421 Harvard St.	b	29.7969	-95.397
+House at 1421 Heights Boulevard	b	29.7969	-95.397
+House at 1421-1423 Waverly Street	b	29.7967	-95.4047
+House at 1435 Heights Boulevard	b	29.7976	-95.3983
+House at 1437 Heights Boulevard	b	29.7975	-95.3984
+House at 1437 Waverly Street	b	29.7971	-95.4047
+House at 1443 Allston Street	b	29.7968	-95.4004
+House at 1509 Allston Street	b	29.7981	-95.4004
+House at 1515 Allston Street	b	29.7984	-95.4004
+House at 1517 Cortland Street	b	29.7988	-95.3959
+House at 1537 Tulane Street	b	29.7993	-95.4025
+House at 1640 Harvard Street	b	29.8011	-95.3965
+House at 201 W. 15th Street	b	29.7977	-95.3994
+House at 2035 Rutland Street	b	29.8048	-95.4016
+House at 217 E. 5th Street	b	29.7797	-95.3957
+House at 2402 Rutland Street	b	29.8081	-95.4014
+House at 402 E. 11th Street	b	29.7909	-95.394
+House at 444 West 24th Street	b	29.8081	-95.4034
+House at 505 W. 18th Street	b	29.8015	-95.403
+House at 532 Harvard Street	b	29.7808	-95.396
+House at 828 Heights Boulevard	b	29.7857	-95.3975
+House at 844 Columbia Street	b	29.7869	-95.3933
+House at 844 Courtlandt	b	29.7869	-95.3951
+House at 917 Heights Boulevard	b	29.7874	-95.3982
+House at 943 1/2 Cortlandt Street	b	29.7881	-95.3956
+Houses at 1217 and 1219 Tulane Street	b	29.7929	-95.4024
+Houston Bar Center Building	b	29.7584	-95.3633
+Houston City Hall	b	29.7602	-95.3693
+Houston Fire Station No. 3	b	29.7751	-95.3726
+Houston Fire Station No. 7	b	29.7473	-95.3748
+Houston Heights Fire Station	b	29.7927	-95.399
+Houston Heights Waterworks Reservoir	b	29.8043	-95.4067
+Houston Heights Woman's Club	b	29.8035	-95.3965
+Houston Light Guard Armory	b	29.736	-95.3781
+Houston Municipal Airport Terminal	b	29.647	-95.2862
+Houston Negro Hospital	b	29.7314	-95.3605
+Houston Negro Hospital School of Nursing Building	b	29.7265	-95.3575
+Houston Post	b	29.7469	-95.3546
+Houston Post-Dispatch Building	b	29.7591	-95.3616
+Houston Public Library	b	29.7945	-95.3977
+Hugo V. Neuhaus Jr. House	b	29.758	-95.417
+Humble Oil Building	b	29.7554	-95.3669
+Humble-Exxon Building	b	29.7537	-95.3694
+Immanuel Lutheran Church	b	29.798	-95.3953
+Imperial Sugar Company Refinery Historic District	b	29.6209	-95.6364
+Independence Park	s	29.8227	-95.3865
+Isabella Court	b	29.7365	-95.3808
+Isbell House	b	29.7826	-95.3981
+J. A. Folger and Company Plant	b	29.7468	-95.3162
+J. H. Clare House	b	29.7884	-95.3944
+J. J. Carroll House	b	29.7439	-95.3841
+James A. Dawson House	b	29.7431	-95.3859
+James Bute Company Warehouse	b	29.7678	-95.3542
+James L. Autry House	b	29.7429	-95.3825
+James L. Jensen House	b	29.7841	-95.3943
+James V. Meek House	b	29.7397	-95.3858
+James and Jessie West Mansion	b	29.5605	-95.0747
+Jay L. Durham House	b	29.7882	-95.3865
+Jefferson Davis Hospital	b	29.7696	-95.3687
+John H. Shoaf House	b	29.805	-95.3942
+John M. Dorrance House	b	29.7429	-95.3828
+John M. and Lottie D. Moore House	b	29.5812	-95.7612
+John Milroy House	b	29.7911	-95.3972
+John W. Anderson House	b	29.7839	-95.393
+John W. Parker House	b	29.7439	-95.382
+Jones House	b	29.791	-95.4002
+Jones-Hunt House	b	29.7438	-95.3857
+Joseph Ogle House	b	29.78	-95.3959
+Joseph R. and Mary M. Stevenson House	b	29.7414	-95.3891
+Judson L. Taylor House	b	29.7438	-95.3852
+Julia Ideson Building	b	29.7589	-95.3691
+Keller House	b	29.7978	-95.3978
+Kellum-Noble House	b	29.7589	-95.3723
+Kennedy Bakery	b	29.7631	-95.3617
+Kleinhaus House	b	29.7855	-95.3992
+Knapp Building (1940)	b	29.7699	-95.3721
+Knittel House	b	29.7999	-95.4029
+Kress Building	b	29.7589	-95.3629
+Kronenberger House	b	29.8096	-95.4051
+Lamar, Calder House	b	29.5803	-95.7572
+Leonard W. Macatee House	b	29.7927	-95.3868
+Lewis Apartment Building	b	29.7456	-95.3791
+Link, Lee House	b	29.7381	-95.3915
+Logue House	b	29.7291	-95.3922
+Lucie Wray and Anderson Todd House	b	29.7244	-95.3953
+Lula J. Doughty House	b	29.7934	-95.3993
+Lund House	b	29.7797	-95.3952
+Mansfield House	b	29.802	-95.3965
+Marguerite Meachum & John S. Mellinger House	b	29.7529	-95.4331
+Maria Boswell Flake Home for Old Women	b	29.7386	-95.3779
+Marshall W. Kennedy House	b	29.7915	-95.3961
+McDonald House	b	29.8018	-95.403
+McKee Street Bridge	t	29.7662	-95.3521
+Mechanical Laboratory and Power House	b	29.7208	-95.4
+Medical Towers	b	29.7097	-95.4016
+Meitzen House	b	29.7753	-95.3965
+Melrose Building	b	29.757	-95.3627
+Merchants and Manufacturers Building	b	29.7661	-95.3592
+Methodist Church of Richmond	b	29.5824	-95.7619
+Miller House	b	29.7939	-95.3994
+Milroy House	b	29.7909	-95.3976
+Milroy-Muller House	b	29.8	-95.3964
+Moncrief-Lenoir Manufacturing Company	b	29.7727	-95.3476
+Morris and Mary Johnson House	b	29.7753	-95.3997
+Morton Brothers Grocery	b	29.7872	-95.4014
+Moses A. Clanton House	b	29.7901	-95.3944
+Mulcahy House	b	29.7901	-95.3962
+National Biscuit Company Building	b	29.7603	-95.3524
+Ned A. and Linda S. Eppes House	b	29.725	-95.3974
+Old Brazoria County Courthouse	b	29.1691	-95.4314
+Old Houston National Bank	b	29.763	-95.3605
+Oriental Textile Mill	b	29.8059	-95.4085
+Oscar Lindsay House	b	29.8175	-95.393
+Otto H. Baring House	b	29.7899	-95.4008
+Otto House	b	29.7862	-95.4012
+Palace Hotel	b	29.7625	-95.3568
+Palapa Table for James Richard Marmion	o	29.0441	-95.6477
+Pasadena Post Office	b	29.7123	-95.2108
+Paul Building	b	29.7609	-95.3608
+Pecan Grove Plantation House	b	29.9314	-95.927
+Perry-Swilley House	b	29.7909	-95.3983
+Petroleum Building	b	29.7577	-95.3595
+Pomeroy Homestead	b	29.7122	-95.2101
+Rice Hotel	b	29.7607	-95.3629
+River Oaks Theatre	b	29.7527	-95.4092
+Rothko Chapel	b	29.7377	-95.3963
+Roy and Margaret Farrar House	b	29.7449	-95.388
+Sabine Street Bridge over Buffalo Bayou	t	29.7628	-95.3756
+Sam Houston Hotel	b	29.762	-95.3605
+Samuel H. Webber House	b	29.7782	-95.398
+San Jacinto Senior High School	b	29.7392	-95.3768
+San Jacinto Street Bridge over Buffalo Bayou	t	29.7649	-95.3578
+San Jacinto Warehouse	b	29.7692	-95.3565
+Saturn V Launch Vehicle	t	29.5575	-95.0891
+Scanlan Building	b	29.7612	-95.3614
+Schlesser-Burrows House	b	29.7907	-95.3968
+Schlumberger Well Surveying Corporation Building	b	29.7432	-95.3534
+Sears, Roebuck and Company Warehouse and Service Center	b	29.6989	-95.3253
+Sessums, James House	b	29.7753	-95.3995
+Sheridan Apartments	b	29.7462	-95.3758
+Sills Building	b	29.7444	-95.3158
+Simon and Mamie Minchen House	b	29.7294	-95.4043
+South Texas National Bank	b	29.7625	-95.3603
+Southwestern Bell Capitol Main Office	b	29.7585	-95.3615
+St. Elizabeth's Hospital	b	29.7758	-95.3244
+St. Mark’s Methodist Church	b	29.7902	-95.3778
+St. Paul's Methodist Episcopal Church	b	29.7259	-95.3888
+Star Engraving Company Building	b	29.7604	-95.389
+State National Bank Building	b	29.7614	-95.3618
+Sterling Myer House	b	29.7439	-95.3823
+Sterling-Berry House	b	29.7325	-95.392
+Stowers Building	b	29.7575	-95.3636
+Stringfellow Orchards	b	29.3517	-95.0173
+Sweeney, Coombs & Fredericks Building	b	29.7621	-95.3609
+Swift & Company Packing Plant	b	29.7828	-95.4055
+Sylvan Beach Pavilion	b	29.6531	-95.0109
+Telephone Road Bridge over Brays Bayou	t	29.7104	-95.3135
+Temple Beth Israel	b	29.737	-95.3753
+Texas State Hotel	b	29.7581	-95.363
+The Astrodome	b	29.687	-95.4081
+The Orange Show	b	29.7177	-95.3243
+Thomas B. Reed House	b	29.7883	-95.4004
+Thomas J. Donoghue House	b	29.7429	-95.3848
+Trinity Church	b	29.7397	-95.3778
+U.S. Customhouse	b	29.7574	-95.3613
+Union Station	b	29.7573	-95.3566
+Union Transfer and Storage Building	b	29.7703	-95.3572
+Upchurch House	b	29.796	-95.3954
+Varner-Hogg Plantation	b	29.1642	-95.6406
+W. L. Foley Building	b	29.7632	-95.3615
+W. T., Jr. Carter House	b	29.7439	-95.3843
+Walker House	b	29.6211	-95.0041
+Ward House	b	29.8007	-95.4012
+Washburn Tunnel	t	29.7191	-95.2119
+Webber House	b	29.7909	-95.3983
+Wilkins House	b	29.7994	-95.4036
+William F. Fluegel House	b	29.7955	-95.4037
+William L. Clayton Summer House	b	29.7791	-95.4297
+William Mackey House	b	29.8108	-95.3951
+William R. Nash House	b	29.741	-95.3846
+Williams-Brueder House	b	29.8016	-95.4004
+Wilson House	b	29.7929	-95.3952
+Wimberly House	b	29.7748	-95.3964
+Wisnoski House	b	29.7999	-95.3936
+Woodard House	b	29.7847	-95.4008
+Woodlawn Garden of Memories Cemetery	s	29.789	-95.4784
+Woodward House	b	29.8001	-95.3985
+Yale Street Bridge over White Oak Bayou	t	29.7778	-95.3989

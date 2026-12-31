@@ -1,0 +1,73 @@
+Mount Washington Hotel	B	44.2578	-71.4397
+Abenaki Indian Shop and Camp	d	44.0745	-71.136
+Darling Estate Historic District	d	44.5875	-71.968
+Guildhall Village Historic District	d	44.566	-71.5629
+Island Pond Historic District	d	44.8132	-71.8839
+Jackson Falls National Register Historic District	d	44.1484	-71.1805
+Judge David Hibbard Homestead	d	44.4528	-71.8903
+Maidstone State Park	d	44.6426	-71.6466
+Martin Homestead	d	44.7723	-71.5957
+Mountain View House	d	44.3993	-71.5881
+North Conway Depot and Railroad Yard	d	44.0517	-71.1285
+The Balsams	d	44.8698	-71.3066
+Waumbek Cottages Historic District	d	44.4175	-71.4683
+Weeks State Park	d	44.4538	-71.5698
+West View Farm	d	44.4029	-71.992
+Abbie Greenleaf Library	b	44.2277	-71.7435
+Bartlett Roundhouse	b	44.0767	-71.2873
+Bath Covered Bridge	t	44.1669	-71.9669
+Benjamin Aldrich Homestead	b	44.9281	-71.4786
+Bennett Bridge	t	44.9179	-71.0387
+Bloomfield, Nulhegan River Route 102 Bridge	t	44.7527	-71.6462
+Brick Store	b	44.1668	-71.9663
+Brickett Place	b	44.2674	-71.0046
+Burklyn Hall	b	44.5851	-71.9635
+Burrington Covered Bridge	t	44.5538	-71.9695
+Burt, Cheney Farm	b	44.2928	-71.7572
+Columbia Covered Bridge	t	44.8535	-71.5508
+Congregational Church	b	44.4779	-71.1711
+Crawford Depot	b	44.2151	-71.4074
+Dow Academy	b	44.2257	-71.7476
+Eagle Mountain House	b	44.1567	-71.1859
+Eastern Slope Inn	b	44.0544	-71.1298
+Edward H. Lane House	b	44.3051	-71.7669
+Fabyan Guard Station	b	44.2676	-71.4739
+Felsengarten	b	44.256	-71.7053
+Frost Place	b	44.2129	-71.7569
+Garland Mill	b	44.4734	-71.4801
+George E. Burgess School-Notre Dame High School	b	44.4748	-71.1746
+George Washington Noyes House	b	44.3887	-71.1713
+Goodall-Woods Law Office	b	44.1766	-71.944
+Holy Resurrection Orthodox Church	b	44.4683	-71.1913
+J. S. Sweeney Store, Barn, Livery and Hall	b	44.8378	-71.9897
+Jacobs Stand	b	44.9958	-71.5394
+Jeremiah Hutchins Tavern	b	44.1781	-71.9438
+Lee Farm	b	44.4224	-71.9503
+Lisbon Inn	b	44.2132	-71.9123
+Littleton Community House & Annex	b	44.3074	-71.7746
+Littleton Town Building	b	44.3059	-71.77
+Lovett's by Lafayette Brook	b	44.2046	-71.7231
+Lower Waterford Congregational Church	b	44.3545	-71.9075
+Meadow Bridge	t	44.4016	-71.0632
+Mount Orne Covered Bridge	t	44.4607	-71.6528
+Mt. Jasper Lithic Source	s	44.4864	-71.1935
+Nansen Ski Jump	t	44.5335	-71.1712
+North Conway 5 and 10 Cent Store	b	44.0528	-71.1272
+Philbrook Farm Inn	b	44.4044	-71.0517
+Riverside	b	44.5131	-71.9939
+Rocks Estate	b	44.272	-71.733
+St. Anne Church	b	44.4729	-71.1776
+Stark Covered Bridge	t	44.601	-71.4079
+Stark Union Church	b	44.6012	-71.4078
+Swiftwater Covered Bridge	t	44.1343	-71.9509
+Thayer's Hotel	b	44.3066	-71.774
+Tip-Top House	b	44.2707	-71.3034
+Toll House	b	44.5941	-71.9028
+US Post Office and Courthouse, Littleton Main	b	44.3074	-71.7807
+US Post Office, Lancaster Main	b	44.4876	-71.5768
+Union Meeting House	b	44.6223	-71.9481
+Upton Grange No. 404 (Former)	b	44.6946	-71.0115
+Wallace Farm	b	44.8673	-71.5292
+Weeks Estate	b	44.4515	-71.5703
+Wilder, Holton House	b	44.5031	-71.5776
+William Dennis Weeks Memorial Library	b	44.4909	-71.5706

@@ -1,0 +1,3 @@
+Abbott Ranch Headquarters	d	42.0038	-101.7688
+Hooker County Courthouse	d	42.0426	-101.0457
+Hotel DeFair	b	42.0008	-101.7624

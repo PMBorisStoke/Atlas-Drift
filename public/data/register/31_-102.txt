@@ -1,0 +1,8 @@
+North Side Historic District	d	31.7695	-101.6305
+Gatewood-Shelton Gin	b	31.7642	-101.6285
+Glasscock County Courthouse and Jail	b	31.8653	-101.4808
+Howard House	b	31.77	-101.6264
+John H. Reagan Monument	o	31.7667	-101.6259
+Old Reagan County Courthouse	b	31.4065	-101.5659
+Palestine Carnegie Library	b	31.7633	-101.6344
+William and Caroline Broyles House	b	31.7481	-101.6294

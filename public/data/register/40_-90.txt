@@ -1,0 +1,75 @@
+Farm Creek Section	S	40.6776	-89.4902
+Delavan Commercial Historic District	d	40.3725	-89.5474
+Downtown Peoria Historic District	d	40.6927	-89.5919
+Eureka College Campus Historic District	d	40.716	-89.2684
+Grand View Drive	d	40.7429	-89.5616
+Illinois Waterway Project Office	d	40.7045	-89.5662
+Lincoln Courthouse Square Historic District	d	40.1473	-89.3629
+Peoria Lock and Dam Historic District	d	40.6323	-89.6262
+Peoria Mineral Springs	d	40.6958	-89.605
+Peoria State Hospital	d	40.6367	-89.6603
+Peoria Warehouse Historic District	d	40.6834	-89.6003
+Petersburg Historic District	d	40.0092	-89.8543
+Springdale Cemetery	d	40.7241	-89.5681
+West Bluff Historic District	d	40.6987	-89.6114
+Allen Chapel African Methodist Episcopal Church	b	40.1467	-89.3594
+Allentown Union Hall	b	40.555	-89.409
+Atlanta Public Library	b	40.2536	-89.2339
+Ayer Public Library	b	40.3744	-89.5469
+Carl Herget Mansion	b	40.5646	-89.6465
+Cemetery Road Bridge	t	40.6975	-89.4116
+Central National Park Building	b	40.691	-89.589
+Christ Church of Lower Kickapoo	b	40.7071	-89.7167
+Cumberland Presbyterian Church	b	40.6926	-89.5963
+Dement, Zinser House	b	40.7065	-89.4073
+Denhart Bank Building	b	40.7057	-89.4068
+Downey Building	b	40.2603	-89.2315
+El Paso Public Library	b	40.7396	-89.0185
+Eureka College Administration and Chapel	b	40.7142	-89.2694
+Grand Army of the Republic Memorial Hall	b	40.6945	-89.5893
+Hiram Palmer House	b	40.6982	-89.9941
+Hoblit House	b	40.154	-89.3646
+Illinois Traction System Mackinaw Depot	b	40.5393	-89.3599
+International Harvester Building	b	40.6816	-89.604
+J. H. Hawes Elevator	t	40.2609	-89.2339
+John C. Proctor Recreation Center	b	40.6855	-89.6163
+Joseph Schertz House	b	40.7787	-89.4099
+Jubilee College	b	40.8279	-89.7772
+Judge Flanagan Residence	b	40.704	-89.5855
+Judge Jacob Gale House	b	40.6963	-89.5856
+Kickapoo Building	b	40.6986	-89.5944
+Lincoln Branch Peoria Public Library	b	40.6806	-89.6143
+Lincoln Public Library	b	40.1474	-89.3613
+Madison Theatre	b	40.6942	-89.5916
+Marquette Apartments	b	40.6957	-89.5942
+Metamora Courthouse	b	40.7918	-89.3625
+Mount Pulaski Courthouse	b	40.0095	-89.2862
+Nathan C. Ricker House	b	40.0896	-89.5188
+North Eighth Street Plaza	b	40.5813	-89.6408
+North Sangamon United Presbyterian Church	b	40.0041	-89.7232
+Peace and Harvest	o	40.6932	-89.5892
+Pekin Federal Building	b	40.5689	-89.6485
+Peoria Automobile Club	b	40.9034	-89.49
+Peoria City Hall	b	40.6924	-89.5927
+Peoria Illinois Central Railroad and Toledo and Western Railroad Freight House	b	40.738	-89.0156
+Peoria Waterworks	b	40.7247	-89.5523
+Peoria Women's Club	b	40.7008	-89.5832
+Pere Marquette Hotel	b	40.6938	-89.5919
+Petersburg Historic District	b	40.0115	-89.8481
+Pettingill-Morron House	b	40.6942	-89.6116
+Pleasant Grove School	b	40.6783	-89.8455
+Robinson, Bonnett Inn	b	40.0754	-89.9886
+Rock Island Depot and Freight House	b	40.6883	-89.5891
+St. Louis, Peoria and Northern Railroad Depot	b	40.5697	-89.6306
+Stephan A. Foley House	b	40.1522	-89.3648
+Stevenson, Adlai E., I, House	b	40.7891	-89.3638
+Tazewell County Courthouse	b	40.5692	-89.6478
+The Pioneers	o	40.7793	-89.9728
+Theodore H. O. Mattfeldt House	b	40.0083	-89.2869
+Third St. Bridge	t	40.3735	-89.5444
+U.S. Post Office and Courthouse	b	40.6965	-89.5915
+University Hall	b	40.1567	-89.3593
+Waltmire Bridge	t	40.451	-89.5042
+Washington C. Wear House	b	40.9154	-89.7648
+YWCA Building	b	40.6944	-89.5881
+Zion Episcopal Church	b	40.8382	-89.8824

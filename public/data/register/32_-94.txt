@@ -1,0 +1,140 @@
+Shreveport Municipal Memorial Auditorium	B	32.508	-93.7529
+Shreveport Water Works Company, Pump Station	B	32.5174	-93.7571
+Dog Trot	d	32.26	-93.0527
+Downtown Minden Historic District	d	32.616	-93.2857
+Fairfield Historic District	d	32.488	-93.7512
+Grand Cane Historic District	d	32.0838	-93.81
+Highland Historic District	d	32.4983	-93.7423
+Highland Historic District	d	32.4934	-93.7408
+Mansfield Historic District	d	32.0391	-93.7108
+Minden Historic District	d	32.6216	-93.2808
+Oakland Cemetery	d	32.5085	-93.7546
+Shreveport Commercial Historic District	d	32.5121	-93.7495
+Shreveport Commercial Historic District	d	32.5137	-93.7485
+Shreveport Commercial Historic District	d	32.5129	-93.7495
+St. Paul's Bottoms	d	32.5093	-93.7564
+Texas Avenue Buildings	d	32.5084	-93.7523
+A. C. Steere Elementary School	b	32.4668	-93.7216
+Allen House	b	32.1594	-93.8905
+Antioch Baptist Church	b	32.5038	-93.7536
+B'Nai Zion Temple	b	32.5085	-93.7505
+Bank of Grand Cane	b	32.0855	-93.8108
+Bank of Minden	b	32.6154	-93.2873
+Bank of Webster	b	32.616	-93.2863
+Barksdale Air Force Base, Bachelor Officers' Garage	b	32.5047	-93.6806
+Barret Elementary School	b	32.4866	-93.7528
+Bethune Junior-Senior High School	b	32.4637	-93.8127
+Booker T. Washington High School	b	32.505	-93.7739
+Bossier City Municipal Building	b	32.5155	-93.7305
+Bossier High School	b	32.5194	-93.7295
+Bossier High School	b	32.5222	-93.7365
+Bryan House	b	32.4703	-93.4262
+Buena Vista	b	32.2332	-93.7925
+C. E. Byrd High School	b	32.4804	-93.7456
+Caddo Lake Bridge	t	32.6963	-93.9582
+Caddo Parish Confederate Monument	o	32.5143	-93.7502
+Capers-McKenzie House	b	32.7963	-93.0578
+Cashpoint Plantation House	b	32.3784	-93.5836
+Caspiana House	b	32.4373	-93.7078
+Central Fire Station	b	32.5087	-93.7509
+Central High School	b	32.5005	-93.7643
+Central Railroad Station	b	32.5089	-93.7454
+Claiborne Parish Courthouse	b	32.7913	-93.0552
+Col. Robert H. Lindsay House	b	32.483	-93.7295
+Colbert House	b	32.5004	-93.0494
+Community Rosenwald School	b	32.1089	-93.7131
+Coushatta Bank Building	b	32.0086	-93.3513
+Cross Lake Pumping and Filtration Plant	b	32.506	-93.7921
+Crystal Grocery	b	32.5034	-93.7505
+Davidson House	b	32.4946	-93.7429
+DeSoto Parish Courthouse	b	32.0398	-93.71
+Dodd College President's Home	b	32.4686	-93.7427
+Down House	b	32.5013	-93.0449
+Dr. John W. Todd House	b	32.7901	-93.0472
+Drake House	b	32.6197	-93.2809
+Dunn House	b	32.443	-93.9757
+Fair Park High School	b	32.4794	-93.7909
+Fairfield Historic District	b	32.488	-93.7512
+First Presbyterian Church	b	32.4987	-93.7494
+Fitzgerald House	b	32.6197	-93.2845
+Flesch House	b	32.4526	-93.7383
+Flournoy, Wise House	b	32.4416	-93.9772
+Fuller House	b	32.6177	-93.2877
+Gas Station (Pan Am)	b	32.7908	-93.0557
+Germantown	s	32.7	-93.2306
+Grand Cane United Methodist Church	b	32.081	-93.8092
+Hodges House	b	32.8209	-93.4251
+Holy Trinity Catholic Church	b	32.5144	-93.751
+Huey P. Long House	b	32.4799	-93.7362
+Hughes House	b	32.694	-93.7397
+J. W. Burnham House	b	32.9492	-93.0799
+Jacobs, Walter B.	b	32.4526	-93.7348
+Jefferson Hotel	b	32.5083	-93.7481
+Jones House	b	32.504	-93.0502
+Kansas City Southern Depot	b	32.8718	-93.9855
+Kansas City Southern Railroad Bridge, Cross Bayou	t	32.5197	-93.7506
+Keachi Baptist Church	b	32.1885	-93.9095
+Keachi Presbyterian Church	b	32.1882	-93.903
+Keachi Store	b	32.1887	-93.9057
+Keachi United Methodist Church	b	32.1891	-93.9035
+Kings Highway Christian Church	b	32.4816	-93.7464
+Lakeside Municipal Golf Course	s	32.5058	-93.7781
+Lewis House	b	32.4979	-93.7442
+Liberty Lodge No. 123, F & A M	b	32.1878	-93.9061
+Line Avenue School	b	32.4943	-93.7469
+Longstreet Rosenwald School	b	32.11	-93.9474
+Louisiana State Exhibit Building	b	32.4801	-93.7852
+Mansfield Battle Park	s	32.0118	-93.6529
+Mason House	b	32.4771	-93.7181
+Masonic Temple	b	32.4943	-93.7417
+McDonald House	b	32.6206	-93.2839
+Miller Farmstead	b	32.6474	-93.2219
+Miller House	b	32.6132	-93.2879
+Mooringsport Masonic Lodge	b	32.6923	-93.9604
+Mooringsport School	b	32.6874	-93.9606
+Mount Lebanon Baptist Church	b	32.5022	-93.0518
+Mundy-McFarland House	b	32.037	-93.7029
+Myrtle Hill Plantation House	b	32.1638	-93.7781
+O'Bier House	b	32.6999	-93.2306
+Ogilvie Hardware Company Building	b	32.5091	-93.7422
+Oil City School	b	32.7486	-93.9703
+Old Commercial National Bank Building	b	32.5144	-93.747
+Old Galilee Baptist Church	b	32.5094	-93.7563
+Petroleum Tower	b	32.5141	-93.7495
+Prude House	b	32.1488	-93.9238
+Roseneath	b	32.1738	-93.7655
+Samuel Wiener House	b	32.4676	-93.7427
+Scottish Rite Cathedral	b	32.5086	-93.7491
+Shadow House	b	32.5608	-93.2484
+Shreveport Fire Station #8	b	32.4803	-93.7815
+Shreveport Municipal Building	b	32.5102	-93.7487
+Shreveport Woman's Department Club Building	b	32.4964	-93.7464
+Simon Herold House	b	32.4651	-93.7494
+South Highlands Fire Station	b	32.4647	-93.7457
+Spell House	b	32.1782	-93.9145
+St. Mark's Episcopal Church	b	32.5067	-93.7512
+Stage Coach Inn	b	32.5031	-93.0465
+Star Cemetery	s	32.4907	-93.7693
+Strand Theatre	b	32.5104	-93.7499
+Swearingen House	b	32.1893	-93.8926
+Sylvan Retreat	b	32.5494	-93.0546
+Tally's Bank	b	32.5144	-93.7465
+Taylor Wholesale Grocers and Cotton Factors Warehouse, Lee Hardware Building	b	32.5122	-93.7465
+The Fairfield Building	b	32.4967	-93.7528
+The Oaks	b	32.183	-93.9384
+Thomas House	b	32.0727	-93.1811
+Thomas Scott House	b	32.181	-93.7586
+Thrasher House	b	32.4319	-93.702
+Thurmond House	b	32.5056	-93.0491
+Trees City Office and Bank Building	b	32.7411	-93.9704
+Trosper House	b	32.4412	-93.9767
+U. S. Post Office	b	32.0346	-93.7088
+U.S. Post Office and Courthouse	b	32.5134	-93.7497
+Union Church	b	32.4776	-93.3231
+Watkins House	b	32.6195	-93.2876
+Wayside Inn	b	32.5045	-93.0502
+Webster Parish Library Building	b	32.6129	-93.2805
+Wile House	b	32.4764	-93.743
+Wray-Dickinson Building	b	32.5156	-93.7414
+YMCA, Downtown Branch	b	32.5126	-93.7513
+Yellow Pine School	b	32.4829	-93.3152

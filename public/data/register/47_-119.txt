@@ -1,0 +1,12 @@
+Fort Spokane Military Reserve	d	47.9147	-118.3051
+Ritzville Historic District	d	47.127	-118.3804
+Adams County Courthouse	b	47.1275	-118.3827
+Almira Hotel	b	47.7128	-118.9421
+Dr. Frank R. Burroughs House	b	47.1245	-118.3841
+Grand Coulee Bridge	t	47.9654	-118.9825
+Harrington Bank Block and Opera House	b	47.4801	-118.2547
+Lincoln Hotel	b	47.4791	-118.255
+Nelson H. Greene House	b	47.1228	-118.3761
+Ritzville Carnegie Library	b	47.1256	-118.3828
+Ritzville High School	b	47.1235	-118.3719
+Spokane River Bridge at Fort Spokane	t	47.9081	-118.3174

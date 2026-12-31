@@ -1,0 +1,14 @@
+Island of Happy Days	d	45.6111	-91.5878
+Chicago, St. Paul, Minneapolis and Omaha Railroad Passsenger Station	b	45.5057	-91.7389
+Colfax Municipal Building	b	45.0007	-91.7279
+Cornell Pulpwood Stacker	t	45.1748	-91.1548
+Edward N. and Mary T. Stebbins House	b	45.4012	-91.8556
+Flambeau Mission Church	b	45.3022	-91.1987
+Franklin School	b	45.4877	-91.7326
+George V. Siegner House	b	45.8285	-91.8936
+Hall-Raynor Stopping Place	b	45.7997	-91.117
+Mrs. Richard Polson House	b	45.8387	-91.8753
+Ojibwa Courier Press Building	b	45.7973	-91.1156
+State Bank of Ladysmith	b	45.4644	-91.1024
+Z. C. B. J. Hall	b	45.0386	-91.1463
+ZCBJ Hall	b	45.6078	-91.779

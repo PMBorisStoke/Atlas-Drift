@@ -1,0 +1,51 @@
+Fort Sill	D	34.671	-98.3883
+Grandfield Downtown Historic District	d	34.2308	-98.683
+Henry Post Air Field	d	34.645	-98.3969
+Holy City of the Wichitas Historic District	d	34.7427	-98.592
+Sunset-Vogue-Blue Ribbon Apartments Historic District	d	34.6338	-98.4276
+Amphlett Brothers Drug and Jewelry Store	b	34.8932	-98.3656
+Apache State Bank	b	34.8932	-98.3661
+Arrastra Site	s	34.7617	-98.5759
+Balloon Hanger at Henry Post Army Airfield	b	34.6504	-98.3952
+Blockhouse on Signal Mountain	b	34.6744	-98.4906
+Boulder Cabin	b	34.7018	-98.6754
+Buffalo Lodge	b	34.7333	-98.7108
+Building 309, Fort Sill Indian School	b	34.6195	-98.3849
+Carnegie Library	b	34.6068	-98.3948
+Central Fire Station	b	34.6043	-98.398
+Chiefs Knoll	s	34.6695	-98.3953
+Comanche Indian Mission Cemetery	s	34.6445	-98.3931
+Cotton County Courthouse	b	34.3608	-98.3076
+Douglass School	b	34.6096	-98.3852
+Federal Building and US Courthouse	b	34.6032	-98.3948
+Ferguson House	b	34.7169	-98.6059
+First Christian Church	b	34.6045	-98.3988
+First Presbyterian Church	b	34.165	-98.0023
+First Presbyterian Church of Lawton	b	34.6037	-98.3998
+First State Bank of Indiahoma	b	34.6196	-98.7521
+First United Methodist Church	b	34.3597	-98.3076
+General Officers Quarters	b	34.6785	-98.3954
+Humphreys Drugstore Building	b	34.2311	-98.6831
+Indian Cemeteries	s	34.7048	-98.3691
+Ingram House	b	34.7229	-98.6027
+Irving Baptist Church	b	34.0433	-98.0531
+Jefferson County Courthouse	b	34.1657	-98.0013
+Joyce House	b	34.671	-98.9984
+Lawton High School	b	34.6059	-98.4007
+Lawton National Guard Armory	b	34.6226	-98.3977
+Mahoney-Clark House	b	34.6094	-98.3964
+Manitou Jail	b	34.5087	-98.9827
+Mattie Beal House	b	34.5956	-98.3951
+Medicine Bluffs	s	34.6854	-98.4203
+Medicine Park Hotel and Annex	b	34.7282	-98.5017
+Meers Mining Camp	b	34.7826	-98.5795
+Methodist Episcopal Church, South	b	34.6039	-98.3988
+Old Tower Two	t	34.6734	-98.447
+Penateka	b	34.7814	-98.3673
+Quanah Parker Star House	b	34.6284	-98.6431
+Rock Island Depot	b	34.2308	-98.6792
+Sr. James Carl and Lucille Johnson Family House	b	34.6093	-98.384
+State Highway 79 Bridge at the Red River	t	34.133	-98.091
+Tillman County Bank of Grandfield	b	34.2306	-98.6846
+Walters Rock Island Depot	b	34.3546	-98.3117
+William and Mabel Donahoo Hubbard House	b	34.2275	-98.6798

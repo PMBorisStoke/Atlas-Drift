@@ -1,0 +1,70 @@
+Hillside Historic District	d	46.6629	-122.9636
+Lake Sacajawea Park	d	46.1396	-122.9481
+Longview Civic Center Historic District	d	46.1396	-122.9395
+Millersylvania State Park	d	46.9225	-122.9107
+Pennsylvania Avenue, West Side Historic District	d	46.6656	-122.9765
+Tenino Downtown Historic District	d	46.8571	-122.8534
+Adam Catlin House	b	46.1468	-122.9165
+Ashford House	b	46.7599	-122.025
+Ben Olsen House	b	46.3965	-122.9557
+Berwind, Purcell House	b	46.1824	-122.9688
+Big Four Furniture Building	b	46.1381	-122.9329
+Black Lake School	b	46.994	-122.9878
+Burlington Northern Depot	b	46.6714	-122.9725
+Cascade School	b	46.6591	-122.9633
+Centralia Union Depot	b	46.7177	-122.9535
+Chehalis Downtown Historic District	b	46.6657	-122.9705
+Columbia Theater	b	46.1406	-122.9325
+Colvin House	b	46.8314	-122.8911
+Eagle's Hall	b	46.7175	-122.9542
+Elbe Evangelical Lutheran Church	b	46.7644	-122.1955
+First Christian Church	b	46.1312	-122.947
+George E. Birge House	b	46.7236	-122.9567
+George F. Moeck House	b	46.0919	-122.9452
+Grace Evangelical Church of Vader	b	46.4021	-122.9558
+Hubbard Bungalow	b	46.7249	-122.9622
+J. D. Tennant House	b	46.1515	-122.9928
+John Galbraith House	b	46.864	-122.2646
+John R. Jackson House	b	46.5421	-122.8216
+Johnson House	b	46.7979	-122.4465
+Joseph Borst House	b	46.72	-122.9832
+L. N. Rice House	b	46.9092	-122.5734
+Lackamas School	b	46.8509	-122.4869
+Laughlin Round Barn	b	46.3402	-122.9246
+Lawetlat'la	s	46.2083	-122.1802
+Lewis County Courthouse	b	46.6618	-122.9697
+Longview Bridge	t	46.1131	-122.954
+Longview Community Church	b	46.134	-122.9497
+Longview Community Church, Saint Helen's Addition	b	46.1243	-122.9601
+Longview Community Store	b	46.1244	-122.9526
+Longview Women's Clubhouse	b	46.1324	-122.9474
+Mills Building	b	46.1364	-122.9346
+Mineral Log Lodge	b	46.722	-122.1823
+Nat Smith House	b	46.1465	-122.9167
+O. B. McFadden House	b	46.6578	-122.9663
+O. K. Palmer House	b	46.6673	-122.9764
+Olympic Club Saloon	b	46.7168	-122.9528
+Pacific Telephone and Telegraph Building	b	46.1407	-122.9336
+Pounder Building	b	46.1359	-122.9349
+Rainier School	b	46.8884	-122.6884
+Robert Alexander Long High School	b	46.1411	-122.955
+Salsich Lumber Company Superintendent's House	b	46.9297	-122.5628
+Schumann Building	b	46.1362	-122.934
+Scout Lodge	b	46.6628	-122.9607
+Seatco Prison Site	s	46.7929	-122.8709
+Sevier and Weed Building	b	46.1366	-122.9326
+St. Helens Hotel	b	46.6647	-122.9686
+Tenino Depot	b	46.853	-122.8605
+Tenino Stone Company Quarry	s	46.8543	-122.853
+The Sentinel	o	46.7161	-122.9565
+Ticknor School	b	46.8031	-122.8131
+Tyni Building	b	46.1345	-122.9351
+US Post Office, Centralia Main	b	46.7154	-122.9569
+US Post Office, Chehalis Main	b	46.6629	-122.9675
+US Post Office, Kelso Main	b	46.1453	-122.9098
+US Post Office, Longview Main	b	46.138	-122.939
+Union Cemetery, Pioneer Calvary Cemetery	s	46.9954	-122.9223
+Washington Gas and Electric Building	b	46.1382	-122.9349
+Wesley Everest Gravesite	s	46.7361	-122.982
+Willard Building	b	46.1384	-122.9325
+Woodbine Cemetery, Green Mountain Cemetery	s	46.0989	-122.9977

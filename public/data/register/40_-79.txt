@@ -1,0 +1,146 @@
+Allegheny Portage Railroad National Historic Site	D	40.412	-78.6414
+Blacksmith Shop	B	40.3409	-78.9059
+Espy House	B	40.0194	-78.5029
+Horseshoe Curve	T	40.4973	-78.485
+Leap-the-Dips	T	40.4709	-78.3964
+Pulpit Rocks	S	40.5169	-78.0464
+Staple Bend Tunnel	T	40.3588	-78.8552
+Barree Forge and Furnace	d	40.5888	-78.1007
+Bedford Historic District	d	40.0184	-78.4963
+Berwind, White Mine 40 Historic District	d	40.2549	-78.8395
+Black Moshannon State Park Day Use District	d	40.9162	-78.0611
+Black Moshannon State Park Family Cabin District	d	40.9139	-78.0622
+Black Moshannon State Park Maintenance District	d	40.9209	-78.073
+Broad Avenue Historic District	d	40.5026	-78.4124
+Cairnbrook Historic District	d	40.1229	-78.8154
+Cambria City Historic District	d	40.3415	-78.9301
+Coalport Historic District	d	40.7484	-78.5352
+Colver Historic District	d	40.547	-78.8018
+Commodore Historic District	d	40.7142	-78.9441
+Downtown Altoona Historic District	d	40.5164	-78.4037
+Downtown Altoona Historic District	d	40.5194	-78.4001
+Downtown Johnstown Historic District	d	40.3257	-78.9188
+Dutch Corner Historic Agricultural District	d	40.0809	-78.4761
+Ebensburg Historic District	d	40.4885	-78.728
+Etna Furnace	d	40.5263	-78.1871
+Etna Furnace	d	40.5274	-78.1844
+Etna Furnace	d	40.5232	-78.1758
+Everett Historic District	d	40.0153	-78.3722
+Hollidaysburg Historic District	d	40.4302	-78.391
+Huntingdon Borough Historic District	d	40.4868	-78.0114
+Huntingdon Furnace	d	40.6581	-78.1169
+Johnstown Flood National Memorial	d	40.3419	-78.7724
+Juniata Iron Works	d	40.543	-78.0848
+Knickerbocker Historic District	d	40.487	-78.4134
+Llyswen Historic District	d	40.484	-78.4068
+Marklesburg Historic District	d	40.384	-78.1718
+Matthew Hair Farm	d	40.185	-78.999
+Minersville Historic District	d	40.3449	-78.9308
+Moxham Historic District	d	40.299	-78.9073
+Old Conemaugh Borough Historic District	d	40.3278	-78.9102
+Paradise Furnace	d	40.3111	-78.1257
+Patton Historic District	d	40.6363	-78.6505
+Pennsylvania Railroad District	d	40.6132	-78.1502
+Philipsburg Historic District	d	40.898	-78.215
+Portage Historic District	d	40.3867	-78.6721
+Revloc Historic District	d	40.4917	-78.765
+Roaring Spring Historic District	d	40.3362	-78.3992
+Robertsdale Historic District	d	40.1851	-78.1133
+Schellsburg Historic District	d	40.049	-78.6433
+South Fork Fishing and Hunting Club Historic District	d	40.3381	-78.7732
+Stoystown Historic District	d	40.1029	-78.9548
+Tyrone Borough Historic District	d	40.6735	-78.24
+Warrior Ridge Dam and Hydroelectric Plant	d	40.5399	-78.0338
+Westmont Historic District	d	40.3264	-78.9584
+Williamsburg Historic District	d	40.462	-78.2037
+Windber Historic District	d	40.2381	-78.8341
+Woodvale Historic District	d	40.1679	-78.1383
+A. W. Buck House	b	40.4881	-78.6724
+Abraham Elder Stone House	b	40.7954	-78.0126
+Allegheny Furnace	t	40.4923	-78.4068
+Altoona Armory	b	40.4819	-78.3874
+Baker Bridge	t	40.2863	-78.1213
+Baker Mansion	b	40.4906	-78.408
+Barclay House	b	40.016	-78.5042
+Benjamin F. Jones Cottage	b	40.4576	-78.5913
+Birmingham Bridge	t	40.6489	-78.1989
+Blair County Courthouse	b	40.4303	-78.3924
+Bonnet's Tavern	b	40.0424	-78.5605
+Bridge in Greenwood Township	t	40.9108	-78.6474
+Bridge in Johnstown City	t	40.3269	-78.9272
+Bridge in Portage Township	t	40.4024	-78.6392
+Bridge in Snake Spring Township	t	40.0138	-78.4713
+Bridge in Westover Borough	t	40.7526	-78.6673
+Brumbaugh Homestead	b	40.3932	-78.1413
+Cambria County Courthouse	b	40.4838	-78.7245
+Cambria County Jail	b	40.4865	-78.7259
+Cambria Public Library Building	b	40.3279	-78.9205
+Central Trust Company Buildings	b	40.5188	-78.4012
+Chalybeate Springs Hotel	b	40.0255	-78.4768
+Chestnut Ridge and Schellsburg Union Church and Cemetery	b	40.0491	-78.6555
+Chimney Rocks	s	40.4228	-78.3858
+Christian Miller House	b	40.9428	-78.9743
+Colerain Forges Mansion	b	40.639	-78.0998
+D.S. Keith Junior High School	b	40.5194	-78.409
+Daniel Royer House	b	40.4237	-78.2699
+Defibaugh Tavern	b	40.0262	-78.4525
+Diehls Covered Bridge	t	40.0095	-78.6484
+Dr. Knisley Covered Bridge	t	40.1602	-78.6018
+Eliza Furnace	t	40.4842	-78.9221
+First Cambria AME Zion Church	b	40.3198	-78.9213
+Flight 93 National Memorial	s	40.0513	-78.9053
+Fort Roberdeau	s	40.5826	-78.2735
+George Diehl Homestead	b	40.608	-78.9787
+George Wilson Homestead	b	40.756	-78.0678
+Glessner Bridge	t	40.026	-78.9208
+Grand Army of the Republic Hall	b	40.3262	-78.9185
+Grandview Cemetery	s	40.3124	-78.9249
+Halls Mill Covered Bridge	t	40.1242	-78.317
+Hardman Philips House	b	40.8951	-78.2157
+Heirline Covered Bridge	t	40.0166	-78.5933
+Highland Hall	b	40.4321	-78.392
+Hite House	b	40.1038	-78.9546
+Hogback Bridge	t	40.9736	-78.4904
+Hudson Grist Mill	b	40.2136	-78.0073
+Hugh D. and Martha S. Seeds Farm	b	40.6301	-78.1513
+Irvin-Patchin House	b	40.8163	-78.788
+Jacob Isett House and Store	b	40.6045	-78.2066
+Jaffa Mosque	b	40.507	-78.4094
+Jefferson Theater	b	40.9442	-78.9746
+Johnstown Flood National Memorial	t	40.3418	-78.7797
+Johnstown Inclined Railway	t	40.3258	-78.9268
+Johnstown Masonic Temple	b	40.3046	-78.9127
+Joseph F. and Anna B. Schrot Farm	b	40.9832	-78.4874
+Juniata Woolen Mill and Newry Manor	b	40.0155	-78.4307
+Lake City School	b	40.0554	-78.9262
+Lilly Bridge	t	40.4238	-78.6174
+Lloyd and Henry Warehouse	b	40.4865	-78.0178
+McGees Mills Covered Bridge	t	40.88	-78.7651
+Minersville Coke Ovens	s	40.2171	-78.184
+Mishler Theatre	b	40.5164	-78.4021
+Mount Pleasant Armory	b	40.1407	-78.9617
+Nathan's Department Store	b	40.3253	-78.9187
+New Enterprise Public School	b	40.1715	-78.4075
+New Paris Covered Bridge	t	40.1284	-78.639
+Noble, J. L. School	b	40.5379	-78.3927
+Osterburg Covered Bridge	t	40.177	-78.5414
+Penn Alto Hotel	b	40.5171	-78.4022
+Pennsylvania Furnace Mansion	b	40.7038	-78.0129
+Pennsylvania Railroad Bridge over Shavers Creek	t	40.567	-78.0481
+Pennsylvania Railroad Old Bridge over Standing Stone Creek	t	40.4808	-78.0044
+Philip Noon House	b	40.4847	-78.7244
+Robb Farm	b	40.4877	-78.0929
+Rowland Theater	b	40.8966	-78.2237
+Russell House	b	40.0169	-78.5035
+Ryot Covered Bridge	t	40.1423	-78.6248
+Sen. Joseph O. Clark House	b	40.8169	-78.8265
+Shaffer's Bridge	t	40.2812	-78.9641
+Snooks Covered Bridge	t	40.1693	-78.5797
+Spruce Creek Rod and Gun Club	b	40.6749	-78.0471
+St. John's Evangelical Lutheran Church	b	40.5943	-78.2501
+T. M. Kurtz House	b	40.9431	-78.9726
+The Coffee Pot	b	40.0234	-78.5165
+Trostletown Bridge	t	40.096	-78.9452
+Tyrone Armory	b	40.6697	-78.2399
+Union Church and Burial Ground	b	40.8982	-78.2174
+United States Post Office, Punxsutawney	b	40.9449	-78.9721

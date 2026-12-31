@@ -1,0 +1,9 @@
+Alkabo School	b	48.8662	-103.8872
+Creaser Building	b	48.1464	-103.6215
+Divide County Courthouse	b	48.9153	-103.2944
+James Memorial Library	b	48.1501	-103.6243
+Old Armory	b	48.1476	-103.6198
+Old US Post Office	b	48.1473	-103.6255
+Ray Opera House	b	48.3447	-103.1672
+Travelers Hotel	b	48.8902	-103.009
+Williston High School	b	48.1498	-103.6228

@@ -1,0 +1,117 @@
+Casa Grande	B	37.1787	-121.8349
+Frank Norris Cabin	B	37.053	-121.7272
+Our Lady of Guadalupe Mission Chapel (1953-1960)	B	37.3528	-121.8454
+Our Lady of Guadalupe Mission Chapel (1953-1960)	B	37.3526	-121.8447
+Agnews Insane Asylum	d	37.3945	-121.9536
+Alviso Historic District	d	37.4249	-121.9677
+Black Diamond Mines	d	37.9565	-121.8672
+Fairglen Additions (Unit 1, Unit 2, and Unit 3)	d	37.2813	-121.9053
+Forest Home Farms	d	37.7352	-121.9512
+Gilroy Yamato Hot Springs	d	37.1086	-121.4788
+Hagemann Ranch Historic District	d	37.6817	-121.7976
+Hensley Historic District	d	37.345	-121.8916
+John Steinbeck House	d	37.2323	-121.9998
+Los Gatos Historic Commercial District	d	37.2218	-121.9839
+Messina Orchard	d	37.3772	-121.8505
+Niles Canyon Transcontinental Railroad Historic District	d	37.612	-121.9111
+Panoramic Hill	d	37.8573	-121.1346
+Pomeroy Green	d	37.3463	-121.9859
+Rhoades Ranch	d	37.1638	-121.6318
+San Jose Downtown Historic District	d	37.3363	-121.8883
+Shannon, Williamson Ranch	d	37.9543	-121.7636
+Southern Pacific Depot	d	37.3308	-121.9029
+St. James Square Historic District	d	37.3391	-121.8911
+Andrew J. Landrum House	b	37.3472	-121.9488
+Arthur Monroe Free House	b	37.3421	-121.8764
+Ashworth-Remillard House	b	37.3286	-121.8604
+Bank of Italy	b	37.7354	-121.4254
+Bank of Italy	b	37.6823	-121.7683
+Bank of Tracy	b	37.7369	-121.4258
+Benjamin Holt House	b	37.9603	-121.2855
+Building at 27, 29 Fountain Alley	b	37.3376	-121.914
+California Nursery Co. Guest House	b	37.5793	-121.991
+Campbell Union Grammar School	b	37.2877	-121.949
+Campbell Union High School Historic District	b	37.2878	-121.9517
+Capt. James A. Hamilton House	b	37.2815	-121.9321
+Charles Copeland Morse House	b	37.3521	-121.9457
+Christian Church of Gilroy	b	37.0078	-121.5716
+Civic Art Gallery	b	37.3337	-121.8903
+Clayton Vineyards-DeMartini Winery	b	37.9429	-121.9376
+Commercial and Savings Bank	b	37.9534	-121.2846
+D. J. Murphy House	b	37.6815	-121.7661
+Danville Southern Pacific Railroad Depot	b	37.8195	-121.9983
+De Anza Hotel	b	37.3343	-121.8949
+Dohrmann Building	b	37.3311	-121.887
+Earl and Virginia Young House	b	37.2599	-121.9496
+East San Jose Carnegie Library	b	37.3469	-121.8684
+Edgar Holloway House	b	37.0087	-121.5711
+El Dorado Elementary School	b	37.9671	-121.2994
+Elks Building	b	37.9632	-121.2857
+Elliston	b	37.6012	-121.8903
+Ernest & Emily Renzel House	b	37.3424	-121.8725
+Farmer's and Merchant's Bank	b	37.953	-121.2879
+First Unitarian Universalist Church	b	37.3395	-121.89
+Forbes Mill Annex	b	37.2219	-121.9807
+Fox California Theater	b	37.9526	-121.2874
+Galindo-Leigh House	b	37.285	-121.9236
+Gilroy Free Library	b	37.0078	-121.5717
+Gilroy Southern Pacific Railroad Depot	b	37.0036	-121.5665
+Hayes Mansion	b	37.2625	-121.8208
+Heathcote, MacKenzie House	b	37.66	-121.8849
+Highway 152 Tree Row	s	37.012	-121.61
+Hotel Covell	b	37.6412	-121.0004
+Hotel Montgomery	b	37.3325	-121.8885
+Hotel Sainte Claire	b	37.3369	-121.8839
+Hotel Stockton	b	37.954	-121.2894
+James Lick Mill	b	37.3998	-121.9428
+John Colpitts Ainsley House No. 3	b	37.2905	-121.9446
+John Marsh House	b	37.8921	-121.723
+John Ohm House	b	37.6677	-121.262
+John W. Kottinger Adobe Barn	b	37.6629	-121.8724
+Jose Maria Alviso Adobe	b	37.4381	-121.87
+Leib Carriage House	b	37.3329	-121.9092
+Live Oak Creamery	b	37.0082	-121.5682
+Livermore Carnegie Library and Park	b	37.6796	-121.7685
+Livermore Veterans Administration Hospital, Building 62	b	37.6255	-121.7632
+Luis Maria Peralta Adobe	t	37.3363	-121.8944
+Malaguerra Winery	b	37.1686	-121.6552
+McCullagh-Jones House	b	37.2269	-121.9943
+Milpitas Grammar School	b	37.433	-121.907
+Mission San Jose	b	37.5334	-121.9197
+Moir Building	b	37.3396	-121.8933
+Moses Rodgers House	b	37.9436	-121.2849
+Nippon Hospital	t	37.9517	-121.2927
+Old City Hall	b	37.0071	-121.5685
+Old Weber School	b	37.9604	-121.2945
+Patterson Branch Library	b	37.4711	-121.1431
+Philomathean Clubhouse	b	37.9631	-121.291
+Plaza Building	b	37.4714	-121.13
+Ravenswood	b	37.6521	-121.7707
+Roberto, Sunol Adobe	b	37.3163	-121.907
+Roma Bakery	b	37.3426	-121.8862
+Ross House	b	37.3263	-121.8819
+San Jose Central Fire Station	b	37.3388	-121.8947
+Santa Clara Depot	b	37.3529	-121.9361
+Santa Clara Verein	b	37.3513	-121.9424
+Sperry Office Building	b	37.9528	-121.2941
+Sperry Union Flour Mill	b	37.9529	-121.2965
+Spillman Engineering 3-Abreast Carousel	t	37.3259	-121.8141
+St. Joseph's Roman Catholic Church	b	37.334	-121.8905
+St. Raymond's Church	s	37.7014	-121.9397
+Stockton Savings and Loan Society Bank	b	37.9535	-121.2869
+Tassajara One Room School	b	37.8032	-121.8601
+Thomas Foxwell Bachelder Barn	b	37.6127	-121.8976
+Tracy City Hall and Jail	b	37.7357	-121.4264
+Tracy Inn	b	37.7394	-121.4265
+Tretheway Block	b	37.9516	-121.2883
+Troy Laundry	b	37.3238	-121.8855
+Twohy Building	b	37.333	-121.8876
+U.S. Post Office	b	37.9575	-121.2891
+Villa Mira Monte	b	37.1345	-121.6573
+Washington Union High School	b	37.5528	-121.9949
+We and Our Neighbors Clubhouse	b	37.2435	-121.931
+West Side Bank	b	37.7351	-121.4267
+Wheeler Hospital	b	37.0057	-121.577
+Winchester House	b	37.3179	-121.951
+Wong K. Gew Mansion	b	37.9392	-121.2924
+Yung See San Fong House	b	37.216	-121.961

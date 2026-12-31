@@ -1,0 +1,33 @@
+Elliott Street Historic District	d	38.7273	-88.0799
+Aaron G. Cloud House	b	38.093	-88.5368
+Ambrose Hopkinson House	b	38.729	-88.0858
+Appellate Court, 5th District	b	38.3266	-88.9021
+Badollet House	b	38.6289	-88.9444
+Baltimore and Ohio Railroad Depot	b	38.668	-88.4883
+C. H. Judd House	b	38.1529	-88.7686
+Calendar Rohrbough House	b	38.7713	-88.8452
+Carmi Chapter House	b	38.0855	-88.168
+Chalon Guard and Emma Blades Cloud House	b	38.0927	-88.5359
+Charles and Naomi Bachmann House	b	38.6248	-88.9463
+Clay County Courthouse	b	38.7723	-88.5017
+Clay County Jail	b	38.7722	-88.5007
+Cloud State Bank	b	38.0938	-88.5366
+Embarras River Bridge	t	38.9954	-88.1619
+Floyd and Glenora Dycus House	b	38.9947	-88.9525
+G.J. George House	b	38.3797	-88.3629
+Illinois Central Railroad Water Tower and Pump House	t	38.7632	-88.858
+James Robert Williams House	b	38.0908	-88.1582
+L. Haas Store	b	38.0905	-88.1596
+Larchmound	b	38.7197	-88.0813
+Methodist Episcopal Church	b	38.6281	-88.9449
+Old Morrison Mill	b	38.2499	-88.2583
+Olney Carnegie Library	b	38.7311	-88.0815
+Paine House	b	38.6387	-88.6348
+Pearl and Bess Meyer House	b	38.6705	-88.484
+Ratcliff Inn	b	38.0917	-88.1631
+Robinson-Stewart House	b	38.09	-88.1586
+Shriver House	b	38.671	-88.4861
+St. James Episcopal Church	b	38.0953	-88.5378
+St. Johns Episcopal Church	b	38.3776	-88.0578
+Turney-Hall House	b	38.3749	-88.3566
+William Jennings Bryan Boyhood Home	b	38.6244	-88.9453

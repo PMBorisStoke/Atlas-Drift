@@ -1,0 +1,10 @@
+Medicine Rocks State Park	d	46.0442	-104.4724
+Vogt, Nunberg Farm	d	46.8869	-104.1938
+Wibaux Commercial Historic District	d	46.9865	-104.188
+Baker Hotel	b	46.3687	-104.2751
+Cottonwood Creek Bridge	t	46.4564	-104.7885
+Fallon County Jail	b	46.3601	-104.2758
+Golden Valley County Courthouse	b	46.9134	-104.0044
+Ismay Jail	b	46.4982	-104.7933
+Pierre Wibaux House	b	46.9867	-104.1855
+St. Peter's Catholic Church	b	46.9873	-104.1916

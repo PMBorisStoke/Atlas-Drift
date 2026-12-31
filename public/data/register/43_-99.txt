@@ -1,0 +1,61 @@
+Armour Historic District	d	43.3209	-98.351
+Dr. John C. Greenfield House	d	43.0053	-98.0632
+Fort Randall	d	43.0489	-98.5618
+Geddes Historic District	d	43.2558	-98.6938
+Henline, Ellis and Roberta Farmstead	d	43.733	-98.2089
+Henry Cool Park	d	43.3898	-98.8935
+Mitchell Historic Commercial District	d	43.7106	-98.0253
+Mitchell Historic Commercial District	d	43.7117	-98.0246
+Mitchell Historic Commercial District	d	43.7125	-98.025
+Mitchell Lustron Historic District	d	43.6994	-98.0379
+Mitchell West Central Residential Historic District	d	43.7134	-98.0282
+Rising Hail Colony	d	43.0036	-98.4831
+Aurora County Courthouse	b	43.7177	-98.4854
+C. E. Chambers House	b	43.7198	-98.0296
+Charles Mix County Courthouse	b	43.1556	-98.5382
+Dakota Wesleyan University	b	43.6989	-98.0309
+Delmont Public School	b	43.2649	-98.1646
+Delmont Pumphouse	b	43.2674	-98.1639
+Delmont State Bank	b	43.2696	-98.1631
+Douglas County Courthouse and Auditor's Office	b	43.3133	-98.3423
+Dunlap Methodist Episcopal Church	b	43.5574	-98.8336
+E.B. Bobb House	b	43.7124	-98.0202
+Engel Hotel	b	43.1583	-98.5447
+Farmers State Bank of Platte	b	43.3868	-98.8449
+Gottlieb and Friederike Scheurenbrand House	b	43.7088	-98.0169
+Gregory County State Bank	b	43.0275	-98.8887
+Hawkeye Valley Mill	b	43.9742	-98.5922
+Hilton House	b	43.7289	-98.7138
+Hofmeister House	b	43.7284	-98.7119
+Holy Family Church, School, and Rectory	b	43.711	-98.0219
+Holy Trinity Church	b	43.7383	-98.9583
+Jacobson School	b	43.1984	-98.3275
+John F. Anderson House	b	43.7108	-98.0295
+Kibbee, Nepstad House	b	43.7137	-98.0222
+Koch Apartments	b	43.7107	-98.0276
+L. J. Welch House	b	43.7126	-98.0176
+Lake Andes Carnegie Library	b	43.1559	-98.5386
+Lincoln House	b	43.5889	-98.4375
+Louis Beckwith House	b	43.6974	-98.0286
+Louis N. and Helen Seaman House	b	43.7118	-98.0226
+Mount Vernon City Auditorium	b	43.7108	-98.2602
+Patten Consolidated School	b	43.8943	-98.7488
+Pickstown Fire and Police Station	b	43.0691	-98.5324
+Pratt & Cjolme Building	b	43.388	-98.8454
+Raesly House	b	43.717	-98.4732
+Security State Bank of Dante	b	43.0383	-98.1852
+South Dakota Dept. of Transportation Bridge No. 18-040-137	t	43.6478	-98.2461
+South Dakota Dept. of Transportation Bridge No. 18-060-202	t	43.6163	-98.2035
+South Dakota Dept. of Transportation Bridge No. 18-100-052	t	43.7486	-98.1064
+St. Scholastica Catholic Church	b	43.8963	-98.136
+St. Scholastica Rectory	b	43.8963	-98.1358
+Stevens Opera Block	b	43.2677	-98.1627
+Sweep Hotel	b	43.7142	-98.4852
+Thomas Lenehan House	b	43.2679	-98.1642
+Underwood United Methodist Church	b	43.8788	-98.729
+W.S. Hill House	b	43.7164	-98.02
+Wagner House	b	43.0919	-98.1758
+Whittier School	b	43.7129	-98.0307
+Whittier and Virginia Bauer House	b	43.7147	-98.0186
+William Koch House	b	43.7107	-98.027
+William P. Smith House	b	43.5933	-98.4386

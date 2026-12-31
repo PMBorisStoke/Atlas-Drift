@@ -1,0 +1,11 @@
+First Arthur County Courthouse and Jail	d	41.5701	-101.6908
+California Hill	s	41.0918	-101.9747
+Diamond Springs Stage Station Site	s	41.0797	-101.9057
+Dr. Burdette and Myrna Gainsforth House	b	41.137	-101.7195
+Front Street	b	41.1258	-101.7138
+Keystone Community Church	b	41.2174	-101.5847
+Leonidas A. Brandhoefer Mansion	b	41.1336	-101.721
+Pilgrim Holiness Church	b	41.5708	-101.6888
+Roscoe State Aid Bridge	t	41.1258	-101.5768
+Standard Oil Red Crown Service Station	b	41.1262	-101.7195
+US Post Office, Ogallala	b	41.1269	-101.7191

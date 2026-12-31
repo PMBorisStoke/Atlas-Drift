@@ -1,0 +1,14 @@
+Glenrio Historic District	d	35.1803	-103.0403
+Metropolitan Park Bathhouse and Pool Historic District	d	35.1454	-103.8009
+Amistad Gymnasium	b	35.92	-103.1541
+Arch Hurley Conservancy District Office Building	b	35.1763	-103.7261
+Arch and Ola Hurley House	b	35.1762	-103.727
+Blue Swallow Motel	b	35.1719	-103.7164
+Bueyeros School	b	35.9803	-103.6871
+Cactus Motor Lodge	b	35.1734	-103.7109
+Harding County Courthouse	b	35.7752	-103.9573
+Locally Maintained Route 66, Glenrio to San Jon	t	35.1524	-103.1176
+Nara Visa School	b	35.6142	-103.0986
+Odeon Theater	b	35.1799	-103.7275
+Route 66, State maintained from San Jon to Tucumari	t	35.1525	-103.4501
+State Maintained Route 66, Palomas to Montoya	t	35.1155	-103.9625

@@ -1,0 +1,21 @@
+Palisades Dam and Powerplant Historic District	d	43.3348	-111.2027
+Salt River Hydroelectric Powerplant	d	43.1096	-111.0387
+Spud Drive-In Theater	d	43.6895	-111.1092
+Fremont County Courthouse	b	43.9677	-111.6844
+Hollingshead Homestead	b	43.8954	-111.1202
+Idaho State Industrial School Women's Dormitory	b	43.9805	-111.7244
+Iona Meetinghouse	b	43.528	-111.929
+Jacob Spori Building	b	43.8209	-111.7822
+Jefferson County Courthouse	b	43.6732	-111.9113
+Josiah Scott House	b	43.7203	-111.9514
+Madison County Courthouse	b	43.8266	-111.7782
+Pierre's Hole 1832 Battle Area Site	s	43.6738	-111.1311
+Rexburg Stake Tabernacle	b	43.8274	-111.7843
+Ririe A Pegram Truss Railroad Bridge	t	43.6664	-111.7387
+Ririe B Pegram Truss Railroad Bridge	t	43.6603	-111.7411
+Ririe Community Hall	b	43.6314	-111.774
+Shelton L.D.S. Ward Chapel	b	43.6185	-111.8238
+St. Anthony Pegram Truss Railroad Bridge	t	43.9502	-111.7171
+Teton County Courthouse	b	43.7244	-111.1107
+US Post Office, St. Anthony Main	b	43.9671	-111.6834
+Victor Railroad Depot	b	43.6036	-111.1135

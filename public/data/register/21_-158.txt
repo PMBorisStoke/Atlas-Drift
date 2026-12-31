@@ -1,0 +1,131 @@
+CINCPAC Headquarters	B	21.3626	-157.9356
+Chamberlain House	B	21.3041	-157.8575
+Hickam Field	D	21.3348	-157.9594
+Huilua Fishpond	T	21.5574	-157.8684
+Iolani Palace	B	21.307	-157.8585
+Kaneohe Naval Air Station	D	21.4415	-157.7668
+Palm Circle Historic District	D	21.3466	-157.8869
+Pearl Harbor U.S. Naval Base Operations Building	B	21.3599	-157.9757
+USS ARIZONA Wreck	T	21.3646	-157.9503
+USS BOWFIN	T	21.3687	-157.9394
+USS UTAH Wreck	T	21.369	-157.9625
+Washington Place	B	21.3088	-157.8565
+Chinatown Historic District	d	21.3129	-157.8631
+Fort Ruger Historic District	d	21.2652	-157.8052
+Foster Botanic Garden	d	21.3188	-157.857
+Hawaii Capital Historic District	d	21.3082	-157.8589
+Kahaluu Taro Lo'i	d	21.4297	-157.8403
+Kualoa Ahupua'a Historical District	d	21.5235	-157.8401
+Little Makalapa Naval Housing Historic District	d	21.3517	-157.9345
+Makalapa Naval Housing Historic District	d	21.3589	-157.9355
+Merchant Street Historic District	d	21.31	-157.863
+Moili'ili Japanese Cemetery	d	21.2883	-157.8207
+National Memorial Cemetery of the Pacific	d	21.3148	-157.8468
+Punahou School Campus	d	21.304	-157.8282
+Waikane Taro Flats	d	21.5021	-157.8748
+Ala Wai Villas	b	21.2775	-157.8214
+Alexander and Baldwin Building	b	21.3096	-157.8623
+Alfred Hocking House	b	21.3103	-157.8347
+Aliiolani Hale	b	21.3055	-157.86
+Aloha Tower	b	21.3056	-157.8628
+Bartlett Cooper House	b	21.2622	-157.7788
+Battery Hasebrouck	b	21.3268	-157.9616
+Battery Hawkins	t	21.3223	-157.9605
+Battery Hawkins Annex	t	21.3223	-157.9607
+Battery Jackson	t	21.3202	-157.9566
+Battery Randolph	b	21.2796	-157.8337
+Battery Selfridge	b	21.3195	-157.9525
+Bernice P. Bishop Museum	b	21.3328	-157.8705
+Bushnell House	b	21.3169	-157.7955
+C. Brewer Building	b	21.3099	-157.863
+C. W. Dickey House	b	21.2587	-157.8185
+Carl H. Duhrsen House	b	21.2977	-157.8071
+Central Fire Station	b	21.3129	-157.8589
+Central Intermediate School	b	21.313	-157.8566
+Charles A. Simpson House	b	21.2632	-157.7895
+Charles Montague, Jr. Cooke House	b	21.3049	-157.814
+Church of the Crossroads	b	21.2957	-157.8218
+Clarence H. Cooke House	b	21.3491	-157.8255
+Cooper Apartments	b	21.2805	-157.8266
+Dearborn Chemical Company Warehouse	b	21.2979	-157.8532
+Dilks Property	b	21.3867	-157.7115
+Dillingham Transportation Building	b	21.3092	-157.8622
+Dr. Archibald Neil Sinclair House	b	21.3114	-157.816
+Dr. Robert Faus House	b	21.3098	-157.8236
+Edgar and Lucy Henriques House	b	21.3492	-157.8262
+Ernest Shelton Van Tassel House	b	21.3174	-157.8215
+Eyman, Jessie, Judson, Wilma, House	b	21.3115	-157.8007
+Frank Tavares House	b	21.261	-157.8174
+Frederick Ohrt House	b	21.3384	-157.8
+Friendship Garden	s	21.4058	-157.7765
+George D. Oakley House	b	21.3044	-157.825
+George R. Ward House	b	21.3088	-157.8224
+Georges de S. Canavarro House	b	21.3379	-157.8452
+Grace Cook House	b	21.3078	-157.8185
+H. Alexander Walker Residence	b	21.3341	-157.8451
+Hawaii Theatre	b	21.3125	-157.861
+Henry J. and Alyce Kaiser Estate	b	21.2685	-157.7085
+Honolulu Academy of Arts	b	21.3038	-157.8486
+House at 3023 Kalakaua Avenue	b	21.261	-157.8189
+House at 3023A Kalakaua Avenue	b	21.261	-157.8189
+House at 3023B Kalakaua Avenue	b	21.261	-157.8189
+House at 3027 Kalakaua Avenue	b	21.261	-157.8189
+House at 3033 Kalakaua Avenue	b	21.261	-157.8189
+House at 3033B Kalakaua Avenue	b	21.261	-157.8189
+House at 4109 Black Point Road	b	21.2595	-157.8017
+J. Alvin Shadinger House	b	21.2654	-157.7851
+J. P. Mendonca House	b	21.3086	-157.8258
+J.B. Guard House	b	21.2759	-157.7086
+James L. Coke House	b	21.3455	-157.8286
+John Guild House	b	21.3024	-157.8223
+John and Kate Kelly House	b	21.2578	-157.7925
+Joseph W. Podmore Building	b	21.309	-157.8611
+Joseph and Joan Farrell Residence	b	21.2569	-157.8142
+Kahaluu Fish Pond	s	21.4579	-157.8336
+Kakaako Fire Station	b	21.304	-157.8592
+Kakaako Pumping Station	b	21.2997	-157.8628
+Kalihi Fire Station	b	21.3422	-157.8757
+Kamehameha V Post Office	b	21.3093	-157.8606
+Kaneohe Ranch Building	b	21.3763	-157.7801
+Kapuaiwa Building	b	21.3063	-157.8599
+Kaumakapili Church	b	21.3197	-157.8638
+Keaiwa Heiau	s	21.3971	-157.9045
+Kyoto Gardens of Honolulu Memorial Park	b	21.3244	-157.8478
+Leleahina Heiau	t	21.4213	-157.8242
+Lemon Wond Holt House	b	21.2844	-157.7922
+Lihiwai	b	21.3425	-157.8315
+Lihiwai	b	21.3422	-157.8311
+Linekona School	b	21.3044	-157.8478
+Lloyd Case House	b	21.3204	-157.7978
+MALIA (Hawaiian canoe)	t	21.2886	-157.8318
+Mabel Smyth Memorial Building	b	21.3058	-157.8567
+Marconi Wireless Telegraphy Station	s	21.7046	-157.9694
+McKinley High School	b	21.3017	-157.8476
+Moana Hotel	b	21.2766	-157.8272
+Molii Fishpond	s	21.5108	-157.846
+Mr. & Mrs. David Jr. Barry House	b	21.2568	-157.8028
+Naval Aviation Supply Depot Personnel Camp Quonset Hut 33	b	21.3933	-157.9762
+Okiokilepe Pond	s	21.3391	-157.9756
+Our Lady of Peace Cathedral	b	21.3099	-157.9589
+Pahukini Heiau	t	21.3917	-157.7671
+Palama Fire Station	b	21.324	-157.8679
+Queen Emma's Summer Home	b	21.3363	-157.8381
+R. N. Linn House	b	21.3052	-157.8245
+R. W. Meyer Sugar Mill	t	21.1608	-157.0089
+Royal Brewery	b	21.303	-157.8589
+Royal Mausoleum	b	21.3253	-157.8473
+Sacred Heart Church	b	21.3036	-157.8312
+Salvation Army Waioli Tea Room	b	21.316	-157.8121
+Small Heiau	t	21.5391	-157.8531
+St. Andrew's Cathedral	b	21.3296	-157.8572
+The Bowers' House	b	21.2967	-157.788
+Thomas Alexander Burningham House	b	21.3351	-157.8401
+Thomas Square	s	21.3024	-157.8489
+U.S. Coast Guard Diamond Head Lighthouse	t	21.2538	-157.8067
+U.S. Coast Guard Makapuu Point Light	t	21.3115	-157.6496
+U.S. Immigration Office	b	21.3014	-157.8638
+U.S. Post Office, Customhouse, and Courthouse	b	21.3077	-157.8607
+U.S.S. ARIZONA Memorial	s	21.3647	-157.95
+U.S.S. MISSOURI	t	21.3622	-157.9533
+Waimalu Shopping Center	b	21.3856	-157.9497
+War Memorial Natatorium	t	21.266	-157.8224

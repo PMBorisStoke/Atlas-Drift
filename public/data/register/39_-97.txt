@@ -1,0 +1,112 @@
+Hollenberg Pony Express Station	B	39.9009	-96.8439
+Alma Downtown Historic District	d	39.0149	-96.2914
+Downtown Manhattan Historic District	d	39.181	-96.5625
+Houston and Pierre Streets Residential Historic District	d	39.1782	-96.5655
+Junction City Downtown Historic District	d	39.0323	-96.8303
+Main Post Area, Fort Riley	d	39.0707	-96.7835
+Mount Mitchell Heritage Prairie Historic District	d	39.15	-96.3
+Paxico Historic District	d	39.0659	-96.1688
+Seneca Main Street Historic District	d	39.8345	-96.0627
+Wolf House Historic District	d	39.1837	-96.5664
+Yuma Street Historic District	d	39.1752	-96.5706
+Alcove Spring	s	39.7552	-96.677
+Alcove Springs	s	39.749	-96.6766
+Alten-Peak House	b	39.1738	-96.5903
+Anderson Hall	b	39.1886	-96.5809
+Auld Stone Barn	b	39.1574	-96.9986
+Barrett Schoolhouse	b	39.6665	-96.4519
+Bartell House	b	39.0227	-96.8302
+Beecher Bible and Rifle Church	b	39.1444	-96.3458
+Bethel A.M.E. Church	b	39.1769	-96.5624
+Blue Rapids Library	b	39.682	-96.6583
+Bluemont Youth Cabin	b	39.1935	-96.563
+Brandt Hotel	b	39.014	-96.2894
+Cassius and Adelia Baker House	b	39.2059	-96.3071
+Charles Koester House	b	39.8414	-96.6458
+Christian Wetzel Cabin	b	39.0294	-96.8719
+Clear Creek Camel Truss Bridge	t	39.9394	-96.1928
+Community House	b	39.1818	-96.5619
+Conroe Bridge	s	39.0489	-96.7313
+Daniel and Maude Walters House	b	39.1812	-96.5871
+Dawson’s Conoco Service Station	b	39.1798	-96.573
+E. A. and Ura Wharton House	b	39.1805	-96.5659
+F. B. Forrester House	b	39.1829	-96.5664
+First Christian Church	b	39.1803	-96.5636
+First Congregational Church	b	39.1815	-96.5675
+First Presbyterian Church of Junction City	b	39.0269	-96.8301
+First Territorial Capitol	b	39.0848	-96.7619
+Francis Byron (Barney) Kimble House	b	39.1798	-96.5678
+Frankfort School	b	39.7049	-96.4173
+Genn Hospital	b	39.203	-96.3102
+George T Brown House	b	39.023	-96.832
+George and Virginia Trout House	b	39.2063	-96.3071
+German Evangelical Church	b	39.3921	-96.4099
+Goodnow House	b	39.1928	-96.5956
+Grand Army of the Republic (GAR) Memorial Arch	t	39.0281	-96.8297
+Grimes House	b	39.1827	-96.5876
+Hand-Dug City Water Well	t	39.8375	-96.0702
+Hartford House	b	39.1926	-96.5962
+Hulse, Daughters House	b	39.178	-96.5666
+Jackson, McConnell House	b	39.0273	-96.8319
+James Dixon House	b	39.1093	-96.8498
+Jeremiah Platt House	b	39.1926	-96.59
+Jesse Ingraham House	b	39.1862	-96.5846
+John McKimmons Barn	b	39.3852	-96.4067
+Joseph Heptig Barn	b	39.2734	-96.4344
+KSAC Radio Towers	t	39.1689	-96.582
+Lake Nemaha Dam Guardrail	o	39.7741	-96.0378
+Landmark Water Tower	t	39.1812	-96.5885
+Leslie A. Fitz House	b	39.1786	-96.5725
+Lyda, Jean Apartments	b	39.1801	-96.564
+Manhattan Carnegie Library Building	b	39.1787	-96.5657
+Marion Hall	b	39.8429	-96.1743
+Marshall County Courthouse	b	39.8422	-96.6423
+Marysville High School, Junior High School Complex	b	39.8388	-96.6455
+Marysville Pony Express Barn	b	39.8409	-96.6478
+Marysville Union Pacific Depot	b	39.8442	-96.6491
+Mattie M. Elliot House	b	39.1784	-96.5655
+McFarlane, Wareham House	b	39.1837	-96.5873
+Nemaha County Jail and Sheriff's House	b	39.8361	-96.0638
+Old Dutch Mill	t	39.2017	-96.3011
+Old Frankfort City Jail	b	39.7013	-96.4174
+Old Junction City High School	b	39.0281	-96.8455
+Paxico Rural High School	b	39.0722	-96.1681
+Perry Hutchinson House	b	39.8504	-96.6673
+Persons Barn and Granary	b	39.1555	-96.5101
+Pioneer Log Cabin	b	39.1813	-96.5754
+Post Office Block	b	39.8414	-96.6461
+Pottawatomie County Courthouse	b	39.3936	-96.4153
+Pottawatomie Indian Pay Station	b	39.1917	-96.0619
+Prairie Grove School	b	39.9844	-96.1092
+Pratt-Mertz Barn	b	39.1628	-96.3876
+Pusch, Randell House	b	39.8417	-96.6468
+Rex Arms Apartments	b	39.1814	-96.5814
+Riley County Courthouse	b	39.1816	-96.5633
+Robert Ulrich House	b	39.1803	-96.5687
+Robidoux Creek Pratt Truss Bridge	t	39.7257	-96.4409
+Rocky Ford School	b	39.2311	-96.5842
+Runyon, Damon House	b	39.1846	-96.5622
+Samuel D. Houston House	b	39.191	-96.6258
+Samuel Powell House	b	39.6926	-96.7384
+Second Baptist Church	b	39.1769	-96.5703
+Seven Dolors Catholic Church	b	39.1776	-96.5661
+St. Bridget Church	b	39.9661	-96.2636
+St. Mary's Church	b	39.8857	-96.0982
+Strasser House	b	39.1847	-96.561
+Stuewe House	b	39.0153	-96.2936
+Teske Farmstead	b	39.5078	-96.2387
+The Avalon	b	39.1834	-96.5625
+Transue Brothers Blacksmith & Wagon Shop	b	39.9981	-96.3488
+US Post Office, Seneca	b	39.8361	-96.0666
+Vermillion Creek Crossing, Oregon Trail	s	39.2562	-96.2476
+Vermillion Creek Tributary Stone Arch Bridge	t	39.4194	-96.1462
+Vermillion United Methodist Church	b	39.7184	-96.267
+Verschelden Funeral Home	b	39.1985	-96.0715
+Viking Manufacturing Company Building	b	39.1752	-96.5814
+Wabaunsee County Courthouse	b	39.0123	-96.2919
+Wabaunsee District #1 Grammar School	b	39.146	-96.3493
+Washington County Kingpost	t	39.639	-96.858
+Waterville Opera House	b	39.6918	-96.7474
+Weaver Hotel	b	39.6917	-96.7479
+Woman's Club House	b	39.1796	-96.5705
+Z. H. Moore Store	b	39.9647	-96.6007

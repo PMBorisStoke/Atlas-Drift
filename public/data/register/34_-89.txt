@@ -1,0 +1,75 @@
+Barton Hall	B	34.7526	-88.0034
+Siege and Battle of Corinth	D	34.9677	-88.5455
+Baldwyn Historic District	d	34.5114	-88.6349
+Central Iuka Historic District	d	34.8115	-88.1906
+Downtown Booneville Historic District	d	34.6563	-88.5634
+Downtown Corinth Historic District	d	34.9345	-88.5201
+Downtown Tupelo Historic District	d	34.264	-88.7152
+Downtown Tupelo Historic District	d	34.2615	-88.7165
+Highland Circle Historic District	d	34.2674	-88.7125
+Midtown Corinth Historic District	d	34.9373	-88.5201
+Mill Village Historic District	d	34.2527	-88.706
+North Broadway Historic District	d	34.2607	-88.7056
+Okolona College	d	34.0182	-88.7579
+Okolona Historic District	d	34.0061	-88.7522
+Rienzi Commercial Historic District	d	34.7636	-88.5281
+Ripley Historic District	d	34.7212	-88.938
+South Church Street Historic District	d	34.2518	-88.7086
+Tishomingo State Park	d	34.6038	-88.1797
+Tombigbee State Park	d	34.2314	-88.6234
+Tupelo Downtown Neighborhood Historic District	d	34.2619	-88.7106
+Tupelo Homesteads	d	34.3278	-88.7075
+Baldwyn Medical Group	b	34.5081	-88.6367
+Barlow Burrow House	b	34.3794	-88.6815
+Battery Williams	s	34.9342	-88.5269
+Battle of Corinth, Confederate Assault Position	s	34.9437	-88.5264
+Bear Creek Fishweir #1	t	34.5958	-88.1826
+Bear Creek Fishweir #2	t	34.6093	-88.1908
+Benson Farm House	b	34.1554	-88.67
+Brices Cross Roads National Battlefield Site	s	34.5068	-88.729
+Buzzard Roost	s	34.7604	-88.0232
+Carnation Milk Plant	b	34.2557	-88.7097
+Church of Our Savior	b	34.8121	-88.1897
+Coliseum Theatre	b	34.934	-88.5184
+Corinth Clothing Manufacturing Company Building	b	34.9316	-88.5194
+Corinth National Cemetery	s	34.9268	-88.5104
+Dr. Joseph M. Bynum House	b	34.7619	-88.5278
+Easom High School	b	34.9247	-88.5151
+Elliott-Donaldson House	b	34.0069	-88.7569
+F. L. Spight House	b	34.2614	-88.7057
+Federal Siege Trench	s	34.9782	-88.5029
+First Methodist Church	b	34.2579	-88.7076
+Fort Robinette	s	34.9374	-88.5288
+G. P. Hammerly House	b	34.8091	-88.191
+Gateway Lanes	b	34.9465	-88.5012
+Iuka Battlefield	s	34.7949	-88.2113
+J. C. Jourdan House	b	34.8122	-88.1926
+J. M. Coman House	b	34.8085	-88.1899
+Jacinto Courthouse	b	34.7611	-88.4282
+James H. Doan House	b	34.8093	-88.1925
+James S. Davis House	b	34.8083	-88.1924
+L. C. Steele House	b	34.9428	-88.518
+Lee County Courthouse	b	34.2587	-88.7049
+Merchants and Farmers Bank Building	b	34.0043	-88.7489
+Merrill, Newhardt House	b	34.81	-88.1939
+North Church Primary School	b	34.2633	-88.7092
+Old Superintendent's House, Tupelo Fish Hatchery	b	34.2486	-88.702
+Old Tishomingo County Courthouse	b	34.8092	-88.1898
+Old US Post Office	b	34.9356	-88.5205
+Peoples Bank and Trust Company	b	34.2573	-88.7048
+Pontotoc County Courthouse	b	34.2462	-88.9986
+R. F. Goodlett House	b	34.2588	-88.7057
+R.C. Brinkley House	b	34.8074	-88.1896
+R.C. Clark House	b	34.2586	-88.709
+Reid House	b	34.8132	-88.1957
+Spain House	b	34.2536	-88.7086
+Spring Hill Missionary Baptist Church	b	34.2681	-88.7077
+Stewart, Anderson House	b	34.2627	-88.7094
+Stone, Reid House	b	34.8125	-88.1945
+The Raymond House	b	34.1948	-88.7211
+Thomas F. Dilworth House	b	34.8282	-88.5946
+Tupelo National Battlefield	s	34.2554	-88.7373
+US Post Office, Old, Ripley	b	34.7319	-88.9494
+Union Battery F, Battle of Corinth	s	34.9481	-88.5516
+Union Earthworks	t	34.7674	-88.5482
+Veranda House	b	34.937	-88.5209

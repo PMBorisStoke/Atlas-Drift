@@ -1,0 +1,5 @@
+Lea County Courthouse	b	32.9463	-103.3479
+Lea Theater	b	32.9497	-103.3488
+Lovington Fire Department Building	b	32.947	-103.3475
+Mathew Elmore Sewalt House	b	32.9534	-103.3484
+Pyburn House	b	32.9496	-103.3541

@@ -1,0 +1,39 @@
+Childs, Irving Hydroelectric Facilities	d	34.3911	-111.6355
+Fort Verde District	d	34.5654	-111.8532
+Fort Verde District	d	34.5655	-111.8526
+Hunt Farmstead Historic District	d	34.3912	-111.4539
+Montezuma Castle National Monument	d	34.6366	-111.7955
+Montezuma Castle National Monument, Back Ranch Historic District, Montezuma Well Unit	d	34.6498	-111.7607
+OK Ranch Historic District	d	34.826	-111.8012
+Pecan Lane Rural Historic Landscape	d	34.58	-111.8542
+Pendley Homestead Historic District	d	34.9481	-111.7535
+Pine Community Center Historic District	d	34.3878	-111.4553
+Taylor Cabin Line Camp	d	34.9889	-111.9901
+Thompson Draw Summer Homes Unit 1 Historic District	d	34.3021	-111.1027
+Alfred Jason Randall House	b	34.3864	-111.4547
+Beaver Creek Ranger Station	b	34.6732	-111.7109
+Beaver Creek School	b	34.6564	-111.7653
+Buck Mountain Lookout Tower	t	34.6669	-111.4156
+Camp Verde Grammar School	b	34.5633	-111.8535
+Chapel of the Holy Cross	b	34.816	-111.7686
+Clear Creek Church	b	34.5251	-111.8288
+Copper Creek Guard Station	b	34.2141	-111.9786
+Cross Creek Ranch House	b	34.8149	-111.8387
+Diamond Point Lookout Cabin	b	34.2875	-111.1928
+Fossil Creek Bridge	t	34.3943	-111.6299
+Hank and Myrtle Wingfield Homestead	b	34.5352	-111.8415
+Hart Store	b	34.8644	-111.7652
+Jordan Ranch	b	34.8784	-111.7618
+Lee Butte Lookout Tower and Cabin	t	34.8344	-111.5369
+Moqui Lookout Cabin	b	34.5644	-111.1666
+Natural Bridge Lodge	b	34.3223	-111.4537
+Ox Bow Inn	b	34.231	-111.3369
+Promontory Butte Lookout Complex	t	34.3674	-111.0126
+Pryor Miller House	b	34.3855	-111.4552
+Robert W. Wingfield House	b	34.582	-111.8533
+Schuerman Homestead House	b	34.8212	-111.8218
+Sedona Ranger Station	b	34.8647	-111.7663
+Strawberry School	b	34.4064	-111.5195
+Sycamore Ranger Station	b	34.3521	-111.9697
+Verde River Sheep Bridge	t	34.0776	-111.7079
+W. W. Midgley Bridge	t	34.8854	-111.7424

@@ -1,0 +1,14 @@
+Route 66 in Wheeler County, Texas	d	35.2266	-100.3387
+Carlock Building	b	35.6947	-100.6359
+Central Fire Station	b	35.535	-100.9627
+Combs-Worley Building	b	35.5366	-100.9631
+Gray County Courthouse	b	35.5366	-100.9638
+McLean Commercial Historic District	b	35.2321	-100.601
+Pampa City Hall	b	35.5357	-100.9631
+Roberts County Courthouse	b	35.6947	-100.6359
+Route 66 Bridge over the Chicago, Rock Island and Gulf Railroad	t	35.2285	-100.1063
+Schneider Hotel	b	35.5344	-100.9622
+Tower Station	b	35.2269	-100.2483
+US Post Office, Pampa Main	b	35.5361	-100.9605
+Vega Motel	b	35.2285	-100.1063
+White Deer Land Company Building	b	35.5348	-100.9611

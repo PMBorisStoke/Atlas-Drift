@@ -1,0 +1,135 @@
+Eagle Island Camp	D	44.2765	-74.3328
+Main Lodge, Camp Santanoni	B	44.0068	-74.1669
+Berkeley Square Historic District	d	44.3266	-74.1311
+Church Street Historic District	d	44.3267	-74.1294
+Church of the Ascension Chapel and Rectory	d	44.3452	-74.3247
+Cottage Row Historic District	d	44.3336	-74.1338
+Debar Pond Lodge	d	44.6337	-74.1932
+Helen Hill Historic District	d	44.3266	-74.1256
+Highland Park Historic District	d	44.3357	-74.1253
+Hopkinton Green Historic District	d	44.6906	-74.704
+Malone Downtown Historic District	d	44.8499	-74.2921
+Malone Residential Historic District	d	44.853	-74.2889
+Market Street Historic District	d	44.6703	-74.9866
+New York Central Railroad Adirondack Division Historic District	d	44.0339	-74.4859
+Oval Wood Dish Factory	d	44.2365	-74.4689
+Smith's, Paul, Electric Light and Power and Railroad Company Complex	d	44.3243	-74.1321
+Trudeau Sanatorium	d	44.3432	-74.1215
+West Stockholm Historic District	d	44.7134	-74.901
+Wilder Homestead	d	44.8693	-74.2185
+Ames Cottage	b	44.3246	-74.1275
+Anselm Lincoln House	b	44.8472	-74.294
+Arab Mountain Fire Observation Station	t	44.2131	-74.5962
+Azure Mountain Fire Observation Station	t	44.5467	-74.483
+Baird Cottage	b	44.3148	-74.1344
+Barngalow	b	44.334	-74.1286
+Bayside Cemetery and Gatehouse Complex	s	44.6552	-74.9909
+Benjamin Gordon Baldwin House	b	44.7538	-74.9903
+Beth Joseph Synagogue	b	44.2246	-74.4648
+Bogie Cottage	b	44.3251	-74.1255
+Brighton Town Hall	b	44.4409	-74.2322
+Camp Topridge	b	44.4222	-74.3011
+Camp Wild Air	b	44.4091	-74.2742
+Chester Valentine House	b	44.3228	-74.1402
+Childwold Memorial Presbyterian Church	b	44.2847	-74.6687
+Clarkson Office Building	b	44.6678	-74.9886
+Clarkson, Knowles Cottage	b	44.6684	-74.983
+Colbath Cottage	b	44.3256	-74.129
+Corey Cottage	b	44.3268	-74.128
+Coulter Cottage	b	44.3255	-74.1258
+Cure Cottage at 43 Forest Hill Avenue	b	44.3316	-74.1226
+Denny Cottage	b	44.3401	-74.1268
+Distin Cottage	b	44.3195	-74.1296
+Dr. A. H. Allen Cottage	b	44.3315	-74.1294
+Dr. Buck-Stevens House	b	44.8074	-74.7751
+Dr. Henry Leetch House	b	44.3263	-74.133
+Drury Cottage	b	44.3295	-74.1308
+Duane Methodist Episcopal Church	b	44.6594	-74.2622
+E. L. Gray House	b	44.3263	-74.1276
+Ellenberger Cottage	b	44.3319	-74.1374
+Fallon Cottage Annex	b	44.3266	-74.1257
+Feisthamel, Edelberg Cottage	b	44.3289	-74.1361
+Feustmann Cottage	b	44.333	-74.1303
+First Congregational Church	b	44.8491	-74.2882
+First Union Protestant Church of Mountain View	b	44.7019	-74.139
+Freer Cottage	b	44.3176	-74.1314
+Gardner Cox House	b	44.6121	-74.9727
+George and John R. Hunt Memorial Building	b	44.105	-74.3698
+Great Beds Light Station	t	44.0907	-74.2089
+Hastings Farmstead	b	44.7688	-74.5137
+Hathaway Cottage	b	44.3306	-74.1381
+Hepburn Library	b	44.8026	-74.9911
+Hepburn Library of Colton	b	44.555	-74.9386
+Hill Cottage	b	44.3267	-74.1252
+Hillside Lodge	b	44.355	-74.1461
+Hooey Cottage	b	44.3281	-74.1269
+Horton Gristmill	b	44.8479	-74.2926
+Hotel Saranac	b	44.3269	-74.1305
+Jennings Cottage	b	44.3308	-74.1303
+Johnson Cottage	b	44.3256	-74.1315
+Jonathan Wallace House	b	44.672	-74.9872
+Kennedy Cottage	b	44.327	-74.1262
+Knollwood	b	44.1267	-74.9567
+Lady Tree Lodge	b	44.3456	-74.3161
+Lane Cottage	b	44.3297	-74.1223
+Larom Cottage	b	44.3338	-74.1279
+Larom, Welles Cottage	b	44.3339	-74.1289
+Leis Block	b	44.3289	-74.1327
+Leis Cottage	b	44.3207	-74.1494
+Lent Cottage	b	44.3286	-74.1254
+Little Red	b	44.3183	-74.1577
+Loon Lake Mountain Fire Observation Station	t	44.5602	-74.1514
+Luke Brown House	b	44.6291	-74.902
+Magill Cottage	b	44.32	-74.1271
+Malone Armory	b	44.8483	-74.2978
+Malone Freight Depot	b	44.8502	-74.2969
+Marquay Cottage	b	44.3218	-74.1218
+Marvin Cottage	b	44.3286	-74.1262
+McBean Cottage	b	44.3324	-74.1304
+Merrillsville Cure Cottage	b	44.5218	-74.0141
+Morgan Cottage	b	44.3329	-74.1296
+Moss Ledge	b	44.2839	-74.335
+Mount Adams Fire Observation Station	t	44.0812	-74.0556
+Musselman Cottage	b	44.3221	-74.1289
+Nathaniel Parmeter House	b	44.6425	-74.9865
+Northbrook Lodge	b	44.4504	-74.2373
+Noyes Cottage	b	44.327	-74.1275
+Orin Savage Cottage	b	44.3278	-74.1351
+Paddock Building	b	44.8485	-74.2944
+Partridge Cottage	b	44.3243	-74.1241
+Paul Smith's Hotel Cottages	b	44.4343	-74.2567
+Peyton Clark Cottage	b	44.33	-74.1222
+Pittenger Cottage	b	44.3287	-74.1217
+Pomeroy Cottage	b	44.3245	-74.1325
+Potsdam Civic Center Complex	b	44.6694	-74.9831
+Potsdam State Normal School Campus	b	44.6695	-74.9813
+Prospect Point Camp	b	44.2793	-74.3453
+Radwell Cottage	b	44.3305	-74.1377
+Raymondville Parabolic Bridge	t	44.8398	-74.9794
+Ryan Cottage	b	44.3184	-74.1524
+Sarbanes Cottage	b	44.3309	-74.1274
+Schrader, Griswold Cottage	b	44.3216	-74.1278
+Seeley Cottage	b	44.328	-74.1347
+Sloan Cottage	b	44.3228	-74.1352
+Smith Cottage	b	44.3178	-74.1394
+St. Regis Mountain Fire Observation Station	t	44.414	-74.3148
+St. Regis Presbyterian Church	b	44.432	-74.2972
+Stevenson Cottage	b	44.3418	-74.1177
+Stonaker Cottage	b	44.3159	-74.1349
+Stuckman Cottage	b	44.3276	-74.1241
+Sunday Rock	o	44.5117	-74.8938
+The Homestead	b	44.3233	-74.1315
+The Moorings	b	44.2828	-74.4667
+Trinity Episcopal Church	b	44.6672	-74.9878
+U.S. Inspection Station, Fort Covington, New York	b	44.9956	-74.5045
+U.S. Inspection Station, Trout River, New York	b	44.9912	-74.3083
+U.S. Inspection Station-Chateaugay, New York	b	44.9912	-74.0862
+US Post Office, Malone	b	44.8487	-74.2892
+US Post Office, Potsdam	b	44.6695	-74.9844
+Walker Cottage	b	44.3324	-74.1332
+Wanakena Presbyterian Church	b	44.136	-74.9213
+Watkins, Sisson House	b	44.6736	-74.9817
+Will Rogers Memorial Hospital	b	44.3109	-74.1137
+Wilson Cottage	b	44.3283	-74.136
+Witherspoon Cottage	b	44.3201	-74.1289
+Zion Episcopal Church and Rectory	b	44.5537	-74.9391

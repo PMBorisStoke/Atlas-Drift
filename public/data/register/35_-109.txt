@@ -1,0 +1,28 @@
+Borrego Pass Trading Post Historic District	d	35.5765	-108.0008
+El Morro National Monument	d	35.0396	-108.3518
+Fort Wingate Historic District	d	35.4676	-108.5413
+Southwestern Range and Sheep Breeding Laboratory Historic District	d	35.4556	-108.5698
+201-203 W Coal Ave	b	35.5271	-108.7425
+Ashcroft, Merrill Historic District	b	35.136	-108.4954
+C. N. Cotton Warehouse	b	35.5279	-108.7455
+Chief Theater	b	35.5269	-108.7442
+Cousins Bros. Trading Post	b	35.251	-108.8957
+Drake Hotel	b	35.5288	-108.7394
+El Morro Theater	b	35.554	-108.7419
+El Rancho Hotel	b	35.5296	-108.7223
+Evon Zartman Vogt Ranch House	b	35.1208	-108.484
+Grand Hotel	b	35.5268	-108.7446
+Harvey Hotel	b	35.5266	-108.7457
+Herman's, Roy T., Garage and Service Station	b	35.3972	-108.2248
+Lebanon Lodge No. 22	b	35.5268	-108.7413
+McKinley County Courthouse	b	35.5248	-108.7422
+Mission Nuestra Senora de Guadalupe de Zuni	b	35.0711	-108.8309
+Old Dowlin Mill	b	35.3049	-108.4959
+Palace Hotel	b	35.5275	-108.744
+Redwood Lodge	b	35.5306	-108.7302
+Rex Hotel	b	35.5274	-108.7444
+Route 66, State maintained from Iyanbito to Rehobeth	t	35.5173	-108.5832
+Route 66, State maintained from Milan to Continental Divid	t	35.3788	-108.1139
+State Maintained Route 66, Manuelito to the Arizona Border	t	35.4153	-108.9948
+US Post Office	b	35.5275	-108.7408
+White Cafe	b	35.5281	-108.7416

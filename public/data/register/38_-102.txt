@@ -1,0 +1,13 @@
+Hancock (12th Street) Historic District	d	38.9618	-101.2445
+Pinckney I Historic District	d	38.9747	-101.2424
+Pinckney II Historic District	d	38.9779	-101.2449
+Bertrand House	b	38.8484	-101.0072
+Clark, Robidoux House	b	38.9155	-101.5944
+English Lutheran Church	b	38.9595	-101.2285
+Eugene F. Goodrich House	b	38.9529	-101.2368
+Greeley County Courthouse	b	38.4714	-101.7504
+Michael D. Greenlee House	b	38.967	-101.2439
+Municipal Auditorium and City Hall	b	38.4828	-101.358
+Old Logan County Courthouse	b	38.9117	-101.1799
+Pond Creek Station	b	38.9104	-101.5832
+William B. and Julia Washington House	b	38.4823	-101.36

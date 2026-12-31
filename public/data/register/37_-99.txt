@@ -1,0 +1,33 @@
+Carry A. Nation House	B	37.2758	-98.581
+Medicine Lodge Peace Treaty Site	S	37.297	-98.559
+Anthony Public Carnegie Library	b	37.1527	-98.0022
+Anthony Theater	b	37.1524	-98.0317
+Charles M. Prather Barn	b	37.6894	-98.2288
+Convenanter Church	b	37.9629	-98.6061
+Farmers National Bank	b	37.9618	-98.6001
+First Congregational Church	b	37.1535	-98.0318
+First Methodist Episcopal Church	b	37.9637	-98.6028
+Harper County Courthouse	b	37.154	-98.0294
+Harper Standpipe	t	37.2865	-98.0305
+Hotel Roberts	b	37.6431	-98.7407
+I.P. Campbell Building	b	37.2871	-98.0243
+J. R. Rice Barn and Granary	b	37.6381	-98.9426
+J.R. Rice Farmstead	b	37.6388	-98.9424
+Joseph L. Spickard House	b	37.9634	-98.6061
+Kingman Carnegie Library	b	37.646	-98.1134
+Kingman City Building	b	37.6454	-98.1128
+Kingman County Courthouse	b	37.6427	-98.1114
+Kingman National Guard Armory	b	37.6406	-98.1139
+Kingman Santa Fe Depot	b	37.6417	-98.1116
+Martin Cemetery	s	37.9562	-98.7745
+Norden Bombsight Storage Vaults	t	37.7039	-98.7426
+Old Runnymede Church	b	37.2903	-98.0306
+Parachute Building	b	37.6997	-98.7418
+S. P. Gebhart House	b	37.6463	-98.7421
+Sarah L. Henderson House	b	37.9726	-98.6054
+Sawyer City Jail	b	37.4981	-98.6846
+Sylvia Rural High School	b	37.957	-98.4096
+Thornton Adobe Barn	b	37.488	-98.5375
+Transcontinental Airway Beacon	t	37.1519	-98.0769
+US Post Office, Anthony	b	37.154	-98.0192
+US Post Office, Kingman	b	37.6457	-98.1132

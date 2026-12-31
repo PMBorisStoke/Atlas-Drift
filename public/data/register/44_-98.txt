@@ -1,0 +1,111 @@
+Abraham Hegdahl Farm	d	44.0789	-97.1269
+Berger Farmstead	d	44.5151	-97.2896
+Butte, Lawrence County Fairgrounds	d	44.6673	-97.5687
+Lake Badus Rural Agricultural Historic District	d	44.1722	-97.1453
+Lake Preston Tourist Park Historic District	d	44.3601	-97.3682
+Madison Historic District	d	44.0113	-97.1118
+Nicholas Augustus Viken Homestead	d	44.714	-97.4768
+Puhlman Farm	d	44.8355	-97.3413
+Reeve's Resort	d	44.9779	-97.3554
+Stevens Ranch	d	44.2338	-97.3082
+Watertown Commercial Historic District	d	44.9004	-97.1141
+Zech Farmstead	d	44.9679	-97.085
+A. C. Gilruth House	b	44.9038	-97.109
+A. Einar Johnson House	b	44.9102	-97.1163
+Adam and Minnie Royhl House	b	44.363	-97.137
+Amy A. Davis House	b	44.9058	-97.1157
+Andrew and Lulu Melham House	b	44.9117	-97.1162
+Arlington Masonic Temple	b	44.3631	-97.1359
+Badger School District Number 18	b	44.4867	-97.2088
+Bank of the Iroquois Building	b	44.3669	-97.8505
+Benjamin H. Cartford House	b	44.9101	-97.1116
+Black Hawk Elementaty School	b	44.1515	-97.3088
+Bryant Masonic Lodge 118	b	44.591	-97.4655
+C.E. and Bertha Fowler House	b	44.8981	-97.1099
+Carl Friedrick Gartner Homestead	b	44.7079	-97.4896
+Carnegie Free Public Library	b	44.899	-97.1135
+Cassidy House	b	44.0695	-97.2801
+Central Dakota Flouring Mill Grain Elevator	t	44.363	-97.1309
+Chapel Emmanuel Railroad Car	t	44.0072	-97.1662
+Chicago Northwestern Depot	b	44.3858	-97.5476
+Chicago, Milwaukee, St. Paul, and Pacific Railroad Depot	b	44.0026	-97.1147
+Citizens State Bank of Henry	b	44.8781	-97.4687
+Clark Center Lutheran Church	b	44.9521	-97.7897
+Clark County Courthouse	b	44.8792	-97.7338
+Codington County Courthouse	b	44.8985	-97.1145
+Corson Emminger Round Barn	b	44.8612	-97.1094
+Coughlin House	b	44.1735	-97.7199
+Curt E. DeGraff House	b	44.9082	-97.1147
+Dr. H. M. Freeburg House	b	44.9072	-97.1149
+Dr. Harry Henningson House	b	44.9102	-97.1155
+Dr. Tarbell House	b	44.8971	-97.1103
+E. C. Adams House	b	44.9083	-97.1113
+Esmond Methodist Episcopal Church and Township Hall	b	44.2646	-97.7722
+Evangelical United Brethren Church	b	44.9062	-97.1117
+First Methodist Episcopal Church of Lake Preston	b	44.3626	-97.3759
+First National Bank of Norden	b	44.5823	-97.2107
+First State Bank of Hazel	b	44.759	-97.3824
+Fruitdale School	b	44.6706	-97.6918
+Fruitdale Store	b	44.6692	-97.696
+Garden City Opera House	b	44.9597	-97.5915
+Garfield Lutheran Church and Cemetery	b	44.5898	-97.3514
+Gen. Mark W. Sheafe House	b	44.9067	-97.1145
+Good Hope Lutheran Church	b	44.7468	-97.6372
+Gov. S. H. Elrod House	b	44.8801	-97.7332
+Hamlin County Courthouse	b	44.6571	-97.2035
+Hendrick and Waldur Hendrickson Farm	b	44.585	-97.2574
+Herschell-Spillman Steam Riding Gallery	t	44.0068	-97.1675
+Hetland School	b	44.3787	-97.2367
+Ingalls House	b	44.3852	-97.5551
+Jacob and Amelia Tuohino Farm	b	44.5747	-97.3113
+James W. Ferris House	b	44.9085	-97.1147
+John B. Hanten House	b	44.8984	-97.1055
+John and Coralin Evans Ranch	b	44.2329	-97.3216
+Kant Hotel	b	44.5904	-97.4682
+Kemp Avenue Bridge	t	44.903	-97.1507
+Kingsbury County Courthouse	b	44.3861	-97.5451
+Lake County Courthouse	b	44.0055	-97.1117
+Lake Madison Lutheran Church	b	44.0808	-97.0438
+Lake Preston High School	b	44.3633	-97.3736
+Langdon School	b	44.6496	-97.4795
+M.O. Hanson Building	b	44.7249	-97.0312
+Mabel and David Jones House	b	44.9062	-97.1144
+Madison Masonic Temple	b	44.0068	-97.1137
+Mathiesen House	b	44.9117	-97.1109
+Matthew W. Daly House	b	44.0151	-97.1135
+Mellette House	b	44.9073	-97.1216
+Minneapolis and St. Louis Railroad Depot	b	44.9032	-97.1123
+Mount Hope Cemetery Mausoleum	b	44.9164	-97.1039
+Nansen Store	b	44.0825	-97.468
+Nels M. Hanson Farmstead	b	44.9556	-97.4523
+Nemo School House	b	44.1927	-97.5045
+Newell High School	b	44.7177	-97.4266
+Olaf Stordahl Barn	b	44.504	-97.1648
+Old St. Mary's Catholic Parish House	b	44.5887	-97.4661
+Oldham Methodist Church	b	44.228	-97.3113
+Ole and Carris Johnson Ranch	b	44.1497	-97.2713
+Olive Place	b	44.9334	-97.1082
+Omdalen Barn	b	44.3561	-97.2609
+Peter Mauseth House	b	44.9089	-97.1116
+Peterson-Loriks House	b	44.2298	-97.3088
+Railroad Camp Shanty	b	44.3866	-97.5439
+Raymond Farmers and Citizens State Bank	b	44.9105	-97.9397
+Security State Bank	b	44.6291	-97.6355
+Shady Lawn School No. 8	b	44.5132	-97.6336
+South Dakota Dept. of Transportation Bridge No. 15-210-136	t	44.953	-97.0657
+South Dakota Dept. of Transportation Bridge No. 29-221-060	t	44.7165	-97.0452
+South Dakota Dept. of Transportation Bridge No. 39-006-070	t	44.4409	-97.8408
+South Dakota Dept. of Transportation Bridge No. 47-151-389	t	44.4754	-97.2662
+Southeast Merton School No. 19	b	44.7467	-97.6447
+St. Ann's Catholic Church of Badus	b	44.1476	-97.1416
+St. Williams Catholic Church	b	44.1186	-97.2173
+Stark and Blanch Garage	b	44.3654	-97.1355
+Stonelake Bridge	t	44.7213	-97.5069
+Thomas Ruth H. House	b	44.3841	-97.5518
+Vale Cut Off Belle Fourche River Bridge	t	44.6714	-97.4927
+Walter Willson House	b	44.9092	-97.1096
+Washington School	b	44.0113	-97.1096
+Watertown Post Office	b	44.8994	-97.1146
+Watertown Stadium	t	44.9044	-97.1394
+William A. Mackay House	b	44.0094	-97.1106
+William Johnson House	b	44.6706	-97.6942

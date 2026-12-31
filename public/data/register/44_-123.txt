@@ -1,0 +1,62 @@
+Fish Lake Guard Station	d	44.4049	-122.0111
+Leaburg Hydroelectric Project Historic District	d	44.1014	-122.6888
+Old McKenzie Fish Hatchery	d	44.1418	-122.6099
+Santiam Wagon Road	d	44.4223	-122.2624
+Silver Creek Youth Camp, Silver Falls State Park	d	44.8577	-122.6118
+Silver Falls State Park Concession Building Area	d	44.8794	-122.6569
+Bagby Guard Station	b	44.9347	-122.1735
+Beauchamp Building	b	44.7978	-122.7925
+Belknap Bridge	t	44.1681	-122.2282
+C. J. Howe Building	b	44.3938	-122.9846
+Charles and Martha Brown House	b	44.7982	-122.7946
+Crabtree Creek, Hoffman Covered Bridge	t	44.6534	-122.8903
+Crawfordsville Bridge	t	44.3576	-122.8602
+David and Maggie Aegerter Barn	b	44.7482	-122.7448
+DeGuire-Ludowitzki House	b	44.9982	-122.7771
+Deidrich Building	b	44.7963	-122.7925
+Delaney, Edwards House	b	44.8429	-122.973
+Dr. J. C. Booth House	b	44.5412	-122.9058
+E.C. Perry Building	b	44.7048	-122.8485
+Elkins Flour Mill	b	44.5475	-122.9064
+Ernest Bridge	t	44.2013	-122.8364
+First Baptist Church of Brownsville	b	44.3954	-122.9848
+George C. Cooley House	b	44.3849	-122.9827
+Goodpasture Bridge	t	44.1481	-122.5873
+Gordon House	b	44.9964	-122.7925
+Gottlieb and Della Milde Barn	b	44.3759	-122.9165
+Hannah Bridge	t	44.712	-122.7189
+Henry and Mary Cyrus Barn	b	44.6242	-122.8805
+Hinkle, Reid House	b	44.7551	-122.4701
+Hiram Baker House	b	44.5381	-122.8994
+Hobson, Gehlen General Merchandise Store	b	44.7964	-122.7934
+Hugh Fields House	b	44.3806	-122.9425
+Hugh Leeper Brown Barn	b	44.3808	-122.959
+Jacob Clearwater House	b	44.0239	-122.9491
+Jacob and Maranda K. Wigle Farmstead	b	44.3928	-122.9676
+John M. Moyer House	b	44.3928	-122.9855
+John and Amelia Brown Farmhouse	b	44.3822	-122.9659
+John and Lottie Ralston Cottage	b	44.5411	-122.9067
+John and Mary Moore House	b	44.3924	-122.9815
+Joseph Wesely House and Barn	b	44.6972	-122.8489
+Joseph and Barbara Maurer House	b	44.6039	-122.9237
+Larwood Bridge	t	44.6299	-122.7404
+Lebanon Pioneer Cemetery	s	44.5444	-122.905
+Lebanon Southern Pacific Railroad Depot	b	44.5388	-122.9101
+Log Cabin Inn Ensemble	b	44.1741	-122.1603
+Louis A. Crandall House	b	44.5368	-122.9068
+McCallister-Gash Farmhouse	b	44.9684	-122.864
+Michael and Mary Ryan Barn	b	44.7519	-122.7418
+Mill City Southern Pacific Rail Road (SPRR) Bridge	t	44.7552	-122.4779
+Mt. Pleasant Presbyterian Church	b	44.7585	-122.7452
+R. C. Geer Farmhouse	b	44.941	-122.8072
+Robert Witzel House	b	44.885	-122.9271
+Rock Hill School	b	44.483	-122.9484
+Ross, Averill House	b	44.3947	-122.9856
+Short Bridge	t	44.3914	-122.5097
+Starr and Blakely Drug Store	b	44.3944	-122.9849
+Thomas Creek, Gilkey Covered Bridge	t	44.6878	-122.9034
+Thomas Creek, Shimanek Covered Bridge	t	44.7156	-122.8045
+Victor Point School	b	44.9164	-122.7554
+Wendling Bridge	t	44.1913	-122.7989
+William Cochran Barn	b	44.4214	-122.9882
+Z.C.B.J. Tolstoj Lodge No. 224	b	44.6602	-122.8039

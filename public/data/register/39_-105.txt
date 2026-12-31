@@ -1,0 +1,332 @@
+Central Promenade, Denver Civic Center	T	39.7398	-104.9889
+United States Air Force Academy, Cadet Area	D	39.0103	-104.8869
+American Federation of Human Rights Headquarters	d	39.2293	-104.8884
+Arapahoe Acres	d	39.6627	-104.9711
+Bromley Farm, Koizuma Hishinuma Farm	d	39.9715	-104.802
+Calhan Paint Mines Archeological District	d	39.018	-104.2694
+Cheesman Park	d	39.7336	-104.9667
+Cherokee Ranch	d	39.4602	-104.9257
+City Park	d	39.7476	-104.95
+City Park Golf	d	39.7531	-104.9522
+Civic Center Historic District	d	39.7398	-104.9874
+Clayton, George W., Trust and College	d	39.763	-104.9437
+Cole Neighborhood Historic District	d	39.7635	-104.9632
+Country Club Historic District	d	39.7206	-104.9695
+Country Club Historic District	d	39.7183	-104.9666
+Curtis-Champa Streets District	d	39.759	-104.9782
+Curtis-Champa Streets Historic District	d	39.759	-104.9782
+Daniels Park	d	39.4832	-104.9277
+Denver Medical Depot	d	39.7703	-104.9558
+Denver Veterans Administration Medical Center	d	39.7325	-104.9366
+Deza Estates	d	39.8751	-104.9985
+Engelbrecht Farm	d	39.7457	-104.3231
+Enterprise Hill Historic District	d	39.7488	-104.9833
+Glenarm Place Historic Residential District	d	39.752	-104.9801
+Hopkins Farm	d	39.6375	-104.9377
+Humboldt Street Historic District	d	39.7339	-104.9694
+Larimer Square	d	39.7489	-104.999
+Park Hill	d	39.7518	-104.9354
+Reginald Sinclaire House	d	39.2739	-104.9445
+Riverside Cemetery	d	39.7956	-104.9597
+San Rafael Historic District	d	39.7521	-104.9759
+Sherman Street Historic District	d	39.7328	-104.9848
+Smith's Irrigation Ditch	d	39.7019	-104.9713
+South Dahlia Lane	d	39.6725	-104.9329
+South Side, Baker Historic District	d	39.7195	-104.9923
+Swallow Hill Historic District	d	39.744	-104.9747
+Vine Street Houses	d	39.7392	-104.9675
+Washington Park	d	39.7006	-104.9707
+655 Broadway Building	b	39.7266	-104.9877
+A. C. Foster Building	b	39.7465	-104.9942
+A. T. Lewis New Building	b	39.7457	-104.9938
+A. T. Lewis and Son Department Store	b	39.7458	-104.9935
+Adams County Courthouse	b	39.9864	-104.8176
+Adolph J. Zang House	b	39.7409	-104.9759
+Adolph Zang Mansion	b	39.7275	-104.9779
+Alamo Placita Park	t	39.7207	-104.9757
+Alfred Butters House	b	39.7345	-104.9802
+Altamaha Apartments	b	39.7397	-104.9702
+Annunciation Church	b	39.7673	-104.9702
+Arcanum Apartments	b	39.7465	-104.9821
+Arno Apartments	b	39.745	-104.9826
+Austin Building	b	39.7399	-104.9584
+Bailey House	b	39.7419	-104.9745
+Bastien's Restaurant	b	39.7403	-104.9462
+Bats Grocery Store	b	39.7769	-104.9539
+Baur Confectionery Company	b	39.7462	-104.9955
+Belcaro	b	39.7011	-104.9476
+Ben Quick Ranch and Fort	s	39.2645	-104.9532
+Benjamin Hammar House	b	39.3716	-104.8566
+Bennett, Field House	b	39.7278	-104.9773
+Black Forest School	b	39.013	-104.7011
+Black Squirrel Creek Bridge	t	39.0033	-104.5134
+Blanche A. Wilson House	b	39.7438	-104.8696
+Bluebird Theater	b	39.7404	-104.9483
+Bonfils Memorial Theater	b	39.7399	-104.9564
+Boston Building	b	39.7469	-104.9922
+Bouvier-Lothrop House	b	39.7419	-104.9759
+Brighton High School	b	39.9859	-104.8117
+Brinker Collegiate Institute	b	39.7433	-104.9882
+Broadway Branch Ross Denver Public Library	b	39.715	-104.9866
+Brown Palace Hotel	b	39.7441	-104.9877
+Brueger Brothers Building and Annex	b	39.748	-104.9917
+Buchtel Bungalow	b	39.6784	-104.9562
+Burlington Hotel	b	39.7552	-104.9901
+Byers-Evans House	b	39.7372	-104.99
+CB&Q Denver Shops Powerhouse	b	39.7898	-104.993
+Calhan Rock Island Railroad Depot	b	39.0382	-104.2998
+Capitol Life Insurance Building	b	39.742	-104.9844
+Caroline Bancroft House	b	39.7425	-104.9734
+Carter-Rice Building	b	39.7511	-104.9991
+Casper Forman and Nancy Lee Hegner House	b	39.7096	-104.9598
+Castle Rock Depot	b	39.3741	-104.8624
+Castle Rock Elementry School	b	39.3729	-104.8558
+Cathedral of the Immaculate Conception	b	39.7404	-104.982
+Central Presbyterian Church	b	39.7431	-104.9844
+Chamber of Commerce Building	b	39.7482	-104.9919
+Chamberlin Observatory	b	39.6756	-104.953
+Chapel No. 1	b	39.7212	-104.9016
+Cheesman Park Duplex	b	39.6921	-104.9812
+Cheesman Park Esplanade	t	39.7284	-104.9653
+Cherry Creek Bridge	t	39.3312	-104.7345
+Christ Methodist Episcopal Church	b	39.7498	-104.9749
+Church of St. Philip-in-the-Field and Bear Canon Cemetery	b	39.3681	-104.9598
+City Park Esplanade	t	39.7423	-104.9569
+Clements Rowhouse	b	39.7497	-104.9831
+Clermont Street Parkway	t	39.7235	-104.9348
+Colburn Hotel	b	39.7317	-104.9831
+Colorado Governor's Mansion	b	39.7287	-104.9819
+Colorado National Bank Building	b	39.7474	-104.9932
+Colorado Sanitary Canning Factory	b	39.9901	-104.82
+Colorado State Capitol Annex Building and Boiler Plant	b	39.738	-104.9852
+Comanche Crossing of the Kansas Pacific Railroad	s	39.7374	-104.3085
+Commandant of Cadets Building, US Air Force Academy	b	39.7299	-104.8785
+Cornwall Apartments	b	39.737	-104.9641
+Cranmer House	b	39.7196	-104.9336
+Cranmer Park	t	39.7197	-104.9358
+Crawford Hill Mansion	b	39.7317	-104.9851
+Creswell Mansion	b	39.7363	-104.9833
+Crocker, F. W., and Company Steam Cracker Factory	b	39.7529	-104.9955
+Croke-Patterson-Campbell Mansion	b	39.7334	-104.9818
+Curry-Chucovich House	b	39.7412	-104.9906
+Curtis School	b	39.6101	-104.9609
+Daniels and Fisher Tower	b	39.7483	-104.9958
+David W. Brown House	b	39.6606	-104.961
+DeLaney Barn	b	39.7134	-104.808
+Delos Allen Chappell House	b	39.741	-104.9637
+Denver Athletic Club	b	39.7416	-104.9937
+Denver City Cable Railway Building	b	39.7505	-104.9943
+Denver City Railway Company Building	b	39.7529	-104.9994
+Denver Civic Center Classroom Building	b	39.7406	-104.9896
+Denver Dry Goods Company Building	b	39.7449	-104.9931
+Denver Mint	b	39.7397	-104.9922
+Denver Municipal Auditorium	b	39.7448	-104.997
+Denver Orphans' Home	b	39.7407	-104.9394
+Denver Press Club	b	39.7414	-104.9933
+Denver Public Library	b	39.7375	-104.9886
+Denver-Colorado Springs-Pueblo Motor Way Company Inc. Garages	b	39.7499	-104.9859
+Dora Moore Elementary School	b	39.7297	-104.9733
+Dow-Rosenzweig House	b	39.7437	-104.9726
+Downing Street Parkway	t	39.718	-104.973
+Downtown Denver Central YMCA and Annex	b	39.7438	-104.9864
+Doyle, Benton House	b	39.737	-104.971
+Dunning-Benedict House	b	39.7355	-104.9807
+East Fourth Avenue Parkway	t	39.722	-104.9664
+East High School	b	39.7424	-104.956
+East Seventeenth Avenue Parkway	t	39.7434	-104.9266
+East Seventh Avenue Parkway	t	39.7271	-104.9469
+East Sixth Avenue Parkway	t	39.7213	-104.9256
+Eastlake Farmers Co-Operative Elevator Company	t	39.9259	-104.9636
+Eleventh Avenue Hotel	b	39.7342	-104.9872
+Emerson School	b	39.7388	-104.9751
+Emily Griffith Opportunity School	b	39.7425	-104.9959
+Englewood I.O.O.F. Lodge No. 138 Building	b	39.6545	-104.988
+Englewood Post Office	b	39.6562	-104.9873
+Eppich Apartments	b	39.7364	-104.9762
+Equitable Building	b	39.7465	-104.9918
+Equity Savings and Loan Company	b	39.7539	-104.9796
+Ernest LeNeve Foster House	b	39.7484	-104.9711
+Eugene Field House	b	39.7037	-104.969
+Evans Memorial Chapel	b	39.6767	-104.9632
+Evans School	b	39.7344	-104.9893
+Fire Station No. 1	b	39.7408	-104.9924
+Fire Station No. 3	b	39.7533	-104.9778
+First Avenue Hotel	b	39.7186	-104.9879
+First Baptist Church of Denver	b	39.7382	-104.984
+First Congregational Church	b	39.7318	-104.9772
+First National Bank Building	b	39.7468	-104.9924
+First National Bank of Douglas County	b	39.3726	-104.8598
+First National Bank of Elizabeth	b	39.361	-104.5952
+First Presbyterian Church of Ramah	b	39.1204	-104.1676
+First Unitarian Society of Denver	b	39.7388	-104.9703
+Fitzroy Place	b	39.6775	-104.947
+Fleming-Hanington House	b	39.734	-104.9802
+Flower-Vaile House	b	39.7422	-104.9759
+Forest Street Parkway	t	39.7459	-104.9274
+Foster, Buell Estate	b	39.6473	-104.9508
+Fountain Inn	b	39.7405	-104.952
+Four-Mile House	b	39.7029	-104.9273
+Gebhard Mansion	b	39.7505	-104.9735
+General Electric Building	b	39.7528	-104.9967
+George Hamburger Block	b	39.7535	-104.9889
+George Schleier Mansion	b	39.7431	-104.9837
+Glen Grove School	b	39.2606	-104.9511
+Grant-Humphreys Mansion	b	39.7283	-104.9809
+Granville Fuller House	b	39.7479	-104.8696
+Guerrieri-Decunto House	b	39.7428	-104.9809
+Gully Homestead	b	39.7123	-104.8094
+H. H. Thomas House	b	39.7484	-104.9842
+Harry C. James House	b	39.7271	-104.9767
+Haskell House	b	39.7443	-104.9758
+Helene Apartment Building	b	39.733	-104.9798
+Hendrie and Bolthoff Warehouse Building	b	39.7528	-104.9982
+Henry Roth House	b	39.7165	-104.9954
+House at 1750 Gilpin Street	b	39.744	-104.967
+Hungarian Freedom Park	t	39.7188	-104.9764
+Ideal Building	b	39.7474	-104.9924
+Iliff Hall	b	39.6762	-104.9607
+Inez Johnson Lewis School	b	39.091	-104.8709
+J. S. Brown Mercantile Building	b	39.7534	-104.9984
+J. Warner Mills House	b	39.7517	-104.9669
+J.G. Evans Barn	b	39.0716	-104.6909
+Jamaica Primary School	b	39.7294	-104.8626
+Jeffery and Mary Keating House	b	39.7355	-104.9814
+John Elsner House	b	39.7592	-104.9807
+John Kinner House	b	39.2717	-104.9575
+John S. Flower House	b	39.7422	-104.9744
+John and Elvira Doud House	b	39.7303	-104.9709
+Joslin Dry Goods Company Building	b	39.7468	-104.9949
+Justina Ford House	b	39.7592	-104.9745
+Kerr House	b	39.727	-104.9645
+Key Savings and Loan Association Building	b	39.653	-104.9883
+Keystone Hotel	b	39.3736	-104.8604
+Kistler Stationery Company Building	b	39.7469	-104.9931
+Kistler-Rodriguez House	b	39.7301	-104.9784
+Kittredge Building	b	39.7442	-104.9904
+Kohn House	b	39.7287	-104.9645
+Kopper's Hotel and Saloon	b	39.7527	-104.9919
+La Vista Motel	b	39.74	-104.923
+Larimer Square Historic District	b	39.7474	-104.9993
+Leeman Auto Company Building	b	39.7253	-104.987
+Little Estate	b	39.6495	-104.9699
+Littleton Creamery, Beatrice Foods Cold Storage Warehouse	b	39.7544	-104.9982
+Livestock Exchange Building	b	39.7828	-104.9727
+Lloyd M. Joshel House	b	39.7124	-104.9315
+Lowry Field Brick Barracks	b	39.722	-104.8993
+M.J. Lavina Robidoux House	b	39.7422	-104.8696
+Macedonia Baptist Church	b	39.7626	-104.9482
+Maitland Estate	b	39.6477	-104.9602
+Manuella C. Walters Duplex	b	39.7436	-104.967
+Masonic Temple Building	b	39.7445	-104.9907
+McClintock Building	b	39.7448	-104.992
+McPhee and McGinnity Building	b	39.7575	-104.9907
+McPhee and McGinnity Paint Factory	b	39.7586	-104.9872
+Melvin School	b	39.6262	-104.8032
+Midland Savings Building	b	39.7444	-104.9891
+Milo A. Smith House	b	39.7374	-104.9362
+Molly Brown House	b	39.7372	-104.9809
+Monaco Street Parkway	t	39.7358	-104.9125
+Montclair Park	t	39.735	-104.9089
+Montgomery Court	b	39.7338	-104.9844
+Montview Boulevard	t	39.7474	-104.9294
+Montview Boulevard Presbyterian Church	b	39.747	-104.9317
+Mosque of the El Jebel Shrine	b	39.7447	-104.9844
+Motor Coach Division Building, Denver Tramway Company	b	39.7666	-104.9678
+Neusteter Building	b	39.7455	-104.9931
+New Terrace	b	39.7473	-104.9757
+Nordlund House	b	39.7217	-104.9361
+Norman Apartments	b	39.7151	-104.9738
+Nurses' Home	b	39.435	-104.5614
+Ogden Theatre	b	39.7403	-104.9753
+Orlando Flats	b	39.7514	-104.9779
+Owen E. LeFevre House	b	39.7373	-104.9603
+Owen Estate	b	39.6471	-104.9681
+Oxford Hotel	b	39.752	-104.9991
+Pacific Express Stable	b	39.7581	-104.9899
+Palmer, Ferril House	b	39.7504	-104.9758
+Palmer, Judge Peter L. House	b	39.7357	-104.975
+Paramount Theater	b	39.7454	-104.9889
+Pearce-McAllister Cottage	b	39.7461	-104.9607
+Peggy Hill Cabin	b	39.1061	-104.9248
+Peoples Presbyterian Church	b	39.7567	-104.9595
+Peter McCourt House	b	39.7399	-104.9648
+Peters Paper Company Warehouse	b	39.7517	-104.9994
+Photography and Armament School Buildings, Lowry Air Force Base	b	39.7204	-104.8986
+Pierce T. Smith House	b	39.7444	-104.9674
+Pierce-Haley House	b	39.7302	-104.984
+Pike's Peak Grange No. 163	b	39.4089	-104.7622
+Ponderosa Lodge	b	39.0126	-104.7233
+Public Service Building	b	39.7457	-104.9956
+Railway Exchange Addition and Railway Exchange New Building	b	39.748	-104.9926
+Ray Apartments Buildings	b	39.7413	-104.9744
+Richard Crawford Campbell House	b	39.7308	-104.9604
+Richthofen Castle	b	39.7353	-104.9066
+Richthofen Monument	t	39.7342	-104.9081
+Richthofen Place Parkway	t	39.7342	-104.9092
+Robinson House	b	39.7652	-104.9395
+Rocky Mountain Bank Note Company Building	b	39.7338	-104.9927
+Rossonian Hotel	b	39.7542	-104.9784
+Russell and Elinor Gates Mansion	b	39.7381	-104.9589
+Ruth Memorial Methodist Episcopal Church	b	39.518	-104.76
+S. A. Grimm Block	b	39.7502	-104.9898
+S.A. Wilson Elementary School	b	39.7294	-104.8626
+Saint Philomena Catholic Parish School	b	39.7315	-104.9522
+Saint Thomas Theological Seminary	b	39.6933	-104.9483
+Samuel Dyer House	b	39.3717	-104.8559
+Santa Fe Railway Water Tank	t	39.4393	-104.9644
+Schlessinger House	b	39.7412	-104.9632
+Seventeen Mile House	b	39.5681	-104.7875
+Sheedy Mansion	b	39.7341	-104.9839
+Shorter Community AME Church	b	39.748	-104.9786
+Sixth Avenue Community Church	b	39.7253	-104.949
+Smith House	b	39.7451	-104.9601
+Soldiers and Sailors Club-Colored	b	39.7522	-104.9767
+South High School	b	39.6921	-104.9666
+South Marion Street Parkway	t	39.7122	-104.9725
+Speer Boulevard	t	39.7277	-104.9857
+Spring Valley School	b	39.1522	-104.7701
+St. Andrews Episcopal Church	b	39.7482	-104.9854
+St. Ignatius Loyola Church	b	39.7513	-104.9604
+St. John's Cathedral	b	39.7378	-104.978
+St. Joseph's Polish Roman Catholic Church	b	39.7803	-104.9821
+St. Joseph's Roman Catholic Church of Denver	b	39.7261	-104.996
+St. Mark United Presbyterian Church	b	39.2203	-104.5377
+St. Mark's Parish Church	b	39.7351	-104.9854
+St. Paul's English Evangelical Lutheran Church	b	39.742	-104.9833
+Stanley Arms	b	39.7324	-104.9708
+Stanley School, Montclair School	b	39.7374	-104.9038
+Stearns House	b	39.7327	-104.9821
+Sunken Gardens	t	39.731	-104.9928
+Tammen Hall	b	39.7458	-104.9743
+Taylor Memorial Chapel	b	39.0065	-104.7186
+Tears-McFarlane House	b	39.7366	-104.9669
+Telephone Building	b	39.7448	-104.9955
+Temple Emanuel	b	39.7413	-104.9804
+Temple Emanuel	b	39.7167	-104.9255
+Temple Emanuel	b	39.7545	-104.9848
+The Chateau	b	39.7305	-104.9845
+The Grafton	b	39.7436	-104.9742
+The Owl Club of Denver	b	39.7574	-104.9468
+The Petroleum Club Building	b	39.7416	-104.9879
+Thede Farmhouse	b	39.8952	-104.952
+Tramway Building	b	39.7457	-104.9988
+Treat Hall	b	39.7456	-104.9046
+Trinity United Methodist Church	b	39.7452	-104.9869
+U.S. Courthouse and Federal Office Building	b	39.7495	-104.9893
+U.S. Customhouse	b	39.7486	-104.9889
+U.S. Post Office and Federal Building	b	39.7486	-104.9903
+US National Bank	b	39.747	-104.9918
+Union Station	b	39.7534	-104.9997
+Union Warehouse	b	39.7516	-104.9984
+University Boulevard	t	39.7016	-104.9592
+W.A. Hover and Company Building	b	39.7464	-104.9988
+Weckbaugh House	b	39.7117	-104.9669
+West Side Court Building	b	39.7398	-104.9997
+White Spot Restaurant	b	39.7384	-104.9789
+Wilbur S. Raymond House	b	39.7413	-104.9656
+William G. Fisher House	b	39.7405	-104.9819
+William Lang Townhouse	b	39.7423	-104.9786
+William Smith House	b	39.7214	-104.85
+Williams Street Parkway	t	39.7291	-104.9656
+Wood-Morris-Bonfils House	b	39.7275	-104.9792
+Zall House	b	39.7257	-104.9248

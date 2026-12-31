@@ -1,0 +1,3 @@
+Belmont	d	38.5937	-116.8718
+James Wild Horse Trap	t	38.7726	-116.3589
+Tybo Charcoal Kilns	t	38.3716	-116.4313

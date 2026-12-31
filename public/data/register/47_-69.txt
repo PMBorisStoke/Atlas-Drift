@@ -1,0 +1,15 @@
+Fort Kent	B	47.2528	-68.5952
+Frenchville Railroad Station and Water Tank	d	47.2798	-68.3884
+John J. and Martha Sodergren Homestead	d	47.0372	-68.1752
+Acadian Landing Site	s	47.25	-68.2495
+Anderson Bros. Store	b	47.0389	-68.1405
+Fort Kent Railroad Station	b	47.2574	-68.5891
+Freeman Barn	b	47.1557	-68.5918
+Isaie and Scholastique Martin House	b	47.3546	-68.3394
+Jean-Baptiste Daigle House	b	47.2584	-68.5895
+Our Lady of Mount Carmel Catholic Church	b	47.2792	-68.1075
+Roosevelt School	b	47.2087	-68.8047
+St. David Catholic Church	b	47.3492	-68.277
+St. John Catholic Church	b	47.2052	-68.8184
+Stockholm Mountain Fire Tower	t	47.0487	-68.1296
+Sunset Lodge	b	47.0313	-68.1927

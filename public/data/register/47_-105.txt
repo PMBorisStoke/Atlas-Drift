@@ -1,0 +1,13 @@
+Bell Street Bridge	t	47.1056	-104.7198
+Blackstock Residence	b	47.106	-104.7147
+Burgess Garage	b	47.6849	-104.6215
+Charles Krug House	b	47.1059	-104.7169
+Dion Block	b	47.1043	-104.7141
+First Methodist Episcopal Church and Parsonage	b	47.1061	-104.714
+Glendive City Water Filtration Plant	b	47.106	-104.7178
+Glendive Heat, Light and Power Company Power Plant	b	47.1049	-104.7177
+McCone Residence	b	47.1063	-104.7145
+Northern Pacific Railroad Settling Tanks	b	47.1069	-104.7177
+Peoples' Congregational Church	b	47.7147	-104.1596
+Sacred Heart Church	b	47.1077	-104.7147
+US Post Office	b	47.1066	-104.7135

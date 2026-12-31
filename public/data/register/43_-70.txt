@@ -1,0 +1,119 @@
+Harpswell Meetinghouse	B	43.8	-69.9868
+Harriet Beecher Stowe House	B	43.913	-69.9608
+ISAAC H. EVANS (schooner)	T	43.8484	-69.6312
+Olson House	B	43.9807	-69.2718
+Parker Cleaveland House	B	43.9118	-69.9592
+Brunswick Commercial Historic District	d	43.9157	-69.9656
+Crystal Spring Farm	d	43.8909	-69.9933
+Days Ferry Historic District	d	43.9487	-69.8064
+Deacon Andrew Dunning House	d	43.8199	-69.9592
+Doubling Point Light Station	d	43.8825	-69.8069
+Federal Street Historic District	d	43.9139	-69.9627
+Hendricks Head Light Station	d	43.8227	-69.6897
+Kennebec River Light Station	d	43.8833	-69.7956
+Lincoln Street Historic District	d	43.9169	-69.9669
+Manana Island Fog Signal Station	d	43.7651	-69.3264
+Marshall Point Light Station	d	43.9174	-69.261
+Pennellville Historic District	d	43.8626	-69.9605
+Percy and Small Shipyard	d	43.8948	-69.8184
+Perkins Island Light Station	d	43.7867	-69.7853
+Ram Island Light Station	d	43.8039	-69.5994
+Squirrel Point Light Station	d	43.8165	-69.8024
+Tenants Harbor Light Station	d	43.9625	-69.1883
+Topsham Historic District	d	43.9269	-69.9586
+Trufant Historic District	d	43.9009	-69.8171
+Wallace-Haskell Homestead	d	43.7495	-69.8586
+Whitehead Lifesaving Station	d	43.9789	-69.132
+Whitehead Light Station	d	43.9801	-69.1249
+Whittier Field Athletic Complex	d	43.9079	-69.955
+Amos O. Reed House	b	43.9156	-69.9715
+Androscoggin Swinging Bridge	t	43.9183	-69.9735
+Arch Bridge	t	43.9623	-69.5093
+Auld, McCobb House	b	43.8524	-69.6279
+Bailey Island Cobwork Bridge	t	43.7488	-69.989
+Bailey Island Library Hall	b	43.7323	-69.995
+Benjamin Riggs House	b	43.8538	-69.7362
+Boothbay Harbor Memorial Library	b	43.8538	-69.6275
+Burnt Island Light Station	b	43.8253	-69.6407
+CORA F. CRESSEY	t	43.9844	-69.4145
+Captain Merritt House	b	43.9094	-69.8202
+Cathance Water Tower	t	43.9517	-69.9302
+Central Church (Congregational)	b	43.9199	-69.815
+Charles H. Ingraham Cottage	b	43.7483	-69.7877
+Cold Spring Farm	b	43.8534	-69.7996
+Congregational Church of Edgecomb	b	43.9852	-69.6459
+Cottage on King's Row	b	43.9455	-69.4628
+Cuckolds Light Station	t	43.7796	-69.6503
+Damariscove Lifesaving Station	b	43.7547	-69.6157
+East Harpswell Free Will Baptist Church	b	43.8425	-69.8993
+Elijah Kellogg Church	b	43.7998	-69.9862
+Elijah Kellogg House	b	43.8352	-69.9669
+Emily Means House	b	43.8494	-69.5488
+Fiddler's Reach Fog Signal	t	43.8816	-69.7994
+First Parish Church	b	43.9106	-69.9625
+Fort Baldwin Historic Site	s	43.7507	-69.7891
+Fort Edgecomb	b	43.9936	-69.6567
+Fort Popham Memorial	b	43.7556	-69.7838
+Fort William Henry	t	43.8777	-69.5241
+Gov. William King House	b	43.9329	-69.823
+Grey Havens Inn	b	43.8109	-69.7206
+Harrington Meetinghouse	b	43.9148	-69.5282
+Heal Family House	b	43.8313	-69.7513
+Henry Boody House	b	43.9069	-69.9652
+Hyde Mansion	b	43.9053	-69.8225
+John Dunlap House	b	43.9173	-69.9683
+John E.L. Huse Memorial School	b	43.9142	-69.8261
+John Moore House	b	43.9779	-69.6482
+Joseph and Susan Manley Summer Cottage	b	43.7234	-69.8367
+Josiah K. Parsons Homestead	b	43.92	-69.6925
+Knight-Corey House	b	43.8765	-69.6353
+Loudville Church	b	43.9305	-69.4348
+Lt. Richard Hathorn House	b	43.9658	-69.7823
+MARY E. (Schooner)	t	43.8946	-69.8147
+Malaga Island	s	43.7817	-69.8756
+Massachusetts Hall, Bowdoin College	b	43.9098	-69.9618
+McCobb-Hill-Minott House	b	43.8194	-69.8114
+Merriconeag Grange No. 425	b	43.8219	-69.9649
+Merriconegan Farm	b	43.8546	-69.9491
+Mill Cove School	b	43.8811	-69.8504
+Monhegan Island Lighthouse and Quarters	b	43.7649	-69.316
+Mosquito Island House	b	43.9226	-69.2223
+Old Gray House	b	43.8743	-69.6803
+Orr's Island Meeting House	b	43.7688	-69.9711
+Pejepscot Paper Company	b	43.9217	-69.9642
+Pemaquid Point Light	b	43.8369	-69.506
+Percy District School House, (Former)	b	43.768	-69.8011
+Purinton Family Farm	b	43.9251	-69.9509
+Pythian Opera House	b	43.8543	-69.6266
+Randall-Hildreth House	b	43.9494	-69.8945
+Richardson House	b	43.9117	-69.9694
+Riggs, Zorach House	b	43.8481	-69.7363
+Robinhood Free Meetinghouse	b	43.8514	-69.7432
+Rockwell Kent Cottage and Studio	b	43.7631	-69.3184
+Ropes End	b	43.7233	-69.8361
+Sail Loft	b	43.9654	-69.2095
+Seguin Island Light Station	b	43.7101	-69.7586
+Small Point Club	b	43.7213	-69.8366
+Snipe Farm	b	43.8968	-69.8014
+Sproul Homestead	b	43.9084	-69.5524
+Sprucewold Lodge	b	43.8408	-69.62
+Squire Tarbox House	b	43.9014	-69.7078
+St. Paul's Episcopal Church	b	43.9138	-69.968
+Stephen Parsons House	b	43.9488	-69.6435
+Stone Schoolhouse	b	43.7791	-69.7645
+Tarr, Eaton House	b	43.8006	-69.9868
+The Influence	b	43.7638	-69.321
+Thompson Icehouse	b	43.8876	-69.5609
+Topsham Fairgrounds Grandstand	t	43.9272	-69.9527
+U.S. Customhouse and Post Office	b	43.912	-69.8151
+Union Church	b	43.9471	-69.4607
+Union Church	b	43.8207	-69.9662
+Union Hotel	b	43.7909	-69.8933
+Union Meeting House, (Former)	b	43.8987	-69.709
+W. D. Crooker House	b	43.9079	-69.8183
+Walpole Meetinghouse	b	43.9859	-69.5407
+Washington Park Historic District	b	43.9305	-69.8169
+Westport Community Church	b	43.8992	-69.7089
+William T. Donnell House	b	43.895	-69.8169
+Winter Street Church	b	43.9162	-69.8181
+Woolwich Town House	b	43.9696	-69.7695

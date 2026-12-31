@@ -1,0 +1,8 @@
+AJX Bridge over South Fork and Powder River	t	43.6202	-106.5769
+Cantonment Reno	s	43.7865	-106.2521
+Chicago and Northwestern Railroad Depot	b	43.0344	-106.9868
+Dull Knife Battlefield	s	43.7647	-106.9593
+EDZ Irigary Bridge	t	43.9422	-106.1568
+Fort Reno	s	43.8287	-106.2415
+Sussex Post Office and Store	b	43.6977	-106.2952
+Teapot Rock	s	43.2334	-106.3108

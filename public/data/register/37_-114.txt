@@ -1,0 +1,57 @@
+Cedar City Historic District	d	37.6739	-113.0649
+Grafton Historic District	d	37.1672	-113.0902
+Hurricane Historic District	d	37.1745	-113.2897
+Santa Clara Hydroelectric Power Plants Historic District	d	37.3072	-113.7034
+Bradshaw House, Hotel	b	37.1752	-113.2878
+Brigham Young Winter Home and Office	b	37.1115	-113.5849
+Cedar City Railroad Depot	b	37.6814	-113.0621
+Daniel R. and Sophia G. Page House	b	37.5677	-113.4193
+Deseret Telegraph and Post Office	b	37.1608	-113.0436
+Dixie Hillside “D”	o	37.1081	-113.5979
+Emanuel and Ursella Stanworth House	b	37.1739	-113.2883
+Enterprise Meetinghouse	b	37.5732	-113.7219
+Fort Harmony Site	s	37.4794	-113.2355
+Fort Pearce	s	37.0078	-113.4122
+Frederick and Anna Maria Reber House	b	37.133	-113.6532
+George and Bertha Graff House	b	37.1322	-113.6509
+Hans George Hafen House	b	37.1326	-113.6537
+Herbert & Lillian Christensen House	b	37.1882	-113.0098
+Hurricane Canal	t	37.1843	-113.266
+Hurricane Library, City Hall	b	37.1763	-113.2887
+Hurricane, LaVerkin Bridge	t	37.1894	-113.2711
+Jacob Hamblin House	b	37.1333	-113.6608
+James, Jr. Jepson House	b	37.1997	-113.1864
+John Steele House	b	37.2557	-113.2855
+La Verkin Hydroelectric Power Plant	b	37.1959	-113.2795
+Leeds CCC Camp Historic District	b	37.2348	-113.3675
+Leeds Tithing Office	b	37.2365	-113.363
+Lemuel and Mary Ann Leavitt House	b	37.1328	-113.6559
+Main Building of Dixie College	b	37.1069	-113.5834
+Modena Elementary School	b	37.8002	-113.9255
+Naegle Winery	b	37.2486	-113.2974
+Old Irontown	s	37.6	-113.4497
+Old Main and Science Buildings	b	37.6757	-113.0684
+Old Washington County Courthouse	b	37.1108	-113.5814
+Orson Pratt House	b	37.1087	-113.5844
+Pine Valley Chapel and Tithing Office	b	37.3941	-113.5164
+Reber, Frederick, Jr., and Mary F., House	b	37.1338	-113.6598
+Robert D. Covington House	b	37.1347	-113.5065
+Rockville Bridge	t	37.1583	-113.0384
+Samuel and Elizabeth Isom House	b	37.1738	-113.29
+Santa Clara Relief Society House	b	37.1331	-113.6537
+Santa Clara Tithing Company	b	37.1328	-113.6557
+St. George Social Hall	b	37.1118	-113.5829
+St. George Tabernacle	b	37.108	-113.5836
+St. George Temple	b	37.1007	-113.5779
+Sugarloaf Hillside Sign	s	37.1155	-113.5794
+Thomas Forsyth House	b	37.2514	-113.2851
+Thomas Judd House	b	37.1023	-113.5785
+Toquerville Hall	b	37.2549	-113.2846
+US Post Office, Cedar City Main	b	37.6776	-113.0615
+Wallace Blake House	b	37.0469	-113.605
+Washington Cotton Factory	b	37.1292	-113.5155
+Washington Relief Society Hall	b	37.1299	-113.517
+Washington School	b	37.1495	-113.5095
+Wells Fargo and Company Express Building	b	37.253	-113.3675
+William F. Butler House	b	37.1052	-113.5899
+Woodward School	b	37.1078	-113.5846

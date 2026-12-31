@@ -1,0 +1,162 @@
+Aultorest Memorial Park Historic District	d	41.1998	-111.9612
+Devil's Gate, Weber Hydroelectric Power Plant Historic District	d	41.1385	-111.8597
+Eccles Avenue Historic District	d	41.2196	-111.9526
+Farmington Main Street Historic District	d	41.0255	-111.8919
+Jefferson Avenue Historic District	d	41.2189	-111.9675
+Logan Center Street Historic District	d	41.7323	-111.8393
+Lower 25th Street Historic District	d	41.2217	-111.9731
+Lower 25th Street Historic District	d	41.2208	-111.976
+Marilyn Drive Historic District	d	41.2149	-111.9401
+Morgan Historic District	d	41.0399	-111.6784
+Ogden Central Bench Historic District	d	41.2228	-111.9361
+Pioneer Hydroelectric Power Plant Historic District	d	41.2441	-111.9471
+Providence Historic District	d	41.7068	-111.8172
+Tony Grove Ranger Station Historic District	d	41.8856	-111.5667
+American Can Company of Utah Building Complex	b	41.2304	-111.9751
+Andrew J. Warner House	b	41.2209	-111.9611
+Arvondor Apartments	b	41.2245	-111.9582
+Augustus B. Patton House	b	41.2225	-111.94
+Avelan Apartments	b	41.2161	-111.9694
+Avon Apartments	b	41.2203	-111.9548
+Barnhart Apartments	b	41.2168	-111.9723
+Bell, Johnson House	b	41.9249	-111.8023
+Ben Lomond Hotel Garage	b	41.2223	-111.9696
+Bertha Eccles Community Art Center	b	41.2186	-111.9647
+Bigelow, Ben Lomond Hotel	b	41.2205	-111.9702
+Borden Company Plant	b	41.7263	-111.8451
+Browning Apartments	b	41.2161	-111.9711
+Building 225-Airplane Repair Hangar	b	41.1152	-111.9757
+Carl F. and Sophia Christensen House	b	41.927	-111.8023
+Charles W. Cross House	b	41.2362	-111.9802
+Congregation B'rith Sholem Synagogue	b	41.2154	-111.9732
+Crockett House	b	41.7367	-111.8125
+Daniel Heiner House	b	41.0509	-111.6775
+David Eccles House	b	41.7311	-111.8414
+Dennis A. Smyth House	b	41.2204	-111.9639
+Don Maguire Duplex	b	41.2204	-111.963
+Douglas General Mercantile	b	41.8342	-111.8324
+Dumke, John F., and Lillia, House	b	41.2385	-111.9721
+Eccles Building	b	41.2226	-111.9701
+El Monte Golf Course Clubhouse	b	41.2337	-111.9453
+Elite Hall	b	41.6345	-111.8578
+Episcopal Church of the Good Shepherd	b	41.223	-111.9727
+Erick Lehi and Ingrid Larsen Olson House	b	41.7217	-111.8226
+Fairview Apartments	b	41.216	-111.9775
+Farmer's Union Building	b	41.0605	-111.9657
+Farnsworth Apartments	b	41.2196	-111.9656
+Ferdinand, Jr. Zollinger House	b	41.7117	-111.8154
+Fern, Marylyn Apartments	b	41.2187	-111.9681
+First National Bank of Layton	b	41.0605	-111.9667
+Flowers Apartments	b	41.2168	-111.9627
+Fontenelle Apartments	b	41.221	-111.9597
+Forster Hotel	b	41.7111	-111.9787
+Geffas Apartments	b	41.2169	-111.974
+George Bradshaw House and Joshua Salisbury/George Bradshaw Barn	b	41.6377	-111.9354
+George Washington Baker House	b	41.7102	-111.9797
+Gustav Becker House	b	41.2224	-111.9507
+Hatch's Camp	b	41.7756	-111.65
+Hattie Merrill Morrison Farmstead	b	41.8965	-111.8101
+Heber K. and Rachel H. Bankhead House	b	41.6227	-111.9303
+Heber Scowcroft House	b	41.2216	-111.9595
+Helms Apartments	b	41.2258	-111.9646
+Hendricks Confectionery Building	b	41.9223	-111.8095
+Henry Blood House	b	41.0336	-111.9438
+Hillcrest Apartments	b	41.2208	-111.9598
+Hobson, Hill House	b	41.9203	-111.8119
+Home Economics/Commons Building	b	41.7401	-111.812
+Howell-Theurer House	b	41.6378	-111.9312
+Hyrum First Ward Meetinghouse	b	41.6281	-111.8561
+J.M. Wilbur Company Blacksmith Shop	b	41.2876	-111.8156
+James F. & Mary Jane Whitney House	b	41.7104	-111.9816
+James G. Willie House	b	41.7097	-111.9796
+James Gardner House	b	41.7108	-111.9768
+James and Amy Burnham Farmstead	b	41.9128	-111.8082
+John E. Lee House	b	41.7993	-111.8224
+John George Moroni Barnes House	b	41.0352	-111.9396
+John Henry Layton House	b	41.0601	-111.9782
+John L. and Elizabeth Dalton House	b	41.2179	-111.962
+John Moses Browning House	b	41.2161	-111.9674
+John P. and Sarah James House	b	41.5684	-111.8389
+John R. Barnes House	b	41.0347	-111.9406
+Joseph Adams House	b	41.0651	-111.9458
+Kaysville City Hall	b	41.0357	-111.9382
+La Frantz Apartments	b	41.2161	-111.9694
+Ladywood Apartments	b	41.2186	-111.9626
+Layfayette and Elizabeth W. Hendricks HOuse	b	41.9203	-111.8083
+Layton Oregon Short Line Railroad Station	b	41.0569	-111.9646
+LeConte Stewart House	b	41.0341	-111.942
+Lewiston Community Building	b	41.9752	-111.8563
+Lewiston Tithing Office and Granary	b	41.9616	-111.8547
+Logan Fish Hatchery Caretaker's Residence	b	41.736	-111.8697
+Logan High School Gymnasium	b	41.7288	-111.8387
+Logan LDS Sixth Ward Church	b	41.7242	-111.8359
+Logan Municipal Slaughterhouse	b	41.7369	-111.8505
+Logan Tabernacle	b	41.7323	-111.8341
+Logan Temple	b	41.7341	-111.8281
+Logan Temple Barn	b	41.7349	-111.8251
+Louis Edgar and Clara H. Merrill House	b	41.923	-111.8155
+Lower 25th Street Historic District	b	41.2201	-111.9783
+Madison Elementary School	b	41.2216	-111.9614
+Martin and Martha Pond Farmstead	b	41.9705	-111.8703
+McGregor Apartments	b	41.2209	-111.959
+McMurdie, White Farmstead	b	41.5692	-111.847
+Mendon Station	b	41.7093	-111.9768
+Miles Goodyear Cabin	b	41.2287	-111.9755
+Morgan A. and Clarissa R. Knapp House	b	41.9202	-111.8061
+Morgan High School Mechanical Arts Building	b	41.0368	-111.676
+Morgan Union Pacific Depot	b	41.0455	-111.6714
+Mountain View Auto Court	b	41.2227	-111.9915
+Muir House	b	41.7048	-111.9772
+New Brigham Hotel	b	41.2226	-111.9787
+Ogden Fire Station No. 2	b	41.2202	-111.9376
+Ogden High School	b	41.2133	-111.9472
+Ogden Union Station	b	41.2206	-111.9797
+Ogden Union Station	b	41.2209	-111.98
+Ogden Union Stockyard Exchange Building	b	41.2256	-111.9917
+Ogden/Weber Municipal Building	b	41.2197	-111.9711
+Old Main, Utah State University	b	41.7409	-111.814
+Paradise Tithing Office	b	41.5692	-111.8379
+Peery Apartments	b	41.221	-111.9683
+Peery's Egyptian Theatre	b	41.2217	-111.9707
+Providence LDS Chapel and Meetinghouse	b	41.7077	-111.8174
+Randolph Tabernacle	b	41.6652	-111.1857
+Richmond Carnegie Library	b	41.9229	-111.8096
+Richmond City Grandstand & Baseball Field	t	41.9214	-111.8102
+Richmond Community Building	b	41.9229	-111.8092
+Richmond Interurban Depot	b	41.914	-111.814
+Richmond Relief Society Hall	b	41.9252	-111.8083
+Richmond Tithing Office	b	41.922	-111.8083
+River Heights Sinclair Station	b	41.7216	-111.8256
+Rushmer Building	b	41.2219	-111.9702
+S. Milton and Alba C. Webb House	b	41.9196	-111.8083
+Samuel Baker House	b	41.7128	-111.9806
+Samuel Crowthers Mitton House	b	41.6383	-111.9274
+Samuel and Lana Ewing House	b	41.8339	-111.8303
+Scowcroft Warehouse	b	41.2247	-111.9784
+Sigma Chi Fraternity House	b	41.7486	-111.8145
+Smithfield Public Library	b	41.8371	-111.8209
+Smithfield Tabernacle, Youth Center	b	41.8373	-111.8341
+Smithfield Tithing Office	b	41.8367	-111.8335
+Soren Hanson House	b	41.6343	-111.86
+South Round Valley School	b	41.045	-111.6317
+Stone Farmstead	b	41.2574	-111.9996
+Sunnyfield Barn	b	41.2972	-111.8162
+Thomas J. and Amanda N. Smith House	b	41.043	-111.9474
+U.S. Post Office and Courthouse	b	41.223	-111.9738
+US Forest Service Building	b	41.2202	-111.9673
+Upton Apartments	b	41.2243	-111.9646
+Utah School for the Deaf and Blind Boys' Dormitory	b	41.2311	-111.9576
+Valasco Farr House	b	41.2381	-111.9619
+Watterson, William, Jr., and Caroline, House	b	41.4402	-111.5047
+Weber County Main Library	b	41.2211	-111.9644
+Weber River Railroad Bridge	b	41.1382	-111.8336
+Weber Stake Relief Society Building	b	41.2289	-111.9755
+Wellsville Relief Society Meeting House	b	41.638	-111.9348
+Wellsville Tabernacle	b	41.6375	-111.9328
+Whittier School	b	41.7367	-111.824
+William & Elizabeth Barrett Farmstead	b	41.7075	-111.9792
+William McNeil Smith House	b	41.7289	-111.8321
+William S. and Margaret R. Hendricks House	b	41.923	-111.8119
+Women's Residence Hall	b	41.7408	-111.8094
+Woodruff Stake House	b	41.523	-111.1625
+Zial Riggs House	b	41.6368	-111.931

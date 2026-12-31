@@ -1,0 +1,132 @@
+Andrews Methodist Church	B	39.341	-80.0185
+Weston State Hospital	B	39.0381	-80.4716
+Amos Farmstead Historic District	d	39.5467	-80.201
+Cameron Downtown	d	39.8267	-80.5657
+Clarksburg Downtown Historic District	d	39.2802	-80.3397
+Fairmont Downtown Historic District	d	39.4839	-80.1437
+Fleming, Watson Historic District	d	39.4826	-80.1516
+Glen Elk Historic District	d	39.2849	-80.3394
+Grafton National Cemetery	d	39.3375	-80.0323
+Gum Farmstead Historic District	d	39.0954	-80.584
+Jackson's Mill State 4-H Camp Historic District	d	39.0995	-80.4711
+James Kinney Farmstead	d	39.9984	-80.9934
+Mannington Historic District	d	39.5298	-80.3428
+Middlebourne Historic District	d	39.4936	-80.9095
+Moundsville Commercial Historic District	d	39.9214	-80.7476
+North Street Historic District	d	39.6428	-80.8616
+Philippi Historic District	d	39.1508	-80.0383
+Prabhupada's Palace of Gold	d	39.9638	-80.6041
+Quality Hill Historic District	d	39.2791	-80.3316
+Rice's Landing Historic District	d	39.9507	-80.002
+Salem Historic District	d	39.283	-80.5592
+Shaw House	d	39.481	-80.1329
+Shinnston Historic District	d	39.3962	-80.3
+Sistersville Historic District	d	39.5658	-80.9953
+Watters Smith Farm on Duck Creek	d	39.17	-80.4103
+Waynesburg Historic District	d	39.8985	-80.188
+West Union Downtown Historic District	d	39.295	-80.7753
+West Union Residential Historic District	d	39.2931	-80.7764
+West Virginia State Penitentiary	d	39.9164	-80.7438
+Weston Downtown Historic District	d	39.0372	-80.4684
+Weston Downtown Residential Historic District	d	39.0429	-80.4639
+Woodlawn Cemetery	d	39.4942	-80.137
+Adaland	b	39.2016	-80.0697
+Anna Jarvis House	b	39.2936	-80.044
+Arnold – Old Hill Cemetery	s	39.035	-80.4693
+Barbour County Courthouse	b	39.1525	-80.0392
+Barrackville Covered Bridge	t	39.5059	-80.1679
+Bennett Cockayne House	b	39.9425	-80.7547
+Bridge in Franklin Township	t	39.8936	-80.1794
+Bridgeport Lamp Chimney Company Bowstring Concrete Arch Bridge	t	39.2842	-80.2558
+Bushrod Washington Price House	b	39.9228	-80.7328
+Cameron City Pool, PWA Project 1196	b	39.8236	-80.5595
+Carrolton Covered Bridge	t	39.0902	-80.0865
+Center Point Covered Bridge	s	39.3895	-80.6343
+Charles Grant Heasley House	b	39.8974	-80.1749
+Clelland House	b	39.3939	-80.1525
+Colonial Apartments	b	39.4834	-80.1648
+Colver, Rogers Farmstead	b	39.9417	-80.061
+Daniel Bassel House	b	39.1635	-80.3559
+Dents Run Covered Bridge	t	39.6239	-80.0397
+Doddridge County Courthouse	b	39.2943	-80.7744
+Dunbar School	b	39.4868	-80.1467
+Edgewood Manor	b	39.3079	-80.3511
+Ernest Thralls House	b	39.7524	-80.2192
+Fairmont Normal School Administration Building	b	39.483	-80.1602
+Fairmont Senior High School	b	39.4789	-80.1567
+Ferrell-Holt House	b	39.919	-80.7475
+Fish Creek Covered Bridge	t	39.6724	-80.4522
+Fletcher Covered Bridge	t	39.3056	-80.4802
+Frederick Kindleberger Stone House and Barn	b	39.8308	-80.9056
+Gamsjager, Wysong Farm	b	39.1245	-80.6923
+George Pinkney Morgan House	b	39.5337	-80.0948
+George W. Gordon Farm	b	39.8533	-80.1561
+Governor Joseph Johnson House	b	39.2855	-80.2587
+Grafton Railroad Station	b	39.3407	-80.021
+Greene Hills Farm	b	39.889	-80.1245
+Grimes Covered Bridge	t	39.9546	-80.1596
+Hamilton Round Barn	b	39.5184	-80.3339
+Hamilton, Ely Farmstead	b	39.838	-80.1783
+Hanna Hall	b	39.8995	-80.1868
+High Gate	b	39.4749	-80.1525
+High Level Bridge	t	39.4825	-80.1407
+Hughes House	b	39.9328	-80.0598
+J. N. B. Crim House	b	39.1441	-80.119
+Jackson's Mill	b	39.0961	-80.4663
+Jacob, Jr. Prickett Log House	b	39.5192	-80.1013
+Jacobs, Hutchinson Block	b	39.4847	-80.144
+John Corbley Farm	b	39.8257	-80.0255
+John Rex Farm	b	39.9404	-80.0506
+Jonathan M. Bennett House	b	39.0365	-80.4652
+Kelly Miller School	b	39.2768	-80.3359
+King Covered Bridge	t	39.8633	-80.2714
+Krenn School	b	39.1237	-80.6903
+Lathrop Russell Charter House	b	39.2943	-80.7729
+Levi Shinn House	b	39.3871	-80.3109
+Lippincott Covered Bridge	t	39.9434	-80.1261
+Longdon L. Miller Covered Bridge	t	39.9992	-80.4726
+Lost Creek Baltimore and Ohio Railroad Depot	b	39.1604	-80.3514
+Lynch Chapel United Methodist Church	b	39.6231	-80.0845
+Marion County Courthouse and Sheriff's House	b	39.4851	-80.1433
+Mason and Dixon Survey Terminal Point	s	39.7211	-80.1184
+Masonic Temple	b	39.4856	-80.1426
+May, Kraus Farm	b	39.0235	-80.6298
+McMechen Lockmaster Houses on the Ohio River	b	39.9893	-80.7342
+Miller Hall	b	39.8994	-80.1879
+Mount Zion Baptist Church	b	39.4864	-80.1476
+Nettie Woods Covered Bridge	t	39.812	-80.0138
+Old Stone House	b	39.2848	-80.9721
+Old Watson Homestead House	b	39.5294	-80.0437
+Peck-Crim-Chesser House	b	39.1533	-80.039
+Pennsboro B&O Depot	b	39.2869	-80.9688
+Philippi B & O Railroad Station	b	39.1533	-80.0429
+Philippi Covered Bridge	t	39.1531	-80.0434
+Quiet Dell School	b	39.2241	-80.2998
+Salem Church	b	39.6659	-80.9497
+Salem College Administration Building	b	39.2836	-80.5671
+Scott Covered Bridge	t	39.8876	-80.3257
+Shriver Covered Bridge	t	39.8527	-80.2791
+Simpson Creek Covered Bridge	t	39.3087	-80.2795
+Sistersville City Hall	b	39.5649	-80.9968
+Smith, Silas P., Opera, House	b	39.2939	-80.7747
+Spencer Cemetery	o	39.8668	-80.5377
+Stealey-Goff-Vance House	b	39.2785	-80.3357
+Templemoor	b	39.1448	-80.2406
+Thomas C. Miller Public School	b	39.4911	-80.1417
+Thomas W. Fleming House	b	39.4817	-80.1445
+Thomas, Jr. Kent Farm	b	39.876	-80.1711
+Trinity Memorial Methodist Episcopal Church	b	39.2767	-80.3362
+Tygart River Reservoir Dam	t	39.3132	-80.0327
+Tyler County Courthouse and Jail	b	39.492	-80.9038
+W. Scott Stuart House	b	39.294	-80.7742
+Waldomore	b	39.2818	-80.34
+War Memorial Building	b	39.645	-80.8644
+Wells Inn	b	39.5633	-80.9985
+West Virginia-Pennsylvania Sinclair Cornerstone	o	39.7296	-80.5192
+Weston Colored School	b	39.0398	-80.4646
+Wetzel County Courthouse	b	39.6414	-80.8543
+White Covered Bridge	t	39.8058	-80.0522
+Whitescarver Hall	b	39.16	-80.0403
+William Cree House	b	39.8915	-80.0458
+William Wells House	b	39.4348	-80.8244
+Wilson School	b	39.5256	-80.3346

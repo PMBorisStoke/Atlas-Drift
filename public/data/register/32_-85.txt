@@ -1,0 +1,247 @@
+Columbus Historic Riverfront Industrial District	D	32.4969	-84.9932
+Octagon House	B	32.456	-84.9935
+Roosevelt’s Little White House, Pools	T	32.888	-84.6893
+Springer Opera House	B	32.4649	-84.9908
+Americus Historic District	d	32.0703	-84.2214
+Americus Historic District	d	32.0693	-84.2335
+Andersonville National Historic Site	d	32.2067	-84.1232
+Ashby Street Shotgun Row Historic District	d	32.0775	-84.2273
+Bibb City Historic District	d	32.5014	-84.9932
+Butler Downtown Historic district	d	32.5572	-84.2366
+Cason and Virginia Callaway House	d	32.7533	-84.9264
+Columbus Historic District	d	32.4591	-84.993
+Columbus Historic District	d	32.4591	-84.9933
+Columbus Manufacturing Company	d	32.4931	-84.9909
+Crawford Teel Gaston Plantation	d	32.1539	-84.3941
+Culloden Historic District	d	32.8662	-84.096
+Dinglewood Historic District	d	32.47	-84.971
+East Main Street Residential Historic District	d	32.05	-84.7929
+Green Grove Church, School, and Cemetery	d	32.0075	-84.8622
+High Uptown Historic District	d	32.4748	-84.9892
+Hillcrest, Wildwood Circle Historic District	d	32.4758	-84.9557
+John Frank Mathews Plantation	d	32.7109	-84.3594
+LeVert Historic District	d	32.675	-84.5389
+Louvale Church Row Historic District	d	32.1773	-84.8251
+Lower Twentieth Street Residential Historic District	d	32.4798	-84.9988
+Lumpkin Commercial Historic District	d	32.0505	-84.7948
+Mark Hall	d	32.9561	-84.7514
+Montezuma Historic District	d	32.3051	-84.0279
+Overlook Wynn's Hill Oak Circle Historic District	d	32.4657	-84.971
+Pasaquan	d	32.3478	-84.5816
+Peacock Woods-Dimon Circle Historic District	d	32.4761	-84.9625
+Pigtail Alley Historic District	d	32.0478	-84.8005
+Plains Historic District	d	32.0383	-84.3946
+Rankin Square	d	32.466	-84.9927
+Richland Historic District	d	32.0918	-84.6608
+Roberta Historic District	d	32.7202	-84.0112
+Rose Hill Mill and House	d	32.9343	-84.3561
+Silvertown Historic District	d	32.9052	-84.33
+Sunnyside School, Midway Baptist Church and Midway Cemetery Historic District	d	32.8192	-84.9846
+Swift Manufacturing Company	d	32.4744	-84.9841
+Third District A & M School, Georgia Southwestern College Historic District	d	32.0567	-84.2182
+Uptown Residential Historic District	d	32.0526	-84.7979
+Waverly Terrace	d	32.4903	-84.9796
+Weracoba, St. Elmo Historic District	d	32.4831	-84.9686
+Wynnton Village Historic District	d	32.4741	-84.9642
+1238 Professional Building	b	32.4702	-84.99
+Abraham Lafkowitz House	b	32.4642	-84.9861
+Adams Cotton Gin Building	b	32.5406	-84.9549
+Alfred and Jane Ables House	b	32.3184	-84.5113
+Alma Fruit Farm	b	32.4406	-84.0022
+Alma Thomas House	b	32.4845	-84.9869
+Armstrong House	b	32.0512	-84.7926
+Auchumpkee Creek Covered Bridge	t	32.7557	-84.2319
+Bedingfield Inn	b	32.0507	-84.7954
+Benjamin F. Bulloch House	b	32.8881	-84.6771
+Bethlehem Baptist Church Colored School	b	32.8074	-84.7818
+Broad Street Methodist Episcopal Church South	b	32.4714	-84.9935
+Building at 1007 Broadway	b	32.465	-84.9937
+Building at 1009 Broadway	b	32.4651	-84.9937
+Building at 1400 Third Avenue	b	32.4726	-84.9889
+Building at 1519 3rd Avenue	b	32.4751	-84.9892
+Building at 1531 3rd Avenue	b	32.4755	-84.9892
+Building at 1612 3rd Avenue	b	32.4767	-84.9888
+Building at 1617 Third Avenue	b	32.477	-84.9891
+Building at 1619 Third Avenue	b	32.477	-84.9891
+Building at 1625 Third Avenue	b	32.4773	-84.9891
+Building at 215 Ninth Street	b	32.4811	-84.9892
+Building at 221 Ninth Street	b	32.463	-84.9894
+Building at 303 11th St.	b	32.4669	-84.989
+Building at 920 Ninth Avenue	b	32.4626	-84.9802
+Building at 921 Fifth Avenue	b	32.4637	-84.9865
+Building at 944 Second Avenue	b	32.4646	-84.9903
+Bullard-Hart House	b	32.4732	-84.9888
+Bulloch Family House	b	32.8936	-84.6747
+Bush-Philips Hardware Co.	b	32.4658	-84.9937
+Bush-Usher House	b	32.0495	-84.7912
+C.B. Tarver Building	b	32.4706	-84.9945
+C.S.S. MUSCOGEE AND CHATTAHOOCHEE (gunboats)	t	32.4528	-84.99
+Campbell Chapel AME Church	b	32.0772	-84.2336
+Cargill, Walter Hurt	b	32.473	-84.9892
+Carter and Bradley, Cotton Factors and Warehouseman	b	32.4657	-84.995
+Central of Georgia Railroad Terminal	b	32.4688	-84.9836
+Champion-McGarrah Plantation	b	32.1634	-84.4542
+Charles E. Turner House	b	32.4634	-84.9894
+Chatahoochee County Jail	b	32.3067	-84.7754
+Chipley, Pine Mountain Town Hall	b	32.8666	-84.854
+Church Square	b	32.4676	-84.9897
+Church of the Holy Family	b	32.4684	-84.9882
+City Fire Department	b	32.4721	-84.993
+Claflin School	b	32.4758	-84.9853
+Col. Benjamin Hawkins Gravesite	s	32.6687	-84.096
+Cole-Hatcher-Hampton Wholesale Grocers	b	32.465	-84.9943
+Colored Cemetery	s	32.4534	-84.9821
+Columbian Lodge No. 7 Free and Accepted Masons	b	32.4688	-84.9916
+Columbus Coca-Cola Bottling Company	b	32.4679	-84.9851
+Columbus High School	b	32.4665	-84.9879
+Columbus Investment Company Building	b	32.4688	-84.9921
+Columbus Ironworks	b	32.4633	-84.9951
+Columbus Stockade	b	32.4646	-84.9839
+Cusseta Industrial High School	b	32.3016	-84.7724
+David Rothschild House	b	32.4695	-84.989
+David Rothschild's Wholesale Dry Goods	b	32.4661	-84.9937
+David Shelton House	b	32.6862	-84.5344
+DeVaughn-Lewis House	b	32.294	-84.0313
+Depot Business Buildings	b	32.4688	-84.9854
+Dinglewood	b	32.4688	-84.9719
+Dismuke Storehouse	b	32.0774	-84.2322
+Dr. Miller's Office	b	32.0502	-84.7918
+Dr. R. L. Grier House	b	32.0514	-84.8026
+Dr. Thomas B. Miller House	b	32.0881	-84.6682
+Drane, Stevens House	b	32.3188	-84.5151
+Eleanor Roosevelt School	b	32.8991	-84.6848
+Elisha P. Dismukes House	b	32.4748	-84.9892
+Ernest Woodruff House	b	32.473	-84.9901
+Ferdinand A. Ricks House	b	32.5577	-84.0929
+First African Baptist Church	b	32.463	-84.9865
+First African Baptist Church Parsonage	b	32.4632	-84.9865
+First National Bank	b	32.4647	-84.9934
+First Presbyterian Church	b	32.4669	-84.9916
+Fontaine Building	b	32.4666	-84.9941
+Forston House	b	32.6056	-84.9358
+Fox Mott Huguley House	b	32.4841	-84.9856
+Frank Brothers	b	32.465	-84.9941
+Frederick A. Bailey House	b	32.6575	-84.535
+Gann's Pharmacy	b	32.4767	-84.9905
+Garrett-Bullock House	b	32.4726	-84.9901
+George O. Berry House	b	32.4633	-84.9904
+George Phillips House	b	32.4728	-84.9889
+George Pond House	b	32.4637	-84.9904
+George W. B. Towns House	b	32.6788	-84.5457
+George Y. Harrell House	b	32.0508	-84.8024
+Gertrude Ma Pridgett Rainey House	b	32.4612	-84.9866
+Girard Colored Mission	b	32.4654	-84.9874
+Goetchius-Wellborn House	b	32.4539	-84.9937
+Golden Brothers, Founders and Machinsts	b	32.4678	-84.9846
+Guerry-Mitchell House	b	32.0799	-84.2376
+Hamilton Baptist Church and Pastorium	b	32.7575	-84.8764
+Harman-Watson-Matthews House	b	32.9894	-84.8265
+Harris County Courthouse	b	32.7588	-84.8747
+Harrison-Gibson House	b	32.4668	-84.9886
+Henry Lindsay Woodruff House	b	32.4757	-84.9892
+Henry Lindsay Woodruff Second House	b	32.4733	-84.9901
+Highland Hall	b	32.4784	-84.9681
+Hilton	b	32.4735	-84.9539
+Hofflin & Greentree Building	b	32.4678	-84.9929
+Illges House	b	32.474	-84.9899
+Isaac Maund House	b	32.4765	-84.9888
+Jared Irwin House	b	32.0495	-84.7918
+Jimmy Carter National Historic Site	s	32.0364	-84.3933
+John A. Tucker House	b	32.053	-84.7962
+John Paul Illges House	b	32.4736	-84.9892
+John Spencer Roberts House	b	32.4639	-84.9865
+John T. Fletcher House	b	32.4668	-84.9885
+John W. Woolfolk House	b	32.4689	-84.9683
+John and Effie McDaniel House	b	32.8878	-84.3292
+Joseph House	b	32.4625	-84.993
+Kress	b	32.4673	-84.9936
+Ledger-Enquirer Building	b	32.4684	-84.9945
+Lewis, Rothchild Building	b	32.4691	-84.9915
+Liberty Theater	b	32.4619	-84.9827
+Lion House	b	32.4714	-84.9893
+Lockhart, Cosby Plantation	b	32.6445	-84.38
+Lustron House at 547 Oak Avenue	b	32.0636	-84.2353
+Macon County Courthouse	b	32.2933	-84.0601
+Manchester Community Building	b	32.852	-84.6148
+Marion County Courthouse	b	32.3184	-84.5175
+Martin and Lucretia Stamper House	b	32.8059	-84.6539
+Mathis House	b	32.0502	-84.791
+Mauk School	b	32.5016	-84.4233
+Max Rosenberg House	b	32.4651	-84.9893
+McArdle House	b	32.4638	-84.9893
+McGehee-Woodall House	b	32.4759	-84.9906
+Methodist Tabernacle	b	32.4764	-84.9894
+Montezuma Depot	b	32.3007	-84.0293
+Moore Williams Hillsman House	b	32.7626	-84.1258
+Mott House	b	32.473	-84.9942
+Nathaniel Prothro Plantation	b	32.1018	-84.6522
+New Corinth Baptist Church	b	32.0527	-84.0224
+Newman McBain House	b	32.0426	-84.2534
+Newton P. Carreker House	b	32.6796	-84.539
+Oakland	b	32.9313	-84.6964
+Old Chattahoochee County Courthouse	b	32.0401	-84.7876
+Old City Cemetery	s	32.4778	-84.9837
+Old Dawson Place	b	32.4661	-84.9728
+Old Marion County Courthouse	b	32.3808	-84.4409
+Peabody-Warner House	b	32.4741	-84.9908
+Pemberton House	b	32.4593	-84.9926
+Phenix City Post Office Building	b	32.473	-84.9997
+Power and Baird, Wholesale Dry Goods and Notions	b	32.467	-84.9936
+Ralston Hotel	b	32.4689	-84.9899
+Rankin House	b	32.4723	-84.9901
+Redbone Community House	b	32.9896	-84.0971
+Reich Dry Goods Company	b	32.4669	-84.9943
+Ridgewood	b	32.5559	-84.7412
+Riverside	b	32.3672	-84.9593
+Robert E., Sr. Dismukes House	b	32.4762	-84.9627
+Rose Hill School	b	32.4847	-84.9856
+Schley County Courthouse	b	32.2378	-84.309
+Second Methodist Church	b	32.0472	-84.7936
+Secondary Industrial School	b	32.4892	-84.978
+Shiloh-Marion Baptist Church and Cemetery	b	32.1604	-84.5438
+Silver's Five and Dime Store, H.L. Green Co.	b	32.4707	-84.9935
+Sixteenth Street School	b	32.476	-84.9889
+Smith-Alston House	b	32.0941	-84.6615
+Sol Loeb Building, Garrett, Joy Building	b	32.463	-84.9936
+Southern Railway Freight Depot	b	32.4716	-84.9846
+St. Christoper's Normal and Industrial Parish School	b	32.463	-84.9862
+St. Elmo	b	32.4893	-84.966
+St. John Chapel	b	32.4748	-84.9861
+Stewart County Courthouse	b	32.0505	-84.7945
+Stoddard Rockwell House	b	32.052	-84.7954
+Story, Hadley House	b	32.8267	-84.9678
+Swift-Kyle House	b	32.4694	-84.9889
+Sydney Barron House	b	32.8824	-84.3217
+Talbot County Courthouse	b	32.6772	-84.5407
+Taylor County Courthouse	b	32.5572	-84.2374
+The Cedars	b	32.4725	-84.9632
+The Elms	b	32.7905	-84.5065
+Thomas V. Butts House	b	32.4692	-84.989
+Thornton Plantation	b	32.8099	-84.9953
+Thronateeska	b	32.4217	-84.0108
+Triangle Building	b	32.4716	-84.993
+Trinity Episcopal Church	b	32.4675	-84.9915
+U.S. Post Office and Courthouse	b	32.4684	-84.9907
+Union Methodist Church Cemetery, Hays Campground Cemetery	s	32.6373	-84.263
+Upson County County Courthouse	b	32.8876	-84.3267
+Usher House	b	32.0525	-84.8011
+W. A. Harp House	b	32.889	-84.3215
+W. Jacob Burrus House	b	32.4668	-84.9887
+Walker-Peters-Langdon House	b	32.4601	-84.9947
+Webster County Courthouse	b	32.0664	-84.537
+Webster County Jails	b	32.0667	-84.5358
+Weeks-Kimbrough House	b	32.6696	-84.5347
+Welcome P. Duke Log House	b	32.7535	-84.8481
+Wells-Bagley House	b	32.4565	-84.9935
+West Hill	b	32.0074	-84.7977
+William H. Denson House	b	32.4641	-84.9861
+William Henry Spencer House	b	32.4605	-84.9882
+William and Ann, Jr. Copeland House	b	32.7967	-84.7372
+Wm. L. Cooke House	b	32.4753	-84.9892
+Wolfson Printing and Paper Co.	b	32.465	-84.9945
+Woodall, Patton House and Post Office	b	32.3325	-84.3451
+Wynn House	b	32.466	-84.9744
+Wynnton Academy	b	32.4659	-84.9743
+Wynnwood	b	32.4657	-84.9657
+Y.M.C.A.	b	32.4665	-84.9907
+Zion Episcopal Church	b	32.6748	-84.5397

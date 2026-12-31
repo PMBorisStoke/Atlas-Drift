@@ -1,0 +1,15 @@
+Bly Ranger Station	d	42.4009	-121.046
+Linkville Pioneer Cemetery	d	42.2335	-121.7849
+Baldwin Hotel	b	42.2203	-121.7877
+Bisbee Hotel	b	42.224	-121.7808
+Blackburn Sanitarium	b	42.2329	-121.7734
+Fort Klamath Site	s	42.6918	-121.9733
+Fred Goeller House	b	42.2175	-121.7912
+Judge Henry L. Benson House	b	42.2234	-121.7864
+Klamath County Armory & Auditorium	b	42.2287	-121.7747
+Klamath Falls City Hall	b	42.2232	-121.7819
+Old Klamath Falls City Library	b	42.2236	-121.7819
+Oregon Bank Building	b	42.227	-121.7804
+Richardson, Ulrich House	b	42.2231	-121.7937
+Valley Hospital	b	42.2241	-121.7848
+Warren Mills House	b	42.2227	-121.7879

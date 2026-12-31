@@ -1,0 +1,3 @@
+Harquahala Peak Observatory	b	33.8135	-113.3462
+Painted Rocks	s	33.0234	-113.0494
+Rhoda Nohlechek House	b	33.8233	-113.5417

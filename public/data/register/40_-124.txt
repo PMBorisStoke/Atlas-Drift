@@ -1,0 +1,4 @@
+Helena Historic District	d	40.7755	-123.1294
+Benbow Inn	b	40.0676	-123.7899
+California Federation of Women’s Clubs Grove Hearthstone	t	40.342	-123.9381
+Lower Blackburn Grade Bridge	t	40.4806	-123.8906

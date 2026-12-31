@@ -1,0 +1,36 @@
+Columbus Landing Site	S	17.7787	-64.7589
+Ft. Frederik of US Virgin Islands	B	17.7154	-64.8833
+Bethlehem Middle Works Historic District	d	17.7158	-64.7933
+Christiansted National Historic Site	d	17.7468	-64.7029
+Coakley Bay Estate	d	17.7596	-64.6418
+Estate La Reine	d	17.7339	-64.7726
+Estate Mount Victory	d	17.7514	-64.8682
+Estate Saint George Historic District	d	17.7159	-64.8296
+Frederiksted Historic District	d	17.7136	-64.8928
+La Grange Historic District	d	17.7194	-64.877
+Slob Historic District	d	17.7303	-64.7714
+Sprat Hall Historic District	d	17.7392	-64.8901
+Strawberry Hill Historic District	d	17.7325	-64.7597
+Danish West India and Guinea Company Warehouse	b	17.7464	-64.7027
+Diamond School	b	17.7106	-64.8299
+Estate Butler's Bay	b	17.7467	-64.8924
+Estate Grove Place	b	17.7255	-64.8232
+Estate Hogansborg	b	17.7086	-64.8457
+Estate Judith's Fancy	s	17.7758	-64.746
+Estate Little Princess	b	17.7575	-64.7254
+Estate Prosperity	b	17.7261	-64.8816
+Estate St. John	b	17.7636	-64.7468
+Fort Frederick	b	17.7154	-64.8833
+Friedensfeld Midlands Moravian Church and Manse	b	17.7458	-64.7802
+Friedensthal Mission	b	17.7417	-64.7099
+Green Kay	b	17.7586	-64.6371
+Hams Bluff Light	t	17.7699	-64.8713
+Holy Cross Episcopal Church	b	17.7328	-64.8068
+Kingshill Lutheran Church	b	17.7269	-64.7799
+La Grande Princesse School	b	17.7558	-64.731
+Little La Grange	b	17.7275	-64.8652
+Old Barracks Building 2	b	17.7447	-64.7051
+Richmond Prison Detention and Workhouse	b	17.7458	-64.7127
+Sion Hill	b	17.7405	-64.7468
+St. John's Episcopal Church	b	17.743	-64.7087
+Whim	b	17.7003	-64.8632

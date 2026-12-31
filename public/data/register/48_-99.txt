@@ -1,0 +1,21 @@
+Devils Lake Commercial District	d	48.112	-98.8609
+Bangs, Wineman Block	b	48.1206	-98.8601
+Central High School	b	48.1152	-98.8606
+Devils Lake Carnegie Library	b	48.1146	-98.8605
+Devils Lake Masonic Temple	b	48.114	-98.8096
+Episcopal Church of the Advent, Guild Hall	b	48.1141	-98.8585
+Episcopal Church of the Good Shepard-Lakota	b	48.0418	-98.345
+Locke Block	b	48.1126	-98.8598
+Methodist Episcopal Church	b	48.1155	-98.8571
+Newport Apartments	b	48.115	-98.8436
+Petersburg Auditorium	b	48.0122	-98.0011
+Ramsey County Sheriff's House	b	48.1037	-98.8602
+Roxy Theatre	b	48.7597	-98.3688
+Sons of Jacob Cemetery	s	48.389	-98.7577
+St. Catherine's Church of Lomice, North Dakota	b	48.2814	-98.2102
+St. Mary's Academy	b	48.1153	-98.8482
+St. Olaf Lutheran Church	b	48.1141	-98.8569
+Tofthagen Library Museum	b	48.0416	-98.3451
+US Post Office and Courthouse	b	48.1116	-98.8584
+US Post Office, Langdon	b	48.7613	-98.3694
+Westminster Presbyterian Church	b	48.115	-98.859

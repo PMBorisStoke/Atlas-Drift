@@ -1,0 +1,127 @@
+Bear Butte	S	44.4766	-103.4272
+Deadwood Historic District	D	44.3786	-103.7337
+Frawley Historic Ranch	D	44.4817	-103.7181
+Belle Fourche Commercial Historic District	d	44.6736	-103.8532
+Black Hills National Cemetery	d	44.3695	-103.4771
+Covered Wagon Resort	d	44.2188	-103.3742
+Fort Meade District	d	44.4164	-103.469
+Fort Meade Veterans Administration Hospital	d	44.4111	-103.4716
+Jackson Boulevard Historic District	d	44.4913	-103.8557
+Joseph Reynolds Ranch Yard and Stage Stop	d	44.0859	-103.8011
+Madison Ranch	d	44.1197	-103.3639
+Patterson Homestead	d	44.1915	-103.5624
+Rapid City Commercial Historic District	d	44.0806	-103.228
+Rapid City Historic Commercial District	d	44.0808	-103.228
+Rapid City West Boulevard Historic District	d	44.0758	-103.2373
+Rapid City West Boulevard Historic District	d	44.0781	-103.233
+Rasmus and Elemine Anderson Homestead Ranch	d	44.5104	-103.696
+Spearfish Fisheries Center	d	44.481	-103.8605
+Spearfish Historic Commercial District	d	44.4896	-103.8597
+Sturgis Commercial Block	d	44.414	-103.5096
+Sturgis Water Works Company Supply Works Site	d	44.3614	-103.5162
+Walton Ranch	d	44.5106	-103.8814
+Whitewood Historic District	d	44.4627	-103.6402
+Almira Riley House	b	44.4931	-103.8683
+Annie Tallent House	b	44.4146	-103.5173
+Arthur Hewes House	b	44.4913	-103.8689
+Baker Bungalow	b	44.4914	-103.8557
+Belle Fourche Band Shell	t	44.6676	-103.8488
+Belle Fourche Dam	t	44.736	-103.6749
+Belle Fourche Experiment Farm	b	44.7296	-103.4505
+Black Hills Model Home	b	44.0651	-103.2359
+Buskala, Henry Ranch	b	44.2077	-103.8031
+Butte County Courthouse amd Historic Jail Building	b	44.67	-103.8154
+Casper Supply Company of SD	b	44.0805	-103.2242
+Chapel in the Hills	b	44.049	-103.2998
+Charles Bolles House	b	44.6716	-103.8461
+Charles and Eleanor Small House	b	44.6691	-103.8533
+Church of the Immaculate Conception	b	44.0759	-103.2259
+Dean Motor Company	b	44.0803	-103.223
+Dinosaur Park	o	44.0778	-103.2454
+Ditchrider House	b	44.6798	-103.5593
+Eleazer C. and Gwinnie Dickey House	b	44.4911	-103.8564
+Emmanuel Episcopal Church	b	44.0781	-103.231
+Episcopal Church of All Angels	b	44.4939	-103.8611
+Erskine School	b	44.4125	-103.5149
+Fairmont Creamery Company Building	b	44.082	-103.2223
+Fayette Cook House	b	44.4925	-103.8561
+Feigel House	b	44.0848	-103.2062
+First Congregational Church	b	44.0791	-103.2301
+First Congregational United Church of Christ	b	44.669	-103.8501
+Fred S. Harris House	b	44.6714	-103.8479
+Galena School	b	44.3284	-103.6467
+Gambrill Storage Building	b	44.0819	-103.2317
+Glenn W. Shaw House	b	44.0798	-103.2412
+Halloran-Matthews-Brady House	b	44.4915	-103.8576
+Harvey, Jerome and Jonetta Homestead Cabin	b	44.1997	-103.8201
+Hatchery Building and Visitor Center	b	44.48	-103.8615
+Hay Creek Bridge	t	44.665	-103.852
+Henry Court House	b	44.4862	-103.8582
+Henry Keets House	b	44.4908	-103.8549
+Homestake Mining Company Hydroelectric Plant No. 2	b	44.3972	-103.8978
+Homestake Theater	b	44.353	-103.7604
+Homestake Workers House	b	44.4922	-103.8545
+Jacob and Elizabeth Raskob Ranch	b	44.4699	-103.3487
+James A. Corbin House	b	44.4865	-103.8582
+John Aaron Scotney House	b	44.6691	-103.8491
+John G. Wenke House	b	44.4107	-103.5089
+John Hill Ranch, Keltomaki	b	44.2863	-103.6536
+John Wolzmuth House	b	44.4919	-103.856
+John and Elsie McMillan House	b	44.4085	-103.508
+Johnson Siding, House and Sawmill	b	44.0808	-103.4409
+Kroll Meat Market and Slaughterhouse	b	44.4849	-103.861
+Lincoln School	b	44.6666	-103.8504
+Mary Whitney House	b	44.4907	-103.8558
+Maurice Nelson House	b	44.0764	-103.2147
+McLaughlin Ranch Barn	b	44.4793	-103.7689
+Michael Quinn House	b	44.0779	-103.2272
+Milwaukee Road Freight House	b	44.0798	-103.2277
+Minnesela Bridge	t	44.641	-103.8223
+Motor Service Company	b	44.0797	-103.2237
+Mount Theodore Roosevelt Monument	t	44.3981	-103.7597
+Newell Depot Bridge	t	44.7056	-103.4867
+Nichols Funeral Home Building	b	44.0831	-103.233
+Old Finnish Lutheran Church	b	44.3526	-103.7643
+Old Redwater Bridge	t	44.59	-103.8565
+Oliver N. Ainsworth House	b	44.493	-103.8556
+Otto L. Uhlig House	b	44.4916	-103.857
+Pearson Cabin	b	44.385	-103.6632
+Pennington County Courthouse	b	44.0788	-103.2229
+Rapid City Carnegie Library	b	44.0794	-103.228
+Rapid City Fruit Company	b	44.0918	-103.2279
+Rapid City Garage	b	44.0818	-103.2319
+Rapid City High School	b	44.0778	-103.2262
+Rapid City Historical Museum	b	44.1357	-103.2337
+Rapid City Laundry	b	44.0804	-103.2217
+Rapid City Masonic Temple	b	44.0795	-103.2286
+Roosevelt School	b	44.671	-103.845
+Saint Onge State Bank	b	44.5489	-103.721
+Snoma Finnish Cemetery	s	44.6329	-103.6855
+South Dakota Dept. of Transportation Bridge No. 10-109-360	t	44.691	-103.8315
+South Dakota Dept. of Transportation Bridge No. 10-270-338	t	44.7225	-103.5066
+South Dakota Stockgrowers Association Building	b	44.0799	-103.2249
+Spearfish City Hall	b	44.4907	-103.859
+Spearfish Filling Station	b	44.4902	-103.8588
+Spearfish Post Office (Old)	b	44.4704	-103.8587
+St. Lawrence O'Toole Catholic Church	b	44.3693	-103.7665
+St. Onge Schoolhouse	b	44.5464	-103.7245
+Stephen and Maria Graf House	b	44.4146	-103.5132
+Sturgis High School	b	44.4098	-103.5217
+Swander Bakery Building	b	44.0815	-103.2384
+The Mail Building	b	44.4905	-103.8594
+Thomas Haskins Gay House	b	44.6703	-103.8505
+Thomas Quillian House	b	44.5469	-103.7235
+Tomahawk Lake Country Club	s	44.2917	-103.685
+Toomey House	b	44.4934	-103.8602
+Tri State Bakery	b	44.6716	-103.8501
+Vale Bridge	t	44.6291	-103.3875
+Vale School	b	44.6205	-103.3985
+Walsh Barn	b	44.5798	-103.989
+Walter Dickey House	b	44.4919	-103.8551
+Webb S. Knight House	b	44.4886	-103.8567
+Wide Awake Grocery Building	b	44.6708	-103.8511
+William D. Driskill House	b	44.486	-103.8613
+William Ernest Lown House	b	44.4907	-103.8609
+William G. Kenaston House	b	44.715	-103.4257
+Woodmen Hall	b	44.5469	-103.7205
+Zack Holmes House	b	44.0728	-103.2331

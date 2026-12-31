@@ -1,0 +1,8 @@
+Flathead National Forest Backcountry Administrative Facilities	d	47.733	-113.3061
+Laird's Lodge Historic District	d	47.4052	-113.7187
+Monture Guard Station	d	47.1244	-113.1518
+Swan Lake Rock House Historic District	d	47.9552	-113.8938
+Camp Paxson Boy Scout Camp (24MO77)	b	47.1872	-113.5186
+Double Arrow Lodge	b	47.1516	-113.4576
+Double Arrow Lookout	b	47.1648	-113.5312
+Mineral Peak Lookout	b	47.0035	-113.8133

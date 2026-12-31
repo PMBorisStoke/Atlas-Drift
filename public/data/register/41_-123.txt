@@ -1,0 +1,10 @@
+Dunsmuir Historic Commercial District	d	41.2102	-122.2723
+McCloud	d	41.2548	-122.1392
+West Miner Street-Third Street Historic District	d	41.734	-122.6365
+Edgewood Store	b	41.4577	-122.4323
+Forest House	b	41.6736	-122.6861
+Fort Jones House	b	41.6051	-122.8421
+Hotel Macdoel	b	41.8284	-122.0039
+Lewis Falkenstein House	b	41.7299	-122.6428
+Shasta Inn and Weed Lumber Company Boarding House	b	41.4313	-122.381
+Yreka Carnegie Library	b	41.7325	-122.6392

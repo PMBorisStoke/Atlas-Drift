@@ -1,0 +1,8 @@
+Willows-Glenn County Airport	d	39.5191	-122.2178
+Colusa Carnegie Library	b	39.2137	-122.0101
+Colusa Grammar School	b	39.2087	-122.0092
+Colusa High School and Grounds	b	39.2101	-122.0161
+Lake County Courthouse	b	39.0432	-122.9183
+Lakeport Carnegie Library	b	39.0432	-122.9142
+Maywood Woman's Club	b	39.9271	-122.1771
+US Post Office, Willows Main	b	39.5205	-122.2086

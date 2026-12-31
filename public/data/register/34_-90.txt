@@ -1,0 +1,95 @@
+Ammadelle	B	34.3726	-89.5186
+Lucius Quintus Cincinnatus Lamar House	B	34.3715	-89.5157
+Lyceum, The Circle Historic District	D	34.3653	-89.535
+William Faulkner House	B	34.3595	-89.5258
+Avent Acres Neighborhood Historic District	d	34.374	-89.5108
+Batesville Historic District	d	34.3172	-89.9507
+Blue Mountain College Historic District	d	34.6739	-89.0298
+Byhalia Historic District	d	34.8698	-89.6917
+College Street Historic District	d	34.6203	-89.967
+Como Commercial Historic District	d	34.513	-89.9424
+Depot-Compress Historic District	d	34.7683	-89.4359
+Downtown Senatobia Historic District	d	34.6189	-89.9656
+East Holly Springs Historic District	d	34.7706	-89.4421
+Hernando Commerce Street Historic District	d	34.8218	-89.999
+Hernando Courthouse Square District	d	34.8234	-89.9951
+Hernando North Side Historic District	d	34.8254	-89.9926
+Hernando South Side (Magnolia) Historic District	d	34.8206	-89.9914
+Holly Springs Courthouse Square Historic District	d	34.7685	-89.4481
+New Albany Downtown Historic District	d	34.4944	-89.0092
+New Albany Historic District	d	34.4898	-89.0044
+North Elm Historic District	d	34.8264	-89.9968
+North Lamar Historic District	d	34.3694	-89.5174
+North Memphis Street Historic District	d	34.7706	-89.4487
+North Panola Street Historic District	d	34.6192	-89.9691
+North Park Street Historic District	d	34.6211	-89.9634
+Oxford Courthouse Square Historic District	d	34.3664	-89.5172
+Robert Raiford Home and Farm	d	34.87	-89.629
+South Lamar Historic District	d	34.3645	-89.5187
+South Panola Street Historic District	d	34.616	-89.9686
+South Ward Street Historic District	d	34.6149	-89.9657
+Southeast Senatobia Historic District	d	34.6173	-89.9606
+Southwest Holly Springs Historic District	d	34.7643	-89.4519
+Tate County Agricultural High School Historic District	d	34.6259	-89.9691
+Wall Doxey State Park	d	34.665	-89.4634
+Water Valley Main Street Historic District	d	34.163	-89.6311
+Abbeville Colored School	b	34.4736	-89.5109
+B.F. Ford School	b	34.2935	-89.0234
+Ballentine-Bryant House	b	34.4294	-89.9107
+Ballentine-Seay House	b	34.4292	-89.917
+Barnard Observatory	b	34.3671	-89.5335
+Byhalia United Methodist Church	b	34.8702	-89.6919
+Chalmers Institute	b	34.7671	-89.457
+Civil War Earthworks at Tallahatchie Crossing	s	34.557	-89.4879
+College Church	b	34.4233	-89.5685
+Confederate Armory Site	s	34.7795	-89.3946
+Cook-Sellers House	b	34.9065	-89.9629
+Craig-Seay House	b	34.5158	-89.9393
+Davis' Mills Battle Site	s	34.9789	-89.2524
+Dr. Isham G. Bailey House	b	34.9881	-89.378
+Felix Labauve House	b	34.8198	-89.9898
+Fredonia Church	b	34.5031	-89.8272
+George Wright Young House	b	34.3897	-89.3944
+Hall-Henderson House	b	34.436	-89.915
+Hall-Roberson House	b	34.4259	-89.9133
+Hernando Water Tower	t	34.8283	-89.9923
+Hillcrest Cemetery	t	34.7633	-89.4468
+Holiday Inn University	b	34.9649	-89.7922
+Holy Innocents' Episcopal Church	b	34.5144	-89.942
+Hopewell Presbyterian Church	b	34.3937	-89.4116
+Hufft House	b	34.4377	-89.9194
+Isom Place	b	34.3692	-89.5196
+J. W. Crawford & Co. General Store	b	34.6139	-89.1885
+John Curtis Kyle House	b	34.4335	-89.9146
+Johnson-Tate Cottage	b	34.4392	-89.9154
+Judge John William Kyle Law Office	b	34.4365	-89.9145
+Lafayette County Courthouse	b	34.3664	-89.5188
+Lee House	b	34.3128	-89.9577
+Lochinvar	b	34.2156	-89.0062
+McCoy Administration Building	b	34.7763	-89.447
+McGehee Plantation	b	34.5599	-89.9534
+Miller Plantation House	b	34.9245	-89.7793
+Mitchell and McLendon General Merchants	b	34.1174	-89.9395
+Myers-Hicks Place	b	34.8298	-89.6887
+Newsom - Adams Family Farm House	b	34.5796	-89.4539
+Oakview	b	34.7758	-89.4463
+Old Water and Electric Light Plant	b	34.7694	-89.4472
+Popular Price Store	b	34.5123	-89.9414
+Sand Spring Presbyterian Church	b	34.2567	-89.7154
+Short's Hill	b	34.4374	-89.9229
+Simmons House	b	34.1473	-89.6312
+St. Peter's Episcopal Church	b	34.367	-89.5213
+Summer Trees	b	34.8682	-89.5484
+Tait-Taylor House	b	34.5099	-89.9389
+Tate County Courthouse	b	34.6168	-89.9659
+Taylor-Falls House	b	34.5141	-89.9372
+Taylor-Mansker House	b	34.5151	-89.9395
+Taylor-Wall-Yancy House	b	34.4313	-89.9143
+The Well	b	34.4674	-89.8546
+US Post Office, Water Valley	b	34.1528	-89.6353
+Union County Courthouse	b	34.4925	-89.0072
+Walker High School	b	34.0296	-89.9084
+Walton-Howry House	b	34.4324	-89.9159
+Wardlaw-Swango House	b	34.5138	-89.9406
+Washington Hall	b	34.7761	-89.4492
+Winona Community House	b	34.2942	-89.7581

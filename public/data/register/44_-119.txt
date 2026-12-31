@@ -1,0 +1,12 @@
+Kam Wah Chung Company Building	B	44.4186	-118.9567
+Fremont Powerhouse	d	44.7899	-118.5529
+Sumpter Valley Railway Historic District	d	44.6575	-118.2576
+Unity Ranger Station	d	44.4368	-118.188
+Advent Christian Church	b	44.4164	-118.9541
+Antlers Guard Station	b	44.6334	-118.279
+John Day Compound, Supervisor's Warehouse	b	44.4183	-118.9598
+SUMPTER VALLEY GOLD DREDGE (dredge)	t	44.7415	-118.2038
+St. Thomas' Episcopal Church	b	44.3856	-118.9488
+Sumpter Valley Railway Passenger Station	b	44.458	-118.7061
+Superintendent's House	b	44.7441	-118.2026
+Supervisor's House No. 1001	b	44.4117	-118.95

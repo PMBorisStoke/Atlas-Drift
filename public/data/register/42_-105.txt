@@ -1,0 +1,16 @@
+Lake Guernsey State Park	D	42.3302	-104.8256
+Oregon Trail Ruts	S	42.2565	-104.7484
+C and H Refinery Historic District	d	42.7535	-104.4577
+Cheyenne-Black Hills Stage Route and Rawhide Buttes and Running Water Stage Stations	d	42.77	-104.4755
+Fort Laramie National Historic Site	d	42.2058	-104.5531
+Guernsey Lake Park	d	42.2925	-104.7639
+Jay Em Historic District	d	42.461	-104.3701
+Sunrise Mine Historic District	d	42.3339	-104.7044
+Wheatland Downtown Historic District	d	42.0553	-104.9535
+Fort Laramie Three-Mile Hog Ranch	b	42.1968	-104.6227
+Lusk Water Tower	t	42.7628	-104.4339
+Platte County Courthouse	b	42.0558	-104.9529
+Register Cliff	s	42.2476	-104.7114
+Site of Ferdinand Branstetter Post No. 1, American Legion	s	42.6625	-104.0938
+South Torrington Union Pacific Depot	b	42.0481	-104.1837
+US Post Office, Torrington Main	b	42.0658	-104.184

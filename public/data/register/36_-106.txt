@@ -1,0 +1,44 @@
+Ernest L. Blumenschein House	B	36.4058	-105.5767
+Kit Carson House	B	36.407	-105.5727
+Las Trampas Historic District	D	36.1325	-105.7639
+Mabel Dodge Luhan House	B	36.4081	-105.5651
+San Francisco de Assisi Mission Church	B	36.3592	-105.6082
+San Jose de Gracia Church	B	36.1315	-105.7584
+Taos Pueblo	D	36.4392	-105.5456
+Black Copper Mine and Stamp Mill	d	36.6373	-105.3708
+D.H. Lawrence Ranch Historic District	d	36.5821	-105.5938
+E. Martin Hennings House and Studio Historic District	d	36.4002	-105.5681
+Embudo Historic District	d	36.2072	-105.9618
+Guadalupita-Coyote Rural Historic District	d	36.1066	-105.2297
+La Loma Plaza Historic District	d	36.4068	-105.5812
+Nicholai Fechin House	d	36.4104	-105.5698
+Old Tres Piedras Administrative Site	d	36.6541	-105.9701
+Picuris Pueblo	d	36.1999	-105.7093
+Ranchos de Taos Plaza	d	36.3584	-105.6083
+Taos Downtown Historic District	d	36.4072	-105.5743
+The Ring Place	d	36.7724	-105.1217
+Bernard J. Beimer House	b	36.4168	-105.5722
+Brigham J. Young House	b	36.7063	-105.4006
+Carson School	b	36.3646	-105.7659
+Eagle Nest Dam	t	36.5318	-105.2296
+Eanger Irving Couse House and Studio, Sharp, Joseph Henry, Studios	b	36.408	-105.5722
+Gov. Charles Bent House	b	36.4085	-105.5734
+Harwood Foundation	b	36.4057	-105.5772
+J. P. Strong Store	b	36.1753	-105.0488
+La Morada de Nuestra Senora de Guadalupe	b	36.4062	-105.5633
+Laureano Cordova Mill	b	36.1905	-105.6694
+Leon Gaspard House	b	36.3962	-105.5646
+Melson-Oldham Cabin	b	36.6885	-105.3874
+Molino de los Duranes	b	36.3734	-105.6124
+Narciso Valdez House	b	36.176	-105.0484
+Orin Mallette Cabin	b	36.7079	-105.4267
+Pierce-Fuller House	b	36.7118	-105.4108
+Red River Schoolhouse	b	36.7063	-105.4006
+Rio Grande Gorge Bridge	t	36.4763	-105.7328
+San Antonio de Padua del Quemado Chapel	b	36.0074	-105.8603
+San Ysidro Oratorio	b	36.3867	-105.6285
+Severino Martinez House	b	36.4003	-105.6095
+Sylvester M. Mallette Cabin	b	36.7056	-105.4043
+Taos Inn	b	36.4077	-105.5727
+Tres Piedras Railroad Water Tower	t	36.6476	-105.9659
+Turley Mill and Distillery Site	s	36.5397	-105.6225

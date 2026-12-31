@@ -1,0 +1,18 @@
+Campbell's Ferry	d	45.4886	-115.331
+Chamberlain Ranger Station Historic District	d	45.3757	-115.1991
+Jim Moore Place	d	45.4872	-115.3375
+Ah Toy Garden	s	45.2157	-115.5568
+Arctic Point Fire Lookout	t	45.4744	-115.0386
+Big Creek Commissary	b	45.1377	-115.3197
+Burgdorf	b	45.2777	-115.912
+Carey Dome Fire Lookout	b	45.4026	-115.9044
+Celadon Slope Garden	s	45.2173	-115.5723
+Chi-Sandra Garden	s	45.2143	-115.5649
+Chinese Cemetery	s	45.2727	-115.686
+Chinese Mining Camp Archeological Site	s	45.2704	-115.6938
+Elk City Wagon Road-Vicory Gulch, Smith Grade Segment	s	45.8581	-115.5906
+Gold Point Mill	b	45.782	-115.3935
+Meinert Ranch Cabin	b	45.7718	-115.2238
+Old China Trail	s	45.2168	-115.5644
+Polly Bemis House	b	45.4337	-115.6712
+Warren Guard Station, Building 1206	b	45.267	-115.6721

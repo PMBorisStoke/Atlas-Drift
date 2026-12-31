@@ -1,0 +1,59 @@
+Battle Mountain Sanitarium, National Home For Disabled Volunteer Soldiers	D	43.4377	-103.4749
+Buffalo Gap Historic Commercial District	d	43.4923	-103.3127
+Burlington and Quincy High Line Hill City to Keystone Branch	d	43.9206	-103.5222
+Civilian Conservation Corp Camp F-10	d	43.9488	-103.3819
+Elbert and Harriet Ward Ranch	d	43.6605	-103.9707
+Fairburn Historic Commercial District	d	43.6856	-103.2112
+Ferdinand and Elizabeth Roetzel Ranch	d	43.8442	-103.7111
+Gramberg Ranch	d	43.9091	-103.0832
+Hot Springs Historic District	d	43.4353	-103.4753
+Irene and Walter Mann Ranch	d	43.65	-103.9338
+Log Cabin Tourist Camp	d	43.4441	-103.477
+Lonnie and Francis Ayres Ranch	d	43.717	-103.6511
+Maria Bauer Homestead Ranch	d	43.7119	-103.7791
+Mount Rushmore National Memorial	d	43.878	-103.4567
+Norman B. Streeter Homestead	d	43.5373	-103.3837
+Otho Mining District	d	43.8634	-103.3845
+William Stearns Ranch	d	43.65	-103.9338
+Wind Cave National Park Administrative and Utility Area Historic District	d	43.5567	-103.475
+Arthur and Ellen Colgan House	b	43.3003	-103.8263
+Badger Hole	b	43.7575	-103.4583
+Bartlett, Myers Building	b	43.3004	-103.8259
+Beaver Creek Bridge	t	43.5843	-103.4891
+Buffalo Gap Cheyenne River Bridge	t	43.502	-103.0748
+C. E. McEachron General Merchandise	b	43.9311	-103.5756
+CCC Camp Custer Officers' Cabin	b	43.8072	-103.717
+Chilson Bridge	t	43.3296	-103.7344
+Cold Springs Schoolhouse	b	43.6233	-103.5071
+Custer County Courthouse	b	43.7664	-103.6016
+Custer State Game Lodge	b	43.7636	-103.3812
+Custer State Park Museum	b	43.7657	-103.3844
+First National Bank Building	b	43.7678	-103.6012
+Fourmile School No. 21	b	43.7283	-103.6756
+Francis Averill (T. A.) and Janet Leach Towner House	b	43.7749	-103.6046
+Galena Creek Schoolhouse	b	43.7568	-103.4549
+Garlock Building	b	43.7685	-103.6001
+Golden Summit Mine Foreman's Cabin	b	43.9192	-103.5343
+Governor Leslie Jensen House	b	43.4295	-103.4703
+Grace Coolidge Memorial Log Building	b	43.7677	-103.5982
+Harney Peak Hotel	b	43.9327	-103.5756
+Harney Peak Lookout Tower, Dam, Pumphouse and Stairway	s	43.8659	-103.5325
+Harney Peak Tin Mining Company Buildings	b	43.9355	-103.5651
+Hermosa Masonic Lodge	b	43.8421	-103.1918
+Historic Trail and Cave Entrance	t	43.7334	-103.8427
+Hot Springs High School	b	43.4305	-103.4813
+Keystone School	b	43.8954	-103.4202
+Keystone Trading Company Store	b	43.8965	-103.4191
+Lewis Byron House	b	43.8861	-103.4209
+Newton Seymour Tubbs House	b	43.763	-103.6132
+Peter Norbeck Summer House	b	43.8019	-103.4513
+Petty House	b	43.4344	-103.4696
+Phillip Wesch House	b	43.4376	-103.4905
+Pig Tail Bridge	t	43.6012	-103.4944
+Ranger Station	b	43.7334	-103.842
+Sitting Bull Crystal Cavern Dance Pavilion	b	43.9726	-103.3128
+South Dakota Dept. of Transportation Bridge No. 17-289-107	t	43.7156	-103.4801
+St. Martin's Catholic Church and Grotto	b	43.182	-103.2314
+State Soldiers Home Barn	b	43.4385	-103.496
+Von Woehrmann Building	b	43.9289	-103.5762
+Way Park Museum	b	43.76	-103.6013

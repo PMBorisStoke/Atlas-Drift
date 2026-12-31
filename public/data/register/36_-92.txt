@@ -1,0 +1,74 @@
+Courthouse Square Historic District	d	36.729	-91.8525
+Green Valley Homestead	d	36.4166	-91.859
+Hardy Downtown Historic District	d	36.3163	-91.483
+Woodland Courts	d	36.3156	-91.4741
+Arnold Springs Farmstead	b	36.0654	-91.889
+Bethel Cemetery	s	36.1036	-91.2349
+Camp Methodist Church	b	36.4122	-91.7381
+Caney Springs Cumberland Presbyterian Church	b	36.0613	-91.8194
+Carrie Tucker House	b	36.315	-91.4745
+Carter County Courthouse	b	36.9947	-91.0148
+Castleberry Building	b	36.3709	-91.8225
+Charles W. Shaver House	b	36.0728	-91.6209
+Church of the Holy Trinity	b	36.5243	-91.5436
+Coger House	b	36.0713	-91.6198
+David L. King House	b	36.3162	-91.4797
+Dr. John Octavius Hatcher House	b	36.203	-91.1746
+Elledge Arcade Buildings	b	36.7287	-91.8528
+Ernest Daugherty House	b	36.3082	-91.4804
+Esther Locke House	b	36.3174	-91.4823
+Ficklin, Imboden House	b	36.082	-91.1168
+Floyd Jackson House	b	36.3159	-91.4963
+Fred Carter House	b	36.3192	-91.484
+Graham, Fred House	b	36.3149	-91.4743
+Greer Mill	b	36.7865	-91.3425
+Hardy Cemetery Historic Section	s	36.3174	-91.4791
+Hillyard Cabin	b	36.4841	-91.0345
+Holly Grove Presbyterian Church	b	36.3245	-91.1596
+Home Economics, F. F. A. Building	b	36.0852	-91.0699
+Imboden Methodist Episcopal Church, South	b	36.2048	-91.1736
+International Shoe Company Building	b	36.7343	-91.8589
+Izard County Courthouse	b	36.0587	-91.9057
+John McCaleb House	b	36.0707	-91.6263
+John W. Shaver House	b	36.0719	-91.6196
+Jumbo Church of Christ	b	36.0596	-91.9778
+Kansas City, Fort Scott and Memphis Railroad Depot	b	36.4959	-91.5318
+Lee Weaver House	b	36.3163	-91.4789
+Lincoln School	b	36.7418	-91.8519
+Little Springs Missionary Baptist Church	b	36.0751	-91.4756
+Looney, French House	b	36.3973	-91.1229
+Mammoth Spring Dam and Lake	t	36.4986	-91.5347
+Mount Zion Lodge Masonic Temple	b	36.7297	-91.8503
+Old Davidsonville State Historic Monument	s	36.1569	-91.0554
+Old Union School	b	36.2615	-91.102
+Philadelphia Methodist Church	b	36.111	-91.8669
+Pine Ridge School Building	b	36.1457	-91.935
+Portia School	b	36.0848	-91.071
+Poughkeepsie School Building	b	36.0729	-91.4668
+Powhatan Courthouse	b	36.0817	-91.1201
+Powhatan Jail	b	36.0822	-91.1184
+Powhatan Methodist Church	b	36.082	-91.1201
+Powhatan Schoolhouse	b	36.082	-91.121
+Ravenden Springs School	b	36.3145	-91.2241
+Rector Log Barn	b	36.0929	-91.9358
+Rice, Upshaw House	b	36.4172	-91.1198
+Saddle Store	b	36.3586	-91.6374
+Saint Andrew's Episcopal Church	b	36.4951	-91.5328
+Sam Davidson House	b	36.0732	-91.6198
+Sherman Bates House	b	36.3154	-91.4752
+Sherman and Merlene Bates House	b	36.3152	-91.4752
+Silas Sherrill House	b	36.3182	-91.4825
+Smithville Public School Building	b	36.0801	-91.3056
+Spring River Bridge	t	36.4791	-91.5247
+St. Louis, San Francisco Overpass	t	36.2067	-91.1714
+Stokes House	b	36.0709	-91.6189
+T. H. Morris House	b	36.4947	-91.5438
+Telephone Exchange Building	b	36.0818	-91.1163
+Thomas Walker House	b	36.3146	-91.4827
+W. A. Edwards House	b	36.0713	-91.6203
+W.J. and Ed Smith Building	b	36.729	-91.8527
+Web Long House and Motel	b	36.3148	-91.473
+West Plains Bank Building	b	36.7289	-91.8527
+William Shaver House	b	36.3189	-91.4836
+Williford Methodist Church	b	36.2528	-91.3596
+Yadkin Church	b	36.3792	-91.2461

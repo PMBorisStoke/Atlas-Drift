@@ -1,0 +1,41 @@
+Elephant Butte Irrigation District	d	32.4383	-107.0007
+San Juan Historic District	d	32.761	-107.9053
+San Lorenzo Historic District	d	32.8117	-107.9193
+Acklin Store	b	32.8019	-107.9405
+Alert, Hatcher Building	b	32.9201	-107.5689
+Antonio Torres House	b	32.7911	-107.9177
+Cornelius Sullivan House	b	32.9194	-107.5683
+Deming Armory	b	32.2666	-107.7565
+Dr. Granville Wood House	b	32.8427	-107.9674
+George O. Perrault House	b	32.7472	-107.888
+George Sibole Store	b	32.8562	-107.985
+George Tambling and Ninette Stocker Miller House	b	32.9194	-107.5687
+Hillsboro High School	b	32.9196	-107.5677
+Hillsboro Peak Lookout Tower and Cabin	t	32.9526	-107.7791
+Hooks, Moore Store	b	32.8554	-107.9844
+Jesus Valencia House	b	32.7777	-107.9151
+John M. Webster House	b	32.9196	-107.5717
+Luciana B. Grijalva House	b	32.8257	-107.9418
+Luna County Courthouse and Park	b	32.2621	-107.7563
+Mahoney Building	b	32.2722	-107.5467
+Maria J. and Juan Trujillo House	b	32.625	-107.8702
+Mauricio Portillo House	b	32.7857	-107.9186
+Menard, Galaz House	b	32.801	-107.9175
+Meyers House	b	32.9201	-107.5715
+Mimbres School	b	32.855	-107.9818
+NAN Ranch	b	32.6532	-107.949
+Old Deming National Bank	b	32.2696	-107.7585
+Otto Huechling House	b	32.8427	-107.968
+Percha Creek Bridge	t	32.9166	-107.606
+Percha Diversion Dam	s	32.8684	-107.3035
+Ramon Baca House	b	32.6107	-107.8847
+San Juan Teacherage	b	32.7463	-107.889
+Seaman Field House	b	32.2661	-107.7587
+Soliz, Baca House	b	32.6245	-107.8713
+Tom Eby Storage Building	b	32.6286	-107.8671
+Trinidad Andazola House	b	32.6203	-107.8765
+US Post Office, Deming Main	b	32.2677	-107.7601
+Will M. Robins House	b	32.9194	-107.5722
+William H. Bucher House	b	32.9197	-107.5704
+William Redding House	b	32.8545	-107.9817
+Ysabel Valencia House	b	32.8458	-107.9713

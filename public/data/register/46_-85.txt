@@ -1,0 +1,25 @@
+U.S. Weather Bureau Building	B	46.5011	-84.363
+New Fort Brady	d	46.4938	-84.3629
+Sault Ste. Marie Historic Commercial District	d	46.498	-84.3487
+Adams Building	b	46.4979	-84.3477
+Central Methodist Episcopal Church	b	46.4979	-84.3465
+Chippewa County Courthouse	b	46.4981	-84.3455
+Church of Our Saviour, Friend of Children	b	46.5293	-84.1512
+Elmwood	b	46.4958	-84.3314
+Federal Building	b	46.4995	-84.3425
+First United Presbyterian Church	b	46.4948	-84.3465
+Gowan Block	b	46.4982	-84.3475
+Hessel School	b	46.0058	-84.4298
+John Johnston House	b	46.4992	-84.3388
+Kinross Township Hall and School	b	46.2767	-84.5156
+Lipsett Hardware Building	b	46.1582	-84.3614
+M-28, Tahquamenon River Bridge	t	46.346	-84.959
+Mackinac Trail, Carp River Bridge	t	46.0185	-84.7183
+Old Fort Brady	s	46.4995	-84.3427
+Parker Road, Charlotte River Bridge	t	46.3626	-84.2899
+Philetus S. Church House	b	46.5212	-84.1225
+Point Iroquois Light Station	b	46.4847	-84.6309
+S.S. VALLEY CAMP	t	46.4995	-84.335
+Saint James' Episcopal Church	b	46.4957	-84.3468
+St. Mary's Pro-Cathedral	b	46.4986	-84.3414
+Whitefish Point Lighthouse	t	46.7711	-84.9545

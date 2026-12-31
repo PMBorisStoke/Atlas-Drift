@@ -1,0 +1,79 @@
+Alvin Cullom York Farm	D	36.5437	-84.9593
+Battle of Mill Springs Historic Areas	D	36.9886	-84.7652
+Allardt Historic District	d	36.3802	-84.8746
+Alvin C. York Agricultural Institute Historic District	d	36.4445	-84.937
+Burnside Historic District	d	36.987	-84.6033
+Gordon Hill Road Historic District	d	36.9482	-84.1004
+Jellico Commercial Historic District	d	36.5885	-84.1277
+Monticello Historic Commercial District	d	36.8298	-84.8487
+Norris Dam State Park Rustic Cabins Historic District	d	36.2246	-84.0811
+Norris District	d	36.201	-84.0664
+Norris Hydroelectric Project	d	36.2223	-84.0893
+Oak Ridge Historic District	d	36.034	-84.246
+Pickett State Rustic Park Historic District	d	36.5608	-84.7942
+Rugby Colony	d	36.3625	-84.6993
+Sergeant York Historic Area	d	36.5493	-84.9624
+Stearns Administrative and Commercial District	d	36.6987	-84.4767
+Stearns Golf Course	d	36.7046	-84.4778
+Woodland, Scarboro Historic District	d	36.0066	-84.2518
+Youngs Historic District	d	36.379	-84.884
+A.E. Perkins House	b	36.3321	-84.1804
+Abston Garage	b	36.046	-84.3441
+Adkins, Hurt Mill	b	36.6517	-84.8044
+Airplane Service Station	b	36.0094	-84.0312
+Allardt Presbyterian Church	b	36.3819	-84.8841
+Arnwine Cabin	b	36.1814	-84.0695
+Barton Chapel	b	36.3519	-84.5884
+Beale Street Historic District	s	36.0396	-84.0156
+Beatty-Newell House	b	36.9853	-84.6155
+Boland House	b	36.991	-84.6052
+Briceville Community Church and Cemetery	b	36.1787	-84.1831
+Bruno Gernt House	b	36.3791	-84.8722
+Burnside Lodge	b	36.979	-84.6009
+Burnside Methodist Church	b	36.9867	-84.6009
+Carnegie Library	b	36.9498	-84.0938
+Colonial Hall	b	36.0444	-84.3403
+Corbin Bank Building	b	36.9491	-84.0968
+Cross - Boggs Place	b	36.0676	-84.2135
+Cross Mountain Miners' Circle	s	36.1741	-84.1863
+Daugherty Furniture Building	b	36.1045	-84.132
+Dr. Ancil Gatliff House	b	36.7411	-84.1614
+East Main Street Bridge	t	36.9514	-84.0851
+Edwards-Fowler House	b	36.1717	-84.1674
+Fairchild House	b	36.826	-84.8525
+First Christian Church	b	36.9465	-84.0976
+First National Bank of Huntsville	b	36.4094	-84.4908
+Fort Anderson on Militia Hill	s	36.2154	-84.1694
+Fraterville Miners' Circle	s	36.211	-84.1401
+Gernt Office	b	36.3809	-84.8839
+Green McAdoo School	b	36.1045	-84.1401
+Harland Sanders Cafe	b	36.9597	-84.094
+Hotel Breeding	b	36.8301	-84.85
+J. B. Gatliff House	b	36.7354	-84.1671
+J. B. Jones House	b	36.0093	-84.169
+James Beaty General Merchandise Store	b	36.2688	-84.9848
+Kincaid-Howard House	b	36.4091	-84.051
+L&N Railroad Depot	b	36.7403	-84.1621
+LaFollette Coke Ovens	s	36.396	-84.1281
+LaFollette House	b	36.3837	-84.1183
+Lane Theater	b	36.7407	-84.1621
+Louis E. Bryant House	b	36.5473	-84.4883
+Louisville and Nashville Railroad Depot	b	36.9475	-84.0954
+Mershon Building	b	36.9492	-84.0963
+Mill Springs Mill	b	36.9341	-84.7788
+Old Fentress County Jail	b	36.4278	-84.9325
+Old Scott County Jail	b	36.4085	-84.4907
+Oliver Springs Banking Company	b	36.0453	-84.3397
+Oneida and Western Bridge	t	36.4542	-84.6517
+R. M. Brooks General Store and Residence	b	36.3564	-84.7224
+Ritz Theatre and Hoskins Rexall Drug Store No. 2	b	36.1002	-84.133
+Saint Camillus Academy	b	36.9514	-84.0851
+Sixteen Tunnel	t	36.2609	-84.6606
+Stone, Dr. Fred, Sr., Hospital	b	36.0473	-84.3409
+Tanner Store	b	36.1058	-84.5967
+U.S. Post Office and Mine Rescue Station	b	36.59	-84.126
+US Post Office, Bronston	b	36.9858	-84.6178
+Wartburg Presbyterian Church	b	36.925	-84.597
+Wayne County High School	b	36.8265	-84.8614
+West-Metcalfe House	b	36.9195	-84.7775
+Williamsburg Armory	b	36.737	-84.1568

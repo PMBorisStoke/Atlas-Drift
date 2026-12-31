@@ -1,0 +1,68 @@
+Norman No. 1 Oil Well Site	S	37.4143	-95.6279
+Independence Downtown Historic District	d	37.2253	-95.7057
+Riverside Park	d	37.1767	-95.1014
+Yates Center Courthouse Square Historic District	d	37.8887	-95.7357
+Allen County Jail	b	37.9233	-95.4031
+Austin Bridge	t	37.6568	-95.4532
+Bethel African Methodist Episcopal Church	b	37.0322	-95.6176
+Blakeslee Motor Company Building	b	37.2257	-95.708
+Booth Hotel	b	37.223	-95.7086
+Booth Theater	b	37.2254	-95.7064
+Brown Hotel	b	37.4177	-95.6808
+Brush Creek Bridge	t	37.6783	-95.8968
+Carnegie Library	b	37.3398	-95.261
+Cedar Manor Farm	b	37.3732	-95.8505
+Charles M. Ball House	b	37.1245	-95.7467
+Cherryvale Carnegie Free Library	b	37.2672	-95.5488
+City Square Park Bandstand	t	37.8126	-95.4364
+Coffeyville Carnegie Public Library Building	b	37.0359	-95.6233
+Condon National Bank	b	37.0357	-95.6156
+Cook's Hotel	b	37.2242	-95.707
+Dewlen-Spohnhauer Bridge	s	37.2245	-95.6788
+Dorothy DeLay House	b	37.4187	-95.6758
+Dr. A. C. Flack House	b	37.5341	-95.8268
+Federal Building, US Post Office	b	37.2255	-95.7074
+First Christian Church	b	37.5686	-95.2446
+First Congregational Church	b	37.2268	-95.709
+First State Bank	b	37.0568	-95.3596
+Gold Dust Hotel	b	37.5341	-95.8261
+Hotel Dale	b	37.0363	-95.6176
+Independence Bowstring	t	37.2249	-95.6938
+Independence Junior High School	b	37.2302	-95.7103
+Independence Public Carnegie Library	b	37.2237	-95.7035
+Iola Theatre	b	37.9208	-95.4059
+James and Ella Truitt House	b	37.6846	-95.4569
+Kress Building (S.H. Kress & Company Store)	b	37.9218	-95.403
+Labette Creek Tributary Bridge	t	37.3439	-95.3262
+Lander's Wagon and Carriage Shop	b	37.811	-95.4419
+Little Walnut Creek Bowstring	t	37.6453	-95.0461
+Maxwell's Slough Bridge	t	37.505	-95.1805
+Memorial Hall	b	37.2293	-95.7067
+Midland Theater	b	37.0382	-95.6163
+Murray Hill School	b	37.6809	-95.4598
+Northrup House	b	37.9227	-95.3994
+Oak Grove School, District 20	b	37.3986	-95.1701
+Oakwood Cemetery	s	37.3353	-95.2382
+Onion Creek Bridge	t	37.026	-95.6566
+Osage Mission Infirmary	b	37.5178	-95.1719
+Oswego Public Carnegie Library	b	37.1671	-95.1078
+Parsons Filled Arch Bridge	t	37.3193	-95.2311
+Parsons Katy Hospital	b	37.346	-95.2834
+Pennsylvania Avenue Rock Creek Bridge	t	37.2143	-95.707
+Prairie Oil & Gas Building	b	37.2248	-95.7099
+Pumpkin Creek Tributary Bridge	t	37.2066	-95.4388
+State Steet Bridge	t	37.5726	-95.2405
+Stockbrands and Kemmerer Department Store	b	37.881	-95.7321
+Terminal Building	b	37.0365	-95.6153
+The Parsonian Hotel	b	37.3398	-95.2622
+Tioga Inn	b	37.6833	-95.454
+US Post Office, Fredonia	b	37.5348	-95.8315
+US Post Office, Neodesha	b	37.4168	-95.6815
+US Post Office, Oswego	b	37.1678	-95.1107
+Union Implement and Hardware Building, Masonic Temple	b	37.2231	-95.7077
+W. P. Brown Mansion	b	37.0207	-95.6143
+Washington School	b	37.2249	-95.7029
+Wesley Chapel	b	37.1088	-95.6562
+William Inge Boyhood Home	b	37.2283	-95.7023
+Woodson County Courthouse	b	37.8819	-95.7332
+Yates Center Carnegie Library	b	37.8835	-95.732

@@ -1,0 +1,14 @@
+Forsyth Main Street Historic District	d	46.2659	-106.679
+Forsyth Residential Historic District	d	46.2703	-106.6775
+Blue Front Rooming House	b	46.2673	-106.6762
+Brotherhood of Locomotive Engineers Hall	b	46.2617	-106.6809
+Claude O. Marcyes House	b	46.2605	-106.6798
+Cold Springs Ranch House	b	46.2794	-106.7198
+First Presbyterian Church and Manse	b	46.2674	-106.6762
+Forsyth Bridge	t	46.2659	-106.6925
+Forsyth Water Pumping Station	b	46.2662	-106.6903
+Herman and Hannah Anderson House	b	46.2621	-106.6807
+Howard School	b	46.2699	-106.9001
+Rosebud County Courthouse	b	46.2678	-106.6751
+Rosebud County Deaconess Hospital	b	46.2714	-106.6701
+St. Philip's Episcopal Church	b	46.2758	-106.4404

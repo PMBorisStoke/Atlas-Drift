@@ -1,0 +1,77 @@
+Oregon Caves Chateau	B	42.0985	-123.4076
+Golden Historic District	d	42.6824	-123.3391
+Grants Pass G Street Historic District	d	42.439	-123.3282
+Oregon Caves Historic District	d	42.0996	-123.408
+Oregon Caves Historic District	d	42.0948	-123.4021
+Riverside Park	d	42.4291	-123.329
+Rogue River Ranch	d	42.7187	-123.883
+Siskiyou Smokejumper Base	d	42.1043	-123.6812
+Siskiyou Smokejumper Base	d	42.103	-123.6813
+Albert B. and Mary Cornell House	b	42.4429	-123.3245
+Allen Gulch Mill	s	42.0498	-123.6387
+Allen Gulch Townsite	s	42.0469	-123.633
+Amos E. Voorhies House	b	42.4443	-123.3297
+Cameron Mine	s	42.0412	-123.6387
+Canyonville Methodist Church	b	42.9271	-123.2799
+Cedar Guard Station No. 1019	b	42.1414	-123.4622
+Charles and Elizabeth Hatch House	b	42.4353	-123.1692
+Chavner Family House	b	42.4305	-123.0352
+Clark-McConnell House	b	42.4309	-123.3287
+Clark-Norton House	b	42.441	-123.3264
+Claus and Hannchen Schmidt House	b	42.4371	-123.33
+Deep Gravel Mine	s	42.0693	-123.6465
+Dimmick-Judson House	b	42.4465	-123.3201
+Dr. William H. Flanagan House	s	42.4442	-123.324
+Edwin Newell House	b	42.4401	-123.3346
+Esterly Pit No. 2, Llano De Oro Mine	s	42.074	-123.6381
+Fry Gulch Mine	s	42.0541	-123.6555
+George Calhoun House	b	42.4435	-123.3261
+George H. Lundburg House	b	42.4451	-123.3283
+Gold Hill High School	b	42.4345	-123.0546
+Grant Pass City Hall and Fire Station	b	42.4392	-123.3304
+Grave Creek Bridge	t	42.6363	-123.3774
+Herbert and Katherine Smith House	b	42.4374	-123.3288
+High Gravel Mine	s	42.0511	-123.6418
+Hotel Josephine Annex	b	42.4418	-123.3263
+Hugo Community Baptist Church	b	42.5846	-123.4019
+John and Susanna Ahlf House	b	42.4453	-123.3238
+Joseph Fetzner House	b	42.4468	-123.319
+Kienlen-Harbeck Building	b	42.4388	-123.3282
+Logan Cut	t	42.0913	-123.6414
+Logan Drain Ditches	t	42.078	-123.6286
+Logan Wash Ditch	t	42.0671	-123.6194
+McKee Bridge	t	42.1261	-123.0731
+McKee Bridge Campground	s	42.1282	-123.0718
+Michael Clemens House	b	42.4447	-123.3283
+Middle Ditch	t	42.067	-123.6326
+Milo Academy Bridge	t	42.9354	-123.0387
+Newman United Methodist Church	b	42.4428	-123.3246
+Old Placer Mine	s	42.0934	-123.6334
+Old Star Ranger Station Building	b	42.15	-123.0593
+Plataurica Mine	s	42.0531	-123.637
+Rand Ranger Station	b	42.598	-123.5843
+Redwoods Hotel	b	42.441	-123.3265
+Reed-Cobb-Bowser House and Barn	b	42.5051	-123.3981
+Robert and Lucy McLean House	b	42.4451	-123.3258
+Rock Point Hotel	b	42.4331	-123.092
+Rogue Theatre	b	42.4377	-123.3267
+Speed's Place on the Rogue	b	42.5757	-123.5958
+Squaw Peak Lookout	b	42.0692	-123.0122
+St. Patrick's Roman Catholic Cemetery	s	42.0512	-123.636
+Star Ranger Station	b	42.1503	-123.0597
+Store Gulch Guard Station No. 1020	b	42.2979	-123.7522
+Thomas Croxton House	b	42.4481	-123.3255
+Thomas N. Anderson House	b	42.4321	-123.0529
+Upper Ditch	t	42.0289	-123.6386
+Waldo Cemetery	s	42.0577	-123.654
+Waldo Chinese Cemetery	s	42.0577	-123.654
+Waldo Mine	s	42.0595	-123.6502
+Weaver-Worthington Farmstead	b	42.9741	-123.2156
+Whisky Creek Cabin	b	42.6604	-123.6342
+White John B., House	b	42.4331	-123.0923
+Will Q. Brown House and Wash House	b	42.9475	-123.3637
+William J. and Sarah Wagner Lippincott House	b	42.274	-123.2613
+William and Nannie Nauke House	b	42.1976	-123.65
+Wimer Ditch	t	42.064	-123.636
+Wolf Creek Tavern	b	42.6951	-123.3959
+Zane Grey Cabin	s	42.7025	-123.8057

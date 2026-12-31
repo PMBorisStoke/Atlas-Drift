@@ -1,0 +1,22 @@
+Fort Richardson	B	33.2085	-98.1659
+Depot Square Historic District	d	33.9164	-98.4913
+Indiana Avenue Historic District	d	33.9108	-98.4896
+Morningside Historic District	d	33.9065	-98.5251
+American Trust Building-Holiday Inn	b	33.912	-98.4925
+Archer County Courthouse and Jail	b	33.5951	-98.6251
+Bailey-Moline-Filgo Building	b	33.9102	-98.4895
+Beaver Creek Bridge	t	33.906	-98.9052
+Clay County Courthouse and Jail	b	33.8147	-98.1954
+First Wichita National Bank	b	33.9124	-98.4921
+Frank Kell House	b	33.9076	-98.4974
+Graham Post Office	b	33.1058	-98.6767
+Hodges-Hardy-Chambers House	b	33.9073	-98.4704
+Jack County Courthouse	b	33.2206	-98.1583
+Joe and Lois Perkins House	b	33.879	-98.5125
+National Theater	b	33.1059	-98.5914
+Spencer Boyd Street Houses	b	33.1056	-98.5857
+State Highway 120 Bridge at the Brazos River	t	33.1745	-98.7548
+W.A. Freear Furniture Company-Maskat Shrine Temple Building	b	33.908	-98.491
+Weeks House	b	33.8905	-98.5238
+Wichita Falls Route Building	b	33.9137	-98.4885
+William Benjamin Hamilton House	b	33.9006	-98.5039

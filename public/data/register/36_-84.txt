@@ -1,0 +1,99 @@
+Pine Mountain Settlement School	D	36.9494	-83.1824
+Adair Gardens Historic District	d	36.0276	-83.9244
+Barbourville Commercial District	d	36.8661	-83.8885
+Belfield, Emporia Historic District	d	36.6936	-83.5373
+Booker Farm	d	36.1703	-83.7695
+Cherokee Hydroelectric Project	d	36.1653	-83.5087
+Crockett Tavern Museum	d	36.2232	-83.2678
+Cumberland Gap Historic District	d	36.6062	-83.6743
+Cumberland Gap Historic District	d	36.5997	-83.667
+Cumberland Gap National Historical Park	d	36.6062	-83.6743
+Dandridge Historic District	d	36.0175	-83.4139
+Dixon Springs District	d	36.3206	-83.8234
+Gibbs Drive Historic District	d	36.0361	-83.9254
+Hamilton-Tolliver Complex	d	36.2906	-83.7555
+Harlan Commercial District	d	36.847	-83.3221
+Hensley Settlement	d	36.6709	-83.5286
+Hicksford, Emporia Historic District	d	36.6881	-83.5431
+Leeper Farm	d	36.1243	-83.2533
+Middlesboro Downtown Commercial District	d	36.609	-83.7134
+Moore Family Farm	d	36.2655	-83.0648
+Morristown Main Street Historic District	d	36.2135	-83.293
+Neas Farm	d	36.0332	-83.012
+Nicholas Gibbs House	d	36.1241	-83.8436
+North Hills Historic District	d	36.0088	-83.9014
+Pennington Gap Commercial Historic District	d	36.759	-83.0276
+Pineville Courthouse Square Historic District	d	36.7616	-83.6956
+Pressmen's Home Historic District	d	36.4505	-83.053
+Richland	d	36.1738	-83.6848
+Rogersville Historic District	d	36.4081	-83.0042
+Savage House and Garden	d	36.0421	-83.9271
+Vardy School Community Historic District	d	36.5843	-83.1885
+Alexander Bishop House	b	36.0644	-83.993
+Alfred Buffat Homestead	b	36.028	-83.863
+Baite Ousley House	b	36.3181	-83.8541
+Barton Springs	b	36.2375	-83.2342
+Bethel Methodist Church	b	36.2186	-83.2956
+Bethesda Presbyterian Church	b	36.2476	-83.2277
+Big Spring Union Church	b	36.4223	-83.5244
+Branner-Hicks House	b	36.1362	-83.4737
+Brooks House	b	36.6089	-83.7173
+Chesterfield	b	36.0937	-83.7516
+Christ Temple AME Zion Church	b	36.0221	-83.4089
+Chuck Swan Fire Lookout Tower	t	36.3723	-83.8949
+Claiborne County Jail	b	36.4526	-83.5688
+Cox's Mill	b	36.1566	-83.526
+Dickinson, Milbourn House	b	36.6866	-83.1235
+Fairfax	b	36.0679	-83.2524
+Fairvue	b	36.1408	-83.4638
+Glenmore	b	36.128	-83.4829
+Graham, Kivette House	b	36.4523	-83.5713
+Graham-Kivette House	b	36.4523	-83.5713
+Grant-Lee Hall	b	36.5799	-83.6638
+Hamblen County Courthouse	b	36.2124	-83.2986
+Hamilton, Lay Store	b	36.2697	-83.7405
+Henderson Chapel African Methodist Episcopal Zion Church	b	36.2816	-83.5164
+John Shell Cabin	b	36.9783	-83.3266
+Jonesville Methodist Campground	b	36.6827	-83.1439
+Kesterson-Watkins House	b	36.4933	-83.4937
+Kincaid House	b	36.4681	-83.8227
+Kincaid-Ausmus House	b	36.4956	-83.8041
+Lawson D. Franklin House	b	36.0883	-83.2596
+Limited American Association Office Building	b	36.6066	-83.7176
+Lincoln Park United Methodist Church	b	36.001	-83.9364
+Little Smith Mars House	b	36.4449	-83.9292
+Maynardville State Bank	b	36.2499	-83.7984
+McClain-Ellison House	b	36.4551	-83.9276
+Middlesboro Jewish Cemetery	s	36.5987	-83.7209
+Mitchell Building-First State Bank Building	b	36.867	-83.8873
+Mossy Creek Presbyterian Church	b	36.1248	-83.4905
+Mt. Moriah Baptist Church	b	36.6108	-83.7133
+Murphy Springs Farm	b	36.0558	-83.8752
+Nance Building	b	36.281	-83.515
+New Market Presbyterian Church	b	36.1001	-83.5517
+Oak Grove School	b	36.3537	-83.8177
+Old Classroom Building, Union College	b	36.8615	-83.8877
+Old Grainger County Jail	b	36.2799	-83.5145
+Phillips House	b	36.2168	-83.2909
+Poplar Hill	b	36.1779	-83.6833
+Powell Valley Male Academy	b	36.4447	-83.9176
+Price Public Elementary School	b	36.4095	-83.0089
+Rose School	b	36.2133	-83.2984
+Rural Mount	b	36.1455	-83.1895
+Rutledge Presbyterian Church and Cemetery	b	36.2811	-83.5177
+Shields' Station	b	36.155	-83.7038
+Soldiers and Sailors Memorial Gymnasium	b	36.8709	-83.8885
+Southern Bell Telephone and Telegraph Building	b	36.2142	-83.2952
+Speed Hall	b	36.8707	-83.8889
+Squirewood Hall	b	36.0154	-83.422
+St. Marks Presbyterian Church	b	36.4096	-83.008
+St. Mary's Episcopal Church	b	36.6085	-83.7277
+St. Paul Presbyterian Church	b	36.1622	-83.2252
+Stratford	b	36.0306	-83.9744
+Swaggerty Blockhouse	b	36.0132	-83.0713
+Tate Springs Springhouse	t	36.3385	-83.3455
+U. S. Post Office	b	36.2137	-83.2943
+Watkins, Witt House	b	36.1694	-83.4063
+William Cocke House	b	36.3019	-83.4566
+William Sayers Homestead	b	36.6115	-83.5642
+Yett-Ellison House	b	36.0082	-83.0886

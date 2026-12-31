@@ -1,0 +1,54 @@
+Oak Grove Butterfield Stage Station	B	33.3857	-116.7912
+Warner's Ranch	B	33.2394	-116.6561
+Desert Golf Course	d	33.8281	-116.5509
+Fages-De Anza Trail-Southern Emigrant Road	d	33.2291	-116.2612
+Gilman Ranch	d	33.9388	-116.9005
+Martinez Historical District	d	33.5627	-116.154
+Mount San Jacinto State Park Historic District	d	33.7896	-116.6883
+Riviera Gardens	d	33.8586	-116.5443
+Ryan House and Lost Horse Well	d	33.9853	-116.1483
+Sandcliff	d	33.7987	-116.5188
+Arthur Elrod House	b	33.7934	-116.5109
+Bel Vista House	b	33.8378	-116.5297
+Bel Vista House at 1150 N. Calle Rolph	b	33.8392	-116.5298
+Cabot's Old Indian Pueblo Museum	b	33.958	-116.4819
+Carey House	b	33.8483	-116.5552
+Coachella Valley Savings No. 1	b	33.8178	-116.5471
+Coachella Valley Savings No. 2	b	33.8161	-116.5473
+Donaldson Futuro	b	33.7549	-116.7382
+Dr. Franz Alexander House	b	33.8455	-116.5596
+Edris House	b	33.846	-116.5612
+Estudillo Mansion	b	33.781	-116.9681
+Fire Station No. 1	b	33.8262	-116.5458
+First Church of Christ, Scientist	b	33.8101	-116.5422
+Frank Sinatra House	b	33.8308	-116.5336
+Frey House II	b	33.8234	-116.5534
+Grace Lewis Miller House	b	33.8509	-116.546
+Hamrick House	b	33.8463	-116.5583
+Kenaston House	b	33.7595	-116.4185
+Kocher-Samson Building	b	33.8336	-116.5465
+Koerner House	b	33.8062	-116.533
+Krisel Tract Home, 1882 S. Caliente Road (APN 511032005-9)	b	33.7985	-116.5351
+Loewy House	b	33.8451	-116.5539
+Martinez Canyon Rockhouse	b	33.5057	-116.326
+Maurice Smith and Dinah Shore House	b	33.8368	-116.5518
+Miles C. Bates House	b	33.7274	-116.3786
+Montecito Ranch House	b	33.0536	-116.906
+Palm Springs Aerial Tramway Mountain Station	b	33.8129	-116.6384
+Palm Springs City Hall	b	33.8239	-116.5114
+Palm Springs Desert Museum	b	33.8243	-116.55
+Palm Springs Municipal Airport Terminal	b	33.8233	-116.5081
+Palm Springs Tramway Valley Station	b	33.8372	-116.614
+Palm Springs Unified School District Educational Administrative Center	b	33.8193	-116.5185
+Pearlman Mountain Cabin	b	33.7306	-116.7409
+Plaza Theatre	b	33.8226	-116.5463
+Ramona Main Street Colonnade	s	33.0326	-116.8829
+Ramona Town Hall	b	33.0447	-116.8643
+Robinson Hotel	b	33.0779	-116.601
+Santa Fe Federal Savings and Loan Association	b	33.8191	-116.5464
+Sieroty House	b	33.8385	-116.5395
+The Castle	b	33.0136	-116.9556
+Theophile Verlaque House	b	33.0452	-116.8629
+Thomas O'Donnell House	b	33.8246	-116.5498
+Tramway Gas Station	b	33.8584	-116.5582
+Wexler House	b	33.8349	-116.5319

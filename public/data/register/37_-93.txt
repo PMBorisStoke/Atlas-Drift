@@ -1,0 +1,24 @@
+Laura Ingalls Wilder House	B	37.0995	-92.5563
+Bennett Spring State Park Hatchery-Lodge Area Historic District	d	37.7256	-92.8567
+Devil's Elbow Historic District	d	37.847	-92.0625
+Piney Beach	d	37.8494	-92.0725
+Urbauer Fishing Lodge Historic District	d	37.9625	-92.835
+Administration Building, Missouri State Fruit Experiment Station	b	37.1531	-92.2627
+Bates-Geers House	b	37.5485	-92.1117
+Bennett Spring State Park Shelter House and Water Gauge Station	b	37.7169	-92.8577
+Calloway Manes Homestead	b	37.8816	-92.397
+Col. Thomas C. Love House	b	37.189	-92.7302
+Cole, Arthur W., and Chloe B., House	b	37.2616	-92.0328
+Joe Knight Building	b	37.6817	-92.6651
+Kelton House	b	37.2692	-92.5129
+Missouri Farmers Association - Producers Creamery Company Dairy Plant	b	37.6706	-92.6739
+Mountain Grove Bandstand	b	37.1294	-92.2623
+Mountain Grove City Hall	b	37.1311	-92.2616
+Old Stagecoach Stop	b	37.8295	-92.2002
+Onyx Cave	s	37.8863	-92.0303
+Ploger-Moneymaker Place	b	37.6855	-92.6633
+Pulaski County Courthouse	b	37.8291	-92.2013
+Rainey Funeral Home Building	b	37.3385	-92.9049
+Ralph E. Burley House	b	37.6789	-92.6602
+The Rice-Stix Building	b	37.6814	-92.6623
+Wallace House	b	37.6847	-92.6629

@@ -1,0 +1,9 @@
+Amustutz Apartments	b	42.9503	-115.2996
+Bruneau Episcopal Church	b	42.8807	-115.7985
+Glenns Ferry School	b	42.9504	-115.3004
+Gorby Opera Theater	b	42.9543	-115.2983
+Hammett School	b	42.5646	-115.2811
+J. S. McGinnis Building	b	42.9543	-115.3007
+O'Neill Brothers Building	b	42.9539	-115.2995
+Our Lady of Limerick Catholic Church	b	42.9501	-115.2987
+Wickahoney Post Office and Stage Station	b	42.4561	-115.9838

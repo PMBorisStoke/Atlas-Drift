@@ -1,0 +1,329 @@
+Fourth Street School	B	43.0509	-87.9154
+Milwaukee City Hall	B	43.0419	-87.9098
+Northwestern Branch, National Home for Disabled Volunteer Soldiers Chapel	B	43.0285	-87.9773
+Pabst Theater	B	43.0411	-87.9144
+Schoonmaker Reef	S	43.0471	-87.9937
+Soldiers' Home Reef	S	43.028	-87.9751
+Thomas A. Greene Memorial Museum	B	43.0789	-87.8782
+Turner Hall	B	43.0438	-87.9156
+27th and Wells Streets Commercial Historic District	d	43.0409	-87.9479
+A.O. Smith Corporation Headquarters	d	43.0827	-87.9489
+Brewers Hill Historic District	d	43.0548	-87.912
+Brewers Hill Historic District	d	43.0578	-87.911
+Cass, Juneau Street Historic District	d	43.0466	-87.9024
+Cass, Wells Street Historic District	d	43.042	-87.9023
+Cole Historic District	d	43.7285	-87.809
+Columbia Historic District	d	43.3003	-87.9803
+Concordia Historic District	d	43.0427	-87.9536
+Downtown Churches Historic District	d	43.7543	-87.7108
+Downtown Historic District	d	43.7287	-87.8115
+Downtown Plymouth Historic District	d	43.7476	-87.9778
+East Brady Street Historic District	d	43.053	-87.899
+East Oregon and South Barclay Industrial Historic District	d	43.028	-87.9094
+East Side Commercial Historic District	d	43.0389	-87.9069
+East Village Historic District	d	43.0559	-87.8956
+First Church of Christ, Scientist	d	43.0491	-87.8947
+First Ward Triangle Historic District	d	43.0466	-87.8972
+Florida and Third Industrial Historic District	d	43.0284	-87.9147
+Gallun Tannery Historic District	d	43.0555	-87.9014
+Garden Homes Historic District	d	43.0978	-87.945
+Green Bay Road Historic District	d	43.2327	-87.9823
+Hamilton Historic District	d	43.2837	-87.9709
+Highland Boulevard Historic District	d	43.0451	-87.9539
+Historic Third Ward District	d	43.033	-87.9071
+Juneau Highlands Residential Historic District	d	43.0056	-87.9954
+Kenwood Park, Prospect Hill Historic District	d	43.0772	-87.8755
+Kilbourn Avenue Row House Historic District	d	43.0417	-87.9316
+Lake Park	d	43.0714	-87.8678
+Lincoln Creek Parkway	d	43.1048	-87.9636
+Main Street Historic District	d	43.2302	-87.9839
+McKinley Boulevard Historic District	d	43.0474	-87.953
+Mission House Historic District	d	43.8421	-87.8792
+Newberry Boulevard Historic District	d	43.0695	-87.8818
+North 47th Street Bungalow Historic District	d	43.0635	-87.9725
+North First Street Historic District	d	43.0635	-87.9122
+North Grant Boulevard Historic District	d	43.0678	-87.9661
+North Point North Historic District	d	43.0667	-87.8756
+North Point South Historic District	d	43.0576	-87.8813
+North Sherman Boulevard Historic District	d	43.0725	-87.9674
+North Third Street Historic District	d	43.0601	-87.9144
+Old World Third Street Historic District	d	43.0438	-87.915
+Port Washington Downtown Historic District	d	43.3894	-87.8688
+Prospect Avenue Apartment Buildings Historic District	d	43.056	-87.8881
+Prospect Avenue Mansions Historic District	d	43.0492	-87.8943
+Prospect Hill Historic District	d	43.0682	-87.8761
+Saints Peter and Paul Roman Catholic Church Complex	d	43.0632	-87.8863
+South First and Second Street Historic District	d	43.0305	-87.912
+South Layton Boulevard Historic District	d	43.0149	-87.9485
+St. John's Evangelical Lutheran Church Complex	d	43.0487	-87.9219
+Walker's Point Historic District	d	43.0253	-87.9176
+Washington Avenue Historic District	d	43.3004	-87.9873
+Washington Highlands Historic District	d	43.0545	-87.9938
+Wells Plankinton Water Street Historic District	d	43.0411	-87.9116
+West Center-North 32nd Industrial Historic District	d	43.0691	-87.9541
+West Mitchell Street Commercial Historic District	d	43.0101	-87.9182
+West Side Commercial Historic District	d	43.0387	-87.9137
+West St. Paul Avenue Industrial Historic District	d	43.0348	-87.9339
+West Washington, North Hi-Mount Boulevards Historic District	d	43.0541	-87.9796
+100 East Building	b	43.039	-87.9096
+16th Street Viaduct	t	43.036	-87.933
+20th Street School	b	43.0633	-87.9371
+37th Street School	b	43.0528	-87.9604
+ADVANCE (schooner) Shipwreck	s	43.6118	-87.7162
+APPOMATTOX (Shipwreck)	s	43.0936	-87.8663
+APPOMATTOX (shipwreck)	s	43.0956	-87.8696
+ATLANTA (steam screw) Shipwreck	s	43.5709	-87.7827
+Abbot Row	b	43.0478	-87.8982
+Abraham H. Esbenshade House	b	43.0402	-87.9537
+Albert and Edith Adelman House	b	43.1458	-87.8993
+Alexander Mitchell House	b	43.0396	-87.9239
+Alfred M. Hoelz House	b	43.0802	-87.8841
+All Saints' Episcopal Cathedral Complex	b	43.046	-87.9016
+American Club	b	43.7398	-87.781
+American System-Built Home, Two Flat Model C	b	43.0106	-87.9491
+Astor on the Lake	b	43.0461	-87.9004
+Baasen House-German YMCA	b	43.0527	-87.9144
+Badger State Tanning Company	b	43.745	-87.7167
+Barfield-Staples House	b	43.116	-87.9013
+Baumbach Building	b	43.0341	-87.9069
+Benjamin Church House	b	43.0913	-87.8981
+Bigelow School	b	43.2658	-87.9617
+Blatz Brewery Complex	b	43.045	-87.9091
+Blommer Ice Cream Company	b	43.0605	-87.9316
+Brown Deer School	b	43.1823	-87.9717
+Byron (schooner) Shipwreck	s	43.6071	-87.6879
+Calvary Presbyterian Church	b	43.0382	-87.9243
+Cedarburg Mill	b	43.2968	-87.9863
+Cedarburg Woolen Co. Worsted Mill	b	43.3174	-87.9614
+Central Library	b	43.0395	-87.9226
+Century Building	b	43.0404	-87.9142
+Charles Abresch House	b	43.046	-87.9403
+Charles Allis House	b	43.0537	-87.8903
+Charles Quarles House	b	43.0643	-87.8821
+Chief Lippert Fire Station	b	43.0607	-87.9196
+Christ Evangelical Lutheran Church	b	43.0168	-87.9419
+Christian Foth House	b	43.0188	-87.9197
+Coakley Brothers Warehouse	b	43.0371	-87.961
+Commerce Street Power Plant	b	43.047	-87.9135
+Concordia Mill	b	43.2846	-87.9703
+Congregation Beth Israel Synagogue	b	43.0631	-87.9037
+David Taylor House	b	43.7529	-87.7478
+David W. Howie House	b	43.0405	-87.9526
+EMBA (self-unloading barge) Shipwreck	s	43.0671	-87.7497
+Eagle Knitting Mills	b	43.026	-87.913
+Eagles Club	b	43.0383	-87.9432
+Edward Dodge House	b	43.3879	-87.8696
+Edward J. Dahinden House	b	43.0391	-87.9557
+Edwin J., Sr. Nieman House	b	43.2552	-87.9904
+Elderwood	b	43.14	-87.9196
+Elias A. Calkins Doublehouse	b	43.0558	-87.8903
+Eliza Prange House	b	43.7562	-87.7099
+Erwin Cords House	b	43.0934	-87.8859
+Exton Apartments Building	b	43.047	-87.8959
+FLORETTA (canaller) Shipwreck	s	43.954	-87.5367
+Farnham Desmond Hustis House	b	43.0501	-87.9009
+Federal Building	b	43.0381	-87.9044
+Fifteenth District School	b	43.0477	-87.9384
+Fifth Street School	b	43.0686	-87.9162
+First Unitarian Church	b	43.0481	-87.8992
+Frank J. Williams House	b	43.1135	-87.8998
+Frank Vocke Octagonal Barn	b	43.2789	-87.9343
+Franklin Feed Mill	b	43.8352	-87.9026
+Fred Sivyer House	b	43.0401	-87.9451
+Fred W., Jr. Ullius House	b	43.1222	-87.907
+Frederick C. Bogk House	b	43.0611	-87.8774
+Frederick Ketter Warehouse	b	43.0536	-87.915
+Frederick Pabst House	b	43.0391	-87.9382
+Frederick Sperling House	b	43.1135	-87.8983
+Friedmann Row	b	43.0505	-87.9024
+Friendship House	b	43.755	-87.7118
+G. B. Van Devan House	b	43.0998	-87.8851
+GALLINIPPER Shipwreck (Schooner)	s	43.9156	-87.4846
+Garton Toy Company	b	43.7534	-87.719
+George C. Mansfield Company Building	b	43.0476	-87.9155
+George E. Morgan House	b	43.097	-87.8821
+George Gabel House	b	43.0998	-87.8861
+George Schuster House and Carriage Shed	b	43.0402	-87.9546
+George W. Peck Row House	b	43.0501	-87.8926
+German-English Academy	b	43.0441	-87.9082
+Germania Building	b	43.0399	-87.9126
+Gesu Church	b	43.0382	-87.9274
+Gimbels Parking Pavilion	b	43.0369	-87.9119
+Goodwill Industries Building	b	43.0248	-87.9395
+Grafton Flour Mill	b	43.3182	-87.9616
+Graham Row	b	43.0494	-87.9012
+Grand Avenue Congregational Church	b	43.0385	-87.9404
+Grand Avenue Elementary School	b	43.0391	-87.9483
+H. R. Davis House	b	43.0407	-87.9967
+HETTY TAYLOR (shipwreck)	s	43.6834	-87.6549
+HOME Shipwreck (Schooner)	s	43.9508	-87.5536
+Halbert D. Jenkins House	b	43.1135	-87.8982
+Harley, Davidson Motorcycle Factory Building	b	43.0459	-87.9607
+Harley-Davidson Motor Company Factory No. 7	b	43.0286	-87.9107
+Harrison Hardie House	b	43.0994	-87.8861
+Harry B. Walker House	b	43.0405	-87.9541
+Harry W. Bolens House	b	43.3872	-87.8874
+Henry A. Meyer House	b	43.0837	-87.875
+Henry H. Huson House and Water Tower	b	43.7456	-87.9761
+Henry Store Foeste Building	b	43.7491	-87.713
+Henry and Charles Imig Block	b	43.7531	-87.7126
+Henry and Henriette Roth House	b	43.7544	-87.7136
+Herman Uihlein House	b	43.1122	-87.8937
+Herman W. Buemming House	b	43.0507	-87.8991
+Highland Avenue Methodist Church	b	43.0446	-87.9387
+Hilgen and Wittenberg Woolen Mill	b	43.3013	-87.9885
+Hoffman House Hotel	b	43.3879	-87.8728
+Holy Trinity Roman Catholic Church	b	43.0251	-87.9158
+Home Office, Northwestern Mutual Life Insurance Company	b	43.0378	-87.9079
+Horace W. Hatch House	b	43.1192	-87.9005
+Hotel Laack	b	43.7472	-87.9775
+Hotel Schroeder	b	43.0383	-87.918
+I. C. Thomas Drug Store	b	43.7517	-87.7131
+ISLAND CITY (schooner) Shipwreck	s	43.2419	-87.8459
+Immanuel Presbyterian Church	b	43.0448	-87.8994
+Iron Block	b	43.0384	-87.909
+Isham Day House	b	43.2236	-87.9835
+J. L. Burnham Block	b	43.0232	-87.9228
+John Balzer Wagon Works Complex	b	43.7501	-87.7135
+John F. McEwens House	b	43.1166	-87.9
+John Michael Kohler House	b	43.7521	-87.7098
+John Pritzlaff Hardware Company	b	43.0342	-87.9121
+Johnston Hall	b	43.0382	-87.9269
+Jonathan Clark House	b	43.2659	-87.9899
+Jones-Hill House	b	43.0634	-87.91
+Joseph B. Kalvelage House	b	43.0418	-87.944
+Joseph B. Oliver House	b	43.0529	-87.8915
+Joseph Schiltz Company Brewery Complex	b	43.0511	-87.9126
+Joseph Schlitz Brewing Company Saloon	b	43.0004	-87.8932
+Jung Carriage Factory	b	43.7497	-87.7145
+Jung Shoe Manufacturing Company Factory	b	43.7479	-87.7132
+Kegel's Inn	b	43.0176	-87.9863
+Kendall Cabinet Shop	b	43.4697	-87.9915
+Kilbourn Masonic Temple	b	43.0406	-87.9263
+Knapp-Astor House	b	43.047	-87.8999
+Knickerbocker Hotel	b	43.0459	-87.899
+Koeffler-Baumgarten Double House	b	43.042	-87.901
+Kohler Company Factory Complex	b	43.7421	-87.7752
+Lakeview Hospital	b	43.0534	-87.8906
+Lindsay, Bostrom Building	b	43.0281	-87.9122
+Lloyd A. Barbee House	b	43.062	-87.9071
+Lloyd R. Smith House	b	43.0577	-87.8808
+Lohman Funeral Home and Livery Stable	b	43.0172	-87.9212
+Loreto Shrine Chapel	b	43.9993	-87.929
+Lutze Housebarn	b	43.9331	-87.7827
+MILWAUKEE (steam screw) Shipwreck	s	43.1366	-87.8319
+MONTGOMERY shipwreck (schooner)	s	43.852	-87.7196
+Mackie Building	b	43.0376	-87.8589
+Marshall & Ilsley Bank	b	43.0403	-87.909
+Mary L. Nohl Art Environment	s	43.1502	-87.8921
+Mayer Boot and Shoe Company Building	b	43.0527	-87.9104
+McCullough and Dixon Steam Laundry and Soap Company	b	43.0464	-87.9163
+McIntosh, Goodrich Mansion	b	43.0505	-87.8925
+Michael Carpenter House	b	43.0452	-87.9578
+Milwaukee Athletic Club	b	43.0403	-87.9076
+Milwaukee Breakwater Light	t	43.0289	-87.8821
+Milwaukee County Courthouse	b	43.0414	-87.9239
+Milwaukee County Dispensary and Emergency Hospital	b	43.0397	-87.9441
+Milwaukee County Historical Center	b	43.0417	-87.9145
+Milwaukee Falls Lime Company	s	43.3066	-87.9553
+Milwaukee Hospital	b	43.0425	-87.9406
+Milwaukee Jewish Home for the Aged	b	43.0633	-87.9759
+Milwaukee Journal Complex	b	43.0426	-87.9155
+Milwaukee News Building and Milwaukee Abstract Association Building	b	43.04	-87.9089
+Milwaukee Normal School, Milwaukee Girls' Trade and Technical High School	b	43.0408	-87.936
+Milwaukee Paper Box Company	b	43.0265	-87.9327
+Milwaukee Pierhead Light	t	43.0259	-87.8953
+Milwaukee Protestant Home for the Aged	b	43.0632	-87.8795
+Milwaukee, Western Fuel Company Building	b	43.058	-87.8855
+Milwaukee-Downer "Quad"	b	43.0782	-87.8787
+Mitchell Building	b	43.0371	-87.9087
+Moquon Town Hall and Fire Station Complex	b	43.2235	-87.9846
+NORTHERNER Shipwreck (Schooner)	s	43.3189	-87.8235
+North Milwaukee High School	b	43.115	-87.9582
+North Point Lighthouse	b	43.0659	-87.8702
+North Point Water Tower	t	43.0602	-87.8798
+Nunn-Bush Shoe Company Factory	b	43.0697	-87.9161
+Old Ozaukee County Courthouse	b	43.3883	-87.8713
+Old St. Mary's Church	b	43.0414	-87.9078
+Oneida Street Station	b	43.0411	-87.9114
+Onion River Flouring Mill/Grist Mill	b	43.6754	-87.9411
+Oriental Theatre	b	43.0596	-87.8855
+Otto F. Fiebing House	b	43.0474	-87.9837
+Pabst Brewery Saloon	b	43.046	-87.93
+Pabst Brewing Company Complex	b	43.0461	-87.9245
+Payne Hotel	b	43.3817	-87.9383
+Peckham Junior High School	b	43.0871	-87.9601
+Pittsburgh Plate Glass Enamel Plant	b	43.0311	-87.9089
+Plymouth Post Office	b	43.7491	-87.977
+Port Washington Fire Engine House	b	43.3902	-87.8705
+Port Washington Light Station	b	43.391	-87.8675
+Port Washington North Breakwater Light	t	43.3853	-87.8596
+Public School No. 27	b	43.0596	-87.9161
+Public Sevice Building	b	43.0373	-87.9146
+Pythian Castle Lodge	b	43.0225	-87.9375
+ROBERT C. PRINGLE (tug) Shipwreck	s	43.6916	-87.555
+Range Line Road Bridge	t	43.1687	-87.9446
+Riverbend	b	43.7292	-87.7899
+Robert Machek House	b	43.0473	-87.9368
+Rudolph Lueder 13 Sided Barn	b	43.789	-87.9294
+Rufus Arndt House	b	43.0986	-87.886
+S and R Cheese Company	b	43.7488	-87.9807
+SELAH CHAMBERLAIN (bulk carrier) Shipwreck	s	43.7699	-87.6567
+SILVER LAKE (scow-schooner) Shipwreck	s	43.8079	-87.5783
+Saint Anthony Hospital	b	43.0416	-87.9242
+Saint George Melkite Catholic Church	b	43.043	-87.9334
+Saint James Court Apartments	b	43.0382	-87.9221
+Saint Peter's Evangelical Lutheran Church	b	43.0189	-87.9212
+Saint Vincent's Infant Asylum	b	43.0168	-87.9212
+Salem Evangelical Church	b	43.0202	-87.9255
+Sanford R. Kane House	b	43.0542	-87.8895
+Schramka Funeral Home	b	43.075	-87.9036
+Second Church of Christ Scientist	b	43.0452	-87.9485
+Seneca W. & Bertha Hatch House	b	43.0867	-87.88
+Sheboygan County Courthouse	b	43.7511	-87.7088
+Sheboygan Falls School	b	43.7237	-87.8134
+Sheboygan Municipal Auditorium and Armory	b	43.7502	-87.7052
+Sheboygan Post Office	b	43.7505	-87.715
+Sheboygan Theater	b	43.7538	-87.7132
+Sheridan Apartment Building	b	43.0364	-87.9441
+Shorecrest Hotel	b	43.0555	-87.8875
+Shorewood Village Hall	b	43.0883	-87.8849
+Sixth Church of Christ, Scientist	b	43.0451	-87.9047
+South Branch Library	b	43.0179	-87.9237
+Spencerian Business College	b	43.0644	-87.9489
+Square D Company, Industrial Controller Division	b	43.022	-87.9137
+St. James Episcopal Church	b	43.0381	-87.923
+St. John's Roman Catholic Cathedral	b	43.0417	-87.9039
+St. Josaphat Basilica	b	43.0025	-87.9191
+St. Martini Evangelical Lutheran Church	b	43.0159	-87.9327
+St. Mary's Roman Catholic Church	b	43.3918	-87.8696
+St. Matthew Christian Methodist Episcopal Church	b	43.0742	-87.9223
+St. Patrick's Roman Catholic Church	b	43.02	-87.9203
+St. Patrick's Roman Catholic Church	b	43.6165	-87.9303
+St. Paul's Episcopal Church	b	43.0472	-87.9008
+Starke Meyer House	b	43.1605	-87.8963
+State Bank of Wisconsin	b	43.0375	-87.9085
+Stony Hill School	b	43.4795	-87.9801
+TENNIE AND LAURA (Shipwreck)	s	43.261	-87.7273
+The Sheboygan Press	b	43.7511	-87.7109
+Third Ward School	b	43.7417	-87.7129
+Thomas Bossert House	b	43.0842	-87.8768
+Thomas Cook House	b	43.0415	-87.9343
+Thomas M. and Bridget Blackstock House	b	43.7535	-87.7081
+Town of Milwaukee Town Hall	b	43.1259	-87.93
+Trinity Evangelical Lutheran Church	b	43.0441	-87.9227
+Tripoli Temple	b	43.0391	-87.9515
+Underwriters Exchange Building	b	43.0418	-87.9078
+Valentin Blatz Brewing Company Office Building	b	43.0455	-87.9081
+Victor Schlitz House	b	43.0446	-87.9379
+WALTER B. ALLEN (canaller) Shipwreck	s	43.8323	-87.6088
+Ward Memorial Hall	b	43.0256	-87.9765
+Washington Elementary School	b	43.7688	-87.7213
+Wayside House	b	43.2919	-87.9864
+William Steinmeyer House	b	43.0531	-87.9171
+William Van Altena House	b	43.1	-87.8855
+Windway	b	43.7689	-87.7773
+Wisconsin Consistory Building	b	43.0413	-87.9023
+Wisconsin Leather Company Building	b	43.0385	-87.9068
+Wolff, Jung Company Shoe Factory	b	43.7488	-87.7124
+Woman's Club of Wisconsin	b	43.0425	-87.9016

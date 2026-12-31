@@ -1,0 +1,163 @@
+Fort Pillow	S	35.6419	-89.8294
+Arlington Historic District	d	35.2944	-89.6623
+Audubon Park Historic District	d	35.1104	-89.9147
+Blytheville Air Force Base Capehart Housing Historic District	d	35.9655	-89.9606
+Blytheville Air Force Base Strategic Air Command (SAC) Alert and Weapons Storage Areas Historic District	d	35.9481	-89.9351
+Blytheville Commercial Historic District	d	35.9294	-89.9053
+Burdette School Complex Historic District	d	35.8132	-89.937
+Calderwood Dam	d	35.4934	-89.9848
+College Hill Historic District	d	35.5943	-89.2711
+College Hill Historic District	d	35.5965	-89.2729
+Collierville Historic District	d	35.0442	-89.6654
+Cooper, Young Historic District	d	35.1216	-89.9913
+Dancyville United Methodist Church and Cemetery	d	35.4053	-89.2954
+Davies Manor	d	35.2205	-89.7511
+Dunbar-Carver Historic District	d	35.5919	-89.2551
+East Buntyn Historic District	d	35.1203	-89.9543
+Fruitvale Historic District	d	35.748	-89.0306
+Glenview Historic District	d	35.1162	-89.9951
+Goodwyn Street Historic District	d	35.1206	-89.9629
+Green Meadows, Poplar Glen Historic District	d	35.1367	-89.9793
+Hale Avenue Historic District	d	35.7027	-89.9695
+Hale Avenue Historic District	d	35.703	-89.9697
+Haywood County Farm and Cemetery	d	35.5892	-89.1925
+Hein Park Historic District	d	35.1558	-89.9839
+High Point Terrace Historic District	d	35.1415	-89.9397
+Idlewild Historic District	d	35.1307	-89.9936
+Jefferson Street Historic District	d	35.5931	-89.2613
+John M. Fleming Home Place	d	35.0035	-89.6994
+Keener, Johnson Farm	d	35.8961	-89.7362
+La Grange Historic District	d	35.039	-89.2274
+Normal Station Historic District	d	35.104	-89.9369
+North Washington Historic District	d	35.6014	-89.2593
+Oak Hill Farm	d	35.4551	-89.4701
+Oaklawn Garden	d	35.0804	-89.8023
+Overton Park Historic District	d	35.1478	-89.9911
+Overton Parkway Historic District	d	35.1393	-89.9876
+Picardy Place Historic District	d	35.1272	-89.9677
+Robertson Family Farm	d	35.3467	-89.1254
+Rosemark Historic District	d	35.3644	-89.7759
+Rossville Historic District	d	35.0481	-89.5431
+Somerville Historic District	d	35.2412	-89.3492
+South College Street Historic District	d	35.5626	-89.6488
+South Main Street Historic District	d	35.5604	-89.6457
+South Parkway-Heiskell Farm Historic District	d	35.1139	-89.991
+Southwestern at Memphis Historic District	d	35.1542	-89.9904
+Southwestern at Memphis Sorority Row Historic District	d	35.1567	-89.9877
+Strathmore Place Historic District	d	35.1349	-89.9811
+Third Additon to Jackson Terrace Historic District	d	35.164	-89.9535
+Vollintine Evergreen Historic District	d	35.1608	-89.9963
+Vollintine Evergreen North Historic District	d	35.165	-89.9929
+Vollintine Hills Historic District	d	35.1647	-89.9977
+West Main Street Residential Historic District	d	35.9292	-89.9146
+Wildwood Farms	d	35.0735	-89.8219
+Williston Historic District	d	35.1627	-89.375
+Allen, White School	b	35.3337	-89.1477
+Anshei Sphard-Beth El Emeth Synagogue	b	35.1344	-89.8709
+Bank of Alamo	b	35.7852	-89.1173
+Bank of Osceola	b	35.7029	-89.9667
+Barksdale Mounted Police Station	b	35.1341	-89.9992
+Barretville Bank and Trust Company Building	b	35.3734	-89.764
+Blytheville Greyhound Bus Station	b	35.9282	-89.9082
+Bolivar, Somerville Stage Road	t	35.251	-89.1815
+Boyce-Gregg House	b	35.1229	-89.9458
+Bozo's Hot Pit Bar-B-Q	b	35.4102	-89.5402
+Brownsville Carnegie Library	b	35.5941	-89.2636
+Canaan Baptist Church	b	35.5596	-89.6389
+Capleville Methodist Church	b	35.0201	-89.8953
+Capt. Harris House	b	35.1197	-89.9917
+Central High School	b	35.7753	-89.121
+Charleston United Methodist Church and Cemetery	b	35.4954	-89.5096
+Chris Tompkins House	b	35.8159	-89.9387
+City Hall	b	35.703	-89.9709
+Coca-Cola Bottling Plant	b	35.5642	-89.6496
+Cordova School	b	35.1533	-89.7717
+Crawford General Store	b	35.1585	-89.3746
+Crawford's Experiment Farm	b	35.1611	-89.3735
+Crisscross Lodge	b	35.0507	-89.7281
+Daniel Hanley House	b	35.1131	-89.9616
+Davis Charles House	b	35.0394	-89.7122
+Denmark Presbyterian Church	b	35.5324	-89.0004
+E. H. Crump House	b	35.1321	-89.996
+Elam Homestead	b	35.0928	-89.9516
+Ell Persons Lynching Site	s	35.1611	-89.8858
+Elvis Presley House	b	35.1054	-89.9202
+Esso Filling Station	b	35.5947	-89.2624
+Fairview Junior High School	b	35.1251	-89.9821
+Florida Brothers Building	b	35.7026	-89.9709
+Germantown Baptist Church	b	35.0846	-89.8107
+Germantown Redoubt	s	35.0739	-89.7937
+Goodwinslow	b	35.2097	-89.9266
+Greenlevel	b	35.102	-89.6594
+Headrick's Chapel	b	35.6997	-89.6799
+Hotel Lindo	b	35.5646	-89.6468
+Immanuel Church	b	35.044	-89.242
+J. W. Houston House	b	35.0377	-89.6661
+Jack Dudney House	b	35.0459	-89.6654
+James Monroe Avent House	b	35.1531	-89.1268
+John B. McFerrin House	b	35.0463	-89.6674
+John H. McFadden House	b	35.2264	-89.8183
+John W. Thomas House	b	35.0454	-89.6705
+John Willard Brister Library	b	35.1181	-89.94
+Joseph A. Campbell House	b	35.0393	-89.6661
+Joseph Newburger House	b	35.133	-89.983
+Joshua K. Hutchison House	b	35.5956	-89.2588
+Kress Building	b	35.928	-89.8938
+Lauderdale County Courthouse	b	35.7461	-89.5303
+Lauderdale High School	b	35.7418	-89.523
+Lenox School	b	35.1317	-89.9869
+Lucerne	b	35.3468	-89.3417
+Maxwelton	b	35.1149	-89.9576
+Mebane, Nuckolls House	b	35.1354	-89.5463
+Melrose School	b	35.1095	-89.9646
+Memphis Federation Of Musicians Local 71 Building	b	35.1198	-89.986
+Memphis National Cemetery	s	35.174	-89.9377
+Memphis Pink Palace Museum	b	35.1253	-89.9605
+Mid-South Coliseum	b	35.1179	-89.9812
+Miller House	b	35.1093	-89.5772
+Minaret Manor	b	35.7065	-89.9809
+Mississippi County Courthouse	b	35.7033	-89.9694
+Mississippi County Courthouse, Chickasawba District	b	35.9289	-89.9046
+Monday House	b	35.9981	-89.8333
+Mosby-Bennett House	b	35.1014	-89.8547
+Mt. Airy	b	35.181	-89.7009
+Mt. Carmel Presbyterian Church	b	35.497	-89.6481
+National Cotton Council Building	b	35.1543	-89.9952
+National Trust Life Insurance Company Building	b	35.1362	-89.972
+Nicholas Gotten House	b	35.2065	-89.8741
+Oakland Presbyterian Church	b	35.2284	-89.5147
+Old Bell Telephone Building	b	35.7034	-89.9665
+Old Trinity Episcopal Church	b	35.4558	-89.5183
+Osceola Times Building	b	35.7032	-89.9688
+Overton Park Court Apartments	b	35.1414	-89.9906
+Paisley Hall	b	35.1488	-89.9987
+Parkview Hotel Apartments	b	35.1429	-89.9967
+Pauline Cheek Barton House	b	35.0901	-89.845
+Peabody Elementary School	b	35.12	-89.9926
+Planters Bank Building	b	35.7027	-89.967
+Republican Primitive Baptist Church	b	35.6338	-89.4321
+Rhodes House	b	35.4479	-89.6409
+Ripley Fire Lookout Tower	t	35.8498	-89.5177
+Rock of Ages Christian Methodist Episcopal Church	b	35.1454	-89.9669
+Ruffin Theater	b	35.5619	-89.6473
+Sculptures of Dionicio Rodriguez at Memorial Park Cemetery	s	35.1086	-89.8737
+Squire's Rest	b	35.372	-89.7651
+St. Matthew's Episcopal Church	b	35.5627	-89.6403
+Stanton Masonic Lodge and School	b	35.4655	-89.4047
+Stanton School	b	35.4628	-89.4047
+Temple Adas Israel	b	35.5956	-89.2626
+The Knickerbocker Apartments	b	35.1372	-89.9998
+Three States Lumber Company Mill Powerhouse	b	35.8167	-89.94
+Trinity Church	b	35.4171	-89.5366
+US Post Office	b	35.745	-89.5275
+United States Highway 61 Arch	o	35.9992	-89.9006
+Violet Cemetery	s	35.7064	-89.9672
+W. E. Palmer House	b	35.6734	-89.5765
+Walter Granville Allen House	b	35.1563	-89.779
+Wardlaw-Steele House	b	35.742	-89.533
+Wells School	b	35.2391	-89.6495
+Wilks Brooks House	b	35.1035	-89.848
+Woodland Baptist Church	b	35.5644	-89.1006
+Woodlawn Baptist Church	b	35.6982	-89.4101
+Woodlawn Baptist Church and Cemetery	b	35.6545	-89.3213
+Zion Church	b	35.5956	-89.2617

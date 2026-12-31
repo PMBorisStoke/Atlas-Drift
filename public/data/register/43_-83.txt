@@ -1,0 +1,31 @@
+Thomas and Margaret Spencer Matthews Farm	d	43.2082	-82.5798
+Cadillac House	b	43.2682	-82.5314
+First Methodist Episcopal Church	b	43.9394	-82.7164
+Fort Gratiot Lighthouse	b	43.0063	-82.4224
+Frank Murphy Birthplace	b	43.8425	-82.6513
+Frederick H. and Elizabeth Stafford House	b	43.9416	-82.7146
+Harbor Beach Lighthouse	b	43.8456	-82.6308
+Herman House	b	43.9409	-82.7128
+Isaac Leuty House	b	43.9407	-82.7149
+James McColl House	b	43.1268	-82.7986
+James and Jane Grice House	b	43.8556	-82.6531
+Jeddo Road, South Branch Mill Creek Drain Bridge	t	43.1435	-82.837
+John Divine Law Office/Moore Public Library	b	43.2685	-82.5325
+John L. Fead House	b	43.2716	-82.5292
+Joseph M. Loop House	b	43.4245	-82.5439
+Masonic Temple	b	43.941	-82.7133
+Masters Road, Belle River Bridge	t	43.84	-82.858
+Melligan Store-Agriculture Hall	b	43.9415	-82.7128
+Moore, Charles H./Sleeper, Albert E., House	b	43.2696	-82.5303
+Navigation Structures at Harbor Beach Harbor	t	43.8506	-82.6397
+Ogilvie Building	b	43.9413	-82.7136
+Port Sanilac Light Station	b	43.4289	-82.54
+Port Sanilac Masonic and Town Hall	b	43.4315	-82.5418
+St. John's Lutheran Church	b	43.9407	-82.7185
+Stafford House	b	43.9411	-82.7147
+W. R. Stafford Flour Mill and Elevator	t	43.9419	-82.708
+W. R. Stafford Planing Mill Site	s	43.9413	-82.7074
+W. R. Stafford Saw Mill Site	s	43.9437	-82.7089
+W. R. Stafford Worker's House	b	43.9393	-82.711
+W.R. Roach Cannery Warehouse and Office Building	b	43.2726	-82.615
+William Reuben Nims House	b	43.2675	-82.5358

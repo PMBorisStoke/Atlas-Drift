@@ -1,0 +1,19 @@
+J. C. Penney Historic District	D	41.7947	-110.5368
+Downtown Evanston Historic District	d	41.2681	-110.9653
+Union Pacific Railroad Complex	d	41.2714	-110.9705
+Wyoming State Insane Asylum	d	41.2638	-110.9498
+A. V. Quinn House	b	41.2674	-110.9678
+Black and Orange Cabins	b	41.3179	-110.389
+ERT Bridge over Black's Fork	t	41.3015	-110.392
+ETD Bridge over Green River	t	41.9801	-110.0459
+Fort Bridger	s	41.3166	-110.3924
+Fossil Oregon Short Line Depot	b	41.8167	-110.7265
+Haddenham Cabin	b	41.8301	-110.7318
+J. C. Penney House	b	41.7952	-110.5363
+Lincoln County Courthouse	b	41.7924	-110.5407
+Piedmont Charcoal Kilns	s	41.2197	-110.6195
+St. Paul's Episcopal Church	b	41.2659	-110.9678
+US Post Office, Evanston Main	b	41.2671	-110.9664
+US Post Office, Kemmerer Main	b	41.7943	-110.5392
+Uinta County Courthouse	b	41.2664	-110.9647
+Union Pacific Railroad Complex	b	41.2714	-110.9704

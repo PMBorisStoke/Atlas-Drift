@@ -1,0 +1,41 @@
+Bradford Downtown Historic District	d	41.9563	-78.6505
+Coudersport Historic District	d	41.7769	-78.0218
+Crook Farm	d	41.992	-78.6267
+Dubois Historic District	d	41.1195	-78.763
+Elliott, S. B., State Park Day Use District	d	41.1132	-78.5266
+Johnsonburg Commercial Historic District	d	41.4889	-78.6749
+Old Town Historic District	d	41.0227	-78.4395
+Parker Dam State Park Family Cabin District	d	41.1973	-78.5159
+Parker Dam State Park, Parker Dam District	d	41.1985	-78.508
+Ridgway Historic District	d	41.4211	-78.728
+S. B. Elliott State Park Family Cabin District	d	41.1113	-78.523
+St. Marys Historic District	d	41.4297	-78.5637
+Anoatok	b	41.6642	-78.7983
+Austin Dam	s	41.6406	-78.0879
+Bonifels	b	41.4199	-78.7546
+Bradford Armory	b	41.9564	-78.6533
+Bradford Old City Hall	b	41.9567	-78.647
+Brockwayville Passenger Depot, Buffalo, Rochester and Pittsburgh Railroad	b	41.2513	-78.7932
+Cameron County Courthouse	b	41.5135	-78.2358
+Ceres School	b	41.9995	-78.273
+Clearfield Armory	b	41.0129	-78.462
+Clearfield County Courthouse	b	41.0222	-78.4375
+Commercial Hotel	b	41.0905	-78.7629
+Coudersport and Port Allegany Railroad Station	b	41.7708	-78.0218
+Decker's Chapel	b	41.4009	-78.5606
+Dimeling Hotel	b	41.0224	-78.4383
+Herpel Brothers Foundry and Machine Shop	b	41.0972	-78.8934
+John E. Weidenboerner House	b	41.4293	-78.5622
+Kane Armory	b	41.6589	-78.8111
+Lynn Hall	b	41.8269	-78.3068
+New Thomson House	b	41.6606	-78.8093
+O.B. Grant House	b	41.4215	-78.7489
+Parker Dam State Park, Octagonal Lodge	b	41.209	-78.5029
+Potter County Courthouse	b	41.7747	-78.0203
+Redferd Segers House	b	41.247	-78.7673
+Ridgway Armory	b	41.4234	-78.7298
+Rufus Barrett Stone House	b	41.9567	-78.65
+St. Severin's Old Log Church	b	41.0317	-78.1104
+Swedish Lutheran Parsonage	b	41.5763	-78.687
+Thomas L. Kane Memorial Chapel	b	41.6575	-78.8088
+Thomas Murray House	b	41.02	-78.4377

@@ -1,0 +1,224 @@
+Edward D. Libbey House	B	41.6422	-83.558
+Fallen Timbers Battlefield	S	41.5442	-83.6974
+Fort Meigs	S	41.5528	-83.6515
+Rutherford B. Hayes House	B	41.3411	-83.1308
+Birckhead Place Historic District	d	41.6763	-83.5451
+Birmingham Historic District	d	41.6629	-83.4949
+Blissfield Downtown Historic District	d	41.8321	-83.862
+Boom Town Historic District	d	41.3742	-83.6551
+Bronson Place	d	41.6778	-83.5472
+Bush Street Historic District	d	41.6643	-83.5201
+Downtown Tiffin Historic District	d	41.1139	-83.1756
+Dundee Historic District	d	41.9566	-83.6606
+Eagle Point Colony Historic District	d	41.61	-83.5718
+East Elm-North Macomb Street Historic District	d	41.9197	-83.3919
+East River Road Historic District I	d	41.5891	-83.5868
+East River Road Historic District II	d	41.5673	-83.6171
+East Toledo Historic District	d	41.6455	-83.5136
+East Toledo Main Street Historic District	d	41.6468	-83.5212
+Englewood Historic District	d	41.6634	-83.5699
+Findlay Downtown Historic District	d	41.0389	-83.6539
+Fort Ball-Railroad Historic Disrict	d	41.1177	-83.1808
+Fort Industry Square	d	41.6486	-83.5389
+Fostoria Downtown Historic District	d	41.1572	-83.4148
+Gilboa Main Street Historic District	d	41.0167	-83.9232
+Inverness Club	d	41.6464	-83.65
+Isaac R. Ludwig Historical Mill	d	41.4154	-83.8625
+John Isham Farmstead	d	41.4882	-83.7456
+Madison Avenue Historic District	d	41.6637	-83.54
+Main Street Historic District	d	41.3755	-83.6508
+Main Street Historic District	d	41.5189	-83.359
+Maumee Historic District	d	41.5625	-83.6572
+Maumee Uptown Historic District	d	41.5625	-83.654
+Monroe Street Commercial Buildings	d	41.6495	-83.5397
+National Orphans' Home, Junior Order United American Mechanics	d	41.1341	-83.1488
+North Sandusky Street Historic District	d	41.1234	-83.1798
+Northeast Tiffin Historic District	d	41.1206	-83.169
+Old Village Historic District	d	41.9132	-83.4003
+Old West End District	d	41.6637	-83.6231
+Old West End Historic District	d	41.6698	-83.5581
+Perrysburg Historic District	d	41.5608	-83.62
+Providence Historic District	d	41.4187	-83.8733
+Saint Peter and Saint Paul Historic District, Oliver's Second addition	d	41.639	-83.5486
+Spring Grove Historic District	d	41.6514	-83.5072
+St. Clair Street Historic District	d	41.6473	-83.5384
+St. Clair Street Historic District	d	41.646	-83.537
+St. Mary's Academy Historic District	d	41.9209	-83.4032
+St. Mary's Church Complex Historic District	d	41.9191	-83.3967
+Superior Streets Warehouse Huron Produce Historic District	d	41.6475	-83.5408
+Toledo Central Business Historic District	d	41.6537	-83.5361
+Toledo Olde Towne Historic District	d	41.6726	-83.5532
+Uptown Toledo Historic District	d	41.6566	-83.5455
+Vistula Historic District	d	41.6604	-83.5251
+Waterville Commercial District	d	41.4998	-83.7199
+Westmoreland Historic District	d	41.6601	-83.5914
+Wood County Courthouse And Jail	d	41.3764	-83.6482
+Woodlawn Cemetery	d	41.6822	-83.5804
+Yondota Historic District	d	41.6421	-83.5175
+Adams School	b	41.0423	-83.6624
+Aigler Alumni Building	b	41.1161	-83.1694
+Albert Neukom House	b	41.632	-83.5408
+Ambrose Cory House	b	41.1689	-83.419
+Andrew Powell Homestead	b	41.0068	-83.6922
+Ashland Avenue Baptist Church	b	41.6606	-83.5497
+B'nai Israel Synagogue	b	41.6639	-83.5396
+Bagby, Hossler House	b	41.0974	-83.1873
+Beatty Glass Company	b	41.1224	-83.1835
+Benjamin F. Kerr House	b	41.4103	-83.8679
+Berdan Building	b	41.6484	-83.5408
+Black Student Union Center	b	41.114	-83.1677
+Bowman's Distillery	b	41.1224	-83.1715
+Brand, R., and Company	b	41.6493	-83.5361
+Brandville School	b	41.6303	-83.4883
+Burt's Theater	b	41.6517	-83.5396
+Carroll Township Hall	b	41.568	-83.1262
+Central YMCA	b	41.6536	-83.5426
+Charles H. Bigelow House	b	41.0746	-83.6506
+Christ Mueller House	b	41.1197	-83.1728
+Christopher C. Layman Law Office	b	41.4527	-83.3603
+College Hall	b	41.1163	-83.1677
+Columbian House	b	41.4995	-83.7173
+Commodore Perry Hotel	b	41.6504	-83.5373
+Craft Master Building	b	41.6424	-83.6048
+David Carpenter House	b	41.8357	-83.8717
+DeVilbiss Manufacturing Building	b	41.6891	-83.5482
+Dr. Albert Linaweaver House	b	41.026	-83.6505
+Dr. John A. Wright House	b	41.6657	-83.5392
+East Side Commercial Block	b	41.6483	-83.5227
+Eckenrode And Breisach Houses	b	41.5634	-83.6515
+Edward Drummond Libbey High School	b	41.6362	-83.5703
+Edward Loranger House	b	41.9821	-83.3725
+Edwin H. Simmons House	b	41.5459	-83.5921
+Elijah Pelton Jones House	b	41.0367	-83.6459
+Empire House	b	41.5078	-83.5032
+Findlay Country Club Golf Course	s	41.0443	-83.6213
+Fine Arts Building	b	41.1167	-83.1661
+First Church of Christ, Scientist	b	41.6618	-83.5654
+First Hancock County Courthouse	b	41.0324	-83.6437
+First Presbyterian Church Of Maumee Chapel	b	41.5615	-83.6505
+First Presbyterian Church of Blissfield	b	41.8356	-83.8472
+Floral Hall	b	41.3799	-83.6586
+Ford, Edward, Plate Glass Company Employee Relations Building	b	41.6125	-83.5538
+Forsythe, Puhl House	b	41.56	-83.6521
+Fort Meigs Aboriginal, 33WO08, 33WO445	s	41.5532	-83.651
+Fostoria Mausoleum	b	41.1641	-83.4274
+Founders Hall, Heidelberg College	b	41.1165	-83.1672
+France Hall	b	41.1153	-83.1643
+Frederick Fabing House	b	41.3451	-83.1171
+Genoa Town Hall	b	41.5181	-83.3581
+Georg Cronenwett House	b	41.4534	-83.369
+George Armstrong Custer Equestrian Monument	o	41.9181	-83.3966
+Gerhart-Rust Residence	b	41.1168	-83.1684
+Gillett-Shoemaker-Welsh House	b	41.502	-83.721
+Gov. Robert McClelland House	b	41.9178	-83.3944
+Governor's Inn	b	41.5644	-83.6459
+Great Hall	b	41.1182	-83.1677
+Hall of the Divine Child	b	41.5518	-83.2418
+Hancock County Courthouse	b	41.0389	-83.6506
+Hanson House	b	41.5616	-83.6501
+Hanson Machinery Company	b	41.1203	-83.1881
+Hedges-Hunter-Keller-Bacon Gristmill	b	41.1237	-83.1704
+Heeter-Russo House	b	41.4103	-83.8742
+Henry, Jr. Reed House	b	41.5659	-83.6496
+Hillcrest Hotel	b	41.6553	-83.5472
+Hood-Simmons House	b	41.5548	-83.6294
+House Of Four Pillars	b	41.5618	-83.66
+Hull-Wolcott House	b	41.5724	-83.6391
+Interurban Bridge	t	41.4864	-83.7284
+Ira Apartments	b	41.653	-83.5939
+Isaac Hull Store	b	41.5603	-83.6509
+Jackson Branch Bridge No. 15	t	41.9433	-83.946
+Jasper G. Hull House	b	41.0373	-83.6559
+John Edwards House	b	41.1015	-83.9907
+John Isham House	b	41.4815	-83.7508
+John J. Yeager House	b	41.5552	-83.6339
+Joseph K. Secor House	b	41.6617	-83.5177
+Joseph and Rachel Bartlett House	b	41.3451	-83.094
+Laird Hall	b	41.115	-83.1662
+Landers Brothers Company Building	b	41.0	-83.5388
+Lasalle, Koch and Company Department Store	b	41.6531	-83.5356
+Leipsic City Hall	b	41.0971	-83.9855
+Liberty Whitcomb Haskins House	b	41.5094	-83.7194
+Lucas County Courthouse and Jail	b	41.6553	-83.537
+Lucas County Hospital and Nurse's Home	b	41.6225	-83.5956
+Marcus Dana House	b	41.1658	-83.4213
+Marion Township School District No. 3	b	41.038	-83.5928
+Maumee Sidecut	t	41.5593	-83.656
+Maumee Theater	b	41.5647	-83.6553
+Miami Street Grade School	b	41.1184	-83.1845
+Michaels Farm	b	41.2302	-83.283
+Morehouse-Downes House	b	41.499	-83.7176
+Mueller Brewery	b	41.1198	-83.1725
+Mull Covered Bridge	t	41.2606	-83.1844
+National Home, Daughters of America	b	41.1346	-83.1685
+Navarre-Anderson Trading Post	b	41.908	-83.459
+North Baltimore Town Hall	b	41.1833	-83.6787
+Ohio Lantern Company	b	41.1205	-83.1681
+Ohio State Route 51 Bridge Over the Portage River	t	41.477	-83.2956
+Ohio Theatre	b	41.6793	-83.5405
+Old Central Post Office	b	41.6548	-83.544
+Old School Privy	b	41.5151	-83.3594
+Old Wood County Jail	b	41.5554	-83.6312
+Ontario Building	b	41.6516	-83.5397
+Overmyer-Waggoner-Roush Farm	b	41.4102	-83.2267
+Peck Griswold House	b	41.5628	-83.6476
+Perrysburg Water Maintenance Building	b	41.556	-83.6281
+Peter Gendron House	b	41.6636	-83.5357
+Pfleiderer Center for Religion and the Humanities	b	41.1155	-83.168
+Pleasant Ridge United Methodist Church and Cemetery	b	41.1681	-83.0994
+Pray-Starkweather House	b	41.5015	-83.7166
+President's House	b	41.1157	-83.1662
+Pythian Castle	b	41.6522	-83.5401
+R. A. Housley House	b	41.4126	-83.8653
+Ralph P. Buckland House	b	41.3438	-83.1178
+Risingsun Town Hall and Opera House	b	41.2687	-83.4251
+Riverview	b	41.6502	-83.5349
+Riverview Apartments	b	41.666	-83.5109
+Rudolph Nims House	b	41.9226	-83.3978
+Sandusky County Jail and Sheriff's House	b	41.3469	-83.1184
+Sawyer House	b	41.9149	-83.3932
+Schaller Memorial Building	b	41.556	-83.6291
+Secor Hotel	b	41.6503	-83.537
+Social Science House	b	41.1159	-83.1456
+Soldiers Memorial Parkway and McKinley Memorial Parkway	s	41.3406	-83.1332
+Spafford House	b	41.5496	-83.6274
+Spicer Manufacturing Building	b	41.6966	-83.5539
+Spitzer Building	b	41.6523	-83.5364
+Springdale	b	41.1028	-83.1821
+St. Ann Roman Catholic Church Complex	b	41.6632	-83.5702
+St. Boniface Roman Catholic Church, School, Rectory, and Convent of the Sister of the Precious Blood	b	41.0556	-83.328
+St. Patrick's Catholic Church	b	41.649	-83.5458
+St. Paul's Episcopal Church	b	41.3476	-83.1177
+Standart-Simmons Hardware Company	b	41.648	-83.5423
+Succesful Sales	b	41.6436	-83.5378
+Sumner Street Bridge	t	41.6379	-83.5445
+The Boss Manufacturing Company	b	41.0389	-83.6547
+The Broer-Freeman Building	b	41.6516	-83.5386
+The Meister Apartments	b	41.6622	-83.5202
+The Octagon	b	41.1167	-83.168
+The Overmyer Building	b	41.6486	-83.5424
+Thurston Building	b	41.4121	-83.8675
+Tiffin Agricultural Works	b	41.1204	-83.1753
+Tiffin Art Metal Company	b	41.128	-83.1876
+Tiffin Waterworks	b	41.1046	-83.1872
+Toledo City Market	b	41.6455	-83.5432
+Toledo Club	b	41.6557	-83.5445
+Toledo Harbor Light	t	41.718	-83.4214
+Toledo Traction Company Power Station	b	41.6506	-83.5322
+Toledo Yacht Club	b	41.6931	-83.4754
+Town Hall	b	41.4123	-83.8688
+Trinity Episcopal Church	b	41.6527	-83.5332
+U.S. Post Office	b	41.3774	-83.6516
+Umsted Farm	b	41.1687	-83.1609
+United States Courthouse and Custom House	b	41.6574	-83.5358
+Valentine Theater Building	b	41.6532	-83.5333
+Wagner Brothers Bottling Works	b	41.1148	-83.1838
+Webster Manufacturing	b	41.1248	-83.1894
+Webster School	b	41.6858	-83.5354
+Weis Manufacturing Company	b	41.9156	-83.4108
+West Sister Island Light	t	41.7371	-83.1105
+William Graham House	b	41.2548	-83.5382
+William Hunter House	b	41.1232	-83.1699
+Williard Hall	b	41.1146	-83.1645
+Wing-Allore House	b	41.9176	-83.3929
+Wood County Home and Infirmary	b	41.3507	-83.6172

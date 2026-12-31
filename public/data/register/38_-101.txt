@@ -1,0 +1,9 @@
+Alexander & Anna Schwartz Farm	b	38.3658	-100.3591
+Benson Culvert	t	38.8781	-100.6565
+George Washington Carver Homestead Site	s	38.4261	-100.1963
+Hackberry Creek Bridge	t	38.2374	-100.1355
+Herbert and Eliza Steele House	b	38.6733	-100.9186
+Jenkins Culvert	t	38.8737	-100.6977
+Lane County Community High School	b	38.4826	-100.4639
+Shallow Water School	b	38.3768	-100.9127
+Thornburg Barn	b	38.6958	-100.1833

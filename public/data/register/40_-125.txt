@@ -1,0 +1,44 @@
+Eureka Historic District	d	40.8047	-124.1627
+F. W. Andreasen John Rossen House	d	40.5938	-124.2737
+Fern Cottage Historic District	d	40.5857	-124.3106
+Ferndale Main Street Historic District	d	40.5763	-124.2636
+A. Berding House	b	40.5756	-124.2639
+Alford, Nielson House	b	40.5857	-124.2592
+Bank of Eureka Building	b	40.8036	-124.1676
+Bank of Loleta	b	40.6405	-124.2251
+Carlotta Hotel	b	40.5379	-124.0594
+Carnegie Free Library	b	40.8003	-124.1657
+D. C. McDonald Building	b	40.8048	-124.1669
+E. Janssen Building	b	40.8049	-124.1675
+Eureka Inn	b	40.7999	-124.1648
+Eureka Theatre	b	40.8006	-124.166
+Fernbridge	t	40.6141	-124.2033
+Ferndale Public Library	b	40.5796	-124.2611
+First and F Street Building	b	40.805	-124.1671
+George McFarlan House	b	40.8061	-124.1568
+Grizzly Bluff School	b	40.5626	-124.1713
+Gushaw-Mudgett House	b	40.5994	-124.1576
+Hotel Arcata	b	40.8691	-124.0859
+Humboldt Bay Life-Saving Station	b	40.7686	-124.2192
+Humboldt Bay Woolen Mill	b	40.7938	-124.1775
+Jacoby Building	b	40.8682	-124.0872
+James Kleiser House	b	40.8704	-124.0887
+John A. Cottrell House	b	40.7952	-124.1688
+John G. Chapman House	b	40.8943	-124.0886
+Odd Fellows Hall	b	40.8046	-124.1663
+Old Jacoby Creek School	b	40.8428	-124.063
+Phillips House	b	40.8659	-124.0781
+Punta Gorda Light Station	b	40.2505	-124.3458
+Pythian Castle	b	40.8708	-124.0863
+Rectory, Catholic Church of the Assumption	b	40.5747	-124.2627
+Schorlig House	b	40.8723	-124.0884
+Shaw House	b	40.579	-124.2621
+Simpson, Vance House	b	40.7985	-124.1643
+Stone House	b	40.8736	-124.0866
+Sweasey Theater, Loew's State Theater	b	40.8026	-124.1651
+Thomas F. Ricks House	b	40.7999	-124.1636
+U.S. Post Office and Courthouse	b	40.8018	-124.1641
+Washington School	b	40.7906	-124.1722
+Whaley House	b	40.8728	-124.0854
+William S. Clark House	b	40.7939	-124.1687
+Zanone, Magdalena House	b	40.7929	-124.1631

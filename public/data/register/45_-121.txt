@@ -1,0 +1,18 @@
+Condon Commercial Historic District	d	45.2362	-120.1848
+Condon Commercial Historic District	d	45.2373	-120.1853
+Imperial Stock Ranch Headquarters Complex	d	45.0991	-120.7901
+Charles Newell House	b	45.8171	-120.8239
+Columbia Southern Hotel	b	45.0037	-120.7528
+Columbia Southern Railroad Passenger Station and Freight Warehouse	b	45.5908	-120.6979
+DeMoss Springs Park	s	45.5127	-120.6824
+First Day Advent Christian Church	b	45.6871	-120.8143
+Fossil Public School	b	45.002	-120.2136
+Goldendale Free Public Library	b	45.8207	-120.824
+John and Helen Moore House	b	45.4457	-120.7545
+Klickitat County Courthouse	b	45.8211	-120.824
+Maryhill	b	45.6776	-120.8646
+S. B. Barker Building	b	45.2342	-120.1849
+Shaniko Historic District	b	45.0045	-120.7519
+Sherman County Courthouse	b	45.4063	-120.7346
+Silas A. Rice Log House	b	45.2413	-120.1792
+Stonehenge Memorial	t	45.695	-120.8057

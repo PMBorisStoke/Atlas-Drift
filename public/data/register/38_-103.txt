@@ -1,0 +1,23 @@
+Granada Relocation Center	S	38.0509	-102.3272
+Granada Historic Commercial District	d	38.0628	-102.3104
+Paulsen Farm	d	38.2087	-102.6322
+Prowers Country Welfare Housing	d	38.092	-102.6099
+Willow Creek Park	d	38.0755	-102.6146
+American Legion Hall	b	38.4852	-102.7887
+Atchison, Topeka and Santa Fe Railway Passenger Depot	b	38.0896	-102.6184
+Cheyenne County Courthouse	b	38.821	-102.3492
+Cheyenne County Jail	b	38.8206	-102.3513
+Crow, Hightower House	b	38.4832	-102.7814
+Davies Hotel	b	38.091	-102.6193
+Eads School Gymnasium	b	38.483	-102.7827
+Granada Bridge	t	38.0939	-102.3107
+Holly City Hall	b	38.052	-102.1218
+Holly Gymnasium	b	38.055	-102.1223
+Holly SS Ranch Barn	b	38.0489	-102.1231
+Holly Santa Fe Depot	b	38.0504	-102.1238
+Prowers Bridge	t	38.0935	-102.7679
+Prowers County Building	b	38.0885	-102.7097
+Sand Creek Massacre Site	s	38.5354	-102.5216
+Sand Creek Massacre Site	s	38.5654	-102.5143
+US Post Office, Lamar Main	b	38.0867	-102.6223
+Wiley Rock Schoolhouse	b	38.1566	-102.7202

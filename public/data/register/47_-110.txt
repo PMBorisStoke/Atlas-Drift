@@ -1,0 +1,44 @@
+Ervin Homestead-Gist Bottom Historic District	d	47.8037	-109.0131
+Frank Hagadone Homestead	d	47.7295	-109.4757
+Judith Place Historic District	d	47.0714	-109.4171
+Lewistown Central Business Historic District	d	47.0655	-109.4283
+Lewistown Satellite Airfield Historic District	d	47.0471	-109.4591
+Lewistown Satellite Airfield Historic District	d	47.0473	-109.4566
+Lewistown Satellite Airfield Historic District	d	47.0451	-109.4721
+Lewistown Silk Stocking District	d	47.0664	-109.4272
+Abraham and Mary Walton Hogeland House	b	47.0653	-109.4333
+Anderson House	b	47.0587	-109.4325
+Ayers House	b	47.0684	-109.4282
+Bright House	b	47.0639	-109.4329
+Broadway Building	b	47.0621	-109.4311
+Clark-Cardwell House	b	47.0612	-109.4267
+Culver Studio	b	47.0635	-109.4294
+Draft Horse Barn, Fergus County Fairgrounds	b	47.0838	-109.4303
+Fergus County High School	b	47.0603	-109.4265
+Fergus County Improvement Corporation Dormitory	b	47.0603	-109.4289
+First Presbyterian Church	b	47.0625	-109.4258
+Gamble, Robinson Company Warehouse	b	47.0686	-109.4217
+House at 301 Eighth Avenue, South	b	47.0563	-109.4283
+House at 324 W. Corcoran	b	47.0684	-109.4318
+House at 618 West Janeaux	b	47.0621	-109.4271
+House at 805 W. Watson	b	47.0606	-109.43
+House at 809 W. Watson	b	47.0607	-109.43
+House at 813 W. Watson	b	47.0607	-109.4299
+Huntoon Residence	b	47.0567	-109.4281
+Lewis House	b	47.0644	-109.4328
+Lewis and Clark Camp at Slaughter River	s	47.7178	-109.8505
+Lewistown Carnegie Library	b	47.0612	-109.4304
+Lewistown Merchantile Company	b	47.0674	-109.423
+Masonic Temple	b	47.0648	-109.4272
+Meadowbrook Stock Farm	b	47.0266	-109.8503
+Mill House	b	47.0194	-109.3581
+Reed and Bowles Trading Post	b	47.0878	-109.4569
+Reed's Fort Post Office	b	47.0581	-109.424
+Schroeder Hospital	b	47.0624	-109.4258
+St. James Episcopal Church and Parish House	b	47.0653	-109.4316
+St. Joseph's Hospital	b	47.0683	-109.419
+St. Leo's Catholic Church	b	47.0661	-109.4253
+St. Wenceslaus Catholic Church	b	47.2244	-109.717
+Stafford's Grocery	b	47.5592	-109.3765
+Symmes Park Missile	o	47.0709	-109.4148
+US Post Office and Federal Building, Lewistown	b	47.0652	-109.4267

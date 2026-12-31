@@ -1,0 +1,4 @@
+Aurora	d	38.2903	-118.9009
+Hawthorne USO Building	b	38.5319	-118.6232
+Mineral County Courthouse	b	38.5253	-118.6239
+Sixth Street School	b	38.5394	-118.6264

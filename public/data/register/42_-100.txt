@@ -1,0 +1,9 @@
+White Horse Ranch	d	42.8757	-99.0581
+Ash Creek Ranch Barn	b	42.7129	-99.2926
+Bassett Lodge and Range Cafe	b	42.5852	-99.5381
+Carns State Aid Bridge	t	42.7335	-99.4814
+Hub Building	b	42.5852	-99.5381
+Keya Paha County High School	b	42.8256	-99.747
+Lewis Bridge	t	42.9981	-99.636
+Miller Hotel	b	42.5339	-99.7018
+Rock County Courthouse	b	42.5828	-99.5357

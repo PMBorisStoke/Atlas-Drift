@@ -1,0 +1,6 @@
+Cape Nome Mining District Discovery Sites	D	64.5596	-165.4123
+Erik Lindblom Placer Claim	s	64.5854	-165.4331
+Jacob Berger House	b	64.4998	-165.4119
+Old St. Joseph's Catholic Church	b	64.5	-165.4076
+Snow Creek Placer Claim No. 1	s	64.597	-165.4059
+Swanberg Dredge	t	64.4915	-165.3629

@@ -1,0 +1,5 @@
+Mogollon Historic District	d	33.3966	-108.7954
+Socorro Mines Mining Company Mill, Fannie Hill	d	33.4036	-108.8001
+Bearwallow Mountain Lookout Cabins and Shed	b	33.4494	-108.6681
+Black Mountain Lookout Cabin	b	33.3781	-108.2274
+Mogollon Baldy Lookout Cabin	b	33.2716	-108.5944

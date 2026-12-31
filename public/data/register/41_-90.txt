@@ -1,0 +1,74 @@
+Hegeler, Carus Mansion	B	41.336	-89.0871
+John Deere House and Shop	B	41.8961	-89.416
+Owen Lovejoy Homestead	B	41.374	-89.4513
+Pleasant Home	B	41.885	-89.5158
+Dixon Downtown Historic District	d	41.846	-89.482
+Hennepin Canal Historic District	d	41.4617	-89.7718
+LaSalle Downtown Commercial District	d	41.3291	-89.0959
+Lowell Park	d	41.8899	-89.4881
+Main Street Historic District	d	41.6334	-89.7834
+Morrison Main Street Historic District	d	41.8089	-89.9662
+Oakland Cemetery Historic District	d	41.3659	-89.4825
+Princeton North Main Street Historic District	d	41.3842	-89.4651
+Princeton South Main Street-Courthouse Square Historic District	d	41.3694	-89.465
+Rochelle Downtown Historic District	d	41.9226	-89.0662
+Westclox Manufacturing Plant Historic District	d	41.3293	-89.1097
+Allen School	b	41.5297	-89.2801
+Amboy Illinois Central Depot	b	41.714	-89.332
+Annawan Chapter House	b	41.3978	-89.9584
+Bryant H. and Lucie Barber House	b	41.9864	-89.5818
+Buffalo Grove Lime Kiln	t	41.9861	-89.6103
+Buffalo Township Public Library	b	41.9864	-89.5806
+Chicago, Burlington & Quincy Railroad Depot	b	41.0613	-89.7685
+Christopher Brookner House	b	41.885	-89.4714
+City and Town Hall	b	41.9226	-89.0672
+Col. Edward N. Kirk House	b	41.7843	-89.6833
+Col. Nathan Whitney House	b	41.8185	-89.2937
+Colonel George H. Paddock House	b	41.366	-89.4657
+Cortland Condit House	b	41.1815	-89.3961
+David and Julia Watson House	b	41.9865	-89.5856
+Dr. Thomas Hall's Office	b	41.0927	-89.8677
+Dr. William Burns House	b	41.9875	-89.5778
+Edward Pulsifer House	b	41.2576	-89.341
+First Congregational Church of LaMoille	b	41.5308	-89.2798
+First Congregational Church of Sterling	b	41.7893	-89.6939
+First State Bank of Manlius	b	41.4569	-89.6697
+Flagg Township Public Library	b	41.9233	-89.0682
+Frederick Francis Woodland Palace	b	41.2759	-89.7754
+Greenwood Cottage	b	41.3628	-89.4533
+Hampshire Colony Congregational Church	b	41.3692	-89.4631
+Henry D. Barber House	b	41.9847	-89.5948
+Hotel Kaskaskia	b	41.3295	-89.0959
+Hotel Kaskaskia Buildings	b	41.3295	-89.0959
+Illinois Central Stone Arch Railroad Bridges	t	41.8431	-89.4897
+John McGrath House	b	41.9857	-89.5937
+Joseph Steffens House	b	41.9664	-89.7175
+Julius W. Hegeler I House	b	41.3351	-89.0871
+Kewanee Hotel	b	41.2458	-89.9284
+Kewanee Public Library	b	41.2453	-89.9261
+LaSalle City Building	b	41.3295	-89.0947
+Lone Tree School	b	41.1865	-89.4865
+Lyndon Bridge	t	41.7113	-89.9243
+Malvern Roller Mill	b	41.8651	-89.8846
+Nachusa House	b	41.8418	-89.4922
+Odell Building	b	41.8092	-89.9644
+Old Danish Church	b	41.3575	-89.7351
+Polo Independent Order of Odd Fellows Lodge No. 197	b	41.9881	-89.5794
+Princeton Chapter House	b	41.3849	-89.4647
+Putnam County Courthouse	b	41.2563	-89.3479
+Red Covered Bridge	t	41.4165	-89.4787
+Richard M. Skinner House	b	41.3718	-89.4538
+Robert Waugh House	b	41.0293	-89.4402
+Ronald Reagan's Boyhood Home	b	41.8371	-89.4798
+Ryan Round Barn	b	41.3241	-89.895
+St. Peter’s Episcopal Church	b	41.8978	-89.4146
+Sterling Masonic Temple	b	41.7879	-89.698
+Stevens House	b	41.2919	-89.5061
+Valencia Court Apartments	b	41.7959	-89.076
+Village Hall	b	41.3581	-89.7371
+White Pines State Park Lodge and Cabins	b	41.995	-89.465
+William H. Holcomb House	b	41.9231	-89.0722
+William H. Van Epps House	b	41.8421	-89.4811
+William Moats Farm	b	41.9015	-89.2474
+Wood, Tellkamp House	b	41.5333	-89.2803
+Zenas Aplington House	b	41.9871	-89.5779

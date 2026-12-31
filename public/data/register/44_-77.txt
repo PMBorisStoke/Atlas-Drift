@@ -1,0 +1,62 @@
+Broadway Historic District	d	44.1243	-76.3444
+Chaumont Historic District	d	44.0678	-76.1334
+Clayton Historic District	d	44.2419	-76.0892
+Clayton Historic District	d	44.2426	-76.087
+Point Salubrious Historic District	d	44.043	-76.155
+Thousand Island Park Historic District	d	44.288	-76.0242
+Three Mile Bay Historic District	d	44.0823	-76.1977
+Aubertine Building	b	44.1292	-76.3316
+Capt. Simon Johnston House	b	44.2419	-76.088
+Captain Louis Peugnet House	b	44.1174	-76.3534
+Cedar Grove Cemetery	s	44.0643	-76.1336
+Chaumont Grange Hall and Dairymen's League Building	b	44.0653	-76.1285
+Chaumont House	b	44.069	-76.1382
+Chaumont Railroad Station	b	44.0673	-76.1289
+Claude Vautrin House	b	44.145	-76.2289
+Cornelius Sacket House	b	44.1295	-76.3324
+Dexter Universalist Church	b	44.0081	-76.0443
+District School No. 3	b	44.0691	-76.238
+Duvillard Mill	b	44.1302	-76.3314
+E. K. Burnham House	b	44.1292	-76.3329
+East Charity Shoal Light	t	44.0386	-76.4814
+Fairview Manor	b	44.2247	-76.1214
+First Presbyterian Society of Cape Vincent	b	44.1298	-76.3348
+Gaige Evans Dillenback House	b	44.0693	-76.1365
+General Sacket House	b	44.1218	-76.3307
+George Brothers Building	b	44.0655	-76.1294
+George House	b	44.0658	-76.1343
+George Reynolds House	b	44.1638	-76.2601
+George T. Robinson House	b	44.2713	-76.0705
+Glen Building	b	44.1284	-76.3339
+Grenadier Island Schoolhouse	b	44.0501	-76.3539
+Grindstone Island Upper Schoolhouse	b	44.2719	-76.1288
+James Buckley House	b	44.127	-76.3358
+Jean Philippe Galband du Fort House	b	44.1261	-76.3333
+John Borland House	b	44.1266	-76.3363
+Johnson House	b	44.1065	-76.3544
+Joseph Docteur House	b	44.12	-76.2318
+Levi Anthony Building	b	44.1297	-76.3294
+Lewis House	b	44.1291	-76.3381
+Menzo Wheeler House	b	44.0811	-76.1978
+Methodist, Protestant Church at Fisher's Landing	b	44.2762	-76.0087
+Nicholas Cocaigne House	b	44.1172	-76.3114
+Old Stone Shop	b	44.0822	-76.1968
+Otis Starkey House	b	44.1266	-76.3346
+Remy Dezengremel House	b	44.108	-76.2623
+Reuter Dyer House	b	44.1041	-76.2861
+Rock Island Light Station	b	44.2805	-76.0171
+Rogers Brothers Farmstead	b	44.0817	-76.3496
+Roxy Hotel	b	44.1277	-76.3373
+St. John's Episcopal Church	b	44.125	-76.3353
+St. Vincent of Paul Catholic Church	b	44.1244	-76.3398
+Taft House	b	44.0805	-76.2026
+Taylor Boathouse	b	44.0794	-76.2001
+The Row	b	44.0802	-76.2046
+Tibbetts Point Light	b	44.1007	-76.37
+Union Hall	b	44.0058	-76.2186
+Union Meeting House	b	44.172	-76.242
+United Methodist Church	b	44.0068	-76.2186
+Vincent LeRay House	b	44.1254	-76.3425
+Warren Wilson House	b	44.131	-76.2728
+Wilcox Farmhouse	b	44.0597	-76.2561
+Xavier Chevalier House	b	44.1589	-76.2427

@@ -1,0 +1,48 @@
+Brigham City Historic District	d	41.5114	-112.0201
+Cutler Hydroelectric Power Plant Historic District	d	41.8354	-112.053
+Hampton's Ford Stage Stop and Barn	d	41.7871	-112.1058
+Tremonton Historic District	d	41.4287	-112.0984
+Willard Historic District	d	41.4099	-112.0376
+Alfred and Marie Fawson House	b	41.509	-112.0179
+Alma Compton House	b	41.5069	-112.0145
+Bear River High School Science Building	b	41.7258	-112.1627
+Box Elder County Courthouse	b	41.5104	-112.015
+Box Elder Stake Tabernacle	b	41.5055	-112.0149
+Brigham City Carnegie Library	b	41.5107	-112.0149
+Brigham City Fire Station/City Hall	b	41.5107	-112.0154
+Brigham City Mercantile and Manufacturing Association Mercantile Store	b	41.5108	-112.0163
+Christian and Annie Holst House	b	41.501	-112.0125
+Clarkston Tithing Granary	b	41.9182	-112.0524
+Corinne Methodist Episcopal Church	b	41.5474	-112.1119
+Elberta Theatre	b	41.5092	-112.0151
+Fryer Hotel	b	41.7156	-112.0969
+Garland Carnegie Library	b	41.7413	-112.1637
+George W. Layton House	b	41.0598	-112.0147
+George Walter Jr. and Isabelle Bramwell House	b	41.3009	-112.0867
+George and Mabel Anderson House	b	41.5119	-112.0128
+Golden Spike National Historic Site	s	41.6295	-112.52
+Granary of the Relief Society	b	41.5127	-112.0089
+Holmgren Farmstead	b	41.7166	-112.159
+Hotel Brigham	b	41.5102	-112.016
+Howard Hotel	b	41.5097	-112.0155
+Jeppson, Reeder House	b	41.5234	-112.0159
+Jonathan and Jennie Knudson House	b	41.5089	-112.0145
+Joseph and Ann Hill Cabin	b	41.0451	-112.0058
+Knudson Brothers Building	b	41.509	-112.0155
+Martin Anderson House	b	41.5133	-112.0208
+Martin Harris Gravesite	s	41.9312	-112.0396
+Mountain States Telephone and Telegraph Building	b	41.5076	-112.0152
+Nels and Minnie Jenson House	b	41.5078	-112.0133
+Newton Reservoir	s	41.9116	-112.0026
+Oregon Short Line Depot	b	41.5103	-112.0293
+Peter and Anna Christena Forsgren House	b	41.5091	-112.0138
+Plymouth School	b	41.8752	-112.1466
+Salt Lake South East and North West Base Monuments (Salt Lake Base Line)	o	41.1107	-112.111
+Spiral Jetty	s	41.438	-112.6682
+Thompson, Hansen House	b	41.5148	-112.015
+Transcontinental Railroad Grade	t	41.6212	-112.3682
+Union Block	b	41.5091	-112.0155
+Washakie LDS Ward Chapel	b	41.9437	-112.2185
+William D. Skeen House	b	41.3045	-112.0863
+William L. and Mary Watkins House	b	41.5121	-112.0138
+William and Nettie Glover House	b	41.5132	-112.0177

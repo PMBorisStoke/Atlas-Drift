@@ -1,0 +1,220 @@
+Constitution Hall	B	39.0455	-95.3947
+Sumner Elementary School and Monroe Elementary School	B	39.058	-95.6825
+Amelia Earhart Historic District	d	39.5682	-95.1153
+Atchison’s Black Business District	d	39.5744	-95.1214
+Brenner Vineyards Historic District	d	39.6415	-95.086
+Church of the Assumption Historic District	d	39.0498	-95.6763
+College Avenue Historic District	d	39.0431	-95.7012
+Country Club Residential Historic District	d	39.0249	-95.6868
+Doniphan County Courthouse Square Historic District	d	39.7861	-95.0894
+Hiawatha Courthouse Square Historic District	d	39.8529	-95.5378
+Holliday Park Historic District I	d	39.047	-95.6878
+Holliday Park Historic District II	d	39.0489	-95.6892
+Horton Civic Center	d	39.6584	-95.5292
+Maplecroft Farmstead	d	39.0993	-95.5584
+Mill Block Historic District	d	39.0597	-95.6704
+Morris Harris Farmstead	d	39.0617	-95.2827
+Mount Auburn Cemetery	d	39.0399	-95.6499
+Mount Vernon Cemetery	d	39.5395	-95.1438
+Potwin Place Historic District	d	39.0626	-95.6944
+Senate and Curtis Court Apartments Historic District	d	39.0486	-95.6821
+South Kansas Avenue Commercial Historic District	d	39.0489	-95.6731
+Topeka Veterans Administration Hospital	d	39.0244	-95.7205
+White Cloud Historic District	d	39.9764	-95.2975
+2209 SW 29th / Dr. Karl & Jeanetta Lyle Menninger Education Center	b	39.0147	-95.7053
+A. J. Harwi Hardware Company Building	b	39.5618	-95.125
+A. J. Harwi House	b	39.5654	-95.1296
+A.L. Wynkoop House	b	39.8576	-95.2683
+ATSF Motive Power Building	b	39.0569	-95.657
+Abraham Brien House	b	39.987	-95.4232
+Abram M. Minier House	b	39.8592	-95.2715
+Albert Albers Barn	b	39.6871	-95.1814
+Amelia Earhart Birthplace	b	39.5637	-95.1146
+Anna & Richard Avery Park Mansion	b	39.5665	-95.1198
+Anton, Woodring House	b	39.0508	-95.7244
+Atchinson Santa Fe Freight Depot	b	39.5599	-95.1268
+Atchison County Courthouse	b	39.566	-95.1197
+Atchison County Memorial Hall	b	39.5623	-95.1244
+Atchison Post Office	b	39.5634	-95.1216
+Atchison YMCA	b	39.5622	-95.1174
+B. P. Waggener House	b	39.5703	-95.1181
+Balie P. Waggener House	b	39.571	-95.1184
+Bank of Powhattan Building	b	39.7618	-95.6345
+Begley Bridge	t	39.4109	-95.1239
+Benedictine College North Campus Historic Complex	b	39.5726	-95.1148
+Bethany Brethren Church	b	39.9155	-95.6302
+Bowker House	b	39.0425	-95.6753
+Brown v. Board of Education National Historic Site	s	39.0379	-95.6764
+Buck Creek School	b	39.0679	-95.2948
+Burnes Rental Houses Historic District	b	39.5676	-95.1164
+Campbell Chapel AME Church	b	39.5654	-95.1224
+Carroll Stagecoach Inn	b	39.9892	-95.0578
+Casson Building	b	39.0534	-95.6787
+Cedar Crest	b	39.0657	-95.7464
+Central Motor and Finance Corporation Building	b	39.0506	-95.6734
+Central National Bank	b	39.0501	-95.6742
+Charles Curtis House	b	39.0459	-95.6821
+Charles and Dorothy Kouns House	b	39.0375	-95.7064
+Chester B. Woodward House	b	39.0433	-95.6884
+Chicago, Burlington & Quincy Railroad Freight Depot	b	39.5608	-95.115
+Church of the Assumption and Rectory	b	39.0515	-95.6766
+Church of the Holy Name	b	39.0521	-95.6905
+City Hall	b	39.9824	-95.1904
+Columbian Building	b	39.0522	-95.674
+Constitution Hall, Topeka	b	39.0536	-95.6728
+Crawford Building	b	39.0535	-95.6742
+Curtis Junior High School	b	39.0756	-95.6667
+Davies Building	b	39.0494	-95.6744
+Davis Memorial	o	39.8493	-95.516
+Delaware River Composite Truss Bridge	t	39.3508	-95.4549
+Delaware River Parker Truss Bridge	t	39.0751	-95.403
+Delaware River Warren Truss Bridge	t	39.7831	-95.7142
+Delia State Bank	b	39.241	-95.9676
+Devon Apartments	b	39.0461	-95.6867
+Dillon House	b	39.0488	-95.6797
+Doniphan County Courthouse	b	39.7861	-95.0891
+Doniphan County Waddell	t	39.6439	-95.0544
+Ebenezer Baptist Church	b	39.5692	-95.1246
+Edgar W. Howe House	b	39.5246	-95.1007
+Edgar W. Howe House	b	39.5746	-95.1171
+Evergreen Court Apartments	b	39.0511	-95.7197
+Fete Apartments	b	39.6588	-95.5256
+Fire Station No. 1	b	39.0683	-95.6642
+Fire Station No. 2, Topeka	b	39.052	-95.6767
+Fire Station No. 4	b	39.052	-95.6894
+Fire Station No. 6	b	39.0586	-95.6507
+Fire Station No. 7	b	39.0452	-95.7158
+Francis and Harriet Baker House	b	39.5703	-95.119
+Frank Howard House	b	39.5641	-95.1146
+Fred W. Kienhoff Barn	b	39.7261	-95.0395
+Frederick W. Stein House	b	39.5642	-95.117
+Gem Building	b	39.0496	-95.682
+George Hanson Barn	b	39.7662	-95.321
+George Kinkhead Barn	b	39.7919	-95.0851
+George T. and Minnie Searles Bolman House	b	39.5659	-95.1175
+Giles, Nellis House	b	39.0473	-95.6877
+Glancy/Pennell House	b	39.567	-95.1193
+Glick, Orr House	b	39.5629	-95.1154
+Godfrey Nuzum Barn	b	39.8919	-95.2108
+Gordon Building	b	39.0489	-95.6761
+H. E. Muchnic House	b	39.5687	-95.1174
+HTK Architects Office Building	b	39.0146	-95.7061
+Hausner House	b	39.5655	-95.1161
+Hazen L. Kirkpatrick House	b	39.041	-95.7173
+Henry Braun House	b	39.5724	-95.131
+Herman Chrystal Barn	b	39.7372	-95.0127
+Hiawatha Memorial Auditorium	b	39.8525	-95.5364
+Hiawatha National Guard Armory	b	39.8534	-95.5282
+Hicks Block	b	39.0539	-95.6803
+Highland Christian Church	b	39.8597	-95.2651
+Highland Presbyterian Church	b	39.8594	-95.2712
+Holton Bath House	b	39.4676	-95.741
+Hopkins House	b	39.0438	-95.5496
+Hotel Josephine	b	39.4651	-95.7335
+House at 116 Southwest The Drive	b	39.0625	-95.6977
+Hughes Conoco Service Station	b	39.0568	-95.6821
+Iowa Tribe Community Building	b	39.9875	-95.371
+Iowa, Sac, and Fox Presbyterian Mission	b	39.8641	-95.2294
+Irvin Hall, Highland Community Junior College	b	39.8601	-95.2707
+J. A. Symns Barn	b	39.6763	-95.1419
+J. P. Brown House	b	39.5696	-95.1183
+J.A. Shoemaker House	b	39.0406	-95.7161
+James M. Edmiston House	b	39.5593	-95.1218
+James and Freda Lippitt House	b	39.0242	-95.686
+Jansen House	b	39.5698	-95.1158
+Jayhawk Hotel, Theater and Walk	b	39.0503	-95.675
+Jefferson Old Town Bowstring Truss	t	39.2135	-95.3089
+John A. Martin Grade School	b	39.5723	-95.1199
+John C. Harmon House	b	39.0514	-95.6916
+John R. Hale Barn	b	39.8088	-95.2661
+John Sargent House	b	39.0607	-95.6857
+John Streib Barn	b	39.7938	-95.3204
+John Waggoner House	b	39.9378	-95.7979
+John and Mary Ritchie House	b	39.0427	-95.6721
+John, Sr. Drimmel Farm	b	39.5733	-95.1846
+Julius Kuhn Block	b	39.562	-95.1234
+Kansas State Capitol	b	39.0486	-95.678
+Lane Street Church of God	b	39.0456	-95.6952
+Lane University	b	39.045	-95.3916
+Lanphear, Mitchell House	b	39.5656	-95.118
+Lincoln School	b	39.5716	-95.1237
+Lucinda and Alvin Todd House	b	39.0509	-95.7028
+M. D. L. Williams Barn	b	39.683	-95.2077
+Masonic Grand Lodge Building	b	39.0502	-95.6783
+Mathew Eylar Barn No. 1	b	39.654	-95.2633
+Mathew Eylar Barn No. 2	b	39.663	-95.242
+McFadden House	b	39.4647	-95.7367
+McInteer Villa	b	39.5634	-95.1336
+Memorial Building	b	39.0465	-95.6764
+Menninger Clinic Building	b	39.0583	-95.721
+Methodist Episcopal Church of Oskaloosa	b	39.2173	-95.3147
+Michael J. and Mattie Horan House	b	39.5702	-95.1174
+Morgan House	b	39.0417	-95.6816
+Morton Albaugh House	b	39.0419	-95.6816
+Mount St. Scholastica Convent	b	39.535	-95.1247
+Nelson Antrim Crawford House	b	39.0372	-95.7051
+Newell-Johnson-Searle House	b	39.2146	-95.3105
+Nicholas Bohr Barn	b	39.7265	-95.0473
+North Topeka Baptist Church	b	39.0692	-95.6673
+Old Albany Schoolhouse	b	39.9424	-95.8047
+Old German-American State Bank	b	39.0518	-95.6823
+Park Plaza Apartments	b	39.043	-95.6897
+Pottawatomie Baptist Mission Building	b	39.0563	-95.7765
+Pottawatomie Baptist Mission Building and Site	s	39.0563	-95.7765
+Poulet House	b	39.9833	-95.2972
+Price Villa	b	39.5536	-95.1253
+Ritchie Cemetery	s	39.0227	-95.7027
+Robert L. Pease House	b	39.563	-95.1156
+Ronald and Dorcas Ramsay House	b	39.5456	-95.1143
+Samuel Bierer House	b	39.8569	-95.5377
+Santa Fe Hospital	b	39.05	-95.6691
+Schmitt House	b	39.5717	-95.1309
+Second Missionary Baptist Church	b	39.0693	-95.6718
+Security Benefit Association Hospital Building	b	39.0626	-95.7579
+Senator William A. Harris House	b	39.0042	-95.0435
+Shannon Brown House	b	39.0425	-95.7197
+Shiloh Baptist Church	b	39.0456	-95.6929
+Site No. RH00-062	o	39.9986	-95.3322
+Solomon A. Alt House	b	39.0429	-95.7005
+St. Benedict's Church	b	39.7188	-95.2315
+St. John African Methodist Episcopal Church	b	39.0517	-95.68
+St. John's Lutheran School	b	39.0555	-95.6758
+St. Joseph's Catholic Church	b	39.0567	-95.675
+St. Joseph's School-St. Joseph's Convent	b	39.0563	-95.6741
+St. Mark's African Methodist Episcopal Church	b	39.0679	-95.6713
+St. Martha's AME Church and Parsonage	b	39.8593	-95.2618
+St. Mary's Catholic Church	b	39.6818	-95.3304
+St. Patrick's Catholic Church	b	39.4693	-95.1215
+St. Thomas Hospital	b	39.3933	-95.055
+State Bank of Holton	b	39.4633	-95.7349
+Stonehaven Farm	b	39.1342	-95.0582
+Stranger Creek Warren Truss Bridge	t	39.5113	-95.3102
+Sugar Lake State Park Open Shelter	b	39.5391	-95.0599
+Sunnyside School	b	39.0625	-95.2525
+Swanson Gardner House	b	39.0615	-95.6918
+T. L. White Barn	b	39.6754	-95.1445
+Thacher Building	b	39.0488	-95.6736
+Tinkham Veale Building	b	39.0469	-95.6757
+Topeka Council of Colored Women's Clubs Building	b	39.0497	-95.6948
+Topeka High School	b	39.0509	-95.6858
+Trinity Episcopal Church	b	39.5593	-95.1187
+US Post Office, Horton	b	39.66	-95.5283
+US Post Office, Sabetha	b	39.901	-95.8019
+Union Block	b	39.2153	-95.3132
+Union Pacific Railroad Passenger Depot	b	39.066	-95.6697
+Uniontown Cemetery	s	39.0844	-95.9379
+United States Post Office and Court House	b	39.0532	-95.6718
+Vermilya, Boener House	b	39.0155	-95.2428
+W. W. Hetherington House	b	39.5637	-95.1191
+Ward-Meade House	b	39.0636	-95.682
+Washburn University Carnegie Library Building	b	39.0357	-95.701
+Wea Creek Bowstring Arch Truss Bridge	t	39.056	-95.7779
+Westminster Presbyterian Church	b	39.0436	-95.7024
+Wherrett, Mize Drug Company Building	b	39.562	-95.1155
+White Cloud School	b	39.9804	-95.3003
+William Henry House	b	39.0173	-95.4394
+William T. and Delora Crosby House	b	39.0457	-95.6826
+William and Augusta Guild House	b	39.8562	-95.5377
+Willits House	b	39.048	-95.691
+Winter School No. 70	b	39.0008	-95.3644
+Woman's Club Building	b	39.0459	-95.6759

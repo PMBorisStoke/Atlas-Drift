@@ -1,0 +1,255 @@
+Auburn Commercial Historic District	d	44.0973	-70.2255
+Bates Mill Historic District	d	44.095	-70.219
+Broad Street Historic District	d	44.406	-70.7924
+Broad Street Historic District	d	44.4024	-70.7894
+Center Meeting House and Common	d	44.1383	-70.4712
+Dreamhome	d	44.3715	-70.6518
+Eastman Hill Rural Historic District	d	44.1727	-70.8707
+Farmington Historic District	d	44.6715	-70.1501
+Forest Lodge	d	44.7667	-70.9499
+Foster Family Home	d	44.4876	-70.8498
+Free Baptist Church	d	44.0532	-70.2024
+Kent's Hill School Historic District	d	44.4026	-70.0024
+Lewiston Commercial Historic District	d	44.0971	-70.2167
+Lewiston Mills and Water Power System Historic District	d	44.0918	-70.2168
+Lower Lisbon Street Historic District	d	44.0937	-70.2156
+Main Street Historic District	d	44.0943	-70.2267
+Main Street Historic District	d	44.0222	-70.9755
+Main Street-Frye Street Historic District	d	44.1066	-70.2096
+McCleary Farm	d	44.7646	-70.2095
+McLaughlin House and Garden	d	44.2191	-70.5171
+Middle Intervale Meeting House and Common	d	44.4641	-70.786
+Nelson Family Farm	d	44.4102	-70.2672
+Oxford Congregational Church and Cemetery	d	44.134	-70.4911
+Paris Hill Historic District	d	44.2632	-70.4999
+Poland Spring Historic District	d	44.0336	-70.3651
+Rangeley Lakes Country Club Historic District	d	44.9637	-70.6964
+Rivercroft Farm	d	44.0164	-70.9885
+Rumford Commercial Historic District	d	44.546	-70.5458
+Rumford Falls Paper Company Historic District	d	44.5472	-70.5442
+Spruce Point Camps	d	44.4976	-70.0169
+Stearns Hill Farm	d	44.3129	-70.5232
+Strathglass Park District	d	44.5514	-70.5512
+Waterford Historic District	d	44.1825	-70.7158
+Whitman Memorial Library	d	44.3794	-70.6437
+A. A. Garcelon House	b	44.0939	-70.2261
+Albany Town House	b	44.3242	-70.7689
+All Soul's Chapel	b	44.0266	-70.3607
+Amos G. Winter House	b	44.9592	-70.1599
+Andover Hook and Ladder Company Building	b	44.6363	-70.7494
+Andover Public Library	b	44.6318	-70.7514
+Androscoggin County Courthouse and Jail	b	44.0978	-70.2267
+Androscoggin Mill Block	b	44.0909	-70.213
+Androscoggin Yacht Club	b	44.3466	-70.0699
+Araxine Wilkins Sawyer Memorial	b	44.1742	-70.1214
+Arnold Trail to Quebec	s	44.9076	-70.0847
+Arthur L. Mann Memorial Library	b	44.3251	-70.5737
+Atkinson Building	b	44.0949	-70.2161
+Auburn Public Library	b	44.098	-70.2292
+Barker Mill	b	44.0877	-70.2271
+Barn on Lot 8, Range G	b	44.8882	-70.2181
+Barrows-Steadman Homestead	b	44.0179	-70.9791
+Bass Boarding House	b	44.5867	-70.2323
+Bell Hill Meetinghouse	b	44.0881	-70.5594
+Bell Hill School	b	44.0876	-70.5591
+Benjamin Cleaves House	b	44.0397	-70.7104
+Benjamin Wiley House	b	44.1051	-70.9618
+Blossom House	b	44.2379	-70.0361
+Bradford Peck House	b	44.1095	-70.2096
+Brick School	b	44.2238	-70.5108
+Camp Cinnamon	b	44.2254	-70.6606
+Capt. Joel Whitney House	b	44.8229	-70.3394
+Captain Holland House	b	44.1024	-70.2102
+Caswell Public Library (Former)	b	44.1065	-70.9303
+Charles A. Jordan House	b	44.0891	-70.2216
+Charles L. Cushman House	b	44.0902	-70.2318
+Chester Greenwood House	b	44.6609	-70.1473
+Christ Church	b	44.2509	-70.1775
+Church of the New Jerusalem	b	44.0157	-70.9804
+Churchill Bridge	t	44.2457	-70.3857
+Clough Meeting House	b	44.0636	-70.1478
+Coburn, John G.	s	44.6267	-70.4755
+Cole Block	b	44.4073	-70.7921
+College Block, Lisbon Block	b	44.0944	-70.2157
+Continental Mill Housing	b	44.0916	-70.2193
+Cumston Hall	b	44.2411	-70.0339
+Cutler Memorial Library	b	44.6694	-70.1481
+Dalton Holmes Davis Memorial Library	b	44.0543	-70.7098
+Danville Junction Grange #65	b	44.0229	-70.2647
+David Warren House	b	44.3239	-70.3506
+Deacon Hutchins House	b	44.5464	-70.6946
+Deering Memorial United Methodist Church	b	44.2232	-70.5147
+Deertrees Theatre	b	44.1176	-70.6646
+District No. 1 Schoolhouse	b	44.0151	-70.982
+Dominican Block	b	44.0927	-70.219
+Dr. Louis J. Martel House	b	44.0962	-70.2104
+Dr. Milton Wedgewood House	b	44.0965	-70.2118
+Dr. Moses Mason House	b	44.4049	-70.7918
+Dudley's Corner School House	b	44.3662	-70.4606
+E.C. and M.I. Record Homestead	b	44.2869	-70.3467
+Edward Little House	b	44.094	-70.2259
+Elisha F. Stone House	b	44.2247	-70.5144
+Elms	b	44.1106	-70.3898
+Engine House	b	44.0972	-70.2272
+Enoch Hall House	b	44.2833	-70.3435
+Excelsior Grange #5	b	44.0826	-70.3652
+F.M. Jordan House	b	44.0904	-70.2252
+Farnsworth House	b	44.0884	-70.6982
+Farwell Mill	b	44.0311	-70.1036
+First Callahan Building	b	44.0941	-70.2156
+First Congregational Church, United Church of Christ	b	44.6679	-70.1495
+First McGillicuddy Block	b	44.0963	-70.2174
+First National Bank	b	44.0986	-70.2178
+First Universalist Church	b	44.0943	-70.2289
+First Universalist Society of West Sumner	b	44.3662	-70.4606
+Fives Court	b	44.2141	-70.8889
+Frank Hutchins House	b	44.9516	-70.1644
+Frank L. Dingley House	b	44.0983	-70.2323
+Franklin County Courthouse	b	44.6715	-70.1517
+Franklin Grange #124	b	44.3798	-70.6437
+Free Will Baptist Meetinghouse	b	44.6689	-70.1503
+Fryeburg Registry of Deeds	b	44.0149	-70.9824
+Fryeburg Town House, Former	b	44.0706	-70.9449
+Gay, Munroe House	b	44.1	-70.234
+Gehring Clinic	b	44.3996	-70.7872
+George Seaverns House	b	44.1104	-70.3886
+Gilead Railroad Station	b	44.3947	-70.9726
+Goodridge Corner School	b	44.7206	-70.0567
+Goodspeed Memorial Library	b	44.5877	-70.2303
+Grand Trunk Railroad Station	b	44.0937	-70.2196
+Greenacre	b	44.6734	-70.1476
+Greenwood Cattle Pound	t	44.3225	-70.6544
+Greenwood Town Hall, Former	b	44.4012	-70.7055
+Hall House	b	44.4071	-70.7854
+Hathorn Hall, Bates College	b	44.1064	-70.2043
+Healey Asylum	b	44.0973	-70.2132
+Hemlock Bridge	t	44.0795	-70.9031
+Hershey Plow Company Building	b	44.2225	-70.5065
+Hiram Ramsdell House	b	44.6713	-70.1493
+Holland-Drew House	b	44.1034	-70.2118
+Holman Day House	b	44.0985	-70.2319
+Holmes-Crafts Homestead	b	44.5189	-70.224
+Horace Munroe House	b	44.0868	-70.2282
+Horatio G. Foss House	b	44.0938	-70.2266
+J. & O. Irish Store	b	44.3728	-70.3474
+James C. Lord House	b	44.1087	-70.2085
+Jay-Niles Memorial Library	b	44.5482	-70.2375
+John D. Clifford House	b	44.1099	-70.2074
+John M. Philbrook House	b	44.4056	-70.7903
+John and Maria Webb House	b	44.0563	-70.7089
+Jordan School	b	44.1009	-70.2094
+Joseph H. Underwood House	b	44.4093	-70.0334
+Judson Record House	b	44.4748	-70.189
+Kent Burying Ground	s	44.4201	-70.0716
+Keystone Mineral Springs	b	44.079	-70.3241
+Kora Temple	b	44.1002	-70.2147
+Lakeside Grange #63	b	44.1103	-70.6813
+Lamb Block	b	44.4725	-70.1887
+Levi Sargent House	b	44.1496	-70.5639
+Lewiston City Hall	b	44.0951	-70.2153
+Lewiston Public Library	b	44.0957	-70.2155
+Lewiston Trust and Safe Deposit Company	b	44.0979	-70.2176
+Lincoln Street Fire Station	b	44.0922	-70.2184
+Lisbon Falls High School	b	44.0016	-70.0593
+Little Red Schoolhouse	b	44.631	-70.154
+Lord Block	b	44.0924	-70.2147
+Lovejoy Bridge	t	44.5937	-70.7334
+Lovell Meeting House	b	44.1839	-70.8869
+Lovell Village Church	b	44.1277	-70.8928
+Lower Meeting House and East Bethel Cemetery	b	44.4643	-70.7214
+Lower Sunday River School	b	44.4723	-70.832
+Lyceum Hall	b	44.0976	-70.2179
+Madrid Village Schoolhouse	b	44.8648	-70.462
+Maine State Building	b	44.0273	-70.3617
+Maine Supply Company Building	b	44.0917	-70.2142
+Maine Woods Office	b	44.8244	-70.3481
+Manufacturer's National Bank	b	44.0961	-70.2173
+Marcotte Nursing Home	b	44.1025	-70.1993
+Marion Parsons House	b	44.0142	-70.9832
+McWain, Hall House	b	44.1873	-70.6689
+Mechanic Institute	b	44.5463	-70.5453
+Merrill Hall	b	44.6691	-70.1489
+Merrill-Poor House	b	44.6359	-70.7381
+Morrill Homestead	b	44.6177	-70.0782
+Moses Hutchins House	b	44.1477	-70.8833
+Municipal Building	b	44.5466	-70.5459
+Nathaniel and Elizabeth Bennett House	b	44.2331	-70.5744
+New Portland Wire Bridge	t	44.8908	-70.093
+New Sharon Congregational Church	b	44.6361	-70.0134
+Nordica Homestead	b	44.696	-70.1453
+North Jay Grange Store	b	44.5541	-70.2354
+North Monmouth Library	b	44.2758	-70.0277
+North Waterford Congregational Church	b	44.2825	-70.7728
+Norway Opera House	b	44.2144	-70.5422
+Oak Street School	b	44.0987	-70.2157
+Odd Fellows Block	b	44.0957	-70.2165
+Old Union Meetinghouse	b	44.6239	-70.0774
+Oquossoc Log Church	b	44.9667	-70.77
+Orgone Energy Observatory	b	44.9824	-70.7197
+Osgood Building	b	44.0964	-70.2175
+Osgood Family House	b	44.0116	-70.9869
+Otisfield Town House (Former)	b	44.0818	-70.5534
+Otisfield Town Pound	t	44.0941	-70.5658
+Paris Public Library	b	44.2234	-70.5141
+Peabody Tavern	b	44.3986	-70.9349
+Philip M. and Deborah N. Isaacson House	b	44.1083	-70.2071
+Phillips High School	b	44.824	-70.3443
+Pilsbury Block	b	44.0955	-70.2164
+Poland Railroad Station	b	44.0616	-70.3879
+Poland Spring Beach House, (Former)	b	44.0382	-70.3746
+Poland Spring Bottling Plant and Spring House	b	44.029	-70.3592
+Porter-Bell-Brackley Estate	b	44.8045	-70.22
+Rangeley Tavern	b	44.9639	-70.6398
+Rangeley Trust Company Building	b	44.964	-70.6416
+Rangley Public Library	b	44.9647	-70.6434
+Roak Block	b	44.0956	-70.2244
+Robinson-Parsons Farm	b	44.1912	-70.4992
+Rumford Center Meeting House	b	44.513	-70.6131
+Rumford Falls Power Company Building	b	44.5448	-70.5458
+Rumford Point Congregational Church	b	44.5009	-70.6712
+Rumford Public Library	b	44.5471	-70.549
+Ryefield Bridge	t	44.1427	-70.5947
+Saint Mary's General Hospital	b	44.1009	-70.2001
+Salem Town House (Former)	b	44.9014	-70.2758
+Samuel D. Philbrook House	b	44.4098	-70.7886
+Samuel Penney House	b	44.1112	-70.3953
+Savings Bank Block	b	44.0953	-70.215
+Scribner Homestead	b	44.0861	-70.6055
+Second Callahan Block	b	44.0939	-70.2155
+Sen. William P. Frye House	b	44.1063	-70.2106
+Squire Chase House	b	44.0209	-70.9757
+St. Joseph's Catholic Church	b	44.1001	-70.2155
+Starling Grange #156 (former)	b	44.4513	-70.0679
+Stone House	b	44.001	-70.6765
+Strathglass Building	b	44.5463	-70.5453
+Sts. Peter and Paul Church	b	44.0986	-70.2126
+Sturtevant Hall	b	44.2005	-70.409
+Sunday River Bridge	t	44.492	-70.8428
+Temple Intervale School	b	44.6983	-70.2452
+The Herbert	b	44.9587	-70.1547
+The Nutting Homestead	b	44.0706	-70.5432
+Thompson's Bridge	t	44.7266	-70.0066
+Trinity Episcopal Church	b	44.0937	-70.2122
+Tufts House	b	44.6361	-70.0926
+Turner Cattle Pound	t	44.2717	-70.2533
+Turner Town House	b	44.2718	-70.2245
+US Post Office, Lewiston Main	b	44.0876	-70.2228
+Union Block	b	44.098	-70.2181
+Union Church	b	44.2945	-70.3697
+Union Church	b	44.8233	-70.3393
+Union School	b	44.3904	-70.3123
+Upper Dallas School	b	44.9652	-70.6016
+Wales and Hamblen Store	b	44.0543	-70.7026
+Walker Memorial Hall	b	44.0807	-70.7249
+Waterford Historic District	b	44.1828	-70.7176
+Wayne Town House	b	44.3528	-70.0731
+Webb River Grange	b	44.6292	-70.4523
+Webster Grammar School	b	44.1012	-70.2351
+Weld Town Hall	b	44.6976	-70.4194
+West Auburn School	b	44.1549	-70.2796
+West Paris Lodge No. 15, I.O.O.F.	b	44.325	-70.573
+William A. Robinson House	b	44.097	-70.236
+William Briggs Homestead	b	44.1265	-70.2301
+William F. Norton House	b	44.9609	-70.1511
+William F. Perry House	b	44.0544	-70.7134
+Zadoc Long Free Library	b	44.2894	-70.3648

@@ -1,0 +1,70 @@
+Clinton Commercial Historic District	d	34.9982	-78.3237
+College Street Historic District	d	34.9986	-78.3129
+Desserette	d	34.8003	-78.7702
+Downtown Roseboro Historic District	d	34.9526	-78.511
+Hollingsworth, Hines Farm	d	34.945	-78.1675
+Hope Mills Historic District	d	34.9718	-78.9436
+Johnson Farm	d	34.5903	-78.8765
+Moore's Creek National Military Park	d	34.4593	-78.1109
+Moores Creek National Battlefield	d	34.4588	-78.1107
+Penderlea Homesteads Historic District	d	34.663	-78.0515
+Roger Dickson Farm	d	34.8629	-78.0076
+Tabor City Commercial Historic District	d	34.1483	-78.878
+Trinity Methodist Church	d	34.6283	-78.6029
+Walnut Grove	d	34.7309	-78.7722
+West Main, North Chesnutt Streets Historic District	d	34.9987	-78.3277
+Beatty, Corbett House	b	34.5543	-78.2513
+Bethune, Powell Buildings	b	34.9941	-78.3237
+Big Rockfish Presbyterian Church	b	34.952	-78.9235
+Black River Presbyterian and Ivanhoe Baptist Churches	b	34.6035	-78.24
+Black Rock Plantation House	b	34.3822	-78.2918
+Bladen County Training School	b	34.6215	-78.6196
+Brown Marsh Presbyterian Church	b	34.526	-78.6383
+Canetuck School	b	34.4124	-78.2045
+Cape Fear Baptist Church	b	34.9059	-78.8266
+Carver's Creek Methodist Church	b	34.4554	-78.4081
+Clarkton Depot	b	34.4894	-78.6578
+Clear Run	b	34.749	-78.2666
+Clinton Depot	b	34.9941	-78.3231
+Columbus County Courthouse	b	34.3379	-78.7045
+Crumpler Royal Parker House	b	34.9977	-78.3315
+Dan E., Sr. Caison House	b	34.9531	-78.5144
+Dell School Campus	b	34.802	-78.215
+Delta Farm	b	34.6371	-78.2403
+Devane-MacQueen House	b	34.881	-78.843
+Dr. David Dickson Sloan Farm	b	34.7734	-78.3934
+Dr. James O. Matthews Office	b	34.865	-78.2529
+Dr. John B. Seavey House and Cemetery	b	34.6782	-78.2192
+Dr. Neil and Nancy Elizabeth Culbreth House	b	34.3368	-78.7075
+Fleet Matthis Farm	b	34.8683	-78.2749
+Gen. Thomas Boykin House	b	34.9636	-78.3745
+Gilmore, Patterson Farm	b	34.8009	-78.8398
+Graves-Stewart House	b	34.9927	-78.3193
+Harmony Hall	b	34.7371	-78.7459
+Howell, Butler House	b	34.9509	-78.5134
+Isaac M. Powers House	b	34.7338	-78.0333
+James H. Lamb House	b	34.7886	-78.3365
+James Kerr House	b	34.6518	-78.2576
+John Hector Clark House	b	34.4889	-78.654
+John P. Derham House	b	34.1242	-78.9758
+Johnson Building	b	34.9976	-78.3238
+Joshua James Blanchard House	b	34.9751	-78.1507
+Lake Waccamaw Depot	b	34.3212	-78.5299
+Lewis Highsmith Farm	b	34.7143	-78.1869
+Marcheston Killett Farm	b	34.9426	-78.339
+McArthur-Council House	b	34.894	-78.9325
+Mt. Horeb Presbyterian Church and Cemetery	b	34.5164	-78.4503
+Murphy, Lamb House and Cemetery	b	34.7984	-78.3585
+New Hope Presbyterian Church	b	34.1356	-78.1202
+Oak Plain Presbyterian Church	b	34.8383	-78.1691
+Oakland Plantation	b	34.4725	-78.3931
+Owen Family House and Cemetery	b	34.8979	-78.4494
+Pope House	b	34.9163	-78.3085
+Pugh, Boykin House	b	34.9944	-78.3253
+Purdie House and Purdie Methodist Church	b	34.7123	-78.7456
+Samuel Johnson House and Cemetery	b	34.8202	-78.3248
+South River Presbyterian Church	b	34.7302	-78.4007
+Thomas Bullard House	b	34.9928	-78.5634
+Troy Herring House	b	34.9572	-78.5165
+Westside High School	b	34.3159	-78.8348
+Winnabow	b	34.1406	-78.0733

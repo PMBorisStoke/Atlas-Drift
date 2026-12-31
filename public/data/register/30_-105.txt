@@ -1,0 +1,6 @@
+Central Marfa Historic District	d	30.311	-104.0204
+Fort D.A. Russell Historic District	d	30.3009	-104.0271
+Blackwell School	b	30.3058	-104.0224
+Building 98, Fort D.A. Russell	b	30.3032	-104.0279
+El Paisano Hotel	b	30.3132	-104.0249
+Presidio County Courthouse	b	30.3132	-104.022

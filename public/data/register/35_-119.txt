@@ -1,0 +1,7 @@
+Nuestra, Senora Reina de la Paz	D	35.2288	-118.5647
+Walker Pass	S	35.6634	-118.0254
+Courtlandt Gross House	b	35.0893	-118.5263
+Errea House	b	35.1293	-118.4479
+Kern Branch, Beale Memorial Library	b	35.3835	-118.991
+Tehachapi Railroad Depot	b	35.1328	-118.4526
+Weedpatch Camp	b	35.2231	-118.9065

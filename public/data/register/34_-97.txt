@@ -1,0 +1,53 @@
+Fort Washita	D	34.1025	-96.5472
+Platt National Park Historic District	D	34.4957	-96.9731
+Historic Downtown Sulphur Commercial District	d	34.5078	-96.9711
+Mijo Camp Industrial District	d	34.8696	-96.8088
+Ada Public Library	b	34.7712	-96.6768
+Alice Brown House	b	34.9461	-96.529
+Armstrong Academy Site	s	34.0504	-96.2
+Atoka Armory	b	34.3881	-96.1231
+Bebee Field Round House	b	34.8659	-96.8233
+Benjamin Franklin Smallwood House	b	34.4623	-96.2761
+Bessie Poe Hall	b	34.2247	-96.6783
+Boggy Depot Site	s	34.3209	-96.3137
+Caddo Community Building	b	34.1257	-96.2621
+Chickasaw National Capitols	b	34.2368	-96.5422
+Claud Collier Chevrolet & Buick Company	b	34.3861	-96.1273
+Coalgate School Gymnasium, Auditorium	b	34.5337	-96.2206
+Dunbar School	b	34.3751	-96.1261
+East Central State Normal School	b	34.7746	-96.6644
+F.W. Meaders House	b	34.7695	-96.6792
+First Methodist Church Building	b	34.3852	-96.128
+First National Bank Building	b	34.7957	-96.9625
+First Oil Well in Oklahoma	s	34.4017	-96.3739
+First Presbyterian Church	b	34.384	-96.1268
+Fort McCulloch	s	34.1312	-96.3953
+Indian Citizen Building	b	34.3856	-96.1246
+James H. Bounds Barn	b	34.0154	-96.7629
+Joe Ralls House	b	34.383	-96.1258
+Keel Creek Bridge	t	34.6096	-96.1452
+Konawa Armory	b	34.9641	-96.7515
+Lake Dam, Wintersmith Park	t	34.7618	-96.6521
+Marshall County Courthouse	b	34.0909	-96.7706
+Masonic Temple	b	34.3854	-96.1248
+Merchants National Bank Building	b	34.4641	-96.2249
+Middle Boggy Battlefield Site and Confederate Cemetery	s	34.3987	-96.1164
+Murray County Courthouse	b	34.5048	-96.9749
+Nail's Station	s	34.131	-96.3916
+Oakland School	b	34.1024	-96.7945
+Oklahoma Presbyterian College	b	34.0001	-96.3935
+Old Atoka State Bank	b	34.3851	-96.1251
+Pioneer Club	b	34.3846	-96.1287
+Pontotoc County Courthouse	b	34.7728	-96.6795
+Roff Armory	b	34.6282	-96.8428
+Stuart Hotel	b	34.9034	-96.0989
+Sugg Clinic	b	34.7725	-96.6785
+Sulphur Armory	b	34.5103	-96.9729
+Tishomingo Armory	b	34.2228	-96.6761
+Tishomingo City Hall	b	34.237	-96.6817
+Travertine Nature Center	b	34.5042	-96.9504
+United States Post Office Coalgate	b	34.5393	-96.218
+United States Post Office Madill	b	34.0906	-96.773
+White House of the Chickasaws	b	34.2086	-96.5461
+Worth Hotel	b	34.0911	-96.7701
+Young Cemetery	s	34.2967	-96.9765

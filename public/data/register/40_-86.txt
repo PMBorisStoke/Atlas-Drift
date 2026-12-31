@@ -1,0 +1,158 @@
+Webster, George, Jr. and Marie Daugherty, House	B	40.5524	-85.66
+Anderson Downtown Historic District	d	40.1043	-85.6793
+Baldwin Addition Historic District	d	40.4183	-85.6499
+Beech Grove Cemetery	d	40.19	-85.405
+Bluffton Commercial Historic District	d	40.7399	-85.1728
+Chesterfield Spiritualist Camp District	d	40.1187	-85.5968
+Chief Richardville House and Miami Treaty Grounds	d	40.877	-85.5328
+Converse Commercial Historic District	d	40.5797	-85.8737
+Downtown Wabash Historic District	d	40.7974	-85.8211
+Drover Town Historic District	d	40.878	-85.4935
+East Wabash Historic District	d	40.8008	-85.8162
+Elwood Downtown Historic District	d	40.2767	-85.8409
+Emily Kimbrough Historic District	d	40.1932	-85.379
+Emily Kimbrough Historic District	d	40.1935	-85.3786
+Fairmount Commercial Historic District	d	40.4159	-85.6507
+Farmland Downtown Historic District	d	40.1916	-85.1284
+Goldsmith C. Gilbert Historic District	d	40.1955	-85.3827
+Greentown Commercial Historic District	d	40.4784	-85.967
+Halderman, Van Buskirk Farmstead	d	40.908	-85.9238
+Hartford City Courthouse Square Historic District	d	40.4518	-85.3683
+Hawley Heights Historic District	d	40.8899	-85.5052
+Huntington Courthouse Square Historic District	d	40.8829	-85.4949
+John and Minerva Kline Farm	d	40.8887	-85.3998
+Josiah White’s Manual Labor Institute	d	40.7489	-85.7814
+Kirby Historic District	d	40.1932	-85.3701
+LaFontaine Historic District	d	40.674	-85.7198
+Marion Branch, National Home for Disabled Volunteer Soldiers Historic District	d	40.5206	-85.6324
+Marion Downtown Commercial Historic District	d	40.5582	-85.6591
+Meeks Avenue Historic District	d	40.1959	-85.3934
+Memorial Park	d	40.8817	-85.511
+Meshingomesia (Mihsiinkweemisa) Cemetery and Indian School Historic District	d	40.6424	-85.7304
+Middletown Commercial Historic District	d	40.0544	-85.5333
+Minnetrista Boulevard Historic District	d	40.2038	-85.3936
+North Jefferson Street Historic District	d	40.8877	-85.5009
+North Manchester Historic District	d	40.9997	-85.7707
+North Wabash Historic District	d	40.8048	-85.8226
+Old Plat Historic District	d	40.8845	-85.4922
+Old West End Historic District	d	40.1928	-85.3934
+Pendleton Historic District	d	40.0018	-85.7433
+Redkey Historic District	d	40.35	-85.1512
+Riverside Historic District	d	40.1966	-85.4016
+Roann Historic District	d	40.9145	-85.9246
+Victory Noll, St. Felix Friary Historic Disttrict	d	40.8832	-85.5183
+Villa North Historic District	d	40.7499	-85.1689
+Walnut Street Historic District	d	40.1924	-85.3867
+Warren Downtown Historic District	d	40.6832	-85.4267
+West Central Historic District	d	40.1053	-85.6971
+West Eighth Street Historic District	d	40.1083	-85.6871
+West Wabash Historic District	d	40.7996	-85.8261
+Westwood Historic District	d	40.2031	-85.4117
+Wysor Heights Historic District	d	40.2055	-85.3845
+13-24 Drive-In Movie Theater	b	40.8389	-85.7934
+Aaron Swayzee House	b	40.5639	-85.6589
+Abijah C. Jay House	b	40.555	-85.6606
+Alva Kitselman House	b	40.1985	-85.4016
+Anderson Bank Building	b	40.1063	-85.6796
+Anderson High School Wigwam	b	40.1034	-85.6862
+Bethel Methodist Episcopal Church	b	40.6988	-85.1359
+Blackford County Courthouse	b	40.4517	-85.3681
+Boyce Block	b	40.1938	-85.3842
+Bushwick Avenue Central Methodist Episcopal Church	b	40.6898	-85.9179
+Carnegie Public Library	b	40.1064	-85.68
+Central Avenue School	b	40.0768	-85.6766
+Chenoweth-Coulter Farm	b	40.7169	-85.5677
+Cincinnati, Richmond, & Muncie Depot	b	40.1976	-85.3793
+City Hall	b	40.193	-85.3844
+Converse Depot	b	40.5802	-85.8706
+Converse, Jackson Township Public Library	b	40.5777	-85.8739
+Cumberland Covered Bridge	t	40.3886	-85.4848
+David Alonzo and Elizabeth Purviance House	b	40.885	-85.4972
+Dr. Samuel Vaughn Jump House	b	40.1204	-85.2972
+Eli Hoover House and Confectionary	b	40.1938	-85.3891
+F. & A.M. Tuscan Lodge No. 143	b	40.8365	-85.7281
+F.D. Rose Building	b	40.1908	-85.3854
+Felt's Farm	b	40.3345	-85.3467
+Fire Station No. 1	b	40.1927	-85.3817
+First Baptist Church	b	40.1916	-85.3838
+First Christian Church	b	40.7989	-85.8229
+First Presbyterian Church	b	40.4527	-85.3683
+First Presbyterian Church	b	40.5562	-85.6618
+Forest Park Elementary School	b	40.1818	-85.4321
+Francis Godfroy Cemetery	s	40.7507	-85.9931
+Francis T. Roots Building	b	40.1909	-85.3858
+Garner, Job, Miller, Jacob W., House	b	40.2485	-85.5196
+Gas City High School	b	40.4866	-85.6078
+George Makepeace House	b	40.1133	-85.5959
+German Reformed Church	b	40.8778	-85.4938
+Grace Keiser Maring Library	b	40.1789	-85.3807
+Grant County Jail and Sheriff's Residence	b	40.5592	-85.6577
+Gruenewald House	b	40.1091	-85.6778
+Hamilton Township Schoolhouse No. 4	b	40.2549	-85.3407
+Hathaway-Parker House	b	40.1996	-85.3987
+Holliday Hydroelectric Powerhouse and Dam	t	40.095	-85.969
+Hominy Ridge Shelter House	b	40.8105	-85.6835
+Honeywell Memorial Community Center	b	40.796	-85.8251
+Honeywell Studio	b	40.8302	-85.8573
+Hopewell Methodist Episcopal Church and Cemetery	b	40.8702	-85.6993
+Hotel LaFontaine	b	40.8811	-85.495
+Hy-Red Gasoline Station	b	40.4778	-85.9648
+I.O.R.M. Hall, Tonkawa No. 326	b	40.8365	-85.7279
+Israel Jenkins House	b	40.4951	-85.5312
+J. Woodrow Wilson House	b	40.5576	-85.6702
+J.W. Patterson House	b	40.4157	-85.649
+J.W. Patterson House and Office	b	40.4157	-85.6498
+James M. Amoss Building	b	40.7978	-85.8208
+John W. Hedrick House	b	40.0563	-85.5335
+Joseph & Lucinda Thawley House	b	40.3401	-85.643
+Joseph W. and Edith M. Stephenson House	b	40.5525	-85.6583
+Judson Building	b	40.1938	-85.3889
+Madison County Bridge No. 149	t	40.0078	-85.7355
+Margaret and George Riley Jones House	b	40.1909	-85.3835
+Marion Firestone Auto Supply & Service Center	b	40.5554	-85.6595
+Marion First United Methodist Church	b	40.5554	-85.6589
+Marion PCC & St. Louis Railroad Depot	b	40.5516	-85.6599
+Martin Hofherr Farm	b	40.1951	-85.508
+Masonic Temple	b	40.1939	-85.381
+McNamee, Ford House	b	40.8055	-85.8211
+Montpelier Carnegie Library	b	40.553	-85.2781
+Moore-Youse-Maxon House	b	40.1947	-85.3853
+Moore/Carlew Building	b	40.8821	-85.495
+Mounds State Park	s	40.1023	-85.6204
+Mount Zion Methodist Episcopal Church	b	40.349	-85.4069
+Muncie Public Library	b	40.1925	-85.3838
+Muncie Trade School	b	40.1862	-85.4032
+North Manchester Covered Bridge	t	40.996	-85.7653
+North Manchester Public Library	b	40.9994	-85.7722
+Otto Carmichael House	b	40.1912	-85.3975
+Paramount Theater Building	b	40.1045	-85.6789
+Peabody Memorial Tower	t	40.9977	-85.7807
+Peacock Apartments	b	40.1904	-85.384
+Rangeline Road Bridge	t	40.8793	-85.5427
+Rebecca Rankin Round Barn	b	40.5546	-85.111
+Richwood Evangelical Lutheran Church	b	40.0919	-85.4994
+Roann Covered Bridge, 4th	t	40.9154	-85.9241
+Roann, Paw Paw Township Public Library	b	40.9104	-85.9245
+Roberts Hotel	b	40.1905	-85.386
+Samuel Purviance House	b	40.8779	-85.4923
+Shaffer Chapel A. M. E. Church	b	40.2032	-85.3675
+Solomon Wilson Building	b	40.7978	-85.8207
+St. Patrick's Roman Catholic Church	b	40.8364	-85.7301
+Stewart-Studebaker House	b	40.7396	-85.1757
+Stockdale Mill	b	40.9144	-85.9435
+Sunken Gardens	s	40.8789	-85.506
+Taylor-Zent House	b	40.8846	-85.4971
+Teague Barn Wabash Importing Company Farm Stable	b	40.7753	-85.8788
+Thomas J. Lewis House	b	40.9117	-85.9219
+Thompson, Ray House	b	40.4899	-85.6086
+Tower Hotel	b	40.1049	-85.681
+W. W. Shirk Building	b	40.1927	-85.3844
+Wells County Courthouse	b	40.7395	-85.1719
+West Ward School	b	40.4891	-85.6171
+West Washington Street Bridge	t	40.195	-85.3914
+William Henry Luick Farmhouse	b	40.1749	-85.3433
+William Street School	b	40.8742	-85.4933
+Wilson Junior High School	b	40.1767	-85.3888
+Woodside	b	40.589	-85.6744
+YWCA	b	40.1912	-85.3838
+Yentes Young Mattern Farm	b	40.8897	-85.6245

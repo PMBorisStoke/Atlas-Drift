@@ -1,0 +1,3 @@
+Central Pacific Railroad Grade Historic District	d	41.5605	-113.191
+A. N. Tanner House	b	41.7027	-113.8915
+Granite Pass	s	41.9921	-113.8512

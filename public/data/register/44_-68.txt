@@ -1,0 +1,50 @@
+Cherryfield Historic District	d	44.5992	-67.9242
+Dennysville Historic District	d	44.9012	-67.2286
+East Machias Historic District	d	44.7373	-67.3886
+Little River Light Station	d	44.6511	-67.1944
+Marsh Stream Farm	d	44.6631	-67.4259
+Narraguagus Light Station	d	44.4542	-67.8283
+Petit Manan Light Station	d	44.3676	-67.8642
+"The Rim" and Site of Fort Foster	s	44.718	-67.3966
+Archibald, Adams House	b	44.606	-67.9267
+Bucknam House	b	44.6543	-67.7254
+Burnham Tavern	b	44.7141	-67.4595
+Campbell, Col, Samuel, House	b	44.5984	-67.9211
+Capt. John Plummer House	b	44.6191	-67.743
+Centre Street Congregational Church	b	44.715	-67.4598
+Charles Best House	b	44.9476	-67.1745
+Cherryfield Academy	b	44.6017	-67.9242
+Clark Perry House	b	44.7155	-67.4607
+Columbia House	b	44.6541	-67.7279
+David W. Campbell House	b	44.6006	-67.9214
+Everett Wallace House	b	44.5327	-67.8826
+Fort O'Brien	t	44.6897	-67.396
+Frank Campbell House	b	44.5978	-67.9224
+Gallison Memorial Library	b	44.6191	-67.812
+Gates House	b	44.697	-67.3934
+Gen. Alexander Campbell House	b	44.5981	-67.9211
+Henry D. Moore Parish House and Library	b	44.5108	-67.9613
+Indian River Baptist Church	b	44.5729	-67.6428
+James R. Talbot House	b	44.7383	-67.3906
+Jonesboro Grange #357	b	44.6635	-67.5723
+Jonesboro Union Church	b	44.6598	-67.575
+Libby Island Light Station	t	44.5722	-67.3647
+Liberty Hall	b	44.6975	-67.394
+Lincoln House	b	44.9065	-67.2282
+Lion, The (locomotive)	t	44.7083	-67.4553
+Machias Post Office and Customhouse	b	44.7152	-67.4577
+Machias Railroad Station	b	44.7196	-67.4516
+Machias Valley Grange, #360 (Former)	b	44.7132	-67.4569
+Patten Building	b	44.5985	-67.9245
+Porter Memorial Library	b	44.7155	-67.4595
+Ruggles House	b	44.6523	-67.7298
+Samuel Bucknam House	b	44.6527	-67.7288
+Union Church, (former)	b	44.6533	-67.7288
+Union Evangelical Church	b	44.6164	-67.755
+Union Meeting House	b	44.7931	-67.1751
+Washington County Courthouse	b	44.7161	-67.4593
+Washington County Jail	b	44.7163	-67.459
+Wass. David and Hadassah. House	b	44.6189	-67.7451
+Whitneyville Congregational Church	b	44.7223	-67.4988
+William M. Nash House	b	44.6006	-67.9277
+Windswept	b	44.4181	-67.912

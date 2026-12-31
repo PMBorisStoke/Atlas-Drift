@@ -1,0 +1,7 @@
+Carrie Tingley Hospital Historic District	d	33.1227	-107.2616
+Elephant Butte Historic District	d	33.1527	-107.1941
+Hot Springs Bathhouse and Commerical Historic District in Truth or Consequences	d	33.1285	-107.2554
+Elephant Butte Dam	s	33.1552	-107.1926
+Fort Craig	s	33.6418	-107.0134
+Reeds Peak Lookout Tower	t	33.1433	-107.8545
+US Post Office, Truth or Consequences Main	b	33.1298	-107.2533

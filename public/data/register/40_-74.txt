@@ -1,0 +1,1362 @@
+69th Regiment Armory	B	40.7414	-73.9841
+Admiral David Glasgow Farragut Gravesite	S	40.8922	-73.8658
+Alfred E. Smith House	B	40.7123	-73.9981
+Andrew Carnegie Mansion	B	40.7842	-73.9577
+Bartow-Pell Mansion and Carriage House	B	40.8714	-73.8046
+Bayard-Condict Building	B	40.7263	-73.9949
+Brooklyn Bridge	T	40.7073	-73.9983
+Brooklyn Heights Historic District	D	40.6959	-73.9938
+Brooklyn Historical Society	B	40.6949	-73.9924
+Carnegie Hall	B	40.7651	-73.9798
+Central Park	D	40.783	-73.9668
+Central Synagogue	B	40.7597	-73.9705
+Chester A. Arthur House	B	40.7427	-73.982
+Chrysler Building	B	40.7517	-73.9753
+Church of the Ascension (Protestant Episcopal)	B	40.7338	-73.9957
+Claude McKay Residence	B	40.8148	-73.943
+Cooper Union	B	40.7295	-73.9904
+Daily News Building	B	40.7498	-73.9732
+Dakota Apartments	B	40.7769	-73.9762
+Edward Kennedy "Duke" Ellington House	B	40.8323	-73.9412
+Eldridge Street Synagogue	B	40.7147	-73.9934
+Elizabeth Cady Stanton House	B	40.9267	-73.9546
+Empire State Building	B	40.7486	-73.9858
+First Presbyterian Church	B	40.8567	-73.1879
+Flatiron Building	B	40.7411	-73.9896
+Fort Hancock and the Sandy Hook Proving Ground Historic District	D	40.4442	-73.9954
+Founder's Hall, The Rockefeller University	B	40.7626	-73.9551
+Frederick Van Cortlandt House	B	40.8959	-73.8917
+Gen. Winfield Scott House	B	40.7349	-73.9958
+Grace Church and Dependencies	B	40.732	-73.9909
+Grand Central Terminal	B	40.7528	-73.9773
+Green, Wood Cemetery	D	40.6539	-73.9937
+Hamilton Fish House	B	40.7302	-73.9886
+Hamilton Grange National Memorial	B	40.8214	-73.9471
+Harry F. Sinclair House	B	40.7767	-73.9635
+Henry Street Settlement and Neighborhood Playhouse	B	40.7147	-73.984
+Hispanic Society of America Complex	B	40.8335	-73.9466
+Holy Trinity Church (Protestant Episcopal)	B	40.6946	-73.9926
+James Weldon Johnson House	B	40.8153	-73.943
+John Philip Sousa House	B	40.8443	-73.7297
+John Roosevelt "Jackie" Robinson House	B	40.6481	-73.9272
+John W. Draper House	B	40.991	-73.8794
+King Manor	B	40.703	-73.8038
+Lorillard Snuff Mill	B	40.8601	-73.8764
+Louis Armstrong House	B	40.7546	-73.8616
+Low Memorial Library, Columbia University	B	40.8083	-73.9618
+MODESTY (south-sider Sloop)	T	40.7221	-73.0958
+Margaret Sanger Clinic	B	40.7382	-73.9939
+Matthew Henson Residence	B	40.8255	-73.9388
+McGraw-Hill Building	B	40.7574	-73.9917
+Metropolitan Life Insurance Company	B	40.7413	-73.9873
+Metropolitan Museum of Art	B	40.7799	-73.9633
+Morris-Jumel Mansion	B	40.8346	-73.9385
+Navesink Light Station	D	40.3965	-73.9858
+New York Amsterdam News Building	B	40.8149	-73.9436
+New York Botanical Gardens	D	40.8618	-73.8773
+New York Life Building	B	40.7427	-73.9854
+New York Public Library	B	40.7535	-73.9826
+New York Public Library and Bryant Park	B	40.7535	-73.9834
+New York Studio School of Drawing, Painting and Sculpture	B	40.7324	-73.9972
+New York Yacht Club	B	40.7557	-73.9816
+Old Merchant's House	B	40.7278	-73.9922
+Old Quaker Meetinghouse	B	40.763	-73.8302
+Palisades Interstate Park	S	40.9511	-73.9263
+Paul Robeson Home	B	40.8339	-73.9391
+Peter Augustus Jay House	B	40.9565	-73.7
+Philipse Manor Hall	B	40.9359	-73.8995
+Philosophy Hall	B	40.8075	-73.9609
+Pierpont Morgan Library	B	40.7491	-73.9813
+Pieter Wyckoff House	B	40.6443	-73.9208
+Playland Amusement Park	D	40.9689	-73.6718
+Plaza Hotel	D	40.7645	-73.9743
+Plymouth Church of the Pilgrims	B	40.6994	-73.9933
+Priscilla (Long Island Sound Oyster Sloop)	T	40.7223	-73.0959
+Pupin Physics Laboratories, Columbia University	B	40.8101	-73.9615
+Quarters A	B	40.7021	-73.9804
+R. H. Macy and Company Store	B	40.751	-73.9893
+Ralph Bunche House	B	40.7064	-73.8369
+Rockefeller Center	B	40.7587	-73.9789
+Rudolph Oyster House	B	40.7224	-73.0957
+Samuel J. Tilden House	B	40.7376	-73.9868
+Schomburg Center for Research in Black Culture	B	40.8145	-73.9411
+Seabright Lawn Tennis and Cricket Club	B	40.3666	-73.9828
+Seventh Regiment Armory	B	40.7672	-73.9654
+Solomon R. Guggenheim Museum	B	40.7831	-73.959
+St. Bartholomew's Church and Community House	B	40.7574	-73.973
+St. George's Episcopal Church	B	40.7344	-73.9851
+St. Patrick's Cathedral	B	40.7586	-73.9763
+Tenement Building at 97 Orchard Street	B	40.7186	-73.9903
+The Frick Collection and Frick Art Reference Library Building	B	40.7712	-73.9671
+The Players	B	40.7376	-73.9867
+Third Judicial District Courthouse	B	40.7347	-73.9991
+Thomas Paine Cottage	B	40.934	-73.7912
+Tiffany and Company Building	B	40.75	-73.9831
+Town Hall	B	40.7562	-73.9843
+Triangle Shirtwaist Factory	B	40.7301	-73.9954
+USS EDSON (DD-946)	T	40.7642	-73.9994
+Union Square	S	40.7359	-73.9902
+United Charities Building Complex	B	40.7396	-73.9863
+University Heights Campus (Bronx Community College of The City University of New York)	D	40.8586	-73.9134
+Will Marion Cook House	B	40.8179	-73.9432
+William Dyckman House	B	40.8675	-73.9228
+William Sydney Mount House	B	40.9076	-73.1375
+Winged Foot Golf Club	D	40.9642	-73.7534
+Woodlawn Cemetery	D	40.8871	-73.8741
+Wyckoff-Bennett Homestead	B	40.6107	-73.951
+68th Avenue-64th Place Historic District	d	40.7058	-73.894
+75th Avenue-61st Street Historic District	d	40.6992	-73.8943
+A. T. Stewart Era Buildings	d	40.7243	-73.6391
+Albemarle-Kenmore Terraces Historic District	d	40.6509	-73.9587
+Alexander Smith Carpet Mills Historic District	d	40.9437	-73.8823
+Allenhurst Residential Historic District	d	40.2385	-73.9997
+Audubon Park Historic District	d	40.8348	-73.9472
+Audubon Terrace Historic District	d	40.8335	-73.9466
+Bay Crest Historic District	d	40.901	-73.4174
+Bay View Houses	d	40.6339	-73.8865
+Bayard Cutting Estate	d	40.7513	-73.1676
+Beachbend	d	40.9034	-73.183
+Beaux Arts Park Historic District	d	40.9006	-73.4082
+Bell Place-Locust Avenue Historic District	d	40.9359	-73.8964
+Bellarose Village Municipal Complex	d	40.7225	-73.7165
+Bethel Christian Avenue Historic District	d	40.9421	-73.1209
+Blydenburgh Park Historic District	d	40.8437	-73.2254
+Boerum Hill Historic District	d	40.6858	-73.9866
+Boston-Secor Houses	d	40.8829	-73.8332
+Boulevard Houses	d	40.6606	-73.8818
+Box Hill Estate	d	40.8899	-73.1766
+Broadway, Flushing Historic District	d	40.7675	-73.8005
+Brooklyn Navy Yard Historic District	d	40.703	-73.9703
+Caroline Church and Cemetery	d	40.947	-73.1123
+Carroll Gardens Historic District	d	40.6802	-73.9887
+Cedarmere, Clayton Estates	d	40.8105	-73.6388
+Central Avenue Historic District	d	40.7032	-73.8897
+Central Harlem North Historic District	d	40.8183	-73.9398
+Central Park West Historic District	d	40.7824	-73.9732
+Central Ridgewood Historic District	d	40.7037	-73.898
+Chinatown and Little Italy Historic District	d	40.7218	-73.9965
+Christ Church	d	40.8725	-73.5276
+Church of Our Lady of Kazan	d	40.8396	-73.6509
+City and Suburban Homes Company's First Avenue Estate Historic District	d	40.7627	-73.9585
+City and Suburban Homes Company's York Avenue Estate and Shively Sanitary Tenements Historic District	d	40.7705	-73.9494
+Clinton Hill Historic District	d	40.6875	-73.9654
+Clinton Hill South Historic District	d	40.6813	-73.9614
+Cobble Hill Historic District	d	40.6914	-73.995
+Cold Spring Harbor Laboratory Historic District	d	40.8618	-73.4678
+Cornelia-Putnam Historic District	d	40.699	-73.9071
+Crown Heights North Historic District	d	40.6789	-73.9417
+Crown Heights North Historic District	d	40.6741	-73.9419
+Cypress Avenue East Historic District	d	40.702	-73.9084
+DUMBO Industrial District	d	40.7036	-73.9875
+Davis Field	d	40.7607	-73.0768
+Delavan Terrace Historic District	d	40.9503	-73.892
+Ditmas Park Historic District	d	40.6392	-73.9605
+Dominican Historic District	d	40.844	-73.9378
+Dorrance Brooks Square Historic District	d	40.8189	-73.9461
+Douglaston Hill Historic District	d	40.7681	-73.7452
+Douglaston Historic District	d	40.7769	-73.7499
+East 73rd Street Historic District	d	40.7708	-73.9609
+East Farm	d	40.9138	-73.154
+East Harlem Historic District	d	40.7974	-73.9393
+East Shore Road Historic District	d	40.8915	-73.4163
+East Williston Village Historic District	d	40.7582	-73.6377
+Eastchester Houses	d	40.8705	-73.8527
+Edenwald Houses	d	40.8862	-73.8454
+Far Rockaway Beach Bungalow Historic District	d	40.5959	-73.758
+Fiorentino Plaza	d	40.6729	-73.8918
+Fire Island Light Station Historic District	d	40.6317	-73.2186
+First African Methodist Episcopal Church: Bethel	d	40.8113	-73.9409
+First Reformed Church of College Point	d	40.7863	-73.849
+Floyd Bennett Field Historic District	d	40.5899	-73.8892
+Foos Benner Ceparano Estate	d	40.9558	-73.094
+Forest-Norman Historic District	d	40.6997	-73.899
+Fort Greene Historic District	d	40.6895	-73.9725
+Fort Greene Historic District	d	40.692	-73.9742
+Fort Independence Historic District	d	40.8819	-73.8961
+Fort Schuyler	d	40.8059	-73.792
+Fort Tilden Historic District	d	40.5655	-73.8928
+Fort Tryon Park and the Cloisters	d	40.8621	-73.9321
+Frank Melville Memorial Park	d	40.9493	-73.1151
+Fresh Pond-Traffic Historic District	d	40.7098	-73.8968
+Fulton Ferry District	d	40.7036	-73.992
+Garment Center Historic District	d	40.7548	-73.9886
+German Evangelical Lutheran St. John's Church	d	40.7112	-73.9427
+Goose Hill Road Historic District	d	40.8781	-73.4509
+Gould, Guggenheim Estate	d	40.8602	-73.6967
+Gramercy Park Historic District	d	40.7378	-73.9858
+Grand Concourse Historic District	d	40.8336	-73.9247
+Greenpoint Historic District	d	40.7293	-73.9554
+Grove-Linden-St. John's Historic District	d	40.7066	-73.9069
+Halcyon Place Historic District	d	40.9449	-73.8964
+Hamilton Heights Historic District	d	40.8234	-73.9481
+Harbor House	d	40.8971	-73.1782
+Harbor Road Historic District	d	40.8597	-73.4613
+Heckscher Park	d	40.8754	-73.4256
+Henderson Place Historic District	d	40.7754	-73.9447
+Houses at 1026-1028 Fifth Ave.	d	40.7799	-73.9613
+Hudson View Gardens	d	40.8531	-73.939
+Hunters Point Historic District	d	40.7472	-73.9465
+Jackson Heights Historic District	d	40.752	-73.8865
+Jacob Riis Park Historic District	d	40.5689	-73.8725
+James W. and Anne Smith Phyfe Estate	d	40.9096	-73.1841
+Jerome Park Reservoir	d	40.8786	-73.8942
+Jones Beach State Park, Causeway and Parkway System	d	40.643	-73.5297
+Jumel Terrace Historic District	d	40.8351	-73.939
+Kate Annette Wetherill Estate	d	40.8927	-73.1685
+Kent Manor	d	40.7088	-73.8373
+Land of Clover	d	40.9141	-73.1856
+Lawrence Park Historic District	d	40.9422	-73.8327
+Lefferts Manor Historic District	d	40.6585	-73.9558
+Long Island Motor Parkway	d	40.7381	-73.7574
+Long Island National Cemetery	d	40.7585	-73.3975
+Lower East Side Historic District	d	40.7179	-73.9882
+Lower East Side Historic District	d	40.714	-73.9828
+Main Street Historic District	d	40.8717	-73.4554
+Main Street Historic District	d	40.7979	-73.6488
+Mamaroneck Methodist Church	d	40.9514	-73.7295
+Manhattan Avenue, West 120th, 123rd Streets Historic District	d	40.8093	-73.9546
+Manhattanville Houses	d	40.8172	-73.9552
+Maple Grove Cemetery	d	40.7093	-73.8245
+Marcus Garvey Park	d	40.8048	-73.9438
+Metro North Plaza	d	40.7873	-73.9431
+Metropolitan Life Home Office Complex	d	40.7414	-73.9868
+Mills Pond District	d	40.902	-73.1491
+Mitchel Air Base and Flight Line	d	40.7295	-73.5968
+Morris High School Historic District	d	40.8276	-73.9035
+Mott Haven Historic District	d	40.811	-73.9262
+Mount Morris Park Historic District	d	40.8053	-73.946
+Mount Morris Park Historic District	d	40.8049	-73.947
+Murray Hill Historic District	d	40.7487	-73.9794
+Murray Hill Historic District	d	40.7511	-73.9768
+Navesink Military Reservation	d	40.3883	-73.9882
+North Main and West Water Commercial Historic District	d	40.8004	-73.9711
+Northport Veterans Administration Hospital Historic District	d	40.8991	-73.3128
+Old Field Club and Farm	d	40.946	-73.1415
+Old St. Patrick's Cathedral Complex	d	40.7236	-73.9953
+Old Town Green Historic District	d	40.8752	-73.4141
+Old Town Hall Historic District	d	40.8716	-73.4234
+Old Westbury Gardens, Phipps, John S., Estate	d	40.7763	-73.5945
+Paddy’s Market Historic District	d	40.7555	-73.9944
+Paramount Studios Complex	d	40.757	-73.9243
+Park Avenue Historic District	d	40.7843	-73.9554
+Park Slope Historic District	d	40.6723	-73.9755
+Parkway Village	d	40.7195	-73.8115
+Point O’Woods Historic District	d	40.6532	-73.1309
+Pomander Walk District	d	40.7939	-73.9731
+Port Jefferson Village Historic District	d	40.9478	-73.0654
+Pratt Institute Historic District	d	40.6913	-73.9636
+Prospect Heights Historic District	d	40.6796	-73.9715
+Prospect Heights Historic District	d	40.678	-73.9684
+Prospect Lefferts Gardens Historic District	d	40.6617	-73.9545
+Prospect Park	d	40.6635	-73.9705
+Prospect Park South Historic District	d	40.6465	-73.9661
+Quaker Ridge Golf Club	d	40.9696	-73.7632
+RIdgewood Reservoir	d	40.6892	-73.8866
+Residences at 5-15 West 54th Street	d	40.7618	-73.976
+Richmond Hill Historic District	d	40.7028	-73.8356
+Ridgewood Fresh Pond Road-Myrtle Avenue Historic District	d	40.7049	-73.8996
+Riverside Drive-West 80th-81st Streets Historic District	d	40.7912	-73.9819
+Riverside-West 105th Street Historic District	d	40.8014	-73.97
+Rochelle Park, Rochelle Heights Historic District	d	40.9263	-73.7788
+Rockwood Chocolate Factory Historic District	d	40.6964	-73.968
+Roslyn Village Historic District	d	40.7972	-73.6477
+Row Houses at 854-858 West End Avenue and 254 West 102nd Street	d	40.7988	-73.9702
+Rowhouses at 322-344 East 69th Street	d	40.7657	-73.9624
+Saint James District	d	40.8848	-73.161
+Saint Mark's Historic District	d	40.7302	-73.9878
+Schmidlapp-Humes Estate Historic District	d	40.8763	-73.5693
+Seneca Avenue East Historic District	d	40.6999	-73.9014
+Seneca-Onderdonk-Woodward Historic District	d	40.703	-73.9042
+Shore Cottage	d	40.8943	-73.1726
+Shore Road Historic District	d	40.8733	-73.4628
+Sisters of St. Dominic Motherhouse Complex	d	40.705	-73.4035
+Sisters of St. Joseph Motherhouse, Brentwood	d	40.7733	-73.2413
+Sniffen Court Historic District	d	40.7477	-73.9774
+St. Mark's Historic District	d	40.7308	-73.9879
+St. Nicholas Historic District	d	40.8183	-73.9433
+St. Stephen’s Mission Church Complex	d	40.9004	-73.8636
+State Street Houses	d	40.6888	-73.9874
+Stockholm-DeKalb-Hart Historic District	d	40.709	-73.9139
+Stuyvesant Gardens I	d	40.6878	-73.9344
+Stuyvesant Heights Historic District	d	40.6815	-73.9356
+Stuyvesant Heights Historic District	d	40.6809	-73.939
+Stuyvesant Square Historic District	d	40.734	-73.9847
+Sugar Hill Historic District	d	40.8281	-73.9427
+Sunnyside Gardens Historic District	d	40.7479	-73.9153
+Sutton Place Historic District	d	40.7578	-73.9654
+Thatch Meadow Farm	d	40.9073	-73.1623
+The Bowery Historic District	d	40.7234	-73.9928
+Timothy Knapp House and Milton Cemetery	d	40.9649	-73.6862
+Treadwell Farm Historic District	d	40.7629	-73.9644
+Tudor City Historic District	d	40.749	-73.971
+Turtle Bay Gardens Historic District	d	40.7544	-73.9699
+Two Bridges Historic District	d	40.7121	-73.9956
+United Stated Merchant Marine Academy	d	40.8119	-73.7623
+Upper Closter-Alpine Historic District	d	40.9495	-73.9269
+Upper East Side Historic District	d	40.7712	-73.964
+Upper East Side Historic District	d	40.7689	-73.9635
+Valley Road Historic District	d	40.7742	-73.7035
+Village of Branch Historic District	d	40.8662	-73.1837
+Wallabout Historic District	d	40.6967	-73.9687
+Wallabout Industrial Historic District	d	40.6989	-73.9648
+Water Witch Club Historic District	d	40.4013	-73.9973
+West 114th Street Historic District	d	40.8025	-73.9548
+West 147th, 149th Streets Historic District	d	40.8243	-73.9393
+West 67th Street Artists' Colony Historic District	d	40.7662	-73.97
+West 73rd-74th Street Historic District	d	40.7779	-73.9769
+West 76th Street Historic District	d	40.7793	-73.9756
+West Harlem Historic District	d	40.827	-73.9508
+William J. Ryan Estate	d	40.9027	-73.1878
+William Ulmer Brewery Complex	d	40.6994	-73.9365
+Williamsbridge Oval Park	d	40.8778	-73.8779
+Williamsburg Houses	d	40.71	-73.9442
+Willoughby-Suydam Historic District	d	40.706	-73.9202
+Winged Foot Golf Club	d	40.9622	-73.7536
+Woodbine-Palmetto-Gates Historic District	d	40.7069	-73.9039
+Woodcrest	d	40.9006	-73.1821
+Wyandanch Club Historic District	d	40.853	-73.2241
+110th Street, Cathedral Parkway Subway Station (IRT)	t	40.804	-73.9665
+116th Street, Columbia University Subway Station (IRT)	t	40.8079	-73.964
+145th Street Subway Station (IRT)	t	40.8204	-73.9363
+14th Street-Union Square Subway Station (IRT; Dual System BMT)	t	40.7355	-73.9907
+15th Street, Prospect Park Subway Station (IND)	t	40.6602	-73.9799
+168th Street Subway Station (IRT)	t	40.8408	-73.9401
+1698 Bergen St.	b	40.6746	-73.9261
+181st Street Subway Station (IND)	t	40.8518	-73.938
+181st Street Subway Station (IRT)	t	40.8496	-73.9337
+190th Street Subway Station (IND)	t	40.8589	-73.9344
+1964-1965 New York World's Fair Carousel	t	40.7433	-73.8493
+1964-1965 New York World's Fair New York State Pavilion	b	40.8374	-73.8408
+207th Street Yard, Signal Service Building and Tower B	t	40.8684	-73.9131
+240 Central Park South	b	40.7693	-73.9808
+242nd Street, Van Cortlandt Park Station (IRT)	t	40.889	-73.8984
+28th Police Precinct Station House	b	40.7907	-73.9461
+28th Street Subway Station (IRT)	t	40.7433	-73.9841
+32nd Police Precinct Station House Complex	b	40.8296	-73.9448
+33rd Street Subway Station (IRT)	t	40.7482	-73.9817
+45th Road, Court House Square Station (Dual System IRT)	t	40.7464	-73.9455
+48th Police Precinct Station	b	40.8471	-73.8974
+4th Avenue Station (IND)	t	40.6703	-73.9895
+52nd Police Precinct Station House and Stable	b	40.8692	-73.8791
+59th Street, Columbus Circle Subway Station (IRT)	t	40.7681	-73.982
+69th Street Transfer Bridge	t	40.7791	-73.9902
+72nd Street Subway Station (IRT)	t	40.7786	-73.982
+75th Police Precinct Station House	b	40.6749	-73.8922
+79th Street Subway Station (IRT)	t	40.7839	-73.98
+83rd Precinct Police Station and Stable	b	40.7016	-73.9231
+86th Street Subway Station (Dual System IRT)	t	40.7796	-73.9557
+9th Avenue Station (Dual System BRT)	t	40.6464	-73.9944
+A. Conger Goodyear House	b	40.8012	-73.5895
+A. P. W. Kennan House	b	40.903	-73.4107
+Abigail Adams Smith Museum	b	40.7605	-73.9598
+Abraham A. Haring House	b	40.9973	-73.9319
+Abram Demaree House	b	40.9764	-73.981
+Actors Temple	b	40.7613	-73.989
+Adam-Derby House	b	40.8675	-73.5341
+Adelaide L. T. Douglas House	b	40.7493	-73.9795
+African Cemetery	s	40.9762	-73.703
+Albert E. and Emily Wilson House	b	40.9547	-73.7292
+Alcoa Edgewater Works	b	40.8204	-73.9792
+Allen-Beville House	b	40.7728	-73.7504
+Almeron and Olive Smith House	b	40.8066	-73.7028
+Alwyn Court Apartments	b	40.766	-73.9795
+American Fine Arts Society	b	40.766	-73.9806
+American Museum of Natural History	b	40.7817	-73.9744
+American Radiator Building	b	40.7529	-73.9839
+Andrews United Methodist Church	b	40.6854	-73.8768
+Ansche Chesed Synagogue	b	40.8019	-73.953
+Ansonia Hotel	b	40.78	-73.982
+Apartment Buildings at 131-135 East 66th Street and 130-134 East 67th Street	b	40.7666	-73.964
+Apartment at 1261 Madison Avenue	b	40.7835	-73.9564
+Apollo Theater	b	40.8102	-73.9497
+Appellate Division Courthouse of New York State	b	40.7422	-73.9866
+Apthorp Apartments	b	40.7839	-73.9808
+Archibald Gracie Mansion	b	40.7763	-73.9429
+Asbury Park Convention Hall	b	40.2229	-73.9985
+Association Residence Nursing Home	b	40.7987	-73.9666
+Association of the Bar of the City of New York	b	40.7552	-73.982
+Astor Place Subway Station (IRT)	t	40.73	-73.9914
+Astoria Center of Israel	b	40.7713	-73.9238
+Astral Apartments	b	40.7318	-73.9575
+Atlantic Avenue Control House	b	40.6846	-73.978
+Atlantic Avenue Subway Station (IRT and BMT)	t	40.6847	-73.978
+Atlantic Avenue Tunnel	t	40.6918	-73.9996
+Austin, Nichols and Company Warehouse	b	40.7187	-73.9646
+Avenue U Station (Dual System BRT)	t	40.5975	-73.9791
+B and B Carousel	t	40.5731	-73.9832
+B. Ketchum House	b	40.8993	-73.2972
+BINGHAMTON (ferryboat)	t	40.8195	-73.9753
+Babylon Town Hall	b	40.6976	-73.3262
+Bailey House	b	40.8272	-73.942
+Baker, George F., Jr. and Sr., Houses	b	40.785	-73.9538
+Bald Hill Schoolhouse	b	40.8353	-73.0423
+Bank of the Metropolis	b	40.7368	-73.9911
+Baptist Temple	b	40.6866	-73.9802
+Barbara Rutherford Hatch House	b	40.7645	-73.9655
+Barkin House	b	40.5868	-73.6615
+Bay Parkway Station (Dual System BRT)	t	40.6019	-73.9939
+Bay Shore Hose Company No. 1 Firehouse	b	40.7249	-73.2457
+Bay Shore Methodist Episcopal Church	b	40.7235	-73.2454
+Bayard Rustin Residence	b	40.7488	-73.9975
+Bayles Shipyard	b	40.9483	-73.0676
+Beacon Theater and Hotel	b	40.7805	-73.9807
+Beauclaire-Vreeland House	b	40.9236	-73.9932
+Belnord Apartments	b	40.7883	-73.9756
+Benevolent and Protective Order of Elks, Lodge Number 878	b	40.7369	-73.8812
+Benjamin Moore Estate	b	40.8395	-73.5377
+Benjamin P. Westervelt House	b	40.9427	-73.9571
+Beth El Jewish Center of Flatbush	b	40.6031	-73.959
+Beth Hamedrash Hagodol Synagogue	b	40.717	-73.9878
+Beth Olam Cemetery	s	40.691	-73.8809
+Bethel AME Church and Manse	b	40.878	-73.418
+Beverley Road Subway Station (BRT pre-Dual System)	t	40.6444	-73.9644
+Bialystoker Synagogue	b	40.7156	-73.9831
+Biltmore Theater	b	40.7603	-73.9868
+Bird Homestead	b	40.9616	-73.6888
+Blackledge-Gair House	b	40.9419	-73.9675
+Blackledge-Kearney	b	40.9469	-73.9244
+Blackwell House	b	40.7605	-73.951
+Blanch-Haring House	b	40.9909	-73.9753
+Blauvelt House	b	40.9926	-73.9659
+Bleecker Street Subway Station (IRT)	t	40.7266	-73.9947
+Boathouse on the Lullwater of the Lake in Prospect Park	b	40.661	-73.965
+Bogert House	b	40.9621	-73.9605
+Bohemian Hall and Park	b	40.773	-73.916
+Bolton Priory	b	40.8869	-73.7953
+Borough Hall Subway Station (IRT)	t	40.6924	-73.9904
+Boston Road Plaza	b	40.862	-73.8659
+Bouwerie Lane Theater	b	40.7257	-73.986
+Bowery Savings Bank	b	40.7189	-73.9951
+Bowes House	b	40.9006	-73.4239
+Boy's High School	b	40.6846	-73.9478
+Brewster House	b	40.9453	-73.1025
+Bronx Borough Courthouse	b	40.8229	-73.91
+Bronx Central Annex-U.S. Post Office	b	40.819	-73.9266
+Bronx County Courthouse	b	40.8263	-73.9239
+Bronxville Womens' Club	b	40.9435	-73.8261
+Brooklyn Academy of Music	b	40.6866	-73.9777
+Brooklyn Borough Hall	b	40.6929	-73.9903
+Brooklyn Gardens Apartments (Navy Yard)	b	40.6946	-73.9727
+Brooklyn Museum	b	40.6706	-73.9639
+Brooklyn Public Library, Central Building	b	40.6723	-73.9682
+Brooklyn Trust Company Building	b	40.6966	-73.9916
+Brooks and Hewitt Halls	b	40.8086	-73.9646
+Brush Farmstead	b	40.8668	-73.3751
+Building at 133 East 80th Street	b	40.7779	-73.9581
+Building at 210 East 68th Street	b	40.767	-73.9624
+Building at 240 Broadway	b	40.7088	-73.96
+Building at 304 Park Avenue South	b	40.7402	-73.9869
+Building at 315, 325 West 36th Street	b	40.7542	-73.9937
+Building at 376, 380 Lafayette Street	b	40.7273	-73.9943
+Building at 390 Ocean Avenue	b	40.6738	-73.4708
+Building at 45 East 66th Street	b	40.7681	-73.9677
+Building at 821 Broadway	b	40.7335	-73.9914
+Buildings at 375-379 Flatbush Avenue and 185-187 Sterling Place	b	40.6767	-73.9716
+By-the-Harbor	b	40.8922	-73.1803
+C. A. O'Donohue House	b	40.8997	-73.4236
+C. Rieger's Sons Factory	b	40.8144	-73.9166
+Caleb Hyatt House	b	40.9817	-73.7999
+Calvary Methodist Episcopal Church	b	40.8119	-73.9468
+Campanile Judson Memorial Church and Judson Hall	b	40.7307	-73.9971
+Candler Building	b	40.7563	-73.9879
+Capt. Thomas Blanch House	b	40.9942	-73.9648
+Carll House	b	40.8728	-73.4283
+Carll House	b	40.8123	-73.3413
+Carll S. Burr Mansion	b	40.8513	-73.2959
+Carll, Jr. Burr House	b	40.8513	-73.3013
+Carrington House	b	40.6646	-73.0774
+Casa Amadeo, antigua Casa Hernandez	b	40.8192	-73.9017
+Casa Italina	b	40.8075	-73.9603
+Casita Rincón Criollo	b	40.8205	-73.912
+Central Hall	b	40.8484	-73.6478
+Central IND Substation	t	40.7623	-73.9808
+Central Savings Bank	b	40.7797	-73.9811
+Century Association Building	b	40.7545	-73.9807
+Century Building	b	40.7372	-73.9898
+Cerny's Bakery	b	40.7714	-73.1086
+Chanin Building	b	40.7513	-73.9751
+Chapel of the Good Shepherd	b	40.7619	-73.9501
+Chapel of the Intercession Complex and Trinity Cemetery	b	40.8326	-73.9472
+Charles Geoghegan House	b	40.9022	-73.4227
+Charles Homer Davis House	b	40.8936	-73.4545
+Charles M. Weeks House	b	40.8794	-73.4189
+Charles Van Iderstine Mansion	b	40.9038	-73.3629
+Charles Woodhull House	b	40.8746	-73.4176
+Charlie Parker Residence	b	40.7267	-73.9801
+Cherry Grove Community House and Theatre	b	40.6621	-73.09
+Chevra Linas Hazedek Synagogue of Harlem and the Bronx	b	40.8267	-73.8771
+Chevra Torah Anshei Radishkowitz	b	40.6671	-73.9137
+Chichester's Inn	b	40.8199	-73.4248
+Child Welfare Association of Mamaroneck	b	40.9511	-73.7374
+Christ Building	b	40.8513	-73.6491
+Christ Church Complex	b	40.8991	-73.9064
+Christ Evangelical English Lutheran Church	b	40.6922	-73.9287
+Christie-Parsels House	b	40.932	-73.9716
+Christodora House	b	40.7264	-73.9801
+Church Missions House	b	40.7394	-73.9867
+Church of Notre Dame and Rectory	b	40.805	-73.9603
+Church of St. Edward the Martyr	b	40.7957	-73.9492
+Church of St. Ignatius Loyola Complex	b	40.7795	-73.9589
+Church of St. Mary the Virgin Complex	b	40.7583	-73.9836
+Church of St. Paul the Apostle	b	40.7698	-73.9848
+Church of the Holy Apostles	b	40.7493	-73.9987
+Church of the Holy Communion	b	40.9956	-73.9605
+Church of the Holy Communion and Buildings	b	40.7411	-73.9939
+Church of the Holy Innocents	b	40.6442	-73.9625
+Church of the Immaculate Conception and Clergy Houses	b	40.7397	-73.9833
+Church of the Incarnation and Parish House	b	40.7486	-73.9821
+Church of the Madonna	b	40.8603	-73.9786
+Church of the Presidents	b	40.2628	-73.9903
+Church of the Resurrection	b	40.8823	-73.8296
+Church of the Transfiguration	b	40.7147	-73.9987
+Church of the Transfiguration and Rectory	b	40.7455	-73.9869
+City Hospital	b	40.753	-73.9583
+Civic Club	b	40.7449	-73.9758
+Civil War Drill Hall and Armory	b	40.8563	-73.9975
+Clapham, Stern House	b	40.821	-73.6465
+Claremont Stables	b	40.7895	-73.9729
+Clifton	b	40.8123	-73.647
+Cobble Villa	b	40.5926	-73.6731
+Cock, Cornelius House	b	40.8742	-73.5878
+Cold Spring Harbor Beach Club	b	40.8783	-73.4696
+Cold Spring Harbor Fire District Hook and Ladder Company Building	b	40.8695	-73.4605
+Cold Spring Harbor Library	b	40.8723	-73.4607
+Cole-Allaire House	b	40.8625	-73.9934
+College of the City of New York	b	40.8209	-73.949
+Colony Arcade Building	b	40.7524	-73.9852
+Coltrane House	b	40.7993	-73.267
+Columbus Monument	o	40.7681	-73.9819
+Commack Methodist Church and Cemetery	b	40.8448	-73.2929
+Concourse Yard Entry Buildings	t	40.8762	-73.8888
+Concourse Yard Substation	t	40.875	-73.8889
+Coney Island Fire Station Pumping Station	b	40.5787	-73.9915
+Coney Island Yard Electric Motor Repair Shop	t	40.5898	-73.9748
+Coney Island Yard Gatehouse	t	40.5895	-73.9745
+Congregation B'nai Jeshurun Synagogue and Community House	b	40.7902	-73.976
+Congregation Beth Abraham	b	40.6542	-73.9422
+Congregation Chevra Linath Hazedeck	b	40.6428	-73.9839
+Congregation Ohab Zedek	b	40.7924	-73.9691
+Congregation Shaare Zedek of Harlem	b	40.8028	-73.9467
+Congregation Tifereth Israel	b	40.6631	-73.9817
+Congregation Tifereth Israel	b	40.7423	-73.853
+Congregational Church of Patchogue	b	40.766	-73.0127
+Congregational Church of the Evangel	b	40.6592	-73.9565
+Conrad Voelcker House	b	40.7647	-73.8162
+Control House on 72nd Street	b	40.7785	-73.9821
+Cooper Avenue Row Historic District	b	40.6982	-73.8905
+Copcutt,John,Mansion	b	40.9355	-73.892
+Cornelius Van Wyck House	b	40.7732	-73.7528
+Cornell Farmhouse	b	40.7485	-73.7201
+Cornell, Van Nostrand House	b	40.7594	-73.687
+Corsi Houses	b	40.7971	-73.9368
+Croton Aqueduct Gate House	b	40.8184	-73.9514
+Crotona Play Center	b	40.84	-73.8978
+Crowell House	b	40.8391	-73.6481
+Cuyler Presbyterian Church	b	40.6866	-73.9865
+Cyclone Roller Coaster	t	40.575	-73.9786
+Cypress Hills National Cemetery	s	40.692	-73.8804
+Daniel Demarest House	b	40.9483	-73.9903
+Daniel LeRoy House	b	40.7288	-73.9886
+Daniel Smith House	b	40.8871	-73.4249
+Davenport House	b	40.9016	-73.7709
+David & Cornelius Van Horn House	b	40.977	-73.9801
+David Conklin House	b	40.8653	-73.4234
+DeLamar Mansion	b	40.7497	-73.9814
+Decker Building	b	40.7368	-73.991
+Delamater-Bevin Mansion	b	40.9347	-73.3781
+Delta Psi, Alpha Chapter	b	40.8086	-73.966
+Demarest Railroad Depot	b	40.9587	-73.963
+Demarest-Atwood House	b	40.9374	-73.9698
+Demarest-Lyle House	b	40.925	-73.9699
+Demott-Westervelt House	b	40.8835	-73.9773
+Denison-White Mansion	b	40.8173	-73.9
+Denton Homestead	b	40.6425	-73.6628
+Derick Banta House	b	40.9417	-73.9939
+Devinne Press Building	b	40.7279	-73.9928
+Dollar Savings Bank	b	40.8171	-73.9185
+Dollar Savings Bank	b	40.8631	-73.8961
+Dorilton	b	40.7781	-73.9816
+Dove, Arthur, Torr, Helen, Cottage	b	40.8879	-73.3721
+Dowden Tannery	b	40.8379	-73.4489
+DuPont-Guest Estate	b	40.81	-73.6143
+Duke Residence	b	40.7788	-73.9622
+Dunbar Apartments	b	40.8252	-73.9385
+Dyckman Street Subway Station (IRT)	t	40.8608	-73.9256
+E. Robert Moore Houses	b	40.8129	-73.91
+Earl Hall	b	40.8086	-73.9627
+East 152nd Street-Courtlandt Avenue Houses	b	40.8183	-73.9178
+East 78th Street Houses	b	40.774	-73.9586
+East 80th Street Houses	b	40.7667	-73.9595
+East Midwood Jewish Center	b	40.6225	-73.9552
+Eastern Parkway	t	40.6712	-73.9686
+Eastman Cottage	b	40.8027	-73.6541
+Eatons Neck Light	b	40.9546	-73.3959
+Ed Sullivan Theater	b	40.7637	-73.9831
+Edgehill Church of Spuyten Duyvil	b	40.88	-73.9198
+Edgewater Borough Hall	b	40.8273	-73.9736
+Edgewater Public Library	b	40.8318	-73.9739
+Edgewood House	b	40.8948	-73.8198
+Edward H. Swan House	b	40.8773	-73.503
+Edward Mooney House	b	40.7146	-73.9975
+Eighth Avenue (14th Regiment) Armory	b	40.6628	-73.9829
+Eighth Regiment Armory	b	40.8687	-73.8981
+Eleazer Hart House	b	40.9413	-73.8407
+Eleventh Street Methodist Episcopal Church	b	40.7299	-73.9794
+Eliphas Buffett House	b	40.8378	-73.4436
+Elmendorf Reformed Church	b	40.8037	-73.9379
+Elmhurst Avenue Subway Station (IND)	t	40.7425	-73.8817
+Elmwood	b	40.8668	-73.4945
+Emmanuel Baptist Church	b	40.6882	-73.9692
+Engineering Societies' Building and Engineers' Club	b	40.7525	-73.9839
+English Evangelical Lutheran Church of the Reformation	b	40.6807	-73.8893
+Erasmus Hall Academy	b	40.6495	-73.9573
+Ethan Flagg House, Blessed Sacrament Monastery	b	40.9405	-73.8923
+Evergreens Cemetery	s	40.69	-73.8991
+Execution Rocks Light Station	t	40.8781	-73.7376
+Ezra Carll Homestead	b	40.8278	-73.3961
+Father Francis D. Duffy Statue and Duffy Square	o	40.7591	-73.985
+Federal Building and Post Office	b	40.6957	-73.9896
+Felix M. Warburg Mansion	b	40.7854	-73.957
+Ferdon House	b	40.9885	-73.9419
+Feuchtwanger Stable	b	40.6928	-73.9723
+Film Center Building	b	40.7599	-73.9912
+Fire Hook and Ladder Company No. 14	b	40.8064	-73.9378
+Fire Island Light Station	t	40.6321	-73.2185
+Firehouse, Engine Company 33	b	40.727	-73.9926
+Firemen's Hall	b	40.7858	-73.8452
+First Battery Armory	b	40.773	-73.9808
+First Congregational Church of Bay Shore	b	40.726	-73.2456
+First Congregational Church of New Village	b	40.8597	-73.1098
+First Houses	b	40.7237	-73.9856
+First Hungarian Reformed Church	b	40.7661	-73.9584
+First National Bank of Port Jefferson	b	40.9453	-73.0678
+First Presbyterian Church of Newtown	b	40.7376	-73.8767
+First Presbyterian Church of Oyster Bay	b	40.8718	-73.5287
+First Reformed Church	b	40.7025	-73.8017
+First Romanian, American Congregation Synagogue	b	40.7201	-73.9888
+First Shearith Israel Graveyard	s	40.7128	-73.9984
+First United Methodist Church	b	40.9184	-73.8294
+Flatbush Dutch Reformed Church Complex	b	40.6501	-73.9587
+Flatbush Town Hall	b	40.649	-73.9568
+Flatlands Dutch Reformed Church	b	40.6241	-73.9364
+Flushing Armory	b	40.7632	-73.8289
+Flushing High School	b	40.7651	-73.8271
+Flushing Town Hall	b	40.7639	-73.83
+Fonthill Castle and the Administration Building of the College of Mount St. Vincent	b	40.9141	-73.9093
+Ford Motor Company Edgewater Assembly Plant	b	40.8096	-73.9859
+Forest Park Carousel	t	40.7009	-73.8582
+Former Police Headquarters Building	b	40.7201	-73.9984
+Fort Golgotha and the Old Burial Hill Cemetery	s	40.8716	-73.4234
+Fort Hancock, U.S. Life Saving Station	b	40.4266	-73.9843
+Fort Hill Estate	b	40.9187	-73.4885
+Fort Totten Officers' Club	b	40.7922	-73.7776
+Fort Washington Avenue Armory	b	40.8421	-73.9414
+Fort Washington Presbyterian Church	b	40.8474	-73.9376
+Fourteenth Ward Industrial School	b	40.7236	-73.9943
+Frank W. Smith House	b	40.6763	-73.4113
+Franklin Square National Bank	b	40.707	-73.6747
+Fred F. French Building	b	40.7556	-73.9793
+Frederick and Annie Wagner Residence and St. Patrick's Roman Catholic Church	b	40.8543	-73.2043
+Free Synagogue of Flushing	b	40.7592	-73.8274
+Friends Meetinghouse and School	b	40.6899	-73.9895
+Fulton Park Plaza	b	40.6799	-73.9297
+Gage and Tollner Restaurant	b	40.6913	-73.9877
+Gamecock Cottage	b	40.928	-73.1468
+Garret J. Durie House	b	40.9667	-73.9828
+Garret Lydecker House	b	40.8857	-73.9776
+Garret Zabriskie House	b	40.9554	-73.9899
+Gaylord White Houses	b	40.7898	-73.944
+General Electric Building	b	40.7573	-73.9767
+General Grant National Memorial	b	40.8134	-73.9631
+General Society of Mechanics and Tradesmen	b	40.755	-73.9806
+George McKesson Brown Estate, Coindre Hall	b	40.8955	-73.4364
+George Sumner Kellogg House	b	40.6507	-73.6086
+George Underhill House	b	40.8961	-73.5773
+George W. Denton House	b	40.8045	-73.655
+George Washington Hotel	b	40.7398	-73.9843
+German Evangelical Lutheran Church of St. Mark	b	40.7271	-73.987
+Germania Life Insurance Company Building	b	40.7366	-73.9887
+Gertrude Rhinelander Waldo Mansion	b	40.7715	-73.9655
+Gilsey Hotel	b	40.746	-73.9883
+Gilsey Mansion	b	40.8943	-73.4347
+Giuseppe Verdi Monument	o	40.7792	-73.9815
+Glen Cove Post Office	b	40.8659	-73.6291
+Gouverneur Hospital	b	40.7109	-73.9843
+Grace Church Complex	b	40.6671	-73.4588
+Grace Episcopal Church	b	40.841	-73.784
+Grace Episcopal Church Complex	b	40.7041	-73.8017
+Grace and Thomaston Buildings	b	40.7877	-73.7274
+Granada Towers	b	40.5882	-73.6606
+Grand Central Terminal	t	40.7499	-73.9775
+Grand Hotel	b	40.7473	-73.9882
+Great Captain Island Lighthouse	b	40.9825	-73.6236
+Grecian Shelter	t	40.6536	-73.967
+Greenacre Park	s	40.7563	-73.9693
+Greenridge, Arthur Williams House	b	40.8167	-73.6298
+Greenwich Savings Bank	b	40.7514	-73.9872
+Greenwood Baptist Church	b	40.6691	-73.9802
+Gregory Primary School	b	40.3102	-73.9959
+Hadden, Margolis House	b	40.9738	-73.737
+Hall of Fame Complex	b	40.8588	-73.914
+Halliock Inn	b	40.8558	-73.18
+Halsey Estate, Tallwood	b	40.826	-73.4312
+Hanson Place Seventh Day Adventist Church	b	40.6852	-73.9741
+Hardenburgh Avenue Bridge	t	40.9568	-73.9629
+Haring-Auryanson House	b	40.9715	-73.9478
+Haring-Corning House	b	40.9995	-73.9295
+Haring-Vervalen House	b	40.9967	-73.9625
+Harlem African Burial Ground	s	40.8033	-73.9317
+Harlem Courthouse	b	40.8011	-73.9386
+Harlem Fire Watchtower	t	40.8041	-73.9436
+Harlem River Houses	b	40.8261	-73.9362
+Harlem Savings Bank	b	40.8037	-73.9386
+Harold Hess Lustron House	b	40.9709	-73.9668
+Harry E. Donnell House	b	40.9339	-73.3887
+Harry Wood House	b	40.8746	-73.4403
+Harvard Club of New York City	b	40.7552	-73.981
+Hastings Prototype House	b	40.9846	-73.8709
+Hauppauge Methodist Episcopal Church	b	40.8265	-73.2047
+Haviland, Davison Grist Mill	b	40.6465	-73.6632
+Hawkins Homestead	b	40.9292	-73.1381
+Heitz Place Courthouse	b	40.769	-73.5208
+Hempstead Town hall	b	40.7061	-73.6215
+Hendrick I. Lott House	b	40.6103	-73.9323
+Henry F. Spaulding Coachman's House	b	40.8982	-73.9109
+Henry Naugle House	b	40.9735	-73.9401
+Henry Smith Farmstead	b	40.8509	-73.3796
+Henry Townsend House	b	40.926	-73.4364
+Henry Williams House	b	40.8787	-73.4351
+Henry Zabriskie House	b	40.957	-73.9844
+Hertlein and Schlatter Silk Trimmings Factory	b	40.8142	-73.916
+Hewlett House	b	40.837	-73.4529
+Hicks Lumber Company Store	b	40.8005	-73.6497
+High Bridge Aqueduct and Water Tower	t	40.8423	-73.9304
+High Pumping Station	b	40.8785	-73.8863
+Holy Cross African Orthodox Pro-Cathedral	b	40.8105	-73.9448
+Holy Trinity Church, St. Christopher House and Parsonage	b	40.7782	-73.9494
+Holyrood Protestant Episcopal Church	b	40.8494	-73.9384
+Horatio Gates Onderdonk House	b	40.7941	-73.6919
+Hotel Albert	b	40.7349	-73.9928
+Hotel Chelsea	b	40.7431	-73.9937
+Hotel Gerard	b	40.7634	-73.9923
+Hotel Martinique	b	40.7484	-73.9877
+Hotel Theresa	b	40.8087	-73.949
+House at 103 Roslyn Avenue	b	40.8475	-73.645
+House at 112 Sea Cliff Avenue	b	40.8498	-73.6406
+House at 115 Central Avenue	b	40.8472	-73.6477
+House at 137 Prospect Avenue	b	40.8485	-73.6502
+House at 146 East 38th St.	b	40.7499	-73.9774
+House at 17 West 16th Street	b	40.7377	-73.9935
+House at 173 Sixteenth Avenue	b	40.8475	-73.6522
+House at 175 Belden Street	b	40.8381	-73.7822
+House at 176 Prospect Avenue	b	40.8486	-73.6505
+House at 18 Seventeenth Avenue	b	40.7481	-73.6489
+House at 19 Locust Place	b	40.844	-73.6506
+House at 195 Prospect Avenue	b	40.8469	-73.6507
+House at 199 Prospect Avenue	b	40.8469	-73.6507
+House at 20 West 16th St.	b	40.7377	-73.9941
+House at 200 Bay Avenue	b	40.9001	-73.4194
+House at 203 East 29 Street	b	40.7425	-73.9798
+House at 207 Carpenter Avenue	b	40.8491	-73.6414
+House at 226 West Penn Street	b	40.5873	-73.6709
+House at 240 Sea Cliff Avenue	b	40.7499	-73.6476
+House at 244 Park Avenue	b	40.8798	-73.4175
+House at 251 Rocklyn Avenue	b	40.654	-73.6649
+House at 285 Glen Avenue	b	40.8466	-73.6469
+House at 285 Sea Cliff Avenue	b	40.8488	-73.6467
+House at 290 Eighth Avenue	b	40.8505	-73.6475
+House at 332 Franklin Avenue	b	40.8451	-73.6505
+House at 362 Sea Cliff Avenue	b	40.8496	-73.6499
+House at 37 East 4th Street	b	40.7276	-73.9919
+House at 378 Glen Avenue	b	40.8456	-73.6507
+House at 474 Ocean Avenue	b	40.6561	-73.658
+House at 49 East 80th Street	b	40.779	-73.9607
+House at 51 Market St.	b	40.7119	-73.9945
+House at 52 Eighteenth Avenue	b	40.8469	-73.65
+House at 52 Frost Mill Road	b	40.8855	-73.5604
+House at 58 Eighteenth Avenue	b	40.8469	-73.65
+House at 65 Twentieth Avenue	b	40.8459	-73.6521
+House at 73 Grove Street	b	40.6651	-73.6668
+House at 9 Locust Place	b	40.8445	-73.651
+Houses at 120 and 122 East 92nd Street	b	40.7834	-73.9538
+Houses at 146, 156 East 89th Street	b	40.7811	-73.9536
+Houses at 208-218 East 78th Street	b	40.7731	-73.9574
+Houses at 311 and 313 East 58th Street	b	40.7597	-73.9644
+Houses at 326, 328 and 330 East 18th Street	b	40.7341	-73.9821
+Houses at 647, 651-53 Fifth Avenue and 4 East 52nd Street	b	40.7596	-73.9761
+Hubbard House	b	40.6001	-73.9731
+Hudson Theatre	b	40.7572	-73.9845
+Hunts Point Rail Station	b	40.8199	-73.89
+IRT Broadway Line Viaduct	t	40.82	-73.9552
+Immanuel Congregational Church	b	40.6825	-73.9247
+Industrial Complex at 221 McKibbin Street	b	40.7079	-73.9377
+International House	b	40.8138	-73.9617
+Ireland, Gardiner Farm	b	40.8633	-73.3811
+Isaac L. Rice Mansion	b	40.7914	-73.9788
+Isaac Losee House	b	40.879	-73.4183
+Isaac Naugle House	b	40.9727	-73.9423
+Isaac T. Hopper House	b	40.7277	-73.9883
+Ivey Delph Apartments	b	40.8223	-73.9467
+J. Kurtz and Sons Store Building	b	40.7044	-73.7973
+Jackie Robinson Houses	b	40.8069	-73.9365
+Jackson Avenue Subway Station (IRT)	t	40.8169	-73.9075
+Jacob Ockers House	b	40.7394	-73.1226
+Jacob Smith House	b	40.8128	-73.4373
+Jamaica Chamber of Commerce Building	b	40.7054	-73.7996
+Jamaica Savings Bank	b	40.7039	-73.7987
+James A. Jr. Burden House and Kahn, Otto H., House	b	40.7848	-73.9575
+James Alfred Roosevelt Estate	b	40.8842	-73.5083
+James B. Duke Mansion	b	40.7765	-73.9638
+James Baldwin Residence	b	40.7773	-73.9804
+James F. D. Lanier Residence	b	40.7477	-73.98
+James William Beekman House	b	40.8802	-73.5468
+Jarvis, Fleet House	b	40.8996	-73.3915
+Jasper F. Cropsey House and Studio	b	40.9932	-73.8815
+Jeffrey's Hook Lighthouse	t	40.8502	-73.9473
+Jericho Friends Meeting House Complex	b	40.7945	-73.5363
+Jerusalem District No. 5 Schoolhouse	b	40.7022	-73.507
+Jewish Center of Kings Highway	b	40.6119	-73.9605
+John Bond Trevor House	b	40.954	-73.8975
+John Bowne House	b	40.763	-73.8252
+John Bumpstead House	b	40.8458	-73.45
+John E. Aldred Estate	b	40.8963	-73.6166
+John Ellis Roosevelt Estate	b	40.74	-73.0706
+John Everit House	b	40.7925	-73.4211
+John G. Benson House	b	40.891	-73.9746
+John Green House	b	40.8984	-73.4254
+John Harned House	b	40.8877	-73.3649
+John II Jackson House	b	40.6877	-73.5092
+John Jacob Bogert House	b	40.9868	-73.9923
+John James Audubon Houses	b	40.8311	-73.9429
+John Meyerhoff House	b	40.9603	-73.9622
+John Mollenhauer House	b	40.7225	-73.2352
+John Nagle House	b	40.9795	-73.9404
+John Oakley House	b	40.8212	-73.4243
+John P. Durie House	b	40.9637	-73.9831
+John P. Kane Mansion	b	40.8983	-73.4203
+John R. Demarest House	b	40.9471	-73.9541
+John Rankin House	b	40.6815	-73.9985
+John Rogers House	b	40.7884	-73.3467
+John S. Rogers House	b	40.7763	-73.9616
+John Stevens House	b	40.9043	-73.8351
+John Westervelt House	b	40.9866	-73.9755
+John Wood House	b	40.8529	-73.4242
+Joost Van Nuyse House	b	40.6283	-73.9434
+Joseph Buffett House	b	40.838	-73.4449
+Joseph Lloyd House	b	40.9143	-73.4779
+Joseph Whitman House	b	40.8199	-73.422
+Joseph Wood House	b	40.736	-73.0754
+Justice Court Building	b	40.8623	-73.6258
+KESTREL (steam yacht)	t	40.7873	-73.9986
+Karpen House	b	40.8961	-73.4543
+Keeper's House at Williamsbridge Reservoir	b	40.8788	-73.8757
+Kehila Kedosha Janina Synagogue	b	40.7186	-73.9913
+Kings County Savings Bank	b	40.7104	-73.9638
+Kingsland Homestead	b	40.7638	-73.8237
+Kingsway Jewish Center	b	40.6172	-73.9448
+Kismet Temple	b	40.6813	-73.9499
+Knickerbocker Field Club	b	40.6478	-73.9633
+Knickerbocker Hotel	b	40.7554	-73.9862
+Knickerbocker Press Building	b	40.9049	-73.7909
+Knox Building	b	40.7522	-73.982
+Kol Israel Synagogue	b	40.6748	-73.9578
+LANAI (yacht)	t	40.786	-73.9863
+LITTLE JENNIE (Chesapeake Bay bugeye)	t	40.8936	-73.3741
+La Casina	b	40.7045	-73.7995
+LaGrange Terrace	b	40.7296	-73.9923
+Lamb's Club	b	40.7566	-73.9848
+Langston Hughes House	b	40.8073	-73.9404
+Larchmont Avenue Church	b	40.9298	-73.7546
+Lefferts-Laidlaw House	b	40.6938	-73.9691
+Leffingwell, Batcheller House	b	40.9419	-73.8926
+Leland Castle	b	40.8978	-73.7808
+Lent Homestead and Cemetery	b	40.7732	-73.8917
+Lescaze House	b	40.7544	-73.9709
+Level Club	b	40.7803	-73.9828
+Lever House	b	40.7595	-73.9727
+Lewis Avenue Congregational Church	b	40.6861	-73.9354
+Lewis First Presbyterian Church and Pintard House	b	40.9046	-73.785
+Lewis G. Morris House	b	40.7794	-73.9574
+Lighthouse	t	40.773	-73.94
+Lillian Sefton Dodge Estate	b	40.8799	-73.56
+Lillian Wald House	b	40.7141	-73.9845
+Lincoln Building	b	40.7357	-73.9919
+Lincoln Club	b	40.6832	-73.9593
+Lisanti Chapel	b	40.8801	-73.863
+Litchfield Villa	b	40.669	-73.9733
+Lithuanian Alliance of America	b	40.7501	-73.9958
+Lloyd Harbor Lighthouse	t	40.911	-73.4313
+Loew's Kings Theatre	b	40.648	-73.957
+Loew’s Kameo Theater	b	40.6693	-73.951
+Long Island City Courthouse Complex	b	40.746	-73.943
+Long Island Rail Road Station at Farmingdale	b	40.7356	-73.4418
+Look Building	b	40.7588	-73.9754
+Lucy Drexel Dahlgren House	b	40.7871	-73.9538
+Lynbrook Public Library	b	40.6542	-73.6742
+M. Baylis House	b	40.79	-73.4167
+Mackay Estate Dairyman's Cottage	b	40.8006	-73.6252
+Mackay Estate Gate Lodge	b	40.7931	-73.6412
+Mackay Estate Water Tower	b	40.7975	-73.6392
+Macmillan Building	b	40.735	-73.9948
+Madison Avenue Facade of the Squadron A Armory	t	40.7861	-73.9545
+Madison-Putnam-60th Place Historic District	b	40.7064	-73.9012
+Magen David Synagogue	b	40.615	-73.9862
+Main Street School	b	40.8307	-73.6963
+Main Street Subway Station (Dual System IRT)	t	40.7596	-73.8303
+Manhasset Monthly Meeting of the Society of Friends	b	40.7956	-73.694
+Manhattan Beach Jewish Center	b	40.5804	-73.954
+Manhattan Bridge	t	40.7094	-73.9868
+Manor Club	b	40.8916	-73.8037
+Marble Collegiate Reformed Church	b	40.7455	-73.9871
+Marble Schoolhouse	b	40.9316	-73.8109
+Marine Air Terminal	b	40.7736	-73.8857
+Mariner's Temple	b	40.7128	-73.998
+Marion Carll Farm	b	40.8261	-73.2951
+Marshall, III Field Estate	b	40.934	-73.478
+Mary McLeod Bethune Gardens	b	40.8324	-73.942
+Master Building	b	40.8004	-73.9711
+Masterton-Dusenberry House	b	40.9373	-73.8244
+Matinecock Friends Meetinghouse	b	40.8664	-73.5943
+McGolrick, Monsignor, Park and Shelter Pavilion	t	40.7246	-73.9434
+Mecca Temple	b	40.764	-73.9795
+Metropolitan Life Insurance Company Hall of Records	b	40.9428	-73.847
+Metropolitan Savings Bank	b	40.729	-73.9901
+Michael Remp House	b	40.8472	-73.3533
+Middletown Plaza	b	40.8446	-73.8291
+Milbank, Brinckerhoff, and Fiske Halls	b	40.8106	-73.9628
+Minton's Playhouse	b	40.8048	-73.9528
+Modern Times School	b	40.7767	-73.2539
+Monfort Cemetery	s	40.8311	-73.6822
+Moore's Building	b	40.8718	-73.5265
+Morris Park Senior Citizens Home	b	40.8055	-73.9416
+Morris Park Station	t	40.8545	-73.8607
+Moslem Mosque	b	40.7119	-73.9467
+Mott Avenue Control House	b	40.7607	-73.9661
+Mott Haven Health Center	b	40.8112	-73.9233
+Mott Mill	b	40.9347	-73.8936
+Mount Morris Bank	b	40.8055	-73.939
+Mrs. Graham Fair Vanderbilt House	b	40.7849	-73.955
+Mudge Farmhouse	b	40.8154	-73.6364
+Municipal Asphalt Plant	b	40.7783	-73.9437
+N. J. Felix House	b	40.9283	-73.3613
+N. Velzer House and Caretaker's Cottage	b	40.8861	-73.3625
+Nassau Brewing Company	b	40.6773	-73.9563
+Nassau County Courthouse	b	40.739	-73.6347
+Nathaniel Conklin House	b	40.7008	-73.3226
+Nathaniel Longbotham House	b	40.9075	-73.1343
+National Headquarters, March on Washington for Jobs and Freedom	b	40.8117	-73.9457
+New Amsterdam Theater	b	40.7559	-73.9879
+New England Congregational Church and Rectory	b	40.7086	-73.962
+New Lots Reformed Church and Cemetery	b	40.6648	-73.8852
+New Rochelle Railroad Station	b	40.9115	-73.7842
+New Urecht Avenue Station (Dual System BRT)	t	40.6248	-73.9964
+New York Bible Society	b	40.7592	-73.977
+New York Cancer Hospital	b	40.7978	-73.9605
+New York Central & Hudson River Railroad Power Station	b	40.9515	-73.8994
+New York City Marble Cemetery	s	40.7247	-73.9893
+New York Congregational Home for the Aged	b	40.6547	-73.954
+New York Marble Cemetery	s	40.7347	-73.9911
+New York Presbyterian Church	b	40.811	-73.9464
+New York Public Library	b	40.7738	-73.9565
+New York Public Library, 115th Street Branch	b	40.8029	-73.9535
+New York Public Library, Fort Washington Branch	b	40.8479	-73.9338
+New York Public Library, Hamilton Grange Branch	b	40.8256	-73.948
+New York School of Applied Design	b	40.7441	-73.9817
+New York Shakespeare Festival Public Theater	b	40.7283	-73.9921
+New York, Westchester and Boston Railroad Administration Building	b	40.8415	-73.8727
+New York, Westchester and Boston Railway Highbrook Avenue Bridge	t	40.9138	-73.8045
+Nicholas Haring House	b	40.9956	-73.9323
+North Church	b	40.9402	-73.9948
+North Hempstead Town Hall	b	40.7958	-73.6984
+North Long Branch School, Primary No. 3	b	40.3211	-73.9785
+North Presbyterian Church	b	40.8344	-73.9439
+Northport Public Library	b	40.9014	-73.3434
+Obadiah Smith House	b	40.8939	-73.2292
+Ocean Parkway	t	40.6124	-73.9699
+Ocean Parkway Jewish Center	b	40.6365	-73.9727
+Ocean Parkway Station (Dual System BRT)	t	40.5764	-73.9685
+Odd Fellows Hall	b	40.7198	-73.9977
+Offerman Building	b	40.691	-73.9849
+Office of the Register	b	40.7037	-73.7988
+Oheka	b	40.8283	-73.4477
+Old Bethel Cemetery	s	40.9265	-73.1367
+Old Broadway Synagogue	b	40.8152	-73.9572
+Old Brooklyn Fire Headquarters	b	40.6927	-73.987
+Old Colony Club	b	40.7455	-73.9846
+Old Field Point Light Station	b	40.9765	-73.119
+Old First Church	b	40.8745	-73.4193
+Old First Reformed Church	b	40.6735	-73.9765
+Old Gravesend Cemetery	s	40.5947	-73.9745
+Old Grolier Club	b	40.7464	-73.9835
+Old Nassau County Courthouse	b	40.738	-73.6396
+Old Town of Flushing Burial Ground	s	40.7548	-73.8024
+Old Westbury Gardens	b	40.7754	-73.5952
+Osborne Apartments	b	40.7657	-73.9804
+Ottendorfer Public Library and Stuyvesant Polyclinic Hospital	b	40.7298	-73.9871
+Oyster Bay Long Island Rail Road Station	b	40.8871	-73.5282
+Oyster Bay Long Island Rail Road Turntable	t	40.8772	-73.5281
+P.S. 186	b	40.8262	-73.9487
+Pagan-Fletcher House	b	40.6846	-73.6974
+Parachute Jump	t	40.5727	-73.9846
+Park Avenue Houses	b	40.7677	-73.9659
+Park East Synagogue, Congregation Zichron Ephraim	b	40.767	-73.9634
+Park Plaza Apartments	b	40.8306	-73.9246
+Park and Tilford Building	b	40.8101	-73.9444
+Parkway Theatre	b	40.6702	-73.9213
+Pauline Felix House	b	40.5857	-73.6719
+Pelham Picture House	b	40.9074	-73.8117
+Pelhamdale	b	40.9008	-73.815
+Peter Huyler House	b	40.9362	-73.9561
+Peter Westervelt House and Barn	b	40.8836	-73.9769
+Philipsburgh Building	b	40.933	-73.8997
+Pioneer Building	b	40.9101	-73.7817
+Planting Fields Arboretum	b	40.861	-73.5557
+Plashbourne Estate	b	40.9414	-73.8476
+Poe Cottage	b	40.8655	-73.8943
+Poppenhusen Institute	b	40.7846	-73.8531
+Port Morris Ferry Bridges	t	40.8013	-73.9079
+Potter, Williams House	b	40.877	-73.4378
+Prime House	b	40.874	-73.4226
+Prime, Octagon House	b	40.8747	-73.4225
+Prince George Hotel	b	40.7448	-73.9863
+Proctor's Theater	b	40.9342	-73.8989
+Prospect Avenue Subway Station (IRT)	t	40.8197	-73.9017
+Prospect Cemetery	s	40.7015	-73.7995
+Prospect Hall	b	40.6638	-73.9895
+Public Bath House No. 2	b	40.9404	-73.8882
+Public Bath House No. 3	b	40.9352	-73.8892
+Public Bath House No. 4	b	40.931	-73.8921
+Public Bath No. 7	b	40.6768	-73.983
+Public Baths	b	40.736	-73.9759
+Public School 108	b	40.6814	-73.8844
+Public School 109	b	40.787	-73.947
+Public School 11	b	40.8398	-73.926
+Public School 111 and Public School 9 Annex	b	40.6764	-73.9692
+Public School 15	b	40.8909	-73.8306
+Public School 157	b	40.8119	-73.9522
+Public School 17	b	40.8472	-73.7844
+Public School 35	b	40.7547	-73.9655
+Public School 39	b	40.6687	-73.9834
+Public School 65K	b	40.6833	-73.8773
+Public School 66	b	40.6978	-73.8459
+Public School 7	b	40.7017	-73.9854
+Public School 71K	b	40.7017	-73.9563
+Public School 9	b	40.7864	-73.9792
+Public School No. 13	b	40.9158	-73.89
+Puck Building	b	40.7245	-73.9956
+Putnam and Mellor Engine and Hose Company Firehouse	b	40.9996	-73.6648
+Queens County Savings Bank	b	40.7227	-73.8203
+Queensboro Bridge	t	40.758	-73.9571
+R & S Building	b	40.7407	-73.975
+RKO Keith's Theater	b	40.7635	-73.832
+Racquet and Tennis Club Building	b	40.7587	-73.9732
+Radio City Music Hall	b	40.76	-73.9826
+Rafael Jr. Guastavino House	b	40.7186	-73.2336
+Rainey Memorial Gates	t	40.8551	-73.8774
+Rassapeague	b	40.9165	-73.1821
+Raynham Hall	b	40.8724	-73.5316
+Rectory of St. George's Episcopal Church	b	40.7052	-73.6212
+Red House	b	40.7889	-73.9803
+Reformed Church of Melrose	b	40.8205	-73.9136
+Reformed Church of Newtown Complex	b	40.7398	-73.8779
+Rego Park Jewish Center	b	40.7303	-73.8591
+Renaissance Apartments	b	40.6823	-73.9502
+Rescue Hook & Ladder Company No. 1 Firehouse	b	40.8028	-73.6464
+Richard Mott House	b	40.6066	-73.7694
+Riverdale Presbyterian Church Complex	b	40.896	-73.9086
+Riverside Church	b	40.8138	-73.9627
+Riverside Park and Drive	s	40.8031	-73.9717
+Robbins & Appleton Building	b	40.7269	-73.9955
+Robert Colgate House	b	40.902	-73.9122
+Rock Hall	b	40.6091	-73.7342
+Rockaway Courthouse	b	40.591	-73.8153
+Rockville Cemetery and Bristol and Mexico Monument	s	40.6595	-73.6594
+Rodman Lispenard Davenport House	b	40.9011	-73.7709
+Rogers House	b	40.8658	-73.4152
+Roslyn Cemetery	s	40.8096	-73.6316
+Roslyn Grist Mill	b	40.8004	-73.6496
+Roslyn House	b	40.7921	-73.6408
+Roslyn National Bank and Trust Company Building	b	40.801	-73.6472
+Roslyn Savings Bank Building	b	40.801	-73.6472
+Rugby Congregational Church	b	40.6503	-73.931
+Russell Sage Sage Memorial Church	b	40.6097	-73.7472
+Russian Orthodox Cathedral of the Transfiguration of Our Lord	b	40.7195	-73.9534
+Rye Meeting House	b	40.9588	-73.6892
+Rye Town Park, Bathing Pavilion	b	40.9614	-73.6794
+Saddle Rock Grist Mill	b	40.7977	-73.751
+Sagamore Hill National Historic Site	b	40.8861	-73.4974
+Sagtikos Manor	b	40.7033	-73.2764
+Sailing Vessel GITANA	t	40.8883	-73.7848
+Saint Ann's Episcopal Church	b	40.736	-73.0754
+Saint Benedict Joseph Labre Parish	b	40.6925	-73.8292
+Saint Luke's Episcopal Church	b	40.716	-73.8442
+Saint Mary's Chapel	b	40.7512	-73.6092
+Salmagundi Club	b	40.7341	-73.9829
+Samuel Adams Warner House	b	40.7929	-73.6437
+Samuel Hopkins House	b	40.9119	-73.0223
+Samuel R. Demarest House	b	40.9556	-73.9618
+Samuel Vaisberg House	b	40.5871	-73.6722
+Samuel and Elbert Jackson House	b	40.6845	-73.5105
+Sands Family Cemetery	s	40.858	-73.723
+Sands, Willets Homestead	b	40.8156	-73.6804
+Sara Delano Roosevelt Memorial House	b	40.7669	-73.9677
+Saxe Embroidery Company Building	b	40.8258	-73.9086
+Sayville Congregational Church	b	40.7364	-73.0801
+Scarsdale Railroad Station	b	40.9896	-73.8086
+Scarsdale Woman's Club	b	40.9894	-73.7923
+Schenck, Mann House	b	40.8219	-73.4899
+Schinasi House	b	40.8098	-73.9778
+Scribner Building	b	40.7403	-73.9904
+Sea Cliff Firehouse	b	40.8485	-73.6449
+Sea Cliff Railroad Station	b	40.8521	-73.6258
+Sea Cliff Village Hall, Library and Museum Complex	b	40.8493	-73.6355
+Sea and Land Church	b	40.713	-73.9947
+Seagram Building	b	40.7586	-73.9723
+Seaman Farm	b	40.8107	-73.3191
+Seawanhaka Corinthian Yacht Club	b	40.9026	-73.5127
+Setauket Presbyterian Church and Burial Ground	b	40.946	-73.1109
+Seville Hotel	b	40.7446	-73.9857
+Shaari Zedek Synagogue	b	40.6885	-73.9305
+Sheffield Farms Stable	b	40.8168	-73.958
+Sherwood House	b	40.952	-73.8549
+Sherwood-Jayne House	b	40.9416	-73.0881
+Sidewalk Clock at 1501 3rd Avenue, Manhattan	o	40.7781	-73.9664
+Sidewalk Clock at 161-11 Jamaica Avenue, New York, NY	o	40.7042	-73.7986
+Sidewalk Clock at 200 5th Avenue, Manhattan	o	40.7418	-73.9895
+Sidewalk Clock at 519 3rd Avenue, Manhattan	o	40.7462	-73.9776
+Sidewalk Clock at 522 5th Avenue, Manhattan	o	40.7547	-73.9802
+Sidewalk Clock at 783 5th Avenue, Manhattan	o	40.7644	-73.9728
+Silas Sammis House	b	40.8858	-73.4393
+Simpson Street Subway Station and Substation #18 (IRT)	t	40.8242	-73.8932
+Skinny House	b	40.9453	-73.7425
+Smallpox Hospital	b	40.7517	-73.9597
+Society for the Lying-In Hospital	b	40.7347	-73.9837
+Sofia Warehouse	b	40.7704	-73.9832
+Sohmer and Company Piano Factory	b	40.7711	-73.9348
+South Bushwick Reformed Protestant Dutch Church Complex	b	40.6943	-73.9257
+South Congregational Church	b	40.682	-73.9964
+Southside Sportsmens Clubhouse	b	40.7666	-73.1235
+Spanish American War Monument to the 71st Infantry Regiment	b	40.9903	-73.8601
+Spear and Company Factory	b	40.6887	-73.843
+Springbank	b	40.8129	-73.6454
+Spuyten Duyvil Riverdale Kingsbridge Memorial Bell Tower	t	40.8912	-73.908
+St. Andrew's Episcopal Church	b	40.8077	-73.9422
+St. Ann's Church Complex	b	40.8085	-73.9172
+St. Anselm's Roman Catholic Church and School	b	40.8182	-73.9053
+St. Augustine's Chapel	b	40.7134	-73.9833
+St. Bartholomew's Protestant Episcopal Church and Rectory	b	40.678	-73.9522
+St. Cecilia's Church and Convent	b	40.7924	-73.9473
+St. George's Church	b	40.7067	-73.6225
+St. George's Church	b	40.7604	-73.8313
+St. George's Protestant Episcopal Church	b	40.6861	-73.9478
+St. George's-by-the-River Episcopal Church	b	40.3633	-73.9781
+St. Ignatius of Antioch Episcopal Church	b	40.7893	-73.9773
+St. James Chapel	b	40.9158	-73.1468
+St. James Church	b	40.7122	-73.9986
+St. James Church	b	40.7385	-73.8775
+St. James Firehouse	b	40.8873	-73.1585
+St. James' Episcopal Church and Parish House	b	40.864	-73.8996
+St. Jean Baptiste Church and Rectory	b	40.7726	-73.9602
+St. John's Protestant Episcopal Church	b	40.9336	-73.8986
+St. Johns Episcopal Church and Cemetery	b	40.7354	-73.1168
+St. Luke's Evangelical Lutheran Church	b	40.7599	-73.9888
+St. Luke's Hospital	b	40.8051	-73.9613
+St. Luke's Protestant Episcopal Church	b	40.6826	-73.9675
+St. Lukes Protestant Episcopal Church	b	40.8471	-73.6451
+St. Mary's Episcopal Church	b	40.6928	-73.9613
+St. Matthew's Episcopal Church	b	40.6962	-73.8492
+St. Matthias Roman Catholic Church Complex	b	40.7041	-73.9021
+St. Michael's Church	b	40.7962	-73.9691
+St. Monica's Church	b	40.7019	-73.7976
+St. Paul's Church National Historic Site	b	40.8933	-73.8256
+St. Paul's Episcopal Church	b	40.8964	-73.9703
+St. Paul's Episcopal Church Complex	b	40.7647	-73.0087
+St. Paul's German Presbyterian Church and Cemetery	b	40.698	-73.7146
+St. Paul's Protestant Episcopal Church	b	40.6822	-73.9732
+St. Paul’s Methodist Episcopal Church	b	40.9009	-73.3458
+St. Peter's Church	b	40.7587	-73.9704
+St. Peter's Church, Chapel and Cemetery Complex	b	40.8381	-73.8443
+St. Peter’s Protestant Episcopal Church	b	40.6879	-73.9847
+St. Philip's Church	b	40.8148	-73.9453
+St. Stephen's Methodist Church	b	40.8789	-73.9086
+St. Thomas Church and Parish House	b	40.7608	-73.9762
+St. Thomas' Episcopal Church Complex	b	40.9481	-73.7349
+St. Vincent Ferrer Church and Priory	b	40.7662	-73.9648
+St. Walburga's Academy	b	40.8242	-73.9545
+St.-Marks-In-The-Bowery	b	40.7304	-73.9871
+Stables at 167, 169 and 171 West 89th Street	b	40.7894	-73.9727
+Stanley H. Lowndes House	b	40.9049	-73.3549
+Stanton Street Shul	b	40.7202	-73.984
+Steinway House	b	40.7785	-73.8973
+Stephen Harding House	b	40.8503	-73.649
+Stephen Van Rensselar House	b	40.7191	-73.9976
+Stephen and Charles Smith House	b	40.8133	-73.6454
+Stepping Stones Light Station	b	40.8243	-73.7746
+Stony Brook Grist Mill	b	40.914	-73.1463
+Stoothoff-Baxter-Kouwenhaven House	b	40.6201	-73.9286
+Storehouse No. 2, U.S. Navy Fleet Supply Base	b	40.6593	-73.9928
+Strecker Memorial Laboratory	b	40.7526	-73.9582
+Students' Hall	b	40.8091	-73.964
+Studio Apartments	b	40.7802	-73.9757
+Substation #401	t	40.6803	-73.8827
+Substation 13	t	40.7639	-73.9836
+Substation 17	t	40.8601	-73.9265
+Substation 219	t	40.8156	-73.9482
+Substation 409	t	40.7214	-73.9871
+Substation 42	t	40.7604	-73.9686
+Substation 7	t	40.7872	-73.9483
+Summerfield Street Row Historic District	b	40.7003	-73.9087
+Sunnyslope	b	40.8172	-73.8869
+Suydam House	b	40.8859	-73.3666
+Sweet Hollow Presbyterian Church Parsonage	b	40.7925	-73.4177
+Tallman-Vanderbeck House	b	40.9664	-73.9538
+Talmud Torah Atereth Israel	b	40.6782	-73.8758
+Temple Beth El of Borough Park	b	40.6349	-73.9872
+Temple Israel of the City of New York	b	40.7909	-73.9733
+Temple of Israel Synagogue	b	40.5894	-73.809
+Tenafly Station	b	40.9248	-73.9646
+Terhune House	b	40.9967	-73.9624
+The Babylon Library	b	40.6962	-73.3253
+The Church of the Heavenly Rest and the Chapel of the Beloved Disciple	b	40.7837	-73.9581
+The Church-in-the-Gardens	b	40.7184	-73.8409
+The Crest	b	40.9396	-73.3853
+The Edwards House	b	40.7334	-73.079
+The Emerson	b	40.7695	-73.9928
+The Jewish Center of Coney Island	b	40.5818	-73.9667
+The Mallows	b	40.9166	-73.1515
+The Octagon	b	40.7691	-73.9435
+The Old Stone House of Brooklyn	b	40.675	-73.9842
+The Shell House	b	40.8979	-73.6336
+The Wilbraham	b	40.7462	-73.9867
+Theodore Roosevelt Birthplace National Historic Site	b	40.7385	-73.9889
+Theodore Roosevelt Monument	o	40.9285	-73.9683
+Thomas Demarest House	b	40.8857	-73.9776
+Thomas Dodge Homestead	b	40.8386	-73.6854
+Thompson House	b	40.9333	-73.1178
+Three Arts Club	b	40.7889	-73.9799
+Times Square Hotel	b	40.758	-73.9889
+Times Square, 42nd Street Subway Station	t	40.7554	-73.987
+Titus, Bunce House	b	40.8742	-73.4512
+Toll Gate House	b	40.8088	-73.6317
+Townhouses at 352 and 353 Riverside Dr.	b	40.8032	-73.9691
+Trans World Airlines Flight Center	b	40.6459	-73.7764
+Tremont Baptist Church	b	40.8502	-73.9019
+Triboro Hospital for Tuberculosis	b	40.7176	-73.8075
+Trinity Chapel	b	40.6037	-73.751
+Trinity Chapel Complex	b	40.7436	-73.9898
+Trinity Church Complex	b	40.805	-73.6451
+Trinity Episcopal Church Complex	b	40.9032	-73.8334
+Trinity Lutheran Church	b	40.764	-73.9187
+Trinity Lutheran Church of Manhattan	b	40.7982	-73.9677
+Trinity, St. Paul's Episcopal Church	b	40.9116	-73.7843
+Tuckahoe High School	b	40.9449	-73.8119
+Twentythird Regiment Armory	b	40.6786	-73.954
+Twin Lights	b	40.3968	-73.9859
+U.S. General Post Office	b	40.7605	-73.9838
+US Post Office, Bay Shore	b	40.7233	-73.2443
+US Post Office, Bronxville	b	40.9386	-73.8321
+US Post Office, Cooper Station	b	40.7321	-73.9897
+US Post Office, Far Rockaway	b	40.6035	-73.7504
+US Post Office, Flatbush Station	b	40.6508	-73.9563
+US Post Office, Flushing Main	b	40.7593	-73.8281
+US Post Office, Forest Hills Station	b	40.7217	-73.8469
+US Post Office, Freeport	b	40.6537	-73.5858
+US Post Office, Garden City	b	40.7247	-73.6341
+US Post Office, Glen Cove	b	40.863	-73.6332
+US Post Office, Great Neck	b	40.7873	-73.7225
+US Post Office, Harrison	b	40.9686	-73.7138
+US Post Office, Hempstead	b	40.7074	-73.6282
+US Post Office, Inwood Station	b	40.8661	-73.9236
+US Post Office, Jackson Heights Station	b	40.7492	-73.8874
+US Post Office, Jamaica Main	b	40.7612	-73.8018
+US Post Office, Kensington	b	40.6437	-73.9792
+US Post Office, Knickerbocker Station	b	40.7141	-73.9916
+US Post Office, Larchmont	b	40.93	-73.751
+US Post Office, Lenox Hill Station	b	40.7681	-73.9601
+US Post Office, Long Beach	b	40.5888	-73.6605
+US Post Office, Long Island City	b	40.7457	-73.9486
+US Post Office, Madison Square Station	b	40.7397	-73.984
+US Post Office, Metropolitan Station	b	40.7019	-73.9411
+US Post Office, Mineola	b	40.743	-73.6388
+US Post Office, Morrisania	b	40.8299	-73.909
+US Post Office, Mount Vernon	b	40.9111	-73.8334
+US Post Office, New Rochelle	b	40.9115	-73.7818
+US Post Office, Northport	b	40.9006	-73.3473
+US Post Office, Old Chelsea Station	b	40.7686	-73.9984
+US Post Office, Oyster Bay	b	40.8742	-73.533
+US Post Office, Parkville Station	b	40.6157	-73.9872
+US Post Office, Patchogue	b	40.7655	-73.0111
+US Post Office, Rockville Centre	b	40.6561	-73.6463
+US Post Office, Rye	b	40.9844	-73.6826
+US Post Office, Scarsdale	b	40.9896	-73.7706
+US Post Office, Yonkers	b	40.9349	-73.9018
+Union Savings Bank	b	40.7665	-73.0145
+Union Temple of Brooklyn	b	40.6734	-73.968
+Union Theological Seminary	b	40.8115	-73.9638
+United Methodist Church	b	40.7597	-73.001
+United Workers Cooperatives	b	40.8666	-73.8692
+University Club	b	40.7611	-73.9756
+University Settlement House	b	40.7205	-73.9904
+Untermyer Park	t	40.9672	-73.888
+V. Santini, Inc. Warehouse	b	40.8591	-73.9031
+Valentine-Varian House	b	40.8773	-73.8794
+Van Gelder Studio and Home	b	40.876	-73.9518
+Van Horn-Newcomb House	b	40.9046	-73.975
+Van Tassell and Kearney Horse Auction Mart	b	40.733	-73.9888
+Van Wyck-Lefferts Tide Mill	b	40.8997	-73.4446
+Vander Ende, Onderdonk House Site	s	40.7112	-73.9197
+Vervalen House	b	40.9786	-73.9634
+Villard Houses	b	40.7582	-73.9748
+Vreeland House	b	40.8739	-73.9846
+W. B. Thompson Mansion	b	40.9724	-73.8842
+Wallace K. Harrison Estate	b	40.8082	-73.4416
+Walt Whitman House	b	40.8171	-73.4119
+Walter's Hot Dog Stand	b	40.9452	-73.7469
+Wantagh Railroad Complex	b	40.6804	-73.5101
+Washington Bridge	t	40.8451	-73.9243
+Water Witch Club Casino	b	40.4002	-73.9937
+Wave Hill	b	40.8991	-73.913
+Wayside Cottage	b	40.9924	-73.7941
+Webster Hotel	b	40.7562	-73.9817
+Weir Greenhouse	b	40.659	-73.996
+Wereholme	b	40.716	-73.2132
+West 28th Street Subway Station (Dual System IRT)	t	40.7468	-73.9937
+West End Collegiate Church and Collegiate School	b	40.7829	-73.9816
+West End Presbyterian Church and Parish House	b	40.8018	-73.9653
+West Neck Road Historic District	b	40.873	-73.4324
+Westchester House	b	40.7196	-73.9999
+Westchester Square Station (Dual System IRT)	t	40.8399	-73.8433
+Westervelt House	b	40.9215	-73.9685
+Westminster Presbyterian Church	b	40.9373	-73.8983
+Whitman, Place House	b	40.8198	-73.4186
+Widow Haviland's Tavern	b	40.9819	-73.6842
+Wiggins, Rolph House	b	40.8718	-73.4098
+Wildcliff	b	40.9065	-73.7696
+Willet Titus House	b	40.8032	-73.6468
+William A. Wittmer Lustron House	b	40.9472	-73.9284
+William B. Cronyn House	b	40.6699	-73.9873
+William Barstow Mansion	b	40.8149	-73.7624
+William De Clark House	b	40.9783	-73.9441
+William E. Dodge House	b	40.8951	-73.915
+William Goadby Loew House	b	40.785	-73.9551
+William H. Moore House	b	40.7607	-73.9748
+William K. Vanderbilt Estate-Eagles Nest	b	40.9057	-73.3672
+William Landsberg House	b	40.8325	-73.6947
+William Schickel House	b	40.7786	-73.96
+William Wooden Wood House	b	40.889	-73.4256
+Williamsburgh Savings Bank	b	40.7102	-73.9614
+Willowmere	b	40.8153	-73.6463
+Wilson Avenue Subway Station (Dual System BMT)	t	40.6888	-73.9043
+Winganhauppauge	b	40.7274	-73.2037
+Woman's Club of Englewood	b	40.8929	-73.967
+Women's Liberation Center	b	40.7431	-73.9987
+Women's National Republican Club	b	40.7616	-73.9769
+Woodlawan Station (Dual System IRT)	t	40.886	-73.8787
+Woolworth Estate	b	40.8754	-73.6431
+Wyckoff, Snediker Family Cemetery	s	40.6961	-73.8488
+Yiddish Art Theatre	b	40.731	-73.9862
+Yonkers Trolley Barn	b	40.9342	-73.9029
+Yonkers Water Works	b	40.9587	-73.8569
+York Hall	b	40.8969	-73.2356
+Young Israel of Flatbush	b	40.6289	-73.9655
+Zion, St. Mark's Evangelical Lutheran Church	b	40.7762	-73.9511

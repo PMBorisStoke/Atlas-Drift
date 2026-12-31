@@ -1,0 +1,50 @@
+Church Street Historic District	d	33.6574	-101.556
+Holden Properties Historic District	d	33.5763	-101.8825
+Paris Commercial Historic District	d	33.6606	-101.5578
+Pine Bluff, Fitzhugh Historic District	d	33.6659	-101.5517
+South Overton Residential Historic District	d	33.5816	-101.8649
+Texas Technological College Historic District	d	33.5852	-101.8743
+Atkinson, Morris House	b	33.6607	-101.4929
+Bailey, Ragland House	b	33.6556	-101.4859
+Baty, Plummer House	b	33.6592	-101.4883
+Benjamin and Adelaide Baldwin House	b	33.665	-101.4842
+Cactus Theater	b	33.5784	-101.8445
+Carlton, Gladden House	b	33.6635	-101.4607
+Edgar and Annie Wright House	b	33.6628	-101.4932
+Edwin and Mary Jenkins House	b	33.6679	-101.4854
+First Church of Christ, Scientist	b	33.661	-101.4845
+First Presbyterian Church	b	33.6616	-101.4852
+Fort Worth and Denver South Plains Railway Depot	b	33.5787	-101.8428
+Franklin County Courthouse and Jail	b	33.1914	-101.2217
+Fred and Annie Snyder House	b	33.5774	-101.8755
+Garza County Courthouse	b	33.1911	-101.3811
+Great Plains Life Insurance Company Building	b	33.5848	-101.8489
+High House	b	33.6562	-101.4846
+House at 705 3rd Street, SE	b	33.6551	-101.5001
+In Town Inn	b	33.5858	-101.8485
+J. M. and Emily Daniel House	b	33.661	-101.4854
+John Chisum Gibbons House	b	33.6568	-101.4965
+Johnson, McCuistion House	b	33.6568	-101.4965
+Kress Building	b	33.5848	-101.8363
+Lamar County Hospital	b	33.654	-101.5628
+Lubbock County Jail	b	33.5853	-101.8438
+Lubbock High School	b	33.5783	-101.8601
+Lubbock Post Office and Federal Building	b	33.5851	-101.8436
+Lynn County Courthouse	b	33.1645	-101.796
+Means, Justiss House	b	33.6576	-101.4963
+Morris, Moore House	b	33.9377	-101.5068
+Old Post Sanitarium	b	33.1921	-101.384
+Pittsburgh Plate Glass Company	b	33.5738	-101.8417
+Ragland House	b	33.6612	-101.4865
+Rodgers, Wade Furniture Company	b	33.6508	-101.4844
+Santa Fe-Frisco Depot	b	33.6622	-101.4705
+St. Paul's Baptist Church	b	33.667	-101.5004
+Texas Technological College Dairy Barn	b	33.5815	-101.8782
+Thaddeus and Josepha Preston House	b	33.6601	-101.4953
+Thomas and Bettie Brazelton House	b	33.6586	-101.489
+Tubbs, Carlisle House	b	33.5898	-101.9435
+W. S. and Mary Trigg House	b	33.658	-101.5114
+Warren and Myrta Bacon House	b	33.585	-101.8569
+William Curry and Olive Price Holden House	b	33.5763	-101.8821
+William and Etta Latimer House	b	33.6586	-101.4883
+Wise, Fielding House and Carriage House	b	33.6562	-101.4855

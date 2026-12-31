@@ -1,0 +1,7 @@
+Baker Historic District	d	44.7761	-117.8304
+Baker Municipal Natatorium	b	44.7816	-117.8253
+Churchill School	b	44.7796	-117.8504
+Ed Rand House	b	44.7748	-117.8342
+James O. Maxwell Farmstead	b	44.938	-117.9939
+Robert F. and Elizabeth Clark House	b	44.7772	-117.8239
+St. Elizabeth Hospital (Old)	b	44.7802	-117.8349

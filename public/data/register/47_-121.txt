@@ -1,0 +1,52 @@
+Brown’s First Addition Historic District	d	47.4108	-120.3154
+Chicago, Milwaukee, St. Paul and Pacific Railroad: South Cle Elum Yard	d	47.1828	-120.9546
+Cottage Avenue Historic District	d	47.521	-120.4636
+Downtown Waterville Historic District	d	47.6504	-120.0759
+Downtown Wenatchee Historic District	d	47.426	-120.3115
+First Railroad Addition Historic District	d	47.0015	-120.5464
+Kittitas County Fairgrounds	d	47.0008	-120.5333
+Leavenworth National Fish Hatchery	d	47.5498	-120.6791
+Leavenworth Ski Hill Historic District	d	47.6165	-120.6711
+Liberty Historic District	d	47.2543	-120.665
+Roslyn Historic District	d	47.2225	-120.9953
+Badger Mountain Lookout	b	47.5101	-120.2439
+Blewett Arrastra	t	47.4269	-120.6583
+Burbank Homestead Waterwheel	t	47.5202	-120.457
+Burke-Hill Apartments	b	47.4211	-120.3136
+Chatter Creek Guard Station	b	47.6074	-120.8845
+Chelan Butte Lookout	b	47.8069	-120.034
+Christian Schmidt House	b	47.6708	-120.0082
+Cle Elum-Roslyn Beneficial Association Hospital	b	47.1965	-120.9457
+Columbia River Bridge	t	47.414	-120.2994
+Columbia River Bridge at Wenatchee	t	47.4098	-120.2959
+Douglas County Courthouse	b	47.6462	-120.0678
+Lake Wenatchee Residence No. 1200	b	47.8366	-120.797
+Leavenworth Ranger Station	b	47.5993	-120.6568
+Lucas Homestead	b	47.8037	-120.1058
+Lutheran St. Paul's Kirche	b	47.6223	-120.0048
+Michael Horan House	b	47.4595	-120.3345
+Milwaukee Road Bunkhouse	b	47.1827	-120.9539
+Nifty Theatre	b	47.6487	-120.071
+Northwestern Improvement Company Store	b	47.2235	-120.9925
+Pangborn-Herndon Memorial Site	s	47.4429	-120.2804
+Penstock Bridge	t	47.588	-120.7089
+Ramsay House	b	47.0015	-120.5696
+Richard Hinton Lord House	b	47.8459	-120.0174
+Rock Island Railroad Bridge	t	47.3672	-120.1537
+Ruby Theater	b	47.8402	-120.0174
+Smith Hospital and Douglas County Press Building	b	47.6482	-120.071
+Springfield Farm	b	47.1313	-120.5872
+St. Andrews Episcopal Church	b	47.8398	-120.0186
+Steliko Ranger Station	b	47.7437	-120.3603
+Sugarloaf Peak Lookout	b	47.757	-120.5279
+Thorp Grade School	s	47.0708	-120.6759
+Thorp Mill	b	47.0743	-120.6836
+Tyee Mountain Lookout	b	47.8642	-120.4712
+U.S. Post Office and Annex	b	47.4222	-120.3109
+Washington State Normal School Building	b	47.0003	-120.5421
+Waterville Hotel	b	47.6469	-120.0738
+Wells House	b	47.4313	-120.3332
+Wenatchee Carnegie Library	b	47.4233	-120.3137
+Wenatchee Fire Station #1	b	47.4215	-120.3118
+West Monitor Bridge	t	47.501	-120.4256
+William J. Canton House	b	47.6395	-120.0776

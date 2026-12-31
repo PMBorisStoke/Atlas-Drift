@@ -1,0 +1,115 @@
+Cahill-Nordstrom Farm	d	45.9875	-123.3852
+Clark Historic District	d	45.5164	-123.1105
+Forest Grove Downtown Historic District	d	45.5204	-123.1124
+McMinnville Downtown Historic District	d	45.2104	-123.1953
+Oliver Beers House	d	45.073	-123.0233
+Painter's Woods Historic District	d	45.5123	-123.1074
+Walker Naylor Historic District	d	45.5247	-123.1174
+A. E. Doyle Cottage	b	45.7292	-123.9416
+Albert S. Sholes House	b	45.5189	-123.0522
+Alfred P. Fletcher Farmhouse	b	45.2422	-123.1085
+Alvin T. Smith House	b	45.5045	-123.1041
+Amos Cook House	b	45.2371	-123.115
+Andrew Smith House	b	45.2203	-123.0789
+Asa F. Cate Farm Ensemble	b	45.231	-123.2889
+Avery House	b	45.2215	-123.0786
+Baxter House	b	45.2212	-123.0792
+Benjamin, Jr. Cornelius House	b	45.5183	-123.1061
+Berry, Sigler Investment Property	b	45.2184	-123.0831
+Briedwell School	b	45.1133	-123.2379
+Brookside Cemetery	s	45.2186	-123.0725
+Buchanan Cellers Mill	b	45.2116	-123.1895
+Burnaugh Building	b	45.426	-123.2776
+C.W. Mertz Rental House #2	b	45.5149	-123.1129
+Cain House	b	45.2202	-123.0736
+Cape Meares Lighthouse	b	45.4864	-123.9782
+Carl Fischer Meats	b	45.2198	-123.0764
+Carlton State and Savings Bank	b	45.2943	-123.1771
+Carter-Goodrich House	b	45.221	-123.0797
+Charles Preston House	b	45.9884	-123.9296
+Commercial Club, Stuckey, S. C., Building	b	45.2204	-123.0753
+Courthouse Square	s	45.2209	-123.0762
+Curtis W. Powell House	b	45.222	-123.0811
+Dayton Common School	b	45.2193	-123.0759
+Dayton High School	b	45.2165	-123.084
+Dayton Methodist Episcopal Church	b	45.2214	-123.0781
+Diehl, Seitters House	b	45.2206	-123.0803
+Dr. Andrew Kershaw House	b	45.0804	-123.4816
+Dr. Stuart House	b	45.2219	-123.073
+Dr. W.R. and Eunice Taylor House	b	45.5229	-123.1144
+Dundee Lodge	b	45.4594	-123.1991
+Dundee Woman's Club Hall	b	45.2752	-123.0135
+Evangelical Church of Lafayette	b	45.2461	-123.1124
+Evangelical United Brethren Church	b	45.2208	-123.0792
+First Baptist Church	b	45.2216	-123.0766
+First Church of Christ Scientist	b	45.5195	-123.1138
+Fletcher, Stretch House	b	45.222	-123.0798
+Foster Oil Company	b	45.2208	-123.0748
+Francis Fletcher House	b	45.2236	-123.1082
+Frank W. Fenton House	b	45.2113	-123.194
+Free Methodist Church	b	45.2219	-123.08
+Gabriel, Filer House	b	45.2207	-123.08
+Gabriel, Will House	b	45.2215	-123.0757
+Grand Ronde Rail Depot	b	45.06	-123.6108
+Haller, Black House	b	45.9888	-123.9309
+Harrington House	b	45.2193	-123.073
+Harris Building	b	45.2205	-123.0752
+Harry A. Crosley House	b	45.5216	-123.1136
+Harry F. Wentz Studio	b	45.7328	-123.9449
+Henry, Sr. Bertram House	b	45.2141	-123.0857
+Herschell, Spillman Noah's Ark Carousel	t	45.4693	-123.9414
+Hole House	b	45.2177	-123.0815
+Hughes Flying Boat (H-4 Hercules)	t	45.2044	-123.1454
+Isaac Macrum House	b	45.511	-123.1072
+JS and Melinda Waggener Farmstead	b	45.4435	-123.0415
+Jack Spence House	b	45.2113	-123.1935
+James D. Robb House	b	45.5157	-123.1009
+James M. and Paul R. Kelty House	b	45.2431	-123.1112
+Jessen, Goodrich House	b	45.2193	-123.0811
+John B. Wennerberg Barn	b	45.291	-123.1782
+John Marion Bunn House	b	45.339	-123.1894
+John Phillips House	b	45.0276	-123.1259
+John and Elsie Parsons House	b	45.5179	-123.0758
+Joseph Mattey House	b	45.2455	-123.1326
+Krietz House	b	45.2194	-123.0825
+Lamson Ranch	b	45.0826	-123.5065
+Lee Laughlin House	b	45.3413	-123.1864
+Levi Hagey House	b	45.2845	-123.0025
+Lewis, Shippy House	b	45.2191	-123.08
+Londershausen House	b	45.2211	-123.0771
+Londershausen House	b	45.2205	-123.0776
+Mabee, Mayberry House	b	45.2184	-123.0823
+Mary Frances Isom Cottage	b	45.7285	-123.9427
+McNamar Building	b	45.2202	-123.0759
+McNish House	b	45.2145	-123.0872
+Mellinger House	b	45.22	-123.0784
+Mellinger, Ponnay House	b	45.2177	-123.07
+Methodist Episcopal Parsonage	b	45.2219	-123.0786
+Monahan House	b	45.2219	-123.0806
+Morse House	b	45.2225	-123.0806
+Morse House	b	45.2202	-123.0798
+Nichols House	b	45.2214	-123.0767
+Oregon Mutual Merchant Fire Insurance Association Office	b	45.2203	-123.0757
+Oregon, American Lumber Company Mill Office	b	45.8572	-123.1813
+Oswald West Coastal Retreat	b	45.8821	-123.9626
+Palmer House	b	45.218	-123.0795
+Pine Grove Community House	b	45.7187	-123.9366
+Pioneer Hall, Linfield College	b	45.2015	-123.2014
+Rippey House	b	45.2223	-123.0817
+Sigler House	b	45.2193	-123.0785
+Silas Jacob N. Beeks House	b	45.5481	-123.0744
+Spring Valley Presbyterian Church	b	45.0133	-123.1285
+Spring Valley School	b	45.0543	-123.0973
+Stephen and Parthena M. Blank House	b	45.5216	-123.1136
+Travelers Home	b	45.1006	-123.3943
+Tualatin Academy	b	45.5221	-123.112
+US Coast Guard Station, Tillamook Bay	b	45.5581	-123.9214
+US Naval Air Station Dirigible Hangar B	b	45.4204	-123.8044
+US Post Office	b	45.4528	-123.8427
+Walter J. Domes House	b	45.054	-123.2066
+Willamette Station Site, Methodist Mission in Oregon	s	45.0844	-123.0416
+William Hibbert House	b	45.2196	-123.0783
+William and Nellie Fullam House	b	45.989	-123.9306
+Wilson River Bridge No. 01499	t	45.4782	-123.8445
+Woods and Caples General Store	b	45.5202	-123.1124
+Yamhill River Lock and Dam	t	45.2304	-123.1041

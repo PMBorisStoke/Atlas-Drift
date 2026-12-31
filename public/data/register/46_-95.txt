@@ -1,0 +1,29 @@
+Northern Pacific Railroad Shops Historic District	d	46.3565	-94.1856
+A.L. Cole Memorial Building	b	46.6035	-94.3143
+Almond A. White House	b	46.3362	-94.6411
+Batcher Opera House Block	b	46.3574	-94.7941
+Brainerd Public Library	b	46.3582	-94.1988
+Brainerd Water Tower	t	46.3583	-94.2
+Brainerd and Northern Minnesota, Minnesota and International Railway Depot	b	46.7169	-94.4079
+Bridge No. 4969	t	46.0744	-94.3349
+Bridge No. L7075	t	46.0491	-94.8128
+Church of St. Joseph, Catholic	b	46.0868	-94.868
+Crow Wing County Courthouse and Jail	b	46.3553	-94.2042
+Crow Wing State Park	s	46.2815	-94.3498
+Elevated Metal Water Tank, Trommald	t	46.5072	-94.0206
+Franklin Junior High School	b	46.3614	-94.1941
+Germania Hall	b	46.2164	-94.9681
+Grand View Lodge	b	46.4936	-94.3156
+H. H. Broach House	b	46.598	-94.3256
+Hackensack Conservation Building	b	46.9289	-94.5227
+Kahlert Mercantile Store	b	46.0851	-94.8669
+Minnesota and International Railroad Freight House and Shelter Shed	b	46.5017	-94.2584
+Minnewawa Lodge	b	46.5094	-94.2667
+Northern Pacific Railway Depot and Freighthouse	b	46.355	-94.7976
+Our Lady of the Angels Academy	b	46.0347	-94.3381
+Parker Building	b	46.3558	-94.1994
+Pequot Fire Lookout Tower	t	46.6036	-94.2978
+Red River Trail: Crow Wing Section	s	46.2757	-94.3399
+Sherwood Forest Lodge Complex	b	46.4857	-94.3608
+Werner Hemstead House	b	46.3592	-94.2041
+Wilford H. Fawcett House	b	46.59	-94.208

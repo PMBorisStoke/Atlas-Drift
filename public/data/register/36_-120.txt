@@ -1,0 +1,54 @@
+Fresno Sanitary Landfill	S	36.702	-119.8293
+Ben Gefvert Ranch Historic District	d	36.7387	-119.8787
+Big Creek Hydroelectric System Historic District	d	36.7778	-119.0375
+Sequoia Field, Visalia-Dinuba School of Aeronautics	d	36.4485	-119.3215
+Warehouse Row	d	36.7361	-119.7787
+Alexander Pantages Theater	b	36.7382	-119.7945
+Azteca Theater	b	36.7293	-119.7931
+Bank of Italy	b	36.7339	-119.7905
+Bank of Italy Building	b	36.3303	-119.2887
+Einstein House	b	36.7426	-119.7938
+Exeter Public Library	b	36.2934	-119.1391
+First Congregational Church	b	36.0685	-119.0128
+Forestiere Underground Gardens	t	36.8071	-119.8817
+Frank Romain House	b	36.7416	-119.7972
+Fresno Bee Building	b	36.7402	-119.7958
+Fresno Brewing Company Office and Warehouse	b	36.7272	-119.7766
+Fresno County Hall of Records	b	36.7362	-119.7882
+Fresno Memorial Auditorium	b	36.7398	-119.7885
+Fresno Republican Printery Building	b	36.7338	-119.7873
+H. H. Brix Mansion	b	36.742	-119.7831
+Hanford Carnegie Library	b	36.3274	-119.6451
+Holy Trinity Armenian Apostolic Church	b	36.7317	-119.7826
+Hotel Californian	b	36.7341	-119.7891
+Hotel Fresno	b	36.7357	-119.7945
+Hyde House	b	36.3259	-119.2921
+Jeremiah D. and Mary Hyde House	b	36.7055	-119.5406
+Kings County Courthouse	b	36.3277	-119.6468
+M. Theo Kearney Park and Mansion	b	36.7261	-119.9201
+Maulbridge Apartments	b	36.7367	-119.7862
+Meux House	b	36.7396	-119.7823
+Old Administration Building, Fresno City College	b	36.7677	-119.7984
+Old Fresno Water Tower	s	36.7391	-119.7873
+Orange Cove Santa Fe Railway Depot	b	36.6232	-119.3127
+Orosi Branch Library	b	36.545	-119.2905
+Paul Kindler House	b	36.7572	-119.7918
+Physicians Building	b	36.7406	-119.7861
+Pogue Hotel	b	36.3827	-119.0246
+Reedley National Bank	b	36.5963	-119.4505
+Reedley Opera House Complex	b	36.597	-119.4518
+Rehorn House	b	36.7413	-119.7815
+San Joaquin Light & Power Corporation Building	b	36.737	-119.7956
+Santa Fe Hotel	b	36.7378	-119.7833
+Santa Fe Passenger Depot	b	36.7384	-119.7829
+Southern Pacific Passenger Depot	b	36.7325	-119.7934
+Stoner House	b	36.7662	-119.4085
+Taoist Temple	b	36.328	-119.6387
+The Pioneer	o	36.2805	-119.313
+Tower Theatre	b	36.7579	-119.8013
+Tulare Union High School Auditorium and Administration Building	b	36.2089	-119.3391
+Twining Laboratories	b	36.7581	-119.7876
+US Post Office, Porterville Main	b	36.0686	-119.0179
+US Post Office, Visalia Town Center Station	b	36.3281	-119.2917
+Y.W.C.A. Building	b	36.743	-119.7941
+Zalud House	b	36.0725	-119.0164

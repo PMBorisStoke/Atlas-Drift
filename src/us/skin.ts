@@ -39,12 +39,13 @@ vec3 lay(int k,vec2 m,vec3 land){
 }`,
     map: /* glsl */ `{
       vec2 m=vP; PF=fwidth(m)+1e-5; gloss=0.; vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz); if(N.y<0.) N=-N; float cliff=smoothstep(.8,.62,N.y); fall=0.; float px=max(length(dFdx(m)),length(dFdy(m)));
-      vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12; if(uBeds>.5) land=max(vec3(0.),mix(vec3(dot(land,vec3(.3,.59,.11))),land,1.4)*vec3(1.05,.98,.93));
+      vec2 uv=vP/uSize; vec4 c=texture2D(uCover,uv); if(vA.y<0.) c=vec4(0.,0.,0.,1.); else if(c.r>.5&&c.a>.5) discard; float n=32.; vec3 land=texture2D(uTint,(uv*n+1.)/(n+2.)).rgb; land=pow(land,vec3(2.2))*1.12; if(uBeds>.5) land=max(vec3(0.),mix(vec3(dot(land,vec3(.3,.59,.11))),land,1.4)*vec3(1.05,.98,.93));
       float w[5]; w[1]=c.r; w[2]=c.g; w[3]=c.b; w[4]=c.a; w[0]=max(0.,1.-c.r-c.g-c.b-c.a);
       float top=0.; for(int k=0;k<5;k++) top=max(top,w[k]);
       float soft=clamp(px*1.1,.05,1.),sum=0.; vec3 col=vec3(0.); wet=0.;
       for(int k=0;k<5;k++){ float s=clamp((w[k]-top)/soft+1.,0.,1.)*min(1.,w[k]*9.); if(s>.01){ col+=lay(k,m,land)*s; sum+=s; if(k==4) wet=s; } }
       col/=sum; wet/=sum;
+      if(vA.y<-1.5) col=vec3(.045,.30,.36)*(.86+.28*vnoise(vP*1.3+vec2(uTime*.25,-uTime*.2)));
       if(cliff>0.) col=mix(col,crag(vWorld,N,land,px),cliff*(1.-wet));
       // Water on a steep face is a fall: white, and streaming down.
       fall=wet*smoothstep(.93,.74,N.y);
@@ -85,5 +86,5 @@ export const paint = groundMaterial("us-paint", {
 export const deck = groundMaterial("us-deck", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;", fragment: "varying vec4 vA; varying vec2 vP;",
   map: `gloss=.9; vec3 fn=normalize(cross(dFdx(vWorld),dFdy(vWorld))+1e-9); vec2 ft=normalize(vec2(-fn.z,fn.x)+1e-5);
-    diffuseColor.rgb=vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP,vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
+    diffuseColor.rgb=vA.x>4.5?pattern(0,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP,vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
 }, { side: THREE.DoubleSide });

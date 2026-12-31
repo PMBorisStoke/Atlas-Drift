@@ -1,0 +1,16 @@
+Ash Hollow Historic District	d	41.2878	-102.1033
+Fort Sidney Historic District	d	41.1434	-102.9695
+Sidney Historic Business District	d	41.1447	-102.977
+Christ Episcopal Church	b	41.1416	-102.976
+Deuel County Courthouse	b	41.094	-102.4719
+Fred and Minnie Meyer Sudman House	b	41.0955	-102.472
+Garden County Courthouse	b	41.4083	-102.3441
+Lewellen State Aid Bridge	t	41.3176	-102.1432
+Lisco State Aid Bridge	t	41.4894	-102.6255
+Lodgepole Opera House	b	41.1478	-102.639
+Menter Farmstead	b	41.0853	-102.095
+Oshkosh Water Tower	t	41.4068	-102.3438
+Phelps Hotel	b	41.0633	-102.0768
+Rackett Grange Hall # 318	b	41.6648	-102.2048
+Sidney Carnegie Library	b	41.1452	-102.9742
+Wallace W. Waterman Sod House	b	41.1894	-102.0742

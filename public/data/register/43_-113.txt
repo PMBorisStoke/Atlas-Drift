@@ -1,0 +1,47 @@
+Fort Hall	S	43.0206	-112.6343
+Art Troutner Houses Historic District	d	43.4622	-112.044
+Eastern Idaho District Fair Historic District	d	43.1962	-112.3408
+Eleventh Street Historic District	d	43.4886	-112.0311
+Idaho Falls Airport Historic District	d	43.5173	-112.0593
+North Shilling Historic District	d	43.1886	-112.3415
+Ridge Avenue Historic District	d	43.4902	-112.0364
+Shilling Avenue Historic District	d	43.1874	-112.3427
+Andrew and Johanna M. Beckman Farm	b	43.4943	-112.1384
+Blackfoot I.O.O.F. Hall	b	43.1893	-112.3455
+Blackfoot LDS Tabernacle	b	43.1865	-112.3436
+Blackfoot Railway Depot	b	43.1892	-112.3438
+Bonneville County Courthouse	b	43.495	-112.0412
+Bonneville Hotel	b	43.4946	-112.0395
+Carl S. and Lizzie Sealander Farmstead	b	43.4423	-112.1671
+Douglas-Farr Building	b	43.4937	-112.0412
+Eagle Rock Ferry	s	43.6049	-112.0579
+Farmers and Merchants Bank Building	b	43.492	-112.0408
+First Presbyterian Church	b	43.4894	-112.0357
+Fort Hall Site	s	43.0202	-112.6347
+Hasbrouck Building	b	43.4924	-112.0407
+Holy Rosary Church	b	43.4893	-112.0304
+Hotel Idaho	b	43.495	-112.0401
+Hotel Patrie	b	43.7211	-112.1272
+I.O.O.F. Building	b	43.8744	-112.0477
+Idaho Falls City Building	b	43.4941	-112.0383
+Idaho Falls Public Library	b	43.4902	-112.038
+Idaho Republican Building	b	43.19	-112.3464
+J. W. Jones Building	b	43.1895	-112.3446
+Kress Building	b	43.4931	-112.0407
+Lincoln Creek Day School	b	43.1886	-112.2039
+Montgomery Ward Building	b	43.493	-112.0386
+Nels and Emma Just House	b	43.2628	-112.1029
+New Sweden School	b	43.4821	-112.1028
+Nuart Theater	b	43.1908	-112.3448
+Oscar and Christina Beckman Farmstead	b	43.4945	-112.1256
+Rocky Mountain Bell Telephone Company Building	b	43.4912	-112.0397
+Ross Fork Episcopal Church	b	43.1895	-112.3446
+Ross Fork Oregon Short Lines Railroad Depot	b	43.0295	-112.4317
+Shane Building	b	43.4921	-112.0399
+St. John Lutheran Church	b	43.4913	-112.0291
+St. Paul's Episcopal Church	b	43.1881	-112.3422
+Standrod Bank	b	43.1892	-112.3451
+Trinity Methodist Church	b	43.4901	-112.0377
+U.S. Post Office	b	43.4942	-112.0397
+US Post Office, Blackfoot Main	b	43.1907	-112.3459
+Underwood Hotel	b	43.4937	-112.039

@@ -1,0 +1,86 @@
+Father Flanagan's Boys' Home	D	41.2666	-96.1361
+Fort Atkinson	S	41.4585	-96.0137
+Barnard Park Historic District	d	41.4348	-96.4905
+Benson Commercial Historic District	d	41.2852	-96.0067
+Burt County Courthouse	d	41.7787	-96.2205
+Dana College Campus	d	41.5496	-96.157
+Elkhorn Commercial Historic District	d	41.2828	-96.2367
+Fairacres Historic District	d	41.2625	-96.0112
+Fremont Historic Commercial District	d	41.434	-96.4967
+Hooper Historic District	d	41.6115	-96.5478
+Linoma Beach	d	41.0626	-96.3187
+North Broad Street Residential Historic District	d	41.4414	-96.4979
+Saunders County Courthouse	d	41.2118	-96.7305
+Sidney Historic Business District	d	41.1447	-96.9763
+Washington County Courthouse	d	41.5401	-96.1353
+Abraham Castetter House	b	41.5417	-96.1396
+Ackerhurst, Eipperhurst Dairy Barn	b	41.3366	-96.153
+Alfred H. and Sarah Frahm House	b	41.454	-96.0281
+Ashland Public Library	b	41.0408	-96.3692
+Barnes Oil Company	b	41.0389	-96.3575
+Bennington State Bank	b	41.3631	-96.1565
+Bertrand Site	s	41.5233	-96.0292
+Big Papillion Creek Bridge	t	41.1741	-96.1004
+Blair High School	b	41.5401	-96.1365
+Burt County State Bank	b	41.7762	-96.2217
+Butler County District No. 10 School	b	41.4038	-96.9933
+C. C., Jr. Crowell House	b	41.5438	-96.1447
+Camp Ashland Memorial Hall	b	41.0674	-96.332
+Carl Penke Farm	b	41.3547	-96.1739
+Charles T. Durkee House	b	41.4401	-96.4984
+Christopher Knoell Farmstead	b	41.4903	-96.5495
+Congregational Church of Blair	b	41.541	-96.1364
+Dodge County Courthouse	b	41.4358	-96.6056
+E. C. Houston House	b	41.7814	-96.2207
+Elkhorn Town Hall	b	41.2834	-96.2363
+F.J. Kirchman House	b	41.2145	-96.6176
+Father Flanagan's House	b	41.2624	-96.135
+Fontanelle Township Hall	b	41.5375	-96.4275
+Frank Uehling Barn	b	41.7386	-96.5009
+Fremont Municipal Auditorium	b	41.4382	-96.4988
+Fremont Municipal Power Plant and Pumping Station	b	41.4364	-96.4967
+George A. Marshall House	b	41.4526	-96.3573
+George and Nancy Turner House	b	41.4293	-96.4933
+Gottsch Farmstead	b	41.3941	-96.1838
+H. M. S. Spielman House	b	41.7734	-96.2185
+Harder Hotel	b	41.6668	-96.6662
+Hoffman Building	b	41.0389	-96.3682
+Howard Hanson House	b	41.2165	-96.619
+J. C. Robinson House	b	41.2927	-96.2811
+J. D. McDonald House	b	41.4357	-96.4945
+John Sautter Farmhouse	b	41.158	-96.0418
+Kacirek-Woita General Store	b	41.1918	-96.7433
+Lincoln Highway	t	41.2834	-96.1962
+Lincoln Highway, Omaha to Elkhorn	t	41.2741	-96.2088
+Long Creek School	b	41.458	-96.0883
+Love-Larson Opera House	b	41.4344	-96.4989
+Military Road Segment	s	41.3088	-96.0432
+Modale School and Masonic Hall	b	41.6189	-96.0124
+Murray General Merchandise Store	b	41.8094	-96.0245
+National Bank of Ashland	s	41.0393	-96.3694
+North Bend Carnegie Library	b	41.4639	-96.7792
+Nye House	b	41.4449	-96.5029
+O. K. Market	b	41.2105	-96.6067
+Oakland City Auditorium	b	41.837	-96.4664
+Oft-Gordon House	b	41.3663	-96.1583
+Old Fremont Post Office	b	41.4351	-96.4989
+Old Ithaca Grain Elevator	b	41.1574	-96.539
+Olson's Market	b	41.2866	-96.0082
+Osterman and Tremaine Building	b	41.4338	-96.4989
+Paul Fitzgerald House	b	41.0012	-96.1565
+R. B. Schneider House	b	41.439	-96.4994
+Rad Plzen cis. 9 Z.C.B.J. (SD10-6)	b	41.4312	-96.7665
+Samuel Bullock House	b	41.4362	-96.5024
+Scheider's Opera House	b	41.7027	-96.7881
+Scribner Town Hall	b	41.6665	-96.667
+Springfield Community Hall	b	41.0821	-96.1344
+St. Charles Borromeo Catholic Church	b	41.4644	-96.7774
+St. Stephen's Episcopal Church	b	41.0402	-96.3711
+Tekamah Auditorium	b	41.7757	-96.2221
+Tekamah Carnegie Library	b	41.7769	-96.2217
+Tekamah City Bridge	t	41.7767	-96.2211
+Third Sarpy County Courthouse	b	41.1588	-96.0422
+Upper Oak Creek Descent Ruts of the Woodbury Cutoff, Ox Bow Trail of the California Road	s	41.1281	-96.97
+Wahoo Burlington Depot	b	41.2076	-96.6125
+West Point City Auditorium	b	41.8419	-96.7124
+Zweibel Farmstead	b	41.0748	-96.0121

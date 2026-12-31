@@ -1,0 +1,9 @@
+Kettle Falls Historic District	d	48.5017	-92.6401
+Monson's Hoist Bay Resort	d	48.4194	-92.7476
+William Ingersoll Estate	d	48.3565	-92.4734
+Adolph Levin Cottage	b	48.4365	-92.856
+Civilian Conservation Corps Camp S-52	b	48.1015	-92.8445
+I.W. Stevens Lakeside Cottage	b	48.4439	-92.7461
+Jun Fujita Cabin	b	48.5496	-92.8712
+Kettle Falls Hotel	b	48.503	-92.6398
+Orr Roadside Parking Area	s	48.068	-92.8312

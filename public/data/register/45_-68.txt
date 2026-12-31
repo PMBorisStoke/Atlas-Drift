@@ -1,0 +1,27 @@
+Calais Historic District	d	45.1887	-67.2771
+Calais Residential Historic District	d	45.1868	-67.2729
+Hinckley Hill Historic District	d	45.1837	-67.2645
+Joshua Pettegrove House	d	45.1257	-67.1458
+Pike's Mile Markers	d	45.173	-67.2428
+St. Croix Island International Historic Site	d	45.1284	-67.1333
+Whitlocks Mill Light Station	d	45.1628	-67.2274
+Calais Free Library	b	45.1893	-67.2766
+Calais Observatory	s	45.1847	-67.2806
+Charlotte Pound	b	45.0071	-67.2705
+Dr. Job Holmes House	b	45.1876	-67.2734
+George Washburn House	b	45.1831	-67.2633
+Gilmore House	b	45.1837	-67.2636
+Grace Episcopal Church	b	45.0872	-67.1141
+Henrietta Brewer House	b	45.0846	-67.1109
+Holmes Cottage	b	45.1876	-67.274
+John N.M. Brewer House	b	45.0821	-67.1106
+McGlashan, Nickerson House	b	45.1251	-67.1477
+Reed School	b	45.9405	-67.8298
+Sewell Memorial Congregational Church	b	45.0843	-67.1117
+St. Anne's Episcopal Church	b	45.1878	-67.2747
+The Mansion House	b	45.0861	-67.115
+Theodore Jellison House	b	45.1649	-67.2001
+Thomas Hamilton House	b	45.1788	-67.2717
+U.S. Inspection Station, Calais (Ferry Point), Maine	b	45.1858	-67.2839
+U.S. Inspection Station, Orient, Maine	b	45.817	-67.7814
+Union Hall	b	45.658	-67.8666

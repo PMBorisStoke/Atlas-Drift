@@ -1,0 +1,4 @@
+Haakon County Courthouse	b	44.0389	-101.6665
+Midland Depot	b	44.0703	-101.1565
+Stroppel Hotel and Hot Mineral Baths	b	44.0707	-101.1541
+Waddell Block	b	44.0415	-101.6649

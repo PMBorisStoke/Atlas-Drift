@@ -1,0 +1,27 @@
+A. T. Ranch Headquarters	d	41.9479	-98.4994
+Greeley County Courthouse	d	41.5481	-98.5301
+Howard County Courthouse	d	41.2149	-98.4576
+Nelson Farm	d	41.1086	-98.0905
+Our Lady of Mount Carmel Church and Cemetery	d	41.2802	-98.736
+Spalding Power Plant and Dam	d	41.6826	-98.3602
+Wheeler County Courthouse, Former	d	41.8841	-98.5521
+Bohning Memorial Auditorium	b	41.0254	-98.9139
+Cahow Barber Shop	b	41.024	-98.1587
+Cedar Rapids City Hall and Library	b	41.5597	-98.1488
+Church of the Visitation of the Blessed Virgin Mary	b	41.5118	-98.4689
+Columbia Hall	b	41.1183	-98.5476
+Dannevirke Danish Lutheran Church and Community Hall	b	41.3221	-98.7084
+First Presbyterian Church	b	41.687	-98.359
+Frederick Hotel	b	41.275	-98.9691
+Loup City Township Carnegie Library	b	41.2761	-98.967
+Martha Ellen Auditorium	b	41.1148	-98.0029
+North Loup Bridge	t	41.5105	-98.7514
+Petersburg Jail	b	41.8543	-98.0798
+Scotia Chalk Building	b	41.465	-98.7029
+Sherman County Courthouse	b	41.2752	-98.9665
+St. Anthony's Church and School	b	41.5605	-98.1513
+St. Bonaventure Church Complex	b	41.8958	-98.0522
+St. Michael's Catholic Church Complex	b	41.6904	-98.3632
+St. Peder's Dansk Evangelical Lutheran Kirke	b	41.1348	-98.6136
+Valley County Courthouse	b	41.6024	-98.9284
+Wright Morris Boyhood House	b	41.1173	-98.0277

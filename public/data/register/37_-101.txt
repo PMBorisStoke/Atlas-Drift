@@ -1,0 +1,30 @@
+Santa Fe Trail Ruts	S	37.7926	-100.1998
+900 Block North Seventh Street Historic District	d	37.9731	-100.8705
+Bungalow Historic District	d	37.9734	-100.8672
+Dalton Gang Hideout and Museum	d	37.2807	-100.3371
+Dodge City Downtown Historic District	d	37.7545	-100.0173
+The J.H. Stevens-C.L. Thompson Block Historic District	d	37.9679	-100.8739
+Atchison, Topeka and Santa Fe Railway Depot	b	37.7555	-100.0132
+Buffalo Hotel	b	37.9675	-100.8744
+Burr House	b	37.7563	-100.0232
+Cedar Cliff	b	37.9697	-100.8768
+Cimarron City Jail	b	37.8021	-100.3488
+Cimarron Hotel	b	37.8083	-100.3484
+Dodge City Municipal Building	b	37.7562	-100.0222
+Dodge City Public Library	b	37.7547	-100.0193
+Fowler Swimming Pool and Bathhouse	b	37.3851	-100.1923
+Gray County Courthouse (Old)	b	37.8066	-100.3488
+Hennessy Hall, Saint Mary of the Plains Campus	b	37.7766	-100.0103
+Hope House	b	37.9703	-100.8598
+Hotel Bunyan	b	37.3796	-100.1958
+J E George Building	b	37.0398	-100.9226
+Little Finnup House	b	37.9686	-100.8766
+Lora Locke Hotel	b	37.7534	-100.0169
+Mueller-Schmidt House	b	37.7555	-100.0153
+Sabine Hall	b	37.9726	-100.8757
+Sacred Heart Cathedral	b	37.7565	-100.017
+Sen. William H. Thompson House	b	37.9723	-100.8696
+Soule Canal-Gray County Segment 1	t	37.8217	-100.437
+Soule Canal-Gray County Segment 2	t	37.8166	-100.4223
+Welborn 'Doc' Barton House	b	37.8259	-100.4541
+Windsor Hotel	b	37.9684	-100.874

@@ -1,0 +1,5 @@
+Talkeetna Historic District	d	62.3231	-150.1146
+Curry Lookout	b	62.6225	-150.0978
+Fairview Inn	b	62.3232	-150.1133
+Kirsch's Place	b	62.167	-150.0748
+Talkeetna Airstrip	t	62.3208	-150.1131

@@ -1,7 +1,10 @@
+import { pool } from "./basin";
 import { gates } from "./torii";
 import { gear } from "./gear";
 import { ground } from "./data";
 import { wildOf as W0 } from "./wild";
+import { climbs, level, rims, stair, type Level } from "./terrace";
+import { banks, barge, quays } from "./quay";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type Arches, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
@@ -18,6 +21,7 @@ export interface Deck { p: number[]; y: number[]; /** planks */ wood?: boolean }
 export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
+  /** the level of canal water, on the same grid as `h` */ pool: Float32Array | null; /** terraces and stairs one can stand on */ levels: Level[];
   soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; /** how closed in the ground is, 0 to 255 */ near: Uint8Array; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
   /** footpaths, squares and lanes for walkers */ walks: Float32Array[];
@@ -52,7 +56,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const raw = await heights(px, py);
   await footing(P, tx, ty);
   await still(P, tx, ty, raw, px - tx * CUT, py - ty * CUT);
-  const step = size / N, fine = size / M;
+  const step = size / N, fine = size / M, quay = banks(P, raw, N, PAD, ox, oz, step, countryAt(P.lat, P.lon));
 
   // Streets near this piece, in its own coordinates.
   const move = (r: Road): Road => ({ ...r, line: r.line.map((v, i) => v - (i % 2 ? oz : ox)), arch: r.arch && { ...r.arch, x: r.arch.x - ox, z: r.arch.z - oz } });
@@ -220,7 +224,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     });
   }
   const bars: number[] = [];
-  const { deck, decks } = spans(country, bridges, (x, z) => land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))));
+  const { deck, decks } = spans(country, bridges, (x, z) => quay?.wet(x, z) ? quay.level(x, z) - 0.5 : land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))));
   // Lamps on a bridge stand on its deck, not in the river.
   const dry = new Set<number>();
   for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 1.6) { dry.add(i); lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); } }
@@ -237,9 +241,19 @@ export async function piece(px: number, py: number): Promise<Piece> {
   for (const b of mine) if (b.own) { let y = floors.get(b.own) ?? 1e9; for (let i = 0; i < b.ring.length; i += 2) y = Math.min(y, wideLand(b.ring[i], b.ring[i + 1])); floors.set(b.own, y); }
   for (const b of mine) if (b.own) b.base = floors.get(b.own);
   const art = new Build();
+  if (quay) quays(P, quay, soil, art, ox, oz, size, step, N, (x, z) => { const f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))]; return land(x, z) + (k && f > 0 && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0); }, inSquare, bridges, bars, country);
+  for (let i = mine.length - 1; i >= 0; i--) if (quay && (mine[i].kind === "houseboat" || mine[i].area < 420 && !mine[i].part && quay.wet(mine[i].cx, mine[i].cz))) { const b = mine[i]; mine.splice(i, 1); if (b.area > 12) barge(art, b, quay.level(b.cx, b.cz)); }
+  const steps = climbs(mine), levels: Level[] = [];
   for (const b of mine) if (b.solid) {
     const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
     if (r.length < 3) continue;
+    if (steps.has(b)) {
+      const marble = country === "CN" && !b.tags.facade_color;
+      if (marble) Object.assign(b, { tags: { ...b.tags, facade_color: "#ddd7ca", roof_color: stair(b) ? "#d3ccbe" : "#b3aca0" } });
+      if (stair(b)) b.tags = { ...b.tags, steps: true };
+      sculpt(art, b, r, low); levels.push(level(b, low)); rims(b, low, [...steps], bars, marble ? art : null, [0.72, 0.7, 0.65]);
+      continue;
+    }
     sculpt(art, b, r, low);
     if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb|triumph|front)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
@@ -249,6 +263,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     for (const f of fronts) if (inSquare(f.x, f.z)) { const c = Math.cos((f.turn * Math.PI) / 180) * f.half, s = Math.sin((f.turn * Math.PI) / 180) * f.half; bars.push(f.x - c, f.z - s, f.x + c, f.z + s, 0.8, land(f.x, f.z) + f.h); }
     cliffs(art, P.cliffs.map((c) => ({ ...c, line: c.line.map((v, i) => v - (i % 2 ? oz : ox)) })), wideLand, inSquare, fronts, bars);
   }
+  for (const l of P.swims) { let a = 0, b = 0; for (let i = 0; i < l.length; i += 2) { a += l[i]; b += l[i + 1]; } if (inSquare(a / (l.length / 2) - ox, b / (l.length / 2) - oz)) pool(l.map((v, i) => v - (i % 2 ? oz : ox)), soil, art, wideLand, bars); }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
   if (P.gear.length) {
     const near = P.houses.filter((b) => b.min < 2 && b.cx > ox - 150 && b.cz > oz - 150 && b.cx < ox + size + 150 && b.cz < oz + size + 150).map((b) => { let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < b.ring.length; i += 2) { x0 = Math.min(x0, b.ring[i]); x1 = Math.max(x1, b.ring[i]); z0 = Math.min(z0, b.ring[i + 1]); z1 = Math.max(z1, b.ring[i + 1]); } return { r: b.ring, x0, z0, x1, z1 }; });
@@ -280,9 +295,10 @@ const h = over(x, z); if (h > y) return h;
   if (surveyed(country)) { again.set(`${px}/${py}`, async () => { const rings = mine.filter((b) => b.area > 14).map((b) => b.ring), p = await (country === "US" ? survey(Z + 2, px, py, size, rings) : gridded(country, Z + 2, px, py, size, rings, wideLand)); if (!p) return null; align(p, rings, size); const s = fresh(); return { parts: homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, s, p, aged), shops: s.filter((q) => q.kind === "wall") }; }); for (const k of again.keys()) { if (again.size <= 20) break; again.delete(k); } }
   const trees = plant(P, ox, oz, size, land, edgeAt, mine, P.lat, lon);
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
+  const level2 = quay ? new Float32Array((N + 1) ** 2) : null; if (quay && level2) for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) level2[j * (N + 1) + i] = quay.level(i * step, j * step);
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
+  return { levels, pool: level2, x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;
@@ -716,7 +732,7 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
 function texture(P: Place, ox: number, oz: number, size: number): Uint8Array {
   const out = new Uint8Array(TEX * TEX * 4), i0 = Math.round((ox / P.size) * PX), j0 = Math.round((oz / P.size) * PX), slot: Record<number, number> = { [ASPHALT]: 0, [CONCRETE]: 1, [SOIL]: 2, [WATER]: 3 };
   void size;
-  for (let j = 0; j < TEX; j++) for (let i = 0; i < TEX; i++) { const k = P.cover[(j0 + j) * PX + i0 + i]; if (k !== GREEN) out[(j * TEX + i) * 4 + slot[k]] = 255; }
+  for (let j = 0; j < TEX; j++) for (let i = 0; i < TEX; i++) { const k = P.cover[(j0 + j) * PX + i0 + i]; if (P.canal?.[(j0 + j) * PX + i0 + i]) out[(j * TEX + i) * 4] = out[(j * TEX + i) * 4 + 3] = 255; else if (k !== GREEN) out[(j * TEX + i) * 4 + slot[k]] = 255; }
   return out;
 }
 /** Where walls and trees keep the open sky from the ground: their outlines, blurred. */

@@ -1,0 +1,53 @@
+Coloma	D	38.8006	-120.8917
+Columbia Historic District	D	38.0333	-120.3997
+Chichizola Family Store Complex	d	38.3678	-120.7738
+Eddy Tree Breeding Station	d	38.7391	-120.7373
+Fiddletown	d	38.5064	-120.7639
+Hattie (Gold Bug), Priest and Silver Pine Mines and Stampmill	d	38.7453	-120.7979
+Jackson Downtown Historic District	d	38.3494	-120.7742
+Kennedy Mine Historic District	d	38.3643	-120.7778
+Kirkwood Lake Tract	d	38.7064	-120.0834
+Niagara Camp	d	38.0053	-120.0036
+Preston School of Industry	d	38.3654	-120.9367
+Stanislaus Branch, California Forest and Range Experiment Station	d	38.1882	-120.0247
+Vikingsholm	d	38.9536	-120.1046
+Altaville Grammar School	b	38.0829	-120.562
+Amador County Hospital Building	b	38.3521	-120.7675
+Angels Hotel	b	38.0688	-120.5466
+Baldwin Estate	b	38.9383	-120.0473
+C.W. Swain House	b	38.3503	-120.9328
+Calaveras County Bank	b	38.0696	-120.5406
+Calaveras County Courthouse	b	38.1967	-120.6803
+Calaveritas Creek Bridge	t	38.1563	-120.61
+Coloma Community Hall	b	38.8134	-120.8271
+Combellack-Blair House	b	38.7279	-120.7948
+Confidence Hall	b	38.7298	-120.7994
+Douglas Flat School	b	38.117	-120.4541
+Episcopal Church of Our Saviour	b	38.7299	-120.8032
+Five Mile Drive, Sutter Creek Bridge	t	38.3538	-120.9585
+Fountain-Tallman Soda Works	b	38.7293	-120.7983
+George and Eliza Withington House	b	38.3547	-120.9338
+Georgetown Civil War Armory	b	38.9061	-120.8397
+Grace Blair DePue House and Indian Museum	b	38.3494	-120.7714
+Heller Estate	b	38.9356	-120.0429
+Ione City Centenary Church	b	38.3499	-120.9338
+John A. Butterfield House	b	38.347	-120.7719
+John J. Synder House	b	38.1973	-120.6861
+John Pearson Soda Works	b	38.7287	-120.7968
+Kennedy Tailing Wheels	t	38.36	-120.7726
+Knight's Foundry and Shops	b	38.3936	-120.7999
+Lombardo Ranch	b	38.743	-120.7744
+Murphys Grammar School	b	38.1356	-120.4578
+Murphys Hotel	b	38.1374	-120.4649
+Pope Estate	b	38.9378	-120.045
+Preston Castle	b	38.3609	-120.937
+Saint Sava Serbian Orthodox Church	b	38.3559	-120.7764
+Sam Choy Brick Store	b	38.0691	-120.5394
+Scully Ranch	b	38.3536	-120.9605
+St. George Hotel	b	38.4418	-120.6306
+Sutter Creek Grammar School	b	38.3953	-120.8003
+Thorn House	b	38.1953	-120.6787
+United States Post Office-Main Street Branch	b	38.7297	-120.7986
+Utica Mansion	b	38.0709	-120.5433
+Wakamatsu Tea and Silk Colony Farm	s	38.7681	-120.8841
+William J. Paugh House	b	38.3514	-120.7716
