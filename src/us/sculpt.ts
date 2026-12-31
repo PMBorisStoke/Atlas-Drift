@@ -2,6 +2,7 @@ import { ARCHES } from "./arches";
 import type { House } from "./place";
 import { SHELLS } from "./made";
 import { tomb } from "./petra";
+import { front } from "./fronts";
 import { triumph } from "./rome";
 
 /** Landmarks are mapped piece by piece: columns, drums, domes, spires. Each is drawn as the solid it is described as. */
@@ -158,6 +159,7 @@ const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
 const FORMS: Record<string, Form> = {
   tomb(m, b, _ring, low) { tomb(m, b, low); },
+  front(m, b, _ring, low) { front(m, b, low); },
   triumph(m, b, _ring, low) { triumph(m, b, low); },
   /** A natural arch, or a boulder on its pillar, in beds of sandstone. */
   stone(m, b) {

@@ -1,12 +1,13 @@
 import type { Tags } from "./data";
 import { ARCHES } from "./arches";
 import { TOMBS } from "./petra";
+import { FRONTS } from "./fronts";
 import { castor, faustina, phocas, saturn } from "./rome";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
  *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
 export interface Piece3 { x: number; z: number; w: number; d: number; turn: number; min: number; top: number; rgb: string; n?: number; roof?: string; /** height of that roof */ rise?: number }
-export interface Made { id: string; lat: number; lon: number; name: string; pieces?: Piece3[]; /** drawn by a form of its own in sculpt.ts: name, height, width on the ground, turn in degrees */ form?: [string, number, number, number, number?]; rgb?: string; /** the map's own rough version */ instead?: string[]; /** metres around it without trees */ clear?: number }
+export interface Made { id: string; lat: number; lon: number; name: string; pieces?: Piece3[]; /** drawn by a form of its own in sculpt.ts: name, height, width on the ground, turn in degrees */ form?: [string, number, number, number, number?]; rgb?: string; /** the building on the map whose floor it shares */ own?: string; /** the map's own rough version */ instead?: string[]; /** metres around it without trees */ clear?: number }
 
 const rad = Math.PI / 180;
 /** Stonehenge as it stands: numbered sarsens (Petrie's numbers) at twelve degree steps from the north-east axis, 4.1 m high, and the horseshoe of trilithons. */
@@ -47,6 +48,7 @@ function citadel(): Piece3[] {
 }
 export const MADE: Made[] = [
   { id: "citadel", lat: 31.7761, lon: 35.2281, name: "Tower of David", pieces: citadel() },
+  ...FRONTS.map(([id, , lat, lon, turn, wide, h, own, instead]): Made => ({ id, lat, lon, name: "", form: ["front", h, wide, turn], rgb: "ddd2bf", own, instead })),
   { id: "severus", lat: 41.892834, lon: 12.484739, name: "Arch of Septimius Severus", form: ["triumph", 20.9, 23.3, -53.9], rgb: "ddd2bf", instead: ["1593ffbb-b20f-42c5-9480-8e79fdc6f8b5"] },
   { id: "titus", lat: 41.890673, lon: 12.488585, name: "Arch of Titus", form: ["triumph", 15.4, 13.5, -67.4], rgb: "e0d8c8", instead: ["a5df64bb-e258-4011-954e-1e46983532f0"] },
   { id: "constantine", lat: 41.889763, lon: 12.490667, name: "Arch of Constantine", form: ["triumph", 21, 25.9, 12.9], rgb: "ddd3c0", instead: ["a815371f-9848-4bdf-8ca6-c8fa2603d919"] },
