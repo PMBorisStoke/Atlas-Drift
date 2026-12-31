@@ -1,7 +1,7 @@
 import type { Tags } from "./data";
 import { ARCHES } from "./arches";
 import { TOMBS } from "./petra";
-import { FRONTS } from "./fronts";
+import { FRONTS } from "./frontlist";
 import { castor, faustina, phocas, pompeii, saturn } from "./rome";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
@@ -23,11 +23,6 @@ function henge(): Piece3[] {
   return out;
 }
 /** Christ the Redeemer: 30 m tall on an 8 m pedestal, arms 28 m from hand to hand, facing east over the bay. */
-const christ = (): Piece3[] => {
-  const rgb = "d9d6cb", b = (x: number, z: number, w: number, d: number, min: number, top: number, n = 4, roof?: string, c = rgb): Piece3 => ({ x, z, w, d, turn: 84, min, top, rgb: c, n, roof });
-  return [b(0, 0, 9, 9, 0, 8, 4, undefined, "5d5a55"), b(0, 0, 7.6, 6.6, 8, 14, 8), b(0, 0, 6.8, 5.8, 14, 21, 8), b(0, 0, 6.6, 5.2, 21, 27.5, 8), b(0, 0, 7.6, 4.4, 27.5, 33.4, 8),
-    b(0, 0, 28, 2.1, 30.6, 32.6), b(0, 0, 18, 2.8, 28.6, 32.8), b(0, 0, 11, 3.4, 26.5, 33), b(0, 0, 1.9, 1.9, 33.4, 34.4, 8), b(0, 0, 3, 3.3, 34.3, 38, 10, "dome")];
-};
 /** New York New York's Statue of Liberty: 46 m from the street to the torch. */
 function liberty(): Piece3[] {
   const g = "7fa898", t = "cdbb98", b = (x: number, z: number, w: number, d: number, min: number, top: number, n = 4, rgb = g, roof?: string): Piece3 => ({ x, z, w, d, turn: 0, min, top, rgb, n, roof });
@@ -60,8 +55,16 @@ export const MADE: Made[] = [
   { id: "phocas", lat: 41.8926, lon: 12.485, name: "Column of Phocas", pieces: phocas() },
   ...TOMBS.map((t): Made => ({ id: t.id, lat: t.lat, lon: t.lon, name: t.name, form: ["tomb", t.h, t.wide, t.turn], rgb: t.rgb, clear: 30, instead: t.instead })),
   ...ARCHES.map((a): Made => ({ id: a.id, lat: a.lat, lon: a.lon, name: a.name, form: ["stone", 40, a.post ? 20 : 12, a.turn], rgb: a.rgb, clear: 34 })),
+  { id: "bacchus", lat: 34.006105, lon: 36.203976, name: "Temple of Bacchus", form: ["peristyle", 27, 34, 0], rgb: "c4a07a", clear: 36 },
+  { id: "jupiter6", lat: 34.006610, lon: 36.203189, name: "Temple of Jupiter", form: ["six", 25, 30, 0], rgb: "c8a680", clear: 18 },
+  { id: "baalcourt", lat: 34.007058, lon: 36.204416, name: "Great Court", pieces: [{ x: -11.6, z: -47.5, w: 92, d: 1.6, turn: -14.4, min: 0, top: 7, rgb: "c4a07a" }, { x: 11.4, z: 47.3, w: 92, d: 1.6, turn: -14.4, min: 0, top: 7, rgb: "c4a07a" }] },
+  { id: "apadana", lat: 29.935090, lon: 52.889523, name: "Apadana", form: ["apadana", 20, 112, 0], rgb: "a79f92" }, { id: "nations", lat: 29.936145, lon: 52.889088, name: "Gate of All Nations", form: ["gate", 16.6, 25, 0], rgb: "aaa193" },
+  { id: "ramesses", lat: 22.336875, lon: 31.625392, name: "Great Temple of Abu Simbel", form: ["colossi", 30, 38, 0], rgb: "c39a68", instead: ["eebbe888"] },
+  { id: "nefertar", lat: 22.337615, lon: 31.626732, name: "Temple of Nefertari", form: ["colossi", 12, 28, 0], rgb: "c39a68", instead: ["cff189a1"] },
+  // Fountains Abbey: the tower Abbot Huby built at the end of the north transept, about 1500.
+  { id: "huby", lat: 54.110203, lon: -1.581224, name: "Huby's Tower", pieces: [{ x: 0, z: 0, w: 11, d: 11, turn: -10, min: 0, top: 48, rgb: "a9a091" }, ...[8, 19, 29, 38].flatMap((y) => [0, 90, 180, 270].map((a) => ({ x: Math.sin((a + 10) * rad) * 5.2, z: Math.cos((a + 10) * rad) * 5.2, w: 2.6, d: 0.8, turn: -10 + a, min: y, top: y + 6, rgb: "2a2622" })))] },
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
-  { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
+  { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", form: ["front", 38, 9, 277.7], rgb: "cfcabb", clear: 44 },
   { id: "manger", lat: 31.70452, lon: 35.2069, name: "", clear: 16 }, // the open square before the Church of the Nativity
   ...[27.17335, 27.17365, 27.17395, 27.1742].map((lat, i): Made => ({ id: `charbagh${i}`, lat, lon: 78.04215, name: "", clear: 17 })), // the long pool before the Taj Mahal; its cypresses are planted from the map
   { id: "marienbruecke", lat: 47.55508, lon: 10.74937, name: "", clear: 26 }, // the open view from the bridge to Neuschwanstein
@@ -98,6 +101,9 @@ const FALLEN: [number, number, number, number][] = [
   [40.7505, 14.4885, 900, 3.2], [40.806, 14.3478, 170, 6], [41.7545, 12.29, 800, 2.6], [41.8923, 12.4853, 190, 2.4], [41.8888, 12.4872, 240, 3], [-13.1635, -72.5452, 380, 2.6], [25.719, 32.6585, 420, 5],
   [31.3156, 35.3537, 380, 2], [37.94, 27.3412, 900, 1.6], [38.4822, 22.501, 260, 1.2], [37.638, 21.6302, 300, 1.2], [32.8808, 35.5752, 90, 1.4], [32.4995, 35.503, 600, 2.5], [32.5, 34.8915, 500, 1.6], [35.2979, 25.1631, 110, 2.4],
   [31.7765, 35.23429, 22, 1.4], [31.7756, 35.2346, 39, 2.4], [31.77512, 35.2349, 22, 2], [31.77535, 35.23645, 88, 1.8], [31.7757, 35.23715, 62, 1.8], // the dig below the Temple Mount: Umayyad palaces, Robinson's Arch, Ophel
+  // Jerash, Leptis Magna, Volubilis, Dougga, Timgad, Aphrodisias, Pergamon, Perge, Hierapolis, Palmyra, Baalbek, Paestum, Italica, Byblos: walls of rooms and streets. Persepolis: the floors of its halls.
+  [32.2790, 35.8905, 620, 2.2], [32.6378, 14.2935, 750, 2.6], [34.0730, -5.5550, 480, 1.6], [36.4225, 9.2190, 360, 2], [35.4843, 6.4680, 420, 1.4], [37.7090, 28.7240, 560, 1.6], [39.1318, 27.1840, 260, 1.6], [36.9610, 30.8540, 480, 2.2], [37.9270, 29.1270, 420, 2.2], [34.5515, 38.2690, 700, 2],
+  [34.0064, 36.2040, 125, 2.6], [40.4200, 15.0056, 330, 0.8], [37.4440, -6.0455, 330, 0.8], [34.1190, 35.6460, 170, 1.4], [29.9350, 52.8903, 290, 0.45], [38.4853, 22.5030, 60, 1.2], [51.6968, -2.6768, 75, 1.4],
 ];
 export const fallen = (lat: number, lon: number): number => { for (const [a, b, r, h] of FALLEN) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return h; return 0; };
 /** Fields of flat-topped stone tombs around the pyramids of Giza. The map gives their outlines; four metres is a middling height. */

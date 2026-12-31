@@ -118,8 +118,9 @@ export class Buildings {
   /** The building over a point, courtyards left out. */
   over(x: number, z: number): Solid | undefined { return this.near(x, z).find((s) => (s.part.mh ?? 0) < 3 && inside(s.ring, x, z) && !s.holes.some((h) => inside(h, x, z))); }
   /** Slides a circle along walls. */
-  resolve(p: { x: number; z: number }, radius: number): void {
-    for (const s of this.near(p.x, p.z)) pushOut(s.ring, p, radius);
+  /** With `y`, the level one stands on, what floats overhead or lies buried below does not stop anyone. */
+  resolve(p: { x: number; z: number }, radius: number, y?: number): void {
+    for (const s of this.near(p.x, p.z)) if (y === undefined || !(s.part.r < y + 0.4) && !((s.part.mh ?? 0) > 0 && (s.part.g ?? s.part.y) > y + 1.9)) pushOut(s.ring, p, radius);
   }
 
   private grid: Map<string, Solid[]> | null = null;

@@ -1,3 +1,4 @@
+import { dunes, sandy } from "./dunes";
 import { opened } from "./arches";
 /**
  * Reads the whole world from public open data, one square of about two kilometres at a time:
@@ -279,11 +280,16 @@ export async function ground(z: number, x: number, y: number): Promise<Float32Ar
   const n = 2 ** z, lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n))) * 180) / Math.PI;
   if (z < 13 || z > 14) return survey(z, x, y);
   await atlas();
-  if (!waysOf(lat, ((x + 0.5) / n) * 360 - 180)) return survey(z, x, y);
   const k = `${z}/${x}/${y}`;
   let p = bare.get(k);
+  if (!p && !waysOf(lat, ((x + 0.5) / n) * 360 - 180)) {
+    if (z !== 14) return survey(z, x, y);
+    bare.set(k, p = Promise.all([sandy(z, x, y), survey(z, x, y)]).then(([sand, h]) => (sand ? dunes(h, h, sand, z, x, y) : h)));
+    p.catch(() => bare.delete(k));
+    if (bare.size > 40) bare.delete(bare.keys().next().value!);
+  }
   if (!p) {
-    bare.set(k, p = surveyed(z, x, y).then((ok) => ok ? best(z, x, y) : level(z, x, y, Math.round(75 / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256)))).then((h) => opened(summit(h, z, x, y), z, x, y)));
+    bare.set(k, p = surveyed(z, x, y).then((ok) => ok ? best(z, x, y) : level(z, x, y, Math.round(75 / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256)))).then(async (h) => { const sand = await sandy(z, x, y); return opened(summit(sand ? dunes(await best(z, x, y), h, sand, z, x, y) : h, z, x, y), z, x, y); }));
     p.catch(() => bare.delete(k));
     if (bare.size > 40) bare.delete(bare.keys().next().value!);
   }

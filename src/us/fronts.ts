@@ -1,18 +1,30 @@
+import { MORE, port } from "./fronts2";
+import { floorsOf, stopsOf, WHOLE } from "./fronts3";
+import { FRONTS } from "./frontlist";
 import type { House } from "./place";
+import type { Level } from "./terrace";
 import { linear, pane, turned, type Sink, type V } from "./sculpt";
 
 /** Carved fronts of famous churches, set before the plain walls the map gives. Widths and heights are published or mapped; the finer divisions follow photographs by eye.
  *  u runs along the front from its middle, y up, w out toward the visitor. */
 type Draw = (f: Front) => void;
-class Front {
+export class Front {
   readonly N: V; private L: V; private R: V; private ca: number; private sa: number;
-  constructor(private m: Sink, private x: number, private y: number, private z: number, turn: number) { const a = (turn * Math.PI) / 180; this.ca = Math.cos(a); this.sa = Math.sin(a); this.N = [-this.sa, 0, this.ca]; this.L = [-this.ca, 0, -this.sa]; this.R = [this.ca, 0, this.sa]; }
+  constructor(private m: Sink, private x: number, private y: number, private z: number, readonly turn: number) { const a = (turn * Math.PI) / 180; this.ca = Math.cos(a); this.sa = Math.sin(a); this.N = [-this.sa, 0, this.ca]; this.L = [-this.ca, 0, -this.sa]; this.R = [this.ca, 0, this.sa]; }
   at(u: number, y: number, w: number): V { return [this.x + u * this.ca - w * this.sa, this.y + y, this.z + u * this.sa + w * this.ca]; }
+  get sink(): Sink { return this.m; }
+  get foot(): number { return this.y; }
+  /** The same middle seen a number of quarter turns further round, to the right. */
+  side(quarters: number): Front { return new Front(this.m, this.x, this.y, this.z, this.turn - quarters * 90); }
+  shift(u: number): Front { const p = this.at(u, 0, 0); return new Front(this.m, p[0], p[1], p[2], this.turn); }
+  on(m: Sink): Front { return new Front(m, this.x, this.y, this.z, this.turn); }
   flat(u0: number, u1: number, y0: number, y1: number, w: number, c: string, arch = 0): void { pane(this.m, (u, y) => this.at(u, y, w), this.N, u0, u1, y0, y1, linear(c), arch); }
   block(u0: number, u1: number, y0: number, y1: number, w0: number, w1: number, c: string): void {
     const k = linear(c); pane(this.m, (u, y) => this.at(u, y, w1), this.N, u0, u1, y0, y1, k); pane(this.m, (w, y) => this.at(u0, y, w), this.L, w0, w1, y0, y1, k); pane(this.m, (w, y) => this.at(u1, y, w), this.R, w0, w1, y0, y1, k);
     pane(this.m, (u, w) => this.at(u, y1, w), [0, 1, 0], u0, u1, w0, w1, k); pane(this.m, (u, w) => this.at(u, y0, w), [0, -1, 0], u0, u1, w0, w1, k);
   }
+  /** A small pediment, solid, seen from in front and from below. */
+  gable(u: number, wide: number, y: number, rise: number, out: number, c: string): void { const k = linear(c), h = wide / 2, sl = Math.hypot(h, rise); this.tri([[u - h, y], [u + h, y], [u, y + rise]], out, c); for (const s of [-1, 1]) { const n = s * (rise / sl), a = this.N, N: V = [-a[2] * -n, h / sl, a[0] * -n], v = [this.at(u + s * h, y, 0), this.at(u + s * h, y, out), this.at(u, y + rise, out), this.at(u, y + rise, 0)].map((p) => this.m.v(p[0], p[1], p[2], N, 2, k[0], k[1], k[2])); if (s > 0) this.m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); else this.m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); } }
   /** A doorway or window: rings that step back from light to dark. `y1` is the crown, `point` how pointed (1 round). */
   hole(u: number, wide: number, y0: number, y1: number, w: number, rings: string[], point = 1, step = 0.09): void { rings.forEach((c, i) => { const k = 1 - i * step, r = (wide / 2) * k, rise = r * point, top = y0 + (y1 - y0) * (1 - i * step * 0.55); this.flat(u - r, u + r, y0, top - rise, w + i * 0.02, c, rise); }); }
   disc(u: number, y: number, r: number, w: number, c: string, n = 28): void { const k = linear(c), o = this.at(u, y, w), a = this.m.v(o[0], o[1], o[2], this.N, 2, k[0], k[1], k[2]), v = Array.from({ length: n }, (_, i) => { const t = (i / n) * Math.PI * 2, p = this.at(u + Math.cos(t) * r, y + Math.sin(t) * r, w); return this.m.v(p[0], p[1], p[2], this.N, 2, k[0], k[1], k[2]); }); v.forEach((p, i) => this.m.idx.push(a, p, v[(i + 1) % n])); }
@@ -103,18 +115,8 @@ const ANNE: Draw = (q) => {
 };
 const FORMS: Record<string, Draw> = { ANNE, HUMILITY, NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
 
-const TAJ_ID = "b8313fde-ded1-46f8-9ed6-50198107bfe2";
-const T = 27.17501, U = 78.04215, taj = (e: number, n: number): [number, number] => [T + n / 111320, U + e / (111320 * Math.cos((T * Math.PI) / 180))];
-/** id, form, place, turn in degrees, width, height, and the building on the map it belongs to. */
-export const FRONTS: [string, string, number, number, number, number, number, string, string[]?][] = [
-  ["front-notre", "NOTRE", 48.853264, 2.349093, 115.8, 43.4, 69, "417173a5-339e-4475-8b61-a3728947d338"],
-  ["front-peter", "PETER", 41.902182, 12.455026, 269.5, 114.7, 46, "4aa92bd2-86fe-4228-bdd4-56bb66efa205", ["305ec6c9", "8d8f9ec5", "ac1d9951"]],
-  ["front-taj-s", "TAJ_FACE", ...taj(-5.7, -26.9), 0, 42, 33, TAJ_ID], ["front-taj-n", "TAJ_FACE", ...taj(-6.1, 29.7), 180, 42, 33, TAJ_ID], ["front-taj-e", "TAJ_FACE", ...taj(21.9, 1.5), 270, 42, 33, TAJ_ID], ["front-taj-w", "TAJ_FACE", ...taj(-34.2, 1.4), 90, 42, 33, TAJ_ID],
-  ["front-taj-se", "TAJ_CORNER", ...taj(18.9, -23.3), 315, 9, 30, TAJ_ID], ["front-taj-sw", "TAJ_CORNER", ...taj(-30.5, -23), 45, 9, 30, TAJ_ID], ["front-taj-nw", "TAJ_CORNER", ...taj(-30.8, 25.7), 135, 9, 30, TAJ_ID], ["front-taj-ne", "TAJ_CORNER", ...taj(18.3, 26.4), 225, 9, 30, TAJ_ID],
-  ["front-taj-dome", "TAJ_DOME", ...taj(-7, 3), 0, 30, 73, TAJ_ID, ["82463d8b", "61b48c17"]],
-  ["front-pantheon", "PANTHEON_DOOR", 41.898846, 12.476811, 176.6, 11, 14, "822cd1fd-1a37-4301-a86e-74015683d1ee"],
-  ["front-fiore", "FIORE", 43.773154, 11.255602, 90, 43, 50, "ba87e752-7c15-41b2-8bdd-8b12888617b9"],
-  ["front-anne", "ANNE", 52.3753225, 4.884046, 119.1, 5.9, 13, "e6ea860d-d9d5-46e3-98ea-bda31ee38fae"],
-  ["front-humility", "HUMILITY", 31.7043645, 35.207083, 94.5, 2.4, 8, "33459f99-d648-4c4a-84eb-0c77781febc5"],
-];
-export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id)!; FORMS[w[1]](new Front(m, b.cx, low, b.cz, w[4])); }
+export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id), k = w?.[1] ?? "CHRIST"; (FORMS[k] ?? MORE[k] ?? WHOLE[k] ?? port(k))(new Front(m, b.cx, low, b.cz, w?.[4] ?? Number(b.tags.turn))); }
+/** Walls of such a monument that stop a walker, as the square keeps them: two ends, half the thickness, top. */
+export function frontStops(b: House, low: number): number[] { const w = FRONTS.find((f) => f[0] === b.id), t = ((w?.[4] ?? 0) * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t); return w ? stopsOf(w[1]).flatMap(([u0, w0, u1, w1, half, top]) => [b.cx + u0 * c - w0 * s, b.cz + u0 * s + w0 * c, b.cx + u1 * c - w1 * s, b.cz + u1 * s + w1 * c, half, low + top]) : []; }
+/** Its floors and steps, as levels one can stand on. */
+export function frontFloors(b: House, low: number): Level[] { const w = FRONTS.find((f) => f[0] === b.id), t = ((w?.[4] ?? 0) * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t); return w ? floorsOf(w[1]).map(([u0, u1, w0, w1, y0, y1]) => { const k = (y1 - y0) / (w1 - w0 || 1), at = (u: number, v: number): [number, number] => [b.cx + u * c - v * s, b.cz + u * s + v * c]; return { ring: Float64Array.from([at(u0, w0), at(u1, w0), at(u1, w1), at(u0, w1)].flat()), a: low + y0 - k * w0 + k * (b.cx * s - b.cz * c), b: -k * s, c: k * c }; }) : []; }

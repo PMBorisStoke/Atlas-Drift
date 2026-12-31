@@ -258,7 +258,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     let h = b.h || (b.floors ? b.floors * 3.1 + 0.8 : 0);
     const home = !shed && !busy && !b.part && (HOMEY.has(kind) || (!kind || kind === "residential" || kind === "outbuilding") && b.area < 460) && h < 11.5 && b.area < 700;
     if (!h) h = W ? (shed ? 2.8 : W.rise[0]) : shed ? 3 : home ? (west || b.area < 90 ? 4.6 : 7) : busy ? 5.6 : big ? 7 : 6;
-    if (!real && !W && row && HOMEY.has(kind) || !W && row && !kind && b.area < 260) h = Math.max(h, b.floors ? 0 : lon > -80 && lat > 38.5 ? 9.2 : 6.3);
+    if (!real && !W && row && HOMEY.has(kind) || !W && row && !kind && b.area > 46 && b.area < 260) h = Math.max(h, b.floors ? 0 : lon > -80 && lat > 38.5 ? 9.2 : 6.3);
     const glass = String(b.tags.facade_material ?? "").includes("glass"), mat = String(b.tags.facade_material ?? "");
     // A casino of many wings is painted like the tower that is mapped on it.
     const kin = real?.steps && !b.tags.facade_color ? list.find((o) => o !== b && o.tags.facade_color && !String(o.tags.facade_material ?? "").includes("glass") && within(b.ring, o.cx, o.cz)) : null, wc = chalk(hex((kin ?? b).tags.facade_color));

@@ -434,7 +434,7 @@ export class Trees {
   /** Trunks are solid, and so are the skirts of evergreens, whose branches reach the ground. */
   resolve(p: { x: number; z: number }, radius: number): void {
     this.around(p.x, p.z, 6, (t) => {
-      const need = radius + ((t.kind ?? (t.ever ? 1 : 0)) === 1 ? t.r * 0.85 : clamp(t.h * 0.016, 0.1, 0.45));
+      const need = radius + ((t.kind ?? (t.ever ? 1 : 0)) === 1 ? Math.min(t.r * 0.5, t.h < 6 ? 1.4 : 0.55) : clamp(t.h * 0.016, 0.1, 0.45));
       const dx = p.x - t.x, dz = p.z - t.z, d = Math.hypot(dx, dz);
       if (d < need && d > 1e-4) { p.x = t.x + (dx / d) * need; p.z = t.z + (dz / d) * need; }
     });
