@@ -19,7 +19,7 @@ export function soil(cover: Uint8Array, tint: Uint8Array, size: number, beds = f
     vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;",
     begin: "vA=a; vP=position.xz;",
     fragment: /* glsl */ `
-varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint; uniform float uSize,uBeds,uTime; float wet,fall;
+varying vec4 vA; varying vec2 vP; uniform sampler2D uCover,uTint; uniform float uSize,uBeds,uTime; uniform vec2 uWind; float wet,fall;
 vec3 crag1(vec3 p,float s,vec3 land,float px){
   float lump=vnoise(vec2(s*.05,p.y*.05)),k,b;
   s+=9.*vnoise(vec2(p.y*.045,s*.03)); if(uBeds>.5){ b=p.y+5.*vnoise(p.xz*.012)+1.6*vnoise(vec2(s*.07,p.y*.05)); k=.74+.34*vnoise(vec2(b*.11,3.))+.22*vnoise(vec2(b*.62,s*.006))+(vnoise(vec2(b*2.7,s*.05))-.5)*.3*near(px*2.7); k*=1.-.16*smoothstep(.62,.9,vnoise(vec2(s*.11,p.y*.012+9.)));
@@ -54,7 +54,8 @@ vec3 lay(int k,vec2 m,vec3 land){
       } else if(vA.z<.5){ float s=1.-smoothstep(.3,1.3,e+(vnoise(m*1.7)-.5)*.8); col=mix(col,pattern(14,m,land*.55+vec3(.12,.11,.095)),s*.85); }
       snowKeep=1.-wet; diffuseColor.rgb=col; }`,
     glow: /* glsl */ `wet*=1.-fall; if(wet>.01){ vec3 v=normalize(vWorld-cameraPosition); vec2 q=vWorld.xz; float k=exp(-distance(vWorld,cameraPosition)*.01);
-      vec3 nn=normalize(vec3((vnoise(q*.9)-.5)*.1*k,1.,(vnoise(q*.9+31.)-.5)*.1*k)); vec3 r=reflect(v,nn); r.y=abs(r.y);
+      float blow=length(uWind); vec2 d=uWind/max(blow,.1),a=q-uWind*uTime*.12,b=q*.55+d.yx*vec2(1.,-1.)*uTime*.16-uWind*uTime*.05; float high=(.05+.014*blow)*k,fine=(.03+.012*blow)*exp(-distance(vWorld,cameraPosition)*.05);
+      vec3 nn=normalize(vec3((vnoise(a*.9)+vnoise(b)-1.)*high+(vnoise(a*3.7)-.5)*fine,1.,(vnoise(a*.9+31.)+vnoise(b+17.)-1.)*high+(vnoise(a*3.7+9.)-.5)*fine)); vec3 r=reflect(v,nn); r.y=abs(r.y);
       vec3 sky=mix(uFogNear,uZenith,pow(r.y,.5))+uFogSun*pow(max(dot(r,uSunDir),0.),180.)*3.*(1.-uNight);
       totalEmissiveRadiance+=sky*wet*(.06+.94*pow(1.-max(-v.y,0.),4.)); }`,
   });

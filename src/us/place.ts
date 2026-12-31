@@ -1,3 +1,4 @@
+import { GEAR, type Gear } from "./gear";
 import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
@@ -36,7 +37,7 @@ export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: num
 export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge" | "wood"; h: number; thick: number; rgb: string; /** worked out from the houses, not mapped */ yard?: boolean; /** rendered instead of laid in blocks */ smooth?: boolean; /** without battlements */ plain?: boolean }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
-  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** cliffs of gorges the survey cannot see */ cliffs: Cliff[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
+  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** what stands along the streets */ gear: Gear[]; /** cliffs of gorges the survey cannot see */ cliffs: Cliff[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
   cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; /** shrubs in open country: x and z in pixels, and how dark each is against the ground */ brush: Float32Array | null; tint: Uint8Array; seen: boolean;
 }
 
@@ -303,6 +304,8 @@ async function make(x: number, y: number): Promise<Place> {
   const point = (q: Feature): [number, number] | null => { const p = deep(q.parts[0]); return p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size ? [p[0], p[1]] : null; };
   for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: english(q.tags) }); }
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) { const [a, b] = geo(...p); spots.push({ kind: "tree", x: p[0], z: p[1], name: /cupress/i.test(String(q.tags.source_tags)) || Math.abs(a - 27.17375) < 0.0011 && Math.abs(b - 78.04215) < 0.0003 ? "cypress" : "" }); } }
+  const things: Gear[] = [];
+  for (const q of layer(base, "infrastructure")) if (q.type === 1 && GEAR.test(String(q.tags.class))) { const p = point(q); if (p) things.push({ kind: String(q.tags.class), x: p[0], z: p[1], tags: json<Record<string, string>>(q.tags.source_tags, {}) }); }
   const walls: Wall[] = [], great: Float64Array[] = [];
   // Parapets are drawn with their bridge; as walls they would stand in the river below.
   const spansOver = layer(base, "infrastructure").filter((q) => q.type === 3 && q.tags.class === "bridge").map((q) => deep(q.parts[0])), onBridge = (l: Float64Array) => { const p = midway(l); return spansOver.some((b) => within(b, ...p) || nearRing(b, ...p) < 1.5); };
@@ -395,7 +398,7 @@ async function make(x: number, y: number): Promise<Place> {
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
   walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT; }));
   if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
-  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, cliffs, graves, cover, tree, high, brush: low, tint, seen: !!photo };
+  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, gear: things, cliffs, graves, cover, tree, high, brush: low, tint, seen: !!photo };
 }
 
 /** Nothing hangs in the air: a raised piece that no other piece reaches up to is taken down to the ground. */

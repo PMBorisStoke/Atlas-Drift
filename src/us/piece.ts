@@ -1,4 +1,5 @@
 import { gates } from "./torii";
+import { gear } from "./gear";
 import { ground } from "./data";
 import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type Arches, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
@@ -13,7 +14,7 @@ import type { Part } from "../world/buildings";
 
 /** Triangles ready to draw. `a` holds four small numbers per corner whose meaning depends on the sheet. */
 export interface Sheet { pos: Float32Array; nor: Int8Array; a: Float32Array; idx: Uint32Array }
-export interface Deck { p: number[]; y: number[] }
+export interface Deck { p: number[]; y: number[]; /** planks */ wood?: boolean }
 export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
@@ -221,10 +222,14 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const bars: number[] = [];
   const { deck, decks } = spans(country, bridges, (x, z) => land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))));
   // Lamps on a bridge stand on its deck, not in the river.
-  for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 1.6) lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); }
+  const dry = new Set<number>();
+  for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 1.6) { dry.add(i); lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); } }
 
   const stones = tombs(P, ox, oz, size, land, inSquare);
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
+  // What stands on a bridge that the map draws too narrow would end up in the river.
+  const texels = Math.round(Math.sqrt(cover.length / 4)), wet = (x: number, z: number) => cover[(Math.max(0, Math.min(texels - 1, Math.floor((z / size) * texels))) * texels + Math.max(0, Math.min(texels - 1, Math.floor((x / size) * texels)))) * 4 + 3] > 120;
+  for (let i = lamps.length - 3; i >= 0; i -= 3) if (!dry.has(i) && wet(lamps[i], lamps[i + 2])) lamps.splice(i, 3);
   const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), yards: b.yards?.map((r) => r.map((v, i) => v - (i % 2 ? oz : ox))), cx: b.cx - ox, cz: b.cz - oz }));
   // A palace reaches far beyond this square; the ground under its ends comes from the survey.
   const ground0 = await ground(Z, tx, ty), wideLand = (x: number, z: number) => (x > -4 && z > -4 && x < size + 4 && z < size + 4 ? land(x, z) : bilinear(ground0, 256, ((x + ox) / P.size) * 256 - 0.5, ((z + oz) / P.size) * 256 - 0.5));
@@ -245,6 +250,27 @@ export async function piece(px: number, py: number): Promise<Piece> {
     cliffs(art, P.cliffs.map((c) => ({ ...c, line: c.line.map((v, i) => v - (i % 2 ? oz : ox)) })), wideLand, inSquare, fronts, bars);
   }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
+  if (P.gear.length) {
+    const near = P.houses.filter((b) => b.min < 2 && b.cx > ox - 150 && b.cz > oz - 150 && b.cx < ox + size + 150 && b.cz < oz + size + 150).map((b) => { let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < b.ring.length; i += 2) { x0 = Math.min(x0, b.ring[i]); x1 = Math.max(x1, b.ring[i]); z0 = Math.min(z0, b.ring[i + 1]); z1 = Math.max(z1, b.ring[i + 1]); } return { r: b.ring, x0, z0, x1, z1 }; });
+    const walks = paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing" && r.sub !== "sidewalk"), roads = all.filter((r) => r.rank > 0);
+    const over = (x: number, z: number) => { let h = -1e9; for (const d of decks) for (let i = 1; i < d.y.length; i++) { const ax = d.p[i * 3 - 3], az = d.p[i * 3 - 2], dx = d.p[i * 3] - ax, dz = d.p[i * 3 + 1] - az, q = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - ax - dx * q, z - az - dz * q) < d.p[i * 3 + 2]) h = Math.max(h, d.y[i - 1] + (d.y[i] - d.y[i - 1]) * q); } return h; };
+    gear(art, P.gear.map((g) => ({ ...g, x: g.x - ox, z: g.z - oz })).filter((g) => inSquare(g.x, g.z)), {
+      bars, country, lat: P.lat, lon: P.lon, edge: edgeAt,
+      free: (x, z) => inSquare(x, z) && (!wet(x, z) || over(x, z) > -1e8) && !near.some((b) => x + ox > b.x0 && x + ox < b.x1 && z + oz > b.z0 && z + oz < b.z1 && within(b.r, x + ox, z + oz)),
+      top: (x, z) => {
+        const y = land(x, z), f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))];
+const h = over(x, z); if (h > y) return h;
+        return y + (k && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0);
+      },
+      way: (x, z, street) => {
+        let d = 14, b: [Road, number] | null = null;
+        for (const r of street ? roads : [...walks, ...roads]) for (let i = 2; i < r.line.length; i += 2) { const q = toSegment(x, z, r.line, i) - (r.rank > 0 && !street ? -4 : 0); if (q < d) { d = q; b = [r, i]; } }
+        if (!b) return null;
+        const [r, i] = b, ax = r.line[i - 2], az = r.line[i - 1], ex = r.line[i] - ax, ez = r.line[i + 1] - az, q = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))), dx = ax + ex * q - x, dz = az + ez * q - z, l = Math.hypot(dx, dz) || 1;
+        return { dx: dx / l, dz: dz / l, d: l };
+      },
+    });
+  }
   if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
@@ -482,7 +508,7 @@ function boards(m: Build, pts: ReturnType<typeof along>, half: number, land: (x:
   const quad = (A: [number, number, number], B: [number, number, number], C: [number, number, number], D: [number, number, number], nn: readonly [number, number, number], k: number) => { const v = [A, B, C, D].map((t) => m.v(t[0], t[1], t[2], nn, 2, 0.3 * k, 0.262 * k, 0.215 * k)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
   const p: number[] = [], ys: number[] = [];
   for (let i = 0; i < n; i++) { const c = (side[0][i] - side[1][i]) / 2; p.push(pts[i][0] - pts[i][3] * c, pts[i][1] + pts[i][2] * c, (side[0][i] + side[1][i]) / 2); ys.push(y[i]); }
-  if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys });
+  if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys, wood: true });
   for (let i = 1; i < n; i++) {
     const a = pts[i - 1], b = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (!mine((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;

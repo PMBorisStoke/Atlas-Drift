@@ -6,7 +6,7 @@ type Addresses = Record<string, number[]>;
 const SHORT: Record<string, string> = { street: "st", avenue: "ave", road: "rd", drive: "dr", lane: "ln", court: "ct", place: "pl", square: "sq", highway: "hwy", alley: "aly", circle: "cir", terrace: "ter", boulevard: "blvd", extension: "ext", north: "n", south: "s", east: "e", west: "w", first: "1st", second: "2nd", third: "3rd", fourth: "4th", fifth: "5th", sixth: "6th", seventh: "7th", eighth: "8th" };
 const plain = (s: string) => s.toLowerCase().replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map((w) => SHORT[w] ?? w);
 
-export interface Settings { hour: number | null; /** the real weather, or a fair sky */ weather: boolean; sound: boolean }
+export interface Settings { hour: number | null; /** the real weather, or a fair sky */ weather: boolean; sound: boolean; /** the view moves with each step and bump */ sway: boolean }
 
 /** Somewhere to go: in Gettysburg by its position there, elsewhere by latitude and longitude. */
 export type Pick = Place | { name: string; note: string; lat: number; lon: number };
@@ -14,10 +14,10 @@ export type Pick = Place | { name: string; note: string; lat: number; lon: numbe
 const KEY = "atlas-drift-v3";
 
 export function loadSettings(): Settings {
-  const base: Settings = { hour: null, weather: true, sound: true };
+  const base: Settings = { hour: null, weather: true, sound: true, sway: !matchMedia("(prefers-reduced-motion: reduce)").matches };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>;
-    return { hour: saved.hour ?? base.hour, weather: saved.weather ?? base.weather, sound: saved.sound ?? base.sound };
+    return { hour: saved.hour ?? base.hour, weather: saved.weather ?? base.weather, sound: saved.sound ?? base.sound, sway: saved.sway ?? base.sway };
   } catch {
     return base;
   }
@@ -84,6 +84,7 @@ export class Menu {
       <input type="range" id="hour" min="0" max="24" step="0.25" aria-label="Time of day">
       <label class="check"><input type="checkbox" id="weather"> <span>The real weather here</span></label>
       <label class="check"><input type="checkbox" id="sound"> Sounds of the place</label>
+      <label class="check"><input type="checkbox" id="sway"> Gentle sway as you move</label>
       <details class="about"><summary>Where this comes from</summary><div></div></details>`;
     this.sights = this.panel.querySelector("#places")!;
     this.about = this.panel.querySelector(".about div")!;
@@ -110,7 +111,7 @@ export class Menu {
     hour.value = String(settings.hour ?? 14);
     const changed = () => { save(this.settings); this.onChange(this.settings); };
     live.addEventListener("change", () => { this.settings.hour = live.checked ? null : Number(hour.value); changed(); });
-    for (const k of ["weather", "sound"] as const) { const box = this.panel.querySelector<HTMLInputElement>(`#${k}`)!; box.checked = settings[k]; box.addEventListener("change", () => { this.settings[k] = box.checked; changed(); }); }
+    for (const k of ["weather", "sound", "sway"] as const) { const box = this.panel.querySelector<HTMLInputElement>(`#${k}`)!; box.checked = settings[k]; box.addEventListener("change", () => { this.settings[k] = box.checked; changed(); }); }
     hour.addEventListener("input", () => { live.checked = false; this.settings.hour = Number(hour.value); changed(); });
   }
 
