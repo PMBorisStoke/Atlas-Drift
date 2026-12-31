@@ -15,6 +15,7 @@ export interface Plan {
   lamps: [number, number, number, number][]; /** light that has bounced about, by day and by night */ glow: [number, number]; floor: string; /** lettering around the walls, up to three lines */ words?: string[];
   /** raised or sunken floors and the stairs between them, sloping from x0 to x1 */ floors?: { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }[];
   /** the floor at a spot, where one lies over another: the highest within reach from `from` */ level?: (x: number, z: number, from: number) => number;
+  /** how far beyond the body walls keep a visitor away; less where doors are narrow */ gap?: number;
   stops: Stop[]; build(b: Build): void;
 }
 
@@ -175,7 +176,7 @@ export class Hall {
   resolve(p: { x: number; z: number }, radius: number, y = 0): void {
     const w = this.b.walls, o = this.b.posts, sp = this.b.spans, re = this.b.reach;
     for (let k = 0; k < 3; k++) {
-      for (let i = 0; i < w.length; i += 4) { if (y < sp[i / 2] || y > sp[i / 2 + 1]) continue; const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((p.x - w[i]) * dx + (p.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = p.x - w[i] - dx * t, ez = p.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), r = radius + 0.12; if (d < r && d > 1e-6) { p.x += (ex / d) * (r - d); p.z += (ez / d) * (r - d); } }
+      for (let i = 0; i < w.length; i += 4) { if (y < sp[i / 2] || y > sp[i / 2 + 1]) continue; const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((p.x - w[i]) * dx + (p.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = p.x - w[i] - dx * t, ez = p.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), r = radius + (this.plan.gap ?? 0.12); if (d < r && d > 1e-6) { p.x += (ex / d) * (r - d); p.z += (ez / d) * (r - d); } }
       for (let i = 0; i < o.length; i += 3) { if (y < re[(i / 3) * 2] || y > re[(i / 3) * 2 + 1]) continue; const ex = p.x - o[i], ez = p.z - o[i + 1], d = Math.hypot(ex, ez), r = radius + o[i + 2]; if (d < r && d > 1e-6) { p.x += (ex / d) * (r - d); p.z += (ez / d) * (r - d); } }
     }
   }

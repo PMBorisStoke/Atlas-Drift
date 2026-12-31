@@ -646,7 +646,7 @@ function within(h: Hall, dt: number, move: ReturnType<Input["sample"]>, now: num
   if (now - whereAt < 250) return;
   whereAt = now;
   menu.setWhere(h.latLon(walker.x, walker.z)); menu.setHeading(walker.heading);
-  const all = stops ?? [], d = all.map((p, i) => ({ i, d: Math.hypot(p.x - walker.x, p.z - walker.z) })).sort((a, b) => a.d - b.d)[0];
+  const all = stops ?? [], d = all.map((p, i) => ({ i, d: Math.hypot(p.x - walker.x, p.z - walker.z) + Math.abs(p.y - walker.y) * 3 })).sort((a, b) => a.d - b.d)[0];
   menu.setStreet(d && d.d < 9 ? all[d.i].name : "", title.replace(/^Inside (.)/, (_, c: string) => c.toUpperCase()));
   if (d && d.d < 3.5 && heard !== d.i) { heard = d.i; menu.say(`${all[d.i].name}. ${all[d.i].note}`); }
   const e = h.spot(h.plan.exit.x, h.plan.exit.z);
