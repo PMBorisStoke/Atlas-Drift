@@ -13,6 +13,7 @@ export interface Plan {
   /** just inside the door, in the building's own metres: east, south */ start: { x: number; z: number; to: [number, number] }; exit: { x: number; z: number; r: number };
   /** round openings to the sky: middle, radius, the way they face */ open: { at: V; r: number; face: V }[];
   lamps: [number, number, number, number][]; /** light that has bounced about, by day and by night */ glow: [number, number]; floor: string; /** lettering around the walls, up to three lines */ words?: string[];
+  /** raised or sunken floors and the stairs between them, sloping from x0 to x1 */ floors?: { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }[];
   stops: Stop[]; build(b: Build): void;
 }
 
@@ -163,7 +164,11 @@ export class Hall {
     u.uSun.value.copy(state.sun); u.uSunC.value.copy(sun).multiplyScalar(elevation > 0 ? power * 0.85 : 0);
     u.uWarm.value.set("#ffd2a0").multiplyScalar(0.55 + 0.45 * (1 - day)); u.uGlow.value = this.plan.glow[1] + (this.plan.glow[0] - this.plan.glow[1]) * day;
   }
-  heightAt(): number { return 0; }
+  heightAt(x: number, z: number): number {
+    if (!this.plan.floors) return 0; const a = (-this.plan.turn * Math.PI) / 180, X = x * Math.cos(a) - z * Math.sin(a), Z = x * Math.sin(a) + z * Math.cos(a);
+    for (const f of this.plan.floors) if (X >= f.x0 && X <= f.x1 && Z >= f.z0 && Z <= f.z1) return f.y0 + ((f.y1 - f.y0) * (X - f.x0)) / (f.x1 - f.x0);
+    return 0;
+  }
   resolve(p: { x: number; z: number }, radius: number): void {
     const w = this.b.walls, o = this.b.posts;
     for (let k = 0; k < 3; k++) {
@@ -174,7 +179,7 @@ export class Hall {
   spot(x: number, z: number): { x: number; z: number } { const [a, b] = this.b.spin(x, z); return { x: a, z: b }; }
   latLon(x: number, z: number): [number, number] { return [this.lat - z / 111132, this.lon + x / (111320 * Math.cos((this.lat * Math.PI) / 180))]; }
   local(lat: number, lon: number): { x: number; z: number } { return { x: (lon - this.lon) * 111320 * Math.cos((this.lat * Math.PI) / 180), z: (this.lat - lat) * 111132 }; }
-  places(): (Place & { y: number })[] { return this.plan.stops.map((s, i) => { const a = this.spot(...s.at), b = this.spot(...s.to); return { id: `hall-${this.plan.id}-${i}`, name: s.name, note: s.note, x: a.x, z: a.z, y: 0, heading: (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI, pitch: s.pitch }; }); }
+  places(): (Place & { y: number })[] { return this.plan.stops.map((s, i) => { const a = this.spot(...s.at), b = this.spot(...s.to); return { id: `hall-${this.plan.id}-${i}`, name: s.name, note: s.note, x: a.x, z: a.z, y: this.heightAt(a.x, a.z), heading: (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI, pitch: s.pitch }; }); }
   street(): Near | null { return null; }
   lane(): null { return null; }
   settle(): void { /* all of it is there at once */ }
