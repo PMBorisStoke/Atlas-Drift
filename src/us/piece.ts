@@ -42,6 +42,7 @@ export async function roofs(px: number, py: number): Promise<Roofs | null> { con
 
 export async function piece(px: number, py: number): Promise<Piece> {
   const tx = Math.floor(px / CUT), ty = Math.floor(py / CUT);
+  void heights(px, py).catch(() => {}); // on its way while the map comes in
   const P = await place(tx, ty);
   const size = P.size / CUT, ox = (px - tx * CUT) * size, oz = (py - ty * CUT) * size;
   const raw = await heights(px, py);

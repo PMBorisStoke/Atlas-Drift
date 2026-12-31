@@ -70,6 +70,12 @@ function unpack(L: Laz, file: Uint8Array): Cloud {
 export interface Points { name: string; year: number; bytes: number; x: Float32Array; z: Float32Array; y: Float32Array; kind: Uint8Array; grid: Map<number, number[]>; /** how far the points were moved to match the outlines */ dx?: number; dz?: number }
 const CELL = 8, spot = (x: number, z: number) => (Math.floor(x / CELL) + 8) * 1024 + Math.floor(z / CELL) + 8;
 
+/** Fetches what tells where the points of a place lie, before the buildings are known. */
+export async function scout(d: number, x: number, y: number): Promise<void> {
+  const s = 2 ** (d - 10), book = await listed(), who = book.cells.get(Math.floor(y / s) * 1024 + Math.floor(x / s));
+  await Promise.all([laz(), who && page(book.surveys[who[0]][0], "0-0-0-0")]);
+}
+
 /** The survey of the buildings on the piece of map `x`, `y` at depth `d`, or null where there is none. */
 export async function survey(d: number, x: number, y: number, size: number, rings: ArrayLike<number>[]): Promise<Points | null> {
   const book = await listed(), n = 2 ** d, s = 2 ** (d - 10), who = book.cells.get(Math.floor(y / s) * 1024 + Math.floor(x / s));
