@@ -1,0 +1,57 @@
+Campbell Park Historic District of Huron	d	44.3547	-98.2145
+Doland Commercial Historic District	d	44.8955	-98.1019
+Milford Hutterite Colony	d	44.6134	-98.0546
+Soper, Behymer Ranch	d	44.6403	-98.0778
+Albert S. Piper Homestead Claim Shanty	b	44.6004	-98.1435
+Alpena Bathhouse and Swimming Pool	b	44.1828	-98.3709
+Anderson Barn	b	44.5748	-98.3435
+Bank of Buffalo County	b	44.033	-98.9868
+Chicago and North Western Roundhouse	b	44.3659	-98.2062
+Chicago and Northwestern Depot	b	44.875	-98.5223
+Dairy Building	b	44.363	-98.2302
+Edbert and Josie Opitz House	b	44.8805	-98.5153
+Faye Bowden House, Agnus Saunders	b	44.3736	-98.2139
+Grace Episcopal Church	b	44.3618	-98.213
+H.P. Will House	b	44.0809	-98.576
+Habicht & Habicht Department Store	b	44.3636	-98.2137
+Hand County Courthouse and Jail	b	44.523	-98.9952
+Harlow Farmstead	b	44.9555	-98.2282
+Harmony Friends Church	b	44.1241	-98.7514
+Hattie O. and Henry Drake Octagon House	b	44.3636	-98.2242
+Jefferson School	b	44.3568	-98.2081
+Jerauld County Courthouse	b	44.0783	-98.5699
+L.P. Nielson Barn	b	44.0174	-98.3736
+Long View Stock Farm	b	44.1688	-98.964
+Mack Jones House	b	44.5209	-98.9843
+Margaret and Vernon Maxon House	b	44.352	-98.1851
+McMonies Barn	b	44.3271	-98.2037
+Methodist Episcopal Church of Wessington Springs	b	44.0797	-98.5721
+Miller Ree Creek Bridge	t	44.5172	-98.9986
+Municipal Field House	b	44.0769	-98.5723
+Norbeck, Nicholson Carriage House	b	44.8732	-98.5159
+Old Redfield City Hall	b	44.8686	-98.5092
+Old Spink Colony	b	44.7469	-98.2936
+Port and Helen McWhorter House	b	44.5205	-98.9883
+Pyle House	b	44.3622	-98.2088
+Redfield Carnegie Library	b	44.8761	-98.5223
+Redfield Light Plant and Fire Station	b	44.8764	-98.5173
+Robert S. Vessey House	b	44.0789	-98.5737
+Salem Church	b	44.7371	-98.508
+Shakespeare Garden and Shay House	b	44.0852	-98.5779
+Sievers School	b	44.9282	-98.9406
+South Dakota Dept. of Transportation Bridge No. 03-020-008	t	44.6207	-98.666
+South Dakota Dept. of Transportation Bridge No. 03-327-230	t	44.2969	-98.0403
+South Dakota Dept. of Transportation Bridge No. 03-338-100	t	44.4868	-98.0169
+South Dakota Dept. of Transportation Bridge No. 30-257-400	t	44.3046	-98.7859
+South Dakota Dept. of Transportation Bridge No. 56-090-096	t	44.061	-98.1511
+South Dakota Dept. of Transportation Bridge No. 58-010-376	t	44.6984	-98.6869
+South Dakota Dept. of Transportation Bridge No. 58-021-400	t	44.6628	-98.6645
+South Dakota Dept. of Transportation Bridge No. 58-025-370	t	44.7066	-98.6558
+South Dakota Dept. of Transportation Bridge No. 58-062-270	t	44.8506	-98.5821
+South Dakota Dept. of Transportation Bridge No. 58-218-360	t	44.7196	-98.2668
+Spink County Courthouse	b	44.8753	-98.5145
+St. Mary's Church, School and Convent	b	44.8957	-98.7285
+Wessington Springs Carnegie Library	b	44.0791	-98.5723
+Wessington Springs Opera House	b	44.0783	-98.5604
+Woonsocket State Bank	b	44.0526	-98.2766
+Zion Emmanuel Lutheran Church	b	44.0689	-98.4264

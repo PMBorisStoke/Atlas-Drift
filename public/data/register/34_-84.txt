@@ -1,0 +1,200 @@
+Calhoun Mine	T	34.5625	-83.9866
+Traveler's Rest	B	34.6093	-83.2393
+Alta Vista Cemetery	d	34.2927	-83.8374
+Auburn Historic District	d	34.0138	-83.8277
+Bellamy Historic District	d	34.3724	-83.3661
+Bowersville Historic District	d	34.3731	-83.084
+Bowman Commercial Historic District	d	34.2052	-83.0314
+Braselton Historic District	d	34.11	-83.762
+Brenau College District	d	34.3037	-83.8216
+Brooks Family Farm	d	34.2248	-83.3322
+Canon Commercial Historic District	d	34.3468	-83.1096
+Chicopee Mill and Village Historic District	d	34.2546	-83.8478
+Clarkesville Downtown Square Historic District	d	34.6148	-83.5258
+Clermont Residential Historic District	d	34.4808	-83.7735
+Colbert Historic District	d	34.0364	-83.2097
+Comer Historic District	d	34.064	-83.1259
+Commerce Commercial Historic District	d	34.204	-83.4564
+Cornelia Commercial Historic District	d	34.5124	-83.5272
+Dahlonega Commercial Historic District	d	34.5329	-83.9847
+Dahlonega Consolidated Gold Mine	d	34.5392	-83.9696
+Demorest Commercial Historic District	d	34.5652	-83.5451
+Flowery Branch Commercial Historic District	d	34.1853	-83.9253
+Gainesville Commercial Historic District	d	34.2997	-83.8268
+Gillsville Historic District	d	34.3115	-83.639
+Glen-Ella Springs Hotel	d	34.7205	-83.4484
+Green Street District	d	34.3084	-83.8271
+Green Street-Brenau Historic District	d	34.3096	-83.826
+Hambidge Center Historic District	d	34.9885	-83.4401
+Hamilton Historic District	d	34.349	-83.33
+Hawkins Street Historic District	d	34.534	-83.9859
+Head's Mill	d	34.3744	-83.7318
+Historic Churches of Canon Historic District	d	34.3454	-83.1092
+Holder Plantation	d	34.1517	-83.6207
+Homer Historic District	d	34.334	-83.4949
+Homer Historic District	d	34.3337	-83.4982
+Jefferson Historic District	d	34.1193	-83.5796
+Jones Street Residential Historic District	d	34.4381	-83.1086
+Lavonia Commercial Historic District	d	34.4366	-83.1064
+Lula Residential Historic District	d	34.388	-83.6697
+Maley Williamson Turner Farm	d	34.1486	-83.5191
+Martin Historic District	d	34.4875	-83.1849
+Maysville Historic District	d	34.2565	-83.5651
+McConnell Historic District	d	34.3683	-83.3544
+Mount Pleasant Historic District	d	34.3661	-83.4357
+Nacoochee Valley	d	34.6824	-83.6921
+Nails Creek Historic District	d	34.3695	-83.3995
+Oak Avenue Historic District	d	34.1107	-83.5802
+Oconee State Park Historic District	d	34.8687	-83.1034
+Olgetree Farm	d	34.5399	-83.595
+Paoli Historic District	d	34.0931	-83.0955
+Royston Commercial Historic District	d	34.2871	-83.1099
+Sautee Valley Historic District	d	34.7011	-83.6653
+Shields, Etheridge Farm	d	34.0694	-83.589
+South Washington Street Historic District	d	34.6079	-83.5219
+Tallulah Falls School	d	34.7322	-83.3926
+Talmo Historic District	d	34.1859	-83.7198
+Tamassee DAR School	d	34.882	-83.0175
+Tanner's Mill	d	34.1793	-83.787
+Toccoa Downtown Historic District	d	34.5794	-83.3329
+Toccoa Downtown Historic District	d	34.5792	-83.3281
+Turk Family Farm	d	34.2941	-83.5453
+Vickery Street Historic District	d	34.4416	-83.1056
+Walhalla High School	d	34.7676	-83.066
+Walnut Hill Historic District	d	34.3579	-83.3426
+Watson Mill Covered Bridge and Mill Historic District	d	34.0265	-83.0735
+West Avenue-Roberts Street Residential Historic District	d	34.4352	-83.1096
+Young Harris College Historic District	d	34.9328	-83.8466
+A. P. Hill House	b	34.6134	-83.525
+Acoa	b	34.6519	-83.471
+Adams House	b	34.4313	-83.0934
+Asbury and Sallie Hodgson House	b	34.9806	-83.3854
+Ayers, Little Boarding House	b	34.3693	-83.233
+Bailey-Harper House, Doctors Building	b	34.3015	-83.8264
+Banks County Courthouse	b	34.3348	-83.4988
+Banks County Jail	b	34.3352	-83.4889
+Baron-York Building	b	34.6157	-83.526
+Baty School	b	34.3613	-83.2814
+Beasley House	b	34.4364	-83.1022
+Beulah Rucker House, School	b	34.282	-83.7876
+Blood Mountain Trail Shelter	b	34.7401	-83.9374
+Bowman-Pirkle House	b	34.1425	-83.9544
+Brown, Kennedy House	b	34.3509	-83.3004
+Building at 6 and 7 Public Square	b	34.2048	-83.0317
+Burton House	b	34.4325	-83.1075
+Candler Street School	b	34.3078	-83.8247
+Cannon-McDaniel House	b	34.4337	-83.1164
+Carlyle, Blakey Farm	s	34.0125	-83.7607
+Cason House	b	34.4365	-83.1034
+Cheek House	b	34.434	-83.1012
+Chenocetah Fire Tower	t	34.5022	-83.5067
+Church Furniture Store	b	34.6149	-83.5255
+Clarkesville Garage	b	34.6145	-83.5254
+Colbert School	b	34.0408	-83.2148
+Cornelia Community House	b	34.5132	-83.5187
+Cornelius Church House	b	34.6145	-83.5251
+Crawford W. Long Childhood Home	b	34.1262	-83.2242
+Crawford-Shirley House	b	34.4283	-83.106
+Cromer's Mill Covered Bridge	t	34.275	-83.2657
+Daes Chapel Methodist Church	b	34.6156	-83.528
+Dahlonega Courthouse Gold Museum	b	34.5326	-83.9848
+Demorest Women's Club	b	34.5683	-83.5441
+Dixie Hunt Hotel	b	34.2984	-83.8272
+Eastanollee Auditorium	b	34.539	-83.255
+Elisha Winn House	b	34.0239	-83.908
+Federal Building and Courthouse	b	34.2998	-83.826
+Fields Place-Vickery House	b	34.5305	-83.988
+Fisher House	b	34.4333	-83.099
+Fort Hollingsworth, White House	b	34.4266	-83.5337
+Franklin County Courthouse	b	34.3698	-83.2345
+Furr-Lambert House	b	34.6184	-83.5239
+Governor L. G. Hardman House	b	34.2013	-83.4561
+Grace Church	b	34.6161	-83.5231
+Griggs-Erwin House	b	34.6173	-83.5267
+Gulley, Gurley Farm	b	34.3986	-83.0353
+Hall County Courthouse	b	34.2989	-83.8254
+Hall County Jail	b	34.2979	-83.8256
+Harshaw-Stovall House	b	34.7015	-83.663
+Haywood English Family Log House	b	34.6071	-83.5738
+Hebron Church, Cemetery, and Academy	b	34.2873	-83.3647
+Henry Asbury House	b	34.6171	-83.5239
+Hillcrest-Allen Clinic and Hospital	b	34.0885	-83.758
+Holly Theatre	b	34.5316	-83.9857
+Hoschton Depot	b	34.097	-83.7613
+Irvin General Merchandise Store	b	34.5113	-83.5277
+J. A. Lewis House	b	34.6135	-83.5241
+Jackson Building	b	34.6156	-83.5258
+Jackson Building	b	34.2995	-83.8263
+Jackson County Courthouse	b	34.1184	-83.5744
+Jackson Pharmacy	b	34.6156	-83.5259
+James B. Simmons House	b	34.5806	-83.3314
+James D. and Frances Sprunt Cottage	b	34.2127	-83.7943
+James Henry and Rachel Kilby House	b	34.9441	-83.4943
+Jarrett, Hayes House	b	34.629	-83.2595
+John R. and Mary Bond Bond House	b	34.3474	-83.308
+John Stovall House	b	34.6118	-83.6733
+Keese House	b	34.4327	-83.1092
+Keil Farm	b	34.732	-83.056
+Kesler Covered Bridge	t	34.4242	-83.3875
+Kidd House	b	34.4322	-83.0998
+Killingsworth Farm	b	34.4319	-83.0908
+Lavonia Carnegie Library	b	34.4347	-83.1038
+Lavonia Cotton Mill	b	34.4293	-83.1022
+Lavonia Roller Mill	b	34.4337	-83.1046
+Lawton Place	b	34.5169	-83.5006
+Logan Building	b	34.3003	-83.8261
+Long Creek Academy	b	34.7919	-83.2487
+Loudermilk Boarding House	b	34.5117	-83.5244
+Lumpkin County Jail	b	34.5344	-83.9817
+Madison County Courthouse	b	34.1247	-83.2212
+Market Building	b	34.6156	-83.5279
+Mauldin House	b	34.6156	-83.5252
+McMillan-Garrison House	b	34.6045	-83.5196
+McMurray House	b	34.4333	-83.1008
+New Salem Covered Bridge	t	34.2584	-83.4221
+Oconee County Cage	t	34.7626	-83.0699
+Oconee County Courthouse	b	34.7651	-83.0686
+Oconee Station and Richards House	b	34.8462	-83.0705
+Old Union County Courthouse	b	34.8762	-83.9585
+Old White County Courthouse	b	34.5981	-83.7813
+Paradise Cemetery	s	34.1193	-83.5819
+Pine Tree Tea Room	b	34.7707	-83.4346
+Porter-York House	b	34.6177	-83.5272
+Price Memorial Hall	b	34.53	-83.9869
+Pure Oil Service Station	b	34.4355	-83.1078
+Pyle, Davis House	b	34.5649	-83.5427
+Queen House	b	34.4319	-83.0901
+Reeves Building	b	34.615	-83.5269
+Retreat Rosenwald School	b	34.6412	-83.0648
+Riverside	b	34.6418	-83.2873
+Robert McMillan House	b	34.6057	-83.5188
+Rockwell Universalist Church	b	34.0354	-83.7136
+Russell House	b	34.9096	-83.1723
+Schaefer-Marks House	b	34.5791	-83.3264
+Seaborn M. Shankle House	b	34.2026	-83.455
+Seven Oaks	b	34.531	-83.9823
+Southern Cotton Oil Co.	b	34.4333	-83.1053
+Southern Railway Passenger Station	b	34.6658	-83.0961
+St. John's Lutheran Church	b	34.7652	-83.0696
+Stephens County Courthouse	b	34.5797	-83.3308
+Stevenson House and Brickyard	b	34.434	-83.1022
+Stovall Homeplace	b	34.4309	-83.1177
+Stovall-Purcell House	b	34.4335	-83.1149
+Strange, Duncan House	b	34.3712	-83.3799
+Stumphouse Tunnel Complex	t	34.8128	-83.12
+Tallulah Falls Depot	b	34.7363	-83.3921
+Towns County Jail	b	34.9464	-83.7573
+Union County Jail	b	34.8759	-83.9598
+Vandiver House	b	34.4413	-83.1099
+Vickery House	b	34.4363	-83.1041
+Walasi-Yi Inn	b	34.7352	-83.9174
+Walhalla Graded School	b	34.7669	-83.065
+Walters-Davis House	b	34.5804	-83.3243
+Washington-Jefferson Street Historic District	b	34.6139	-83.5224
+White County Jail	b	34.5979	-83.7631
+William Ariail House	b	34.365	-83.3846
+William Chambers House	b	34.3711	-83.4202
+William E. and Sarah Dillard Powell House	b	34.9726	-83.3823
+Woodlands and Blythewood	b	34.6507	-83.4985
+York House	b	34.9373	-83.3833
+Yow House	b	34.4338	-83.1003

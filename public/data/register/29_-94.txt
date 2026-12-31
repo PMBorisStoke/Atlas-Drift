@@ -1,0 +1,11 @@
+Eddingston Court	d	29.8967	-93.9108
+Port Arthur Downtown Historic District	d	29.872	-93.9355
+First National Bank of Port Arthur	b	29.8718	-93.9351
+Gates Memorial Library	b	29.8787	-93.9274
+Marconi Tower at Port Arthur College	t	29.8814	-93.9265
+Pompeiian Villa	b	29.8831	-93.923
+Port Arthur Federated Women's Clubhouse	b	29.8818	-93.9228
+Port Arthur, Orange Bridge	t	29.9909	-93.8695
+Rose Hill	b	29.891	-93.915
+Sabine Pass Lighthouse	t	29.7168	-93.8503
+US Post Office and Federal Building	b	29.873	-93.9354

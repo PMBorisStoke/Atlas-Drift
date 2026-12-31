@@ -1,0 +1,45 @@
+Azalea Residential Historic District	d	32.3281	-95.3024
+Brick Streets Neighborhood Historic District	d	32.3432	-95.3053
+Charnwood Residential Historic District	d	32.3417	-95.298
+Donnybrook Duplex Residential Historic District	d	32.3275	-95.2973
+East Ferguson Residential Historic District	d	32.3513	-95.2962
+Mineola Downtown Historic District	d	32.6653	-95.4893
+Pollard Residential Historic District	d	32.318	-95.2891
+Short-Line Residential Historic District	d	32.3541	-95.3077
+Tyler Downtown Historic District	d	32.3517	-95.302
+Tyler Municipal Rose Garden	d	32.3454	-95.3217
+Blackstone Building	b	32.3533	-95.3004
+Campbell Building-Union Bus Station	b	32.353	-95.3025
+Carnegie Public Library	b	32.35	-95.3022
+Col. John Dewberry House	b	32.1569	-95.4062
+Cotton Belt Building	b	32.3491	-95.3178
+Crescent Laundry	b	32.3516	-95.2974
+D.R. Glass Library at Texas College	b	32.3737	-95.3126
+Elks Club Building	b	32.349	-95.3003
+Faulk and Gauntt Building	b	32.2006	-95.8635
+Florence Robinson Cottage	b	32.587	-95.1796
+Goodman-LeGrand House	b	32.3567	-95.3016
+Jenkins, Harvey Super Service Station and Garage	b	32.3499	-95.3014
+John B. and Ketura (Kettie) Douglas House	b	32.3471	-95.2982
+Lott, Howard L. and Vivian W.,House	b	32.6641	-95.486
+Marcus DeWitt Carlock House	b	32.9555	-95.2916
+Martin Hall at Texas College	b	32.3761	-95.3118
+Marvin Methodist Episcopal Church, South	b	32.3506	-95.3033
+Mayfair Building	b	32.346	-95.3244
+Moore Grocery Co. Building	b	32.3538	-95.3015
+People's National Bank Building	b	32.3509	-95.3019
+President's House at Texas College	b	32.463	-95.3137
+Rains County Courthouse	b	32.8747	-95.7649
+Ramey House	b	32.3421	-95.2991
+Smith County Jail, 1881	b	32.3593	-95.2976
+St. James Colored Methodist Episcopal Church	b	32.3559	-95.3068
+St. John's AF & AM Lodge	b	32.3493	-95.3042
+St. Louis Southwestern Railway (Cotton Belt) Passenger Depot	b	32.3544	-95.298
+Tyler City Hall	b	32.3522	-95.306
+Tyler Grocery Company	b	32.3542	-95.3013
+Tyler Hydraulic-Fill Dam	t	32.3314	-95.3689
+Tyler US Post Office and Courthouse	b	32.3513	-95.3026
+Van Zandt County Courthouse	b	32.5562	-95.8631
+Whitaker-McClendon House	b	32.3433	-95.3092
+William H. and Molly P. Humphries House	b	32.6982	-95.8868
+Williams, Anderson House	b	32.3525	-95.3153

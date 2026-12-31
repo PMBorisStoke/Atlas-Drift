@@ -1,0 +1,27 @@
+39-47 W Main	b	39.5998	-110.8106
+Albert and Mariah Bryner House	b	39.6002	-110.8095
+Camillo Manina House	b	39.6595	-110.8485
+Clerico Commercial Building	b	39.6735	-110.8599
+Denver and Rio Grande Lime Kiln	t	39.188	-110.7024
+Hellenic Orthodox Church of the Assumption	b	39.5986	-110.8072
+Huntington Roller Mill and Miller's House	b	39.3339	-110.9775
+Huntington Tithing Granary	b	39.3314	-110.9659
+Indian Canyon Ranger Station	b	39.927	-110.6768
+James W. and Mary K. Loofbourow House	b	39.6022	-110.8095
+Johnson Ranch House	b	39.0831	-110.0603
+Lars Peter Larson House	b	39.3468	-110.8478
+Leander Lemmon House	b	39.3261	-110.9657
+Martin Millarich Hall	b	39.6634	-110.8539
+Notre Dame de Lourdes Catholic Church	b	39.6027	-110.811
+Oliver John Harmon House	b	39.5964	-110.807
+Parker and Weeter Block	b	39.5993	-110.813
+Price Municipal Building	b	39.6	-110.8078
+Price Tavern/Braffet Block	b	39.5977	-110.8108
+San Rafael Bridge	t	39.0811	-110.6643
+Star Theatre	b	39.5996	-110.8101
+The Great Hunt Panel Site	s	39.7806	-110.1351
+Topolovec Farmstead	b	39.6574	-110.8533
+US Post Office, Helper Main	b	39.6866	-110.8542
+US Post Office, Price Main	b	39.5983	-110.8109
+Utah Hotel	b	39.6859	-110.8545
+Verde Homestead	b	39.6848	-110.8512

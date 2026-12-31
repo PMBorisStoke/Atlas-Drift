@@ -1,0 +1,66 @@
+Fort Huachuca	D	31.5507	-110.3645
+Guevavi Mission Ruins	S	31.41	-110.9033
+Titan Missile Museum	B	31.9027	-110.9994
+Tombstone Historic District	D	31.7141	-110.0691
+Apache Powder Historic Residential District	d	31.9673	-110.3006
+Benson Historic Barrio	d	31.9684	-110.2935
+Benson Railroad Historic District	d	31.9697	-110.2955
+Crawford Hill Historic Residential District	d	31.3357	-110.9373
+Empirita Cattle Ranch Rural Historic District	d	31.9567	-110.5158
+Marsh Heights Historic District	d	31.3365	-110.9453
+Pennington Rural Historic Landscape	d	31.349	-110.8484
+San Rafael Ranch Historic District	d	31.3551	-110.6148
+10 Cottages on Short Street	b	31.3336	-110.938
+A. S. Noon Building	b	31.3363	-110.9403
+Arizona-Sonora Manufacturing Company Machine Shop	b	31.3399	-110.938
+Bowman Hotel	b	31.3368	-110.94
+Burton Building	b	31.3372	-110.9399
+Cady Hall	b	31.5387	-110.7541
+Canelo Ranger Station	b	31.5514	-110.517
+Canelo School	b	31.5422	-110.5107
+Coronado National Memorial	t	31.3482	-110.2955
+Empire Ranch House	b	31.7862	-110.6439
+Frank F. Cranz House	b	31.3387	-110.9405
+Fry Pioneer Cemetery	s	31.5561	-110.2919
+George B. Marsh Building	b	31.3357	-110.9402
+George Dunbar House	b	31.343	-110.9367
+Hereford Bridge	t	31.4384	-110.1078
+Hi Wo Company Grocery	b	31.9679	-110.2932
+Hotel Blanca	b	31.3405	-110.9343
+House at 220 Walnut Street	b	31.3392	-110.9424
+House at 334, 338 Walnut Street	b	31.3399	-110.9441
+House at 665 Morley Avenue	b	31.3403	-110.9346
+Hugo Miller House	b	31.3425	-110.9355
+J. E. Wise Building	b	31.3344	-110.9417
+James Finley House	b	31.4653	-110.7073
+Jose Piscorski Building	b	31.3353	-110.9393
+Kinjockity Ranch	b	31.3868	-110.2213
+Kress, S. H., & Co., Building	b	31.3335	-110.9407
+Las Dos Naciones Cigar Factory	b	31.3358	-110.9387
+Max Treu Territorial Meat Company	b	31.9679	-110.2947
+Mediterranean Style House	b	31.3386	-110.9411
+Mediterranean Style House	b	31.3385	-110.9408
+Montezuma Hotel	b	31.334	-110.9404
+Mountain View Officers' Club	b	31.5458	-110.337
+Nogales Electric Light, Ice & Water Company Power House	b	31.3406	-110.9276
+Nogales High School	b	31.3403	-110.9411
+Nogales Steam Laundry Building	b	31.334	-110.9387
+Oasis Court	b	31.9692	-110.3011
+Old Nogales City Hall and Fire Station	b	31.3347	-110.9412
+Pete Kitchen Ranch	b	31.4024	-110.9552
+Redfield, Romine House	b	31.9665	-110.2977
+Sacred Heart Church	b	31.714	-110.064
+Santa Cruz Bridge No. 1	t	31.3888	-110.8743
+Santa Cruz County Courthouse	b	31.3365	-110.9381
+Sen. James A. Harrison House	b	31.3381	-110.9367
+Smith, Beck House	b	31.9651	-110.2971
+St. Paul's Episcopal Church	b	31.7151	-110.0677
+The Little Outfit Schoolhouse	b	31.497	-110.5743
+Three Mediterranean Cottages on Pajarito Street	b	31.3418	-110.9363
+Tombstone City Hall	b	31.7135	-110.0673
+Tombstone Courthouse	b	31.7109	-110.0701
+U.S. Inspection Office, Morley Gate-Nogales, Arizona	b	31.3322	-110.9424
+US Custom House	b	31.3332	-110.943
+US Post Office and Immigration Station, Nogales Main	b	31.3377	-110.9374
+W. D. Martinez General Merchadise Store	b	31.9674	-110.2954
+W. G. Bowman House	b	31.3427	-110.9369

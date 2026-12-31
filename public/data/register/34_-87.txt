@@ -1,0 +1,166 @@
+Episcopal Church of the Nativity	B	34.7302	-86.5834
+Neutral Buoyancy Space Simulator	T	34.6539	-86.6781
+Propulsion and Structural Test Facility	T	34.6255	-86.6585
+Redstone Test Stand	T	34.6327	-86.6666
+Saturn V Dynamic Test Stand	T	34.6309	-86.6611
+Saturn V Space Vehicle	T	34.7101	-86.6558
+Alabama City Wall Street Historic District	d	34.032	-86.0451
+Albany Heritage Neighborhood Historic District	d	34.6007	-86.9779
+Athens Courthouse Square Commercial Historic District	d	34.8033	-86.9715
+Attalla Downtown Historic District	d	34.0223	-86.0896
+Ave Maria Grotto	d	34.1746	-86.816
+Bank Street Historic District	d	34.6109	-86.9849
+Bank Street-Old Decatur Historic District	d	34.6109	-86.9834
+College Hill Historic District	d	34.67	-86.029
+Crabb-Stewart-Key House	d	34.3897	-86.8482
+Cullman Downtown Commercial Historic District	d	34.1756	-86.8403
+Cullman Historic District	d	34.1739	-86.8369
+Dallas Mill Village Historic District	d	34.7432	-86.5794
+Downtown Guntersville Historic District	d	34.3594	-86.2931
+Edmonton Heights Historic District	d	34.7769	-86.5682
+Five Points Historic District	d	34.7387	-86.5719
+Forrest Cemetery Chapel and Comfort Station	d	34.0116	-86.0259
+Gadsden Downtown Historic District	d	34.0146	-86.0057
+George S. Houston Historic District	d	34.8066	-86.9732
+Guntersville Hydroelectric Project	d	34.4323	-86.3904
+Gurley Historic District	d	34.7001	-86.3746
+Hartselle Downtown Commercial Historic District	d	34.4438	-86.9338
+Kate Duncan Smith Daughters of the American Revolution School	d	34.534	-86.2534
+Lincoln Mill and Mill Village Historic District	d	34.7485	-86.5822
+Lowe Mill and Mill Village Historic Distric	d	34.7179	-86.605
+Madison Station Historic District	d	34.6976	-86.7472
+McThornmor Acres Subdivision Historic District	d	34.73	-86.6333
+Merrimack Mill Village Historic District	d	34.7048	-86.6111
+Mooresville	d	34.624	-86.8776
+New Decatur, Albany Residential Historic District	d	34.6004	-86.9825
+New Market Historic District	d	34.9095	-86.4283
+Noojin House and Bellevue-Mineral Springs Hotel Site	d	34.0309	-86.0211
+Old Town Historic District	d	34.7361	-86.5799
+Old Town Historic District	d	34.7343	-86.5845
+Public Square Historic District	d	34.6726	-86.0325
+Robert Beaty Historic District	d	34.8006	-86.9667
+Snead Junior College Historic District	d	34.2007	-86.1688
+Thomas A. Snellgrove Homestead	d	34.2014	-86.165
+Turrentine Historic District	d	34.0085	-86.0241
+Twickenham Historic District	d	34.728	-86.5802
+Twickenham Historic District	d	34.7309	-86.5783
+Whitesburg Estates Historic District	d	34.6333	-86.572
+William Lanford House	d	34.7175	-86.6974
+Alabama City Library	b	34.0257	-86.0412
+Albert G., Jr. Henry House	b	34.3608	-86.2918
+Albertville Depot	b	34.2666	-86.2062
+Beckers Block	b	34.7316	-86.587
+Belle Mina	b	34.645	-86.8804
+Big Spring	s	34.7297	-86.5859
+Brown-Proctor House	b	34.6721	-86.0375
+Building at 105 N. Washington Street	b	34.7316	-86.5854
+Building at 305 Jefferson	b	34.733	-86.5882
+Buildings at 104, 128 S. Side Sq.	b	34.7296	-86.5849
+Butlers' Store	b	34.537	-86.4055
+Carnegie Library	b	34.7816	-86.5706
+Charles Gunn House	b	34.0138	-86.0147
+Church of the Visitation	b	34.7329	-86.5873
+Clarkson Bridge	t	34.2075	-86.9911
+Clemens House	b	34.73	-86.5882
+Col. Francis Dancy House	b	34.6142	-86.9861
+Col. O. R. Hood House	b	34.0064	-86.0046
+Company E of the 167th Infantry of the Alabama National Guard Armory	b	34.3493	-86.3028
+Cotaco Opera House	b	34.6028	-86.9859
+Cotton Hill	b	34.7321	-86.8987
+Dallas Mill	b	34.7476	-86.5798
+David C. Humphreys House	b	34.7292	-86.591
+Domestic Science Building	b	34.7854	-86.5692
+Donegan Block	b	34.7308	-86.5856
+Downtown Chevron Station	b	34.7323	-86.5844
+Dunnavant's Building	b	34.7321	-86.5855
+Edward Fenns Whitman House	b	34.2	-86.1616
+Eleventh Street School	b	34.0138	-86.0179
+Ernest Edward Greene House	b	34.1793	-86.8377
+Everett Building	b	34.7322	-86.586
+First Baptist Church	b	34.7212	-86.5879
+First National Bank	b	34.7297	-86.5858
+Flint River Place	b	34.784	-86.4918
+Founders Hall	b	34.806	-86.9666
+Fowler's Department Store	b	34.7321	-86.5867
+Gadsden Coca-Cola Bottling Plant	b	34.011	-86.0096
+Gadsden Times-News Building	b	34.0123	-86.0038
+George Jude House	b	34.7938	-86.5866
+Glenwood Cemetery	s	34.7259	-86.6022
+Governor George Smith Houston House	b	34.8061	-86.9781
+Green Pryor Rice House	b	34.4763	-86.795
+Guntersville City School	b	34.3511	-86.3028
+Guntersville Post Office Building	b	34.3579	-86.295
+Halsey Grocery Warehouse	b	34.7333	-86.5883
+Henderson National Bank	b	34.7305	-86.5861
+Henry-Jordan House	b	34.3609	-86.2912
+Hezekiah Ford House	b	34.8217	-86.5494
+Horton Mill Covered Bridge	t	34.0162	-86.4486
+Hotel Russel Erskine	b	34.7307	-86.5873
+Hundley House	b	34.7286	-86.5844
+Hundley Rental Houses	b	34.729	-86.584
+James H. Bibb House	b	34.6926	-86.7537
+Joel Eddins House	b	34.9841	-86.8143
+John Robinson House	b	34.7605	-86.5773
+Julia Street Memorial United Methodist Church	b	34.201	-86.1621
+Kelly Brothers and Rowe Building	b	34.7335	-86.5884
+Kildare-McCormick House	b	34.7499	-86.5851
+Kress Building	b	34.7316	-86.5851
+Leech-Hauer House	b	34.7205	-86.5871
+Legion Park Bowl	t	34.0084	-86.0013
+Lincoln School	b	34.7454	-86.5839
+Lombardo Building	b	34.7337	-86.5885
+Louisville and Nashville Railroad Depot	b	34.1802	-86.8442
+Lowry House	b	34.7461	-86.5881
+Maple Hill Cemetery	s	34.7323	-86.5726
+Mason Building	b	34.7318	-86.5859
+May and Cooney Dry Goods Company	b	34.7308	-86.5847
+McCartney-Bone House	b	34.7943	-86.4089
+McCrary House	b	34.845	-86.4871
+Milligan Block	b	34.7309	-86.5847
+Monte Sano Railroad Workers' House	b	34.7416	-86.5239
+Mrs. William Robinson House	b	34.7571	-86.574
+New Decatur, Albany Historic District	b	34.6058	-86.9862
+New Market Presbyterian Church	b	34.9102	-86.4293
+New Market United Methodist Church	b	34.9073	-86.4266
+Old Athens, Alabama Main Post Office	b	34.8026	-86.9727
+Phelps-Jones House	b	34.8007	-86.6196
+Princess Theater	b	34.6036	-86.9854
+Princess Theatre	b	34.6046	-86.9842
+Rand Building	b	34.7309	-86.5854
+Randolph Street Church of Christ	b	34.7311	-86.5843
+Rhea-McEntire House	b	34.6174	-86.9847
+Robert Donnell House	b	34.7962	-86.9681
+Robert G., Sr. Griffith House	b	34.2119	-86.476
+Saratoga Victory Mill	b	34.3399	-86.3092
+Schiffman Building	b	34.7302	-86.5843
+Scottsboro Memphis and Charleston Railroad Depot	b	34.675	-86.0369
+Simpson's Florist	b	34.5948	-86.9799
+Skyline Commissary	b	34.8128	-86.1242
+Somerville Courthouse	b	34.4729	-86.7984
+Southern Railway Depot	b	34.6135	-86.9865
+Southern Railway System Depot	b	34.7345	-86.5908
+State Bank Building, Decatur Branch	b	34.6145	-86.9861
+Steele-Fowler House	b	34.7445	-86.5643
+Steger House	b	34.7624	-86.4296
+Stiefelmeyer's	b	34.1765	-86.8422
+Struve-Hay Building	b	34.732	-86.5872
+Sulphur Trestle Fort Site	s	34.9113	-86.9702
+Terry Hutchens Building	b	34.7313	-86.5868
+Times Building	b	34.733	-86.5852
+U.S. Courthouse and Post Office	b	34.7325	-86.587
+U.S. Post Office	b	34.0214	-86.0902
+U.S. Post Office	b	34.2685	-86.212
+U.S. Post Office	b	34.0145	-86.0067
+Urguhart House	b	34.8502	-86.6368
+Vaught House	b	34.74	-86.5766
+W. L. Halsey Warehouse	b	34.7334	-86.588
+W. T. Hutchens Building	b	34.7311	-86.5866
+Warden's Residence	b	34.5813	-86.7321
+Westview	b	34.4983	-86.9297
+White-Turner-Sanford House	b	34.7257	-86.5821
+Whitman-Cobb House	b	34.9039	-86.4288
+William Burritt Mansion	b	34.716	-86.5396
+William Madison Otey House	b	34.8362	-86.5702
+Withers-Chapman House	b	34.7567	-86.5616
+Woodside	b	34.6519	-86.8737
+Yarbrough Hotel	b	34.7325	-86.5862

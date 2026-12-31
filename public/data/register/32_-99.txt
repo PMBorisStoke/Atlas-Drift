@@ -1,0 +1,23 @@
+Fort Belknap	B	32.8742	-98.7422
+Cisco Historic District	d	32.3901	-98.9829
+Mineral Wells Central Historic District	d	32.811	-98.1134
+State Highway 16, Brazos River Bridge Segment	d	32.8362	-98.429
+Stephenville Downtown Historic District	d	32.2212	-98.2024
+Thurber Historic District	d	32.5018	-98.4284
+Zim's Bottling Works and Tourist Park	d	32.5629	-98.4978
+Baker Hotel	b	32.8098	-98.1004
+Berry House	b	32.2221	-98.1995
+Bluff Dale Suspension Bridge	t	32.3543	-98.026
+Erath County Courthouse	b	32.2201	-98.2023
+Erath Memorial Arch	o	32.2189	-98.2058
+First National Bank Building	b	32.2197	-98.2026
+First Presbyterian Church	b	32.8114	-98.1159
+Gallagher House	b	32.8826	-98.1477
+Mobley Hotel	b	32.3918	-98.9812
+Palo Pinto County Courthouse	b	32.7674	-98.2991
+Palo Pinto County Jail	b	32.7569	-98.2984
+State Highway 89 Bridge at the Brazos River	t	32.6669	-98.0334
+Stephens County Courthouse	b	32.7558	-98.9045
+US 281 Bridge at the Brazos River	t	32.6416	-98.1003
+Weatherford-Mineral Wells and Northwestern Railroad Depot	b	32.8061	-98.1116
+Wyatt, Hickie Ranch Complex	b	32.1443	-98.1525

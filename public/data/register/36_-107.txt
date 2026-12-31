@@ -1,0 +1,43 @@
+Georgia O'Keeffe Home and Studio	B	36.208	-106.3174
+Georgia O'Keeffe Ghost Ranch House	d	36.3344	-106.4949
+La Puente Historic District	d	36.7005	-106.6014
+Los Brazos Historic District	d	36.7521	-106.5617
+Los Luceros Hacienda	d	36.1183	-106.0405
+Los Ojos (Parkview) Historic District	d	36.7321	-106.5707
+Plaza Blanca Historic District	d	36.7047	-106.609
+San Juan Pueblo	d	36.0544	-106.0711
+Tierra Amarilla AFS P-8 Historic District	d	36.624	-106.6635
+Tierra Amarilla Historic District	d	36.7003	-106.5597
+Blanton Log House	b	36.7197	-106.5813
+Burns Lake Bungalow	b	36.7144	-106.5827
+Casados House	b	36.7388	-106.5702
+Chapel of Santa Cruz	b	36.3031	-106.0467
+El Barranco Community Ditch	t	36.7784	-106.5674
+El Porvenir Community Ditch	t	36.7337	-106.5062
+Encenada Community Ditch	t	36.7292	-106.5211
+Foster Hotel	b	36.9042	-106.5789
+Franklin MacFie House	b	36.1557	-106.168
+George Becker House, Bunk House and Barn	b	36.7203	-106.5805
+Gilbert Martinez Barn	b	36.7214	-106.5796
+La Puente Community Ditch	t	36.7044	-106.5955
+Los Ojos (Parkview) Fish Hatchery	b	36.7195	-106.5738
+Manuelita Trujillo House	b	36.746	-106.5684
+Miguel Valdez Barn	b	36.7254	-106.5297
+Ojo Caliente Hot Springs Round Barn	b	36.3103	-106.0473
+Ojo Caliente Mineral Springs	b	36.3048	-106.0523
+Our Lady of Lourdes Grotto	t	36.726	-106.5664
+Parkview Community Ditch	t	36.733	-106.5379
+Plaza Blanca Community Ditch	t	36.7088	-106.6031
+Ramon Jaramillo House and Barn	b	36.7336	-106.5335
+Rio Grande Bridge at San Juan Pueblo	t	36.0561	-106.0935
+Samuel Sanchez Barns	b	36.7652	-106.5602
+Samuel Sanchez House	b	36.7662	-106.5593
+San Joaquin Church	b	36.7261	-106.5341
+Sanchez-March House	b	36.7397	-106.5697
+Teodoro Martinez House	b	36.7228	-106.5789
+Tierra Amarilla Community Ditch	t	36.6967	-106.5535
+Tomas Gonzales House	b	36.2217	-106.305
+Tony Manzanares House	b	36.7069	-106.5978
+Trujillo, Sr., Fernando, House	b	36.7423	-106.5697
+Victor Ortega Cabin	b	36.568	-106.3511
+Whitaker Dinosaur Quarry	s	36.3372	-106.4644

@@ -1,0 +1,8 @@
+Itasca State Park	d	47.2052	-95.2331
+Mahnomen County Fairgrounds Historic District	d	47.3237	-95.9795
+Clearwater Evangelical Lutheran Church	b	47.9281	-95.7748
+District No. 132 School	b	47.7311	-95.1285
+Gran Evangelical Lutheran Church	b	47.5434	-95.4849
+Mahnomen City Hall	b	47.3142	-95.9693
+Mahnomen County Courthouse	b	47.3177	-95.9693
+Virginia City Hall	b	47.5023	-95.2038

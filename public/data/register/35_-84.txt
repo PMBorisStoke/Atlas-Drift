@@ -1,0 +1,262 @@
+William Blount Mansion	B	35.9611	-83.9148
+Bethel Confederate Cemetery and Winstead Cottage	d	35.9748	-83.9011
+Brabson's Ferry Plantation	d	35.9296	-83.6511
+Bud Ogle Farm	d	35.6816	-83.4921
+Cades Cove Historic District	d	35.593	-83.8245
+Calderwood Hydroelectric Development	d	35.5017	-83.9888
+Camp Merrie-Woode	d	35.1335	-83.0433
+Candoro Marble Works	d	35.933	-83.9182
+Cataloochee Historic District	d	35.6347	-83.1075
+Chatuge Hydroelectric Project	d	35.0175	-83.7914
+Cheoah Hydroelectric Development	d	35.4504	-83.9363
+Douglas Hydroelectric Project	d	35.9638	-83.5489
+Downtown Sylva Historic District	d	35.3736	-83.2234
+Elkmont Historic District, Great Smoky Mountains NP	d	35.6565	-83.5861
+Emory Place Historic District	d	35.9762	-83.9223
+Fontana Hydroelectric Project	d	35.4477	-83.8108
+Forest Hills Boulevard Historic District	d	35.9463	-83.986
+Fort Sanders Historic District	d	35.9612	-83.9306
+Fourth and Gill Historic District	d	35.9809	-83.9202
+Gay Street Commercial Historic District	d	35.9661	-83.9183
+Happy Holler Historic District	d	35.9812	-83.9301
+High Hampton Inn Historic District	d	35.0994	-83.0817
+Highlands North Historic District	d	35.0596	-83.1951
+Howell Nurseries	d	35.982	-83.8822
+Indiana Avenue Historic District	d	35.7508	-83.9682
+Island Home Park Historic District	d	35.9617	-83.884
+Jackson Avenue Warehouse District	d	35.9704	-83.9188
+Jackson Avenue Warehouse District Extension	d	35.9701	-83.9191
+John C. Campbell Folk School Historic District	d	35.0382	-83.9647
+Kingston Pike Historic District	d	35.95	-83.9533
+Knoxville College Historic District	d	35.9701	-83.9421
+Lindbergh Forest Historic District	d	35.9452	-83.9081
+Market Square Commercial Historic District	d	35.965	-83.9193
+Maryville College Historic District	d	35.7524	-83.964
+Mechanicsville Historic District	d	35.9694	-83.9336
+Old North Knoxville Historic District	d	35.989	-83.925
+Park City Historic District	d	35.9899	-83.8946
+Perry's Camp	d	35.7348	-83.5253
+Playmore, Bowery Road Historic District	d	35.0527	-83.1825
+Riverdale Historic District	d	35.9595	-83.7748
+Roaring Fork Historic District	d	35.6998	-83.4692
+Robbinsville Downtown Historic District	d	35.3261	-83.808
+Santeetlah Hydroelectric Development	d	35.4179	-83.8698
+Satulah Mountain Historic District	d	35.045	-83.1991
+Settlement School Community Outreach Historic District	d	35.7128	-83.5122
+Settlement School Dormitories and Dwellings Historic District	d	35.7125	-83.5102
+Sevierville Commercial Historic District	d	35.8682	-83.5658
+Snowbird Mountain Lodge	d	35.3428	-83.8925
+South Market Historic District	d	35.9631	-83.9073
+Southern Terminal and Warehouse Historic District	d	35.9703	-83.9196
+Southern Terminal and Warehouse Historic District	d	35.9673	-83.924
+Tapoco Lodge Historic District	d	35.4422	-83.9395
+Tennessee School for the Deaf Historic District	d	35.9597	-83.8789
+Thomas Addition Historic District	d	35.8658	-83.5618
+Trotter, McMahan Farm	d	35.831	-83.5458
+Walker Mill Hydroelectric Station	d	35.8456	-83.5689
+A. J. Fisher House	b	35.7301	-83.8137
+Abel Hyatt House	b	35.4376	-83.3971
+Albert Swain Bryson House	b	35.1841	-83.3764
+Alex Cole Cabin	b	35.6666	-83.5227
+Alumni Gym	b	35.7506	-83.9651
+Anderson Hall	b	35.7523	-83.9649
+Andrew Johnson Hotel	b	35.9614	-83.9155
+Asbury Methodist Episcopal Church, South	b	35.9538	-83.8257
+Ayres Hall	b	35.9594	-83.9256
+Baldwin, Coker Cottage	b	35.0553	-83.1867
+Balsam Mountain Inn	b	35.4263	-83.0876
+Benjamin Morton House	b	35.9442	-83.9738
+Bethlehem Methodist Church	b	35.7882	-83.812
+Bleak House	b	35.9496	-83.9561
+Buckingham House	b	35.9162	-83.6321
+Burwell Building Tennessee Theater	b	35.9644	-83.9169
+Cabin Ben	b	35.064	-83.2099
+Calderwood Dam	t	35.4925	-83.9826
+Camp House	b	35.9843	-83.9218
+Capt. James Newman House	b	35.9611	-83.6921
+Carl Trundle Barn	b	35.8003	-83.8584
+Central United Methodist Church	b	35.9785	-83.9223
+Charles L. Lawhon Cottage	b	35.9692	-83.8953
+Charles Noden George House	b	35.2829	-83.701
+Christenberry Club Room	b	35.9977	-83.9293
+Church Street Methodist Church	b	35.9612	-83.9204
+Church of the Good Shepherd	b	35.0972	-83.0853
+Church of the Incarnation	b	35.0521	-83.1956
+Clay County Courthouse	b	35.0457	-83.8178
+Clingmans Dome Observation Tower	t	35.5648	-83.4983
+Cocke County Courthouse	b	35.9667	-83.1845
+Cocke County Memorial Building	b	35.9675	-83.1931
+Col. John Williams House	b	35.9714	-83.8855
+Contractor's Supply, Inc.	b	35.971	-83.9556
+Cowan, McClung and Company Building	b	35.9653	-83.918
+Craighead-Jackson House	b	35.9613	-83.9144
+Daniel House	b	35.9231	-83.9492
+David Jones House	b	35.7555	-83.9616
+David Jones House	b	35.7561	-83.9655
+Daylight Building	b	35.9662	-83.9205
+Dr. Alexander C. Brabson House	b	35.0791	-83.3905
+Dr. D. D. Hooper House	b	35.3736	-83.2268
+Dr. William P. Stevenson House	b	35.746	-83.9556
+Dwight and Kate Wade House	b	35.8666	-83.5652
+Edwards Hotel	b	35.0522	-83.1971
+Elias Brendle Monteith House and Outbuildings	b	35.3713	-83.2439
+Elisha Calor Hedden House	b	35.3464	-83.2186
+Elizabeth Wright Prince House	b	35.0536	-83.1974
+Ellicott Rock	o	35.0007	-83.1081
+Elm Hill	b	35.9656	-83.1907
+English Mountain Fire Lookout Tower	b	35.9011	-83.298
+Fairfield Inn	b	35.124	-83.0441
+Federal Building	b	35.7569	-83.9707
+Fire Station No. 5	b	35.9694	-83.9322
+First Baptist Church	b	35.2	-83.8252
+First Baptist Church	b	35.9603	-83.9186
+First Methodist Church, Gatlinburg	b	35.7115	-83.517
+First Presbyterian Church	b	35.0517	-83.1965
+First Presbyterian Church Cemetery	s	35.9599	-83.9207
+Franklin Pierce Cover House	b	35.2019	-83.8271
+Franklin Presbyterian Church	b	35.1826	-83.3838
+Franklin Terrace Hotel	b	35.1838	-83.3838
+Friends Church	b	35.7532	-83.9734
+Frye-Randolph House and Fryemont Inn	b	35.4247	-83.4345
+Gay Street Commercial Historic District	b	35.9637	-83.917
+Gen. John T. Wilder House	b	35.9666	-83.8897
+Gen. Lawrence D. Tyson House	b	35.9577	-83.9301
+General Building	b	35.9633	-83.9185
+George F. Barber Cottage	b	35.9854	-83.9092
+Gideon Crawford House	b	35.7513	-83.9614
+Giffin Grammar School	b	35.9537	-83.8905
+Glen Choga Lodge	b	35.1912	-83.681
+Graham County Courthouse	b	35.3227	-83.8069
+H. L. Dulin House	b	35.95	-83.9547
+Hall Cabin	b	35.5202	-83.6794
+Happy Valley School	b	35.6098	-83.9561
+Harper Memorial Library	b	35.757	-83.9694
+Harrisburg Covered Bridge	s	35.8609	-83.4826
+Highlands Inn	b	35.0528	-83.1966
+Hill-Hance House	b	35.941	-83.308
+Hilltop	b	35.9304	-83.9923
+Holston National Bank	b	35.9644	-83.9182
+Hopecote	b	35.955	-83.9329
+Ivan Racheff House	b	35.9796	-83.9532
+Jackson County Courthouse	b	35.3739	-83.228
+James Martin House	b	35.7299	-83.796
+James McCampbell Barn	b	35.6653	-83.7891
+James Park House	b	35.9617	-83.9185
+James R. Davis House	b	35.7721	-83.8501
+Jesse Jackson House	b	35.2348	-83.647
+Jesse R. Siler House	b	35.1806	-83.3868
+John Alexander House	b	35.7543	-83.9597
+John Covington Moore House	b	35.0857	-83.7718
+John F. Shea House	b	35.6771	-83.7554
+John Hitch House	b	35.7512	-83.8819
+John Martin Mill	b	35.7094	-83.8232
+John Ownby Cabin	b	35.6895	-83.5471
+Joseph Alexander, Jr. Mabry House	b	35.9713	-83.903
+Joyner Building	b	35.3112	-83.1775
+Judaculla Rock	s	35.3031	-83.11
+Kern's Bakery	b	35.9534	-83.9148
+King-Walker Place	b	35.6942	-83.6291
+Knox County Courthouse	b	35.961	-83.9167
+Knoxville Business College	b	35.9639	-83.9167
+Knoxville Iron Foundry Complex-Nail Factory and Warehouse	b	35.9654	-83.9265
+Knoxville National Cemetery	s	35.9756	-83.9275
+Knoxville Post Office	b	35.9611	-83.9189
+Knoxville YMCA Building	b	35.9632	-83.921
+L. D. Giddens and Son Jewelry Store	b	35.3824	-83.9983
+Lamar House Hotel	b	35.9633	-83.9173
+Laurel Springs Primitive Baptist Church	b	35.7721	-83.2584
+Lebanon in the Forks Cemetery	s	35.9621	-83.8472
+Leroy Keener House	b	35.9475	-83.7232
+Little Greenbrier School-Church	b	35.6837	-83.638
+Look Rock Observation Tower	t	35.6325	-83.943
+Louisville and Nashville Freight Depot	b	35.9643	-83.9251
+Louisville and Nashville Passenger Station	b	35.9644	-83.9244
+Lucius Coleman Hall House	b	35.3444	-83.2285
+Mall Building	b	35.9647	-83.9196
+Marble Springs	b	35.8962	-83.8722
+Mayna Treanor Avent Studio	b	35.6394	-83.588
+McNutt, Howard House	b	35.7498	-83.9801
+Mead Marble Quarry	s	35.9507	-83.8678
+Mechanics' Bank and Trust Company Building	b	35.965	-83.9178
+Medical Arts Building	b	35.9609	-83.9196
+Messer Barn	b	35.687	-83.3983
+Middlebrook	b	35.9639	-83.9773
+Millennium Manor	b	35.7802	-83.9652
+Mingus Mill	b	35.5197	-83.3104
+Minnis McCampbell Barn	b	35.6651	-83.787
+Minvilla	b	35.9726	-83.924
+Mordecai Zachary House	b	35.0913	-83.0807
+Morningside	b	35.7459	-83.9601
+Mount Beulah Hotel	b	35.3699	-83.2519
+Mount Cammerer Fire Lookout	b	35.7635	-83.1613
+New Salem Baptist Church	b	35.859	-83.5538
+New Salem United Methodist Church	b	35.8852	-83.8983
+O'Dell House	b	35.9821	-83.1628
+Oconaluftee Baptist Church	b	35.5536	-83.3086
+Oconaluftee Ranger Station	b	35.5143	-83.3064
+Old Gray Cemetery	s	35.975	-83.9268
+Old Knoxville City Hall	b	35.9654	-83.9232
+Old Post Office Building	b	35.9638	-83.9186
+Ossoli Circle Clubhouse	b	35.953	-83.9436
+Park City Junior High School	b	35.9812	-83.9073
+Peery Mill Site	s	35.7497	-83.8353
+Pendergrass Building	b	35.1799	-83.3812
+Pete Hood House	b	35.7487	-83.9803
+Peter Bartlett House	b	35.7558	-83.9672
+Peter Brickey House	b	35.6904	-83.709
+Peters House	b	35.9889	-83.9193
+Pigeon Forge Mill	b	35.7886	-83.554
+Pistol Creek Dam and Mill Race	t	35.7521	-83.9669
+Pittman Community Center Home Economics Building	b	35.7586	-83.3954
+Ramsey House	b	35.9674	-83.8257
+Rhea, Mims Hotel	b	35.9661	-83.1834
+Riley H. Andes House	b	35.8837	-83.5716
+Riverdale Mill	b	35.9589	-83.7768
+Riverdale School	b	35.9659	-83.753
+Rocky Springs Presbyterian Church	b	35.925	-83.6618
+Rose Glen	b	35.8597	-83.4993
+Ross Marble Quarry	s	35.9477	-83.8731
+Saint Agnes Church	b	35.1831	-83.3826
+Salem Methodist Church	b	35.1489	-83.3073
+Sam Houston Schoolhouse	b	35.8022	-83.9043
+Samuel A. Patton Building	b	35.7565	-83.9707
+Samuel McCammon House	b	35.9656	-83.8974
+Seven Islands Methodist Church	b	35.9517	-83.7051
+Sevier County Courthouse	b	35.8678	-83.566
+Shults Grove Methodist Church	b	35.7839	-83.2961
+Skyline Lodge	b	35.0764	-83.2127
+Southern Railroad Bridge	t	35.848	-83.9458
+Southern Railroad Freight Depot	b	35.7585	-83.9646
+St. David's-in-the-Valley Episcopal Church	b	35.3051	-83.1812
+St. John's Lutheran Church	b	35.974	-83.9237
+Stephen Porter House	b	35.8223	-83.9041
+Swain County Courthouse	b	35.4279	-83.4454
+Talahi Improvements	s	35.9365	-83.9614
+Thomas Grant Harbison House	b	35.0289	-83.1931
+Thomas McCullock House	b	35.8227	-83.938
+Thompson-Brown House	b	35.7546	-83.956
+Tobler Vineyard House	b	35.8333	-83.9054
+Trinity Methodist Episcopal Church	b	35.9782	-83.9215
+Trotter-McMahan House	b	35.8304	-83.5394
+Tyson Junior High School	b	35.9525	-83.9457
+Tyson McCarter Place	b	35.7601	-83.2997
+US Post Office, Sevierville	b	35.867	-83.5641
+Vinson House	b	35.8893	-83.1849
+Vose School	b	35.7961	-83.9722
+Walker's Inn	b	35.1932	-83.8045
+Walland Bridge	t	35.7296	-83.816
+Walland Power Plant	b	35.7366	-83.8231
+Walter C. Cureton House	b	35.9622	-83.1786
+Walter E. Moore House	b	35.3442	-83.275
+Warner Martin House	b	35.822	-83.8793
+Waters House	b	35.8655	-83.5628
+Webster Baptist Church	b	35.352	-83.2212
+Webster Methodist Church	b	35.3439	-83.2226
+Webster Rock School	b	35.3453	-83.2231
+Westmoreland Water Wheel and Gatepost	t	35.924	-83.9991
+Westwood	b	35.9488	-83.9493
+Wheatlands	b	35.9189	-83.6681
+White's Mill	b	35.7343	-83.8837
+Willard, Clark House	b	35.7452	-83.9845
+Wilson Log House	b	35.0455	-83.2732
+Windover	b	35.4866	-83.0013

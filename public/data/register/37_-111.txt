@@ -1,0 +1,7 @@
+Navajo Mountain Day School and Community Center Historic District	d	37.0171	-110.7966
+Goulding's Trading Post	b	37.0066	-110.2032
+Hole-In-The-Rock	s	37.2598	-110.9023
+Hole-in-the-Rock Trail	t	37.4528	-110.6451
+Oljato Trading Post	b	37.0364	-110.3182
+Owachomo Bridge Trail	t	37.5805	-110.0145
+Starr Ranch	s	37.8507	-110.6654

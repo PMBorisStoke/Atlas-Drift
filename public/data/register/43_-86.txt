@@ -1,0 +1,20 @@
+Evart Downtown Historic District	d	43.9014	-85.26
+Greenville Downtown Historic District	d	43.18	-85.2529
+Idlewild Historic District	d	43.8952	-85.7815
+Idlewild Historic District	d	43.8977	-85.7987
+Marlborough Historic District	d	43.862	-85.8387
+Alvah N. Belding Memorial Library	b	43.0981	-85.2262
+Boys' Club Building	b	43.2289	-85.1563
+Croton Hydroelectric Plant	t	43.4371	-85.6655
+Elk Rapids Township Hall	b	43.277	-85.4597
+Fairman Building	b	43.6982	-85.4818
+Fremont High School	b	43.4681	-85.941
+Giles Gilbert House	b	43.2944	-85.0801
+Hardy Hydroelectric Plant	t	43.4877	-85.6341
+Morgan West Wheatland Cemetery	s	43.6153	-85.1938
+Nisbett Building	b	43.6981	-85.4816
+Pere Marquette Railway Belding Depot	b	43.0987	-85.2293
+Porter Hollow Embankment and Culvert	t	43.1659	-85.5669
+Richardson Silk Mill	b	43.0987	-85.234
+Sherman City Union Church	b	43.7263	-85.0761
+Winter Inn	b	43.181	-85.2525

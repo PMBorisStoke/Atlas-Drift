@@ -1,0 +1,43 @@
+Fort Christian	T	18.3406	-64.9297
+Skytsborg	B	18.3438	-64.9296
+St. Thomas Synagogue	B	18.3428	-64.9327
+Annaberg Historic District	d	18.3627	-64.7291
+Catherineberg-Jockumsdahl-Herman Farm	d	18.3449	-64.7613
+Charlotte Amalie Historic District	d	18.3438	-64.9316
+Cinnamon Bay Plantation	d	18.3524	-64.7548
+Cruz Bay Town Historic District	d	18.3312	-64.7948
+Dennis Bay Historic District	d	18.3521	-64.7767
+Hassel Island	d	18.3276	-64.9326
+Hassel Island Historic District	d	18.3331	-64.9363
+Jossie Gut Historic District	d	18.34	-64.7405
+L'Esperance Historic District	d	18.3402	-64.7585
+Lameshur Plantation	d	18.3212	-64.7275
+Mary Point Estate	d	18.3662	-64.7417
+Reef Bay Great House Historic District	d	18.3297	-64.7399
+Barracks No. 2	b	18.3298	-64.9558
+Benjamin Franklin School	b	18.346	-64.7113
+Brown Bay Plantation Historic District	s	18.3612	-64.7079
+East End Schoolhouse: St. John US Virgin Islands	b	18.3385	-64.6713
+Emmaus Moravian Church and Manse	b	18.348	-64.7135
+Enighed	s	18.3294	-64.7918
+Estate Beverhoudt	s	18.3386	-64.7721
+Estate Brewers Bay	b	18.3452	-64.9793
+Estate Carolina Sugar Plantation	s	18.3485	-64.7203
+Estate Hafensight	b	18.33	-64.9219
+Estate Neltjeberg	b	18.368	-64.9663
+Estate Niesky	b	18.3364	-64.9518
+Estate Perseverance	b	18.3527	-64.9977
+Evelyn E. Marcelli Elementary School	b	18.3423	-64.9396
+Fortsberg	t	18.3443	-64.7055
+Hamburg-America Shipping Line Administrative Offices	b	18.3408	-64.9311
+Hermitage Plantation Historic District	s	18.3566	-64.6999
+Liever Marches Bay Historic District	s	18.3522	-64.7013
+Lind Point Fort	s	18.3347	-64.7974
+Mafolie Great House	b	18.3519	-64.9285
+More Hill Historic District	s	18.3589	-64.6938
+New Herrnhut Moravian Church	b	18.3347	-64.9016
+Reef Bay Sugar Factory Historic District	b	18.323	-64.7446
+Rustenberg Plantation South Historic District	s	18.3429	-64.7505
+St. Thomas Synagogue, Beracha Veshalom Vegemiluth Hasadim	b	18.3428	-64.9327
+Trunk Bay Sugar Factory	s	18.3516	-64.7674
+Tutu Plantation House	b	18.3397	-64.8857

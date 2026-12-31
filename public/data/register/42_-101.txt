@@ -1,0 +1,11 @@
+Cherry County Courthouse	d	42.876	-100.551
+Bell Bridge	t	42.895	-100.3226
+Berry State Aid Bridge	t	42.9019	-100.3626
+Borman Bridge	t	42.852	-100.5212
+Brewer Bridge	t	42.8762	-100.2666
+Bryan Bridge	t	42.8322	-100.5283
+County Line Bridge	t	42.8472	-100.2004
+F. M. Walcott House	b	42.8761	-100.5547
+Twin Bridge	t	42.3333	-100.7623
+US Post Office, Valentine	b	42.8759	-100.5502
+Valentine Public School	b	42.8754	-100.5471

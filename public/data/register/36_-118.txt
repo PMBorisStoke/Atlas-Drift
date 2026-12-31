@@ -1,0 +1,3 @@
+Leadfield	d	36.848	-117.0585
+Skidoo	d	36.4361	-117.1389
+Saline Valley Salt Tram Historic Structure	t	36.6268	-117.8489

@@ -1,0 +1,4 @@
+Lassen County Court House	b	40.4164	-120.6636
+Roop's Fort	b	40.4188	-120.6567
+Standish Hall	b	40.365	-120.4223
+Susanville Railroad Depot	b	40.4115	-120.6598

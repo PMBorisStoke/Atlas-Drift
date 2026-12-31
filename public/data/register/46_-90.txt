@@ -1,0 +1,9 @@
+Voss' Birchwood Lodge	d	46.1126	-89.8247
+Bergland Administrative Site	b	46.5916	-89.5774
+Ernest J. and Edna Humphrey Farm	b	46.5246	-89.2842
+Ontonagon County Courthouse	b	46.8741	-89.3113
+Ontonagon Harbor Piers Historic District	t	46.8774	-89.3285
+Ontonagon Lighthouse	t	46.8734	-89.3189
+Ontonagon School	b	46.8686	-89.3094
+Planter Road, Jackson Creek Bridge	t	46.5133	-89.9702
+Rice Bay	s	46.1477	-89.0695

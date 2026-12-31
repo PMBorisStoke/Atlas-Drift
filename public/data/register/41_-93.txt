@@ -1,0 +1,163 @@
+Merchants' National Bank	B	41.7442	-92.726
+Albia Square and Central Commercial Historic District	d	41.0269	-92.8077
+Belle Plaine Main Street Historic District	d	41.898	-92.2754
+Collegiate Neighborhood Historic District	d	41.4028	-92.9211
+Court Hill Historic District	d	41.0263	-92.4088
+Edmundson Park Historic District	d	41.2854	-92.6576
+Fifth Street Bluff Historic District	d	41.0196	-92.4069
+Gary J. and Matilda Vermeer Farmstead	d	41.4092	-92.8706
+Greater Second Street Historic District	d	41.0171	-92.4098
+Grinnell Historic Commercial District	d	41.7438	-92.7252
+Grinnell Historic District	d	41.7443	-92.7231
+Historic Railroad District	d	41.0205	-92.4151
+Kent Union Chapel and Cemetery	d	41.8082	-92.4441
+King Tower Historic District	d	41.9641	-92.557
+Lake Keomah State Park, Bathhouse, Lodge Area (Area A)	d	41.2912	-92.5411
+Lake Keomah State Park, Erosion Control Area (Area B)	d	41.2852	-92.5423
+Montezuma Downtown Historic District	d	41.5867	-92.5242
+North Fellows Historic District	d	41.0285	-92.397
+North Grinnell Historic District	d	41.7489	-92.7258
+Oskaloosa City Park and Band Stand	d	41.295	-92.6442
+Oskaloosa City Square Commercial Historic District	d	41.2973	-92.6441
+Ottumwa Cemetery Historic District	d	41.0329	-92.4087
+Penn College Historic District	d	41.309	-92.6469
+Preston’s Station Historic District	d	41.8971	-92.2828
+Public Square Historic District	d	41.3337	-92.2048
+Vander Wilt Farmstead Historic District	d	41.3729	-92.8033
+Vogel Place Historic District	d	41.0376	-92.4036
+Administration Building, U.S. Naval Air Station Ottumwa	b	41.1082	-92.441
+Arvine and Elizabeth W. White House	b	41.0306	-92.8075
+B'nai Jacob Synagogue	b	41.0158	-92.407
+B. H. and J. H. H. Van Spanckeren Row Houses	b	41.4023	-92.9086
+B. J. Ricker House	b	41.7514	-92.726
+Bellefountain Bridge	t	41.3328	-92.8658
+Benson Block	b	41.0176	-92.41
+Bowers and McDonald Office Building	b	41.7424	-92.7249
+Brooklyn Hotel	b	41.7283	-92.4476
+Brooklyn Opera House–Broadway Theatre	b	41.7291	-92.445
+Bruce Goldfish Fisheries	b	41.4548	-92.3128
+Burlington Depot	b	41.0187	-92.4149
+Carroll Alsop House	b	41.297	-92.6226
+Chambers Ford Bridge	t	41.8837	-92.3361
+Charles H. Spencer House	b	41.7478	-92.7308
+Chicago, Rock Island and Pacific Railroad-Grinnell Passenger Station	s	41.7433	-92.7224
+Chuck and Emily Russell House	b	41.2978	-92.6254
+Dahlonega School #1	b	41.0584	-92.3704
+Daniel Nelson House and Barn	b	41.3206	-92.6309
+David and M. Maria Hughes House	b	41.6595	-92.0076
+Des Moines Fire Department Headquarters, Fire Station No. 1 and Shop Building	b	41.5853	-92.3725
+Dirk Van Loon House	b	41.4004	-92.926
+Dirk and Cornelia J. Vander Wilt Cottage	b	41.4088	-92.9185
+Dominie Henry P. Scholte House	b	41.4083	-92.9173
+Dr. Ella Stokes House	b	41.3059	-92.65
+Dr. George A. Jenkins House	b	41.0242	-92.8122
+Dr. William E. and Ethel Rosenberger Berry House	b	41.3062	-92.6462
+Dr. William H. and Mae R. Klose House	b	41.3064	-92.6477
+E. H. Gibbs House	b	41.3086	-92.645
+E. J. Baird House	b	41.5725	-92.1589
+E.A. and Rebecca (Johnson) Marsh House	b	41.7381	-92.7245
+East Amsterdam School	b	41.3851	-92.958
+Elbert-Bates House	b	41.025	-92.8098
+Evan F. Ellis Farmhouse	b	41.2193	-92.8891
+Eveland Bridge	t	41.2345	-92.7564
+Farmers Mutual Reinsurance Company Building	b	41.7449	-92.7247
+First Christian Church	b	41.4071	-92.9194
+First National Bank	b	41.0172	-92.4118
+First United Brethren Church	b	41.9956	-92.5769
+Forest Cemetery Entrance	t	41.3034	-92.6342
+Foster/Bell House	b	41.0197	-92.4077
+Frank E. and Katie (Cherveny) Zalesky House	b	41.8942	-92.2753
+Fred G. Turner House	b	41.557	-92.0657
+Goodnow Hall	b	41.7478	-92.7248
+Grinnell Herald Building	b	41.7447	-92.7248
+Harvey Railroad Bridge	t	41.3171	-92.9103
+Hayesville Independent School	b	41.2644	-92.25
+Hendrik J. and Wilhelmina H. Van Den Berg Cottage	b	41.4038	-92.9284
+Henry and Johanna Van Maren House, Diamond Filling Station	b	41.4054	-92.9165
+Herring Hotel	b	41.8971	-92.2767
+Hofmann Building	b	41.0197	-92.4113
+Hope Fire Company Engine House	b	41.995	-92.578
+Hotel Ottumwa	b	41.0205	-92.4117
+Interior Telephone Company Building	b	41.7449	-92.7248
+Iowa County Courthouse	b	41.798	-92.0709
+Iowa Yearly Meeting House, College Avenue Friends Church	b	41.3033	-92.6482
+J.W. Garner Building	b	41.019	-92.4101
+Jack Lamberson House	b	41.3003	-92.6272
+Jay Funeral Home	b	41.0199	-92.4098
+Jefferson Street Viaduct	t	41.0109	-92.4153
+John H. Shoemake House	b	41.2933	-92.6457
+John K. Voorhees House	b	41.3858	-92.823
+Keokuk County Courthouse	b	41.3333	-92.2045
+Ladora Savings Bank	b	41.7548	-92.1838
+Lancaster School	b	41.2753	-92.1671
+Levi P. Grinnell House	b	41.7451	-92.726
+Lincoln Highway Bridge	t	41.9644	-92.5633
+Lincoln School	b	41.2975	-92.655
+Lynnville Mill and Dam	b	41.5832	-92.7873
+Mahaska County Courthouse	b	41.2951	-92.6432
+Maj. James W. McMullin House	b	41.2945	-92.6407
+Masonic Opera House	b	41.4014	-92.355
+Matthew Edel Blacksmith Shop and House	b	41.9449	-92.9613
+McElhinny House	b	41.0118	-92.0405
+Mears Hall	b	41.7478	-92.7176
+Monroe County Courthouse	b	41.0292	-92.8075
+New Carroll House Hotel	b	41.5832	-92.5227
+Noble-Kendall House	b	41.0273	-92.8052
+North Skunk River Bridge	t	41.4946	-92.6336
+Oskaloosa City Hall	b	41.2937	-92.6445
+Oskaloosa Fire Station	b	41.2937	-92.6444
+Oskaloosa Monthly Meeting of Friends Parsonage	b	41.3029	-92.6482
+Oskaloosa Post Office	b	41.2965	-92.6449
+Oskaloosa Public Library	b	41.2932	-92.6452
+Ottumwa Public Library	b	41.0196	-92.4227
+Ottumwa Young Women's Christian Association	b	41.0213	-92.4128
+P. P. Raymond House	b	41.7085	-92.5564
+Paradise Block Historic District	b	41.2955	-92.6389
+Pella City Hall, Fire Station, and Jail	b	41.4047	-92.9162
+Pella High School	b	41.4045	-92.9177
+Pella Opera House	b	41.4063	-92.9143
+Peoples Nationals Bank	b	41.4061	-92.9166
+Phil Hoffman House	b	41.2956	-92.6359
+Philipus J. and Cornelia Koelman House	b	41.4098	-92.9186
+Pierson, Betts House	b	41.3061	-92.6481
+Pilot Grove	s	41.6304	-92.0841
+Pioneer Oil Company Filling Station	b	41.7444	-92.7277
+Plagmann Round Barn	b	41.7251	-92.0533
+Porter, Rhynsburger House	b	41.4038	-92.9185
+Poweshiek County Courthouse	b	41.585	-92.5242
+President's Cottage	b	41.3037	-92.6503
+Prof. Edgar H. and Irene D. Stranahan House	b	41.3064	-92.6471
+Rock Island Passenger Depot	b	41.2892	-92.6429
+Rock Island and Pacific Passenger Depot Chicago Pella	b	41.3983	-92.9153
+Rose Hill Methodist Episcopal Church	b	41.3207	-92.4654
+Saint Patrick's Roman Catholic Church	b	41.0153	-92.9557
+Saints Peter and Paul Roman Catholic Church	b	41.3054	-92.0057
+Sankot Motor Company	b	41.8969	-92.2757
+Seeberger-Loring-Kilburn House	b	41.2956	-92.6396
+Sigourney Public Library	b	41.3349	-92.2036
+Smith-Johnson House	b	41.2955	-92.6371
+Spaulding Manufacturing Company	b	41.7433	-92.726
+Spring Creek Friends Cemetery	s	41.3115	-92.6027
+Spring Creek Meeting House, H Street Mission	b	41.2965	-92.6548
+Spurgin Residence	b	41.3039	-92.6503
+St. James Episcopal Church	b	41.2942	-92.6416
+St. Joseph Hospital Historic District	b	41.0373	-92.3989
+Stewart Library	b	41.7451	-92.7236
+Stock Judging Pavilion	b	41.3012	-92.662
+T. B. Perry House	b	41.0265	-92.8062
+Tama County Courthouse	b	41.9969	-92.5776
+Tama County Jail	b	41.9969	-92.5778
+Ten Hagen Cottage-Stegman Store	b	41.4084	-92.9225
+Theodore White House	b	41.4587	-92.0897
+Thomas F. and Nancy Tuttle House	b	41.4086	-92.9154
+Thomas J. Conover House	b	41.3039	-92.6445
+U.S. Post Office	b	41.0187	-92.4107
+Ulysses Simpson Grant Elementary School	b	41.298	-92.6365
+W.A. McNeill House	b	41.2982	-92.6268
+Wabash Railroad Bridge	t	41.3405	-92.9404
+Wapello County Courthouse	b	41.0198	-92.4107
+Wieting Theater	b	41.996	-92.5788
+William A. and Ida C. Johnson House	b	41.3038	-92.6475
+William Manatt House	b	41.7306	-92.4458
+William Van Asch House, Huibert Debooy Commercial Room	b	41.4077	-92.9245
+Youngville Cafe	b	41.9658	-92.0257

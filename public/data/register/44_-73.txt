@@ -1,0 +1,254 @@
+Round Church	B	44.3991	-72.9993
+Socialist Labor Party Hall	B	44.1988	-72.5069
+St. Johnsbury Athenaeum	B	44.4184	-72.0217
+Vermont Statehouse	B	44.2625	-72.5806
+Adamant Village Historic District	d	44.3342	-72.5028
+Allis State Park	d	44.0461	-72.6378
+Barnet Center Historic DIstrict	d	44.313	-72.0852
+Bayley Historic District	d	44.0871	-72.0516
+Brookfield Village Historic District	d	44.045	-72.5999
+Brownington Village Historic District	d	44.8395	-72.168
+Cambridge Village Historic District	d	44.6444	-72.8792
+Crystal Lake Falls Historic District	d	44.747	-72.177
+Currier Park Historic District	d	44.1988	-72.5652
+Downtown Hardwick Village Historic Diistrict	d	44.5049	-72.3681
+Downtown Hardwick Village Historic District	d	44.5058	-72.3628
+Elmore State Park	d	44.5405	-72.5422
+Goddard College Greatwood Campus	d	44.2809	-72.4366
+Gray Rocks	d	44.4021	-72.9751
+Hardwick Street Historic District	d	44.5513	-72.2991
+Haverhill Corner Historic District	d	44.032	-72.0632
+Honey Hollow Camp	d	44.351	-72.9175
+Jeffersonville Historic District	d	44.6458	-72.8282
+Jericho Center Historic District	d	44.4707	-72.9719
+Jericho Village Historic District	d	44.5059	-72.9961
+Kents Corner Historic District	d	44.3662	-72.4864
+Lake Elmore Historic District	d	44.5405	-72.5234
+Mad River Glen Ski Area Historic District	d	44.1994	-72.9229
+Mad River Valley Rural Historic District	d	44.2275	-72.7869
+Maple Street, Clarks Avenue Historic District	d	44.4221	-72.0175
+Martin M. Bates Farmstead	d	44.366	-72.9957
+McLaughlin Farm	d	44.1938	-72.8445
+Mill Village Historic District	d	44.3435	-72.7472
+Montpelier Historic District	d	44.2624	-72.5753
+Montpelier Historic District	d	44.2532	-72.5719
+Morrisville Historic District	d	44.5633	-72.5995
+Moscow Village Historic District	d	44.4433	-72.7144
+New Discovery State Park	d	44.3203	-72.2495
+Newbury Village Historic District	d	44.0792	-72.0566
+Newport Downtown Historic District	d	44.9381	-72.209
+Oxbow Historic District	d	44.0964	-72.0468
+Peacham Corner Historic District	d	44.3287	-72.1716
+Plainfield Village Historic District	d	44.279	-72.4248
+Preston, Lafreniere Farm	d	44.3755	-72.9103
+Remington, Williamson Farm	d	44.3005	-72.9704
+Ricker Pond State Park	d	44.2454	-72.2478
+Roxbury Fish Hatchery	d	44.063	-72.7435
+South Newbury Village Historic District	d	44.0463	-72.0854
+St. Johnsbury Federal Fish Culture Station	d	44.4361	-72.0382
+St. Johnsbury Historic District	d	44.4192	-72.0168
+St. Johnsbury Main Street Historic District	d	44.4198	-72.0206
+Stillwater State Park	d	44.2803	-72.273
+Stowe Village Historic District	d	44.4664	-72.6869
+Thresher Mill	d	44.3103	-72.097
+Underhill State Park	d	44.5273	-72.834
+Vermont State Hospital Historic District	d	44.3322	-72.7532
+Waitsfield Common Historic District	d	44.189	-72.7967
+Waitsfield Village Historic District	d	44.1916	-72.8223
+Warren Village Historic District	d	44.1151	-72.8555
+Waterbury Village Historic District	d	44.3358	-72.7553
+Waterville Village Historic District	d	44.6925	-72.7673
+Wells River Village Historic District	d	44.153	-72.0469
+West Newbury Village Historic District	d	44.0633	-72.1245
+Wheelock Common Historic District	d	44.5876	-72.0829
+William and Agnes Gilkerson Farm	d	44.3628	-72.0616
+Ai J. White Duplex	b	44.9345	-72.2124
+Aldrich Public Library	b	44.1977	-72.5009
+Alice Lord Goodine House	b	44.2103	-72.1941
+Allenwood Farm	b	44.2784	-72.4335
+Athenwood and Thomas W. Wood Studio	b	44.2559	-72.5792
+Barn, Whitcomb, M. S., Farm	b	44.3916	-72.9379
+Barre City Hall and Opera House	b	44.1969	-72.5023
+Beck and Beck Granite Shed	b	44.1993	-72.5059
+Bedell Covered Bridge	t	44.0482	-72.0718
+Benoit Apartment House, 74 Pearl Street	b	44.4198	-72.0167
+Benoit Apartment House, 76 Pearl Street	b	44.4194	-72.0168
+Billado Block	b	44.91	-72.8046
+Bradley Covered Bridge	t	44.542	-72.01
+Bridge 12	t	44.9197	-72.7567
+Bridge 31	t	44.3392	-72.7636
+Bridge 6	t	44.6343	-72.6844
+Bridge 9	t	44.9118	-72.9723
+Bridge No. 27	t	44.1896	-72.6403
+Bridge Number VT105-10	t	44.9019	-72.9514
+Brigham Academy	b	44.7869	-72.8026
+Brock Hill Schoolhouse	b	44.0999	-72.1411
+Building at 143 Highland Avenue	b	44.5061	-72.3681
+Caleb H. Marshall House	b	44.4215	-72.0212
+Caledonia No. 9 Grange Hall	b	44.5224	-72.3071
+Cambridge Meetinghouse	b	44.6435	-72.831
+Center Road Culvert	t	44.2861	-72.5218
+Central Vermont Railway Depot	b	44.1486	-72.658
+Centre Covered Bridge	t	44.5434	-72.0011
+Chamberlin Mill Covered Bridge	t	44.5165	-72.0163
+Christian Union Society Meetinghouse	b	44.4788	-72.2911
+Cobb School	b	44.5565	-72.3419
+Coburn Covered Bridge	t	44.2809	-72.4546
+Colby Mansion	b	44.3497	-72.7427
+College Hall	b	44.2553	-72.5675
+Community Baptist Church and Parsonage	b	44.8773	-72.6077
+Comstock Covered Bridge	t	44.8998	-72.6438
+Cote Apartment House	b	44.4218	-72.0106
+Crystal Lake State Park	s	44.7502	-72.1672
+Daniel Carr House	b	44.1091	-72.0027
+Darling Inn	b	44.5342	-72.0041
+Derby House Hotel	b	44.9479	-72.134
+District 6 School House	b	44.5409	-72.0117
+District No.5 Schoolhouse	b	44.5088	-72.8954
+District Number Four School	b	44.6378	-72.3749
+Dr. B. J. Kendall Company	b	44.9111	-72.803
+E.L. Smith Roundhouse Granite Shed	b	44.1991	-72.5052
+East Calais General Store	b	44.3654	-72.4304
+East Fairfield Covered Bridge	t	44.7856	-72.8632
+East Village Meetinghouse	b	44.2719	-72.4873
+Elkins Tavern	b	44.3246	-72.16
+Elwin Chase House	b	44.1201	-72.2388
+Enosburg Congregational Memorial Church	b	44.8828	-72.7536
+Enosburg Opera House	b	44.9087	-72.8021
+F.W. Wheeler House	b	44.9938	-72.6748
+Fairbanks Museum	b	44.4201	-72.0198
+Fisher Covered Railroad Bridge	t	44.5322	-72.4281
+Fletcher Union Church	b	44.6825	-72.9114
+Fox Hall	b	44.8635	-72.0687
+Franklin Fairbanks House	b	44.4173	-72.027
+Fuller Covered Bridge	t	44.9037	-72.6392
+Gale-Bancroft House	b	44.2755	-72.4233
+Galusha House	b	44.5026	-72.9933
+Gates Farm Covered Bridge	t	44.6455	-72.8725
+Gold Brook Covered Bridge	t	44.4404	-72.6799
+Goodrich Memorial Library	b	44.9359	-72.2098
+Goshen Church	b	44.0479	-72.1479
+Great Eddy Covered Bridge	t	44.1895	-72.8234
+Green Mountain Seminary	b	44.3777	-72.7176
+Greenbanks Hollow Covered Bridge	t	44.3774	-72.1218
+Greensboro Depot	b	44.5466	-72.2644
+Grist Mill Covered Bridge	t	44.6365	-72.8252
+Grouselands	b	44.494	-72.12
+H.H. Mower General Store	b	44.8815	-72.9423
+Harlie Whitcomb Farm	b	44.1555	-72.4009
+Haverhill, Bath Covered Bridge	t	44.1544	-72.0362
+Hectorville Covered Bridge	t	44.8537	-72.6134
+Holland Congregational Church	b	44.9694	-72.0367
+Hopkins Covered Bridge	t	44.9209	-72.6727
+House at 68 Highland Avenue	b	44.9327	-72.2212
+Huntington Lower Village Church	b	44.3265	-72.9887
+Hutchins Covered Bridge	t	44.8583	-72.6119
+Irasburg Town Hall	b	44.8026	-72.2783
+Italian Baptist Church	b	44.2038	-72.509
+J.R. Darling Store	b	44.2125	-72.1942
+Jaynes Covered Bridge	t	44.7121	-72.756
+Jeffersonville Bridge	t	44.6492	-72.8305
+Jerry E. Dickerman House	b	44.9361	-72.2101
+John Woodruff Simpson Memorial Library	b	44.6398	-72.3381
+Johnson Railroad Depot	b	44.6311	-72.6871
+Jones Brothers Granite Shed	b	44.2121	-72.5233
+Jones-Pestle Farmstead	b	44.1863	-72.8199
+Jonesville Academy	b	44.3814	-72.9385
+Joshua Twing Gristmill	b	44.205	-72.5122
+Josiah and Lydia Shedd Farmstead	b	44.3475	-72.1775
+Joslin Farm	b	44.1697	-72.8101
+King Block	b	44.7492	-72.1768
+L.P. Jenne Block	b	44.9474	-72.134
+Lakeview Inn	b	44.5717	-72.2981
+Lamoille County Courthouse	b	44.5932	-72.6174
+Lamoille River Route 15-A Bridge	t	44.5642	-72.5665
+Lareau Farmstead	b	44.1025	-72.5006
+Leonard, Chauncey B. House	b	44.2111	-72.5794
+Lewis Chapin Homestead	b	44.4647	-72.9796
+Lind Houses	b	44.1854	-72.1382
+Longley Covered Bridge	t	44.9069	-72.6555
+Lower Cox Brook Covered Bridge	t	44.1725	-72.6529
+Martin Covered Bridge	t	44.2854	-72.4128
+Marvin Newton House	b	44.0241	-72.6014
+Mathewson Block	b	44.5355	-72.0053
+Mayo Building	b	44.1486	-72.6557
+McIndoes Academy	b	44.2643	-72.0639
+Memorial Hall	b	44.3918	-72.4457
+Methodist-Episcopal Church	b	44.5426	-72.213
+Middlesex, Winooski River Bridge	t	44.3063	-72.6963
+Mill Covered Bridge	t	44.7438	-72.7408
+Montgomery Covered Bridge	t	44.7057	-72.7605
+Montgomery House	b	44.9016	-72.6403
+Morency Paint Shop and Apartment Building	b	44.4204	-72.0079
+Morgan Covered Bridge	t	44.7435	-72.7266
+Moses P. Perley House	b	44.9102	-72.804
+National Clothespin Factory	b	44.2523	-72.5707
+New Avenue Hotel	b	44.418	-72.016
+Newbury Town House	b	44.1063	-72.1256
+Nichols House	b	44.1498	-72.4581
+Northfield Falls Covered Bridge	t	44.1722	-72.6547
+Northfield Graded School	b	44.1511	-72.6547
+Nye Block	b	44.6355	-72.6813
+Old Red Mill	b	44.1187	-72.6569
+Old Red Mill and Mill House	b	44.5048	-72.9995
+Old Schoolhouse Bridge	t	44.5159	-72.0101
+Old West Church	b	44.3588	-72.493
+Orleans County Courthouse and Jail Complex	b	44.9355	-72.2102
+Orne Covered Bridge	t	44.8605	-72.2739
+Ovitt Grist Mill	b	44.8714	-72.7963
+Peoples Academy, Copley Building, Grout Observatory and Community Bandshell	b	44.5629	-72.5903
+Perley Block	b	44.9077	-72.8046
+Phineas Thurston House	b	44.3656	-72.0243
+Pine Brook Covered Bridge	t	44.2058	-72.7919
+Poland Covered Bridge	t	44.6511	-72.8146
+Power House Covered Bridge	t	44.6309	-72.6842
+Proctor Maple Research Farm	b	44.5275	-72.8657
+Quincy Hotel	b	44.9085	-72.8034
+Red Covered Bridge	t	44.5185	-72.6775
+Reynolds House	b	44.1915	-72.4991
+Richford Primary School	b	44.9963	-72.6753
+Richmond Congregational Church	b	44.4038	-72.9956
+Richmond Underwear Company Building	b	44.4069	-72.9933
+River Road Covered Bridge	t	44.956	-72.3936
+Scampini Block	b	44.2021	-72.5041
+Scribner Covered Bridge	t	44.6389	-72.6487
+Shearer and Corser Double House	b	44.4238	-72.0199
+Slaughterhouse Covered Bridge	t	44.1686	-72.6543
+Spaulding Grade School	b	44.1975	-72.502
+St. Ann's Episcopal Church	b	44.9978	-72.6718
+St. Bartholomew's Episcopal Church	b	44.9024	-72.638
+St. George's Catholic Church	b	44.7816	-72.8
+Stannard Schoolhouse	b	44.5429	-72.2139
+Stony Brook Covered Bridge	t	44.1212	-72.69
+Stowe CCC Side Camp	b	44.5261	-72.7764
+Stratton's Inn	b	44.0474	-72.5842
+Sweat, Comings Company House	b	44.9962	-72.6737
+Theodore Wood House	b	44.3022	-72.4137
+Trow & Holden Stone Tool Manufacturing Complex	b	44.194	-72.5011
+U.S. Courthouse, Post Office and Customs House	b	44.9335	-72.2106
+Union Co-operative Store Bakery	b	44.1986	-72.5066
+Union Meetinghouse	b	44.2833	-72.5269
+Upper Cox Brook Covered Bridge	t	44.1736	-72.655
+Valley Hall	b	44.6707	-72.5998
+Village Covered Bridge	t	44.6902	-72.7707
+Waits River Schoolhouse	b	44.0915	-72.2855
+Ward 5 School	b	44.2019	-72.5125
+Warren Covered Bridge	t	44.1113	-72.8569
+Waterbury Center Methodist Church	b	44.381	-72.7199
+Waterman Covered Bridge	t	44.6093	-72.684
+Well River Graded School	b	44.1518	-72.0451
+West Berkshire School	b	44.9863	-72.8096
+West Hill Covered Bridge	t	44.8675	-72.6476
+Wheeler Building	b	44.9967	-72.6717
+Wheelock Law Office	b	44.1983	-72.5033
+Whitehill House	b	44.2654	-72.1738
+Whittier House	b	44.3788	-72.1222
+Wildwood Hall	b	44.0698	-72.0801
+William Hayden House	b	44.7102	-72.3902
+Wilson Alwyn "Snowflake" Bentley House	b	44.4504	-72.9321
+Wiswell House	b	44.4048	-72.3086
+Woodbury Graded School	b	44.2019	-72.5126
+Woodbury Town Hall	b	44.4407	-72.4154
+Woodsville Opera Building	b	44.1523	-72.0378
+Worcester Town Hall	b	44.3753	-72.5495
+Worcester Village School	b	44.3727	-72.548

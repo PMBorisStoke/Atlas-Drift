@@ -1,0 +1,32 @@
+Wagon Shed and Stable	B	38.2122	-119.0085
+Baker Highway Maintenance Station	d	38.3303	-119.7565
+Tahoe Meadows	d	38.954	-119.9522
+Wilhelm and William Lampe Ranch	d	38.9345	-119.7488
+Alpine County Courthouse	b	38.6945	-119.7796
+Arendt Jensen House	b	38.942	-119.7424
+Arendt, Jr. Jensen House	b	38.9422	-119.7471
+Carson Valley Hospital	b	38.9427	-119.7516
+Carson Valley Improvement Club Hall	b	38.9533	-119.7645
+Douglas County Courthouse	b	38.9556	-119.7644
+Douglas County High School	b	38.9437	-119.7515
+Farmers Bank of Carson Valley	b	38.9536	-119.7636
+Farmers' Bank of Carson Valley	b	38.9529	-119.7642
+Friday's Station	b	38.9639	-119.9358
+Gardnerville Branch Jail	b	38.9415	-119.7427
+Gardnerville Elementary School	b	38.941	-119.744
+Home Ranch	b	38.9487	-119.7902
+I.O.O.F. Building, Mason Valley	b	38.9839	-119.1706
+Jobs Peak Ranch	b	38.8969	-119.85
+Lake Vernon Snow Survey Shelter	b	38.0201	-119.7166
+Leighton Encampment	s	38.126	-119.7792
+Lyon County Courthouse	b	38.9862	-119.1637
+Minden Butter Manufacturing Company	b	38.9556	-119.7644
+Minden Elementary School	b	38.9539	-119.7678
+Minden Flour Milling Company	b	38.9549	-119.7639
+Minden Inn	b	38.9531	-119.7634
+Minden Wool Warehouse	b	38.9552	-119.7653
+Mono County Courthouse	b	38.2561	-119.2285
+Old Webster Schoolhouse	b	38.6944	-119.7833
+PG&E Powerhouse	b	38.5444	-119.2133
+US Post Office, Yerington Main	b	38.988	-119.1628
+Yerington Grammar School	b	38.984	-119.1599

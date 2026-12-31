@@ -1,0 +1,296 @@
+Adlai Stevenson House	B	42.2287	-87.9303
+Charles Gates Dawes House	B	42.0431	-87.6737
+Crow Island School	B	42.1014	-87.7207
+Fort Sheridan Historic District	D	42.2189	-87.8107
+Frances Willard House	B	42.0483	-87.6793
+Greendale Historic District	D	42.9419	-87.9974
+Grosse Point Light Station	T	42.0639	-87.6761
+Henry Demarest Lloyd House	B	42.1142	-87.7323
+Herbert F. Johnson House	B	42.7808	-87.7718
+Kennicott's Grove	B	42.0819	-87.858
+S.C. Johnson and Son Administration Building and Research Tower	B	42.7135	-87.7908
+Bay View Historic District	d	42.9972	-87.8943
+Camp Logan National Guard Rifle Range Historic District	d	42.4696	-87.8111
+Civic Center Historic District	d	42.5846	-87.822
+David Adler Estate	d	42.3026	-87.9567
+Deerpath Hill Estates Historic District	d	42.2466	-87.8702
+Des Plaines Methodist Camp Ground	d	42.0337	-87.8889
+Edison Park	d	42.004	-87.8175
+Edward L. Ryerson Area Historic District	d	42.1791	-87.9137
+Evanston Ridge Historic District	d	42.0443	-87.6898
+Gillson Park and Wilmette Harbor Historic District	d	42.0784	-87.6864
+Great Lakes Naval Training Station	d	42.3136	-87.8349
+Green Bay Road Historic District	d	42.2632	-87.8483
+Hazel Avenue Prospect Avenue Historic District	d	42.1839	-87.7931
+Historic Sixth Street Business District	d	42.7268	-87.7852
+Horlick Malted Milk Company Industrial Complex	d	42.7392	-87.8068
+Illinois Industrial School for Girls	d	42.0218	-87.8282
+Indian Boundary Park	d	42.0096	-87.6936
+Jens Jensen Summer House and Studio	d	42.17	-87.778
+Kinnickinnic River Parkway	d	42.9966	-87.9532
+Lake Bluff Uptown Commercial Historic District	d	42.2795	-87.8446
+Lake Forest Cemetery	d	42.2659	-87.8307
+Lake Forest Historic District	d	42.2544	-87.8309
+Libertyville Downtown Historic District	d	42.2885	-87.9537
+Library Park Historic District	d	42.5812	-87.8193
+Linden Park Place-Belle Avenue Historic District	d	42.1891	-87.794
+Melvin Avenue Residential Historic District	d	42.7554	-87.7845
+Mrs. Isaac D. Adler House	d	42.301	-87.9553
+Near North Historic District	d	42.3706	-87.8285
+Noble Judah Estate	d	42.2527	-87.8502
+North Mayfair Bungalow Historic District	d	42.0072	-87.6943
+Northeast Evanston Historic District	d	42.0626	-87.68
+Northside Historic District of Cream Brick Workers' Cottages	d	42.7463	-87.7857
+Oak Circle Historic District	d	42.0723	-87.711
+Oak Creek Parkway	d	42.9192	-87.8652
+Oakton Historic District	d	42.0258	-87.6882
+Old Main Street Historic District	d	42.7299	-87.7838
+Orchard Street Historic District	d	42.723	-87.8286
+Ouilmette North Historic District	d	42.083	-87.7003
+Racine Rubber Company Homes Historic District	d	42.7122	-87.8201
+Ravinia Park Historic District	d	42.1599	-87.774
+Rogers Park Manor Bungalow Historic District	d	42.0072	-87.6943
+Root River Parks (Island, Riverside, Cedar Bend, and Washington Parks)	d	42.7239	-87.8058
+Southside Historic District	d	42.7169	-87.782
+Third Avenue Historic District	d	42.5772	-87.8148
+Vine-Oakwood-Green Bay Road Historic District	d	42.2487	-87.8413
+West Park Neighborhood Historic District	d	42.2573	-87.8433
+Westover Road Non-Commissioned Officers' Housing Historic District	d	42.2136	-87.8162
+Wilmette Village Center Historic District	d	42.077	-87.7072
+A. G. Becker Property	b	42.1619	-87.7676
+Albert Campbell House	b	42.1688	-87.7826
+Alfred Bersbach House	b	42.0824	-87.6942
+Anderson, Carlson Building	b	42.0085	-87.6828
+Andridge Apartments	b	42.0485	-87.6887
+Anita Willets Burnham Log House	b	42.1005	-87.7484
+Anthony and Caroline Isermann House	b	42.5758	-87.8189
+Arts & Crafts Garden	t	42.2628	-87.8503
+Badger Building	b	42.7266	-87.7829
+Baha'i Temple	b	42.0742	-87.6841
+Bailey-Michelet House	b	42.081	-87.6945
+Barden Store	b	42.5835	-87.8191
+Boys and Girls Library	b	42.5826	-87.8207
+Braeside School	b	42.1554	-87.772
+Building at 1101-1113 Maple Avenue	b	42.038	-87.6851
+Building at 1209-1217 Maple Avenue	b	42.0401	-87.6851
+Building at 1301-1303 Judson Avenue	b	42.0414	-87.6767
+Building at 1305-1307 Judson Avenue	b	42.0416	-87.725
+Building at 1316 Maple Avenue	b	42.0419	-87.6859
+Building at 1401-1407 Elmwood Avenue	b	42.0431	-87.6834
+Building at 1505-1509 Oak Avenue	b	42.0454	-87.6869
+Building at 1929-1931 Sherman Avenue	b	42.0533	-87.6816
+Building at 2517 Central Street	b	42.0647	-87.7087
+Building at 2519 Central Street	b	42.0593	-87.7091
+Building at 2523 Central Street	b	42.0593	-87.7097
+Building at 417-419 Lee Street	b	42.036	-87.6776
+Building at 548-606 Michigan Avenue	b	42.0287	-87.6727
+Building at 813-815 Forest Avenue	b	42.0328	-87.6739
+Building at 923-925 Michigan Avenue	b	42.0348	-87.6732
+Building at 999 Michigan, 200 Lee	b	42.0355	-87.6735
+Buildings at 1104, 1110 Seward	b	42.0289	-87.6879
+Buildings at 815-817 Brummel and 819-821 Brummel	b	42.0214	-87.6844
+C. S. Soule House	b	42.1862	-87.7925
+Castle Tower Apartments	b	42.0583	-87.6824
+Charles G. Janson Garage	b	42.4071	-87.5826
+Charles N. Ramsey and Herry E. Weese House	b	42.0917	-87.7108
+Chauncey Hall Building	b	42.7295	-87.7834
+Chauncey Hall House	b	42.7177	-87.782
+Chicago and Northwestern Depot	b	42.0776	-87.7057
+Chicago, Milwaukee and St. Paul Railway Passenger Depot	b	42.1678	-87.8502
+Church of the St. Sava Serbian Orthodox Monastery	b	42.3334	-87.951
+Clifford Milton Leonard Farm	b	42.2497	-87.8749
+Colonnade Court	b	42.0794	-87.6788
+Community House	b	42.1082	-87.7335
+Cook Memorial Library	b	42.2873	-87.9554
+Craig and Estella Hazelwood House	b	42.0725	-87.6813
+Cudahy Chicago and North Western Railway Depot	b	42.9601	-87.8648
+Deerpath Inn	b	42.2496	-87.841
+Dempster Street Station	b	42.0404	-87.7522
+Dewey House	b	42.3037	-87.8595
+Dover Street School and Social Center	b	42.9972	-87.9012
+Dr. Paul W. and Eunice Greeley House	b	42.1067	-87.7251
+Dr. Robert Hohf House	b	42.0913	-87.7065
+Driver, Thomas, and Sons Manufacturing Company	b	42.7319	-87.7843
+Dwight Perkins House	b	42.0622	-87.7131
+Edmund D. Brigham House	b	42.1395	-87.755
+Edward H. Bennett House and Studio	b	42.2503	-87.8448
+Edward Kirk Warren House and Garage	b	42.0695	-87.6796
+Eli R. Cooley House	b	42.7192	-87.782
+Eli and Jeanne Lipman House	b	42.0863	-87.7412
+Emil Bach House	b	42.0163	-87.6648
+Ernest Loeb House	b	42.1789	-87.7825
+Evanston Lakeshore Historic District	b	42.0381	-87.6746
+Evanston Towers	b	42.0287	-87.6695
+Evert House	b	42.2016	-87.8056
+First Congregational Church, Des Plaines	b	42.0392	-87.8923
+First Presbyterian Church	b	42.7255	-87.7853
+Forest Home Cemetery and Chapel	b	42.9995	-87.9437
+Forest, The, and Annex	b	42.0339	-87.723
+Fountain Plaza Apartments	b	42.0335	-87.6783
+Frank Hibbard Estate House, Deerpath Hill Estates	b	42.2475	-87.8644
+Frank J. Baker House	b	42.0784	-87.6946
+Frank and Jane Isermann House	b	42.5757	-87.8189
+Frederick B., Jr. Carter House	b	42.0363	-87.6825
+GRACE A. CHANNON (canaller) Shipwreck	s	42.9295	-87.602
+George B. Dryden House	b	42.0417	-87.6895
+George Madison Millard House	b	42.1874	-87.7855
+George Murray House	b	42.7137	-87.8061
+George Pick House	b	42.1696	-87.7734
+George W. Maher House	b	42.0901	-87.7132
+Gilbert M. Simmons Memorial Library	b	42.5805	-87.8194
+Gold Medal Camp Furniture Company	b	42.7107	-87.8006
+Granville-Mott House	b	42.1881	-87.7877
+Gross Point Village Hall	b	42.0758	-87.7228
+Haerman Lanzl House	b	42.1822	-87.793
+Hangar 1, Naval Air Station, Glenview	b	42.0907	-87.824
+Hansen House	b	42.7362	-87.7844
+Harold Florsheim House	b	42.1642	-87.7729
+Harrer Building	b	42.0276	-87.7541
+Henni Hall	b	42.9821	-87.8721
+Henry Dubin House	b	42.1718	-87.7867
+Henry I. Paddock House	b	42.4879	-87.8222
+Herbert A. Dilg House	b	42.039	-87.7842
+Highland Park Water Tower	t	42.1858	-87.8043
+Hillcrest Apartment	b	42.0452	-87.6784
+Hinman Apartments	b	42.0466	-87.6774
+Hiram Baldwin House	b	42.0868	-87.7094
+Holy Family Church	b	42.325	-87.8428
+Holy Family Roman Catholic Church Complex	b	42.9496	-87.8555
+Hotel Waukegan	b	42.3598	-87.8299
+House at 380 Chiltern Drive, Deerpath Hill Estates	b	42.2488	-87.8653
+House at 965 Castlegate Court, Deerpath Hill Estates	b	42.2545	-87.8706
+Howard and Lucy Linn House	b	42.2986	-87.8344
+Humer Building	b	42.1871	-87.7981
+J. Ogden Armour House	b	42.248	-87.891
+James B. Irving House	b	42.069	-87.7305
+James, Jean Butz, Museum of the Highland Park Historical Society	b	42.1871	-87.7942
+Jesse L. Strauss Estate	b	42.1427	-87.7551
+John Collins House	b	42.8057	-87.8946
+John Griffith Store Building	b	42.2814	-87.8436
+John McCaffary House	b	42.5822	-87.8265
+John Rogerson Montgomery House	b	42.1222	-87.7422
+John Taylor Snite House	b	42.1582	-87.7618
+Joseph T. Bowen Country Club	s	42.389	-87.8293
+Justin Weed House	b	42.6025	-87.852
+KATE KELLY (Shipwreck)	s	42.78	-87.7252
+Kaiser's	b	42.727	-87.7837
+Karcher Hotel	b	42.3613	-87.833
+Karel Jonas House	b	42.738	-87.7869
+Kemper Hall	b	42.5763	-87.814
+Kenilworth Club	b	42.0864	-87.7158
+Kenosha County Courthouse and Jail	b	42.5851	-87.823
+Kenosha Elks Club	b	42.5834	-87.8212
+Kenosha Light Station	b	42.5897	-87.8158
+Kenosha North Pierhead Light	t	42.5889	-87.8085
+LUMBERMAN shipwreck (schooner)	s	42.8717	-87.7573
+Lake Shore Apartments	b	42.0269	-87.6688
+Lawson Airplane Company, Continental Faience and Tile Company	b	42.9052	-87.8601
+Lester Armour House	b	42.2927	-87.8346
+Libertyville High School Brainerd Building	b	42.2856	-87.9582
+Libertyville Town Hall	b	42.29	-87.9552
+Library Park	s	42.5808	-87.8198
+Lichtstern House	b	42.1547	-87.7628
+Lincoln School	b	42.7351	-87.8039
+Linden Avenue Terminal	b	42.0736	-87.6917
+Lloyd Lewis House	b	42.2604	-87.9356
+Lola Maverick Lloyd House	b	42.1057	-87.7367
+Louis B., Jr. Kuppenheimer House	b	42.1127	-87.745
+Louis F. Swift House	b	42.2358	-87.8412
+Manor House	b	42.5745	-87.8152
+Maple Avenue Maple Lane Historic District	b	42.1948	-87.7994
+Maple Court Apartments	b	42.0388	-87.6851
+Mary W. Adams House	b	42.1874	-87.7892
+Marywood Academy	b	42.0569	-87.6877
+McClurg Building	b	42.7309	-87.7834
+Melwood Apartments	b	42.0395	-87.6733
+Memorial Hall	b	42.7258	-87.781
+Michigan-Lee Apartments	b	42.0353	-87.6739
+Mildred and Abel Fagen House	b	42.2078	-87.8878
+Mitchell Lewis Building	b	42.724	-87.7903
+Mr. Fred L., Jr. Mandel House	b	42.1996	-87.7945
+Mr. J. William de Coursey O'Grady House	b	42.0913	-87.7113
+Mr. James Kent Calhoun House	b	42.1363	-87.7624
+Mrs. C. Morse Ely House	b	42.2718	-87.8325
+Mrs. Frank Geyso Houses	b	42.1615	-87.7777
+Mrs. Kersey Coates Reed House	b	42.2631	-87.8272
+Muller House	b	42.0876	-87.9845
+Nathaniel Moore Banta House	b	42.0881	-87.9844
+New Coeln House	b	42.9373	-87.91
+No. 4 Engine House	b	42.7378	-87.7889
+North Shore Sanitary District Tower	t	42.1678	-87.7717
+Oak Ridge Apartments	b	42.0475	-87.6886
+Oakton Gables	b	42.0264	-87.6852
+Orth House	b	42.0921	-87.7196
+Painesville Chapel	b	42.873	-87.9524
+Peter Johnson House	b	42.7316	-87.8002
+Pickwick Theater Building	b	42.0105	-87.8291
+Proctor Building	b	42.2874	-87.9543
+Public Service Building	b	42.2866	-87.9536
+Racine College	b	42.7064	-87.7866
+Racine County Courthouse	b	42.7251	-87.7843
+Racine Depot	b	42.7307	-87.7978
+Racine Elks Club, Lodge No. 252	b	42.7268	-87.7812
+Racine Harbor Lighthouse and Life Saving Station	b	42.7341	-87.7786
+Racine Public Library	b	42.7258	-87.7824
+Raymond Park Apartments	b	42.0448	-87.6784
+Richard Churchill House	b	42.1745	-87.797
+Rickeman Grocery Building	b	42.7264	-87.7856
+Ridge Boulevard Apartments	b	42.0338	-87.6866
+Ridge Grove	b	42.0453	-87.6878
+Ridge Manor	b	42.0475	-87.6886
+Ridgewood	b	42.0488	-87.6883
+Robert Hosmer Morse House	b	42.2739	-87.8789
+Robert P. Lamont House	b	42.2238	-87.8559
+Robert and Suzanne Drucker House	b	42.0836	-87.7448
+Rookwood Apartments	b	42.0583	-87.6814
+Rosewood Park	s	42.1662	-87.7729
+Rosinco	s	42.625	-87.6373
+Ross Beatty House	b	42.1789	-87.7874
+Ross J. Beatty House	b	42.1814	-87.7898
+Roycemore School	b	42.0614	-87.6791
+Samuel Holmes House	b	42.2024	-87.7973
+Shakespeare Garden	s	42.0568	-87.6761
+Sheridan Square Apartments	b	42.029	-87.6696
+Shiloh House	b	42.4506	-87.8273
+Shoop Building	b	42.7315	-87.7845
+Simmons Island Beach House	b	42.591	-87.8142
+South Milwaukee Passenger Station	b	42.9099	-87.8631
+South Milwaukee Post Office	b	42.9091	-87.8611
+Southport Beach House	b	42.5614	-87.8126
+St. Luke's Episcopal Church, Chapel, Guildhall, and Rectory	b	42.7263	-87.7831
+St. Matthew's Episcopal Church	b	42.5819	-87.819
+St. Patrick's Roman Catholic Church	b	42.7345	-87.7875
+Stoneleigh Manor	b	42.0339	-87.7221
+Sylvan Road Bridge	s	42.1444	-87.7634
+Sylvester Millard House	b	42.1823	-87.784
+TOPS Club Inc	b	42.9607	-87.9174
+TRANSFER (self-unloading barge) Shipwreck	s	42.9748	-87.7823
+The Greenwood	b	42.043	-87.6788
+The Homestead	b	42.0463	-87.6776
+The Judson	b	42.041	-87.6764
+The Leaning Tower of Niles	t	42.0124	-87.784
+Thomas P. Hardy House	b	42.7165	-87.7822
+Tudor Manor	b	42.0274	-87.6691
+US Post Office, Racine Main	b	42.7268	-87.7823
+United Laymen Bible Student Tabernacle	b	42.7221	-87.7898
+Uptown Theater	b	42.7157	-87.7985
+Vincent-McCall Company Building	b	42.584	-87.8352
+WISCONSIN shipwreck (iron steamer)	s	42.5344	-87.7088
+Ward Winfield Willits House	b	42.1789	-87.7869
+Washington Park Clubhouse	b	42.6011	-87.8365
+Water Tower, Building 49	t	42.2164	-87.8118
+Waukegan Building	b	42.3613	-87.8321
+Waukegan Public Library	b	42.3617	-87.8294
+Werner Brothers Storage Warehouse No. 6	b	42.02	-87.6727
+Westminster	b	42.0297	-87.6775
+Wheeler, Magnus Round Barn	b	42.0648	-87.972
+Wild Flower and Bird Sanctuary in Mahoney Park	s	42.0894	-87.7035
+William A. Glasner House	b	42.1414	-87.7553
+William McCormick Blair Estate	b	42.2903	-87.8357
+William McJunkin House	b	42.0948	-87.7129
+Wilmanor Apartments	b	42.7256	-87.7986
+Windpoint Light Station	b	42.7809	-87.7583
+Woman's Christian Temperance Union Administration Building	b	42.051	-87.6784
+Woman's Club of Evanston	b	42.0478	-87.6785
+Young Men's Christian Association Building	b	42.7268	-87.7849
+Zion Chapter House	b	42.4455	-87.8281

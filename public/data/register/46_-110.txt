@@ -1,0 +1,8 @@
+Milwaukee Road Historic District	d	46.4306	-109.8287
+Naylor Brothers Ranch Historic District	d	46.8041	-109.7412
+Grace Lutheran Church of Barber	b	46.3141	-109.385
+Graves Hotel	b	46.4363	-109.8329
+Manley’s General Store	b	46.7508	-109.7503
+Musselshell River Bridge	t	46.3015	-109.2078
+Sims-Garfield Ranch	b	46.2927	-109.2574
+Wood Lawn Farm	b	46.9885	-109.9752

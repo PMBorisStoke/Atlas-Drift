@@ -1,0 +1,76 @@
+Arbor Lodge	B	40.6806	-95.8795
+CAPTAIN MERIWETHER LEWIS (dredge)	T	40.3948	-95.6509
+Col. William Peters Hepburn House	B	40.741	-95.0421
+Kregel Wind Mill Company	B	40.6771	-95.8636
+Auburn Historic District	d	40.3905	-95.8405
+Brownville Historic District	d	40.3986	-95.6584
+Falls City Commercial Historic District	d	40.0641	-95.6039
+Humboldt Commercial Historic District	d	40.1637	-95.9471
+Legion Memorial Park	d	40.3943	-95.8375
+Nebraska City Historic District	d	40.6791	-95.8607
+Richardson County Courthouse	d	40.0622	-95.6024
+South 13th Street Historic District	d	40.6736	-95.8615
+South Nebraska City Historic District	d	40.6744	-95.855
+Tabor Antislavery Historic District	d	40.9011	-95.6763
+Alfred and Magdalena Schmid Farmstead	b	40.0278	-95.8825
+Atchison County Memorial Building	b	40.4111	-95.5144
+Boscobel	b	40.6832	-95.8771
+Bridge	t	40.6608	-95.8784
+Brownville Bridge	t	40.3991	-95.6519
+Camp Creek Cemetery and Chapel	s	40.5676	-95.8018
+Camp Creek School, Otoe County District No. 54	b	40.5522	-95.8116
+Chautauqua Pavilion	t	40.6943	-95.5744
+Chicago, Burlington and Quincy Depot	b	40.1286	-95.2314
+Clarinda Carnegie Library	b	40.7425	-95.0385
+First United Presbyterian Church of Auburn	b	40.3856	-95.844
+Fremont County Courthouse	b	40.7459	-95.6439
+Gehling's Theatre	b	40.0604	-95.6031
+George F. Lee Octagon Houses	b	40.572	-95.8031
+Goldenrod Schoolhouse	b	40.7224	-95.0376
+Gov. Arthur J. Weaver House	b	40.0642	-95.5974
+Grand Army of the Republic (G.A.R.) Memorial Hall	b	40.676	-95.8571
+Hamburg Public Library	b	40.6062	-95.6575
+Hunter School	b	40.8733	-95.6715
+Iowan's Hotel	b	40.8362	-95.3076
+Jason and Elizabeth Baylor Rector House	b	40.7328	-95.7101
+Jasper A. Ware House	b	40.6716	-95.8804
+John Dickinson Dopf Mansion	b	40.412	-95.5188
+John Holman House	b	40.1699	-95.9448
+John W. Bennett House	b	40.3918	-95.675
+Mayhew Cabin	b	40.6734	-95.8701
+Memorial Building	b	40.676	-95.8554
+Miles Ranch	b	40.091	-95.8608
+Morton-James Public Library	b	40.6755	-95.8573
+Mule Barn Theatre	b	40.445	-95.3911
+Naomi Institute	b	40.9293	-95.8529
+Nebraska City Burlington Depot	b	40.672	-95.8529
+Nehawka Public Library	b	40.829	-95.9886
+Nemaha County Courthouse	b	40.3855	-95.8448
+New Opera House	b	40.3925	-95.8385
+Otoe County Courthouse	b	40.6762	-95.8582
+Page County Courthouse	b	40.7366	-95.0372
+Possum Walk Hotel	b	40.4961	-95.0864
+R.A. Clark House	b	40.236	-95.7729
+Rankin Hall	b	40.4447	-95.3926
+Simpson's College	b	40.2004	-95.0337
+St. Benedict's Catholic Church	b	40.6697	-95.8408
+St. John's Evangelical Lutheran Church and Parochial School	b	40.2478	-95.4548
+St. John's Lutheran Church Complex	b	40.3332	-95.957
+St. Oswald's Protestant Episcopal Church	b	40.2775	-95.2369
+St. Patrick Church	b	40.8807	-95.4259
+Tabor Congregational Church	b	40.9025	-95.6734
+Thomas J. Majors Farmstead	b	40.4846	-95.736
+Thompson, Campbell Farmstead	b	40.3584	-95.5812
+Todd House	b	40.8994	-95.6766
+U.S. Post Office	b	40.6753	-95.8553
+US Post Office, Auburn	b	40.391	-95.8397
+Union Jail	b	40.8126	-95.922
+W. T. S. White House and Carriage House	b	40.7415	-95.0382
+Wabash Combination Depot, Shenandoah	b	40.7722	-95.3706
+Walnut Inn	b	40.4408	-95.3697
+Way Side Stock Farm	b	40.2337	-95.7326
+Wilber T. Reed House	b	40.3926	-95.8445
+Wolf Creek Bridge	t	40.784	-95.916
+Women's Christian Temperance Union Public Fountain	o	40.7658	-95.3722
+Wyoming Bridge	t	40.7453	-95.8925
+Young Cemetery Cabin	b	40.9405	-95.9047

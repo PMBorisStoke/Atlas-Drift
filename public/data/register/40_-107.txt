@@ -1,0 +1,20 @@
+Columbine	d	40.855	-106.9659
+Perry, Mansfield School of Theatre and Dance	d	40.5093	-106.8267
+Steamboat Springs Downtown Historic District	d	40.4864	-106.8346
+Antlers Cafe and Bar	b	40.1485	-106.9082
+Bell Mercantile	b	40.2757	-106.9566
+Bell and Canant Mercantile, Crossan's M and A Market	b	40.1515	-106.9085
+Chamber of Commerce Building	b	40.4887	-106.8396
+Christian Science Society Building	b	40.486	-106.8326
+Crawford House	b	40.4907	-106.8372
+First National Bank Building	b	40.486	-106.8351
+Hahns Peak Schoolhouse	b	40.8062	-106.9444
+Hog Park Guard Station	b	40.9988	-106.8146
+Maxwell Building	b	40.4866	-106.8348
+Mesa Schoolhouse	b	40.4124	-106.8068
+Rock Creek Stage Station	b	40.0575	-106.6455
+Routt County National Bank Building	b	40.4864	-106.8346
+Steamboat Apartments	b	40.4897	-106.8356
+Steamboat Laundry Building	b	40.4865	-106.8358
+Steamboat Springs Depot	b	40.4892	-106.8427
+Summit Creek Ranger Station	b	40.8795	-106.9761

@@ -1,0 +1,7 @@
+Carpenter and Paint Shop	B	41.8882	-121.3737
+Lower Klamath National Wildlife Refuge	D	41.9365	-121.6478
+Camp Tulelake	d	41.9643	-121.5661
+Captain Jack's Stronghold	d	41.8226	-121.504
+Hospital Rock Army Camp Site	d	41.8323	-121.4726
+Schonchin Butte Fire Lookout	b	41.7381	-121.5291
+Thomas-Wright Battle Site	s	41.7707	-121.5252

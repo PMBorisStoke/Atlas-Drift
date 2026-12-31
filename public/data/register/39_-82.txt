@@ -1,0 +1,158 @@
+W.P. SNYDER, JR. (steamboat)	T	39.4203	-81.4634
+Avery Street Historic District	d	39.2715	-81.5547
+Barnesville Historic District	d	39.9966	-81.1769
+Blennerhassett Island Historic District	d	39.2729	-81.6269
+Caldwell Downtown Historic District	d	39.7474	-81.5163
+Cisler Terrace	d	39.4209	-81.4492
+Coal Run Historic District	d	39.5677	-81.5871
+Downtown Parkersburg Historic District	d	39.2683	-81.5593
+Friends Boarding School and Ohio Yearly Meetinghouse Historic District	d	39.9945	-81.1458
+Harmar Historic District	d	39.4128	-81.4614
+Harmar Historic District	d	39.4115	-81.463
+Harrisville Historic District	d	39.2119	-81.0536
+Henderson Hall Historic District	d	39.3782	-81.4815
+Julia, Ann Square Historic District	d	39.2715	-81.5558
+Marietta Historic District	d	39.4199	-81.4559
+Marietta Historic District	d	39.4202	-81.4564
+McConnelsville Historic District	d	39.6497	-81.852
+Muskingum College Campus Historic District	d	39.9973	-81.7357
+Muskingum River Navigation Historic District	d	39.8972	-81.8222
+Parkersburg High School, Washington Avenue Historic District	d	39.2767	-81.5402
+SHENANDOAH Crash Sites	d	39.8112	-81.5541
+Stacy Vaugh Evans Farm Historic District	d	39.5064	-81.4597
+Watertown Historic District	d	39.4678	-81.6326
+"S" Bridge II	t	39.993	-81.7465
+Abner Williams Log House	b	39.9463	-81.3604
+Bank of Cairo	b	39.2081	-81.1564
+Barkhurst Mill Covered Bridge	t	39.5029	-81.8341
+Barnesville Baltimore and Ohio Railroad Depot	b	39.9887	-81.1732
+Barnett-Criss House	b	39.9999	-81.6924
+Beauchamp-Newman House	b	39.0642	-81.3935
+Becker Lumber and Manufacturing Company	b	39.4154	-81.4432
+Bell Covered Bridge	t	39.4311	-81.6761
+Bethel AME Church	b	39.2663	-81.5547
+Bethel Methodist Episcopal Church	b	39.901	-81.5836
+Bethel Presbyterian Church	b	39.3346	-81.4217
+Big Bottom Massacre Site	s	39.5329	-81.7738
+Blackwood Covered Bridge	t	39.1973	-81.9747
+Blennerhassett Hotel	b	39.2649	-81.5611
+Blocksom-Rolls House	b	39.9429	-81.9995
+Buckingham-Petty House	b	39.8809	-81.9134
+Buffington Island	s	39.0025	-81.7748
+Cain House	b	39.3891	-81.2095
+Capt. Jonathan Stone House	b	39.2711	-81.5768
+Carnegie Library	b	39.2657	-81.5559
+Case House	b	39.269	-81.5588
+Charles Rice Ames House	b	39.2831	-81.6058
+Citizens National Bank	b	39.2654	-81.5611
+Claysville School	b	39.9384	-81.6711
+Col. Joseph Barker House	b	39.4866	-81.4883
+Col. Simeon Deming House	b	39.4891	-81.6097
+Colony Theatre	b	39.4246	-81.4585
+Cook House	b	39.2749	-81.5554
+David Stormont House	b	39.9937	-81.7381
+Dr. W.W. Monroe House	b	39.2695	-81.533
+E. A. Durham House	b	39.5517	-81.0004
+Ebenezer Finley House	b	39.9245	-81.4934
+Elks Club	b	39.2672	-81.5605
+Erwin Hall, Marietta College	b	39.417	-81.4503
+Exaltation-Elevation of the Holy Cross Church	b	39.7914	-81.5548
+Federalton	b	39.3086	-81.8942
+First Baptist Church	b	39.2679	-81.5566
+First Presbyterian Church/Calvary Temple Evangelical Church	b	39.269	-81.5544
+First Unitarian Church Of Marietta	b	39.4161	-81.453
+First United Methodist Church	b	39.7637	-81.1149
+Foreaker Bridge	t	39.6556	-81.1208
+Friendly City Building and Jail	b	39.5147	-81.06
+George, Jr. Neale House	b	39.2663	-81.5625
+Gould House/Greater Parkersburg Chamber of Commerce	b	39.2681	-81.558
+Harra Covered Bridge	t	39.4879	-81.6478
+Harrisville Grade School	b	39.2094	-81.0539
+Helmick Mill Covered Bridge	t	39.7198	-81.9421
+Henry Cooper House	b	39.2718	-81.5299
+Henry Logan Memorial AME Church	b	39.2683	-81.5611
+Hildreth Covered Bridge	t	39.4274	-81.3614
+Hollister-Parry House	b	39.7613	-81.1121
+House at 10th and Avery Streets	b	39.2694	-81.5533
+Howard Chandler Christy Art Studio	b	39.856	-81.8979
+Huffman Covered Bridge	t	39.6603	-81.3701
+Hune Covered Bridge	t	39.5108	-81.2504
+Isaac F. Lane House	b	39.3557	-81.4073
+Jackson Memorial Fountain	o	39.2697	-81.5318
+James Galigher House	b	39.8993	-81.9992
+John Glenn Boyhood Home	b	39.9933	-81.7363
+John Kaiser House	b	39.4156	-81.4663
+Jonathan Sprague House	b	39.5595	-81.5702
+Judge Joseph, Jr. Barker House	b	39.358	-81.3289
+Kanawha Hotel	b	39.0643	-81.3932
+Knowlton Covered Bridge	t	39.6012	-81.1572
+MISSISSIPPI III	t	39.4126	-81.4497
+Mason House	b	39.5638	-81.5846
+Masonic Temple	b	39.2679	-81.556
+Mather Building/Franklin & DeHaven Jewelers	b	39.2657	-81.5606
+Meldahl House	b	39.2245	-81.6824
+Mineral County Courthouse	b	39.0635	-81.3963
+Monroe Bank	b	39.7632	-81.1156
+Monroe County Courthouse	b	39.763	-81.1163
+Monroe Theatre	b	39.7627	-81.1154
+Mound Cemetery Mound	s	39.4203	-81.4425
+Mound Cemetery Mound	t	39.1134	-81.9233
+Mound House	b	39.8797	-81.9113
+Mount Zion Presbyterian Church	b	39.8626	-81.7496
+New Concord-Union High School	b	39.9942	-81.7382
+Noble County Jail and Sheriff's Office	b	39.7472	-81.5168
+Oakland	b	39.2646	-81.5433
+Oeldorf Building/Wetherell's Jewelers	b	39.2677	-81.557
+Ohio Company Land Office	b	39.4213	-81.4614
+Old Meigs County Courthouse And Chester Academy	b	39.0883	-81.9221
+Old St. Mary's School	b	39.4145	-81.4468
+Parkersburg Women's Club	b	39.2673	-81.5553
+Paul Hall, Muskingum College	b	39.9954	-81.7344
+Peairs Homestead	b	39.9129	-81.8995
+Peter G. Van Winkle House	b	39.2674	-81.5594
+Pleasants County Courthouse	b	39.3887	-81.2044
+Ralph Hardesty Stone House	b	39.9856	-81.7897
+Rinard Covered Bridge	t	39.5368	-81.2228
+Ritchie County Courthouse	b	39.2101	-81.0516
+Rock Hollow School	b	39.5619	-81.9809
+Root Covered Bridge	t	39.3425	-81.7544
+Ruble Church	b	39.0021	-81.308
+Rufus Putnam House	b	39.4215	-81.4613
+Salt Creek Covered Bridge	t	39.9988	-81.8398
+Samuel Caldwell House	b	39.7444	-81.5129
+Samuel Danford Farm, Church and Cemetery	b	39.8586	-81.3487
+Savage-Stewart House	b	39.3119	-81.9758
+Sawyer-Curtis House	b	39.2609	-81.6961
+Sharon Lodge No. 28 IOOF	b	39.2654	-81.5602
+Shinn Covered Bridge	t	39.4628	-81.761
+Sixth Street Railroad Bridge	t	39.2674	-81.5588
+Smith Building	b	39.2645	-81.5616
+Smoot Theater	b	39.2666	-81.5604
+Spencer's Landing	b	39.2769	-81.5665
+St. Francis Xavier Church	b	39.2659	-81.5594
+St. Henry Roman Catholic Church and Rectory	b	39.6296	-81.3382
+St. John's Evangelical Lutheran Church	b	39.8329	-81.9876
+St. Mary's Church of the Immaculate Conception	b	39.7243	-81.415
+Tavenner House	b	39.2554	-81.5508
+Tomlinson Mansion	b	39.4008	-81.4637
+Tracewell House	b	39.2483	-81.5899
+Trinity Episcopal Church Rectory	b	39.2665	-81.5611
+Trinity Protestant Episcopal Church	b	39.2663	-81.5614
+Union Trust & Deposit Co./Union Trust National Bank	b	39.2668	-81.5575
+W.H. Bickel Estate	b	39.2478	-81.5878
+W.H. Smith Hardware Company Building	b	39.2662	-81.5638
+Waernicke-Hille House And Store	b	39.4843	-81.2054
+Walter Curtis House	b	39.2215	-81.7105
+Walton Wait House	b	39.2742	-81.5551
+Wells, Schaff House	b	39.5569	-81.0052
+Wells, Twyford House	b	39.5491	-81.0138
+West Union School	b	39.949	-81.7995
+Wilcox-Mills House	b	39.4178	-81.4511
+William B. Harris House	b	39.9401	-81.991
+William C. Mooney House	b	39.7641	-81.1126
+William Hune Farm	b	39.5172	-81.2553
+William Rainey Harper Log House	b	39.9939	-81.7345
+Windmill Quaker State	b	39.2697	-81.5585
+Wirt County Courthouse	b	39.0635	-81.3942
+Wood County Courthouse	b	39.2647	-81.5627
+Young-Shaw House	b	39.803	-81.4323

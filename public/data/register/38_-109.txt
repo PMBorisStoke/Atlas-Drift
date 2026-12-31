@@ -1,0 +1,14 @@
+Burro Mine Complex	d	38.0469	-108.8867
+Bachelor Mine	s	38.1489	-108.8423
+Coates Creek Schoolhouse	b	38.9485	-108.9763
+Delta County Bank Building	b	38.7429	-108.0711
+Delta Municipal Light & Power Plant	b	38.7319	-108.0711
+Dolores River Bridge	t	38.3106	-108.8865
+Egyptian Theater	b	38.7408	-108.0704
+First Methodist Episcopal Church of Delta	b	38.7405	-108.0697
+Garnethurst	b	38.7404	-108.0631
+Hanging Flume	t	38.4064	-108.8061
+Pipe Line School	b	38.9971	-108.7416
+Ruble-Orendorf Mercantile	b	38.131	-108.2892
+Silesca Ranger Station	b	38.3324	-108.1253
+US Post Office and Federal Building, Delta Main	b	38.7419	-108.0691

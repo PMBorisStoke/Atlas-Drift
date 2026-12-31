@@ -1,0 +1,175 @@
+GEO. M. VERITY	T	40.3932	-91.3726
+Nauvoo Historic District	D	40.5553	-91.37
+Aspen Grove Cemetery Historic District	d	40.8277	-91.1194
+Atchison, Topeka and Santa Fe Passenger and Freight Complex Historic District	d	40.63	-91.3138
+Bentonsport	d	40.6398	-91.8666
+Bonaparte Historic Riverfront District	d	40.6984	-91.803
+Bonaparte Pottery Archeological District	d	40.6975	-91.8001
+Camp Harlan, Camp McKean Historic District	d	40.9798	-91.5791
+Carthage Courthouse Square Historic District	d	40.4133	-91.1357
+Christian and Katharina Herschler House, Barn and Outbuildings Historic District	d	40.6649	-91.5138
+Crapo Park and Arboretum Historic District	d	40.7765	-91.1046
+Downtown Commercial Historic District	d	40.8102	-91.1031
+Evergreen Ridge Stock Farm Historic District	d	40.985	-91.9649
+Faeth Farmstead and Orchard District	d	40.6367	-91.4368
+Fort Madison Downtown Commercial Historic District	d	40.6329	-91.3105
+Geode State Park, Civilian Conservation Corps Area	d	40.8331	-91.3865
+Heritage Hill Historic District	d	40.8133	-91.1054
+Hugh and Matilda Boyle House and Cemetery Historic District	d	40.8387	-91.5045
+Iowa State Penitentiary Cellhouses Historic District	d	40.634	-91.296
+Lacey, Keosauqua State Park, Bathing Area (Area C)	d	40.7099	-91.9702
+Lacey, Keosauqua State Park, Lodge and Picnic Area (Area A)	d	40.7238	-91.9967
+Lacey, Keosauqua State Park, Picnic and Custodial Group (Area B)	d	40.7167	-91.9724
+Lamm-Pollmiller Farmstead District	d	40.8227	-91.6062
+Lock and Dam No. 18 Historic District	d	40.8892	-91.0278
+Lock and Dam No. 19 Historic District	d	40.3981	-91.3718
+Lock and Dam No. 20 Historic District	d	40.1439	-91.5132
+Manufacturing and Wholesale Historic District	d	40.8099	-91.1036
+Park-to-Park Residential Historic District	d	40.6327	-91.31
+Sharon Cemetery Historic District	d	40.7255	-91.6618
+Snake Alley Historic District	d	40.8121	-91.1064
+Starker-Leopold Historic District	d	40.7953	-91.0968
+The Park Place, Grand Avenue Residential District	d	40.4064	-91.3775
+Warsaw Historic District	d	40.3628	-91.4309
+West Jefferson Street Historic District	d	40.8106	-91.107
+A.C. Waltman House	b	40.0402	-91.5007
+Abiathar and Nancy White House	b	40.8146	-91.1007
+Abner Martin House	b	40.7844	-91.927
+Albright House	b	40.6317	-91.3109
+Alois and Annie Weber House	b	40.4025	-91.3791
+Augustus Caesar Dodge House	b	40.8158	-91.1033
+Aunty Green Hotel	b	40.6986	-91.8006
+Baptist Church	b	40.9583	-91.1989
+Bicksler Block	b	40.8569	-91.6218
+Brazelton House	b	40.9699	-91.5529
+Brazelton House Hotel	b	40.9656	-91.5518
+Bridgeport Bridge	t	40.7904	-91.3642
+Budde, Singer Building	b	40.967	-91.5527
+Burg Wagon Works Building	b	40.6399	-91.7419
+Burlington High School	b	40.8105	-91.1139
+Burlington Public Library	b	40.8122	-91.1049
+Burlington and Missouri River Railroad Passenger Station	b	40.8061	-91.1055
+Burlington, Cedar Rapids & Northern Freight House	b	40.8141	-91.0991
+C. R. Joy House	b	40.4045	-91.3761
+Cambre House and Farm	b	40.5941	-91.3433
+Carthage Jail	b	40.4156	-91.1321
+Cascade Bridge	t	40.7813	-91.0986
+Cattermole Memorial Library	b	40.6314	-91.3097
+Chicago, Burlington and Quincy Station	b	40.8056	-91.1018
+Chief Justice Joseph M. Beck House	b	40.6328	-91.3093
+Church of St. John the Baptist	b	40.8077	-91.1089
+City Hall	b	40.9666	-91.5557
+Clark County Courthouse	b	40.4251	-91.7301
+Col. Hiram M. Hiller House	b	40.4251	-91.7224
+Collins, Bond House	b	40.8533	-91.6213
+Cook-Johnson House	b	40.8604	-91.6228
+Craig and Virginia Sheaffer House	b	40.6344	-91.2864
+Cyrus Felt House	b	40.4336	-91.3705
+Daniel McConn Barn	b	40.6528	-91.2762
+Denmark Congregational Church	b	40.742	-91.3336
+Dennis Melcher Melcher Pottery and House	b	40.818	-91.3719
+Des Moines County Court House	b	40.8117	-91.0999
+Des Moines River Locks No. 5 and No. 7	t	40.6976	-91.805
+Donnellson Depot	b	40.6435	-91.5629
+Dr. J. O. and Catherine Ball House	b	40.967	-91.5589
+Dr. J.A. Hay House	b	40.0453	-91.5017
+E. H. Harrison House	b	40.3967	-91.3812
+Ebenezer Methodist Episcopal Chapel and Cemetery	b	40.1589	-91.1029
+Exchange Bank	b	40.1072	-91.0172
+F. D. Thomas House	b	40.0472	-91.064
+Farmers Savings Bank	b	40.8565	-91.6218
+First Congregational Church	b	40.8106	-91.1043
+First National Bank	b	40.9665	-91.555
+First Presbyterian Church	b	40.0438	-91.4983
+Fish Creek Bridge	t	40.854	-91.5809
+Fort Madison Bridge	t	40.6212	-91.2878
+Fort Madison High School	b	40.6317	-91.3309
+Frank J. Weess House	b	40.3964	-91.3776
+Franklin Pearson House	b	40.7356	-91.9677
+Fred Rhoda House	b	40.041	-91.4993
+G. W. S. Allen House	b	40.9688	-91.5503
+Gen. Samuel R. Curtis House	b	40.3953	-91.3784
+Gen. William Worth Belknap House	b	40.3973	-91.376
+George E. Schlapp House	b	40.6359	-91.3092
+George and Margaret Cooper House	b	40.9628	-91.5516
+German Methodist Episcopal Church	b	40.8118	-91.1068
+Harlan House Hotel	b	40.9666	-91.5544
+Harlan-Lincoln House	b	40.9717	-91.5493
+Hedge Block	b	40.8108	-91.1031
+Henderson Hall	b	40.1306	-91.5305
+Henderson Lewelling House	b	40.8284	-91.6883
+Henry Ambler House	b	40.9704	-91.5549
+Henry County Courthouse	b	40.9648	-91.5528
+Henry County Savings Bank	b	40.9665	-91.5528
+Holtkamp Round Barn	b	40.8213	-91.5694
+Hosea S. and Elizabeth Case House	b	40.747	-91.3685
+Hotel Burlington	b	40.8093	-91.1034
+Hotel Iowa	b	40.3953	-91.3821
+Hotel Manning	b	40.7297	-91.9612
+Hugh W. and Sarah Sample House	b	40.3946	-91.3793
+Isaac and Agnes (Bells) Reeves House	b	40.8548	-91.6219
+Jagger-Churchill House	b	40.8166	-91.1009
+James Henning House	b	40.4484	-91.5621
+James M. Forney House	b	40.8007	-91.1038
+John McGreer Barn and Crib	b	40.6599	-91.6343
+John McKoon House	b	40.0453	-91.5022
+John N. and Mary L. (Rankin) Irwin House	b	40.4014	-91.3762
+John and Lavina Bangs House	b	40.9144	-91.3797
+Joseph A. and Lydia A. Edwards House	b	40.8471	-91.5769
+Joseph Hipkins House	b	40.0399	-91.501
+Justice Samuel Freeman Miller House	b	40.3982	-91.3797
+Keokuk Lock and Dam	t	40.3983	-91.3686
+Keokuk National Cemetery	s	40.3999	-91.4044
+Keokuk Union Depot	b	40.3907	-91.3813
+Keokuk Young Women's Christian Association Building	b	40.3963	-91.3818
+Kilbourn Bridge	t	40.799	-91.9708
+Lagomarcino, Grupe Company	b	40.8105	-91.1014
+Lee County Courthouse	b	40.6321	-91.3102
+Lewis County Courthouse	b	40.118	-91.7143
+Lewis Round Barn	b	40.0518	-91.2721
+Lincoln School	b	40.1255	-91.5172
+Louden Whirl-Around	o	40.9984	-91.9517
+Louisa Building	b	40.9657	-91.553
+Mary Darwin House	b	40.8017	-91.1142
+Masonic Temple Theater	b	40.9673	-91.5533
+Masters Building	b	40.967	-91.5557
+McCandless Building	b	40.9669	-91.5539
+McClellan's General Store	b	40.9278	-91.4013
+Meek's Flour Mill	b	40.6979	-91.8042
+Montgomery Opera House	b	40.4122	-91.7223
+Mount Pleasant Public Library	b	40.9411	-91.5628
+Moyce, Steffens House	b	40.6302	-91.3273
+National State Bank	b	40.9668	-91.5533
+O.F. and Lulu E. Fryer House	b	40.9921	-91.955
+Oakland Mills Bridge	t	40.9353	-91.6193
+Old Main	b	40.9753	-91.5429
+Owen A. and Emma J. Garretson House	b	40.8206	-91.5487
+Paton and Hannah Wilson House	b	40.9	-91.6503
+Peterson Manufacturing Building	b	40.9258	-91.4037
+Prairie Grove School	b	40.8804	-91.2485
+Presbyterian Church	b	40.7179	-91.4554
+Primrose Mill	b	40.6752	-91.6378
+Quincy, Missouri, and Pacific Railroad Station	b	40.0864	-91.8075
+Robert and Catharine (Ripley) Allen House	b	40.9312	-91.1713
+Saint Barnabas Episcopal Church	b	40.5317	-91.4184
+Samuel and Mercy Paine House	b	40.7244	-91.8464
+Schramm Building	b	40.8102	-91.1012
+Second Baptist Church	b	40.9704	-91.5579
+Sickles Tavern	b	40.4406	-91.6039
+Snake Alley	t	40.8118	-91.1058
+St Mary of the Assumption Church	b	40.6333	-91.3169
+St. John's Episcopal Church and Parish Hall	b	40.3966	-91.383
+St. Peter Church	b	40.3952	-91.3878
+The Capitol Theater	b	40.8096	-91.103
+Timmerman, Burd Building	b	40.9659	-91.553
+U.S. Post Office and Courthouse	b	40.3975	-91.384
+US Senator James F. Wilson House	b	40.9955	-91.9627
+Union Block	b	40.9655	-91.5537
+Ursa Town Hall	b	40.0755	-91.3665
+Van Buren County Courthouse	b	40.7334	-91.9634
+Vernon School	b	40.7214	-91.8566
+Voltaire Twombley Building	b	40.7311	-91.9614
+Walter A. Sheaffer House	b	40.634	-91.2872
+William Gray House	b	40.0428	-91.5021
+William J. Reimbold House	b	40.5474	-91.3885
+Zuhn Building	b	40.9756	-91.5513

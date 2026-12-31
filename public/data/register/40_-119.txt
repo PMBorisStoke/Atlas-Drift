@@ -1,0 +1,5 @@
+Central Pacific Railroad Depot	b	40.1798	-118.4739
+Marzen House	b	40.1707	-118.4825
+Pershing County Courthouse	b	40.1429	-118.5036
+US Post Office, Lovelock Main	b	40.1806	-118.4753
+Vocational, Agriculture Building	b	40.2459	-118.5503

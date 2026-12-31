@@ -1,0 +1,25 @@
+Fruita Rural Historic District	d	38.287	-111.2504
+Cathedral Valley Corral	t	38.4848	-111.3502
+Charles W. and Leah Lee House	b	38.3005	-111.4266
+Civilian Conservation Corps Powder Magazine	t	38.2757	-111.2518
+Elijah Cutler Behunin Cabin	b	38.2822	-111.1706
+Emery LDS Church	b	38.9242	-111.2474
+Fruita Schoolhouse	b	38.2875	-111.2466
+Glenwood Cooperative Store	b	38.7629	-111.9906
+Grover School	b	38.2298	-111.3514
+Hanks' Dugouts	s	38.1779	-111.1843
+Hans Peter Nielson Gristmill	b	38.308	-111.5113
+Joseph Wall Gristmill	b	38.7583	-111.9855
+Lesley Morrell Line Cabin and Corral	b	38.4839	-111.3659
+Liberty Park	s	38.5168	-111.5619
+Loa Tithing Office	b	38.4019	-111.6446
+Martin Johnson House	b	38.7573	-111.991
+Oak Creek Dam	t	38.0834	-111.1381
+Oyler Mine	s	38.2591	-111.2316
+Peterson, Burr House	b	38.9578	-111.8627
+Pioneer Register	s	38.2114	-111.1607
+Salina Municipal Building and Library	b	38.9578	-111.8614
+Salina Presbyterian Church	b	38.9547	-111.8584
+Teasdale Tithing Granary	b	38.2842	-111.474
+Torrey Log Church, Schoolhouse	b	38.2992	-111.4202
+Wayne County High School	b	38.3416	-111.5451

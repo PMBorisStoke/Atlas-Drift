@@ -1,0 +1,11 @@
+Currin Bridge	t	43.7933	-122.9966
+Dorena Bridge	t	43.7373	-122.8839
+Hershberger Mountain Lookout	b	43.0335	-122.4558
+Lowell Bridge	t	43.9091	-122.7794
+Lowell Grange	b	43.9211	-122.7829
+Musick Guard Station	b	43.5808	-122.6413
+Office Bridge	t	43.7677	-122.4955
+Parvin Bridge	t	43.8996	-122.8225
+Pengra Bridge	t	43.9662	-122.8454
+Stewart Bridge	t	43.7661	-122.9942
+Unity Bridge	t	43.9451	-122.7751

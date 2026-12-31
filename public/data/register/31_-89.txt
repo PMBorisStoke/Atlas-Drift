@@ -1,0 +1,25 @@
+Barr's Subdivision Historic District	d	31.0926	-88.2394
+Central Core Historic District	d	31.0927	-88.2213
+Citronelle Railroad Historic District	d	31.0872	-88.2281
+Downtown Waynesboro Historic District	d	31.6764	-88.646
+Mount Vernon Arsenal, Searcy Hospital Complex	d	31.088	-88.0276
+C. V. Akin House	b	31.972	-88.7151
+Carmichael House	b	31.9699	-88.7145
+Covington House	b	31.9876	-88.7069
+Ellicott Stone	o	31.0016	-88.0006
+Hand House	b	31.8627	-88.697
+Leaf River Bridge	t	31.1276	-88.817
+McIntosh Log Church	b	31.2643	-88.0294
+McNeill-McGee House	b	31.8898	-88.8898
+N. Q. and Virginia M. Thompson House	b	31.0949	-88.2284
+Overseer's House and Outbuildings of Lang Plantation	b	31.8896	-88.586
+Prairie Place	b	31.8894	-88.5868
+Price-Patton-Pettis House	b	31.8632	-88.6953
+Shubuta Baptist Church	b	31.8605	-88.7001
+Shubuta Bridge	t	31.8571	-88.6867
+Shubuta Methodist Episcopal Church, South	b	31.8592	-88.6997
+Sumrall-Albritton House	b	31.9051	-88.7086
+Vernal Presbyterian Church	b	31.0347	-88.6118
+Washington County Courthouse	b	31.5401	-88.0547
+Willis G. Clark House	b	31.0028	-88.2094
+Yellow Creek Bridge	t	31.6971	-88.6703

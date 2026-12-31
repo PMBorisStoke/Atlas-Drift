@@ -1,0 +1,20 @@
+Mondeaux Dam Recreation Area	d	45.3335	-90.451
+Albin Johnson Log House	b	45.4108	-90.0724
+Fifield Fire Lookout Tower	t	45.8867	-90.3246
+Fifield Town Hall	b	45.8772	-90.4214
+Flambeau Paper Company Office Building	b	45.9365	-90.4474
+Harold J. and Agnes McFarlane Stone House and Barn	b	45.5215	-90.8052
+J. W. Benn Building	b	45.1373	-90.3439
+Jump River Town Hall	b	45.3519	-90.8029
+Lidice Memorial	o	45.6957	-90.4076
+Matt Johnson Log House	b	45.5291	-90.1224
+Medford Free Public Library	b	45.1345	-90.3425
+Medford Post Office	b	45.1363	-90.3434
+Park Falls Post Office	b	45.9359	-90.4481
+Phillips High School	b	45.6895	-90.4006
+Prentice Boy Scout Cabin	b	45.5484	-90.2907
+Prentice Co-operative Creamery Company	b	45.5468	-90.2908
+Round Lake Logging Dam	t	45.9257	-90.0794
+Saint Ann's Catholic Church and Cemetery	b	45.2805	-90.2506
+Taylor County Courthouse	b	45.1375	-90.3419
+Wisconsin Concrete Park	s	45.6711	-90.3884

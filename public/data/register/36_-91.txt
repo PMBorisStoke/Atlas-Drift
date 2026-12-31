@@ -1,0 +1,110 @@
+Big Spring Historic District	d	36.9497	-90.9919
+Campbell Commercial Historic District	d	36.4934	-90.075
+Cynthia-Kinzer Historic District	d	36.7608	-90.4038
+Garfield Historic District	d	36.7643	-90.3974
+North Main Street Historic District	d	36.7626	-90.3945
+Paragould Downtown Commercial Historic District	d	36.056	-90.4863
+Piggott Commercial Historic District	d	36.3833	-90.1925
+Pocahontas Commercial Historic District	d	36.2637	-90.9702
+Poplar Bluff Commercial Historic District	d	36.7561	-90.3947
+Rector Commercial Historic District	d	36.266	-90.2929
+Sixth Street Historic District	d	36.8296	-90.8268
+South Sixth Street Historic District	d	36.756	-90.3974
+Walnut Ridge Commercial Historic District	d	36.0704	-90.9576
+Alfred W. Greer House	b	36.7609	-90.4028
+Alvis Powers House	b	36.8323	-90.8205
+Beisel, Mitchell House	b	36.056	-90.491
+Bispham-Brown House	b	36.2647	-90.9685
+Buford Lawhorn House	b	36.8312	-90.8291
+Building Number 29	b	36.1302	-90.9285
+Butler County Courthouse	b	36.7565	-90.3924
+Cache River Bridge	t	36.0692	-90.8246
+Cedar Grove School #81	b	36.3327	-90.9519
+Chalk Bluff	s	36.4781	-90.159
+Clay County Courthouse, Eastern District	b	36.3824	-90.1924
+Clay County Courthouse, Western District	b	36.4044	-90.5847
+Commandant's House	b	36.1312	-90.9381
+County Home Cemetery	s	36.3865	-90.2108
+Crowley's Ridge State Park, Bathhouse	b	36.0459	-90.6641
+Crowley's Ridge State Park, Bridge	t	36.0452	-90.6632
+Crowley's Ridge State Park, Comfort Station	b	36.0437	-90.6604
+Crowley's Ridge State Park, Dining Hall	b	36.0497	-90.6634
+Delia Greensfelder House	b	36.8302	-90.8226
+Della Nance House	b	36.8308	-90.8281
+Earl Boyer House	b	36.8284	-90.8217
+Eastern Star Lodge 207 F&AM	b	36.4516	-90.1755
+Ely and Walker Shirt Factory No. 5	b	36.2353	-90.0573
+Ernie Phillips House	b	36.8315	-90.8223
+George Ray's Dragstrip	s	36.0474	-90.4356
+Given Owens House	b	36.5084	-90.107
+Greene County Courthouse	b	36.054	-90.4867
+Gulf Oil Company Service Station	b	36.0544	-90.4882
+Hargrove Pivot Bridge	t	36.6474	-90.3002
+Hazel Owens House	b	36.8312	-90.8277
+Hazel Shoat House	b	36.8308	-90.827
+Highfill, McClure House	b	36.058	-90.4946
+Iva Lewis House	b	36.8303	-90.828
+J. Herbert Moore House	b	36.7611	-90.3724
+J. W. Gibson House	b	36.8309	-90.8294
+Jackson, Herget House	b	36.0552	-90.4907
+James Hinton House	b	36.8333	-90.8198
+James Smith House	b	36.8286	-90.8235
+John Archibald Phillips House	b	36.754	-90.3973
+Kennett City Hall and Masonic Lodge	b	36.2366	-90.0689
+Knob School, Masonic Lodge	b	36.2816	-90.45
+Lawrence County Courthouse	b	36.0699	-90.9585
+Lawrence Smith House	b	36.8319	-90.8196
+Lee Tucker House	b	36.8324	-90.8252
+Linwood Mausoleum	b	36.0513	-90.5032
+Loretta Herrington House	b	36.8289	-90.8227
+Mark Twain School	b	36.7662	-90.4013
+Marr's Creek Bridge	t	36.2599	-90.9721
+Masonic Lodge	b	36.8304	-90.8259
+Mill Pond	s	36.8316	-90.8131
+Moore, Dalton House	b	36.7597	-90.394
+Mount Zion Cemetery	s	36.1255	-90.9432
+Mrs. Louis Bedell House	b	36.832	-90.821
+National Bank of Commerce Building	b	36.0554	-90.4864
+Nettie Jacobson House	b	36.8304	-90.8274
+Nola Kitterman House	b	36.8318	-90.8316
+Old Bethel Methodist Church	b	36.0128	-90.6583
+Old Randolph County Courthouse	b	36.2606	-90.9696
+Old Walnut Ridge Post Office	b	36.0695	-90.9575
+Oliver House	b	36.4098	-90.579
+Pacific Depot Missouri Walnut Ridge	b	36.0675	-90.9568
+Paragould War Memorial	o	36.0559	-90.489
+Pfeiffer House and Carriage House	b	36.3846	-90.2002
+Piggott National Guard Armory	b	36.3831	-90.1816
+Piggott Post Office	b	36.3833	-90.1926
+Pocahontas Federal Savings and Loan	b	36.2614	-90.9716
+Pocahontas Post Office	b	36.262	-90.9713
+Poplar Bluff Public Library	b	36.7581	-90.3922
+Randolph Columbus Barrett House	b	36.6214	-90.8237
+Randolph County Courthouse	b	36.2609	-90.9712
+Rector Waterworks Building	b	36.2624	-90.2927
+Ripley County Courthouse	b	36.6179	-90.8271
+Ripley County Jail, Sheriff's Office and Sheriff's Residence	b	36.617	-90.8276
+Rodgers Theatre Building	b	36.7572	-90.3934
+Scatterville Cemetery	s	36.2821	-90.3129
+Scott Cemetery	s	36.0589	-90.9447
+Sheeks House	b	36.4051	-90.584
+Sink-Crumb Post No. 72 American Legion Hut	b	36.3219	-90.6002
+St. Louis, Iron Mountain and Southern Railroad Depot	b	36.7537	-90.3934
+St. Louis, San Francisco Railroad Depot	b	36.7544	-90.3954
+St. Mary's Catholic Church	b	36.0584	-90.4877
+St.Mary's AME Church, Pocahontas Colored School	b	36.2622	-90.9815
+Standard Oil Company Oil Station Garage Building	b	36.0514	-90.4881
+Sylvan School	b	36.5373	-90.6393
+Terry Mays House	b	36.8288	-90.824
+Texaco Station No. 1	b	36.0545	-90.4859
+Thomas Moore House	b	36.7599	-90.3943
+Thornton McNew House	b	36.8316	-90.8298
+US 67, Old, Biggers to Datto	t	36.3654	-90.7708
+Wallace Knapp House	b	36.8303	-90.8271
+Walnut Ridge Army Airfield Access Road	t	36.1258	-90.9563
+Wheatley Public School	b	36.7647	-90.3972
+William F. Smith House	b	36.8287	-90.8253
+Williams, Gierth House	b	36.7592	-90.4021
+Williamson, Kennedy School	b	36.7607	-90.3917
+Wright, Dalton, Bell, Anchor Department Store Building	b	36.7554	-90.3936
+Zehe Building	b	36.7556	-90.3924

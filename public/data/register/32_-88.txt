@@ -1,0 +1,137 @@
+Brown Chapel African Methodist Episcopal Church	B	32.4125	-87.016
+Gaineswood	B	32.5082	-87.8336
+Kenworthy Hall	B	32.6354	-87.3523
+St. Andrew's Church	B	32.511	-87.7014
+Alfred Hatch Place at Arcola	d	32.5661	-87.7677
+Allen Grove	d	32.4289	-87.7751
+Augusta Sledge House	d	32.5202	-87.5691
+Battersea	d	32.5105	-87.7033
+Borden Oaks	d	32.7138	-87.6841
+Carlowville Historic District	d	32.0918	-87.0277
+Cedar Grove Plantation	d	32.448	-87.5756
+Centreville Historic District	d	32.9451	-87.1371
+Cuba Plantation	d	32.4419	-87.6537
+Demopolis Historic Business District	d	32.5177	-87.8396
+Demopolis Historic District	d	32.517	-87.8382
+Fairhope Plantation	d	32.4477	-87.4895
+Faunsdale Plantation	d	32.4355	-87.6017
+Green Street Historic District	d	32.6323	-87.3258
+Greene County Courthouse Square District	d	32.8406	-87.8882
+Greensboro Historic District	d	32.7047	-87.603
+Hawthorne	d	32.5144	-87.7004
+Icehouse Historic District	d	32.412	-87.0323
+Jefferson Historic District	d	32.3855	-87.8981
+Judson College Historic District	d	32.6405	-87.2947
+Kerby House	d	32.5059	-87.6872
+Millwood	d	32.6605	-87.7502
+Old Town Historic District	d	32.4097	-87.0277
+Payne House	d	32.6907	-87.5768
+Riverview Historic District	d	32.4039	-87.0351
+Selma University Historic District	d	32.4205	-87.033
+Snow Hill Normal and Industrial Institute	d	32.0208	-87.0325
+Summerfield District	d	32.5179	-87.0475
+Thomaston Central Historic District	d	32.2688	-87.6258
+Uniontown Historic District	d	32.4596	-87.5164
+Waldwic	d	32.485	-87.7165
+Water Avenue Historic District	d	32.4073	-87.0186
+Webb Moore Holmes Plantation	d	32.6815	-87.4027
+West Marion Historic District	d	32.6268	-87.3229
+Westwood Plantation	d	32.4668	-87.5316
+William King Beck House	d	32.0461	-87.3344
+William Poole House	d	32.3498	-87.6449
+Ackerville Baptist Church of Christ	b	32.0316	-87.0682
+Adams Grove Presbyterian Church	b	32.2724	-87.0308
+Altwood	b	32.4239	-87.6745
+Asa White House	b	32.8418	-87.8839
+Ashe Cottage	b	32.5193	-87.8403
+Attoway R. Davis Home	b	32.8401	-87.8886
+Benjamin D. Gullett House	b	32.8404	-87.89
+Bermuda Hill	b	32.5301	-87.6941
+Bluff Hall	b	32.5154	-87.8397
+Boligee Hill	b	32.7597	-87.9888
+Bryand Brand House	b	32.6736	-87.3966
+Burwell-Dinkins-Anderson House	b	32.4183	-87.0287
+C.S. Golden House	b	32.2738	-87.6242
+Cahaba	s	32.3231	-87.1008
+Capt. Nathan Carpenter House	b	32.9016	-87.97
+Catlin Wilson House	b	32.8382	-87.8881
+Cedar Crest	b	32.4283	-87.6603
+Cedar Haven	b	32.4172	-87.588
+Chapel and Lovelace Hall, Marion Military Institute	b	32.6238	-87.3219
+Coleman-Banks House	b	32.8415	-87.8872
+Confederate Park	s	32.5178	-87.838
+Curtis House	b	32.5215	-87.8384
+Dallas County Courthouse	b	32.4051	-87.0257
+Daniel R. Wright House	b	32.8426	-87.8859
+David Rinehart Anthony House	b	32.8398	-87.8881
+Davidson, Smitherman House	b	32.9429	-87.1337
+Demopolis Public School	b	32.5107	-87.8384
+Dr. Willis Meriwether House	b	32.8387	-87.8881
+Edwin Reese House	b	32.8397	-87.8898
+Emory School	b	32.6128	-87.6966
+First Baptist Church	b	32.4143	-87.0179
+First Congregational Church of Marion	b	32.6275	-87.3281
+First Presbyterian Church	b	32.8412	-87.8906
+Foscue-Whitfield House	b	32.4851	-87.867
+Glenville	b	32.8348	-87.9049
+Glover Mausoleum	b	32.5151	-87.8497
+Greene County Courthouse	b	32.8406	-87.8874
+Gustave Braune House	b	32.8379	-87.8847
+Half-Chance Bridge	t	32.311	-87.6997
+Hatch House	b	32.7234	-87.6289
+Henry House	b	32.6104	-87.3185
+Iredell P. Vaughan House	b	32.8398	-87.8881
+John Coleman House	b	32.8601	-87.9233
+John Erwin House	b	32.7035	-87.5958
+John Tyler Morgan House	b	32.4143	-87.0233
+John W. Elliott House	b	32.8382	-87.8842
+Kirkwood	b	32.8467	-87.896
+Lincoln Normal School	s	32.6247	-87.3299
+Littleberry Pippen House	b	32.8421	-87.8859
+Lyon-Lamar House	b	32.5157	-87.8392
+Magnolia Grove	b	32.7052	-87.6083
+Magnolia Hall	b	32.7023	-87.5903
+Marcus Meyer Skinner House	b	32.4382	-87.0323
+Marion Female Seminary	b	32.6318	-87.3192
+Marshall's Grove	b	32.4661	-87.0064
+McGehee-Stringfellow House	b	32.7521	-87.6781
+Northern Heights Presbyterian Church	b	32.421	-87.0146
+Oak Grove School	b	32.5468	-87.6799
+Old Courthouse	b	32.3121	-87.8008
+Patrick Farrish House	b	32.2693	-87.6192
+Perry County Jail	b	32.6359	-87.3201
+Phillip Schoppert House	b	32.8371	-87.8847
+Phillips Memorial Auditorium	b	32.6255	-87.329
+Pitts' Folly	b	32.4451	-87.5081
+Prairie Mission	b	32.142	-87.4279
+President's House, Marion Institute	b	32.625	-87.3203
+Rev. John H. Gray House	b	32.8482	-87.8997
+Roseland Plantation	b	32.4465	-87.5656
+Rosemount	b	32.6581	-87.8958
+Samuel R. Murphy House	b	32.864	-87.9186
+Samuel W. Cockrell House	b	32.8351	-87.8875
+Siloam Baptist Church	b	32.629	-87.3178
+St. John's-In-The-Prairie	b	32.6476	-87.8818
+St. Luke's Episcopal Church	b	32.3218	-87.3066
+St. Paul's Episcopal Church	b	32.4088	-87.0217
+Stephen Fowler Hale House	b	32.8368	-87.8884
+Street Manual Training School	b	32.1125	-87.0603
+Sturdivant Hall	b	32.4131	-87.0288
+Tabernacle Baptist Church	b	32.4195	-87.0245
+Tanglewood	b	32.8531	-87.6725
+Thomaston Colored Institute	b	32.2728	-87.6304
+Thornhill	b	32.6894	-87.9299
+Tristram Bethea House	b	32.0535	-87.3501
+U.S. Post Office Building	b	32.4076	-87.0209
+US Post Office	b	32.5185	-87.8378
+Valley Creek Presbyterian Church	b	32.4702	-87.0245
+Wesley Plattenburg House	b	32.4139	-87.0223
+Westwood	b	32.4628	-87.5132
+Westwood	b	32.4597	-87.5146
+White Bluff	s	32.5213	-87.8441
+William A. Rogers House	b	32.8554	-87.9072
+William B. Wills House	b	32.8472	-87.8955
+William C. Jones House	b	32.8431	-87.8936
+William F. Pierce House	b	32.8415	-87.8961
+William Perkins House	b	32.8384	-87.8892
+William Peter Webb House	b	32.8407	-87.8906

@@ -1,0 +1,89 @@
+Downtown Salem Historic District	d	43.7254	-97.3889
+Scotland Main Street Historic District	d	43.1496	-97.7183
+Scotland Residential Historic District	d	43.1517	-97.7165
+Tolefsons Beef Stock Farm	d	43.8435	-97.0435
+Tucek-Sykora Farmstead	d	43.2027	-97.956
+Wek Farmstead	d	43.2123	-97.3536
+Aggergaard Manor	b	43.0842	-97.1607
+Bones Hereford Ranch Sale Barn	b	43.4986	-97.0216
+Bridge No. 63-137-090, Parker	t	43.3732	-97.1291
+Brockmueller Barn	b	43.0428	-97.3199
+Brough-Martinson House	b	43.282	-97.0902
+Building at 125 Ohio St.	b	43.0077	-97.1061
+Centerville Township Bridge Number S-18	t	43.1269	-97.0392
+Chandler Gray and Mary Abbie Newhall House and Homestead Shack	b	43.3385	-97.2397
+Childstown Township Bridge Number S-15	t	43.2995	-97.2114
+Dalton Township Bridge	t	43.4498	-97.2805
+Daneville Township Bridge No. E-26	t	43.101	-97.0623
+Dr. Harry S. Graves House	b	43.2832	-97.0908
+Edward Schnaidt House	b	43.2377	-97.5753
+Farrar House	b	43.2853	-97.0906
+First National Bank, Freeman	b	43.3517	-97.437
+First Presbyterian Church	b	43.5536	-97.5019
+Freeman Junior College	b	43.349	-97.4381
+Gen. Charles T. Campbell House	b	43.1405	-97.7164
+Germantown Township Bridge S-29	t	43.359	-97.0083
+Glud Theatre	b	43.1731	-97.0822
+Gordon House	b	43.1008	-97.3206
+Gottlieb Schmitt House	b	43.238	-97.5784
+Henry Kuhle House	b	43.7308	-97.3852
+Herman Luce Cabin	b	43.9915	-97.1662
+Ingebrigtsen-Hinseth Farmstead	b	43.0899	-97.2085
+J. W. Ulmer House	b	43.2347	-97.5782
+J. Whitney Goff Round Barn	b	43.9645	-97.3703
+John Sloan Homestead	b	43.0243	-97.1984
+John and Kate Merkwan Log and Rubblestone House	b	43.0067	-97.7088
+John and Kate Merkwan Rubblestone House-Barn	b	43.0066	-97.7096
+John, Jr. Merkwan Rubblestone House	b	43.0045	-97.7167
+Kietzman Farmstead	b	43.013	-97.4102
+Koobs House	b	43.1488	-97.7157
+Kost Farm Barn	b	43.3001	-97.7457
+Kremer House	b	43.0406	-97.5956
+Marindahl Township Hall	b	43.0397	-97.2341
+Martin's Evangelical Church	b	43.0394	-97.4378
+Mathias Lasele House	b	43.0612	-97.5311
+McCook County Courthouse	b	43.7281	-97.3879
+Methodist Episcopal Church	b	43.1476	-97.7007
+Mettler Cattle Barn	b	43.246	-97.5761
+Milltown Hutterite Colony	b	43.4287	-97.7941
+Mueller Homestead	b	43.0458	-97.5123
+Nels Merk Farmstead	b	43.1464	-97.1807
+Old Elmspring Hutterite Colony	b	43.4992	-97.8007
+Old Maxwell Hutterite Colony	b	43.184	-97.6351
+Old Rockport Hutterite Colony	b	43.5824	-97.841
+Ortman Hotel	b	43.5977	-97.2914
+Our Savior's Lutheran Church	b	43.152	-97.5793
+Parker Masonic Hall	b	43.3985	-97.1345
+Ripple House	b	43.0303	-97.5968
+Saint Peter's Grotto	t	43.7258	-97.6876
+Salem Church Parsonage	b	43.2386	-97.5767
+Salem Rest Stop Tipi, Eastbound	o	43.6749	-97.4223
+Salem Rest Stop Tipi, Westbound	o	43.6667	-97.4151
+Salem Township Bridge Number E-1	t	43.2478	-97.2794
+Sample, Lindblaum House	b	43.0133	-97.1069
+Scotland Royal Theater	b	43.1495	-97.7196
+South Dakota Department of Transportation Bridge No. 14-060-032	t	43.0384	-97.0421
+South Dakota Department of Transportation Bridge No. 63-016-150	t	43.285	-97.367
+South Dakota Department of Transportation Bridge No. 63-052-030	t	43.4588	-97.2951
+South Dakota Department of Transportation Bridge No. 63-132-040	t	43.4449	-97.1363
+South Dakota Department of Transportation Bridge No. 63-197-130	t	43.3166	-97.0122
+South Dakota Department of Transportation Bridge No. 63-198-181	t	43.2419	-97.0037
+South Dakota Dept of Trans. Bridge No. 34-202-072	t	43.3982	-97.7136
+South Dakota Dept. of Trans. Bridge No. 34-120-194	t	43.2174	-97.8723
+South Dakota Dept. of Trans. Bridge No. 34-140-046	t	43.4336	-97.838
+South Dakota Dept. of Transportation Bridge No. 05-138-080	t	43.0536	-97.8944
+South Dakota Dept. of Transportation Bridge No. 44-212-090	t	43.7165	-97.1875
+South Dakota Dept. of Transportation Bridge No. 49-095-190	t	43.9218	-97.6601
+Spring Valley Township Bridge No. E-31	t	43.1742	-97.2595
+St. Agnes Church	b	43.039	-97.4219
+St. Andrew's Episcopal Church	b	43.1416	-97.7168
+St. Mary's Catholic Church	b	43.7266	-97.3899
+Stark Round Barn	b	43.804	-97.4515
+Stidworthy-Kemper House	b	43.173	-97.0814
+Teibel-Sykora Rubblestone Barn	b	43.0213	-97.7214
+Thielman-Stoddard House	b	43.3969	-97.1383
+Turner Township Bridge No. SE-18	t	43.2132	-97.0228
+United Brethren Church in Christ	b	43.4269	-97.8037
+Wakonda State Bank	b	43.0072	-97.1061
+Walloch Farmstead	b	43.0076	-97.6125
+Walshtown School	b	43.0393	-97.32

@@ -1,0 +1,19 @@
+Nicodemus Historic District; Nicodemus National Historic Site	D	39.3896	-99.6157
+Norton Downtown Historic District	d	39.8288	-99.8883
+Agra Consolidated School	b	39.7634	-99.1149
+Agra Lake and Park	s	39.7615	-99.1271
+Battle Creek King Post Truss Bridge	t	39.9441	-99.4796
+Harry Keith Barn	b	39.3068	-99.9682
+Hoff School District No. 42	b	39.7137	-99.0844
+Jack Creek Kingpost	t	39.9405	-99.4405
+Keraus Hardware Store	b	39.0248	-99.8842
+Kirwin City Hall	b	39.6731	-99.1226
+Long Island School	b	39.9484	-99.5348
+Natoma Presbyterian Church	b	39.1898	-99.0214
+Phillipsburg Community Building	b	39.7571	-99.3227
+Pleasant Ridge Church	b	39.9874	-99.2574
+Pottawatomie County Fair Pavilion	b	39.5313	-99.3076
+Rooks County Courthouse	b	39.4375	-99.274
+St. Joseph Catholic Church	b	39.3185	-99.5869
+Stradal House	b	39.0271	-99.8722
+Trego County Fairgrounds Exhibit Building	b	39.0262	-99.8691

@@ -1,0 +1,8 @@
+Antelope School	b	44.9131	-120.7238
+Crook County Bank Building	b	44.3028	-120.8594
+Lamonta Compound, Prineville Supervisor's Warehouse	b	44.3108	-120.8531
+Marion Reed Elliott House	b	44.3013	-120.8496
+Old First National Bank of Prineville, and Foster and Hyde Store	b	44.3025	-120.8471
+The Roba Ranch	b	44.2272	-120.0015
+Thomas Benton Hoover House	b	44.9995	-120.2156
+Thomas M. Baldwin House	b	44.3007	-120.8468

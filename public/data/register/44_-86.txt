@@ -1,0 +1,35 @@
+Boardman Neighborhood Historic District	d	44.762	-85.6121
+Campbell, DeYoung Farm	d	44.8096	-85.6577
+Central Neighborhood Historic District	d	44.7635	-85.6302
+Fountain Point	d	44.9674	-85.7057
+John and Katharine Tunkun Podjun Farm	d	44.0062	-85.6082
+Northern Michigan Asylum	d	44.7567	-85.641
+Port Oneida Rural Historic District	d	44.9429	-85.9352
+William and Margaret McFarland Core Farm	d	44.8944	-85.6885
+88 M Intermediate River Bridge	t	44.9786	-85.2101
+American Legion Memorial Bridge	t	44.7614	-85.6209
+Antrim County Courthouse	b	44.9757	-85.2081
+Bingham District No. 5 Schoolhouse	b	44.8757	-85.6748
+Cadillac Public Library	b	44.2519	-85.3988
+Charles T. Mitchell House	b	44.2517	-85.3982
+City Opera House	b	44.7639	-85.6228
+Cobbs and Mitchell Building	b	44.2483	-85.3974
+Cooley School	b	44.2402	-85.399
+Dougherty Mission House	b	44.9554	-85.4921
+Elk Rapids First Methodist Episcopal Church	b	44.8966	-85.4156
+Elks Temple Building	b	44.2494	-85.3991
+Fife Lake, Union District No. 1 Schoolhouse	b	44.6125	-85.3539
+Frank J. Cobbs House	b	44.2502	-85.3941
+Hedden Hall	b	44.9647	-85.4848
+Henry Richardi House	b	44.9803	-85.2105
+Hughes House	b	44.8969	-85.4179
+John Pulcipher House	b	44.797	-85.4935
+Lake Leelanau Narrows Bridge	t	44.9815	-85.7118
+Leelanau Transit Company Suttons Bay Depot	b	44.9738	-85.651
+Masonic Temple Building	b	44.2514	-85.4
+Old Cadillac City Hall	b	44.2513	-85.4005
+Perry Hannah House	b	44.7612	-85.6266
+Saint Joseph's Catholic Church	b	44.8944	-85.8833
+Shay Locomotive	t	44.2449	-85.3988
+South Union Street, Boardman River Bridge	t	44.7619	-85.6237
+Stickney Summer House, Bowers Harbor Inn	b	44.8865	-85.5289

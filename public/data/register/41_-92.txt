@@ -1,0 +1,308 @@
+Herbert Hoover National Historic Site	D	41.669	-91.3494
+Old Capitol	B	41.6613	-91.5362
+Upper South Hotel	B	41.8108	-91.9413
+Anamosa Main Street Historic District	d	41.5982	-91.2974
+Architecture of Henry K. Holsman Historic Campus District	d	41.0163	-91.967
+Ash Park Historic District	d	41.928	-91.4214
+B Avenue NE Historic District	d	41.9967	-91.6468
+Beers and St. John Company Coach Inn	d	41.6311	-91.3286
+Bever Woods Historic District	d	41.9861	-91.632
+Bohemian Commercial Historic District	d	41.9677	-91.6588
+Bohemian Commercial Historic District	d	41.9698	-91.6437
+Brown Street Historic District	d	41.6749	-91.5252
+Brown Street Historic District	d	41.6712	-91.529
+Cedar Rapids 2nd Avenue SE. Automobile Row Historic District	d	41.9808	-91.6615
+Cedar Rapids Central Business District Commercial Historic District	d	41.9786	-91.6659
+College Green Historic District	d	41.6592	-91.5259
+Cornell College-Mount Vernon Historic District	d	41.9266	-91.4257
+Downtown Commercial Historic District	d	41.4241	-91.0449
+Dows Street Historic District	d	41.8623	-91.5861
+East College Street Historic District	d	41.6579	-91.528
+Fair Oaks Historic District	d	41.4374	-91.0286
+Gilbert, Linn Street Historic District	d	41.6672	-91.5306
+H.A. Baxter Coal Company Historic District	d	41.301	-91.6859
+Herbert Hoover National Historic Site	d	41.6707	-91.3501
+Ijem Avenue Commercial Historic District	d	41.4813	-91.3087
+Iowa City Downtown Historic District	d	41.6596	-91.5318
+Jan F. and Antonie Janko Farmstead District	d	41.8738	-91.6053
+Jefferson Street Historic District	d	41.6629	-91.5316
+Josias L. and Elizabeth A. Minor Farmstead District	d	41.9053	-91.6144
+Klinsky Farmstead Historic District	d	41.8847	-91.5132
+Lisbon Main Street Historic District	d	41.9214	-91.3856
+Lock and Dam No. 16 Historic District	d	41.4297	-91.0113
+Lock and Dam No. 17 Historic District	d	41.1917	-91.0596
+Longfellow Historic District	d	41.6555	-91.5171
+May's Island Historic District	d	41.9832	-91.6701
+Melrose Historic District	d	41.6558	-91.5467
+Meyers Farmstead Historic District	d	41.9231	-91.3898
+Monroe Elementary School Historic District	d	41.9697	-91.6199
+Mount Vernon Commercial Historic District	d	41.9224	-91.4172
+Muscatine Avenue Moffitt Cottage Historic District	d	41.6575	-91.5154
+Oak Hill Cemetery Historic District	d	41.9763	-91.6455
+Old Settlers' Association Park and Rhodham Bonnifield House	d	41.0189	-91.9568
+Oxford Commercial Historic District	d	41.7242	-91.7903
+Pentacrest	d	41.6616	-91.5364
+Pleasant Lawn School Historic District	d	41.017	-91.4945
+Podhajsky, Jansa Farmstead District	d	41.8615	-91.6086
+Redmond Park, Grande Avenue Historic District	d	41.9885	-91.6444
+Second and Third Avenue Historic District	d	41.9888	-91.634
+South Summit Street District	d	41.6551	-91.5211
+St. Mary's Parish Church Buildings	d	41.4835	-91.582
+Swedesburg Historic Commercial District	d	41.1045	-91.5449
+Washington Downtown Historic District	d	41.302	-91.6925
+West Branch Commercial Historic District	d	41.6716	-91.3469
+West Branch Commercial Historic District	d	41.6734	-91.3488
+West Hill Historic District	d	41.422	-91.0508
+West Liberty Commercial Historic District	d	41.57	-91.263
+West Liberty Fairgrounds Historic District	d	41.5658	-91.2655
+West Main Street Residential Historic District	d	41.1471	-91.6644
+West Side Residential Historic District	d	41.2989	-91.7006
+West Side Third Avenue SW. Commercial Historic District	d	41.974	-91.6734
+Wilton Commercial Historic District	d	41.5867	-91.0172
+Woodlawn Historic District	d	41.6611	-91.5199
+A. T. Averill House	b	41.9841	-91.6571
+A. W. Pratt House	b	41.6746	-91.5424
+Albert J. and Alice E. Borts House	b	41.6663	-91.5181
+Alexander Clark House	b	41.4213	-91.0482
+Alexander Young Cabin	b	41.2971	-91.702
+Arthur Hillyer Ford House	b	41.6705	-91.5302
+August and Vera Luedtke Barn	b	41.0382	-91.9994
+Augustus and Elizabeth (Huntsberger) Bauman House	b	41.9183	-91.4212
+Ausadie Building	b	41.9832	-91.6603
+Beach School	b	41.991	-91.4794
+Benjamin Chapel and Richwoods Cemetery	b	41.0269	-91.6117
+Benjamin F. and Susan M. (Jenkins) Nichols House	b	41.4815	-91.3013
+Bertram Bridge	t	41.9563	-91.5269
+Best Oil and Refining Company Service Station	b	41.9728	-91.6541
+Bethel AME Church	b	41.6562	-91.5232
+Bethel African Methodist Episcopal Church	b	41.9796	-91.6604
+Bethel Church	b	41.11	-91.1877
+Big Slough Creek Bridge	t	41.4772	-91.3483
+Billingsley-Hills House	b	41.6565	-91.5484
+Blair House	b	41.2981	-91.6899
+Boerner-Fry Company/Davis Hotel	b	41.6604	-91.5303
+Bohumil Shimek House	b	41.6697	-91.5271
+Bowery Street Grocery Store	b	41.6561	-91.5287
+Bridge near West Liberty	t	41.5684	-91.3235
+Brown Apartments	b	41.983	-91.6539
+Buresh Farm	b	41.8098	-91.5632
+Burnett-Montgomery House	b	41.0143	-91.9654
+C.F. and Mary Singmaster House	b	41.3815	-91.9805
+C.S.P.S. Hall	b	41.9707	-91.6589
+CM and StP Railroad Underpass	t	41.2934	-91.7246
+Calder Houses	b	41.9844	-91.6565
+Cavanaugh-Zetek House	b	41.6689	-91.5183
+Cedar County Sheriff's House and Jail	b	41.7693	-91.1294
+Cedar Rapids Central Fire Station	b	41.9746	-91.6668
+Cedar Rapids Milk Condensing Company	b	41.9725	-91.6685
+Cedar Rapids Post Office and Public Building	b	41.9782	-91.6663
+Cedar Rapids Pump Company Factory and Warehouse	b	41.9819	-91.6819
+Charles Berryhill House	b	41.6703	-91.5296
+Charles E. Hult House, Summer Kitchen and Wood Shed	b	41.1048	-91.5442
+Charles W. and Nellie Perkins House	b	41.9839	-91.6551
+Chicago, Rock Island and Pacific Railroad Passenger Depot	b	41.6535	-91.5338
+Chicago, Rock Island and Pacific Railroad Passenger Station	b	41.6535	-91.5338
+Christian K. and Margaret (Rich) Schantz House and Carpentry Shop	b	41.1464	-91.6605
+Clark House	b	41.649	-91.523
+Clark-Blackwell House	b	41.417	-91.0536
+Close House	b	41.6544	-91.5298
+Col. John Q. and Rowena (Camp) Wilds House	b	41.9234	-91.4179
+College Block Building	b	41.6585	-91.5266
+Columbus Junction School 1882-1920	b	41.2767	-91.3604
+Commercial Hotel	b	41.1809	-91.1869
+Congregational Church of Iowa City	b	41.6621	-91.534
+Consistory Building No. 2	b	41.9827	-91.6645
+Coralville Public School	b	41.6738	-91.5701
+Coralville Union Ecclesiastical Church	b	41.6728	-91.5661
+Cottage at Rock and Dubuque Streets	b	41.8096	-91.4945
+County Line Bridge	t	41.2808	-91.4852
+Czecho Slovakian Association Hall	b	41.6673	-91.5269
+Doctor Alexander R. (A.R.) and Louisa J. Leith House	b	41.5909	-91.018
+Downey Savings Bank	b	41.616	-91.3497
+Downey School	b	41.615	-91.3492
+Dr. Albert Henry Byfield House	b	41.6693	-91.5474
+Dr. Luther L. and Susette E. (Baker) Pease House	b	41.9181	-91.4205
+Dr. Percy and Lileah Harris House	b	41.9843	-91.6157
+Economy Advertising Company	b	41.6635	-91.5317
+Elijah D. and Mary J. (Adams) Waln House	b	41.9228	-91.4122
+Ely School House	b	41.8715	-91.5849
+Emma J. Harvat and Mary E. Stach House	b	41.6671	-91.5305
+Englert Theatre	b	41.6598	-91.5323
+Evans Manufacturing Company Building	b	41.9756	-91.6629
+F. X. Rittenmeyer House	b	41.6669	-91.5258
+Fairfield Public Library	b	41.008	-91.9121
+Fairview Church and Cemetery	b	41.0873	-91.1504
+First Avenue Bridge	t	41.9766	-91.6725
+First Church of Christ, Scientist	b	41.9849	-91.6558
+First Johnson County Asylum	b	41.6561	-91.6052
+First Presbyterian Church	b	41.4229	-91.0477
+First Unitarian Church	b	41.6611	-91.5299
+First Universalist Church of Cedar Rapids	b	41.9799	-91.6624
+First Welsh Congregational Church	b	41.6131	-91.6094
+Floral Hall	b	41.7735	-91.1442
+Former US Post Office Building	b	41.0076	-91.9621
+Frank Stewart House	b	41.2983	-91.6978
+Franklin Printing House	b	41.6595	-91.5335
+George A. Wells House	b	41.0042	-91.9641
+George B. Douglas House	b	41.9822	-91.661
+George H. and Loretta Ward House	b	41.5753	-91.2637
+George W. and Mary J. (Maxwell) Robinson House	b	41.92	-91.4124
+Gipple's Quarry Bridge	t	41.2046	-91.4089
+Glenn M. and Edith Averill House	b	41.9792	-91.6612
+Gobble and Heer, Spurgeons Building	b	41.0078	-91.9631
+Gracehill Moravian Church and Cemetery	b	41.2632	-91.8298
+Grant Vocational High School	b	41.9741	-91.6773
+Greenwood Cemetery Chapel	b	41.42	-91.064
+Gruwell and Crew General Store	b	41.6681	-91.3471
+H. A. White General Store and House	b	41.7592	-91.5981
+Hamilton Brothers Building	b	41.9749	-91.6675
+Hannah Morse Fowler Hall House	b	41.759	-91.2543
+Hardacre Theater	b	41.7702	-91.1278
+Harper and McIntire Company Warehouse	b	41.9758	-91.6616
+Harrison Stuckslager House	b	41.9238	-91.385
+Hawkeye Creek Bridge	t	41.0425	-91.0574
+Hawthorne Glove and Novelty Company, Shrader Drug Company Building	b	41.6525	-91.5301
+Henn Mansion	b	41.017	-91.9783
+Henry D. and Juliana (Wortz) Albright House	b	41.9232	-91.4191
+Henry E. and Ella M. (Knott) Nicolaus House	b	41.5891	-91.0208
+Highwater Rock	o	41.9785	-91.6722
+Hotel Roosevelt	b	41.9792	-91.6686
+Hotel Tipton	b	41.7709	-91.1288
+IANR Railroad Underpass	t	41.9445	-91.6367
+Indian Creek Bridge	t	41.9672	-91.5812
+Iowa Building	b	41.9766	-91.6649
+Iowa City Community Recreation Center	b	41.6684	-91.5301
+Iowa Federation Home for Colored Girls	b	41.6614	-91.5212
+Iowa Malleable Iron Company	b	41.0132	-91.9764
+Iowa State Highway Commission, District 6 Building	b	41.9622	-91.6758
+Iowa Wind Mill and Pump Company Office and Warehouse	b	41.9721	-91.6676
+Isaac A. Wetherby House	b	41.6691	-91.5231
+J. C. B. Warde House	b	41.4171	-91.0528
+Jackson-Swisher House and Carriage House	b	41.6674	-91.5334
+Jacob Wentz House	b	41.6641	-91.5302
+James A. Beck House	b	41.0085	-91.9632
+James F. Clarke House	b	41.0058	-91.9668
+James H. and Mayetta (Degrush) McCartney House	b	41.9205	-91.4162
+James J. and Anna J. (Linean) Smith House #1	b	41.9211	-91.421
+James J. and Anna J. (Linean) Smith House #2	b	41.9238	-91.4173
+James McCollister Farmstead	b	41.6343	-91.5296
+Japanese Garden	s	41.4322	-91.051
+Jefferson County Courthouse	b	41.0103	-91.9656
+John Christian and Bertha Landrock Reichert House	b	41.7692	-91.1205
+John Hultquist House	b	41.1026	-91.5455
+Johnson County Courthouse	b	41.6561	-91.5353
+Johnson County Savings Bank	b	41.6611	-91.5273
+Jonathan Clark Conger House	b	41.298	-91.6818
+Joseph Keck House	b	41.2988	-91.6968
+Joseph and Clara Amanda H. Moorhead House	b	41.8665	-91.5357
+Kasper Henyon Duffy Barn	b	41.7496	-91.4724
+King Memorial Chapel	b	41.9251	-91.4239
+Kirkwood House	b	41.6491	-91.5193
+Knott, Adams R., Frederick L. and Martha (Taylor), House	b	41.9189	-91.4189
+Kurtz House	b	41.2973	-91.6957
+Lattner Auditorium Building	b	41.9764	-91.6654
+Lenox Township Church of the New Jersalem	b	41.8474	-91.9284
+Lesinger Block	b	41.9628	-91.6595
+Letovsky-Rohret House	b	41.6654	-91.5278
+Linsay House	b	41.6576	-91.5214
+Lisbon Methodist Church	b	41.9225	-91.3835
+Louden Machinery Company	b	41.009	-91.9712
+Louden Monorail System in the Auto Repair Shop	b	41.0076	-91.9621
+Louden, R.R., and Antoinette, House	b	41.0048	-91.9516
+Louisa County Courthouse	b	41.1786	-91.1861
+Lower Road Bridge	t	41.9303	-91.3123
+Lustron Home #02102	b	41.9708	-91.7009
+Luther A. and Elinore T. Brewer House	b	41.9742	-91.6561
+Martin L. and Mary Jane (Yount) Shantz House	b	41.9201	-91.4177
+McCleery Calendar Factory	b	41.3106	-91.6847
+McKee Button Company	b	41.4149	-91.0552
+Mellinger Memorial Library	b	41.0957	-91.2552
+Mill Creek Bridge	t	41.9043	-91.0648
+Miller Round Barn	b	41.5606	-91.6313
+Moslem Temple	b	41.9863	-91.6841
+Muscatine County Courthouse	b	41.4246	-91.0431
+Muscatine County Home Dairy Barn	b	41.434	-91.0852
+Ned Ashton House	b	41.6721	-91.5511
+New Sweden Chapel	b	41.0229	-91.7798
+Nicking House	b	41.6636	-91.5293
+North Presbyterian Church	b	41.6639	-91.5347
+Oakes-Wood House	b	41.657	-91.5183
+Old Jail	b	41.4303	-91.0436
+Old Post Office	b	41.6604	-91.5313
+Old Settlers' Association of Johnson County Cabins	b	41.6733	-91.537
+Old State Quarry	s	41.7632	-91.5703
+Paramount Theater Building	b	41.9767	-91.6669
+Park House Hotel	b	41.6627	-91.5334
+Paul, Helen Building	b	41.6597	-91.5326
+People's Savings Bank	b	41.9744	-91.6719
+Philip A. Wolff House and Carriage House	b	41.9787	-91.6918
+Pilotburg Church	b	41.4346	-91.7769
+Pliny and Adelia Fay House	b	41.4179	-91.0511
+Plum Grove	b	41.6478	-91.5245
+Polygonal Barn, Lincoln Township	b	41.5879	-91.3949
+R. B. and Lizzie L. Louden House	b	41.0059	-91.9649
+R. Bruce and May W. Louden House	b	41.0051	-91.9695
+Red Ball Garage	b	41.1047	-91.5442
+Red Oak Grove Presbyterian Church and Cemetery	b	41.8386	-91.1582
+Robert and Esther Armstrong House	b	41.9848	-91.6173
+Roberts Octagon Barn	b	41.5901	-91.6353
+Rock Island and Pacific Railroad Chicago Wilton Depot	b	41.5877	-91.0163
+Roland and Marilyn Wehner House	b	41.7099	-91.483
+Rose Hill	b	41.6658	-91.5171
+S. M. McKibben House	b	41.4226	-91.0424
+Saints Peter and Paul Catholic Church	b	41.8493	-91.4638
+Samuel Nichols House	b	41.4787	-91.2829
+Samuel and Emma A. Ranshaw House	b	41.7514	-91.6058
+Samuel and Sarah Hulme House	b	41.0792	-91.6404
+Schindhelm, Drews House	b	41.6661	-91.5243
+Secrest Octagon Barn	b	41.6135	-91.3703
+Security Building	b	41.9776	-91.6677
+Shellsburg Bridge	t	41.9133	-91.8723
+Shores-Mueller Company	b	41.995	-91.6554
+Sigma Pi Fraternity House	b	41.6698	-91.541
+Sinclair Building-Smulekoffs Furniture Store	b	41.9759	-91.668
+Sinnett Octagon House	b	41.4532	-91.0307
+Smith Wildman and Jennie (Hearne) Brookhart House	b	41.2999	-91.6783
+Sokol Gymnasium	b	41.9762	-91.6646
+St. James United Methodist Church	b	41.9875	-91.6824
+St. John's Lutheran Church	b	41.5542	-91.6677
+St. Mary's Church and Rectory	b	41.6628	-91.5319
+St. Mary's Rectory	b	41.6633	-91.5318
+St. Mary’s Roman Catholic Church	b	41.4782	-91.3089
+St. Michael's Church, Cemetery, Rectory and Ancient Order of Hibernians Hall	b	41.59	-91.9136
+St. Paul Methodist Episcopal Church	b	41.9855	-91.653
+Stone Academy	b	41.8389	-91.5014
+Summit Apartment Building	b	41.6581	-91.5208
+Sumner School	b	41.9422	-91.4513
+Sutliff Bridge	t	41.8426	-91.0332
+Swedish Evangelical Lutheran Church	b	41.1054	-91.5454
+Sylvanus Johnson House	b	41.6906	-91.5255
+T. M. Sinclair Mansion	b	41.9926	-91.6395
+Tate Arms	b	41.6506	-91.5329
+Thomas C. Carson House	b	41.6591	-91.5225
+Tipton State Bank	b	41.7703	-91.1286
+Torrance House	b	41.8956	-91.3969
+Trinity Episcopal Church	b	41.4236	-91.042
+Trinity Episcopal Church	b	41.6593	-91.5306
+Union Bakery	b	41.6638	-91.5317
+Union Brewery	b	41.6633	-91.5319
+Vogt House	b	41.6708	-91.5286
+W. C. Ball House	b	41.0198	-91.959
+W. Joseph Fuller House	b	41.4304	-91.0477
+Washington County Courthouse	b	41.188	-91.7517
+Washington Township Center High School	b	41.5555	-91.7701
+Welch Apartments	b	41.4218	-91.0465
+Wells, Stubbs House	b	41.0155	-91.9563
+Wesley West House	b	41.9178	-91.4289
+West Branch Commercial Historic District	b	41.6711	-91.3492
+Wilbur D. and Hattie Cannon House	b	41.6564	-91.5453
+William Bostick House	b	41.6626	-91.5306
+William Green House	b	41.674	-91.1622
+William and Mary Jane Louden House	b	41.006	-91.9695
+William and Sue Damour House	b	41.9917	-91.6442
+Wilson Building	b	41.0078	-91.9612
+Wilton Candy Kitchen	b	41.5879	-91.0184
+Windrem House	b	41.6614	-91.5269
+Winfield Smouse House	b	41.2953	-91.5727
+Witwer Grocery Company Building	b	41.9724	-91.6607
+Woodlawn Cemetery Gates and Shelter	b	41.2934	-91.6975

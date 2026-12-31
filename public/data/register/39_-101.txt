@@ -1,0 +1,16 @@
+Antelope Lake Park	d	39.3761	-100.1134
+Bank of Oberlin	b	39.8193	-100.5293
+Barbeau House	b	39.6108	-100.0002
+Beamer Barn	b	39.1114	-100.7366
+Collyer Downtown Historic District	b	39.0406	-100.1184
+Grainfield Opera House	b	39.1133	-100.4659
+John Fenton Pratt Ranch	b	39.3559	-100.1743
+Lake of the Forest Historic District	b	39.0698	-100.8415
+Lipp Barn	b	39.0227	-100.1101
+Norcatur City Hall	b	39.8392	-100.1906
+North Fork Solomon River Lattice Truss Bridge	t	39.6084	-100.0304
+Oakley High School Stadium	b	39.1337	-100.8566
+Oxley Barn	b	39.0804	-100.2215
+Shafer Barn	b	39.2945	-100.2887
+St. Michael School & Convent	b	39.0319	-100.1175
+West Sappa Creek Lattice	t	39.987	-100.0987

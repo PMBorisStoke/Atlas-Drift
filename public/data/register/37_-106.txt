@@ -1,0 +1,43 @@
+Pike's Stockade	S	37.2936	-105.8105
+Baca Land Grant No. 4-Baca Ranch Rural Historic Landscape	d	37.9432	-105.7388
+Fort Garland	d	37.4226	-105.4305
+Garcia-Espinosa-Garland Ranch Headquarters	d	37.1031	-105.9588
+Medano Ranch Headquarters	d	37.7147	-105.6827
+Monument Lake Park Building and Hatchery Complex	d	37.207	-105.046
+Plaza de San Luis de la Culebra	d	37.1903	-105.425
+Trujillo Homestead	d	37.7336	-105.7368
+Veta Pass	d	37.5895	-105.2034
+"Sierras y Colores" Mural	o	37.199	-105.426
+A.A. Salazar House	b	37.2022	-105.426
+Alamosa County Courthouse	b	37.4688	-105.8677
+Alamosa Post Office	b	37.4695	-105.8675
+Alamosa Spanish Cemetery	s	37.4599	-105.8932
+American National Bank Building	b	37.468	-105.8653
+Capilla de San Isidro	b	37.1366	-105.3808
+Capilla de Viejo San Acacio	b	37.2019	-105.5078
+Chama Sociedad Proteccion Mutua de Trabajadores Unidos (SPMDTU) Lodge Hall	b	37.1626	-105.3752
+Costilla Crossing Bridge	t	37.0786	-105.7568
+Creststone School	b	37.9966	-105.6998
+Denver and Rio Grande Railroad Depot	b	37.4668	-105.8653
+Denver and Rio Grande Railroad Locomotive No.169	t	37.4696	-105.8631
+First Baptist Church	b	37.4689	-105.8653
+First Baptist Church of Moffat	b	37.9983	-105.9056
+Francisco Plaza	b	37.5076	-105.0097
+Howard Store	b	37.7465	-105.8775
+Husung Hardware	b	37.4684	-105.8663
+Iglesia de San Francisco de Assisi	b	37.1024	-105.3494
+Iglesia de San Pedro y San Pablo	b	37.1613	-105.4017
+Iglesia de la Inmaculada Concepcion	b	37.1634	-105.3819
+La Jara Depot	b	37.2753	-105.9604
+La Veta Pass Narrow Gauge Railroad Depot	b	37.5931	-105.2038
+Lamme Hospital	b	37.5073	-105.0093
+McIntire Ranch	s	37.2805	-105.8162
+Mt. Pleasant School	b	37.5312	-105.9843
+Rito Seco Creek Culvert	t	37.1999	-105.4266
+Sacred Heart Catholic Church	b	37.4697	-105.8684
+San Luis Bridge	t	37.1937	-105.431
+San Luis Southern Railway Trestle	t	37.3866	-105.5481
+Smith, Edwin L. Building	b	37.5086	-105.0086
+St. Thomas Episcopal Church	b	37.4695	-105.8664
+Superintendent's Residence, Great Sand Dunes National Monument	b	37.7249	-105.5186
+Zapata Ranch Headquarters	b	37.6528	-105.5932

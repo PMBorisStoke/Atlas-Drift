@@ -1,0 +1,124 @@
+Augusta Canal Industrial District	D	33.5117	-82.0077
+College Hill	B	33.4668	-82.0135
+Liberty Hall	B	33.5579	-82.8958
+Robert Toombs House	B	33.7365	-82.7338
+Stephen Vincent Benet House	B	33.4764	-82.0238
+Thomas E. Watson House	B	33.4703	-82.5091
+Tupper-Barnett House	B	33.7376	-82.7421
+A. H. Stephens Memorial State Park	d	33.574	-82.8918
+Academy of Richmond County, 1926 Campus	d	33.474	-82.0048
+Augusta Warehouse and Compress Company	d	33.4638	-82.0023
+Boneville Historic District	d	33.434	-82.4392
+Camilla-Zack Community Center District	d	33.4155	-82.9335
+Crawfordville Historic District	d	33.565	-82.8982
+Double Branches Historic District	d	33.7477	-82.3226
+East Robert Toombs Historic District	d	33.7368	-82.7365
+Hayes Line Historic District	d	33.4697	-82.521
+Jewell Historic District	d	33.2955	-82.7798
+Lincolnton Historic District	d	33.795	-82.4758
+Linton Historic District	d	33.1158	-82.9855
+Louisville Commercial Historic District	d	33.0001	-82.4099
+North Washington District	d	33.7446	-82.7393
+Philomath Historic District	d	33.7253	-82.9883
+Pine Top Farm	d	33.4579	-82.4689
+Sands Hill Historic District	d	33.4837	-82.0198
+Seclusaval and Windsor Spring	d	33.3857	-82.0732
+Simmons, Cullars House	d	33.8637	-82.5069
+Sparta Historic District	d	33.2781	-82.9782
+Summerville Historic District	d	33.4772	-82.0153
+Thomas Carr District	d	33.5303	-82.4395
+Thomson Commercial Historic District	d	33.4666	-82.5003
+Warrenton Downtown Historic District	d	33.4072	-82.6628
+Warthen Historic District	d	33.1057	-82.8048
+Washington Commercial Historic District	d	33.7384	-82.739
+Washington Historic District	d	33.7359	-82.7428
+Waynesboro Commercial Historic District	d	33.1918	-82.0168
+Waynesboro Historic District	d	33.0926	-82.0163
+West Robert Toombs District	d	33.7369	-82.7482
+Woodlawn Historic District	d	33.7077	-82.4496
+Woodlawn Historic District	d	33.4708	-82.0007
+Wrightsboro Historic District	d	33.5513	-82.5699
+Amity School	b	33.6764	-82.4965
+Anderson House	b	33.8696	-82.6543
+Arnold-Callaway Plantation	b	33.7743	-82.8127
+Bath Presbyterian Church and Cemetery	b	33.3361	-82.1727
+Bowdre-Rees-Knox House	b	33.5383	-82.5477
+Bracknell's Store Complex	b	33.8486	-82.2591
+Burke County Courthouse	b	33.0907	-82.0157
+Calhoun, Gibert House	b	33.9724	-82.4735
+Campbell-Jordan House	b	33.7337	-82.7374
+Chapman, Steed House	b	33.5538	-82.893
+Cheely-Coleman House	b	33.2521	-82.7602
+Chennault House	b	33.9073	-82.6089
+Cherry Grove Baptist Church Schoolhouse	b	33.7677	-82.6985
+Colonsay Plantation	b	33.6012	-82.7
+Columbia County Courthouse	b	33.5432	-82.3158
+Dorn's Flour and Grist Mill	b	33.9136	-82.2966
+Dr. Asbury and Martha Hull House	b	33.4781	-82.0329
+Eden Hall	b	33.9887	-82.2525
+Farmer's Bank	b	33.9125	-82.2935
+Fitzpatrick Hotel	b	33.7373	-82.7397
+Fruitlands	b	33.5019	-82.0211
+Gartrell Family House	b	33.9246	-82.7731
+Gibert, John Albert, M.D., House	b	33.9259	-82.419
+Gilbert-Alexander House	b	33.7412	-82.7371
+Glascock County Courthouse	b	33.2332	-82.5948
+Gould-Weed House	b	33.4766	-82.0126
+Guillebeau House	b	33.9466	-82.4432
+Hickory Hill	b	33.4725	-82.5129
+Hillman, Bowden House	b	33.4385	-82.5557
+Holly Court	b	33.7334	-82.7365
+Hopeful Baptist Church	b	33.2097	-82.134
+Hopewell Rosenwald School	b	33.6098	-82.1246
+Hotel Keturah	b	33.912	-82.2942
+James L. Hardaway House	b	33.4481	-82.5778
+James and Cunningham Daniel House	b	33.6838	-82.9093
+John De La Howe State School	b	33.9616	-82.4192
+John James Jones House	b	33.0863	-82.0187
+John Moore Lazenby House	b	33.4846	-82.5274
+Joseph Darling House	b	33.5273	-82.0494
+Joseph Jennings Dorn House	b	33.9139	-82.2936
+Kettle Creek Battlefield	s	33.6911	-82.8866
+Kiokee Baptist Church	b	33.5781	-82.2921
+Lamar-Blanchard House	b	33.793	-82.4793
+Liberty Methodist Church	b	33.32	-82.038
+Lincoln County Courthouse	b	33.7946	-82.4756
+Lincolnton Presbyterian Church and Cemetery	b	33.7903	-82.4803
+Locust Grove Cemetery	s	33.5422	-82.7755
+Long Cane Massacre Site	s	33.9949	-82.3395
+M. L. B. Sturkey House	b	33.9107	-82.2909
+Mary Willis Library	b	33.7349	-82.7388
+Matthews House	b	33.9053	-82.5945
+McCormick County Courthouse	b	33.9106	-82.2948
+McCormick County Office Building	b	33.9125	-82.2919
+McCormick Train Station	b	33.9118	-82.2931
+McNeill House	b	33.4672	-82.5077
+Neuropsychiatric Infirmary – Building 76	b	33.4642	-82.0298
+Neuropsychiatric Tuberculosis Ward-Building 7	b	33.4635	-82.0295
+Old Jail	b	33.739	-82.741
+Old Market	b	33.0016	-82.4113
+Old Rock House	b	33.4822	-82.5578
+Otway Henderson House	b	33.9149	-82.2908
+Peacewood	b	33.7557	-82.7354
+Pharr-Callaway-Sethness House	b	33.9373	-82.7365
+Poplar Corner	b	33.7343	-82.7429
+Price's Mill	b	33.7943	-82.1952
+Reid-Jones-Carpenter House	b	33.4781	-82.0153
+Robert Shand Smith House	b	33.7264	-82.7433
+Roberts-McGregor House	b	33.4078	-82.6621
+Rockby	b	33.3032	-82.9405
+Shivers-Simpson House	b	33.3085	-82.7915
+Smith-Harris House	b	33.95	-82.9624
+Sparta Cemetery	s	33.2788	-82.9739
+Sweetwater Inn	b	33.4161	-82.4551
+Taliaferro County Courthouse	b	33.5546	-82.8967
+The Cedars	b	33.7414	-82.7384
+Thomas M. Gilmer House	b	33.9775	-82.8351
+Usry House	b	33.4663	-82.5054
+Warren County Courthouse	b	33.4068	-82.6624
+Warrenton Gymnasium, Auditorium	b	33.404	-82.6614
+Washington Presbyterian Church	b	33.7357	-82.736
+Washington-Wilkes Historical Museum	b	33.7354	-82.734
+Weiss-Steinburg-Bush House	b	33.4745	-82.0378
+Wilkes County Courthouse	b	33.7383	-82.7392
+Willis-Sale-Stennett House	b	33.926	-82.6543

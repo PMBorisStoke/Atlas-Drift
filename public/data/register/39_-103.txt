@@ -1,0 +1,9 @@
+Elitch Gardens Carousel	O	39.309	-102.2708
+Walter and Anna Zion Homestead	d	39.7832	-102.3879
+Beecher Island Battleground	s	39.8711	-102.1865
+Burlington Gymnasium	b	39.3049	-102.2631
+Burlington State Armory	b	39.3022	-102.2686
+Eads Community Church	b	39.3826	-102.7526
+Farmers State Bank of Cope	b	39.6635	-102.8513
+Sim Hudson Motor Company	b	39.3049	-102.2671
+Spring Creek Bridge	t	39.3002	-102.7286

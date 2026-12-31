@@ -1,0 +1,31 @@
+Michaux Park Historic District	d	31.7566	-95.622
+Old Town Residential Historic District	d	31.7679	-95.6226
+Palestine New Town Commercial Historic District	d	31.7631	-95.6328
+South Side Historic District	d	31.7567	-95.6303
+Aber and Haberle Houses	b	31.9559	-95.2725
+Anderson Camp Ground	b	31.9542	-95.6232
+Anderson County Courthouse	b	31.7648	-95.6261
+Anderson County Jail	b	31.7642	-95.6269
+Bethel Baptist Church	b	31.8932	-95.9167
+Denby Building	b	31.7632	-95.6326
+Downes-Aldrich House	b	31.3198	-95.4548
+First Presbyterian Church	b	31.7627	-95.6292
+First United Methodist Church	b	31.3195	-95.455
+Freeman Farm	b	31.9947	-95.4991
+G. E. Dilley Building	b	31.7624	-95.6349
+Houston County Courthouse	b	31.3211	-95.4571
+Jacksonville Post Office	b	31.9637	-95.2701
+James I. and Myrta Blake Perkins House	b	31.795	-95.1477
+Leon County Courthouse and Jails	b	31.2584	-95.978
+Lincoln High School	b	31.7558	-95.6408
+Link House	b	31.7636	-95.6387
+Mary Allen Seminary for Colored Girls, Administration Building	b	31.3277	-95.4614
+Monroe-Crook House	b	31.3192	-95.4544
+Mount Vernon African Methodist Episcopal Church	b	31.7683	-95.623
+Palestine High School	b	31.7583	-95.6274
+Post Office, Palestine	b	31.7629	-95.6311
+Redlands Hotel	b	31.763	-95.6342
+Robinson Bank Building	b	31.7625	-95.633
+Sacred Heart Catholic Church and School	b	31.7628	-95.6346
+Trinity County Courthouse Square	b	31.0559	-95.1261
+William Walter Newton House	b	31.9675	-95.2769

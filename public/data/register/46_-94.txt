@@ -1,0 +1,28 @@
+Ironton Sintering Plant Complex	d	46.49	-93.974
+Milford Mine Historic District	d	46.5382	-93.9723
+Aitkin Carnegie Library	b	46.5332	-93.7094
+Aitkin County Courthouse and Jail	b	46.533	-93.7105
+Arnold Schwyzer Summer House and Farmstead	b	46.1208	-93.0013
+Arthyde Stone House	b	46.3546	-93.0896
+Bethelhem Lutheran Church	b	46.4761	-93.6166
+Bridge No. 3355, Kathio Township	t	46.2154	-93.7928
+Bridge No. 5265, Garrison	t	46.2887	-93.8249
+Cuyuna Village Hall	b	46.5181	-93.9235
+Deerwood Auditorium	b	46.4751	-93.8998
+Elevated Metal Water Tank, Crosby	t	46.4839	-93.9509
+Elevated Metal Water Tank, Cuyuna	t	46.5191	-93.9226
+Elevated Metal Water Tank, Deerwood	t	46.4757	-93.8993
+Elevated Metal Water Tank, Ironton	t	46.4744	-93.976
+Garrison Concourse	s	46.2941	-93.824
+Ironton City Hall	b	46.4787	-93.9771
+Kenney Lake Overlook	s	46.3254	-93.8427
+National Woodenware Company Superintendent's Residence	b	46.993	-93.5945
+Northern Pacific Depot	b	46.5316	-93.7078
+Onamia Municipal Hall	b	46.0614	-93.6686
+Patrick Casey House	b	46.5266	-93.7038
+Pine-Hickory Lakes Roadside Parking Area	s	46.4438	-93.737
+Potter/Casey Company Building	b	46.5328	-93.7065
+Savanna Portage	s	46.8451	-93.1349
+Soo Line Depot	b	46.4836	-93.9503
+Spina Hotel	b	46.4777	-93.9766
+St. Alban's Bay Culvert at Mille Lacs Lake	t	46.2727	-93.8217

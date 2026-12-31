@@ -1,0 +1,15 @@
+Molstad Lake Park	d	45.561	-100.3054
+A. H. Brown Public Library	b	45.5381	-100.4343
+Brown Palace Hotel	b	45.5355	-100.4343
+Brown, Evans House	b	45.5367	-100.4358
+Forest City Bridge	t	45.0148	-100.2946
+Harding Schoolhouse	b	45.5526	-100.8332
+Johnson Barn	b	45.5485	-100.3603
+Mobridge Auditorium	b	45.535	-100.4335
+Mobridge Masonic Temple	b	45.5381	-100.4336
+Pollock Depot	b	45.8977	-100.2853
+Selby Opera House	b	45.5063	-100.0187
+Sitting Bull Monument	o	45.5189	-100.4856
+South Dakota Dept. of Transportation Bridge No. 16-570-054	t	45.8704	-100.8316
+Walworth County Courthouse	b	45.5069	-100.0344
+Wientjes Barn and Ranch Yard	b	45.6986	-100.2147

@@ -1,0 +1,28 @@
+George C. Thomas Memorial Library	B	64.8496	-147.7311
+Ladd Field	D	64.8396	-147.6222
+NENANA (steamer)	T	64.8401	-147.7752
+F. E. Company Housing	d	64.8497	-147.719
+Goldstream Dredge No. 8	d	64.937	-147.6551
+Illinois Street Historic District	d	64.8516	-147.7195
+Chena Building	b	64.7953	-147.9529
+Chena Pump House	b	64.8309	-147.8884
+Clay Street Cemetery (AHRS Site No. FAI-164)	s	64.8432	-147.7163
+Constitution Hall	b	64.8575	-147.8231
+F. E. Company Machine Shop	b	64.8535	-147.72
+F. E. Company Manager's House	b	64.8537	-147.7174
+Falcon Joslin House	b	64.8429	-147.7302
+Federal Building	b	64.8429	-147.7218
+Gould Cabin	b	64.8458	-147.7133
+Growden Memorial Ballpark	s	64.8411	-147.7589
+Harding Railroad Car	t	64.8389	-147.7723
+Hinckley-Creamer Dairy	b	64.8644	-147.7392
+Immaculate Conception Church	b	64.8452	-147.722
+Lacey Street Theatre	b	64.8437	-147.7179
+Main School	b	64.8396	-147.7207
+Mary Lee Davis House	b	64.8433	-147.731
+Oddfellows House	b	64.8709	-147.7264
+Old City Hall	b	64.8419	-147.7212
+Pike's Landing	s	64.8301	-147.8486
+Rainey's Cabin	b	64.8589	-147.841
+St. Matthew's Episcopal Church	b	64.8458	-147.7307
+Wickersham House	b	64.8385	-147.7714

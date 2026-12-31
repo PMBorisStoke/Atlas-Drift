@@ -1,0 +1,101 @@
+Council Grove Historic District	D	38.6615	-96.4803
+Spring Hill Farm and Stock Ranch House	B	38.4343	-96.5577
+Spring Hill Ranch	D	38.4482	-96.569
+William Allen White House	B	38.4096	-96.1754
+Council Grove Downtown Historic District	d	38.6614	-96.4911
+Emporia Downtown Historic District	d	38.4068	-96.1804
+Fix Farmstead	d	38.9468	-96.398
+Grimm-Schultz Farmstead	d	38.9436	-96.4104
+Keystone Ranch	d	38.1539	-96.8662
+Leithoff, Powers Ranch Historic District	d	38.9868	-96.7163
+Marion County Park and Lake	d	38.3222	-96.9831
+Pioneer Bluffs Ranch Historic District	d	38.1763	-96.5647
+Six Mile Creek Stage Station Historic District	d	38.6057	-96.8546
+Wheatland Farm Historic District	d	38.8967	-96.9649
+Whitney Ranch Historic District	d	38.4796	-96.6796
+Amelia Park Bridge	t	38.4464	-96.9664
+Anderson Carnegie Memorial Library	b	38.4128	-96.1943
+Battey House	b	38.2459	-96.9317
+Bethel School	b	38.4937	-96.8609
+Bichet School, District 34	b	38.2522	-96.8484
+Big John Farm Limestone Bank Barn	b	38.6686	-96.4484
+Burns Union School	b	38.0888	-96.8876
+Cartter Building	b	38.3719	-96.542
+Cedar Point Mill	b	38.2617	-96.8197
+Chase County Courthouse	b	38.3702	-96.5416
+Chase County National Bank	b	38.372	-96.542
+Clements Stone Arch Bridge	t	38.2951	-96.7349
+Clover Cliff Ranch House	b	38.332	-96.6967
+Col. H.C. and Susan Cross House	b	38.4048	-96.176
+Cottage House Hotel	b	38.6617	-96.49
+Cottonwood Falls Grade School	b	38.3661	-96.5446
+Cottonwood River Bridge	t	38.375	-96.5409
+Cottonwood River Pratt Truss Bridge	t	38.2601	-96.8342
+Council Grove Carnegie Library	b	38.6596	-96.494
+Council Grove Missouri, Kansas and Texas Depot	b	38.662	-96.4802
+Council Grove National Bank	b	38.6614	-96.4904
+Crocker Ranch	b	38.1819	-96.5685
+Diamond Spring	s	38.6162	-96.7626
+Doyle Place	b	38.2346	-96.9262
+Dunlap Colored Cemetery	s	38.5873	-96.3547
+East Stone Arch Bridge - Lake Wabaunsee	t	38.8625	-96.1793
+Eskridge Bandstand	t	38.8572	-96.1095
+Farmers and Drovers Bank	b	38.6642	-96.4895
+Farmers and Drovers Bank and Indicator Building	b	38.6606	-96.4906
+First Baptist Church	b	38.6599	-96.493
+Florence Opera House	b	38.2441	-96.9269
+Florence Water Tower	t	38.2428	-96.9348
+Four Mile Creek Lattice	t	38.6091	-96.6561
+Fox Creek Stone Arch Bridge	t	38.4022	-96.5487
+Furney Farm	b	38.6637	-96.4533
+Granada Theater	b	38.4079	-96.1803
+Greenwood Cemetery	s	38.6592	-96.5022
+Hallie B. Soden House	b	38.3881	-96.1794
+Harris Bridge	t	38.5504	-96.3353
+Harris, Borman House	b	38.4086	-96.1738
+Harvey House	b	38.24	-96.9283
+Herington Army Airfield Chapel	b	38.7389	-96.8463
+Herington Carnegie Public Library	b	38.6681	-96.9419
+Hermit's Cave on Belfry Hill	s	38.6631	-96.4945
+Island Field Ranch House	b	38.4371	-96.9581
+J.S. Hollinger Farmstead	b	38.8989	-96.9736
+Jenkins Building	b	38.7955	-96.7359
+Keebler, Stone House	b	38.4077	-96.1827
+Kress Building	b	38.4078	-96.2368
+Last Chance Store	b	38.6631	-96.4933
+Little John Creek Reserve	s	38.6324	-96.4203
+Lower Fox Creek School	b	38.4453	-96.5586
+Lyon Creek Rainbow Arch	t	38.8847	-96.91
+Madison Atchison, Topeka and Santa Fe Railroad Depot	b	38.1398	-96.1354
+Madonna of the Trail	o	38.6621	-96.4869
+Matfield Green High School Gymnasium	b	38.1595	-96.5596
+McNee Barns	b	38.341	-96.6805
+Mrs. Preston B. Plumb House	b	38.4049	-96.1653
+Old Emporia Public Library	b	38.4054	-96.178
+Old Katy Bridge	t	38.955	-96.8463
+Old Kaw Mission	b	38.6686	-96.4936
+Oscar Carlson House	b	38.5365	-96.8817
+Pearl Opera House	b	38.8643	-96.49
+Peter Thoes Barn	b	38.9684	-96.257
+Prospect Park Farm	b	38.8811	-96.9861
+Richard Howe House	b	38.3914	-96.1748
+Rocky Ford Bridge	t	38.3658	-96.1149
+Security State Bank	b	38.8597	-96.1083
+Seth Hays House	b	38.6591	-96.4885
+Simcock House	b	38.6621	-96.4916
+Snokomo School	b	38.9896	-96.1136
+Snowden S. Mouse Service Station and Tourist Home	b	38.4048	-96.1746
+Soden's Grove Bridge	s	38.386	-96.1818
+Southeast Stone Arch Bridge - Lake Wabaunsee	t	38.8533	-96.1875
+Staatz House	b	38.8615	-96.9265
+Strong City Atchison, Topeka, & Santa Fe Depot	b	38.3949	-96.5403
+Sump Barn	b	38.9801	-96.2811
+US Post Office, Council Grove	b	38.6608	-96.488
+US Post Office, Herington	b	38.6699	-96.9416
+Verdigris River Bridge	t	38.1462	-96.1388
+W.T. and Olivia McCarty House	b	38.4101	-96.1876
+Walt Mason House	b	38.4127	-96.1891
+Warren Wesley Finney House	b	38.4099	-96.1855
+William C. & Jane Shaft House	b	38.3147	-96.7333
+William and Minnie Liggett House	b	38.6755	-96.9398
+Wood House	b	38.3706	-96.5197

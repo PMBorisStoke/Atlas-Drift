@@ -1,0 +1,22 @@
+Boundary Hydroelectric Project	d	48.9908	-117.3529
+Colburn T. Winslow House	b	48.5453	-117.9002
+Collins Building	b	48.5434	-117.9061
+Columbia River Bridge at Northport	t	48.9223	-117.7767
+Colville Flour Mill	b	48.544	-117.9121
+Dr. John and Viola Phillips House and Office	b	48.1802	-117.047
+H. M. McCauley House	b	48.5448	-117.9048
+Idaho and Wash. Northern RR Bridge	t	48.7804	-117.4101
+Keller House	b	48.5512	-117.9082
+Lewis P. Larson House	b	48.8633	-117.3742
+Loon Lake School	b	48.0632	-117.6313
+Metaline Falls School	b	48.861	-117.3749
+Northport School	b	48.9136	-117.7842
+Old Indian Agency	b	48.2789	-117.7138
+Opera House and I. O. O. F. Lodge	b	48.5443	-117.9061
+Pend Oreille County Courthouse	b	48.1796	-117.0492
+Pend Oreille Mines and Metals Building	b	48.8623	-117.3727
+Red Mountain Railroad Bridge	t	48.9675	-117.8158
+Rickey Block	b	48.543	-117.906
+US Post Office, Colville Main	b	48.543	-117.9046
+United States Border Station	b	48.9999	-117.3001
+Washington Hotel	b	48.8623	-117.3699

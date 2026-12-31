@@ -1,0 +1,11 @@
+Hubbell Trading Post National Historic Site	D	35.7096	-109.5579
+Navajo Nation Council Chamber	B	35.68	-109.0508
+Painted Desert Inn	B	35.0855	-109.7895
+Sage Memorial Hospital School of Nursing, Ganado Mission	D	35.711	-109.5416
+Painted Desert Community Complex	d	35.0667	-109.7804
+Allentown Bridge	t	35.2809	-109.1552
+Painted Desert Inn	b	35.0848	-109.7868
+Querino Canyon Bridge	t	35.2802	-109.2583
+Sanders Bridge	t	35.2129	-109.3303
+St. Michael's Mission	b	35.6456	-109.0987
+Thirty-Fifth Parallel Route	s	35.0765	-109.7648

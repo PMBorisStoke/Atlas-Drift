@@ -1,0 +1,104 @@
+Jerome Historic District	D	34.7571	-112.1139
+Clarkdale Historic District	d	34.7754	-112.0573
+Cottonwood Commercial Historic District	d	34.7482	-112.0276
+Courthouse Plaza Historic District	d	34.5411	-112.4698
+East Prescott Historic District	d	34.5442	-112.4647
+Fleury's Addition Historic District	d	34.5573	-112.466
+Fort Whipple, Department of Veterans Affairs Medical Center Historic District	d	34.552	-112.4508
+Hassayampa Historic District	d	34.5356	-112.4909
+Joslin and Whipple Historic District	d	34.5393	-112.4638
+Kay-El-Bar Ranch	d	34.0098	-112.7491
+Lynx Creek District	d	34.5748	-112.3468
+Mile High Park Historic District	d	34.5474	-112.4944
+North Prescott Townsite Historic District	d	34.5463	-112.4728
+Pine Crest Historic District	d	34.5393	-112.4849
+Prescott Armory Historic District	d	34.5574	-112.4413
+South Prescott Townsite	d	34.537	-112.4683
+Tuzigoot Developed Area Historic District	d	34.7711	-112.0298
+West Prescott Historic District	d	34.538	-112.4791
+West Prescott Historic District	d	34.5385	-112.4786
+Whipple Heights Historic District	d	34.5448	-112.4613
+A. W. Robinson Building	b	34.5425	-112.4765
+Arizona Pioneers' Home	b	34.5376	-112.4744
+Blumberg House	b	34.5427	-112.4631
+Brinkmeyer House	b	34.5422	-112.4772
+Broadway Bridge	t	34.7743	-112.0561
+Building at 826 North Main Street	b	34.746	-112.0275
+Burmister/Timerhoff House	b	34.5415	-112.4633
+Camp Date Creek	s	34.2635	-112.9231
+Charles H. Dunning Log Cabin	b	34.5278	-112.4837
+Clark House	b	34.542	-112.4645
+Clark Memorial Clubhouse	b	34.7723	-112.0564
+Clemenceau Public School	b	34.7401	-112.0266
+Crown King Ranger Station	b	34.2063	-112.3417
+Curtis Cottage	b	34.5426	-112.4735
+Day House	b	34.5419	-112.4671
+Detwiler House	b	34.5456	-112.4658
+Drake House	b	34.5425	-112.4631
+Edens House	b	34.7483	-112.028
+Elks Building and Theater	b	34.5418	-112.4679
+First Congregational Church and Parsonage	b	34.542	-112.4663
+Fisher/Goldwater House	b	34.5392	-112.4689
+Fredericks House	b	34.5398	-112.4647
+Gage/Murphy House	b	34.5418	-112.4658
+Groom Creek School	b	34.4709	-112.4347
+Hassayampa Hotel	b	34.5423	-112.4676
+Hawkins House	b	34.5414	-112.4633
+Hazeltine House	b	34.5398	-112.4633
+Head House	b	34.5418	-112.4657
+Hell Canyon Bridge	t	34.9792	-112.3823
+Henry Goldwater House	b	34.5407	-112.4661
+Hill House	b	34.541	-112.4775
+Hotel Vendome	b	34.5389	-112.469
+Hyde Mountain Lookout House	b	34.8375	-112.9202
+Iron Turbine Windmill	t	34.5416	-112.4748
+James I. Gardner Store	b	34.5453	-112.472
+Kenwill Apartments	b	34.5397	-112.4676
+Kirkland Store	b	34.417	-112.7096
+Lawler-Hetherington Double House	b	34.5409	-112.467
+Lynx Creek Bridge	t	34.5523	-112.3733
+Marks House	b	34.5409	-112.4673
+Martin/Ling House	b	34.5423	-112.4645
+Master Mechanic's House	b	34.7332	-112.0266
+Mayer Apartments	b	34.3984	-112.2345
+Mayer Business Block	b	34.3984	-112.2332
+Mayer Red Brick Schoolhouse	b	34.4	-112.2407
+Mingus Lookout Complex	t	34.6942	-112.1278
+Morin House	b	34.5425	-112.4633
+Mormon Church	b	34.5431	-112.4676
+Morrison House	b	34.5379	-112.4674
+Mountain States Telephone and Telegraph Exchange Building	b	34.5439	-112.4687
+Mulvenon Building	b	34.5423	-112.4721
+Old Governor's Mansion	b	34.5414	-112.4738
+Otis House	b	34.5421	-112.4645
+Palace Station District	b	34.3765	-112.4097
+Peeples Valley School	b	34.2843	-112.7223
+Perkinsville Bridge	t	34.8953	-112.2057
+Peter House	b	34.5409	-112.4672
+Poland Tunnel	t	34.4487	-112.375
+Prescott Public Library	b	34.541	-112.4681
+Roberts House	b	34.5425	-112.4647
+Rock House	b	34.4891	-112.4465
+Sacred Heart Catholic Church and Rectory	b	34.544	-112.4673
+Sam Hill Hardware	b	34.5408	-112.4702
+Samuel Hill Hardware Company Warehouse	b	34.5457	-112.472
+Santa Fe, Prescott and Phoenix Railroad Depot	b	34.5453	-112.4687
+Sewall House	b	34.5441	-112.4633
+Shekels House	b	34.5394	-112.4689
+Sloan House	b	34.5424	-112.4633
+Smelter Machine Shop	b	34.7332	-112.0236
+Superintendent's Residence	b	34.7338	-112.0266
+Toltec Lodge	b	34.5397	-112.4804
+Tuzigoot Museum	b	34.7703	-112.0267
+US Post Office and Courthouse, Prescott Main	b	34.5401	-112.47
+UVX Smelter Operations Complex	b	34.7326	-112.0267
+Verde River Bridge	t	34.8639	-112.4602
+Walker Charcoal Kiln	t	34.4582	-112.376
+Walnut Creek Bridge	t	34.929	-112.816
+Walnut Creek Ranger Station	b	34.9243	-112.8408
+Walnut Grove Bridge	t	34.3103	-112.5687
+Wells House	b	34.5379	-112.4687
+Wilder House	b	34.5371	-112.4703
+Willard House	b	34.7502	-112.0292
+Woolsey Ranchhouse Ruins	s	34.5121	-112.2317
+Yavapai County Courthouse	b	34.5408	-112.4692

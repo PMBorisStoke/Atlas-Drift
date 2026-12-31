@@ -1,0 +1,22 @@
+Chicken Ridge Historic District	d	58.3044	-134.4124
+Fries Miners' Cabins	d	58.3045	-134.4053
+Jualpa Mining Camp	d	58.3061	-134.3865
+Juneau Downtown Historic District	d	58.3001	-134.406
+Point Retreat Light Station	d	58.4111	-134.9549
+Sentinel Island Light Station	d	58.5457	-134.922
+Alaska Governor's Mansion	b	58.3023	-134.4165
+Alaska Steam Laundry	b	58.3	-134.405
+Alaskan Hotel	b	58.298	-134.2969
+Bergmann Hotel	b	58.3027	-134.4096
+Ernest Gruening Cabin	b	58.4936	-134.7876
+Frances House	b	58.3014	-134.4096
+Hasselborg Cabin	b	58.5442	-134.08
+Holy Trinity Church	b	58.3023	-134.4062
+J. M. Davis House	b	58.3027	-134.4105
+Juneau Memorial Library	b	58.3033	-134.4129
+MacKinnon Apartments	b	58.3025	-134.4063
+Mayflower School	b	58.2752	-134.3924
+Rudy-Kodzoff House	b	58.3748	-134.5819
+St. Nicholas Russian Orthodox Church	b	58.3029	-134.4095
+Valentine Building	b	58.3009	-134.4058
+Wickersham House	b	58.3032	-134.4122

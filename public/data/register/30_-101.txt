@@ -1,0 +1,5 @@
+Fort McKavett Historic District	d	30.8295	-100.109
+deBerry Ranch	d	30.6269	-100.6954
+Edwards County Courthouse and Jail	b	30.0162	-100.2082
+Old Mercantile Building	b	30.5717	-100.6446
+Sutton County Courthouse	b	30.5723	-100.6438

@@ -1,0 +1,266 @@
+Newark Earthworks	S	40.0498	-82.4411
+Ashland County Children's Home	d	40.8561	-82.3137
+Bucyrus Commercial Historic District	d	40.8094	-82.9755
+Caledonia Public Square and North Water Street Historic District	d	40.6368	-82.9691
+Center Street Historic District	d	40.8638	-82.3129
+Center Street Historic District	d	40.8626	-82.312
+Curry Farm Historic District	d	40.2466	-82.7304
+Downtown Ashland Historic District	d	40.8695	-82.3165
+Downtown Mansfield Historic District	d	40.7607	-82.516
+Downtown Mount Vernon Historic District	d	40.3916	-82.486
+East Gambier Street District	d	40.3913	-82.4805
+East High Street Historic District	d	40.3932	-82.4817
+Gambier Historic District	d	40.3786	-82.3973
+Granville Historic District	d	40.0681	-82.52
+Hudson Avenue Historic District	d	40.0704	-82.4087
+Kenyon College	d	40.3769	-82.3971
+Kingwood Center	d	40.7608	-82.5468
+Malabar Farm	d	40.6508	-82.3932
+Newark Downtown Historic District	d	40.0585	-82.4033
+North Main, North Gay Streets Historic District	d	40.3978	-82.4847
+Ohio Historical Center and Ohio Village	d	40.006	-82.9862
+Old Colony Burying Ground	d	40.0653	-82.5198
+Plymouth Historic District	d	40.9953	-82.6663
+Raemelton Farm Historic District	d	40.7442	-82.5472
+Richland County Infirmary	d	40.841	-82.471
+Shelby Center Historic District	d	40.8813	-82.661
+Temperance Row Historic District	d	40.1244	-82.9373
+Uptown Westerville Historic District	d	40.1258	-82.9311
+A. A. Bancroft House	b	40.0743	-82.5183
+A. B. Sears House	b	40.4804	-82.6853
+Adam Howard House	b	40.7311	-82.7932
+Agler-La Follette House	b	40.0247	-82.9343
+Alkire House	b	40.133	-82.9331
+All Souls Unitarian-Universalist Church	b	40.6198	-82.5123
+Anderson Schoolhouse	b	40.8417	-82.3588
+Arthur Street School	b	40.8665	-82.3114
+Ashland County Courthouse	b	40.8694	-82.3173
+Avery-Hunter House	b	40.0675	-82.5176
+B.F. Bissman House	b	40.759	-82.5331
+Baughman Memorial Park	s	40.1125	-82.176
+Bell House	b	40.482	-82.5435
+Belle Hall Covered Bridge	t	40.2355	-82.6405
+Bellville Bandstand	t	40.6203	-82.5079
+Bellville Cemetery Chapel	b	40.6204	-82.5187
+Bellville Village Hall	b	40.6198	-82.5119
+Benjamin Hanby House	b	40.1267	-82.9385
+Bethel Baptist Church	b	40.0002	-82.6775
+Big Four Depot	b	40.7346	-82.7838
+Bissman Block	b	40.7637	-82.5154
+Brick Commercial Block	b	40.4827	-82.5435
+Brown, Samuel, P., House	b	40.4421	-82.8466
+Brownella Cottage and Grace Episcopal Church and Rectory	b	40.7331	-82.791
+Bryn Mawr	b	40.0353	-82.5237
+Bucyrus Mausoleum	b	40.7972	-82.9856
+Building at 101 North Franklin Street	b	40.4091	-82.9614
+Building at 223 West High Street	b	40.4091	-82.9614
+Building at 240 Park Avenue West	b	40.7591	-82.5242
+Building at 252-254 Park Avenue West	b	40.7591	-82.5245
+Building at 309 Park Avenue West	b	40.7518	-82.5174
+Building at 415 Park Avenue West	b	40.7518	-82.5174
+Building at 500 East High Street	b	40.409	-82.9492
+Building at 505 East High Street	b	40.4089	-82.9483
+Buxton Inn	b	40.0675	-82.5161
+Caledonia Bowstring Bridge	t	40.6427	-82.9654
+Capt. Levi Rose House	b	40.0663	-82.5206
+Carnegie Library Otterbein University	b	40.1257	-82.9352
+Cedar Hill Cemetery Buildings	b	40.0679	-82.3859
+Center Inn	b	40.217	-82.8004
+Central College Presbyterian Church	b	40.0997	-82.8896
+Central Hotel, Hackedorn and Zimmerman Building	b	40.7335	-82.7899
+Central United Methodist Church	b	40.7593	-82.5293
+Chalfant Church	b	40.1829	-82.0181
+Chambers Road Covered Bridge	t	40.3383	-82.8179
+Charles S. Osborn House	b	40.088	-82.9317
+Chester Town Hall	b	40.4799	-82.6825
+Chesterville Methodist Church	b	40.4796	-82.6815
+Christ Church At The Quarry	b	40.3878	-82.3708
+City Hall and Opera House	b	40.6366	-82.2347
+City Mills Building	b	40.7649	-82.515
+Col. William Crawford Capture Site	s	40.7972	-82.7822
+Contract Airmail Route 34 Columbus-Philadelphia Route Marker 2	b	40.0226	-82.4643
+Courthouse Center	b	40.0573	-82.4007
+Crestline City Hall	b	40.7841	-82.751
+D. Picking And Company	b	40.8059	-82.9741
+DeYarmon, Joseph L. House	b	40.6529	-82.136
+Deerlick Farm	b	40.9714	-82.0693
+Diadatus Keeler House	b	40.1792	-82.8637
+Dow House	b	40.7591	-82.5364
+Dr. John Chesney House	b	40.8087	-82.9716
+Dr. King House	b	40.4816	-82.5435
+Dresden Suspension Bridge	t	40.1206	-82.0002
+Dustin Cabin	b	40.075	-82.5188
+Early Greek Revival Cottage	b	40.4821	-82.5446
+Early Greek Revival House	b	40.4819	-82.5429
+Edwin Stanbery Office	b	40.0675	-82.5086
+Elam Drake House	b	40.0042	-82.9207
+Elias Delashment House	b	40.4815	-82.5407
+Elias Williams House	b	40.0647	-82.4275
+Enoch Thompson House	b	40.269	-82.5163
+Enos Miles House	b	40.478	-82.6838
+F.A. Gilbert House	b	40.7587	-82.5278
+First Congregational Church And Lexington School	b	40.6775	-82.5857
+First English Lutheran Church	b	40.7583	-82.5177
+Floral Hall	b	40.5443	-82.831
+Fraser House	b	40.7589	-82.5409
+Fredericktown Presbyterian Church	b	40.4806	-82.5436
+Fuller House	b	40.2378	-82.4597
+George Shambaugh House	b	40.7196	-82.3465
+George W. Adams House	b	40.1316	-82.0156
+George and Christina Ealy House	b	40.0823	-82.8197
+Gideon Hart House	b	40.1089	-82.8976
+Gilbert H. Hamilton House	b	40.0188	-82.9939
+Gothic Revival House	b	40.4836	-82.5438
+Greek Revival Commercial Building	b	40.4821	-82.5435
+Gurney-Kochheiser House	b	40.6191	-82.5115
+Hancock and Dow Building	b	40.7611	-82.5149
+Hayesville Opera House	b	40.7731	-82.2619
+Heckler Farmhouse	b	40.7987	-82.7378
+Henry Cassell House	b	40.4841	-82.5443
+Herbert S. Blair House	b	40.8071	-82.9711
+Hoffman House	b	40.7858	-82.7379
+Holton Evans Owens House	b	40.0585	-82.4103
+Home Building Association Bank	b	40.0578	-82.4024
+Home for the Aged Deaf	b	40.1012	-82.8893
+Hosack House	b	40.4823	-82.5437
+Hosford House	b	40.7234	-82.8178
+Hull Place	b	40.0524	-82.4285
+Indianola Junior High School	b	40.0037	-82.9909
+J & M Trading Post	b	40.7951	-82.7883
+J & M Trading Post - Annex	b	40.7952	-82.7879
+J.M. Cook House	b	40.7587	-82.5314
+Jacob H. Barr House	b	40.7594	-82.5388
+James McFarland House	b	40.3491	-82.4705
+James Reed House	b	40.4826	-82.5414
+James S. Trimble House	b	40.5521	-82.8338
+Jarvis House	b	40.4789	-82.6831
+Jersey Independent Order of Odd Fellows Hall	b	40.0516	-82.7229
+John Cook Farm	b	40.1516	-82.8238
+John Garst House	b	40.7279	-82.1977
+John Krause House	b	40.7592	-82.5313
+John Sherman Memorial Gateway	t	40.7589	-82.5406
+John W. Everal Farm Buildings	b	40.1263	-82.9476
+Johnstown Jail	b	40.1517	-82.6972
+Jonathan Noble House	b	40.0748	-82.9283
+Judge Mansfield House	b	40.7542	-82.5173
+Judge Thomas Beer House	b	40.7976	-82.9778
+Kister Mill	b	40.7266	-82.0047
+Knox County Courthouse	b	40.3938	-82.4822
+Knox County Infirmary	b	40.3478	-82.5518
+Kokosing House	b	40.3785	-82.4038
+Lakefork School	b	40.7549	-82.1463
+Leesville Town Hall	b	40.7954	-82.7883
+Levering Hall	b	40.5488	-82.828
+Licking County Courthouse	b	40.0578	-82.4014
+Lyman Wright Building	b	40.4816	-82.543
+Lynnwood Farm	b	40.1277	-82.6726
+Mansfield Savings Bank	b	40.7611	-82.5156
+Mansfield Woman's Club	b	40.7585	-82.521
+Marcus Curtiss Inn	b	40.1917	-82.8738
+Martin Bushnell House	b	40.7529	-82.5233
+Martin Shaub Mill Site/House	b	40.1075	-82.6481
+Marvin Memorial Library	b	40.8831	-82.662
+May Realty Building	b	40.7579	-82.5148
+McCune's Villa	b	40.0853	-82.4924
+McDannald Homestead	b	40.0775	-82.8972
+McGraw House	b	40.8083	-82.9738
+McKee, Pumphrey House	b	40.2719	-82.3541
+McNamar-McLure-Miller Residence	b	40.0565	-82.4082
+Mechanics Building and Loan Company	b	40.7585	-82.5157
+Methodist Episcopal Church	b	40.7855	-82.7383
+Mill Road Bowstring Bridge	t	40.2764	-82.2725
+Monnett Memorial M. E. Chapel	b	40.7403	-82.9945
+Monroe Township Hall-Opera House	b	40.1526	-82.6735
+Morrow County Courthouse And Jail	b	40.5493	-82.8264
+Moses and Margaret Dickey House	b	40.7629	-82.5165
+Most Pure Heart Of Mary Church	b	40.8827	-82.6672
+Mount Liberty Tavern	b	40.3462	-82.6315
+Myers Block, Home Company Building	b	40.8669	-82.3147
+Nafzger, Miller House	b	40.0203	-82.8792
+Newark High School	b	40.0551	-82.4069
+Oak Hill Cottage	b	40.7678	-82.5178
+Oakwood	b	40.0615	-82.3839
+Ohio Brass Company Office Building	b	40.7687	-82.5138
+Ohio Canal Groundbreaking Site	s	40.0128	-82.4574
+Ohio State Reformatory	b	40.785	-82.5061
+Ohio Theatre	b	40.759	-82.521
+Old Bartlett and Goble Store	b	40.4797	-82.6832
+Old Carriage Barn	b	40.7586	-82.5279
+Old Davis and Dague Grocery Store	b	40.4826	-82.5428
+Old Greek Revival Farmhouse	b	40.4806	-82.5496
+Old Methodist Church	b	40.4809	-82.5427
+Old Peace Lutheran Church	b	40.0289	-82.1744
+Old Telephone Building	b	40.4827	-82.5441
+Old Union School	b	40.4809	-82.6822
+Otterbein Mausoleum	b	40.1204	-82.9362
+Pacific Curios Antiques	b	40.7587	-82.5293
+Park Avenue Baptist Church	b	40.7594	-82.5261
+Pataskala Elementary School	b	40.0002	-82.6781
+Pennsylvania Depot	b	40.3906	-82.4868
+Pennsylvania Railway Station	b	40.0555	-82.4003
+Peter Bissman House	b	40.759	-82.5332
+Peter F. Rhoads House	b	40.0606	-82.4092
+Philip J. Black House	b	40.6383	-82.2351
+Plymouth Greenlawn Cemetery Chapel	b	40.9869	-82.6684
+Presbyterian Parsonage	b	40.101	-82.8883
+Prospect Place	b	40.1347	-82.0114
+Reuben Benedict House	b	40.4082	-82.8633
+Rev. Ebenezer Washburn House	b	40.1043	-82.8883
+Richard and Ann Loveridge House	b	40.4196	-82.526
+Richland Trust Building	b	40.7588	-82.5157
+Robert Sandiford House	b	40.7593	-82.5352
+Rodrick Bridge	t	40.0682	-82.4406
+Rogers House	b	40.0703	-82.5162
+Round Hill	b	40.3988	-82.48
+Rufus A. Kern House	b	40.7593	-82.5373
+Rummell Mill	b	40.5998	-82.4078
+S.M. Douglas House	b	40.7587	-82.5317
+Sacred Heart of Jesus Churches	b	40.8379	-82.7225
+Saint Paul's Episcopal Church	b	40.0544	-82.9821
+Samuel Beers House	b	40.4804	-82.5522
+Samuel Lewis House	b	40.7662	-82.4762
+Scroggs House	b	40.8075	-82.9738
+Second Hosack House	b	40.4823	-82.5441
+Shelby Oakland Mausoleum	b	40.8716	-82.6655
+Shepard Street School	b	40.0205	-82.8769
+Sherwood-Davidson And Buckingham Houses	b	40.0565	-82.4099
+Shield's Block	b	40.0573	-82.4007
+Silas Ferrell House	b	40.9668	-82.5992
+Soldiers and Sailors Memorial Building and Madison Theater	b	40.7589	-82.5169
+Sprague, Deaver House	b	40.4808	-82.5424
+Springfield Township School	b	40.7608	-82.6424
+St. Luke's Episcopal Church	b	40.0676	-82.5195
+St. Paul AME Church	b	40.1282	-82.5652
+St. Peters Church	b	40.7569	-82.5185
+Stephen R. Harris House	b	40.8053	-82.971
+Stephen Sharp House	b	40.1434	-82.9387
+Stewart Towers	b	40.7585	-82.5164
+Sunbury Town Hall	b	40.2423	-82.8589
+Susan Sturges House	b	40.7587	-82.5263
+T.J. and Sarah Bull House	b	40.6347	-82.2332
+Tappan House	b	40.752	-82.5172
+Temple and Masonic Block Buildings	b	40.6343	-82.9687
+The Colonial	b	40.7587	-82.5258
+Toledo and Ohio Central Depot	b	40.8079	-82.9671
+Towers Hall, Otterbein College	b	40.1251	-82.9481
+Tubbs, Sourwine House	b	40.9939	-82.6676
+Tuttle House	b	40.4824	-82.5419
+U.S. Post Office	b	40.4795	-82.6828
+Upham-Wright House	b	40.0636	-82.4193
+Upland Farm	b	40.1753	-82.4519
+Upson House	b	40.754	-82.5173
+Valley Dale Ballroom	b	40.0024	-82.937
+Vermilion Institute	b	40.7739	-82.2553
+Voegele Building	b	40.7638	-82.5159
+W. S. Ward House	b	40.759	-82.5284
+Walhounding Canal Lock No. 9	t	40.3456	-82.0764
+Wallace W. Carpenter House	b	40.0699	-82.5158
+Warsaw Hotel	b	40.3354	-82.0057
+West Side Planing Mill (rear)	b	40.0508	-82.4275
+Westerville High School-Vine Street School	b	40.1271	-82.9286
+William Burch House	b	40.4804	-82.5404
+William Kelley Hardware Store, Hayesville Odd Fellows Hall	b	40.771	-82.2619
+William Ritter House	b	40.7535	-82.5157
+Wilson S. Cummings House	b	40.4815	-82.5475
+Wood Commercial Building	b	40.4798	-82.6836
+Woodward Opera House	b	40.3925	-82.4859

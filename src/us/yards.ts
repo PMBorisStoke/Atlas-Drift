@@ -33,8 +33,55 @@ const hash = (s: string, k: number) => { let h = k * 374761393; for (let i = 0; 
 const span = (r: Float64Array, x: number, z: number): P2 => { let a = 1e9, b = -1e9; for (let i = 0; i < r.length; i += 2) { const v = r[i] * x + r[i + 1] * z; a = Math.min(a, v); b = Math.max(b, v); } return [a, b]; };
 const holds = (r: Float64Array, x: number, z: number) => { let q = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if (r[i + 1] > z !== r[j + 1] > z && x < ((r[j] - r[i]) * (z - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) q = !q; return q; };
 
+interface Edge { a: P2; b: P2; own: string; front: boolean; /** how far it may move to where the photo shows a boundary */ slide?: number }
+/** Half way between two houses is only a guess. From the air a wall, or the change from one garden to the next, shows as a
+ *  straight line: each boundary moves to the clearest one within reach, and those that run on from one another move together. */
+function settle(list: Edge[], tone: (x: number, z: number) => number, house: (x: number, z: number) => boolean, swim: (x: number, z: number) => boolean): void {
+  const S = 0.5, H = 18, dir = list.map(({ a, b }) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, l]; });
+  const mid = (v: number[]) => { v.sort((p, q) => p - q); return v[v.length >> 1]; };
+  const meet = (v: P2, k: number) => { const { a } = list[k], [x, z, l] = dir[k], t = (v[0] - a[0]) * x + (v[1] - a[1]) * z; return t > -0.7 && t < l + 0.7 && Math.abs(-(v[0] - a[0]) * z + (v[1] - a[1]) * x) < 0.7; };
+  const C = 40, grid = new Map<number, number[]>(), key = (x: number, z: number) => Math.floor(x / C) * 4096 + Math.floor(z / C), near = (p: P2) => { const o = new Set<number>(); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const k of grid.get(key(p[0] + i * C, p[1] + j * C)) ?? []) o.add(k); return o; };
+  list.forEach(({ a, b }, k) => { for (const p of [a, b, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] as P2]) { const q = key(p[0], p[1]), g = grid.get(q); if (!g) grid.set(q, [k]); else if (!g.includes(k)) g.push(k); } });
+  const joins = list.map(({ a, b }, i) => [a, b].map((v) => [...near(v)].filter((k) => k !== i && Math.abs(dir[i][0] * dir[k][1] - dir[i][1] * dir[k][0]) > 0.35 && meet(v, k))));
+  // How strong a line the photo shows at each distance to the side.
+  const curve = list.map(({ a, slide }, k) => {
+    const [x, z, l] = dir[k], c = new Float32Array(2 * H + 1).fill(-1); if (!slide || slide < 0.5 || l < 6) return null;
+    for (let d = -H; d <= H; d++) if (Math.abs(d) * S <= slide) {
+      const step: number[] = [], ridge: number[] = []; let hit = 0, pool = 0;
+      for (let t = 1.2; t < l - 1; t += 1) { const at = (o: number) => tone(a[0] + x * t - z * (d * S + o), a[1] + z * t + x * (d * S + o)), p = at(-1.4), q = at(1.4), m = at(0); step.push(p - q); ridge.push(m - (p + q) / 2); if (house(a[0] + x * t - z * d * S, a[1] + z * t + x * d * S)) hit++; if (swim(a[0] + x * t - z * d * S, a[1] + z * t + x * d * S)) pool++; }
+      if (hit > 1 || pool) { if (pool) c[d + H] = -9; continue; }
+      const even = (v: number[]) => { const m = mid(v.slice()), same = v.filter((q) => Math.sign(q) === Math.sign(m) && Math.abs(q) > 2).length / v.length; return Math.abs(m) * Math.max(0, same - 0.45) * 1.8; };
+      c[d + H] = Math.max(even(step), 1.25 * even(ridge)) - Math.abs(d) * S * 0.22;
+    }
+    return c;
+  });
+  const move = new Float32Array(list.length), done = new Set<number>();
+  list.forEach((_, k) => {
+    if (!curve[k] || done.has(k)) return;
+    const run = [k]; done.add(k);
+    for (let i = 0; i < run.length && run.length < 14; i++) for (const v of [list[run[i]].a, list[run[i]].b]) for (const o of near(v)) if (!done.has(o) && curve[o]) {
+      const [x, z] = dir[run[i]], [p, q] = dir[o], side = (w: P2) => Math.abs(-(w[0] - v[0]) * z + (w[1] - v[1]) * x); if (Math.abs(x * q - z * p) > 0.06 || side(list[o].a) > 1.6 || side(list[o].b) > 1.6 || Math.min(Math.hypot(list[o].a[0] - v[0], list[o].a[1] - v[1]), Math.hypot(list[o].b[0] - v[0], list[o].b[1] - v[1])) > 7) continue;
+      done.add(o); run.push(o);
+    }
+    const [x, z] = dir[k], sum = new Float32Array(2 * H + 1); let all = 0;
+    for (const o of run) { const f = dir[o][0] * x + dir[o][1] * z > 0 ? 1 : -1, c = curve[o]!; all += dir[o][2]; for (let d = -H; d <= H; d++) sum[d + H] += c[f * d + H] * dir[o][2]; }
+    let best = H; for (let d = 0; d <= 2 * H; d++) if (sum[d] > sum[best]) best = d;
+    if (sum[H] / all > -3 && sum[best] / all < 3.2 || sum[best] / all < -1.5 || sum[best] - sum[H] < 1.4 * all) return;
+    for (const o of run) move[o] = (best - H) * S * (dir[o][0] * x + dir[o][1] * z > 0 ? 1 : -1);
+  });
+  const was = list.map(({ a, b }) => [a, b] as const);
+  list.forEach((e, k) => { const [x, z] = dir[k], m = move[k], to = (p: P2): P2 => [p[0] - z * m, p[1] + x * m]; e.a = to(e.a); e.b = to(e.b); });
+  // Corners stay closed: an end that met another boundary runs up to where that one now is.
+  list.forEach((e, i) => ([0, 1] as const).forEach((n) => {
+    const k = joins[i][n].find((o) => move[o] !== 0) ?? -1; if (k < 0) return;
+    const [x, z] = dir[i], [p, q] = dir[k], o = was[k][0], ox = o[0] - q * move[k], oz = o[1] + p * move[k], v = n ? e.b : e.a, den = x * q - z * p, t = ((ox - v[0]) * q - (oz - v[1]) * p) / den, w: P2 = [v[0] + x * t, v[1] + z * t];
+    if (Math.abs(t) > 12) return; const u = n ? e.a : e.b; if (((w[0] - u[0]) * x + (w[1] - u[1]) * z) * (n ? 1 : -1) < 0.8) return;
+    if (n) e.b = w; else e.a = w;
+  }));
+}
+
 /** `barred` tells where no garden can be, such as water or asphalt. */
-export function yards(houses: House[], roads: Road[], mapped: Wall[], size: number, lat: number, lon: number, barred: (x: number, z: number) => boolean): Wall[] {
+export function yards(houses: House[], roads: Road[], mapped: Wall[], size: number, lat: number, lon: number, barred: (x: number, z: number) => boolean, tone: ((x: number, z: number) => number) | null = null, swim: (x: number, z: number) => boolean = () => false): Wall[] {
   const rule = habit(lat, lon), C = 24, key = (x: number, z: number) => Math.floor(x / C) * 4096 + Math.floor(z / C);
   const put = <T,>(m: Map<number, T[]>, k: number, v: T) => { const g = m.get(k); if (!g) m.set(k, [v]); else if (g[g.length - 1] !== v) g.push(v); };
   const near = new Map<number, number[]>(), ways = new Map<number, [Road, number][]>(), fixed = new Map<number, [number, number, number, number][]>();
@@ -58,7 +105,7 @@ export function yards(houses: House[], roads: Road[], mapped: Wall[], size: numb
     return { u, f: Math.abs(p) > Math.abs(q) ? [u[0] * Math.sign(p), u[1] * Math.sign(p)] : [-u[1] * Math.sign(q), u[0] * Math.sign(q)], on: hash(b.id, 71) < rule.share, ring: r };
   });
 
-  const lines = new Map<string, { n: P2; t: number; runs: [number, number][]; own: string; front: boolean }>(), loose: { a: P2; b: P2; own: string; front: boolean }[] = [];
+  const lines = new Map<string, { n: P2; t: number; runs: [number, number][]; own: string; front: boolean; slide: number }>(), loose: Edge[] = [], room = new Map<string, number>();
   lots.forEach((lot, i) => {
     if (!lot || !lot.on) return;
     const b = houses[i], [fx, fz] = lot.f, sx = -fz, sz = fx, along = span(b.ring, fx, fz), across = span(b.ring, sx, sz), others = around(near, b.cx, b.cz, 2).filter((j) => j !== i && Math.hypot(houses[j].cx - b.cx, houses[j].cz - b.cz) < 46);
@@ -84,7 +131,7 @@ export function yards(houses: House[], roads: Road[], mapped: Wall[], size: numb
       const by = lots[j] && houses[j].id < b.id ? lots[j]!.u : lot.u, dirs: P2[] = [by, [-by[0], -by[1]], [-by[1], by[0]], [by[1], -by[0]]];
       let n: P2 | null = null, t = 0, gap = -0.6;
       for (const d of dirs) { const mine = span(b.ring, d[0], d[1])[1], its = span(o.ring, d[0], d[1])[0]; if (its - mine > gap) { gap = its - mine; n = d; t = (its + mine) / 2; } }
-      if (n && gap < 32) clip(n, t, `${Math.min(i, j)}|${Math.max(i, j)}`);
+      if (n && gap < 32) { const k = `${Math.min(i, j)}|${Math.max(i, j)}`; clip(n, t, k); room.set(k, Math.min(9, gap / 2 - 0.9)); }
     }
     const seen = new Set<Road>();
     for (const [w] of around(ways, b.cx, b.cz, 2)) {
@@ -104,12 +151,12 @@ export function yards(houses: House[], roads: Road[], mapped: Wall[], size: numb
         const ends = [at(p), at(q)].sort((x, y) => x - y);
         if (hi > lo) for (const [x, y] of [[ends[0], lo], [hi, ends[1]]]) if (y - x > 0.5) loose.push({ a: corner(side.t, x), b: corner(side.t, y), own: b.id, front: false });
       } else if (side.kind.includes("|")) {
-        let l = lines.get(side.kind); if (!l) lines.set(side.kind, l = { n: side.n, t: side.t, runs: [], own: b.id, front: false });
+        let l = lines.get(side.kind); if (!l) lines.set(side.kind, l = { n: side.n, t: side.t, runs: [], own: b.id, front: false, slide: room.get(side.kind) ?? 0 });
         const s = [-l.n[1] * p[0] + l.n[0] * p[1], -l.n[1] * q[0] + l.n[0] * q[1]].sort((x, y) => x - y);
         l.runs.push([s[0], s[1]]);
       } else {
         const ahead = side.kind === "street front" || side.kind === "front";
-        if (!ahead) loose.push({ a: p, b: q, own: b.id, front: false });
+        if (!ahead) loose.push({ a: p, b: q, own: b.id, front: false, slide: side.kind === "end" ? 5 : 4 });
         else { // a gate for the car or the visitor
           const g = Math.min(len * 0.5, hash(b.id, 72) < 0.6 ? 3 : 1.2) / len, c = 0.2 + hash(b.id, 73) * 0.6, on = (w: number): P2 => [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w];
           for (const [x, y] of [[0, c - g / 2], [c + g / 2, 1]]) if ((y - x) * len > 0.5) loose.push({ a: on(x), b: on(y), own: b.id, front: true });
@@ -117,13 +164,14 @@ export function yards(houses: House[], roads: Road[], mapped: Wall[], size: numb
       }
     }
   });
-  for (const { n, t, runs, own } of lines.values()) {
+  for (const { n, t, runs, own, slide } of lines.values()) {
     runs.sort((a, b) => a[0] - b[0]);
-    let [a, b] = runs[0]; const put2 = () => loose.push({ a: [n[0] * t - n[1] * a, n[1] * t + n[0] * a], b: [n[0] * t - n[1] * b, n[1] * t + n[0] * b], own, front: false });
+    let [a, b] = runs[0]; const put2 = () => loose.push({ a: [n[0] * t - n[1] * a, n[1] * t + n[0] * a], b: [n[0] * t - n[1] * b, n[1] * t + n[0] * b], own, front: false, slide });
     for (const [x, y] of runs.slice(1)) if (x > b + 0.3) { put2(); a = x; b = y; } else b = Math.max(b, y);
     put2();
   }
 
+  if (tone) settle(loose, tone, (x, z) => around(near, x, z, 1).some((j) => holds(houses[j].ring, x, z)), swim);
   const out: Wall[] = [];
   for (const { a, b, own, front } of loose) {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(1, Math.round(len / 1.5));

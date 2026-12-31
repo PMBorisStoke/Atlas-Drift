@@ -1,0 +1,14 @@
+Big Sandy Lodge	d	42.6773	-109.2882
+Cora Townsite	d	42.9391	-109.9788
+Green River Drift Trail Traditional Cultural Property	d	42.8656	-109.9102
+Jensen Ranch	d	42.6395	-109.5253
+Log Cabin Motel	d	42.8678	-109.8602
+New Fork	d	42.7038	-109.7162
+Redick Lodge	d	42.993	-109.8026
+Sommers Ranch Headquarters Historic District	d	42.7806	-109.9637
+DDZ Bridge over New Fork River	t	42.7505	-109.7266
+ENP Bridge over Green River	t	42.7797	-109.9694
+Emerson School	b	42.6182	-109.5057
+Lander Road-New Fork River Crossing	s	42.6138	-109.8525
+Parting of the Ways	s	42.2575	-109.229
+Steele Homestead	b	42.7552	-109.6212

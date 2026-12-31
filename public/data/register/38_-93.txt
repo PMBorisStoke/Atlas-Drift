@@ -1,0 +1,175 @@
+Sanborn Field and Soil Erosion Plots	S	38.9417	-92.3215
+Assumption of the Blessed Virgin Mary Parish Historic District	d	38.7756	-92.5683
+Blackwater Residential Historic District	d	38.9808	-92.9928
+Broadway, Dunklin Historic District	d	38.5751	-92.1789
+Camp Hawthorne Central Area District	d	38.1153	-92.6433
+Camp Pin Oak Historic District	d	38.1174	-92.6248
+Capitol Avenue Historic District	d	38.5738	-92.1654
+Downtown Columbia Historic District	d	38.9537	-92.3278
+Downtown Columbia Historic District	d	38.9527	-92.3256
+Dulle Farmstead Historic District	d	38.5238	-92.2198
+East Campus Neighborhood Historic District	d	38.9474	-92.3191
+Francis Quadrangle Historic District	d	38.9467	-92.3287
+Garnett Farm Historic District	d	38.7035	-92.3778
+High Point Historic District	d	38.4845	-92.5902
+Historic District A	d	38.9714	-92.7466
+Historic District B	d	38.9741	-92.7446
+Historic District C	d	38.9764	-92.7466
+Historic District D	d	38.9762	-92.7436
+Historic District E	d	38.9778	-92.7401
+Historic District F	d	38.9729	-92.74
+Historic District H	d	38.9767	-92.7313
+Hobo Hill Historic District	d	38.5707	-92.1691
+Huber's Ferry Farmstead Historic District	d	38.4911	-92.0073
+Lake of the Ozarks State Park Highway 134 Historic District	d	38.1059	-92.5633
+Lincoln Univ. Hilltop Campus Historic District	d	38.5646	-92.1694
+Louis Bruce Farmstead Historic District	d	38.465	-92.5187
+Matthews Hardware Miller Building Metropolitan Building	d	38.9511	-92.3284
+Miller, Frank, Green Berry Road Historic District	d	38.5502	-92.1665
+Missouri State Capitol Historic District	d	38.5778	-92.176
+Missouri State Capitol Historic District	d	38.5785	-92.1718
+Moniteau County Courthouse Square	d	38.6364	-92.5649
+Moreau Drive Historic District	d	38.5612	-92.1657
+Moreau Park Historic District	d	38.5328	-92.1645
+Munichburg Commercial Historic District	d	38.5707	-92.175
+New Lebanon Historic District	d	38.7745	-92.9394
+North Ninth Street Historic District	d	38.9521	-92.3276
+Orchard Acres	d	38.5906	-92.2077
+Ravenswood	d	38.8244	-92.8333
+Rocheport	d	38.9796	-92.565
+Second Baptist Church and Booker T. Washington School Historic District	d	38.4282	-92.8423
+Stephens College, South Campus	d	38.9526	-92.3236
+Trinity Lutheran Church Historic District	d	38.5086	-92.438
+West Broadway Historic District	d	38.9546	-92.365
+Albert Gallatin Blakey House	b	38.9734	-92.7529
+Albert and Wilhelmina Thomas House	b	38.5759	-92.178
+Andrew Gantner House	b	38.9645	-92.7386
+Andrews, Wing House	b	38.9715	-92.7428
+Anthony Hall	b	38.5651	-92.1685
+Bagnell Dam and Osage Power Plant	s	38.205	-92.6236
+Ballenger Building	b	38.9506	-92.3278
+Blackwater Commercial Historic District	b	38.9828	-92.9909
+Boeckman Bridge	t	38.2264	-92.2399
+Boller House	b	38.975	-92.7474
+Bond's Chapel Methodist Episcopal Church	b	38.7093	-92.2853
+Central Dairy Building	b	38.9534	-92.3252
+Cobblestone Street	t	38.978	-92.7446
+Coca-Cola Bottling Company Building	b	38.9508	-92.3252
+Cole County Courthouse and Jail-Sheriff's House	b	38.5751	-92.1692
+Cole County Historical Society Building	b	38.5772	-92.1694
+Columbia Cemetery	s	38.9518	-92.337
+Columbia National Guard Armory	b	38.9539	-92.3294
+David Gordon House and Collins Log Cabin	b	38.9501	-92.3083
+David Guitar House	b	38.9801	-92.305
+Dick-Kobel Homestead	b	38.7467	-92.5927
+Dr. Joseph P. and Effie Porth House	b	38.5834	-92.1789
+Duke and Mary Diggs House	b	38.98	-92.7333
+East End Drugs	b	38.5716	-92.1647
+Fessler, Secongost House	b	38.9755	-92.7508
+Finke Opera House	b	38.6352	-92.5654
+First Christian Church	b	38.9528	-92.3268
+Fred Douglass School	b	38.9552	-92.3334
+Grand Auglaize Bridge	t	38.0774	-92.5267
+Gray-Wood Buildings	b	38.6374	-92.5654
+Greenwood	b	38.9798	-92.2925
+Grove, Claud D. and Berenice Sinclair Grove House	b	38.5752	-92.1642
+H.E. Gensky Grocery Store Building	b	38.5686	-92.1652
+Hamilton, Brown Shoe Company Building	b	38.9748	-92.7501
+Hamilton, Brown Shoe Factory	b	38.9607	-92.3229
+Harrison School	b	38.6585	-92.7752
+Henry and Elizabeth Bockrath House	b	38.5769	-92.1807
+Herman Haar House	b	38.584	-92.1788
+Higgins Lansdown House	b	38.5066	-92.2055
+Hugh and Bessie Stephens House	b	38.5698	-92.1704
+Iberia Academy and Junior College	b	38.0903	-92.2968
+International Shoe East End-Main Street Factory	b	38.5695	-92.1583
+Ivy Terrace	b	38.574	-92.1661
+J.B. Bruns Shoe Co. Building	b	38.5807	-92.1817
+Jefferson City Community Center	b	38.5678	-92.1701
+Jefferson City National Cemetery	s	38.5684	-92.1618
+Jefferson Female Seminary	b	38.5755	-92.1656
+Jesse Ratcliff House	b	38.4025	-92.6382
+John B. and Elizabeth Ruthven House	b	38.5693	-92.1653
+John M. and Lillian Sommerer House	b	38.5909	-92.204
+John N. and Elizabeth Taylor House	b	38.9513	-92.3493
+John S. Dauwalter House	b	38.9698	-92.7391
+John W. Boone House	b	38.9524	-92.3326
+Joseph and Elizabeth Wallendorf House	b	38.5807	-92.2591
+Josephine Trigg Pigott House	b	38.9643	-92.739
+Juliet Trigg Johnson House	b	38.9638	-92.7403
+Kaullen Mercantile Company	b	38.5692	-92.1622
+Kress Building	b	38.9519	-92.3256
+Lake of the Ozarks Recreational Demonstration Area Barn/Garage in Kaiser Area	b	38.1103	-92.6035
+Lake of the Ozarks Recreational Demonstration Area Rising Sun Shelter	b	38.1012	-92.6197
+Lake of the Ozarks Recreational Demonstration Area Shelter at McCubbin Point	b	38.0976	-92.6092
+Lake of the Ozarks State Park Camp Clover Point Recreation Hall	b	38.1068	-92.6404
+Lake of the Ozarks State Park Camp Rising Sun Recreation Hall	b	38.1065	-92.6273
+Lester S. and Missouri "Zue" Gordon Parker House	b	38.5724	-92.1639
+Lewis and Elizabeth Bolton House	b	38.4454	-92.1663
+Lohman's Landing Building	b	38.5775	-92.1707
+Lyric Theater	b	38.9739	-92.7427
+Maclay Mansion	b	38.6597	-92.7819
+Maplewood	b	38.9083	-92.2955
+Martin Hotel	b	38.4325	-92.8416
+McCain Furniture Store	b	38.9544	-92.3272
+Meierhoffer House	b	38.9761	-92.7505
+Meierhoffer Sand Company Office Building	b	38.9759	-92.7505
+Middle River School	b	38.823	-92.0157
+Missouri Governor's Mansion	b	38.5781	-92.1701
+Missouri State Capitol Building and Grounds	b	38.5794	-92.1732
+Missouri State Penitentiary Warden's House	b	38.5721	-92.1631
+Missouri State Teachers Association	b	38.9467	-92.3314
+Missouri Theater	b	38.9493	-92.328
+Missouri United Methodist Church	b	38.9493	-92.3272
+Missouri, Kansas and Texas Railroad Depot	b	38.975	-92.7494
+Missouri, Kansas, and Texas Railroad Depot	b	38.9508	-92.3324
+Morgan County Courthouse	b	38.4313	-92.8532
+Morton, Myer House	b	38.9695	-92.731
+Moses U. Payne House	b	38.9626	-92.5316
+Mount Nebo Baptist Church	b	38.8034	-92.8895
+Nelson C. and Gertrude A. Burch House	b	38.5709	-92.1805
+New Lebanon Cumberland Presbyterian Church and School	b	38.7647	-92.9391
+Old Barnhill Building	b	38.6347	-92.5657
+Old California City Hall and Fire Station	b	38.6328	-92.5655
+Old St. Patrick's Church	b	38.2952	-92.8213
+Olean Railroad Depot	b	38.4106	-92.5286
+Oscar G. and Mary H. Burch House	b	38.5705	-92.1804
+P.A. Sanning Store	b	38.3061	-92.3582
+Philip Hess House	b	38.5732	-92.1794
+Phoenix American Cob Pipe Factory	b	38.9733	-92.7477
+Pierce Pennant Motor Hotel	b	38.9672	-92.3591
+Pin Oak Hollow Bridge	t	38.114	-92.6121
+Pleasant Green	b	38.8031	-92.9877
+Prairie View	b	38.7933	-92.9311
+Rivercene	b	38.9869	-92.7424
+Roeschel-Toennes-Oswald Property	b	38.9727	-92.7559
+Samuel E. Hackman Building	b	38.6949	-92.3089
+Samuel H. and Isabel Smith Elkins House	b	38.9557	-92.3267
+Sanford F. Conley House	b	38.9442	-92.3313
+Schmidt, Charles J. and Clara B. House	b	38.5719	-92.1815
+Second Baptist Church	b	38.9519	-92.3326
+Second Christian Church	b	38.9554	-92.3317
+Senior Hall	b	38.9504	-92.3231
+Sigma Alpha Epsilon Building	b	38.9457	-92.3377
+Simonsen School	b	38.571	-92.169
+St. Francis Xavier Catholic Church and Rectory	b	38.5079	-92.0689
+St. Matthew's Chapel A.M.E. Church	b	38.9705	-92.7446
+St. Paul A.M.E. Church	b	38.9548	-92.3311
+Summer Public School	b	38.9705	-92.7442
+Tergin Apartment Building	b	38.577	-92.1755
+Thomas Nelson House	b	38.9739	-92.7349
+Tiger Hotel	b	38.9507	-92.3288
+Union Electric Administration Building, Lakeside	s	38.2124	-92.6278
+Union Electrict Administration Building, Lakeside	b	38.2102	-92.6242
+Villa Panorama	b	38.5691	-92.1925
+Virginia Building	b	38.9503	-92.3279
+Wabash Railroad Station and Freight House	b	38.9533	-92.3262
+West End Saloon	b	38.5839	-92.179
+White Cloud Presbyterian Church and Cemetery	b	38.877	-92.0723
+Wilbur T. and Rhoda Stephens Johnson House	b	38.9701	-92.7308
+William B. Hunt House	b	38.9192	-92.4743
+William E. and Frederica M. Zuendt House	b	38.5708	-92.1801
+William S. and Mary Beckett House	b	38.969	-92.7455
+Woodland-Old City Cemetery	s	38.5678	-92.1623
+Wright Brothers Mule Barn	b	38.9572	-92.3231
+Zion Lutheran Church	b	38.5362	-92.2534

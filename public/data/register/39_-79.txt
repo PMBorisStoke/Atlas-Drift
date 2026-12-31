@@ -1,0 +1,250 @@
+Bedford Springs Hotel Historic District	D	39.9909	-78.5139
+Cedar Creek Battlefield and Belle Grove	D	39.0143	-78.3083
+Fort Frederick State Park	T	39.6136	-78.0264
+Greenway Court	B	39.0463	-78.1188
+Patsy Cline House	B	39.1779	-78.1644
+Saratoga	B	39.0863	-78.0607
+Thomas J. Jackson Headquarters	B	39.1895	-78.1659
+Bedford County Alms House	d	39.9871	-78.5421
+Berkeley Springs State Park	d	39.6266	-78.2287
+Blandy Experimental Farm Historic District	d	39.063	-78.0663
+Boyce Historic District	d	39.0939	-78.0615
+Breakneck Road Historic District	d	39.6813	-78.6134
+Bunker Hill Historic District	d	39.3326	-78.0537
+Burlington Historic District	d	39.3366	-78.9188
+Cedar Creek and Belle Grove National Historical Park	d	39.0223	-78.2997
+Chapel Hill Historic District	d	39.6385	-78.7629
+Cleridge	d	39.2267	-78.0626
+Darkesville Historic District	d	39.3759	-78.0228
+Decatur Heights Historic District	d	39.6587	-78.7562
+Downtown Cumberland Historic District	d	39.6521	-78.7617
+Fairview	d	39.3	-78.936
+Fort Bowman	d	39.0042	-78.3263
+Fort Hill	d	39.3103	-78.9371
+Frostburg Historic District	d	39.6587	-78.9288
+Gerrardstown Historic District	d	39.3696	-78.0973
+Greene Street Historic District	d	39.6539	-78.7728
+Greenway Historic District	d	39.061	-78.1013
+Greenway Historic District	d	39.069	-78.0467
+Inns on the National Road	d	39.6823	-78.8318
+Kernstown Battlefield Historic District	d	39.1454	-78.2024
+Lonaconing Historic District	d	39.5711	-78.9771
+Middletown Historic District	d	39.0293	-78.2799
+Mill Creek Historic District	d	39.3472	-78.0638
+Millwood Commercial Historic District	d	39.072	-78.0382
+Moorefield Historic District	d	39.0616	-78.969
+Mount Savage Historic District	d	39.6975	-78.8803
+New Deal Resources in Cacapon State Park Historic District	d	39.503	-78.3206
+Newtown, Stephensburg Historic District	d	39.0842	-78.2179
+North River Mills Historic District	d	39.3371	-78.5059
+Opequon Historic District	d	39.1581	-78.2468
+Ridge Road Historic District	d	39.443	-78.0309
+Rolling Mill Historic District	d	39.6455	-78.7558
+Romney Historic District	d	39.3433	-78.7609
+Tabler's Station Historic District	d	39.4006	-78.01
+Thorndale Farm	d	39.0314	-78.2573
+Town of Bath Historic District	d	39.6277	-78.2265
+Union Bryarly's Mill	d	39.3712	-78.0278
+Washington Bottom Farm	d	39.4153	-78.7347
+Washington Street Historic District	d	39.6519	-78.7722
+White Post Historic District	d	39.0574	-78.1046
+Winchester Historic District	d	39.1913	-78.1634
+Winchester Historic District	d	39.1843	-78.1623
+Winchester Historic District	d	39.1818	-78.1719
+Winchester Historic District	d	39.1861	-78.1668
+16 Altamont Terrace	b	39.6522	-78.7561
+200, 208 Decatur Street	b	39.6554	-78.7584
+Abram's Delight	b	39.1693	-78.1605
+Adam Kurtz House	b	39.1825	-78.1678
+African Methodist Episcopal Church	b	39.656	-78.76
+Ambrose Chapel	b	39.5285	-78.231
+Annefield	b	39.1346	-78.0195
+Ar-Qua Springs	b	39.4084	-78.0638
+B'er Chayim Temple	b	39.6507	-78.7603
+Baldwin, Grantham House	b	39.4374	-78.1187
+Bell Tower Building	b	39.6527	-78.7628
+Benjamin H. Snyder House	b	39.4181	-78.1976
+Berkeley Springs Train Depot	b	39.6313	-78.2242
+Bethel Memorial Church	b	39.0291	-78.0466
+Big Bottom Farm	b	39.7189	-78.6953
+Borden Mines Superintendent's House	b	39.6654	-78.9222
+Buena Vista Farms	b	39.1298	-78.9502
+Burwell-Morgan Mill	b	39.0695	-78.0385
+C. L. Robinson Ice and Cold Storage Corporation	b	39.1927	-78.1605
+Campbellton	b	39.4057	-78.0707
+Canada Hose Company Building	b	39.6558	-78.7684
+Capon Chapel	b	39.2716	-78.4439
+Capon Lake Whipple Truss Bridge, formerly South Branch Bridge	t	39.1604	-78.5345
+Capt. David Pugh House	b	39.2447	-78.4625
+Carskadon House	b	39.3895	-78.85
+Carter Hall	b	39.0716	-78.0302
+Chapel Hill	b	39.1152	-78.0202
+City Hall	b	39.6528	-78.7625
+Clarence Hovermale House	b	39.6284	-78.2279
+Cool Spring Farm	b	39.3316	-78.1062
+Cumberland YMCA	b	39.6528	-78.7583
+Daniel Morgan House	b	39.1801	-78.172
+Douglas School	b	39.1943	-78.1575
+Edgewood	b	39.3304	-78.0578
+Edward Tabb House	b	39.5153	-78.0011
+Elias Pitzer House	b	39.425	-78.0206
+Erin	b	39.0233	-78.159
+Evergreen	b	39.6809	-78.8779
+Fair Mount	b	39.1889	-78.168
+Farnley	b	39.0307	-78.115
+Feltons Mill Covered Bridge	t	39.973	-78.2885
+First Baptist Church	b	39.6559	-78.7612
+Fischtner Covered Bridge	t	39.7636	-78.7513
+Footer's Dye Works	b	39.6487	-78.7613
+Forest Hill School	b	39.4305	-78.0204
+Fort Ashby	b	39.5053	-78.7655
+Fort Collier	b	39.2034	-78.1537
+Fort Colvin	b	39.1408	-78.2251
+Fort Mill Ridge Civil War Trenches	t	39.3303	-78.7911
+Fort Pleasant	b	39.1337	-78.9485
+Fort Van Meter	b	39.2363	-78.8413
+Francis Haley House	b	39.6461	-78.7555
+Francis Kotz Farm	b	39.0801	-78.6092
+Frederick County Courthouse	b	39.184	-78.1642
+Frederick County Poor Farm	b	39.2127	-78.2232
+French's Mill	b	39.2938	-78.6367
+Garrett VanMeter House	b	39.1372	-78.9368
+George Schlack House	b	39.2997	-78.073
+George Truog House	b	39.6537	-78.7577
+Gilbert and Samuel McKown House	b	39.3675	-78.0895
+Glen Burnie	b	39.1875	-78.1786
+Glendale Farm	b	39.2305	-78.0117
+Gravel Springs Farm	b	39.0832	-78.4523
+Great Cacapon Bridge	t	39.6183	-78.2828
+Green Spring Mill	b	39.3007	-78.1619
+Greenway Historic District	b	39.0722	-78.0346
+Guilford	b	39.0168	-78.0998
+Hampshire County Courthouse	b	39.3509	-78.7557
+Handley Library	b	39.187	-78.1664
+Hawthorne and Old Town Spring	b	39.1139	-78.1031
+Hays, Pitzer House	b	39.4169	-78.0645
+Hays-Gerrard House	b	39.3695	-78.0969
+Hebron Church	b	39.1513	-78.5416
+Hedges Chapel	b	39.5576	-78.0918
+Henry Funkhouser Farm and Log House	b	39.0227	-78.7702
+Henry J., II Seibert House	b	39.4367	-78.0116
+Hewitt Covered Bridge	t	39.7546	-78.5109
+Hexagon House	b	39.1876	-78.1752
+Hickory Grove	b	39.3253	-78.7814
+High Banks	b	39.21	-78.0705
+Hocking House	b	39.6555	-78.9238
+Homespun	b	39.1654	-78.1931
+Hook's Tavern	b	39.3012	-78.4137
+Hopewell Friends Meetinghouse	b	39.2565	-78.115
+Huntingdon	b	39.1025	-78.0564
+Jacksons Mill Covered Bridge	t	39.9712	-78.2717
+James Nathanial Burwell House	b	39.2936	-78.074
+John Drinker House	s	39.3185	-78.0798
+John Handley High School	b	39.1778	-78.1749
+John Herbert Quick House	b	39.5823	-78.2673
+John Hite House	b	39.1092	-78.2028
+Judge J. W. F. Allen House	b	39.0569	-78.9613
+Judge John W. Wright Cottage	b	39.6245	-78.2276
+Klots Throwing Company Mill	b	39.6426	-78.7619
+Kuykendall Polygonal Barn	b	39.2354	-78.843
+La Vale Tollgate House	b	39.6375	-78.8514
+Largent Bridge	t	39.481	-78.3844
+Lee-Throckmorton, McDonald House	b	39.3886	-78.0461
+Literary Hall	b	39.3424	-78.7565
+Lonaconing Furnace	t	39.5703	-78.9777
+Long Branch	b	39.0444	-78.0531
+Long Meadow	b	39.1534	-78.2258
+Lucky Hit	b	39.0578	-78.0913
+Lynn Crumley Lodge House	b	39.3044	-78.142
+Mary Park Wilson House	b	39.3717	-78.1081
+Meadea	b	39.0574	-78.1019
+Michael Cresap House	b	39.5419	-78.6114
+Mill Island	b	39.0395	-78.9602
+Millbank	b	39.1792	-78.077
+Millwood Colored School	b	39.0748	-78.0419
+Monte Vista	b	39.0202	-78.2891
+Morgan Chapel and Graveyard	b	39.3338	-78.0574
+Morgan County Courthouse	b	39.6289	-78.2271
+Morgan-Gold House	b	39.3324	-78.0775
+Morris Rees III House	b	39.3587	-78.0842
+Mount Hebron Cemetery and Gatehouse	s	39.1863	-78.1603
+Mount Zion	b	39.0012	-78.1015
+Mt. Pleasant School	b	39.3638	-78.1244
+New Baltimore Bridge	t	39.987	-78.7721
+Nicholas Switzer House	b	39.0806	-78.5796
+Old Chapel	b	39.1069	-78.0146
+Old District Parsonage	b	39.3455	-78.7551
+Old Forge Farm	b	39.0784	-78.3255
+Old Hardy County Courthouse	b	39.062	-78.9678
+Old Pine Church	b	39.2174	-78.9255
+Old Stone Church	b	39.1853	-78.1602
+Old Stone Church	b	39.3011	-78.1679
+Old Stone Tavern	b	39.0611	-78.9694
+Opequon Presbyterian Church	b	39.1389	-78.195
+P. W. Inskeep House	b	39.0704	-78.9566
+Packsaddle Bridge	t	39.8678	-78.8172
+Parks's Gap Bridge	t	39.5126	-78.0361
+Paw Paw Black School	b	39.5314	-78.4596
+Paw Paw Old Mayor's Office and Jail	b	39.5337	-78.459
+Phoenix Mill Farm	b	39.7116	-78.6939
+Pin Oak Fountain	o	39.4368	-78.4522
+Public Safety Building	b	39.6524	-78.7626
+Redbud Hollow	b	39.3952	-78.0754
+Rees, John, David, and Jacob, House	b	39.3132	-78.0978
+River House	b	39.0408	-78.0017
+Rock Hill	b	39.2317	-78.1821
+Rose Hill Farm	b	39.1504	-78.2171
+Saint Charles Catholic Mission Church	b	39.5337	-78.459
+Samuel Taylor Suit Cottage	b	39.6273	-78.2301
+Scaleby	b	39.0935	-78.0452
+Scanlon Farm	b	39.3989	-78.6458
+Senator P. E. Nixon House	b	39.5341	-78.4576
+Sloan-Parker House	b	39.3123	-78.8492
+Sloat-Horn-Rossell House	b	39.6272	-78.2259
+Snodgrass Tavern	b	39.5633	-78.0246
+Snodgrass Tavern	b	39.5572	-78.0164
+Springdale Mill Complex	b	39.1097	-78.2061
+Springfield Brick House	b	39.4511	-78.6947
+St. Thomas Chapel	b	39.0277	-78.2774
+Stewart's Tavern	b	39.5439	-78.8119
+Stuckey House	b	39.4865	-78.0837
+Sunrise	b	39.2651	-78.3747
+Sycamore Dale	b	39.3376	-78.7732
+T. H. B. Dawson House	b	39.6244	-78.2272
+The Brill Octagon House	b	39.1362	-78.4912
+The Capon Bridge	t	39.2979	-78.4349
+The George Washington Hotel	b	39.1875	-78.163
+The Meadows	b	39.0859	-78.9552
+The Triangle Diner	b	39.1787	-78.1696
+The Tuleyries	b	39.0731	-78.0715
+The Willows	b	39.0335	-78.9618
+Thomas Brown House,	b	39.3945	-78.0485
+Thomas Koon House	b	39.6528	-78.7577
+Thomas Maslin House	b	39.06	-78.9689
+Thomas R. Carskadon House	b	39.4314	-78.9877
+Thunder Hill Farm	b	39.3831	-78.0551
+Tomahawk Spring	b	39.5313	-78.0571
+Town Clock Church	b	39.657	-78.7608
+Travelers Rest	b	39.3401	-78.9768
+Union Grove Schoolhouse	b	39.706	-78.6973
+Valley Mill Farm	b	39.1789	-78.0879
+Valley View	b	39.356	-78.7598
+Vandiver-Trout-Clause House	b	39.3496	-78.9923
+Virginia Apple Storage Warehouse	b	39.1663	-78.1824
+Washington Gold House	b	39.3534	-78.1094
+West Virginia Schools for the Deaf and the Blind Dairy Barn	b	39.3486	-78.7561
+Western Maryland Railroad Right-of-Way, Milepost 126 to Milepost 160	t	39.5739	-78.5132
+Western Maryland Railway Station	b	39.6494	-78.7635
+Willa Cather Birthplace	b	39.2677	-78.3239
+William Boggs Farm	b	39.541	-78.0247
+William G. Morgan House	b	39.3316	-78.0977
+William Wilson House	b	39.3759	-78.1052
+Willow Shade	b	39.263	-78.3014
+Willow Wall	b	39.1279	-78.9654
+Wilson-Kuykendall Farm	b	39.039	-78.9858
+Wilson-Wodrow-Mytinger House	b	39.3414	-78.7573
+Winchester Coca-Cola Bottling Works	b	39.1708	-78.1772
+Winchester National Cemetery	s	39.1844	-78.1566
+Wright Butler House	b	39.6571	-78.7632
+Yeakle's Mill Bridge	t	39.7351	-78.0371
+Yellow Spring Mill	b	39.1824	-78.51

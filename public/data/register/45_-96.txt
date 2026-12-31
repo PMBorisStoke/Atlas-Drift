@@ -1,0 +1,52 @@
+Alexandria Residential Historic District	d	45.8834	-95.3835
+Christian F. Uytendale Farmstead	d	45.3862	-95.5719
+Lac qui Parle State Park WPA/Rustic Style Historic District	d	45.0214	-95.8868
+Lake Carlos State Park WPA/Rustic Style Historic District	d	45.9956	-95.3462
+Monson Lake State Park CCC/WPA/Rustic Style Historic Resources	d	45.3215	-95.2779
+Sibley State Park CCC/Rustic Style Historic District	d	45.3162	-95.0368
+Terrace Historic District	d	45.5116	-95.3196
+Terrace Mill Historic District	d	45.5106	-95.3208
+West Central School of Agriculture and Experiment Station Historic District	d	45.5908	-95.9016
+Willmar Hospital Farm for Inebriates Historic District	d	45.1428	-95.0175
+A. Larson & Co. Building	b	45.1221	-95.0509
+Albert H. and Jennie C. Sperry House	b	45.1267	-95.0372
+Alexandria Public Library	b	45.8849	-95.3788
+Ann Bickle House	b	45.6498	-95.3855
+August Tonn Farmstead	b	45.9945	-95.2864
+Brandon Auditorium and Fire Hall	b	45.9644	-95.5978
+Christ Church, Episcopal	b	45.3158	-95.5993
+Christopher Borgerding House	b	45.4518	-95.0037
+Church of St. Bridget, Catholic	b	45.2592	-95.469
+Church of St. Francis Xavier, Catholic	b	45.3183	-95.5979
+Daniel Pennie House	b	45.7322	-95.2766
+District No. 55 School	b	45.0085	-95.0451
+Douglas County Courthouse	b	45.884	-95.3814
+Fremad Association Building	b	45.6494	-95.3904
+Glenwood Public Library	b	45.649	-95.3882
+Grant County Courthouse	b	45.9949	-95.9768
+Great Northern Passenger Depot	b	45.8916	-95.3789
+John B. Johnson House	b	45.8673	-95.1493
+Knute Nelson House	b	45.8783	-95.3665
+Lake Carlos State Park WPA/Rustic Style Group Camp	b	45.992	-95.3475
+Lakeland Hotel	b	45.1233	-95.0487
+Lars and Guri Endreson House	b	45.183	-95.1067
+Lewis H. Stanton House	b	45.5871	-95.9239
+Little Falls and Dakota Depot	b	45.612	-95.5304
+Morris Carnegie Library	b	45.5857	-95.9177
+Morris High School	s	45.5911	-95.9064
+Morris Industrial School for Indians Dormitory	b	45.5891	-95.9013
+Noah P. Ward House	b	45.8845	-95.3832
+Northern Pacific Depot	b	45.7154	-95.2694
+Pope County Courthouse	b	45.6497	-95.3879
+Roosevelt Hall	b	45.911	-95.8885
+Sabin S. Murdock House	b	45.2244	-95.3901
+Saint Cloud and Red River Valley Stage Road, Kandota Section	t	45.7743	-95.0023
+Scofield, Anna J. Memorial Auditorium and Harold E. Thorson Memorial Library	b	45.9937	-95.9767
+Sunset Beach Hotel	b	45.6141	-95.411
+Swift County Courthouse	b	45.3171	-95.6012
+Thomas F. Cowing House	b	45.8888	-95.3736
+U.S. Post Office, Alexandria	b	45.885	-95.377
+Urjans Iverson House	b	45.4538	-95.2554
+Willmar Auditorium	b	45.1206	-95.0503
+Willmar Municipal Airport	s	45.1155	-95.0775
+Willmar Tribune Building	b	45.1208	-95.0477

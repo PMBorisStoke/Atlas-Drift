@@ -1,0 +1,377 @@
+Colony Steeple Building	B	41.2027	-90.1175
+LONESTAR	T	41.6073	-90.3288
+Rock Island Arsenal	D	41.5178	-90.5418
+Van Allen Store	B	41.8414	-90.1886
+Arsenal Courts Historic District	d	41.4976	-90.5919
+Bridge Avenue Historic District	d	41.5284	-90.5579
+Broadway Historic District	d	41.5028	-90.571
+Castle Terrace Historic District	d	41.8385	-90.2173
+Chippiannock Cemetery	d	41.4817	-90.5776
+Cody Road Historic District	d	41.604	-90.3443
+College Square Historic District	d	41.5324	-90.5758
+Columbia Avenue Historic District	d	41.547	-90.5782
+Cork Hill District	d	41.532	-90.5719
+Crescent Warehouse Historic District	d	41.5262	-90.5695
+Davenport Downtown Commercial Historic District	d	41.5231	-90.5774
+Davenport Motor Row and Industrial Historic District	d	41.5218	-90.5712
+Davenport Village	d	41.5307	-90.5448
+Downtown Aledo Historic District	d	41.2016	-90.7491
+Downtown Rock Island Historic District	d	41.5092	-90.5775
+East 14th Street Historic District	d	41.5341	-90.566
+Fairport Biological Station Historic District	d	41.4387	-90.8982
+Fulton Commercial Historic District	d	41.8683	-90.1657
+Gordon, Van Tine Company Historic District	d	41.525	-90.5633
+Grand Mound Town Hall and Waterworks Historic District	d	41.8239	-90.6495
+Hamburg Historic District	d	41.5273	-90.5819
+Helvig, Olson Farm Historic District	d	41.8041	-90.7015
+Keithsburg Historic District	d	41.1011	-90.9426
+Kvindherred Lutheran Church, School and Cemetery	d	41.8072	-90.7242
+Lock and Dam No. 13 Historic District	d	41.8995	-90.1511
+Lock and Dam No. 14 Historic District	d	41.6191	-90.3919
+Lock and Dam No. 15 Historic District	d	41.518	-90.5643
+Marycrest College Historic District	d	41.5306	-90.598
+McClellan Heights Historic Dictrict	d	41.5331	-90.5366
+Mercer County Fairgrounds	d	41.1921	-90.7646
+Moline Downtown Commercial Historic District	d	41.5071	-90.5152
+Oak Lane Historic District	d	41.5399	-90.5632
+Oakdale Cemetery Historic District	d	41.5453	-90.5476
+Prospect Park Historic District	d	41.5301	-90.5526
+Putnam, Parker Block	d	41.5237	-90.5751
+Riverview Terrace Historic District	d	41.5303	-90.5951
+Royal Neighbors of America National Home Historic District	d	41.5035	-90.6468
+St. Katherine's Historic District	d	41.5291	-90.5605
+United States Housing Corporation (U.S.H.C.) Historic District	d	41.4948	-90.5479
+Vander Veer Park Historic District	d	41.543	-90.5739
+West Third Street Historic District	d	41.5244	-90.5823
+Wilson Buildings	d	41.8429	-90.1892
+Abner Davison House	b	41.5279	-90.557
+Albert Kiene House	b	41.5276	-90.5934
+Alden Bryan House	b	41.5225	-90.6122
+Alexander Brownlie House	b	41.7008	-90.5849
+Alexis Opera House	b	41.0629	-90.5559
+Alice French House	b	41.5297	-90.5703
+Alvord I. Smith House	b	41.5225	-90.614
+Ambrose Hall	b	41.5389	-90.581
+American Commercial and Savings Bank	b	41.5222	-90.576
+American Telephone & Telegraph Co. Bldg.	b	41.5256	-90.5754
+Ames Creek Bridge	t	41.8503	-90.51
+Andover Chapter House	b	41.2942	-90.2922
+Ankeny Building	b	41.8428	-90.1886
+Anthony Burdick House	b	41.5285	-90.556
+Antoine LeClaire House	b	41.5271	-90.5651
+Argyle Flats	b	41.5277	-90.5745
+Arthur Ebeling House	b	41.5352	-90.5892
+Atkinson Hall	b	41.4477	-90.1564
+August F. Martzahn House	b	41.5222	-90.6133
+August and Margaretha Rehnstrom House	b	41.2951	-90.2924
+B. J. Palmer House	b	41.5294	-90.5748
+Ball-Waterman House	b	41.5363	-90.566
+Benjamin Nighswander House	b	41.5359	-90.561
+Best Building	b	41.5112	-90.5757
+Bethel AME Church	b	41.5308	-90.5783
+Bettendorf-Washington School	b	41.528	-90.5067
+Black Hawk Museum and Lodge	b	41.4643	-90.5728
+Black's Store	b	41.5571	-90.4144
+Blackhawk Hotel	b	41.5228	-90.5725
+Bonaventura Heinz House (second)	b	41.5249	-90.5904
+Brammer Grocery Store	b	41.5219	-90.6009
+Buchanan School	b	41.526	-90.6088
+Buffalo High School	b	41.4605	-90.7212
+Building at 1119-1121 W. Third Street	b	41.5222	-90.5899
+Building at 202 W. Third Street	b	41.5226	-90.576
+Building at 813-815 W. Second Street	b	41.5212	-90.5853
+Calvary Baptist Church/First Baptist Church	b	41.5343	-90.5722
+Central Fire Station	b	41.5231	-90.5798
+Central Office Building	b	41.5224	-90.5765
+Charles Grilk House	b	41.54	-90.5758
+Charles S. Simpson House	b	41.5353	-90.5663
+Charles Whitaker House	b	41.5323	-90.5525
+Cherry Bank	b	41.8745	-90.2078
+Chicago, Milwaukee, St. Paul and Pacific Freight House	b	41.5201	-90.5793
+City Hotel	b	41.8308	-90.8389
+City Market	b	41.5251	-90.5755
+Clarissa Cook Home for the Friendless	b	41.5171	-90.61
+Claus Untiedt House	b	41.5345	-90.5952
+Clifton	b	41.5303	-90.5971
+Clinton County Courthouse	b	41.8506	-90.1883
+Clinton High School and Public Library	b	41.8419	-90.1935
+Clinton Public Library	b	41.838	-90.1916
+Cody Homestead	b	41.7136	-90.4528
+Collins House	b	41.5495	-90.5575
+Commercial House	b	41.1056	-90.9474
+Community Building	b	41.676	-90.3405
+Connor House	b	41.505	-90.5722
+Cottage at 1514 and 1516 W. Second Street	b	41.5216	-90.5979
+Currier House	b	41.5337	-90.5644
+D. C. Eldridge House	b	41.5298	-90.5552
+D. Julius Gaspard House	b	41.5304	-90.5793
+Daniel T. Newcome Double House	b	41.5273	-90.5742
+Davenport Bag and Paper Company Building	b	41.5212	-90.571
+Davenport Bank and Trust	b	41.5225	-90.5759
+Davenport City Hall	b	41.5243	-90.5764
+Davenport Crematorium	b	41.5103	-90.6316
+Davenport Hose Station No. 3	b	41.5369	-90.5703
+Davenport Hotel	b	41.5233	-90.576
+Davenport Water Co. Pumping Station No. 2	b	41.5346	-90.5789
+Dawley House	b	41.5968	-90.3448
+Democrat Building	b	41.5213	-90.5793
+Denkmann-Hauberg House	b	41.4938	-90.5733
+Diedrich Busch House	b	41.5312	-90.5426
+Dillon Memorial	t	41.5201	-90.5757
+Dils-Downer House	b	41.5353	-90.5606
+Donahue Building	b	41.5226	-90.5749
+Dr. George McLelland Middleton House and Garage	b	41.5324	-90.5677
+Dr. Kuno Struck House	b	41.5307	-90.6005
+Dugan's Saloon	b	41.8062	-90.6491
+E. A. Shaw House	b	41.5315	-90.5568
+E. P. Adler House	b	41.5416	-90.576
+East Hill House and Carraige House	b	41.5434	-90.4672
+Edward C. Roberts House	b	41.5385	-90.5618
+Edward Edinger House	b	41.529	-90.5882
+Edward S. Barrows House	b	41.526	-90.5715
+Elizabeth Pohlmann House	b	41.5324	-90.5943
+F. H. Miller House	b	41.5354	-90.5738
+F. J. Raible House	b	41.5221	-90.5983
+F. Jacob Schmidt House	b	41.5243	-90.6108
+Farmers and Merchants Savings Bank	b	41.8242	-90.6473
+Ferdinand Ewert Building	b	41.5211	-90.5892
+Ficke Block	b	41.523	-90.5769
+Finley Guy Building	b	41.5384	-90.5705
+First Bible Missionary Church	b	41.5236	-90.6114
+First Church of Christ, Scientist	b	41.5365	-90.5653
+First Federal Savings and Loan Association Building	b	41.5221	-90.5753
+First National Bank	b	41.8413	-90.1894
+First National Bank Building	b	41.5212	-90.5757
+First National Bank of Davenport	b	41.5364	-90.5747
+First Presbyterian Church	b	41.5365	-90.5702
+Forest Grove School No. 5	b	41.5894	-90.434
+Forrest Block	b	41.5237	-90.5739
+Fort Armstrong Hotel	b	41.5094	-90.5731
+Fort Armstrong Theatre	b	41.5101	-90.5718
+Frank J. Von Ach House	b	41.5369	-90.564
+Frank Picklum House	b	41.5267	-90.594
+Fred B. Sharon House	b	41.5277	-90.567
+Fred Finch House	b	41.5275	-90.5754
+Frick's Tavern	b	41.5223	-90.5947
+Galva Opera House	b	41.1659	-90.0422
+Garfield Elementary School	b	41.487	-90.5149
+George B. Swan House	b	41.529	-90.5665
+George Copeland House	b	41.5298	-90.5562
+George Johnson House	b	41.8051	-90.7241
+George Klindt House	b	41.529	-90.5917
+George M. Curtis House	b	41.8413	-90.1945
+George, Jr. Tromley House	b	41.5988	-90.3447
+George, Sr. Tromley House	b	41.6062	-90.3445
+Germania-Miller/Standard Hotel	b	41.5216	-90.5837
+Gideon Ives House	b	41.1695	-90.9944
+Gustov C. Lerch House	b	41.5236	-90.6123
+Hauschild's Hall	b	41.5226	-90.5902
+Henry Berg Building	b	41.5228	-90.5768
+Henry County Courthouse	b	41.3042	-90.1968
+Henry Ebeling House	b	41.5254	-90.5995
+Henry Kahl House	b	41.5281	-90.5886
+Henry Klindt House	b	41.5287	-90.5913
+Henry Ockershausen House	b	41.5274	-90.5589
+Henry P. Fennern House	b	41.5237	-90.5937
+Henry Pahl House	b	41.5226	-90.607
+Henry Paustian House	b	41.5259	-90.5918
+Henry Pohlmann House	b	41.5331	-90.5908
+Henry and Elizabeth Guenther House	b	41.8332	-90.8432
+Hibernia Hall	b	41.5241	-90.5739
+Hiller Building	b	41.5229	-90.5833
+Hillside	b	41.5288	-90.5533
+Hoffman Building	b	41.5217	-90.5807
+Horace Anthony House	b	41.7804	-90.2593
+Horton-Suiter House	b	41.5979	-90.3452
+Hose Station No. 1	b	41.521	-90.5724
+Hose Station No. 6	b	41.5342	-90.592
+Hose Station No. 7	b	41.5237	-90.5941
+Hotel Mississippi, RKO Orpheum Theater	b	41.5228	-90.5739
+House at 1646 W. Second Street	b	41.5215	-90.6005
+House at 2123 W. Second Street	b	41.521	-90.6099
+House at 2212 W. River Drive	b	41.5096	-90.6072
+House at 318-332 Marquette Street	b	41.5228	-90.591
+House at 919 Oneida Street	b	41.5295	-90.5589
+Howes Building	b	41.8416	-90.1876
+I. Edward Templeton House	b	41.5334	-90.5725
+International Harvester Truck Sales and Service Station	b	41.521	-90.5819
+Iowa Mutual Insurance Company Home Office	b	41.8238	-90.5379
+Iowa Reform Building	b	41.5216	-90.5812
+Isaac Glaspell House	b	41.5263	-90.568
+Israel Hall House	b	41.5303	-90.5558
+J. C. Peters House	b	41.5325	-90.5932
+J. H. C. Petersen's Sons Store	b	41.5212	-90.5753
+J. Newton Conger House	b	41.0843	-90.2275
+J. W. Stewart House	b	41.5259	-90.5721
+Jacob Goering House	b	41.5275	-90.577
+Jacob Quickel House	b	41.5373	-90.564
+Jacob Raphael Building	b	41.5264	-90.5775
+Jacob Suiter House	b	41.5978	-90.346
+James Brown House	b	41.5365	-90.47
+James Cawley House	b	41.5341	-90.5556
+James E. Lindsay House	b	41.5294	-90.5562
+James Gamble House	b	41.5978	-90.3494
+James S. Thompson House	b	41.1764	-90.9966
+James Smith House	b	41.5373	-90.56
+Jenny Lind Chapel	b	41.2916	-90.2989
+Joachim Plambeck House	b	41.5335	-90.5949
+John C. Schricker House	b	41.5307	-90.5957
+John Deere House	b	41.5018	-90.5196
+John H. Suiter House	b	41.6135	-90.4536
+John Hoersch House	b	41.5274	-90.5877
+John Lippincott House	b	41.5226	-90.61
+John Littig House	b	41.5832	-90.5976
+John Lueschen House	b	41.5365	-90.5964
+John R. Boyle House	b	41.5259	-90.5695
+John Schricker House	b	41.4891	-90.652
+John Smith House	b	41.5973	-90.3484
+John W. Ballard House	b	41.5356	-90.5761
+Joseph F. Bettendorf House	b	41.5291	-90.5066
+Joseph Mallet House	b	41.5297	-90.569
+Joseph Motie House	b	41.5297	-90.5686
+Joseph S. McHarg House	b	41.4886	-90.6516
+Kahl Building	b	41.5227	-90.5781
+Kattenbracher House	b	41.5989	-90.3438
+Kimball-Stevenson House	b	41.526	-90.5733
+Koch Drug Store	b	41.5349	-90.5771
+Koenig Building	b	41.5212	-90.5823
+Kreinbring Phillips 66 Gas Station	b	41.8578	-90.9205
+Lambert Tevoet House	b	41.5212	-90.608
+LeClaire Hotel	b	41.5086	-90.5114
+Leon Bismark Beiderbecke House	b	41.5391	-90.5654
+Levi Willits House	b	41.1686	-90.9998
+Lincoln Hotel	b	41.8578	-90.9266
+Lincoln School	b	41.5271	-90.5704
+Linden Flats	b	41.522	-90.5797
+Littig Brothers/Mengel & Klindt/Eagle Brewery	b	41.5244	-90.5921
+Louis C. and Amelia L. Schmidt House	b	41.5341	-90.5598
+Louis Hebert House	b	41.5294	-90.5674
+Louis P. and Clara K. Best Residence and Auto House	b	41.5285	-90.5781
+Lucian Newhall House	b	41.5254	-90.5701
+M. V. Gannon House	b	41.5267	-90.5666
+Marie Clare Dessaint House	b	41.5698	-90.5872
+Martin House	b	41.8674	-90.162
+Max Petersen House	b	41.5307	-90.5993
+McBride-Hickey House	b	41.5271	-90.5696
+McCaffrey House	b	41.5989	-90.3438
+McKinley Elementary School	b	41.537	-90.5364
+McKinney House	b	41.5281	-90.5679
+McManus House	b	41.5242	-90.6136
+Meadly House	b	41.5282	-90.6026
+Meiser Drug Store	b	41.5222	-90.5898
+Mercer County Courthouse	b	41.1995	-90.7488
+Mercer County Jail	b	41.1993	-90.7497
+Miller Building	b	41.5273	-90.5775
+Moeszinger, Marquis Hardware Co.	b	41.8406	-90.1884
+Music Pavilion	t	41.3537	-90.3809
+Nebergall "Knoll Crest" Round Barn	b	41.5165	-90.7151
+Nicholas J. Kuhnen House	b	41.5275	-90.5728
+Nicholas Koester Building	b	41.5221	-90.5941
+Northwest Davenport Savings Bank	b	41.5355	-90.596
+Northwest Davenport Turner Society Hall	b	41.5359	-90.5965
+Old City Hall	b	41.5253	-90.5743
+Old Main, Augustana College	b	41.5043	-90.5495
+Old Mill House	b	41.6016	-90.3435
+Olof Johnson House	b	41.17	-90.0478
+Oscar C. Woods House	b	41.5379	-90.5647
+Oscar Nichols House	b	41.5305	-90.5663
+Outing Club	b	41.541	-90.5728
+Patrick F. McCarthy House	b	41.5295	-90.5919
+Peoples National Bank Building, Fries Building	b	41.511	-90.5752
+Peter Dierks House	b	41.8957	-90.2701
+Peter J. Paulsen House	b	41.5262	-90.5755
+Peters' Barber Shop	b	41.5226	-90.5938
+Philip Worley House	b	41.5242	-90.574
+Pierce School No. 13	b	41.5288	-90.5913
+Pine Creek Gristmill	b	41.4677	-90.8679
+Pine Mill Bridge	t	41.4766	-90.8825
+Pine Mills German Methodist Episcopal Church	b	41.4805	-90.8809
+Potter House	b	41.505	-90.5738
+Potter-Williams House	b	41.5266	-90.5687
+Price, Hiram/Henry Vollmer House	b	41.5276	-90.5736
+Prien Building	b	41.5215	-90.5807
+Rambo House	b	41.6016	-90.344
+Ranzow-Sander House	b	41.5226	-90.6104
+Regina Coeli Monastery	b	41.5309	-90.5125
+Renwick Building	b	41.5233	-90.5744
+Renwick House	b	41.5343	-90.5746
+Richard Benton House	b	41.5225	-90.6125
+Richard Schebler House	b	41.5265	-90.5913
+Robert Henne House	b	41.5222	-90.596
+Robert Wagner House	b	41.5022	-90.5681
+Rock Island Lines Passenger Station	b	41.5082	-90.5558
+Rock Island National Cemetery	s	41.5136	-90.525
+Roslyn Flats	b	41.5278	-90.5723
+Roswell Spencer House	b	41.5697	-90.4235
+Rowhouses at 702-712 Kirkwood Boulevard	b	41.5364	-90.5645
+Rudolph H. Sitz Building	b	41.5225	-90.6115
+Sacred Heart Roman Catholic Cathedral Complex	b	41.5305	-90.5688
+Saengerfest Halle	b	41.5236	-90.588
+Saint Boniface Church	b	41.8746	-90.1806
+Saint Irenaeus Church	b	41.8784	-90.177
+Sala Apartment Building	b	41.509	-90.5734
+Samuel Van Sant House	b	41.6001	-90.3438
+Samuel, Jr. Hoffman House	b	41.5226	-90.6098
+Schmidt Block	b	41.5224	-90.5736
+School Number 6	b	41.5361	-90.5946
+Schroeder Bros, Meat Market	b	41.5226	-90.6108
+Scott County Jail	b	41.5245	-90.5793
+Severin Miller House	b	41.5257	-90.6107
+Sharon Methodist Episcopal Church	b	41.9954	-90.8551
+Sherrard Banking Company	b	41.319	-90.5058
+Shields Woolen Mill	b	41.5271	-90.5566
+Siemer House	b	41.5226	-90.5827
+Skelly Service Station	b	41.504	-90.5255
+Smith, Henry H./J.H. Murphy House	b	41.5261	-90.5677
+South Side School	b	41.4513	-90.1592
+St. Anthony's Roman Catholic Church Complex	b	41.5261	-90.5752
+St. John's Methodist Episcopal Church	b	41.5338	-90.5738
+St. Joseph's Catholic Church	b	41.5259	-90.5902
+St. Luke's Hospital	b	41.5279	-90.5752
+St. Mary's Academy	b	41.5279	-90.594
+St. Mary's Roman Catholic Church Complex	b	41.5253	-90.5944
+St. Paul's English Lutheran Church	b	41.5341	-90.576
+St. Paul's Episcopal Church and Parish Hall	b	41.5985	-90.9128
+Stauduhar House	b	41.4953	-90.5709
+Stone House	b	41.6063	-90.3451
+Stone School	b	41.6119	-90.3987
+Swedish Baptist Church	b	41.5266	-90.5644
+Taylor School	b	41.5348	-90.5862
+The Linograph Company Building	b	41.5282	-90.5791
+The Priester Building	b	41.5261	-90.5731
+Theodore Eldridge House	b	41.5303	-90.5547
+Theodore Jansen House	b	41.5295	-90.5894
+Thomas C. Wilkinson House	b	41.5205	-90.6199
+Thomas Murray House	b	41.5364	-90.5656
+Trinity Episcopal Cathedral	b	41.5313	-90.5747
+Union Electric Telephone & Telegraph	b	41.5259	-90.5775
+Union Savings Bank and Trust	b	41.5223	-90.5738
+Union Station and Burlington Freight House	b	41.5208	-90.5775
+United States Post Office and Court House	b	41.525	-90.5722
+Verdurette	b	41.1661	-90.9621
+W. D. Petersen Memorial Music Pavillion	t	41.5188	-90.5796
+W. S. Cameron House	b	41.5359	-90.5659
+WOC Broadcasting Center	b	41.5287	-90.5737
+Walker Adams House	b	41.5303	-90.5562
+Walsh Flats/Langworth Building	b	41.5239	-90.5783
+Walter-Gimble House	b	41.5259	-90.5922
+Warner Apartment Building	b	41.5261	-90.569
+Washington Flats	b	41.5344	-90.596
+Washington Gardens	b	41.5324	-90.5918
+Washington Junior High School and Jefferson Grade School	b	41.8438	-90.203
+Werthman Grocery	b	41.5267	-90.5945
+West Water Tower and Ground Storage Tank	t	41.3535	-90.3821
+Westphal-Schmidt House	b	41.5167	-90.71
+Weyerhaeuser House	b	41.5013	-90.5553
+Willam Radcliff House	b	41.5293	-90.5567
+William Claussen House	b	41.521	-90.6113
+William G. Smith House	b	41.5304	-90.5584
+William Gabbert House	b	41.5322	-90.5615
+William Holbrook House	b	41.5363	-90.5634
+William Suiter House	b	41.5978	-90.346
+William T. Goodrich House	b	41.5349	-90.5584
+William V. Carr House	b	41.5222	-90.5978
+Wilson District #7 School	b	41.959	-90.5683
+Wolters Filling Station	b	41.5324	-90.5961
+Wupperman Block/I.O.O.F. Hall	b	41.5251	-90.5743
+Zoeller Bros-Independent Malting Co.	b	41.5221	-90.6033

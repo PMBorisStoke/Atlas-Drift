@@ -1,0 +1,228 @@
+Allen County Courthouse	B	41.0798	-85.1393
+Auburn Cord Duesenberg Automobile Facility	B	41.3557	-85.0572
+Chief Jean-Baptiste de Richardville House	B	41.0314	-85.1645
+Albion Courthouse Square Historic District	d	41.3985	-85.4257
+Angola Commercial Historic District	d	41.6372	-85.0002
+Beardsley Avenue Historic District	d	41.6925	-85.9742
+Beechwood Historic District	d	41.0622	-85.1462
+Brookview, Irvington Park Historic District	d	41.1335	-85.1389
+Capri Drive-In Theater	d	41.9344	-85.0607
+Coldwater Downtown Historic District	d	41.9412	-85.0039
+Columbia City Historic District	d	41.1594	-85.4894
+Constantine Historic Commercial District	d	41.842	-85.6688
+Cromwell Historic District	d	41.4024	-85.6149
+Downtown Auburn Historic District	d	41.3672	-85.0789
+Downtown Three Rivers Commercial Historic District	d	41.9455	-85.634
+Driving Park-Seven States Historic District	d	41.0973	-85.1199
+Dutch Ridge Historic District	d	41.2512	-85.0967
+Elcona Country Club	d	41.6716	-85.8584
+Elkhart Downtown Commercial Historic District	d	41.6852	-85.9717
+Forest Park Boulevard Historic District	d	41.1021	-85.117
+Fort Wayne Park and Boulevard System Historic District	d	41.0782	-85.129
+Foster Park Neighborhood Historic District	d	41.0506	-85.1556
+Fox Lake	d	41.6214	-85.0212
+Garrett Historic District	d	41.3468	-85.1348
+General Electric Fort Wayne Electric Works Historic District	d	41.0707	-85.1505
+Goshen Historic Distriict	d	41.583	-85.8332
+Harrison Hill Historic District	d	41.0475	-85.1408
+Illsley Place, West Rudisill Historic District	d	41.0522	-85.154
+Indian Village Historic District	d	41.052	-85.169
+Irishtown Commercial Historic District	d	41.0674	-85.1455
+Joseph J. Rohrer Farm	d	41.5447	-85.9325
+Kendallville Downtown Historic District	d	41.4434	-85.2651
+Kensington Boulevard Historic District	d	41.0914	-85.1139
+Kirkwood Park Historic District	d	41.1099	-85.1075
+Kneipp Springs Historic District	d	41.5048	-85.3746
+Lafayette Place Historic District	d	41.0434	-85.1341
+Lakeside Historic District	d	41.0876	-85.126
+Leesburg Historic District	d	41.332	-85.8496
+Ligonier Historic District	d	41.4641	-85.5884
+Maple Place Historic District	d	41.0616	-85.1541
+Marshall Street Historic District	d	41.9466	-85.0015
+Morehous Residential Historic District	d	41.6712	-85.9635
+Nappaness Eastside Historic District	d	41.4448	-85.9972
+North Anthony Boulevard Historic District	d	41.0985	-85.1152
+Oakdale Historic District	d	41.0523	-85.1463
+Pennsylvania Produce Terminal Historic District - Fort Wayne	d	41.0731	-85.1322
+Pierceton Historic District	d	41.2	-85.7054
+Pokagon State Park	d	41.7192	-85.0212
+Shawnee Place Historic District	d	41.0575	-85.1424
+Silver Lake Historic District	d	41.072	-85.8924
+Smith Field	d	41.144	-85.1514
+South Monroe Street Historic District	d	41.9369	-85.0038
+South Wayne Historic District	d	41.0567	-85.1493
+South Whitley Historic District	d	41.086	-85.6284
+Southwood Park Historic District	d	41.0468	-85.1496
+St. Peter's Square	d	41.0658	-85.1295
+St. Vincent Villa Historic District	d	41.0933	-85.1432
+Star Milling and Electric Company Historic District	d	41.7488	-85.4377
+State Street, Division Street Historic District	d	41.6832	-85.9657
+The Landing Historic District	d	41.0814	-85.1412
+Vermilyea Inn Historic District	d	41.0127	-85.3205
+Warsaw Courthouse Square Historic District	d	41.2385	-85.8572
+Warsaw Courthouse Square Historic District	d	41.2387	-85.8568
+West End Historic District	d	41.0762	-85.1478
+West Pearl Street Historic District	d	41.9406	-85.0087
+Wildwood Park Historic District	d	41.0743	-85.184
+Williams, Woodland Park Historic District	d	41.0629	-85.1408
+Winona Lake Historic District	d	41.2284	-85.8208
+Ahavas Shalom Reform Temple	b	41.4616	-85.5888
+Albert R. Beardsley House	b	41.6934	-85.9733
+Alexander Taylor Rankin House	b	41.0814	-85.1348
+Art Gallery Building	b	41.8415	-85.669
+Arthur Miller House	b	41.4426	-85.9993
+Arthur Silliman House	b	41.9436	-85.632
+Auburn Community Mausoleum	b	41.3579	-85.049
+Becker House	b	41.0671	-85.1438
+Benedict Doll House	b	41.9357	-85.0282
+Bickel,Emmanuel C., House	b	41.6889	-85.9841
+Blackstone Building	b	41.0728	-85.1335
+Bloomfield Township Graded School	b	41.6412	-85.3678
+Blue Bell Inc., Factory Building	b	41.1541	-85.4849
+Bonneyville Mills	b	41.7194	-85.7648
+Breechbill-Davidson House	b	41.3671	-85.1558
+Brethren in Christ Church	b	41.3699	-85.1549
+Bridge Street Bridge	t	41.677	-85.9911
+Brimfield School No. 2	b	41.4572	-85.3982
+Bristol, Washington Township School	b	41.7217	-85.8324
+Calvary United Brethren-Turner Chapel AME Church	b	41.0776	-85.1263
+Cathedral of the Immaculate Conception	b	41.0758	-85.1378
+Charles Gerard Conn Mansion	b	41.6853	-85.9865
+Charles Lehmback Farmstead	b	41.3433	-85.1169
+Chinworth Bridge	t	41.2471	-85.9106
+Christian G. Strunz House	b	41.0802	-85.1353
+Coca-Cola Bottling Plant	b	41.0608	-85.116
+Collins School	b	41.7459	-85.063
+Colman-Doctor Farm	b	41.0029	-85.062
+Combination Shelter	b	41.7099	-85.0349
+Cornish Griffin Round Barn	b	41.6109	-85.0378
+Cyrus and Jennie Cline House	b	41.6353	-85.0023
+DIXIE (sternwheeler)	t	41.3231	-85.6931
+Dekalb County Home and Barn	b	41.3806	-85.083
+Dierdorff Farmstead	b	41.5618	-85.8051
+Dr. Christopher Souder House	b	41.1781	-85.6274
+Dr. Havilah Beardsley House	b	41.6937	-85.9777
+East Fort Wayne Street Historic District	b	41.2404	-85.8507
+Eckhart Public Library and Park	b	41.3639	-85.0576
+Edward Kelham House	b	41.352	-85.1889
+Elkhart County Courthouse	b	41.5872	-85.8354
+Embassy Theater and Indiana Hotel	b	41.0757	-85.1399
+Engine House No. 3	b	41.0772	-85.1417
+Ezra E. and Florence (Holmes) Beardsley House	b	41.8649	-85.2468
+Fairfield Manor	b	41.064	-85.1448
+Farrand Hall	b	41.9483	-85.3426
+Fawn River State Fish Hatchery	s	41.7428	-85.1717
+First Presbyterian Church	b	41.9423	-85.0002
+Fisher West Farm	b	41.2518	-85.1537
+Fort Wayne City Hall	b	41.0794	-85.1362
+Fort Wayne Performing Arts Theatre	b	41.0815	-85.1368
+Fort Wayne Printing Company Building	b	41.0774	-85.1398
+Fort Wayne Street Bridge	t	41.5933	-85.8487
+Frank and Katharine Coppes House	b	41.443	-85.9985
+Garrett Community Mausoleum	b	41.3451	-85.144
+Gene Stratton Porter Cabin	b	41.4811	-85.3484
+George and Margaret Wolcott House	b	41.5297	-85.3655
+Goshen Carnegie Public Library	b	41.585	-85.8328
+Gov. John S. Barry House	b	41.8457	-85.6721
+Green Block	b	41.6863	-85.9722
+Gump House	b	41.3661	-85.1898
+H. & A. Selmer Inc. Factory	b	41.6976	-85.9771
+Hall Farm	b	41.3201	-85.9197
+Harry A. Keplinger House	b	41.0643	-85.1403
+Henry Peters House	b	41.3518	-85.1197
+Henry Shull Farmhouse Inn	b	41.3267	-85.0896
+Horney Robinson House	b	41.0053	-85.2372
+Hugh McCulloch House	b	41.0808	-85.1472
+Iddings, Gilbert, Leader, Anderson Block	b	41.4444	-85.2662
+J.H. Haag House	b	41.3295	-85.1354
+Jacob Straus House	b	41.4641	-85.5895
+John Badlam Howe Mansion	b	41.7245	-85.4243
+John Brown Stone Warehouse	b	41.0824	-85.1398
+John Claus Peters House	b	41.0768	-85.1509
+John H. Bass Mansion	b	41.0876	-85.176
+John H. and Mary Abercrombie House	b	41.1064	-85.1284
+John Pound Store	b	41.3203	-85.7874
+John Wilderson House	b	41.3345	-85.1367
+Johnny Appleseed Memorial Park	s	41.1125	-85.123
+Joseph Bowman Farmhouse	b	41.3813	-85.0985
+Joseph and Sarah Puterbaugh Farm	b	41.6362	-85.9658
+Journal-Gazette Building	b	41.0804	-85.1379
+Justin Zimmer House	b	41.2385	-85.8214
+Keyser Township School 8	b	41.3518	-85.1174
+Kosciusko County Jail	b	41.2388	-85.8556
+Kresge, Groth Building	b	41.078	-85.1394
+La Grange County Courthouse	b	41.6445	-85.4186
+Lanphere, Pratt House	b	41.9378	-85.0021
+Lentz House (Hotel Sheller)	b	41.0005	-85.7689
+Lerner Theatre	b	41.6839	-85.9716
+Leverett A. and Amanda (Hampson) Clapp House	b	41.9239	-85.5294
+Lime Lake - Lake Gage Channel and Bridge	s	41.7089	-85.1146
+Lindenwood Cemetery	s	41.0809	-85.1748
+Little Crow Milling Company Factory	b	41.2368	-85.8525
+Log Cabin Inn Tourist Camp	b	41.5052	-85.7544
+Louis Mohr Block	b	41.078	-85.1399
+Luckey Hospital	b	41.3355	-85.4945
+M-86, Prarie River Bridge	t	41.9189	-85.4817
+Marantette Bridge	t	41.999	-85.4584
+Maria and Franklin Wiltrout Polygonal Barn	b	41.4676	-85.1838
+Mark L. and Harriet E. Monteith House	b	41.6947	-85.9634
+Martin, Jr. Blume Farm	b	41.1646	-85.0507
+Mason District Number 5 Schoolhouse	b	41.776	-85.8977
+Masonic Temple	b	41.0776	-85.1487
+McColloch, Weatherhogg Double House	b	41.0817	-85.1352
+Mead Ninde Farnsworth House	b	41.0985	-85.1302
+Menno Yoder Polygonal Barn	b	41.6751	-85.5965
+Morse, Scoville House	b	41.837	-85.6648
+Mountz House	b	41.3482	-85.1303
+Nettleton-Cond House	b	41.8405	-85.6683
+Noble County Courthouse	b	41.3959	-85.4245
+Noble County Sheriff's House and Jail	b	41.3956	-85.4261
+Noftzger-Adams House	b	41.0015	-85.7698
+Nottawa Stone School	b	41.9196	-85.4404
+Old US Government Land Office Building	b	41.7978	-85.6441
+Olde Store (John O'Ferrell Store)	b	41.6857	-85.2795
+Orin Clark House	b	41.3509	-85.1762
+Pennslyvania Railroad Station	b	41.0723	-85.1404
+Pleasant Lake Depot	b	41.5746	-85.018
+Pryor's Country Place	b	41.623	-85.019
+Rakestraw House	b	41.3698	-85.0983
+Randall Building	b	41.081	-85.1424
+Richard and Susan Pletcher House	b	41.4515	-85.9995
+Robert M. Feustel House	b	41.0649	-85.1903
+Robert Orr Polygonal Barn	b	41.2619	-85.7032
+Saint Joseph's Nurses Home	b	41.0775	-85.1495
+Saint Paul's Evangelical Lutheran Church	b	41.0755	-85.1357
+Samuel Bevier House	b	41.3369	-85.1374
+Samuel P. Williams House	b	41.7221	-85.4185
+Schmitz Block	b	41.0775	-85.1392
+Solomon Fowler Mansion	b	41.7187	-85.8301
+South Milford I.O.O.F. Hall	b	41.5338	-85.2715
+St. James Memorial Chapel	b	41.7244	-85.4248
+St. John of the Cross Episcopal Church, Rectory and Cemetery	b	41.7213	-85.8111
+St. John's Lutheran Church	b	41.5807	-85.9055
+St. Joseph County Courthouse	b	41.9228	-85.528
+Stanley School, District No. 2	b	41.338	-85.3658
+Stone's Trace	b	41.4264	-85.5862
+Thomas R. Marshall House	b	41.1594	-85.4889
+Thomas R. Marshall School	b	41.0053	-85.7625
+Thomas W. Swinney House	b	41.0734	-85.1575
+Tibbits Opera House	b	41.9406	-85.0042
+Trinity Episcopal Church	b	41.0777	-85.1479
+US 12 St. Joseph River Bridge	t	41.8	-85.7569
+US Post Office and Courthouse	b	41.0739	-85.1407
+US-12, Coldwater River Bridge	t	41.9446	-85.0311
+Violett, Martin House and Gardens	s	41.5513	-85.8278
+Wabash Railroad Depot	b	41.0718	-85.0221
+Wahbememe Burial Site and Monument	s	41.7976	-85.663
+Warner House-Warner Schoolhouse	b	41.3271	-85.6963
+Warsaw Cut Glass Company	b	41.2334	-85.8524
+Waterloo Community Mausoleum	b	41.4374	-85.0229
+Wells Street Bridge	t	41.0869	-85.1408
+Whitley County Courthouse	b	41.1564	-85.4891
+William C. and Clara Hagerman House	b	41.0953	-85.1156
+William Cornell Homestead	b	41.2789	-85.0912
+William Fountain House	b	41.3662	-85.1773
+William N. Violett House	b	41.5445	-85.8279
+William S. Edsall House	b	41.0796	-85.1439
+William and Helen Koerting House	b	41.6971	-85.9372
+Young Women's Christian Association	b	41.6863	-85.9739

@@ -1,0 +1,31 @@
+Glen Saint Mary Nurseries Company	d	30.2552	-82.1774
+Goodbread, Black Farm Historic District	d	30.3178	-82.6506
+Lake City Historic Commercial District	d	30.1933	-82.6372
+Lake Isabella Historic Residential District	d	30.1873	-82.6335
+White Springs Historic District	d	30.3352	-82.7624
+Bishop B. Blackwell House	b	30.2941	-82.9862
+Burnsed Blockhouse	b	30.4352	-82.2124
+Charlton County Courthouse	b	30.8318	-82.005
+Columbia County High School	b	30.1891	-82.6406
+Dr. Price House	b	30.2913	-82.9785
+Falling Creek Methodist Church and Cemetery	b	30.2592	-82.6643
+Floyds Island Hammock	b	30.8583	-82.2647
+George Allison House	b	30.3004	-82.9885
+Horace Duncan House	b	30.1889	-82.6388
+Hotel Blanche	b	30.191	-82.6376
+Hull-Hawkins House	b	30.2033	-82.9184
+James W. Townsend House	b	30.0208	-82.3419
+John A. King House	b	30.0223	-82.3369
+John M. Hopkins Cabin	b	30.7389	-82.1278
+Johns House	b	30.3332	-82.7482
+Lake Butler Woman's Club	b	30.0255	-82.3372
+Old Baker County Courthouse	b	30.2802	-82.1221
+Old Hamilton County Jail	b	30.5212	-82.9461
+Old Live Oak City Hall	b	30.2976	-82.9832
+Olustee Battlefield	s	30.213	-82.389
+Suwannee County Courthouse	b	30.2956	-82.9851
+T. G. Henderson House	b	30.1877	-82.6371
+Townsend Building	b	30.0228	-82.3423
+Union Depot and Atlantic Coast Line Freight Station	b	30.2972	-82.9834
+United Methodist Church	b	30.515	-82.9475
+William, Sr. Mizell House	b	30.8339	-82.008

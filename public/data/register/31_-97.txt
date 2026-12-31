@@ -1,0 +1,15 @@
+Liberty Square Apartments	d	31.5289	-96.5366
+Liberty Village Apartments	d	31.5175	-96.5387
+Booker T. Washington Emancipation Proclamation Park	s	31.6554	-96.5996
+Coleman, Cole House	b	31.9375	-96.8418
+D. D. Eastham House	b	31.943	-96.8572
+Falls County Courthouse	b	31.3069	-96.8984
+Franklin Carnegie Library	b	31.0291	-96.4843
+G. H. Alderman House	b	31.9432	-96.858
+House at 1301 East Marvin	b	31.9377	-96.8412
+House at 816 West Water	b	31.9408	-96.8648
+Joseph E. Johnston Confederate Reunion Grounds	s	31.6339	-96.5611
+Robertson County Courthouse and Jail	b	31.027	-96.4873
+Texas Hall, Old Trinity University	b	31.7441	-96.5456
+Trinity and Brazos Valley Railroad Depot and Office Building	b	31.6257	-96.2854
+W. B. Forrest House	b	31.9413	-96.8614

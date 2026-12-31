@@ -1,0 +1,62 @@
+Foster Auditorium, The University of Alabama	B	33.2077	-87.5439
+Moundville	S	33.0065	-87.6313
+Audubon Place Historic District	d	33.2109	-87.559
+Boshell's Mill	d	33.8548	-87.4475
+Caplewood Drive Historic District	d	33.2133	-87.5563
+Downtown Tuscaloosa Historic District	d	33.2103	-87.567
+Downtown Tuscaloosa Historic District	d	33.2102	-87.5674
+Downtown Tuscaloosa Historic District	d	33.2072	-87.5693
+Druid City Historic District	d	33.2107	-87.5599
+Druid City Historic District	d	33.2093	-87.5612
+East Northport Historic District	d	33.2263	-87.5718
+Fayette County Courthouse District	d	33.6848	-87.831
+Fayette County Courthouse Historic District	d	33.6832	-87.8301
+Gorgas-Manly Historic District	d	33.2127	-87.5462
+Jasper Downtown Historic District	d	33.8324	-87.2798
+Northport Historic District	d	33.2225	-87.5801
+Northport Historic District	d	33.22	-87.5806
+Pinehurst Historic District	d	33.2136	-87.5578
+Queen City Pool and Pool House	d	33.215	-87.5634
+Sarah Amanda Trott McKinney House	d	33.0161	-87.0048
+Tuscaloosa Veterans Administration Hospital Historic District	d	33.1902	-87.4856
+Alabama Insane Hospital	b	33.2171	-87.5388
+Bama Theatre-City Hall Building	b	33.2085	-87.5682
+Bankhead House	b	33.8372	-87.2831
+Battle-Friedman House	b	33.2045	-87.5664
+Blocton Italian Catholic Cemetery	s	33.1129	-87.1136
+Byler Road	s	33.3883	-87.5978
+Carson Place	b	33.2054	-87.5835
+City National Bank	b	33.2099	-87.567
+Collier-Overby House	b	33.207	-87.5622
+Edward Rose House	b	33.6883	-87.8339
+First African Baptist Church	b	33.2049	-87.5701
+First United Methodist Church	b	33.8335	-87.2779
+Fitch House	b	33.2056	-87.5804
+Five Mile Creek Bridge	t	33.352	-87.0219
+Foster Home/Sylvan Plantation	b	33.0806	-87.7025
+Gilchrist House	b	33.6344	-87.3564
+Guild-Verner House	b	33.2119	-87.5621
+James Shirley House	b	33.2196	-87.5791
+Jemison School, Drish House	b	33.1975	-87.5619
+Jemison-Vandegraaff House	b	33.2029	-87.565
+John Clifford Grimsley House	b	33.6971	-87.8258
+Kennedy-Foster House	b	33.1958	-87.5636
+Margaret Quayle Lustron House	b	33.1998	-87.5482
+Murphy, Collins House	b	33.2042	-87.5693
+Old Jail	b	33.3212	-87.9041
+Old Observatory	b	33.2111	-87.5493
+Old Tuscaloosa County Jail	b	33.207	-87.5734
+President's Mansion	b	33.2088	-87.5464
+Robert Jemison Servants' House	b	33.2024	-87.5639
+Sadler House	b	33.3152	-87.0145
+Samuel Johnson House	b	33.2771	-87.7416
+Searcy House	b	33.2064	-87.5665
+Searcy House	b	33.213	-87.5784
+Sheppard Library	b	33.2002	-87.5847
+Stephenson House	b	33.715	-87.3877
+Tannehill Furnace	s	33.2488	-87.0733
+The Alabama Book Store	b	33.2105	-87.5523
+Walker County Hospital	b	33.8404	-87.2832
+Wheeler House	b	33.2065	-87.5716
+William Brockman Bankhead House	b	33.8454	-87.2848
+Wilson-Clements House	b	33.2287	-87.5779

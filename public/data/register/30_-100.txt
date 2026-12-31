@@ -1,0 +1,14 @@
+Mason Historic District	d	30.7414	-99.2333
+Mason Historic District	d	30.7503	-99.2246
+Brambletye	b	30.5643	-99.8561
+Capt. Charles Schreiner Mansion	b	30.0462	-99.1399
+Guthrie Building	b	30.0462	-99.1394
+Heinrich and Fredericka Hasse House	b	30.7395	-99.1216
+Masonic Building	b	30.0457	-99.1399
+Menard County Courthouse	b	30.9152	-99.7838
+Morris Ranch Schoolhouse	b	30.2189	-99.0158
+Reynolds-Seaquist House	b	30.7526	-99.2328
+State Highway 27 Bridge at Johnson Fork	t	30.4259	-99.679
+State Highway 27 Bridge at the South Llano River	t	30.488	-99.7627
+State Highway 9 Bridge at the Llano River	t	30.6612	-99.1097
+Tulahteka	b	30.0375	-99.1457

@@ -1,0 +1,16 @@
+Aztec Main Street Historic District	d	36.8221	-107.9991
+Aztec Ruins National Monument	d	36.8358	-107.9981
+Church Avenue-Lovers Lane Historic Ditrict	d	36.8237	-107.9955
+Jicarilla Apache Historic District	d	36.9344	-107.0003
+American Hotel	b	36.8187	-107.9992
+Austin-McDonald House	b	36.8259	-107.9913
+Aztec Motor Company Building	b	36.8189	-107.9998
+Building at 500 White Avenue	b	36.8263	-107.9925
+D. C. Ball House	b	36.8241	-107.989
+Daws-Keys House	b	36.8257	-107.9961
+Denver and Rio Grande Western Railway Depot	b	36.8241	-107.9902
+H. D. Abrams House	b	36.8253	-107.9967
+Harvey McCoy House	b	36.8291	-107.9943
+Lower Animas Ditch	t	36.8521	-107.9793
+McCoy-Maddox House	b	36.8293	-107.9898
+McGee House	b	36.8311	-107.9896

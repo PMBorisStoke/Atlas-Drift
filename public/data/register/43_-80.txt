@@ -1,0 +1,45 @@
+Adams Power Plant Transformer House	B	43.0821	-79.0426
+Niagara Reservation	S	43.0848	-79.0642
+North Redoubt	B	43.2622	-79.0616
+Buildings at Niagara and Seventh Streets	d	43.0888	-79.0544
+Chilton Avenue-Orchard Parkway Historic District	d	43.1025	-79.0544
+Deveaux School Historic District	d	43.12	-79.0598
+Main Street Historic District	d	43.1076	-79.0535
+Niagara Power Project Historic District	d	43.1187	-79.0113
+Park Place Historic District	d	43.0972	-79.0587
+Parkside Candy Shoppe and Factory	d	43.0915	-79.0552
+Sacred Heart Roman Catholic Church Complex	d	43.1059	-79.0486
+Buildings on Niagara Street at Fourth Street	b	43.0887	-79.0586
+First Presbyterian Church	b	43.0887	-79.0611
+First Presbyterian Church of Lewiston and Lewiston Village Cemetery	b	43.1709	-79.0413
+First Presbyterian Manse	b	43.0851	-79.0597
+First Unitarian Universalist Church of Niagara	b	43.0955	-79.0564
+Former Niagara Falls High School	b	43.0934	-79.0353
+Fort Niagara Light	b	43.2616	-79.0606
+Frontier House	b	43.1731	-79.0428
+Hall Apartments	b	43.0921	-79.0597
+Hazard H. Sheldon House	b	43.0938	-79.0576
+Holley-Rankine House	b	43.0815	-79.0553
+Holy Trinity Roman Catholic Church Complex	b	43.0884	-79.0438
+James G. Marshall House	b	43.0978	-79.0694
+Jefferson Apartment Building	b	43.0861	-79.059
+John Carter Farmstead	b	43.2643	-79.046
+Mount St. Mary's Hospital	b	43.0915	-79.0552
+Niagara Falls Armory	b	43.0977	-79.0537
+Niagara Falls City Hall	b	43.0959	-79.0551
+Niagara Falls Public Library	b	43.0989	-79.0542
+Niagara Falls School District Administration Building	b	43.0927	-79.0553
+Oakwood Cemetery	s	43.0968	-79.0467
+Schoellkopf Hall	b	43.12	-79.0589
+Schoellkopf Power Station No. 3 Site	s	43.0945	-79.0633
+Seippel Bakery and Richard Apartments	b	43.0916	-79.0591
+South Junior High School	b	43.0924	-79.046
+St. John's Episcopal Church	b	43.2538	-79.0499
+St. Mary's Nurses' Residence	b	43.093	-79.0555
+Tatler Club	b	43.0816	-79.0578
+The Niagara	b	43.0867	-79.0611
+The Sagamore Apartments and Shops	b	43.0917	-79.0598
+U.S. Customhouse	b	43.1097	-79.0556
+US Post Office, Niagara Falls Main	b	43.0929	-79.0567
+United Office Building	b	43.0872	-79.0622
+Whitney Mansion	b	43.0818	-79.0584

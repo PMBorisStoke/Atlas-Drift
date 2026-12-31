@@ -1,0 +1,33 @@
+Globe Downtown Historic District	d	33.3954	-110.7859
+Rillito Race Track Historic District	d	33.1935	-110.9562
+Besh-Ba-Gowah	s	33.382	-110.7728
+Black River Bridge	t	33.7128	-110.2118
+Bullion Plaza School	b	33.3956	-110.88
+Coolidge Dam	t	33.1743	-110.528
+Cordova Avenue Bridge	t	33.3955	-110.8761
+Dominion Hotel	b	33.395	-110.7871
+Elks Building	b	33.3965	-110.7773
+Erskine P. Caldwell House	b	33.2119	-110.9422
+Gabel House	b	33.2052	-110.9352
+Gila County Courthouse	b	33.3961	-110.787
+Gila Pueblo	b	33.3648	-110.7676
+Gila Valley Bank and Trust Building	b	33.3964	-110.7768
+Globe Mine Rescue Station	b	33.4096	-110.795
+Holy Angels Church	b	33.3948	-110.7863
+Inspiration Avenue Bridge	t	33.3961	-110.8755
+International House	b	33.4	-110.7897
+Kelvin Bridge	t	33.1029	-110.9746
+Keystone Avenue Bridge	t	33.3966	-110.8749
+La Santa Cruz de Globe	s	33.3908	-110.7839
+Miami Avenue Bridge	t	33.3881	-110.8742
+Miami Community Church	b	33.3994	-110.8682
+Mineral Creek Bridge	t	33.1222	-110.9762
+Our Lady of the Blessed Sacrament Church	b	33.3981	-110.8745
+Pinal Ranger Station	b	33.3778	-110.7709
+Reppy Avenue Bridge	t	33.395	-110.8768
+Salt River Bridge	t	33.6193	-110.9215
+Salt River Canyon Bridge	t	33.7888	-110.5146
+Soderman Building	b	33.3988	-110.8724
+St. John's Episcopal Church	b	33.3964	-110.7861
+The Eleven Arches	b	33.2064	-110.918
+US Post Office and Courthouse, Globe Main	b	33.3869	-110.7856

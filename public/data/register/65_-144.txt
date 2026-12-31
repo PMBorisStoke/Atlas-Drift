@@ -1,0 +1,5 @@
+Coal Creek Historic Mining District	d	65.3122	-143.1816
+Ed Beiderman Fish Camp	b	65.3659	-143.3027
+Frank Slaven Roadhouse	b	65.3441	-143.1288
+George McGregor Cabin	b	65.3509	-143.1291
+Woodchopper Roadhouse	t	65.3491	-143.3013

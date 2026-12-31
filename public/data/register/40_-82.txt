@@ -1,0 +1,227 @@
+Pennsylvania Railroad Depot And Baggage Room	B	40.3921	-81.3321
+S Bridge, National Road	T	40.0453	-81.3741
+William McKinley Tomb	B	40.8064	-81.3921
+Zoar Historic District	D	40.6116	-81.4255
+Alliance Clay Product Company	d	40.9042	-81.0833
+Ault, Weygandt Farm	d	40.878	-81.7094
+Belmont Historic District	d	40.0286	-81.0398
+Canal Fulton Historic District	d	40.8897	-81.5971
+Clinton Ohio and Erie Canal Historic District, Clinton Lock 2 and 3, Clinton Upper (Lock 2) and Clinton Lower (Lock 3)	d	40.9312	-81.6289
+College of Wooster	d	40.8112	-81.9345
+Coshocton Main Street Historic District	d	40.2738	-81.8644
+Deersville Historic Distirct	d	40.3082	-81.1901
+East Main Street Historic District	d	40.9198	-81.1017
+Elson, Magnolia Flour Mill	d	40.653	-81.2993
+Epworth Park Historic District	d	40.018	-81.0767
+Fourth Street Historic District	d	40.8012	-81.5197
+Henry Law Farm Historic District	d	40.3721	-81.2434
+Hercules Motors Corporation Industrial Complex	d	40.7914	-81.3768
+Hoover Company Historic District	d	40.8805	-81.3993
+Levi J. Hartong House and Farm	d	40.9148	-81.4668
+Limbach Block Historic District	d	40.9274	-81.6295
+Louisville Historic District	d	40.8406	-81.2539
+Massillon Downtown Historic District	d	40.7966	-81.5223
+Millersburg Historic District	d	40.5537	-81.8475
+Morristown Historic District	d	40.0641	-81.0734
+Mount Union College District	d	40.9034	-81.1093
+Old Washington Historic District	d	40.0386	-81.4437
+Ridgewood Historic District	d	40.822	-81.3695
+Rochester Square Historic District	d	40.7208	-81.5267
+Roscoe Village	d	40.2772	-81.8764
+Tawney Musser Farm	d	40.9284	-81.6819
+Upper Downtown Canton Historic District	d	40.8022	-81.3754
+Wayne County Courthouse District	d	40.7985	-81.9404
+Wheeling Avenue Historic District	d	40.0254	-81.5941
+Zoar Historic District	d	40.6116	-81.4353
+Zoar Historic District	d	40.6125	-81.4204
+Zoar Historic District	d	40.6137	-81.423
+Adams-Gray House	b	40.1587	-81.9483
+Alliance Bank Building	b	40.9221	-81.0986
+Andrew Ferguson House	b	40.272	-81.7272
+Barber-Whitticar House	b	40.7958	-81.3778
+Barnet-Hoover Log House	b	40.8611	-81.7888
+Bender's Restaurant, Belmont Buffet	b	40.7981	-81.3762
+Berwick Hotel	b	40.0252	-81.5931
+Booth Homestead	b	40.2068	-81.577
+Bordner House	b	40.7945	-81.4286
+Boyd School	b	40.5823	-81.8199
+Brewster Railroad YMCA/Wandle House	b	40.7129	-81.5982
+Brightman House	b	40.5594	-81.915
+Broom Building	b	40.025	-81.5917
+Broom-Braden Stone House	b	40.0702	-81.5585
+Canton Public Library	b	40.7973	-81.3768
+Carl and Audrey Lavin House	b	40.8567	-81.3543
+Carroll County Courthouse	b	40.5722	-81.0857
+Charles E. Firestone House	b	40.8311	-81.4492
+Charles Gasche House	b	40.8018	-81.9378
+Christian H. Rinderknecht House	b	40.5255	-81.4799
+Christian Pershing Barn	b	40.516	-81.5459
+City National Bank Building	b	40.7975	-81.375
+City Savings Bank & Trust Company	b	40.9197	-81.0992
+Clearview Golf Club	s	40.7751	-81.2495
+Colonel Joseph Taylor House	b	40.0336	-81.5922
+Coshocton County Courthouse	b	40.2743	-81.8662
+Croco House	b	40.6363	-81.9271
+Cuthbert Milligan House	b	40.3343	-81.8889
+Daniel McCook House	b	40.5721	-81.0871
+Daniel Miller House	b	40.2779	-81.7774
+David Smith House	b	40.9257	-81.6284
+Dennison High School	b	40.3945	-81.3333
+Dewalt Building	b	40.7992	-81.3749
+Disciple-Christian Church	b	40.5557	-81.9169
+Dr. Joseph Slingluff House	b	40.5257	-81.4799
+Dr. Kersey G. Thomas House and Office	b	40.9504	-81.2145
+Dr. Lindley Schooley House and Office	b	40.0294	-81.0418
+E.D. Fisher House	b	40.6458	-81.4544
+Eagles Building, Strand Theater	b	40.9216	-81.1027
+Eagles' Temple	b	40.7949	-81.3753
+Earley-Hartzell House	b	40.9302	-81.1045
+East Liberty School, District No. 11	b	40.974	-81.4939
+Eldridge, Higgins Building	b	40.2586	-81.8592
+Emanuel and Frederick Serquet Farm	b	40.6813	-81.628
+Ezekiel B. Zimmerman Octagon House	b	40.9227	-81.763
+First Ladies National Historic Site	s	40.7983	-81.3753
+First Methodist Episcopal Church	b	40.7972	-81.5188
+First Methodist Episcopal Church	b	40.7985	-81.3763
+First Methodist Episcopal Church of Alliance, Ohio	b	40.9194	-81.0993
+First National Bank Building	b	40.7962	-81.5228
+First Reformed and First Lutheran Churches	b	40.7979	-81.3668
+Five Oaks	b	40.7999	-81.5185
+Fort Laurens Site	s	40.6393	-81.4559
+Frances Apartment Building	b	40.7946	-81.3763
+Francis Becker House	b	40.9258	-81.641
+Frank H. Mason House	b	40.9642	-81.545
+Frank Mason Raymond House	b	40.9666	-81.545
+Frank Sebring House	b	40.9227	-81.0248
+Frederick Bernhard House	b	40.5223	-81.472
+G. Adams House	b	40.5558	-81.9173
+G.W. Cary House	b	40.5557	-81.918
+Garnet B. French House	b	40.8239	-81.3836
+Garver Brothers Store	b	40.5976	-81.5276
+Gen. Reasin Beall House	b	40.8055	-81.9331
+George E. Cook House	b	40.8135	-81.3715
+Gertenslager Carriage and Wagon Company	b	40.7636	-81.9321
+Gish Farmhouses	b	40.9825	-81.7737
+Glamorgan	b	40.911	-81.1082
+Gnadenhutten Massacre Site	s	40.3543	-81.435
+Green Township High School	b	40.8671	-81.8548
+Guernsey County Courthouse	b	40.0251	-81.637
+Haines House	b	40.9208	-81.1098
+Harry Bartlett Stewart Property	s	40.9778	-81.3079
+Harry E. Fife House	b	40.7955	-81.3793
+Harry S. Renkert House	b	40.8108	-81.3707
+Hartville Hotel	b	40.9642	-81.3307
+Harvard Company, Weber Dental Manufacturing Company	b	40.8095	-81.3477
+Helmick Covered Bridge	t	40.3931	-81.9427
+Henry H. Timken Estate Barn	b	40.8109	-81.399
+Henry and Mary Pottorf House and Farmstead	b	40.6629	-81.0079
+Hiram W. Cary House	b	40.5557	-81.9173
+Holmes County Courthouse And Jail	b	40.554	-81.917
+Hoover Farm	b	40.8755	-81.3661
+Hotel Courtland	b	40.7991	-81.3758
+Humberger House	b	40.925	-81.6407
+Ideal Department Store Building	b	40.7963	-81.5221
+J.F. Meek Buildings	b	40.275	-81.8618
+J.M. Smucker House	b	40.8462	-81.7638
+Jacob H. Bair House	b	40.887	-81.3642
+James Hunter Stone House	b	40.071	-81.7992
+Jeremiah Reeves House and Carriage House	b	40.5159	-81.4626
+John Deis House	b	40.5242	-81.4815
+John E., Jr. Koch House	b	40.5564	-81.9184
+John H. Lehman High School	b	40.814	-81.3831
+John Herrington House and Herrington Bethel Church	b	40.6492	-81.0126
+John Lebol House, Smokehouse and Springhouse	b	40.6387	-81.4341
+John McSweeney House	b	40.8037	-81.9411
+John Miller House	b	40.927	-81.4029
+John Reaves House	b	40.2102	-81.2672
+John and Syd Dobkins House	b	40.8544	-81.3542
+Johnson-Humrickhouse House	b	40.2705	-81.8668
+Jonathan Price House	b	40.9268	-81.6277
+Joseph Armstrong Farm	b	40.6657	-81.8565
+Katherine Cooper House	b	40.5256	-81.4803
+Kennedy Stone House	b	40.128	-81.4995
+Lake Township School	b	40.959	-81.3614
+Lamberson-Markley Houses	b	40.2988	-81.84
+Landmark Tavern	b	40.7985	-81.3704
+Liggett, Freedlander House	b	40.8023	-81.938
+Loew-Define Grocery Store and Home	b	40.7224	-81.518
+Louis Schmitt House and Store	b	40.9256	-81.639
+Main House, Spring Hill	b	40.8028	-81.5045
+Martin, Brooke and Anna E. House	b	40.816	-81.3695
+Massillon Cemetery Building	b	40.7764	-81.5151
+Matthew Scott House	b	40.0564	-81.2315
+McCracken-McFarland House	b	40.0268	-81.5898
+McCracken-Scott House	b	40.0264	-81.5893
+McCreary-Burnworth House	b	40.0263	-81.5811
+McCully Log House	b	40.0891	-81.7485
+McKinley Park Apartments	b	40.7963	-81.3808
+Mellett-Canton Daily News Building	b	40.7991	-81.3761
+Mentzer-Sorrick Farm	b	40.9531	-81.5479
+Methodist Episcopal Church	b	40.6937	-81.1822
+Middle Sandy Presbyterian Church	b	40.8379	-81.0692
+National Road	t	40.027	-81.5024
+New Baltimore Inn	b	40.9845	-81.2491
+Old McKinley High School	b	40.8036	-81.3697
+Old Union School	b	40.2775	-81.8667
+Old Wayne County Jail	b	40.7994	-81.942
+Onesto Hotel	b	40.7988	-81.3748
+Ourant's School	b	40.2873	-81.1265
+Overholt House	b	40.8161	-81.9457
+Palace Theater	b	40.8021	-81.374
+Patrick Hull House	b	40.7019	-81.1516
+Peter B. Sarchet House	b	40.0842	-81.5871
+Peter Wise House	b	40.5311	-81.8098
+Petersburg Mill	b	40.5128	-81.1122
+Pomerene House	b	40.5613	-81.7948
+Port Washington Town Hall	b	40.328	-81.5187
+Portage Street Elementary School	b	40.877	-81.4039
+Porter-Aue House	b	40.9278	-81.6289
+Ragersville School	b	40.4531	-81.6298
+Robert A. and Elizabeth H. Purcell House	b	40.895	-81.0925
+Saint Joseph's Roman Catholic Church	b	40.7942	-81.5173
+Samuel Harper Stone House	b	40.0333	-81.7197
+Samuel Lee House	b	40.2766	-81.865
+Sarchet-Burgess House	b	40.026	-81.5904
+Saxton House	b	40.7966	-81.3756
+Schantz Organ Company	b	40.8348	-81.763
+Schoenbrunn Site	s	40.4661	-81.4191
+Schuffenecker, August Building	b	40.7949	-81.3761
+Science Hill School	b	40.9235	-81.1737
+Seven Ranges Terminus	s	40.6519	-81.318
+Shull-Lugenbuhl Farm	b	40.6355	-81.695
+Smith Orr Homestead	b	40.8411	-81.7657
+Sorrick, Oster Store	b	40.9269	-81.6297
+St. Edward Hotel	b	40.8007	-81.3738
+St. John's Catholic Church	b	40.8031	-81.3773
+St. Joseph Roman Catholic Church Complex	b	40.7952	-81.4022
+St. Louis Church	b	40.839	-81.2591
+St. Mary's Catholic Church	b	40.8023	-81.5228
+St. Mary's Of Morges	b	40.6345	-81.2424
+St. Paul's Reformed Church	b	40.673	-81.5388
+St. Peter Church	b	40.8038	-81.3746
+St. Timothy's Protestant Episcopal Church	b	40.7956	-81.5176
+Stahl, Hoagland House	b	40.7249	-81.5284
+Stark County Courthouse and Annex	b	40.7989	-81.3751
+Stratton Flour Mill	b	40.1463	-81.0654
+T. Lanning & Co. Department Store	b	40.393	-81.3341
+The Railway Chapel	b	40.3961	-81.3338
+The Town Pump of East Sparta	t	40.6667	-81.353
+Thomas Johnson House	b	40.2093	-81.7178
+Timken Vocational High School	b	40.7977	-81.3788
+Trinity Lutheran Church	b	40.7995	-81.3775
+Tuscarawas County Courthouse	b	40.4901	-81.4449
+United Methodist Church	b	40.556	-81.9186
+Van Horn Building	b	40.5731	-81.0863
+Vicary House	b	40.8394	-81.3643
+Walnut Street School	b	40.7958	-81.9415
+Walter S. Putman House	b	40.655	-81.6379
+Warther Family Home and Museum	b	40.5253	-81.4879
+Warwick Interlocking Tower	b	40.9222	-81.6426
+Werner Inn	b	40.7875	-81.2831
+Wheeling and Lake Erie RR Minerva Station	b	40.7259	-81.1045
+William Denison House	b	40.0522	-81.893
+William Smith House	b	40.9266	-81.6284
+Wilmot United Brethren Church	b	40.6568	-81.6319
+Wooster Post Office (Wooster Board of Education)	b	40.7987	-81.9404
+Zimmerly House	b	40.9832	-81.5612
+Zoarville Bridge	t	40.5773	-81.3914

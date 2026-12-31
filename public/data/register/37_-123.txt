@@ -1,0 +1,523 @@
+ALMA (Scow Schooner)	T	37.8103	-122.4228
+Alcatraz	D	37.827	-122.4238
+Angel Island Immigration Station	B	37.8698	-122.4259
+Aquatic Park Historic District	D	37.8079	-122.4233
+BALCLUTHA	T	37.8098	-122.4225
+Bank of Italy	B	37.7946	-122.4029
+C.A. THAYER	T	37.8091	-122.4216
+CITY OF OAKLAND (USS HOGA)	T	37.7951	-122.2798
+EUREKA	T	37.8096	-122.4217
+First Church of Christ, Scientist	B	37.8658	-122.2557
+HERCULES (tugboat)	T	37.81	-122.4223
+Hanna-Honeycomb House	B	37.416	-122.1638
+James C. Flood Mansion	B	37.7923	-122.4114
+John Muir National Historic Site	B	37.9837	-122.1297
+Lake Merritt Wild Duck Refuge	S	37.8051	-122.2573
+Lightship WAL-605, RELIEF	T	37.7957	-122.2806
+Lou Henry Hoover House	B	37.418	-122.1687
+Marin County Civic Center	B	37.9993	-122.5312
+Old U.S. Mint	B	37.7827	-122.4071
+Paramount Theatre	B	37.8097	-122.2685
+Point Reyes Lifeboat Rescue Station, 1927	D	37.9947	-122.9751
+Presidio Chapel	B	37.8015	-122.4665
+Room 307, Gilman Hall, University of California	B	37.8728	-122.2564
+SS JEREMIAH O'BRIEN National Historic Landmark	T	37.8081	-122.4297
+San Francisco Bay Discovery Site	S	37.6034	-122.4559
+San Francisco Cable Cars	T	37.7959	-122.4133
+San Francisco Civic Center Historic District	D	37.7796	-122.4163
+San Francisco Port of Embarkation, US Army	D	37.8069	-122.4294
+Swedenborgian Church	B	37.7904	-122.4462
+Tao House	B	37.8255	-122.029
+The Abbey Joaquin Miller House	B	37.8116	-122.1914
+U.S. Post Office and Courthouse	B	37.7801	-122.4108
+USS HORNET	T	37.7727	-122.3027
+USS PAMPANITO (submarine)	T	37.81	-122.4164
+USS POTOMAC (yacht)	T	37.7953	-122.2801
+Unitary Plan Wind Tunnel	T	37.4171	-122.0605
+William C. Ralston House	B	37.5176	-122.2873
+Alvarado Park	d	37.9531	-122.3212
+Atchison Village Defense Housing Project, Cal. 4171-x	d	37.9333	-122.3714
+Berkeley High School Campus Historic District	d	37.8687	-122.373
+Berkeley Historic Civic Center District	d	37.8695	-122.2714
+Bush Street-Cottage Row Historic District	d	37.7867	-122.4321
+Claremont Country Club	d	37.8385	-122.2451
+De Sabla, Eugene J., Jr., Teahouse and Tea Garden	d	37.5651	-122.3313
+Downtown Oakland Historic District	d	37.8052	-122.2709
+East Brother Island Light Station	d	37.9633	-122.4336
+Folger Estate Stable Historic District	d	37.4082	-122.2592
+Ford Motor Company Assembly Plant	d	37.9117	-122.3574
+Fort Mason Historic District	d	37.8074	-122.4282
+Fort Mason Historic District	d	37.8066	-122.4268
+Fort Miley Military Reservation	d	37.7829	-122.5063
+Fort Point National Historic Site	d	37.8105	-122.4767
+Forts Baker, Barry, and Cronkhite	d	37.8363	-122.4785
+George C. Edwards Stadium	d	37.8692	-122.2648
+George Washington Patterson Ranch, Ardenwood	d	37.5574	-122.0507
+Golden Gate National Cemetery	d	37.6352	-122.4324
+Golden Gate Park	d	37.7709	-122.4708
+Green Gables	d	37.4461	-122.1253
+Green Gables, Fleischhacker, Mortimer, Country House	d	37.4335	-122.2688
+Greenmeadow	d	37.4143	-122.1115
+Hakone Historic District	d	37.254	-122.0426
+Harrison and Fifteenth Sts. Historic District	d	37.8039	-122.2675
+Hunters Point Commercial Drydock Historic District	d	37.7285	-122.3593
+Jackson Brewing Company	d	37.7715	-122.4137
+Jackson Square Historic District	d	37.7974	-122.3973
+Larkspur Downtown Historic District	d	37.9351	-122.5352
+Liberty Street Historic District	d	37.7576	-122.4232
+Lower Nob Hill Apartment Hotel District	d	37.7897	-122.4108
+Marconi-RCA Bolinas Transmitting Station	d	37.9153	-122.7229
+Marin Art and Garden Center	d	37.9632	-122.5549
+Marin City Public Housing	d	37.8694	-122.5095
+Market Street Theatre and Loft District	d	37.7819	-122.4111
+Miller, Melone Ranch	d	37.2825	-122.033
+Muir Woods National Monument	d	37.8977	-122.5828
+NASA Ames Wind Tunnel Historic District	d	37.4164	-122.0621
+Oakland Waterfront Warehouse District	d	37.7957	-122.271
+Old Borges Ranch	d	37.8909	-122.01
+Palace of Fine Arts	d	37.8031	-122.4477
+Park Street Historic Commercial District	d	37.765	-122.2424
+Pigeon Point Lighthouse	d	37.1817	-122.3936
+Point Bonita Light Station	d	37.8179	-122.5303
+Point Montara Light Station	d	37.5368	-122.5191
+Point Richmond Historic District	d	37.9276	-122.3874
+Port Chicago Naval Magazine National Memorial	d	37.992	-122.1307
+Port of San Francisco Embarcadero Historic District	d	37.7978	-122.4015
+Professorville Historic District	d	37.4417	-122.1516
+Ramona Street Architectural District	d	37.4449	-122.1613
+Redwood City Historic Commercial Buildings	d	37.4869	-122.2267
+Robert Mills Dairy Barn	d	37.456	-122.3896
+Russian Hill, Macondray Lane District	d	37.7992	-122.413
+Russian Hill, Paris Block Architectural District	d	37.7985	-122.4161
+Russian Hill, Vallejo Street Crest District	d	37.7978	-122.4143
+Sacred Heart Parish Complex	d	37.7748	-122.4306
+San Francisco State Teacher's College	d	37.7715	-122.4263
+Sanchez Adobe Park	d	37.5876	-122.4935
+Second and Howard Streets District	d	37.7874	-122.399
+Senior Officers Quarters Historic District, Yerba Buena Island	d	37.8129	-122.3637
+Sequoia Union High School	d	37.4845	-122.2361
+Southern Pacific Company Hospital Historic District	d	37.7737	-122.4413
+St. Francis Wood Historic District	d	37.7357	-122.4667
+State Asylum for the Deaf,Dumb and Blind	d	37.8647	-122.2472
+Theodore Zschokke Cottages	d	37.4431	-122.1617
+US Naval Air Station Sunnyvale, California, Historic District	d	37.4142	-122.0507
+Uptown Tenderloin Historic District	d	37.7866	-122.4194
+Veterans Affairs Medical Center, San Francisco, California	d	37.7846	-122.5055
+Winehaven	d	37.9522	-122.4168
+Yerba Buena Island Lighthouse	d	37.8073	-122.3626
+Yoshiko Yamanouchi House	d	37.5687	-122.3149
+10th Street Market	b	37.8024	-122.2748
+APOLLO (Storeship)	s	37.7944	-122.4001
+Abner Phelps House	b	37.7728	-122.4378
+Administration Building, Treasure Island	b	37.8168	-122.3713
+Alameda City Hall	b	37.7663	-122.2441
+Alameda County Building and Loan Association Building	b	37.8069	-122.2729
+Alameda Free Library	b	37.7658	-122.2436
+Alameda High School	b	37.7649	-122.2459
+Alameda Veterans' Memorial Building	b	37.7752	-122.2464
+Albert Wilford Houses	b	37.7954	-122.432
+Alberta Candy Factory	b	37.7616	-122.3883
+Alexander-Acacia Bridge	t	37.9301	-122.5318
+Alfred H. Cohen House	b	37.7796	-122.2279
+Altenheim	b	37.8006	-122.2217
+Amelia Vollers House	b	37.574	-122.3295
+American Bag Co., Union Hide Co.	b	37.7952	-122.2721
+Ames Administration Building	b	37.412	-122.0623
+Anna Head School for Girls	b	37.8666	-122.2569
+Antonio Maria Peralta House	b	37.787	-122.2175
+Arc Jet Complex	b	37.4183	-122.0594
+Armour & Co. Building	b	37.8013	-122.4011
+Arthur C. and Judith Mathews House	b	37.4723	-122.1746
+Arthur and Mona Hofmann House	b	37.5508	-122.349
+Atherton House	b	37.7899	-122.4271
+Audiffred Building	b	37.7933	-122.3925
+Baker and Hamilton	b	37.7718	-122.4016
+Beach Chalet	b	37.7694	-122.5104
+Belt Railroad Engine House and Sandhouse	b	37.8045	-122.4062
+Benjamin and Hilarita Lyford House	b	37.8942	-122.4972
+Berkeley Day Nursery	b	37.8671	-122.2969
+Berkeley Hillside Club	b	37.8787	-122.2648
+Berkeley Public Library	b	37.8682	-122.2685
+Berkeley Women's City Club	b	37.8676	-122.2628
+Bethlehem Shipbuilding Corporation Hospital	b	37.7624	-122.3934
+Boone's University School	b	37.8668	-122.2689
+Bourn-Roth Estate	b	37.4651	-122.3223
+Bowles Hall	b	37.8731	-122.2529
+Boyd House	b	37.9755	-122.5295
+Bradford House	b	37.9764	-122.537
+Brooklyn Presbyterian Church	b	37.7913	-122.2476
+Building at 1735, 1737 Webster Street	b	37.7816	-122.4215
+Building at 1813, 1813B Sutter Street	b	37.7859	-122.4289
+Building at 1840, 1842 Eddy Street	b	37.7816	-122.4214
+Building at 33, 35 Beideman Place	b	37.7814	-122.4219
+Building at 45, 57 Beideman Place	b	37.7798	-122.4249
+Building at 465 Tenth St.	b	37.7709	-122.4102
+Building at 735 Market Street	b	37.7867	-122.4046
+Buon Gusto Sausage Factory	b	37.7994	-122.408
+Burlingame Railroad Station	b	37.5801	-122.345
+Burr House	b	37.7973	-122.43
+C. A. Belden House	b	37.7912	-122.4255
+California Cotton Mills Company Factory	b	37.7797	-122.2369
+California Hall	b	37.8719	-122.2603
+California Hotel	b	37.8246	-122.279
+California Memorial Stadium	t	37.8713	-122.2515
+Calvary Presbyterian Church	b	37.7927	-122.4348
+Camera Obscura	b	37.7784	-122.514
+Cameron-Stanford House	b	37.8014	-122.2621
+Casa Peralta	b	37.6963	-122.1579
+Casa de Tableta	b	37.3821	-122.1938
+Central Embarcadero Piers Historic District	b	37.7993	-122.3961
+Chamber of Commerce Building	b	37.8705	-122.2685
+Chambord Apartments	b	37.7925	-122.4139
+Charles W. Merrill House	b	37.8974	-122.189
+Church of the Good Shepherd-Episcopal	b	37.8703	-122.2946
+Church of the Nativity	b	37.4608	-122.1804
+City Hall	b	37.8696	-122.2734
+City of Paris Building	b	37.7895	-122.4059
+Clay Building	b	37.8029	-122.2752
+Clifford Allen House	b	37.4211	-122.1641
+Cloyne Court Hotel	b	37.8757	-122.2582
+Coffin, Redington Building	b	37.7883	-122.4153
+Coit Memorial Tower	b	37.8031	-122.4059
+College Women's Club	b	37.8689	-122.2551
+Colombo Building	b	37.7955	-122.4034
+Commodore James Watkins House	b	37.4554	-122.1981
+Compton's Cafeteria	b	37.7834	-122.4111
+Corder Building	b	37.8671	-122.2682
+Cowell Memorial Hospital	b	37.8717	-122.2541
+Croll Building	b	37.7716	-122.2762
+Dallam-Merritt House	b	37.7917	-122.4321
+Davenport Jail	b	37.0105	-122.1931
+Delane House	b	37.7767	-122.4381
+Delia Fleishhacker Memorial Building	b	37.7347	-122.5036
+Dickerman Barn	t	37.1192	-122.3068
+Doe Memorial Library	b	37.8723	-122.2594
+Dolliver House	b	37.9319	-122.5375
+Don Fernando Pacheco Adobe	b	37.9959	-122.0435
+Don Francisco Galindo House	b	37.9733	-122.0346
+Don Lee Building	s	37.7848	-122.4208
+Donald and Helen Olsen House	b	37.8962	-122.2725
+Dr. Martin M. Krotoszyner Medical Offices and House	b	37.7881	-122.4164
+Drawing Building	b	37.8751	-122.2588
+Drydock 4 Hunters Point Naval Shipyard	t	37.7242	-122.363
+Dunker House	b	37.4584	-122.1505
+Dunns Block	b	37.8004	-122.2752
+Dunsmuir House	b	37.743	-122.1473
+Durant Hall	b	37.8713	-122.2601
+Eden Congregational Church	b	37.6814	-122.0936
+Engine House No. 31	b	37.7987	-122.417
+Ernest Coxhead House	b	37.5701	-122.3328
+Eugene O'Neill National Historic Site	b	37.826	-122.0272
+Faculty Club	b	37.8717	-122.2559
+Fairmont Hotel	b	37.7922	-122.4105
+Federal Office Building	b	37.7804	-122.4145
+Federal Realty Building	b	37.8063	-122.27
+Federal Reserve Bank of San Francisco	b	37.7942	-122.4006
+Felton Covered Bridge	t	37.0519	-122.0715
+Felton Presbyterian Church	b	37.0527	-122.0744
+Ferry Station Post Office Building	b	37.794	-122.3921
+Feusier Octagon House	b	37.7982	-122.4166
+First Congregational Church of Pescadero	b	37.2543	-122.3834
+First Presbyterian Church Sanctuary Building	b	37.7697	-122.2511
+First Unitarian Church	b	37.8686	-122.2612
+First Unitarian Church of Oakland	b	37.8069	-122.2763
+Flight And Guidance Simulation Laboratory	b	37.4151	-122.0557
+Folger Coffee Company Building	b	37.7914	-122.415
+Founders' Rock	s	37.8835	-122.2566
+Four Fifty Sutter Building	b	37.7894	-122.4078
+Fox Court	b	37.8702	-122.2825
+Fox-Oakland Theater	b	37.8088	-122.2702
+Frank G. Edwards House	b	37.7492	-122.4227
+Fraternal Hall Building	b	37.4434	-122.1633
+Fuller Company Glass Warehouse	b	37.8007	-122.4004
+Garfield Intermediate School	b	37.882	-122.2684
+Geary Theatre	b	37.7867	-122.4102
+Geneva Office Building and Power House	b	37.7204	-122.4466
+Giannini Hall	b	37.8736	-122.2624
+Gibb, Daniel, & Co. Warehouse	b	37.7998	-122.4002
+Girls Club	b	37.7606	-122.4184
+Girton Hall	b	37.8725	-122.2541
+Glen Canyon Covered Bridge	t	37.0001	-122.0032
+Glen Park BART Station	b	37.7334	-122.4341
+Glide Memorial Church	b	37.7852	-122.4113
+Golden Gate Park Conservatory	b	37.7726	-122.4604
+Golden Sheaf Bakery	b	37.8712	-122.2696
+Goodman Building	b	37.7854	-122.4219
+Grabhorn Press Building	b	37.7871	-122.422
+Grace Episcopal Church	b	37.1165	-122.1209
+Greek Orthodox Church of the Assumption	b	37.804	-122.2797
+Green Brae Brick Yard	t	37.9452	-122.5043
+Green Oaks Ranch House	b	37.1346	-122.311
+Green Shutter Hotel	b	37.6727	-122.082
+Griswold House	b	37.8487	-122.4849
+Haas Candy Factory	b	37.7828	-122.4078
+Haas-Lilienthal House	b	37.7931	-122.4248
+Hale Brothers Department Store	b	37.7835	-122.4081
+Hall of Transportation, Treasure Island	b	37.8179	-122.3683
+Hallidie Building	b	37.7899	-122.4046
+Haslett Warehouse	b	37.8073	-122.42
+Haviland Hall	b	37.8737	-122.2611
+Hearst Greek Theatre	s	37.8737	-122.2543
+Hearst Gymnasium for Women	b	37.8696	-122.2568
+Hearst Memorial Mining Building	b	37.8745	-122.2572
+Heinold's First and Last Chance Saloon	b	37.7939	-122.2742
+Henry A. Rengstorff House	b	37.4181	-122.077
+Henry Geilfuss House	b	37.7569	-122.4131
+Herald Hotel	b	37.7841	-122.4128
+Hershell-Spillman Merry-Go-Round	t	37.9014	-122.257
+Hewlett, Packard House and Garage	b	37.443	-122.1544
+Hilgard Hall	b	37.8733	-122.2634
+Hillside School	b	37.8809	-122.2585
+Hiram D. Scott House	b	37.049	-122.0182
+Hobart Building	b	37.7897	-122.4016
+Holbrook-Palmer Estate, "Elmwood"	b	37.4636	-122.1907
+Hostess House	b	37.4429	-122.1659
+Hotel Californian	b	37.7858	-122.4115
+Hotel Menlo	b	37.7967	-122.2688
+Hotel St. Matthew	b	37.5679	-122.3143
+House at 1239, 1245 Scott Street	b	37.7723	-122.4378
+House at 1249, 1251 Scott Street	b	37.7818	-122.4216
+House at 1254, 1256 Montgomery Street	b	37.8009	-122.4038
+House at 1321 Scott Street	b	37.7816	-122.4211
+House at 1331, 1335 Scott Street	b	37.7814	-122.4215
+House at 584 Page Street	b	37.7733	-122.4303
+Howard, Ralston Eucalyptus Tree Rows	s	37.5835	-122.3632
+Hunter, Dulin Building	b	37.7899	-122.4024
+Huntington Hotel	b	37.7914	-122.4121
+Immanuel Evangelical Lutheran Church of Alameda	b	37.7695	-122.253
+Independence Hall	b	37.4286	-122.2603
+International Hotel	b	37.7854	-122.4219
+Irving Murray Scott School	b	37.7585	-122.3896
+James Johnston House	b	37.4498	-122.4233
+Japanese YWCA	b	37.7867	-122.4306
+Jessie Street Substation	b	37.786	-122.4037
+John A. Whelan House	b	37.7691	-122.4454
+John Adam Squire House	b	37.4531	-122.1541
+John Dielmann House	b	37.4838	-122.2265
+John McMullen House	b	37.7576	-122.4252
+John Offerman House	b	37.4838	-122.2265
+John Spencer House	b	37.7714	-122.4399
+Julian Waybur House	b	37.7917	-122.448
+Kahn's Department Store	b	37.806	-122.2709
+Kee House	b	37.4242	-122.1476
+Kohl Mansion	b	37.5825	-122.3832
+Koshland House	b	37.7889	-122.4556
+LEWIS ARK (Houseboat)	t	37.8094	-122.4215
+Ladies' Relief Society Children's Home	b	37.8333	-122.2567
+Lantarnam Hall	b	37.3566	-122.123
+Latham Barron Hopkins Gate Lodge	b	37.4548	-122.1793
+Lathrop House	b	37.4877	-122.2298
+Le Petit Trianon	b	37.3205	-122.0473
+LeConte Hall	b	37.8726	-122.2568
+Liberty Hall	b	37.8064	-122.2954
+Locke House	b	37.822	-122.2503
+Loring House	b	37.8764	-122.2656
+Lotta Crabtree Fountain	o	37.788	-122.4031
+Lyford's Stone Tower	b	37.8734	-122.4492
+M.V. SANTA ROSA	t	37.7989	-122.3943
+MacFarland House	b	37.4168	-122.1698
+Madison Park Apartments	b	37.7983	-122.2653
+Main Post Office and Federal Building	b	37.801	-122.2657
+Marinship Machine Shop	b	37.8632	-122.4938
+Maritime Child Development Center	b	37.9291	-122.3594
+Martin Building	b	37.655	-122.41
+Masonic Temple	b	37.868	-122.2673
+Masonic Temple and Lodge	b	37.7632	-122.2439
+Matson Building and Annex	b	37.7926	-122.3963
+Maynard and Katharine Buehler House	b	37.8635	-122.1689
+McCrea House	b	37.8018	-122.1862
+McElroy Octagon House	b	37.7978	-122.4274
+McNear, Erskine, B., House	b	37.9853	-122.4801
+Meek Mansion and Carriage House	b	37.6849	-122.1135
+Melrose Baptist Church	b	37.772	-122.209
+Menlo Park Railroad Station	b	37.4544	-122.1819
+Methodist Episcopal Church at Half Moon Bay	b	37.4627	-122.4281
+Methodist Episcopal Church of Pescadero	b	37.2513	-122.3827
+Mill Valley City Hall and Fire Station	b	37.9073	-122.548
+Mills Building and Tower	b	37.7913	-122.4015
+Mills Hall	b	37.7798	-122.182
+Mish House	b	37.7728	-122.4379
+Mission Cultural Center	b	37.751	-122.4187
+Mission Dolores	b	37.7639	-122.427
+Montgomery Ward and Company	b	37.7797	-122.2309
+Moraga Adobe	b	37.8432	-122.1536
+Moss Flats Building	b	37.7562	-122.5087
+Mount Tamalpais Mountain Theater	t	37.9124	-122.6087
+Mountain View Adobe	b	37.396	-122.0773
+Mutual Savings Bank Building	b	37.7897	-122.4052
+Myrtle Street Flats	b	37.7855	-122.4223
+NIANTIC (Storeship)	s	37.7952	-122.4012
+Nathanial Brittan Party House	b	37.5004	-122.2719
+National Bank of San Mateo	b	37.5665	-122.3232
+National Carbon Company Building	b	37.7719	-122.4052
+New Hotel Carquinez	b	37.937	-122.3604
+New Mission Theater	b	37.7577	-122.4201
+New Sequoia Theater Building	b	37.4863	-122.2296
+Newhall Estate	b	37.5783	-122.3619
+Norris House	b	37.4427	-122.1494
+North Gate Hall	b	37.8749	-122.2596
+Nystrom Elementary School-The Maritime Building	b	37.9277	-122.3597
+Oakland City Hall	b	37.8053	-122.2724
+Oakland Free Library, 23rd Avenue Branch	b	37.7835	-122.2343
+Oakland Free Library, Alden Branch	b	37.8385	-122.2628
+Oakland Free Library, Golden Gate Branch	b	37.8393	-122.2822
+Oakland Free Library, Melrose Branch	b	37.7835	-122.2343
+Oakland Hotel	b	37.8024	-122.267
+Oakland Iron Works-United Works, and the Remillard Brick Company	b	37.7974	-122.2789
+Oakland Lamp Works	b	37.8134	-122.2938
+Oakland Public Library	b	37.8061	-122.2761
+Oakland YWCA Building	b	37.8049	-122.2682
+Ohlandt Newlyweds House	b	37.7523	-122.4063
+Old Ohio Street Houses	b	37.7977	-122.4032
+Olema Lime Kilns	t	37.9884	-122.7472
+One Lombard Street	b	37.804	-122.402
+Otis Elevator Company Building	b	37.8079	-122.4098
+Our Lady of the Wayside	b	37.3839	-122.2338
+Outdoor Art Club	b	37.9067	-122.5468
+POLARIS (research vessel)	t	37.5075	-122.2115
+Pacific Gas & Electric Company Building	b	37.8071	-122.2725
+Pacific Gas and Electric Company General Office Building and Annex	b	37.7923	-122.3966
+Pacific Gas and Electric Company Substation J	b	37.7941	-122.4025
+Pacific Press Building	b	37.805	-122.2785
+Paige Motor Car Co. Building	b	37.7909	-122.4227
+Palace of Fine and Decorative Arts, Treasure Island	b	37.8192	-122.3659
+Palo Alto Medical Clinic	b	37.4439	-122.1568
+Palo Alto Southern Pacific Railroad Depot	b	37.4435	-122.1657
+Palo Alto Stock Farm Horse Barn	b	37.4247	-122.1844
+Pardee House	b	37.8049	-122.2775
+Park View Hotel	b	37.7679	-122.4529
+Patrick Rodgers Farm	b	37.9435	-122.0872
+Paul Masson Mountain Winery	b	37.2601	-122.0646
+Paul Shoup House	b	37.3715	-122.1163
+Pedro de Lemos House	b	37.4331	-122.1398
+People’s Park	s	37.8658	-122.257
+Peralta House	b	37.7311	-122.1623
+Peterson House	b	37.8836	-122.2933
+Phi Delta Theta Chapter House	b	37.8758	-122.2559
+Phillipshurst-Riverwood	b	37.1005	-122.1005
+Picchetti Brothers Winery	b	37.2944	-122.0904
+Pier One	b	37.7974	-122.394
+Pilarcitos Creek Bridge	t	37.4678	-122.43
+Pioneer Trunk Factory, C. A. Malm & Co.	b	37.7624	-122.4144
+Pioneer Woolen Mills and D. Ghirardelli Company	b	37.8056	-122.4229
+Portola Valley School	b	37.3821	-122.2288
+Princeton Hotel	b	37.505	-122.4868
+Pumping Station No. 2 San Francisco Fire Department Auxiliary Water Supply System	b	37.8078	-122.4268
+Quarters 1, Yerba Buena Island, Naval Training Station	b	37.8124	-122.3637
+Quarters 10 and Building 267, Yerba Buena Island	b	37.8119	-122.364
+ROBERT GRAY (hydrographic survey vessel)	t	37.9213	-122.3713
+Redwood City Woman’s Club	b	37.4864	-122.2394
+Remar Bakery	b	37.8359	-122.276
+Rialto Building	b	37.787	-122.4003
+Richard P. Doolan Residence and Storefronts	b	37.7702	-122.447
+Rincon Annex	b	37.7925	-122.393
+Robert Dollar Estate	b	37.9775	-122.5318
+Robert Dollar House	b	37.9798	-122.5414
+Robert Stanley Sr. Dollar House	b	37.8638	-122.0685
+Roos House	b	37.7904	-122.4525
+Russell Warren House	b	37.7744	-122.4267
+SS Red Oak Victory (victory ship)	t	37.9057	-122.3657
+Saint John's Presbyterian Church	b	37.7866	-122.4596
+San Francisco Art Institute	b	37.8039	-122.4172
+San Francisco Central YMCA	b	37.7819	-122.4142
+San Francisco Fire Department Engine Co. Number 2	b	37.7909	-122.4049
+San Francisco Juvenile Court and Detention Home	b	37.7707	-122.4202
+San Francisco Maritime National Historic Site	s	37.8065	-122.4234
+San Francisco National Guard Armory and Arsenal	b	37.7677	-122.4205
+San Francisco Public Library North Beach Branch	b	37.8021	-122.4123
+San Francisco and North Pacific Railroad Station House, Depot	b	37.8726	-122.4521
+San Francisco, Oakland Bay Bridge	t	37.8066	-122.3641
+San Gregorio House	b	37.3262	-122.387
+San Mateo County Courthouse	b	37.4872	-122.2294
+San Rafael Improvement Club	b	37.9751	-122.5387
+Saratoga Foothill Club	b	37.2589	-122.0299
+Saratoga Village Library	b	37.2575	-122.0313
+Sather Gate and Bridge	t	37.8706	-122.2597
+Sather Tower	b	37.8721	-122.2578
+Sausalito Woman's Club	b	37.8519	-122.4808
+Schoenstein and Company Pipe Organ Factory	b	37.7592	-122.4119
+Security Bank and Trust Company Building	b	37.8024	-122.2719
+Senior Hall	b	37.8719	-122.2555
+Shadelands Ranch House	b	37.9259	-122.0204
+Sheet Metal Shop - Riggers Loft - Paint Shop	b	37.9107	-122.3683
+Sinton House	b	37.8038	-122.4221
+Six-Inch Rifled Gun No. 9	o	37.7936	-122.4825
+South Berkeley Community Church	b	37.8505	-122.2725
+South Hall	b	37.8713	-122.2585
+South San Francisco Hillside Sign	o	37.6638	-122.4202
+South San Francisco Opera House	b	37.7351	-122.3901
+Southern Pacific 16th Street Station and 16th Street Tower	b	37.8155	-122.2971
+Southern Pacific Depot	b	37.5074	-122.26
+Southern Pacific Depot	b	37.5988	-122.3857
+Southern Pacific Railroad Bayshore Roundhouse	b	37.7018	-122.4068
+St. Hilary's Mission Church	b	37.8787	-122.4561
+St. John's Presbyterian Church	b	37.8621	-122.2533
+St. Joseph's Basilica	b	37.7664	-122.2547
+St. Joseph's Church and Complex	b	37.7735	-122.4143
+St. Joseph's Home for the Aged	b	37.7806	-122.2322
+St. Joseph's Hospital	b	37.7673	-122.4398
+St. Luke’s Episcopal Church	b	37.7922	-122.4219
+St. Paulus Lutheran Church	b	37.7822	-122.4236
+Stadtmuller House	b	37.7825	-122.4215
+Studio Building	b	37.8715	-122.2673
+Swedish American Hall	b	37.7667	-122.4305
+T. B. Downing House	b	37.4464	-122.1566
+Temple Sherith Israel	b	37.7894	-122.4319
+The Bellevue-Staten	b	37.8082	-122.2536
+The Carolands	b	37.5554	-122.3718
+The Dipsea Trail	t	37.9013	-122.5822
+The Real Estate Associates (TREA) Houses	b	37.7908	-122.4346
+The Women's Building	b	37.7617	-122.4228
+Theodore F. Payne House	b	37.7899	-122.4237
+Theophilus Allen House	b	37.4437	-122.148
+Timby House	b	37.4995	-122.2648
+Timothy L. Pflueger House	b	37.7546	-122.4229
+Tobin House	b	37.7895	-122.426
+Torpedo Storehouse, Torpedo (Mine) Assembly Building & Long Range Accuracy Storage Building	b	37.8148	-122.3594
+Toverii Tuppa	b	37.8703	-122.2938
+Treadwell Mansion and Carriage House	b	37.8358	-122.2508
+Trinity Church	b	37.8183	-122.2679
+Trinity Presbyterian Church	b	37.7662	-122.4181
+Tubbs Cordage Company Office Building	b	37.8097	-122.4207
+Tupper and Reed Building	b	37.8681	-122.2674
+U.S. Appraisers Stores and Immigration Station	b	37.798	-122.4025
+U.S. Customhouse	b	37.7944	-122.3989
+U.S. Post Office	b	37.446	-122.1592
+U.S. Post Office	b	37.8687	-122.2702
+US Mint	b	37.7702	-122.4271
+US Post Main Office, San Mateo	b	37.5666	-122.3244
+Union Cemetery	s	37.4736	-122.2236
+Union Ferry Depot	b	37.7955	-122.3932
+Union Iron Works Powerhouse	b	37.7867	-122.2753
+Union Iron Works Turbine Machine Shop	b	37.7844	-122.2731
+University Art Museum	b	37.8688	-122.2559
+University High School	b	37.8425	-122.2692
+University House	b	37.8745	-122.2622
+Valentine Rey House	b	37.8649	-122.4598
+Villa Montalvo	b	37.2435	-122.0312
+Warner Hutton House	b	37.2683	-122.0131
+Wee Kirk	b	37.0909	-122.09
+Welch-Hurst	b	37.2391	-122.0723
+Wellman Hall	b	37.8732	-122.2628
+West Point Inn	b	37.9189	-122.5948
+Western Manufacturing Company Building	b	37.7757	-122.4137
+Weston Havens House	b	37.8708	-122.2484
+Wetmore House	b	37.8242	-122.2333
+Wheeler Hall	b	37.8714	-122.2592
+White Mansion	b	37.7971	-122.2507
+Whittier Mansion	b	37.793	-122.4293
+Willard Griffin House and Carriage House	b	37.3618	-122.125
+William A. Whifler House	b	37.5875	-122.379
+William Adam Simmons House	b	37.4635	-122.4283
+William G. Barrett House	b	37.8573	-122.4814
+William R. Thorsen House	b	37.8689	-122.2518
+William T. Hendrick House	b	37.9836	-122.0699
+William Westerfeld House	b	37.7772	-122.4363
+Wilson House	b	37.4529	-122.1546
+Woman's Athletic Club of San Francisco	b	37.789	-122.4106
+Woman's Club of Palo Alto	b	37.4459	-122.1559
+Women's Athletic Club of Alameda County	b	37.8133	-122.2657
+Woodhills	b	37.2866	-122.06
+Woodside Store	b	37.4302	-122.2772
+X-100	b	37.525	-122.3534
+YMCA Hotel	b	37.7834	-122.4146

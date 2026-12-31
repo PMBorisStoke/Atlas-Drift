@@ -1,3 +1,6 @@
+import { basins } from "./basin";
+import { canals, type Water } from "./quay";
+import { remains } from "./remains";
 import { GEAR, type Gear } from "./gear";
 import { ROWS } from "./torii";
 import { yards } from "./yards";
@@ -37,7 +40,9 @@ export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: num
 export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge" | "wood"; h: number; thick: number; rgb: string; /** worked out from the houses, not mapped */ yard?: boolean; /** rendered instead of laid in blocks */ smooth?: boolean; /** without battlements */ plain?: boolean }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
+  /** swimming pools */ swims: Float64Array[];
   pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** what stands along the streets */ gear: Gear[]; /** cliffs of gorges the survey cannot see */ cliffs: Cliff[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
+  /** canals between quay walls: outlines, and where they lie */ canals?: Float64Array[][]; canal?: Uint8Array | null;
   cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; /** shrubs in open country: x and z in pixels, and how dark each is against the ground */ brush: Float32Array | null; tint: Uint8Array; seen: boolean;
 }
 
@@ -264,15 +269,19 @@ async function make(x: number, y: number): Promise<Place> {
     let area = 0, cx = 0, cz = 0;
     for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) { const c = ring[j] * ring[i + 1] - ring[i] * ring[j + 1]; area += c; cx += (ring[j] + ring[i]) * c; cz += (ring[j + 1] + ring[i + 1]) * c; }
     const piece = q.tags.has_parts === undefined, home = piece ? wholes.get(String(q.tags.building_id)) : undefined;
-    if (Math.abs(area) < (piece ? 0.6 : 16)) continue;
+    if (Math.abs(area) < (piece ? 0.6 : country === "IT" ? 9 : 16)) continue;
     cx /= 3 * area; cz /= 3 * area;
     if (piece && SHELLS[String(q.tags.building_id)] || instead.has(String(q.tags.id)) || instead.has(String(q.tags.id).slice(0, 8)) || instead.has(String(q.tags.building_id))) continue;
     dress(q.tags);
+    if (String(q.tags.building_id ?? q.tags.id).startsWith("901ab1bd")) Object.assign(q.tags, { statue: true, facade_material: "stone" }); // the Statue of Liberty's pedestal and star fort: solid granite
     if (country === "ES") granada(q.tags, Math.abs(area) / 2, geo(cx, cz));
     if ((country === "IL" || country === "PS") && !fallen(...geo(cx, cz))) mount(q.tags, Math.abs(area) / 2, geo(cx, cz));
     if (home) { cx = home.cx; cz = home.cz; } // kept together, whichever square they lie in
     if (KNOWN[String(q.tags.id)]) Object.assign(q.tags, KNOWN[String(q.tags.id)]);
     if (country === "EG" && !piece && !q.tags["@name"] && !q.tags.height && !q.tags.num_floors && !q.tags.class && mastaba(...geo(cx, cz))) Object.assign(q.tags, { height: 4, facade_color: "#c9b48c", roof_color: "#cbb78f", facade_material: "stone", statue: true });
+    const left = country === "IT" && !piece ? remains(...geo(cx, cz)) : null;
+    if (left?.pier) Object.assign(q.tags, { height: 0.4, facade_color: "#d9cfb8", roof_color: "#ded5c0", facade_material: "stone", statue: true });
+    else if (left) { ruins.push({ ring, cx, cz, area: Math.abs(area) / 2, tags: { height: Math.abs(area) > 200 ? 2.2 : 1.4, facade_color: "#b08d6d" } }); continue; }
     const gone = abroad && !piece && !q.tags.height && !q.tags.num_floors && q.tags.class !== "roof" && !q.tags.has_parts ? fallen(...geo(cx, cz)) : 0;
     if (gone) { ruins.push({ ring, cx, cz, area: Math.abs(area) / 2, tags: { height: gone, ...q.tags } }); continue; }
     if (abroad && !piece && (q.tags.columns || q.tags.class === "ruins" || country === "EG" && q.tags.class === "temple") && !q.tags.num_floors) { ruins.push({ ring, cx, cz, area: Math.abs(area) / 2, tags: q.tags }); continue; }
@@ -370,7 +379,7 @@ async function make(x: number, y: number): Promise<Place> {
   const shops: Spot[] = [];
   for (const q of layer(trade, "place")) if (q.type === 1 && Number(q.tags.confidence ?? 0) > 0.72 && q.tags["@name"]) {
     const kind = String(q.tags.basic_category ?? ""), p = local(q.parts[0]);
-    if (p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size && SHOP.test(kind)) shops.push({ kind, x: p[0], z: p[1], name: english(q.tags) });
+    if (p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size && SHOP.test(kind) && !BAR.test(`${kind} ${String(q.tags.taxonomy ?? "")} ${String(q.tags.categories ?? "")} ${String(q.tags["@name"])}`)) shops.push({ kind, x: p[0], z: p[1], name: english(q.tags) });
   }
   const s = PX / size;
   for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "parking" && !photo) fill(cover, q.parts.map(deep), s, ASPHALT);
@@ -379,6 +388,7 @@ async function make(x: number, y: number): Promise<Place> {
   for (const q of layer(base, "land")) if (q.type === 3 && /^(beach|sand|dune)/.test(String(q.tags.class))) fill(cover, q.parts.map(deep), s, SOIL);
   // Grey ground under trees and on gravel looks like asphalt from the air. Where the map knows it as open land, it is not.
   if (photo) for (const [t, kind] of [[/^(shingle|scree|bare_rock|rock|scrub|shrub|heath|wetland|mud)$/, SOIL], [/^(grassland|grass|meadow|wood|forest)$/, GREEN]] as const) for (const q of layer(base, "land")) if (q.type === 3 && t.test(String(q.tags.class))) fill(cover, q.parts.map(deep), s, kind, PAVED);
+  const pools: Water[] = [], runs: Float64Array[] = [], swims: Float64Array[] = [];
   for (const q of layer(base, "water")) {
     if (/^(geyser|hot_spring)$/.test(String(q.tags.class))) {
       const l = deep(q.parts[0]); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
@@ -386,19 +396,31 @@ async function make(x: number, y: number): Promise<Place> {
       spots.push({ kind: String(q.tags.class), x: (a + c) / 2, z: (b + d) / 2, name: english(q.tags), r: (c - a + d - b) / 4 });
     }
     // The footings of bridges are cut out of rivers; they are piers, not islands.
+    if (q.type === 3 && q.tags.class === "swimming_pool") { const l = deep(q.parts[0]); if (Math.abs(turn(l)) > 8) swims.push(l); continue; }
     if (q.type === 3 && q.tags.is_intermittent !== true) fill(cover, q.parts.map(deep).filter((l, i) => !i || Math.abs(turn(l)) > 520), s, WATER);
-    else if (q.type === 2 && /stream|river|canal/.test(String(q.tags.class ?? q.tags.subtype)) && !/culvert/.test(String(q.tags.source_tags ?? ""))) for (const l of q.parts) {
+    if (q.type === 3 && q.tags.is_intermittent !== true && !/pond|lake|ocean|swimming|fountain|reservoir|wastewater/.test(String(q.tags.class ?? ""))) pools.push({ rings: q.parts.map(deep).filter((l, i) => !i || Math.abs(turn(l)) > 520), kind: String(q.tags.class ?? q.tags.subtype) });
+    if (q.type === 2 && q.tags.class === "canal") runs.push(...q.parts.map(deep));
+    if (q.type === 3) continue;
+    if (q.type === 2 && /stream|river|canal/.test(String(q.tags.class ?? q.tags.subtype)) && !/culvert/.test(String(q.tags.source_tags ?? ""))) for (const l of q.parts) {
       const d = deep(l), dry = q.tags.is_intermittent === true;
       if (!dry) brush(cover, d, s, q.tags.class === "river" ? 5 : 1.6, WATER);
       if (falls.length) for (let i = 2; i < d.length; i += 2) if (falls.some(([x, z]) => near2(x, z, d[i - 2], d[i - 1], d[i], d[i + 1]) < 260)) brush(cover, d.subarray(i - 2, i + 2), s, 2.6, WATER);
     }
   }
 
+  if (photo) for (const l of basins(photo.rgb.data, photo.nir?.data ?? null, PX, size, (x, z) => homed[Math.floor((z / size) * 64) * 64 + Math.floor((x / size) * 64)] > 0)) {
+    let a = 0, b = 0; for (let i = 0; i < l.length; i += 2) { a += l[i]; b += l[i + 1]; } a /= l.length / 2; b /= l.length / 2;
+    const k = cover[Math.floor((b / size) * PX) * PX + Math.floor((a / size) * PX)];
+    if (k !== WATER && !swims.some((o) => within(o, a, b) || within(l, o[0], o[1])) && !houses.some((h) => Math.abs(h.cx - a) < 60 && Math.abs(h.cz - b) < 60 && (within(h.ring, a, b) || l.some((_, i) => !(i % 2) && within(h.ring, l[i] * 0.7 + a * 0.3, l[i + 1] * 0.7 + b * 0.3)))) && !roads.some((r) => { if (r.rank < 1) return false; for (let i = 2; i < r.line.length; i += 2) if (toSegment(a, b, r.line, i) < r.half + 2) return true; return false; })) swims.push(l);
+  }
+  const deck = new Uint8Array(PX * PX); for (const l of swims) { fill(deck, [l], s, 1); }
+  const cut = canals(pools, runs, houses, roads, size), canal = cut.length ? new Uint8Array(PX * PX) : null;
+  if (canal) for (const l of cut) fill(canal, l, s, 1);
   if (ways) squeeze([...roads, ...paths.filter((p) => p.kind === "pedestrian")], houses);
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
-  walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT; }));
+  walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT || deck[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)] > 0; }, photo && tones(photo.rgb.data, size), (x, z) => deck[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)] > 0));
   if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
-  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, gear: things, cliffs, graves, cover, tree, high, brush: low, tint, seen: !!photo };
+  return { swims, canals: cut, canal, x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, gear: things, cliffs, graves, cover, tree, high, brush: low, tint, seen: !!photo };
 }
 
 /** Nothing hangs in the air: a raised piece that no other piece reaches up to is taken down to the ground. */
@@ -494,6 +516,8 @@ function brush(m: Uint8Array, l: Float64Array, s: number, half: number, v: numbe
   for (let i = 2; i < l.length; i += 2) { const d = Math.hypot(l[i] - l[i - 2], l[i + 1] - l[i - 1]), n = Math.ceil(d); for (let k = 0; k <= n; k++) { const x = (l[i - 2] + ((l[i] - l[i - 2]) * k) / n) * s, y = (l[i - 1] + ((l[i + 1] - l[i - 1]) * k) / n) * s, r = half * s; for (let b = Math.ceil(y - r); b <= y + r; b++) for (let a = Math.ceil(x - r); a <= x + r; a++) if (a >= 0 && b >= 0 && a < PX && b < PX && (a - x) ** 2 + (b - y) ** 2 < r * r) m[b * PX + a] = v; } }
 }
 
+/** Signs that have no place in a game for everyone. */
+const BAR = /adult_(?:store|entertainment|shop|video)|strip_club|striptease|sex_shop|erotic|escort_|\b(?:strip ?club|gentlem[ae]n['’]?s club|topless|nudes?|xxx|sex|adult (?:store|superstore|video|book|toy|entertainment|world)|erotic|porn|hustler|peep ?show|love boutique|burlesque)\b/i;
 const TINT = 128;
 /** Published facts about landmarks that the map leaves out. Colours and heights only. */
 /** Walls to sit on, which the map gives no height for: the rim of the Trevi Fountain and the terrace of San Nicolás in Granada. */
@@ -695,6 +719,11 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], s
   return { cover, tree, brush: Float32Array.from(low), tint };
 }
 
+/** Brightness of the photo at any point, between its dots. */
+function tones(c: Uint8ClampedArray, size: number): (x: number, z: number) => number {
+  const s = PX / size, l = new Uint8Array(PX * PX); for (let i = 0, o = 0; i < l.length; i++, o += 4) l[i] = c[o] * 0.3 + c[o + 1] * 0.59 + c[o + 2] * 0.11;
+  return (x, z) => { const u = Math.max(0, Math.min(PX - 1.001, x * s - 0.5)), v = Math.max(0, Math.min(PX - 1.001, z * s - 0.5)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * PX + i; return (l[k] * (1 - a) + l[k + 1] * a) * (1 - b) + (l[k + PX] * (1 - a) + l[k + PX + 1] * a) * b; };
+}
 const near2 = (x: number, z: number, a: number, b: number, c: number, d: number) => { const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - u * t, z - b - v * t); };
 /** Patches smaller than a kind's least size take on what lies beside them. */
 function specks(m: Uint8Array, least: number[]): void {

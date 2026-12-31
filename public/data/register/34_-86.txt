@@ -1,0 +1,115 @@
+Chieftains	B	34.2862	-85.1722
+John Ross House	B	34.9751	-85.2847
+Berry Schools	d	34.3109	-85.2147
+Between the Rivers Historic District	d	34.2532	-85.1705
+Bridgeport Historic District	d	34.953	-85.7065
+Camp Juliette Low	d	34.5327	-85.4807
+Cave Spring Commercial Historic District	d	34.1076	-85.3365
+Cave Spring Residential Historic District	d	34.1086	-85.339
+Cedartown Commercial Historic District	d	34.0118	-85.2552
+Cedartown Waterworks, Woman's Building, Big Spring Park Historic District	d	34.0144	-85.2586
+Chickamauga Historic District	d	34.8684	-85.294
+Collinsville Historic District	d	34.2624	-85.8645
+Coosa Country Club Golf Course	d	34.2493	-85.1887
+East Rome Historic District	d	34.2426	-85.1647
+Fort Oglethorpe Historic District	d	34.9473	-85.261
+Fort Payne Boom Town Historic District	d	34.4442	-85.7196
+Fort Payne Main Street Historic District	d	34.4413	-85.7233
+Fort Payne Residential Historic District	d	34.4449	-85.7243
+Georgia School for the Deaf Historic District	d	34.1077	-85.3333
+Jackson Hill Historic District	d	34.2649	-85.1646
+Lookout Mountain Fairyland Club	d	34.9755	-85.3486
+Lower Avenue A Historic District	d	34.2595	-85.1734
+Main High School	d	34.2582	-85.1542
+Mayo's Bar Lock and Dam	d	34.2014	-85.2558
+McLemore Cove Historic District	d	34.7501	-85.3766
+Myrtle Hill Cemetery	d	34.2524	-85.1791
+Northwest Cedartown Historic District	d	34.0211	-85.2602
+Oakdene Place	d	34.2441	-85.1691
+Paradise Gardens	d	34.5125	-85.3165
+Penn Place	d	34.5178	-85.3062
+Putnam, Cumberland Historic District of Richard City	d	34.9948	-85.7257
+Ringgold Commercial Historic District	d	34.9156	-85.1084
+Ringgold Gap Battlefield	d	34.9182	-85.0999
+Rock City Gardens	d	34.9759	-85.3489
+Rolator Park Historic District	d	34.1057	-85.3346
+Sardis Presbyterian Church and Cemetery	d	34.2654	-85.378
+South Broad Street Historic District	d	34.2496	-85.1775
+South Philpot Street Historic District	d	34.0123	-85.2508
+St. Elmo Historic District	d	34.9991	-85.3318
+Stevenson Historic District	d	34.8688	-85.838
+Summerville Commercial Historic District	d	34.4807	-85.3469
+Townsite Historic District of Richard City	d	34.9913	-85.7281
+Upper Avenue A Historic District	d	34.263	-85.1743
+Alabama Builder's Hardware Manufacturing Company Complex	b	34.4461	-85.7163
+Alabama Builders' Hardware Manufacturing Company	b	34.4472	-85.7156
+Alabama Great Southern Railroad Passenger Depot	b	34.4442	-85.7186
+Ashland Farm	b	34.9553	-85.345
+Between the Rivers Historic District	b	34.2484	-85.1719
+Blackford, Gray House	b	34.9773	-85.1426
+Carroll-Harper House	b	34.1038	-85.3362
+Carroll-Richardson Grist Mill	b	34.1013	-85.3408
+Catoosa County Courthouse	b	34.9156	-85.1108
+Cave Spring Female Academy	b	34.112	-85.3331
+Cave Spring High School	b	34.1105	-85.3354
+Cave Spring Railroad Station	b	34.1078	-85.3423
+Cavender's Store	b	34.6736	-85.1149
+Chattooga Academy	b	34.7087	-85.2808
+Chattooga County Courthouse	b	34.4804	-85.3486
+Cherokee Plantation	b	34.4896	-85.672
+Chickamauga Coal and Iron Company Coke Ovens	t	34.8814	-85.2946
+Chubb Methodist Episcopal Church	b	34.0868	-85.2831
+Cornwall Furnace	t	34.2434	-85.6016
+Dade County Courthouse	b	34.8723	-85.5092
+Double-Cola Bottling Company	b	34.2479	-85.1695
+Dr. J. A. Gorman House	b	34.578	-85.5936
+Dr. Robert Battey House	b	34.2433	-85.165
+Dr. W. T. McKinney House	b	34.1006	-85.3383
+Euharlee Elementary School	b	34.0017	-85.0599
+Fairview School	b	34.1059	-85.3284
+Floyd County Courthouse	b	34.2561	-85.1713
+Fort Harker	s	34.8624	-85.8407
+Fort Payne Opera House	b	34.447	-85.7194
+Free and Accepted Masons Chickamauga Lodge No. 221 Prince Hall Affiliate	b	34.8568	-85.3052
+Gen. William Rosecrans Headquarters	b	34.8733	-85.8358
+George T. Watts House	b	34.1063	-85.3399
+Gordon-Lee House	b	34.871	-85.2927
+Hawkes Children's Library	b	34.0132	-85.2563
+John M. Carroll House	b	34.1026	-85.3397
+John T. Mann House	b	34.1094	-85.3366
+Joseph Ford House	b	34.1064	-85.3367
+Lee and Gordon Mill	b	34.8837	-85.2668
+Lookout Mountain Hotel	b	34.9654	-85.3751
+Marsh, Warthen House	b	34.7093	-85.2811
+Mentone Springs Hotel	b	34.5796	-85.5903
+Miller Brothers Farm	b	34.7738	-85.3751
+Old Brick Mill	b	34.1887	-85.1744
+Oliver P. Fannin House	b	34.1046	-85.3368
+Richard Hardy Memorial School	b	34.9954	-85.7206
+Riegel Hospital	b	34.542	-85.3127
+Ringgold Depot	b	34.9155	-85.1076
+Rivers Farm	b	34.1177	-85.3373
+Rome Clock Tower	t	34.2536	-85.1691
+Roving House	b	34.1112	-85.3296
+Russell Cave National Monument	s	34.9759	-85.8143
+Samuel W. Robbins House	b	34.1084	-85.336
+Sardis Baptist Church	b	34.3526	-85.4437
+Simmons House	b	34.0994	-85.3321
+St. James' Episcopal Church	b	34.0116	-85.2579
+Stevenson Railroad Depot and Hotel	b	34.8674	-85.8398
+Stone Church	b	34.9064	-85.0769
+Sullivan, Hillyer House	b	34.2501	-85.1714
+Summerville Depot	b	34.48	-85.3461
+Thankful Baptist Church	b	34.2582	-85.1599
+Townsend Farmhouse	b	34.7752	-85.9923
+U.S. Post Office and Courthouse	b	34.2541	-85.1707
+US Post Office, Rossville Main	b	34.9831	-85.2864
+Vance C. Larmore House	b	34.5304	-85.6573
+Walker County Courthouse	b	34.7044	-85.2806
+Wesley O. Conner House	b	34.1004	-85.3296
+Western and Atlantic Railroad Tunnel at Tunnel Hill	t	34.8386	-85.031
+Wharton-Trout House	b	34.1148	-85.3294
+Whitman-Anderson House	b	34.9177	-85.1091
+William D. Cowdry Plantation	b	34.1172	-85.3366
+William S. Simmons Plantation	b	34.1066	-85.3441
+Winston Place	b	34.5687	-85.6126

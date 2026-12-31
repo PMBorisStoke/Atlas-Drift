@@ -1,0 +1,12 @@
+Champion Mill	d	40.4714	-101.7505
+Dundy County Courthouse	d	40.0507	-101.5335
+Grant Commercial Historic District	d	40.8418	-101.7252
+Balcony House	b	40.5201	-101.645
+Bridge	t	40.1521	-101.1919
+Chase County Courthouse	b	40.5205	-101.6437
+Grant City Park	s	40.8477	-101.724
+Johnston Memorial Building	b	40.8394	-101.1643
+Perkins County Courthouse	b	40.8413	-101.7273
+Wauneta Roller Mills	b	40.413	-101.3757
+Weyl Service Station	b	40.1756	-101.0118
+Zorn Theatre	b	40.0505	-101.5326

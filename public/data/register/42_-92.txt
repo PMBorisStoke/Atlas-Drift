@@ -1,0 +1,154 @@
+Backbone State Park Historic District	d	42.619	-91.5545
+Backbone State Park, Cabin, Bathing Area (Area A)	d	42.6059	-91.5392
+Backbone State Park, Picnicking, Hiking & Camping Area (Area B)	d	42.6166	-91.5597
+Backbone State Park, Richmond Springs (Area C)	d	42.6376	-91.5574
+Business Part of Olin Historic District	d	42.0007	-91.1415
+Central City Commercial Historic District	d	42.2044	-91.5249
+Coggon Commercial Historic District	d	42.2809	-91.5309
+Farm No. 1, Iowa Men's Reformatory	d	42.1094	-91.3029
+Front Street (River Park Drive) Historic District	d	42.7823	-91.0953
+Front Street Historic District	d	42.7846	-91.0969
+Grant Wood's "Fall Plowing" Rural Historic Landscape District	d	42.1154	-91.3899
+Guttenberg National Fish Hatchery and Aquarium Historic District	d	42.7837	-91.0949
+Iowa Men's Reformatory Historic District	d	42.1119	-91.2909
+John A. Green Estate	d	42.111	-91.3516
+Marion Commercial Historic District	d	42.0354	-91.5969
+Mathias C. and Eva B. Crowell Fuhrman Farm	d	42.5129	-91.9289
+Old Lenox College	d	42.3485	-91.2444
+Our Mother of Sorrows Grotto Historic District	d	42.0028	-91.6534
+Pucker Street Historic District	d	42.0343	-91.5935
+Scotch Grove Historic District	d	42.1743	-91.1066
+St. Boniface of New Vienna Historic District	d	42.551	-91.1153
+St. Mary's Catholic Church Historic District	d	42.7812	-91.095
+State Quarry, Iowa Men's Reformatory	d	42.1235	-91.3199
+Stone City Historic District	d	42.1157	-91.3526
+Terrace Park Historic District	d	42.0377	-91.5972
+West Union Commercial Historic District	d	42.9623	-91.8076
+Wyalusing State Park Mounds Archeological District	d	42.9864	-91.1085
+280th Street Bridge	t	42.3851	-91.9431
+Albertus Building	b	42.7842	-91.0966
+Alfred Hanson House	b	42.6835	-91.913
+Allen House	b	42.4842	-91.1308
+Anamosa Public Library	b	42.1065	-91.2849
+Antioch School	b	42.0852	-91.2142
+August Nus Polygonal Barn	b	42.7598	-91.6399
+Basilica of St. Francis Xavier, Church and Rectory	b	42.493	-91.1379
+Bay Settlement Church and Monument	s	42.3923	-91.377
+Braska House	b	42.0286	-91.6008
+Buchanan County Court House	b	42.4707	-91.8893
+Burlington, Cedar Rapids, and Minnesota Railroad: Walker Station	b	42.284	-91.7146
+Captain Daniel S. and Fannie L. (Brooks) Lee House	b	42.4682	-91.8847
+Carter House	b	42.8552	-91.4025
+Chain Lakes Bridge	t	42.0496	-91.7756
+Chicago, Milwaukee, St. Paul and Pacific Railroad Company Depot	b	42.871	-91.7832
+Church of the Saviour Episcopal Church and David Henderson Statue	b	42.9998	-91.6661
+Clayton County Courthouse	b	42.8554	-91.4034
+Clayton School	b	42.9026	-91.146
+Clermont Public School	b	42.9967	-91.6532
+Coggon Public School	b	42.2815	-91.5272
+Col. William T. and Elizabeth C. Shaw House	b	42.1023	-91.2719
+College Hall	b	42.8415	-91.8022
+Corbett's/Eby's Mill Bridge	t	42.1998	-91.0591
+Delaware County Courthouse	b	42.4837	-91.4429
+Douglas and Charlotte Grant House	b	42.012	-91.6214
+Dr. Judd C. and Margaret S. Clarke Shellito House	b	42.466	-91.889
+Dr. Martin H. Caulkins House and Office	b	42.0584	-91.0045
+Dry Run Bridge	t	42.7528	-91.3691
+Eckert House	b	42.7821	-91.0961
+Edmund and Mary Ann Walworth Booth House	b	42.1082	-91.2851
+Eliphalet W. and Catherine E. Jaquish Purdy House	b	42.4669	-91.8969
+Elkader Keystone Bridge	t	42.8547	-91.4037
+Elkader Opera House	b	42.8553	-91.4058
+Ely's Stone Bridge	t	42.2568	-91.2253
+Erza McKenzie Round Barn	b	42.6072	-91.9354
+Farmers' State Bank	b	42.803	-91.5413
+Fayette County Courthouse	b	42.9604	-91.806
+First Baptist Church of West Union	b	42.963	-91.8085
+First Congregational Church	b	42.8685	-91.2379
+First Presbyterian Church of Marion, Iowa	b	42.0343	-91.5974
+Fisher, Plane Commercial Building	b	42.4685	-91.8932
+Franklin Hotel	b	42.6835	-91.534
+Fremont Mill Bridge	t	42.11	-91.1328
+Fuerste House	b	42.7815	-91.0961
+Garnavillo Township Bridge	t	42.8629	-91.2827
+Garnavillo Township Culvert	t	42.8677	-91.2696
+Glenn O. and Lucy O. Pyle House	b	42.0341	-91.5933
+Granger House	b	42.0358	-91.5999
+Grimes Octagon Barn	b	42.9362	-91.7505
+Guttenberg Corn Canning Co.	b	42.7882	-91.1014
+Guttenberg State Bank	b	42.783	-91.0965
+Hale Bridge	t	42.0039	-91.0653
+Hardware Building	b	42.8397	-91.6571
+Hickman-Nietert-Odd Fellows Building	b	42.1481	-91.6183
+Hobson Block	b	42.9626	-91.8086
+Hotel Mealey	b	42.6769	-91.9138
+I.O.O.F. Hall	b	42.8682	-91.2363
+Iowa Men's Reformatory Cemetery	s	42.112	-91.3091
+J. C. Stemmer House	b	42.8536	-91.4081
+J. J. Hoag House	b	42.4871	-91.4585
+James Greer McQuilkin Round Barn	b	42.2642	-91.7955
+James W. and Ida G. Bowman House	b	42.0341	-91.5946
+Jones County Court House	b	42.1095	-91.2903
+Joseph P. Mentzer House	b	42.0302	-91.5908
+Kirkpatrick, Robert Round Barn	b	42.2987	-91.5581
+Kolker House	b	42.7829	-91.1098
+Lakeside Ballroom	b	42.7991	-91.1042
+Lincoln Elementary School	b	42.4777	-91.4625
+Lowell E. Walter House	b	42.4099	-91.769
+Maas Commercial Building	b	42.4671	-91.8932
+Malek Theatre	b	42.4713	-91.893
+Mallory Township Bridge	t	42.7189	-91.1785
+Maple View Sanitarium	b	42.9615	-91.8033
+Marion Carnegie Public Library	b	42.0334	-91.5961
+Matsell Bridge	t	42.1302	-91.3838
+Matt-Bahls House	b	42.7733	-91.0981
+Maynard Town Hall and Jail	b	42.7783	-91.8865
+McClaine House	b	42.7843	-91.0972
+McGee School	b	42.502	-91.5186
+Mederville Bridge	t	42.7639	-91.4216
+Moser Stone House	b	42.7844	-91.0971
+Motor Inn	b	42.808	-91.3513
+Munson Building	b	42.4705	-91.8957
+Nieland House	b	42.7785	-91.0961
+Odd Fellows Hall	b	42.2378	-91.191
+Odd Fellows Hall	b	42.289	-91.6826
+Otter Creek Bridge	t	42.686	-91.947
+Parker House	b	42.776	-91.0976
+Plane, Robert R., and Julia L., House	b	42.466	-91.8921
+Read Township Culvert	t	42.8336	-91.3191
+Rialto Price House	b	42.8544	-91.4072
+Richardson-Jakway House	b	42.5845	-91.724
+Rick's Brewery	b	42.1133	-91.3002
+Round Barn, Millville Township	b	42.7156	-91.0844
+Ruth Suckow House	b	42.4817	-91.2689
+S. S. Farwell House	b	42.2419	-91.1942
+Saints Peter and Paul Church	b	42.5551	-91.2142
+Samuel M. Lane House	b	42.0341	-91.592
+Sauser-Lane House	b	42.2978	-91.0121
+Schmidt House	b	42.8529	-91.4075
+Seminole Valley Farmstead	b	42.0036	-91.7274
+St. Joseph Church and Parish Hall	b	42.8514	-91.4037
+St. Joseph's Roman Catholic Church	b	42.1183	-91.361
+St. Luke's Methodist Church	b	42.2407	-91.1886
+St. Olaf Auditorium	b	42.9277	-91.3861
+St. Peters United Evangelical Lutheran Church	b	42.8224	-91.1877
+State Savings Bank	b	42.3944	-91.7615
+Stone Barn	b	42.7829	-91.1085
+Stonefield	s	42.7359	-91.0189
+Taylor's Ford Bridge	t	42.3994	-91.8128
+Taylor-Van Note	b	42.042	-91.7285
+The Elgin Block	b	42.9574	-91.6286
+Timothy Davis House	b	42.8563	-91.4085
+Twin Bridge	t	42.8345	-91.8648
+Upper Paris Bridge	t	42.2443	-91.5846
+Upper Stone Schoolhouse	b	42.1744	-91.8916
+Valley Mills	b	42.864	-91.193
+Vine Street Bridge	t	42.9591	-91.8193
+WCF & N Center Point Depot and Substation	b	42.1928	-91.7813
+Wapsipinicon Mill	b	42.4688	-91.8981
+Wapsipinicon River Bridge	t	42.4587	-91.891
+Weber House	b	42.7769	-91.0954
+Wehmer House	b	42.7761	-91.0955
+Weins Commercial Building	b	42.4696	-91.8938
+Whittier Friends Meeting House	b	42.0932	-91.4641
+William and Phebe C. Dunn House	b	42.0318	-91.5995

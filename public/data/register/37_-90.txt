@@ -1,0 +1,120 @@
+Pierre Menard House	B	37.9614	-89.9065
+Big Hill Farmstead Historic District	d	37.3634	-89.692
+Broadway Commercial Historic District	d	37.3069	-89.5277
+Broadway and North Fountain Street Historic District	d	37.3085	-89.5221
+Broadway, Middle Commercial Historic District	d	37.3064	-89.5236
+Broadway, Middle Commercial Historic District	d	37.3081	-89.5232
+Cairo Historic District	d	37.0078	-89.178
+Cape Girardeau Commercial Historic District	d	37.3075	-89.5187
+Cape Girardeau Commercial Historic District	d	37.3051	-89.5184
+Courthouse, Seminary Neighborhood Historic District	d	37.3072	-89.5239
+Du Quoin State Fairgrounds	d	37.9843	-89.2277
+Fort D	d	37.2909	-89.5264
+Haarig Commercial Historic District	d	37.3017	-89.5275
+Jackson Uptown Commercial Historic District	d	37.3847	-89.6681
+Main, Spanish Commercial Historic District	d	37.3061	-89.5193
+Murphysboro Downtown Historic District	d	37.7644	-89.3342
+Rendleman Orchards	d	37.588	-89.3168
+St. Mary's of the Barrens Historic District	d	37.7266	-89.8872
+Warehouse Row Historic District	d	37.3063	-89.5179
+West Walnut Street Historic District	d	37.7257	-89.223
+Abraham Byrd House	b	37.4516	-89.6995
+Abraham Russell Ponder House	b	37.3043	-89.5382
+August and Amalia Shivelbine House	b	37.3005	-89.5206
+B'Nai Israel Synagogue	b	37.3031	-89.5191
+Bainbridge Ferry	s	37.412	-89.4379
+Bainridge Ferry Rd.	t	37.4429	-89.4684
+Barlow House	b	37.0514	-89.0455
+Bennett-Tobler-Pace-Oliver House	b	37.3815	-89.6657
+Broadway Theatre	b	37.3067	-89.5285
+Burfordville Covered Bridge	t	37.3673	-89.8026
+Burfordville Mill	b	37.3681	-89.8018
+Campground Church and Cemetery Site	s	37.4602	-89.139
+Cape Girardeau Commercial Historic District	b	37.3059	-89.5182
+Cape Girardeau Court of Common Pleas	b	37.3067	-89.5199
+Central High School	b	37.3052	-89.5304
+Charles Isaac and Lizzie Hunter Moore Anderson House	b	37.1652	-89.4542
+Chicago and Eastern Illinois Railroad Depot	b	37.2355	-89.2697
+Christian A. Bergt Farm	b	37.6456	-89.6149
+Commerce City Hall	b	37.1584	-89.4451
+Concordia Log Cabin College	b	37.6306	-89.5862
+Cornelius Hennessy Building	b	37.7635	-89.3353
+Doerr-Brown House	b	37.7239	-89.8612
+Dr. Jean Chapman House	b	37.3201	-89.5326
+Edward S. and Mary Annatoile Albert Lilly House	b	37.3017	-89.5217
+Eggers and Company General Store	b	37.7027	-89.6884
+Erlbacher Buildings	b	37.3082	-89.5323
+Esquire Theater	b	37.3091	-89.5289
+Faherty House	b	37.7244	-89.8611
+First Baptist Church	b	37.3062	-89.5193
+Frederick W. and Mary Karau Pott House	b	37.308	-89.5296
+Frederick Weister House	b	37.9044	-89.8289
+Frizel, Welling House	b	37.3825	-89.6694
+George Boardman Clark House	b	37.3034	-89.5227
+Giant City State Park Lodge and Cabins	b	37.592	-89.1833
+Giant City Stone Fort Site	s	37.6235	-89.1971
+Glenn House	b	37.2981	-89.5208
+Grand Tower Mining, Manufacturing and Transportation Company Site	s	37.6367	-89.5092
+Grange Hall	b	37.8195	-89.3219
+Hanover Lutheran Church	b	37.3529	-89.5602
+Himmelberger and Harrison Building	b	37.3085	-89.5224
+House at 323 Themis Street	b	37.305	-89.5218
+Huhn, Harrison House	b	37.3	-89.5228
+Illinois Central Railroad Depot	b	37.2773	-89.1847
+Illinois Central Railroad Passenger Depot	b	37.7286	-89.2167
+J. Maple and Grace Senne Wilson House	b	37.3094	-89.5273
+Jackson County Courthouse	b	37.764	-89.335
+James Reynolds House	b	37.3116	-89.5181
+Jefferson School	b	37.2981	-89.5208
+Julius Vasterling Building	b	37.3082	-89.5263
+Kage School	b	37.3326	-89.5792
+Klostermann Block	b	37.3031	-89.5202
+Liberty Theater	b	37.7661	-89.3378
+Mack's Chapel Cemetery	s	37.7008	-89.5991
+Magnolia Manor	b	37.0089	-89.182
+Marquette Hotel	b	37.3085	-89.5221
+Mary's River Covered Bridge	t	37.9486	-89.7658
+McKendree Chapel	b	37.3781	-89.6187
+Mckendree Chapel	s	37.3747	-89.6204
+Miller, Seabaugh House and Dr. Seabaugh Office Building	b	37.433	-89.7979
+Mobile and Ohio Railroad Depot	b	37.7641	-89.3421
+Mound City National Cemetery	s	37.0901	-89.178
+Murphysboro Elks Lodge	b	37.7661	-89.3375
+Murphysboro Masonic Lodge No. 498 A.F & A.M	b	37.7634	-89.3358
+Old Appleton Bridge	t	37.5995	-89.7139
+Old Customhouse	b	37.0031	-89.1709
+Old Fire Station	b	37.9112	-89.8255
+Old Lorimier Cemetery	s	37.3121	-89.5205
+Oliver-Leming House	b	37.3098	-89.5279
+Olmstead Depot	b	37.1812	-89.0889
+R. Buckminster Fuller and Anne Hewlett Dome Home	b	37.723	-89.2253
+Reef House	b	37.7232	-89.2214
+Riverside Park Bandshell	t	37.7579	-89.3576
+Robert Felix and Elma Taylor Wichterich House	b	37.2993	-89.5219
+Robert W. Hamilton House	b	37.7629	-89.3371
+Scott County Courthouse	b	37.0966	-89.5638
+Shady Grove Cemetery	s	37.2651	-89.626
+Shelby-Nicholson-Schindler House	b	37.7251	-89.8709
+Shiloh College	b	37.9268	-89.6202
+South Middle Street Historic District	b	37.3007	-89.5246
+Southeast Missourian Building	b	37.3078	-89.5211
+St. Anne's Episcopal Church	b	37.4595	-89.2532
+St. James A.M.E. Church	b	37.3115	-89.524
+St. Paulus Evangelisch Lutherischen Gemeinde	b	37.4157	-89.2751
+St. Vincent De Paul Catholic Church	b	37.3011	-89.519
+St. Vincent's College Building	b	37.2992	-89.5213
+Stinson Memorial Library	b	37.4585	-89.2506
+Thebes Courthouse	b	37.2198	-89.4593
+Thilenius, Col, George C., House	b	37.3066	-89.5462
+Thomas J. and Caroline McClure House	b	37.3197	-89.4284
+Tower Rock	s	37.6317	-89.5148
+Turner Hall	b	37.3064	-89.5209
+Union Lookout	t	37.4806	-89.3581
+Ward Chapel AME Church	b	37.0029	-89.1747
+Weinrich, Christian F.	b	37.9109	-89.8215
+Will Mayfield College Arts and Science Building	b	37.3086	-89.9747
+Will Mayfield College Campus	b	37.3103	-89.9748
+William H. Hull House	b	37.7643	-89.3401
+William Henry and Lilla Luce Harrison House	b	37.2148	-89.5185
+Wood Building	b	37.3058	-89.526
+Woodlawn Cemetery	s	37.7272	-89.2109

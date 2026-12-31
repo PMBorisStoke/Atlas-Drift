@@ -1,0 +1,96 @@
+Berryville Commercial Historic District	d	36.3644	-93.5682
+Big Buffalo Valley Historic District	d	36.0112	-93.3635
+Branson City Park Historic District	d	36.6459	-93.2141
+Camp Smokey/Company 1713 Historic District	d	36.5789	-93.825
+Cassbille Ranger Station Historic District	d	36.6732	-93.859
+Cricket and Crest Tunnels Historic District	d	36.4686	-93.2043
+David W. Courdin House	d	36.9005	-93.9074
+Dermott Commercial Historic District	d	36.01	-93.1871
+Downtown Monett Historic District	d	36.9213	-93.9234
+Eureka Springs Historic District	d	36.4007	-93.7391
+Harrison Courthouse Square Historic District	d	36.2313	-93.1083
+Huntsville Commercial Historic District	d	36.0894	-93.7356
+Jasper Commercial Historic District	d	36.01	-93.1871
+Lake Leatherwood Park Historic District	d	36.4377	-93.76
+Parker, Hickman Farm Historic District	d	36.0721	-93.2206
+Sanitarium Lake Bridges Historic District	d	36.3797	-93.7347
+Tall Pines Motor Inn	d	36.405	-93.7523
+Tom Town Historic District	d	36.87	-93.81
+Valley Y Ranch	d	36.0369	-93.3431
+Bank of Kingston	b	36.051	-93.5175
+Bear Creek Motel	b	36.2916	-93.1821
+Beaver Bridge	t	36.471	-93.7686
+Bergman High School	b	36.3134	-93.0173
+Berryville Agriculture Building	b	36.3687	-93.5761
+Berryville Gymnasium	b	36.3691	-93.5761
+Berryville Post Office	b	36.3645	-93.5658
+Bonniebrook Homestead	s	36.7746	-93.2208
+Boone County Courthouse	b	36.2304	-93.1082
+Boone County Jail	b	36.2292	-93.1085
+Bunch Store	b	36.051	-93.5174
+Carroll County Courthouse, Eastern District	b	36.3642	-93.5679
+Carrollton Road, Carrollton Segment	t	36.2715	-93.2804
+Coal Gap School	b	36.3654	-93.9241
+Concord School House	b	36.3892	-93.6831
+Cottonwood School #45	b	36.4052	-93.1023
+Crescent Hotel	b	36.4083	-93.7372
+Dog Branch School	b	36.2034	-93.3579
+Downing Street Historic District	b	36.6231	-93.2158
+Duncan House	b	36.2313	-93.1148
+Eureka Springs Auditorium	b	36.4037	-93.7405
+Eureka Springs Cemetery	s	36.3998	-93.7062
+Evans, Kirby House	b	36.2259	-93.1112
+Flowers Cabin	b	36.0742	-93.308
+Garfield Elementary School	b	36.4486	-93.9715
+Gould Jones Reservoir	t	36.0033	-93.1854
+Green Forest Water Tower	t	36.3364	-93.4358
+Grubb Springs School	b	36.2202	-93.1498
+Haggard Ford Swinging Bridge	t	36.3458	-93.1308
+Harp Creek Bridge	t	36.0828	-93.1373
+Harrison High School	b	36.2251	-93.1108
+Hotel Seville	b	36.2322	-93.1076
+John Ross House	b	36.6496	-93.3085
+Kenner Cemetery	s	36.162	-93.4126
+Lake Leatherwood Recreational Facilities	b	36.4345	-93.7596
+Leatherwood Dam	t	36.4457	-93.7509
+Levi Morrill Post	b	36.6756	-93.3372
+Lewis Shaw Coleman House	b	36.972	-93.7169
+Madison County Courthouse	b	36.0873	-93.7365
+Markey House	b	36.4275	-93.9545
+Missouri and North Arkansas Depot, Bellefonte	b	36.2028	-93.0464
+Mo, Ark Baptist Academy	b	36.4977	-93.3992
+Mulladay Hollow Bridge	t	36.435	-93.7658
+Newton County Courthouse	b	36.0081	-93.187
+Newton County Jail	b	36.0088	-93.1868
+Old U.S. 62, Busch Segment	t	36.4487	-93.8236
+Orval E.  Faubus House	b	36.087	-93.7267
+Quigley's Castle	b	36.3461	-93.7559
+Roaring River Camps and Hotel Summer Cottage	b	36.5872	-93.8373
+Roaring River State Park Bath House	b	36.5795	-93.8304
+Roaring River State Park Dam/Spillway	t	36.5916	-93.8336
+Roaring River State Park Deer Leap Trail	t	36.5918	-93.8326
+Roaring River State Park Honeymoon Cabin	b	36.5801	-93.8302
+Roaring River State Park Hotel	b	36.5904	-93.8341
+Roaring River State Park Shelter Kitchen No. 2 and Rest Room	b	36.5837	-93.8354
+Rocky Branch School	b	36.3261	-93.9415
+Rose Hill Cemetery	s	36.2324	-93.1007
+Samuel T. and Mary B. Parnell House	b	36.6437	-93.2087
+Shady Grove Delmar Church and School	b	36.1642	-93.3531
+Spring Valley School District 120 Building	b	36.1776	-93.9325
+Stamps Store	b	36.1829	-93.4045
+Stone County Courthouse	b	36.8049	-93.4662
+Swan Creek Bridge	t	36.7007	-93.0857
+Thorncrown Chapel	b	36.4171	-93.7705
+Tisdale Store-Goshen Post Office	b	36.1005	-93.9911
+Tom Smith House	b	36.0385	-93.962
+Twelve Oaks	b	36.1618	-93.123
+U.S. 62 White River Bridge	t	36.4513	-93.8234
+Van Winkle's Mill Site	s	36.3013	-93.9569
+W. D. Crawford House	b	36.3833	-93.4969
+Waldensian Church and Cemetery of Stone Prairie	b	36.8967	-93.919
+War Eagle Bridge	t	36.2674	-93.9434
+War Eagle Creek Bridge	t	36.1234	-93.6944
+White Way Oil Company Station	b	36.9197	-93.9274
+Winona Church and School	b	36.3328	-93.682
+Y Bridge	t	36.8052	-93.4616
+Yell Masonic Lodge Hall	b	36.263	-93.3218

@@ -1,0 +1,52 @@
+Ashburn Commercial Historic District	d	31.707	-83.6534
+Ashburn Heights, Hudson-College Avenue Historic District	d	31.713	-83.6508
+Cordele Commercial Historic District	d	31.9714	-83.7818
+Fitzgerald Commercial Historic District	d	31.7146	-83.2533
+Gillespie, Selden Historic District	d	31.9644	-83.7899
+Moultrie Commercial Historic District	d	31.1806	-83.7874
+O'Neal School Neighborhood Historic District	d	31.9671	-83.7766
+Rochelle Historic District	d	31.9467	-83.4531
+Shingler Heights Historic District	d	31.7148	-83.6565
+South Main, South Lee Streets Historic District	d	31.7099	-83.2554
+Sylvester Commercial Historic District	d	31.5269	-83.8355
+Sylvester Commercial Historic District	d	31.527	-83.8376
+Tifton Commercial Historic District	d	31.4541	-83.509
+Tifton Commercial Historic District	d	31.4516	-83.5099
+Tifton Residential Historic District	d	31.4622	-83.5048
+Wesleyan Methodist Campground and Tabernacle	d	31.7035	-83.6499
+Alapaha Colored School	b	31.3784	-83.2238
+Ben Hill County Courthouse	b	31.715	-83.2599
+Ben Hill County Jail	b	31.7139	-83.2499
+Berrien County Courthouse	b	31.2073	-83.2526
+Berrien County Jail	b	31.2079	-83.2489
+Carnegie Library of Moultrie	b	31.1807	-83.7891
+Colquitt County Courthouse	b	31.1794	-83.7882
+Colquitt County Jail	b	31.1786	-83.7867
+Cook County Courthouse	b	31.1392	-83.425
+Dorminy, Massee House	b	31.7143	-83.2595
+Henry Crawford Tucker Log House and Farmstead	s	31.2117	-83.8442
+Holtzendorf Apartments	b	31.7135	-83.2652
+Irwin County Courthouse	b	31.5918	-83.2511
+James W. Coleman House	b	31.2247	-83.7968
+Jefferson Davis Capture Site	s	31.6653	-83.3868
+Lanier County Auditorium and Grammar School	b	31.043	-83.0722
+McCranie's Turpentine Still	b	31.3645	-83.0641
+Miles V. Wilsey House	b	31.7335	-83.2315
+Mother Easter Baptist Church and Parsonage	b	31.182	-83.7937
+Moultrie High School	b	31.1724	-83.7943
+Ocilla Public School	b	31.5947	-83.2536
+Possum Poke	b	31.5178	-83.7828
+Poulan Library	b	31.5129	-83.7878
+SOWEGA Building	b	31.1367	-83.4235
+Sumner High School	b	31.5094	-83.7354
+Tift County Courthouse	b	31.4544	-83.5078
+Turner County Courthouse	b	31.708	-83.6528
+Turner County Jail	b	31.7082	-83.652
+US Post Office, Cordele	b	31.9689	-83.7815
+US Post Office, Sylvester	b	31.5273	-83.835
+United States Post Office-Adel, Georgia	b	31.1371	-83.4226
+W. W. Ashburn House	b	31.1786	-83.7957
+Wilcox County Courthouse	b	31.9927	-83.3065
+William G. Harrison House	b	31.2043	-83.2516
+Worth County Courthouse	b	31.528	-83.8361
+Worth County Local Building	b	31.5273	-83.8374

@@ -1,0 +1,63 @@
+C. Hart Merriam Base Camp Site	S	35.375	-111.7258
+Lowell Observatory	B	35.2025	-111.6639
+Flagstaff Southside Historic District	d	35.1957	-111.6499
+Flagstaff Townsite Historic Residential District	d	35.2018	-111.6551
+Fort Tuthill Historic District	d	35.1424	-111.6927
+Hull Cabin Historic District	d	35.963	-111.9511
+North End Historic Residential District	d	35.2025	-111.6528
+Northern Arizona Normal School Historic District	d	35.1933	-111.6557
+Railroad Addition Historic District	d	35.1969	-111.6472
+Railroad Addition Historic District	d	35.1966	-111.649
+Railroad Addition Historic District	d	35.1982	-111.6479
+Sunset Crater-Cinder Lake Apollo Mission Testing and Training Historic District	d	35.3606	-111.5216
+USFS Fort Valley Experimental Forest Station Historic District	d	35.2679	-111.7437
+Walnut Canyon National Monument	d	35.1655	-111.4993
+Wupatki National Monument	d	35.5715	-111.373
+Abandoned Route 66, Parks (1921)	t	35.26	-111.956
+Abandoned Route 66, Parks (1931)	t	35.2597	-111.946
+Arizona Lumber and Timber Company Office	b	35.1913	-111.6675
+Ashurst House	b	35.1998	-111.6541
+Bank Hotel	b	35.1977	-111.6495
+Brannen, Devine House	b	35.1945	-111.6473
+C & M Garage	b	35.1955	-111.6541
+Cameron Suspension Bridge	t	35.8772	-111.4119
+Canyon Diablo Bridge	t	35.1156	-111.0955
+Canyon Padre Bridge	t	35.1623	-111.2875
+Charles, Jr. Wilson House	b	35.2003	-111.6658
+Coconino County Hospital Complex	b	35.2249	-111.6553
+D. M. Francis House	b	35.2184	-111.6595
+Dead Indian Canyon Bridge	t	35.9327	-111.6417
+Dean Eldredge Museum	b	35.2141	-111.5995
+Fern Mountain Ranch	b	35.3523	-111.7366
+First Baptist Church	b	35.1953	-111.6516
+Flagstaff Armory	b	35.1953	-111.6564
+Grandview Lookout Tower and Cabin	t	35.9577	-111.9549
+Grandview Lookout Tree	s	35.9327	-111.9796
+H. E. Campbell House	b	35.2	-111.6482
+House at 310 South Beaver	b	35.1937	-111.6517
+House at 720 Grand Canyon Avenue	b	35.1994	-111.6578
+Hull Tank Lookout Tree	s	35.9403	-111.9586
+I. B. Koch House	b	35.1908	-111.6663
+J. M. Clark House	b	35.203	-111.6495
+Kendrick Lookout Cabin	b	35.4083	-111.8468
+La Cuidad de Mexico Grocery	b	35.1939	-111.6497
+La Iglesia Metodista Mexicana, El Divino Redentor	b	35.1928	-111.6501
+Milligan House	b	35.1996	-111.653
+Museum of Northern Arizona Exhibition Building	b	35.2344	-111.6654
+Old Headquarters	b	35.175	-111.5179
+Our Lady of Guadaloupe Church	b	35.1955	-111.6534
+Presbyterian Church Parsonage	b	35.1999	-111.6471
+Prochnow House	b	35.1923	-111.6457
+Pumphouse Wash Bridge	t	35.0251	-111.7356
+Railroad Addition Historic District	b	35.1987	-111.6494
+Riordan Estate	b	35.1874	-111.6598
+Rural Route 66, Brannigan Park	t	35.2668	-111.9036
+South Beaver School	b	35.1917	-111.6525
+The Homestead	b	35.2349	-111.6641
+The Ice House	b	35.2001	-111.6463
+Two Spot Logging Train	t	35.1966	-111.647
+Volunteer Lookout Cabin	b	35.2179	-111.8955
+Walnut Canyon Bridge	t	35.2117	-111.4212
+Walnut Canyon Dam	t	35.1664	-111.4757
+Weatherford Hotel	b	35.1982	-111.6488
+Woody Mountain Lookout Tower	t	35.1423	-111.7499

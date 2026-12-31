@@ -1,0 +1,21 @@
+I.G. Baker House	B	47.8194	-110.6677
+Albright Historic District	d	47.1538	-110.9526
+Belt Commercial Historic District	d	47.387	-110.9283
+Monarch Depot Historic District	d	47.0989	-110.8381
+Belt Jail	b	47.3856	-110.9286
+Chouteau County Courthouse	b	47.8175	-110.6655
+Citadel Rock	s	47.8316	-110.0746
+Eagle Butte School	b	47.8877	-110.1707
+First National Bank of Geraldine	b	47.6025	-110.2656
+Fort Benton Bridge	t	47.8172	-110.6612
+Fort Benton Engine House	b	47.8171	-110.6613
+Geraldine Milwaukee Depot	b	47.6039	-110.2661
+Grand Union Hotel	b	47.8143	-110.6698
+I. G. Baker House	b	47.8189	-110.6605
+Lonetree	b	47.5436	-110.2898
+Masonic Building	b	47.8174	-110.6621
+Shonkin Creek Bridge	t	47.5675	-110.5539
+Square Butte Jail	b	47.5172	-110.1987
+Square Butte School	b	47.5166	-110.2022
+St. Paul's Episcopal Church	b	47.8183	-110.6668
+West Quincy Granite Quarry	s	47.5454	-110.2831

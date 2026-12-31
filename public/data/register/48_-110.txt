@@ -1,0 +1,13 @@
+Chief Joseph Battleground of the Bear's Paw	S	48.3786	-109.2095
+Havre Residential Historic District	d	48.5471	-109.6798
+Carnegie Public Library	b	48.5493	-109.6772
+Dave's Texaco	b	48.5932	-109.2323
+H. Earl Clack House	b	48.5483	-109.6806
+Heltne Oil Company	b	48.5538	-109.6795
+Kiwanis Meeting Hall	b	48.2922	-109.6649
+Lohman Block	b	48.5932	-109.2309
+Northern Montana College Girls Residence Hall	b	48.542	-109.6872
+Officer's Amusement Hall	b	48.5005	-109.7939
+US Post Office and Courthouse, Havre Main	b	48.5512	-109.6791
+Young Brothers Chevrolet Garage	b	48.5939	-109.2323
+Young, Almas House	b	48.5496	-109.6772

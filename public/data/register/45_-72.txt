@@ -1,0 +1,3 @@
+Indian Stream Schoolhouse	b	45.0463	-71.4442
+U.S. Inspection Station, Beecher Falls, Vermont	b	45.0126	-71.5059
+U.S. Inspection Station, Canaan, Vermont	b	45.0116	-71.5598

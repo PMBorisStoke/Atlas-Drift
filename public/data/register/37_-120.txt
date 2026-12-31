@@ -1,0 +1,55 @@
+Ahwahnee Hotel	B	37.7466	-119.5745
+LeConte Memorial Lodge	B	37.74	-119.5795
+Parsons Memorial Lodge	B	37.8784	-119.3674
+Rangers' Club	B	37.7471	-119.5878
+Wawona Hotel and Pavilion	D	37.5368	-119.6557
+Bagby Stationhouse, Water Tanks and Turntable	d	37.6741	-119.7806
+Camp Curry Historic District	d	37.7438	-119.5725
+Glen Aulin High Sierra Camp	d	37.9092	-119.4183
+Great Sierra Mine Historic Site	d	37.9275	-119.2691
+Half Dome Cables and Trail	d	37.7506	-119.5281
+Mariposa Town Historic District	d	37.4878	-119.9663
+May Lake High Sierra Camp	d	37.8449	-119.4902
+Merced Lake High Sierra Camp	d	37.7397	-119.4061
+Sunrise High Sierra Camp	d	37.7957	-119.4323
+Tuolumne Meadows High Sierra Camp	d	37.8776	-119.3329
+Vogelsang High Sierra Camp	d	37.7953	-119.3453
+Yosemite Valley	d	37.7317	-119.5928
+Yosemite Valley Bridges	d	37.739	-119.5842
+Yosemite Village Historic District	d	37.7492	-119.5901
+Acting Superintendent's Headquarters	b	37.539	-119.6556
+Buck Camp Patrol Cabin	b	37.5603	-119.4907
+Camp 4	s	37.7417	-119.6036
+Chris Jorgenson Studio	b	37.5387	-119.6562
+Crane Flat Fire Lookout	b	37.7595	-119.8203
+Degnan's Restaurant	b	37.748	-119.5855
+Devils Postpile National Monument Ranger Cabin	b	37.63	-119.0849
+Dinkey Creek Bridge	t	37.0674	-119.1543
+El Portal Old Schoolhouse	b	37.676	-119.7877
+Frog Creek Cabin	b	37.9826	-119.8443
+Glacier Point Trailside Museum	b	37.7304	-119.574
+Great Sierra Wagon Road	t	37.8446	-119.7406
+Hetch Hetchy Railroad Engine No.6	t	37.675	-119.7804
+Hodgdon Homestead Cabin	b	37.5389	-119.6562
+Mariposa County Courthouse	b	37.489	-119.9673
+Mariposa County High School Auditorium	b	37.4891	-119.9642
+Mariposa Grove Museum	b	37.5139	-119.5993
+McCauley Cabin	b	37.8778	-119.3678
+McCauley and Meyer Barns	b	37.7008	-119.755
+McGurk Cabin	b	37.6779	-119.6252
+Merced Grove Ranger Station	b	37.7488	-119.8403
+Merced Lake Ranger Station	b	37.7382	-119.3954
+Ostrander Lake Ski Hut	b	37.627	-119.5498
+Sachse Spring Snow Survey Shelter	b	37.5599	-119.489
+Snow Creek Ski Hut	b	37.7875	-119.5238
+Snow Flat Snow Survey Shelter	b	37.8273	-119.4981
+Soda Springs Cabin	b	37.8787	-119.3666
+St. Joseph Catholic Church, Rectory and Cemetery	b	37.4826	-119.9613
+Tioga Pass Entrance Station	b	37.9108	-119.2584
+Track Bus No. 19	t	37.675	-119.7804
+Tuolumne Meadows	b	37.8715	-119.3731
+Tuolumne Meadows Ranger Stations and Comfort Stations	b	37.8739	-119.3554
+Wawona Covered Bridge	t	37.5387	-119.6556
+Yosemite Transportation Company Office	b	37.5389	-119.6556
+Yosemite Valley Chapel	b	37.7408	-119.5916
+Yosemite Valley Railroad Caboose No. 15	t	37.675	-119.7804

@@ -1,0 +1,5 @@
+El Fortin del Cibolo Historic District	d	29.8642	-104.3354
+La Morita Historic District	d	29.7819	-104.2555
+Shafter Historic Mining District	d	29.8149	-104.3075
+Fort Leaton	s	29.5418	-104.3272
+Fortin de la Cienega	b	29.8037	-104.212

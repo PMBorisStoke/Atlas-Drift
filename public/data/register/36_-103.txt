@@ -1,0 +1,3 @@
+Camp Nichols	S	36.7545	-102.9267
+Cimarron County Courthouse	b	36.7297	-102.513
+Dallam County Courthouse	b	36.0616	-102.5224

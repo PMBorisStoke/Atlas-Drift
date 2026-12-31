@@ -1,0 +1,19 @@
+Bogata Historic District	d	33.4712	-95.2136
+Mount Vernon Downtown Historic District	d	33.189	-95.2215
+Edwards, M.L. & Co. Building	b	33.1889	-95.2218
+Everidge Cabin and Cemetery	b	33.9432	-95.3558
+First United Methodist Church	b	33.6594	-95.5493
+Haden House	b	33.4252	-95.9529
+Hopkins County Courthouse	b	33.1384	-95.6007
+McCormic, Bishop House	b	33.6544	-95.5501
+Mt. Canaan Baptist Church	b	33.6484	-95.5554
+Paris Grocer Company	b	33.6506	-95.5542
+President's House	b	33.2426	-95.9052
+Red River County Courthouse	b	33.6133	-95.0514
+Rogers-Drummond House	b	33.1185	-95.1533
+Samuel Bell Maxey House	b	33.654	-95.555
+Scott, Roden Mansion	b	33.6575	-95.5533
+Smathers-Demorse House	b	33.6129	-95.0496
+State Highway 5 Bridge at High Creek	t	33.6121	-95.7475
+State Highway Bridge 5 at Big Pine Creek	t	33.6611	-95.6733
+Thomas and Katherine Trout House	b	33.5866	-95.9047

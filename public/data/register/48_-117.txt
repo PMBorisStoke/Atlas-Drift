@@ -1,0 +1,26 @@
+Priest River Commercial Core Historic District	d	48.1795	-116.9074
+Priest River Experimental Forest	d	48.3546	-116.8044
+Sandpoint Historic District	d	48.2756	-116.5482
+Snyder Guard Station Historical District	d	48.8845	-116.1696
+Amanda Nesbitt House	b	48.2785	-116.5514
+Boundary County Courthouse	b	48.696	-116.3137
+Charles A. and Mary Olson House	b	48.2738	-116.5521
+Co-op Gas & Supply Company	b	48.2744	-116.5549
+Dover Church	b	48.2482	-116.606
+Fry's Trading Post	b	48.6999	-116.3173
+Hotel Charbonneau	b	48.1793	-116.9087
+Lamb Creek School	b	48.5259	-116.9389
+Michael and Myra Donohue House	b	48.7055	-116.9064
+North Side School	b	48.7031	-116.315
+Priest River High School	b	48.1809	-116.9184
+Russell and Pearl Soderling House	b	48.691	-116.3189
+Sandpoint Burlington Northern Railway Station	b	48.2762	-116.5456
+Sandpoint Community Hall	b	48.2716	-116.5477
+Sandpoint Federal Building	b	48.2771	-116.549
+Sandpoint High School	b	48.2725	-116.5546
+Settlement School	b	48.182	-116.8746
+Spokane & International Railroad Construction Camp	s	48.966	-116.1709
+U.S. Inspection Station, Porthill, Idaho	b	48.9995	-116.4984
+US Post Office, Bonners Ferry Main	b	48.6963	-116.3129
+Vinther and Nelson Cabin	b	48.5798	-116.8385
+W. A. Bernd Building	b	48.2753	-116.5479

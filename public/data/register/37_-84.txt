@@ -1,0 +1,41 @@
+Wendover	B	37.1275	-83.3651
+Annville Institute	d	37.3216	-83.9723
+Beattyville Historic District	d	37.5723	-83.709
+Frenchburg School Campus	d	37.9522	-83.6293
+Frontier Nursing Service	d	37.1655	-83.379
+Irvine Historic Business District	d	37.7002	-83.975
+Jackson Commercial District	d	37.5532	-83.3854
+Manchester Historic District	d	37.155	-83.7607
+Peabody-Fordson Historic District	d	37.1392	-83.5906
+Arthur Lakes Log House	b	37.4899	-83.9595
+Beattyville Grade School	b	37.5726	-83.7048
+Breathitt County Jail	b	37.5532	-83.384
+Buckhorn Presbyterian Church and the Greer Gymnasium	b	37.3482	-83.4756
+Christian Church of West Liberty	b	37.9234	-83.2584
+Clay City National Bank Building	b	37.8605	-83.921
+Cottage Iron Furnace	t	37.7577	-83.9142
+Crain's Wholesale and Retail Store	b	37.5519	-83.3848
+Gardner Farmstead	b	37.745	-83.0825
+Hazel Green Academy Historic Buildings	b	37.7954	-83.4127
+Hollywood Springs	b	37.9488	-83.9859
+Irvine Grade School	b	37.699	-83.9681
+Jackson Post Office	b	37.5533	-83.3865
+Judge D. W. Gardner House	b	37.7453	-83.0682
+Judge John E. Cooper House	b	37.9239	-83.2595
+M. E. Church, South	b	37.5528	-83.3837
+Memorial Gym	b	37.2493	-83.1902
+Morgan County Courthouse	b	37.9209	-83.2561
+Morris Fork Presbyterian Church and Community Center	b	37.384	-83.5169
+Moyers Buildings	b	37.4756	-83.6753
+Ravenna Motor Vehicle Service Building	b	37.6846	-83.9525
+Red River Iron Furnace	t	37.7329	-83.8526
+Ritchie Family Home Place	b	37.1907	-83.151
+Riverview Hotel	b	37.6994	-83.9754
+Roderick McIntosh Farm	b	37.2067	-83.3368
+Salyersville Bank	b	37.7529	-83.0692
+St. Therese Church	b	37.5969	-83.781
+St. Thomas Episcopal Church	b	37.575	-83.7096
+Stacey Hotel	b	37.5523	-83.3844
+William L. Hurst Law Office	b	37.7347	-83.5481
+Wolfe County High School	b	37.7342	-83.5514
+Wooton Presbyterian Center	b	37.1809	-83.3017

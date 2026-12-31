@@ -1,0 +1,29 @@
+Jamestown Historic District	d	46.9069	-98.7071
+State Normal School at Valley City Historic District	d	46.9186	-98.0028
+Alfred E. Dickey Free Library	b	46.9065	-98.7081
+All Saints' Episcopal Church	b	46.9283	-98.0018
+Amphitheater and Fieldstone WPA Features at Valley City Pioneer Park	o	46.9268	-98.0135
+Barnes County Courthouse	b	46.9272	-98.0054
+Carroll House Hotel	b	46.1623	-98.4274
+Dagen's Grocery	b	46.5271	-98.8974
+Dickey County Courthouse	b	46.0041	-98.5238
+Elizabeth Apartments	b	46.9117	-98.7099
+Ellendale Opera House Block	b	46.0017	-98.5287
+Franklin School	b	46.9078	-98.7122
+Grace Episcopal Church	b	46.9114	-98.7068
+Green Consolidated School	b	46.8515	-98.1218
+Klein and Sutmar Block	b	46.1389	-98.0947
+La Moure County Courthouse	b	46.3624	-98.2915
+Oakes National Bank Block	b	46.1389	-98.0934
+Rudolf Hotel	b	46.9225	-98.003
+Seiler Building	b	46.9083	-98.7073
+St. James Catholic Church	b	46.9027	-98.7088
+Stephen William Brown Stone House	b	46.7161	-98.8828
+Stutsman County Courthouse and Sheriff's Residence/Jail	b	46.9035	-98.706
+US Post Office, Oakes	b	46.1389	-98.0918
+US Post Office, Valley City	b	46.9256	-98.0017
+Valley City Carnegie Library	b	46.9265	-98.0035
+Valley City Municipal Auditorium	b	46.9208	-98.0035
+Voorhees Chapel	b	46.9144	-98.6997
+Walter T. Noonan House	b	46.1279	-98.0907
+West Park Bridge	t	46.9206	-98.0088

@@ -1,0 +1,22 @@
+Wright Brothers National Memorial	D	36.0175	-75.6715
+37th Street Cottages Historic District	d	36.5155	-75.5849
+Camp Pendleton, State Military Reservation Historic District	d	36.8183	-75.9761
+Cavalier Shores Historic District	d	36.8719	-75.9834
+Currituck Beach Lighthouse Complex	d	36.377	-75.8274
+Seatack Historic District	d	36.8288	-75.9782
+Beach Carousel Motel	b	36.842	-75.9743
+Blue Marlin Lodge	b	36.8529	-75.9771
+Caffeys Inlet Lifesaving Station	b	36.226	-75.7705
+Cavalier Hotel	b	36.8682	-75.9801
+Coinjock Colored School	b	36.3627	-75.9671
+Crest Kitchenette Motel	b	36.8649	-75.9799
+Currituck Beach Lighthouse	t	36.3715	-75.826
+Currituck Shooting Club	b	36.2969	-75.8203
+Grandy School, (Former)	b	36.2414	-75.8888
+Jarvisburg Colored School	b	36.1865	-75.8645
+Jefferson Manor Motel Apartments	b	36.8613	-75.9803
+Kitty Hawk Life-Saving Station	b	36.0675	-75.6907
+Miller, Masury, Dr. John, House	b	36.8785	-75.9924
+U.S. Coast Guard Station	b	36.8531	-75.976
+Whalehead Club	b	36.3749	-75.834
+de Witt Cottage	b	36.8405	-75.9724

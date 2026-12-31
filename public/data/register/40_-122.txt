@@ -1,0 +1,13 @@
+Drakesbad Guest Ranch	d	40.4397	-121.4089
+Lassen Volcanic National Park Highway Historic District	d	40.5199	-121.519
+Manzanita Lake Naturalist's Services Historic District	d	40.5368	-121.5657
+Nobles Emigrant Trail	d	40.5567	-121.4117
+Phillips Brothers Mill	d	40.7227	-121.986
+Horseshoe Lake Ranger Station	b	40.473	-121.331
+Loomis Vistor Center, Bldg. 43	b	40.536	-121.5633
+Mount Harkness Fire Lookout	b	40.4312	-121.3015
+Park Headquarters, Lassen Volcanic National Park	b	40.3457	-121.6087
+Prospect Peak Fire Lookout	b	40.5733	-121.3461
+Summit Lake Ranger Station	b	40.4982	-121.428
+Twin Lakes Fire Tool Cache	b	40.514	-121.3595
+Warner Valley Ranger Station	b	40.4409	-121.3837

@@ -1,0 +1,3 @@
+Copper River and Northwestern Railway	d	61.3421	-144.6967
+Chitina Tin Shop	b	61.517	-144.4418
+Copper River and Northwestern Railway Bunkhouse and Messhouse	b	61.5156	-144.436

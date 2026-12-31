@@ -1,0 +1,94 @@
+Brookings Central Residential Historic District	d	44.31	-96.7918
+Brookings Commercial Historic District	d	44.3093	-96.7987
+Brookings University Residential Historic District	d	44.3149	-96.7921
+Canby Commercial Historic District	d	44.7094	-96.2764
+Cannomok'e, Pipestone National Monument	d	44.0159	-96.3252
+Danebod	d	44.2681	-96.1338
+Elias B. Olsen Ranch	d	44.2841	-96.5808
+Nicholas T. Ries Farmstead	d	44.862	-96.9264
+Old Riverside Hutterite Colony	d	44.47	-96.8814
+Pipestone Commercial Historic District	d	44.0005	-96.3186
+Sexauer Seed Company Historic District	d	44.3058	-96.7973
+South Dakota School for the Blind	d	44.7979	-96.4558
+Vostad Farm	d	44.3416	-96.8299
+Brookings Central Residential Historic District	b	44.3102	-96.7969
+Brookings City Hall	b	44.3088	-96.7995
+Brookings County Courthouse	b	44.3088	-96.7956
+Burlington Cedar Rapids and Northern Depot	b	44.0057	-96.3181
+Calumet Hotel	b	44.0002	-96.318
+Carnegie Public Library	b	44.3088	-96.7957
+Charles and Mary Lohr House	b	44.5732	-96.8941
+Chicago and Northwestern Railroad Depot	b	44.307	-96.7994
+Commercial Bank Building	b	44.9294	-96.0543
+Coolidge Sylvan Theatre	t	44.3163	-96.7872
+Coughlin Campanile	t	44.3158	-96.7882
+Crystal Theatre	b	44.0492	-96.5927
+Dawson Armory and Community Building	b	44.9292	-96.0556
+Dawson Carnegie Library	b	44.9287	-96.0559
+Deuel County Courthouse and Jail	b	44.7547	-96.6906
+Drammen Farmers' Club	b	44.3276	-96.3829
+E.E. Haugen House	b	44.3119	-96.8019
+East Highland Lutheran Church	b	44.6747	-96.5257
+Ernst Osbeck House	b	44.2599	-96.2864
+Estelline Bandstand and Gazebo Park	t	44.5729	-96.9027
+Experimental Rammed Earth Machine Shed	b	44.3205	-96.79
+Experimental Rammed Earth Wall	t	44.3212	-96.7886
+First National Bank	b	44.7926	-96.457
+First Presbyterian Church and Cemetery	b	44.0689	-96.5866
+Fishback House	s	44.3146	-96.7968
+Fishback House	b	44.3146	-96.7968
+Flandreau Masonic Temple	b	44.0497	-96.5911
+G. A. Mathews House	b	44.3144	-96.7979
+George Few House	b	44.0508	-96.5925
+George P. Sexauer House	b	44.3093	-96.7886
+Graham House	b	44.3274	-96.7929
+Henry-Martinson House	b	44.321	-96.9271
+Herman F. Micheel Gothic Arched-Roof Barn	b	44.5097	-96.7079
+Herrick Barn	b	44.7952	-96.4674
+Hoffelt Drug Store	b	44.5763	-96.9024
+Hoffman Barn	b	44.9297	-96.559
+Holy Rosary Church	b	44.8931	-96.9172
+Intermill House	b	44.4434	-96.925
+Ivan Cobel House	b	44.3131	-96.7993
+Japanese Gardens Dance Pavilion	b	44.058	-96.5712
+John G. Lund House	b	44.7116	-96.2727
+John L. Hall House	b	44.3258	-96.9291
+Joseph Baker House	b	44.3993	-96.8503
+Kliegle Garage	b	44.878	-96.8509
+Kranzburg School District No. 5	b	44.8924	-96.9189
+L. L. Bartlett House	b	44.716	-96.6355
+Lake Benton Opera House	b	44.2605	-96.2864
+Lake Benton Opera House and Kimball Building	b	44.2607	-96.2864
+Lincoln County Courthouse and Jail	b	44.4626	-96.2524
+Lincoln County Fairgrounds	b	44.2828	-96.1383
+Lockhart House	b	44.319	-96.7958
+Lundring Service Station	b	44.7077	-96.2752
+Moody County Courthouse	b	44.048	-96.5943
+Mortimer Cabin	b	44.4553	-96.9903
+Nick's Hamburger Shop	b	44.31	-96.7992
+Odd Fellows Building	b	44.7927	-96.457
+Old Cochrane Road Bridge	t	44.7009	-96.4879
+Pettigrew Barns	b	44.0447	-96.5909
+Pioneer Park Bandshell	t	44.3128	-96.8053
+Pipestone Indian School Superintendent's House	b	44.0207	-96.3198
+Pipestone Water Tower	t	44.0018	-96.3108
+Singsaas Lutheran Church	b	44.5267	-96.4675
+Solomon Walters House	b	44.4354	-96.8905
+South Dakota Department of Transportation Bridge No. 06-129-020	t	44.5146	-96.87
+South Dakota Department of Transportation Bridge No. 06-142-190	t	44.2684	-96.8435
+South Dakota Department of Transportation Bridge No. 51-051-000	t	44.1956	-96.7847
+South Dakota Department of Transportation Bridge No. 51-102-010	t	44.1817	-96.6886
+South Dakota Dept. of Transportation Bridge No. 20-153-210	t	44.6741	-96.5747
+South Dakota Dept. of Transportation Bridge No. 29-279-010	t	44.7899	-96.9268
+St. Mary's School	b	44.2349	-96.4802
+St. Vincent's Hotel	b	44.0485	-96.5958
+Sterling Methodist Church	b	44.4559	-96.7869
+Stock Judging Pavilion	b	44.3188	-96.7888
+Trygstad Law and Commerce Building	b	44.3092	-96.7987
+Tyler Public School	b	44.2815	-96.1341
+Volga Auditorium	b	44.325	-96.9266
+Volga Hospital	b	44.3235	-96.9289
+W. A. Caldwell House	b	44.3143	-96.7943
+Wenona Hall and Wecota Hall	b	44.3177	-96.7892
+Woodbine Cottage	b	44.318	-96.7887
+Woodbine Cottage Experimental Rammed Earth Wall	t	44.317	-96.7889

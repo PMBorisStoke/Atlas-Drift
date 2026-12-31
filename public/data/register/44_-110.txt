@@ -1,0 +1,22 @@
+Wapiti Ranger Station	B	44.4644	-109.6144
+Absaroka Mountain Lodge	d	44.4571	-109.7909
+Anderson Lodge	d	44.1016	-109.4329
+Downtown Cody Historic District	d	44.5261	-109.0681
+Elephant Head Lodge	d	44.4549	-109.8044
+Goff Creek Lodge	d	44.4552	-109.8374
+Red Lodge-Cooke City Approach Road Historic District	d	44.9506	-109.4871
+Red Star Lodge and Sawmill	d	44.4968	-109.9353
+UXU Ranch	d	44.4547	-109.7151
+Buffalo Bill Boyhood Home	b	44.5196	-109.0749
+Buffalo Bill Dam	t	44.5013	-109.1833
+Buffalo Bill Statue	o	44.5259	-109.0747
+Clay Butte Lookout	t	44.9447	-109.6269
+Colter's Hell	s	44.5162	-109.1171
+Hayden Arch Bridge	t	44.5103	-109.1474
+Irma Hotel	b	44.5263	-109.0579
+Pahaska Tepee	b	44.5027	-109.9625
+Paul Stock House	b	44.5233	-109.0812
+Pioneer School	b	44.9731	-109.084
+Quintin Blair House	b	44.5058	-109.0377
+Stock Center	b	44.5253	-109.0703
+T E Ranch Headquarters	b	44.2813	-109.4936

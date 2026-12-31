@@ -1,0 +1,455 @@
+Athenaeum (Das Deutsche Haus)	B	39.7734	-86.1503
+Benjamin Harrison House	B	39.7841	-86.1544
+Broad Ripple Park Carousel	T	39.8109	-86.1558
+Butler Fieldhouse	B	39.8436	-86.1673
+Indiana World War Memorial Plaza	D	39.7757	-86.1567
+Indianapolis Motor Speedway	D	39.8006	-86.2313
+James Whitcomb Riley House	B	39.7715	-86.1327
+Madame C. J. Walker Building	B	39.7762	-86.1672
+Oldfields	D	39.8277	-86.1839
+A.A. Parsons Farmstead	d	39.7396	-86.4181
+Bainbridge Historic District	d	39.7652	-86.8113
+Bluff Road Historic District	d	39.7012	-86.1716
+Bradford Estate	d	39.4988	-86.4249
+Breezy Point Farm Historic District	d	39.3415	-86.6544
+Brendonwood Historic District	d	39.8627	-86.0661
+Brock, Pryor Farmstead	d	39.9703	-86.3061
+Brown County Courthouse Historic District	d	39.2078	-86.2467
+Brown County State Park	d	39.1431	-86.2381
+Camp Edwin F. Glenn	d	39.8598	-86.0215
+Cascades Park	d	39.2001	-86.5419
+Central Court Historic District	d	39.8224	-86.1478
+Chatham-Arch Historic District	d	39.7795	-86.1467
+Cloverdale Historic District	d	39.5132	-86.7953
+Cottage Home Historic District	d	39.7782	-86.1381
+Courthouse Square Historic District	d	39.1584	-86.5346
+Courthouse Square Historic District	d	39.6442	-86.865
+Crown Hill Cemetery	d	39.8201	-86.1707
+Danville Courthouse Square Historic District	d	39.7607	-86.5249
+Danville Main Street Historic District	d	39.7605	-86.5288
+East Washington Street Historic District	d	39.4272	-86.4224
+Eastern Enlargement Historic District	d	39.6422	-86.8581
+Ellettsville Downtown Historic District	d	39.2384	-86.6254
+Emerson Avenue Addition Historic District	d	39.7768	-86.0817
+Emerson Heights Historic District	d	39.7809	-86.0879
+Flanner House Homes	d	39.785	-86.1711
+Fletcher Place Historic District	d	39.7605	-86.1464
+Forest Hills Historic District	d	39.8597	-86.1425
+Fort Benjamin Harrison Historic District	d	39.8604	-86.0136
+Fort Benjamin Harrison Historic District	d	39.8578	-86.0131
+Franklin College Historic District	d	39.4787	-86.0455
+Franklin Commercial Historic District	d	39.4801	-86.0549
+Garfield Drive Historic District	d	39.7357	-86.1423
+Golden Hill Historic District	d	39.8196	-86.1844
+Gosport Historic District	d	39.3512	-86.6638
+Grassyfork Fisheries Farm No. 1	d	39.4428	-86.3995
+Greenlawn Cemetery	d	39.479	-86.0603
+Greenwood Commercial Historic District	d	39.614	-86.1096
+Greenwood Residential Historic District	d	39.6167	-86.1115
+Haughville Historic District	d	39.7786	-86.2053
+Herron-Morton Place Historic District	d	39.7937	-86.1517
+Highland Golf and Country Club	d	39.8509	-86.1841
+Holy Rosary, Danish Church Historic District	d	39.757	-86.1475
+Homecroft Historic District	d	39.6705	-86.1325
+Indiana Avenue Historic District	d	39.775	-86.166
+Indiana School for the Deaf	d	39.8353	-86.1375
+Indianapolis Park and Boulevard System	d	39.7925	-86.1322
+Indianapolis Union Station, Wholesale District	d	39.7646	-86.1577
+Indianapolis Veterans Administration Hospital	d	39.8006	-86.2014
+Irvington Historic District	d	39.7719	-86.0721
+Irvington Terrace Historic District	d	39.7771	-86.0573
+Ladywood Estates	d	39.8488	-86.086
+Laurel and Prospect District	d	39.7523	-86.1352
+Linwood Colonial Apartments	d	39.7708	-86.0927
+Lockerbie Square Historic District	d	39.7718	-86.1481
+Lockerbie Square Historic District Amendment	d	39.773	-86.148
+Maple Grove Road Rural Historic District	d	39.2255	-86.5611
+Maplelawn Farmstead	d	39.9659	-86.2921
+Marcy Village Apartments	d	39.84	-86.1346
+Martin Place Historic District	d	39.4854	-86.0547
+Martinsville Commercial Historic District	d	39.4279	-86.4284
+Martinsville Northside Historic District	d	39.431	-86.4243
+Massachusetts Avenue Commercial District	d	39.7767	-86.1468
+Matthews Stone Company Historic District	d	39.2456	-86.6242
+McDoel Historic District	d	39.1577	-86.5398
+Meridian Park Historic District	d	39.8145	-86.1531
+Military Park	d	39.7705	-86.1689
+Mooresville Commercial Historic District	d	39.6131	-86.3755
+Morgantown Historic District	d	39.3734	-86.2616
+Nashville Historic District	d	39.2078	-86.2483
+National Road over Deer Creek Historic District	d	39.5784	-86.8486
+New Augusta Historic District	d	39.8843	-86.2383
+North Irvington Gardens Historic District	d	39.7816	-86.0668
+North Meridian Street Historic District	d	39.8462	-86.1571
+North Pennsylvania Street Historic District	d	39.8551	-86.1541
+North Washington Street Historic District	d	39.1706	-86.5326
+Northwood Historic District	d	39.6479	-86.8569
+Old Greencastle Historic District	d	39.6456	-86.8685
+Old Northside Historic District	d	39.7861	-86.1479
+Old Northside Historic District	d	39.7884	-86.1565
+Oliver Johnson's Woods Historic District	d	39.8401	-86.147
+P.R. Mallory Company Factory Historic District	d	39.7684	-86.1121
+Plainfield Historic District	d	39.7072	-86.4003
+Pleasanton in Irvington Historic District	d	39.7758	-86.0807
+Prospect Hill Historic District	d	39.1643	-86.5391
+Ransom Place Historic District	d	39.7791	-86.17
+Riverside Drive Historic District	d	39.8031	-86.1898
+Roachdale Historic District	d	39.8537	-86.7994
+Russellville Historic District	d	39.8585	-86.9834
+Shortridge, Meridian Street Apartments Historic District	d	39.8219	-86.1554
+Speedway Historic District	d	39.7844	-86.2434
+St. Joseph Neighborhood Historic District	d	39.7811	-86.1517
+St. Philip Neri Parish Historic District	d	39.7755	-86.1172
+State and Prospect District	d	39.7525	-86.1304
+Steele Dunning Historic District	d	39.1685	-86.5435
+Stinesville Commercial Historic District	d	39.2985	-86.6509
+Stinesville Historic District	d	39.3002	-86.649
+Story Historic District	d	39.0983	-86.2145
+Tate-Tatum Farm	d	39.0897	-86.5121
+Thornhurst Addition	d	39.9811	-86.1387
+Town of Crows Nest Historic District	d	39.8579	-86.171
+Traders Point Eagle Creek Rural Historic District	d	39.9156	-86.2924
+Traders Point Hunt Rural Historic District	d	39.9441	-86.3213
+U.S. Arsenal (Arsenal Technical High School)	d	39.7784	-86.1335
+University Courts Historic District	d	39.1703	-86.5256
+University Park	d	39.7718	-86.1566
+Vinegar Hill Historic District	d	39.1596	-86.5206
+Virginia Avenue District	d	39.7535	-86.1407
+Washington Park Historic District	d	39.8338	-86.1518
+Washington Street, Monument Circle Historic District	d	39.7682	-86.1572
+Watson Park Historic District	d	39.8243	-86.1436
+Woodruff Place	d	39.7784	-86.1279
+Woodstock Country Club	d	39.8254	-86.1842
+Administration Building, Indiana Central University	b	39.708	-86.1352
+Alameda	b	39.778	-86.1591
+Alexandra	b	39.7727	-86.1505
+Alfred Hirt House	b	39.6449	-86.8741
+Alfred M. Glossbrenner Mansion	b	39.8139	-86.1568
+Allison Mansion	b	39.8062	-86.2014
+Allison, Robinson House	b	39.2864	-86.7637
+Ambassador	b	39.779	-86.1558
+Amo THI & E Interurban Depot/Substation	b	39.6883	-86.6134
+Anderson, Thompson House	b	39.6671	-86.0524
+Andrew Wylie House	b	39.1618	-86.5306
+Applegate-Johnson Farmstead	b	39.929	-86.1175
+Architects and Builders Building	b	39.7725	-86.1555
+Arthur Jordan Memorial Hall	b	39.8387	-86.1723
+Ashby	b	39.8982	-86.8477
+Aston Inn	b	39.8775	-86.1947
+August Sommer House	b	39.7653	-86.1585
+August Zeppenfeld House	b	39.4806	-86.0592
+Ayres, L. S. Annex Warehouse	b	39.7659	-86.1583
+Bagby-Doub Farmstead	b	39.5865	-86.1152
+Baker	b	39.7716	-86.1524
+Balmoral Court	b	39.812	-86.1561
+Bals-Wocher House	b	39.7712	-86.1535
+Bates-Hendricks House	b	39.7466	-86.1508
+Bean Blossom Covered Bridge	t	39.2609	-86.2553
+Benjamin Franklin Public School Number 36	b	39.8089	-86.1605
+Benton House	b	39.7649	-86.0764
+Beth-El Zedeck Temple	b	39.8174	-86.1481
+Bethel A. M. E. Church	b	39.773	-86.1656
+Bethel African Methodist Episcopal Church	b	39.4811	-86.0614
+Big Run Baptist Church and Cemetery	b	39.6758	-86.0188
+Bingham, Joseph J., Indianapolis Public Schoo. #84	b	39.8594	-86.1513
+Blacherne	b	39.7728	-86.158
+Blackstone House and Martinsville Telephone Company Building	b	39.4258	-86.428
+Blair-Dunning House	b	39.1646	-86.54
+Bloomington City Hall	b	39.1658	-86.5339
+Brick Chapel United Methodist Church	b	39.7119	-86.8687
+Broad Ripple Firehouse, Indianapolis Fire Department Station 32	b	39.8727	-86.1431
+Brown County Bridge No. 36	t	39.183	-86.3035
+Burton	b	39.7784	-86.1555
+Bush Stadium	t	39.7879	-86.1895
+Byram-Middleton House	b	39.7913	-86.1593
+CCC Recreation Building, Nature Museum	b	39.2915	-86.7269
+Calvin I. Fletcher House	b	39.7819	-86.1552
+Cantol Wax Company Building	b	39.1679	-86.5326
+Carlos and Anne Recker House	b	39.772	-86.0664
+Carter-Randall-Parker House	b	39.1235	-86.5392
+Cataract Covered Bridge	t	39.4334	-86.8134
+Cathcart	b	39.7789	-86.1555
+Cedar Point Farm	b	39.372	-86.2798
+Central Library (Indianapolis-Marion County Public Library)	b	39.7783	-86.1567
+Charles Kuhn House	b	39.7743	-86.1645
+Chase Millen McCalla House	b	39.1715	-86.5337
+Christ Church Cathedral	b	39.7691	-86.1574
+Christamore House	b	39.7748	-86.2012
+Christian Park School No. 82	b	39.7605	-86.0889
+Circle Theater	b	39.7681	-86.1573
+City Market	b	39.7687	-86.1533
+Coca-Cola Bottling Company Plant	b	39.164	-86.5326
+Cochran-Helton-Lindley House	b	39.1697	-86.5388
+Cole Motor Car Company	b	39.7673	-86.1441
+Colonial	b	39.7728	-86.1543
+Colored Knights of Pythias Castle Hall	b	39.777	-86.1629
+Columbia Club	b	39.769	-86.1573
+Cornstalk Covered Bridge	t	39.8631	-86.8688
+Coulter Flats	b	39.7966	-86.1568
+Crawford-Gilpin House	b	39.4258	-86.4233
+Crispus Attucks High School	b	39.7829	-86.1699
+Cross School	b	39.3908	-86.3813
+Crown Hill National Cemetery	s	39.8167	-86.1729
+Daniel Stout House	b	39.2035	-86.5589
+Dartmouth	b	39.7747	-86.1533
+David Enoch Beem House	b	39.2903	-86.7692
+Delaware Court	b	39.7813	-86.1535
+Delaware Flats	b	39.7689	-86.1544
+Delta Kappa Epilson Fraternity House	b	39.6401	-86.8513
+Devonshire	b	39.7732	-86.1524
+Dick Huffman Covered Bridge	t	39.5083	-86.9577
+Donald M. Mattison House	b	39.8423	-86.1831
+Dr. H. G. Osgood House	b	39.3503	-86.6655
+Dr. Jeremiah and Ann Jane DePew House	b	39.7593	-86.5207
+Dr. Robert L. and Ellen Milisen House	b	39.2081	-86.5262
+Dunbar Covered Bridge	t	39.6586	-86.8835
+East College of DePauw University	b	39.6401	-86.8617
+Edna Collings Covered Bridge	t	39.7274	-86.9763
+Elias Abel House	b	39.169	-86.5414
+Elm Spring Farm	b	39.4565	-86.4726
+Emelie	b	39.7726	-86.1634
+Engine House No. 23	b	39.8076	-86.1782
+Esplanade Apartments	b	39.8108	-86.1545
+F.P. Nelson House	b	39.642	-86.8603
+F.P. Taggart Store	b	39.2071	-86.2476
+Fame Laundry	b	39.7855	-86.1599
+Federal Building	b	39.7746	-86.1552
+Fidelity Trust Building	b	39.7686	-86.1548
+Floral Park Cemetery	s	39.7693	-86.2249
+Ford Motor Company Indianapolis Assembly Plant	b	39.7667	-86.1363
+Forebears	b	39.8429	-86.1833
+Forest Hill Cemetery	s	39.6277	-86.857
+Forest W. and Jeannette Wales Blanton House	b	39.7706	-86.5232
+Fort Harrison Terminal Station	b	39.8558	-86.0132
+Foster Hall	b	39.8887	-86.1476
+Franklin College Library (Shirk Hall)	b	39.4788	-86.0474
+Franklin College-Old Main	b	39.4794	-86.0472
+Franklin Landers Black and Adams Farm	b	39.5377	-86.3731
+Franklin Senior High School	b	39.483	-86.0482
+Gaseteria, Inc.	b	39.7687	-86.1405
+General German Protestant Orphans Home	b	39.748	-86.1317
+George Philip Meier House	b	39.8127	-86.1551
+George Stumpf House	b	39.7185	-86.158
+George Washington Tomlinson House	b	39.8468	-86.2899
+Gibson Company Building	b	39.7758	-86.1609
+Glencoe	b	39.7763	-86.1555
+Greene County Courthouse	b	39.0263	-86.938
+Grover	b	39.7761	-86.1556
+H. Lauter Company Complex	b	39.7659	-86.1866
+HCS Motor Car Company	b	39.7883	-86.1617
+Hall School	b	39.55	-86.5402
+Hammond Block (Budnick's Trading Mart)	b	39.7713	-86.1537
+Hanna-Ochler-Elder House	b	39.7115	-86.1436
+Harriett	b	39.7693	-86.1491
+Hawthorne Branch Library No. 2	b	39.7677	-86.2018
+Heck, Hasler House	b	39.573	-86.6859
+Heier's Hotel	b	39.7664	-86.1509
+Hendricks County Bridge Number 316	t	39.6964	-86.4019
+Hendricks County Jail and Sheriff's Residence	b	39.7591	-86.5241
+Hendricks County Poor Asylum	b	39.7591	-86.5059
+Henry F. Campbell Mansion	b	39.8021	-86.2052
+Henry P. Coburn Public School No. 66	b	39.8254	-86.1465
+Herriott House	b	39.4866	-86.0566
+Hillcrest Country Club	s	39.8745	-86.0618
+Hinkle, Garton Farmstead	b	39.1728	-86.497
+Hiram A. Haverstick Farmstead	b	39.8967	-86.1359
+Hodges Blankenship Brown House	b	39.3949	-86.5675
+Hollingsworth House	b	39.8642	-86.2473
+Home Laundry Company	b	39.1645	-86.5305
+Honey Creek School	b	39.2856	-86.4073
+Hopewell Presbyterian Church	b	39.4935	-86.1166
+Horace Mann Public School No. 13	b	39.7542	-86.1465
+Horner, Terrill House	b	39.7638	-86.0833
+Hotel Washington	b	39.7672	-86.1569
+Houck Covered Bridge	t	39.5822	-86.9385
+Howard School	b	39.9309	-86.3823
+Illinois Central Railroad Freight Depot	b	39.1686	-86.5363
+Independent Turnverein	b	39.7793	-86.1577
+Indiana Oxygen Company	b	39.7613	-86.1489
+Indiana State Capitol	b	39.7686	-86.1625
+Indiana State Federation of Colored Women's Clubs	b	39.7937	-86.1616
+Indiana State Highway Bridge 42-11-3101	t	39.4444	-86.9935
+Indiana State Library and Historical Building	b	39.7696	-86.1638
+Indiana Theatre	b	39.7674	-86.1609
+Indianapolis Athletic Club	b	39.7725	-86.1582
+Indianapolis Fire Headquarters and Municipal Garage	b	39.7706	-86.1521
+Indianapolis Masonic Temple	b	39.7773	-86.1593
+Indianapolis News Building	b	39.7674	-86.1591
+Indianapolis Public Library Branch No. 1	b	39.8113	-86.1803
+Indianapolis Public Library Branch No. 3	b	39.7687	-86.1158
+Indianapolis Public Library Branch No. 6	b	39.7849	-86.1289
+Indianapolis Union Railroad Station	b	39.7632	-86.1594
+Indianapolis White Castle Number 3	b	39.7823	-86.1553
+J.L. Nichols House and Studio	b	39.1744	-86.534
+James E. Roberts School 97	b	39.7809	-86.1345
+James Edington Montgomery O'Hair House	b	39.7266	-86.8679
+Jamieson, Bennett House	b	39.8486	-86.3133
+Joel Jessup Farm	b	39.6455	-86.3358
+John F. and Malissa Koontz House	b	39.0678	-86.6257
+John Fitch Hill House	b	39.766	-86.1325
+John Greenleaf Whittier School, No. 33	b	39.7828	-86.1282
+John Hope School No. 26	b	39.7882	-86.1365
+John Kinzer House	b	39.9789	-86.109
+John W. McClain House	b	39.7499	-86.4287
+Johnson County Courthouse Square	s	39.4801	-86.0549
+Johnson's Creamery	b	39.1688	-86.5372
+Johnson-Denny House	b	39.8376	-86.1487
+Joseph J., Jr. Cole House and 1925 Cole Brouette No. 70611	b	39.8432	-86.1567
+Joseph Mitchell House	b	39.0726	-86.5494
+Julian, Clark House	b	39.7686	-86.0698
+Kahn Tailoring Company	b	39.7784	-86.1618
+Lake Ditch Bridge	t	39.5764	-86.5263
+Lamb's Creek Bridge	t	39.4239	-86.4753
+Leander Campbell House	b	39.758	-86.516
+Legg House	b	39.1636	-86.5276
+Leroy Mayfield House	b	39.1674	-86.6199
+Lockefield Garden Apartments	b	39.7788	-86.1739
+Lodge	b	39.7787	-86.1555
+Lombard Building	b	39.7672	-86.1573
+Long Schoolhouse	b	39.3683	-86.451
+Louis Levey Mansion	b	39.8085	-86.1568
+Lovel D. Millikan House	b	39.8035	-86.1482
+Lycurgus Stoner House	b	39.5839	-86.914
+Majestic Building	b	39.7657	-86.156
+Manchester Apartments	b	39.7799	-86.1561
+Marion County Bridge 0501F	t	39.912	-86.1047
+Marott Hotel	b	39.8049	-86.1558
+Marott's Shoes Building	b	39.7676	-86.1574
+Martens	b	39.7723	-86.1629
+Martinsville High School Gymnasium	b	39.4193	-86.4277
+Martinsville Sanitarium	b	39.4311	-86.4319
+Martinsville Vandalia Depot	b	39.429	-86.4313
+Masonic Temple	b	39.4821	-86.0548
+Massachusetts	b	39.7734	-86.1509
+Mayleeno	b	39.7727	-86.1496
+McCormack, Bowman House	b	39.6474	-86.5604
+McCormick Cabin Site	s	39.7678	-86.1731
+McCormick's Creek State Park Entrance and Gatehouse	b	39.2842	-86.7262
+McKay	b	39.7758	-86.1556
+McKim Observatory, DePauw University	b	39.6456	-86.8525
+Melville F. McHaffie Farm	b	39.6299	-86.6606
+Merchants National Bank and Annex	b	39.7668	-86.158
+Micah Newby House	b	39.9552	-86.1769
+Michigan Road Toll House	b	39.8414	-86.1889
+Millen House	b	39.1672	-86.5077
+Moffett-Ralston House	b	39.3245	-86.9239
+Monroe Carnegie Library	b	39.1675	-86.5318
+Monroe County Courthouse	b	39.1671	-86.5341
+Mooresville Friends Academy Building	b	39.615	-86.3814
+Mooresville Gymnasium	b	39.6156	-86.3814
+Morgan County Courthouse	b	39.4275	-86.4281
+Morgan County Sheriff's House and Jail	b	39.4272	-86.4302
+Morgan House	b	39.1712	-86.5334
+Morris-Butler House	b	39.7709	-86.15
+Morrison Block (M. O'Connor Grocery Wholesalers)	b	39.7655	-86.158
+Mt. Pisgah Lutheran Church	b	39.777	-86.1555
+Myrtle Fern	b	39.7789	-86.153
+Neely House	b	39.4285	-86.4192
+Nicholson, Rand House	b	39.6606	-86.246
+Noah and Hannah Hadley Kellum House	b	39.657	-86.3364
+Normal Hall	b	39.9139	-86.8043
+Nurses' Sunken Garden and Convalescent Park	s	39.7764	-86.1821
+Oakalla Covered Bridge	t	39.6262	-86.9169
+Old Indianapolis City Hall	b	39.7701	-86.1526
+Old Pathology Building	b	39.77	-86.2133
+Old Southport High School	b	39.6714	-86.1358
+Oldfields	b	39.8275	-86.1832
+Ora Adams House	b	39.7601	-86.5209
+Oriental Lodge No. 500	b	39.7978	-86.1492
+Owen County Courthouse	b	39.2676	-86.7619
+Oxford	b	39.7727	-86.1516
+Pearson Terrace	b	39.7804	-86.1522
+Pennsylvania	b	39.7795	-86.1554
+Pierson-Griffiths House	b	39.7823	-86.154
+Pine Bluff Covered Bridge	t	39.7932	-86.7736
+Plaza	b	39.7793	-86.1558
+Poland Presbyterian Church and Cemetery	b	39.4448	-86.9539
+Princess Theatre	b	39.1589	-86.5331
+Propylaeum, The (John W. Schmidt House)	b	39.7864	-86.1543
+Prosser House	b	39.7815	-86.1336
+Putnam County Bridge No. 159	t	39.5548	-86.9641
+Putnamville Presbyterian Church	b	39.5736	-86.8649
+Ralph Waldo Emerson Indianapolis Public School #58	b	39.7747	-86.0923
+Reserve Loan Life Insurance Company	b	39.7747	-86.1556
+Richard M. Hazelett House	b	39.6442	-86.8438
+Rink	b	39.7729	-86.1593
+Rink's Womens Apparel Store	b	39.7679	-86.1594
+Rivoli Theater	b	39.7811	-86.1114
+Roberts Park Methodist Episcopal Church	b	39.7729	-86.1538
+Rolling Stone Covered Bridge	t	39.7747	-86.7842
+Roy and Iris Corbin Lustron House	b	39.7907	-86.0819
+Saint James Court	b	39.7952	-86.1575
+Samuel Brown House	b	39.82	-86.8201
+Savoy	b	39.7729	-86.1588
+Schnull-Rauch House	b	39.8113	-86.1571
+Scottish Rite Cathedral	b	39.7762	-86.158
+Second Baptist Church	b	39.1693	-86.5389
+Secrest Ferry Bridge	t	39.3326	-86.6764
+Secrest, Wampler House	b	39.3167	-86.7013
+Selig's Dry Goods Company Building	b	39.7672	-86.1584
+Seminary Square Park	s	39.1612	-86.5342
+Sheffield Inn	b	39.7806	-86.1559
+Shelton	b	39.7784	-86.1536
+Shortridge High School	b	39.8192	-86.1557
+Sid-Mar	b	39.7727	-86.1518
+Simpson, Breedlove House	b	39.9899	-86.2611
+South Side Turnverein Hall	b	39.7526	-86.1533
+Spencer Presbyterian Church and Manse	b	39.2878	-86.7622
+Spencer Public Library	b	39.2847	-86.7606
+Spencer Town Hall and Fire Station	b	39.2852	-86.7612
+Spink	b	39.7792	-86.1527
+Spink Arms Hotel	b	39.7707	-86.1583
+St. John's Church and Rectory	b	39.7646	-86.1613
+St. John's Missionary Baptist Church	b	39.7906	-86.135
+St. Mary's Catholic Church	b	39.7722	-86.15
+St. Timothy’s Episcopal Church	b	39.693	-86.1172
+State Soldiers and Sailors Monument	b	39.7684	-86.1581
+Stewart Manor (Charles B. Sommers House)	b	39.8207	-86.2027
+Stipp-Bender Farm	b	39.1059	-86.5493
+Stone Arch Bridge over McCormick's Creek	t	39.2903	-86.7171
+Stout Field, Administration Building	b	39.7391	-86.2257
+Stutz Motor Car Company Factory	b	39.7816	-86.1621
+Sugar Grove Meetinghouse and Cemetery	b	39.6749	-86.4002
+Sylvania	b	39.7781	-86.1555
+THI and E Interurban Depot, Substation	b	39.7002	-86.4002
+Taylor Carpet Company Building	b	39.7673	-86.1588
+Test Building	b	39.7683	-86.1589
+The Boulders	b	39.6443	-86.8462
+The Buckingham	b	39.8123	-86.1561
+The Gramse	b	39.7997	-86.146
+The Old Crescent	b	39.1666	-86.5253
+The Seville	b	39.7897	-86.1585
+Theodore Clement Steele House and Studio	b	39.1325	-86.339
+Thomas A. Hendricks House and Stone Head Road Marker	b	39.1297	-86.1587
+Thomas Askren House	b	39.7933	-86.0535
+Thomas Moore House	b	39.765	-86.0953
+Tobey-Normington House	b	39.8674	-86.0627
+Town Hall (Castle Hall)	b	39.9515	-86.2611
+Twin Bridges	t	39.7542	-86.5041
+U.S. Courthouse and Post Office	b	39.7707	-86.1569
+United States Corrugated-Fibre Box Company Plant	b	39.7854	-86.1344
+University Club	b	39.7808	-86.1541
+Van Nuys Farm	b	39.4994	-86.1191
+Vandalia Methodist Episcopal Church and Vandalia School	b	39.3138	-86.8681
+Vera and the Olga	b	39.7868	-86.1594
+Vienna	b	39.7714	-86.1521
+Washington Park Cemetery	s	39.7775	-86.0023
+Wasson, H.P. & Company Building	b	39.7674	-86.1582
+West Washington Street Pumping Station	b	39.7666	-86.1719
+West, Harris House	b	39.9421	-86.0653
+Wheeler, Schebler Carburetor Company	b	39.7502	-86.1411
+Wheeler, Stokely Mansion	b	39.8141	-86.2034
+Wicks Building	b	39.1676	-86.534
+Wil-Fra-Mar	b	39.7727	-86.1513
+Wilbur School	b	39.5139	-86.4886
+Willard and Josephine Hubbard House	b	39.7937	-86.1534
+William Buschmann Block	b	39.7808	-86.1499
+William C. Van Arsdel House	b	39.6419	-86.8501
+William Conner House	b	39.9844	-86.0314
+William H. H. Graham House	b	39.7668	-86.0752
+William N. Thompson House	b	39.835	-86.1563
+Wilson	b	39.7761	-86.1547
+Wilson-Courtney House	b	39.7528	-86.5205
+Woolery Stone Company	s	39.1396	-86.5606
+Wyndham	b	39.7822	-86.1539
+YWCA Blue Triangle Residence Hall	b	39.7774	-86.1554

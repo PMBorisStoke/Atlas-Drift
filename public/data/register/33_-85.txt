@@ -1,0 +1,449 @@
+Fox Theatre	B	33.7724	-84.3865
+Georgia State Capitol	B	33.749	-84.388
+Herndon Home	B	33.7581	-84.4068
+Joel Chandler Harris House	B	33.7375	-84.4223
+King, Martin Luther, Jr., Historic District	D	33.7553	-84.3717
+Stone Hall, Atlanta University	B	33.7544	-84.4087
+Sweet Auburn Historic District	D	33.7549	-84.3817
+U.S. Post Office and Courthouse	B	33.6843	-84.3923
+Adair Park Historic District	d	33.7324	-84.4091
+Adams McDonough Kings Highway Historic District	d	33.7681	-84.2986
+Alberta Drive-Mathieson Drive-West Shadowlawn Avenue Historic District	d	33.8454	-84.3786
+Ansley Park Historic District	d	33.7965	-84.3791
+Ansley Park Historic District	d	33.7994	-84.3802
+Atkins Park District	d	33.7756	-84.3498
+Atlanta, Frasier Street Historic District	d	33.9456	-84.5461
+Avondale Estates Historic District	d	33.7725	-84.2663
+Banning Mills Industrial Archeological District	d	33.5293	-84.9228
+Barnesville Commercial Historic District	d	33.0563	-84.1556
+Berkeley Park Historic District	d	33.8008	-84.4123
+Briarcliff	d	33.7895	-84.3409
+Briarcliff Plaza	d	33.7734	-84.353
+Brookhaven Historic District	d	33.8656	-84.351
+Brookwood Hills Historic District	d	33.8063	-84.3897
+Cabbagetown District	d	33.7505	-84.3653
+Cameron Court District	d	33.7844	-84.3404
+Candler Park Historic District	d	33.7714	-84.3433
+Candler Park Historic District	d	33.7664	-84.3352
+Capitol View Historic District	d	33.717	-84.4143
+Capitol View Manor Historic District	d	33.7192	-84.4011
+Carmel Rural Historic District	d	33.1747	-84.5365
+Cascade Heights Commercial Historic District	d	33.7229	-84.4649
+Castleberry Hill Historic District	d	33.749	-84.3999
+Chalk Level Historic District	d	33.3687	-84.789
+Charles R. Adams Park	d	33.7155	-84.4639
+Church Street, Cherokee Street Historic District	d	33.963	-84.5487
+Clarkdale Historic District	d	33.831	-84.6543
+Cole Town District	d	33.3733	-84.7945
+College Park Historic District	d	33.6625	-84.4496
+Collier Heights Historic District	d	33.7721	-84.4827
+Conyers Commercial Historic District	d	33.6671	-84.0178
+Conyers Residential Historic District	d	33.6721	-84.0221
+Decatur Cemetery	d	33.783	-84.2924
+Decatur Downtown Historic District	d	33.7745	-84.2939
+Decatur Heights-Glennwood Estates-Sycaore Street Historic District	d	33.778	-84.2881
+Decatur Waterworks	d	33.8086	-84.3015
+Donaldson-Bannister House and Cemetery	d	33.9346	-84.3173
+Douglasville Commercial Historic District	d	33.7511	-84.7483
+Druid Hills Historic District	d	33.7841	-84.3297
+Druid Hills Parks and Parkways	d	33.7741	-84.3294
+East Atlanta Historic District	d	33.7343	-84.3387
+East Main Street, Johnson Street Historic District	d	33.1733	-84.9082
+East Point Industrial District	d	33.6804	-84.4387
+Emory Grove Historic District	d	33.7946	-84.3161
+Emory Highlands University Park Emory Estates Historic District	d	33.7906	-84.3147
+Emory University District	d	33.7924	-84.318
+Fairburn Commercial Historic District	d	33.5672	-84.5813
+Fairlie-Poplar Historic District	d	33.7565	-84.39
+Fannin, Cooper Farm	d	33.9122	-84.7358
+Fox Theatre Historic District	d	33.7724	-84.3865
+Garden Hills Historic District	d	33.8325	-84.3762
+George R. Sims House	d	33.4926	-84.6189
+Georgia Institute of Technology Historic District	d	33.7729	-84.3945
+Grant Park Historic District	d	33.7377	-84.3699
+Grant Park North	d	33.7457	-84.374
+Grantville Historic District	d	33.2387	-84.8342
+Greenville Historic District	d	33.0284	-84.713
+Greenville Street-LaGrange Street Historic District	d	33.3668	-84.8012
+Griffin Commercial Historic District	d	33.2497	-84.2645
+Hapeville Historic District	d	33.6664	-84.4068
+Highland School	d	33.773	-84.3553
+Home Park School	d	33.7829	-84.3982
+Hotel Row Historic District	d	33.7523	-84.3951
+Howell Interlocking Historic District	d	33.7855	-84.4137
+Howell Station Historic District	d	33.7855	-84.419
+Inman Park	d	33.7568	-84.3595
+Inman Park, Moreland Historic District	d	33.7679	-84.3503
+Inman Park, Moreland Historic District	d	33.7649	-84.3511
+Johnstonville, Goggins Historic District	d	33.086	-84.0685
+Jonesboro Historic District	d	33.5261	-84.3554
+Kennesaw Mountain National Battlefield Park	d	33.9585	-84.5941
+King Plow Company	d	33.7816	-84.4161
+Kirkwood Historic District	d	33.7579	-84.3211
+Kirkwood School	d	33.7576	-84.3221
+Klondike Historic District	d	33.6568	-84.1133
+Knox Apartments, Cauthorn House and Peachtree Road Apartments Historic District	d	33.8153	-84.392
+Lakewood Heights Historic District	d	33.7079	-84.3827
+Lindridge-Martin Manor Historic District	d	33.8166	-84.3572
+Lithonia Historic District	d	33.714	-84.1056
+Locust Grove Historic District	d	33.3482	-84.111
+Longview-Huntley Hills Historic District	d	33.9109	-84.3033
+Martin Luther, Jr. King National Historic Site and Preservation District	d	33.7553	-84.3717
+McDonough Historic District	d	33.4411	-84.1457
+Means Street Historic District	d	33.7739	-84.4044
+Mozley Park Historic District	d	33.7526	-84.4381
+Newnan Commercial Historic District	d	33.375	-84.8002
+Newnan Cotton Mill and Mill Village Historic District	d	33.3784	-84.7941
+Norcross Historic District	d	33.9438	-84.2122
+North Villa Rica Commercial Historic District	d	33.7323	-84.925
+Northcrest Historic District	d	33.8906	-84.2415
+Northwest Marietta Historic District	d	33.962	-84.5547
+Northwest Newnan Residential Historic District	d	33.3781	-84.8029
+Northwoods Historic District	d	33.8928	-84.2743
+Oak Grove Plantation	d	33.4592	-84.69
+Oakland Cemetery	d	33.7487	-84.3721
+Oakland City Historic District	d	33.7305	-84.4255
+Oglethorpe University Historic District	d	33.8741	-84.3318
+Peachtree Center Historic District	d	33.7607	-84.3879
+Peachtree Heights Park	d	33.8281	-84.3916
+Peachtree Highlands Historic District	d	33.8432	-84.3675
+Peachtree Highlands, Peachtree Park Historic District	d	33.8415	-84.366
+Piedmont Park	d	33.7896	-84.3731
+Pine Mountain Gold Mine	d	33.7551	-84.8856
+Pittsburgh Historic District	d	33.73	-84.4012
+Platinum Point Historic District	d	33.3924	-84.8023
+Ponce de Leon Terrace-Ponce de Leon Heights-Clairmont Estates Historic District	d	33.7811	-84.3019
+Power-Hyde Farm Historic District	d	33.9624	-84.3915
+Railroad Street Historic District	d	33.453	-84.4497
+Reuben Gay Place	d	33.3978	-84.4094
+Reynoldstown Historic District	d	33.7525	-84.3545
+Robert Craig Plantation	d	33.9112	-84.0167
+Robert Mable House and Cemetery	d	33.8272	-84.574
+Roscoe, Dunaway Gardens Historic District	d	33.503	-84.8266
+Ruff's Mill and Concord Covered Bridge	d	33.8491	-84.5584
+Sargent Historic District	d	33.4324	-84.8663
+Senoia Historic District	d	33.3026	-84.5546
+South Candler Street, Agnes Scott College Historic District	d	33.7664	-84.293
+Southern Railway North Avenue Yards Historic District	d	33.7697	-84.3997
+Staff Row and Old Post Area	d	33.7109	-84.4331
+Staff Row and Old Post Area, Fort McPherson	d	33.7118	-84.4312
+Stark Mill and Mill Village Historic District	d	33.1794	-84.9066
+Stewart Avenue Industrial Historic District	d	33.7371	-84.4068
+Stone Mountain Historic District	d	33.8086	-84.17
+Stonewall Park Historic District	d	33.7413	-84.3523
+Techwood Homes Historic District	d	33.7687	-84.3917
+Thomaston Street Historic District	d	33.0477	-84.1608
+Tuxedo Park Historic District	d	33.8514	-84.3951
+Underground Atlanta Historic District	d	33.7524	-84.3893
+Virginia, Highland Historic District	d	33.7835	-84.3566
+Washington Avenue Historic District	d	33.9529	-84.5427
+Washington Carver Homes	d	33.6744	-84.4276
+Washington Park Historic District	d	33.7609	-84.4202
+Westview Cemetery	d	33.7452	-84.4533
+Whitehall Street Retail Historic District	d	33.7523	-84.3921
+Whitlock Avenue Historic District	d	33.9529	-84.5567
+Whittier Mills Historic District	d	33.8123	-84.4827
+William Leonard Crowder Home Place	d	33.3784	-84.9687
+Williams Family Farm	d	33.7034	-84.9426
+Winnona Park Historic District	d	33.7685	-84.2881
+61 16th Street Apartment Building	b	33.7928	-84.3841
+63 Magnum Street Industrial Building	b	33.7525	-84.4003
+696 Peachtree Street Apartments	b	33.779	-84.3846
+705 Piedmont Avenue Apartments	b	33.7737	-84.3811
+Aaron and Margaret, Jr. Parker House	b	33.6315	-84.1453
+Academy of Medicine	b	33.7792	-84.3868
+Agnes Lee Chapter House of the United Daughters of the Confederacy	b	33.7709	-84.2901
+Albert E. Thornton House	b	33.8447	-84.3907
+Amis Tidwell Haynes House	b	33.2731	-84.6712
+Andrew J. Cheney House	b	33.8852	-84.6184
+Apartments at 2 Collier Road	b	33.8087	-84.394
+Apartments at 22-24 Collier Road	b	33.8089	-84.395
+Arnoldus Brumby House	b	33.9438	-84.5521
+Ashby Street Car Barn	b	33.784	-84.4169
+Atlanta Biltmore Hotel and Biltmore Apartments	b	33.7769	-84.3863
+Atlanta Buggy Company and Warehouse, Hatcher Bros. Furniture Company	b	33.7728	-84.4055
+Atlanta City Hall	b	33.749	-84.3903
+Atlanta Constitution Building	b	33.7543	-84.3929
+Atlanta Spring and Bed Company, Block Candy Company	b	33.7725	-84.4051
+Atlanta Stockade	b	33.7419	-84.3622
+Atlanta Waterworks Hemphill Avenue Station	b	33.7874	-84.4082
+Atlanta Women's Club	b	33.7859	-84.3831
+Atlanta and West Point Railroad Freight Depot	b	33.7591	-84.3827
+B. Mifflin Hood Brick Company Building	b	33.7769	-84.3648
+Bailey-Tebault House	b	33.2451	-84.2755
+Baltimore Block	b	33.7685	-84.3878
+Barnesville Depot	b	33.0545	-84.1557
+Basket Creek Cemetery	s	33.6067	-84.8277
+Bass Furniture Building	b	33.752	-84.3921
+Benjamin Gachet House	b	33.0647	-84.2125
+Blair, Rutland Building	b	33.7739	-84.2943
+Bolton Lodge No. 416	b	33.8187	-84.4623
+Bond Family House	b	33.7575	-84.0809
+Booker T. Washington High School	b	33.7537	-84.4214
+Braswell-Carnes House	b	33.9673	-84.6236
+Briarcliff Hotel	b	33.7742	-84.3529
+Briarcliff, Normandy Apartments	b	33.7884	-84.342
+Brown House	b	33.4457	-84.1466
+Building at 161 Spring St.	b	33.7605	-84.3896
+Building at 220 Sunset Avenue, NW	b	33.7606	-84.4103
+Building at 760-768 Confederate Avenue	b	33.7335	-84.3647
+Buildings at 523-549 Stewart Avenue	b	33.74	-84.409
+Burns Cottage	b	33.7271	-84.3554
+Burwell O. Hill House	b	33.0262	-84.7231
+Butler Street Colored Methodist Episcopal Church	b	33.7538	-84.3806
+Butner, Mctyre General Store	b	33.8589	-84.6844
+Callanwolde	b	33.7819	-84.3459
+Callanwolde	b	33.7833	-84.3464
+Campbell County Courthouse	b	33.5667	-84.5793
+Candler Building	b	33.7574	-84.3876
+Canton Apartments	b	33.8327	-84.3845
+Capital City Club	b	33.7611	-84.3877
+Capitol View Apartments	b	33.7226	-84.4097
+Carnegie Library of Barnesville	b	33.0528	-84.1581
+Cecil and Hermione Alexander House	b	33.8578	-84.4367
+Central Presbyterian Church	b	33.7498	-84.389
+Champinole	b	33.0548	-84.6467
+Charles E. Sciple House	b	33.7851	-84.3832
+Cheek, Spruill House	b	33.9483	-84.3341
+Church of the Sacred Heart of Jesus	b	33.7639	-84.3852
+Citizen's and Southern Bank Building	b	33.7549	-84.3898
+Clarkland Farms	b	33.0251	-84.7291
+Coca-Cola Building Annex	b	33.7561	-84.3812
+Col. William T. Roberts House	b	33.7453	-84.7437
+College Avenue Bridge	t	33.8034	-84.1333
+College Street School	b	33.6556	-84.4086
+Collier-Perry-Bentley House	b	33.7997	-84.3811
+Cooledge, F. J., and Sons, Company, Hastings' Seed Company	b	33.7647	-84.3976
+Cora Beck Hampton Schoolhouse and House	b	33.7739	-84.29
+Coweta County Courthouse	b	33.3749	-84.8002
+Cox, Carlton Hotel	b	33.7747	-84.3846
+Crawford W. Long Memorial Hospital	b	33.7695	-84.3858
+Crawford-Dorsey House and Cemetery	b	33.4535	-84.3119
+Crawford-Talmadge House	b	33.429	-84.3283
+Crescent Apartments	b	33.7811	-84.3844
+Cyclorama of the Battle of Atlanta	o	33.7259	-84.371
+Daniel E. Conklin House	b	33.8597	-84.3942
+Degive's Grand Opera House	b	33.7578	-84.387
+Dorough Round Barn and Farm	b	33.6863	-84.9891
+Dorsey Holliday Fife House	b	33.4467	-84.4685
+Double Cabins	b	33.2948	-84.1963
+Douglas County Courthouse	b	33.7499	-84.7501
+Dr. Brailsford R. Brazeal House	b	33.7511	-84.4179
+Dr. Luther C. and Lucy Hurt Fischer House	b	33.9146	-84.3121
+Dr. Marion Luther, Sr. Brittain House	b	33.7879	-84.3874
+Dr. Robert L. and Sarah Alberta Smith House	b	33.3804	-84.6452
+Edward C. Peters House	b	33.7809	-84.3806
+Empire Manufacturing Company Building	b	33.7722	-84.3669
+English Avenue School	b	33.7722	-84.4129
+English-American Building	b	33.7563	-84.3884
+F.H. Ross & Company Laundry Warehouse	b	33.7463	-84.3603
+Farlinger	b	33.7637	-84.3857
+Fayette County Courthouse	b	33.4482	-84.4546
+Fire Station No. 11	b	33.7716	-84.3857
+First Congregational Church	b	33.7575	-84.3837
+First Methodist Episcopal Church, South	b	33.7662	-84.3863
+First Presbyterian Church of Atlanta	b	33.791	-84.3856
+Ford Motor Company Assembly Plant	b	33.773	-84.3643
+Forscom Command Sergeant Major's Quarters	b	33.7125	-84.4371
+Fort Peace	b	33.7882	-84.3847
+Free and Accepted York Masons Beulah Grove Lodge No. 372 Pleasant Grove School	b	33.7078	-84.6576
+Freeman Ford Building	b	33.7587	-84.3845
+Fulton County Courthouse	b	33.751	-84.3906
+Garrison Apartments	b	33.7911	-84.3846
+General Electric Company Repair Shop Warehouse	b	33.7395	-84.4037
+George A. Power House	b	33.9606	-84.3949
+Gilgal Church Battle Site	s	33.9717	-84.665
+Glenn Building	b	33.7589	-84.3928
+Globe Hotel	b	33.4476	-84.1479
+Goodwyn, Bailey House	b	33.3523	-84.7063
+Gordon-Banks House	b	33.3419	-84.7841
+Grady Hospital	b	33.7535	-84.3806
+Granada Apartments	b	33.7902	-84.3882
+Great Atlantic & Pacific Tea Company	b	33.748	-84.3622
+Greenville Presbyterian Church and Cemetery	b	33.0656	-84.7051
+Griffith School of Music	b	33.7742	-84.3612
+H.B. Davis Building, Hotel Roxy	b	33.7756	-84.4043
+Habersham Memorial Hall	b	33.7886	-84.3777
+Hampton Depot	b	33.3847	-84.2832
+Hawkes Library	b	33.2465	-84.261
+Healey Building	b	33.7564	-84.3896
+Henderson Manufacturing Company	b	33.3858	-84.2819
+Henderson, Orr House	b	33.3378	-84.9806
+Henry B. Tompkins House	b	33.8292	-84.3914
+Henry County Courthouse	b	33.4481	-84.147
+Hill-Kurtz House	b	33.2357	-84.2624
+Hiram Colored School	b	33.8815	-84.76
+Hollberg Hotel	b	33.3013	-84.553
+Hotel Clermont	b	33.7734	-84.3613
+House at 690 South Boulevard	b	33.7282	-84.3681
+Hurt Building	b	33.7543	-84.3869
+Imperial Hotel	b	33.764	-84.3854
+Island Ford Lodge	b	33.9873	-84.3247
+Israel Causey House	b	33.8104	-84.6183
+J. C. Bankston Rock House	b	33.9255	-84.5268
+J. H. Carmichael Farm and General Store	b	33.844	-84.484
+J. K. Orr Shoe Company	b	33.754	-84.3747
+Jack and Helen Adams Lustron House	b	33.7124	-84.4158
+James and Bertha Hooten House	b	33.4514	-84.1467
+Jeremiah S. Gilbert House	b	33.6937	-84.4107
+John F. Beavers House	b	33.654	-84.6711
+John Thomas Carnes Family Log House	b	33.7049	-84.8755
+John W. Rice Summer Cottage	b	33.8498	-84.559
+Johnston's Line	s	33.793	-84.5216
+Johnston's River Line	s	33.7892	-84.5185
+Jones-Florence Plantation	b	33.0241	-84.8189
+Kenneth and Hazel Meredith House	b	33.8711	-84.4012
+Kidd-Robertson House	b	33.0447	-84.9467
+Knight Frobel Borders House	b	33.9753	-84.5236
+Lamar County Courthouse	b	33.0525	-84.1559
+Lawrenceville Street Historic District	b	33.452	-84.1414
+Lemon Street School	b	33.955	-84.5421
+Levi Ballard House	b	33.5297	-84.6615
+Locust Grove Institute Academic Building	b	33.3521	-84.1142
+Lone Oak Academy	b	33.1722	-84.8141
+M.C. Kiser Company Building	b	33.7488	-84.3928
+Manuel's Tavern	b	33.7708	-84.3527
+Marian Apartments	b	33.2456	-84.2691
+Marietta National Cemetery	s	33.9514	-84.5404
+Mark Inn East	b	33.7463	-84.35
+Mary Elizabeth Tyler House	b	33.834	-84.4173
+Mary Gay House	b	33.7762	-84.2983
+Mary Ray Memorial School	b	33.3377	-84.7172
+May Patterson Goodrum House	b	33.8453	-84.396
+Mays-Boddie House	b	33.0412	-84.9274
+McLeod Glover Garrison House	b	33.9356	-84.5476
+Mechanicsville School	b	33.9288	-84.2472
+Medical Arts Building	b	33.765	-84.3859
+Memorial to the Six Million	t	33.7247	-84.4553
+Meriwether County Courthouse	b	33.0284	-84.7124
+Meriwether County Jail	b	33.0296	-84.7116
+Methodist Center	b	33.7639	-84.3825
+Midtown Historic District	s	33.7798	-84.3752
+Midway Presbyterian Church and Cemetery	b	33.9438	-84.6876
+Mills House	b	33.2539	-84.2633
+Mills House and Smokehouse	b	33.2094	-84.2953
+Milner-Walker House	b	33.236	-84.2635
+Mrs. George Arthur, Jr. Howell House	b	33.8448	-84.3988
+Nathan Van Boddie House	b	33.0477	-84.9156
+National NuGrape Company	b	33.7692	-84.3617
+Neville and Helen Farmer Lustron House	b	33.7714	-84.3086
+New Hebron Baptist Church	b	33.1016	-84.4897
+New Hope African Methodist Episcopal Church and Cemetery	b	33.8394	-84.4048
+North Avenue Presbyterian Church	b	33.7712	-84.3844
+Nutwood	b	33.0228	-84.9947
+O'Kelley Almand Walker House	b	33.664	-84.0157
+Oak Hill Cemetery	s	33.385	-84.7979
+Odd Fellows Building and Auditorium	b	33.7557	-84.3795
+Old DeKalb County Courthouse	b	33.775	-84.2966
+Old Gaissert Homeplace	b	33.2112	-84.3323
+Old Medical College Historical Area	b	33.2511	-84.261
+Omega Chapter of the Chi Phi Fraternity	b	33.7743	-84.3938
+Paces Ferry Tower	b	33.8393	-84.375
+Palmer House and Phelan House Apartments	b	33.7825	-84.3845
+Park Street Methodist Episcopal Church, South	b	33.7421	-84.4137
+Paulding County Courthouse	b	33.9241	-84.8413
+Peachtree Christian Church	b	33.7969	-84.3895
+Peachtree Southern Railway Station	b	33.7993	-84.3924
+Phillips, Sims House	b	33.1597	-84.8637
+Pickett's Mill Battlefield Site	s	33.9826	-84.7557
+Piedmont Park Apartments	b	33.7846	-84.3786
+Pike County Courthouse	b	33.1025	-84.3422
+Ponce de Leon Court Historic District	b	33.7784	-84.2908
+Powell Chapel School	b	33.4156	-84.785
+Pritchard-Moore-Goodrich House	b	33.2551	-84.2658
+Pythagoras Lodge No. 41, Free and Accepted Masons	b	33.7756	-84.2962
+R. F. Strickland Company	b	33.0914	-84.4394
+Red Oak Creek Covered Bridge	t	33.0385	-84.5533
+Reid-Glanton House	b	33.0466	-84.9722
+Render Family Homestead	b	33.0158	-84.7093
+Retail Credit Company Home Office Building	b	33.7572	-84.3899
+Rex Mill	b	33.5932	-84.2689
+Rhodes Memorial Hall	b	33.7959	-84.3882
+Rhodes-Haverty Building	b	33.7572	-84.388
+Riverview Carousel at Six Flags Over Georgia	t	33.7669	-84.5508
+Robert A. Alston House	b	33.7475	-84.3079
+Rock Spring Presbyterian Church	b	33.8048	-84.3681
+Rockdale County Jail	b	33.6684	-84.0173
+Royal Theater	b	33.1732	-84.9122
+Rufus M. Rose House	b	33.7691	-84.3847
+Rutherford and Martha Ellis House	b	33.8318	-84.4054
+Sam Bailey Building	b	33.2465	-84.2596
+Sardis Methodist Church and Cemetery	b	33.8597	-84.3841
+Scottish Rite Hospital for Crippled Children	b	33.7601	-84.3023
+Sears, Roebuck and Co. Mail-Order Warehouse and Retail Store	b	33.7725	-84.3663
+Selig Company Building	b	33.7622	-84.3968
+Shrine of the Immaculate Conception	b	33.7503	-84.3894
+Smith Griffin House	b	33.3991	-84.2669
+Smith-Benning House	b	33.7683	-84.3422
+Smith-Manning House	b	33.9442	-84.5817
+Solomon and Penelopy Pace House	b	33.8689	-84.4648
+Southern Bell Telephone Company Building	b	33.7557	-84.3854
+Southern Belting Company Building	b	33.7481	-84.3967
+Southern Dairies	b	33.7728	-84.3675
+Southern Spring Bed Company	b	33.7492	-84.3757
+Spalding County Courthouse, Spalding County Jail	b	33.2498	-84.2606
+Sperry & Hutchinson Company Warehouse	b	33.6948	-84.4185
+Spotswood Hall	b	33.8371	-84.4052
+St. Andrews Apartments	b	33.7844	-84.3873
+St. George's Episcopal Church	b	33.2499	-84.2683
+St. Mark Methodist Church	b	33.7771	-84.3838
+Stately Oaks	b	33.5724	-84.3715
+Steele-Cobb House	b	33.8044	-84.2811
+Stewart Avenue Methodist Episcopal Church South	b	33.7313	-84.4083
+Stuart Witham House	b	33.8351	-84.3931
+Swan House	b	33.8405	-84.388
+Swanton House	b	33.7721	-84.3051
+Taylor, Brawner House and Brawner Sanitarium	b	33.8754	-84.5071
+The Seminary	b	33.71	-84.1096
+The Superb	t	33.9887	-84.1556
+The Temple	b	33.798	-84.389
+The Texas	t	33.734	-84.3709
+Thomas H. Pitts House and Dairy	b	33.7217	-84.4895
+Thomas P. Arnold House	b	33.5113	-84.6716
+Thomas Wynne House	b	33.8993	-84.1379
+Thomas and Rae Epting Lustron House	b	33.7089	-84.4167
+Trevor Arnett Hall	b	33.7515	-84.4104
+Trio Steam Laundry	b	33.6925	-84.3793
+Troy Peerless Laundry Building	b	33.7758	-84.3681
+Trust Company of Georgia Northeast Freeway Branch	b	33.811	-84.3701
+Trygveson	b	33.8484	-84.4225
+Tullie Smith House	b	33.8408	-84.3855
+Twin Oaks	b	33.0382	-84.7145
+Tyree Building	b	33.7732	-84.3753
+Union Field Fortifications at Henderson Road	t	33.8037	-84.5227
+United States Post Office, Decatur, Georgia	b	33.7765	-84.3037
+United States Post Office, Federal Annex	b	33.7546	-84.3943
+Utoy Cemetery	s	33.7158	-84.4506
+Van Winkle, E., Gin and Machine Works	b	33.7859	-84.4158
+Victor H. Kriegshaber House	b	33.7623	-84.3495
+Villa Lamar	b	33.8504	-84.4129
+Villa MiraFlores	b	33.7907	-84.3401
+Vinewood	b	33.4305	-84.8126
+W. A. Brannon Store, Moreland Knitting Mills	b	33.2854	-84.7696
+W. D. Grant Building	b	33.7557	-84.39
+Walden-Turner House	b	33.5446	-84.2327
+Wallace, Anne, Branch, Carnegie Library of Atlanta	b	33.7707	-84.396
+West Hunter St Baptist Church	b	33.7399	-84.4249
+Western Electric Company Building	b	33.7698	-84.3609
+Westinghouse Electric Company Building	b	33.7669	-84.3976
+Wheat Street Baptist Church	b	33.7591	-84.3697
+White Oak Creek Covered Bridge	t	33.1501	-84.5505
+Whitesburg Baptist Church	b	33.4931	-84.9139
+Willcoxon, Arnold House	b	33.3821	-84.7929
+William Barker Whiskey Bonding Barn	b	33.0074	-84.4707
+William D. Phillips Log Cabin	b	33.1608	-84.861
+William G. Raoul House	b	33.7779	-84.3849
+William Gibbs McAdoo House	b	33.9082	-84.6044
+William H. Crogman School	b	33.7268	-84.3959
+William P. Nicolson House	b	33.7767	-84.3809
+William T. Gentry House	b	33.7483	-84.3012
+William and Hannah Root House	b	33.9551	-84.5521
+William and Minnie Pearce House	b	33.762	-84.312
+William and Ruth Knight Lustron House	b	33.8185	-84.4076
+Winecoff Hotel	b	33.761	-84.3879
+Winnwood Apartments	b	33.7945	-84.3884
+Winship, George, Jr., and Emily, House	b	33.828	-84.3814
+Wynne, Claughton Building	b	33.76	-84.388
+Yonge Street School	b	33.7518	-84.3751
+Zion Baptist Church	b	33.9551	-84.5474
+Zuber, Jarrell House	b	33.7343	-84.3379

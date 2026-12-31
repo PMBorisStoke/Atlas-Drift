@@ -1,25 +1,32 @@
 import { english, vector } from "./data";
+import { countryAt } from "./lands";
 import type { City } from "./where";
 
 export interface Sight { name: string; note: string; lat: number; lon: number; /** its article */ page?: string }
 
-/** What an article is about, when it is not somewhere to go and look at. */
-const DULL = /\b(city|cities|town|village|borough|county|neighbou?rhood|census|unincorporated|community|metropolitan|company|corporation|newspaper|radio|television|channel|airline|school district|high school|bank |murder|shooting|attack|riot|crash|accident|disaster|fire in|event|festival|season|team|franchise|club|band|person|politician|agency|organi[sz]ation|union|law firm|publisher|magazine|railway line|rapid transit|bus |route|highway|interstate|expressway|street in|avenue in|road in|subway|train station|metro station|station on|district of|ward|constituency|diocese|hospital|broadcast|department store chain|brand|website|film|song|album|book)\b/i;
+/** Lists hold places with a history or a name of their own, not everything an encyclopedia has a page on: no schools, offices or shops. */
+const WORTH = /histor|official (?:residence|home)|seat of|heritage|landmark|monument|memorial|museum|castle|palace|fort\b|fortress|fortified|citadel|ruin|archaeolog|ancient|roman |medieval|\bold |church|cathedral|basilica|chapel|abbey|priory|monastery|convent|temple|synagogue|mosque|shrine|\bmission\b|tomb|mausoleum|cemetery|catacomb|statue|sculpture|battlefield|lighthouse|bridge|tower|\bgates?\b|city wall|defensive wall|mansion|manor|villa\b|birthplace|residence of|plaza|piazza|square in|national park|state park|national seashore|natural (?:arch|bridge|monument|landmark)|botanical|gardens?\b|opera|theat(?:re|er)|concert hall|library|city hall|town hall|courthouse|capitol|pyramid|amphithea|aqueduct|obelisk|\barch\b|waterfall|canyon|geyser|\bcaves?\b|fountain|canal|observatory|market|pier\b|museum ship|covered bridge|bathhouse|hot spring|holy|sacred|pilgrim/i;
+/** Famous all the same, when they head the list. */
+const FAMOUS = /skyscraper|\bpark\b|urban park|public park|central park|street|avenue|boulevard|train station|railway station|beach|mountain|hill|lake|bay|island|stadium|hotel|amusement park|building/i;
+const DULL = /\b(schools?|colleges?|universit(?:y|ies)|seminary|academy|city|cities|town in|village|borough|county|neighbou?rhood|census|unincorporated|community|metropolitan area|company|corporation|firm|newspaper|radio|television|channel|airline|airport|murders?|shootings?|attacks?|bombings?|riots?|uprising|massacre|siege|battle of|crash|accident|disaster|fire in|event|festival|parade|season|team|franchise|club|band|person|politician|agency|institutes?|think tank|research (?:cent(?:er|re)|group)|bureau|department of|foundation|nonprofit|non-profit|organi[sz]ation|union|publisher|magazine|railway line|rapid transit|bus |route|highway|interstate|expressway|metro station|subway station|district of|ward|constituency|diocese|archdiocese|hospital|broadcast|department stores?|shopping|mall|brand|website|film|song|album|book|consulate|embassy|prison|jail|court case|proposed|planned|demolished|destroyed|defunct|hypothetical|legendary|biblical|mythical|former (?:building|stadium|arena|hotel|theat|amusement|skyscraper|sports|baseball|airport|city|town))\b/i;
+/** Things that are written about but no longer stand: one would look at an empty spot, or at whatever came after. */
+const GONE = /^(?:the )?(?:first|second|third|solomon['’]s|herod['’]s) temple$|^temple in jerusalem$|\((?:demolished|former)\b/i;
 const cut = (s: string) => (s.length > 90 ? `${s.slice(0, 87).replace(/\s\S*$/, "")}…` : s);
 
+/** A name in letters most visitors can read, or nothing. */
+const latin = (t: string) => t.split(/\s*[|•]\s*|\s+-\s+/).filter((p) => /[a-z]/i.test(p) && !/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u2027]/.test(p)).join(" - ");
 /** What the map itself knows to be worth a visit, best kinds first. */
 const KINDS: [RegExp, string, number][] = [
-  [/national_park/, "National park", 3], [/zoo$|aquarium/, "Zoo or aquarium", 3], [/museum/, "Museum", 14], [/monument|memorial_site$|memorial_park/, "Monument", 6], [/stadium|arena$/, "Stadium", 4], [/botanical_garden/, "Garden", 3],
-  [/amusement_park|observatory|planetarium/, "Attraction", 3], [/theatre_venue|performing_arts_venue|music_venue|opera/, "Theater", 4], [/>(?:park|beach)$/, "Park", 6],
+  [/national_park/, "National park", 3], [/museum/, "Museum", 14], [/monument|memorial_site$|memorial_park/, "Monument", 6], [/botanical_garden/, "Garden", 3],
 ];
 /** Museums, parks and the like within two miles or so, from the same open map as the streets. */
 async function local(lat: number, lon: number): Promise<Sight[]> {
   const n = 2 ** 14, x = ((lon + 180) / 360) * n, s = Math.sin((lat * Math.PI) / 180), y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n, jobs: Promise<[Sight, number, number][]>[] = [];
   for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) jobs.push(vector("places", 14, Math.floor(x) + i, Math.floor(y) + j).then((ls) => ls.flatMap((l) => l.list).flatMap((q): [Sight, number, number][] => {
-    const name = english(q.tags), sure = Number(q.tags.confidence);
+    const name = latin(english(q.tags)), sure = Number(q.tags.confidence);
     let kind = ""; try { kind = (JSON.parse(String(q.tags.taxonomy)) as { hierarchy?: string[] }).hierarchy?.join(">") ?? ""; } catch { /* no kind given */ }
     const k = KINDS.findIndex(([r]) => r.test(kind));
-    if (k < 0 || !name || sure < 0.9 || q.type !== 1 || KINDS[k][1] === "Attraction" && !/park|land\b|pier|fun|observatory|planetarium|world/i.test(name) || k === 1 && !/\bzoo\b|aquarium|wildlife|farm/i.test(name) || /zoo york|apartment|studio|school|academy|rental|\bllc\b|\binc\b|parking/i.test(name)) return [];
+    if (k < 0 || !name || sure < 0.9 || q.type !== 1 || /project|festival|apartment|studio|school|academy|rental|\bllc\b|\binc\b|parking/i.test(name)) return [];
     const u = Math.floor(x) + i + q.parts[0][0], v = Math.floor(y) + j + q.parts[0][1];
     return [[{ name, note: KINDS[k][1], lat: (Math.atan(Math.sinh(Math.PI * (1 - (2 * v) / n))) * 180) / Math.PI, lon: (u / n) * 360 - 180 }, k, sure]];
   }), () => []));
@@ -27,8 +34,28 @@ async function local(lat: number, lon: number): Promise<Sight[]> {
   for (const [p, k] of all) if (count[k] < KINDS[k][2] && !out.some((o) => alike(o, p))) { count[k]++; out.push(p); }
   return out;
 }
-const plain = (t: string) => t.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, "");
-const alike = (a: Sight, b: Sight) => { const p = plain(a.name), q = plain(b.name); return p === q || (p.includes(q) || q.includes(p)) && Math.hypot(a.lat - b.lat, a.lon - b.lon) < 0.01; };
+const plain = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, "");
+const metres = (a: Sight, b: Sight) => Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) * 111320;
+const words = (t: string) => new Set(t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !/^(saint|street|building|historic|district|national|house|museum|church|hall|city|park|center|centre|with|from|into)$/.test(w)));
+/** Two names for one place: the same words close together, or the very same spot. */
+export const alike = (a: Sight, b: Sight): boolean => {
+  const d = metres(a, b); if (d > 1200) return false;
+  const p = plain(a.name), q = plain(b.name); if (p === q || p.length > 4 && q.length > 4 && (p.includes(q) || q.includes(p)) && d < 700) return true;
+  if (d < 28) return true;
+  const u = words(a.name), v = words(b.name); let same = 0; for (const w of u) if (v.has(w)) same++;
+  return d < 160 && same > 0 || d < 500 && same > 1;
+};
+/** One list out of several, each place once, the first name kept. */
+export function merge(...lists: Sight[][]): Sight[] { const out: Sight[] = []; for (const l of lists) for (const s of l) if (!out.some((o) => alike(o, s))) out.push(s); return out; }
+
+const TYPE: Record<string, string> = { b: "building", d: "district", s: "site", t: "structure", o: "object" };
+/** Places on the United States' National Register within a few miles. Landmarks of the whole nation first, private houses last. */
+async function register(lat: number, lon: number): Promise<Sight[]> {
+  const cells = new Set<string>(); for (const a of [-0.1, 0.1]) for (const b of [-0.12, 0.12]) cells.add(`${Math.floor(lat + a)}_${Math.floor(lon + b)}`);
+  const text = await Promise.all([...cells].map((c) => fetch(`${import.meta.env.BASE_URL}data/register/${c}.txt`).then((r) => (r.ok && !/html/.test(r.headers.get("content-type") ?? "") ? r.text() : ""), () => "")));
+  return text.flatMap((t) => t.split("\n")).filter(Boolean).map((l) => { const [name, k, y, x] = l.split("\t"), s: Sight = { name, note: k < "a" ? "National Historic Landmark" : `Historic ${TYPE[k] ?? "place"}, National Register`, lat: Number(y), lon: Number(x) }; return { s, d: metres({ lat, lon, name, note: "" }, s) + (k < "a" ? -5000 : 0) + (k !== k.toUpperCase() && /\b(House|Houses|Home|Residence|Bungalow|Apartments)\b/.test(name) ? 5000 : 0) + (/\b(School|College|Hospital)\b/.test(name) ? 4000 : 0), far: metres({ lat, lon, name, note: "" }, s) }; })
+    .filter((q) => q.far < 9000).sort((a, b) => a.d - b.d).map((q) => q.s);
+}
 
 /** Towns and villages around a point outside the United States, by their English names where the map has them. */
 export async function villages(lat: number, lon: number): Promise<City[]> {
@@ -60,15 +87,17 @@ export function sights(lat: number, lon: number): Promise<Sight[]> {
       const j = await r.json() as { query?: { pages: { title: string; index: number; description?: string; coordinates?: { lat: number; lon: number }[] }[] } };
       for (const a of (j.query?.pages ?? []).sort((m, n) => m.index - n.index)) {
         const c = a.coordinates?.[0], d = a.description ?? "";
-        if (!c || !d || DULL.test(d) || /,\s[A-Z][a-z]+$/.test(a.title) || got.some((s) => s.name === a.title)) continue;
+        if (!c || !d || GONE.test(a.title) || DULL.test(d) || /\b(institute|center for|riots?|festival|school|university|college|company|inc\.)\b/i.test(a.title) || !(WORTH.test(d) || WORTH.test(a.title) || a.index <= 25 && FAMOUS.test(d)) || /,\s[A-Z][a-z]+$/.test(a.title) || got.some((s) => s.name === a.title)) continue;
         got.push({ name: a.title.replace(/ \([^)]*\)$/, ""), note: cut(d[0].toUpperCase() + d.slice(1)), lat: c.lat, lon: c.lon, page: a.title });
       }
       if (got.length >= 12) break;
     } } catch { silent = true; }
-    // Small towns have few articles; the map fills in their museums and parks.
-    if (got.length < 12) for (const p of await local(lat, lon)) if (!got.some((o) => alike(o, p))) got.push(p);
-    if (silent) { kept.delete(key); if (!got.length) throw new Error("no answer"); }
-    return got.slice(0, 40);
+    let list = merge(got);
+    // Small towns have few articles; the register of historic places and the map's museums and monuments fill in.
+    if (list.length < 16 && /^US$|^$/.test(countryAt(lat, lon))) list = merge(list, (await register(lat, lon)).slice(0, 60)).slice(0, Math.max(list.length, 20));
+    if (list.length < 10) list = merge(list, await local(lat, lon));
+    if (silent) { kept.delete(key); if (!list.length) throw new Error("no answer"); }
+    return list.slice(0, 24);
   })());
   p.catch(() => kept.delete(key));
   return p;

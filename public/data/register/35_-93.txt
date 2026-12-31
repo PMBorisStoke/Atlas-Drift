@@ -1,0 +1,250 @@
+Atkins Commercial Historic District	d	35.2449	-92.9361
+Castleberry, Harrington Historic District	d	35.2601	-92.4269
+Clinton Commercial Historic District	d	35.5958	-92.4597
+Conway Commercial Historic District	d	35.0942	-92.4413
+Damascus CCC Camp, Co. No. 3781 Historic District	d	35.372	-92.3924
+Heber Springs Commercial Historic District	d	35.4918	-92.0314
+Hendrix College Addition Neighborhood Historic District	d	35.1066	-92.443
+Leslie Commercial Historic District	d	35.8294	-92.5602
+Mirror Lake Historic District	d	35.9614	-92.1731
+Moose Addition Neighborhood Historic District	d	35.1502	-92.7446
+Moose Addition Neighborhood Historic District	d	35.1522	-92.745
+Morrilton Commercial Historic District	d	35.1539	-92.744
+Perryville Commercial Historic District	d	35.0069	-92.8033
+Petit Jean State Park, Blue Hole Road District	d	35.1231	-92.9534
+Petit Jean State Park, Cedar Falls Trail Historic District	d	35.1171	-92.9424
+Petit Jean State Park, Lake Bailey-Roosevelt Lake Historic District	d	35.1302	-92.917
+Robinson Historic District	d	35.0904	-92.4478
+Scull Historic District	d	35.0837	-92.4434
+University of Central Arkansas Historic District	d	35.0841	-92.4561
+West Church Street Historic District	d	35.1515	-92.7496
+Willmering Tourist Cabins Historic District	d	35.9693	-92.748
+A. B. Brewer Building	b	35.8684	-92.1184
+Aday, Stephenson House	b	35.9063	-92.6249
+Administration Building, University of Central Arkansas	b	35.0812	-92.4573
+Albert and Almeda Lancaster House	b	35.8672	-92.1143
+Alco School	b	35.8912	-92.3727
+American Legion Post No. 131	b	35.8296	-92.5601
+Anthony Luna House	b	35.9092	-92.6307
+Arkansas Christian College Administration Building	b	35.166	-92.7434
+Art Scanlan House	b	35.4477	-92.3941
+Aycock House	b	35.1517	-92.7504
+Bank of Marshall Building	b	35.9092	-92.6315
+Bates Tourist Court	b	35.9109	-92.6323
+Bigelow Rosenwald School	b	35.0751	-92.5654
+Blessing Farmstead	b	35.2523	-92.2417
+Bluff Springs Church and School	b	35.9248	-92.3948
+Bold Pilgrim Cemetery	s	35.2386	-92.6895
+Bonds House	b	35.7715	-92.3454
+Bradley Joclin Bowling House	b	35.597	-92.4629
+Brewer School	b	35.6693	-92.1826
+Brewer's Mill	b	35.868	-92.1211
+Brown House	b	35.0902	-92.4456
+Brush Creek Bridge	t	35.9164	-92.6294
+Bud Fendley House	b	35.9079	-92.6295
+C. B. Case Motor Co. Building	b	35.8688	-92.1191
+C. L. Smith & Son General Store	b	35.8684	-92.1181
+Cafeteria Building, Cleveland School	b	35.391	-92.7117
+Campbell Post Office, Kuykendall General Store	b	35.8719	-92.4764
+Carl and Esther Lee House	b	35.3673	-92.4083
+Carmichael Farm Pence Barn and Root Cellar	b	35.2414	-92.0403
+Cedar Creek Bridge	t	35.1286	-92.9251
+Centerville United Methodist Church	b	35.2736	-92.2558
+Century Flyer	t	35.1043	-92.4302
+Chapel of the Transfiguration	b	35.1281	-92.8555
+Charley Passmore House	b	35.9055	-92.6324
+Charlie Hall House	b	35.3403	-92.3999
+Church of Christ	b	35.3258	-92.3355
+Clarence Anderson Barn	b	35.8889	-92.2511
+Clarence Frauenthal House	b	35.4933	-92.0279
+Clark-King House	b	35.8847	-92.1256
+Cleburne County Courthouse	b	35.491	-92.0321
+Cleburne County Farm Cemetery	s	35.4556	-92.0375
+Coca-Cola Building	b	35.1543	-92.7431
+Collums, Baker House	b	35.4438	-92.3894
+Columbus Hatchett House	b	35.8278	-92.5573
+Commercial Hotel	b	35.8696	-92.1177
+Community Mausoleum, Elmwood Cemetery	b	35.1541	-92.762
+Conway Confederate Monument	o	35.0887	-92.4431
+Conway County Courthouse	b	35.1514	-92.7437
+Conway County Library	b	35.1512	-92.746
+Conway Mayes Marker	o	35.0857	-92.331
+Cove Creek Bridge	t	35.8282	-92.5619
+Cox House	b	35.1419	-92.7352
+Crownover, Brown, Earl and Oza, House	b	35.357	-92.4134
+D. O. Harton House	b	35.0865	-92.4483
+Damascus Gymnasium	b	35.3677	-92.4102
+Darden-Gifford House	b	35.3375	-92.0789
+David Doyle House No. 2	b	35.1243	-92.0946
+Dew Drop Inn	b	35.8697	-92.1203
+Dr. Clay House	b	35.8296	-92.5594
+Dr. Cleveland Hollabaugh House	b	35.8323	-92.5596
+Dr. Cyrus F. Crosby House	b	35.4927	-92.0279
+Dr. E.F. Utley House	b	35.0121	-92.018
+Dr. J. O. Cotton House	b	35.8304	-92.558
+Dr. Robinson House	b	35.8296	-92.5586
+Dr. Sam G. Daniel House	b	35.9101	-92.6326
+E. D. Maddox Farm Chicken House	b	35.3325	-92.0737
+E.E. Hooten House	b	35.3204	-92.3383
+Earl Building	b	35.1555	-92.7416
+Earl and Mildred Ward House	b	35.0946	-92.4498
+El Paso Bank	b	35.1263	-92.0959
+Elmwood Cemetery Historic Section	s	35.1547	-92.7639
+Farmers Bank Building	b	35.8291	-92.5599
+Farmers State Bank	b	35.092	-92.4413
+Farmers and Merchants Bank	b	35.8687	-92.1173
+Farris and Evelyn Langley House	b	35.288	-92.3982
+Faulkner County Courthouse	b	35.0888	-92.4429
+Faulkner County Jail	b	35.0892	-92.4437
+Ferguson Gas Station	b	35.9103	-92.6313
+First National Bank of Morrilton	b	35.1528	-92.7439
+First United Methodist Church	b	35.0924	-92.4457
+Frank E. Robins House	b	35.086	-92.4415
+Frank U. Halter House	b	35.0843	-92.4407
+Frauenthal & Schwarz Building	b	35.0914	-92.4409
+Fraunthal House	b	35.0872	-92.4578
+Fred Lancaster Barn	b	35.9386	-92.0461
+Galloway Hall	b	35.1017	-92.4413
+Gates, Helm Farm	b	35.9212	-92.8347
+George Anderson House	b	35.901	-92.2824
+George W. Lackey House	b	35.8696	-92.1189
+Greene Thomas House	b	35.8589	-92.5663
+Greeson, Cone House	b	35.0912	-92.4449
+Guy Bartley House	b	35.8339	-92.5572
+Guy High School Gymnasium	b	35.3233	-92.3234
+Guy Home Economics Building	b	35.3237	-92.323
+H. S. Mabry Barn	b	35.8197	-92.115
+Hall, Hogan Grocery Store	b	35.0971	-92.4493
+Hardy Cemetery	s	35.2599	-92.251
+Harton House	b	35.088	-92.449
+Highway A-1 Bridge	t	35.1569	-92.6269
+Houston Methodist Episcopal Church, South	b	35.0318	-92.6925
+Hugh L. King House	b	35.4928	-92.0299
+I-40 Overpass	t	35.2194	-92.83
+J. C. Miller House	b	35.8324	-92.5595
+J. M. McCall House	b	35.905	-92.6295
+J.E. Little House	b	35.0841	-92.4564
+James and Jewell Salter House	b	35.2141	-92.3887
+Jasper E. Treece Building	b	35.9059	-92.485
+Jim Morris Barn	b	35.8687	-92.3113
+Joe Guffey House	b	35.72	-92.4095
+John Avey Barn	b	35.899	-92.2677
+John F. Brewer House	b	35.8676	-92.1184
+Lackey General Merchandise and Warehouse	b	35.8687	-92.1178
+Lasley's College Apartments	b	35.0832	-92.4513
+Lee Service Station	b	35.3657	-92.4106
+Leslie, Rolen House	b	35.8301	-92.5572
+Liberty School Cafeteria	b	35.0816	-92.306
+Little Rock to Cantonment Gibson Rd, Fourth Street Segment	t	35.2391	-92.8902
+Luber School	b	35.7697	-92.0877
+Martin Hall	b	35.0995	-92.4413
+Mary Greenhaw Memorial Methodist Episcopal Church South	b	35.9119	-92.6305
+May Farmstead	b	35.9378	-92.977
+Mays General Store	b	35.9889	-92.7161
+Meek Building	b	35.8299	-92.5602
+Mellettown United Methodist Church	b	35.2839	-92.4898
+Melvin Chrisco House	b	35.3704	-92.423
+Menifee High School Gymnasium	b	35.1472	-92.5469
+Merritt House	b	35.2542	-92.3878
+Michael M. Hiegel House	b	35.0882	-92.4328
+Middle Fork of the Little Red River Bridge	t	35.6614	-92.3222
+Mike Meyer Disfarmer Gravesite	s	35.4858	-92.0319
+Miles Jeffery Barn	b	35.9865	-92.1227
+Mills Bromley Treece House	b	35.909	-92.6288
+Missouri Pacific Railroad Depot	b	35.9481	-92.1069
+Missouri and North Arkansas Depot, Leslie	b	35.8273	-92.5591
+Moose House	b	35.149	-92.7376
+Morrilton Post Office	b	35.154	-92.7452
+Morrilton Railroad Station	b	35.1487	-92.7446
+Mount Olive-Bedford Chapel Cemetery	s	35.2519	-92.1005
+Mountain View Waterworks	t	35.8729	-92.1195
+Mt. Zion Missionary Baptist Church	b	35.1989	-92.2035
+Museum of Automobiles	b	35.1308	-92.8896
+Newton Sutterfield Farmstead	b	35.9123	-92.3916
+Noah Bryan Store	b	35.9092	-92.6325
+Noah McCarn House	b	35.8213	-92.041
+Noricks Chapel School	b	35.7856	-92.0201
+North Sylamore Creek Bridge	t	35.9975	-92.2129
+O. L. Dunaway House	b	35.0906	-92.445
+O.D. Gunn Trade and Sale Barn	b	35.383	-92.2161
+Oak Grove Cemetery Historic Section	s	35.0817	-92.4287
+Oak Hill School House	b	35.8225	-92.7304
+Old Highway 16 Bridge	t	35.6042	-92.1883
+Old Searcy County Jail	b	35.9121	-92.6322
+Old US 64, Menifee Segment	t	35.149	-92.5551
+Orvall Gammill Barn	b	35.91	-92.2737
+Oscar Redman Building	b	35.9094	-92.6312
+Pacific Depot Missouri Atkins	b	35.2419	-92.9354
+Patton House	b	35.2011	-92.4528
+Perry County Courthouse	b	35.0053	-92.8023
+Perry Rock Island Railroad Depot	b	35.0492	-92.7941
+Perryville American Legion Building	b	35.0051	-92.8036
+Petit Jean State Park, Administration Office	b	35.1275	-92.9193
+Petit Jean State Park, Cabin No. 1	b	35.1181	-92.9372
+Petit Jean State Park, Cabin No. 16	b	35.1188	-92.9393
+Petit Jean State Park, Cabin No. 6	b	35.1186	-92.9377
+Petit Jean State Park, Cabin No. 9	b	35.119	-92.9389
+Petit Jean State Park, Concrete Log Bridge	t	35.1263	-92.9249
+Petit Jean State Park, Culvert No. 1	t	35.1182	-92.9329
+Petit Jean State Park, Mather Lodge	b	35.1173	-92.9385
+Petit Jean State Park, Office Headquarters	b	35.1264	-92.9263
+Petit Jean State Park, Water Treatment Building	b	35.1255	-92.9225
+Plumerville School Building	b	35.1583	-92.6343
+Plummer's Station	b	35.156	-92.6428
+Point Remove Creek Bridge	t	35.1632	-92.8038
+President's House	b	35.0982	-92.4425
+Quattlebaum, Pelletier House	b	35.3028	-92.399
+Quitman Home Economics Building	b	35.3799	-92.2215
+Rector House	b	35.4915	-92.0357
+Reuben W. Robins House	b	35.0872	-92.4406
+Richard and Mettie Ealy House	b	35.3125	-92.4476
+Roasting Ear Church and School	b	35.9477	-92.2891
+Roy Harper House	b	35.1906	-92.0483
+S. A. Lay House	b	35.9105	-92.6321
+S. G. Smith House	b	35.09	-92.4503
+S.D. Merritt House	b	35.2734	-92.3833
+Saint Anthony's Hospital	b	35.1476	-92.7437
+Sam Marshall House	b	35.9707	-92.5848
+Samuel Brown House	b	35.8303	-92.1443
+Sanders, Hollabaugh House	b	35.9109	-92.6298
+Scott, Davis House	b	35.2282	-92.0581
+Searcy County Courthouse	b	35.9096	-92.632
+Sellers House	b	35.1348	-92.3899
+Shaheen, Goodfellow Weekend Cottage	b	35.5	-92.1086
+Silas, Sr. Owens House	b	35.3212	-92.4345
+Sims Hotel	b	35.158	-92.6427
+Snowball Gymnasium	b	35.9071	-92.8246
+Solomon Grove Smith, Hughes Building	b	35.3206	-92.4335
+South Side High School Sign	o	35.433	-92.3616
+Spears House	b	35.2865	-92.3925
+Springfield Bridge	t	35.2526	-92.5125
+Stegall General Store	b	35.8684	-92.1182
+Stone County Courthouse	b	35.8689	-92.1182
+Stuckey’s (Plumerville)	b	35.164	-92.6398
+Sylamore Creek Bridge	t	35.936	-92.1217
+T. E. Olmstead & Son Funeral Home	b	35.4914	-92.0328
+T. M. Ferguson House	b	35.9081	-92.6348
+Titan II ICBM Launch Complex 374-5 Site	s	35.1647	-92.3965
+Titan II ICBM Launch Complex 374-7 Site	s	35.4142	-92.3966
+Titan II ICBM Launch Complex Site 373-9	b	35.1448	-92.2544
+Treat Commercial Building	b	35.8304	-92.5602
+Trinity Lutheran Church	b	35.1328	-92.9255
+Turkey Creek School	b	35.7588	-92.2318
+Tyler, Southerland House	b	35.0715	-92.4057
+Union Chapel School and Shop Building	b	35.2316	-92.5561
+Van Buren County Courthouse	b	35.5925	-92.4579
+Van Buren County Road 2E Bridge	t	35.5115	-92.6982
+Vinie McCall House	b	35.9057	-92.6294
+W. F. Reeves House	b	35.9134	-92.634
+W.L. Wood House	b	35.1611	-92.7462
+Walter Patterson Filling Station	b	35.5914	-92.4575
+Walter Patterson House	b	35.6118	-92.4573
+Washburn House	b	35.3175	-92.3589
+Wesley Copeland House	b	35.8531	-92.3071
+West Richwoods Church & School	b	35.8266	-92.1721
+William Dillard Homestead	b	35.9334	-92.0347
+William P. and Rosa Lee Martin Farm	b	35.9356	-92.4732
+Woman's Community Club Band Shell	t	35.493	-92.026
+Woodrow Store	b	35.6632	-92.0803
+Young Memorial	o	35.1005	-92.4419
+Zeb Ferguson House	b	35.9108	-92.6309

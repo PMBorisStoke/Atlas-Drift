@@ -1,0 +1,6 @@
+Bank of Everglades Building	b	25.8579	-81.3866
+Bay City Walking Dredge	t	25.9937	-81.5917
+Capt. John Foley Horr House	s	25.9037	-81.6877
+Everglades Laundry	b	25.8572	-81.3853
+Old Collier County Courthouse	b	25.8598	-81.3842
+Ted Smallwood Store	b	25.813	-81.3623

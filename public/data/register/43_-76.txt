@@ -1,0 +1,197 @@
+Elihu Root House	B	43.049	-75.4047
+Fort Stanwix National Monument	B	43.2109	-75.4556
+Franklin B. Hough House	B	43.7884	-75.5005
+Gen. William Floyd House	B	43.3063	-75.3845
+New York State Barge Canal	D	43.0998	-75.661
+Oneida Community Mansion House	B	43.0604	-75.6051
+Oriskany Battlefield	S	43.1782	-75.3683
+Roscoe Conkling House	B	43.0964	-75.2295
+Utica State Hospital	B	43.1057	-75.2533
+Bagg's Square East Historic District	d	43.1034	-75.223
+Baron von Steuben Memorial Site	d	43.3396	-75.2306
+Boonville Historic District	d	43.4853	-75.336
+Chittenango Landing Dry Dock Complex	d	43.06	-75.8735
+Clinton Village Historic District	d	43.0454	-75.3796
+Constableville Village Historic District	d	43.5652	-75.4295
+Downtown Genessee Street Historic District	d	43.1011	-75.2334
+Five Lock Combine and Locks 37 and 38, Black River Canal	d	43.4035	-75.3619
+Forest Hill Cemetery	d	43.078	-75.2507
+Gansevoort-Bellamy Historic District	d	43.2134	-75.4558
+Globe Woolen Company Mills	d	43.1023	-75.2458
+Gould Mansion Complex	d	43.6191	-75.3603
+Holland Patent Stone Churches Historic District	d	43.2411	-75.2569
+Jefferson County Courthouse Complex	d	43.9754	-75.9137
+Lewis County Fairgrounds	d	43.7958	-75.4899
+Library Bureau-Remington Rand-Sperry UNIVAC Manufacturing Complex	d	43.02	-75.0361
+Lower Genesee Street Historic District	d	43.1045	-75.2275
+Lowville & Beaver River Railroad Historic District	d	43.8606	-75.4369
+Main-Broad-Grove Streets Historic District	d	43.088	-75.6466
+Manlius Village Historic District	d	43.0034	-75.9755
+Middle Mill Historic District	d	43.1054	-75.293
+Oak Hill Cemetery	d	43.0227	-75.0075
+Oneida Downtown Commercial Historic District	d	43.0959	-75.6519
+Public Square Historic District	d	43.9748	-75.91
+Public Square Historic District	d	43.9745	-75.9129
+Rome Residential Historic District	d	43.223	-75.4524
+Russia Corners Historic District	d	43.2578	-75.0794
+Rutger-Steuben Park Historic District	d	43.0942	-75.893
+South Peterboro Street Commercial Historic District	d	43.0781	-75.7514
+South Peterboro Street Residential Historic District	d	43.075	-75.7521
+State Street Historic District	d	43.9778	-75.6096
+The Beeches Historic District	d	43.2459	-75.4549
+Thendara Historic District	d	43.6575	-75.0044
+Utica Parks and Parkway Historic District	d	43.0833	-75.2236
+Vernon Center Green Historic District	d	43.0524	-75.5016
+Abingdon and New Abingdon Apartments	b	43.9717	-75.919
+Amboy District No. 2 Schoolhouse	b	43.3698	-75.9034
+Arsenal House	b	43.2156	-75.4674
+Ava Town Hall	b	43.4167	-75.4801
+Avalon Knitting Company Mill	b	43.1002	-75.216
+Balloon Farm	b	43.0405	-75.0788
+Basselin House	b	43.8928	-75.3921
+Bateman Hotel	b	43.7861	-75.4917
+Beaver Falls Grange Hall No. 554	b	43.8856	-75.4309
+Benjamin Bowen House	b	43.1877	-75.0521
+Black River Canal Warehouse	b	43.4811	-75.3273
+Byington Mill (Frisbie & Stansfield Knitting Company)	b	43.1025	-75.2218
+Calvary Episcopal Church (former)	b	43.0968	-75.2303
+Camroden Presbyterian Church	b	43.2533	-75.2815
+Canal Town Museum	b	43.0797	-75.7514
+Canastota Methodist Church	b	43.0811	-75.7549
+Canastota Public Library	b	43.0784	-75.7551
+Chittenango Pottery	b	43.0611	-75.8679
+Christ Church and Manlius Village Cemeteries	s	43.0027	-75.9697
+Cold Brook Feed Mill	b	43.2398	-75.041
+Collinsville Cemetery	s	43.6264	-75.3939
+Conklin Farm	b	43.9877	-75.991
+Constable Hall	b	43.5622	-75.4233
+Cottage Lawn	b	43.0874	-75.6468
+Croghan Island Mill	b	43.9004	-75.3922
+DeFerriere House	b	43.0748	-75.6937
+Doyle Hardware Building	b	43.1036	-75.2238
+East Hounsfield Christian Church	b	43.9689	-75.9922
+Edmund Wilson House	b	43.5348	-75.3661
+Edward W. Stanley Recreation Center	b	43.0556	-75.3764
+Emerson Place	b	43.9734	-75.8993
+Emma Flower Taylor Mansion	b	43.9723	-75.9174
+Erwin Library and Pratt House	b	43.4838	-75.3366
+First Baptist Church and Cook Memorial Building	b	43.9821	-75.6078
+First Baptist Church of Deerfield	b	43.1143	-75.2018
+First Church of Christ, Scientist	b	43.0915	-75.2524
+First Lewis County Clerk's Office	b	43.7366	-75.4689
+First Methodist Episcopal Church of Rome	b	43.2184	-75.4575
+First Presbyterian Church	b	43.0915	-75.25
+First United Methodist Church	b	43.0138	-75.0388
+Forest Presbyterian Church	b	43.6181	-75.3611
+Fort Schuyler Club Building	b	43.0999	-75.235
+Fountain Elms	b	43.0969	-75.2411
+Frankfort Hill District Number 10 School	b	43.0361	-75.1844
+Frankfort Town Hall	b	43.0389	-75.0727
+Gen. John G. Weaver House	b	43.1131	-75.1967
+Gen. Walter Martin House	b	43.7399	-75.469
+Grace Church	b	43.1008	-75.2309
+Hamilton College Chapel	b	43.0519	-75.4057
+Harry and Molly Lewis House	b	43.8865	-75.426
+Hiram Hubbard House	b	43.9646	-75.688
+Holland Patent Railroad Station	b	43.2401	-75.2543
+House at 107 Stroud Street	b	43.0744	-75.7611
+House at 115 South Main Street	b	43.0786	-75.7551
+House at 205 North Main Street	b	43.0814	-75.7549
+House at 233 James Street	b	43.0753	-75.7595
+House at 313 North Main Street	b	43.0841	-75.7547
+House at 326 North Peterboro Street	b	43.0856	-75.7498
+House at 328 North Peterboro Street	b	43.0859	-75.7498
+Hurd & Fitzgerald Building	b	43.1034	-75.223
+James Keith House and Brown, Morey, Davis Farm	b	43.1691	-75.019
+Jervis Public Library	b	43.2187	-75.4542
+John C. Hieber Building	b	43.1042	-75.2242
+John Losee House	b	43.9189	-75.9295
+Jonathan C. Collins House and Cemetery	b	43.5688	-75.4202
+Judge Nathan S. Roberts House	b	43.0684	-75.7587
+Lenox District No. 4 Schoolhouse	b	43.0419	-75.7418
+Lewis County Soldiers' and Sailors' Monument	o	43.7928	-75.4952
+Leyden Common School No. 2	b	43.5339	-75.3679
+Lowville Masonic Temple	b	43.7874	-75.4906
+Lowville Presbyterian Church	b	43.7912	-75.4959
+Mappa Hall	b	43.273	-75.1891
+Martinsburg Common School District #4	b	43.7648	-75.4618
+Martinsburg Town Hall	b	43.7374	-75.4686
+Masonic Temple, Newport Lodge No. 445 F. & A.M.	b	43.1858	-75.0126
+Memorial Church of the Holy Cross	b	43.0972	-75.2134
+Methodist Episcopal Church of West Martinsburg	b	43.7599	-75.5163
+Millar, Wheeler House	b	43.0953	-75.2433
+Mills House	b	43.218	-75.4574
+Moser Farm	b	43.8951	-75.3315
+Mount Hope Reservoir	s	43.0596	-75.6452
+Mycenae Schoolhouse	b	43.0467	-75.9334
+Neck Canal of 1730	t	43.1305	-75.2742
+New Century Club	b	43.0994	-75.2346
+Newport Stone Arch Bridge	t	43.185	-75.0173
+Olbiston Flats	b	43.0934	-75.2468
+Old Lowville Cemetery	s	43.7832	-75.4866
+Oneida Armory	b	43.0935	-75.6499
+Oneida Community Limited Administration Building	b	43.0624	-75.6031
+Oneida Lake Congregational Church	b	43.1578	-75.8287
+Osceola Town Hall	b	43.5031	-75.7221
+Otter Lake Community Church	b	43.5917	-75.1125
+Paddock Arcade	b	43.9746	-75.911
+Paddock Mansion	b	43.9732	-75.9115
+Palatine German Frame House	b	43.0283	-75.0427
+Perry, Stuart and William Swezey Houses	b	43.1925	-75.0188
+Peterboro Street Elementary School	b	43.0818	-75.7497
+Pinckney Corners Cemetery	s	43.8676	-75.7248
+Pine Grove Community Church	b	43.7538	-75.3764
+Remington Stables	b	43.0123	-75.0349
+Rev. Asahel Norton Homestead	b	43.0643	-75.4182
+Rome Cemetery	s	43.2412	-75.47
+Rome Elks Lodge No. 96	b	43.2148	-75.4569
+Roswell P. Flower Memorial Library	b	43.9731	-75.9103
+Saint Paul's Episcopal Church	b	43.9719	-75.9074
+Samuel F. Ballard House	b	43.897	-75.9748
+St. James' Church	b	43.234	-75.8818
+St. Joseph's Church	b	43.105	-75.2411
+St. Mark's Church	b	43.5811	-75.3493
+St. Mark's Church	b	43.0903	-75.3794
+St. Paul's Church	b	43.0438	-75.8662
+St. Paul's Church and Cemetery	s	43.0013	-75.3145
+St. Stephen's Church	b	43.0716	-75.2863
+Stanley Theater	b	43.0989	-75.2354
+Stillwater Bridge	t	43.5448	-75.9218
+Stillwater Mountain Fire Observation Station	t	43.8718	-75.0253
+Stoddard, O'Connor House	b	43.7892	-75.4905
+Sylvan Beach Union Chapel	b	43.2009	-75.7296
+Tabernacle Baptist Church	b	43.1005	-75.234
+Talcottville Cemetery	s	43.5308	-75.3637
+Taylor Flats	b	43.981	-75.9207
+The Pines	b	43.6232	-75.3585
+Thomas Memorial AME Zion Church	b	43.9854	-75.915
+Thomas Richardson House	b	43.0197	-75.0473
+Trinity Episcopal Church and Parish House	b	43.9735	-75.915
+U.S. Post Office, Court House and Custom House	b	43.103	-75.2252
+US Post Office, Boonville	b	43.4843	-75.3355
+US Post Office, Canastota	b	43.0786	-75.7509
+US Post Office, Carthage	b	43.9805	-75.6071
+US Post Office, Frankfort	b	43.0384	-75.0704
+US Post Office, Ilion	b	43.0147	-75.0371
+US Post Office, Oneida	b	43.0941	-75.653
+Union Station	b	43.1042	-75.2234
+United Church of Canastota	b	43.0784	-75.7536
+Uptown Theatre	b	43.0866	-75.2622
+Utica Armory	b	43.0802	-75.2097
+Utica Daily Press Building	b	43.1038	-75.2247
+Utica Public Library	b	43.0971	-75.2387
+Utica Steam and Mohawk Valley Cotton Mill	b	43.1026	-75.2392
+Vernon Methodist Church	b	43.0787	-75.5409
+W.H. Dorrance House	b	43.3363	-75.7438
+Wampsville Presbyterian Church	b	43.075	-75.7055
+Watertown Masonic Temple	b	43.973	-75.9113
+Welsh Calvinistic Methodist Church	b	43.3262	-75.1836
+Western Town Hall	b	43.3081	-75.3806
+Wethersfield Stone Schoolhouse	b	43.2583	-75.2204
+Whiffen, Ribyat Building	b	43.1011	-75.2255
+Whitestown Town Hall	b	43.1211	-75.2913
+Wildwood Cemetery and Mary Lyon Fisher Memorial Chapel	s	43.6089	-75.3452
+Williams Munson Proctor Arts Institute	b	43.0993	-75.2401
+Wright Settlement Cemetery	s	43.2511	-75.4076
+Yale, Cady Octagon House and Yale Lock Factory Site	b	43.193	-75.0179
+Zion Church	b	43.213	-75.4578

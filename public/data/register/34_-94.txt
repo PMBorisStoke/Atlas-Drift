@@ -1,0 +1,161 @@
+Bathhouse Row	D	34.514	-93.0538
+Arkadelphia Commercial Historic District	d	34.122	-93.0552
+Army and Navy General Hospital Historic District	d	34.5147	-93.0499
+Bellaire Court Historic District	d	34.5246	-93.0532
+CCC Company 3767 Powder Magazine Historic District	d	34.7685	-93.198
+Caddo Valley Academy Complex	d	34.4559	-93.6793
+Camp Clearfork Historic District	d	34.5085	-93.3937
+Cottage Courts Historic District	d	34.524	-93.0536
+Fordyce, Ricks House Historic District	d	34.5371	-93.0342
+Forest Service Headquarters Historic District	d	34.4926	-93.0548
+George Klein Tourist Court Historic District	d	34.4951	-93.0568
+Henderson State University Historic District	d	34.1277	-93.0593
+Hot Springs Central Avenue Historic District	d	34.5159	-93.0547
+Hot Springs Central Avenue Historic District	d	34.5209	-93.0565
+Hot Springs Railroad Warehouse Historic District	d	34.5049	-93.0515
+Humphrey's Dairy Farm	d	34.4546	-93.001
+Lynwood Tourist Court Historic District	d	34.5292	-93.0497
+Mountainaire Hotel Historic District	d	34.5307	-93.0424
+Ouachita Avenue Historic District	d	34.5081	-93.0565
+Parkway Courts Historic District	d	34.5264	-93.0522
+Perry Plaza Court Historic District	d	34.5308	-93.0455
+Pleasant Street Historic District	d	34.5071	-93.048
+Quapaw, Prospect Historic District	d	34.5072	-93.0605
+Taylor Rosamond Motel Historic District	d	34.5215	-93.055
+Arkadelphia Boy Scout Hut	b	34.1293	-93.0546
+Arkadelphia Confederate Monument	o	34.1202	-93.0511
+Arkansas 51, Old, Curtis to Gum Springs	t	34.0395	-93.1034
+Arkansas 7/51 Bridge	t	34.1231	-93.0464
+Army & Navy Memorial Lodge	b	34.5399	-93.1924
+Bill Clinton Boyhood Home	b	34.5314	-93.046
+Blakely House	b	34.3352	-93.0258
+Bozeman House	b	34.0957	-93.1511
+Buckville Cemetery	s	34.6144	-93.3425
+Butchie's Drive-In	b	34.5233	-93.0538
+C.E. Thompson General Store and House	b	34.1175	-93.0971
+CCC Company 741 Powder Magazine Historic District	t	34.4841	-93.6085
+CCC Company 749 Powder Magazine	t	34.8555	-93.4995
+Capt. Charles C. Henderson House	b	34.1202	-93.057
+Carpenter Dam	t	34.4424	-93.026
+Central Methodist Episcopal Church South	b	34.507	-93.0557
+Charles N. Rix House	b	34.5063	-93.0604
+Charlton Bathhouse	b	34.4899	-93.3714
+Charlton Spillway, Dam	t	34.5175	-93.3815
+Citizens Building	b	34.512	-93.0645
+City Cemetery	s	34.4794	-93.0473
+Clark County Courthouse	b	34.1184	-93.0511
+Clark County Library	b	34.1206	-93.0543
+Clear Springs Tabernacle	b	34.0565	-93.3921
+Cleveland Arms Apartment Building	b	34.4869	-93.0594
+Cogburn Dipping Vat	t	34.4456	-93.7834
+Cohn Habicht Crow House	b	34.1225	-93.0559
+Cold Spring	t	34.961	-93.8921
+Collier Springs Shelter	b	34.4838	-93.5926
+Conway Hotel	b	34.0628	-93.6762
+Cove Tourist Court	b	34.5273	-93.0515
+Crater Of Diamonds State Park	s	34.0371	-93.6756
+Crystal Springs Camp Shelter	b	34.4795	-93.6383
+Crystal Springs Dam	t	34.4792	-93.6378
+DeGray Creek Bridge	t	34.1559	-93.1607
+Doherty House	b	34.5046	-93.0481
+Domestic Science Building	b	34.1054	-93.06
+Dr. Albert H. Tribble House	b	34.4893	-93.0584
+Dr. Boaz House	b	34.0731	-93.3722
+Dr. Will W. and Helen B. Jackson House	b	34.4449	-93.0862
+Ebenezer Campground	s	34.0566	-93.966
+Evans, Neuhart House	b	34.9925	-93.2921
+Federal Building-U.S. Post Office and Court House	b	34.5112	-93.0532
+First Lutheran Church	b	34.4961	-93.0578
+First Methodist Church Christian Education Building	b	34.5049	-93.0556
+First Presbyterian Church	b	34.5162	-93.0594
+First Presbyterian Church	b	34.9445	-93.8599
+Flanagin Law Office	b	34.1189	-93.0509
+Fordyce House	b	34.5293	-93.0496
+Forrest Apartments	b	34.5123	-93.055
+Fourche LaFave River Bridge	t	34.952	-93.1524
+Garland County Courthouse	b	34.5048	-93.059
+Garrett’s Grocery Store	b	34.2235	-93.003
+Gillham House	b	34.5172	-93.2412
+Glenwood Iron Mountain Railroad Depot	b	34.3215	-93.5462
+Guinn Dipping Vat	t	34.5925	-93.6747
+Hamp Williams Building	b	34.5074	-93.0591
+Harley E. Green House	b	34.5381	-93.2748
+Hawks Schoolhouse	b	34.8685	-93.2085
+Helena National Guard Armory	b	34.1176	-93.0519
+Highway A-2 Bridges	t	34.0031	-93.097
+Hill Wheatley Downtowner Motor Inn	b	34.5181	-93.0549
+Hodges House	b	34.2732	-93.1483
+Hollis Country Store	b	34.8747	-93.1108
+Hollywood Cemetery, Confederate Section	s	34.4864	-93.0426
+Hot Springs Confederate Monument	o	34.5077	-93.0551
+Hot Springs High School	b	34.5054	-93.0534
+Hot Springs Masonic Temple	b	34.5032	-93.0547
+Hot Springs National Guard Armory	b	34.504	-93.0583
+Huddleston Store and McKinzie Store	b	34.5834	-93.9051
+Humphreys, Ryan House	b	34.4995	-93.0579
+Interstate Orphanage	b	34.4973	-93.0536
+Iron Springs Dam	t	34.762	-93.0702
+Iron Springs Shelter No. 1	b	34.7614	-93.0695
+Iron Springs Shelter No. 2	b	34.7611	-93.0692
+Jack Tar Hotel and Bathhouse	b	34.5291	-93.047
+James E. M. Barkman House	b	34.1254	-93.0562
+Jones General Store and Esso Station	b	34.3117	-93.8509
+Jones School	b	34.4975	-93.0612
+Kraemer, Harman House	b	34.4972	-93.0629
+Langdon Filling Station	b	34.5215	-93.055
+Loy Kirksey House	b	34.234	-93.296
+Magnolia Manor	b	34.1125	-93.1058
+Malco Theatre	b	34.5107	-93.0543
+Medical Arts Building	b	34.5164	-93.054
+Mitchell House	b	34.9844	-93.6163
+Montgomery County Courthouse	b	34.558	-93.6324
+Mount Ida Cities Service Filling Station	b	34.5565	-93.6338
+Mountain View Farm	b	34.9773	-93.2961
+Murfreesboro Cities Service Station	b	34.0625	-93.6896
+Nannie Gresham Biscoe House	b	34.123	-93.0493
+Neimeyer King Mathis House	b	34.4785	-93.0246
+Norman Town Square	s	34.4549	-93.6804
+Old Bank of Amity	b	34.2654	-93.4613
+Old Corinth Cemetery	s	34.0462	-93.8403
+Old Post Office	b	34.5076	-93.0494
+Old US 67 Rest Area	o	34.0202	-93.1099
+Opal's Steak House	b	34.5297	-93.0492
+Orange Street Presbyterian Church	b	34.5057	-93.0563
+Pacific Railroad Depot Missouri Hot Springs	b	34.5075	-93.0527
+Park Hotel	b	34.5177	-93.0515
+Parks School	b	34.8032	-93.9597
+Passmore House	b	34.5295	-93.0492
+Peake High School	b	34.1214	-93.0677
+Peter Dierks Joers House	b	34.5455	-93.0258
+Peter Joplin Commercial Block	b	34.5067	-93.0586
+Physical Education John Duke Wells Health and Recreation Building	b	34.1333	-93.0617
+Pike County Courthouse	b	34.0622	-93.69
+Plaza Apartments	b	34.5125	-93.0479
+Plunkett-Jarrell Grocer Co. Building	b	34.507	-93.0512
+Reeves-Melson House	b	34.436	-93.4105
+Riviera Hotel	b	34.5091	-93.0542
+Robert E. Lee School	b	34.5041	-93.0529
+Rose Hill Cemetery	s	34.1188	-93.0617
+Rosedale Plantation Barn	b	34.1615	-93.1021
+Rosenwald School	b	34.0371	-93.4548
+Ross. Jane. House	b	34.1253	-93.0589
+Self Creek Bridge	t	34.2366	-93.7568
+Shelton, Lockeby House	b	34.058	-93.7455
+Short-Dodson House	b	34.5275	-93.052
+Square Rock Dipping Vat	t	34.9591	-93.9951
+St. Luke's Episcopal Church	b	34.5105	-93.0521
+Stitt House	b	34.5291	-93.0499
+Van Lyell House	b	34.4385	-93.0851
+Visitors Chapel AME	b	34.5087	-93.0505
+W. C. Brown House	b	34.4893	-93.0593
+W. H. Moore House	b	34.5012	-93.0457
+W.H. Young House	b	34.1257	-93.0393
+Wade Building	b	34.517	-93.0537
+Wallace Bridge	t	34.9382	-93.0555
+Walter Beauchamp House	b	34.5075	-93.0605
+Ward's Crossing Bridge	t	34.9464	-93.328
+Wildwood	b	34.5284	-93.0503
+William H. Martin House	b	34.5041	-93.0632
+Williams-Wootton House	b	34.5066	-93.0599
+Womble District Administration House No. 1	b	34.5396	-93.6027
+Woodmen of Union Building	b	34.5071	-93.0495

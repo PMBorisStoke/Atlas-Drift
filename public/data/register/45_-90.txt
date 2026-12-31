@@ -1,0 +1,48 @@
+Center Avenue Historic District	d	45.1854	-89.6824
+Dells of the Eau Claire County Park	d	45.0039	-89.3398
+Eagle River Downtown Historic District	d	45.9157	-89.2514
+Fromm Brothers Fur and Ginseng Farm	d	45.0996	-89.8768
+P.H. Hoeft State Park	d	45.4644	-89.8827
+Region Nine Training School	d	45.9222	-89.2457
+Three Lakes Rod and Gun Club	d	45.8061	-89.1272
+Tomahawk Lake Camp Historic District	d	45.8012	-89.6328
+Antigo Depot	b	45.1397	-89.1569
+Antigo Opera House	b	45.1409	-89.1586
+Antigo Post Office	b	45.1388	-89.1545
+Antigo Public Library and Deleglise Cabin	b	45.1382	-89.1528
+Anvil Lake Campground Shelter	b	45.9372	-89.061
+Ben and Margaret Stone Boathouse	b	45.995	-89.5356
+Eagle River Stadium	b	45.9106	-89.2135
+Ella M. Boesel Boathouse	b	45.8672	-89.6878
+First National Bank	b	45.6381	-89.4114
+First Street Bridge	t	45.179	-89.7036
+George P. Mayer Boathouse	b	45.8323	-89.1646
+Hans J. Hagge Boathouse	b	45.8167	-89.7231
+Indianapolis Outing Club	b	45.8217	-89.1432
+Jabodon	b	45.9159	-89.1656
+Jollywood	b	45.8236	-89.1083
+Joseph and Augusta Trunck Boathouse	b	45.8247	-89.111
+Langlade County Courthouse	b	45.1441	-89.1551
+Lincoln County Courthouse	b	45.1811	-89.6839
+Luther and Anna Walter Boathouse	b	45.8659	-89.7047
+Marshall D. Miller Boathouse	b	45.8105	-89.1164
+Mayo School	b	45.9643	-89.2175
+Mecikalski General Store, Saloon, and Boardinghouse	b	45.5076	-89.0713
+Merrill City Hall	b	45.1804	-89.69
+Merrill Post Office	b	45.1813	-89.6937
+Modern Woodmen of America Lodge	b	45.2607	-89.1102
+Nicolaus H. Hultin House	b	45.9564	-89.9049
+Oneida County Courthouse	b	45.6378	-89.4078
+Peacock Inn	b	45.9191	-89.5332
+Pelican Lake Hotel	b	45.5077	-89.1574
+Phillip Orth Boathouse	b	45.8687	-89.6799
+Reay Boathouse	b	45.8077	-89.1264
+Solon and Mathilda Sutliff House	b	45.6382	-89.4065
+St. Peter's Catholic School	b	45.9159	-89.246
+Sunset Point	b	45.9012	-89.1834
+T. B. Scott Free Library	b	45.1797	-89.7015
+Texaco Service Station	b	45.8713	-89.7089
+The Everett Resort	b	45.91	-89.173
+Walter and Mabel Fromm House	b	45.0911	-89.8705
+West Side School	b	45.6431	-89.4256
+William H. Yawkey Boathouse	b	45.8103	-89.7192

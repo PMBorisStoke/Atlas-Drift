@@ -1,0 +1,52 @@
+Ginocchio Historic District	d	32.5521	-94.3668
+Greggton Commercial Historic District	d	32.5075	-94.7952
+Henderson Commercial Historic District	d	32.1534	-94.7995
+Jefferson Historic District	d	32.7581	-94.3492
+Nuggett Hill Historic District	d	32.5027	-94.7263
+Alley-Carlson House	b	32.7595	-94.3501
+Arnot House	b	32.5448	-94.3696
+Birge, Beard House	b	32.7576	-94.3463
+Capt. William E. Singleton House	b	32.7603	-94.356
+Capt. William Perry House	b	32.7606	-94.347
+Dial-Williamson House	b	32.5512	-94.4222
+Edgemont	b	32.533	-94.4196
+Elias and Mattie Crim House	b	32.153	-94.7956
+Epperson-McNutt House	b	32.7575	-94.3519
+Everett Building	b	32.4825	-94.7448
+Excelsior Hotel	b	32.7559	-94.3458
+First Methodist Church	b	32.6259	-94.3665
+Forest Home	b	32.2076	-94.0257
+Frank Taylor and Kate Womack Rembert House	b	32.4931	-94.7402
+Freeman Plantation House	b	32.7636	-94.3701
+Fry-Barry House	b	32.5456	-94.37
+Hagerty House	b	32.547	-94.3621
+Harrison County Courthouse	b	32.545	-94.3673
+Hochwald House	b	32.5486	-94.3685
+Hodge, Taylor House	b	32.7652	-94.3725
+International Boundary Marker	o	32.0338	-94.0423
+James Turner House	b	32.5421	-94.3671
+Jefferson Ordnance Magazine	b	32.7583	-94.3384
+Jefferson Playhouse	b	32.7572	-94.3477
+John R. Stinson House	b	32.5461	-94.3701
+John and Eva O'Bryne House	b	32.5843	-94.9103
+Locust Grove	b	32.5407	-94.6826
+Longview National Bank	b	32.4957	-94.7388
+Marshall US Post Office	b	32.5442	-94.3676
+McWilliams Building	b	32.4948	-94.7366
+Methodist Church Concord	b	32.0069	-94.2474
+Mimosa Hall	b	32.5889	-94.1437
+Northcutt House	b	32.4915	-94.7409
+Old Pierce House	b	32.547	-94.3648
+Old U.S. Post Office and Courts Building	b	32.7556	-94.3461
+Panola County Jail	b	32.1582	-94.339
+Perry M. Woods House	b	32.7595	-94.3502
+Petroleum Building	b	32.4966	-94.7375
+Planters Bank Building	b	32.7574	-94.3451
+Presbyterian Manse	b	32.7576	-94.3511
+Sedberry House	b	32.7567	-94.3477
+Starr House	b	32.542	-94.3706
+Stilley, Young House	b	32.7564	-94.3516
+The Magnolias	b	32.7617	-94.3529
+Upshur County Courthouse	b	32.7311	-94.9448
+Weisman-Hirsch House	b	32.5426	-94.3676
+Whaley House	b	32.4977	-94.7385

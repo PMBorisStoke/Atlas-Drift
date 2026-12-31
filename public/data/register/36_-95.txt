@@ -1,0 +1,302 @@
+Benjamin Franklin, II Johnson Homestead District	d	36.0143	-94.2039
+Bentonville Third Street Historic District	d	36.3696	-94.2075
+Bentonville West Central Avenue Historic District	d	36.3724	-94.2159
+Carl's Addition Historic District	d	36.184	-94.5429
+Fayetteville Veterans Administration Hospital	d	36.0821	-94.1586
+Lake Wedington Historic District	d	36.0914	-94.3721
+Meadow Spring Historic District	d	36.0636	-94.1635
+Miami Downtown Historic District	d	36.8757	-94.8773
+Mount Nord Historic District	d	36.0696	-94.161
+Mount Sequoyah Cottages	d	36.0656	-94.1436
+Mount Sequoyah Historic District	d	36.0648	-94.146
+Neosho Commercial Historic District	d	36.87	-94.368
+Neosho Commercial Historic District	d	36.8691	-94.369
+North Garvin Drive Historic District	d	36.0641	-94.1856
+Parkview Apartments	d	36.0732	-94.1601
+Pea Ridge Commercial Historic District	d	36.4556	-94.1148
+Pea Ridge National Military Park	d	36.4502	-94.0156
+Rogers Commercial Historic District	d	36.332	-94.1194
+Rogers Commercial Historic District	d	36.3323	-94.1171
+Shiloh Historic District	d	36.1891	-94.1321
+Siloam Springs Downtown Historic District	d	36.1852	-94.5411
+Springdale Poultry Industry Historic District	d	36.1864	-94.1281
+Sulphur Springs Old School Complex Historic District	d	36.4776	-94.4615
+Sulphur Springs Park Reserve	d	36.4835	-94.4564
+University of Arkansas Campus Historic District	d	36.0686	-94.1723
+Walnut Street Historic District	d	36.3333	-94.1162
+Washington, Willow Historic District	d	36.0696	-94.1548
+Washington-Willow Historic District	d	36.0697	-94.1559
+West Dickson Street Commercial Historic District	d	36.0667	-94.1652
+Wilson Park Historic District	d	36.0711	-94.1631
+Adar House	b	36.4918	-94.4753
+Agriculture Building, University of Arkansas, Fayetteville	b	36.0694	-94.1728
+Alden House	b	36.2901	-94.2734
+Alfrey-Brown House	b	36.1738	-94.5367
+Anderson-Taylor House	b	36.0685	-94.1825
+Applegate Drugstore	b	36.3327	-94.1164
+Bank of Gentry	b	36.2677	-94.483
+Bank of Rogers Building	b	36.3325	-94.1164
+Banks House	b	36.432	-94.347
+Beasley Homestead	b	36.2199	-94.1369
+Beely, Johnson American Legion Post 139	b	36.1866	-94.13
+Bella Vista Village Country Club	b	36.4796	-94.2573
+Bella Vista Water Tank	t	36.4287	-94.2467
+Benton County Courthouse	b	36.3727	-94.2077
+Benton County Jail	b	36.3737	-94.2086
+Benton County National Bank	b	36.3721	-94.2097
+Benton County Poor Farm Cemetery	s	36.3929	-94.2009
+Bentonville Confederate Monument	o	36.3719	-94.2071
+Bentonville High School	b	36.3737	-94.2137
+Bentonville Post Office	b	36.3732	-94.2079
+Bentonville Train Station	b	36.367	-94.2094
+Bertschy House	b	36.3774	-94.2158
+Blackburn House	b	36.3352	-94.1199
+Blackwell, Paisley Cabin	b	36.4303	-94.2331
+Bogan Cabin	b	36.4278	-94.234
+Bogart Hardware Building	b	36.3722	-94.2084
+Bolin Barn and Smokehouse	b	36.3987	-94.3865
+Braithwaite House	b	36.3897	-94.2174
+Bratt, Smiley House	b	36.187	-94.5407
+Breedlove House and Water Tower	b	36.3704	-94.177
+Bryan House No. 2	b	36.3355	-94.112
+Business Administration Building, University of Arkansas, Fayetteville	b	36.0677	-94.1712
+Butterfield Overland Mail Route Fayetteville Segments Historic District	t	36.1459	-94.1202
+Camp Crowder Gymnasium	b	36.4806	-94.4571
+Campbell House	b	36.3273	-94.1197
+Carl House	b	36.2673	-94.4852
+Carpenter Building	b	36.2678	-94.4839
+Charles Juhre House	b	36.3368	-94.1197
+Charles R. Craig Building	b	36.3712	-94.2086
+Chemistry Building, University of Arkansas, Fayetteville	b	36.0679	-94.1729
+Chi Omega Chapter House	b	36.0705	-94.1735
+Chi Omega Greek Theatre, University of Arkansas, Fayetteville	t	36.0669	-94.1737
+Cities Service Station	b	36.6948	-94.9607
+Clack House	b	36.0693	-94.1484
+Clinton House	b	36.0651	-94.1741
+Coats School	b	36.3524	-94.5679
+Col. Samuel W. Peel House	b	36.3692	-94.2219
+Col. Young House	b	36.3679	-94.1976
+Coleman Theatre	b	36.8761	-94.8778
+Commerce Building/Hancock Building	b	36.8747	-94.8766
+Connelly, Harrington House	b	36.1874	-94.5407
+Coon Creek Bridge	t	36.3249	-94.5541
+Corey House/Hotel	b	36.5943	-94.7694
+Council Grove Methodist Church	b	36.2815	-94.2682
+County Road 6 Bridge	t	36.0709	-94.4753
+Craig, Bryan House	b	36.3721	-94.2124
+David and Mary Margaret Durst House	b	36.0641	-94.1729
+Deaton Cabin	b	36.4304	-94.2334
+Deepwood House	b	36.037	-94.2132
+Delaware School, District No. 64	b	36.5029	-94.7818
+Dobson Family House	b	36.8733	-94.8787
+Douglas House	b	36.2557	-94.3364
+Duckworth, Williams House	b	36.1852	-94.5429
+E. Fay and Gus Jones House	b	36.081	-94.153
+Ella Carnall Hall	b	36.0696	-94.1692
+Elliott House	b	36.3699	-94.2049
+Ellis Building	b	36.065	-94.1603
+Elm Springs Cemetery, Historic Section	s	36.2056	-94.2296
+Evergreen Cemetery	s	36.0644	-94.1696
+Fayetteville Confederate Cemetery	s	36.0613	-94.1525
+Fayetteville Fire Department Fire Station 1	b	36.0625	-94.1634
+Fayetteville Fire Department Fire Station 3	b	36.0097	-94.1731
+Fayetteville National Cemetery	s	36.053	-94.1683
+First Battle of Newtonia Historic District	s	36.8847	-94.1853
+First National Bank	b	36.1861	-94.5409
+Fishback School	b	36.1702	-94.095
+Fitzgerald Station and Farmstead	b	36.2054	-94.1138
+Fred Bartell House	b	36.1827	-94.5389
+Freeman, Felker House	b	36.3321	-94.1199
+Frisco Depot	b	36.0668	-94.1551
+Gailey Hollow Farmstead	b	36.2116	-94.3825
+Gentry Grand Army of the Republic Monument	o	36.2541	-94.4939
+George L., Sr. Coleman House	b	36.8834	-94.8614
+German Builder's House	b	36.1855	-94.5391
+Goff Farm Stone Bridge	s	36.0459	-94.11
+Grand Army of the Republic Memorial	o	36.1832	-94.5404
+Green Barn	b	36.257	-94.1244
+Gregg House	b	36.0678	-94.1671
+Guisinger Building	b	36.0616	-94.1595
+Gypsy Camp Historic District	b	36.1125	-94.5251
+Hagler, Cole Cabin	b	36.4291	-94.2237
+Hantz House	b	36.0645	-94.1728
+Happy Hollow Farm	b	36.063	-94.1311
+Headquarters House	b	36.0662	-94.1513
+Hemingway House and Barn	b	36.1126	-94.1318
+Henry Furniture Store Building	b	36.1862	-94.5418
+Henry, Thompson House	b	36.3713	-94.2061
+Highfill School (No. 71)	b	36.2582	-94.3504
+Hildebrand Mill	b	36.1981	-94.6713
+Hiwasse Bank Building	b	36.4314	-94.334
+Home Economics Building, University of Arkansas, Fayetteville	b	36.0694	-94.1739
+Horse Creek Bridge	t	36.6971	-94.9567
+House at 305 E. Ashley	b	36.1871	-94.538
+House at 712 N. Mill Street	b	36.1924	-94.1302
+Hudson Service Station	b	36.8715	-94.8779
+Illinois River Bridge	t	36.1666	-94.4338
+Illinois River Bridge	t	36.1776	-94.3921
+Illinois River Bridge at Phillips Ford	t	36.1369	-94.3583
+Isaiah Walker House	b	36.8208	-94.6338
+Jackson House	b	36.1372	-94.1783
+Jackson House	b	36.3721	-94.2113
+James A. Rice House	b	36.3692	-94.2081
+James House	b	36.3077	-94.2082
+Joe Marsh and Maxine Clark House	b	36.0734	-94.1363
+John G. Williams House #2	b	36.0656	-94.1884
+John Patrick McNaughton Barn	b	36.8982	-94.7854
+John S. Vest House	b	36.0634	-94.1657
+John and Elisabeth Anderson House	b	36.0686	-94.183
+Johnson Barn	b	36.0155	-94.206
+Johnson House and Mill	b	36.1372	-94.1783
+Johnson Switch Building	b	36.1338	-94.1668
+Jolly Mill	b	36.8972	-94.0718
+Jones House	b	36.4801	-94.4597
+Kansas City Southern Railway Caboose #383	t	36.4237	-94.4539
+Kansas City Southern Railway Locomotive #73D and Caboose #385	t	36.337	-94.4614
+Kefauver House	b	36.3299	-94.119
+Kindley House	b	36.4193	-94.448
+Koons House	b	36.3775	-94.2147
+Lafayette Street Overpass	t	36.0684	-94.1662
+Lake-Bell House	b	36.001	-94.3036
+Lakeside Hotel	b	36.1861	-94.542
+Lamberton Cabin	b	36.4354	-94.2252
+Lane Hotel	b	36.3311	-94.1174
+Lawrence County Bank Building	b	36.9449	-94.0031
+Lentz-Carter Merchandise Store	b	36.7606	-94.1934
+Lewis Brothers Building	b	36.0624	-94.1597
+Lillard, Sprague House	b	36.2895	-94.1893
+Linebarger House	b	36.3727	-94.2163
+Mack Morton Barn	b	36.021	-94.2451
+Macon, Harrison House	b	36.3731	-94.206
+Magnolia Company Filling Station	b	36.0686	-94.1652
+Maguire, Williams House	b	36.0258	-94.0101
+Maple Street Overpass	t	36.0701	-94.1669
+Massey Hotel	b	36.3721	-94.2099
+Mathew H. Ritchey House	b	36.8776	-94.183
+Maxwell, Hinman House	b	36.3732	-94.2219
+Maxwell, Sweet House	b	36.1848	-94.5433
+McCleod House	b	36.2683	-94.164
+McIntyre House	b	36.2038	-94.3701
+Men's Gymnasium, University of Arkansas, Fayetteville	b	36.0694	-94.176
+Merrill House	b	36.3283	-94.1229
+Miami Marathon Oil Company Service Station	b	36.8698	-94.8771
+Miami Original Nine-Foot Section of Route 66 Roadbed	t	36.8242	-94.9089
+Miller Homestead	b	36.4415	-94.105
+Mitchell House	b	36.2692	-94.4822
+Mitchell, Ward House	b	36.2712	-94.4847
+Modoc Mission Church and Cemetery	b	36.8648	-94.6623
+Monte Ne	t	36.2831	-94.0729
+Morris House	b	36.3679	-94.2137
+Mrs. Young Building	b	36.0643	-94.1706
+Mt. Hebron M.E. Church South and Cemetery	b	36.276	-94.1955
+Mutual Aid Union Building	b	36.3314	-94.1179
+Myler House	b	36.3358	-94.1182
+Narcissa D-X Gas Station	b	36.8008	-94.9268
+Neosho Colored School	b	36.8764	-94.3739
+Neosho High School	b	36.8714	-94.3692
+Neosho Wholesale Grocery Company	b	36.8733	-94.3675
+New Home School and Church	b	36.4149	-94.2287
+Nine Tribes Tower	b	36.8783	-94.8758
+Norwood School	b	36.118	-94.4664
+Oak Hill Mausoleum	b	36.1878	-94.5608
+Oklahoma Row Hotel Site	s	36.2857	-94.0699
+Old Bank of Fayetteville Building	b	36.0628	-94.1608
+Old Main, University of Arkansas	b	36.0687	-94.1716
+Old McDonald County Courthouse	b	36.5936	-94.3833
+Old McDonald County Jail	b	36.5932	-94.3829
+Old Post Office	b	36.0622	-94.16
+Old Springdale High School	b	36.1872	-94.1373
+Osage Mills Dam	t	36.2945	-94.2676
+Ottawa County Courthouse	b	36.8741	-94.8759
+Parks, Reagan House	b	36.3311	-94.1212
+Patrick, Dr. James. House	b	36.0679	-94.1418
+Peoria Indian School	b	36.9145	-94.7421
+Peoria Tribal Cemetery	s	36.9141	-94.7417
+Peter Smyth House	b	36.0824	-94.1216
+Pharr Cabin	b	36.4353	-94.2279
+Pierce City Fire Station, Courthouse and Jail	b	36.9456	-94.0033
+Piercy Farmstead	b	36.2738	-94.2671
+Pinkston, Mays Store Building	b	36.2568	-94.1311
+Polson Cemetery	s	36.5255	-94.6363
+Powell Bridge	t	36.6178	-94.1823
+Presbyterian Center	b	36.0706	-94.1724
+Price Produce and Service Station	b	36.1866	-94.1268
+Princedom Cabin	b	36.4275	-94.2312
+Putman Cemetery	s	36.3365	-94.1882
+Pyeatte House	b	36.1816	-94.5415
+Quell House	b	36.1837	-94.5425
+Rabbits Foot Lodge	b	36.21	-94.1586
+Railroad Cottage	b	36.2711	-94.4838
+Raney House	b	36.3195	-94.1061
+Reeves House	b	36.1827	-94.5419
+Rev. Jesse Bushyhead Grave	s	36.0358	-94.583
+Rice House	b	36.3778	-94.2104
+Ridge House	b	36.0628	-94.1566
+Rieff’s Chapel Cemetery	s	36.0177	-94.2089
+Rife Farmstead	b	36.2696	-94.266
+Rife House	b	36.3192	-94.2261
+Riviera Courts, Motel	b	36.8656	-94.9005
+Rogers City Hall	b	36.3319	-94.1184
+Rogers Commercial Historic District	b	36.3327	-94.1176
+Rogers Commercial Historic District	b	36.3327	-94.118
+Rogers Milk Plant Building	b	36.3237	-94.1186
+Rogers Post Office Building	b	36.3308	-94.1173
+Routh, Bailey House	b	36.1103	-94.1184
+Roy's Office Supply Building	b	36.3722	-94.2085
+Second Baptist Church	b	36.8753	-94.375
+Second Battle of Newtonia Site	s	36.8758	-94.194
+Sellers Farm	b	36.4057	-94.6023
+Shady Grove School	b	36.4786	-94.1399
+Shaw-Blair House	b	36.2548	-94.048
+Shelton, Lynn, American Legion Post No. 27	b	36.062	-94.1574
+Shiloh Church	b	36.1882	-94.1312
+Shiloh House	b	36.4761	-94.4547
+Shores Warehouse	b	36.2623	-94.2322
+Siloam Springs City Park	t	36.1854	-94.5424
+Simon Sager Cabin	b	36.1913	-94.5586
+Skillern House	b	36.0634	-94.1755
+Smith House	b	36.381	-94.2094
+Son's Chapel	b	36.1017	-94.0824
+Southern Depot Kansas City Decatur	b	36.3353	-94.4611
+Splitlog Church	b	36.5405	-94.6834
+Springfield to Fayetteville Road, Cross Hollow Segment	t	36.2651	-94.1177
+Springfield to Fayetteville Road, Elkhorn Tavern Segment	t	36.4687	-94.0117
+Stack Barn	b	36.294	-94.0495
+Stockton Building	b	36.1855	-94.5402
+Stokenbury Cemetery	s	36.0163	-94.0086
+Stone House	b	36.0548	-94.1658
+Strengthen the Arm of Liberty Monument	o	36.1121	-94.16
+Stroud House	b	36.3716	-94.2012
+Student Union Building, University of Arkansas, Fayetteville	b	36.0698	-94.1711
+Sutherlin Cabin	b	36.4352	-94.2276
+Terry Block Building	b	36.3725	-94.209
+Tharp House	b	36.0633	-94.1657
+Thurmond House	b	36.1825	-94.5344
+Tontitown School Building	b	36.1769	-94.2335
+Tri-State Zinc and Lead Ore Producers Association Office	b	36.9912	-94.8313
+Troy Gordon House	b	36.0946	-94.1699
+Tweedy-Puntch House	b	36.1849	-94.1451
+Vernon & Moore-McIlroy Produce Warehouse	b	36.0649	-94.1652
+Vernon Fitzhugh House	b	36.0784	-94.1383
+Villa Rosa	b	36.0682	-94.1678
+Vinson House	b	36.3246	-94.1209
+Vol Walker Library, University of Arkansas, Fayetteville	b	36.0688	-94.1727
+Wade-Heerwagen House	b	36.0677	-94.1557
+Walker Family Plot	s	36.0629	-94.1519
+Walker House	b	36.0581	-94.1499
+Walnut Grove Presbyterian Church	b	36.0024	-94.2676
+Warren Segraves House	b	36.065	-94.1488
+Washington County Courthouse	b	36.0626	-94.1577
+Washington County Jail	b	36.0617	-94.1576
+Wasson House	b	36.2605	-94.4252
+Waterman, Archer House	b	36.0694	-94.1895
+Weathers House	b	36.1591	-94.1483
+Wee Pine Knot	b	36.4878	-94.462
+Wheaton Missouri and North Arkansas Railroad Depot	b	36.7633	-94.0545
+White River Bridge at Elkins	t	36.0028	-94.004
+Wiley P. McNair House	b	36.0617	-94.1633
+William and Marion Orton House	b	36.0683	-94.1839
+Willis Noll House	b	36.0688	-94.4446
+Wilson-Pittman-Campbell-Gregory House	b	36.0652	-94.1521
+Wonderland Cave	s	36.4356	-94.2234
+Woolsey Farmstead Cemetery	s	36.0593	-94.2388

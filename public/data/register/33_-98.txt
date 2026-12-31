@@ -1,0 +1,29 @@
+Bridgeport Commercial Historic District	d	33.2106	-97.7576
+Central Roanoke Historic District	d	33.001	-97.2293
+Denton County Courthouse Square Historic District	d	33.2243	-97.1339
+Nelson Farmstead	d	33.6301	-97.0147
+West Denton Residential Historic District	d	33.2179	-97.1416
+Administration Building, Decatur Baptist College	b	33.2229	-97.5866
+Bill Washington Ranchhouse	b	33.9196	-97.1539
+Cloud-Stark House	b	33.6214	-97.1405
+Cooke County Courthouse	b	33.624	-97.1456
+Denton County Courthouse	b	33.2151	-97.133
+E.P. and Alice Bomar House	b	33.623	-97.1431
+Fairhaven Retirement Home	b	33.2366	-97.1268
+J. T. Brown Hotel	b	33.294	-97.7959
+Johnson Farm	s	33.4178	-97.0483
+Jones Farm	b	33.4149	-97.0442
+Love County Courthouse	b	33.9383	-97.1225
+Love County Jail and Sheriff's Residence	b	33.9367	-97.1223
+Montague County Courthouse and Jail	b	33.6645	-97.7201
+Old Alton Bridge	t	33.1293	-97.104
+Pioneer Woman Monument	o	33.2234	-97.1296
+Rector Road Bridge at Clear Creek	t	33.3306	-97.1491
+Santa Fe Depot	b	33.9367	-97.1165
+Santa Fe Passenger Depot	b	33.6264	-97.1406
+St. Peter's Roman Catholic Church	b	33.636	-97.2267
+Texas Tourist Camp	b	33.2285	-97.5762
+Thomason-Scott House	b	33.4951	-97.2892
+Waggoner Mansion	b	33.2343	-97.5772
+William and Anna Davis House	b	33.6196	-97.1427
+Wise County Courthouse	b	33.2343	-97.5869

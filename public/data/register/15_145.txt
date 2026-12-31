@@ -1,0 +1,15 @@
+Landing Beaches, Aslito-Isley Field, and Marpi Point	D	15.1638	145.7317
+Tinian Landing Beaches, Ushi Point Field, Tinian Island	D	15.0696	145.6337
+Isley Field Historic District	d	15.1238	145.7332
+Japanese Jail Historic and Archeological District	d	15.2004	145.7193
+Managaha Island Historic District	d	15.2395	145.7103
+Banzai Cliff	s	15.288	145.8164
+Brown Beach One Japanese Fortifications	s	15.1748	145.786
+Campaneyan Kristo Rai	t	15.2005	145.7155
+Hachiman Jinja	s	15.179	145.7611
+Japanese 20mm Cannon Blockhouse	b	15.1105	145.7021
+Japanese Hospital	b	15.2017	145.7191
+Japanese Lighthouse	t	15.2133	145.7331
+Suicide Cliff	s	15.2752	145.8073
+Unai Lagua Japanese Defense Pillbox	t	15.2712	145.826
+Waherak MAIHER	t	15.1515	145.7009

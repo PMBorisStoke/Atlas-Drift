@@ -1,0 +1,8 @@
+Lake Chelan Hydroelectric Power Plant	d	47.8205	-119.9991
+Bell Hotel	b	47.3205	-119.5522
+Columbia Basin Project Irrigation Division Headquarters Office	b	47.3214	-119.5525
+Grant County Courthouse	b	47.3218	-119.5534
+Hartline School	b	47.6862	-119.109
+Samuel and Katherine Reiman House	b	47.2336	-119.8593
+Stratford School	b	47.4265	-119.2744
+Wilson Creek State Bank	b	47.423	-119.1218

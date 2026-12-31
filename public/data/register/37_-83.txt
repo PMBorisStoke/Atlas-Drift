@@ -1,0 +1,92 @@
+Matewan Historic District	D	37.6227	-82.1644
+Middle Creek Battlefield	S	37.6535	-82.8113
+College Street Historic District	d	37.477	-82.5205
+Commercial Historic District	d	37.4796	-82.5175
+Front Street Historic District	d	37.6669	-82.775
+Hatfield-McCoy Feud Historic District	d	37.542	-82.2916
+Hindman Historic District	d	37.3362	-82.9796
+Huffman Avenue Historic District	d	37.4779	-82.5186
+Scott Avenue Historic District	d	37.4847	-82.5205
+Stone Historic District	d	37.5866	-82.27
+Sunnydale Farm	d	37.1578	-82.5578
+Third Street Historic District	d	37.4825	-82.5165
+Wheelwright Commercial District	d	37.3337	-82.7209
+Whitesburg Historic District	d	37.1189	-82.8258
+Williamson Historic District	d	37.6761	-82.2763
+Addison Salyer House	b	37.764	-82.8452
+Archer House	b	37.8148	-82.7996
+B. F. Combs House	b	37.6688	-82.775
+Ben Mollett Cabin	b	37.8025	-82.7051
+Bolen Building	b	37.3344	-82.9822
+Boxerwood	b	37.7696	-82.8711
+Buchanan County Courthouse	b	37.2778	-82.099
+Byrd and Leona Webb House	b	37.8144	-82.8023
+C.B. Caudill Store	b	37.1398	-82.9814
+Chesapeake and Ohio 2755 Steam Locomotive	t	37.8929	-82.0098
+Chesapeake and Ohio Passenger Depot	b	37.4791	-82.5198
+Coal House	b	37.672	-82.2778
+Daniel Davis House	b	37.8227	-82.8346
+David McKenzie Log Cabin	b	37.8824	-82.912
+Dickenson County Courthouse	b	37.1501	-82.4569
+Dunham High School	b	37.1737	-82.6336
+Elkhorn City Elementary and High School	b	37.2993	-82.3553
+Elven C. Smith House	b	37.677	-82.2773
+First Baptist Church	b	37.8165	-82.8065
+First Methodist Church	b	37.8136	-82.8089
+First National Bank Building	b	37.8137	-82.8055
+Fitzpatrick, Harmon House	b	37.6683	-82.7723
+Flat Gap High School	b	37.0852	-82.6933
+Flat Gap School	b	37.9366	-82.8872
+Fordson Coal Company Buildings	b	37.5845	-82.2711
+Foster Hardware	b	37.8133	-82.8073
+Francis M. Stafford House	b	37.8125	-82.8059
+G. D. Callihan House	b	37.6651	-82.7729
+Greer, R. T., and Company	b	37.4819	-82.5187
+H. B. Rice Insurance Building	b	37.8136	-82.8069
+Harkins Law Office Building	b	37.6674	-82.7741
+Hatfield Cemetery	s	37.6332	-82.094
+Hiram and Art Stamper House	b	37.3789	-82.9577
+Inez Deposit Bank	b	37.8667	-82.538
+Jeff Bond House	b	37.9252	-82.9561
+Jenkins School	b	37.1726	-82.6321
+John C. C. Mayo Mansion and Office	b	37.8164	-82.8083
+John J. and Ellen Lemaster House	b	37.8699	-82.9406
+Joseph D. Harkins House	b	37.6713	-82.7773
+Judge Jim Turner House	b	37.8154	-82.8085
+Lloyd Hamilton Mott House	b	37.9253	-82.9516
+Martin County Courthouse	b	37.8661	-82.5389
+Martin Himler House	b	37.8396	-82.439
+May, Fitzpatrick House	b	37.8467	-82.7775
+May, Latta House	b	37.6685	-82.7746
+Mayo Methodist Church	b	37.816	-82.8071
+Meade Memorial Gymnasium	b	37.8364	-82.722
+Methodist Episcopal Church, South	b	37.6656	-82.7731
+Mine No. 5 Store	b	37.773	-82.728
+Mountaineer Hotel	b	37.6735	-82.2782
+Odd Fellows Building	b	37.4806	-82.5182
+Oil Springs High School Gymnasium	b	37.8113	-82.9436
+Oil Springs Methodist Church	b	37.8104	-82.943
+Paintsville City Hall	b	37.8151	-82.8024
+Paintsville Country Club	b	37.8022	-82.7759
+Paintsville High School	b	37.8151	-82.8067
+Paintsville Public Library	b	37.8154	-82.8062
+Patterson House	b	37.8147	-82.8112
+Pauley Bridge	t	37.4927	-82.5353
+Pikeville College Academy Building	b	37.4762	-82.5216
+R. T. Price House	b	37.6768	-82.3012
+Salyer House	b	37.7697	-82.9177
+Samuel May House	b	37.6815	-82.7805
+Stambaugh Church of Christ	b	37.8904	-82.8071
+Stambaugh House	b	37.8911	-82.8197
+Thomas Mayo House	b	37.8148	-82.8098
+Tobe Wiley House	b	37.8144	-82.8019
+Town Branch Bridge	t	37.6638	-82.7731
+US Post Office, Prestonsburg	b	37.6683	-82.7723
+Webb House	b	37.8144	-82.8021
+West Prestonsburg Bridge	t	37.6724	-82.7794
+Wiley Rice House	b	37.7597	-82.8778
+Williams House	b	37.9214	-82.9569
+Williamson Field House	b	37.6802	-82.2924
+Wolfpen	b	37.2375	-82.9236
+York House	b	37.4819	-82.516
+York Mansion	b	37.4777	-82.5229

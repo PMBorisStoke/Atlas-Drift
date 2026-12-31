@@ -1,0 +1,195 @@
+Gen. Lew Wallace Study	B	40.0409	-86.8945
+John E. and Catherine E. Christian House	B	40.4386	-86.9166
+Spencer Park Dentzel Carousel	T	40.7595	-86.3556
+Tippecanoe Battlefield	S	40.47	-86.844
+Wallace Circus and American Circus Corporation Winter Quarters	B	40.7549	-86.0198
+Bankers Row Historic District	d	40.7539	-86.3691
+Battle Ground Historic District	d	40.5107	-86.8361
+Bloomington West Side Historic District	d	40.0709	-86.5345
+Catherine Street Historic District	d	40.0486	-86.0125
+Centennial Neighborhood District	d	40.423	-86.891
+Chauncey, Stadium Avenues Historic District	d	40.4324	-86.9072
+Christian Ridge Historic District	d	40.2796	-86.5061
+Conner Street Historic District	d	40.0464	-86.009
+Courthouse Historic District	d	40.7545	-86.3643
+Crawfordsville Commercial Historic District	d	40.0432	-86.9003
+Dayton Historic District	d	40.3768	-86.7677
+Deer Creek Valley Rural Historic District	d	40.5952	-86.6302
+Delphi Courthouse Square Historic District	d	40.5872	-86.6742
+Delphi Residential Historic District	d	40.587	-86.6749
+Downtown Lafayette Historic District	d	40.4192	-86.8929
+Ellsworth Historic District	d	40.4159	-86.8895
+Elston Grove Historic District	d	40.0407	-86.8965
+Francesville Commercial Historic District	d	40.9853	-86.8833
+Frankfort Commercial Historic District	d	40.2821	-86.5113
+Fred and Minnie Raber Farm	d	40.6058	-86.603
+Godfroy’s Addition Historic District	d	40.7555	-86.0663
+Happy Hollow Heights Historic District	d	40.4425	-86.901
+Highland Park Neighborhood Historic District	d	40.4071	-86.8883
+Hills and Dales Historic District	d	40.4375	-86.9135
+Indiana State Soldiers Home Historic District	d	40.469	-86.8876
+Jefferson Historic District	d	40.4227	-86.8846
+Kokomo Courthouse Square Historic District	d	40.4884	-86.1305
+Lake Erie and Western Depot Historic District	d	40.4906	-86.1327
+Lebanon Courthouse Square Historic District	d	40.0486	-86.4695
+Monon Commercial Historic District	d	40.8617	-86.8785
+Ninth Street Hill Neighborhood Historic District	d	40.4146	-86.8865
+Noblesville Commercial Historic District	d	40.0461	-86.0132
+Oak Hill Cemetery	d	40.0486	-86.456
+Old Silk Stocking Historic District	d	40.487	-86.1389
+Park Mary Historic District	d	40.4262	-86.8838
+Perrin Historic District	d	40.4221	-86.8793
+Peru Courthouse Square Historic District	d	40.7541	-86.0684
+Peru High School Historic District	d	40.7566	-86.073
+Peru Westside Historic District	d	40.7524	-86.0751
+Pipe Creek Falls Resort	d	40.7268	-86.2173
+Plum Prairie Residential Historic District	d	40.0381	-86.0173
+Point Historic District	d	40.7531	-86.3684
+Riverside Historic District	d	40.7572	-86.3527
+Sheridan Downtown Commercial Historic District	d	40.1356	-86.2209
+South 9th Street Historic District	d	40.0435	-86.0136
+South Delphi Historic District	d	40.5829	-86.6706
+South Frankfort Historic District	d	40.2806	-86.5117
+St. Mary Historic District	d	40.4172	-86.8806
+TPA Park	d	40.2914	-86.5041
+Terrell Jacobs Circus Winter Quarters	d	40.6781	-86.1265
+Tipton Courthouse Square Historic District	d	40.2823	-86.0418
+Ulen Historic District	d	40.0671	-86.466
+Union High Academy Historic District	d	40.0388	-86.126
+Upper Main Street Historic District	d	40.4193	-86.8879
+Westfield Historic District	d	40.044	-86.1276
+Abijah II O'Neall House	b	40.0245	-86.9841
+Adams Mill	b	40.4806	-86.5081
+Adams Mill Covered Bridge	t	40.4837	-86.5118
+Alpha Tau Omega Fraternity House	b	40.4275	-86.9187
+American House Hotel	b	40.4837	-86.3952
+Andrew Thomas House	b	40.6087	-86.5404
+B-17G "Flying Fortress" No. 44-83690	t	40.6684	-86.1295
+Barnett-Seawright-Wilson House	b	40.5884	-86.6736
+Baum, Shaeffer Farm	b	40.5745	-86.653
+Bethel AME Church of Crawfordsville	b	40.0448	-86.9038
+Big Four Depot	b	40.4187	-86.8955
+Boone County Courthouse	b	40.048	-86.4686
+Brownell Block/Senger Dry Goods Company Building	b	40.7549	-86.0695
+Burlington Township No. 9 School	b	40.4607	-86.411
+Burris House and Potawatomi Spring	b	40.6987	-86.5745
+Cairo Skywatch Tower	t	40.5408	-86.9242
+Camden First Baptist Church	b	40.6084	-86.5379
+Camden Masonic Temple	b	40.6087	-86.5407
+Camden Paint Creek Concrete Arch Bridge	t	40.6082	-86.5276
+Carroll County Courthouse	b	40.5861	-86.6748
+Carroll County Infirmary	b	40.563	-86.6471
+Carrollton Bridge	t	40.6484	-86.6568
+Charles H. and Emma Condon House	b	40.2758	-86.5101
+Clinton County Courthouse	b	40.2812	-86.5112
+Col. Isaac C. Elston House	b	40.0398	-86.8966
+Cole, Evans House	b	40.0512	-86.0118
+Colfax Carnegie Library	b	40.1934	-86.6662
+Crawfordsville High School	b	40.0376	-86.8998
+Culver Union Hospital	b	40.0444	-86.8966
+Curtis, Grace House	b	40.4493	-86.9075
+Daniel Craycraft House	b	40.0453	-86.0108
+Darlington Covered Bridge	t	40.108	-86.7936
+Davenport-Bradfield House	b	40.137	-86.2196
+David and Harriet Hopwood House	b	40.4229	-86.8921
+Delphi City Hall	b	40.5867	-86.674
+Delphi Lime Kilns	s	40.596	-86.6786
+Delphi Methodist Episcopal Church	b	40.5879	-86.6739
+District School No. 3	b	40.6559	-86.5438
+Douglass School	b	40.496	-86.1253
+Dr. Samuel Harrell House	b	40.049	-86.0122
+Eikenberry Bridge	t	40.8553	-86.0559
+Elwood Haynes House	b	40.4631	-86.1368
+Ely, Homestead	b	40.4481	-86.8271
+Enterprise Hotel	b	40.419	-86.8851
+Falley Home	b	40.4144	-86.8899
+Farmers Institute	b	40.3216	-86.9915
+Ferguson House	b	40.755	-86.3597
+Foreman, Case House	b	40.5867	-86.6709
+Franklin Street Stone Arch Bridge	t	40.5835	-86.6836
+George Boxley Cabin	b	40.1392	-86.221
+George and Helen Tate House	b	40.4911	-86.1303
+George and Sarah Durham House	b	40.0414	-86.9038
+Greenbush Cemetery	s	40.4312	-86.886
+Hamilton County Courthouse Square	b	40.0461	-86.0142
+Henry S. Lane House	b	40.0401	-86.8973
+Henry Tousley House	b	40.7603	-86.3451
+Henry W. Smith House	b	40.478	-86.228
+Hershey House	b	40.445	-86.7664
+Howard Masonic Temple	b	40.489	-86.1333
+James Culbertson Reynolds House	b	40.7493	-86.7614
+James H. Ward House	b	40.4184	-86.8838
+James Omar Cole House	b	40.7533	-86.0668
+James, Jr. Pierce House	b	40.485	-86.9322
+Jerolaman-Long House	b	40.7548	-86.3557
+Jesse Andrew House	b	40.4245	-86.9094
+John Keip House	b	40.7595	-86.3363
+John Young House	b	40.4267	-86.4586
+Josephus Atkinson Farm	b	40.709	-86.4573
+Judge Cyrus Ball House	b	40.4137	-86.8866
+Judge Earl S. Stone House	b	40.0444	-86.015
+Kendrick-Baldwin House	b	40.7537	-86.3608
+Kirklin Public Library	b	40.1933	-86.3603
+Kokomo City Building	b	40.487	-86.1332
+Kokomo County Club Golf Course	s	40.4629	-86.1438
+Kokomo High School and Memorial Gymnasium	b	40.4851	-86.1277
+Lancaster Covered Bridge	t	40.4676	-86.617
+Learner Building	b	40.4863	-86.1305
+Levi and Lucy Morehouse Farm	b	40.4935	-86.9575
+Linden Depot	b	40.1932	-86.9048
+Little Rock Creek Stone Arch Bridge	t	40.6949	-86.5567
+Lockport Wabash River Bridge	t	40.6936	-86.5709
+Mallon Building	b	40.9853	-86.8815
+Marian Apartments	b	40.4209	-86.8898
+Mars Theatre	b	40.4185	-86.8904
+McClelland-Layne House	b	40.0448	-86.9092
+Meridian Line Road Iron Truss Bridge	t	40.6011	-86.5252
+Miami County Courthouse	b	40.7544	-86.0689
+Micajah Walden House	b	40.1889	-86.0954
+Montgomery County Jail and Sheriff's Residence	b	40.0439	-86.9015
+Monticello Carnegie Library	b	40.7466	-86.7602
+Morton School	b	40.4253	-86.9065
+Moses Fowler House	b	40.4167	-86.886
+Niewerth Building	b	40.5862	-86.6728
+Noblesville Milling Company Mill	b	40.0418	-86.0152
+North Street Viaduct	t	40.5822	-86.6704
+Old Frankfort Stone High School	b	40.2801	-86.509
+Oliver Webster Jr. Peirce and Catherine House	b	40.4106	-86.8891
+Otto Schlemmer Building	b	40.0427	-86.8999
+Parkview Home of Clinton County	b	40.2949	-86.4999
+Pleasant Hill Church	b	40.7123	-86.5016
+Pollard-Nelson House	b	40.7534	-86.3611
+Potter's Covered Bridge	t	40.0726	-86.0005
+Roads Hotel	b	40.2158	-86.0253
+Robert L. Wilson House	b	40.0454	-86.0153
+Roberts Chapel	b	40.1906	-86.114
+Rosenberger Building	b	40.1902	-86.6637
+Russiaville Interurban Depot	b	40.4174	-86.2653
+Saint John's Episcopal Church	b	40.0403	-86.8996
+Scott Street Pavilion	b	40.4151	-86.8718
+Seiberling Mansion	b	40.487	-86.1442
+Shirk, Edwards House	b	40.7522	-86.0747
+South Grade School Building	b	40.738	-86.7613
+Spring Vale Cemetery	s	40.4502	-86.8633
+St. John's Episcopal Church	b	40.4202	-86.8903
+Stidham United Methodist Church	b	40.3416	-86.9381
+Strange Nathanial Cragun House	b	40.0495	-86.4719
+Stultz-Stanley House	b	40.0425	-86.1304
+Temple Israel	b	40.4166	-86.8879
+The Varsity	b	40.4243	-86.9092
+Thompson Barnett House	b	40.784	-86.3502
+Thorntown Public Library	b	40.1305	-86.606
+Tippecanoe County Courthouse	b	40.4181	-86.8889
+Tipton County Courthouse	b	40.2817	-86.0526
+Tipton County Jail and Sheriff's Home	b	40.2806	-86.0427
+Wabash and Erie Canal Culvert #100	t	40.703	-86.5671
+Wagoner-Ayres House	b	40.5471	-86.4385
+Waldron-Beck House and Carriage House	b	40.4259	-86.8725
+Washington Street Stone Arch Bridge	t	40.5928	-86.679
+Westleigh Farms	b	40.7353	-86.005
+Willard B. Place House	b	40.7552	-86.3584
+William Fisher Polygonal Barn	b	40.1606	-86.7476
+William Houston Craig House	b	40.0457	-86.0093
+William Potter House	b	40.418	-86.8856
+Wilson Bridge	t	40.5909	-86.621
+Yount's Woolen Mill and Boarding House	b	40.0232	-86.9748

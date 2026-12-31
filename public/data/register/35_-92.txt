@@ -1,0 +1,275 @@
+Augusta Commercial Historic District	d	35.2845	-91.3679
+Batesville Commercial Historic District	d	35.7732	-91.6545
+Batesville Commercial Historic District	d	35.7712	-91.6523
+Batesville East Main Historic District	d	35.774	-91.6597
+Batesville East Main Historic District	d	35.7749	-91.6455
+Clover Bend Historic District	d	35.9822	-91.0945
+Cotton Plant Commercial Historic District	d	35.0066	-91.2529
+Crystal River Tourist Camp	d	35.9434	-91.5476
+Doniphan Lumber Mill Historic District	d	35.2512	-91.6747
+Jacksonport State Park	d	35.6389	-91.3045
+Jim Wright Farmstead Historic District	d	35.3542	-91.6198
+Judsonia Community Building Historic District	d	35.2727	-91.639
+McCrory Commercial Historic District	d	35.2594	-91.1994
+School Addition Historic District	d	35.7752	-91.6484
+Searcy Commercial Historic District	d	35.2501	-91.7384
+Walker Homestead Historic District	d	35.188	-91.7768
+Weldon Gin Company Historic District	d	35.4492	-91.23
+A. J. Smith House	b	35.1264	-91.6447
+Ackins House	b	35.1919	-91.9672
+Adler House	b	35.7692	-91.6508
+Akron Cemetery	s	35.6649	-91.4495
+Albert Whisinant House	b	35.4007	-91.819
+Alfred W. Henson House	b	35.2708	-91.641
+American Legion Hall	b	35.2511	-91.7382
+Arkansas Bank & Trust Company	b	35.6059	-91.2836
+Arthur W. Hoofman House	b	35.2504	-91.7233
+Arthur W. Woodson House	b	35.25	-91.7476
+Arthur Williams Homestead, Feed Storage Shed	b	35.421	-91.4641
+Augusta Electrical Generating Plant	b	35.285	-91.3633
+Augusta Memorial Park Historic Section	s	35.2894	-91.3624
+Augusta Presbyterian Church	b	35.2863	-91.366
+Austin Pangburn House	b	35.4262	-91.838
+Avanell Wright House	b	35.4274	-91.8355
+Baldock House	b	35.246	-91.7403
+Bank of Searcy	b	35.2503	-91.7388
+Bartlett, Kirk House	b	35.7738	-91.6449
+Batesville Confederate Monument	o	35.7705	-91.6529
+Batesville Overpass	t	35.7814	-91.6256
+Beebe Jail	b	35.0711	-91.8758
+Beebe Railroad Station	b	35.0697	-91.8804
+Beebe Theater	b	35.071	-91.8795
+Bell House	b	35.2464	-91.74
+Ben Lightle House	b	35.2494	-91.735
+Benjamin Clayton Black House	b	35.26	-91.7336
+Berry House	b	35.0729	-91.8873
+Bethel African Methodist Episcopal Church	b	35.7724	-91.6374
+Big Botton Slough Bridge	t	35.6721	-91.4773
+Big Four School	b	35.3455	-91.6428
+Binks Hess House and Barn	b	35.7889	-91.8815
+Bloom House	b	35.2528	-91.7447
+Blunt House Livestock Barn	b	35.5168	-91.637
+Bone, Luke, Grocery, Boarding House	b	35.3097	-91.5669
+Booth, Weir House	b	35.1199	-91.8152
+Bradford City Hall, Byers Masonic Lodge	b	35.4243	-91.4554
+Brady Hays Homestead	b	35.4704	-91.589
+Brooks House	b	35.2498	-91.7303
+Brown House	b	35.311	-91.5686
+Burnett House	b	35.2654	-91.7845
+C. D. Kelly House	b	35.27	-91.641
+Caldwell House	b	35.1119	-91.8221
+Campbell, Chrisp House	b	35.3107	-91.5693
+Capt. John T. Warner House	b	35.7732	-91.6458
+Capt. Larned House	b	35.3041	-91.6436
+Cary House	b	35.4282	-91.8373
+Cedar Creek Bridge	t	35.643	-91.5408
+Central Avenue Bridge	t	35.7731	-91.6554
+Chandler House	b	35.3782	-91.6221
+Charles R. Handford House	b	35.7713	-91.647
+Childers Farmstead	b	35.094	-91.8276
+Churchill, Hilger House	b	35.4264	-91.8362
+Clover Bend High School	b	35.9855	-91.0877
+Col. John Critz Farm, Springhouse	t	35.2874	-91.8695
+Col. Ralph Andrews House	b	35.0681	-91.8861
+Collison House	b	35.3146	-91.5674
+Cook-Morrow House	b	35.7742	-91.6473
+Cotton Plant Water Tower	t	35.005	-91.2483
+Cumberland Presbyterian Church	b	35.251	-91.7374
+Dalton Woodson House	b	35.25	-91.7484
+Davis Barn	b	35.8121	-91.9278
+Dearing House	b	35.7026	-91.4399
+Deener House	b	35.2485	-91.7326
+Department of Labor Employment Security Division Office	b	35.2498	-91.7422
+Dill School	b	35.5943	-91.9331
+Dondy Building	b	35.7706	-91.6519
+Dr. Emmett Snipes House	b	35.2498	-91.7349
+Dr. F.W. Buercklin House	b	35.1868	-91.0892
+Dr. Frizell House	b	35.4222	-91.4564
+Dr. James House	b	35.2486	-91.7395
+Dr. John William Morris Clinic	b	35.2581	-91.201
+Dr. Lovell House	b	35.4246	-91.4571
+Dr. McAdams House	b	35.4249	-91.8358
+Dr. Paul H. Jeffery House and Office	b	35.7902	-91.7865
+Dry Run Bridge	t	35.8134	-91.7721
+Edward Dickinson House	b	35.7715	-91.6467
+Edward Ransom Farmstead, Livestock and Equipment Barn	b	35.5032	-91.613
+Elm Street House	b	35.3104	-91.5688
+Emmett McDonald House	b	35.0946	-91.8077
+Emmett Miller House	b	35.3107	-91.6606
+Empie-Van Dyke House	b	35.6049	-91.2788
+Erwin Auxiliary Army Airfield	t	35.5736	-91.2551
+Ferguson House	b	35.286	-91.365
+First Presbyterian Church	b	35.6035	-91.2822
+First United Methodist Church	b	35.2501	-91.7361
+Fitzhugh Snapp Company	b	35.3599	-91.3233
+Floyd Cotton Gin	b	35.1915	-91.968
+Fox Motel House	b	35.3142	-91.5655
+Fred Hall House	b	35.2328	-91.6688
+Fredonia Cemetery Historic Section	s	35.3867	-91.6264
+Garrott House	b	35.7726	-91.6496
+George Washington Carver High School Home Economics Building	b	35.2861	-91.3575
+Glenn House	b	35.774	-91.6496
+Grand Army of the Republic Memorial	o	35.2781	-91.6404
+Gravel Hill Baptist Church	b	35.2491	-91.9779
+Gray House	b	35.3075	-91.8136
+Gray, Kincaid House	b	35.3171	-91.8214
+Green Booth House	b	35.249	-91.7443
+Gregg House	b	35.6102	-91.2844
+Gregory House	b	35.2833	-91.3671
+Griffithville School	b	35.1206	-91.6483
+H. J. Doughtery House	b	35.7921	-91.8843
+Hankins' Store	b	35.6323	-91.4628
+Harvey Lea House	b	35.3648	-91.5113
+Hassell House	b	35.246	-91.7409
+Henry Copeland House	b	35.8155	-91.9083
+Henry, Sr. Klotz House	b	35.3644	-91.5074
+Hicks-Dugan-Deener House	b	35.2483	-91.7311
+Hill Farm	b	35.0603	-91.9451
+Hoag House	b	35.2854	-91.6303
+Holly Grove School	b	35.3782	-91.6222
+Hoofman Farmstead Barn	b	35.3084	-91.6978
+Hopewell District No. 45 School	b	35.3367	-91.6015
+Howard O'Neal Barn	b	35.3554	-91.506
+Hulsey Bend School	b	35.6354	-91.4183
+Hunt House	b	35.2485	-91.7448
+J. A. Neaville House	b	35.1241	-91.6445
+J. C. Rhew Co. Packing Shed	b	35.3992	-91.6482
+Jack Wood House	b	35.2805	-91.6373
+Jackson County Courthouse	b	35.6038	-91.2829
+Jackson Guards Memorial	o	35.6392	-91.3121
+James S. Handford House	b	35.7717	-91.6472
+James W. Edie House	b	35.2688	-91.6384
+James William Boggs House	b	35.4247	-91.8366
+Jameson, Richards Cafe	b	35.3098	-91.5689
+Jameson, Richards Gas Station	b	35.3096	-91.569
+Jamestown School	b	35.6973	-91.7037
+Jess Norman Post 166 American Legion Hut	b	35.2816	-91.3678
+Jesse N. Cypert Law Office	b	35.2511	-91.7371
+Jessie Abernathy House	b	35.7879	-91.882
+Jim Little House	b	35.4234	-91.4531
+Joe Brown House and Farmstead	b	35.4762	-91.7223
+Joe Emmer House	b	35.3602	-91.7583
+John Bettis House	b	35.8148	-91.9051
+John Shutter House	b	35.4257	-91.8377
+John Thrasher Homestead	b	35.5015	-91.614
+Joiner House	b	35.2498	-91.7294
+Judsonia Bridge	t	35.2677	-91.6398
+Kerr, Booth House	b	35.2504	-91.7428
+Klotz, Henry W., Sr., Service Station	b	35.3641	-91.5077
+L. D. Hutchinson House	b	35.1964	-91.9674
+Lattimer House	b	35.2498	-91.7342
+Laws, Jarvis House	b	35.0729	-91.882
+Lee's Chapel Church and Masonic Hall	b	35.9027	-91.6424
+Leggett House	b	35.4489	-91.7308
+Leslie and Anamiece Carmichael House	b	35.2546	-91.7247
+Letona Hotel	b	35.3623	-91.8294
+Lightle House	b	35.2557	-91.7114
+Lightle House	b	35.2504	-91.7308
+Livestock and Equipment Barn, Glenn Homestead	b	35.431	-91.8003
+Lizzie Garrard House	b	35.0715	-91.8833
+Lone Star School	b	35.2224	-91.5014
+Louis Gray Homestead, Barn	b	35.3134	-91.6552
+Louis N. Hilger Homestead, Livestock Barn	b	35.3695	-91.6922
+Luster Urban Farmstead	b	35.7724	-91.6569
+Marcella Church & School	b	35.788	-91.8842
+Mark P. Jones House	b	35.2486	-91.7427
+Marshall Hickmon Homestead	b	35.4246	-91.4653
+Martin Dipping Vat	t	35.6386	-91.8628
+Martindale Corn Crib	t	35.3619	-91.8412
+Mary Alice Hammond House	b	35.1948	-91.7346
+Mason House	b	35.4251	-91.4604
+Mathis, Hyde House	b	35.2884	-91.3666
+Mayfair Hotel	b	35.2489	-91.7378
+McAdams House	b	35.4226	-91.8405
+McCrory Waterworks	t	35.258	-91.2008
+McRae Jail	b	35.1133	-91.8213
+Methodist Episcopal Church, South	b	35.3113	-91.5678
+Miller Creek Bridge	t	35.7817	-91.4229
+Mills House	b	35.2331	-91.6692
+Milt Gooden House	b	35.2543	-91.5363
+Missouri Pacific Railway Caboose #928	t	35.3102	-91.5686
+Missouri, Pacific Depot	b	35.3078	-91.5692
+Mitchell House	b	35.7759	-91.6434
+Moody House	b	35.3068	-91.5713
+Moorefield School	b	35.7693	-91.5703
+Morris Hartsell Farmstead	b	35.4306	-91.6854
+Morris House	b	35.4843	-91.6255
+Morris Institute Dairy Barn	b	35.2753	-91.867
+Morrow Hall	b	35.7726	-91.6432
+National Guard Armory	b	35.7727	-91.6438
+New Home School Building	b	35.844	-91.1735
+New Mt. Pisgah School	b	35.3293	-91.8301
+Newport American Legion Community Hut	b	35.601	-91.2756
+Newport Bridge	t	35.6092	-91.2893
+Newport Junior & Senior High School	b	35.601	-91.2727
+Nimmo Clubhouse	b	35.1841	-91.4762
+Old US 67, Alicia to Hoxie	t	35.9499	-91.0462
+Otha Walker Homestead	b	35.208	-91.6131
+Owen Martin House	b	35.7874	-91.8854
+Pacific Depot Missouri Newport	b	35.6065	-91.2834
+Paschall House	b	35.2489	-91.7339
+Patman House	b	35.4215	-91.8417
+Pattie Cobb Hall	b	35.2472	-91.7278
+Pfeiffer House	b	35.8302	-91.5923
+Pinky Pruitt Barn	b	35.8381	-91.9354
+Plummer House	b	35.061	-91.8772
+Powell Clothing Store	b	35.0711	-91.881
+Prince House	b	35.4388	-91.5973
+Revel General Store	b	35.23	-91.2818
+Rialto Theater	b	35.251	-91.7379
+Robertson Drugstore	b	35.25	-91.7379
+Robertson House	b	35.2321	-91.6704
+Rock Building	b	35.3002	-91.6693
+Rufus Gray House	b	35.4244	-91.8363
+Russell Jail	b	35.363	-91.5094
+S. A. Kimbrough House	b	35.0725	-91.8787
+Sam Cooley Barn	b	35.2949	-91.5482
+Sam Ray House	b	35.4006	-91.783
+Searcy Confederate Monument	o	35.2508	-91.7384
+Searcy Post Office	b	35.2498	-91.74
+Sellers House	b	35.0685	-91.8878
+Shue House	b	35.069	-91.8886
+Smith House	b	35.25	-91.7435
+Smyrna Methodist Church	b	35.2523	-91.8531
+Spring Mill	b	35.8287	-91.7233
+St. Paul's Parish Church	b	35.772	-91.6502
+St. Richard's Catholic Church	b	35.3119	-91.5708
+Staggs, Huffaker Building	b	35.0708	-91.8806
+Stanley Simpson Farmstead Picking Shed	t	35.379	-91.6903
+Stipe Cotton Gin	b	35.068	-91.8784
+Storm Cellar, William Howell House	b	35.3964	-91.7851
+Taylor-Stokes House	b	35.76	-91.866
+The Wheel Store	b	35.7676	-91.6501
+Thida Grove School	b	35.5711	-91.4664
+Thomas E. Hess House	b	35.7888	-91.885
+Thomas House	b	35.2485	-91.7448
+Thomas Hunt House	b	35.3337	-91.6766
+Thomas Jefferson Hale General Merchandise Store	b	35.0796	-91.7438
+Thomas M. Hess House	b	35.7901	-91.8792
+Thompson House	b	35.3855	-91.6314
+Titan II ICBM Launch Complex 373-5 Site	s	35.2605	-91.8578
+Titus House	b	35.2489	-91.7334
+Tobe Hoofman Farmstead	b	35.3222	-91.6616
+Tom Watkins House	b	35.251	-91.7337
+Trinity Episcopal Church	b	35.2499	-91.7404
+Tuckerman Water Tower	t	35.7294	-91.2005
+U. L. Hickmon Hardware Store	b	35.4237	-91.4558
+Walnut Grove Cemetery	s	35.8397	-91.3876
+Walter Gray House	b	35.7389	-91.8512
+Walter Marsh House	b	35.4235	-91.8418
+Ward, Stout House	b	35.4232	-91.4544
+Watkins House	b	35.2509	-91.7238
+Weber House	b	35.3628	-91.51
+Wesley Marsh House	b	35.372	-91.8093
+White County Courthouse	b	35.2549	-91.7379
+Wilburn House	b	35.2505	-91.7301
+William H. Lightle House	b	35.2506	-91.732
+William Henry Watson Homestead	b	35.4422	-91.5898
+William Thomas Abington House	b	35.0746	-91.8752
+Williams House	b	35.2289	-91.7502
+Wood Freeman House No. 1	b	35.2503	-91.7444
+Wood Freeman House No. 2	b	35.2507	-91.7446
+Woodruff County Courthouse	b	35.2874	-91.3646
+Wyatt House	b	35.7369	-91.6754
+Wycough-Jones House	b	35.7742	-91.6492
+Zachariah Ford House	b	35.8519	-91.8679

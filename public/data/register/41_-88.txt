@@ -1,0 +1,653 @@
+Adler Planetarium	B	41.8662	-87.6067
+Arthur H. Compton House	B	41.792	-87.5963
+Arthur Heurtley House	B	41.8931	-87.8002
+Auditorium Building, Roosevelt University	B	41.8756	-87.6488
+Avery Coonley House	B	41.8206	-87.8287
+Carson, Pirie, Scott and Company	B	41.8817	-87.6276
+Columbus Park	D	41.8751	-87.7686
+Dr. Daniel Hale Williams House	B	41.8188	-87.6153
+F.F. Tomek House	B	41.8322	-87.8172
+First Self-Sustaining Nuclear Reaction, Site of	S	41.7925	-87.6011
+Frank Lloyd Wright House and Studio	B	41.8942	-87.8001
+Frank R. Lillie House	B	41.7895	-87.5929
+Frederick C. Robie House	B	41.7898	-87.5959
+Haymarket Martyrs' Monument	O	41.8428	-87.8193
+Hull House	B	41.8717	-87.6473
+Ida B. Wells-Barnett House	B	41.8297	-87.6176
+Isadore H. Heller House	B	41.8017	-87.5932
+James Charnley House	B	41.9077	-87.6277
+Jean Baptiste Point Du Sable Homesite	S	41.8897	-87.6235
+John G. Shedd Aquarium	B	41.8677	-87.614
+John J. Glessner House	B	41.8578	-87.6212
+Joseph Bailley Homestead	D	41.6271	-87.0924
+Leiter II Building	B	41.8764	-87.6274
+Lincoln Park Lily Pool	D	41.9252	-87.6338
+Lorado Taft Midway Studios	B	41.7856	-87.6036
+Market Square	B	41.6985	-87.61
+Marquette Building	B	41.88	-87.6296
+Marshall Field Company Store	B	41.8837	-87.627
+Montgomery Ward Company Complex	B	41.8972	-87.6437
+Old Stone Gate of Chicago Union Stockyards	T	41.8186	-87.6484
+Orchestra Hall	B	41.879	-87.6249
+Oscar Stanton De Priest House	B	41.8119	-87.6171
+Reliance Building	B	41.8828	-87.6285
+Riverside Water Tower	T	41.8303	-87.8192
+Robert A. Millikan House	B	41.7927	-87.5965
+Robert S. Abbott House	B	41.81	-87.6162
+Rookery Building	B	41.8791	-87.6322
+Room 405, George Herbert Jones Laboratory, The University of Chicago	B	41.7904	-87.6011
+S.R. Crown Hall	B	41.8336	-87.6267
+SS CLIPPER	T	41.891	-87.6071
+Sears, Roebuck and Company Complex	B	41.8695	-87.7111
+Second Presbyterian Church	B	41.8558	-87.6243
+Soldier Field	B	41.863	-87.6169
+South Dearborn Street, Printing House Row Historic District	D	41.8785	-87.6282
+U-505 (IX C U-Boat)	T	41.8665	-87.6158
+USS SILVERSIDES (SS 236) National Historic Landmark	T	41.8909	-87.6082
+Unity Temple	B	41.8883	-87.7968
+Wrigley Field	T	41.9479	-87.6555
+Alta Vista Terrace Historic District	d	41.95	-87.6574
+Altgeld Gardens–Philip Murray Homes Historic District	d	41.6564	-87.6
+Andersonville Commercial Historic District	d	41.9813	-87.6697
+Andrew Means Park Manor Historic District	d	41.5827	-87.3403
+Armour Square	d	41.8338	-87.6338
+Auburn Gresham Bungalow Historic District	d	41.7573	-87.6685
+Austin Historic District	d	41.8878	-87.7706
+Austin Town Hall Park Historic District	d	41.8854	-87.7655
+Avalon Park Bungalow Historic District	d	41.7485	-87.5923
+Berger Park	d	41.9977	-87.655
+Best Brewing Company of Chicago Building	d	41.9387	-87.6618
+Beverly Shores, Century of Progress Architectural District	d	41.6846	-87.0022
+Bohemian National Cemetery	d	41.9794	-87.7234
+Brainerd Bungalow Historic District	d	41.7279	-87.6559
+Bryn Mawr Avenue Historic District	d	41.9839	-87.6568
+Buena Park Historic District	d	41.9589	-87.6528
+Calumet Park	d	41.7196	-87.528
+Castlewood Terrace	d	41.9708	-87.6539
+Central Berwyn Bungalow Historic District	d	41.8458	-87.7918
+Central Manufacturing District-Pershing Road Development Historic District	d	41.8226	-87.6763
+Cermak Road Bridge Historic District	d	41.8556	-87.6411
+Chesterton Commercial Historic District	d	41.6123	-87.0523
+Chesterton Residential Historic District	d	41.609	-87.0544
+Chicago Avenue Water Tower and Pumping Station	d	41.8973	-87.6239
+Chicago Park Boulevard System Historic District	d	41.8514	-87.6702
+Chicago Sanitary and Ship Canal Historic District	d	41.7512	-87.8464
+Chrysler Village	d	41.7765	-87.7531
+Combs Addition Historic District	d	41.6021	-87.3686
+Cornell Square	d	41.8025	-87.6713
+Crown Point Courthouse Square Historic District	d	41.4176	-87.3658
+Crown Point Courthouse Square Historic District	d	41.4166	-87.3644
+Davis Square	d	41.8132	-87.6677
+Downtown Hinsdale Historic District	d	41.8032	-87.9288
+Downtown Momence Historic District	d	41.163	-87.6631
+Downtown Peotone Historic District	d	41.3346	-87.7914
+Durham, Perry Farmstead	d	41.1494	-87.8762
+East Ravenswood Historic District	d	41.9642	-87.6701
+East Village Historic District	d	41.901	-87.6738
+Edgewater Glen Historic District	d	41.9929	-87.6662
+Eskilson Historic District	d	41.6066	-87.3607
+Eugene Field Park	d	41.9771	-87.7249
+Falconer Bungalow Historic District	d	41.9343	-87.7547
+Forest, Moraine Residential Historic District	d	41.5999	-87.5237
+Forest, Southview Residential Historic District	d	41.5961	-87.5237
+Forest-Ivanhoe Residential Historic District	d	41.583	-87.524
+Francis Stuyvesant Peabody Estate	d	41.8291	-87.9583
+Frank Lloyd Wright-Prairie School of Architecture Historic District	d	41.8948	-87.7944
+Frank Lloyd Wright-Prairie School of Architecture Historic District	d	41.8957	-87.7937
+Fuller Park	d	41.8133	-87.6341
+Gage Park Bungalow Historic District	d	41.7895	-87.6964
+Garden Homes Historic District	d	41.7368	-87.6212
+Garfield Park	d	41.8866	-87.717
+Gary City Center Historic District	d	41.6012	-87.3375
+Glendale Park Historic District	d	41.6042	-87.5232
+Gold Coast Historic District	d	41.9064	-87.6275
+Good Fellow Club Youth Camp	d	41.6242	-87.1001
+Graceland Cemetery	d	41.9589	-87.6623
+Grand Crossing Park	d	41.7572	-87.6002
+Grant Park	d	41.8763	-87.6168
+Gunderson Historic District	d	41.877	-87.7853
+Hamilton Park	d	41.7619	-87.6376
+Hermosa Bungalow Historic DIstrict	d	41.9359	-87.7385
+Hines, Edward Jr., Veterans Administration Hospital Historic District	d	41.8619	-87.84
+Hobart Commercial District	d	41.532	-87.2547
+Hohman Avenue Commercial Historic District	d	41.6195	-87.5224
+Horace Mann Historic District	d	41.6015	-87.3623
+Humboldt Park	d	41.9041	-87.7027
+Hyde Park-Kenwood Historic District	d	41.7999	-87.5975
+Hyde Park-Kenwood Historic District	d	41.806	-87.605
+Hyde Park-Kenwood Historic District	d	41.7655	-87.5768
+Independence Park	d	41.9529	-87.7244
+Indi, Illi Park Historic District	d	41.5915	-87.5232
+Jackson-Monroe Terraces Historic District	d	41.6034	-87.344
+Jacob A. Riis Park	d	41.926	-87.7801
+Jefferson Park	d	41.9708	-87.7642
+Jefferson Street Historic District	d	41.5554	-87.3381
+Jeffery, Cyril Historic District	d	41.765	-87.5767
+Julia C. Lathrop Homes	d	41.9357	-87.6804
+K-Town Historic District	d	41.8549	-87.7287
+Kankakee State Hospital Historic District	d	41.1036	-87.8636
+Lakeview Historic District	d	41.9398	-87.6483
+Lakeview Historic District	d	41.9359	-87.651
+Lakewood Balmoral Historic District	d	41.9809	-87.663
+Lincoln Street Historic District	d	41.6001	-87.3525
+Logan Square Boulevards Historic District	d	41.9226	-87.7005
+Loop Retail Historic District	d	41.881	-87.6274
+Lowell Commercial Historic District	d	41.2919	-87.4227
+Marktown Historic District	d	41.6591	-87.4678
+McGovney, Yunker Farmstead	d	41.5274	-87.8813
+Meekerville Historic District	d	41.937	-87.6382
+Michigan-Wacker Historic District	d	41.8892	-87.6248
+Monroe Terrace Historic District	d	41.6053	-87.3437
+Morningside Historic District	d	41.5356	-87.3393
+Motor Row Historic District	d	41.8532	-87.6243
+Nike Missile Site C-32	d	41.6303	-87.081
+Nike Missile Site C47	d	41.5294	-87.1722
+North Wells Street Historic District	d	41.9055	-87.6347
+Norwood Park Historical District	d	41.9904	-87.7994
+Old Town Triangle Historic District	d	41.9145	-87.6344
+Olympia Fields Country Club	d	41.5202	-87.6815
+Pacesetter Gardens Historic District	d	41.6471	-87.6371
+Palmer Park	d	41.6912	-87.616
+Parkway Garden Homes	d	41.7785	-87.6164
+Pilsen Historic District	d	41.8554	-87.6639
+Polk Street Terraces Historic District	d	41.6032	-87.3498
+Portage Park	d	41.9554	-87.765
+Portage Park Bungalow Historic District	d	41.9583	-87.7632
+Prairie Avenue District	d	41.8576	-87.6221
+Promontory Point	d	41.7963	-87.5785
+Pullman, Standard Historic District	d	41.6062	-87.4979
+Ravenswood Manor Historic District	d	41.9675	-87.7009
+Ravisloe Country Club	d	41.5629	-87.675
+Raymond M. Hilliard Center Historic District	d	41.8543	-87.6161
+Ridgeland-Oak Park Historic District	d	41.8878	-87.789
+Riverview Historic District	d	41.1114	-87.859
+Robbins Park Historic District	d	41.8073	-87.9212
+Roselawn, Forest Heights Historic District	d	41.5874	-87.5239
+Sauganash Historic District	d	41.99	-87.7418
+Schorsch Irving Park Gardens Historic District	d	41.9503	-87.7787
+Scoville Place	d	41.8899	-87.7953
+Sheffield Historic District	d	41.9174	-87.6531
+Sheffield Historic District	d	41.9218	-87.6555
+Sheffield Historic District	d	41.9224	-87.6544
+Sheffield Historic District	d	41.9278	-87.6623
+Sheridan Park Historic District	d	41.966	-87.6611
+Sherman Park	d	41.7974	-87.655
+South Loop Printing House District	d	41.8745	-87.6315
+South Park Manor Historic District	d	41.7573	-87.618
+South Shore Bungalow Historic District	d	41.7573	-87.5715
+State Street Commercial Historic District	d	41.6191	-87.5172
+Talman West Ridge Bungalow Historic District	d	41.9963	-87.6969
+Tri-Taylor Historic District	d	41.8709	-87.6835
+Tri-Taylor Historic District	d	41.8711	-87.6835
+Trumbull Park	d	41.7067	-87.5648
+Uptown Square Historic District	d	41.9688	-87.6585
+Valparaiso Downtown Commercial District	d	41.4677	-87.0606
+Van Buren Terrace Historic District	d	41.6048	-87.3464
+Villa Historic District	d	41.9492	-87.7271
+Washington Park	d	41.7977	-87.6104
+Washington Square Historic District	d	41.8993	-87.6302
+West Argyle Street Historic District	d	41.976	-87.6568
+West Argyle Street Historic District	d	41.9752	-87.6601
+West Beach Historic District	d	41.6226	-87.2096
+West Burton Place Historic District	d	41.9093	-87.634
+West Chatham Bungalow Historic District	d	41.7504	-87.6272
+West Fifth Avenue Apartments Historic District	d	41.6019	-87.3597
+West Loop, LaSalle Street Historic District	d	41.887	-87.6494
+Wicker Park Historic District	d	41.9085	-87.6722
+Wrightwood Bungalow Historic District	d	41.9305	-87.7439
+2678 W. Washington Boulevard	b	41.8832	-87.694
+42nd Precinct Police Station	b	41.9494	-87.6498
+7th District Police Station	b	41.8646	-87.6507
+A. M. Rothschild & Company Store	b	41.8774	-87.6256
+AVR 661	t	41.6619	-87.5751
+Abraham Groesbeck House	b	41.8831	-87.6599
+Albert F. Madlener House	b	41.9097	-87.6291
+Albert Maack House	b	41.4089	-87.3664
+Albert Soffel House	b	41.8923	-87.8399
+Allan Miller House	b	41.7658	-87.5713
+America Fore Building	b	41.898	-87.6267
+American Sheet and Tin Mill Apartment Building	b	41.6036	-87.3454
+American State Bank	b	41.8502	-87.7935
+Ann Halsted House	b	41.924	-87.6403
+Anthony Overton Elementary School	b	41.8057	-87.6207
+Anton Cermak House	b	41.8503	-87.7167
+Arcade Building	b	41.8273	-87.8191
+Ardmore Avenue Train Station	b	41.8836	-87.9797
+Arthur J. Dunham House	b	41.8349	-87.8002
+Automatic Electric Company Building	b	41.8784	-87.6522
+B. Harley Bradley House and Stable	b	41.1121	-87.8576
+B.F. Goodrich Company Showroom	b	41.8559	-87.6238
+Balaban & Katz Uptown Theatre	b	41.9697	-87.6607
+Balaban and Katz Chicago Theatre	b	41.8855	-87.6273
+Baptist Retirement Home	b	41.884	-87.8372
+Barney Sablotny House	b	41.5351	-87.3413
+Beecher Mausoleum	b	41.3389	-87.6189
+Belden Stratford Hotel	b	41.924	-87.6367
+Belmont-Sheffield Trust and Savings Bank Building	b	41.9398	-87.6548
+Belmonte Flats	b	41.8168	-87.6047
+Benda House	b	41.8388	-87.8133
+Berwyn Health Center	b	41.8432	-87.7884
+Berwyn Municipal Building	b	41.8431	-87.7913
+Biograph Theater Building	b	41.9264	-87.6493
+Blackstone Hotel	b	41.8735	-87.6246
+Bloom Township High School	b	41.515	-87.6438
+Boyce Building	b	41.891	-87.63
+Bryan Lathrop House	b	41.9016	-87.6253
+Buckingham Building	b	41.8768	-87.625
+Buckley Homestead	b	41.2816	-87.3787
+Building at 14, 16 Pearson Street	b	41.8975	-87.6279
+Building at 2440 N. Lakeview Avenue	b	41.9286	-87.6396
+Building at 257 East Delaware	b	41.8993	-87.6195
+Building at 320 West Oakdale Avenue	b	41.9378	-87.6381
+Building at 399 West Fullerton Parkway	b	41.9254	-87.6391
+Building at 5510 North Sheridan	b	41.9825	-87.6556
+Building at 900 West Lake Street	b	41.8858	-87.6501
+Buildings at 860, 880 Lake Shore Drive	b	41.8987	-87.6187
+Burlingham Building	b	41.9012	-87.6318
+Burr Oak Cemetery Historic District	s	41.6655	-87.7343
+Bush Temple of Music	b	41.8988	-87.6318
+Butler School	b	41.8348	-87.9462
+Calumet Plant, R. R. Donnelly & Sons Company	b	41.8537	-87.618
+Carl Schurz High School	b	41.9487	-87.7364
+Carling Hotel	b	41.9094	-87.6336
+Carlson Cottage	b	41.9358	-87.6321
+Caroline Grow House	b	41.8929	-87.8402
+Caroline Millward House	b	41.8919	-87.8396
+Carolyn Mosby Senior High Rise	b	41.5988	-87.345
+Central Park Theater	b	41.8665	-87.7073
+Chapin and Gore Building	b	41.8793	-87.6254
+Charles E. Nichols House	b	41.2898	-87.4282
+Charles E. Swannell House	b	41.1101	-87.8607
+Charles Hitchcock Hall	b	41.7912	-87.6008
+Charles N. Loucks House	b	41.9524	-87.7329
+Charles S. and Mary McGill House	b	41.4746	-87.0612
+Charles Warrington Earle School	b	41.7826	-87.6673
+Chicago Beach Hotel	b	41.8023	-87.587
+Chicago Bee Building	b	41.8281	-87.6262
+Chicago Club	b	41.877	-87.6247
+Chicago Federal Center	b	41.8792	-87.6294
+Chicago Harbor Lighthouse	b	41.8894	-87.5907
+Chicago Mica Co.- Continental Diamond Fibre Co.-ANCO Factory	b	41.4641	-87.0667
+Chicago Municipal Tuberculosis Sanitarium District	b	41.9869	-87.7246
+Chicago Portage National Historic Site	s	41.8119	-87.8078
+Chicago Public Library, Central Building	b	41.8839	-87.6251
+Chicago Savings Bank Building	b	41.8818	-87.6285
+Chicago Telephone Company Kedzie Exchange	b	41.8803	-87.7109
+Chicago Varnish Company Building	b	41.889	-87.6294
+Chicago Vocational School	b	41.7381	-87.5731
+Chicago and North Western Railroad Depot	b	41.9916	-87.799
+Chicago and North Western Railway Power House	b	41.8884	-87.6485
+Chicago, Burlington, and Quincy Railroad Depot	b	41.8834	-87.8219
+Church of the Epiphany	b	41.8787	-87.6664
+Churchville School	b	41.9355	-87.9541
+Clinton D. Gilson Barn	b	41.3396	-87.1665
+Coca Cola Company Building	b	41.8649	-87.6262
+Columbus Park, Children's Park	t	41.8751	-87.7686
+Congress Theater	b	41.92	-87.6926
+Conrad and Catherine Bloch House	b	41.4736	-87.0646
+Continental and Commercial National Bank	b	41.8793	-87.6324
+Conway Building	b	41.8828	-87.6313
+Cook County Criminal Court Building	b	41.8902	-87.6302
+Cook County Hospital Administration Building	b	41.8758	-87.6728
+Covent Hotel	b	41.9312	-87.644
+Cowles Bog	s	41.6427	-87.0923
+Crane Company Building	b	41.8707	-87.6246
+Crawford, Winslow House	b	41.4153	-87.3647
+Creamery Package Manufacturing Company Building	b	41.8847	-87.6585
+Crown Point Courthouse Square Historic District	b	41.4173	-87.3644
+Curt Teich and Company Building	b	41.9539	-87.6736
+Curtiss, Wright Aeronautical University Building	b	41.8665	-87.6247
+David Garland Rose House	b	41.4662	-87.0515
+Davis Theater	b	41.9654	-87.6865
+Dawson Brothers Plant	b	41.8919	-87.6474
+DeForest Skinner House	b	41.4705	-87.0607
+Dearborn Station	b	41.8722	-87.6283
+Delaware Building	b	41.8848	-87.6292
+Dell Rhea's Chicken Basket	b	41.7475	-87.9395
+Dorhmann, Buckman House	b	41.9293	-87.8379
+Douglas Tomb State Memorial	t	41.8317	-87.6085
+Dr. David J. Loring Residence and Clinic	b	41.4689	-87.0607
+Dr. John and Gerda Meyer House	b	41.6838	-87.0066
+Dr. Joseph Carter Corbin Gravesite	s	41.8718	-87.8235
+Drake Hotel	b	41.9005	-87.6243
+Dune Acres Clubhouse	b	41.653	-87.0861
+East Park Towers	b	41.7997	-87.5844
+Ebenezer Missionary Baptist Church	b	41.8129	-87.6136
+Edgewater Beach Apartments	b	41.9836	-87.6547
+Edward Astoria and Margaret Wilson House	b	41.6214	-87.0872
+Edward Chipman Public Library	b	41.1639	-87.6609
+Eighth Regiment Armory	b	41.8307	-87.6194
+Eli Sigler House	b	41.3175	-87.2001
+Elizabeth Peabody School	b	41.9	-87.6643
+Emery, Jr., William H., House	b	41.8942	-87.9385
+Emmanuel Episcopal Church	b	41.8101	-87.8738
+Emmel Building	b	41.9073	-87.6342
+Epworth Methodist Episcopal Church	b	41.972	-87.6602
+Fairbanks, Morse and Company Building	b	41.8702	-87.626
+Field Museum of Natural History	b	41.8663	-87.6171
+First Congregational Church of Austin	b	41.8887	-87.768
+First Congregational Church of Western Springs	b	41.8148	-87.9031
+First Unitarian Church of Hobart	b	41.5301	-87.2534
+Fisher Building	b	41.877	-87.6289
+Flamingo-On-The-Lake Apartments	b	41.7946	-87.5808
+Flat Iron Building	b	41.5044	-87.6347
+Ford Airport Hanger	b	41.5425	-87.5383
+Fort Dearborn Hotel	b	41.8767	-87.6311
+Four Nineteen Building	b	41.7447	-87.6022
+Fourth Presbyterian Church of Chicago	b	41.8987	-87.6246
+Francis J. Dewes House	b	41.9305	-87.6419
+Francis Stuyvesant Peabody House	b	41.7996	-87.9289
+Frank B. Henderson House	b	41.8942	-87.9385
+Frank Thomas House	b	41.8911	-87.7967
+Gage Group, Ascher, Keith, and Gage Buildings	b	41.8812	-87.637
+Gary Bathing Beach Aquatorium	b	41.62	-87.2566
+Gary Land Company Building	b	41.6042	-87.3334
+Gary Public Schools Memorial Auditorium	b	41.5981	-87.3363
+Gary Union Station	b	41.6058	-87.3365
+George Brown Mansion	b	41.6058	-87.0618
+George E. Purple House	b	41.81	-87.8839
+George John Wolf House	b	41.5842	-87.5238
+George R. Thorne House	b	41.6327	-87.7508
+Germania Club	b	41.9107	-87.6326
+Getty Tomb	b	41.9612	-87.6613
+Goldblatt Bros. Department Store	b	41.8084	-87.6654
+Graue Mill	b	41.8209	-87.9291
+Griffith E.J. and E. Interlocking Tower	b	41.5201	-87.4277
+Griffith Grand Trunk Depot	b	41.5211	-87.4277
+Griffith State Bank	b	41.5226	-87.4276
+Grossdale Station	b	41.8231	-87.8427
+Guyon Hotel	b	41.8821	-87.7263
+Hansen Branch-Hammond Public Library	b	41.5909	-87.4609
+Hanson, Anton, E., House	b	41.7588	-87.5827
+Harriet F. Rees House	b	41.8539	-87.6208
+Harry H. Nichols House	b	41.8856	-87.8381
+Haste-Crumpacker House	b	41.4703	-87.058
+Hauptgebaude	b	41.8958	-87.9454
+Henry B. Clarke House	b	41.8571	-87.6221
+Henry and Caroline Schrage House	b	41.6771	-87.4902
+Heritage Hall	b	41.462	-87.0543
+Hermitage Apartments	b	41.966	-87.673
+Hobart Carnegie Library	b	41.5322	-87.2638
+Hobart First Methodist Episcopal Church	b	41.532	-87.2524
+Hofmann Tower	s	41.8207	-87.822
+Holy Name Cathedral	b	41.8961	-87.6279
+Holy Trinity Russian Orthodox Cathedral and Rectory	b	41.902	-87.6819
+Home Bank and Trust Company	b	41.9038	-87.6681
+Hoosier Theater Building	b	41.6796	-87.4964
+Hotel Del Prado	b	41.7996	-87.584
+Hotel St. Benedict Flats	b	41.8971	-87.6264
+Hotel Windermere East	b	41.7932	-87.5833
+Hour Glass Cottage	b	41.6239	-87.1929
+Hunter, Hattenburg House	b	41.109	-87.8596
+IBM Building	b	41.8907	-87.6277
+Ibach House	b	41.5574	-87.4804
+Illinois Central Railroad Depot	b	41.1103	-87.8658
+Immaculata High School	b	41.955	-87.6458
+Immanuel Evangelical Church	b	41.7993	-87.9323
+Immanuel Lutheran Church	b	41.4712	-87.0605
+Immanuel Lutheran Church and Parsonage	b	41.8675	-87.6667
+Indiana Harbor Public Library	b	41.6476	-87.4488
+Inland Steel Building	b	41.8807	-87.6287
+International Tailoring Company Building	b	41.8778	-87.6493
+Isaac N. Maynard Rowhouses	b	41.9011	-87.6324
+J. Claude Rumsey House	b	41.2956	-87.4165
+J. P. Smith Shoe Company Factory	b	41.8938	-87.6354
+J. P. Smith Shoe Company Plant	b	41.8949	-87.6509
+J. Sterling Morton High School East Auditorium	b	41.8464	-87.7731
+Jackson Shore Apartments	b	41.7974	-87.5813
+Jacob Bohlander House	b	41.8908	-87.8383
+James Brannon House	b	41.2951	-87.4154
+James C. Curtis & Co. Building	b	41.8767	-87.6578
+James E. Plew Building	b	41.8445	-87.6249
+Jennie Foley Building	b	41.8735	-87.657
+Jennie S. Thompkins House	b	41.891	-87.8397
+Jewelers' Building	b	41.8814	-87.6259
+Jewish People's Institute	b	41.8631	-87.7131
+John Gauler Houses	b	41.9905	-87.6614
+John Humphrey House	b	41.6301	-87.8596
+John L. Pentecost House	b	41.8938	-87.942
+John Lothrop Motley School	b	41.8952	-87.6613
+John Ross Farm	b	41.3705	-87.2893
+John W. Griffiths Mansion	b	41.8256	-87.6238
+John Wood Old Mill	b	41.4764	-87.2217
+Joseph Ernest Meyer House	b	41.4907	-87.4969
+Joseph Ferris Perry House	b	41.4455	-87.6259
+Joseph J. Walser House	b	41.8835	-87.7655
+Joseph P. O. Sullivan House	b	41.8871	-87.8424
+Josephus Wolf House	b	41.5363	-87.1447
+Joshua P. Young House	b	41.6525	-87.675
+Kankakee County Courthouse	b	41.1193	-87.8604
+Karl Vogt Building	b	41.5748	-87.7846
+Kehilath Anshe Ma'ariv Synagogue	b	41.8345	-87.6223
+Keilman, Francis P. House	b	41.4527	-87.4715
+Kenwood Evangelical Church	b	41.8114	-87.6
+Kingsbury, Doak Farmhouse	b	41.3391	-87.2862
+Knights of Columbus Building	b	41.6018	-87.3415
+Kosciuszko Park Field House	b	41.9329	-87.7234
+Krause Music Store	b	41.9674	-87.6863
+La Grange Village Historic District	b	41.814	-87.8728
+Lake County Courthouse	b	41.4174	-87.3659
+Lake County Sanatorium Nurses Home	b	41.4513	-87.3654
+Lake County Sheriff's House and Jail	b	41.4158	-87.3642
+Lake County Tuberculosis Sanatorium, Nurse's Home and Superintendent's House	b	41.4514	-87.365
+Lake-Side Terrace Apartments	b	41.7621	-87.557
+Lakeside Press Building	b	41.8725	-87.6284
+Laramie State Bank Building	b	41.8951	-87.7558
+Lassen Hotel	b	41.3684	-87.4251
+Legler, Henry E., Regional Branch of the Chicago Public Library	b	41.8794	-87.7252
+Lemont Central Grade School	b	41.6726	-87.9972
+Lemuel Milk Carriage House	b	41.1213	-87.8615
+Lincoln Park, South Pond Refectory	b	41.9191	-87.634
+Lindemann and Hoverson Company Showroom and Warehouse	b	41.8832	-87.6919
+Lou Mitchell's Restaurant	b	41.8772	-87.6416
+Louis J. Bailey Branch Library, Gary International Institute	b	41.5876	-87.3412
+Lucy Flower Technical High School for Girls	b	41.8861	-87.7156
+Ludington Building	b	41.869	-87.6264
+Lumber Exchange Building and Tower Addition	b	41.8818	-87.6321
+Lyons Township Hall	b	41.8138	-87.8693
+Mads C. Larson House	b	41.8847	-87.8347
+Malden Towers	b	41.9641	-87.6621
+Mandel Brothers Warehouse Building	b	41.9418	-87.6496
+Manhattan Building	b	41.8849	-87.629
+Manor House	b	41.9835	-87.6562
+Mark Twain Hotel	b	41.9037	-87.6319
+Marshall Field Garden Apartments	b	41.9083	-87.6391
+Marshall Field and Company Store	b	41.8893	-87.8045
+Marshall Hotel	b	41.9048	-87.6334
+Martin Roche John Tait House	b	41.8295	-87.6177
+Martin Young House	b	41.6083	-87.054
+Masonic Temple Building	b	41.8881	-87.7948
+Masonic Temple Building	b	41.8858	-87.8395
+Maxwell, Briscoe Automobile Company Showroom	b	41.8602	-87.6236
+Mayfair Apartments	b	41.7953	-87.5843
+Maywood Fire Department Building	b	41.8882	-87.8401
+McClurg Building	b	41.8789	-87.6262
+Melvin A. Halsted House	b	41.2934	-87.4233
+Mid-City Trust and Savings Bank	b	41.8816	-87.6475
+Midwest Athletic Club	b	41.881	-87.7212
+Miller Town Hall	b	41.6006	-87.2614
+Monadnock Block	b	41.878	-87.6295
+Monon Park Dancing Pavillion	b	41.3687	-87.4396
+Morse Dell Plain House and Garden	b	41.5843	-87.4775
+Mr. Robert Silhan House	b	41.8244	-87.7816
+Mrs. Henry F. Akin House	b	41.8795	-87.8421
+Mrs. Thomas H. Gale House	b	41.8918	-87.7985
+Muddy Waters House	b	41.816	-87.5977
+Mundelein College Skyscraper Building	b	41.9986	-87.6565
+Municipal Courts Building	b	41.8801	-87.6246
+Museum of Science and Industry	b	41.7834	-87.5778
+New Masonic Building and Oriental Theater	b	41.8844	-87.6282
+New York Central Railroad Passenger Depot	b	41.6113	-87.0544
+Norris and Harriet Coambs Lustron House	b	41.6084	-87.0554
+North Gleason Park Community Building	b	41.5635	-87.3408
+Northern States Life Insurance Company	b	41.6076	-87.5216
+Northwestern Terra Cotta Company Building	b	41.9278	-87.6715
+Notre Dame de Chicago	b	41.8734	-87.6609
+Oak Park Conservatory	b	41.8717	-87.7899
+Oak Park Village Hall	b	41.879	-87.7789
+Old Chicago Historical Society Building	b	41.8936	-87.63
+Old Colony Buildings	b	41.9695	-87.6298
+Old Main Building	b	41.9751	-87.71
+Oliver Building	b	41.8852	-87.6293
+On Leong Merchants Association Building	b	41.8525	-87.6323
+One LaSalle Street Building	b	41.8821	-87.6322
+Orland P. Bassett House	b	41.7988	-87.9217
+Otis Elevator Company Factory Building	b	41.8633	-87.6632
+Our Lady of Lourdes Parish	b	41.8609	-87.7302
+Our Lady of the Holy Rosary Church/Holy Rosary Church	b	41.6888	-87.6139
+Overton Hygienic Building	b	41.8281	-87.6262
+Page Brothers Building	b	41.8855	-87.6275
+Palmolive Building	b	41.8999	-87.6239
+Passionist Fathers Monastery	b	41.987	-87.8079
+Patrick J. King House	b	41.8829	-87.7075
+Patrick and Catherine Clifford House	b	41.4694	-87.0607
+Pattington Apartments	b	41.9549	-87.6483
+Peck and Hills Furniture Company Warehouse	b	41.9014	-87.6518
+Pennsylvania Railroad Station	b	41.5343	-87.247
+Peoples Gas Building	b	41.8798	-87.6248
+Peotone Mill	t	41.3323	-87.798
+Pioneer Trust and Savings Bank	b	41.9102	-87.7267
+Poinsetta Apartments	b	41.7941	-87.5843
+Point School	b	41.2227	-87.6315
+Polish National Alliance Headquarters	b	41.9037	-87.6659
+Polish Roman Catholic Union of America	b	41.9017	-87.6611
+Polk Street Concrete Cottage Historic District	b	41.5996	-87.3501
+Pontiac Building	b	41.8748	-87.6289
+Pope Brace Company Building	b	41.1195	-87.8666
+Porter County Jail and Sheriff's House	b	41.4666	-87.0594
+Porter County Memorial Hall	b	41.4667	-87.0591
+Porter Town Hall	b	41.6163	-87.0723
+Produce Terminal Cold Storage Company Building	b	41.8616	-87.6579
+Promontory Apartments	b	41.7943	-87.5808
+Pulaski Park and Fieldhouse	b	41.9059	-87.6632
+Pyle-National Company Plant	b	41.9057	-87.7381
+Quigley Preparatory Seminary	b	41.8979	-87.6258
+Quinlan Hall	b	41.8358	-87.6281
+Quinn Chapel of the A.M.E. Church	b	41.8488	-87.6251
+Railway Exchange Building	b	41.8783	-87.6246
+Ralph Waldo Emerson School	b	41.5991	-87.3276
+Ramova Theater	b	41.8303	-87.6465
+Reebie Moving and Storage Company	b	41.9246	-87.6397
+Reid House	b	41.8552	-87.6201
+Reid Murdoch Building	b	41.8881	-87.6316
+Richard Cluever House	b	41.8931	-87.8336
+Ridge Historic District	b	41.7154	-87.6682
+River Forest Historic District	b	41.8937	-87.8222
+Robert A. and Mary Childs House	b	41.7989	-87.9277
+Robert Roloson Houses	b	41.8357	-87.6179
+Robert Vial House	b	41.7549	-87.8958
+Robinson House	b	41.893	-87.8372
+Robinwood	b	41.897	-87.9373
+Roger Brown Home and Studio	b	41.9176	-87.6294
+Ropp-Grabill House	b	41.9566	-87.7328
+Rosehill Cemetery Administration Building and Entry Gate	b	41.9864	-87.6753
+Rosenwald Apartment Building	b	41.8103	-87.6239
+Royalton Hotel	b	41.8779	-87.6723
+Samuel Nickerson House	b	41.894	-87.6268
+Schlitz Brewery-Tied House	b	41.725	-87.5377
+Schoenhofen Brewery Historic District	b	41.859	-87.6394
+Schulze Baking Company Plant	b	41.7955	-87.6247
+Seth Warner House	b	41.8919	-87.765
+Seymour Noble Crippen House	b	41.9841	-87.7954
+Shedd Park Fieldhouse	b	41.8502	-87.717
+Sheridan Plaza Hotel	b	41.9657	-87.6546
+Shoreland Hotel	b	41.7958	-87.5813
+Shoreline Apartments	b	41.773	-87.5704
+Silversmith Building	b	41.8812	-87.6264
+Singer Building	b	41.8799	-87.6281
+Skinner Morgan Boyd Homestead	b	41.485	-87.3333
+Somerset Hotel	b	41.8677	-87.6261
+South Shore Beach Apartments	b	41.7639	-87.5594
+South Shore Country Club	b	41.7706	-87.5636
+South Side Community Art Center	b	41.8246	-87.6227
+South Water Market	b	41.8774	-87.6554
+Southmoor Apartment Hotel	b	41.6072	-87.5223
+Spiegel Office Building	b	41.8314	-87.652
+St. Augustine's Episcopal Church	b	41.586	-87.3683
+St. Ignatius College	b	41.8675	-87.6517
+St. James Catholic Church and Cemetery	s	41.6986	-87.9326
+St. John's Lutheran Church and School	b	41.5926	-87.3657
+St. Luke's Hospital Complex	b	41.8632	-87.6231
+St. Mark A.M.E. Zion Church	b	41.6368	-87.443
+St. Mary's Byzantine Catholic Parish Campus	b	41.6773	-87.4957
+St. Matthew Evangelical Lutheran School	b	41.8537	-87.6787
+St. Patrick's Roman Catholic Church	b	41.8791	-87.6445
+St. Thomas Church and Convent	b	41.7955	-87.5955
+Stallbohm Barn, Kaske House	b	41.5593	-87.5001
+State Bank of Hammond Building	b	41.6144	-87.5092
+Stone Manor	b	41.573	-87.9361
+Stone Temple Baptist Church	b	41.863	-87.7163
+Stony Island Trust and Savings Bank Building	b	41.7736	-87.5867
+Storkline Furniture Corporation Factory	b	41.8469	-87.7349
+Story-Camp Rowhouses	b	41.88	-87.6658
+Strand Hotel	b	41.7818	-87.6055
+Studebaker Building	b	41.8762	-87.6248
+Sutherland Hotel	b	41.8118	-87.6034
+Swedish American Telephone Company Building	b	41.9775	-87.6743
+Swedish Club of Chicago	b	41.9055	-87.6333
+Swift House	b	41.813	-87.6234
+Sydney Kent House	b	41.8407	-87.6243
+The Aquitania	b	41.9736	-87.6514
+The Charles and Emma Brodt House	b	41.9764	-87.6662
+The Cornelia	b	41.9469	-87.6429
+The Episcopal Church of the Atonement and Parish House	b	41.9871	-87.6564
+The Forum	b	41.8168	-87.6185
+The Honorable Elijah Muhammad House	b	41.8065	-87.5962
+The Hunt Club	b	41.8649	-87.7896
+The Narragansett	b	41.8046	-87.5847
+The Neuville	b	41.9022	-87.6206
+The Rockwell House	b	41.5108	-87.7044
+The Steuben Club	b	41.8846	-87.6337
+The Yale	b	41.7745	-87.6316
+Theodore Roosevelt High School	b	41.5796	-87.3455
+Theodore Rozek House	b	41.9986	-87.6731
+Theurer-Wrigley House	b	41.9276	-87.6393
+Third Church of Christ, Scientist	b	41.8828	-87.6813
+Timothy J. Lynch House	b	41.8914	-87.8383
+Tree Studio Building and Annexes	b	41.8928	-87.6278
+Trustees System Service Building	b	41.886	-87.6337
+Twin Tower Sanctuary	b	41.6286	-87.863
+Union Park Congregational Church and Carpenter Chapel	b	41.8831	-87.6672
+Union Park Hotel	b	41.884	-87.6662
+United States Custom House	b	41.8741	-87.6398
+United States Post Office, Chicago	b	41.8761	-87.6388
+Unity Hall	b	41.8377	-87.6225
+University Apartments	b	41.7973	-87.5917
+Uptown Broadway Building	b	41.968	-87.6587
+Valparaiso Downtown Commercial Historic District	b	41.468	-87.0637
+Valparaiso University Chapel of the Resurrection	b	41.4633	-87.0399
+Vassar Swiss Underwear Company Building	b	41.9318	-87.6921
+Vesta Accumulator Company Building	b	41.856	-87.6228
+Victor F. Lawson House YMCA	b	41.8969	-87.6294
+Victory Sculpture	o	41.8311	-87.6175
+Villa Avenue Train Station	b	41.8949	-87.9704
+Villa Historic District	b	41.9483	-87.7251
+Wabash Avenue YMCA	b	41.8257	-87.6243
+Walter Allman House	b	41.4179	-87.3626
+Walter Gale House	b	41.894	-87.8019
+Warren Hickox House	b	41.1123	-87.8614
+Washington Square	s	41.8998	-87.6307
+Wellington A. Clark House	b	41.4158	-87.3659
+West Jackson Boulevard District	b	41.8779	-87.6657
+West Jackson Historic District	b	41.8786	-87.6672
+West Pullman Elementary School	b	41.6769	-87.6356
+Western Springs Water Tower	s	41.8098	-87.9009
+Wheeler, Kohn House	b	41.8551	-87.6195
+Whiting Memorial Community House	b	41.6781	-87.4965
+Wholesale Florists Exchange	b	41.8857	-87.6594
+William E. Drummond House	b	41.8897	-87.8272
+William Frangenheim House	b	41.8914	-87.8372
+William H. Hatch House	b	41.8867	-87.8182
+William H. Winslow House And Stable	b	41.8886	-87.8289
+William L. Gregg House	b	41.7929	-87.9752
+William McCallum House	b	41.468	-87.0542
+William W. Kimball House	b	41.8568	-87.6201
+William Waller House	b	41.901	-87.6303
+William Whitaker Landscape and House	s	41.4101	-87.364
+William Whitney House	b	41.8013	-87.9246
+William and Caroline Gibbs House	b	41.8922	-87.8366
+William and Helen Coffeen House	b	41.7995	-87.9276
+William and Jennette Sloane House	b	41.8937	-87.9373
+Wooden Alley	t	41.9128	-87.6283
+YMCA Hotel	b	41.8674	-87.621
+Yondorf Block and Hall	b	41.9112	-87.6482

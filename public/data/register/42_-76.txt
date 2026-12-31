@@ -1,0 +1,236 @@
+Gerrit Smith Estate	D	42.9682	-75.6859
+New York State Inebriate Asylum	B	42.1064	-75.866
+Abel Bennett Tract Historic District	d	42.0993	-75.9309
+Albany Street Historic District	d	42.9297	-75.8555
+Ansco Company Charles Street Factory Buildings	d	42.0911	-75.9283
+Bainbridge Historic District	d	42.2957	-75.4781
+Beardslee Farm	d	42.6269	-75.3197
+Brace Farm	d	42.9297	-75.1683
+Cazenovia Village Historic District	d	42.9322	-75.8541
+Cedar Cove	d	42.9501	-75.8632
+Chenango Canal Prism, Towpath and Lock 106	d	42.2492	-75.8177
+Chenango Canal Summit Level	d	42.8845	-75.5505
+Chenango County Courthouse District	d	42.5316	-75.5231
+Cincinnatus Historic District	d	42.5425	-75.904
+Earlville Historic District	d	42.7414	-75.5456
+Fabius Village Historic District	d	42.8349	-75.9857
+Franklin Village Historic District	d	42.3441	-75.1635
+Gardiner Place Historic District	d	42.169	-75.1283
+Gilbertsville Historic District	d	42.4717	-75.3277
+Gilbertsville Historic District	d	42.4702	-75.3233
+Gilbertsville Water Works	d	42.4951	-75.3422
+Greene Historic District	d	42.3305	-75.7699
+Hamilton Village Historic District	d	42.8248	-75.5419
+Hartwick Historic District	d	42.6628	-75.0482
+Hazard Jr. Willcox Farm	d	42.723	-75.5596
+Hillcrest	d	42.9389	-75.8572
+Johnson City Historic District	d	42.116	-75.9543
+Loomis Family Farm	d	42.4238	-75.6641
+Main Street Historic District	d	42.2282	-75.5266
+Main Street Historic District	d	42.1006	-75.9233
+Morris Village Historic District	d	42.5501	-75.2422
+Morris, Lull Farm	d	42.5244	-75.2502
+New Berlin Historic District	d	42.6243	-75.3316
+North Broad Street Historic District	d	42.5368	-75.5244
+Old Trees	d	42.9166	-75.8737
+Oneonta Downtown Historic District	d	42.4547	-75.061
+Oxford Village Historic District	d	42.4412	-75.5948
+Railroad Terminal Historic District	d	42.1048	-75.9075
+Rice-Dodge-Burgess Farm	d	42.9124	-75.118
+Rockwells Mills Historic District	d	42.451	-75.3897
+Sannick Family Farm	d	42.3929	-75.6123
+Sherburne Historic District	d	42.6783	-75.4922
+South Otselic Historic District	d	42.6474	-75.781
+State Street, Henry Street Historic District	d	42.1018	-75.9117
+Unadilla Village Historic District	d	42.3248	-75.3111
+Unadilla Waterworks	d	42.3446	-75.3152
+Upenough	d	42.9034	-75.8757
+Walnut Street Historic District	d	42.4573	-75.0611
+Waterville Triangle Historic District	d	42.9309	-75.3789
+West Winfield Historic District	d	42.8848	-75.1904
+White Store Church and Evergreen Cemetery	d	42.4836	-75.4059
+Windsor Village Historic District	d	42.0777	-75.6419
+York Lodge	d	42.9392	-75.8578
+Zion Episcopal Church Complex and Harmony Cemetery	d	42.5489	-75.2427
+Abell Farmhouse and Barn	b	42.9045	-75.8241
+Adon Smith House	b	42.827	-75.5431
+Alfred Dunk House	b	42.1005	-75.8955
+All Saints Chapel and Morris Family Burial Ground	b	42.5094	-75.2882
+Amos Bristol Tavern	b	42.3488	-75.0135
+Andrew Mann Inn	b	42.3207	-75.3909
+Annas Farmhouse	b	42.9571	-75.8552
+Baker Octagon Barn	b	42.8237	-75.0153
+Bassett Family House	b	42.5803	-75.0582
+Bates Round Barn	b	42.3029	-75.8017
+Beckwith Farmhouse	b	42.9477	-75.885
+Bevier, Wright House	b	42.1395	-75.8948
+Binghamton City Hall	b	42.098	-75.912
+Binghamton Railway Company Complex	b	42.1069	-75.9089
+Binghamton Theatre	b	42.1039	-75.912
+Bonfoy, Barstow House	b	42.8882	-75.1864
+Bresee Hall	b	42.4588	-75.0718
+Brick House	b	42.9062	-75.8723
+Brick Store Building	b	42.879	-75.2515
+Bridgewater Railroad Station	b	42.8792	-75.2463
+Broome County Courthouse	b	42.098	-75.9112
+Broome County YWCA	b	42.0992	-75.9109
+Building at 171-177 Clinton Street	b	42.1057	-75.9262
+C. Fred Johnson Park Carousel	o	42.1174	-75.95
+Calvary Epsicopal Church	b	42.4994	-75.7678
+Cameo Theatre	b	42.1076	-75.8836
+Cedar Lake Methodist Episcopal Church	b	42.9583	-75.18
+Chappell Farmhouse	b	42.9479	-75.8561
+Charles C. Hovey House and Strong Leather Company Mill	b	42.296	-75.4829
+Chenango Canal Prism and Lock 107	t	42.2423	-75.8395
+Christ Church	b	42.1003	-75.9135
+Christ Episcopal Church	b	42.1698	-75.1287
+Clinton-Rosekrans Law Building	b	42.3299	-75.7705
+Cobblestone House	b	42.943	-75.8828
+Columbus Community Church	b	42.6835	-75.3729
+Common School 32	b	42.2058	-75.2792
+Conklin Town Hall	b	42.0494	-75.8058
+Coolidge Stores Building	b	42.8891	-75.5515
+Crandall Farm Complex	b	42.8937	-75.8368
+Deansboro Railroad Station	b	42.9937	-75.4268
+Delphi Baptist Church	b	42.8774	-75.913
+Delphi Village School	b	42.8755	-75.9147
+District School 2	b	42.3147	-75.5978
+District School 4	b	42.3148	-75.639
+Dorothy Riester House and Studio	b	42.9128	-75.8345
+Drover's Tavern	b	42.9678	-75.9156
+Earlville Opera House	b	42.7396	-75.5444
+Eaton Family Residence, Jewish Center of Norwich	b	42.5296	-75.4141
+Emmanuel Church of the Evangelical Association of Binghamton	b	42.0994	-75.9173
+Emmanuel Episcopal Church Complex	b	42.5324	-75.5271
+Endicott Square Deal Arch	t	42.1115	-75.9458
+Endicott, Johnson Medical Clinic	b	42.1094	-75.9361
+Evergreen Acres	b	42.9272	-75.8769
+Fairchild Mansion	b	42.456	-75.059
+Fenner Baptist Church	b	42.9691	-75.7875
+First Congregational Church of Walton	b	42.1708	-75.1276
+First Congregational Free Church	b	42.9402	-75.4602
+First National Bank of Morrisville	b	42.899	-75.6433
+First Presbyterian Church of Deposit	b	42.0632	-75.4224
+Ford Block	b	42.454	-75.0616
+Gen. Edward F. Jones House	b	42.0996	-75.9266
+General Cigar Company, Ansco Camera Factory Building	b	42.1129	-75.9417
+George F. Johnson Recreation Park Carousel	o	42.0993	-75.9335
+George I. Wilber House	b	42.4554	-75.0616
+Goodwill Theatre	b	42.114	-75.9552
+Grace Episcopal Church	b	42.3291	-75.9682
+Guildford Center Presbyterian Church	b	42.4064	-75.4644
+Guilford Center Cemetery	s	42.4082	-75.4654
+Hamden District No.1 School	b	42.1682	-75.023
+Harlow E. Bundy House	b	42.1036	-75.9276
+Harpursville United Methodist Church	b	42.1781	-75.624
+Holden B. Mathewson House	b	42.6448	-75.7836
+Horace O. Moss House	b	42.6211	-75.3315
+House at 120 Balcom Road	b	42.6365	-75.0811
+J. Stuart Wells House	b	42.1015	-75.9224
+Jedediah Hotchkiss House	b	42.071	-75.6323
+Jewell Family Homestead	b	42.408	-75.4922
+John T. Whitmore House	b	42.0991	-75.9216
+Johnson City High School	b	42.1162	-75.9636
+Jonas M. Kilmer House	b	42.0924	-75.9215
+Joseph Peck House	b	42.586	-75.1843
+Kenyon Residences	b	42.5792	-75.0579
+Lehigh Valley Railroad Depot	b	42.9327	-75.8487
+Lithuanian National Association Hall	b	42.1097	-75.9367
+Lorenzo	b	42.9239	-75.8646
+Lunn-Musser Octagon Barn	b	42.6277	-75.1569
+Major's Inn and Gilbert Block	b	42.4715	-75.3271
+Marlborough Building	b	42.1069	-75.9218
+Meadows Farm Complex	b	42.9174	-75.8609
+Meetinghouse Green Road Cemetery	s	42.9208	-75.1635
+Methodist-Episcopal Church of Norwich	b	42.5336	-75.5235
+Middle Farmhouse	b	42.958	-75.8824
+Morrisville Engine House	b	42.8989	-75.6421
+Morrisville Public Library	b	42.8989	-75.6426
+Municipal Building	b	42.4546	-75.0609
+Nelson Methodist Episcopal Church	b	42.9174	-75.7748
+Nelson Welsh Congregational Church	b	42.9021	-75.7544
+New Stone Hall	b	42.339	-75.1679
+Newton Homestead	b	42.6512	-75.7853
+Niles Farmhouse	b	42.9127	-75.8685
+North Guilford Cemetery	s	42.4525	-75.4753
+Norwich Pharmacal Company Warehouse	b	42.53	-75.5219
+Notleymere	b	42.9479	-75.8626
+Old Biology Hall	b	42.8179	-75.5345
+Old Hartwick Village Cemetery	s	42.6505	-75.0601
+Old Hawleyton Methodist Episcopal Church	b	42.019	-75.9164
+Old Madison County Courthouse	b	42.8981	-75.6414
+Old Post Office	b	42.4549	-75.0602
+Oneonta Armory	b	42.4508	-75.0652
+Oneonta Theatre	b	42.4524	-75.0727
+Oran Community Church	b	42.979	-75.9354
+Oran District No. 22 Schoolhouse	b	42.9786	-75.9346
+Ormonde	b	42.9555	-75.8611
+Otsdawa Baptist Church	b	42.4865	-75.1731
+Ouaquaga Lenticular Truss Bridge	t	42.1235	-75.6473
+Parker Farmhouse	b	42.9167	-75.8509
+Peterboro Land Office	b	42.9676	-75.6868
+Phelps Mansion	b	42.1008	-75.9052
+Phillips, Manning House	b	42.3177	-75.6378
+Pioneer Cemetery	s	42.3163	-75.3938
+Pleasant Valley Grange Hall	b	42.9173	-75.4399
+Pompey Centre District No. 10 Schoolhouse	b	42.9236	-75.949
+Remington House	b	42.9909	-75.0862
+Rippleton Schoolhouse	b	42.9212	-75.8625
+Roberson Mansion	b	42.0941	-75.9186
+Robert H. Rose House	b	42.0926	-75.9198
+Rock Rift Fire Observation Tower	t	42.1039	-75.2267
+Rockdale Community Church	b	42.3777	-75.408
+Rolling Ridge Farm	b	42.9132	-75.8453
+Ross Park Carousel	o	42.0754	-75.9075
+Roswell Beckwith, Sr. House	b	42.9462	-75.8852
+Roswell Wright House	b	42.3258	-75.3101
+Rutherford House	b	42.6976	-75.2421
+Saints Cyril and Methodius Slovak Roman Catholic School	b	42.106	-75.9246
+Schoolhouse No. 5	b	42.27	-75.0851
+Schuyler Lake Stone Church	b	42.7806	-75.0276
+Second Walton Armory (Thrity-third Separate Company)	b	42.1653	-75.1308
+Seventh Day Baptist Church	b	42.7613	-75.885
+Shattuck House	b	42.9715	-75.8865
+Sheltered Workshop for the Disabled Building	b	42.1003	-75.904
+Sherburne High School	b	42.6759	-75.4937
+Smithfield Presbyterian Church	b	42.9656	-75.6877
+Smithville Valley Grange No. 1397	b	42.3991	-75.8087
+Smyrna Elementary School	b	42.6863	-75.5696
+Smyrna Town Hall, Opera House	b	42.6885	-75.5702
+South Washington Street Parabolic Bridge	t	42.0926	-75.9147
+Spirit House	b	42.6756	-75.7372
+St. Stephen’s Chapel	b	42.4954	-75.2472
+Stone Spillway, National Defense Stockpile Center	t	42.155	-75.8758
+Stonehouse Farm	b	42.4706	-75.0019
+Swart, Wilcox House	b	42.4448	-75.0702
+Sweetland Farmhouse	b	42.9145	-75.8452
+Tall Pines	b	42.951	-75.8561
+Taylor Center Methodist Episcopal Church and Taylor District #3 School	b	42.6165	-75.9256
+The Cornfield	b	42.456	-75.0613
+The Hickories	b	42.9345	-75.86
+The Maples	b	42.9223	-75.8353
+The White House	b	42.6896	-75.0564
+Theodore Burr House	b	42.4408	-75.5964
+Tianderah	b	42.4641	-75.3138
+Tower Homestead and Masonic Temple	b	42.9311	-75.3834
+Town Line Bridge	t	42.568	-75.8823
+Trinity Memorial Church	b	42.0998	-75.8833
+Tuttle-Peck House	b	42.5869	-75.185
+US Post Office, Hamilton	b	42.8166	-75.5441
+US Post Office, Johnson City	b	42.116	-75.9582
+US Post Office, Norwich	b	42.531	-75.522
+US Post Office, Oxford	b	42.4424	-75.5986
+US Post Office, Walton	b	42.1692	-75.1281
+Unadilla Forks School	b	42.8432	-75.2365
+Union Valley Congregational Church	b	42.6338	-75.8829
+United States Post Office and Courthouse	b	42.1006	-75.9128
+Upperville Meeting House	b	42.7	-75.6157
+Walton Grange #1454, Former Armory	b	42.1656	-75.1302
+West Burlington Memorial Church	b	42.7071	-75.1875
+West Delhi Presbyterian Church, Manse, and Cemetery	b	42.3022	-75.0071
+West Hill Cemetery	s	42.6942	-75.5319
+West Meredith Cemetery	s	42.3467	-75.0263
+Wheeler House Complex	b	42.809	-75.2524
+Young Round Barn	b	42.2943	-75.8073
+Your Home Library	b	42.1132	-75.9493
+Zephnia Comstock Farmhouse	b	42.925	-75.8381

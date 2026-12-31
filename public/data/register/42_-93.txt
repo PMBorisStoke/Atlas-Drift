@@ -1,0 +1,103 @@
+August H. J. and Justena Lange Farmstead Historic District	d	42.3813	-92.0748
+Cedar Falls Downtown Historic District	d	42.5363	-92.4455
+Central Vinton Residential Historic District	d	42.1664	-92.0236
+Harmon and LeValley Northwest Historic District	d	42.7275	-92.4743
+Highland Historic District	d	42.5006	-92.3128
+Marshalltown Downtown Historic District	d	42.0493	-92.9141
+Nevada Downtown Historic District	d	42.0501	-92.9142
+Old Fourth Ward Southeast Historic District	d	42.723	-92.4685
+Sturdevant Southwest Historic District	d	42.722	-92.4768
+Tyden Farm No. 6 Farmstead Historic District	d	42.9249	-92.997
+Walnut Street Historic District	d	42.5051	-92.3354
+Wartburg College Historic District	d	42.7292	-92.4827
+Waterloo East Commercial Historic District	d	42.5003	-92.3351
+Waterloo West Commercial Historic District	d	42.4938	-92.3404
+Waverly East Bremer Avenue Commercial Historic District	d	42.7238	-92.4679
+Wild Historic District	d	42.5381	-92.451
+Bank of Sumner	b	42.8495	-92.0988
+Bennington No. 4	b	42.5999	-92.2974
+Benton County Courthouse	b	42.168	-92.0237
+Black Hawk County Soldiers Memorial Hall	b	42.4955	-92.3384
+Black Hawk Hotel	b	42.5374	-92.4458
+Bremer County Court House	b	42.7262	-92.4652
+Brooks Round Barn	b	42.95	-92.5847
+C. A. Rownd Round Barn	b	42.4971	-92.4633
+C. H. Whitehead House	b	42.0491	-92.9229
+Campbell Baking Company	b	42.4948	-92.3417
+Cedar Falls Ice House	b	42.5385	-92.4488
+Cedar Falls Independent Order of Odd Fellows	b	42.5348	-92.4449
+Cedar Falls Post Office	b	42.5362	-92.4468
+Cedar Rapids & Northern Passenger Station Burlington Vinton	b	42.1652	-92.022
+Chapple and Young Block	b	42.3133	-92.1894
+Charles H. & Theresa H. McBride Bungalow	b	42.7126	-92.579
+Charles Wolf House	b	42.5756	-92.7882
+Cherry Street Bridge	t	42.7078	-92.5858
+Chris Neessen House	b	42.4343	-92.9248
+Clement B. Gingrich House	b	42.3141	-92.1884
+Coldwater Church of the Brethren	b	42.892	-92.8091
+Conant's Cabin and Park	b	42.1771	-92.6555
+Cotton Theater	b	42.5372	-92.4453
+Daniel and Margaret Wild House	b	42.5381	-92.4511
+Dr. Jesse Wasson Building	b	42.315	-92.1928
+Dunkerton Bridge	t	42.5731	-92.1608
+Dunsmore House	b	42.5133	-92.3374
+Emerson School	b	42.4927	-92.3478
+Fire Station No. 2	b	42.4938	-92.3382
+Frank G. Ray House & Carriage House	b	42.1622	-92.024
+Frederick and Mary Grumme House	b	42.0258	-92.5517
+Friedl Bakery Building	b	42.497	-92.343
+Glick, Sower House	b	42.05	-92.9094
+Grace Methodist Episcopal Church	b	42.5042	-92.3335
+Great Western Railroad Chicago Waterloo Frieght Depot	b	42.4946	-92.3339
+Grundy Center High School	b	42.3582	-92.7746
+Grundy County Courthouse	b	42.3586	-92.7719
+Henry Weis House	b	42.4906	-92.3461
+Hotel President	b	42.4986	-92.3371
+Hotel Russell, Lamson	b	42.4941	-92.3388
+Iowa Canning Company Seed House Building	b	42.1714	-92.0248
+John N. and Mary McQuilken House	b	42.3128	-92.1933
+John W. Young Round Barn	b	42.1934	-92.4746
+La Porte City Station	b	42.3153	-92.1925
+LaPorte City Town Hall and Fire Station	b	42.3137	-92.1918
+Le Grand Bridge	t	42.0315	-92.7663
+Le Grand Bridge	t	42.0297	-92.7832
+Leroy R. Willard House	b	42.0491	-92.9229
+Marble Rock Bank	b	42.9653	-92.8674
+Marsh, Place Building	b	42.4975	-92.3347
+Marshall County Courthouse	b	42.0485	-92.912
+Master Service Station	b	42.4967	-92.3418
+Memorial Building	b	42.5003	-92.3375
+Netcott, Pfeiffer House	b	42.5787	-92.7914
+Overland Waterloo Company Building	b	42.5005	-92.3326
+Pleasant Grove Presbyterian Church	b	42.5336	-92.0231
+Quarry Bridge	t	42.0265	-92.8081
+Rath Packing Company Administration Building	b	42.4926	-92.3236
+Renke and Wubke Renken House	b	42.5793	-92.7896
+Rensselaer Russell House	b	42.4941	-92.3457
+River Street Bridge	t	42.9673	-92.8683
+Robert H. Sunday House	b	42.0268	-92.9278
+Rockford Mill	b	42.9603	-92.9422
+Roosevelt Elementary School	b	42.5186	-92.336
+Round Barn, Bruce Township Section 3	b	42.2919	-92.2357
+Round Barn, Buckingham Township	b	42.2835	-92.4766
+Round Barn, Washington Township	b	42.5854	-92.4612
+Shell Rock Bridge	t	42.7112	-92.5816
+Snowden House	b	42.4943	-92.3459
+Star-Clipper-Canfield Building and Winding Stairway	b	42.1934	-92.4666
+Stoe Creek Bridge	t	42.7917	-92.0024
+Sumner High School	b	42.8509	-92.1014
+Syndicate Block	b	42.315	-92.1902
+Thaddeus Binford House	b	42.051	-92.9097
+The Fowler Company Building	b	42.5007	-92.3351
+Third Street Bridge (FHWA No. 012250)	t	42.7207	-92.4668
+Vinton Public Library	b	42.1662	-92.0224
+Walnut Street Baptist Church	b	42.5025	-92.3334
+Wartburg Teachers' Seminary	b	42.7295	-92.482
+Waterloo Masonic Temple	b	42.5004	-92.3355
+Waterloo Public Library (West Branch)	b	42.4924	-92.3433
+Waterloo Public Library, East Side Branch	b	42.4989	-92.3332
+Waverly House	b	42.7259	-92.4759
+Waverly Municipal Hydroelectric Powerhouse	b	42.7284	-92.47
+Whittier School	b	42.4871	-92.3563
+William Waterfield House	b	42.4649	-92.22
+YMCA Building	b	42.4935	-92.3411

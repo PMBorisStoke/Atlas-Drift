@@ -1,0 +1,259 @@
+1st and 2nd Street Historic District	d	42.8103	-89.6347
+2nd Street Commercial Historic District	d	42.8158	-89.6351
+Barber, Colman Company Historic District	d	42.2597	-89.0982
+Benton Avenue Historic District	d	42.6968	-89.0138
+Bluff Street Historic District	d	42.5044	-89.042
+Bostwick Avenue Historic District	d	42.6825	-89.0104
+Christenson-Anderson Farm	d	42.4815	-89.3702
+City of Beloit Waterworks and Pump Station	d	42.5089	-89.0309
+Columbus Circle Historic District	d	42.6902	-89.011
+Conrad Cottages Historic District	d	42.6868	-89.0175
+Cooksville Historic District	d	42.8359	-89.2393
+Cooksville Historic District	d	42.8349	-89.2396
+Coronado Garrison Haskill Historic District	d	42.2843	-89.0893
+Courthouse Hill Historic District	d	42.6843	-89.016
+Depot Hill Historic District	d	42.9154	-89.2148
+East Milwaukee Street Historic District	d	42.6838	-89.0216
+East Park Historic District	d	42.9172	-89.2119
+East Rockford Historic District	d	42.2684	-89.0888
+East Side Historic District	d	42.9188	-89.2091
+Evansville Historic District	d	42.7806	-89.302
+Exchange Square Historic District	d	42.6199	-89.3768
+Fulton Street Historic District	d	42.8343	-89.0703
+Grove Street Historic District	d	42.7837	-89.3021
+Haight Village Historic District	d	42.2657	-89.0897
+Indian Hill Manor and Farm Historic District	d	42.1812	-89.1359
+Jefferson Avenue Historic District	d	42.6866	-89.0114
+Leonard, Leota Park	d	42.7858	-89.3024
+Lincoln Street Historic District	d	42.9321	-89.3847
+Look West Historic District	d	42.6805	-89.0355
+Look West Historic District	d	42.6846	-89.0336
+Macktown Historic District	d	42.4505	-89.089
+Merrill Avenue Historic District	d	42.5095	-89.0372
+Monroe Commercial District	d	42.6013	-89.6406
+Mount Carroll Historic District	d	42.0937	-89.9817
+Mount Morris Downtown Historic District	d	42.0477	-89.4348
+Near East Side Historic District	d	42.5036	-89.0279
+North Main Street Historic District	d	42.6839	-89.0234
+Northwest Side Historic District	d	42.9194	-89.2277
+Old Fourth Ward Historic District	d	42.6751	-89.0278
+Oregon Commercial Historic District	d	42.0149	-89.3322
+Paoli Mills	d	42.9297	-89.5254
+Prospect Hill Historic District	d	42.6864	-89.0205
+Rockton Historic District	d	42.4545	-89.0735
+Seventh Street Commercial Historic District	d	42.2632	-89.0809
+South First Street Residential Historic District	d	42.7743	-89.3012
+South Main Street Historic District	d	42.6822	-89.022
+South Main Street Historic District	d	42.9258	-89.3849
+Southwest Side Historic District	d	42.9152	-89.2255
+Stoughton Main Street Commercial Historic District	d	42.9169	-89.218
+Stoughton Main Street Commercial Historic District	d	42.9169	-89.2207
+Warren Commercial Historic District	d	42.4961	-89.9877
+West Downtown Rockford Historic District	d	42.2726	-89.0942
+West Milwaukee Street Historic District	d	42.6812	-89.0253
+Wisconsin Industrial School for Girls	d	42.962	-89.3793
+AF and AM Lodge 687, Orangeville	b	42.4683	-89.6455
+Adams Elementary School	b	42.6931	-89.0108
+Albert and Minna Ten Eyck Round Barn	b	42.5885	-89.4102
+Amos Catlin Spafford House	b	42.2728	-89.0667
+Bartlett Memorial Historical Museum	b	42.5041	-89.0696
+Beattie Park Mound Group	s	42.2746	-89.0919
+Bedrud, Olson Farmstead	b	42.9532	-89.0874
+Belleville Illinois Central Railroad Depot	b	42.8593	-89.533
+Beloit Power Plant	b	42.5046	-89.0326
+Beloit Water Tower	b	42.5091	-89.0303
+Brasstown Cottage	b	42.5072	-89.0147
+Brewster Randall House	b	42.6861	-89.0053
+Brown, Sewell House	b	42.9182	-89.2165
+C.D. Hulburt House	b	42.5999	-89.6437
+Cadiz Township Joint District No. 2 School	b	42.5763	-89.7903
+Caradine Building	b	42.602	-89.64
+Caroline Mark House	b	42.1008	-89.9749
+Carroll County Courthouse	b	42.1006	-89.9785
+Central House	b	42.4692	-89.6465
+Chalet of the Golden Fleece	b	42.812	-89.6347
+Chana School	b	42.0198	-89.3242
+Charles Fehr Round Barn	b	42.4961	-89.5224
+Charles Franks House	b	42.0632	-89.6976
+Charles L. Culton House	b	42.8385	-89.0763
+Charles Lundberg House	b	42.2793	-89.0773
+Charles Rau House	b	42.5004	-89.0489
+Chicago, Milwaukee and Saint Paul Railroad Depot	b	42.8166	-89.6328
+Chick House	b	42.2707	-89.0953
+Chris Jensen Round Barn	b	42.3918	-89.835
+Church of St. Thomas the Apostle	b	42.4994	-89.0281
+Clark Nye House	b	42.5261	-89.0792
+Clark-Brown House	b	42.5626	-89.0353
+Cleveland's Hall and Blacksmith Shop	b	42.7702	-89.4807
+Condon Brothers and R.H. Shumway Building	b	42.2694	-89.1026
+Cooksville Cheese Factory	b	42.8349	-89.2434
+Cooksville Mill and Mill Pond Site	s	42.8385	-89.2423
+Cooper-Gillies House	b	42.8341	-89.2548
+Coronado	b	42.274	-89.0931
+Court Street Methodist Church	b	42.6819	-89.0216
+Daniel Pond Farmhouse	b	42.8496	-89.334
+Dennis Otte Round Barn	b	42.3337	-89.738
+Dr. Samuel Blumer House	b	42.8148	-89.6347
+Eager Free Public Library	b	42.7847	-89.0566
+Eager, Almeron, Funerary Monument and Plot	o	42.7845	-89.2859
+Edgerton Depot	b	42.8334	-89.0703
+Edgerton Post Office	b	42.8355	-89.0711
+Edgerton Public Grade Schools	b	42.8359	-89.0699
+Elbert Neese House	b	42.5011	-89.0211
+Elizabeth Cleveland Intermediate School	b	42.385	-89.0572
+Emerson Hall	b	42.5073	-89.0288
+Emerson-Keith House	b	42.2749	-89.0923
+Evansville Standpipe	t	42.7847	-89.3133
+F. F. White Block	b	42.6008	-89.64
+Fairbanks Flats	b	42.522	-89.0401
+First Congregational Church	b	42.5017	-89.0278
+First Methodist Church	b	42.6016	-89.6428
+First National Bank	b	42.9266	-89.3846
+Florence Yates House	b	42.5044	-89.0164
+Footville Condensery	b	42.6667	-89.2075
+Footville State Bank	b	42.6698	-89.2112
+Fox Hall	b	42.9491	-89.4005
+Frances Willard Schoolhouse	b	42.6913	-89.0053
+Francis Marian Ames Farmstead	b	42.8571	-89.3445
+Francis West Smith House	b	42.6205	-89.3778
+Frank L. Chenoweth House	b	42.6021	-89.6348
+Fredendall Block	b	42.6823	-89.0215
+Freitag Homestead	b	42.7601	-89.6162
+Freitag's Pure Oil Service Station	b	42.6031	-89.6412
+Fulton Congregational Church	b	42.8058	-89.1289
+Garrison School	b	42.2892	-89.0856
+Gaute Ingebretson Loft House	b	42.913	-89.1702
+Gempeler Round Barn	b	42.6638	-89.3307
+Gen. Francis H. West House	b	42.5981	-89.6377
+Gen. James Bintliff House	b	42.6046	-89.6376
+Gerald Harbach Round Barn	b	42.3278	-89.7347
+Gilley-tofsland Octagonal Barn	b	42.8443	-89.1752
+Graham-Ginestra House	b	42.2616	-89.1007
+Green County Courthouse	b	42.6017	-89.6393
+Greenwood Cemetery Chapel and Crematory	b	42.2915	-89.0777
+Gulbrand and Bertha Jensvold House	b	42.9124	-89.817
+H.D. Jameson House	b	42.4629	-89.0739
+Hamilton Richardson House	b	42.6873	-89.0204
+Hanchett Block	b	42.4989	-89.0356
+Harrison Stebbins House	b	42.8267	-89.2155
+Hauge Log Church	b	42.9301	-89.8203
+Hefty, Blum Farmstead	b	42.7637	-89.6724
+Herrick Cobblestone	b	42.2466	-89.0623
+Hilton House Hotel	b	42.4995	-89.0339
+Hunt,Samuel, House	b	42.8809	-89.3099
+Illinois National Guard Armory	b	42.2769	-89.0894
+Indian Statue	o	42.0361	-89.3332
+Iverson, Johnson House	b	42.9173	-89.2168
+J. K. Porter Farmstead	b	42.836	-89.2264
+J. W. Crist House	b	42.5405	-89.0512
+Jacob, Sr. Regez House	b	42.6053	-89.6324
+James B. Crosby House	b	42.6948	-89.0242
+James Bruce Round Barn	b	42.252	-89.6492
+Janesville Cotton Mill	b	42.684	-89.0275
+Janesville High School	b	42.6777	-89.0173
+Janesville Public Library	b	42.6813	-89.0208
+Janesville Pumping Station	b	42.6801	-89.0229
+Janet Jennings House	b	42.6059	-89.6323
+Jens Naeset House	b	42.9178	-89.2192
+Jens and Ingeborg Cold House	b	42.918	-89.2164
+John C. and Barbara Steinman House	b	42.7429	-89.5951
+John C. and Mary Robinson Farmstead	b	42.788	-89.3567
+John Fritz Farmstead	b	42.8901	-89.5962
+John H. Addams Homestead	b	42.3906	-89.6378
+John H. Jones House	b	42.6767	-89.0158
+John Howitt House	b	42.987	-89.4453
+John Sweet Donald Farmstead	b	42.9645	-89.6856
+John T. Dow House	b	42.8347	-89.247
+John and Eleanor Strunk House	b	42.7106	-89.0331
+John and Flora Gilbert House	b	42.9316	-89.3839
+John and Martha Hugunin House	b	42.6417	-89.0114
+Judge John A. Bingham House	b	42.6059	-89.642
+Kellogg's Grove	s	42.2963	-89.8891
+Kenneth and Phyllis Laurent House	b	42.3017	-89.024
+Lake-Peterson House	b	42.2671	-89.0744
+Lappin-Hayes Block	b	42.6827	-89.0226
+Lathrop-Munn Cobblestone House	b	42.5008	-89.0421
+Lena Water Tower	t	42.3804	-89.8281
+Library Park	s	42.8591	-89.5333
+Lockwood Barn	b	42.865	-89.3228
+Lovejoy and Merrill-Nowlan Houses	b	42.6821	-89.0186
+Lysander Jacoby House	b	42.2873	-89.0625
+Miller House	b	42.8279	-89.2404
+Monroe Water Tower	t	42.5953	-89.6399
+Moran's Saloon	b	42.4992	-89.0359
+Myers, Peter, Pork Packing Plant and Willard Coleman Building	b	42.6842	-89.0241
+Myers-Newhoff House	b	42.6849	-89.023
+Nathaniel Halderman House	b	42.0979	-89.9718
+New Glarus Hotel	b	42.8147	-89.6342
+New Glarus Public School and High School	b	42.8142	-89.6381
+New Glarus Town Hall	b	42.8178	-89.6349
+Ogle County Courthouse	b	42.0167	-89.3334
+Old Stone Hotel	b	42.4972	-89.9912
+Ole K. Roe House	b	42.9154	-89.2289
+Onon B. and Betsy Dahle House	b	42.9156	-89.8153
+Oregon High School	b	42.9282	-89.383
+Oregon Masonic Lodge	b	42.9258	-89.3851
+Oregon Public Library	b	42.0134	-89.3301
+Oregon Water Tower and Pump House	t	42.9254	-89.3838
+Orfordville Depot	b	42.6282	-89.2563
+Oscar Taylor House	b	42.2845	-89.6152
+Paoli Co-Operative Creamery Company Plant	b	42.9294	-89.5232
+Payne, Craig House	b	42.6957	-89.0479
+Peacock Brewery	b	42.2752	-89.0872
+Pearsons Hall of Science	b	42.5036	-89.0316
+Pecatonica Battlefield	s	42.661	-89.8786
+People's State Bank	b	42.4709	-89.647
+Pinehill	b	42.0181	-89.3407
+Pomeroy and Pelton Tobacco Warehouse	b	42.8334	-89.0696
+Rasey House	b	42.5013	-89.0306
+Richardson Grout House	b	42.8184	-89.2114
+Rindfleisch Building	b	42.4995	-89.0333
+Risum Round Barn	b	42.5986	-89.2931
+Robert Weber Round Barn	b	42.4123	-89.2366
+Rockford Brass Works	b	42.265	-89.0987
+Rockford Elk's Lodge #64	b	42.275	-89.0932
+Rockford Gas Light & Coke Fitting and Meter Shops Building	b	42.2705	-89.1056
+Rockford Morning Star Building	b	42.2717	-89.0931
+Roosevelt Elementary School	b	42.6829	-89.0077
+Rutland United Brethren in Christ Meeting House and Cemetery	b	42.8831	-89.3516
+Samuel Hall House	b	42.9009	-89.0422
+Samuel M. Hitt House	b	42.0558	-89.4868
+Samuel Smiley House	b	42.5997	-89.207
+Selvy Blodgett House	b	42.4999	-89.0415
+Sereno W. Graves House	b	42.8636	-89.314
+Soldier's Monument	o	42.1334	-89.2668
+Soldiers and Sailors Memorial Hall	b	42.2725	-89.0931
+Soldiers' Monument	o	42.2978	-89.6219
+Soloman J. Strang House	b	42.6737	-89.2091
+South School	b	42.9104	-89.2189
+St. John's Lutheran Church	b	42.7762	-89.3061
+St. Paul's Episcopal Church	b	42.5014	-89.0395
+St. Thomas Catholic High School for Boys	b	42.2747	-89.1023
+Star Theatre	b	42.6999	-89.8672
+Stephen Slaymaker House	b	42.4997	-89.0423
+Stephenson County Courthouse	b	42.2981	-89.6221
+Sterling North House	b	42.8372	-89.068
+Stillman's Run Battle Site	s	42.1067	-89.1761
+Stoughton High School	b	42.9192	-89.2187
+Stoughton Municipal Power Plant No.1	b	42.9138	-89.2177
+Stoughton Universalist Church	b	42.9161	-89.2236
+Strong Building	b	42.4995	-89.0355
+Strong Partridge Mound Group	s	42.5191	-89.0105
+Tallman House	b	42.6863	-89.0316
+The Armory	b	42.6802	-89.0279
+Tinker Swiss Cottage	b	42.2653	-89.1021
+Turner School	b	42.2529	-89.0748
+Union House	b	42.4684	-89.6459
+Village of Davis Junction Town Hall	b	42.1002	-89.0984
+Washington Elementary School	b	42.6921	-89.0403
+Welty, Daniel and Catherine Barn	b	42.6643	-89.9944
+West Luther Valley Lutheran Church	b	42.6074	-89.3265
+West School	b	42.8874	-89.2242
+Whiton, Parker House	b	42.6859	-89.0116
+Wilhelm Tell Schuetzen Haus and Park	b	42.8205	-89.6386
+William Brown Building	b	42.2696	-89.0955
+William H. Roberts House	b	42.312	-89.3598
+William J. Owen Store	b	42.6698	-89.2112
+William Ritzman House	b	42.4592	-89.6418
+Witwer House	b	42.2722	-89.0855
+Ziock Building	b	42.2697	-89.0969

@@ -1,0 +1,36 @@
+S.S. BADGER (carferry)	T	43.9489	-86.4514
+East Ludington Avenue Historic District	d	43.956	-86.4392
+Grand Haven Historic District	d	43.0641	-86.2281
+Hart Downtown Historic District	d	43.7023	-86.3645
+Muskegon Historic District	d	43.2338	-86.2533
+Aloys Bilz House	b	43.0762	-86.2009
+Amazon Hosiery Mill	b	43.2335	-86.2571
+C.W. Marsh Company Building	b	43.2277	-86.2669
+Central Fire Station	b	43.2345	-86.2458
+Charles H. Hackley House	b	43.2314	-86.2589
+Charles Mears Silver Lake Boardinghouse	b	43.6554	-86.5377
+Edward P. Ferry House	b	43.0597	-86.2273
+Fruitport Road, Pettys Bayou Bridge	t	43.0894	-86.1752
+Grand Trunk Western Railroad Grand Haven Coal Tipple	t	43.0677	-86.2301
+Haskell Manufacturing Company Building	b	43.9651	-86.4458
+Horatio N. Hovey House	b	43.2315	-86.2516
+Hume House	b	43.2314	-86.2589
+Jared H. Gay House	b	43.7759	-86.2379
+John C. and Augusta (Covell) Lewis House	b	43.4064	-86.3484
+Little Sable Point Light Station	t	43.6512	-86.5393
+Ludington North Breakwater Light	t	43.9535	-86.4695
+Ludington United States Coast Guard Station	b	43.9436	-86.4595
+Mason County Courthouse	b	43.9548	-86.4445
+Muskegon South Breakwater Light	t	43.224	-86.3469
+Muskegon South Pierhead Light	t	43.2268	-86.3414
+Muskegon YMCA Building	b	43.2353	-86.2505
+Nathaniel and Esther (Savidge) Robbins House	b	43.0618	-86.2264
+Navigation Structures at Pentwater Harbor	t	43.7813	-86.4411
+Navigation Structures at White Lake Harbor	t	43.3754	-86.4256
+Pere Marquette Railway Locomotive #1223	t	43.0678	-86.23
+Piers and Revetments at Grand Haven, Michigan	t	43.0589	-86.256
+Scottville School	b	43.9571	-86.2801
+U.S.S. SILVERSIDES	t	43.2274	-86.3388
+US 31, Pentwater River Bridge	t	43.7414	-86.3896
+Union Depot	b	43.233	-86.258
+William A. and Catherine Cartier House	b	43.9558	-86.4425

@@ -1,0 +1,89 @@
+Namur Belgian-American District	D	44.7556	-87.6679
+Oconto Site	S	44.887	-87.8999
+USS COBIA (submarine)	T	44.0925	-87.6556
+Bullhead Point Historical and Archeological District	d	44.8436	-87.3955
+Central Park Historic District	d	44.1492	-87.5684
+Eighth Street Historic District	d	44.0909	-87.6585
+Frenchside Fishing Village	d	44.1507	-87.5631
+Jacksonport Wharf Archaeological District	d	44.9807	-87.1803
+Jacksonport Wharf Archeological District	d	44.982	-87.1796
+Lincoln Boulevard Historic District	d	44.1071	-87.6563
+Louisiana Street/Seventh Avenue Historic District	d	44.8372	-87.3716
+Marquette Historic District	d	44.4534	-87.5039
+St. Lawrence Catholic Church	d	44.3994	-87.6847
+Third Avenue Historic District	d	44.835	-87.3766
+West Main Street Historic District	d	44.8899	-87.8761
+ADVANCE shipwreck (Barge)	s	44.8634	-87.497
+ALASKA Shipwreck (Scow Schooner)	s	44.1935	-87.5113
+AMERICA (canaller) Shipwreck	s	44.3522	-87.4477
+ARCTIC (tug) Shipwreck	s	44.1132	-87.6303
+AUSTRALASIA (wooden bulk carrier) Shipwreck	s	44.9234	-87.187
+Ahnapee Brewery	b	44.6096	-87.4352
+Art Dettman Fishing Shanty	b	44.6098	-87.4339
+August Draize Farmstead	b	44.7103	-87.6505
+Bernard and Fern Schwartz House	b	44.1647	-87.5761
+Beyer Home Museum	b	44.8931	-87.8652
+CONTINENTAL shipwreck (bulk carrier)	s	44.2341	-87.5078
+Carnegie Free Library	b	44.8349	-87.3756
+Charles and Herriette Klingholz House	b	44.0952	-87.7059
+DANIEL LYONS (Shipwreck)	s	44.6726	-87.2953
+Dr. Joseph and Olivia Soper House	b	44.8358	-87.3747
+Farnsworth Public Library	b	44.887	-87.8724
+First Church of Christ, Scientist	b	44.8904	-87.8781
+George Halada Farmstead	b	44.4569	-87.7143
+Gov. Edward Scofield House	b	44.8888	-87.8739
+Green Bay Harbor Entrance Light	t	44.6533	-87.9
+Green Bay Road Bridge	t	44.096	-87.7017
+Holt-Balcom Lumber Company Office	b	44.887	-87.8691
+Holy Cross Church and Convent	b	44.5556	-87.891
+Huff Jones House	b	44.8873	-87.8628
+J.B. Bouche House	b	44.7338	-87.6208
+J.B. Smith House and Granary	b	44.6301	-87.8045
+JOYS (Shipwreck)	s	44.851	-87.3891
+Joachine J. Falque House	b	44.722	-87.6216
+John G. Campbell House	b	44.8933	-87.8644
+Joint Brussels and Garner Dristrict School Number One	b	44.7617	-87.5492
+Joseph Monfils Farmstead	b	44.7413	-87.5806
+Joseph, Jr. Vilas House	b	44.0992	-87.6582
+Kewaunee County Sheriff's Residence and Jail	b	44.4565	-87.5049
+Kewaunee Pierhead Lighthouse	b	44.4554	-87.4927
+Kewaunee Post Office	b	44.4585	-87.501
+L. A. Larson & Co. Store	b	44.832	-87.3738
+LAKELAND (steam screw) Shipwreck	s	44.9391	-87.3441
+LASALLE Shipwreck (schooner)	s	44.1921	-87.5099
+LOOKOUT (schooner) Shipwreck	s	44.1951	-87.51
+Louis Vangindertahlen House	b	44.7439	-87.5799
+Luling School	b	44.1026	-87.6611
+MAJOR ANDERSON (barkentine) Shipwreck	s	44.1821	-87.5163
+MAJOR WILBUR FR. BROWDER (tugboat)	t	44.4599	-87.5018
+Manitowoc County Courthouse	b	44.0882	-87.6582
+Melvin W. and Mary Perry House	b	44.608	-87.4377
+Mirro Aluminum Company Plant No. 3	b	44.0909	-87.6785
+National Tinsel and Toy Manufacturing Company Building	b	44.086	-87.6686
+OCEAN WAVE (Shipwreck)	s	44.8853	-87.1523
+Oconto County Courthouse	b	44.8895	-87.8661
+Oconto Main Post Office	b	44.8884	-87.868
+PATHFINDER (schooner) Shipwreck	s	44.2456	-87.5115
+Peshtigo Reef Light	t	44.9586	-87.58
+Pilgrim Family Farmstead	b	44.4204	-87.6338
+Potawatomi State Park Observation Tower	t	44.8765	-87.428
+ROUSE SIMMONS (Shipwreck)	s	44.2793	-87.4145
+Rawley Point Light Station	t	44.2102	-87.5086
+Rock Mill	b	44.2994	-87.7758
+Rockwood Lodge Barn and Pigsty	b	44.6325	-87.803
+Ruth St. John and John Dunham West House and Gardens	b	44.1145	-87.6349
+S.C. BALDWIN Shipwreck (barge)	s	44.1812	-87.4863
+SUCCESS (scow schooner) Shipwreck	s	44.9165	-87.2028
+Saint Luke's Church Complex	b	44.1506	-87.5675
+Sexton's House	b	44.1011	-87.671
+Sherwood Point Light Station	b	44.8927	-87.4332
+St. Gregory's Church	b	44.0054	-87.9265
+St. Mark's Episcopal Church, Guild Hall and Vicarage	b	44.8883	-87.8642
+St. Mary's Convent	b	44.0042	-87.924
+St. Peter's and St. Joseph's Catholic Churches	b	44.8914	-87.8652
+Sturgeon Bay Bridge	t	44.832	-87.3811
+Sturgeon Bay Canal Lighthouse	t	44.7949	-87.313
+Sturgeon Bay Post Office	b	44.8352	-87.376
+TUBAL CAIN (barque) Shipwreck	s	44.1729	-87.5223
+Teweles and Brandeis Grain Elevator	b	44.8279	-87.3827
+Two Rivers Post Office	b	44.1499	-87.569

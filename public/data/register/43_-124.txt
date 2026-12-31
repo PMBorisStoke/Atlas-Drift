@@ -1,0 +1,51 @@
+Baimbridge, Kanipe Farmstead Historic District	d	43.4835	-123.2215
+C. E. Moyer Nurseries Property	d	43.1121	-123.4166
+Cottage Grove Downtown Commercial Historic District	d	43.7975	-123.0624
+Laurelwood Historic District	d	43.2161	-123.3506
+Mill-Pine Neighborhood Historic District	d	43.2044	-123.3521
+Oakland Historic District	d	43.4233	-123.2967
+Roseburg Downtown Historic District	d	43.2102	-123.3461
+Roseburg Veterans Administration Hospital Historic District	d	43.2219	-123.3679
+Stephens Community Historic District	d	43.384	-123.3927
+Bernard Pitzer Smith House	b	43.0612	-123.3549
+Chambers Bridge	t	43.7925	-123.0698
+Charles Applegate House	b	43.611	-123.2758
+Charles D., Jr. Drain House	b	43.6567	-123.3258
+China Ditch	t	43.156	-123.0855
+Cochran, Rice Farm Complex	b	43.8052	-123.0537
+Cottage Grove Armory	b	43.7985	-123.0626
+Coyote Creek Bridge	t	43.9698	-123.343
+Creed Floed House	b	43.2118	-123.3459
+Creswell Public Library and Civic Improvement Club Clubhouse	b	43.9162	-123.0214
+Dr. Robert R. and Mary Helen Mooers House	b	43.2015	-123.345
+Edwin and Ethel Abernethy House	b	43.1577	-123.9612
+English Settlement School	b	43.4721	-123.2246
+First Presbyterian Church	b	43.7949	-123.0646
+First Presbyterian Church of Roseburg	b	43.2064	-123.3458
+Glide Ranger Station	b	43.2982	-123.1001
+Henry Brown House	b	43.6472	-123.6503
+Henry Clay Smith House	b	43.1313	-123.3982
+Horace J. and Ann S. Shinn Cottage	b	43.7987	-123.0705
+Howell, Kohlhagen House	b	43.206	-123.3462
+James Wimer Octagonal Barn	b	43.1784	-123.5069
+John Sutherland House	b	43.9181	-123.2397
+Judge James Watson Hamilton House	b	43.2064	-123.3435
+Judge William R. Willis House	b	43.2082	-123.3465
+Kohlhagen Building	b	43.2085	-123.3445
+LaSells D. Stewart House	b	43.7971	-123.0484
+Methodist Episcopal Church South	b	43.2062	-123.3451
+Methodist Episcopal Church of Goshen	b	43.9957	-123.0115
+Miller's Mountain House	b	43.1203	-123.3819
+Mosby Creek Bridge	t	43.778	-123.0047
+Moses Parrott House	b	43.1983	-123.352
+Napoleon Rice House	b	43.2064	-123.3431
+Nathaniel Curry House	b	43.2638	-123.4318
+Oregon Roseburg National Guard Armory	b	43.2084	-123.3427
+Oregon State Soldier's Home Hospital	b	43.2156	-123.3689
+Our Lady of Perpetual Help Roman Catholic Church	b	43.7992	-123.065
+Rice Brothers and Adams Building	b	43.0247	-123.2892
+Sandy Creek Bridge	t	43.0066	-123.8912
+Sutherlin Bank Building	b	43.3902	-123.3136
+U.S. Post Office	b	43.2076	-123.3474
+William C. and Agnes Winston House	b	43.1311	-123.3971
+Winchester Dam	t	43.2846	-123.3546

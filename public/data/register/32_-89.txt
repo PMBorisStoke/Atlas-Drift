@@ -1,0 +1,105 @@
+Highland Park Dentzel Carousel and Shelter Building	T	32.3764	-88.718
+Causeyville Historic District	d	32.2585	-88.5627
+Central Shuqualak Historic District	d	32.9801	-88.5678
+East End Historic District	d	32.3732	-88.692
+East Enterprise Historic District	d	32.1756	-88.8113
+Federation of Southern Cooperatives Rural Training and Research Center	d	32.7542	-88.126
+Gainesville Historic District	d	32.8161	-88.1587
+Highland Park	d	32.3752	-88.7185
+Highlands Historic District	d	32.3755	-88.7117
+Main, Yankee Street Historic District	d	32.8226	-88.1535
+Meridian Urban Center Historic District	d	32.3636	-88.7001
+Merrehope Historic District	d	32.3686	-88.7081
+Mid-Town Historic District	d	32.3783	-88.7027
+Poplar Springs Road Historic District	d	32.3858	-88.7038
+Quitman Downtown-Mill Historic District	d	32.0396	-88.7247
+Stonewall Mill Village Historic District	d	32.137	-88.7912
+Union Station Historic District	d	32.3652	-88.6962
+West End Historic District	d	32.3634	-88.7089
+Adams-Taylor-McRae House	b	32.0217	-88.7892
+Alex Loeb Building	b	32.3643	-88.699
+Asher's Cabin	b	32.1482	-88.8025
+Barbour-Estes House	b	32.1661	-88.8238
+Benjamin H. Carter House	b	32.0368	-88.7252
+Beth Israel Cemetery	s	32.3773	-88.6825
+Bradshaw-Booth House	b	32.1654	-88.8132
+Brown-Wilson House	b	32.1658	-88.8344
+Cahn-Crawford House	b	32.3689	-88.7002
+Capt. C. C. Ferrill House	b	32.0361	-88.7252
+Carnegie Branch Library	b	32.3696	-88.7064
+Chunky River Bridge	t	32.3214	-88.9318
+Clarke County Courthouse and Confederate Monument	b	32.0399	-88.7277
+Coffin Shop	b	32.8216	-88.1577
+Col. Green G. Mobley House	b	32.8182	-88.1603
+Colgin Hill	b	32.81	-88.1557
+Compton-Short House	b	32.1747	-88.8027
+Dabney-Green House	b	32.3676	-88.7006
+Davis House	b	32.1745	-88.8239
+Dearman House	b	32.1744	-88.824
+Dement Printing Company	b	32.3654	-88.6991
+Dr. H. B. Ward House	b	32.4281	-88.3785
+Dr. James Alvis Beavers House	b	32.4389	-88.3616
+Dr. McNair House	b	32.04	-88.7259
+Elson-Dudley House	b	32.3679	-88.7077
+Enterprise Bridge	t	32.1759	-88.8199
+First Presbyterian Church of Meridian	b	32.3666	-88.7018
+Flora House	b	32.9778	-88.5716
+Ford-Williams House	b	32.1874	-88.5168
+Forestdale Plantation	b	32.012	-88.8203
+Gibbs House	b	32.8133	-88.1642
+Graham House	b	32.1291	-88.9911
+Grand Opera House	b	32.364	-88.7005
+Highway 11 Bridge over Chunky River	t	32.1922	-88.8251
+House at 200 East Franklin Street	b	32.0363	-88.7245
+House on Old Mill Creek Road	b	32.1775	-88.8288
+Hunter-Frost House	b	32.1656	-88.8238
+J. K. Kirkland General Merchandise Store	b	32.04	-88.7294
+Jim Williams House	b	32.1763	-88.8216
+Judge John L. Buckley House	b	32.176	-88.8248
+Kemper County Hospital, (Old)	b	32.7769	-88.6531
+Lamar Hotel	b	32.3646	-88.6985
+Laura Watson House	b	32.8142	-88.1526
+Lee-Mitts House	b	32.1744	-88.8134
+Masonic Temple	b	32.3695	-88.7046
+McCrory-Deas-Buckley House	b	32.1745	-88.8135
+McLemore Cemetery	s	32.3676	-88.6947
+Meridian Museum of Art	b	32.3639	-88.7034
+Meridian Senior High School and Junior College	b	32.3884	-88.7034
+Meridian Waterworks Pumping Station and Clear Water Basin	b	32.3621	-88.6917
+Merrehope	b	32.3671	-88.7264
+Methodist Parsonage House	b	32.166	-88.824
+Mount Sterling Methodist Church	b	32.0935	-88.1603
+Municipal Building	b	32.3638	-88.7023
+Niolon Building	b	32.3649	-88.7014
+Noah Moore House	b	32.174	-88.8257
+Oakhurst	b	32.7795	-88.2684
+Oliver House	b	32.7019	-88.815
+Park and Bandstand	t	32.8225	-88.1579
+Perkins House	b	32.7657	-88.5613
+Pigford Building	b	32.3657	-88.7002
+Pilgrim's Rest	b	32.1749	-88.8026
+Porter-Crawford House	b	32.3692	-88.7002
+Porterville General Store	b	32.6881	-88.4718
+Quitman Depot	b	32.0399	-88.7303
+Riverside Plantation	b	32.1832	-88.8342
+Smith-McClain-Buckley House	b	32.1658	-88.8135
+Soule Steam Feed Works	b	32.3643	-88.6989
+St. Patrick Catholic Church	b	32.3634	-88.7048
+Standard Drug Company	b	32.363	-88.7033
+Stephenson-Allen House	b	32.1742	-88.834
+Stevenson Primary School	b	32.3671	-88.7038
+Stuckey's Bridge	t	32.2558	-88.8552
+Sumter County Courthouse	b	32.5821	-88.1884
+Temple Theater	b	32.3652	-88.7025
+Terminal Building, Old, Hangar and Powerhouse at Key Field	b	32.3374	-88.7426
+The Simmons & Wright Company	b	32.4247	-88.4388
+Threefoot Building	b	32.3647	-88.7005
+Trotter-Byrd House	b	32.032	-88.7253
+US Post Office and Courthouse	b	32.3665	-88.6999
+US Sugar Crop Field Station	b	32.4116	-88.6123
+Union Hotel	b	32.364	-88.6973
+W. W. Wyatt House	b	32.1771	-88.8216
+Ward House	b	32.2103	-88.8347
+Wechsler School	b	32.3715	-88.7091
+Woolverton-Boyd House	b	32.1662	-88.8127
+Zion Baptist Church	b	32.6091	-88.8816

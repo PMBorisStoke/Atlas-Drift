@@ -1,0 +1,11 @@
+Axel Johnson Ranch	b	45.4627	-103.0337
+Blake Ranch House	b	45.3455	-103.9553
+Emmanuel Lutheran Church and Cemetery	b	45.8348	-103.1915
+Fowler Hotel	b	45.5836	-103.5466
+Giannonatti Ranch	b	45.8242	-103.2543
+John and Daisy May Livingston Ranch	b	45.4214	-103.0341
+L. W. Shevling Ranch	b	45.3991	-103.8263
+Little Missouri Bank Building	b	45.5504	-103.9749
+Oliver O. Stokes House	b	45.3968	-103.8333
+Thomas Ashcroft Ranch	b	45.6724	-103.2404
+Vessey School	b	45.9081	-103.1274

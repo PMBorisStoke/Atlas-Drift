@@ -1,0 +1,14 @@
+Kim Schools	d	37.247	-103.3534
+La Junta City Park	d	37.9774	-103.5439
+Rourke Ranch Historic District	d	37.5922	-103.6419
+San Juan Avenue Historic District	d	37.9832	-103.5455
+7-D School	b	37.3708	-103.5927
+Daniel Sciumbato Grocery Store	b	37.9866	-103.5533
+Dr. Frank Finney House	b	37.9823	-103.5473
+Eugene Rourke House	b	37.982	-103.548
+Lincoln School	b	37.9862	-103.5478
+Pleasant Valley School	b	37.1615	-103.8508
+U.S. Post Office	b	37.985	-103.5434
+United Methodist Church of La Junta	b	37.9826	-103.5454
+White School	b	37.2062	-103.4092
+Wilson A. Hart House	b	37.9807	-103.5419

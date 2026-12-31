@@ -1,0 +1,134 @@
+Marland Mansion	B	36.7171	-97.0606
+One-hundred-and-one Ranch	D	36.6137	-97.1443
+Chilocco Indian Agricultural School	d	36.9869	-97.0603
+Downtown Ponca City Historic District	d	36.7041	-97.0829
+Enid Cemetery and Calvary Catholic Cemetery	d	36.4221	-97.8805
+Enid Downtown Historic District	d	36.3993	-97.8797
+Enid Terminal Grain Elevators Historic District	d	36.4172	-97.8623
+Kenwood Historic District	d	36.4009	-97.8835
+Lake Ponca Duck Pond Historic District	d	36.7195	-97.0288
+Newkirk Central Business District	d	36.9006	-97.0535
+Perry Courthouse Square Historic District	d	36.2867	-97.2867
+Perry Lake Park	d	36.267	-97.3183
+Waverley Historic District	d	36.3974	-97.8944
+Wentz Camp	d	36.739	-97.0262
+101 Rodeo Arena	b	36.7379	-97.0926
+Alcorn-Pickrel House	b	36.7047	-97.0725
+Angie Debo House	b	36.1551	-97.6234
+Attucks Community Center	b	36.6931	-97.0694
+Babe's Package Store	b	36.3946	-97.8752
+Bank of Hunter	b	36.564	-97.6613
+Bennie L. Aupperle Dairy Barn	b	36.9228	-97.0301
+Big V Ranch House	b	36.6193	-97.1755
+Blackwell Armory	b	36.8112	-97.2914
+Blaine Stadium and Fieldhouse	t	36.7185	-97.0774
+Booker T. Washington School	b	36.3887	-97.8708
+Broadway Tower	b	36.3968	-97.8776
+Campus Fire Station	b	36.12	-97.0653
+Charlotte Marland House	b	36.7038	-97.0726
+Cherokee Terrace Apartments	b	36.3963	-97.8697
+Citizens Bank Building	b	36.1128	-97.0582
+Clay Hall	b	36.3956	-97.8475
+Clem and Cliff Filling Station	b	36.7016	-97.0804
+Cottonwood Community Center	b	36.1452	-97.1583
+Covington Jail	b	36.306	-97.5922
+Daniel J. Donahoe House	b	36.7012	-97.0762
+Darr School of Aeronautics Hangar No. 3	b	36.7362	-97.0976
+Dayton School	b	36.6123	-97.4983
+Deer Creek General Merchandise Store	b	36.8054	-97.5199
+Dr. William A.T. and Lillian Robertson House	b	36.7048	-97.0776
+Electric Park Pavilion	b	36.8017	-97.282
+Enid Armory	b	36.4	-97.8704
+Enid High School Observatory	b	36.3882	-97.8863
+Eugene S. Briggs Auditorium	b	36.396	-97.8431
+Farmers Co-op Elevator	t	36.1109	-97.9003
+Farmers and Merchants National Bank	b	36.109	-97.8988
+First Church of Christ, Scientist	b	36.7059	-97.0808
+First National Bank and Trust Company Building	b	36.2862	-97.2855
+First Presbyterian Church	b	36.704	-97.0657
+First Presbyterian Church of Tonkawa	b	36.6787	-97.3054
+Garfield County Courthouse	b	36.3971	-97.8793
+George and Margaret Miller House	b	36.6908	-97.0755
+Grant County Courthouse	b	36.8087	-97.7344
+H. H. Champlin House	b	36.3905	-97.8936
+H. L. Kaufman House	b	36.3956	-97.8992
+Hamilton Cross House	b	36.1118	-97.0765
+Harrison School	b	36.4096	-97.8808
+Hayes-Kennedy-Rivoli Theater Building	b	36.8034	-97.2827
+Henry C. Hatashita House	b	36.7144	-97.0664
+Hoke Building	b	36.1143	-97.0596
+Hoy, R. E., No. 1 Oil Well	s	36.3566	-97.5731
+Huston Elementary School	b	36.7867	-97.287
+Jackson School	b	36.3852	-97.8286
+James E. Berry House	b	36.1164	-97.0626
+James J. McGraw House	b	36.7071	-97.0802
+John and Helen Cleary House	b	36.7061	-97.0609
+John and Mary Fuksa Farm	b	36.1749	-97.8937
+Josephine Reifsnyder Lustron House	b	36.1222	-97.0824
+Kay County Courthouse	b	36.881	-97.0542
+Kimbrough Temple C.M.E. Church	b	36.6922	-97.0719
+Kimmell Barn	b	36.3619	-97.5394
+Lamerton House	b	36.3867	-97.895
+Larkin Hotel	b	36.8073	-97.2837
+Liberty Federal Savings and Loan Association Building	b	36.3964	-97.8832
+Long Branch Creek Bridge	t	36.2329	-97.1238
+Lytton Building-Masonic Hall	b	36.112	-97.0583
+Magruder Plots	s	36.1171	-97.0878
+Mahoney House and Garage	b	36.6814	-97.3095
+Marland Estate, Inc. Gatehouse	b	36.7139	-97.0671
+Marland-Paris House	b	36.7031	-97.0716
+Marshall Hall	b	36.2351	-97.5041
+McCristy, Knox Mansion	b	36.3964	-97.8948
+Meade and Eudora Gill House	b	36.7077	-97.0827
+Medford Bathhouse and Swimming Pool	t	36.8068	-97.7393
+Methodist Church of Marshall	b	36.1546	-97.6232
+Morrison Baptist Church	b	36.2986	-97.0078
+Mulhall United Methodist Church	b	36.0635	-97.404
+Murphy House	b	36.1168	-97.0715
+Newkirk Water Purification Plant	b	36.8788	-97.0513
+Nickles Machine Shop	b	36.6985	-97.0845
+Noble County Courthouse	b	36.2867	-97.2866
+Northside Elementary School	b	36.8122	-97.2926
+Oklahoma A & M College Agronomy Barn and Seed House	b	36.1172	-97.0939
+Oklahoma A&M College Dairy Barn	b	36.1317	-97.0921
+Oklahoma State Bank Building	b	36.065	-97.4074
+Old Central, Oklahoma State University	b	36.1206	-97.0667
+Parkside Elementary School	b	36.8019	-97.2984
+Payne County Courthouse	b	36.1154	-97.0607
+Perry Armory	b	36.2871	-97.2994
+Pioneer Woman Statue	o	36.7101	-97.0657
+Pleasant Valley School	b	36.1007	-97.1046
+Ponca City Coca-Cola Bottling Company	b	36.6989	-97.0837
+Ponca City Milling Company Elevator	b	36.7026	-97.0849
+Ponca City Municipal Airport Hangar	b	36.728	-97.1017
+Ponca City Power Plant	b	36.7195	-97.0859
+Poncan Theatre	b	36.7032	-97.0832
+Pond Creek Masonic Lodge #125	b	36.6715	-97.7995
+Pruett House	b	36.1201	-97.0764
+Public Library of Enid and Garfield County	b	36.2345	-97.5245
+Rein School	b	36.5653	-97.069
+Renfrow Building	b	36.5285	-97.445
+Renfrow House	b	36.5276	-97.4455
+Robert R. and Minnie L. Kisner House	b	36.232	-97.5334
+Rock Island Depot	b	36.3904	-97.8774
+Roosevelt Elementary School	b	36.7106	-97.0735
+Santa Fe Depot	b	36.7036	-97.0851
+Santa Fe Freight Depot	b	36.2414	-97.5255
+Schultz-Neal Stone Barn	b	36.2535	-97.0353
+Security National Bank	b	36.3964	-97.8803
+Selph Building	b	36.1143	-97.0595
+Sheets House	b	36.8856	-97.0699
+Soldani Mansion	b	36.7026	-97.0739
+St. John Baptist Church and Rectory	b	36.693	-97.0709
+Stillwater Santa Fe Depot	b	36.1129	-97.0549
+Sumner School	b	36.3183	-97.1229
+T. T. Eason Mansion	b	36.3964	-97.8943
+Temple Emanuel	b	36.71	-97.0693
+Tonkawa Armory	b	36.6904	-97.303
+Tonkawa Lodge No. 157 A.F. & A.M.	b	36.6791	-97.3081
+WBBZ Radio Station	b	36.7012	-97.0649
+Walker Building	b	36.1143	-97.0594
+Washington Elementary School	b	36.8008	-97.2926
+White Eagle Park	s	36.6107	-97.082
+William Frick House	b	36.1102	-97.0635
+Wolleson, Nicewander Building	b	36.2873	-97.2864

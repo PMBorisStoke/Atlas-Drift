@@ -1,0 +1,80 @@
+Alanson M. Kimball House	d	44.1528	-89.079
+Andrew Warren Historic District	d	44.9635	-89.6242
+Clark Street-Main Street Historic District	d	44.5211	-89.573
+East Hill Residential Historic District	d	44.9644	-89.6189
+Highland Park Historic District	d	44.9653	-89.6121
+J. & C. Wipf Mills	d	44.5099	-89.1308
+Lake Street Historic District	d	44.3555	-89.0826
+Main Street Historic District	d	44.3601	-89.0865
+Mathias Mitchell Public Square, Main Street Historic District	d	44.5235	-89.5848
+Rural on the Crystal Historic District	d	44.313	-89.1579
+Sisters of St. Joseph Complex	d	44.537	-89.5805
+Veterans Cottages Historic District	d	44.3391	-89.1443
+August G. and Theresa Green House	b	44.5255	-89.5774
+Benjamin Single House	b	44.9604	-89.6963
+Browne Law Office	b	44.3575	-89.0835
+C. B. Bird House	b	44.9639	-89.6243
+C. F. Dunbar House	b	44.9646	-89.6156
+C. H. Wegner House	b	44.9623	-89.6174
+Charles L. and Dorothy Manson House	b	44.9667	-89.6113
+Christina Kuhl House	b	44.5237	-89.5782
+Commandant's Residence Home	b	44.3382	-89.1453
+Crescent Roller Mills	b	44.3561	-89.0745
+Cyrus C. Yawkey House	b	44.9637	-89.6259
+D. C. Everest House	b	44.965	-89.6127
+Danes Hall	b	44.3599	-89.0845
+David McMillan House	b	44.5182	-89.5751
+Duey and Julia Wright House	b	44.9491	-89.6231
+E.K. Schuetz House	b	44.9633	-89.6156
+Edgar Village Hall	b	44.9222	-89.9647
+Elizabeth Daly House	b	44.3933	-89.8185
+Ely Wright House	b	44.964	-89.6231
+First Universalist Church	b	44.9624	-89.625
+Folding Furniture Works Building	b	44.5256	-89.5871
+Fox Theater	b	44.5237	-89.5833
+Fricke, Menzner House	b	44.9337	-89.853
+Granville D. Jones House	b	44.9618	-89.6171
+Halfway House	b	44.3122	-89.1563
+Hansen, Jens, Wagon and Carriage Shop	b	44.3582	-89.0841
+Hardware Mutual Insurance Companies Building	b	44.522	-89.582
+Henry Miller House	b	44.9446	-89.6207
+Henry and Elizabeth Delong House	b	44.3596	-89.0935
+Hiram C. Stewart House	b	44.9619	-89.6241
+Hotel Wausau	b	44.9605	-89.6283
+Hotel Whiting	b	44.5221	-89.5825
+J. H. Morgan House	b	44.4558	-89.5284
+J. L. Jensen House	b	44.5191	-89.5807
+John Gilbert Rosholt House	b	44.6324	-89.3097
+Joseph Dessert Library	b	44.7919	-89.701
+Karl Mathie House	b	44.7925	-89.6976
+L. A. Pomeroy House	b	44.4503	-89.2868
+Louis Marchetti House	b	44.9622	-89.6293
+Marathon County Fairgrounds	t	44.9565	-89.6498
+Marathon Shoe Company East Side Plant	b	44.9681	-89.6293
+Matt and Lena Jensen House	b	44.3594	-89.0932
+Mead Bank	b	44.3584	-89.0834
+Mumbrue, Penney House	b	44.3566	-89.0853
+Nels and Nellie Johnson House	b	44.3878	-89.8346
+Nelson Hall	b	44.5259	-89.5679
+New Hope Norwegian Evangelical Lutheran Church and Cemetery	b	44.5141	-89.2645
+Old Hospital	b	44.3355	-89.147
+Old Plover Methodist Church	b	44.4568	-89.541
+Peter and Jessie Olfson House	b	44.3619	-89.0911
+Pipe School	b	44.4092	-89.2335
+Rising Star Flouring Mill	b	44.494	-89.3109
+Rothschild Pavilion	b	44.8987	-89.6165
+Schofield School	b	44.9128	-89.6124
+Severance, Pipe Farmstead	b	44.4107	-89.2319
+Shearer-Cristy House	b	44.3528	-89.0814
+Stevens Point State Normal School	b	44.5243	-89.5688
+Temple Beth Israel	b	44.5204	-89.5832
+Tigerton Village Hall and Engine House	b	44.7402	-89.0624
+Veterans Home Chapel	b	44.3372	-89.1432
+Wakeley's Tavern	b	44.2996	-89.8908
+Wakely Road Bridge	t	44.3	-89.8886
+Waupaca Free Public Library	b	44.3552	-89.0849
+Waupaca Post Office	b	44.355	-89.0853
+Wausau Club	b	44.9612	-89.6272
+Waushara County Courthouse, Waushara County Sheriff's Residence and Jail	b	44.0736	-89.29
+Wood County Courthouse	b	44.3924	-89.8213
+Zion Lutheran Church	b	44.9624	-89.6228

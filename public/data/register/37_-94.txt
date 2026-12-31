@@ -1,0 +1,90 @@
+Campbell Avenue Historic District	d	37.2084	-93.294
+Campbell Avenue Historic District	d	37.2095	-93.2943
+Caplinger Mills Historic District	d	37.7976	-93.806
+Christian and Rosina Gerber Farmstead	d	37.9292	-93.4628
+Commercial Street Historic District	d	37.23	-93.2892
+Hosmer Dairy Farm Historic District	d	37.3591	-93.0279
+McDaniel South Patton Commercial Historic District	d	37.2097	-93.2934
+Mid-Town Historic District	d	37.2238	-93.2859
+Mid-town Historic District	d	37.2239	-93.2903
+Ozark Courthouse Square Historic District	d	37.0226	-93.2056
+Roberts Farmstead	d	37.192	-93.1963
+Rock Fountain Court Historic District	d	37.2086	-93.3246
+Smallin Cave Historic District	d	37.0511	-93.1889
+South Avenue Commercial Historic District	d	37.2065	-93.292
+Springfield Public Square Historic District	d	37.2127	-93.2932
+Springfield Public Square Historic District	d	37.2112	-93.2932
+Springfield Warehouse and Industrial Historic District	d	37.2117	-93.2927
+Walnut Street Commercial Historic District	d	37.2074	-93.2909
+Walnut Street Historic District	d	37.2073	-93.2658
+Walnut Street Historic District	d	37.2086	-93.2843
+Walnut Street Historic District	d	37.2054	-93.2775
+West Walnut Street Commercial Historic District	d	37.2092	-93.2945
+Woods, Evertz Stove Company Historic District	d	37.2152	-93.2907
+Abou Ben Adhem Shrine Mosque	b	37.2095	-93.2864
+Ambassador Apartments	b	37.2054	-93.2751
+Bailey School	b	37.2176	-93.295
+Bentley House	b	37.2225	-93.2853
+Benton Avenue AME Church	b	37.2172	-93.2874
+Berry Cemetery	s	37.324	-93.6002
+Beverly Apartments	b	37.2042	-93.2873
+Boegel and Hine Flour Mill, Wommack Mill	b	37.3832	-93.1505
+Bolivar Public Library	b	37.6133	-93.4104
+Camp Manor Apartments	b	37.2051	-93.2894
+College Apartments	b	37.2086	-93.2891
+D.M. Oberman Manufacturing Co. Building	b	37.2161	-93.2921
+Day House	b	37.2035	-93.2921
+Dilday Mill	b	37.3254	-93.7806
+E.M. Wilhoit Building	b	37.208	-93.2905
+Edward M. and Della C. Wilhoit House	b	37.2	-93.2687
+Elijah Teague Anderson House	b	37.123	-93.4791
+Fallin Brothers Building	b	37.2101	-93.2968
+Fallin Garage	b	37.2099	-93.2954
+Finkbiner Building	b	37.212	-93.2964
+First National Bank	b	37.6142	-93.4116
+Franklin Springfield Motor Co. Building	b	37.2111	-93.2907
+George Dimmitt Memorial Hospital	b	37.7943	-93.5758
+Gillioz Theater	b	37.2095	-93.2904
+Gilmore Barn	b	37.3235	-93.5122
+Gottfried Furniture Company Building	b	37.2124	-93.2922
+Greene County Courthouse	b	37.218	-93.2916
+Greenfield Opera House Building	b	37.4148	-93.8411
+Heer's Department Store	b	37.2092	-93.293
+Heercleff	b	37.0979	-93.2995
+Henry Schneider Building	b	37.2106	-93.2974
+Holland Building	b	37.2091	-93.2914
+Hotel Sansone	b	37.2088	-93.2905
+J.E. King Manufacturing Company	b	37.2021	-93.2993
+Jefferson Street Footbridge	t	37.2329	-93.2892
+John Siddle Williams House	b	37.9425	-93.3196
+Keet-McElhany House	b	37.2068	-93.2891
+Landers Theater	b	37.2074	-93.2909
+Lawrence County Courthouse	b	37.1035	-93.8184
+Lincoln School	b	37.2167	-93.2815
+Marquette Hotel	b	37.2069	-93.2895
+Marx, Hurlburt Building	b	37.2111	-93.2907
+McDaniel Building	b	37.2088	-93.2905
+Nathan Boone House	b	37.3467	-93.5767
+Netter, Ullman Building	b	37.2112	-93.2877
+North Ward School	t	37.618	-93.414
+Old Calabosse	b	37.2084	-93.2946
+Palace Hotel	b	37.2112	-93.2957
+Pearl Apartments and Windsor Apartments	b	37.202	-93.2895
+Producers Ice and Manufacturing Company	b	37.2305	-93.2961
+Producers Produce Company Plant	b	37.2149	-93.2979
+Pythian Home of Missouri	b	37.2232	-93.269
+Rail Haven Motel	b	37.2107	-93.2625
+Robert B. and Vitae A. Kite Apartment Building	b	37.2024	-93.293
+Route 66 Steak 'n Shake	b	37.2114	-93.2757
+Springfield Furniture Company	b	37.2164	-93.2767
+Springfield Grocer Company Warehouse	b	37.2127	-93.2936
+Springfield National Cemetery	s	37.1722	-93.2655
+Springfield Seed Co. Office and Warehouse	b	37.2123	-93.297
+St. John's Mercy Hospital Building	b	37.2214	-93.2971
+St. Paul Block	b	37.2088	-93.2927
+Stockton Community Building	b	37.7001	-93.7964
+Stone Chapel	b	37.2178	-93.287
+U.S. Customhouse and Post Office	b	37.216	-93.2921
+Washington Hotel	b	37.4156	-93.8403
+Wilshire Apartments	b	37.2049	-93.2898
+Wise Feed Company Building	b	37.2057	-93.293

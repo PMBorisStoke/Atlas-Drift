@@ -1,0 +1,24 @@
+Cape Hatteras Light Station	D	35.2549	-75.5206
+Bodie Island Lifesaving/Coast Guard Station	d	35.8369	-75.5587
+Nags Head Beach Cottages Historic District	d	35.9681	-75.5929
+Ocracoke Historic District	d	35.1161	-75.9834
+Adam Dough Etheridge House	b	35.9285	-75.6883
+Bodie Island Lighthouse	t	35.8206	-75.5632
+Chicamacomico Life Saving Station	b	35.5953	-75.4647
+Ellsworth and Lovie Ballance House	b	35.2227	-75.6866
+First Colony Inn	b	35.9185	-75.6032
+Fort Raleigh National Historic Site	s	35.939	-75.71
+George Washington Creef House	b	35.9082	-75.6712
+Hatteras Weather Bureau Station	b	35.2203	-75.6903
+Herbert and Ann Creef House	b	35.9094	-75.672
+John T. Daniels House	b	35.907	-75.6829
+Mattie Midgett Store and House	b	35.9566	-75.6239
+Ocracoke Light Station	b	35.1089	-75.9861
+Oregon Inlet Station	b	35.7687	-75.5239
+Rasmus Midgett House	b	35.5453	-75.4715
+Salvo Post Office	b	35.5401	-75.4737
+Sam's Diner	b	35.9962	-75.6469
+Sea Foam Motel	b	35.9104	-75.5961
+Thedore S. Meekins House	b	35.9089	-75.6724
+U-701 (submarine) shipwreck and remains	s	35.2396	-75.1124
+U-85 (submarine) shipwreck and remains	s	35.913	-75.2875

@@ -1,0 +1,6 @@
+Chilkoot Trail	D	59.6175	-135.3073
+Noow Hit Tribal House	B	59.2285	-135.4406
+Skagway Historic District and White Pass	D	59.6235	-135.1404
+Klondike Goldrush National Historical Park	d	59.6219	-135.2426
+Charlie Anway Cabin	b	59.2412	-135.4789
+Government Indian School	b	59.2376	-135.4425

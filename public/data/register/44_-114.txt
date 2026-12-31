@@ -1,0 +1,3 @@
+Lemhi Pass	S	44.9757	-113.4501
+Charcoal Kilns	t	44.311	-113.1797
+Lemhi Boarding School Girls Dormitory	b	44.8619	-113.6308

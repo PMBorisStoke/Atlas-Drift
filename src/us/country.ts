@@ -22,6 +22,9 @@ import { KERB, M, N, plane, type Piece, type Roofs, type Sheet } from "./piece";
 import * as skin from "./skin";
 import { Signals } from "./signals";
 import { Glow, type Shine } from "./glow";
+import type { Lawn } from "../world/turf";
+
+const inside = (l: ArrayLike<number>, x: number, z: number): boolean => { let c = false; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) if (l[i + 1] > z !== l[j + 1] > z && x < ((l[j] - l[i]) * (z - l[i + 1])) / (l[j + 1] - l[i + 1]) + l[i]) c = !c; return c; };
 
 const EARTH = 40075016.685578488, Z = 16, COUNT = 2 ** Z;
 const PHONE = matchMedia("(pointer: coarse)").matches;
@@ -441,6 +444,7 @@ export class Country implements Ground {
 
   // --- Standing on it ---------------------------------------------------------------------------------------------
   private floor(p: Piece, x: number, z: number): number {
+    if (p.pool) { const n = Math.sqrt(p.cover.length / 4), o = (Math.max(0, Math.min(n - 1, Math.floor((z / p.size) * n))) * n + Math.max(0, Math.min(n - 1, Math.floor((x / p.size) * n)))) * 4; if (p.cover[o] > 120 && p.cover[o + 3] > 120) return p.pool[Math.max(0, Math.min(N, Math.round((z / p.size) * N))) * (N + 1) + Math.max(0, Math.min(N, Math.round((x / p.size) * N)))]; }
     const y = plane((i, j) => p.h[Math.max(0, Math.min(N, j)) * (N + 1) + Math.max(0, Math.min(N, i))], (x / p.size) * N, (z / p.size) * N);
     const u = Math.max(0, Math.min(M - 0.001, (x / p.size) * M)), v = Math.max(0, Math.min(M - 0.001, (z / p.size) * M)), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * (M + 1) + i;
     const f = (p.edge[k] * (1 - a) + p.edge[k + 1] * a) * (1 - b) + (p.edge[k + M + 1] * (1 - a) + p.edge[k + M + 2] * a) * b;
@@ -448,6 +452,18 @@ export class Country implements Ground {
   }
   /** The height underfoot for something that is not the visitor, or null where nothing is built yet. */
   level(x: number, z: number, from = 1e6): number | null { if (!this.at(x, z)) return null; const keep = this.last, y = this.heightAt(x, z, from); this.last = keep; return y; }
+  /** The grass at a point: short in towns and along streets, longer in open country. */
+  lawn(x: number, z: number): Lawn | null | undefined {
+    const s = this.at(x, z), p = s?.p; if (!s || !p) return undefined;
+    if (this.under(x, z, -1e6) !== "grass") return null;
+    const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k; if (s.houses?.over(px, pz)) return null;
+    const y = this.floor(p, px, pz), dx = (this.floor(p, px + 0.4, pz) - y) / 0.4, dz = (this.floor(p, px, pz + 0.4) - y) / 0.4; if (Math.abs(dx) + Math.abs(dz) > 1.1) return null;
+    const e = p.edge[Math.min(M, Math.floor((pz / p.size) * M)) * (M + 1) + Math.min(M, Math.floor((px / p.size) * M))]; if (e >= 0 && e < 0.5) return null;
+    const n = Math.sqrt(p.tint.length / 4), u = Math.min(n - 1.001, (px / p.size) * (n - 2) + 0.5), v = Math.min(n - 1.001, (pz / p.size) * (n - 2) + 0.5), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
+    const c = [0, 1, 2].map((k) => { const t = (i: number, j: number) => p.tint[(j * n + i) * 4 + k]; return ((((t(i, j) * (1 - a) + t(i + 1, j) * a) * (1 - b) + (t(i, j + 1) * (1 - a) + t(i + 1, j + 1) * a) * b) / 255) ** 2.2) * 1.12 * [1.2, 1.34, 0.84][k]; });
+    const l = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) * 0.14, wild = Math.sin(x * 0.11 + z * 0.05) + Math.sin(z * 0.13 - x * 0.04);
+    return { y, dx, dz, r: c[0] * 0.86 + l, g: c[1] * 0.86 + l, b: c[2] * 0.86 + l, tall: p.parts.length > 40 || (e >= 0 && e < 9) ? 0.07 : 0.17 + 0.05 * wild };
+  }
   /** Open paving away from cars and walls. */
   paved(x: number, z: number): boolean {
     const s = this.at(x, z), p = s?.p; if (!s || !p) return false;
@@ -469,6 +485,8 @@ export class Country implements Ground {
       const h = d.y[i - 1] + (d.y[i] - d.y[i - 1]) * q;
       if (h > y && h < from + 1.4) y = h;
     }
+    // Terraces and grand stairs reach across the edges of a square.
+    for (const o of this.spots.values()) if (o.p?.levels.length) { const u = (x - o.ox) / o.k, v = (z - o.oz) / o.k; for (const l of o.p.levels) { const h = l.a + l.b * u + l.c * v; if (h > y && h < from + 1.4 && inside(l.ring, u, v)) y = h; } }
     return (this.last = y);
   }
   private last = 0;

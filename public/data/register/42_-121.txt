@@ -1,0 +1,10 @@
+Alger Theatre	b	42.189	-120.3462
+Bailey and Massingill Store	b	42.1897	-120.3446
+Governor Earl W. Snell Aircraft Crash Site	s	42.0707	-120.7788
+Heryford Brothers Building	b	42.1896	-120.3457
+John N. and Cornelia Watson House	b	42.1896	-120.3485
+Lake County Round Sale Barn	b	42.1953	-120.3612
+Mitchell Recreation Area	s	42.4314	-120.8592
+Nevada-California-Oregon Railway Passenger Station	b	42.1893	-120.3556
+Post and King Saloon	b	42.1907	-120.3451
+William P. Heryford House	b	42.1884	-120.3462

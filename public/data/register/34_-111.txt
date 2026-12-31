@@ -1,0 +1,32 @@
+Snowflake Townsite Historic District	d	34.5101	-110.0792
+South Central Avenue Commercial Historic District	d	34.8996	-110.158
+A.Z. Palmer House	b	34.4652	-110.0898
+Abner Ellsworth House	b	34.2522	-110.034
+Aquilla Standifird House	b	34.4606	-110.0916
+Arizona Rancho	b	34.8996	-110.1615
+Cedar Canyon Bridge	t	34.0588	-110.2099
+Chevelon Creek Bridge	t	34.9233	-110.5292
+Corduroy Creek Bridge	t	34.1067	-110.1535
+Deer Springs Lookout Complex	t	34.3066	-110.4209
+Holbrook Bridge	t	34.8977	-110.1626
+Holbrook Bridge	t	34.8849	-110.1105
+Jack's Canyon Bridge	t	34.9754	-110.6538
+James M. Flake House	b	34.5109	-110.076
+Jesse N. Smith House	b	34.5081	-110.081
+John A. Freeman House	b	34.5108	-110.0793
+John R. Hulet House	b	34.5096	-110.0825
+Jordan Palmer House	b	34.4633	-110.091
+Lower Cibecue Lutheran Mission	b	34.0205	-110.4819
+Navajo County Courthouse	b	34.9034	-110.1573
+Norman Brimhall House	b	34.4616	-110.0916
+Perkins Store	b	34.0962	-110.9612
+Pinedale Elementary School	b	34.3045	-110.2378
+Pinedale Ranger Station	b	34.0621	-110.2491
+Pleasant Valley Ranger Station	b	34.1149	-110.9414
+Shumway School	b	34.4065	-110.0732
+Sidney Sapp House	b	34.8995	-110.1681
+Snowflake Stake Academy Building	b	34.5075	-110.0828
+St. Joseph Bridge	t	34.9411	-110.3238
+Stinson-Flake House	b	34.5109	-110.0776
+Wigwam Village #6	b	34.9023	-110.1689
+Woodruff Bridge	t	34.7395	-110.0373

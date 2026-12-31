@@ -1,0 +1,18 @@
+Central Aguirre Historic District	d	17.9613	-66.2279
+Casa Cautino	b	17.9885	-66.1131
+Casa Ricardo Ruiz Mari	b	17.9812	-66.6222
+Dr. Martin G. Brumbaugh Graded School	b	17.9703	-66.4044
+Edificio Empresas Ferre	b	17.9809	-66.6196
+Edificio Municipal de la Playa de Ponce	b	17.9811	-66.6208
+Eleuterio Derkes Grammar School	b	17.9844	-66.1126
+Faro de Guanica	t	17.954	-66.9028
+Faro de Punta de las Figuras	t	17.9576	-66.0475
+Faro de la Isla de Caja de Muertos	t	17.8931	-66.5212
+Faro del Puerto de Ponce	t	17.9515	-66.6351
+Iglesia Cristiana	b	17.9659	-66.4046
+Iglesia Parroquial de San Antonio de Padua de Guayama	b	17.9852	-66.1129
+Ingenio Azucarero Vives	s	17.9798	-66.117
+James Garfield Graded School	b	17.973	-66.9085
+Mc Cabe Memorial Church	b	17.9848	-66.6203
+Puente Rio Portugues	t	17.9934	-66.6153
+US Custom House	b	17.9824	-66.6199

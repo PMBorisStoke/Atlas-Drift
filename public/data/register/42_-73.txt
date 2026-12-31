@@ -1,0 +1,651 @@
+Edward Bellamy House	B	42.1561	-72.5839
+Emily Dickinson House	B	42.3763	-72.5143
+Harrisville Historic District	D	42.9503	-72.0978
+Naulakha	B	42.898	-72.5639
+Springfield Armory National Historic Site	D	42.1079	-72.5815
+Wells-Thorn House	B	42.5533	-72.6088
+Western Railroad Stone Arch Bridges and Chester Factory Village Depot	D	42.2977	-72.9993
+William Cullen Bryant Homestead	B	42.4719	-72.935
+Academy Historic District	d	42.1244	-72.4309
+Agawam Center Historic District	d	42.0683	-72.6187
+Alvah Stone Mill	d	42.5377	-72.5376
+American Optical Company Historic District	d	42.0732	-72.022
+Ames Hill/Crescent Hill District	d	42.0957	-72.576
+Amherst Central Business District	d	42.3765	-72.5179
+Amherst Central Business District	d	42.3756	-72.5196
+Apremont Triangle Historic District	d	42.1055	-72.5887
+Ashfield Plain Historic District	d	42.5269	-72.7919
+Bacon, Morse Historic District	d	42.037	-72.0121
+Baldwinville Village Historic District	d	42.606	-72.0766
+Barre Common District	d	42.4222	-72.1054
+Beaver Mills	d	42.9322	-72.2738
+Beech Hill Summer Home District	d	42.9256	-72.0863
+Belchertown Center Historic District	d	42.2765	-72.4011
+Belchertown State School	d	42.2739	-72.422
+Belle and Franklin Streets Historic District	d	42.113	-72.5913
+Bradstreet Historic District	d	42.4063	-72.5981
+Brattleboro Downtown Historic District	d	42.8527	-72.5573
+Brattleboro Downtown Historic District	d	42.8541	-72.5597
+Brimfield Center Historic District	d	42.1221	-72.2011
+Brookfield Common Historic District	d	42.2152	-72.1028
+Cabotville Common Historic District	d	42.1447	-72.6111
+Canal Street, Clark Street Neighborhood Historic District	d	42.8491	-72.5591
+Central Churchill Historic District	d	42.2011	-72.6152
+Central Mills Historic District	d	42.0771	-72.0312
+Charlemont Village Historic District	d	42.6284	-72.8716
+Chesham Village District	d	42.9356	-72.1446
+Chester Center Historic District	d	42.291	-72.9255
+Chester Factory Village Historic District	d	42.2831	-72.9831
+Chesterfield Center Historic District	d	42.3951	-72.8498
+Church Street Historic District	d	42.2673	-72.232
+Clarke School for the Deaf Historic District	d	42.3235	-72.6403
+Colrain Center Historic District	d	42.6728	-72.6969
+Conway Center Historic District	d	42.5088	-72.6973
+Court Square Historic District	d	42.1007	-72.589
+Crows Nest	d	42.9125	-72.8839
+Cushman Village Historic District	d	42.4161	-72.5086
+Dana Common Historic and Archaeological District	d	42.4224	-72.2259
+Deerfield Valley Agricultural Society Fairgrounds	d	42.6298	-72.8676
+Dickinson Estate Historic District	d	42.8941	-72.5652
+Dickinson Historic District	d	42.3765	-72.5157
+Downtown Springfield Railroad District	d	42.1086	-72.5898
+Dublin Lake Historic District	d	42.9065	-72.056
+Dublin Village Historic District	d	42.9117	-72.0817
+Dwight Manufacturing Company Housing District	d	42.1468	-72.6118
+East Hawley Center Historic District	d	42.5639	-72.8776
+East Leverett Historic District	d	42.4409	-72.4811
+East Main, High Street Historic District	d	42.5889	-72.5971
+East Village Historic District	d	42.3772	-72.5006
+Elm Hill Farm Historic District	d	42.2235	-72.0887
+Elm Street Historic District	d	42.362	-72.6148
+Enfield Shakers Historic District	d	42.0133	-72.5157
+Essex Street Historic District	d	42.2054	-72.6143
+Farr Alpaca Company Mills #1 and #3 Historic District	d	42.2019	-72.6089
+Federal Square Historic District	d	42.1099	-72.5769
+Fitzwilliam Common Historic District	d	42.7795	-72.1453
+Forest Park Heights Historic District	d	42.0855	-72.5709
+Fort Hill Historic District	d	42.3124	-72.6334
+Forty Acres and Its Skirts Historic District	d	42.3689	-72.5843
+Franklin County Fairgrounds	d	42.5803	-72.6127
+Gilbertville Historic District	d	42.3088	-72.2086
+Gill Center Historic District	d	42.6396	-72.5049
+Glover Street Historic District	d	42.0743	-72.0466
+Granville Center Historic District	d	42.0671	-72.8748
+Granville Village Historic District	d	42.0652	-72.8631
+Hadley Center Historic District	d	42.3419	-72.5886
+Hadley Falls Company Housing District	d	42.2084	-72.5829
+Hamilton Woolen Company Historic District	d	42.0821	-72.044
+Hampden Park Historic District	d	42.2087	-72.6083
+Hardwick Village Historic District	d	42.3498	-72.1979
+Harrisville Rural District	d	42.9297	-72.0817
+Hastings Hill Historic District	d	42.0108	-72.6768
+Hatfield Center Historic District	d	42.3626	-72.6052
+Haydenville Historic District	d	42.3766	-72.7021
+Heath Center Historic District	d	42.6735	-72.8214
+High, School Streets Historic District	d	42.0783	-72.0453
+Hill Cemetery and Parson Hubbard House Historic District	d	42.5985	-72.6878
+Hilltop Farm	d	42.0244	-72.6163
+Hockanum Rural Historic District	d	42.3004	-72.5945
+Homestead-Horton Neighborhood Historic District	d	42.8467	-72.5621
+Hubbardston Town Common Historic District	d	42.475	-72.0058
+Huntington Village Historic District	d	42.2354	-72.8787
+Jaffrey Center Historic District	d	42.828	-72.054
+Kensington Park Historic District	d	42.3827	-72.2667
+Leverett Center Historic District	d	42.4639	-72.5057
+Lincoln, Sunset Historic District	d	42.3768	-72.525
+Lockville Historic District	d	42.2173	-72.7309
+Longmeadow Historic District	d	42.0496	-72.5822
+Longmeadow Street, North Historic District	d	42.0647	-72.5799
+Ludlow Center Historic District	d	42.1922	-72.4585
+Ludlow Village Historic District	d	42.1567	-72.4795
+Main Street Historic District	d	42.5875	-72.6001
+Main Street Historic District	d	42.2705	-72.6725
+Maple Street Historic District	d	42.0741	-72.0285
+Maple-Union Corners	d	42.1016	-72.5819
+McKnight District	d	42.1146	-72.5704
+McKnight District	d	42.1154	-72.5693
+Memorial Square District	d	42.1105	-72.6026
+Mill, Prospect Street Historic District	d	42.3754	-72.611
+Millers Falls Village Historic District	d	42.5782	-72.4942
+Monson Center Historic District	d	42.0977	-72.3135
+Monson Developmental Center	d	42.1454	-72.3331
+Montague Center Historic District	d	42.5348	-72.5333
+Moore's Corner Historic District	d	42.4946	-72.4729
+Nashawannuck Mills Historic District	d	42.2674	-72.6675
+Newfane Village Historic District	d	42.9884	-72.6573
+North Amherst Center Historic District	d	42.4096	-72.5309
+North Chester Historic District	d	42.3269	-72.9329
+North Hatfield Historic District	d	42.4094	-72.6221
+North High Street Historic District	d	42.2084	-72.6063
+North High Street Historic District	d	42.2059	-72.6088
+North High Street Historic District	d	42.2058	-72.6108
+North Leverett Historic District	d	42.5066	-72.496
+Northampton Downtown Historic District	d	42.319	-72.6327
+Northampton Downtown Historic District	d	42.3211	-72.6286
+Northampton State Hospital	d	42.3116	-72.6552
+Northampton Veterans Administration Hospital Historic District	d	42.3494	-72.6831
+Northfield Main Street Historic District	d	42.6975	-72.4544
+Oakham Center Historic District	d	42.3559	-72.0446
+Old Centre Historic District	d	42.6619	-72.0394
+Old Mill Site Historic District	d	42.3712	-72.5964
+Orange Center Historic District	d	42.5904	-72.3097
+Outing Park Historic District	d	42.0959	-72.5794
+Pelham Town Hall Historic District	d	42.3924	-72.4039
+Petersham Common Historic District	d	42.4909	-72.1846
+Phillipston Center Historic District	d	42.5515	-72.1346
+Pomeroy Terrace Historic District	d	42.3238	-72.6259
+Pottersville District	d	42.9298	-72.1424
+Powers Institute Historic District	d	42.6714	-72.5526
+Prospect, Gaylord Historic District	d	42.3763	-72.5226
+Putney Village Historic District	d	42.9788	-72.5252
+Quadrangle, Mattoon Historic District	d	42.1053	-72.5855
+Quadrangle-Mattoon Street Historic District	d	42.1067	-72.5861
+Riverside Village Historic District	d	42.6091	-72.5443
+Royalston Common Historic District	d	42.6778	-72.1874
+Russell Center Historic District	d	42.1899	-72.855
+Sacred Heart Church Historic District	d	42.0779	-72.0284
+Samuel Gilbert Smith Farmstead	d	42.8609	-72.5878
+Scott Farm Historic District	d	42.9109	-72.573
+Second Rindge Meetinghouse, Horsesheds and Cemetery	d	42.7499	-72.0097
+Shelburne Falls Historic District	d	42.6029	-72.7404
+Shelburne Falls Historic District	d	42.6076	-72.7345
+Shepherd and Damon Parsons Houses Historic District	d	42.3223	-72.626
+Silver Lake District	d	42.9521	-72.1361
+Smith Carriage Company District	d	42.1	-72.5843
+South Amherst Common Historic District	d	42.3412	-72.5035
+South Worthington Historic District	d	42.3446	-72.8922
+Southampton Center Historic District	d	42.224	-72.7325
+Springfield Street Historic District	d	42.1439	-72.6044
+Sturbridge Common Historic District	d	42.1081	-72.0782
+Sunderland Center Historic District	d	42.4674	-72.5775
+Templeton Common Historic District	d	42.5555	-72.0674
+Templeton Farm Colony	d	42.6013	-72.114
+Troy Village Historic District	d	42.8254	-72.1815
+Turner Falls Historic District	d	42.6068	-72.5576
+Twinehurst American Optical Company Neighborhood	d	42.0787	-72.032
+Upper Chapin Street Historic District	d	42.0727	-72.0371
+Upper Main Street Historic District	d	42.3881	-72.5984
+Upper Worthington Historic District	d	42.1129	-72.5811
+Upper Worthington Historic District	d	42.1137	-72.5818
+Ware Center Historic District	d	42.2619	-72.2755
+Ware Millyard Historic District	d	42.2602	-72.2377
+Wendell Town Common Historic District	d	42.5491	-72.397
+West Brattleboro Green Historic District	d	42.8528	-72.5999
+West Brookfield Center Historic District	d	42.2305	-72.1459
+West Brookfield Center Historic District	d	42.2356	-72.1408
+West Chesterfield Historic District	d	42.4034	-72.8759
+West Dover Village Historic District	d	42.9378	-72.8509
+West Granville Historic District	d	42.0782	-72.9392
+West Hatfield Historic District	d	42.372	-72.637
+Westfield Center Commercial Historic District	d	42.1227	-72.7505
+Westfield Center Historic District	d	42.1227	-72.7505
+Westside Historic District	d	42.3668	-72.5303
+Whately Center Historic District	d	42.439	-72.6363
+Whitingham Village Historic District	d	42.7913	-72.8795
+Wickaboag Valley Historic District	d	42.2647	-72.1579
+Williamsburg Center Historic District	d	42.3931	-72.7313
+Wilmington Village Historic District	d	42.8699	-72.8759
+Winchendon Village Historic District	d	42.6822	-72.0501
+Winchester Square Historic District	d	42.1109	-72.5619
+Windsor Court Historic District	d	42.0765	-72.0309
+Woodbridge Street Historic District	d	42.2638	-72.5724
+A. Kinney House	b	42.0791	-72.0363
+Abijah, Sr. Richardson Homestead	b	42.9131	-72.0012
+Academie Brochu	b	42.0796	-72.0375
+Acre (The)	b	42.9368	-72.0913
+Adams Apartment Building	b	42.0972	-72.5798
+Adams Farm	b	42.9281	-72.123
+Al's Diner	b	42.1918	-72.599
+Albert H. Wheeler House	b	42.0762	-72.0459
+Alden, Delahanty Block	b	42.0817	-72.0457
+Aldworth Manor	b	42.95	-72.1155
+Alexis Boyer House	b	42.0815	-72.0373
+Alpha M. Cheney House	b	42.0712	-72.0271
+Ames Manufacturing Company	b	42.1497	-72.6064
+Amherst West Cemetery	s	42.3794	-72.518
+Ammidown, Harding Farmhouse	b	42.0604	-72.0347
+Amory Ballroom	b	42.8928	-72.0977
+Amory House	b	42.894	-72.0996
+Amory, Appel Cottage	b	42.8934	-72.0946
+Amos Learned Farm	b	42.893	-72.0238
+Apartments Calhoun The	b	42.1162	-72.6033
+Apartments Verona The	b	42.115	-72.6021
+Appleton Farm	b	42.9073	-72.0228
+Appleton, Hannaford House	b	42.9105	-72.0066
+Arthur A. Smith Covered Bridge	t	42.6701	-72.7188
+Arthur D. and Emma J. Wyatt House	b	42.861	-72.5582
+Asa Morse Farm	b	42.9132	-72.0937
+Asbury United Methodist Church	b	42.8883	-72.4701
+Ashland Mill Tenement	b	42.0654	-72.0099
+Ashuelot Covered Bridge	t	42.7766	-72.4234
+Athol High School	b	42.5965	-72.2199
+Babb's Beach	b	42.0303	-72.7507
+Baird House	b	42.3502	-72.5188
+Ballou, Newbegin House	b	42.8942	-72.1435
+Bangs Block	b	42.1001	-72.5854
+Bardwell's Ferry Bridge	t	42.5557	-72.6777
+Baystate Corset Block	b	42.1058	-72.5914
+Beech Hill	b	42.911	-72.0662
+Beechwood	b	42.0773	-72.0379
+Benjamin Learned House	b	42.8961	-72.0598
+Benjamin Marshall House	b	42.9015	-72.024
+Benson's New Block and the Mohawk Chambers	b	42.5879	-72.6044
+Bernardston Congregational Unitarian Church	b	42.6706	-72.5496
+Bicycle Club Building	b	42.1052	-72.5916
+Bigelow-Hartford Carpet Mills	b	42.0008	-72.6029
+Bisbee Mill	b	42.3772	-72.8188
+Bissell Bridge	t	42.6325	-72.869
+Brattleboro Retreat	b	42.8665	-72.5728
+Bridge 19	t	42.9973	-72.6373
+Broad Brook Grange Hall	b	42.7937	-72.6245
+Broad Brook House	b	42.818	-72.5751
+Brookfield Cemetery	s	42.219	-72.1122
+Brooks House	b	42.8535	-72.5582
+Buckminster, Kingsbury Farm	b	42.977	-72.2099
+Building at 25, 27 River Street	b	42.0823	-72.0387
+Building at 29, 31 River Street	b	42.0824	-72.0388
+Building at 38, 42 Worcester Street	b	42.0797	-72.0293
+Building at 52 Main Street	b	42.0734	-72.0272
+Building at 8, 22 Graves Avenue	b	42.3219	-72.6285
+Burbach Block	b	42.1	-72.5853
+Burkeville Covered Bridge	t	42.4837	-72.7117
+Burpee Farm	b	42.8721	-72.0705
+Caledonia Building	b	42.2077	-72.607
+Calvin Coolidge House	b	42.3249	-72.6464
+Camp Atwater	b	42.2399	-72.0493
+Canal Street Schoolhouse	b	42.8504	-72.5577
+Capt. Charles Leonard House	b	42.0706	-72.6143
+Capt. Richard Strong House	b	42.9041	-72.0289
+Capt. Samuel Allison House	b	42.9128	-72.1187
+Capt. Thomas Morse Farm	b	42.9004	-72.1056
+Carleton Bridge	t	42.854	-72.274
+Carlton House Block	b	42.1038	-72.594
+Carreau Block	b	42.185	-72.611
+Catherine Fiske Seminary For Young Ladies	b	42.9272	-72.2774
+Center Cemetery	s	42.3945	-72.9429
+Center Cemetery	s	42.2372	-72.726
+Chamberlain, Bordeau House	b	42.0806	-72.0425
+Chapin Block	b	42.0801	-72.0352
+Chapin National Bank Building	b	42.1046	-72.5944
+Cheshire County Courthouse	b	42.9344	-72.2795
+Christ Church	b	42.8162	-72.5746
+City Hall	b	42.1488	-72.6141
+Clarke, Glover Farmhouse	b	42.0762	-72.0453
+Clay Memorial Library	b	42.816	-72.0247
+Cliff Cottage	b	42.0839	-72.0409
+Clovis Robert Block	b	42.1997	-72.6073
+Clymer House	b	42.9608	-72.1049
+Coleman Bridge	t	42.5324	-72.9929
+Colonial Block	b	42.1005	-72.586
+Colony House	b	42.9348	-72.2818
+Colony's Block	b	42.9342	-72.2771
+Comins, Wall House	b	42.0765	-72.034
+Conant Public Library	b	42.7721	-72.3838
+Congregational Church	b	42.0732	-72.0344
+Conkey-Stevens House	b	42.376	-72.5052
+Coombs Covered Bridge	t	42.8382	-72.3615
+Corban C. Farwell Homestead	b	42.943	-72.1336
+Corey Farm	b	42.8837	-72.0491
+Corse, Shippee House	b	42.9362	-72.8408
+Creamery Covered Bridge	t	42.8495	-72.5862
+Crossman Bridge	t	42.2104	-72.2455
+Cutler and Porter Block	b	42.1068	-72.5914
+Dani and Soldani Cabinet Makers and Wood Workers Factory	b	42.0908	-72.0224
+Deacon Abijah Richardson House	b	42.9117	-72.0006
+Deacon John Holbrook House	b	42.8553	-72.5633
+Dennison School House	b	42.0606	-72.0613
+Derby Shop, Goodnow Pail Factory, Holman & Merriman Machine Shop, L. A. Carpenter Machine Shop, Streeter Shop	b	42.7881	-72.4746
+Dinsmoor, Hale House	b	42.9277	-72.2774
+District No. 1 Schoolhouse	b	42.9612	-72.9834
+District No. 4 School	b	42.4878	-72.1286
+District No. 5 School	b	42.4851	-72.1329
+Dorsey, Jones House	b	42.3312	-72.6711
+Dover Town Hall	b	42.9439	-72.8019
+Dr. Daniel Adams House	b	42.9251	-72.2769
+Driscoll's Block	b	42.1041	-72.5922
+Dublin Town Hall	b	42.9056	-72.061
+Dunbar, Vinton House	b	42.0773	-72.0337
+E. B. Cummings House	b	42.0788	-72.037
+E. J. Bullock Block	b	42.7721	-72.9485
+E. M. Phillips House	b	42.0738	-72.0361
+E. Merritt Cole House	b	42.0768	-72.0352
+East Charlemont District School	b	42.6235	-72.7869
+East Jaffrey Historic District	s	42.8156	-72.0249
+East Putney Brook Stone Arch Bridge	t	42.986	-72.4686
+Edmund B. Hayes Hall	b	42.9529	-72.8208
+Elbridge G. Bemis House	b	42.9374	-72.1422
+Eli Morse Farm	b	42.8972	-72.0846
+Eli Morse Sawmill Foundations	s	42.8994	-72.0915
+Elias Brookings School	b	42.0991	-72.5665
+Elijah Burt House	b	42.0543	-72.5145
+Elliot Mansion	b	42.9258	-72.2775
+Elm Street Fire House	b	42.0743	-72.0344
+Estey Organ Company Factory	b	42.8475	-72.5673
+Estey Organ Company Factory	b	42.8483	-72.5653
+Ethel Apartment House	b	42.1101	-72.5987
+Eugene Tapin House	b	42.0561	-72.0371
+Evangelical Free Church	b	42.0821	-72.041
+Evans Court Apartment Building	b	42.0984	-72.5823
+Eveleth Farm	b	42.8723	-72.0729
+Far Horizons	b	42.8802	-72.0726
+Fasnacloich	b	42.9244	-72.1078
+Faulkner & Colony Woolen Mill	b	42.9321	-72.2868
+First Church of Christ, Congregational	b	42.1009	-72.5893
+First Congregational Church	b	42.2586	-72.5749
+First Congregational Church of Blandford	b	42.182	-72.9286
+First Congregational Church of East Longmeadow	b	42.0642	-72.5123
+Fisk Barn	b	42.894	-72.0278
+Fitzgerald's Stearns Square Block	b	42.1042	-72.5912
+Fobes-O'Donnell House	b	42.3672	-72.0689
+Foothill Farm	b	42.8966	-72.1039
+French Congregational Church	b	42.0994	-72.5872
+Friedrich Block	b	42.1979	-72.6094
+Frost Farm	b	42.8711	-72.0259
+Frost Farm	b	42.8736	-72.0353
+Fuller Block	b	42.1035	-72.5921
+Garden Theater Block	b	42.5875	-72.5998
+Gate Cemetery	s	42.3926	-72.8839
+Gay Farm	b	42.464	-72.1845
+George B. and Ruth D. Wells House	b	42.0624	-72.0499
+George Bemis House	b	42.9376	-72.1415
+George Cheever Farm	b	42.9555	-72.1205
+George H. Hartwell House	b	42.0777	-72.0352
+George Sumner House	b	42.0789	-72.0311
+Gilchrest	b	42.9302	-72.0206
+Glenchrest	b	42.9356	-72.0179
+Globe Village Fire House	b	42.0799	-72.0452
+Golden Rod Grange No. 114	b	42.8723	-72.2819
+Goodwin Memorial African Methodist Episcopal Zion Church	b	42.3709	-72.5225
+Goshen Town Hall	b	42.4393	-72.8003
+Gothic Cottage	b	42.0181	-72.6211
+Governor Hunt House	b	42.7758	-72.5155
+Grace United Methodist Church	b	42.9345	-72.2838
+Green River Covered Bridge	t	42.7755	-72.6673
+Green River Crib Dam	t	42.7758	-72.6674
+Grove Hill Mansion	b	42.3532	-72.699
+Guenther & Handel's Block	b	42.1008	-72.586
+Guilford Center Meetinghouse	b	42.792	-72.6251
+Gunn and Hubbard Blocks	b	42.1076	-72.5773
+H. C. Wells Double House	b	42.074	-72.0356
+H. M. Van Deusen Whip Company	b	42.1228	-72.7503
+H. Morse House	b	42.0764	-72.0467
+Hale Mills Owen Blocks	b	42.0991	-72.5845
+Hamilton Mill Brick House	b	42.0802	-72.0447
+Hamilton Mill, West Street Factory Housing	b	42.0797	-72.046
+Hamilton Millwright, Agent's House	b	42.0803	-72.044
+Hampden County Courthouse	b	42.1003	-72.5884
+Hampden County Training School	b	42.0443	-72.6735
+Hampden Savings Bank	b	42.1045	-72.5941
+Hancock Apartment Building	b	42.1068	-72.5685
+Haynes Hotel Waters Building	b	42.1023	-72.5902
+Henking Hotel and Cafe	b	42.1085	-72.5937
+Henry E. Durfee Farmhouse	b	42.0639	-72.0422
+Henry Strongman House	b	42.9053	-72.0313
+Hiberian Block	b	42.1061	-72.5901
+High Tops School	b	42.9626	-72.4873
+Holland, Towne House	b	42.5009	-72.1845
+Holyoke Canal System	t	42.2041	-72.6048
+Holyoke City Hall	b	42.2066	-72.6074
+Homestead Wilder The	b	42.6007	-72.778
+Hooker Apartments	b	42.1161	-72.6068
+House at 18 Walnut Street	b	42.0737	-72.0291
+House at 3 Dean Street	b	42.0757	-72.0278
+House at 34 Benefit Street	b	42.0755	-72.029
+House at 59, 63 Crystal Street	b	42.0749	-72.0274
+House at 64 Main Street	b	42.0733	-72.0275
+House at 70, 72 Main Street	b	42.0734	-72.0282
+House at 91 Coombs Street	b	42.0718	-72.0295
+Hubbardston Public Library	b	42.4751	-72.0072
+Indian Orchard Branch Library	b	42.1592	-72.5041
+Ireland Street Cemetery	s	42.3651	-72.8841
+Isaac Greenwood House	b	42.9079	-72.0447
+Ivanov-Rinov House	b	42.8997	-72.0422
+Ivernia Apartment Building	b	42.1023	-72.5726
+J. J. Oakes House	b	42.0777	-72.0384
+J. M. Cheney Rental House	b	42.0789	-72.0356
+Jabez Townsend House	b	42.9302	-72.0371
+Jacob Thompson House	b	42.1088	-72.3165
+Jaffrey Mills	b	42.8151	-72.023
+James Gleason Cottage	b	42.0793	-72.0431
+James Gowing Farm	b	42.8783	-72.0365
+Jedediah Foster Homesite	s	42.2328	-72.1284
+John Adams Homestead, Wellscroft	b	42.9486	-72.1496
+John Fuller House	b	42.0161	-72.6559
+John M. Wells House	b	42.0595	-72.0477
+John Perry Homestead	b	42.8794	-72.0046
+John Richardson Homestead	b	42.9168	-72.0012
+John and Ruth Rose House	b	42.0713	-72.9022
+Joseph Dewey House	b	42.1118	-72.7631
+Joseph Gowing Farm	b	42.8816	-72.0364
+Josiah Day House	b	42.107	-72.6183
+Joslin-Faulkner-Putnam House	b	42.9356	-72.2826
+Judson, Litchfield House	b	42.0763	-72.0497
+Julia Sanderson Theater	b	42.104	-72.5951
+Keene Unitarian Universalist Church	b	42.936	-72.2768
+Kendall Cottage	b	42.9461	-72.139
+Kennedy-Worthington Blocks	b	42.1042	-72.593
+Kenwyn Apartments	b	42.0874	-72.5627
+King's Field House	b	42.0072	-72.6445
+Knollwood	b	42.8932	-72.0591
+LaCroix, Mosher House	b	42.0728	-72.0333
+Laflin, Phelps Homestead	b	42.0546	-72.7653
+Landlord Fowler Tavern	b	42.1175	-72.7356
+Lattice Cottage	b	42.8922	-72.0934
+Laurel Hall	b	42.1101	-72.5987
+Lawrence Farm	b	42.845	-72.1859
+Learned Homestead	b	42.8948	-72.0597
+Leavitt-Hovey House	b	42.5881	-72.5991
+Lewis Grout House	b	42.8537	-72.6013
+Long Plain Cemetery	s	42.4509	-72.5252
+Lorenzo R. Stone House	b	42.0764	-72.0463
+Louis Cabot House	b	42.8906	-72.0359
+Lucy Stone Home Site	s	42.2571	-72.193
+Luke Richardson House	b	42.9098	-72.0118
+Maj. Joseph Griswold House	b	42.5901	-72.7912
+Maplewood Hotel	b	42.2037	-72.6116
+Markham House	b	42.9031	-72.0678
+Mary Anne Wales House	b	42.904	-72.0665
+Mary E. Wells School	b	42.0779	-72.0379
+Mason House	b	42.9019	-72.0654
+Mason, Watkins House	b	42.9867	-72.338
+Masonic Temple	b	42.1057	-72.5807
+McIntosh Building	b	42.1061	-72.5898
+McKenna Cottage	b	42.8956	-72.0577
+McKinney Building	b	42.1002	-72.5857
+Mechanic Street Cemetery	s	42.1234	-72.7444
+Medburyville Bridge	t	42.8711	-72.9195
+Memorial Town Hall	b	42.0976	-72.3128
+Micajah Martin Farm	b	42.8958	-72.0118
+Mills-Stebbins Villa	b	42.0911	-72.5777
+Milton-Bradley Company	b	42.1004	-72.5831
+Miss Florence Diner	b	42.3355	-72.6712
+Mohawk Trail	s	42.64	-72.9466
+Moore Farm and Twitchell Mill Site	b	42.8663	-72.034
+Morgan Block	b	42.1043	-72.5905
+Moseley School	b	42.1324	-72.7393
+Moses Greenwood House	b	42.9047	-72.042
+Moses, Jr. Eaton House	b	42.9349	-72.0197
+Mountain Rest	b	42.4607	-72.8389
+Mountain View Farm	b	42.8891	-72.067
+Mrs. R. Marcy House	b	42.0774	-72.0406
+Murdock School	b	42.6854	-72.0538
+Myrtle Street School	b	42.1585	-72.5066
+Napoleon LaRochelle Two-Family House	b	42.081	-72.0495
+Needham House	b	42.9289	-72.1523
+Nelson Schoolhouse	b	42.9892	-72.1278
+New Bay Diner Restaurant	b	42.1309	-72.5542
+New Hampshire Conservatory of Music and the Arts	b	42.7734	-72.3825
+New Salem Academy	b	42.4991	-72.3313
+New York, New Haven & Hartford Passenger Depot	b	42.077	-72.0328
+Newton Street School	b	42.5857	-72.6142
+No. 4 Schoolhouse	b	42.4455	-72.0844
+Noah Cooke House	b	42.9261	-72.3401
+North Brookfield Town House	b	42.2687	-72.0853
+North Cemetery	s	42.4676	-72.4985
+North Cemetery	s	42.423	-72.9466
+North Hadley Historic District	b	42.3882	-72.5788
+Northfield Center Cemetery	s	42.6949	-72.4606
+Notre Dame Catholic Church	b	42.078	-72.0365
+Octagon House	b	42.1216	-72.7548
+Odd Fellow's Hall	b	42.6039	-72.7393
+Old Indian Cemetery	s	42.239	-72.1454
+Old Patch Place	b	42.7856	-72.1919
+Old Tavern Farm	b	42.6223	-72.6354
+Old Town Hall	b	42.5925	-72.2176
+Oliver Wight House	b	42.1116	-72.0891
+Olmsted-Hixon-Albion Block	b	42.1044	-72.5939
+Orange Armory	b	42.5904	-72.3033
+Otis Company Mill No. 1	b	42.2586	-72.2384
+Our Mother of Sorrows Monastery and Retreat Center	b	42.119	-72.6329
+Palmer Memorial Hall	b	42.1565	-72.327
+Park Hill Meetinghouse	b	42.9754	-72.4562
+Parsons Studio and Casino	b	42.8856	-72.0515
+Patton Building	b	42.1037	-72.5941
+Patton and Loomis Block	b	42.1041	-72.5939
+Pequoig Hotel	b	42.5943	-72.231
+Persia Beal House	b	42.9446	-72.1051
+Pine Street School	b	42.7089	-72.4469
+Point Comfort	b	42.9359	-72.0843
+Polish National Home	b	42.1448	-72.6093
+Pond Road Chapel	b	42.747	-72.5115
+Porter-Phelps-Huntington House	b	42.3698	-72.587
+Prescott Town House	b	42.4992	-72.183
+Produce Exchange Building	b	42.1072	-72.5912
+Prospect Hill School	b	42.1276	-72.7462
+Prospect Park	s	42.2123	-72.606
+Pumpelly Studio	b	42.8991	-72.0698
+Purchase, Ferre House	b	42.0498	-72.6158
+Radding Building	b	42.1013	-72.5864
+Raubold House	b	42.945	-72.1035
+Republican Block	b	42.1023	-72.5898
+Rev. Samuel Gay House	b	42.479	-72.0148
+Rice Farm Road Bridge	t	42.9163	-72.613
+Richard Strong Cottage	b	42.9034	-72.0265
+Richmond Community Church	b	42.7546	-72.2709
+Richmond School House No. 6	b	42.7553	-72.2737
+Richmond Town Hall	b	42.7629	-72.2684
+Ringville Cemetery	s	42.3704	-72.915
+Robert Strong Woodward House and Studio	b	42.5888	-72.7933
+Ross Farm	b	42.334	-72.6798
+Rufus Piper Homestead	b	42.8728	-72.001
+Sabin, Wheat Farm	b	42.9996	-72.5314
+Sacketts Brook Stone Arch Bridge	t	42.975	-72.5175
+Samuel C. Hartwell House	b	42.0729	-72.0348
+Sanford Whip Factory	b	42.1334	-72.7469
+Sawyer Tavern	b	42.9393	-72.3161
+Sawyers Crossing Covered Bridge	t	42.8856	-72.2829
+School Street Barn	b	42.0761	-72.5923
+Searles Hill Cemetery	s	42.5336	-72.1262
+Shelburne Free Public Library	b	42.589	-72.6886
+Silver Lake Farm	b	42.9417	-72.1427
+Simeon Alexander Jr. House	b	42.6386	-72.468
+Simon Plimpton Farmhouse	b	42.0751	-72.0547
+Slate Covered Bridge	t	42.8476	-72.3409
+Smith Alumnae Gymnasium	b	42.3171	-72.6379
+Smith's Building	b	42.1041	-72.5923
+Smith, Lyon Farmhouse	b	42.055	-72.0162
+Smith, Mason Farm	b	42.9312	-72.1565
+Solomon Piper Farm	b	42.8728	-72.001
+South Congregational Church	b	42.1023	-72.583
+South Main Street School	b	42.092	-72.5791
+South Newfane Bridge	t	42.9379	-72.7047
+South School	b	42.4198	-72.4328
+Southbridge Town Hall	b	42.0733	-72.0342
+Springfield District Court	b	42.1011	-72.5909
+Springfield Fire & Marine Insurance Co.	b	42.1017	-72.5858
+Springfield Safe Deposit and Trust Company	b	42.1015	-72.5862
+Springfield Steam Power Company Block	b	42.1052	-72.5921
+Spur House	b	42.9089	-72.0675
+St John's Congregational Church & Parsonage, Parish for Working Girls	b	42.108	-72.5683
+St. George's Greek Orthodox Church	b	42.0768	-72.0295
+St. Joseph's Church	b	42.0979	-72.5873
+St. Peter's Roman Catholic Church, St. Mary's School	b	42.081	-72.0372
+Stacy Building	b	42.105	-72.5926
+State Armory	b	42.0986	-72.5861
+State Normal Training School	b	42.1221	-72.7516
+Stationmaster's House	b	42.9342	-72.0366
+Stearns Building	b	42.1041	-72.5907
+Stephen Richard House	b	42.0684	-72.036
+Stone Arch Bridge	t	42.9141	-72.2529
+Stone Farm	b	42.8948	-72.1478
+Stone, Darracott House	b	42.893	-72.1479
+Stonehenge	b	42.895	-72.0498
+Strong House	b	42.376	-72.5214
+Swetland-Pease House	b	42.044	-72.4944
+Sylvester Dresser House	b	42.0719	-72.0342
+T.H. Cabot Cottage	b	42.8982	-72.068
+Tantiusques Reservation	s	42.058	-72.1304
+The Manse	b	42.3223	-72.6363
+The St. James Apartments	b	42.1092	-72.5739
+The Town Farm	b	42.2813	-72.6978
+The Van der Heyden	b	42.1085	-72.566
+The Wigglesworth Building	b	42.1086	-72.5738
+Theodore Harrington House	b	42.0771	-72.0347
+Theophilus Crawford House	b	42.999	-72.5368
+Third Fitzwilliam Meetinghouse	b	42.7796	-72.1442
+Thomas D. Page House	b	42.1562	-72.5771
+Thomas and Esther Smith House	b	42.0755	-72.695
+Thornton W. Burgess House	b	42.064	-72.4056
+Tiffany, Leonard House	b	42.074	-72.034
+Timothy Bancroft House	b	42.9651	-72.0986
+Todd Block	b	42.7869	-72.492
+Tontine Building	b	42.8263	-72.5752
+Townsend Farm	b	42.9178	-72.0383
+Trinity Block	b	42.1041	-72.5926
+Tunxis Forest Headquarters House	b	42.0037	-72.9115
+Tunxis Forest Ski Cabin	b	42.0089	-72.9293
+US Post Office, Easthampton Main	b	42.2696	-72.6713
+US Post Office, Greenfield Main	b	42.5877	-72.5976
+US Post Office, Holyoke Main	b	42.2082	-72.61
+US Post Office, Palmer Main	b	42.1578	-72.327
+US Post Office, South Hadley Main	b	42.2586	-72.5748
+Union Station	b	42.1556	-72.3293
+Union Station	b	42.8515	-72.5566
+Union Trust Company Building	b	42.1023	-72.5891
+United Church of Christ in Keene	b	42.9347	-72.2906
+United Electric Co. Building	b	42.1001	-72.5878
+United States Whip Company Complex	b	42.1204	-72.7477
+Valentine School	b	42.1463	-72.6029
+Vernon District Schoolhouse No. 4	b	42.7094	-72.4702
+Veterans' Memorial Hall	b	42.7649	-72.2686
+Vinton, Boardman Farmhouse	b	42.0854	-72.0087
+Vinton, Torrey House	b	42.0849	-72.0085
+W C A Boarding House	b	42.0999	-72.5867
+Walker Building	b	42.101	-72.5877
+Walker-Collis House	b	42.2727	-72.4102
+War Memorial Building	b	42.2053	-72.6112
+Ware Town Hall	b	42.2602	-72.2425
+Ware, Hardwick Covered Bridge	t	42.3103	-72.2121
+Warren Public Library	b	42.2132	-72.193
+Warren Town Hall	b	42.2129	-72.1948
+Wason-Springfield Steam Power Blocks	b	42.1048	-72.5932
+Water Shops Armory	b	42.0955	-72.5627
+Weldon Hotel	b	42.5908	-72.5949
+Weldwood	b	42.8883	-72.1065
+Wells Block	b	42.1052	-72.5927
+West Brick School	b	42.3623	-72.0817
+West Dummerston Covered Bridge	t	42.9367	-72.6131
+West Swanzey Covered Bridge	t	42.8717	-72.328
+Westfield Municipal Building	b	42.1208	-72.7547
+Westfield Whip Manufacturing Company	b	42.1282	-72.7468
+Whitaker-Clary House	b	42.5407	-72.3156
+Whitcomb Warehouse	b	42.1037	-72.5951
+White Homestead	b	42.247	-72.1768
+Whitney Tavern	b	42.5653	-72.0261
+Wildwood Cottage	b	42.9644	-72.0995
+Willard Homestead	b	42.9417	-72.1554
+William E. Alden House	b	42.0821	-72.0405
+William Harris House	b	42.8502	-72.588
+William Hodgson Two-Family House	b	42.0774	-72.0435
+William McKinstry Farmhouse	b	42.0915	-72.0424
+William Norcross House	b	42.0991	-72.3124
+William Strongman House	b	42.9055	-72.0383
+William, Jr. McKinstry House	b	42.0915	-72.0424
+Williamsville Covered Bridge	t	42.943	-72.6876
+Willy's Overland Block	b	42.1061	-72.5894
+Winchester Town Hall	b	42.7728	-72.3833
+Windmill Hill	b	42.8874	-72.0355
+Wistariahurst	b	42.2049	-72.6173
+Wood House	b	42.9001	-72.0232
+Worthy Hotel	b	42.1038	-72.5924
+Wyman Tavern	b	42.9251	-72.2777

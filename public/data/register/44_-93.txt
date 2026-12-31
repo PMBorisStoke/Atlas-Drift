@@ -1,0 +1,166 @@
+Mayo Clinic Buildings	B	44.0153	-92.4638
+Cannon Falls Commercial Historic District	d	44.5078	-92.9059
+Chicago, St. Paul, Minneapolis and Omaha Railroad Car Shop Historic District	d	44.9958	-92.7609
+East Second Street Commercial Historic District	d	44.7444	-92.8505
+George Stoppel Farmstead	d	44.0108	-92.5117
+Mantorville Historic District	d	44.0669	-92.7552
+Nansen Agricultural Historic District	d	44.358	-92.9528
+Oakwood Cemetery	d	44.5557	-92.517
+Old Frontenac Historic District	d	44.5251	-92.332
+Pill Hill Residential Historic District	d	44.0189	-92.4754
+Red Wing Mall Historic District	d	44.5652	-92.5357
+Red Wing Residential Historic District	d	44.5621	-92.5406
+Second Street Commercial District	d	44.9752	-92.757
+Sixth Street Historic District	d	44.9805	-92.7511
+Vasa Historic District	d	44.505	-92.7165
+Wabasha Commercial Historic District	d	44.3844	-92.0332
+Wasioja Historic District	d	44.0797	-92.8317
+West Second Street Residential Historic District	d	44.7439	-92.8556
+Whitewater State Park CCC/WPA/Rustic Style Historic Resources	d	44.0496	-92.0476
+Alexander P. Anderson Estate, Tower View	b	44.5701	-92.6388
+Alexander Thoirs House	b	44.3839	-92.0358
+August Johnson House	b	44.9827	-92.753
+Avalon Hotel	b	44.0265	-92.4633
+Bear Valley Grange Hall	b	44.314	-92.4656
+Benike Family Barn	b	44.1369	-92.3126
+Bridge No. 12	t	44.5421	-92.4389
+Bridge No. 5827, Zumbro Falls	t	44.283	-92.4186
+Bringgold, Jacob A. and Mary Finn House	b	44.2013	-92.6511
+Byron Howes House	b	44.739	-92.8531
+Cannon Falls School	b	44.5108	-92.9021
+Capt. Charles Gellett House	b	44.5095	-92.9077
+Capt. John Oliver House	b	44.9712	-92.7721
+Charles Spangenberg Farmstead	b	44.8758	-92.9146
+Chateau Dodge Theatre	b	44.0227	-92.464
+Chicago Great Western Depot	b	44.5643	-92.5397
+Church of St Mary's, Catholic	b	44.6031	-92.9353
+Church of St. Rose of Lima	b	44.2203	-92.8568
+Church of the Redeemer, Episcopal	b	44.5076	-92.904
+Clara and Julius Schmidt House	b	44.3805	-92.0283
+Cordenio Severance House	b	44.849	-92.9047
+Cross of Christ Lutheran Church	b	44.6001	-92.7299
+Cushing Hotel	b	44.901	-92.7831
+Dakota County Courthouse	b	44.7426	-92.8518
+Dammon Round Barn	b	44.5469	-92.4601
+Daniel Smith House	b	44.7505	-92.8034
+Darwin E. Yale House	b	44.5108	-92.9071
+District No. 20 School	b	44.4889	-92.5495
+District No. 34 School	b	44.7526	-92.8236
+Dr. Charles Hewitt Laboratory	b	44.5638	-92.5377
+Dr. Donald C. Balfour House	b	44.0183	-92.4717
+Dr. Samuel C. Johnson House	b	44.9762	-92.7539
+Dr. William J. Mayo House	b	44.0189	-92.471
+E. J. Fryk Barn	b	44.5244	-92.4547
+E. S. Hoyt House	b	44.5617	-92.5418
+Ellsworth Hotel Livery Stable	b	44.5085	-92.9059
+Erastus Bolles House	b	44.9229	-92.801
+Eureka Hotel	b	44.0283	-92.7524
+Fasbender Clinic Building	b	44.738	-92.8623
+Firemen's Hall	b	44.5081	-92.9033
+First Congregational Church of Zumbrota	b	44.2919	-92.6673
+First Presbyterian Church	b	44.74	-92.8529
+Florence Town Hall	b	44.5104	-92.3518
+Frank's Ford Bridge	t	44.1296	-92.4626
+Fred Wallauer Farmhouse	b	44.5305	-92.5245
+Frederick L. Darling House	b	44.9765	-92.7559
+G. A. Carlson Lime Kiln	t	44.5711	-92.5204
+George Baslington Farmhouse	b	44.2525	-92.6214
+Gladstone Building	b	44.5652	-92.5336
+Glen Park Municipal Swimming Pool	t	44.8549	-92.6335
+Glen Park Suspension Footbridge	t	44.8519	-92.6331
+Grace Memorial Episcopal Church	b	44.3813	-92.0316
+Grey Cloud Lime Kiln	t	44.7986	-92.978
+H. S. Miller Bank	b	44.7497	-92.8025
+Harrison Miller Farmhouse	b	44.4864	-92.9969
+Hastings Foundry-Star Iron Works	b	44.7457	-92.8441
+Hastings Methodist Episcopal Church	b	44.7396	-92.8518
+Henry S. Plummer House	b	44.0105	-92.4797
+Henry S. and Magdalena Schwedes House	b	44.3822	-92.029
+Herman L. Humphrey House	b	44.9793	-92.7478
+Holden Lutheran Church Parsonage	b	44.3203	-92.9024
+Hudson Manufacturing Company Factory	b	44.7447	-92.8533
+Hudson Public Library	b	44.9757	-92.7554
+Hurd House, Anderson Hotel	b	44.3849	-92.035
+Ignatius Eckert House	b	44.7405	-92.8565
+Immanuel Lutheran Church	b	44.4915	-92.5366
+Jacob Bringghold House	b	44.2011	-92.65
+Jacob, Jr. Leuthold House	b	44.0311	-92.7505
+James C. and Agnes M. Stout House	b	44.446	-92.2658
+James L. Lawther House	b	44.5621	-92.5406
+Jay and Bernice Grimm House	b	44.8568	-92.6189
+John Miller Farmhouse	b	44.4408	-92.8072
+John P. Furber House	b	44.8435	-92.8818
+John S. Moffat House	b	44.9808	-92.7554
+John T. Chyphers House	b	44.9579	-92.7665
+Kappel Wagon Works	b	44.5662	-92.5325
+Kasson Municipal Building	b	44.0292	-92.7505
+Kasson Public School	b	44.0326	-92.7525
+Kasson Water Tower	t	44.0311	-92.7531
+Keystone Building	b	44.5654	-92.5354
+Kinnickinnic Church	b	44.9136	-92.5439
+Lake City City Hall	b	44.4473	-92.2666
+Lake City and Rochester Stage Road, Mount Pleasant Section	t	44.4027	-92.3379
+Lake Zumbro Hydroelectric Generating Plant	t	44.2131	-92.4796
+Lewis-Williams House	b	44.9711	-92.7552
+Lorenz and Lugerde Ginthner House	b	44.3822	-92.0341
+Lucas Kuehn House	b	44.3824	-92.0295
+Maass and McAndrew Company Building	b	44.019	-92.4637
+MacDonald-Todd House	b	44.739	-92.856
+Mantorville and Red Wing Stage Road, Mantorville Section	t	44.0671	-92.752
+Martin T. Gunderson House	b	44.2715	-92.9948
+Mendota to Wabasha Military Road: Cannon River Section	t	44.5807	-92.6438
+Minnesota State Training School	b	44.5614	-92.4983
+Minnesota Stoneware Company	b	44.564	-92.5595
+Mitchell Jackson Farmhouse	b	44.9375	-92.776
+Newington Gilbert House	b	44.9247	-92.8032
+Nicholas Marnach House	b	44.1198	-92.0323
+North Hall, River Falls State Normal School	b	44.8547	-92.6228
+Opera Block House	b	44.2011	-92.6463
+Opera Hall Block	b	44.975	-92.7566
+Oronoco School	b	44.1619	-92.5339
+Oxford Mill Ruin	b	44.4744	-92.9313
+Patrick H. Rahilly House	b	44.4113	-92.354
+Patrick H. Rahilly House	b	44.4111	-92.3505
+Perry Nelson House	b	44.1388	-92.8052
+Pierce County Courthouse	b	44.7326	-92.4849
+Pine Island City Hall and Fire Station	b	44.2006	-92.6463
+Pratt-Tabor House	b	44.5626	-92.5371
+Ramsey Mill and Old Mill Park	s	44.7268	-92.843
+Reads Landing Overlook	s	44.4101	-92.107
+Reads Landing School	b	44.4012	-92.0796
+Red Wing City Hall	b	44.5647	-92.532
+Red Wing Iron Works	b	44.5662	-92.5359
+Red Wing Waterworks	b	44.5663	-92.5427
+Rochester Armory	b	44.0251	-92.4634
+Rochester Public Library	b	44.0212	-92.467
+Roscius S. and Lydia R. Freeman House	b	44.8614	-92.6222
+Roscius and Ingebor Freeman House	b	44.8556	-92.6222
+Roscoe Butter and Cheese Factory	b	44.225	-92.7691
+Rudolph Latto House	b	44.7405	-92.8502
+Samuel T. Merritt House	b	44.9794	-92.7489
+South Hall, River Falls State Normal School	b	44.8537	-92.6234
+St Croix County Courthouse	b	44.9796	-92.755
+St. James Hotel	b	44.5653	-92.5343
+St. James Hotel and Buildings	b	44.5658	-92.5358
+St. Mary's Hospital Dairy Farmstead	b	44.0247	-92.556
+Swedish Evangelical Lutheran Church	b	44.2436	-92.2966
+T. B. Sheldon Memorial Auditorium	b	44.5644	-92.5349
+Theodore B. Sheldon House	b	44.5608	-92.5488
+Third Street Bridge	t	44.5135	-92.9042
+Thompson-Fasbender House	b	44.7435	-92.8625
+Timothy A. Whiting House	b	44.026	-92.4647
+Toogood Barns	b	44.0018	-92.4742
+Towne-Akenson House	b	44.5612	-92.5434
+VanDyke-Libby House	b	44.7408	-92.8531
+Viola Cooperative Creamery	b	44.0645	-92.2695
+Wabasha County Poor House	b	44.3651	-92.0156
+Walnut Street Bridge	t	44.273	-92.5481
+West Concord High School	b	44.1484	-92.901
+William Dwelley House	b	44.9805	-92.7539
+William G. Le Duc House	b	44.7279	-92.8512
+William H. Phipps House	b	44.9806	-92.756
+William H. and Alma Downer Campbell House	b	44.383	-92.034
+Williamson-Russell-Rahilly House	b	44.4464	-92.2638
+Yale Hardware Store	b	44.5076	-92.9052
+Zumbro Parkway Bridge	t	44.2798	-92.4222
+Zumbrota Covered Bridge	t	44.2963	-92.6701

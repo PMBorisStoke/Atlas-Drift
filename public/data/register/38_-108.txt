@@ -1,0 +1,43 @@
+Fetz-Keller Ranch Headquarters	d	38.4544	-107.9281
+Hotchkiss Homestead	d	38.7964	-107.7304
+Johnson Stage Station	d	38.3209	-107.2233
+Lake City Historic District	d	38.0309	-107.3165
+North Rim Road, Black Canyon of the Gunnison National Park	d	38.575	-107.6948
+Ouray Historic District	d	38.0229	-107.6748
+US Bureau of Reclamation Project Office Building	d	38.4855	-107.8794
+Ute-Ulay Mine and Mill	d	38.0211	-107.3791
+Beaumont Hotel	b	38.0217	-107.6712
+Benevolent and Protective Order of Elks Lodge	b	38.4787	-107.8753
+Bross Hotel	b	38.8689	-107.5968
+Curtis Hardware Store	b	38.8682	-107.5983
+D & RG Narrow Gauge Trestle	t	38.4507	-107.6028
+Denver & Rio Grande Railroad Box Outfit Car No. 04414	t	38.4429	-107.5554
+Denver & Rio Grande Western Railroad Boxcar No. 3132	t	38.4514	-107.5492
+Denver & Rio Grande Western Railroad Caboose No. 0577	t	38.4514	-107.5493
+Denver & Rio Grande Western Railroad Locomotive No. 278 and Tender	t	38.4514	-107.5491
+Denver & Rio Grande Western Railroad Stock Car No. 5620	t	38.4428	-107.5554
+Denver & Rio Grande Western Railroad Stock Car No. 5679D	t	38.4426	-107.5553
+Denver and Rio Grande Depot	b	38.478	-107.8799
+First Presbyterian Church of Eckert	b	38.8285	-107.9712
+George Jackson House	b	38.0869	-107.7039
+Gunnison Tunnel	t	38.5088	-107.6663
+Hotchkiss Hotel	b	38.7991	-107.7198
+Hotchkiss Methodist Episcopal Church	b	38.8005	-107.719
+J. V. Lathrop House	b	38.4819	-107.8725
+Knights of Pythias (KP) Building	b	38.4792	-107.8763
+Mathews House	b	38.8649	-107.6019
+Methodist Episcopal Church of Montrose	b	38.4805	-107.8738
+Montrose City Hall	b	38.4794	-107.8753
+Montrose County Courthouse	b	38.4781	-107.876
+Montrose Fruit & Produce Association Building	b	38.4772	-107.8806
+Montrose Masonic Temple, Lodge No. 63	b	38.481	-107.8755
+Ouray City Hall and Walsh Library	b	38.023	-107.6706
+Paonia First Christian Church	b	38.8683	-107.5928
+Rimrock School	b	38.3892	-107.4853
+Rio Grande Southern Railroad Derrick Car	t	38.443	-107.5553
+Sherman and Ross Block Building	b	38.4783	-107.8779
+Stolte House	b	38.9175	-107.923
+Surface Creek Livestock Company Silos	t	38.8992	-107.9256
+Thomas B. Townsend House	b	38.4745	-107.8736
+US Post Office, Montrose Main	b	38.4789	-107.8773
+Ute Memorial Site	s	38.4348	-107.8682

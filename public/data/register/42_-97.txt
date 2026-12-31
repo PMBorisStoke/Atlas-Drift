@@ -1,0 +1,130 @@
+Dr. Susan Picotte Memorial Hospital	B	42.1518	-96.495
+SERGEANT FLOYD	T	42.5012	-96.4728
+Sergeant Floyd Monument	T	42.4626	-96.3778
+Woodbury County Courthouse	B	42.497	-96.406
+Anderson Homestead	d	42.9627	-96.8071
+Bluff Historic District	d	42.7772	-96.9325
+Downtown Vermillion Historic District	d	42.7795	-96.9322
+Forest Avenue Historic District	d	42.779	-96.9288
+Forest Avenue Historic District	d	42.7774	-96.929
+Fourth Street Historic District	d	42.4963	-96.3969
+Hultgren Farm	d	42.9061	-96.613
+Jolley Historic District	d	42.7756	-96.9239
+Le Mars Downtown Commercial Historic District	d	42.7941	-96.1668
+Le Mars Municipal Park and Golf Course Historic District	d	42.8033	-96.1513
+Milwaukee Railroad Shops Historic District	d	42.528	-96.477
+Morningside College Historic District	d	42.4769	-96.361
+Ponca Historic District	d	42.5644	-96.708
+Rose Hill Historic District	d	42.5031	-96.4146
+South Pass City Historic District	d	42.4755	-96.793
+St. Boniface Historic District	d	42.5012	-96.4178
+St. Peter's Catholic Church	d	42.6041	-96.5603
+University of South Dakota Historic Core District	d	42.7834	-96.9247
+Vermillion Historic District	d	42.7811	-96.9244
+W.L. and Winnie (Woodford) Belfrage Farmstead Historic District	d	42.3589	-96.3504
+A.B. Fuller House	b	42.0067	-96.2506
+Akron Opera House	b	42.8308	-96.5601
+Albertson and Company-Rocklin Manufacturing Company	b	42.4903	-96.3986
+Alhambra Apartments	b	42.4984	-96.3885
+Armory, Old, , Vermillion	b	42.7842	-96.9252
+Arthur and Stella Sanford House	b	42.5109	-96.4094
+Atchison A. Ashby House	b	42.5094	-96.4097
+Austin-Whittemore House	b	42.7789	-96.9356
+Badgerow Building	b	42.494	-96.4023
+Baker House	b	42.8438	-96.585
+Basil H. & Frances Jacobson House	b	42.7902	-96.9547
+Ben Bonderson Farm	b	42.2794	-96.6423
+Bluff View Cemetery Chapel	b	42.7736	-96.9059
+Boston Block	b	42.5033	-96.3966
+Brookman House	b	42.7837	-96.9326
+Burbank School No. 10	b	42.7481	-96.8284
+Charles City College Hall	b	42.4753	-96.3601
+Charles M. and Emma M. Fischer Fleshman House	b	42.9958	-96.4812
+Charles Murtha House and Brick Yard	b	42.6906	-96.6925
+Chicago, Milwaukee, St. Paul & Pacific Combination Depot, Hornick	b	42.2309	-96.0979
+Clay County Courthouse	b	42.7797	-96.9358
+Colton House	b	42.777	-96.9242
+Cook Blacksmith Shop	b	42.5626	-96.7078
+Cornelius O'Connor House	b	42.3112	-96.4624
+Daniel A. Messler Homestead	b	42.994	-96.851
+Davidson Building	b	42.4969	-96.4046
+Dick’s Diner	b	42.5027	-96.4169
+Dixon County Courthouse	b	42.5627	-96.7091
+Dr. Van Buren Knott House	b	42.5138	-96.4037
+E. H. Willey House	b	42.7782	-96.9321
+East Junior High School	b	42.475	-96.3573
+Elzy G. Burkam House	b	42.5063	-96.4064
+Emerson City Park	s	42.2819	-96.7273
+Emmanuel Lutheran Church	b	42.4128	-96.4174
+Evans Block	b	42.4941	-96.3951
+Everett School	b	42.499	-96.425
+First Baptist Church of Vermillion	b	42.779	-96.9305
+First Congregational Church, Vermillion	b	42.7802	-96.9279
+First Methodist Episcopal Church	b	42.7795	-96.9297
+First National Bank Building of Vermillion	b	42.7791	-96.932
+First Thurston County Courthouse	b	42.1143	-96.7074
+Garfield Township Hall	b	42.9523	-96.8643
+Garretson Outlet Bridge	t	42.2045	-96.1071
+Grandview Park Music Pavilion	t	42.5184	-96.4097
+Great Northern Railway Steam Locomotive No. 1355 and Tender 1451	t	42.528	-96.4747
+Gunderson House	b	42.7772	-96.9278
+Hawarden City Hall, Fire Station and Auditorium	b	42.9936	-96.4852
+Hubbard Park	s	42.5193	-96.4007
+Inman House	b	42.7793	-96.9255
+James P. Newton House and Maid Cottage	b	42.5147	-96.4032
+John G. Neihardt Study	b	42.0114	-96.5775
+John Peirce House	b	42.521	-96.4026
+Junction City Rest Stop Tipi	o	42.784	-96.7509
+Le Mars Central High School	b	42.7886	-96.1685
+Le Mars Public Library	b	42.7902	-96.1659
+Leeds Junior High School	b	42.5384	-96.3692
+Lewis System Armored Car and Detective Service Building	b	42.4976	-96.4032
+Linden House	b	42.7739	-96.9236
+Martin, T.S., and Company	b	42.4944	-96.4038
+Meisch House	b	42.4738	-96.4152
+Monona County Courthouse	b	42.027	-96.0923
+Montgomery Ward Building	b	42.4948	-96.4055
+Mount Sinai Temple	b	42.505	-96.4031
+Municipal Auditorium	b	42.4928	-96.4069
+Mylius, Eaton House	b	42.5208	-96.4022
+New Orpheum Theatre	b	42.4964	-96.4047
+Newell A. Whiting House	b	42.0268	-96.0989
+Nora Store	b	42.9403	-96.7072
+Old Main	b	42.7839	-96.9243
+Onawa Public Library	b	42.0263	-96.0934
+Oversen, Julius and Anine House	b	42.469	-96.3428
+Plymouth County Courthouse	b	42.7898	-96.1613
+Prentis Park	s	42.7817	-96.9188
+Rattlesnake Creek Bridge	t	42.0443	-96.6136
+Sacred Heart Hospital	b	42.7935	-96.1577
+Simmons Hardware Company Warehouse	b	42.4932	-96.4099
+Sioux City Baptist Church	b	42.5132	-96.4036
+Sioux City Central High School	b	42.5037	-96.4028
+Sioux City Central High School and Central Annex	b	42.5026	-96.4028
+Sioux City Fire Station Number 3	b	42.4954	-96.3948
+Sioux City Masonic Temple	b	42.4995	-96.4016
+Sioux City Public Library, North Side Branch	b	42.5207	-96.4
+South Dakota Department of Trans. Br. No. 14-130-176	t	42.8296	-96.9046
+South Dakota Department of Trans. Br. No. 14-133-170	t	42.8374	-96.8959
+South Dakota Department of Transportation Bridge No. 14-088-170	t	42.8373	-96.9885
+South Dakota Dept. of Transportation Bridge No. 64-061-199	t	42.7942	-96.6858
+Spirit Mound	s	42.8765	-96.9581
+St. Agnes Catholic Church	b	42.7817	-96.9347
+St. George's Episcopal Church	b	42.7879	-96.1648
+St. Paul Lutheran Church and Cemetery	b	42.7642	-96.708
+Star School District 61	b	42.9702	-96.7176
+Susan La Flesche Picotte House	b	42.1481	-96.4923
+Swanson House	b	42.9579	-96.5476
+Swedish Evangelical Lutheran Augustana Church	b	42.4967	-96.3961
+Swedish Evangelical Lutheran Salem Church	b	42.2674	-96.8632
+Theophile Bruguier Cabin	b	42.497	-96.4758
+Thurston County Courthouse	b	42.1137	-96.7092
+Tonsfeldt Round Barn	b	42.7961	-96.1867
+United Brethren Church	b	42.8739	-96.6878
+United States Post Office and Courthouse	b	42.4956	-96.3849
+Vermillion-Andrew Carnegie Library	b	42.7788	-96.9305
+Warnock Building	b	42.4977	-96.4069
+Warrior Hotel	b	42.4966	-96.4037
+Williges Building	b	42.497	-96.4051
+Yusten House	b	42.9221	-96.9549
+Zwemer Hall, Northwestern College	b	42.9995	-96.0582

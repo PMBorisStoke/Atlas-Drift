@@ -1,0 +1,233 @@
+Henry W. Grady House	B	33.9707	-83.3886
+Old Governor's Mansion	B	33.0785	-83.2313
+Alcovy Road Grist Mill	d	33.9629	-83.9264
+Athens Factory	d	33.9528	-83.3693
+Athens Manufacturing Company	d	33.9057	-83.3576
+Athens Warehouse Historic District	d	33.9598	-83.3712
+Bishop Historic District	d	33.8186	-83.4389
+Bloomfield Street Historic District	d	33.9461	-83.3853
+Bostwick Historic District	d	33.7383	-83.5156
+Boulevard Historic District	d	33.9659	-83.3912
+Brightwell Shotgun Row	d	33.9665	-83.3854
+Broad Street Commercial Historic District	d	33.9925	-83.7214
+Brown, Bryson Farm	d	33.5305	-83.1021
+Buckhead Historic District	d	33.5684	-83.3626
+Buena Vista Heights Historic District	d	33.9668	-83.402
+Burge Farm	d	33.5444	-83.7225
+Cabiness-Hunt House	d	33.0862	-83.593
+Candler Athens Church Street Historic District	d	33.9964	-83.7266
+Central State Hospital Cemeteries	d	33.0393	-83.2202
+Cobbham Historic District	d	33.9597	-83.3927
+Covington Historic District	d	33.5963	-83.8548
+Covington Mills and Mill Village Historic District	d	33.6059	-83.8473
+Dearing Street Historic District	d	33.9538	-83.3858
+Downtown Athens Historic District	d	33.9588	-83.3746
+Downtown Athens Historic District	d	33.9596	-83.3774
+Downtown Athens Historic District	d	33.9584	-83.3768
+Downtown Winder Historic District	d	33.9918	-83.718
+Durham Homeplace	d	33.7551	-83.333
+East Church Street Historic District	d	33.7923	-83.7059
+East Marable Street Historic District	d	33.804	-83.7128
+Eatonton Historic District	d	33.3324	-83.3895
+Elder's Mill Covered Bridge and Elder Mill	d	33.8031	-83.363
+Floyd Street Historic District	d	33.597	-83.8561
+Forsyth Commercial Historic District	d	33.035	-83.9388
+Garden Club of Georgia Museum-Headquarters House,Founder's Memorial Garden	d	33.9543	-83.3757
+Greensboro Commercial Historic District	d	33.5762	-83.1824
+Hard Labor Creek State Park	d	33.6568	-83.6085
+High Shoals Historic District	d	33.8219	-83.507
+Jackson Street Commercial Historic District	d	33.9922	-83.7197
+Jarrell Plantation	d	33.0521	-83.7249
+Jefferson Hall	d	33.6027	-83.0392
+Lexington Historic District	d	33.8725	-83.1115
+Madison Historic District	d	33.596	-83.4731
+Madison Historic District	d	33.5986	-83.4697
+Manning Gin Farm	d	33.9272	-83.7027
+Mary Leila Cotton Mill and Village	d	33.5806	-83.1865
+Maxeys Historic District	d	33.7577	-83.1758
+McDaniel Street Historic District	d	33.7914	-83.7156
+Milledge Avenue Historic District	d	33.9427	-83.3862
+Milledge Avenue Historic District	d	33.9492	-83.3881
+Milledge Circle Historic District	d	33.9381	-83.3891
+Milledgeville Historic District	d	33.0801	-83.2305
+Monland Place Historic District	d	33.7879	-83.7139
+Monroe Commercial Historic District	d	33.7949	-83.7126
+Monroe and Walton Mills Historic District	d	33.7862	-83.708
+Monticello Historic District	d	33.3049	-83.682
+Newborn Historic District	d	33.5206	-83.6951
+North Broad Street Historic District	d	33.7982	-83.7147
+North Broad Street Residential Historic District	d	33.9958	-83.7185
+North Covington Historic District	d	33.6077	-83.8631
+North Street, East Street Historic District	d	33.5793	-83.1794
+Oconee Hill Cemetery	d	33.9485	-83.3675
+Oglethorpe Avenue Historic District	d	33.967	-83.4031
+Old North Campus, University of Georgia	d	33.9698	-83.3751
+Oxford Historic District	d	33.6271	-83.8696
+Pearson, Boyer Plantation	d	33.1827	-83.0208
+Penfield Historic District	d	33.6699	-83.1723
+Porterdale Historic District	d	33.5741	-83.8959
+Reese Street Historic District	d	33.9579	-83.3846
+Rocksprings Shotgun Row Historic District	d	33.9475	-83.3912
+Rockville Academy and St. Paul Methodist Church Historic District	d	33.3258	-83.2189
+Russell Homeplace Historic District	d	33.9764	-83.7047
+Rutledge Historic District	d	33.6275	-83.6137
+Salem Camp Ground	d	33.5867	-83.9655
+Siloam Historic District	d	33.5357	-83.0818
+Social Circle Historic District	d	33.6563	-83.7178
+South Broad Street Historic District	d	33.7894	-83.7109
+South Madison Avenue-Pannell Road Historic District	d	33.777	-83.7
+South Main Street Historic District	d	33.8594	-83.4083
+South Street, Broad Street, Main Street, Laurel Street Historic District	d	33.5751	-83.1875
+South Walnut Street Historic District	d	33.574	-83.18
+Starrsville Historic District	d	33.5335	-83.8112
+Statham Historic District	d	33.966	-83.5971
+Terrell, Sadler House	d	33.4312	-83.3705
+Union Manufacturing Company	d	33.6133	-83.0726
+Union Point Historic District	d	33.6193	-83.0758
+West Cloverhurst Avenue Historic District	d	33.9453	-83.3924
+West Hancock Avenue Historic District	d	33.9566	-83.3934
+Westbrook, Hubert Farm	d	33.1573	-83.3365
+Westover	d	33.1313	-83.2957
+Winterville Historic District	d	33.9687	-83.2776
+Woodlawn Historic District	d	33.9421	-83.3813
+A.J. Boss House	b	33.7986	-83.7093
+Abe Jones House	b	33.8671	-83.4471
+Albin P. Dearing House	b	33.9519	-83.3876
+Albon Chase House	b	33.9576	-83.379
+Amis-Elder House	b	33.818	-83.2651
+Apalachee School	b	33.6896	-83.436
+Atkinson Hall, Georgia College	b	33.0804	-83.2307
+Bank of Jersey	b	33.7172	-83.7998
+Barrow County Courthouse	b	33.9924	-83.7215
+Barrowville	b	33.0885	-83.2045
+Bethesda Baptist Church and Cemetery	b	33.6522	-83.0102
+Bishop House	b	33.9559	-83.3729
+Bonar Hall	b	33.5865	-83.4816
+Brick Store	b	33.6014	-83.7449
+Butts County Courthouse	b	33.2948	-83.9668
+Cabaniss-Hanberry House	b	33.0987	-83.5515
+Calvin W. Parr House	b	33.9482	-83.3856
+Camak House	b	33.9591	-83.3829
+Carnegie Library Building	b	33.964	-83.4043
+Cedar Lane Farm	b	33.6585	-83.5149
+Central Building, State Lunatic Asylum	b	33.0506	-83.2219
+Chestnut Grove School	b	33.9332	-83.4383
+Chi Omega House	b	33.9523	-83.3881
+Church of the Redeemer	b	33.5784	-83.1821
+Church-Waddel-Brumby House	b	33.962	-83.3758
+Clarence R. Ware House	b	33.9584	-83.9901
+Clarke County Jail	b	33.9596	-83.3849
+Cobb-Treanor House	b	33.9452	-83.3794
+Coca-Cola Bottling Plant, Athens	b	33.9599	-83.3831
+Crawford Depot	b	33.8826	-83.1561
+Davis-Edwards House	b	33.7973	-83.7132
+Devereux, Coleman House	b	33.1465	-83.2812
+Dial Mill	b	33.7122	-83.9142
+Dr. Calvin M. Baber House	b	33.5845	-83.1739
+Dr. Charles and Louise Zattau House	b	33.1	-83.2384
+Dr. James S. Hamilton House	b	33.9545	-83.3884
+Durham Place	b	33.7564	-83.175
+Eagle Tavern	b	33.864	-83.4063
+Early Hill Plantation	b	33.5889	-83.2166
+Farmers and Citizens Supply Company Block	b	33.8634	-83.4105
+Faust Houses and Outbuildings	b	33.8963	-83.0155
+Finney Wilson Land House	b	33.5773	-83.4536
+First African Methodist Episcopal Church	b	33.961	-83.3794
+Forsyth Railroad Depots and Baggage Room	b	33.0353	-83.9343
+Fowler Apartments	b	33.0812	-83.2333
+Franklin House	b	33.9579	-83.3764
+Front Circle, Tift College	b	33.0361	-83.9323
+Gatewood House	b	33.3948	-83.3004
+Glen Mary	b	33.1778	-83.0016
+Gospel Pilgrim Cemetery	s	33.9695	-83.3614
+Gov. Wilson Lumpkin House	b	33.9476	-83.3738
+Greene County Courthouse	b	33.5767	-83.1821
+Greensboro Depot	b	33.5784	-83.1841
+Gwinnett County Courthouse	b	33.9569	-83.989
+Hammond Fort Willis House	b	33.0573	-83.2294
+Herman and Allene Shaver House	b	33.0547	-83.6061
+Hil'ardin/Sharp-Hardin-Wright House	b	33.028	-83.9385
+Hill House, Andalusia	b	33.1271	-83.2722
+Hitchcock-Roberts House	b	33.3047	-83.683
+Howard's Covered Bridge	t	33.9859	-83.1334
+Hubert Bond Owens House	b	33.9428	-83.3863
+Idlewilde	b	33.2476	-83.9231
+Indian Springs Hotel	b	33.2454	-83.9199
+J. L. Bridges Home Place	b	33.9346	-83.0244
+J. R. Carmichael House	b	33.2951	-83.9707
+Jackson Street Cemetery	s	33.9544	-83.3725
+Jackson-Johns House	b	33.9938	-83.7209
+James A. Nolan House	b	33.7104	-83.4993
+James A. Sledge House	b	33.9605	-83.3968
+James Berrien Upshaw House	b	33.8175	-83.8078
+Jasper County Courthouse	b	33.3049	-83.6836
+John O'Flaherty House	b	33.5688	-83.3595
+John Rutherford House	b	33.0553	-83.2411
+John S. Jackson Plantation House and Outbuildings	b	33.4053	-83.0876
+Jones County Courthouse	b	33.0091	-83.5349
+Jones County High School	b	33.0074	-83.5385
+Jordan-Bellew House	b	33.31	-83.6783
+Joseph Henry Lumpkin House	b	33.9606	-83.3823
+Kilgore Mill Covered Bridge and Mill Site	t	33.9001	-83.7402
+Langston-Daniel House	b	33.8962	-83.2176
+Lucy Cobb Institute Campus	b	33.9563	-83.3895
+Maj. Francis Boykin House	b	33.0117	-83.0894
+McDaniel-Tichenor House	b	33.7903	-83.715
+Monroe City Hall	b	33.7928	-83.7124
+Monroe County Courthouse	b	33.0344	-83.9389
+Monticello High School	b	33.3072	-83.6873
+Moore, Crutchfield Place	b	33.5337	-83.074
+Morton Building	b	33.9586	-83.3786
+Nathan Bennett House	b	33.5868	-83.4879
+Newton County Courthouse	b	33.5971	-83.8601
+Newton House	b	33.9621	-83.3926
+Oconee Street School	b	33.9524	-83.3664
+Old Seminary Building	b	33.9525	-83.989
+Old State Capitol	b	33.0779	-83.2249
+Omer Christian Church and Cemetery	b	33.9528	-83.7628
+Orna Villa	b	33.6236	-83.8672
+Parrott Insurance Building	b	33.958	-83.3748
+Peter W. Printup Plantation	b	33.6117	-83.0926
+Phillip Poullain House	b	33.5848	-83.178
+Pope-Talmadge House	b	33.3722	-83.7023
+President's House	b	33.9615	-83.3863
+R. P. Sorrells House	b	33.9606	-83.3821
+Roberts-Bush-Roberts House	b	33.0143	-83.5335
+Roe-Harper House	b	33.1661	-83.2773
+Rose Hill	b	33.0609	-83.2267
+Ross Crane House	b	33.9585	-83.3806
+Samuel H. Brodnax House	b	33.7407	-83.8521
+Samuel Rockwell House	b	33.0568	-83.2331
+Siloam Junior High School	b	33.5321	-83.076
+Singleton House	b	33.301	-83.4971
+Springfield Baptist Church	b	33.5778	-83.178
+State Teachers and Agricultural College for Negroes Women's Dormitory and Teachers' Cottage	b	33.0235	-83.9543
+Storehouse, State Lunatic Asylum	b	33.051	-83.2238
+Strong, Davis, Rice, George House	b	33.3278	-83.3996
+Susie Agnes Hotel	b	33.7375	-83.5143
+T.R.R. Cobb House	b	33.9595	-83.3851
+Thalian Hall	b	33.0555	-83.2452
+Thomas-Carithers House	b	33.9491	-83.3876
+Tom Chick House	b	33.7909	-83.6946
+Tompkins Inn	b	33.4364	-83.3775
+Turner Phillips Kelly House	b	33.382	-83.7067
+Turnwold	b	33.3793	-83.2753
+United States Post Office and Court House	b	33.9599	-83.3774
+Upson House	b	33.9541	-83.3942
+Walter Jones Rock House	b	33.7968	-83.5505
+Walton County Courthouse	b	33.7946	-83.7124
+Walton County Jail	b	33.7937	-83.7092
+Walton Hotel	b	33.7941	-83.7129
+Ware-Lyndon House	b	33.964	-83.3763
+White Hall	b	33.8968	-83.3637
+Wilkins House	b	33.9512	-83.3866
+William Daniell House	b	33.907	-83.4541
+William Harris Family Farmstead	b	33.896	-83.7218
+William Terrell Homeplace	b	33.9671	-83.9655
+Williamson House	b	33.7928	-83.6981
+Winder Depot	b	33.9916	-83.7224
+Woodland	b	33.4455	-83.294
+Woodville	b	33.0178	-83.2422
+Woodville Baptist Church and School	s	33.671	-83.0999
+Young Women's Christian Association Complex	b	33.9588	-83.3807
+Zachry-Kingston House	b	33.5116	-83.3306

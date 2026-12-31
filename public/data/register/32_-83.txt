@@ -1,0 +1,67 @@
+Ashley River Historic District	d	32.4261	-82.4527
+Bartow Historic District	d	32.8838	-82.4725
+Birdsville Plantation	d	32.8716	-82.0781
+Church-Smith-Harris Street Historic District	d	32.9797	-82.8089
+Dublin Commercial Historic District	d	32.5396	-82.9059
+Dublin Veterans Administration Hospital	d	32.536	-82.9422
+Forest Grove	d	32.9543	-82.7889
+Metter Downtown Historic District	d	32.3972	-82.0613
+North Harris Street Historic District	d	32.9894	-82.8107
+Sandersville Commercial and Industrial District	d	32.9858	-82.8087
+South Metter Residential Historic District	d	32.3932	-82.0618
+Stubbs Park, Stonewall Street Historic District	d	32.5401	-82.9191
+Twin City Historic District	d	32.5834	-82.1547
+Vidalia Commercial Historic District	d	32.2249	-82.4116
+Willie T. McArthur Farm	d	32.1983	-82.5015
+Albert Neal Durden House	b	32.5752	-82.2245
+Alexander Hotel	b	32.0863	-82.1203
+Candler County Courthouse	b	32.3968	-82.0625
+Candler County Jail	b	32.4012	-82.0611
+Carnegie Library	b	32.5224	-82.9076
+Carswell Grove Baptist Church and Cemetery	b	32.9021	-82.0237
+Charles Madden House	b	32.9368	-82.8078
+Citizens Bank of Vidalia	b	32.2185	-82.4116
+City Cemetery	s	32.983	-82.8152
+Crawford W. Brazell House	b	32.2115	-82.4154
+Cunningham-Coleman House	b	32.8457	-82.3455
+Davis, Proctor House	b	32.5829	-82.1501
+Emanuel County Courthouse and Sheriff Department	b	32.5967	-82.3344
+Emery Thomas Auditorium	b	32.5252	-82.8907
+First African Baptist Church	b	32.5355	-82.9071
+First Methodist Episcopal Church	b	32.4414	-82.2136
+Francis Plantation	b	32.9335	-82.561
+Glenwood High School	b	32.1785	-82.6757
+Grice Inn	b	32.7297	-82.7164
+Holt Brothers Banking Company Building	b	32.9839	-82.8109
+James Coleman House	b	32.6009	-82.3364
+James E. Johnson House	b	32.9812	-82.8176
+James Kelley House	b	32.9318	-82.7999
+Jefferson County Courthouse	b	32.9982	-82.4085
+Jim Smith House	b	32.0176	-82.2524
+John Rountree Log House	b	32.5847	-82.1646
+Johnson County Courthouse	b	32.73	-82.7191
+Josiah Davis House	b	32.6312	-82.1678
+Leader, Rosansky House	b	32.2145	-82.4138
+Lyons Woman's Club House	b	32.2027	-82.3203
+Max and Emma Sue McRae House	b	32.065	-82.9003
+McLemore-Sharpe Farmstead	b	32.1932	-82.4356
+Metter High School	b	32.3954	-82.0641
+Montgomery County Courthouse	b	32.1743	-82.5947
+Peterson, Wilbanks House	b	32.214	-82.4133
+Robert and Missouri Garbutt House	b	32.2017	-82.3301
+Sandersville High School	b	32.9945	-82.8093
+Smith, Nelson Hotel	b	32.0857	-82.1166
+South Georgia College Administration Building	b	32.0682	-82.9101
+Swainsboro Light and Water Plant	b	32.5966	-82.3314
+Telfair County Courthouse and Jail	b	32.0671	-82.8965
+Tennille Banking Company Building	b	32.9365	-82.8114
+Tennille Baptist Church	b	32.9383	-82.8116
+Tennille Woman's Clubhouse	b	32.9378	-82.8125
+Thomas Jefferson Elder High and Industrial School	b	32.9773	-82.8165
+Thomas W. Smith House	b	32.9393	-82.8103
+Treutlen County Courthouse	b	32.3772	-82.5935
+United States Post Office and Court House	b	32.5404	-82.9031
+Washington County Courthouse	b	32.9835	-82.8117
+Washington Manufacturing Company	b	32.9425	-82.8056
+Wheeler County Courthouse	b	32.148	-82.7822
+Wrightsville and Tennille Railroad Company Building	b	32.935	-82.8126

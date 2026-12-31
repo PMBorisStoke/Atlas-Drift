@@ -1,0 +1,43 @@
+Palmer-Marsh House	B	35.4768	-76.8138
+Bath Historic District	d	35.477	-76.814
+Columbia Historic District	d	35.9186	-76.2518
+Creswell Historic District	d	35.8718	-76.3927
+Fairfield Historic District	d	35.5426	-76.2263
+George V. Credle House and Cemetery	d	35.4554	-76.3669
+Lake Landing Historic District	d	35.4673	-76.0577
+Plymouth Historic District	d	35.866	-76.7493
+Portsmouth Village	d	35.0664	-76.0618
+Windsor Historic District	d	35.9987	-76.9469
+Albin B. Swindell House and Store	b	35.4373	-76.2811
+Bath School	b	35.4803	-76.8162
+Belhaven City Hall	b	35.5392	-76.6107
+Bertie County Courthouse	b	35.9974	-76.9466
+Bonner House	b	35.4724	-76.8133
+Burras House	b	35.8093	-76.9011
+China Grove	b	35.0804	-76.7397
+Davenport House	b	35.8678	-76.4498
+Davis School	b	35.5088	-76.0218
+Freeman Hotel	b	35.9993	-76.9448
+Garrett's Island House	b	35.8489	-76.6968
+Holt’s Chapel School	b	35.0368	-76.7528
+Inkwell	b	35.4849	-76.0527
+Jamesville Primitive Baptist Church and Cemetery	b	35.8099	-76.8972
+Jordan House	b	35.8913	-76.9566
+Lake Mattamuskeet Pump Station	t	35.4519	-76.1747
+Latham House	b	35.8672	-76.7459
+Pantego Academy	b	35.5908	-76.6626
+Pantego School No. 2	b	35.5858	-76.6674
+Perry-Spruill House	b	35.864	-76.7487
+Rehoboth Methodist Church	b	35.9396	-76.5227
+Rosefield	b	35.9921	-76.948
+Salter, Battle Hunting and Fishing Lodge	b	35.0581	-76.0798
+Scotch Hall	b	35.9744	-76.7076
+Scuppernong River Bridge	t	35.9174	-76.2549
+Somerset Place State Historic Site	b	35.7877	-76.4052
+St. Thomas Episcopal Church	b	35.474	-76.8136
+Tyrrell County Courthouse	b	35.9176	-76.2522
+W.W. Griffin Farm	b	35.8293	-76.9578
+Ware Creek School	b	35.4201	-76.9382
+Washington County Courthouse	b	35.8667	-76.7488
+Wynne's Folly	b	35.5005	-76.0277
+Zion Episcopal Church	b	35.5232	-76.9344

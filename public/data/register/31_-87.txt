@@ -1,0 +1,52 @@
+Andalusia Commercial Historic District	d	31.3068	-86.481
+Brantley Historic District	d	31.586	-86.2566
+Commerce Street Residential Historic District	d	31.8297	-86.6217
+Covington County Courthouse and Jail	d	31.3088	-86.4821
+East Commerce Street Historic District	d	31.8299	-86.6193
+Florala Historic District	d	31.0044	-86.3307
+Fort Dale, College Street Historic District	d	31.8336	-86.6312
+J.W. Shreve Addition Historic District	d	31.31	-86.4758
+King Street Historic District	d	31.8292	-86.6303
+Luverne Historic District	d	31.7166	-86.2624
+New Evergreen Commercial Historic District	d	31.434	-86.9545
+Opp Commercial Historic District	d	31.2825	-86.2549
+Pea River Power Company Hydroelectric Facility	d	31.3636	-86.0934
+Pine Apple Historic District	d	31.8743	-86.9903
+Post Office Historic District	d	31.8298	-86.6247
+South Greenville Historic District	d	31.8268	-86.6225
+South Street Historic District	d	31.8313	-86.6299
+West Commerce Street Historic District	d	31.8295	-86.6275
+Asa Johnston Farmhouse	b	31.2852	-86.8667
+Avant House	b	31.3182	-86.4457
+Bank of Andalusia	b	31.3076	-86.4823
+Butler Chapel A.M.E. Zion Church	b	31.8239	-86.625
+Central of Georgia Depot	b	31.3069	-86.4804
+Coffee County Courthouse	b	31.4127	-86.0622
+Confederate Park	t	31.8294	-86.623
+Dickenson House	b	31.82	-86.6156
+Evens, McMullan House	b	31.8269	-86.6278
+Evergreen School	b	31.436	-86.9508
+First Baptist Church	b	31.8309	-86.6352
+First National Bank Building	b	31.3076	-86.4819
+First Presbyterian Church	b	31.8302	-86.6216
+Gaston, Perdue House	b	31.8309	-86.6231
+Graydon House	b	31.8305	-86.619
+Greenville City Hall	b	31.8301	-86.6228
+Greenville Public School Complex	b	31.8338	-86.6261
+Hawthorn House	b	31.8744	-86.9867
+Hawthorne, Cowart House	b	31.8263	-86.6289
+Hinson House	b	31.8314	-86.6247
+House at 308 South Street	b	31.8305	-86.6245
+John W. Howard House and Outbuildings	b	31.75	-86.459
+Kendrick Lane Sherling House	b	31.8306	-86.6245
+Kirkpatrick House	b	31.9529	-86.3144
+Little, Stabler House	b	31.8382	-86.6333
+Louisville and Nashville Depot	b	31.434	-86.9586
+McMullan, Skinner House	b	31.8309	-86.6245
+Oakey Streak Methodist Episcopal Church	b	31.5523	-86.5368
+Stallings Buell Stewart House	b	31.831	-86.6245
+Theological Building, A.M.E. Zion Theological Institute	b	31.8152	-86.6133
+W. S. Blackwell House	b	31.8314	-86.6247
+Ward Nicholson Corner Store	b	31.8238	-86.6265
+William T. Shepard House	b	31.2791	-86.2972
+Wright, Kilgore House	b	31.8288	-86.6164

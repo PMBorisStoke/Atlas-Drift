@@ -1,0 +1,77 @@
+Charles A. Lindbergh House and Park	B	45.9575	-94.3873
+Sinclair Lewis Boyhood Home	B	45.7374	-94.9574
+Broman, Andreas, Johanna, Anna and Frank E., Farmstead	d	45.0777	-94.912
+John Bosch Farmstead	d	45.0461	-94.8384
+Lindbergh, Charles A., State Park WPA/Rustic Style Historic Resources	d	45.9574	-94.3901
+Litchfield Commercial Historic District	d	45.1277	-94.5281
+Little Falls Commercial Historic District	d	45.9765	-94.3632
+Minnesota Home School for Girls Historic District	d	45.7528	-94.9473
+Minnesota State Reformatory for Men Historic District	d	45.5439	-94.1176
+Ness Lutheran Church and Cemetery	d	45.0953	-94.6043
+Original Main Street Historic District	d	45.7397	-94.9525
+St. Benedict's Convent and College Historic District	d	45.5632	-94.3178
+St. Cloud Commercial Historic District	d	45.5591	-94.1596
+St. Cloud Veterans Administration Hospital Historic District	d	45.5748	-94.2111
+St. John's Abbey and University Historic District	d	45.582	-94.3941
+Anton Gogala Farmstead	b	45.6734	-94.605
+August Akerlund Photographic Studio	b	45.0758	-94.1907
+Bank of Long Prairie	b	45.9744	-94.8611
+Bishop's House/Chancery Office	b	45.5599	-94.1532
+Bridge No. 5388	t	45.2036	-94.3883
+Bridge No. 90980	t	45.2022	-94.3792
+Brightwood Beach Cottage	b	45.0984	-94.5392
+Burton, Rosenmeier House	b	45.9708	-94.3646
+Carter Block	b	45.5621	-94.1596
+Church of Our Savio, Episcopal	b	45.9767	-94.358
+Church of St. Boniface	b	45.6724	-94.8078
+Church of St. Joseph, Catholic	b	45.5641	-94.3184
+Church of St. Mary Help of Christians, Catholic	b	45.4795	-94.1518
+Church of St. Stephen, Catholic	b	45.7015	-94.2752
+Church of the Immaculate Conception, Catholic	b	45.6617	-94.4748
+Church of the Sacred Heart (Catholic)	b	45.6627	-94.6862
+Clark and McCormack Quarry and House	s	45.4746	-94.3335
+Clearwater Masonic Lodge-Grand Army of the Republic Hall	b	45.4215	-94.0495
+Cokaton P.R.S. Onnen Tovio Raittiusseura	b	45.1235	-94.1936
+District No. 48 School	b	45.0649	-94.261
+Dr. George R. Christie House	b	45.9739	-94.8642
+Esselman Brothers General Store	b	45.7134	-94.1106
+Eugene Hermanutz House	b	45.4554	-94.423
+Fair Haven Flour Mill	b	45.3168	-94.2142
+Ferdinand Peters House	b	45.4554	-94.4236
+Fifth Avenue Commercial Buildings	b	45.5606	-94.1573
+First Congregational Church of Clearwater	b	45.4194	-94.051
+First National Bank	b	45.5611	-94.1582
+First State Bank	b	45.5648	-94.3188
+Foley-Brower-Bohmer House	b	45.5569	-94.1526
+Francis Arnold House	b	45.5903	-94.1763
+Grand Army of the Republic Hall	b	45.1286	-94.5264
+Grey Eagle Village Hall	b	45.824	-94.7484
+Henry Ames House	b	45.1484	-94.4987
+Hotel Atwater	b	45.1366	-94.7824
+Hotel Reichert	b	45.9745	-94.8602
+Howard Lake City Hall	b	45.0611	-94.0697
+John M. Spicer Summer House and Farm	b	45.234	-94.8945
+John N. Bensen House	b	45.5557	-94.1558
+John Oster House	b	45.455	-94.4247
+Kimball Prairie Village Hall	b	45.3126	-94.3005
+Leonard Robinson House	b	45.5879	-94.163
+Litchfield Opera House	b	45.1272	-94.5262
+Little Falls Carnegie Library	b	45.9767	-94.3588
+Michael Majerus House	b	45.5555	-94.16
+Model School	b	45.5513	-94.1483
+Morrison County Courthouse	b	45.9754	-94.3608
+Nehemiah P. Clarke House	b	45.5583	-94.1521
+Northern Pacific Railway Depot	b	45.9783	-94.3699
+Palmer House Hotel	b	45.7374	-94.9522
+Pan Motor Company Office and Sheet Metal Works	b	45.5619	-94.1988
+Pine Tree Lumber Company Office Building	b	45.9845	-94.3605
+St. Joseph's Church, Catholic	b	45.98	-94.1035
+St. Mark's Episcopal Chapel	b	45.3107	-94.1056
+Stearns County Courthouse and Jail	b	45.5609	-94.1623
+Thayer Hotel	b	45.2619	-94.1251
+Todd County Courthouse, Sheriff's House and Jail	b	45.9727	-94.8612
+Trinity Episcopal Church	b	45.1301	-94.5275
+Universal Laboratories Building	b	45.0862	-94.3079
+Weyerhaeuser, Charles A., and Musser, Richard Drew, Houses	b	45.9708	-94.3661
+William W. Webster House	b	45.422	-94.0512
+William Warren Two Rivers House Site and McDougall, Peter, Farmstead	b	45.8433	-94.3472

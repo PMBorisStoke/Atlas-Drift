@@ -1,0 +1,20 @@
+Broken Bow Commercial Square Historic District	d	41.4023	-99.6404
+First Custer County Courthouse	d	41.2925	-99.9231
+Fort Hartsuff	d	41.7235	-99.0255
+Garfield County Frontier Fairgrounds	d	41.7755	-99.124
+Arcadia Township Carnegie Library	b	41.4231	-99.1255
+Arrow Hotel	b	41.4016	-99.6409
+Benjamin and Mary Kellenbarger House	b	41.4838	-99.7645
+Brenizer Library	b	41.4843	-99.7619
+Broken Bow Carnegie Library	b	41.4034	-99.6421
+Bruha, Josef, and Anna Beran, House	b	41.6845	-99.0097
+Burwell Carnegie Library	b	41.7818	-99.1331
+Custer County Courthouse and Jail	b	41.4025	-99.6426
+First National Bank, Steinmeier Building	b	41.2881	-99.3815
+Mason City School	b	41.2205	-99.3009
+Pavillion Hotel	b	41.7715	-99.3794
+Security State Bank Building	b	41.4025	-99.6409
+St. Anselm's Catholic Church, Rectory and Parish Hall	b	41.6162	-99.8668
+Stillman P. Groat House	b	41.4087	-99.6414
+Sweetwater Mill Bridge	t	41.041	-99.0077
+Thomas and Mary Williams Homestead	b	41.7742	-99.3729

@@ -6,18 +6,23 @@ export interface Around { water: number; trees: number; street: number }
 interface Scene extends Around { weather: Weather | null; /** degrees above the horizon */ sun: number; speed: number; driving: boolean; cave: boolean; /** under a great roof */ hall: boolean }
 
 export type Underfoot = "stone" | "asphalt" | "grass" | "gravel" | "wood" | "snow" | "water";
+const PHONE = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 /** Quiet sounds made on the spot from noise and a few tones, so that nothing has to be loaded. They follow the place, the hour and the weather; none is a recording. */
 export class Sound {
   private ctx: AudioContext | null = null; private out!: GainNode; private lines: Record<string, { g: GainNode; f: BiquadFilterNode }> = {}; private motor!: OscillatorNode; private motorGain!: GainNode;
-  private noise!: AudioBuffer; private echo!: GainNode; private scene: Scene | null = null; private next = { bird: 0, cricket: 0, drip: 0, thunder: 0 }; private want = false;
+  private noise!: AudioBuffer; private echo!: GainNode; private scene: Scene | null = null; private next = { bird: 0, cricket: 0, drip: 0, thunder: 0 }; private want = false; private stale = false;
   constructor() {
     // Browsers let a page be heard only after a touch or a key.
     const wake = () => { if (this.want) this.start(); };
     for (const e of ["pointerup", "keydown", "touchend"]) addEventListener(e, wake, { passive: true });
-    document.addEventListener("visibilitychange", () => { if (!this.ctx) return; if (document.hidden) void this.ctx.suspend(); else if (this.want) void this.ctx.resume(); });
+    const back = () => { if (this.ctx && this.want && !document.hidden) void this.ctx.resume().catch(() => {}); };
+    document.addEventListener("visibilitychange", () => { if (!this.ctx) return; if (document.hidden) { this.stale = PHONE; void this.ctx.suspend().catch(() => {}); } else back(); });
+    addEventListener("pageshow", back); addEventListener("focus", back);
   }
   set on(v: boolean) { this.want = v; if (!v && this.ctx) { this.out.gain.setTargetAtTime(0, this.ctx.currentTime, 0.15); setTimeout(() => { if (!this.want) void this.ctx?.suspend(); }, 700); } else if (v && this.ctx) this.start(); }
   private start(): void {
+    // An iPhone may leave the sound mute after the page was put away, even while it claims to be playing. The first touch afterwards makes it anew.
+    if (this.stale && this.ctx && !document.hidden) { const old = this.ctx; this.ctx = null; this.stale = false; this.next = { bird: 0, cricket: 0, drip: 0, thunder: 0 }; void old.close().catch(() => {}); }
     if (!this.ctx) {
       try { this.ctx = new AudioContext({ latencyHint: "playback" }); } catch { this.want = false; return; }
       this.build(this.ctx);

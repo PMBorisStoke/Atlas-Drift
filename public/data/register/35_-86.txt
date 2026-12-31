@@ -1,0 +1,202 @@
+Rhea County Courthouse	B	35.4951	-85.0128
+Bachman-McCoy Farm	d	35.1464	-85.3211
+Beersheba Springs Historic District	d	35.468	-85.6584
+Brown House	d	35.1892	-85.021
+Chickamauga Hydroelectric Project	d	35.1024	-85.2295
+Chickamauga and Chattanooga National Military Park	d	35.0115	-85.2979
+Crouch, Ramsey Family Farm	d	35.547	-85.9578
+Cumberland Mountain School	d	35.9797	-85.0354
+Downtown Chattanooga Historic District	d	35.0481	-85.3102
+Ferger Place Historic District	d	35.0257	-85.2843
+Fort Wood Historic District	d	35.0457	-85.2931
+Fountain Square	d	35.0496	-85.3062
+Glenwood Historic District	d	35.0395	-85.2648
+Great Falls Hydroelectric Station	d	35.8051	-85.6302
+Grundy Lakes Historic District	d	35.2706	-85.7176
+Ketner's Mill and Bridge	d	35.1393	-85.5193
+Lookout Mountain Caverns and Cavern Castle	d	35.0211	-85.3385
+M. L. King Boulevard Historic District	d	35.0444	-85.3043
+Market Square-Patten Parkway	d	35.0461	-85.3073
+Market Street Warehouse Historic District	d	35.0431	-85.3089
+Market and Main Streets Historic District	d	35.04	-85.3078
+Martin, Miller Farm	d	35.742	-85.6732
+Missionary Ridge Historic District	d	35.0214	-85.2618
+Monteagle Sunday School Assembly Historic District	d	35.2444	-85.8382
+Nickajack Hydroelectric Project	d	35.0046	-85.6129
+Price-Evans Foundry	d	35.0333	-85.2854
+Signal Mountain Historic District	d	35.1234	-85.3566
+South Main Street Historic District	d	35.6018	-85.1899
+South Pittsburg Historic District	d	35.0124	-85.7109
+South Pittsburg Historic District	d	35.0054	-85.7103
+Sparta Residential Historic District	d	35.9289	-85.4637
+Standard-Coosa-Thatcher Mills	d	35.0199	-85.2755
+Stone Fort Land Company Historic District	d	35.0458	-85.3078
+Tennessee Valley Railroad Museum Rolling Stock	d	35.0651	-85.2227
+Walden’s Ridge Civic Center	d	35.1632	-85.3143
+Wonder Cave Historic District	d	35.2738	-85.8489
+Bachman, Nathan L. School	b	35.1632	-85.3222
+Beck Knob Cemetery	s	35.0778	-85.2965
+Bellview School	b	35.7456	-85.1783
+Big Hill Fire Lookout Tower	t	35.1581	-85.6555
+Black House	b	35.6813	-85.776
+Bledsoe County Courthouse	b	35.6057	-85.1886
+Bledsoe County Jail	b	35.6065	-85.1889
+Blythe Ferry	s	35.4066	-85.007
+Blythe Ferry	s	35.4142	-85.0115
+Bonny Oaks	b	35.0724	-85.1835
+Brabson House	b	35.0515	-85.3044
+Brainerd Junior High	b	35.0185	-85.2351
+Brainerd Mission Cemetery	s	35.012	-85.2127
+Brown's Ferry Tavern	b	35.0448	-85.3553
+Broyles, Darwin House	b	35.4851	-85.0193
+Caleb Isbester House	b	35.0481	-85.3039
+Central Block Building	b	35.0488	-85.3069
+Chancellor T. M. McConnell House	b	35.0506	-85.3026
+Chattanooga Bank Building	b	35.0472	-85.3098
+Chattanooga Car Barns	b	35.0535	-85.3103
+Chattanooga Electric Railway	b	35.0538	-85.3099
+Chattanooga National Cemetery	s	35.0359	-85.29
+Chattanooga Plow Power House	b	35.0372	-85.3145
+Chattanooga, Harrison, Georgetown & Charleston Railroad Tunnel	t	35.0642	-85.2387
+Christ Church Episcopal	b	35.0464	-85.3016
+Christ Episcopal Church	b	35.258	-85.7376
+Christ Episcopal Church and Parish House	b	35.0134	-85.7072
+City Cemetery	s	35.6781	-85.7768
+Civil War Fortification	t	35.0692	-85.1541
+Clarence T. Jones Observatory	b	35.0195	-85.2349
+Clay Faulkner House	b	35.717	-85.7618
+Coalmont Bank Building	b	35.3393	-85.7033
+Col. A. M. Shook House	b	35.2586	-85.7404
+Connor Toll House	b	35.1792	-85.3363
+Crain Hill School and Church	b	35.7173	-85.5884
+Crane Building	b	35.0401	-85.3125
+Cravens, Coleman House	b	35.0136	-85.3404
+Crossville Tennessee Highway Patrol Building	b	35.9477	-85.0259
+Cumberland County Courthouses	b	35.9481	-85.0268
+Cumberland Mountain Tunnel	t	35.1533	-85.976
+Dixie Mercerizing Company	b	35.0269	-85.2718
+Douglas Coal and Coke Company Clubhouse	b	35.3774	-85.3986
+Dr. James A. Ross House	b	35.6055	-85.1877
+Dr. Walter Thomison House	b	35.4862	-85.0197
+DuBose Memorial Church Training School	b	35.2414	-85.8271
+Dunlap Coke Ovens	t	35.3801	-85.4017
+Dunlap Community Building	b	35.3716	-85.3906
+E. L. Hampton House	b	35.2584	-85.7409
+Ebenezer Cumberland Presbyterian Church	b	35.0735	-85.5599
+Edgar Walling House	b	35.6843	-85.77
+Engel Stadium	b	35.0472	-85.2865
+Evans Block	b	35.9615	-85.8139
+Falconhurst	b	35.7158	-85.7675
+Fall Creek Falls Fire Lookout Tower	b	35.6694	-85.3063
+Faxon-Thomas Mansion	b	35.0558	-85.3058
+Firescald Creek Stone Arch Bridge	t	35.446	-85.7293
+First Avenue Methodist Episcopal Church	b	35.493	-85.0118
+First Baptist Church Education Building	b	35.0489	-85.3057
+First Congregational Church	b	35.047	-85.3072
+First Methodist Church	b	35.6818	-85.7747
+First National Bank of South Pittsburg	b	35.013	-85.7063
+First Presbyterian Church	b	35.6812	-85.7754
+First Presbyterian Church	b	35.0475	-85.3021
+Frances Willard House	b	35.0494	-85.3049
+Frank White House	b	35.2557	-85.7365
+Gaskill House	b	35.051	-85.3037
+Great Falls Cotton Mill	b	35.8025	-85.6252
+Greenberry Wilson House	b	35.7697	-85.0203
+H. B. Northcutt House	b	35.4294	-85.7238
+Hale's Bar Dam Powerhouse	b	35.0466	-85.5345
+Hamilton County Courthouse	b	35.0494	-85.307
+Hickory Creek Stone Arch Bridge	t	35.4766	-85.8464
+Higginbotham Turnpike	s	35.6034	-85.5725
+Highland Park Methodist Episcopal Church, South	b	35.0338	-85.2754
+Highland Park Methodist Episcopal church	b	35.0517	-85.2751
+Highlander Folk School Library Building	b	35.255	-85.8086
+Hill Road at the Cumberland Plateau	t	35.3857	-85.3996
+Hiram Douglas House	b	35.1356	-85.0686
+Hutcheson House	b	35.0082	-85.2692
+James Building	b	35.0472	-85.3102
+James County Courthouse	b	35.0715	-85.0603
+John Bridgman House	b	35.6018	-85.1831
+Joseph Daniel Walling House	b	35.6711	-85.7769
+Judge Will Cummings House	b	35.0177	-85.3925
+Kelley House	b	35.0357	-85.2742
+Kelly's Ferry Road and Cemetery	s	35.0369	-85.4257
+L. V. Woodlee House	b	35.4307	-85.7224
+Lincoln School	b	35.6122	-85.1904
+Lookout Mountain Incline Railway	t	35.0085	-85.3339
+Louise Terrace Apartments	b	35.056	-85.5303
+Maclellan Building	b	35.0476	-85.3099
+Marion Post No. 62	b	35.0126	-85.7065
+Market Street Bridge	t	35.0584	-85.3096
+Marugg Company	b	35.2612	-85.7382
+McKendree Methodist Episcopal Church	b	35.0778	-85.6257
+McMinnville Hydroelectric Station	t	35.6748	-85.7768
+McNabb Mines	s	35.0454	-85.4678
+Medical Arts Building	b	35.0459	-85.3025
+Mikado Locomotive No. 4501	t	35.062	-85.2503
+Miller Brothers Department Store	b	35.049	-85.3094
+Model Electric Home	b	35.076	-85.2852
+Municipal Building	b	35.0435	-85.3074
+My Grandfather's House	b	35.6931	-85.8038
+Nashville, Chattanooga and St. Louis Railway Section House	b	35.9518	-85.31
+Northcutt Plantation	b	35.6054	-85.8511
+Northcutts Cove Chapel	b	35.5133	-85.7499
+Northside United Presbyterian	b	35.0649	-85.2949
+Oak Grove Elementary School	b	35.0223	-85.2793
+Oakham	b	35.6983	-85.7438
+Ochs Building	b	35.0474	-85.3071
+Old Library Building	b	35.0468	-85.3073
+Old Post Office	b	35.0438	-85.3076
+Palace Theater	b	35.947	-85.0258
+Philadelphia Church of Christ	b	35.5927	-85.8719
+Pikeville Chapel African Methodist Episcopal Zion Church	b	35.605	-85.1855
+Pioneer Hall	b	35.9762	-85.1943
+Pleasant Garden Cemetery	s	35.032	-85.249
+Primitive Baptist Church of Sweeten's Cove	b	35.0709	-85.7799
+Ravenscroft Mine	s	35.985	-85.2887
+Read House	b	35.0462	-85.3108
+Ridgedale Lodge	b	35.022	-85.2694
+Ridgedale Methodist Episcopal Church	b	35.0227	-85.2701
+Robert Schwartz and Company Building	b	35.0474	-85.3081
+Rocky River Crossing and Road	t	35.5925	-85.5196
+Ross's Landing	s	35.0564	-85.3089
+RyeMabee	b	35.2398	-85.8297
+Saint Margaret Mary Catholic Mission	b	35.2695	-85.9571
+Saints Peter and Paul Catholic Church and Buildings	b	35.0466	-85.3065
+Seamour and Gerte Shavin House	b	35.0521	-85.2503
+Second Presbyterian Church	b	35.0481	-85.3124
+Sequatchie County Courthouse	b	35.3714	-85.3873
+Sewanee Fire Lookout Tower	b	35.2198	-85.8881
+Shiloh Baptist Church	b	35.0453	-85.3031
+Signal Knitting Mills	b	35.0629	-85.3129
+Signal Mountain Elementary School	b	35.1251	-85.3454
+Soldiers and Sailors Memorial Auditorium	b	35.048	-85.3058
+Southern Railway Freight Depot	b	35.0419	-85.3083
+Sparta Electric Building	b	35.9238	-85.4653
+Sparta Hydroelectric Station	t	35.9126	-85.4761
+Sparta Nashville, Chattanooga and St. Louis Railroad Depot	b	35.9374	-85.4717
+Sparta Rock House	b	35.9203	-85.4036
+Spring Street Service Station	b	35.6821	-85.7715
+St. Paul's Episcopal Church	b	35.0487	-85.313
+Stagecoach Inn	b	35.3995	-85.6671
+Stagecoach Road	t	35.4466	-85.6044
+Stoker, Stampfli Farm	b	35.3925	-85.6452
+Stone, Pennebaker House	b	35.6928	-85.771
+Susie Foster Log House	b	35.9504	-85.8158
+Terminal Station	b	35.0371	-85.3069
+The Meltons Bank	b	35.9396	-85.9956
+Tivoli Theater	b	35.048	-85.3101
+Topside	b	35.166	-85.3077
+Tracy City Coke Ovens	t	35.2763	-85.7342
+Trigg, Smartt Building	b	35.0485	-85.3106
+Turnbull Cone and Machine Company	b	35.0394	-85.3143
+U.S. Post Office	b	35.0451	-85.3082
+US Post Office, Main	b	35.6817	-85.7725
+W Road	t	35.145	-85.3147
+Walnut Street Bridge	t	35.0623	-85.3063
+Wauhatchie Pike	t	35.0194	-85.3393
+Webb Hotel	b	35.7953	-85.6161
+Whitwell Cumberland Presbyterian Church	b	35.2005	-85.5196
+Wiley United Methodist Church	b	35.051	-85.3061
+William H. and Edgar Magness Community House and Library	b	35.6814	-85.774
+Wrenn's Nest	b	35.2492	-85.8481
+Wyatt Hall	b	35.0499	-85.2945

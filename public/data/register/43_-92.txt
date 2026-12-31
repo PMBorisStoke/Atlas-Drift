@@ -1,0 +1,168 @@
+Astor Fur Warehouse	B	43.055	-91.1602
+Dousman Hotel	B	43.0539	-91.1599
+Fort Crawford Military Hospital	S	43.0436	-91.1471
+Hamlin Garland House	B	43.8989	-91.081
+Michael Brisbois House	B	43.0543	-91.1599
+Villa Louis	S	43.0563	-91.159
+10th and Cass Streets Neighborhood Historic District	d	43.8132	-91.2428
+23rd and 24th Streets Historic District	d	43.8158	-91.221
+American School of Wild Life Protection Historic District	d	43.0289	-91.1759
+Blackhawk Avenue Historic District	d	43.0516	-91.1473
+Caledonia Commercial Historic District	d	43.6367	-91.4963
+Caledonia Street Commercial Historic District	d	43.8411	-91.2469
+Cass and King Street Residential Historic District	d	43.8105	-91.2344
+Chambers, Markle Farmstead	d	43.7496	-91.2015
+Decorah Commercial Historic District	d	43.3043	-91.7886
+Edgewood Place Historic District	d	43.8214	-91.2188
+Effigy Mounds National Monument	d	43.0385	-91.1816
+LaCrosse Commercial Historic District	d	43.8124	-91.2521
+Lanesboro Historic District	d	43.7201	-91.9778
+Lansing Main Street Historic District	d	43.3623	-91.2166
+Luther College Campus Historic District	d	43.3127	-91.8036
+McGregor Commercial Historic District	d	43.0242	-91.1756
+Waterloo Ridge Menigheds Kirke og Kirkegard Historic District	d	43.4854	-91.6003
+Abraham Lincoln Statue and Park	o	43.0035	-91.665
+Allamakee County Court House	b	43.2702	-91.4756
+Allamakee County Courthouse	b	43.2709	-91.4754
+American House	b	43.0258	-91.1741
+Ballard Hotel	b	43.5607	-91.6384
+Benjamin Ellsworth House	b	43.9789	-91.9561
+Benjamin F. Fay and Wilhelmina House	b	43.048	-91.1458
+Bigler Building	b	43.0004	-91.6562
+Birdsall Lime Kiln	t	43.3022	-91.7673
+Bridge No. 6679	t	43.7402	-91.5651
+Bridge No. L4013	t	43.6225	-91.7058
+Burr Oak House/Masters Hotel	b	43.4576	-91.8658
+Burr Oak Savings Bank	b	43.4583	-91.8653
+Calmar Passenger Depot	b	43.184	-91.8648
+Carl August Mundstock Farm	b	43.7601	-91.1868
+Chase, Dr. H. H., and Henry G. Wohlhuter Bungalows	b	43.8094	-91.2405
+Chicago, Milwaukee and Saint Paul Railway Passenger Depot	b	43.8322	-91.2472
+Chicago, Milwaukee, St. Paul and Pacific Railroad Depot	b	43.5297	-91.9299
+Christ Church of LaCrosse	b	43.8119	-91.2446
+Christian Bloedel Wagon Works	b	43.0202	-91.1809
+Christian, Jr. Bunge Store	b	43.5077	-91.4637
+Church of the Holy Comforter, Episcopal	b	43.6945	-91.2772
+Commercial Hotel	b	43.0516	-91.148
+Cooley-Whitney House	b	43.2125	-91.8011
+Crawford County Courthouse	b	43.0547	-91.1457
+Daniel Cameron House	b	43.822	-91.3077
+David R. and Ellsworth A. Sprague Houses	b	43.6349	-91.4988
+Decorah Hospital	b	43.3017	-91.7768
+Decorah Ice Cave	s	43.3105	-91.7844
+Decorah Municipal Bathhouse and Swimming Pool	b	43.3134	-91.7998
+Decorah Woolen Mill	b	43.3049	-91.7884
+Derwood and Myrtle Trimbell House	b	43.8986	-91.0777
+District School No. 1	b	43.7586	-91.1897
+Dr. Adolf and Helga Gundersen Cottage	b	43.8238	-91.2727
+E.R. Barron Building	b	43.8118	-91.2506
+Eldorado Bridge	t	43.0535	-91.8349
+Ellsworth-Porter House	b	43.2998	-91.7969
+Fire Station No. 5	b	43.7958	-91.2389
+Fort Atkinson Bridge	t	43.1533	-91.9288
+Francois Vertefeuille House	b	43.083	-91.1494
+Frank Eugene Nichols House	b	43.8861	-91.2362
+Frankville School	b	43.1889	-91.6219
+Fred W. Meier Round Barn	b	43.2342	-91.4763
+Freight House	b	43.8155	-91.2533
+G. Kerndt & Brothers Office Block	b	43.36	-91.2193
+George Zeisler Building	b	43.8126	-91.2542
+German Methodist Episcopal Church	b	43.0057	-91.2916
+Gideon C. Hixon House	b	43.816	-91.2471
+Gilliece Bridge	t	43.4149	-91.959
+Gund Brewing Company Bottling Works	b	43.7939	-91.2429
+Highlandville School	b	43.4442	-91.6702
+Hokah Municipal Building	b	43.7574	-91.3459
+Holy Trinity School	b	43.7963	-91.2369
+Horn House	b	43.3424	-91.8257
+Houston County Courthouse and Jail	b	43.6328	-91.496
+Inspiration Point Wayside Rest	s	43.6923	-91.9966
+Iron Post	o	43.5008	-91.2833
+Jacobson Farm	b	43.1765	-91.7664
+James Vincent House	b	43.8085	-91.2412
+Jefferson Grain Warehouse	b	43.5167	-91.2794
+John L. Callahan House	b	43.8377	-91.2485
+Johnson Mill	b	43.5387	-91.4122
+Joseph B. Funke Company	b	43.8129	-91.2541
+Kerndt G., and Brothers Elevator and Warehouses, No. 11, No.12 and No. 13	b	43.3593	-91.2222
+Kinney Octagon Barn	b	43.4723	-91.8679
+Koren Library	b	43.3103	-91.8054
+La Crosse Armory	b	43.7924	-91.2415
+La Crosse County School of Agriculture and Domestic Economy	b	43.876	-91.2284
+La Crosse Plow Company Building	b	43.8173	-91.2518
+LaCrosse State Teachers College Training School Building	b	43.8135	-91.232
+Lansing Fisheries Building	b	43.3606	-91.2133
+Lansing Stone School	b	43.3606	-91.2212
+Laverty-Martindale House	b	43.809	-91.2422
+Lenora Methodist Episcopal Church	b	43.5739	-91.8801
+Locust School	b	43.4206	-91.7229
+Losey Memorial Arch	t	43.8182	-91.2353
+Luther College Farm	b	43.3179	-91.8015
+Main Hall/La Crosse State Normal School	b	43.8135	-91.23
+Maria Angelorum Chapel	b	43.804	-91.2437
+Michael Scanlan House	b	43.7129	-91.9764
+Mill Race Bridge	t	43.0772	-91.8888
+Milwaukee and St. Paul Railway Combination Depot	b	43.2969	-91.7866
+Mindoro Cut	t	43.9746	-91.0955
+Monona Township Culvert	t	43.044	-91.4766
+Mons Anderson House	b	43.8083	-91.2514
+Montauk	b	43.0135	-91.6405
+Nils Skumsrud House	b	43.6967	-91.037
+Norris Miller House	b	43.3041	-91.7796
+Norway Township Stone House	b	43.7302	-91.7827
+Oak Grove Cemetery	s	43.8195	-91.233
+Oehler Mill Complex	b	43.753	-91.1848
+Old Allamakee County Courthouse	b	43.3598	-91.2182
+Old East Paint Creek Lutheran Church	b	43.2644	-91.27
+Old Rock School	b	43.0336	-91.1368
+Ossian Opera House	b	43.1446	-91.7649
+Otto J. Hager House	b	43.2729	-91.4723
+Otto and Ida Loeffler House	b	43.812	-91.2324
+Our Lady of Sorrows Chapel	b	43.8052	-91.2189
+Painter-Bernatz Mill	b	43.31	-91.789
+Palmer Brother's Octagons	b	43.9014	-91.0819
+Peter Stauer House	b	43.0185	-91.1822
+Physical Education Building/La Crosse State Normal School	b	43.8143	-91.2302
+Pickwick Mill	b	43.9805	-91.519
+Portland Prairie Methodist Episcopal Church	b	43.5259	-91.4912
+Powell Place	b	43.8132	-91.2536
+Prairie Du Chien Post Office	b	43.0509	-91.1461
+Prairie du Chien City Hall	b	43.0516	-91.1482
+Quickstad Farm Implement Company	b	43.7866	-91.8341
+Razy and John Wright House	b	43.8122	-91.1878
+Red Bridge	t	43.1307	-91.4245
+Reynolds, Joseph "Diamond Jo," Office Building and House	b	43.0255	-91.1763
+Rolette House	b	43.0539	-91.1593
+Roosevelt School	b	43.8545	-91.238
+Rushford City Mill	b	43.8146	-91.7555
+Rushford Wagon and Carriage Company	b	43.8092	-91.7548
+Schech Mill	b	43.6672	-91.5807
+Smith Valley School	b	43.8445	-91.178
+Southern Minnesota Depot	b	43.8072	-91.7559
+Spafford Williams Hotel	b	43.6349	-91.4962
+St. Germain dit Gauthier House	b	43.0541	-91.1547
+St. Luke's School and Recreation Center	b	43.067	-91.9304
+St. Mary's Academy and College	b	43.0447	-91.1479
+Steyer Bridge	t	43.2983	-91.8111
+Steyer Opera House	b	43.3033	-91.7894
+Strange Powers House	b	43.0552	-91.1484
+Sumner Bridge	t	43.0774	-91.8892
+Thomas Reburn Polygonal Barn	b	43.4921	-91.3031
+Turner Hall	b	43.0848	-91.5751
+U.S. Fish Control Laboratory	b	43.8182	-91.2556
+Union Sunday School	b	43.0004	-91.6546
+Upper Bluffton Bridge	t	43.405	-91.9201
+Upper Iowa River Bridge	t	43.4326	-91.412
+W. A. Roosevelt Company	b	43.8147	-91.2537
+W.H.C. Folsom House	b	43.0517	-91.1471
+WAR EAGLE Shipwreck (sidewheel steamboat)	s	43.8234	-91.2572
+Walker and Valentine House	b	43.8155	-91.755
+Washington Prairie Methodist Church	b	43.238	-91.7439
+Waterworks Building	b	43.8105	-91.2532
+Wenzil Taylor Building	b	43.2055	-91.9539
+West Auburn Bridge	t	43.0163	-91.8788
+West Paint Creek Synod Evangelical Lutheran Church and Cemetery	b	43.2607	-91.3594
+Will Ott House	b	43.8067	-91.2329
+Winnishiek County Courthouse	b	43.3007	-91.7939
+Wisconsin Telephone Company Building	b	43.8133	-91.251
+Yellow River State Forest Fire Tower	t	43.1623	-91.2414

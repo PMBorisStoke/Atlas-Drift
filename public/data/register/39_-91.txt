@@ -1,0 +1,53 @@
+Black Homestead Farm	d	39.2942	-90.4425
+Camp Sherwood Forest Historic District	d	39.0438	-90.9151
+Carrollton Courthouse Square Historic District	d	39.3021	-90.4102
+Clarksville Historic District	d	39.3702	-90.9045
+Cuivre River State Park Administrative Area Historic District	d	39.0064	-90.9242
+Fisher, Chapman Farmstead	d	39.1436	-90.3441
+Griffith, McCune Farmstead Historic District	d	39.289	-90.9715
+Griggsville Historic District	d	39.7075	-90.7245
+Henry T. Rainey Farm	d	39.3114	-90.3869
+Jacksonville Downtown Historic District	d	39.734	-90.2298
+Jacksonville Historic District	d	39.7386	-90.2383
+Jacksonville Historic District	d	39.7349	-90.2475
+Jerseyville Downtown Historic District	d	39.1191	-90.328
+La Grange Lock and Dam Historic District	d	39.9429	-90.534
+Lock and Dam No. 24 Historic District	d	39.3794	-90.9059
+Lock and Dam No. 25 Historic District	d	39.0064	-90.6884
+Mount Sterling Commercial Historic District	d	39.9904	-90.9988
+Pittsfield Historic District	d	39.6085	-90.8041
+White Hall Historic District	d	39.437	-90.4031
+Winchester Historic District	d	39.6298	-90.4578
+Andrew Cunningham Farm	b	39.9514	-90.1585
+Ayers Bank Building	b	39.7344	-90.23
+Beecher Hall, Illinois College	b	39.7314	-90.2471
+Church of Christ	b	39.7847	-90.7447
+Clifford-Wyrick House	b	39.3704	-90.9051
+Col. William H. Fulkerson Farmstead	b	39.149	-90.3487
+Cummins & Co. Meloan General Store	b	39.2626	-90.9006
+Free Frank McWorter Grave Site	s	39.6937	-90.9507
+Gen. Benjamin Henry Grierson House	b	39.7342	-90.2129
+Griggsville Landing Lime Kiln	t	39.69	-90.6462
+Hamilton Primary School	b	39.051	-90.3974
+Hodges House	b	39.3002	-90.4249
+Hotel Roodhouse	b	39.4824	-90.3838
+J. L. Robinson General Store	b	39.3036	-90.0798
+Jacksonville Labor Temple	b	39.7329	-90.2282
+Jacksonville Public Library	b	39.732	-90.2301
+James John Eldred House	b	39.3076	-90.5463
+Jersey County Courthouse	b	39.1189	-90.3291
+Jerseyville First Presbyterian Church	b	39.1167	-90.3261
+John Shastid House	b	39.6092	-90.8018
+Joseph Duncan House	b	39.734	-90.249
+Kamp Store	b	39.2983	-90.6103
+Koster Site	s	39.2096	-90.5486
+Lyman Scott House	b	39.5431	-90.921
+Morgan County Courthouse	b	39.7347	-90.2317
+Northern Methodist Episcopal Church of Clarksville	b	39.3675	-90.9042
+Pittsfield East School	b	39.61	-90.801
+Turner, Pharr House	b	39.3698	-90.9072
+Virginia Tillery Round Barn	b	39.4408	-90.4435
+White Hall Foundry	b	39.4348	-90.4084
+White Hall Historic District	b	39.4364	-90.4019
+Woodlawn Farm	b	39.7356	-90.1389
+Zoe Theatre	b	39.6103	-90.8064

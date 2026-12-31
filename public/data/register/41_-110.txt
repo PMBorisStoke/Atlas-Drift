@@ -1,0 +1,21 @@
+Expedition Island	S	41.5248	-109.4732
+Wardell Court Historic Residential District	d	41.5822	-109.2145
+130 E Flaming Gorge Way	b	41.5281	-109.4663
+City Hall	b	41.5853	-109.2206
+ETR Big Island Bridge	t	41.7645	-109.7354
+Elinore Pruitt Stewart Homestead	b	41.0144	-109.9947
+First National Bank Building	b	41.5865	-109.2197
+Granger Station	s	41.5903	-109.9696
+Gras House	b	41.59	-109.2203
+Morris House	b	41.5303	-109.4667
+Our Lady Sorrows Catholic Church	b	41.5829	-109.2224
+Outlaw Inn	b	41.6126	-109.2299
+Reliance School and Gymnasium	b	41.6607	-109.1924
+Reliance Tipple	b	41.668	-109.1967
+Rock Springs Elks' Lodge No. 624	b	41.5842	-109.2192
+Saints Cyril and Methodius Catholic Church and Rectory	b	41.5913	-109.2199
+Slovenski Dom	b	41.5913	-109.2214
+Sweetwater Brewery	b	41.5289	-109.4687
+Taliaferro House	b	41.5814	-109.2194
+US Post Office, Green River	b	41.5117	-109.4594
+Vienna Saloon	b	41.5873	-109.2204

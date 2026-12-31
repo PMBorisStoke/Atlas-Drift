@@ -1,0 +1,919 @@
+Asa Packer Mansion	B	40.8644	-75.7385
+Augustus Lutheran Church	B	40.2018	-75.4802
+Beth Sholom Synagogue	B	40.0817	-75.1262
+Bryn Athyn Historic District	D	40.1358	-75.0656
+Buckingham Friends Meeting House	B	40.3453	-75.04
+Charles Willson Peale House	D	40.0376	-75.1555
+Church of St. James the Less	B	40.0037	-75.1831
+Cliveden	B	40.0474	-75.1814
+Colonial Germantown Historic District	D	40.0364	-75.1732
+Crooks Stone Barn	B	40.3707	-75.0062
+Delaware Division of the Pennsylvania Canal	D	40.4239	-75.0176
+Fonthill, Mercer Museum and Moravian Pottery and Tile Works	D	40.316	-75.1251
+Friends Hospital	D	40.0236	-75.1025
+Gatehouse, Laurel Hill Cemetery	T	40.0016	-75.1889
+Gemeinhaus-Lewis David De Schweinitz Residence	B	40.6189	-75.3811
+Gen. Frederick Von Steuben Headquarters	B	40.0991	-75.4698
+George Taylor House	B	40.6479	-75.4665
+Germantown Cricket Club	B	40.0235	-75.1735
+Graeme Park	B	40.2166	-75.1516
+Green Hills Farm	B	40.3596	-75.2186
+Grey Towers	B	40.0903	-75.1644
+Gruber Wagon Works	B	40.3708	-75.9787
+Henry Antes House	B	40.2923	-75.5403
+Historic Moravian Bethlehem Historic District	D	40.6201	-75.3816
+John Johnson House	B	40.0433	-75.1812
+Keim Homestead	B	40.4099	-75.7469
+Lightfoot Mill	B	40.0804	-75.6442
+M. Carey Thomas Library, Bryn Mawr College	B	40.0269	-75.3142
+Merion Cricket Club	B	40.0157	-75.298
+Merion Friends Meeting House	B	40.0094	-75.2537
+Mill Grove	B	40.1277	-75.4414
+Old Waterworks	B	40.6204	-75.3831
+RittenhouseTown Historic District	D	40.0289	-75.192
+St. Mark's Episcopal Church	B	40.8629	-75.7391
+Stenton	B	40.0251	-75.1538
+Valley Forge National Historical Park	D	40.1008	-75.4484
+Washington's Headquarters	B	40.1018	-75.4612
+Waynesborough House	B	40.0325	-75.4726
+Wharton Esherick Studio	B	40.0836	-75.493
+Woodmont	D	40.0673	-75.2947
+Wyck House	B	40.0399	-75.1787
+Abington Township High School	d	40.1144	-75.1197
+Academy Hill Historic District	d	40.9891	-75.1942
+Amsterdam Historic District	d	40.5885	-75.1565
+Asbury Historic District	d	40.7005	-75.0124
+Awbury Historic District	d	40.0526	-75.1708
+Bangor Episcopal Church	d	40.1338	-75.9614
+Bangor Historic District	d	40.8566	-75.2075
+Belvidere Historic District	d	40.8294	-75.0776
+Bergy Bridge Historic District	d	40.3028	-75.4213
+Berkley Historic District	d	40.4293	-75.9386
+Biery's Port Historic District	d	40.6498	-75.4688
+Birchrunville Historic District	d	40.1335	-75.6378
+Boyer, Mertz Farm	d	40.4981	-75.7678
+Bryn Mawr College Historic District	d	40.027	-75.3141
+Byers Station Historic District	d	40.0811	-75.6748
+Camptown Historic District	d	40.0672	-75.1448
+Carson College for Orphan Girls	d	40.1011	-75.221
+Carversville Historic District	d	40.3872	-75.0611
+Catasauqua Residential Historic District	d	40.6561	-75.4724
+Central Bethlehem Historic District	d	40.6193	-75.3826
+Central Norristown Historic District	d	40.1172	-75.3366
+Chalfont Historic District	d	40.2914	-75.2104
+Charlestown Village Historic District	d	40.1006	-75.5563
+Chester Springs Historic District	d	40.0993	-75.6226
+Chestnut Hill Historic District	d	40.074	-75.2151
+Christ Hamilton United Lutheran Church and Cemetery	d	40.926	-75.2897
+Christian Schlegel Farm	d	40.4605	-75.8215
+Church Farm School Historic District	d	40.0319	-75.5941
+Churchville Historic District	d	40.1832	-75.0111
+Cold Point Historic District	d	40.1152	-75.2673
+Colonial Germantown Historic District	d	40.0592	-75.1927
+Compton and Bloomfield	d	40.0896	-75.2238
+Continental Stove Works	d	40.185	-75.5452
+Coopersburg Historic District	d	40.5105	-75.3888
+Coventryville Historic District	d	40.171	-75.6928
+Cuttalossa Valley Historic District	d	40.3965	-75.0235
+Dale Furnace and Forge Historic District	d	40.4229	-75.6163
+Deery Family Homestead	d	40.114	-75.6087
+Delaware Historic District	d	40.8973	-75.064
+Delaware and Raritan Canal	d	40.5446	-75.0468
+Dobson Mills	d	40.0082	-75.1872
+Downtown Wayne Historic District	d	40.0449	-75.3856
+Doylestown Historic District	d	40.3119	-75.1325
+Druim Moir Historic District	d	40.0599	-75.214
+Dyerstown Historic District	d	40.3415	-75.1252
+East Lancaster Avenue Historic District	d	40.0107	-75.6949
+Easton Cemetery	d	40.7002	-75.2173
+Easton Historic District	d	40.691	-75.2111
+Eckley Historic District	d	40.9941	-75.8636
+Edward G. Budd Manufacturing Company	d	40.0095	-75.1702
+Ehrhart's Mill Historic District	d	40.562	-75.349
+Elmwood Park Historic District	d	40.6251	-75.3655
+Elverson Historic District	d	40.1573	-75.8325
+Evansburg Historic District	d	40.1841	-75.4197
+Everittstown Historic District	d	40.5667	-75.027
+Fetter's Mill Village Historic District	d	40.132	-75.0713
+Finesville, Seigletown Historic District	d	40.6117	-75.1679
+Fisher's Lane	d	40.0296	-75.1611
+Fordhook Farm	d	40.298	-75.1498
+Forest Grove Historic District	d	40.2935	-75.0611
+Fountain Hill Historic District	d	40.6116	-75.3856
+Frankford Arsenal	d	40.0085	-75.0629
+French Creek Farm	d	40.1377	-75.5867
+French Creek State Park Six Penny Day Use District	d	40.2338	-75.7952
+French Creek State Park: Organized Group Camp 4 District	d	40.1998	-75.7953
+Frenchtown Historic District	d	40.5292	-75.062
+Fricks Locks Historic District	d	40.223	-75.596
+Gardenville, North Branch Rural Historic District	d	40.3786	-75.1151
+Gladwyne Historic District	d	40.0376	-75.2798
+Glenmoore Historic District	d	40.0927	-75.7759
+Greenbelt Knoll Historic District	d	40.0572	-75.0213
+Grove Historic District	d	40.005	-75.6341
+Guldin Mill	d	40.4359	-75.8773
+Hamburg Historic District	d	40.5535	-75.9819
+Harriton	d	40.042	-75.3216
+Hatfield-Hibernia Historic District	d	40.0265	-75.8457
+Hawk Mountain Sanctuary District	d	40.6368	-75.9772
+High Street Historic District	d	40.2433	-75.6311
+Highland Park Camp Meeting	d	40.3474	-75.3022
+Hokendauqua Thomas Iron Company Town Historic District	d	40.6632	-75.4891
+Holicong Village Historic District	d	40.3368	-75.0477
+Hopewell Furnace National Historic Site	d	40.205	-75.7667
+Isabella Furnace	d	40.1134	-75.8228
+Ivyland Historic District	d	40.2479	-75.0724
+Jacob Leiby Farm	d	40.5357	-75.877
+Jacobsburg Historic District	d	40.7849	-75.2942
+Joanna Furnace Complex	d	40.1916	-75.8899
+Joel Dreibelbis Farm	d	40.5188	-75.8762
+John Eakin Farm	d	40.5528	-75.2812
+John Gehman Farm	d	40.47	-75.5857
+John Williams Farm	d	40.0917	-75.5376
+Kimberton Historic District	d	40.132	-75.5746
+Kimberton Village Historic District	d	40.1298	-75.5764
+Lansford Historic District	d	40.8334	-75.8826
+Lehigh Canal	d	40.7599	-75.6044
+Lehigh Canal: Eastern Section Glendon and Abbott Street Industrial Sites	d	40.6647	-75.2431
+Lehigh Canal; Allentown to Hopeville Section	d	40.6213	-75.3986
+Lionville Historic District	d	40.0553	-75.6586
+Little York Historic District	d	40.6142	-75.0758
+Lumberville Historic District	d	40.4057	-75.0377
+Lynnewood Hall	d	40.0762	-75.1417
+Manayunk Main Street Historic District	d	40.0335	-75.2368
+Mary Ann Furnace Historic District	d	40.4847	-75.6481
+Mauch Chunk Cemetery	d	40.8659	-75.7405
+Mechanicsville Village Historic District	d	40.3449	-75.0762
+Meinig Glove Factory-Meinig, E. Richard, Co.	d	40.3456	-75.9368
+Middle Pickering Rural Historic District	d	40.0971	-75.5718
+Milford Historic District	d	40.567	-75.0946
+Mill Creek Historic District	d	40.0262	-75.2853
+Mill Creek Historic District	d	40.0375	-75.2734
+Morgantown Historic District	d	40.1559	-75.889
+Morris Canal	d	40.6873	-75.1707
+Mount Airy Historic District	d	40.6202	-75.4012
+Mount Pleasant Historic District	d	40.5831	-75.0532
+Nantmeal Village Historic District	d	40.1425	-75.7046
+Narbrook Park Historic District	d	40.0075	-75.2662
+Nazareth Historic District	d	40.7426	-75.3112
+North Wayne Historic District	d	40.0507	-75.3869
+Oak Park Historic District	d	40.2535	-75.2988
+Old Germantown Academy And Headmasters' Houses	d	40.0329	-75.1738
+Old Mauch Chunk Historic District	d	40.8632	-75.7409
+Old Pottstown Historic District	d	40.246	-75.6481
+Old Pottstown Historic District	d	40.2466	-75.6481
+Oley Township Historic District	d	40.379	-75.7818
+Palmerton Historic District	d	40.8036	-75.6138
+Parker's Ford	d	40.1992	-75.5807
+Pembroke Village Historic District	d	40.6315	-75.3599
+Pennsylvania Institute for the Deaf and Dumb	d	40.0639	-75.1961
+Perkasie Park Camp Meeting	d	40.3748	-75.3013
+Phillipsburg Commercial Historic District	d	40.6924	-75.2005
+Phoenixville Historic District	d	40.1334	-75.5161
+Phoenixville Historic District	d	40.1373	-75.5156
+Pine Forge Mansion and Industrial Site	d	40.2844	-75.7052
+Pleasant Valley Historic District	d	40.7501	-75.0042
+Plymouth Meeting Historic District	d	40.1021	-75.2756
+Point Pleasant Historic District	d	40.4233	-75.066
+Poole Forge	d	40.1309	-75.9765
+Pottstown Landing Historic District	d	40.2387	-75.6636
+Prizer's Mill Complex	d	40.138	-75.5739
+Pursley's Ferry Historic District	d	40.5772	-75.1904
+Quakertown Historic District	d	40.4462	-75.3375
+Queen Anne Historic District	d	40.3499	-75.9353
+Quiet Valley Farm	d	40.9576	-75.251
+Raven Rock Historic District	d	40.4131	-75.0344
+Reading Country Club	d	40.3036	-75.8516
+Reading Furnace Historic District	d	40.1474	-75.7687
+Reading Hardware Company	d	40.3256	-75.9268
+Red Hill Historic District	d	40.3773	-75.4826
+Rice, Pennebecker Farm	d	40.1028	-75.599
+Ridge Valley Historic District	d	40.3758	-75.378
+Ridge Valley Rural Historic District	d	40.4794	-75.1423
+Ridgewood Farm	d	40.2968	-75.897
+Rieser, Shoemaker Farm	d	40.4305	-75.9723
+Riverton Historic District	d	40.0106	-75.0158
+Ross Common Manor	d	40.865	-75.3061
+Schuylkill Navigation Canal, Oakes Reach Section	d	40.1508	-75.4744
+Shaw Historic District	d	40.3073	-75.1295
+Slatington Historic District	d	40.7475	-75.613
+Souderton Historic District	d	40.3128	-75.3229
+South Bethlehem Downtown Historic District	d	40.6132	-75.3762
+South Wayne Historic District	d	40.0402	-75.3803
+Spring Valley Historic District	d	40.3194	-75.0832
+Springton Manor Farm	d	40.0725	-75.7785
+Springtown Historic District	d	40.5537	-75.2825
+St. James Lutheran Church and Cemetery	d	40.6807	-75.1454
+St. Peters Village Historic District	d	40.1814	-75.7285
+Stanley	d	40.0911	-75.0744
+Stoddartsville Historic District	d	40.2294	-75.6215
+Tacony Disston Community Development Historic District	d	40.0258	-75.0443
+Tamaqua Historic District	d	40.8003	-75.9565
+Trexler Historic District	d	40.636	-75.853
+Tulpehocken Station Historic District	d	40.0405	-75.183
+Uhlerstown Historic District	d	40.5325	-75.0713
+Upper Aquetong Valley Historic District	d	40.3629	-75.0017
+Upper Roxborough Historic District	d	40.055	-75.2404
+Upper Roxborough Historic District	d	40.0606	-75.2518
+Virginville Historic District	d	40.5243	-75.8709
+Walter and Gertrude May Stewart Farmstead	d	40.2742	-75.2729
+Warwick Furnace/Farms	d	40.1527	-75.7438
+Washington Memorial Chapel	d	40.1061	-75.4408
+Waterloo Mills Historic District	d	40.0247	-75.4186
+Wayne Junction Historic District	d	40.0247	-75.1597
+West Laurel Hill Cemetery	d	40.0162	-75.2222
+West Norristown Historic District	d	40.1233	-75.354
+West Vincent Highlands Historic District	d	40.132	-75.6743
+Windsor Forge Mansion	d	40.1278	-75.9595
+Woman's Medical College of Pennsylvania	d	40.0139	-75.1835
+Wycombe Village Historic District	d	40.2832	-75.0177
+Wyncote Historic District	d	40.0909	-75.1416
+A. Mecky Company Building	b	40.0023	-75.1579
+Adams Avenue Bridge in Philadelphia	t	40.0421	-75.1128
+Alan W. Corson Homestead	b	40.1169	-75.2649
+Albertus L. Meyers Bridge	t	40.596	-75.4707
+Albright Court Apartments	b	40.3573	-75.912
+Alden Park Manor	b	40.0269	-75.1866
+Alexander K. McClure School	b	40.0151	-75.1376
+Alleghany Mennonite Meetinghouse	b	40.2333	-75.9716
+Allegheny Aqueduct	t	40.2861	-75.8866
+Allentown Masonic Temple	b	40.5987	-75.49
+Allentown National Bank	b	40.6047	-75.471
+Americus Hotel	b	40.603	-75.4696
+Andreas Rieth Homestead	b	40.3698	-75.4587
+Andrew J. Morrison School	b	40.0295	-75.1297
+Ann Cunningham Evans House	s	40.1124	-75.983
+Anthony Morris House	b	40.187	-75.3682
+Anthracite Bank Building	b	40.7973	-75.9726
+Askew Bridge	t	40.3437	-75.9258
+Autun	b	40.0108	-75.6054
+Bahr Mill Complex	b	40.3389	-75.6581
+Barbizon Hotel for Women	b	40.769	-75.1512
+Barley Sheaf Inn	b	40.1488	-75.3342
+Barto Bridge	t	40.3963	-75.6084
+Bauern Freund Print Shop	b	40.3289	-75.4522
+Bayard Taylor School	b	40.007	-75.1382
+Beggarstown School	b	40.0516	-75.1849
+Bellevue Worsted Mills	b	40.0372	-75.1594
+Belmont Mansion	b	40.0337	-75.2197
+Benjamin Franklin School	b	40.0425	-75.1044
+Benjamin Jacobs House	b	40.0399	-75.618
+Benjamin Pennypacker House	b	40.0408	-75.6036
+Benjamin Riegel House	b	40.5949	-75.1927
+Benjamin Rush House	b	40.009	-75.6044
+Berks County Trust Company	b	40.3364	-75.9258
+Bethel A.M.E. Church	b	40.3375	-75.9177
+Bethlehem Armory	b	40.6192	-75.3874
+Bethlehem Silk Mill	b	40.6272	-75.3842
+Bethlehem Steel Lehigh Plant Mill #2 Annex	b	40.6153	-75.3791
+Birchrunville General Store	b	40.1309	-75.6401
+Bird-in-Hand Hotel	b	40.1338	-75.9602
+Black Horse Inn	b	40.1038	-75.2129
+Black Rock Bridge	t	40.1589	-75.5119
+Blumenthal Brothers Chocolate Factory	b	40.0088	-75.0757
+Bobb Mill and Farmstead	b	40.3975	-75.6123
+Bogert Covered Bridge	t	40.5689	-75.5043
+Boonecroft	b	40.3326	-75.8028
+Borneman Mill	b	40.416	-75.5768
+Bowmanstown School	b	40.7996	-75.6619
+Boyertown Burial Casket Company	b	40.4066	-75.5078
+Bridesburg School	b	40.0025	-75.0678
+Bridge Mill Farm	b	40.0567	-75.7594
+Bridge Valley Bridge	t	40.2762	-75.0833
+Bridge in Albany Township	t	40.6353	-75.8555
+Bridge in Bangor Borough	t	40.8694	-75.2073
+Bridge in Buckingham Township	t	40.2815	-75.0215
+Bridge in Franconia Township	t	40.2884	-75.3385
+Bridge in Hatfield Township	t	40.2839	-75.2728
+Bridge in Heidelberg Township	t	40.7008	-75.7098
+Bridge in Radnor Township No. 1	t	40.0036	-75.3716
+Bridge in Radnor Township No. 2	t	40.0114	-75.3439
+Bridge in Solebury Township	t	40.3858	-75.0635
+Bridge in Tinicum Township	t	40.4235	-75.0649
+Bridge in Upper Frederick Township	t	40.2745	-75.4849
+Bridge in Upper Fredrick Township	t	40.2863	-75.5437
+Bridge in Upper Merion Township	t	40.0689	-75.3406
+Bridge in Williams Township	t	40.6109	-75.2312
+Brobst Mill	b	40.6232	-75.897
+Brower's Bridge	t	40.1476	-75.7691
+Bryn Athyn, Lower Moreland Bridge	t	40.1588	-75.0747
+Bryn Mawr	b	40.0353	-75.311
+Bryn Mawr Hotel	b	40.023	-75.3125
+Buckingham Friends Meeting House	b	40.3495	-75.0412
+Burnside Plantation	b	40.6309	-75.389
+Byecroft Farm Complex	b	40.3374	-75.039
+Cabin Run Covered Bridge	t	40.2425	-75.1121
+Caernarvon Presbyterian Church	b	40.1338	-75.9579
+Cairnwood	b	40.1393	-75.0624
+Caln Meeting House	b	40.0073	-75.7648
+Camp-Woods	b	40.0209	-75.3624
+Campbell's Bridge	t	40.4286	-75.3979
+Carbon County Jail	b	40.8639	-75.7465
+Carbon County Section of the Lehigh Canal	t	40.8274	-75.6842
+Carl Mackley Houses	b	40.0124	-75.0985
+Case Farmstead	b	40.6346	-75.0311
+Centennial Bridge	t	40.5286	-75.3916
+Central High School	b	40.0374	-75.1384
+Central Railroad of New Jersey Station	b	40.8627	-75.7381
+Chain Bridge	t	40.6538	-75.2485
+Chamounix	b	40.0039	-75.1845
+Charles S. Foos Elementary School	b	40.3478	-75.9381
+Charles Schaeffer School	b	40.0273	-75.1602
+Charles Thomas House	b	40.031	-75.6485
+Charles Wolcott Henry School	b	40.0459	-75.1966
+City Hall	b	40.338	-75.9214
+Clara Barton School	b	40.0204	-75.1197
+Clarkson-Watson House	b	40.0323	-75.1686
+Clinger-Moses Mill Complex	b	40.0832	-75.613
+Coffeetown Grist Mill	b	40.6196	-75.2053
+Cold Spring Bridge	t	40.7008	-75.5166
+Colebrook Manor	b	40.0233	-75.6642
+Conrad Grubb Homestead	b	40.3034	-75.5139
+Continental Powder Works at French Creek	s	40.137	-75.5555
+Conyngham-Hacker House	b	40.0311	-75.1675
+Coplay Cement Company Kilns	t	40.6769	-75.4956
+Cotton and Maple Streets School	b	40.3284	-75.9176
+County Bridge No. 124	t	40.0105	-75.7439
+County Bridge No. 171	t	40.0536	-75.5005
+County Bridge No. 36	t	40.9186	-75.0932
+County Bridge No. 54	t	40.1397	-75.2165
+Coventry Hall	b	40.1751	-75.6868
+Cramond	b	40.0505	-75.4033
+Craven Hall	b	40.1915	-75.0736
+Cressbrook Farm	b	40.0772	-75.4503
+Crown Can Company Building	b	40.0044	-75.1121
+Curtis Arboretum	s	40.085	-75.1487
+Curtis and Jones Company Shoe Factory	b	40.3464	-75.9222
+Cynwyd Elementary School Lower Merion Academy Bala Cynwyd Junior High School Complex	b	40.0139	-75.2424
+Daniel Berk Log House	b	40.6041	-75.8729
+Daniel Billmeyer House	b	40.0486	-75.1838
+Daniel Boone Homestead Site and Bertolet Cabin	b	40.2955	-75.8061
+Daniel Meredith House	b	40.0043	-75.6105
+Daniel Steckel House	b	40.7273	-75.3939
+Dauberville Bridge	t	40.457	-75.9765
+David Ashbridge Log House	b	40.0185	-75.5887
+David Harvard House	b	40.0735	-75.4627
+David Rittenhouse Junior High School	b	40.1298	-75.3311
+David Wilmot School	b	40.0137	-75.0809
+Davies House	b	40.4277	-75.9346
+Dawesfield	b	40.1536	-75.2476
+Delaware, Lackawanna and Western Railroad Water Gap Staion	b	40.9823	-75.1363
+Delbar Products, Inc.	b	40.3715	-75.2991
+Delmar Apartments	b	40.0296	-75.1813
+Dent Hardware Company Factory Complex	b	40.64	-75.4747
+Deshler-Morris House	b	40.0337	-75.1724
+Dielman Kolb Homestead	b	40.2491	-75.4013
+Dillingersville Union School and Church	b	40.474	-75.4878
+Dime Savings and Trust Company	b	40.6023	-75.4724
+Dixie Cup Company Complex	b	40.6856	-75.2478
+Dorneyville Crossroad Settlement	b	40.58	-75.5216
+Downingtown Log House	b	40.0065	-75.7045
+Dr. Norman & Doris Fisher House	b	40.1667	-75.1084
+Dreibelbis Mill	b	40.5067	-75.9552
+Dreibelbis Station Bridge	t	40.5547	-75.8796
+Durham Mill and Furnace	b	40.5764	-75.2237
+East Stroudsburg Armory	b	40.9931	-75.1851
+East Stroudsburg Railroad Station	b	40.9989	-75.1815
+Easton House	b	40.6916	-75.2077
+Ebenezer Maxwell House	b	40.0383	-75.1837
+Edelman Schoolhouse	b	40.75	-75.3668
+Edward B. Seymour House	b	40.0412	-75.1875
+Edward Davies House	b	40.1338	-75.9602
+Edward Morgan Log House	b	40.2451	-75.3123
+Edwin Forrest School	b	40.0346	-75.0361
+Eleanor Cope Emlen School of Practice	b	40.0541	-75.1781
+Elizabeth Duane Gillespie Junior High School	b	40.0133	-75.1563
+Elkins Railroad Station, Philadelphia and Reading Railroad	b	40.0712	-75.1279
+Enoch Roberts House	b	40.4423	-75.3516
+Erwinna Covered Bridge	t	40.5026	-75.0744
+Ethan Allen School	b	40.0298	-75.062
+Evan Lewis House	b	40.0325	-75.6113
+Exton Hotel	b	40.0292	-75.6179
+Fagley House	b	40.1084	-75.6122
+Fairelawn	b	40.0524	-75.187
+Fairview Schoolhouse	b	40.9213	-75.0146
+Farmar Mill	b	40.124	-75.219
+Fayette School	b	40.0822	-75.0386
+Federal Barn	b	40.0776	-75.4501
+Federal Twist Road stone-arch bridge over Shirt Run Creek	t	40.4299	-75.0245
+Feltonville School No. 2	b	40.0247	-75.1227
+Fenner-Snyder Mill	b	40.9357	-75.3136
+Fetter's Mill	b	40.1299	-75.072
+Fireman's Drinking Fountain	o	40.7518	-75.613
+First Baptist Church of Germantown	b	40.0374	-75.1745
+First Federal Savings and Loan Association of Philadelphia, Northeast Branch	b	40.0517	-75.0665
+First National Bank in Fleetwood	b	40.4556	-75.8179
+First Reformed Church	b	40.3372	-75.9251
+Fitler School	b	40.0261	-75.1663
+Fonthill	b	40.3218	-75.1226
+Fountain House	b	40.3101	-75.1305
+Fox Chase Inn	b	40.0383	-75.6144
+Francis Hopkinson School	b	40.0083	-75.1022
+Francis W. Kennedy House	b	40.0056	-75.6546
+Frankenfield Covered Bridge	t	40.4757	-75.0994
+Frankford Avenue Bridge	t	40.0436	-75.0205
+Franklin Smedley School	b	40.0178	-75.6598
+Franklinville School	b	40.1829	-75.2831
+Frantz School	b	40.8732	-75.4546
+Frantz's Bridge	t	40.651	-75.6502
+Frederick and Catherine Leaser Farm	b	40.6762	-75.8465
+Garrett Mill Workers' Housing Crosley Store and Mill Site	b	40.0193	-75.4042
+Gauff-Roth House	b	40.5962	-75.4641
+Gay Street School	b	40.1304	-75.5175
+Geiger Covered Bridge	t	40.6463	-75.6164
+Geiger Mill	b	40.2	-75.8374
+Gen. David B. Birney School	b	40.0293	-75.1385
+Gen. John Lacey Homestead	b	40.2827	-75.0203
+Gen. Louis Wagner Junior High School	b	40.0515	-75.1476
+Gen. Thomas J. Stewart Memorial Armory	b	40.1247	-75.3444
+General Washington Inn	b	40.0115	-75.6954
+General Wayne Inn	b	40.0093	-75.2533
+George Douglass House	b	40.2564	-75.7257
+George F. Schlicher Hotel	b	40.5121	-75.603
+George Hartman House	b	40.1039	-75.5919
+George Hunt House	b	40.5985	-75.182
+George K. Heller School	b	40.0638	-75.0991
+George Ormrod House	b	40.7968	-75.9733
+Germantown Fireproof Storage Warehouse	b	40.0366	-75.1696
+Germantown Grammar School	b	40.0379	-75.1778
+Germantown Grammar School	b	40.0376	-75.1783
+Glenays	b	40.0115	-75.3299
+Glencairn	b	40.1366	-75.0644
+Glendside Memorial Hall	b	40.0976	-75.1529
+Globe Knitting Mills	b	40.1113	-75.3312
+Gosztonyi Savings and Trust	b	40.6121	-75.3709
+Grace Church, Mt. Airy	b	40.0659	-75.1896
+Graver's Lane Station	b	40.0773	-75.202
+Great Valley Mill	b	40.0661	-75.4898
+Greenwood Farm	b	40.0676	-75.4237
+Greenwood School	b	40.014	-75.5997
+Greisemer's Mill Bridge	t	40.3629	-75.7381
+Griesemer, Brown Mill Complex	b	40.3028	-75.7826
+Grimshaw Silk Mill	b	40.3528	-75.9157
+Gristmiller's House	b	40.6209	-75.3829
+Grotto, The-Our Lady of Lourdes Shrine	o	40.8689	-75.8161
+Grubb Mansion	b	40.2416	-75.6211
+Grumblethorpe	b	40.032	-75.1685
+Grumblethorpe Tenant House	b	40.0321	-75.1686
+Gwynedd Hall	b	40.2034	-75.2452
+H. K. Deisher Knitting Mill	b	40.5162	-75.7762
+Haines Mill	b	40.5851	-75.5317
+Hall's Bridge	t	40.1477	-75.6205
+Hamburg Armory	b	40.5615	-75.9801
+Hamburg Public Library	b	40.5558	-75.9842
+Hamilton Disston School	b	40.0283	-75.0469
+Hampden Firehouse	b	40.3444	-75.9156
+Hampton Hill	b	40.2237	-75.0091
+Hanging Rock	s	40.0655	-75.3416
+Hannah White Log House	b	40.0043	-75.6371
+Happy Hollow Recreation Center	b	40.0244	-75.1659
+Hare's Hill Road Bridge	t	40.141	-75.5679
+Harry Packer Mansion	b	40.8648	-75.7377
+Hartman Cider Press	t	40.4109	-75.7491
+Hatfield Borough Substation, Lock Up and Firehouse	b	40.282	-75.2986
+Hazelton High School	b	40.968	-75.9722
+Heinrich Knauss House	b	40.5444	-75.4846
+Helfrich's Springs Grist Mill	b	40.6253	-75.4911
+Helfrich's Springs Grist Mill	b	40.6248	-75.4916
+Heller-Wagner Grist Mill (Hellertown)	b	40.5721	-75.3435
+Hendel Brothers, Sons and Company Hat Factory	b	40.3257	-75.926
+Henry Fisher House	b	40.3411	-75.7608
+Henry H. Houston School	b	40.059	-75.1947
+Henry Longfellow School	b	40.0085	-75.0711
+Henry Melchoir Muhlenberg House	b	40.1965	-75.47
+Henry R. Edmunds School	b	40.0251	-75.087
+Henry S. Frank Memorial Synagogue	b	40.0371	-75.1433
+Henry W., Sr. Breyer House	b	40.0816	-75.1276
+Herman Simon House	b	40.6566	-75.209
+Hewson Cox House	b	40.0476	-75.6062
+Hibernia House	b	40.0293	-75.8421
+High German Evangelical Reformed Church	b	40.6024	-75.4582
+Hixson, Mixsell House	b	40.6478	-75.1484
+Hixson-Skinner Mill Complex	b	40.6614	-75.1361
+Hockley Mill Farm	b	40.1544	-75.7161
+Hoff Van Nest Vannatta Farmstead	b	40.763	-75.1299
+Holme Avenue Bridge	t	40.0564	-75.0231
+Hope Lodge	b	40.1266	-75.217
+Horsham Friends Meeting	b	40.1838	-75.1321
+Horsham, Montgomery Bridge	t	40.2377	-75.1915
+Hotel Abraham Lincoln	b	40.3372	-75.9281
+Hotel Altamont	b	40.955	-75.9767
+Hotel Sterling	b	40.6054	-75.4616
+Hottenstein Mansion	b	40.5351	-75.743
+Hovenden House, Barn and Abolition Hall	b	40.1029	-75.2777
+Howell House	b	40.0313	-75.1676
+Humane Fire Engine Company No. 1	b	40.1832	-75.5399
+Hunt Downing House	b	40.0211	-75.6589
+Hunt Downing House	b	40.0208	-75.6592
+Hunter's Mill Complex	b	40.4285	-75.6201
+Idlewild Farm Complex	b	40.0367	-75.2953
+Illick's Mill	b	40.6419	-75.3805
+Interstate Storage Warehouse	b	40.0136	-75.1521
+Ironstone Bridge	t	40.32	-75.6519
+Isaac Hunsberger House	b	40.2326	-75.5269
+Isaac Kulp Farm	b	40.2155	-75.2532
+Isaac Stout House	b	40.6103	-75.2327
+Isaac Stover House	b	40.4971	-75.0682
+Israel Platt Pardee Mansion	b	40.9601	-75.9725
+Ivy Cottage	b	40.0245	-75.6376
+Ivy Lodge	b	40.0344	-75.168
+Jacob Arndt House and Barn	b	40.6265	-75.2224
+Jacob Funk House and Barn	b	40.5591	-75.2674
+Jacob Jr. Ehrenhardt House	b	40.5399	-75.4861
+Jacob Kastner Loghouse	b	40.1802	-75.2134
+Jacob Mixsell House	b	40.6806	-75.21
+Jacob Nicholas House	b	40.6894	-75.2126
+Jacob Stover Farmstead	b	40.5057	-75.0674
+Jacob Winings House and Clover Mill	b	40.1503	-75.7642
+Jacob Wisner House	b	40.073	-75.5744
+Jacob Zook House	b	40.0291	-75.6239
+James Dobson School	b	40.0313	-75.2303
+James J. Sullivan School	b	40.0159	-75.0669
+James Russell Lowell School	b	40.0406	-75.129
+James-Lorah House	b	40.313	-75.1307
+Jay Cooke Junior High School	b	40.0255	-75.1461
+Jefferson Elementary School	b	40.2486	-75.639
+Jenkins Homestead	b	40.2383	-75.2819
+Jenkins' Town Lyceum Building	b	40.0988	-75.1251
+Jenkintown Wyncote Train Station	b	40.0949	-75.1386
+John Bell Farm	b	40.0442	-75.621
+John Bishop House	b	40.3007	-75.8485
+John Englehardt Homestead	b	40.2833	-75.5318
+John Greenleaf Whittier School	b	40.0023	-75.1738
+John Knauer House and Mill	b	40.1707	-75.7311
+John L. Kinsey School	b	40.0533	-75.1523
+John Marshall School	b	40.0148	-75.0873
+John Richey House	b	40.7188	-75.0038
+John Roseberry Homestead	b	40.6887	-75.1812
+John Ruan House	b	40.01	-75.0908
+John Story Jenks School	b	40.0746	-75.2033
+John Thompson House	b	40.2457	-75.0084
+John Updike Childhood Home	b	40.3024	-75.9649
+John Welsh House	b	40.084	-75.205
+John and Brother Wilde Inc.	b	40.0184	-75.2118
+Joseph H. Brown School	b	40.0435	-75.0247
+Joseph Pennell School	b	40.0432	-75.1508
+Joseph Price House	b	40.0178	-75.6404
+Joseph Sinnott Mansion	b	40.0335	-75.3291
+Joseph Walker House	b	40.0767	-75.433
+Julia Ward Howe School	b	40.0412	-75.1425
+Keefe-Mumbower Mill	b	40.1876	-75.2787
+Kemmerer House	b	40.5487	-75.5004
+Kemp's Hotel	b	40.53	-75.7631
+Kenderdine Mill Complex	b	40.2091	-75.1703
+Kennedy Bridge	t	40.1404	-75.5764
+Kennedy Crossan School	b	40.0621	-75.0813
+Kennedy House and Mill	b	40.6618	-75.1154
+Kennedy Mansion	b	40.1041	-75.4204
+Ker, Feal	b	40.0786	-75.6094
+Keswick Theatre	b	40.1066	-75.147
+Keystone Hook and Ladder Company	b	40.335	-75.9332
+Keystone Mill	b	40.0309	-75.2261
+Kinbawn	b	40.0033	-75.6521
+King of Prussia Inn	b	40.0874	-75.3773
+Kirkland Station	b	40.0106	-75.6019
+Kistler Residence	b	40.607	-75.4737
+Kitson Woolen Mill	b	40.9869	-75.1894
+Klein Meetinghouse	b	40.2921	-75.3757
+Knabb, Bieber Mill	b	40.3596	-75.8103
+Knapp Farm	b	40.2302	-75.2466
+Knecht's Mill Covered Bridge	t	40.5697	-75.2507
+Knipe, Johnson Farm	b	40.2177	-75.2523
+Knowlton	b	40.0738	-75.0736
+Knurr Log House	b	40.2685	-75.4772
+Kreiderville Covered Bridge	t	40.7237	-75.4927
+Kuster Mill	b	40.1882	-75.4089
+Kutz Mill	b	40.5344	-75.805
+Kutz's Mill Bridge	t	40.5346	-75.8054
+Kutztown 1892 Public School Building	b	40.5131	-75.7757
+Kutztown Silk Mill	b	40.3111	-75.4623
+Lady Washington Inn	b	40.1246	-75.0635
+Lafayette's Quarters	b	40.0725	-75.4573
+Lahr Farm	b	40.1615	-75.7688
+Lander, Stewart Mansion and Stites Building	b	40.6896	-75.2002
+Landis Homestead	b	40.3203	-75.41
+Lansdale Silk Hosiery Compy, Interstate Hosiery Mills, Inc.	b	40.2394	-75.2813
+Lapp Log House	b	40.0552	-75.5938
+Larkin Covered Bridge	t	40.071	-75.7204
+Laura H. Carnell School	b	40.0388	-75.0842
+Lawndale School	b	40.0494	-75.092
+Lee Tire and Rubber Company	b	40.0766	-75.2881
+Leesport Lock House	b	40.4466	-75.9674
+Lehigh Canal	t	40.7124	-75.5459
+Lehigh Valley Railroad Headquarters Building	b	40.6135	-75.385
+Lehigh Valley Silk Mills	b	40.6045	-75.3931
+Lehigh Valley Transit Station	b	40.3723	-75.2969
+Lehigh Water Gap Chain Bridge Toll House and East Bridge Abutment	b	40.7822	-75.6054
+Lenhart Farm	b	40.5758	-75.888
+Levan Farm	b	40.3223	-75.8594
+Levi Sheard Mill	b	40.4568	-75.2774
+Lewis Summers Farm	b	40.4689	-75.1498
+Liberty Fire Company No. 5	b	40.3275	-75.9263
+Liberty Hall	b	40.443	-75.3516
+Lindbergh Viaduct	t	40.3313	-75.8997
+Linden Grove Pavilion	b	40.505	-75.3926
+Little Gap Covered Bridge	t	40.8313	-75.5224
+Livingood House, Stryker Hospital	b	40.3374	-75.9288
+Lochiel Farm	b	40.032	-75.6082
+Lock Ridge Furnance Complex	b	40.5092	-75.5938
+Log House, Hiester House, and Market Annex	b	40.3342	-75.9299
+Logan Demonstration School	b	40.0309	-75.152
+Loller Academy	b	40.1714	-75.1104
+Long Meadow Farm	b	40.3093	-75.5395
+Long, Hawerter Mill	b	40.4893	-75.6635
+Longland	b	40.3442	-75.0565
+Loux Covered Bridge	t	40.4225	-75.1276
+Lutz, John F., Furniture Co. & Funerary	b	40.3259	-75.8639
+Lutz-Franklin School	b	40.6268	-75.2797
+Maj. Gen. Lord Stirling Quarters	b	40.0845	-75.4625
+Malvern Hall	b	40.0458	-75.1915
+Manasses Guth Covered Bridge	t	40.6285	-75.5533
+Margaret Esherick House	b	40.0723	-75.2064
+Markle Banking & Trust Company Building	b	40.9539	-75.9744
+Marshall's Bridge	t	40.0566	-75.7582
+Martha and Maurice Ostheimer Estate	b	40.0203	-75.662
+Martin Tower	b	40.6316	-75.3952
+Martin, C.F. & Company.	b	40.746	-75.3124
+Martin-Little House	b	40.0843	-75.5638
+Mary Disston School	b	40.0283	-75.044
+Mary Immaculate Seminary (MIS)	b	40.738	-75.522
+Matthias Pennypacker Farm	b	40.1106	-75.5071
+Mauch Chunk and Summit Hill Switchback Railroad	s	40.8507	-75.7924
+Mayfair House	b	40.0373	-75.1914
+McCallum Manor	b	40.0451	-75.1915
+McCollum and Post Silk Mill	b	40.7391	-75.3184
+McKelvy House	b	40.7066	-75.2035
+Mennonite Meetinghouse	b	40.0414	-75.179
+Mercer Museum	b	40.308	-75.1268
+Merit Underwear Company	b	40.5017	-75.9681
+Merkel Mill	b	40.5706	-75.88
+Merkel Mill Complex	b	40.5007	-75.8513
+Metropolitan Edison Building	s	40.3365	-75.9291
+Meyerhoff, Son and Company Building	b	40.2421	-75.648
+Michael Billmeyer House	b	40.0485	-75.1834
+Michael and Margaret Heller House	b	40.5786	-75.3456
+Mill Tract Farm	b	40.3251	-75.7902
+Mill at Lobachsville	b	40.4125	-75.7295
+Mill-Rae	b	40.127	-75.0081
+Miller's House at Spring Mill	b	40.0759	-75.2864
+Milmoral	b	40.0841	-75.146
+Moland House	b	40.2362	-75.0923
+Monroe County Courthouse	b	40.9871	-75.1948
+Moore Hall	b	40.1228	-75.4831
+Moore Knipe Rupp Farm	b	40.221	-75.2568
+Moravian College South Hall	b	40.6191	-75.373
+Moravian Pottery and Tile Works	b	40.3233	-75.1235
+Moravian Sun Inn	b	40.622	-75.3813
+Mordecai Lincoln House	b	40.2816	-75.8335
+Morgan James Homestead	b	40.3053	-75.2008
+Moselem Farms Mill	b	40.5025	-75.8795
+Moses, Jr. Coates Farm	b	40.1165	-75.5225
+Mount Joy	b	40.0769	-75.2863
+Mount Zion A.M.E. Church	b	40.0564	-75.4342
+Mt. Airy Station	b	40.065	-75.1912
+Nathan Michener House	b	40.1739	-75.6747
+National Bank of North Philadelphia	b	40.0097	-75.1487
+Nazareth Hall Tract	b	40.7447	-75.3146
+Nesquehoning High School	b	40.8652	-75.8094
+Neuweiler Brewery	b	40.6121	-75.4581
+Nicholas East House	b	40.1136	-75.6541
+Nicholas Johnson Mill	b	40.3496	-75.6196
+Nineteenth Street Theater	b	40.6031	-75.5002
+Normandy Farmstead	b	40.1809	-75.2785
+Northampton County Bridge No. 15	t	40.5656	-75.3405
+Nugent Home for Baptists	b	40.0436	-75.1864
+Oaklands	b	40.0255	-75.6434
+Oaks Cloister	b	40.0288	-75.1853
+Ogontz Hall	b	40.0639	-75.1515
+Old Lehigh County Courthouse	b	40.6038	-75.4674
+Old Main at the Lutheran Home at Topton	b	40.4956	-75.6978
+Old Norriton Presbyterian Church	b	40.1584	-75.3734
+Old St. Gabriel's Episcopal Church	b	40.2572	-75.7289
+Old Stone Presbyterian Church	b	40.5429	-75.0055
+Old Swede's House	b	40.2533	-75.7281
+Olney Elementary School	b	40.0306	-75.1175
+Olney High School	b	40.0275	-75.1231
+Oscar, II Hammerstein Farm	b	40.3099	-75.1121
+Oskar G. Stonorov House	b	40.1003	-75.5722
+Otto Eisenlohr and Bros Cigar Factory	b	40.3589	-75.3117
+Packer Memorial Chapel	b	40.6076	-75.3776
+Pagoda	b	40.3361	-75.9057
+Paoli Battlefield Site and Parade Grounds	s	40.0296	-75.5169
+Parsons-Taylor House	b	40.6899	-75.2103
+Pennsylvania Railroad Station at Wayne	b	40.0423	-75.3914
+Pennypacker Mansion	b	40.2542	-75.4573
+Perikomen Bridge Hotel	b	40.1848	-75.4494
+Perkiomen Bridge	t	40.1842	-75.4479
+Peter Wanner Mansion	b	40.3386	-75.9072
+Peter Wentz Homestead	b	40.199	-75.3334
+Philadelphia & Reading Railway: Lansdale Passenger Station	b	40.2431	-75.2852
+Philadelphia National Cemetery	s	40.0604	-75.1572
+Philip Christman House	b	40.4005	-75.5694
+Philip Rogers House	b	40.1748	-75.7195
+Pickwick	b	40.0413	-75.594
+Pine Valley Covered Bridge	t	40.3053	-75.1874
+Pleasant Hill Plantation	b	40.1176	-75.7831
+Pleasantville Bridge	t	40.379	-75.7387
+Plymouth Friends Meetinghouse	b	40.1023	-75.2797
+Pool Forge Covered Bridge	t	40.1409	-75.9997
+Poplar Lane	b	40.1066	-75.3385
+Pottsgrove Mansion	b	40.2479	-75.6593
+Pottstown Roller Mill	b	40.2434	-75.6518
+Presser Home for Retired Music Teachers	b	40.0455	-75.1849
+Pugh Dungan House	b	40.3104	-75.1313
+Quaker Manor House	b	40.1453	-75.1886
+Quakertown Passenger and Freight Station	b	40.4399	-75.334
+R. K. Laros Silk Mill	b	40.6226	-75.3629
+Radnor Friends Meetinghouse	b	40.0301	-75.3642
+Ramsaysburg Homestead	b	40.8794	-75.0553
+Rapps Bridge	t	40.1394	-75.5424
+Raven Rock Road Bridge	t	40.4163	-75.0176
+Reading Hardware Company Butt Works	b	40.3248	-75.9254
+Reading Knitting Mills	b	40.3397	-75.93
+Reading Railroad Passenger Station, Tamaqua	b	40.798	-75.9701
+Reading Railroad Pottstown Station	b	40.2447	-75.6521
+Real Estate Building	b	40.8671	-75.2052
+Red Hill Church and School	b	40.4693	-75.1572
+Red Men Hall	b	40.3393	-75.9221
+Reiff Farm	b	40.3823	-75.8078
+Reuben and Elizabeth Strassburger Farmstead	b	40.3378	-75.3028
+Rex Covered Bridge	t	40.6348	-75.6126
+Reyburn Manufacturing Company Building	b	40.0059	-75.181
+Rhoads, Lorah House and Barn	b	40.32	-75.7536
+Richardson L. Wright School	b	40.0072	-75.1465
+Ridge Avenue Bridge in Philadelphia	t	40.0148	-75.2068
+Riegel Ridge Community Center	b	40.6098	-75.1164
+Rieser Mill	b	40.2699	-75.9741
+Riter Boyer House	b	40.0061	-75.6296
+River Bend Farm	b	40.203	-75.558
+Riverside Farm	b	40.5004	-75.0679
+Robert Fulton School	b	40.0394	-75.175
+Robert M. Hogue House	b	40.0521	-75.1876
+Robert Rooke House	b	40.1227	-75.662
+Roberts and Mander Stove Company Buildings	b	40.1835	-75.0982
+Rodale Organic Gardening Experimental Farm	b	40.5552	-75.5214
+Roger Hunt Mill	b	40.0085	-75.7113
+Roughwood	b	40.0498	-75.4214
+Rowland House	b	40.0596	-75.0961
+Ryerss Mansion	b	40.0685	-75.0885
+S.L. Allen & Company Building	b	40.0036	-75.1368
+Sally Ann Furnace Complex	b	40.4719	-75.7225
+Sally Watson House	b	40.026	-75.1696
+Samuel W. Pennypacker School	b	40.0652	-75.159
+Sanatoga Union Sunday School	b	40.2452	-75.5941
+Sandy Hill Tavern	b	40.0168	-75.8958
+Saturday Club	b	40.0435	-75.3889
+Schaumboch's Tavern	b	40.6335	-75.9806
+Schlicher Covered Bridge	t	40.6617	-75.6268
+Schubert-Graber Log-Post Shop	b	40.4731	-75.5239
+Seigle Homestead	b	40.6109	-75.1659
+Seipsville Hotel	b	40.6938	-75.262
+Seville Theatre	b	40.0235	-75.3186
+Sheard's Mill Covered Bridge	t	40.455	-75.2785
+Shelly School	b	40.4545	-75.3266
+Shelter House	b	40.5306	-75.4848
+Ship Inn	b	40.0298	-75.6104
+Siegfried's Dale Farm	b	40.5501	-75.7215
+Simon Gratz High School	b	40.0133	-75.1563
+Simon Meredith House	b	40.1701	-75.677
+Simon Muhr Work Training School	b	40.001	-75.1486
+Skippack Bridge	t	40.1805	-75.4218
+Sleepy Hollow Hall	b	40.0288	-75.6268
+Smyser and English Pharmacy	b	40.0306	-75.1802
+Snyder Mill	b	40.3369	-75.8047
+Solitude Farm	b	40.0481	-75.6027
+South Perkasie Covered Bridge	t	40.3675	-75.295
+Southampton Baptist Church and Cemetery	b	40.1838	-75.0357
+Special Troops Armory	b	40.0354	-75.151
+Spinner House	b	40.4391	-75.4375
+Spring Mill Complex	b	40.0525	-75.5644
+Springfield Mill	b	40.091	-75.2305
+Springhouse Farm	b	40.5306	-75.2745
+St. David's Church and Graveyard	b	40.0269	-75.4045
+St. Gabriel's Catholic Parish Complex	b	40.9486	-75.9719
+St. Joseph's House for Homeless Industrious Boys	b	40.0016	-75.1557
+St. Mary's Episcopal Church	b	40.166	-75.7809
+St. Michael's Protestant Episcopal Church, Parish House and Rectory	b	40.2652	-75.807
+St. Paul's Church	b	40.0331	-75.5901
+St. Paul's Episcopal Church	b	40.0713	-75.1327
+St. Peter's Church in the Great Valley	b	40.068	-75.5255
+St. Peter's Episcopal Church of Germantown	b	40.034	-75.1836
+State Theatre	b	40.6915	-75.2125
+Steel Heddle Manufacturing Company Complex	b	40.0051	-75.1659
+Stein Mill	b	40.5533	-75.8033
+Stephen Meredith House	b	40.1719	-75.6612
+Stirling	b	40.3525	-75.9339
+Stotesbury Club House	b	40.0829	-75.1953
+Stover Mill	b	40.4967	-75.0681
+Stover-Myers Mill	b	40.4375	-75.1236
+Strafford Railroad Station	b	40.0496	-75.4041
+Strawbridge and Clothier Store	b	40.1018	-75.1252
+Strickland-Roberts Homestead	b	40.1223	-75.6347
+Strimple's Mill Road Bridge over Lockatong Creek	t	40.4372	-75.0118
+Stroud Mansion	b	40.9846	-75.1982
+Suffolk Manor Apartments	b	40.0401	-75.145
+Summit Hill High School	b	40.8263	-75.8744
+Sunnybrook	b	40.2492	-75.6108
+Sunrise Mill	b	40.2734	-75.5199
+Sutch Road Bridge in Marlborough Township	t	40.3678	-75.4229
+Swamp Creek Road Bridge	t	40.3342	-75.4494
+Tabor Home for Needy and Destitute Children	b	40.2923	-75.1293
+Tacony Music Hall	b	40.0245	-75.042
+Tasty Baking Company Building	b	40.0094	-75.1754
+Teller Cigar Factory	b	40.362	-75.3129
+Thatcher House	b	40.5385	-75.0235
+The Anglecot	b	40.0812	-75.2038
+The Brook Theater	b	40.5607	-75.7111
+The Highlands	b	40.1346	-75.2318
+The Monastery	b	40.0361	-75.2033
+The Tannery	b	40.6199	-75.3835
+Theodore Roosevelt Junior High School	b	40.0482	-75.1749
+Thomas Bull House	b	40.151	-75.7926
+Thomas Creighton School	b	40.0252	-75.1051
+Thomas K. Finletter School	b	40.0438	-75.1192
+Thomas Marble Quarry Houses	b	40.0206	-75.6382
+Thomas Meehan School	b	40.0277	-75.1754
+Thomas Mifflin School	b	40.0136	-75.1916
+Thomas Mill Covered Bridge	t	40.0717	-75.2255
+Thomas Mill and Miller's House	b	40.0263	-75.6332
+Thomas Mill and Miller's House	b	40.0291	-75.633
+Thomas and Lydia Gilbert Farm	b	40.3374	-75.0597
+Thompson Mill	b	40.2776	-75.8627
+Townsend House	b	40.1641	-75.6722
+Trinity Lutheran Church	b	40.3372	-75.9261
+Trout Hall	b	40.6025	-75.4634
+Troxell-Steckel House	b	40.6758	-75.5352
+Twin Trees Farm	b	40.2114	-75.0104
+Uneek Havana Cigar Company	b	40.3686	-75.2506
+Union Library Company	b	40.1734	-75.1072
+Union School	b	40.1287	-75.2179
+Upsala	b	40.0468	-75.1352
+Uwchlan Meetinghouse	b	40.0545	-75.6599
+Valentine Weaver House	b	40.5113	-75.5556
+Valley of Allentown Scottish Rite Cathedral	b	40.5979	-75.4897
+Vansant Farmhouse	b	40.2707	-75.0186
+Vigilant Fire Company Firemen's Monument	o	40.7397	-75.6131
+Vincent Forge Mansion	b	40.1576	-75.6421
+Violet Oakley Studio	b	40.0524	-75.2053
+Wagner, John and Family Farmstead	b	40.5669	-75.3428
+Wall House	b	40.0785	-75.1284
+Walnut Street Bridge	t	40.5725	-75.3436
+Warren G. Harding Junior High School	b	40.0126	-75.0743
+Warren Z. Cole House	b	40.2212	-75.3884
+Warrenpoint	b	40.1646	-75.7432
+Warrington Stone Bridge	t	40.9332	-75.0747
+Warwick Mills	b	40.1485	-75.755
+Washington Hose and Steam Fire Engine Company, No. 1	b	40.0735	-75.3075
+Watson Comly School	b	40.1253	-75.0143
+Wayne Hotel	b	40.0441	-75.3863
+Weaver's Mill Covered Bridge	t	40.1297	-75.9762
+Wee Grimmet	b	40.021	-75.6614
+Wehr Covered Bridge	t	40.5689	-75.5043
+Weidner Mill	b	40.3053	-75.7268
+Welkinweir	b	40.1547	-75.6804
+Weona Park Carousel	t	40.871	-75.2481
+Wertz's Covered Bridge	t	40.3687	-75.9784
+West Whiteland Inn	b	40.0225	-75.6613
+Wetherby-Hampton-Snyder-Wilson-Erdman Log House	b	40.0501	-75.4566
+Wheelen House	b	40.106	-75.6759
+White Horse Farm	b	40.1185	-75.5049
+White Horse Tavern	b	40.2536	-75.725
+White Horse Tavern	b	40.0418	-75.5779
+Whitefield House and Gray Cottage	b	40.7413	-75.3073
+Whitehall Apartments	b	40.0134	-75.3024
+Whitford Garne	b	40.0128	-75.6258
+Whitford Hall	b	40.0276	-75.6325
+Whitford Station House	b	40.0142	-75.6371
+Whitpain Public School	b	40.1397	-75.2745
+Wilhelm Mansion and Carriage House	b	40.3466	-75.9308
+William C. Sharpless House	b	40.0301	-75.1766
+William Everhart House	b	40.0096	-75.5936
+William Ferguson Farm	b	40.0829	-75.7488
+William Jacob Heller House	b	40.7041	-75.2011
+William Levering School	b	40.0308	-75.213
+William Rowen School	b	40.0587	-75.1482
+William W. Axe School	b	40.0118	-75.0836
+William and Caroline Schall House	b	40.3388	-75.4715
+William and Mordecai Evans House	b	40.2099	-75.5716
+Williams Deluxe Cabins	b	40.0332	-75.6167
+Willow Mill Complex	b	40.1998	-75.01
+Willson, Thomas A. and Co.	b	40.3391	-75.9356
+Windsor Manufacturing Company	b	40.0038	-75.0977
+Wissahickon	b	40.0232	-75.1775
+Wissahickon Inn	b	40.0621	-75.2084
+Wissahickon Memorial Bridge	t	40.0242	-75.1958
+Woodcrest	b	40.0538	-75.3772
+Woodland Station	b	40.0204	-75.5817
+Woodledge	b	40.0241	-75.6569
+Woodrow Wilson Junior High School	b	40.0514	-75.0676
+Wrightstown Octagonal Schoolhouse	b	40.2569	-75.0059
+Wyoming Central Office of the Bell Telephone Company	b	40.0278	-75.1474
+YMCA of Germantown	b	40.0349	-75.1778
+Yeakle and Miller Houses	b	40.0888	-75.2133
+Yoder Mill	b	40.3971	-75.721
+Zeta Psi Fraternity House	b	40.6975	-75.2075
+Zion Baptist Church and Educational Annex	b	40.008	-75.152
+Zollinger-Harned Company Building	b	40.6029	-75.4703
+Zook House	b	40.0288	-75.6258
+Zook House	b	40.0304	-75.625
+Zook House	b	40.0303	-75.6252

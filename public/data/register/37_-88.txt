@@ -1,0 +1,229 @@
+Alves Historic District	d	37.8354	-87.5863
+Baptisttown Historic District	d	37.9714	-87.5529
+Bayard Park Historic District	d	37.9662	-87.5527
+Culver Historic District	d	37.9591	-87.5648
+Dawson Springs Historic District	d	37.1676	-87.6925
+Dawson Springs Historic District	d	37.1678	-87.6924
+Doctors' Row Historic District	d	37.7728	-87.1124
+Evansville Downtown Historic District	d	37.9717	-87.57
+Greenville Commercial Historic District	d	37.2015	-87.1787
+Hanson Historic District	d	37.4086	-87.4812
+Hebron Meadows Historic District	d	37.9654	-87.5001
+Henderson Commercial District	d	37.8404	-87.5909
+Henderson Cotton Mill Workers Housing District	d	37.8298	-87.5794
+Independence Historic District	d	37.9815	-87.5962
+J. Z. Moore Historic District	d	37.7644	-87.1101
+John James Audubon State Park	d	37.8836	-87.5465
+Lincoln Pioneer Village	d	37.8801	-87.0578
+Lincolnshire Historic District	d	37.9677	-87.5398
+Madisonville Commercial Historic District	d	37.3281	-87.4987
+Morganfield Commercial District	d	37.6842	-87.9175
+Mount Vernon Downtown Historic District	d	37.9318	-87.8959
+North Main Street Historic District	d	37.333	-87.4976
+North Main Street Historic District	d	37.8516	-87.5883
+North Main Street Historic District	d	37.2043	-87.1791
+Original Newburgh Historic District	d	37.9447	-87.4054
+Owensboro Historic Commercial District	d	37.7749	-87.1102
+Owensboro Historic Downtown Commercial District	d	37.7746	-87.11
+Phillip's Court District	d	37.7604	-87.1117
+Princeton Downtown Commercial District	d	37.1088	-87.8824
+Providence Commercial Historic District	d	37.3976	-87.763
+Riverside Historic District	d	37.9656	-87.5693
+Rockport Historic District	d	37.8834	-87.0523
+South Cherry Street Historic District	d	37.2001	-87.1805
+South Main and South Elm Streets Historic District	d	37.8351	-87.5977
+Spencer Courthouse Square Historic District	d	37.8827	-87.0468
+Washington Avenue Historic District	d	37.9648	-87.5592
+Welborn Historic District	d	37.935	-87.8938
+Adsmore	b	37.1105	-87.8803
+Albion Flats	b	37.9753	-87.5798
+Alexander-Ford Farmhouse	b	37.8018	-87.0172
+Alhambra Theatorium	b	37.9624	-87.5658
+American Trust and Savings Bank (Indiana Bank)	b	37.9726	-87.5691
+Audubon School	b	37.8255	-87.5797
+August Kuehn House	b	37.9765	-87.5716
+Auto Hotel Building	b	37.9697	-87.5712
+Barret House	b	37.8357	-87.5932
+Barret, Keach Farm	s	37.7998	-87.6582
+Barrett's Britz Building	b	37.9718	-87.5705
+Battle of Sacramento Battlefield	s	37.426	-87.257
+Bazle Edmiston House	b	37.3251	-87.7185
+Beckley Jackson House	b	37.4444	-87.5304
+Bernardin, Johnson House	b	37.969	-87.5233
+Beulah Lodge	b	37.2715	-87.6899
+Bitterman Building	b	37.9707	-87.5729
+Bradford Porter House	b	37.3778	-87.5991
+Breidenbach Building	b	37.7734	-87.1126
+Building at 223 Main Street	b	37.9708	-87.5728
+Busse House	b	37.9688	-87.5736
+Cadick Apartments (Plaza Building)	b	37.9689	-87.5734
+Callas Sweet Shop	b	37.7719	-87.1133
+Camden Riley House	b	37.7734	-87.1105
+Camp Breckinridge Non-Commissioned Officers' Club	b	37.6779	-87.8882
+Carnegie Free Public Library (DAOB 41)	b	37.7681	-87.1124
+Central Library	b	37.9715	-87.5693
+Ceralvo Masonic Hall and School	b	37.3663	-87.0312
+Champion-Shepherdson House	b	37.1086	-87.8812
+Chittenden P., Jr. Lyon House	b	37.3239	-87.4989
+Citizens National Bank	b	37.9715	-87.5713
+Confederate Monument in Owensboro	o	37.7735	-87.1133
+Confederate Monument of Morganfield	o	37.6939	-87.9129
+Confederate Soldier Monument in Caldwell	o	37.1083	-87.881
+Conner's Bookstore	b	37.973	-87.5686
+Court Building (Furniture Building)	b	37.9734	-87.5722
+Cranor School	b	37.1295	-87.5859
+D. D. Bogard House	b	37.773	-87.1082
+Daniel H. Hughes House	b	37.6838	-87.9191
+Delano, Alves House	b	37.8261	-87.5972
+Dr. Thomas Gardiner House	b	37.3287	-87.5016
+Eagles Home	b	37.9743	-87.5717
+Edgar A. Igleheart House	b	37.9704	-87.4835
+Edward Taylor House	b	37.2041	-87.1733
+Ehlen, E. L., Livery and Sale Stable	b	37.8395	-87.5933
+Evansville Brewing Company	b	37.9729	-87.5727
+Evansville College	b	37.9715	-87.5317
+Evansville Journal News	b	37.9727	-87.5702
+Evansville Municipal Market	b	37.9781	-87.5758
+Evansville Post Office	b	37.9714	-87.5714
+Federal Building and US Post Office, Owensboro	b	37.7717	-87.1128
+Felix Grimes House	b	37.765	-87.0892
+Fellwock Garage	b	37.9737	-87.5734
+Firestone Tire and Rubber Store	b	37.9748	-87.566
+Former Vanderburgh County Sheriff's Residence	b	37.9731	-87.5731
+Frederick Miller House	b	37.1923	-87.4206
+Frederick and Augusta Hagemann Farm	b	37.9265	-87.9103
+Gabriel Jennings House	b	37.2715	-87.7673
+Garvin Park	s	37.996	-87.5645
+Geibel House	b	37.8429	-87.5906
+Geiger, Fred, and Sons National Biscuit Company	b	37.9739	-87.5757
+Gemcraft-Wittmer Building	b	37.9729	-87.5687
+General Cigar Company	b	37.9641	-87.5749
+George N. Proctor House	b	37.7214	-87.8379
+George Short House	b	37.2032	-87.1793
+George and Sons Mischel Building	b	37.7749	-87.107
+German Bank	b	37.971	-87.572
+Gillim House	b	37.7709	-87.1127
+Glenn A. Black House	b	37.9474	-87.4531
+Greenville City Hall	b	37.2	-87.1774
+Greyhound Bus Terminal	b	37.972	-87.5734
+Griffith-Franklin House	b	37.537	-87.2606
+Halleck's Chapel and Halleck's School	b	37.0739	-87.9621
+Haphazard	b	37.7822	-87.0734
+Harding and Miller Music Company	b	37.9726	-87.5692
+Hardy-Baumgaertner House	b	37.8823	-87.0454
+Henderson Armory	b	37.8475	-87.5855
+Henderson, Louisville and Nashville Railroad Depot	b	37.8368	-87.5774
+Hose House No. 10	b	37.9846	-87.5613
+Hose House No. 12	b	37.9912	-87.5743
+Hotel Earlington	b	37.2743	-87.5118
+Howell J. Davis House	b	37.7383	-87.1021
+Huber Motor Sales Building	b	37.9695	-87.5694
+Indiana Bell Building	b	37.9738	-87.5711
+Ingle Terrace	b	37.9762	-87.5714
+J. A. Gilman House	b	37.2046	-87.1734
+J. Hawkins Hart House	b	37.837	-87.5862
+J. W. Quigg Establishment	b	37.4885	-87.1358
+James E. Slaton House	b	37.2919	-87.4221
+James J. Sweeney House	b	37.7719	-87.1088
+John Augustus Reitz House	b	37.9676	-87.5724
+John Cox House	b	37.3936	-87.639
+John E. McCallister House	b	37.8475	-87.5836
+John H. Roelker House	b	37.9733	-87.5696
+John Harvey House	b	37.3317	-87.4989
+John O'Byrne House	b	37.8426	-87.5908
+John W. Boehne House	b	37.9699	-87.5444
+Kentucky Buggy Company Building	b	37.7678	-87.1081
+Klee Funeral Parlor	b	37.8387	-87.5931
+Knott House	b	37.1018	-87.8776
+Koester/Patburg House	b	37.9968	-87.5561
+Kuebler-Artes Building	b	37.9714	-87.5714
+L. B. Overby House	b	37.1053	-87.8838
+L. D. Hockersmith House	b	37.3247	-87.4954
+Le Vega Clements House	b	37.7741	-87.0917
+Leich, Charles, and Company	b	37.9762	-87.5738
+Liberty Baptist Church	b	37.969	-87.5641
+Lockyear College	b	37.9741	-87.5715
+M. G. Newman Building	b	37.9697	-87.5695
+Madisonville Armory	b	37.3164	-87.4883
+Madisonville Public Library	b	37.3273	-87.4982
+Madisonville Tuberculosis Hospital	b	37.3394	-87.491
+Maj. Hampden Smith House	b	37.7665	-87.1124
+Martin House	b	37.2016	-87.1746
+Masonic Temple	b	37.9687	-87.5698
+Mathias Sharp House	b	37.88	-87.0446
+McCurdy Building (Sears, Roebuck and Company Building)	b	37.9727	-87.5718
+McCurdy Hotel	b	37.9689	-87.5737
+McMullin, Warren House	b	37.607	-87.5234
+Mead Johnson River-Rail-Truck Terminal and Warehouse	b	37.9765	-87.5918
+Medley House	b	37.7606	-87.1077
+Michael D. Helfrich House	b	37.9847	-87.6064
+Michael Schaeffer House	b	37.9662	-87.563
+Monarch-Payne House	b	37.7738	-87.0924
+Montgomery Ward Building	b	37.9617	-87.5453
+Moorman House	b	37.7749	-87.1444
+Morris Plan (Central Union Bank)	b	37.9723	-87.572
+Mount St. Joseph Academy	b	37.6935	-87.3253
+Muhlenberg County Courthouse	b	37.2007	-87.178
+Munn's School	b	37.3151	-87.53
+National City Bank	b	37.9709	-87.5723
+O'Donnell Building	b	37.9732	-87.5697
+Oak Hill Cemetery	s	37.9889	-87.5378
+Oakmoor	b	37.2771	-87.5086
+Odd Fellows Building	b	37.7734	-87.1124
+Ohio Street Bridge	t	37.9761	-87.5877
+Old Bittermann Building	b	37.9706	-87.573
+Old Fellwock Auto Company	b	37.9736	-87.5729
+Old Muhlenberg County Jail	b	37.2	-87.1776
+Old Newburgh Presbyterian Church	b	37.9455	-87.4054
+Old Vanderburgh County Courthouse	b	37.9736	-87.5664
+Orr Iron Company	b	37.9777	-87.5807
+Owensboro Armory	b	37.7606	-87.1262
+Parson and Scoville Building	b	37.9751	-87.5649
+Pearl Steam Laundry	b	37.9753	-87.575
+Peter Augustus Maier House	b	37.9664	-87.564
+Posey County Courthouse Square	b	37.9322	-87.8942
+Prichett House	b	37.8425	-87.5908
+Puster, L., and Company Furniture Manufactory	b	37.9759	-87.5718
+Pyeatt’s Mill Iron Bridge	t	37.9422	-87.2519
+Rice Tobacco Factory	b	37.2023	-87.1805
+Richard Salmon House	b	37.1978	-87.6095
+Ridgway Building	b	37.971	-87.5717
+Robert Smith Mortuary	b	37.9688	-87.5722
+Robert Thomas House	b	37.2958	-87.1182
+Roberts-Morton House	b	37.9406	-87.3897
+Rose Terrace	b	37.9759	-87.57
+Salem's Baptist Church	b	37.9761	-87.5693
+Siegel's Department Store	b	37.9705	-87.5705
+Soldiers and Sailors Memorial Coliseum	b	37.9741	-87.5733
+Spencer County Courthouse	b	37.8824	-87.0463
+St. John's Evangelical Protestant Church	b	37.9745	-87.5744
+St. Joseph Church	b	37.7724	-87.1059
+St. Paul's Episcopal Church	b	37.837	-87.5904
+Stewart House	b	37.8279	-87.5998
+Sunset Park Pavilion	b	37.9658	-87.5739
+Temple Adath Israel	b	37.7718	-87.1093
+The Darby House	b	37.1667	-87.6936
+Thomas Krahwinkel House	b	37.8456	-87.3108
+Thompson and Powell Martyrs Monument	o	37.6954	-87.3251
+Trinity Episcopal Church	b	37.7725	-87.1148
+Turner Ruby House	b	37.3243	-87.4982
+US Post Office, Madisonville	b	37.3294	-87.498
+USS LST 325 (tank landing ship)	t	37.9533	-87.5772
+Union County Courthouse	b	37.6837	-87.9173
+Union Station	b	37.7656	-87.1124
+Van Cleave Flats	b	37.976	-87.5694
+Victory Theater and Hotel Sonntag	b	37.9729	-87.5688
+W. W. Kington House	b	37.24	-87.4732
+Webster County Courthouse	b	37.5171	-87.691
+Willard Carpenter House	b	37.9751	-87.5755
+Willard Library	b	37.9783	-87.5741
+William Gonnerman House	b	37.9289	-87.9006
+William S. Powell House	b	37.1095	-87.8879
+William Soaper Farm	b	37.8333	-87.5617
+William, Sr. Bedford House	b	37.9635	-87.5509
+Willow Hill	b	37.7836	-87.0132
+YMCA	b	37.9721	-87.5754
+YWCA	b	37.9721	-87.5754
+Yewell House	b	37.7698	-87.106
+Zion Brick Missionary Church	b	37.4989	-87.4793
+Zion Evangelical Church	b	37.9761	-87.5732

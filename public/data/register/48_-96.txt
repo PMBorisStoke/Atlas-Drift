@@ -1,0 +1,5 @@
+Norris Camp	d	48.6106	-95.1828
+Canadian National Depot	b	48.9064	-95.3185
+Lodge Boleslav Jablonsky No. 219	b	48.5557	-95.9495
+Roseau County Courthouse	b	48.8459	-95.7656
+Roseau Memorial Arena	b	48.849	-95.7646

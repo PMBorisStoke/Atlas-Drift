@@ -1,0 +1,13 @@
+A.D. Thompson Cabin	b	46.2844	-91.7696
+Antoine and Sarah Gordon House	b	46.2451	-91.7964
+Brule-St. Croix Portage	s	46.3882	-91.7573
+Davidson Windmill	t	46.6489	-91.906
+Forest Lodge	b	46.2056	-91.1085
+Forest Lodge Library	b	46.2078	-91.2917
+Herbster Community Center	b	46.8307	-91.2621
+Island Lake Camp	b	46.3862	-91.5306
+John and Justina Palo Homestead	b	46.6051	-91.4701
+Lake Nebagamon Auditorium	b	46.5134	-91.6989
+Larsmont School	b	46.9797	-91.7477
+Moody's Camp Lodge	b	46.104	-91.2377
+North Wisconsin Lumber Company Office	b	46.0103	-91.4887

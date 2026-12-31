@@ -1,0 +1,23 @@
+Bearpaw High Sierra Camp	d	36.5653	-118.621
+Generals' Highway Stone Bridges	d	36.6075	-118.7472
+Giant Forest Lodge Historic District	d	36.5656	-118.7671
+Giant Forest Village-Camp Kaweah Historic District	d	36.5644	-118.7744
+Mineral King Road Cultural Landscape	d	36.4453	-118.7029
+Shorty Lovelace Historic District	d	36.7779	-118.5541
+Wilsonia Historic District	d	36.7351	-118.9574
+Ash Mountain Entrance Sign	o	36.4875	-118.8368
+Barton-Lackey Cabin	b	36.7127	-118.5841
+C. A. Elster Building	b	36.1305	-118.8174
+Cabin Creek Ranger Residence and Dormitory	b	36.6487	-118.8146
+Cattle Cabin	b	36.5715	-118.7539
+Gamlin Cabin	b	36.7489	-118.9711
+Hockett Meadow Ranger Station	b	36.3769	-118.6563
+Inyo County Courthouse	b	36.8036	-118.1997
+Knapp Cabin	b	36.7838	-118.6369
+Moro Rock Stairway	t	36.5441	-118.765
+Pear Lake Ski Hut	b	36.6081	-118.6717
+Quinn Ranger Station	b	36.3247	-118.5766
+Redwood Meadow Ranger Station	b	36.5295	-118.6362
+Smithsonian Institution Shelter	b	36.5802	-118.2932
+Squatter's Cabin	b	36.5587	-118.7536
+Tharp's Log	b	36.5611	-118.7425

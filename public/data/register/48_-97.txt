@@ -1,0 +1,8 @@
+Lake Bronson State Park WPA/Rustic Style Historic Resources	d	48.7237	-96.6127
+Old Mill State Park WPA/Rustic Style Historic Resources	d	48.3628	-96.5696
+K.J. Taralseth Company	b	48.1963	-96.7732
+Larson Mill	b	48.3618	-96.5711
+Minneapolis St. Paul and Sault Ste. Marie Depot	b	48.1194	-96.1762
+St. Nicholas Orthodox Church	b	48.9822	-96.4516
+Thief River Falls Auditorium and Municipal Building	b	48.1179	-96.1821
+Thief River Falls Public Library	b	48.1172	-96.1811

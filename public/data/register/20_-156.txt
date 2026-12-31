@@ -1,0 +1,33 @@
+Mookini Heiau	T	20.2571	-155.8815
+Pu'ukohola Heiau	S	20.0289	-155.822
+Pu'ukohola Heiau National Historic Site	D	20.0289	-155.8222
+Anna Ranch	d	20.0249	-155.6851
+Bond District	d	20.2265	-155.7946
+Chee Ying Society	d	20.0817	-155.4734
+Honokaʻa Catholic Properties–Our Lady of Lourdes Catholic Church	d	20.0782	-155.4703
+A. Nanbu Hotel, Holy's Bakery	b	20.2288	-155.7965
+Awong Brothers Store	b	20.0796	-155.4685
+B. Ikeuchi & Sons, Inc. Property	b	20.0796	-155.4694
+Ferreira Building	b	20.0802	-155.468
+First Bank of Hilo, Ltd.	b	20.0786	-155.4658
+Hana District Police Station and Courthouse	b	20.7591	-155.9865
+Honoka'a United Methodist Church	b	20.078	-155.4667
+Honokaa People's Theatre	b	20.0793	-155.4678
+Honokaʻa Hongwanji Buddhist Mission	b	20.0803	-155.4767
+Hotel Honokaa Club	b	20.0786	-155.4654
+Hāmākua Country Club	s	20.0726	-155.4594
+Imiola Church	b	20.0275	-155.6629
+International Longshore and Warehouse Union (ILWU) Jack Wayne Hall Building	b	20.0804	-155.4718
+James M. Hind House	b	20.113	-155.5782
+John Dias Souza Property	b	20.079	-155.4687
+John J., Sr. and Rose Andrade Property	b	20.0798	-155.4692
+Kamekichi and Mika Kotake Store Property	b	20.0795	-155.4691
+Kohala District Courthouse	b	20.2299	-155.7981
+Kojiro Yamato Store and Garage	b	20.0781	-155.465
+M.S. Botelho Building and Garage	b	20.0787	-155.4658
+Matsujiro Fujino Property	b	20.0774	-155.4631
+Seishiro Hasegawa Ltd. Store Building	b	20.079	-155.468
+Teiji Yamatsuka Store	b	20.0793	-155.4683
+Tong Wo Society Building	b	20.2246	-155.7666
+Waimea Elementary School	b	20.0206	-155.6698
+Wananalua Congregational Church	b	20.7544	-155.9863

@@ -1,0 +1,295 @@
+Geneseo Historic District	D	42.7985	-77.8131
+Main Street Historic District	D	42.7987	-77.8128
+Alfred Village Historic District	d	42.2547	-77.7885
+Avon Village Historic District	d	42.9111	-77.7465
+Boyd & Parker Park and Groveland Ambuscade	d	42.7174	-77.7255
+Canandaigua Historic District	d	42.8921	-77.2826
+Canandaigua Historic District	d	42.8911	-77.2828
+Canandaigua Veterans Hospital Historic District	d	42.9031	-77.2703
+Canaseraga Four Corners Historic District	d	42.4616	-77.7772
+Central Naples Historic District	d	42.6186	-77.4008
+Clifton Springs Sanitarium Historic District	d	42.9612	-77.1367
+Dansville Downtown Historic District	d	42.5607	-77.6956
+East Bloomfield Historic District	d	42.896	-77.4346
+Erie Freighthouse Historic District	d	42.3335	-77.3258
+Gansevoort/East Steuben Streets Historic District	d	42.3341	-77.3149
+Germania Wine Cellars	d	42.4037	-77.2496
+Hemlock Fairground	d	42.7943	-77.6113
+Honeoye Falls Village Historic District	d	42.9511	-77.592
+Le Roy Historic District	d	42.9784	-77.9916
+Liberty Street Historic District	d	42.3359	-77.3185
+Linwood	d	42.8672	-77.9374
+M. J. Ward Feed Mill Complex	d	42.3325	-77.323
+Main Street Historic Distrct	d	42.1062	-77.2341
+Maple Street Historic District	d	42.1099	-77.2293
+Market Street Historic District	d	42.1434	-77.0547
+Market Street Historic District	d	42.1446	-77.0592
+Miller-Horton-Barben Farm	d	42.9943	-77.5259
+Murray Street Historic District	d	42.7217	-77.901
+Naples South Main Street Historic District	d	42.6126	-77.406
+Naples Viniculture Historic District	d	42.6251	-77.399
+New York State Soldiers' and Sailors' Home, Bath Veterans Administration Center Historic District	d	42.3466	-77.3479
+North Main Street Historic District	d	42.8942	-77.2862
+Nunda Village Historic District	d	42.582	-77.9413
+Oliver Warner Farmstead	d	42.9153	-77.1339
+Penn Yan Historic District	d	42.6651	-77.0546
+Prattsburgh Commercial Historic District	d	42.5228	-77.2896
+Pulteney Square Historic District	d	42.4096	-77.2225
+Sonnenberg Gardens	d	42.8977	-77.2726
+South Main Street Historic District	d	42.722	-77.8717
+Southside Historic District	d	42.1396	-77.0575
+St. John's Episcopal Church	d	42.7246	-77.8765
+St. Vincent de Paul Roman Catholic Church Complex	d	42.1553	-77.0649
+State and Eagle Streets Historic District	d	42.7247	-77.878
+The Village of Wellsville East Historic District	d	42.1256	-77.9481
+Village of Hammondsport Historic District	d	42.4083	-77.2249
+Yates County Courthouse Park District	d	42.6651	-77.0575
+Aaron Barber Memorial Building	b	42.9097	-77.7474
+Abner Woodworth House	b	42.6921	-77.0538
+Abraham Wagener House	b	42.5102	-77.1361
+Addison Village Hall	b	42.1047	-77.2347
+Adelaide Avenue School	b	42.8836	-77.2858
+Adsit House	b	42.3284	-77.6632
+Alfred Steinheim Museum	b	42.2546	-77.7868
+Alumni Hall	b	42.2533	-77.7876
+Alverson, Copeland House	b	42.9146	-77.6163
+American Hotel	b	42.9047	-77.6115
+Arnold Potter House	b	42.69	-77.1283
+Asahel Green Farm	b	42.7284	-77.3002
+Asahel Warner House	b	42.9025	-77.6207
+Augustus S. Tyron House	b	42.9816	-77.988
+Avon Five Arch Bridge	t	42.8985	-77.7639
+Avon Inn	b	42.9114	-77.7432
+Barber-Mulligan Farm	b	42.9405	-77.7104
+Barden Cobblestone Farmhouse	b	42.7546	-77.0735
+Barnard Cobblestone House	b	42.9035	-77.6172
+Bates Cobblestone Farmhouse	b	42.7599	-77.274
+Beddoe-Rose Family Cemetery	s	42.5825	-77.1319
+Benham House	b	42.8832	-77.2789
+Black and White Farm Barn	b	42.6661	-77.808
+Brick Presbyterian Church	b	42.7202	-77.9955
+Brigham Hall	b	42.8797	-77.2895
+Bristol Center Methodist Episcopal Church	b	42.8112	-77.3911
+Bristol House	b	42.9031	-77.6121
+Building at 426 South Main Street	b	42.8763	-77.277
+Caledonia Fish Hatchery	b	42.9839	-77.8608
+Caledonia House Hotel	b	42.9731	-77.8528
+Caledonia Library	b	42.9728	-77.8543
+Campbell-Rumsey House	b	42.3329	-77.3072
+Canisteo Living Sign	s	42.2666	-77.6144
+Cargill House	b	42.9075	-77.6113
+Charles Wagener House	b	42.6608	-77.0624
+Church of the Redeemer	b	42.1084	-77.2326
+Clark Farm Complex	b	42.9052	-77.5941
+Clark, Keith House	b	42.9729	-77.86
+Clifton Springs Sanitarium	b	42.9612	-77.1368
+Cobblestone House	b	42.3376	-77.3242
+Cobblestone Manor	b	42.9023	-77.2913
+Conesus Amusement Hall	b	42.721	-77.6762
+Corby Farm Complex	b	42.9337	-77.606
+Corning Armory	b	42.1483	-77.0541
+Cottages at Central Point	b	42.5026	-77.1121
+Coverdale Cobblestone House	b	42.7849	-77.9327
+Dansville Library	b	42.5624	-77.6965
+Davenport Library	b	42.3329	-77.3242
+Dayton House	b	42.9034	-77.6179
+Delaware, Lackawanna & Western Railroad Station	b	42.7716	-77.8974
+District School Number Five	b	42.2234	-77.1323
+Dr. James Wrightman House	b	42.5913	-77.1508
+Dr. John Quincy Howe House	b	42.9572	-77.0558
+Draper House	b	42.9097	-77.6119
+Edgerley	b	42.575	-77.9722
+Elias H. Geiger House	b	42.5173	-77.7261
+Elmwood	b	42.5812	-77.9315
+Engleside	b	42.587	-77.7429
+English Evangelical Lutheran Church of Dansville	b	42.5587	-77.6955
+Ephraim Cleveland House	b	42.6262	-77.3944
+Erwin Town Hall	b	42.1577	-77.0945
+Esperanza	b	42.596	-77.1346
+Ezikial Perry House	b	42.6674	-77.0991
+Fairview Cemetery	s	42.6261	-77.3966
+Felt Cobblestone General Store	b	42.9746	-77.3812
+Fireman's Hall	b	42.2538	-77.7912
+First Baptist Church of Mumford	b	42.9905	-77.8601
+First Baptist Church of Painted Post	b	42.1585	-77.0943
+First Baptist Church of Phelps	b	42.955	-77.0584
+First Methodist Episcopal Church of Avon	b	42.9101	-77.7462
+First Presbyterian Church of Avon	b	42.9099	-77.7064
+First Presbyterian Church of Le Roy	b	42.9773	-77.9919
+First Presbyterian Church of Mumford	b	42.9924	-77.8619
+First Presbyterian Church of Tuscarora	b	42.6344	-77.8696
+Francis Granger House	b	42.9007	-77.2911
+G.A.R. Memorial Hall	b	42.5469	-77.9923
+Ganoung Cobblestone Farmhouse	b	42.864	-77.6613
+Garrett Memorial Chapel	b	42.5074	-77.1313
+Gates, Livermore Cobblestone	b	42.9925	-77.5799
+Gen. William A. Mills House	b	42.7268	-77.875
+Genesee Wesleyan Seminary and Genesee College Hall	b	42.909	-77.6144
+George Hays House	b	42.6669	-77.0737
+George W. Hallock House	b	42.3376	-77.3202
+George and Addison Wheeler House	b	42.8602	-77.3722
+Godfrey House and Barn Complex	b	42.9283	-77.6114
+Gold Seal Winery	b	42.4591	-77.1854
+Granger Cottage	b	42.573	-77.2735
+H. Allen Wagener House	b	42.6266	-77.0922
+Hall's Opera Block	b	42.9117	-77.7465
+Hammondsport Union Free School	b	42.4077	-77.2234
+Hampstead	b	42.6045	-77.1147
+Harden House	b	42.9055	-77.6102
+Harmon Cobblestone Farmhouse and Cobblestone Smokehouse	b	42.9921	-77.1245
+Haverling Farm House	b	42.3451	-77.3179
+Hillcrest	b	42.904	-77.6144
+Hiram Sibley Homestead	b	42.9694	-77.6144
+Hornell Armory	b	42.3319	-77.6614
+Hornell Public Library	b	42.3282	-77.6574
+House at No. 13 Grove Street	b	42.7281	-77.8766
+House at No. 176 South Main Street	b	42.7191	-77.8707
+House at No. 30 at Murray Street	b	42.7229	-77.8753
+House at No. 48 Grove Street	b	42.7277	-77.8815
+House at No. 8 State Street	b	42.7258	-77.8732
+Isaac Cox Cobblestone Farmstead	b	42.9956	-77.7452
+Italy Valley Methodist Church	b	42.611	-77.2921
+J. Francis Kellogg House	b	42.9064	-77.7482
+J. Franklin Peck House	b	42.9056	-77.6098
+James Fox House	b	42.6061	-77.2981
+James H. Bolton House	b	42.337	-77.3267
+James Hobart House	b	42.6943	-77.2133
+Jemima Wilkinson House	b	42.6543	-77.1643
+Jenning's Tavern	b	42.1513	-77.0638
+Jeremiah Cronkite House	b	42.983	-77.3972
+John Carr House	b	42.6962	-77.2776
+John and Mary Dickson House	b	42.9087	-77.5363
+Jonathan Bailey House	b	42.5895	-77.0591
+Keeney House	b	42.9775	-77.9929
+Kellerman Log Cabin	b	42.7265	-77.6747
+Knights of the Maccabees Hall	b	42.824	-77.3275
+Lake View Cemetery	s	42.662	-77.0643
+Larrowe House	b	42.4987	-77.4947
+Larzelere Tavern	b	42.6268	-77.1623
+LeRoy House and Union Free School	b	42.9785	-77.9862
+Leech, Lloyd Farmhouse and Barn Complex	b	42.9169	-77.5917
+Leech, Parker Farmhouse	b	42.9194	-77.5914
+Levi Barden Cobblestone Farmhouse	b	42.7721	-77.0386
+Lincoln School	b	42.3161	-77.6617
+Livonia Baptist Church	b	42.8204	-77.6656
+Lower Mill	b	42.9559	-77.5888
+Machpelah Cemetery	b	42.9868	-77.9835
+Mallory Mill	b	42.4113	-77.2265
+Marion Steam Shovel	t	42.9924	-77.9343
+Markham Cobblestone Farmhouse and Barn Complex	b	42.9333	-77.6365
+Marshall House	b	42.8805	-77.2911
+Martin A. Quick House	b	42.3356	-77.3249
+Martin Farm Complex	b	42.9305	-77.5764
+Matthew Warner House	b	42.9084	-77.6039
+McMaster House	b	42.3368	-77.3099
+Mendon Cobblestone Academy	b	42.9967	-77.5048
+Middlesex Center Methodist Church	b	42.7072	-77.2698
+Miller Corsets, Inc. Factory	b	42.8872	-77.282
+Milton Wilson House	b	42.7602	-77.2293
+Morgan Cobblestone Farmhouse	b	42.9019	-77.6317
+Morgan Hook and Ladder Company	b	42.6153	-77.4033
+Moses Van Campen House	b	42.3021	-77.9984
+Myron Weaver House	b	42.5944	-77.1544
+Myrtle, Henry C. House	b	42.3749	-77.3086
+Naples Memorial Town Hall	b	42.6173	-77.4003
+National Hotel	b	42.7778	-77.8713
+New Family Theater	b	42.7243	-77.8736
+North Bloomfield School	b	42.9376	-77.5783
+Northrup Hill School District 10	b	42.1477	-77.3746
+Ogilvie Moses Farmhouse	b	42.8941	-77.5985
+Ontario and Livingston Mutual Insurance Office	b	42.9079	-77.5367
+Osborne House	b	42.9785	-77.4103
+Overackers Corners Schoolhouse	b	42.7392	-77.28
+Parrott Hall	b	42.8767	-77.008
+Payne Cobblestone House	b	42.7367	-77.6654
+Peter Bitley House	b	42.5924	-77.1528
+Phelps Town Hall	b	42.9572	-77.0573
+Philetus Swift House	b	42.9491	-77.0184
+Pioneer Farm	b	42.5513	-77.7009
+Pleasant Valley Wine Company	b	42.4015	-77.2538
+Potter-Van Camp House	b	42.3373	-77.3195
+Presbyterian Church of Atlanta	b	42.5533	-77.4737
+Reuben Robie House	b	42.3375	-77.321
+Rev. Dr. Elbert S. Porter House	b	42.2036	-77.3692
+Rippey Cobblestone Farmhouse	b	42.8411	-77.0384
+Roderick M. Morrison House	b	42.6647	-77.0633
+Romanta T. Miller House	b	42.9931	-77.7674
+Rowe House	b	42.5749	-77.4854
+Saltonstall Street School	b	42.8842	-77.2764
+Sampson Theatre	b	42.6634	-77.0519
+Samuel Botsford House	b	42.6303	-77.1617
+School No. 6	b	42.8768	-77.6453
+Second Baptist Church of Wayne	b	42.4714	-77.1027
+Sedgwick House	b	42.341	-77.3179
+Seneca Council House	b	42.6416	-77.9772
+Seneca Presbyterian Church	b	42.8056	-77.0511
+Sheldon Cobblestone House	b	42.9969	-77.5041
+Sherman Williams House and Fruit Barn	b	42.6227	-77.0963
+Sill Tenant House	b	42.6026	-77.121
+Sliker Cobblestone House	b	42.7143	-77.6909
+Smith McLoud House	b	42.602	-77.2645
+Solomon Weaver House	b	42.5982	-77.1564
+South Bristol Grange Hall 1107	b	42.7079	-77.3803
+Sparta First Presbyterian Church	b	42.6649	-77.7662
+Spencer House	b	42.9058	-77.6083
+Spicer, Millard House	b	42.5009	-77.045
+St. Ann's Federation Building	b	42.3259	-77.6603
+St. Bridget's Roman Catholic Church Complex	b	42.9006	-77.4323
+St. John's Episcopal Church	b	42.9531	-77.5931
+St. John's Episcopal Church	b	42.9565	-77.0576
+St. Luke's Episcopal Church	b	42.5967	-77.1529
+St. Mark’s Episcopal Church & Cemetery	b	42.978	-77.9879
+St. Peter's Episcopal Church	b	42.9004	-77.4241
+St. Rose Roman Catholic Church Complex	b	42.9018	-77.611
+Stanley House	b	42.9056	-77.6088
+Sweet Briar	b	42.7745	-77.8312
+Temple Beth-El	b	42.3276	-77.66
+Terra Cotta Building	b	42.2576	-77.7882
+Thaddeus Chapin House	b	42.8821	-77.2914
+The First Baptist Society of Bath	b	42.3368	-77.3212
+The Homestead	b	42.7911	-77.819
+The Pink House	b	42.117	-77.9505
+The Reynolds House	b	42.2534	-77.7955
+Thomas Barron House	b	42.8631	-77.0334
+Thomas Bitley House	b	42.5925	-77.1524
+Thomas Peck Farmhouse	b	42.9096	-77.5721
+Timothy M. Younglove Octagon House	b	42.4049	-77.2434
+Town Linke Church and Cemetery	b	42.176	-77.3434
+US Post Office, Bath	b	42.3357	-77.3186
+US Post Office, Canandaigua	b	42.8885	-77.2822
+US Post Office, Corning	b	42.1428	-77.0574
+US Post Office, Dansville	b	42.5598	-77.6941
+US Post Office, Honeoye Falls	b	42.9522	-77.5926
+US Post Office, Hornell	b	42.0592	-77.6502
+US Post Office, Le Roy	b	42.9778	-77.9891
+US Post Office, Painted Post	b	42.1585	-77.0932
+US Post Office, Penn Yan	b	42.6624	-77.0542
+US Post Office, Wellsville	b	42.1235	-77.9487
+Union Block	b	42.5812	-77.9424
+Uriah Hanford House	b	42.6534	-77.0761
+Vine Valley Methodist Church	b	42.7239	-77.3245
+Waltrous Peck House	b	42.8698	-77.5239
+Warren-Benham House	b	42.7446	-77.3404
+Wellsville Erie Depot	b	42.1235	-77.948
+West Almond Churches	b	42.2997	-77.8851
+Westerly	b	42.822	-77.8536
+Western New York Wine Company	b	42.471	-77.1813
+Weston Schoolhouse	b	42.4219	-77.0769
+Whitaker House	b	42.7047	-77.0171
+Wilder Cemetery	s	42.7356	-77.3976
+William DePuy House	b	42.9076	-77.6137
+William Harmon House	b	42.9069	-77.6137
+William Hartman Farmstead	b	42.5773	-77.7121
+William L. Vary House	b	42.9059	-77.608
+William Nichols Cobblestone Farmhouse	b	42.7606	-77.0401
+William Shepherd House	b	42.3377	-77.323
+William Swarthout Farm	b	42.6342	-77.0598
+William W. Gorham House	b	42.8657	-77.3047
+William Wombough House	b	42.1147	-77.2182
+Williamsburg Cemetery	s	42.7484	-77.8315
+Wood Road Metal Truss Bridge	t	42.2526	-77.2169
+Woodlawn Cemetery	s	42.888	-77.2973
+World War Memorial Library	b	42.1418	-77.0555
+Wrayholm	b	42.9554	-77.7256
+Yatesville Methodist Church	b	42.6717	-77.1376
+Zebulon Moses Farm Complex	b	42.8655	-77.5919

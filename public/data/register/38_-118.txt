@@ -1,0 +1,48 @@
+Berlin Historic District	d	38.8825	-117.6087
+Arthur Raycraft House	b	38.0605	-117.2246
+Bass Building	b	38.0682	-117.2317
+Board and Batten Cottage	b	38.0648	-117.2304
+Board and Batten Miners Cabin	b	38.0696	-117.231
+Brann Boardinghouse	b	38.0639	-117.2332
+Brokers Exchange	b	38.0679	-117.2316
+Cada C. Boak House	b	38.0635	-117.2308
+Cal Shaw Adobe Duplex	b	38.0682	-117.2323
+Cal Shaw Stone Row House	b	38.0625	-117.2243
+Campbell and Kelly Building	b	38.0708	-117.2309
+Charles Clinton Stone Row House	b	38.0685	-117.2324
+Combellack Adobe Row House	b	38.0657	-117.2295
+Dr. J. R. Masterson House	b	38.0692	-117.2378
+E. E. Burdick House	b	38.0654	-117.2311
+E. R. Shields House	b	38.0657	-117.2287
+Frame Cottage	b	38.0659	-117.2323
+Frank Golden Block	b	38.068	-117.2309
+George A. Bartlett House	b	38.0635	-117.2301
+H. A. McKim Building	b	38.0695	-117.2315
+Hugh H. Brown House	b	38.0645	-117.2315
+Irving McDonald House	b	38.0651	-117.2327
+Jim Butler Mining Company Stone Row Houses	b	38.0664	-117.2306
+John Gregovich House	b	38.0714	-117.2335
+Judge W. A. Sawle House	b	38.0686	-117.2324
+Manhattan School	b	38.5396	-117.0748
+Mizpah Hotel	b	38.0681	-117.231
+Nevada-California Power Company Substation and Auxiliary Power Building	b	38.0693	-117.2363
+Nye County Courthouse	b	38.0657	-117.227
+Nye County Mercantile Company Building	b	38.0688	-117.2313
+Samuel C. Dunham House	b	38.0665	-117.2246
+St. Marks P. E. Church	b	38.0652	-117.2318
+State Bank and Trust Company	b	38.068	-117.2309
+Stone Jail Building and Row House	b	38.0703	-117.2307
+Tonapah Liquor Company Building	b	38.0606	-117.2193
+Tonapah Mining Company Cottage	b	38.0689	-117.2254
+Tonapah Mining Company House	b	38.0689	-117.2254
+Tonapah Public Library	b	38.0688	-117.2325
+Tonapah Volunteer Firehouse and Gymnasium	b	38.0684	-117.2298
+Tonapah-Extension Mining Company Power Building	b	38.0606	-117.2193
+US Post Office, Tonopah Main	b	38.0673	-117.2306
+Uri B. Curtis House	b	38.0655	-117.2334
+Uri B. Curtis House/Tasker L. Oddie House	b	38.0635	-117.2308
+Verdi Lumber Company Building	b	38.0606	-117.2193
+Water Company of Tonapah Building	b	38.0684	-117.2298
+Wieland Brewery Building	b	38.0683	-117.2304
+William H. Berg House	b	38.7104	-117.0689
+Zeb Kendall House	b	38.068	-117.2352

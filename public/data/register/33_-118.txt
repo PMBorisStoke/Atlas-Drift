@@ -1,0 +1,198 @@
+Harada House	B	33.9851	-117.369
+Las Flores Adobe	B	33.3003	-117.4571
+Mission Inn	B	33.9837	-117.3725
+Modjeska House	B	33.7086	-117.6243
+Rancho Guajome Adobe	B	33.2296	-117.2553
+Richard Nixon Birthplace	B	33.8892	-117.8179
+San Luis Rey Mission Church	B	33.2323	-117.3202
+Brea City Hall and Park	d	33.9143	-117.9022
+Corona Foothill Ranch	d	33.8461	-117.5769
+Crystal Cove Historic District	d	33.5749	-117.8412
+Downtown Santa Ana Historic Districts (North, Government/Institutional and South, Retail)	d	33.749	-117.8695
+Floral Park Historic District	d	33.7662	-117.8733
+French Park Historic District	d	33.7541	-117.8644
+Fullerton College Historic District	d	33.8752	-117.9182
+George Key Ranch	d	33.8969	-117.8683
+Grand Boulevard Historic District	d	33.8788	-117.5677
+Hillcrest Park	d	33.8834	-117.9212
+Hunt Center and Library	d	33.8691	-117.9564
+Kroger-Melrose District	d	33.8353	-117.9086
+Lake Norconian Club	d	33.9261	-117.5694
+Los Rios Street Historic District	d	33.5016	-117.6645
+March Field Historic District	d	33.9005	-117.2573
+Mission Court Bungalows	d	33.9866	-117.3661
+North Beach Historic District	d	33.4278	-117.6314
+Old Towne Orange Historic District	d	33.786	-117.8506
+Plaza Historic District	d	33.7878	-117.8532
+Pomona Court and Apartments	d	33.8734	-117.9221
+Rancho De Los Kiotes	d	33.1195	-117.2369
+Rocco Garbani Homestead	d	33.6596	-117.0741
+Rosicrucian Fellowship Temple	d	33.2105	-117.3594
+Wolf Store and Vail Ranch Headquarters	d	33.4789	-117.0976
+A. S. Bradford House	b	33.8884	-117.8645
+A.H. Beach House	b	33.1178	-117.0744
+Administration Building, Sherman Institute	b	33.9249	-117.4377
+All Souls Universalist Church	b	33.9821	-117.3714
+Americanization School	b	33.1962	-117.3721
+Anaheim Orange and Lemon Association Packing House	b	33.8315	-117.9119
+Andrew Carnegie Library	b	33.8731	-117.5664
+Arlington Branch Library and Fire Hall	b	33.9196	-117.4475
+Armory Hall	b	33.6709	-117.3265
+Artz Building	b	33.7415	-117.8294
+Attlio and Jane Pierotti House	b	33.8867	-117.8667
+Balboa Inn	b	33.6014	-117.8999
+Balboa Pavilion	b	33.6028	-117.8986
+Bandy House	b	33.118	-117.0212
+Bank of Balboa, Bank of America	b	33.602	-117.9007
+Beckman Instruments Inc. Administration Building	b	33.9226	-117.9324
+Bixby, Bryant Ranch House	b	33.875	-117.7087
+Builders Exchange Building	b	33.7464	-117.8678
+Bumann Ranch	b	33.0576	-117.2011
+C. Z. Culver House	b	33.7844	-117.8518
+Carl Stroschein House	b	33.5026	-117.6615
+Carlsbad Santa Fe Depot	b	33.1596	-117.3496
+Carnegie Library	b	33.8334	-117.9134
+Casa Romantica	b	33.4212	-117.6211
+Casa de Esperanza	b	33.5011	-117.6615
+Chapman Building	b	33.8723	-117.924
+Charles A. Braun House	b	33.1862	-117.248
+Charles A. Shaffer House	b	33.041	-117.2159
+Charles Libby House	b	33.1914	-117.3669
+Chinatown	s	33.9765	-117.3856
+Claude and Florence Terwilliger House	b	33.0338	-117.2065
+Community Settlement House	b	33.9708	-117.3626
+Consolidated Orange Growers Precooling & Ice Plant	b	33.7867	-117.8567
+Cornelius Jensen Ranch	b	33.9932	-117.4183
+Corona High School	b	33.8764	-117.5757
+Crescent Bathhouse	b	33.6693	-117.3307
+Cypress Street Schoolhouse	b	33.7965	-117.8567
+David Hewes House	b	33.7424	-117.8265
+Dewella Apartments	b	33.8721	-117.9206
+Dr. George C. Clark House	b	33.8873	-117.884
+Ebell Society of Santa Ana Valley	b	33.7507	-117.8644
+Edward and America Griffith House	b	33.492	-117.7381
+Elephant Packing House	b	33.8675	-117.9266
+Ellis Bishop House	b	33.0056	-117.2291
+Encinitas Boathouses	b	33.0426	-117.2956
+Esslinger Building	b	33.4999	-117.6621
+Evergreen Cemetery	b	33.9797	-117.3866
+Farmers and Merchants Bank of Fullerton	b	33.8712	-117.9243
+Federal Post Office	b	33.9819	-117.3724
+Fender's Radio Service	b	33.8717	-117.9254
+Ferdinand Backs House	b	33.8375	-117.9137
+First Baptist Church of Orange	b	33.7863	-117.8524
+First Church of Christ, Scientist	b	33.9825	-117.3705
+First Congregational Church of Riverside	b	33.9818	-117.3719
+Frances Packing House	b	33.7108	-117.7643
+Frank A. Forster House	b	33.5027	-117.6562
+Fullerton City Hall	b	33.8726	-117.9303
+Fullerton First Methodist Episcopal Church	b	33.8714	-117.9225
+Fullerton Odd Fellows Temple	b	33.8703	-117.9245
+Fullerton Post Office	b	33.8719	-117.9226
+Fullerton Union Pacific Depot	b	33.8691	-117.9238
+George A. C. Christiancy House	b	33.0294	-117.1889
+George Hansen House	b	33.8361	-117.928
+George L. Wright House	b	33.7527	-117.8638
+George W. Minter House	b	33.7468	-117.8709
+Goldschmidt House	b	33.4342	-117.6113
+Greystone Villa, Cabin 18	b	33.5902	-117.505
+Harmon-McNeil House	b	33.7423	-117.8641
+Harrison House	b	33.5095	-117.6458
+Heritage House	b	33.9347	-117.423
+Hetebrink House	b	33.8755	-117.9148
+Hotel Charlotta	b	33.11	-117.0914
+Hotel San Clemente	b	33.427	-117.6136
+Howe-Waffle House and Carriage House	b	33.7506	-117.8664
+Howell House	b	33.115	-117.077
+Hugh Edgar Johnson House	b	33.8761	-117.9328
+Huntington Beach Public Library on Triangle Park	b	33.662	-117.9991
+Irvine Bean and Growers Association Building	b	33.6747	-117.7577
+Irvine Blacksmith Shop	b	33.6761	-117.7589
+Irvine Park	s	33.7963	-117.7506
+Joel R. Congdon House	b	33.489	-117.6742
+John Woelke House	b	33.8363	-117.928
+Jose Serrano Adobe	b	33.647	-117.6897
+Juan Maria Osuna Adobe	b	33.011	-117.2006
+Las Flores Estancia	s	33.2998	-117.4616
+Lewis Ainsworth House	b	33.788	-117.8497
+Lighter-than-Air Ship Hangars	t	33.7035	-117.824
+Lilian Jenette Rice House	b	33.0174	-117.2054
+Louis Plummer Auditorium	b	33.8745	-117.9202
+Lovell Beach House	b	33.6055	-117.916
+Lydia D. Killefer School	b	33.7959	-117.8544
+M. H. Simon's Undertaking Chapel	b	33.9787	-117.3756
+Mariona	b	33.5238	-117.7657
+Masonic Temple	b	33.9787	-117.3759
+Masonic Temple	b	33.8742	-117.9245
+Melrose-Backs Neighborhood Houses	b	33.8387	-117.9121
+Miguel Parra Adobe	b	33.5097	-117.6458
+Mission San Juan Capistrano	b	33.5027	-117.6625
+Montanez Adobe	b	33.5016	-117.6646
+Muckenthaler House	b	33.8758	-117.944
+New Lynn Theater	b	33.5426	-117.7846
+Newland House	b	33.6763	-117.988
+Norman and Florence B. Carmichael House	b	33.0254	-117.1857
+Oceanside City Hall and Fire Station	b	33.198	-117.3785
+Odd Fellows Hall	b	33.7475	-117.8672
+Old Backs House	b	33.8391	-117.9146
+Old YWCA Building	b	33.9816	-117.3705
+Olive Civic Center	b	33.8393	-117.8441
+Olivenhain Town Meeting Hall	b	33.0433	-117.2352
+Orange County Courthouse	b	33.7505	-117.8694
+Orange Intermediate School, Central Grammar School	b	33.793	-117.8537
+Orange Union High School	b	33.7923	-117.8522
+Oscar Easley Block	b	33.4278	-117.6125
+Pacific Electric Railway Company Depot	b	33.891	-117.817
+Pacific Electric Sub-Station No. 14	b	33.7487	-117.8603
+Parker House	b	33.7867	-117.8569
+Pearl Baker Row House	b	33.0209	-117.2026
+Perris Depot	b	33.7736	-117.2297
+Phillip Ackley Stanton House	b	33.844	-117.9601
+Pickwick Hotel	b	33.8341	-117.9138
+Porter, French House	b	33.7851	-117.8624
+Rancho Santa Fe Land and Improvement Company Office	b	33.0194	-117.2039
+Rankin Building	b	33.7482	-117.8685
+Reginald M. and Constance Clotfelter Row House	b	33.0207	-117.203
+Richard Egan House	b	33.4995	-117.6624
+Riverside Municipal Auditorium and Soldier's Memorial Building	b	33.9819	-117.3708
+Riverside-Arlington Heights Fruit Exchange	b	33.9812	-117.3703
+Roger Y. Williams House	b	33.5286	-117.6729
+Samuel Bingham House	b	33.0256	-117.1896
+Samuel Kraemer Building (American Savings Bank/First National Bank)	b	33.8359	-117.9137
+San Clemente Beach Club	b	33.432	-117.6318
+San Pedro, Los Angeles, & Salt Lake RR Depot	b	33.9793	-117.3673
+San Timoteo Canyon Schoolhouse	b	33.976	-117.1037
+Santa Ana City Hall	b	33.7469	-117.8674
+Santa Ana Fire Station Headquarters No. 1	b	33.7564	-117.869
+Santa Fe Railway Passenger and Freight Depot	b	33.8689	-117.922
+Santa Margarita Ranchhouse	b	33.3101	-117.3411
+Santiago Orange Growers Association Packing House	b	33.7926	-117.8569
+Santora Building	b	33.7465	-117.8697
+Sherman Stevens House	b	33.7418	-117.8258
+Smith and Clark Brothers Ranch and Grounds	b	33.8142	-117.8015
+Smith-Tuthill Funeral Parlors	b	33.7494	-117.8701
+Southern Counties Gas Co.	b	33.7466	-117.8693
+Southern Hotel	b	33.782	-117.2285
+Spurgeon Block	b	33.7477	-117.8691
+St. Francis by-the-Sea American Catholic Church	b	33.542	-117.7828
+St. John's Lutheran Church	b	33.7862	-117.8496
+St. Michael's Episcopal Church	b	33.8267	-117.9138
+Sutherland Fruit Company	b	33.9805	-117.3673
+The California Theatre	b	33.719	-117.294
+The Plaza	s	33.7879	-117.8531
+Thomas House	b	33.119	-117.0774
+Thomas Jefferson Elementary School	b	33.8718	-117.5764
+Truxaw-Gervais House	b	33.8236	-117.9103
+US Post Office Station, Spurgeon Station	b	33.7513	-117.8664
+University Heights Junior High School	b	33.975	-117.3564
+VIRGINIA (sloop)	t	33.4617	-117.7036
+Victoria Avenue	s	33.931	-117.3927
+Villa Park School	b	33.8083	-117.8144
+WILD GOOSE (yacht)	o	33.6191	-117.9219
+Walkers Orange County Theater	b	33.7475	-117.8677
+William Childs House	b	33.959	-117.3374
+Woman's Improvement Club Clubhouse	b	33.87	-117.567
+Yorba, Domingo Adobe and Casa Manuel Garcia	b	33.5004	-117.663
+Yorba-Slaughter Adobe	b	33.9405	-117.6653
+Yost Theater, Ritz Hotel	b	33.7473	-117.8654
+Young Men's Christian Association, Santa Ana-Tustin Chapter	b	33.7513	-117.869

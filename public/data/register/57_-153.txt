@@ -1,0 +1,8 @@
+Kodiak Naval Operating Base and Forts Greely and Abercrombie	S	57.8317	-152.3551
+Russian-American Company Magazin	B	57.7877	-152.4034
+Agricultural Experiment Station Barn	b	57.7929	-152.3982
+American Cemetery	s	57.7899	-152.4026
+Fort Abercrombie State Historic Site	s	57.8338	-152.3531
+Holy Resurrection Church	b	57.7893	-152.4018
+Nativity of Our Lord Chapel	b	57.9232	-152.5004
+Sts. Sergius and Herman of Valaam Chapel	b	57.9128	-152.3428

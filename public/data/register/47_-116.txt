@@ -1,0 +1,44 @@
+Avery Ranger Station	d	47.2511	-115.809
+Chicago, Milwaukee, St. Paul and Pacific Railroad Company Historic District	d	47.3715	-115.6529
+Gildersleeve Mine	d	47.0359	-115.0355
+Savenac Nursery Historic District	d	47.3862	-115.3968
+Thompson Falls Hydroelectric Dam Historic District	d	47.5947	-115.3577
+Wallace Historic District	d	47.4722	-115.9245
+Wallace Historic District	d	47.4711	-115.9284
+Ainsworth House	b	47.5951	-115.3562
+Avery Depot	b	47.2502	-115.8064
+Bedard House	b	47.5972	-115.3462
+Bullion Tunnel	t	47.4011	-115.7022
+Cedar Snags	s	47.3796	-115.7686
+Cougar Peak Lookout	b	47.7447	-115.3835
+DeBorgia Schoolhouse	b	47.3804	-115.3478
+Gem Saloon	b	47.5943	-115.3468
+Grand Forks	s	47.3522	-115.6716
+Grandchamp House	b	47.5976	-115.3538
+Griffen House	b	47.598	-115.3522
+Halm Creek, Bean Creek Fire	s	47.0075	-115.3546
+House at 112 Park Street	b	47.5973	-115.3528
+House at 916 Preston Avenue	b	47.5969	-115.3529
+Hoyt House	b	47.5977	-115.3508
+IOOF Lodge	b	47.5931	-115.343
+John C. Feehan House	b	47.6266	-115.8524
+Murray Courthouse	b	47.6271	-115.8567
+Murray Masonic Hall	b	47.6266	-115.8574
+Nine Mile Cemetery	s	47.4884	-115.9152
+Norby House	b	47.5967	-115.3562
+Northern Pacific Railway Depot	b	47.4732	-115.9234
+Northern Pacific Warehouse	b	47.5949	-115.3436
+Preston House	b	47.5956	-115.3426
+Pulaski, Edward, Tunnel and Placer Creek Escape Route	s	47.4517	-115.9527
+Red Ives Ranger Station	b	47.0558	-115.3528
+Rinard House	b	47.5973	-115.3482
+Sanders County Jail	b	47.595	-115.3509
+St. Andrew's Episcopal Church	b	47.4697	-115.8014
+St. Regis Airway Beacon	t	47.2872	-115.0505
+Thayer House	b	47.5968	-115.3494
+Tourist Hotel	b	47.5943	-115.3457
+US Post Office, Wallace Main	b	47.4724	-115.9281
+Wallace 1910 Fire Memorial	o	47.4884	-115.9151
+Wallace Carnegie Library	b	47.4743	-115.9264
+Ward Hotel	b	47.5945	-115.3476
+Weber's Store	b	47.5936	-115.3436

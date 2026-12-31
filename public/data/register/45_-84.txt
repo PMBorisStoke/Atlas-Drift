@@ -1,0 +1,20 @@
+Alpena Central Historic District	d	45.0624	-83.4315
+Alpena County Courthouse	b	45.0681	-83.4415
+Alpena Light	t	45.0603	-83.423
+Bingham School	b	45.0625	-83.4419
+DeTour Reef Light Station	t	45.949	-83.903
+Fishing Tug Katherine V	t	45.0815	-83.4491
+Fort Drummond	b	45.9788	-83.8737
+Forty Mile Point Light Station	b	45.4861	-83.9136
+Herman and Hattie (Ely) Besser House	b	45.0599	-83.4376
+IOOF Centennial Building	b	45.0618	-83.4334
+KYLE SPANGLER (schooner) Shipwreck Site	s	45.3712	-83.4252
+Middle Island Light	t	45.1931	-83.321
+NORMAN (shipwreck)	s	45.3123	-83.2806
+Norwegian Lutheran Church Complex	b	45.1973	-83.7197
+Old Presque Isle Lighthouse	b	45.3567	-83.4794
+Presque Isle Light Station	b	45.3565	-83.4926
+Presque Isle Lodge	b	45.302	-83.477
+Radka, Bradley House	b	45.4203	-83.818
+Rogers Theater	b	45.4209	-83.8178
+Thunder Bay Island Light Station	b	45.0372	-83.1944

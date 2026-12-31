@@ -1,0 +1,22 @@
+Alaska Native Brotherhood Hall	B	57.0507	-135.3411
+American Flag Raising Site	S	57.0483	-135.3354
+Japonski Island Boathouse	B	57.0494	-135.3661
+Old Sitka Site	S	57.1309	-135.3725
+Russian Bishop's House	B	57.0515	-135.3311
+Russian-American Building No. 29	B	57.0496	-135.3366
+Sheldon Jackson School	B	57.0504	-135.3225
+St. Michael's Cathedral	B	57.05	-135.3353
+Murray Apartments and Cottages	d	57.0502	-135.3373
+Sitka National Cemetery	d	57.0527	-135.3201
+Sitka National Historical Park	d	57.048	-135.3138
+Cable House and Station	b	57.0495	-135.3392
+Emmons House	b	57.0515	-135.3297
+Hanlon, Osbakken House	b	57.0515	-135.3307
+Mills House	b	57.051	-135.3379
+See House	b	57.0515	-135.3288
+Sitka Pioneers' Home	b	57.0501	-135.3377
+Sitka US Post Office and Court House	b	57.0488	-135.3389
+Sitka Woman's Club Building	b	57.0493	-135.3344
+St. Peter's Church	b	57.051	-135.3284
+US Coast Guard and Geodetic Survey Seismological and Geomagnetic House	b	57.0506	-135.3367
+W. P. Mills House	b	57.0479	-135.33

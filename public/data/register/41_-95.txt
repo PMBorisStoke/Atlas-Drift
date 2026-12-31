@@ -1,0 +1,90 @@
+Adel Public Square Historic District	d	41.6179	-94.0187
+Audubon County Home Historic District	d	41.6956	-94.9222
+Dowtown Perry Historic District	d	41.8405	-94.1043
+Grant Commercial Historic District	d	41.142	-94.9845
+Greenfield Public Square Historic District	d	41.3123	-94.4607
+Judge W.H. and Emma Lewis Historic District	d	41.3314	-94.0282
+Roswell and Elizabeth Garst Farmstead Historic District	d	41.8625	-94.6719
+Springbrook State Park, Civilian Conservation Corps Area	d	41.7777	-94.4656
+Squirrel Hollow County Park Historic District	d	41.9524	-94.288
+Winterset City Park Historic District	d	41.3257	-94.0046
+Winterset Courthouse Square Commercial Historic District	d	41.3353	-94.0144
+Adair County Courthouse	b	41.3047	-94.4599
+Adair County Democrat, Adair County Free Press Building	b	41.3093	-94.4526
+Adair Viaduct	t	41.4989	-94.6399
+Adel Bridge	t	41.6159	-94.0123
+All Saints Catholic Church	b	41.507	-94.3176
+Andrew P. Hansen Farmstead	b	41.5965	-94.9856
+Armour Creameries Poultry House	b	41.8702	-94.6782
+Audobon County Court House	b	41.7211	-94.9289
+Audubon County Courthouse	b	41.5905	-94.8791
+Beaver Creek Bridge	t	41.8464	-94.0482
+Bricker-Price Block	b	41.4915	-94.123
+Brown Sprague and Knowlton Store	b	41.3342	-94.0262
+Bruce's Snowball Market #1 Addition	b	41.8374	-94.105
+C. D. Bevington House and Stone Barn	b	41.3275	-94.0195
+C. D. and Eliza Heath Bevington Privy	b	41.3196	-94.0139
+Catalpa	b	41.2347	-94.3639
+Chicago, Burlington and Quincy Railroad-Creston Station	b	41.0571	-94.3625
+Chicago,Rock Island and Pacific Railroad: Stuart Passenger Station	b	41.5028	-94.3158
+Cutler-Donahue Covered Bridge	t	41.3312	-94.0088
+Dallas County Courthouse	t	41.6126	-94.0201
+Dallas County Courthouse	b	41.6178	-94.0177
+Daniel and Nancy Swaford Henderson House	b	41.377	-94.1321
+Dexter Community House	b	41.517	-94.2268
+Duff Barn	b	41.3675	-94.0144
+Earlham Public School	b	41.4912	-94.1347
+Emily Hornback House	b	41.3395	-94.0131
+Guiberson House	b	41.332	-94.0208
+Henry C. Wallace House	b	41.3328	-94.0244
+Hiram C. Smith House	b	41.3297	-94.1418
+Hiram C. Smith Milking Shed	b	41.3298	-94.1424
+Hogback Covered Bridge	t	41.3857	-94.0503
+Hotel Greenfield	b	41.3094	-94.4526
+Iowana Hotel	b	41.0587	-94.3633
+J. D. Craven Women's Relief Corps Hall	b	41.2019	-94.1571
+J. G. and Elizabeth S. Vawter House	b	41.3327	-94.013
+James Allen Stone Barn	b	41.4489	-94.1057
+Jefferson Elementary School	b	41.0624	-94.3565
+John Andrew and Sara Macumber Ice House	b	41.251	-94.0653
+John Cretsinger House	b	41.8128	-94.7146
+John D. Bush House	b	41.5939	-94.8756
+John M. Duncan House	b	41.3201	-94.0166
+John Wilson House	b	41.5087	-94.093
+John and Amanda Bigler Drake House	b	41.3159	-94.2227
+John and Elizabeth McMurn Early House	b	41.3892	-94.1578
+John and Fredericka Meyer Schnellbacher House	b	41.2905	-94.1443
+Jones Business College	b	41.8374	-94.1034
+Loucks Grove Church	b	41.425	-94.3946
+Madison County Courthouse	b	41.3329	-94.0172
+Masonic Temple Building	b	41.5051	-94.3188
+McDonald House	b	41.3589	-94.0921
+Miller Richard and Mary Fisher Tidrick House	b	41.3336	-94.0182
+Minburn Railroad Depot	b	41.7551	-94.0285
+Munger and Company White Store	b	41.3343	-94.0147
+Nicholas Schoenenberger House and Barn	b	41.2258	-94.0024
+North River Stone Schoolhouse	b	41.402	-94.047
+Octagon Barn, Richland Township	b	41.8232	-94.3364
+Odd Fellows Block	b	41.0302	-94.1972
+Perry Carnegie Library Building	b	41.8383	-94.1053
+Peter and Isabelle McCulloch McQuie Milkhouse	b	41.4309	-94.1597
+Prairie Center Methodist Episcopal Church and Pleasand Hill Cemetery	b	41.7458	-94.2508
+Redfield GAR Hall	b	41.5908	-94.1956
+Roseman Covered Bridge	t	41.292	-94.1515
+Ross Grain Elevator	t	41.7737	-94.9221
+Round Barn, Washington Township	b	41.0607	-94.9838
+Saint Patrick's Catholic Church and Rectory	b	41.8428	-94.1037
+Sciola Missionary Baptist Church	b	41.0342	-94.986
+Seerley, William and Mary (Messersmith) Barn and Milkhouse, Smokehouse	b	41.4451	-94.0845
+Seth and Elizabeth Wilson House	b	41.4695	-94.0943
+Sexton Hotel	b	41.5057	-94.317
+Seymour Church House	b	41.4011	-94.0403
+Tastee-Freez Drive In and Dairy Store	b	41.3031	-94.4523
+U. S. Post Office	b	41.059	-94.3664
+W. J. and Nettie J. Cornell House	b	41.3342	-94.0209
+W. T. Ford House	b	41.4535	-94.1351
+Warren Opera House Block and Hetherington Block	b	41.3047	-94.4575
+William R. and Martha Foster Shriver House	b	41.3342	-94.0067
+Winterset High School	b	41.3333	-94.0152
+Winterset Municipal Power Plant	b	41.3371	-94.0132
+Yale High School Gymnasium	b	41.7743	-94.3572

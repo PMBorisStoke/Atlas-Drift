@@ -1,0 +1,234 @@
+Dubuque County Jail	B	42.5013	-90.6646
+Ulysses S. Grant House	B	42.4111	-90.4244
+WILLIAM M. BLACK (dredge)	T	42.4954	-90.6621
+Bayley Avenue Historic District	d	42.7312	-90.4795
+Bellevue Commercial Historic District	d	42.2579	-90.4233
+Cathedral Historic District	d	42.4972	-90.6681
+Cathedral Historic District	d	42.4958	-90.6665
+Courthouse Square Historic District	d	42.8477	-90.7098
+Division Street Historic District	d	42.7326	-90.4818
+Dubuque Millworking Historic District	d	42.5051	-90.6614
+Eagle Point Park Historic District	d	42.5407	-90.6527
+Fenelon Place Residential Historic District	d	42.496	-90.6684
+Foster Park Historic District	d	42.7856	-90.1625
+Four Mounds Estate Historic District	d	42.556	-90.6811
+Galena Historic District	d	42.4211	-90.4246
+Holy Ghost Catholic Historic District	d	42.5261	-90.6801
+Hurstville Historic District	d	42.094	-90.6821
+Iowa Street Historic District	d	42.9614	-90.1306
+Jackson Park Historic District	d	42.5069	-90.6701
+Langworthy Historic District	d	42.4971	-90.6792
+Lock and Dam No. 11 Historic District	d	42.5424	-90.6407
+Lock and Dam No. 12 Historic District	d	42.2639	-90.4133
+Loras College Historic District	d	42.5055	-90.6792
+Main Street Commercial Historic District	d	42.7349	-90.4788
+Main Street Historic District	d	42.6798	-90.118
+Maquoketa Caves State Park Historic District	d	42.119	-90.7747
+Maquoketa Commercial Historic District	d	42.0688	-90.6655
+Mineral Point Historic District	d	42.8665	-90.174
+Old Main Historic District	d	42.4967	-90.6647
+Old Main Street Historic District	d	42.496	-90.6644
+Scales Mound Historic District	d	42.4822	-90.2533
+Schrup, John and Marie (Palen) Farmstead Historic District	d	42.4255	-90.6601
+Seminary Hill Residential Historic District	d	42.508	-90.6696
+St. Mary's Catholic Church Historic District	d	42.508	-90.6668
+Upper Central Avenue Commercial Historic District	d	42.5079	-90.6683
+Upper Iowa Street Historic District	d	42.5018	-90.6678
+Upper Main Street Historic District	d	42.5038	-90.6683
+Upper Main Street Historic District	d	42.5038	-90.6687
+Village of St. Donatus Historic District	d	42.3622	-90.5391
+Washington Residential Historic District	d	42.5077	-90.6661
+Washington Street and East 22nd Street Historic District	d	42.5148	-90.6688
+Water Street Commercial Historic District	d	42.5759	-90.2391
+West Eleventh Street Historic District	d	42.505	-90.6734
+West Main Street Historic District	d	42.7353	-90.4832
+West Pleasant Street Historic District	d	42.0679	-90.6692
+A. A. Hurst House	b	42.0689	-90.6712
+Agriculture and Manual Arts Building/Platteville State Normal School	b	42.7341	-90.4862
+Alexander Organ House	b	42.0616	-90.6728
+Andrew-Ryan House	b	42.5049	-90.6711
+Anson Wilson House	b	42.0507	-90.6777
+Apple River Fort Site	s	42.3181	-90.2144
+Bassnett, Nickerson House	b	42.0678	-90.6734
+Beebe House	b	42.7385	-90.4804
+Bellevue Herald Building	b	42.2578	-90.4229
+Ben and Harriet Schulein House	b	42.5174	-90.4017
+Benton Stone Water Tower	t	42.571	-90.3829
+Big Mill Homestead	b	42.2707	-90.5175
+Bishop's Block	b	42.4946	-90.6637
+Bishop’s Busy Big Store-Lyric Opera House	b	42.3185	-90.2216
+Building at 101 North Riverview Street	b	42.259	-90.4228
+Building at 126 South Riverview Street	b	42.2578	-90.4229
+Building at 130, 132 North Riverview Street	b	42.2593	-90.4236
+Building at 306 South Second Street	b	42.2558	-90.4236
+C. M. Sanborn Building	b	42.0672	-90.6651
+Canton School	b	42.163	-90.8963
+Carnegie-Stout Public Library	b	42.5025	-90.67
+Central School	b	42.1734	-90.8543
+Charles T. Hancock House	b	42.5028	-90.6714
+Charles Wenner House	b	42.461	-90.411
+Chicago Great Western Railroad Depot	b	42.3171	-90.2227
+Chicago, Milwaukee, St. Paul & Pacific Depot, Delmar	b	42.0016	-90.6083
+Concord Congregational Cemetery	s	42.5863	-90.9126
+Cottage Hill Methodist-Episcopal Cemetery	s	42.5839	-90.9176
+Cundill Block	b	42.0676	-90.666
+D. H. Anderson Building	b	42.0684	-90.6652
+D. H. Anderson House	b	42.0643	-90.6615
+Darlington Carnegie Free Library	b	42.6796	-90.1168
+David J. and Maggie Jones House	b	42.9716	-90.1283
+DeFries House, Barn and Carpenter Shop	b	42.1881	-90.6223
+Decker House Hotel	b	42.0703	-90.6679
+Delmar Calaboose	b	42.0006	-90.6058
+Diamond Jo Boat Store and Office	b	42.4931	-90.6591
+Dodge Mining Camp Cabin	b	42.9588	-90.129
+Dr. G. S. Martin House	b	42.0651	-90.6665
+Dubuque Casket Company	b	42.5129	-90.6666
+Dubuque City Hall	b	42.5052	-90.6677
+Dubuque County Courthouse	b	42.5011	-90.6645
+Dubuque Freight House	b	42.4961	-90.6605
+Dubuque Star Brewery	b	42.4994	-90.6542
+Dubuque YMCA Building	b	42.5021	-90.6668
+Dunleith and Dubuque Bridge	t	42.4867	-90.7745
+Dwight T. Parker Public Library	b	42.9832	-90.655
+Dyas Hexagonal Barn	b	42.2325	-90.4057
+E. G. Potter's Jasper Flour Mill	b	42.2508	-90.4269
+East Dubuque School	b	42.4938	-90.6415
+Edward and Mary Davies House	b	42.7366	-90.4762
+Elihu Benjamin Washburne House	b	42.414	-90.4318
+Epworth School	b	42.4461	-90.9358
+Fenelon Place Elevator	t	42.4964	-90.6691
+First Capitol	b	42.7686	-90.3626
+First Congregational Church	b	42.7357	-90.4785
+First National Bank	b	42.0685	-90.6658
+Fritz Chapel	t	42.2949	-90.4943
+Garland House	b	42.4937	-90.6775
+Gehlen House and Barn	b	42.3607	-90.54
+George Cooper House	b	42.0688	-90.6698
+George Dyas House	b	42.2417	-90.4222
+German Bank	b	42.4972	-90.665
+German Evangelical Lutheran Church of Peace	b	42.7347	-90.4724
+Grand Opera House	b	42.5013	-90.6665
+Grant County Courthouse	b	42.8476	-90.7102
+Gratiot House	b	42.5525	-90.2312
+H. H. Everist House	b	42.5189	-90.4107
+Haberkorn House and Farmstead	b	42.6069	-90.8224
+Harris Wagon and Carriage Shop	b	42.2956	-90.6213
+Hazel Green Town Hall	b	42.5334	-90.4348
+Henry Lubben House, Smokehouse and Springhouse	b	42.0941	-90.8406
+Henry N. Frentess Farmstead	b	42.4735	-90.6035
+Henry Roling House	b	42.2917	-90.4785
+Henry Taubman House	b	42.0675	-90.6622
+Henry W. Miller House	b	42.4488	-90.4602
+Hollenfelz House	b	42.5084	-90.6682
+Holy Trinity Greek Orthodox Church	b	42.4962	-90.3989
+Hotel Hurst	b	42.0667	-90.6652
+Hotel Hurst Garage	b	42.0669	-90.6652
+House at 111 E. Maple Street	b	42.0657	-90.665
+House at 505 Court Street	b	42.2567	-90.4284
+IOOF Building	b	42.0692	-90.6652
+Insane Asylum at the County Poor Farm	b	42.199	-90.6101
+Interstate Power Company Building	b	42.5026	-90.6673
+Iowa County Courthouse	b	42.9614	-90.1299
+J. E. Squiers House	b	42.068	-90.6712
+J. H. Rountree Mansion	b	42.7322	-90.4782
+J. H. Thedinga House	b	42.4974	-90.6679
+Jackson County Courthouse	b	42.2575	-90.4262
+Jackson County Jail	b	42.1543	-90.5916
+James Ballantine House	b	42.8877	-90.9263
+Jeremiah Wood House	b	42.068	-90.1705
+Johann Christian Frederick Rath House	b	42.4843	-90.6749
+John Bell Block	b	42.5058	-90.6666
+John Lake House	b	42.0684	-90.6721
+John S. Dominy House	b	42.0698	-90.16
+Jonathan H. Evans House	b	42.7389	-90.4816
+Julien Dubuque Bridge	t	42.4916	-90.6548
+Julien Dubuque Monument	o	42.4688	-90.6464
+Kegler Gonner Store and Post Office	b	42.1641	-90.4764
+Kelley House	b	42.4854	-90.6642
+Kucheman Building	b	42.2584	-90.4246
+L. J. Arthur House	b	42.8493	-90.7111
+Lafayette County Courthouse	b	42.6826	-90.1183
+Lafayette Lamb House	b	42.0184	-90.1837
+Lancaster Municipal Building	b	42.8476	-90.7092
+Lancaster Post Office	b	42.8479	-90.712
+Langworthy House	b	42.4952	-90.6793
+Leonard and Caroline Coates House	b	42.7316	-90.4822
+Lincoln School	b	42.49	-90.9854
+Linden High School	b	42.9156	-90.2687
+Linden Methodist Church	b	42.9177	-90.2739
+Lyon Block	b	42.0697	-90.666
+Maquoketa Free Public Library	b	42.068	-90.667
+Martin Hotel	b	42.4945	-90.4042
+Mary Elizabeth Day Nursery	b	42.5086	-90.3954
+Mathias Ham House	b	42.5313	-90.6507
+McMahon House	b	42.48	-90.672
+Merrero Building	b	42.0687	-90.6652
+Metz Manufacturing Company	b	42.5098	-90.6648
+Mill Rock School	b	42.0585	-90.8393
+Millville Town Site	s	42.4446	-90.0528
+Milton Godard House	b	42.0393	-90.7355
+Mineral Point Hill	s	42.8609	-90.1715
+Mitchell, Maskrey Mill	b	42.0679	-90.6645
+Mitchell-Rountree House	b	42.7414	-90.4826
+Moore's Ford Bridge	t	42.2796	-90.9279
+Motor Mart Building	b	42.4959	-90.3904
+Mottley Family Farmstead	b	42.8039	-90.1461
+Mount Saint Bernard Seminary and Barn	b	42.4433	-90.6935
+Mrs. Lydia Johnson House	b	42.0643	-90.6633
+Mrs. Margaret Sieben House	b	42.0893	-90.8359
+Nathaniel Butterworth House	b	42.1629	-90.5978
+New Era Building	b	42.069	-90.6649
+Old Chapel Hall	b	42.4986	-90.6928
+Old Market House	b	42.4157	-90.4273
+Old Rock School	b	42.9688	-90.1331
+Oliver L. and Catherine Link House	b	42.4195	-90.4291
+Onawa IOOF Opera House	b	42.0258	-90.0964
+Ora Holland House	b	42.5095	-90.6831
+Orpheum Theatre and Site	b	42.4978	-90.6654
+Paradise Farm	b	42.2713	-90.4838
+Patrick and Margaret Kinney House	b	42.8516	-90.7196
+Pendarvis	b	42.8639	-90.1726
+Perham House	b	42.0675	-90.6635
+Plum Grove Primitive Methodist Church	b	42.9678	-90.0197
+Polygonal Barn, Van Buren Township	b	42.0527	-90.3597
+Potosi Badger Huts Site	s	42.6861	-90.7126
+Potosi Brewery	b	42.6771	-90.7256
+Prairie Spring Hotel	b	42.8013	-90.132
+Redstone	b	42.4971	-90.6675
+Robb House and Spring House	b	42.2812	-90.5427
+Rock School and Hanmer Robbins School Complex	b	42.7323	-90.4729
+Rogers, George W. Company Shot Tower	t	42.5001	-90.654
+Roshek Brothers Department Store	b	42.5	-90.6674
+Round Barn, Dubuque Township	b	42.4735	-90.7077
+Rountree Hall	b	42.7353	-90.4815
+Sacred Heart School	b	42.5168	-90.6673
+Savanna, Sabula Bridge	t	42.1041	-90.1672
+Security Building	b	42.501	-90.6671
+Seneca Williams Mill	b	42.0681	-90.6456
+Sherrill Mount House	b	42.6043	-90.7927
+Sioux City Free Public Library	b	42.5023	-90.4076
+Sioux City Linseed Oil Works	b	42.4925	-90.3954
+Sioux City Public Library (Smith Villa Branch)	b	42.5064	-90.4272
+Spensley Farm	b	42.869	-90.2014
+Spring Side	b	42.2704	-90.4335
+St. Augustine Church	b	42.5331	-90.3337
+St. John Mine	s	42.6861	-90.7156
+St. Lawrence Catholic Church	b	42.2407	-90.6952
+St. Luke's Methodist Episcopal Church	b	42.5037	-90.6692
+St. Patrick's Church, Garryowen	b	42.2853	-90.8473
+St. Thomas Episcopal Church	b	42.4979	-90.1867
+T. Ben Loetscher House	b	42.4902	-90.6841
+Theodore Niemann House and Spring House	b	42.293	-90.4913
+Thomas Slye House	b	42.1913	-90.6042
+Town Clock Building	b	42.5011	-90.6674
+Townsend House	b	42.3741	-90.0511
+Trinity Episcopal Church	b	42.736	-90.4799
+Upper Paradise	b	42.2733	-90.5057
+W. B. Swigert House	b	42.0715	-90.6651
+W.E. White Building	b	42.35	-90.0067
+Washington Mill Bridge	t	42.3042	-90.7805
+Washington Park	s	42.4992	-90.6682
+Western Hotel	b	42.5934	-90.9813
+William Dyas Barn	b	42.2442	-90.4198
+Zephaniah Kidder House	b	42.4464	-90.9289
+Ziepprecht Block	b	42.506	-90.6666

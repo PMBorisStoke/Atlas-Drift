@@ -1,0 +1,331 @@
+AMERICAN EAGLE (schooner)	T	44.1115	-69.1033
+Camden Amphitheatre and Public Library	S	44.2118	-69.0642
+Edward Arlington Robinson House	B	44.2236	-69.7739
+Fort Halifax	B	44.5392	-69.6289
+Fort Western	B	44.316	-69.771
+GRACE BAILEY (two-masted schooner)	T	44.1063	-69.1071
+Governor's House	B	44.2801	-69.7022
+J. & E. RIGGIN (schooner)	T	44.1117	-69.1038
+James G. Blaine House	B	44.3084	-69.7815
+Kennebec Arsenal	D	44.3073	-69.7685
+LEWIS R. FRENCH (schooner)	T	44.2106	-69.0628
+MERCANTILE (schooner)	T	44.2101	-69.0626
+Nickels-Sortwell House	B	44.003	-69.6656
+Perkins Homestead	B	44.0037	-69.5509
+STEPHEN TABER (schooner)	T	44.1061	-69.1074
+VICTORY CHIMES (Schooner)	T	44.1061	-69.107
+Beechnut Hut Historic District	d	44.1687	-69.1036
+Belfast Commercial Historic District	d	44.4264	-69.0068
+Belfast Historic District	d	44.4264	-69.0098
+Belfast Historic District	d	44.4246	-69.0066
+Bond Street Historic District	d	44.3206	-69.7743
+Brunswick Square	d	44.2268	-69.7751
+Camden Great Fire Historic District	d	44.2099	-69.0652
+Camp NEOFA	d	44.3851	-69.2709
+Capitol Complex Historic District	d	44.3073	-69.7804
+Chestnut Street Historic District	d	44.2056	-69.0622
+Chimney Farm	d	44.116	-69.4747
+China Village Historic District	d	44.4789	-69.5185
+Church Street Historic District	d	44.4239	-69.0045
+Colcord Farmstead	d	44.5969	-69.5313
+Corinth Village	d	44.9564	-69.021
+Crosby Street Historic District	d	44.3182	-69.7752
+Dutton, Small House	d	44.4395	-69.6538
+First Baptist Church of Bowdoin and Coombs Cemetery	d	44.0394	-69.9452
+Hallowell Historic District	d	44.2872	-69.7933
+Hardscrabble Farm	d	44.3518	-69.197
+Head Tide Historic District	d	44.1152	-69.6246
+High Street Historic District	d	44.2172	-69.0598
+Hinckley Good Will Home Historic District	d	44.6711	-69.6322
+Indian Island Light Station	d	44.1653	-69.0611
+Lockwood Mill Historic District	d	44.5463	-69.6293
+Main Street Historic District	d	44.1067	-69.1093
+Main Street Historic District	d	44.1041	-69.1089
+Main Street Historic District	d	44.033	-69.532
+Main Street Historic District	d	44.032	-69.53
+Maine Industrial School for Girls Historic District	d	44.2921	-69.7972
+Maine Insane Hospital	d	44.302	-69.7696
+Maine Insane Hospital	d	44.3035	-69.7703
+Mequnticook Golf Club	d	44.185	-69.0644
+Mt. Merici Historic District	d	44.5534	-69.6571
+Primrose Hill Historic District	d	44.4222	-69.0126
+Richmond Historic District	d	44.0864	-69.8041
+Rockland Residential Historic District	d	44.106	-69.1151
+Rockland Turntable and Engine House	d	44.1011	-69.1227
+Rockport Historic District	d	44.1867	-69.074
+Rockport Historic Kiln Area	d	44.1864	-69.0737
+Skowhegan Historic District	d	44.7662	-69.7168
+Springdale Farm	d	44.6838	-69.3666
+Swan Island Historic District	d	44.0657	-69.7986
+Temples Historic District	d	44.856	-69.8955
+The Common	d	44.2115	-69.2744
+The Norlands	d	44.106	-69.7677
+Thomaston Historic District	d	44.0795	-69.1763
+Togus VA Medical Center and National Cemetery	d	44.2804	-69.7021
+Vassalboro Mill	d	44.4867	-69.6242
+Water Street	d	44.3168	-69.774
+Waterville Main Street Historic District	d	44.5516	-69.6304
+Waterville Main Street Historic District	d	44.5494	-69.6298
+Whitney Farm	d	44.3376	-69.2338
+Winthrop Mills Company	d	44.3068	-69.971
+Winthrop Street Historic District	d	44.3163	-69.7819
+Winthrop Street Historic District	d	44.316	-69.7821
+Wiscasset Historic District	d	44.0073	-69.6681
+(Former) Maine Central Railroad Depot	b	44.5506	-69.122
+Abel Jones House	b	44.3981	-69.5699
+Adams, D. V., Co., Bussell and Weston	b	44.3165	-69.7739
+Algernon Bangs House	b	44.313	-69.7669
+Alls Souls Church	b	44.3165	-69.7768
+Alna Meetinghouse	b	44.0872	-69.6178
+Alna School	b	44.0822	-69.6184
+Alvin O. Lombard House	b	44.5501	-69.6326
+American Boathouse	b	44.2113	-69.0627
+Amos Gerald House	b	44.5848	-69.5978
+Anson Grange #88	b	44.8544	-69.8981
+Asa Bates Memorial Chapel	b	44.5914	-69.6969
+Augusta City Hall, Former	b	44.3169	-69.7712
+Averill - Philbrick House	b	44.073	-69.6111
+BLACKJACK (friendship sloop)	t	44.0929	-69.1039
+Bailey Farm Windmill	t	44.8625	-69.9297
+Belfast National Bank	b	44.4257	-69.0068
+Benton Grange #458	b	44.5893	-69.5845
+Bigelow, Page House	b	44.7695	-69.7198
+Bloomfield Academy	b	44.7603	-69.7172
+Bowman-Carney House	b	44.0933	-69.7759
+Bremen Town Hall, Former	b	44.0131	-69.4211
+Brick School	b	44.5106	-69.6304
+Bridge Academy	b	44.1047	-69.7258
+Brown Memorial Library	b	44.6386	-69.5032
+Butterfield, Sampson House	b	44.0079	-69.8971
+C. F. Douglas House	b	44.713	-69.795
+Camden Opera House Block	b	44.2089	-69.0663
+Camden Yacht Club	b	44.2072	-69.0613
+Capitol Park	s	44.3067	-69.7786
+Capt. George Scott House	b	44.0076	-69.6592
+Capt. Nataniel Stone House	b	44.2392	-69.7715
+Carrabasset Inn	b	44.8529	-69.895
+Chandler Store	b	44.5282	-69.8882
+Chapman-Hall House	b	44.0326	-69.5292
+Charles M. Bailey Library	b	44.308	-69.9729
+Christ Episcopal Church	b	44.2276	-69.7751
+Clary Mill	b	44.2283	-69.5836
+Cobbossee Lighthouse	t	44.3079	-69.8923
+Colburn House State Historic Site	b	44.1979	-69.754
+Colburn School	b	44.1971	-69.7507
+Colonial Theater	b	44.3178	-69.773
+Concord Haven	b	44.977	-69.8772
+Connor-Bovie House	b	44.5873	-69.6003
+Conway House	b	44.2003	-69.0806
+Cony High School	b	44.3161	-69.7669
+Cornish House	b	44.0095	-69.9018
+Cotton, Smith House	b	44.5863	-69.6
+Curtis Island Light	b	44.2023	-69.0505
+Damariscotta Baptist Church	b	44.0316	-69.5291
+Daniel Weston Homestead	b	44.0017	-69.4281
+Dixmont Corner Church	b	44.6805	-69.1612
+Dixmont Town House	b	44.6831	-69.1341
+Doughty Block	b	44.3153	-69.774
+Dr. F. W. Jackson House	b	44.2025	-69.4634
+Dr. J. W. Ellis House	b	44.3172	-69.7768
+Dr. Samuel Quimby House	b	44.4304	-69.9381
+Dresden Brick School House	b	44.1063	-69.7675
+Dresden Town House	b	44.0857	-69.7432
+Dunn & Elliot Sail Loft	b	44.0736	-69.1857
+East Vassalboro Grist and Saw Mill	b	44.4519	-69.6062
+Eaton School	b	44.7135	-69.7981
+Ebenezer Alden House	b	44.2122	-69.2669
+Ebenezer Knowlton House	b	44.3794	-69.2668
+Eli and Sybil Jones House	b	44.4094	-69.521
+Elizabeth Ann Seton Hospital	b	44.5508	-69.6575
+Ella R. Hodgkins Intermediate School	b	44.3179	-69.7551
+Elm Hill Farm	b	44.2805	-69.7985
+Embden Town House	b	44.9118	-69.9319
+Farnsworth Homestead	b	44.1032	-69.1102
+Farwell Brothers Store	b	44.5785	-69.2755
+Finnish Congregational Church and Parsonage	b	44.0717	-69.1615
+First Baptist Church	b	44.5517	-69.6326
+First Baptist Church, Former	b	44.7604	-69.717
+First Church of Belfast	b	44.4245	-69.007
+Foster Farm Barn	b	44.4912	-69.8559
+Foster, Redington House	b	44.5543	-69.633
+Founders Hall	b	44.7795	-69.3866
+Fuller-Weston House	b	44.3165	-69.7786
+Gardiner Railroad Station	b	44.2309	-69.7713
+Gen. Davis Tillson House	b	44.1096	-69.1214
+George Thorndike House	b	44.0523	-69.1286
+George Ulmer House	b	44.2988	-69.0033
+Georges River Canal	s	44.2751	-69.2745
+Gerald Hotel	b	44.5868	-69.5955
+German Church and Cemetery	b	44.1033	-69.4222
+Glidden-Austin Block	b	44.0352	-69.5371
+Godfrey Ludwig House	b	44.1592	-69.4162
+Gould House	b	44.767	-69.7227
+Gov. Abner Coburn House	b	44.7619	-69.7162
+Gov. Edward Kavanaugh House	b	44.0581	-69.5343
+Gov. John F. Hill Mansion	b	44.3125	-69.7784
+Gov. Samuel Cony House	b	44.5821	-69.7672
+Greer's Corner School	b	44.3745	-69.1295
+Gushee Family House	b	44.2871	-69.2479
+Guy P. Gannett House	b	44.3088	-69.7806
+Hartford Fire Station	b	44.3119	-69.7756
+Harward Family House	b	44.0304	-69.8252
+Hayford Block	b	44.4252	-69.007
+Heald House	b	44.5538	-69.6368
+Henry Knox Thatcher House	b	44.6778	-69.9337
+Herald Building	b	44.2095	-69.0642
+Hexagon Barn	b	44.8349	-69.2762
+Hezekiah Chase House	b	44.6138	-69.3322
+History House	b	44.7656	-69.7252
+Hussey, Littlefield Farm	b	44.5294	-69.4339
+Huston House	b	44.018	-69.5297
+Hutchins House	b	44.0962	-69.3734
+Ingalls House	b	44.6776	-69.938
+Jabez Knowlton Store	b	44.7105	-69.041
+James P. White House	b	44.4209	-69.0001
+Jefferson Cattle Pound	t	44.2004	-69.496
+Jefferson Town House	b	44.2006	-69.4846
+Jesse Lee Church	b	44.3623	-69.9117
+John Davis House	b	44.2753	-69.7721
+John Williams House	b	44.5019	-69.9881
+Johnson Hall	b	44.2295	-69.7711
+Joseph and Hannah Maxcy Homestead	b	44.1966	-69.2632
+Journal Building	b	44.3139	-69.7744
+Keen Hall	b	44.5298	-69.2961
+Kennebec County Courthouse	b	44.3147	-69.7769
+Knox County Courthouse	b	44.104	-69.1116
+Kresge Building	b	44.3158	-69.7739
+Kromberg Barn	b	44.6197	-69.7695
+Lakewood Theater	b	44.8315	-69.7766
+Lawrence Library	b	44.5879	-69.6023
+Lermond Mill	b	44.2141	-69.2244
+Libby, Hill Block	b	44.3161	-69.7737
+Lincolnville Center Meeting House	b	44.2988	-69.1087
+Lithgow House	b	44.1099	-69.7176
+Lithgow Library	b	44.3156	-69.7775
+Lot Morrill House	b	44.3169	-69.7832
+Louis I. Bussey School	b	44.6805	-69.1619
+MERCANTILE (two-masted schooner)	t	44.2102	-69.0633
+Madison Public Library	b	44.7963	-69.8794
+Maine Spinning Company Mill	b	44.7642	-69.7206
+Maine State House	b	44.307	-69.7818
+Maine Women's Reformatory Maternity Hospital and Nursery	b	44.7606	-69.7392
+Masonic Hall	b	44.3141	-69.7744
+Masonic Temple	b	44.4262	-69.006
+Matthew Cottrill House	b	44.0306	-69.5345
+Memorial Hall	b	44.546	-69.7195
+Mercer Union Meetinghouse	b	44.6771	-69.9312
+Mill Agent's House	b	44.4863	-69.6221
+Mill at Freedom Falls	b	44.5279	-69.2972
+Miller's Garage	b	44.1095	-69.1115
+Montville Town House	b	44.4461	-69.2462
+Moody Farm	b	44.36	-69.1483
+Moody Mansion	b	44.1755	-69.6728
+Morse's Corner School	b	44.9373	-69.2294
+Moses Bailey House	b	44.3056	-69.9227
+Moses Carleton House	b	44.1133	-69.6112
+Mt. Battie Tower	t	44.2228	-69.0692
+Noble Block	b	44.3167	-69.7737
+Norridgewock Female Academy	b	44.7133	-69.7985
+Norridgewock Free Public Library	b	44.7179	-69.7983
+North Newport Christian Church	b	44.8916	-69.2064
+Norumbega	b	44.2178	-69.0567
+Norumbega Carriage House	b	44.2168	-69.0566
+Oakland Public Library	b	44.5444	-69.7196
+Oaklands	b	44.2133	-69.7656
+Old Point and Sebastian Rale Monument	s	44.7689	-69.8876
+Old Post Office	b	44.3141	-69.7675
+Old Post Office	b	44.392	-69.3066
+Owls Head Light Station	b	44.0925	-69.0439
+Parson's Bend	b	44.0991	-69.6
+Peacock Tavern	b	44.1592	-69.861
+Pendle Hill	b	44.4103	-69.5628
+Peter Grant House	b	44.2414	-69.7737
+Philip Leach House	b	44.4483	-69.6088
+Pilley House	b	44.5537	-69.1224
+Pittsfield Public Library	b	44.7819	-69.4467
+Pittsfield Railroad Station	b	44.7825	-69.3835
+Pittsfield Universalist Church	b	44.7842	-69.3815
+Pittston Congregational Church	b	44.2174	-69.7546
+Pond Meeting House	b	44.4465	-69.5229
+Powder House Lot	b	44.2886	-69.7995
+Powers House	b	44.3879	-69.7358
+Pownalborough Courthouse	b	44.1058	-69.7667
+Pressey House	b	44.541	-69.7245
+Professional Building	b	44.5521	-69.6307
+Quincy Building	b	44.6625	-69.6272
+Rankin Block	b	44.109	-69.1099
+Readfield Union Meeting House	b	44.3895	-69.9665
+Red Brick School	b	44.0053	-69.6662
+Redington House	b	44.5469	-69.6342
+River Meetinghouse	b	44.4675	-69.6746
+Riverview House	b	44.3818	-69.718
+Robert P. Carr House	b	44.0101	-69.8975
+Robert Reed House	b	44.0045	-69.809
+Rockland Breakwater	t	44.104	-69.0776
+Rockland Breakwater Lighthouse	b	44.104	-69.0773
+Rockland Public Library	b	44.1053	-69.112
+Rockland Railroad Station	b	44.1008	-69.1108
+Row House	b	44.2872	-69.7909
+SURPRISE (schooner)	t	44.2106	-69.0628
+Samuel Weston Homestead	b	44.7473	-69.6647
+Second Congregational Church	b	44.0345	-69.5371
+Security Trust Building	b	44.1037	-69.1091
+Seven Star Grange, No. 73	b	44.6626	-69.2572
+Singhi Double House	b	44.1048	-69.1179
+Skowhegan Fire Station	b	44.7639	-69.7186
+Skowhegan Free Public Library	b	44.7662	-69.7204
+Somerset Academy	b	44.9266	-69.6755
+Somerset County Courthouse	b	44.7665	-69.7188
+Sophie May House	b	44.7179	-69.8002
+South China Meeting House	b	44.3958	-69.5736
+South Parish Congregational Church and Parish House	b	44.3172	-69.7753
+South Solon Meetinghouse	b	44.9132	-69.7784
+Southard Block	b	44.0906	-69.852
+Spaulding House	b	44.7141	-69.7954
+Spite House	b	44.1753	-69.0545
+St. Andrew's Church	b	44.0343	-69.5339
+St. Denis Catholic Church	b	44.2286	-69.6139
+St. John's Episcopal Church	b	44.1067	-69.7232
+St. Mark's Episcopal Church	b	44.3164	-69.7782
+St. Mary's Church	b	44.3117	-69.7838
+St. Patrick's Catholic Church	b	44.057	-69.5348
+Stephen Coffin House	b	44.0326	-69.5309
+Stetson Union Church	b	44.8932	-69.1376
+Stewart Free Library	b	44.9211	-69.2624
+Strand Theatre	b	44.103	-69.1088
+Sturgis and Haskell Building	b	44.3168	-69.7736
+TIMBERWIND (Schooner)	t	44.1857	-69.0733
+Tappan-Viles House	b	44.3111	-69.7794
+The Birches	b	44.5227	-69.8866
+Tiffany Chapel	b	44.4866	-69.7511
+Tillson Farm Barn	b	44.1304	-69.0892
+Timothy and Jane Williams House	b	44.1024	-69.1422
+Tolman Cemetery	s	44.1291	-69.1229
+Tranquility Grange No. 344	b	44.306	-69.0972
+Troy Meeting House	b	44.6648	-69.2397
+Two Cent Bridge	t	44.5508	-69.6286
+U.S. Customhouse (Old Customhouse) and Post Office	b	44.0008	-69.6655
+U.S. Customhouse and Post Office	b	44.0956	-69.3753
+US Post Office, Camden Main	b	44.2087	-69.0641
+Union Meeting House, (Appleton)	b	44.2877	-69.2472
+Union Town House (Former)	b	44.2131	-69.2744
+Universalist-Unitarian Church	b	44.5468	-69.6352
+Vaughan Homestead	b	44.277	-69.7945
+Vickery Building	b	44.3129	-69.7739
+Vienna Town House	b	44.5392	-69.9987
+Village School	b	44.6121	-69.3372
+Village School at Puddle Dock	b	44.1065	-69.6044
+Viola Coombs House	b	44.0101	-69.8972
+WENDAMEEN (Yacht)	t	44.2095	-69.0627
+Waldo Theatre	b	44.096	-69.3745
+Waldoborough Town Pound	t	44.0999	-69.3703
+Waterville High School	b	44.5541	-69.6375
+Waterville Opera House and City Hall	b	44.5497	-69.6293
+Waterville Post Office	b	44.5524	-69.6312
+Weston Homestead	b	44.8202	-69.8698
+Whitefield Union Hall	b	44.171	-69.6276
+Whitehouse Block	b	44.3166	-69.7738
+William F. Grant House	b	44.4826	-69.6217
+Williams Block	b	44.3168	-69.7741
+Wiscasset Jail and Museum	b	44.0107	-69.6616
+Young Surgical Building-Central Maine Sanatorium	b	44.6063	-69.6037

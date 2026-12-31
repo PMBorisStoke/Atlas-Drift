@@ -1,0 +1,15 @@
+Daktoa Tin and Gold Mine	d	44.3734	-104.0347
+Hardy Guard Station	d	44.2007	-104.0382
+Inyan Kara Mountain	d	44.2135	-104.3469
+Old Headquarters Area Historic District	d	44.5906	-104.7208
+Ranch A	d	44.4927	-104.1137
+Chambers Dugout	b	44.6487	-104.0173
+DXN Bridge over Missouri River	t	44.9831	-104.4947
+Entrance Road, Devils Tower National Monument	t	44.5879	-104.7146
+Entrance Station, Devils Tower National Monument	b	44.5897	-104.7004
+Gillette Post Office	b	44.4607	-104.9075
+Spearfish Rest Stop Tipi	o	44.5451	-104.0342
+Sundance School	b	44.4061	-104.3776
+Sundance State Bank	b	44.4061	-104.3801
+Tower Ladder, Devils Tower National Monument	t	44.5897	-104.7144
+Wyoming Mercantile	b	44.6403	-104.1841

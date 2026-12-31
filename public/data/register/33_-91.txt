@@ -1,0 +1,56 @@
+I. T. Montgomery House	B	33.8771	-90.7289
+Boulevard Subdivision Historic District	d	33.5321	-90.1889
+Central Commercial and Railroad Historic District	d	33.518	-90.1801
+Cleveland Founders Historic District	d	33.7433	-90.7264
+Cotton Row Historic District	d	33.5207	-90.1831
+Dockery Farms Historic District	d	33.7296	-90.6165
+Downtown Cleveland Historic District	d	33.7443	-90.724
+Downtown Cleveland Historic District	d	33.7496	-90.7223
+Downtown Greenwood Historic District	d	33.5175	-90.1781
+Four Corners Historic District	d	33.5189	-90.1859
+Gritney Neighborhood Historic District	d	33.5123	-90.1704
+Hollandale Downtown Historic District	d	33.1826	-90.8658
+Holmes County Courthouse Complex	d	33.1128	-90.0527
+Indianola Historic District	d	33.4498	-90.6484
+Itta Bena Historic District	d	33.498	-90.3218
+Leland Historic District	d	33.4059	-90.9024
+Lexington Historic District	d	33.1159	-90.0471
+Mound Bayou Historic District	d	33.883	-90.7278
+River Road and Western Downtown Residential Historic District	d	33.5186	-90.1897
+Wesley Methodist Church Historic District	d	33.5121	-90.1822
+Williams Landing and Eastern Downtown Residential Historic District	d	33.5215	-90.1779
+Adath Israel Temple	b	33.7432	-90.7248
+Black Bayou Bridge	t	33.8239	-90.2938
+Building at 308 Lamar Street	b	33.5199	-90.1778
+Building at 312 George Street	b	33.5194	-90.1787
+Building at 710 South Boulevard	b	33.5134	-90.1868
+Cemetery Acona Church and School	b	33.2682	-90.019
+Clifton Plantation House	b	33.1322	-90.1849
+First Methodist Church of Greenwood	b	33.5194	-90.1845
+Fort Leflore	s	33.5535	-90.1739
+Fort Pemberton Site	s	33.5298	-90.2347
+Gov. Edmund F. Noel House	b	33.1161	-90.0502
+Greenwood High School	b	33.5199	-90.1778
+Greyhound Lines Station	b	33.5196	-90.1812
+Heathman Plantation Commissary	b	33.4421	-90.7278
+Hollyknowe	b	33.4008	-90.8332
+Humphreys County Courthouse	b	33.1774	-90.4879
+Keesler Bridge	t	33.5217	-90.1842
+Marclare	b	33.5221	-90.2214
+Mound Bayou Bank	b	33.8758	-90.7287
+Murphey-Jennings House	b	33.9671	-90.3696
+Provine House	b	33.5278	-90.1871
+Rosemary, Humphreys House	b	33.5389	-90.1926
+Ruleville Depot	b	33.7273	-90.5525
+STAR OF THE WEST	s	33.5317	-90.2332
+Shaw Consolidated School	b	33.599	-90.771
+Southworth House	b	33.5097	-90.187
+Taborian Hospital	b	33.88	-90.7268
+Tallahatchie County Second District Courthouse	b	33.9707	-90.3696
+U.S. Post Office	b	33.4061	-90.8966
+U.S. Post Office	b	33.7425	-90.7216
+W. M. Whittington House	b	33.5218	-90.1778
+Wesley Memorial Methodist Episcopal	b	33.5139	-90.1811
+Wildwood Plantation Commissary and Shop	b	33.6277	-90.2384
+Woodburn Bridge	t	33.3876	-90.7059
+Wright House	b	33.5174	-90.1832

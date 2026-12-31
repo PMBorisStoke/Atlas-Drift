@@ -1,0 +1,7 @@
+Del Rio Cemeteries Historic District	d	29.3629	-100.9177
+Fort Clark Historic District	d	29.3068	-100.4225
+1911 Kinney County Courthouse	b	29.3136	-100.4178
+Cassinelli Gin House	b	29.3537	-100.8968
+San Antonio US Post Office and Courthouse	b	29.419	-100.548
+Southern Pacific Passenger Depot	b	29.3624	-100.9024
+Val Verde County Courthouse And Jail	b	29.3592	-100.8971

@@ -1,0 +1,60 @@
+Cripple Creek Historic District	D	38.755	-105.1743
+Pikes Peak	S	38.8411	-105.0446
+Beckwith Ranch	d	38.192	-105.5231
+Canon City Downtown Historic District	d	38.4419	-105.2381
+Downtown Florence Historic District	d	38.3903	-105.1186
+Mingus Homestead	d	38.0988	-105.1112
+Pueblo Mountain Park	d	38.0451	-105.0042
+Salida Downtown Historic District	d	38.5361	-105.9916
+Salida Livestock Commission Company	d	38.5122	-105.9698
+Salt Works Ranch	d	38.9559	-105.9497
+Squirrel Creek Recreational Unit	d	38.0535	-105.0446
+Stratton's Independence Mine and Mill	d	38.7109	-105.1339
+Twin Creek Ranch	d	38.9516	-105.3031
+Victor Downtown Historic District	d	38.7113	-105.1411
+Alexander House	b	38.5298	-105.9984
+Bode, Stewart House	b	38.5301	-105.9974
+Bridge No. 10/Adelaide Bridge	t	38.5713	-105.0866
+Canon City Downtown Historic District	b	38.4435	-105.2366
+Canon City Municipal Building	b	38.4492	-105.2383
+Canon City State Armory	b	38.438	-105.2456
+Christ Episcopal Church	b	38.4446	-105.2382
+Colorado Salt Works	b	38.9535	-105.9462
+Colorado Women's Prison	b	38.4393	-105.2471
+Crystola Bridge	t	38.9639	-105.0322
+Deputy Warden's House	b	38.4383	-105.2464
+E.W. Corbin House	b	38.5314	-105.993
+F Street Bridge	t	38.5376	-105.993
+F.A. Jackson House	b	38.5339	-105.9885
+First Baptist Church of Salida	b	38.5322	-105.9921
+First Presbyterian Church	b	38.4429	-105.2389
+Florence High School	b	38.3921	-105.1216
+Florissant School	b	38.9484	-105.2953
+Garret and Julia Gray Cottage	b	38.5322	-105.995
+Goldfield City Hall and Fire Station	b	38.7184	-105.1241
+Greenwood Cemetery	s	38.4295	-105.2474
+Heister House	b	38.5365	-105.9994
+Holdsworth House-Aspenholme-Pines Lodge	b	38.168	-105.5948
+Holy Cross Abbey	b	38.4488	-105.2009
+Hope Lutheran Church	b	38.1325	-105.4679
+Hornbek House	b	38.9262	-105.2828
+Kennicott Cabin	b	38.1826	-105.5104
+Main Street Bridge	t	38.3892	-105.1138
+Manhattan Hotel	b	38.5318	-105.9868
+McClure House	b	38.4399	-105.2421
+Midland Terminal Railroad Depot	b	38.7125	-105.1409
+Mount Saint Scholastica Academy, East Building	b	38.4472	-105.2421
+National Hotel, Wolff Building	b	38.1345	-105.4685
+Robison Mansion	b	38.4342	-105.2449
+Rouch Gulch Bridge	t	38.4721	-105.8777
+Royal Gorge Bridge and Incline Railway	t	38.4667	-105.3261
+Samuel H. Atwater House	b	38.4434	-105.2373
+South Canon High School	b	38.4353	-105.2291
+South Platte River Bridge	t	38.9864	-105.3634
+US Post Office and Federal Building, Canon City Main	b	38.4415	-105.2413
+US Post Office, Florence Main	b	38.3908	-105.1181
+Victor Hotel	b	38.7105	-105.1411
+Westcliff School	b	38.1326	-105.4663
+Westcliffe Jail	b	38.1368	-105.4685
+Wetmore Post Office	b	38.2367	-105.0847
+Willows School	b	38.1107	-105.5379

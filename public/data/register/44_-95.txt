@@ -1,0 +1,84 @@
+August Schell Brewing Company	d	44.289	-94.4507
+Flandrau State Park CCC/WPA/Rustic Style Historic Resources	d	44.2914	-94.4704
+Fort Ridgely	d	44.4518	-94.7346
+Fort Ridgely State Park CCC/Rustic Style Historic Resources	d	44.452	-94.7287
+Gilfillan	d	44.4626	-94.9947
+Lincoln Park Residential Historic District	d	44.1585	-94.0078
+Minneopa State Park WPA/Rustic Style Historic Resources	d	44.149	-94.09
+New Ulm Commercial Historic District	d	44.3143	-94.4602
+Sleepy Eye Milling Company	d	44.2984	-94.7221
+South Broadway Historic District	d	44.3097	-94.4584
+South German Street Historic District	d	44.3116	-94.4557
+Adolph C. Ochs House	b	44.2422	-94.9757
+Adolph O. Eberhart House	b	44.1584	-94.0056
+Alexander Harkin Store	b	44.3869	-94.5991
+Bendixon-Schmid House	b	44.2408	-94.9757
+Bernard Fesenmaier House	b	44.3167	-94.4664
+Birch Coulee	s	44.5767	-94.9759
+Birch Coulee School	b	44.5333	-94.997
+Bjorneberg Garage	b	44.148	-94.4941
+C. Berg's Hotel	b	44.299	-94.7244
+Charles Chapman House	b	44.1553	-94.0374
+Chicago and North Western Depot	b	44.2981	-94.7239
+Chicago and North Western Railroad Depot	b	44.3129	-94.4536
+District No. 50 School	b	44.3259	-94.59
+Federal Courthouse and Post Office	b	44.1635	-94.0042
+First Baptist Church	b	44.0473	-94.1668
+First National Bank of Mankato	b	44.1661	-94.0038
+First Presbyterian Church	b	44.1648	-94.0022
+Flanders' Block	b	44.0506	-94.4178
+Frederick W. Kiesling House	b	44.3163	-94.4608
+Gaylord City Park	s	44.5622	-94.2224
+Gibbon Village Hall	b	44.5344	-94.5262
+Glencoe Grade and High School	b	44.7724	-94.1482
+Gov. John Lind House	b	44.3124	-94.4617
+Grand Hotel	b	44.3149	-94.4605
+Harry Merrill House	b	44.8947	-94.3736
+Heins Block	b	44.7766	-94.99
+Hermann Monument	t	44.3071	-94.4729
+Hummel Boesch and Maltzahn Block	b	44.3137	-94.4593
+Hutchinson Carnegie Library	b	44.8888	-94.3729
+J. R. Brandrup House	b	44.1549	-94.009
+James P. Gail Farmhouse	b	44.067	-94.1363
+Jones-Roberts Farmstead	b	44.1949	-94.2201
+Kern Bridge	t	44.1098	-94.0421
+Komensky School	b	44.9088	-94.2773
+Kreitinger Garage	b	44.2393	-94.9743
+Lampert Lumber Company Line Yard	b	44.3251	-94.6054
+Liberal Union Hall	b	44.149	-94.4939
+Lorin Cray House	b	44.162	-94.0055
+Mankato Public Library and Reading Room	b	44.1658	-94.0008
+Mankato Union Depot	b	44.1674	-94.0047
+Marsh Concrete Rainbow Arch Bridge	t	44.2368	-94.3611
+McLeod County Courthouse	b	44.7697	-94.151
+Melges Bakery	b	44.3122	-94.4576
+Merton S. Goodnow House	b	44.8867	-94.3696
+Minneapolis and St. Louis Depot	b	44.5262	-94.72
+Nelson and Albin Cooperative Mercantile Association Store	b	44.1087	-94.6398
+New Ulm Armory	b	44.3145	-94.463
+New Ulm High School	b	44.3121	-94.463
+New Ulm Oil Company Service Station	b	44.3178	-94.4651
+New Ulm Post Office	b	44.313	-94.4602
+Nora Free Christian Church	b	44.1432	-94.4813
+Norseland General Store	b	44.4119	-94.1155
+North Mankato Public School	b	44.1705	-94.0129
+Old Main, Dr. Martin Luther College	b	44.3057	-94.4713
+Old Main, Mankato State Teachers College	b	44.1618	-94.0007
+Otto Schell House	b	44.2914	-94.4473
+Renesselaer D. Hubbard House	b	44.163	-94.0052
+Renville County Courthouse and Jail	b	44.7765	-94.9196
+Seppman Mill	t	44.1611	-94.0858
+Sibley County Courthouse and Sheriff's Residence and Jail	b	44.5562	-94.2208
+St. Cornelia's Episcopal Church	b	44.5339	-94.9956
+St. Michael's School and Convent	b	44.317	-94.4666
+The Way of the Cross	s	44.312	-94.4773
+Thormodson Barn	b	44.1305	-94.4412
+Tinnes-Baker House	b	44.7673	-94.8968
+Turner Hall	b	44.3103	-94.4611
+W. W. Smith House	b	44.2927	-94.7232
+Wanda Gag Childhood Home	b	44.314	-94.4658
+West Bridge	t	44.0444	-94.4319
+William E. Stewart House	b	44.1752	-94.009
+William Irving House	b	44.1598	-94.0219
+Winona and St. Peter Freight Depot	b	44.2985	-94.7215
+Winsted City Hall	b	44.9652	-94.0463

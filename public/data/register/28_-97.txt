@@ -1,0 +1,21 @@
+Allen Memorial Presbyterian Church	b	28.9748	-96.6462
+B. F. Williams House	b	28.7929	-96.9834
+Blessing Masonic Lodge No. 411	b	28.8735	-96.2192
+Edna Theatre	b	28.9793	-96.6482
+Farmers and Merchants Cotton Gin Warehouse	b	28.7939	-96.9936
+Goldman's Cotton Gin Warehouse	b	28.7963	-96.9966
+Hotel Blessing	b	28.8443	-96.2225
+House at 1907 Southwest Ben Jordan	b	28.7873	-96.988
+House at 4402 East Juan Linn	b	28.7839	-96.9645
+Hull House	b	28.7913	-96.9973
+Jackson County Monument	o	28.9778	-96.6472
+La Salle Monument	o	28.5274	-96.5086
+Luther Hotel	b	28.7013	-96.2162
+Matagorda Island Lighthouse	t	28.3379	-96.424
+McCabe Building	b	28.8016	-96.99
+Old Municipal Assembly Hall	b	28.8041	-96.9969
+Palacios Colored School	b	28.7089	-96.2206
+Price-Farwell House	b	28.7009	-96.2151
+R.J. Hill Building	b	28.702	-96.2156
+Texana Presbyterian Church	b	28.9649	-96.6557
+Woodhouse House	b	28.8029	-96.99

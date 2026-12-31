@@ -1,0 +1,86 @@
+Anza House	B	36.8436	-121.5357
+Asilomar Conference Grounds	D	36.6194	-121.9371
+Asilomar Conference Grounds Warnecke Historic District	D	36.3684	-121.5616
+Carmel Mission	B	36.5429	-121.9198
+First Theater of California	B	36.6007	-121.8958
+Jose Castro House	B	36.8445	-121.5359
+Larkin House	B	36.598	-121.8963
+Mission San Juan Bautista	B	36.8451	-121.5359
+Robinson Jeffers House	B	36.5421	-121.9346
+Royal Presidio Chapel	B	36.5957	-121.8904
+U.S. Customhouse	B	36.6032	-121.8934
+Deetjen's Big Sur Inn	d	36.2176	-121.7512
+Downtown Hollister Historic District	d	36.8503	-121.4014
+Godfrey M. Bockius House	d	36.9161	-121.7485
+Mission Nuestra Senora de la Soledad Historic District	d	36.4046	-121.3557
+Monterey Street Historic District	d	36.8481	-121.4042
+Old Riverview Historic District	d	36.9746	-121.9544
+Point Sur Light Station	d	36.3056	-121.9005
+Porter, Vallejo Mansion	d	36.9015	-121.75
+Rancho San Lucas	d	36.0442	-121.0084
+Rispin Mansion	d	36.9787	-121.9573
+San Juan Bautista Third Street Historic District	d	36.8446	-121.537
+Six Sisters-Lawn Way Historic District	d	36.9724	-121.9622
+Venetian Court Apartments	d	36.9726	-121.9533
+Arthur and Kathleen Connell House	b	36.5827	-121.9655
+B. V. Sargent House	b	36.6765	-121.6605
+Bayview Hotel	b	36.9776	-121.9004
+Bear Valley School	b	36.5341	-121.1471
+Benjamin Wilcox House	b	36.8403	-121.5336
+Berwick Manor and Orchard	s	36.5226	-121.8133
+Carmel Valley Road, Boronda Road Eucalyptus Tree Row	s	36.4944	-121.7472
+Castroville Japanese Language School	b	36.7651	-121.7511
+Centrella Hotel	b	36.6227	-121.9178
+Chautauqua Hall	b	36.6221	-121.9183
+Community Church of Gonzales	b	36.5088	-121.4416
+Fort Ord Station Veterinary Hospital	b	36.6619	-121.7994
+Frank LaVerne Buck House	b	36.6188	-121.9189
+Gabilan Lodge No. 372, Independent Order of Odd Fellows	b	36.5077	-121.4435
+Gosby House Inn	b	36.6219	-121.9192
+Hihn Building	b	36.973	-121.9506
+Hollister Carnegie Library	b	36.8511	-121.4033
+James W. Finch House	b	36.6012	-121.9009
+Joel and Rena Hawkins House	b	36.8482	-121.4099
+John Steinbeck House	b	36.6766	-121.659
+Jose Eusebio Boronda Adobe	b	36.701	-121.6788
+Jose Joaquin Castro Adobe	b	36.9461	-121.8122
+Joseph W. Post House	b	36.2289	-121.7642
+Josiah Merritt Adobe	b	36.6012	-121.8956
+Judge Lee House	b	36.9116	-121.7546
+King City Joint Union High School Auditorium	b	36.2103	-121.1329
+Krough House	b	36.6764	-121.6601
+Lettunich Building	b	36.9103	-121.7564
+Los Coches Rancho	s	36.4039	-121.318
+Lou Ellen Parmelee House	b	36.611	-121.9051
+Madison House	b	36.9159	-121.7526
+Mansion House Hotel	b	36.9105	-121.7569
+Marentis House	b	36.8463	-121.5423
+Marsh, G.T., and Sons	b	36.5954	-121.8889
+Mary C. W. Black Studio House	b	36.597	-121.8929
+Miller Red Barn	b	36.9983	-121.5883
+Milpitas Ranchhouse	b	36.0099	-121.2423
+Monterey County Court House	b	36.6735	-121.6582
+Monterey County Jail	b	36.6733	-121.6591
+Mrs. Clinton Walker House	b	36.5448	-121.9314
+Olvida Penas	b	36.6059	-121.9366
+Outlands in the Eighty Acres	b	36.5482	-121.9166
+Pacific Biological Laboratories	b	36.6169	-121.9008
+Peter J. Bontadelli House	b	36.677	-121.7712
+Pinnacles National Park Roads	t	36.498	-121.1737
+Point Pinos Lighthouse	t	36.6334	-121.9337
+Rancho Las Palmas	b	36.6209	-121.6707
+Redman House	b	36.8968	-121.7767
+Republic Cafe	b	36.6785	-121.6523
+Roy D. McCallum House	b	36.8404	-121.4018
+Rozas House	b	36.8447	-121.539
+Samuel M. Black House	b	36.6717	-121.6522
+San Antonio de Padua Mission	b	36.0146	-121.2493
+Sheriff William Joseph Nesbitt House	b	36.6769	-121.6609
+St. John’s Chapel, Del Monte	b	36.5934	-121.8726
+Stevenson House	b	36.5975	-121.894
+Stoesser Block and Annex	b	36.9095	-121.7565
+Sunset Center	b	36.5484	-121.9223
+Trimmer Hill	b	36.6178	-121.911
+Valencia Hall	b	36.9963	-121.8664
+Watsonville City Plaza	s	36.9102	-121.7557
+Whalers Cabin	s	36.5187	-121.9345

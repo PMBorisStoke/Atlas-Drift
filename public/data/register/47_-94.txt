@@ -1,0 +1,20 @@
+Hill Annex Mine	d	47.3385	-93.266
+Marcell Ranger Station	d	47.5968	-93.688
+Scenic State Park CCC/Rustic Style Service Yard	d	47.7041	-93.5628
+Scenic State Park CCC/WPA/Rustic Style Historic Resources	d	47.7218	-93.5707
+Bigfork Village Hall	b	47.7463	-93.6543
+Bovey Village Hall	b	47.2953	-93.4158
+Bridge No. 5721 (Bridge No. 82524)	t	47.9762	-93.1437
+Canisteo District General Office Building	b	47.2863	-93.424
+Central School	b	47.2364	-93.5292
+Church of the Good Shepherd	b	47.287	-93.4295
+Coleraine Carnegie Library	b	47.2874	-93.4255
+Coleraine City Hall	b	47.2885	-93.425
+Coleraine Methodist Episcopal Church	b	47.287	-93.428
+Frank Gran Farmstead	b	47.2061	-93.3061
+General Superintendent's House	b	47.2864	-93.423
+Hartley Sugar Camp	b	47.2607	-93.3988
+Oliver Boarding House	b	47.3219	-93.3021
+Soo Line Depot	b	47.0568	-93.9182
+Sts. Peter and Paul Russian Orthodox Church	b	47.9051	-93.165
+United States Forest Service, Remer District Ranger Station	b	47.0557	-93.9121

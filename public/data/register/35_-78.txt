@@ -1,0 +1,263 @@
+Coolmore Plantation	B	35.9243	-77.5944
+Ayden Historic District	d	35.471	-77.4206
+Barnes, Hooks Farm	d	35.572	-77.9839
+Bear Grass School	d	35.7686	-77.1269
+Black Creek Rural Historic District	d	35.6288	-77.8881
+Bracebridge Hall	d	35.764	-77.5426
+Broad, Kenan Streets Historic District	d	35.7299	-77.9179
+Bryan, Bell Farm	d	35.0055	-77.2636
+College View Historic District	d	35.6112	-77.365
+Conoho Creek Historic District	d	35.9121	-77.2432
+Craven Terrace	d	35.1107	-77.051
+DeGraffenried Park Historic District	d	35.108	-77.0607
+Dickinson Avenue Historic District	d	35.6113	-77.3782
+Dupree, Moore Farm	d	35.7277	-77.5418
+East Wilson Historic District	d	35.7201	-77.9035
+Edgemont Historic District	d	35.9391	-77.7869
+Edgemont Historic District	d	35.9369	-77.7888
+Elm City Municipal Historic District	d	35.8086	-77.8616
+Everetts Historic District	d	35.8346	-77.1715
+Falkland Historic District	d	35.6976	-77.5128
+Falls Road Historic District	d	35.9517	-77.7972
+Farmville Historic District	d	35.6005	-77.5866
+Foscue and Simmons Plantations	d	35.042	-77.2061
+Fountain Historic District	d	35.6734	-77.6393
+Ghent Historic District	d	35.1055	-77.0608
+Greenville Commercial Historic District	d	35.6126	-77.3726
+Greenville Tobacco Warehouse Historic District	d	35.607	-77.3763
+Hamilton Historic District	d	35.9457	-77.2096
+Hebron Presbyterian Church	d	35.0623	-77.7823
+Hill, Grainger Historic District	d	35.272	-77.5789
+Kennedy Memorial Home Historic District	d	35.2472	-77.6832
+Kinston Battlefield	d	35.2094	-77.6093
+Kinston Commercial Historic District	d	35.263	-77.5809
+LaGrange Historic District	d	35.3078	-77.7912
+Lincoln Park Historic District	d	35.9566	-77.7786
+Lone Pine	d	35.9174	-77.6027
+Mitchelltown Historic District	d	35.267	-77.5872
+Nashville Historic District	d	35.9734	-77.9658
+New Bern Historic District	d	35.1158	-77.0491
+New Bern Historic District	d	35.1102	-77.0481
+North Market Street Historic District	d	35.5513	-77.0466
+Old Wilson Historic District	d	35.7341	-77.9098
+Queen, Gordon Streets Historic District	d	35.2623	-77.5811
+Renston Rural Historic District	d	35.5261	-77.4782
+Riverside Historic District	d	35.1202	-77.0476
+Rocky Mount Central City Historic District	d	35.9457	-77.7952
+Rocky Mount Central City Historic District	d	35.9491	-77.7932
+Rocky Mount Mills Village Historic District	d	35.9582	-77.8033
+Skinnerville, Greenville Heights Historic District	d	35.6077	-77.381
+Snow Hill Historic District	d	35.4542	-77.6707
+Snow Hill Historic District	d	35.4537	-77.6767
+Sunset Avenue Public Works Historic District	d	35.9507	-77.8195
+Tarboro Historic District	d	35.8982	-77.538
+Titus W. Carr House	d	35.5376	-77.6795
+Trenton Historic District	d	35.0658	-77.3604
+Trianon Historic District	d	35.2616	-77.571
+Trinity Cemetery	d	35.5158	-77.1204
+Upper Town Creek Rural Historic District	d	35.8025	-77.7573
+Uzzell-Best Farm	d	35.3713	-77.8734
+Villa Place Historic District	d	35.944	-77.8054
+Villa Place Historic District	d	35.9416	-77.8039
+Washington Historic District	d	35.5454	-77.0563
+West Haven Historic District	d	35.9467	-77.8218
+West Nash Street Historic District	d	35.7419	-77.9208
+Williamston Commercial Historic District	d	35.8555	-77.0552
+Williamston Historic District	d	35.8551	-77.0563
+Wilson Central Business-Tobacco Warehouse Historic District	d	35.7259	-77.9108
+Woodard Family Rural Historic District	d	35.6948	-77.835
+Worth Tull Holland Farm	d	35.3175	-77.5912
+Alfred and Martha Jane Thompson House and Williams Barn	b	35.8101	-77.9546
+American Tobacco Company Prizery	b	35.2695	-77.5821
+Applewhite Ward Thompson House	b	35.6077	-77.7984
+Asa Biggs House and Site	b	35.8563	-77.0563
+Atlantic and North Carolina Railroad Freight Depot	b	35.2632	-77.5798
+Attmore-Oliver House	b	35.1085	-77.0416
+B. F. Grady School	b	35.0558	-77.8312
+B. W. Canady House	b	35.2665	-77.5813
+Bank of Washington, West End Branch	b	35.5435	-77.0563
+Baptist Parsonage	b	35.2579	-77.5797
+Barron Webb Wells House	b	35.7618	-77.7344
+Batts House and Outbuildings	b	35.9473	-77.4981
+Baxter Clock	o	35.1067	-77.0392
+Bear Grass Primitive Baptist Church	b	35.7677	-77.128
+Beaufort County Courthouse	b	35.5432	-77.0543
+Belfont Plantation House	b	35.6185	-77.1369
+Bellair	b	35.1807	-77.1216
+Benjamin May-Lewis House	b	35.6106	-77.644
+Benjamin Smith House	b	35.1056	-77.0415
+Benjamin W. Best House	b	35.4118	-77.7616
+Benvenue	b	35.9768	-77.8221
+Bissette, Cooley House	b	35.9745	-77.9655
+Blades House	b	35.1112	-77.0388
+Borden Manufacturing Company	b	35.3952	-77.9886
+Bowers, Tripp House	b	35.5517	-77.0486
+Branch Banking	b	35.7249	-77.9097
+Bryan House and Office	b	35.1068	-77.0435
+Bryan Lavender House	b	35.0089	-77.219
+CSS NEUSE (Ironclad Gunboat)	t	35.2672	-77.6213
+Calvary Episcopal Church and Churchyard	b	35.8976	-77.5319
+Caromount Mills, Inc.-Burlington Industries, Inc. Plant	b	35.9535	-77.805
+Carter, Simmons House	b	35.093	-77.8031
+Cedar Dell	b	35.2549	-77.6886
+Cedar Grove Cemetery	t	35.1149	-77.0443
+Cedar Lane	b	35.9849	-77.5101
+Cedar Street Recreation Center	b	35.1125	-77.0461
+Centenary Methodist Church	b	35.1091	-77.0389
+Central Elementary School	b	35.1102	-77.0412
+Charles B. Aycock Birthplace	b	35.5199	-77.9747
+Cherry Hotel	b	35.7325	-77.9086
+Christ Episcopal Church and Parish House	b	35.1072	-77.0394
+Clear Springs Plantation	b	35.216	-77.2005
+Coats House	b	35.9071	-77.5383
+Coor-Bishop House	b	35.1093	-77.0359
+Coor-Gaston House	b	35.1091	-77.0381
+Cotton Press	t	35.8982	-77.5439
+Court House U.S. Post Office and Custom House	b	35.1138	-77.0494
+Cox, Ange House	b	35.5287	-77.4008
+Darden Hotel	b	35.9427	-77.2086
+Davis-Whitehead-Harriss House	b	35.7325	-77.9159
+Dempsey Wood House	b	35.231	-77.7241
+Dr. A. B. Nobles House and McKendree Church	b	35.8729	-77.6578
+Dr. Earl S. Sloan House	b	35.0818	-77.0824
+Dr. H. D. Lucas House	b	35.6368	-77.9341
+Dred and Ellen Yelverton House	b	35.5329	-77.9129
+E. B. Ficklen House	b	35.6126	-77.3793
+Eagle Nest	b	35.0183	-77.567
+Eastern Star Baptist Church	b	35.8935	-77.5302
+Ebenezer Presbyterian Church	b	35.1119	-77.0457
+Edgecombe Agricultural Works	b	35.9051	-77.5405
+Edmondson, Woodward House	b	35.6574	-77.8315
+Edward R. Stanly House	b	35.1087	-77.0417
+Edward R. and Sallie Ann Coward House	b	35.4499	-77.5466
+Eli Smallwood House	b	35.1111	-77.0359
+Eureka United Methodist Church	b	35.5446	-77.8793
+Everetts Christian Church	b	35.8333	-77.1703
+F. D. Wharton House	b	35.8997	-77.5293
+First Baptist Church	b	35.1032	-77.0455
+First Christian Church	b	35.8229	-77.2527
+First Church of Christ, Scientist	b	35.1083	-77.0392
+First Missionary Baptist Church	b	35.1145	-77.0472
+First Presbyterian Church	b	35.3863	-77.997
+First Presbyterian Church and Churchyard	b	35.1099	-77.0401
+Fort Branch Site	s	35.9276	-77.1716
+Foscue Plantation House	b	35.0379	-77.2902
+Gen. Joshua Barnes House	b	35.7625	-77.9021
+Goldsboro Woman's Club	b	35.3832	-77.9927
+Grace Episcopal Church	b	35.0621	-77.3536
+Greene County Courthouse	b	35.4557	-77.67
+Greenville, North Carolina Warehouse Historic District	b	35.6039	-77.3771
+Greenwreath	b	35.6121	-77.4002
+Grimesland Plantation	b	35.5565	-77.1668
+Gull Harbor	b	35.1102	-77.0353
+H. B. Sugg School	b	35.5913	-77.5944
+Hardee House	b	35.4858	-77.5253
+Harnett County Training School	b	35.295	-77.9084
+Harvey Mansion	b	35.1045	-77.0376
+Hawks House	b	35.1077	-77.0411
+Herring House	b	35.3291	-77.8058
+Hickory Hill	b	35.9505	-77.2188
+Hotel Kinston	b	35.2652	-77.5809
+Howell Homeplace	b	35.9129	-77.4663
+Imperial Tobacco Company Office Building	b	35.263	-77.5832
+Isaac H. Smith Jr. House	b	35.1104	-77.0432
+Isaac Taylor House	b	35.1054	-77.038
+J.T. Barber School	b	35.1181	-77.0644
+James L. Fleming House	b	35.6133	-77.3748
+Jerkins, Duffy House	b	35.1105	-77.0379
+Jesse Fuller Jones House	b	35.8841	-77.1852
+Jesse R. Moye House	b	35.612	-77.3769
+John Wright Stanly House	b	35.1073	-77.0445
+Jones-Jarvis House	b	35.1112	-77.0362
+Jones-Lee House	b	35.6076	-77.3744
+Joseph John Pender House	b	35.7718	-77.7738
+Kinston Apartments	b	35.2781	-77.578
+Kinston Baptist, White Rock Presbyterian Church	b	35.2652	-77.5726
+Kinston Fire Station, City Hall	b	35.2596	-77.5811
+Kittrell, Dail House	b	35.5125	-77.4868
+LaGrange Presbyterian Church	b	35.3049	-77.789
+Lenoir County Courthouse	b	35.2585	-77.5733
+Liberty Hall	b	35.8832	-77.0522
+Machaven	b	35.9407	-77.8028
+Maj. James Scarborough House	b	35.6631	-77.7672
+Manalcus Aycock House	b	35.6349	-77.9337
+Martin County Courthouse	b	35.8651	-77.0525
+Masonic Temple and Theater	b	35.111	-77.04
+Midtown Motor Lodge	b	35.2653	-77.5828
+Moses Rountree House	b	35.734	-77.915
+Mount Shiloh Missionary Baptist Church	b	35.0803	-77.038
+Nash County Courthouse	b	35.9763	-77.9675
+New Bern Battlefield Site	s	35.0456	-77.015
+New Bern Municipal Building	b	35.107	-77.0384
+New Bern National Cemetery	s	35.1238	-77.0529
+Oak City Christian Church	b	35.9604	-77.3145
+Oakland Plantation	b	35.8965	-77.5405
+Oakmont	b	35.5833	-77.3955
+Odd Fellows Lodge	b	35.3834	-77.9904
+Old Town Plantation	b	35.9824	-77.7314
+Olzie Whitehead Williams House	b	35.7895	-77.9187
+Peebles House	b	35.2593	-77.5828
+Peoples Bank Building	b	35.2574	-77.5811
+Piney Prospect	b	35.8138	-77.5666
+Pitt County Courthouse	b	35.6138	-77.3727
+Princeville School	b	35.8903	-77.5267
+Quigless Clinic	b	35.8946	-77.5324
+Railroad Depot Complex	b	35.9065	-77.5419
+Red Banks Primitive Baptist Church	b	35.5718	-77.3408
+Redmond-Shackelford House	b	35.8963	-77.5353
+Rhem-Waldrop House	b	35.1081	-77.0449
+Roberson, Everett-Roebuck House	b	35.8227	-77.257
+Robersonville Primitive Baptist Church	b	35.8247	-77.2577
+Robert J., Jr. Lang House	b	35.633	-77.6752
+Robert L. Blalock House	b	35.2572	-77.5793
+Robert Lee Humber House	b	35.611	-77.3713
+Rocky Mount Electric Power Plant	b	35.9366	-77.8004
+Rocky Mount Mills	b	35.9596	-77.8029
+Rosedale	b	35.5968	-77.0796
+Rue Chapel AME Church	b	35.1111	-77.0495
+Sherrod Farm	b	35.9262	-77.2089
+Skewarkey Primitive Baptist Church	b	35.8403	-77.0647
+Slover-Bradham House	b	35.111	-77.0366
+Smith-Whitford House	b	35.11	-77.0373
+Smithwick's Creek Primitive Baptist Church	b	35.7246	-77.0374
+Snow Hill Colored High School	b	35.4496	-77.6726
+Speight, Bynum House	b	35.5853	-77.7644
+Spencer Harris House	b	35.6545	-77.5138
+Spring Green Primitive Baptist Church	b	35.8948	-77.1941
+St. Barnabas Episcopal Church	b	35.4515	-77.6705
+St. John's Episcopal Church	b	35.3736	-77.3596
+St. John's Missionary Baptist Church	b	35.1045	-77.053
+St. Paul Baptist Church	b	35.9782	-77.5314
+St. Paul's Roman Catholic Church	b	35.1098	-77.039
+St. Peter's AME Zion Church	b	35.1106	-77.0434
+Standard Drug No. 2	b	35.2601	-77.5808
+Stevenson House	b	35.1069	-77.0436
+Stonewall	b	35.9574	-77.8078
+Sumrell and McCoy Building	b	35.2639	-77.5814
+Sunny Side Inn	b	35.8423	-77.0627
+Tarboro Town Common	s	35.8982	-77.5355
+The Barracks	b	35.9024	-77.5414
+The Grove	b	35.9029	-77.5369
+Thomas Jerkins House	b	35.1106	-77.0388
+Thomas Sheppard Farm	b	35.6945	-77.2097
+Tisdale-Jones House	b	35.11	-77.0423
+Tobacco Growers Cooperative Association Warehouse	b	35.9689	-77.9713
+Tryon Palace	b	35.1101	-77.0446
+US Post Office	b	35.6133	-77.3723
+Ulysses S. Mace House	b	35.1088	-77.0425
+Vinedale	b	35.7808	-77.6056
+W. H. Applewhite House	b	35.6249	-77.8205
+W. H. Langley House	b	35.8104	-77.8783
+W. J. Little House	b	35.8253	-77.2542
+Walston-Bulluck House	b	35.9029	-77.5369
+Waterloo	b	35.087	-77.8151
+West Martin School	b	35.9607	-77.2992
+Wilkinson-Dozier House	b	35.8646	-77.4366
+William Hollister House	b	35.1093	-77.044
+William and Susan Savage House	b	35.9928	-77.5699
+Williamston Colored School	b	35.8458	-77.0609
+Willian H. Long House	b	35.4454	-77.375
+Wilson County Courthouse	b	35.7254	-77.8944
+Worsley, Burnette House	b	35.8624	-77.4367
+York-Gordon House	b	35.1038	-77.0433
+Zachariah School	b	35.5247	-77.6978

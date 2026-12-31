@@ -1,0 +1,432 @@
+Brice House	B	38.9794	-76.4872
+Chase-Lloyd House	B	38.9813	-76.4888
+Colonial Annapolis Historic District	D	38.9781	-76.4898
+Congressional Cemetery	S	38.8813	-76.9763
+EDNA E. LOCKWOOD (Chesapeake Bay bugeye)	T	38.7874	-76.2192
+Gallaudet College, President's House	B	38.9066	-76.9957
+HILDA M. WILLING	T	38.7126	-76.3354
+Hammond-Harwood House	B	38.981	-76.4883
+His Lordship's Kindness	B	38.779	-76.843
+J. C. Lore Oyster House	B	38.3242	-76.4607
+John Philip Sousa Junior High School	B	38.8835	-76.9523
+KATHRYN (Chesapeake Skipjack)	T	38.7876	-76.218
+London Town Publik House	B	38.9415	-76.5399
+Maryland Statehouse	B	38.979	-76.4908
+Menokin	B	38.0078	-76.8036
+Paca House and Garden	B	38.98	-76.4873
+Peggy Stewart House	B	38.9813	-76.4872
+REBECCA T. RUARK	T	38.7125	-76.3349
+Riversdale	B	38.9607	-76.9318
+Slowe-Burrill House	B	38.9309	-76.9891
+Sotterley	D	38.3784	-76.5393
+Spence's Point	B	38.0842	-76.5675
+St. Elizabeths Hospital	D	38.8514	-76.9959
+Stratford Hall	B	38.1524	-76.8404
+TENNISON, WM. B. (Chesapeake Bay Bugeye)	T	38.3312	-76.4632
+The Furies Collective	B	38.887	-76.9919
+Thomas Point Shoals Light Station	T	38.899	-76.4359
+Trades Hall of National Training School for Women and Girls	B	38.8979	-76.9293
+Tulip Hill	B	38.8517	-76.5519
+U.S. Marine Corps Barracks and Commandant's House	D	38.8803	-76.9943
+U.S. Naval Academy	D	38.9842	-76.4874
+Washington Navy Yard	D	38.8737	-76.9957
+West St. Mary's Manor	B	38.187	-76.4467
+Wye House	B	38.8516	-76.1691
+Yeocomico Church	B	38.0624	-76.597
+Anacostia Historic District	d	38.8655	-76.9863
+Broad Creek Historic District	d	38.7535	-76.9992
+Bryantown Historic District	d	38.5535	-76.8438
+Calvert Hills Historic District	d	38.9758	-76.9341
+Cambridge Historic District, Wards I and III	d	38.5783	-76.0789
+Capitol Hill Historic District	d	38.8892	-76.9996
+Capitol Hill Historic District	d	38.8916	-76.9972
+Cecil's Mill Historic District	d	38.2404	-76.5034
+Charlotte Hall Historic District	d	38.4784	-76.777
+Cheverly Historic District	d	38.924	-76.9154
+College Heights Estates Historic District	d	38.9811	-76.9494
+Colonial Annapolis Historic District	d	38.979	-76.4926
+Colonial Beach Commercial Historic District	d	38.2527	-76.9633
+Columbia Beach	d	38.8181	-76.4995
+Davidsonville Historic District	d	38.9224	-76.6301
+Eagle Harbor Historic District	d	38.568	-76.6853
+Early Family Historic District	d	38.6983	-76.848
+Easton Historic District	d	38.7722	-76.0725
+Emerald Street Historic District	d	38.8968	-76.987
+Fairmont Heights Historic District	d	38.9036	-76.9152
+Gallaudet College Historic District	d	38.9066	-76.9954
+Gallinger Municipal Hospital Psychopathic Ward	d	38.8846	-76.9766
+George Washington Birthplace National Monument	d	38.1934	-76.9404
+Glenn Dale Tuberculosis Hospital and Sanatorium	d	38.9645	-76.8108
+Hughesville Commercial and Tobacco Warehouse Historic District	d	38.5373	-76.7872
+Hyattsville Historic District	d	38.957	-76.9483
+Hyattsville Historic District	d	38.9535	-76.9455
+Kingman Park Historic District	d	38.8957	-76.9766
+Kingman Park Historic District	d	38.902	-76.9686
+Kinsale Historic District	d	38.0324	-76.5785
+Langston Golf Course Historic District	d	38.9029	-76.9667
+Montross Historic District	d	38.0933	-76.8288
+Mount Rainier Historic District	d	38.9409	-76.9602
+North Brentwood Historic District	d	38.9455	-76.9524
+Old Town College Park	d	38.9833	-76.9318
+Owensville Historic District	d	38.8527	-76.588
+Oxford Historic District	d	38.6931	-76.1702
+Pine Street Neighborhood Historic District	d	38.5689	-76.081
+Piscataway Village Historic District	d	38.7023	-76.9709
+Riverdale Park Historic District	d	38.9686	-76.9356
+St. Francis Xavier Church and Newtown Manor House	d	38.2558	-76.7001
+St. Michaels Historic District	d	38.7852	-76.2233
+Stevensville Historic District	d	38.9829	-76.3119
+Suitland Parkway	d	38.8482	-76.9517
+Timber Neck Farm	d	38.4322	-76.9525
+Union Market Historic District	d	38.9083	-76.9988
+United Brick Corporation Brick Complex	d	38.9162	-76.968
+University Park Historic District	d	38.9745	-76.944
+University Park Historic District	d	38.974	-76.9476
+Upper Marlboro Residential Historic District	d	38.8176	-76.7565
+West Riverdale Historic District	d	38.9638	-76.9417
+Westmoreland State Park Historic District	d	38.1605	-76.8704
+Young, Browne, Phelps and Springarn Educational Campus Historic District	d	38.9011	-76.9713
+Abell house	b	38.289	-76.6374
+Alexander Crummell School	b	38.9136	-76.9851
+All Faith Church	b	38.4604	-76.7302
+All Hallows' Church	b	38.9107	-76.5809
+All Saints' Church	b	38.8463	-76.0811
+All Saints' Church	b	38.6623	-76.6075
+Annapolis National Cemetery	s	38.977	-76.5055
+Anne Arundel County Free School	b	38.9786	-76.6267
+Annie Oakley House	b	38.5895	-76.0893
+Armstead T. Johnson High School	b	38.0777	-76.7816
+Artisan's House	b	38.9787	-76.488
+Ash Hill	b	38.9805	-76.9593
+Ashland	b	38.8175	-76.7281
+Atlas Theater and Shops	b	38.9	-76.9872
+BILLIE P. HALL (log canoe)	t	38.6743	-76.1399
+Bachelor's Hope	b	38.337	-76.7908
+Bard's Field	b	38.0981	-76.3833
+Barnaby House	b	38.6908	-76.1735
+Beall's Pleasure	b	38.9309	-76.8859
+Bel Alton High School	b	38.451	-76.992
+Belair	b	38.9659	-76.7469
+Belair Stables	b	38.9665	-76.7434
+Bell Brodhead Morton Mansion	b	38.9088	-76.9799
+Bell House	b	38.2408	-76.958
+Bellefields	b	38.7463	-76.7774
+Bethlehem Methodist Episcopal Church	b	38.4823	-76.3157
+Blenheim	b	38.1883	-76.9448
+Bloomingdale	b	38.9735	-76.1173
+Bostwick	b	38.9378	-76.9344
+Bowieville	b	38.8862	-76.7536
+Bowling Heights	b	38.8399	-76.7249
+Bowlingly	b	38.9937	-76.158
+Brookefield of the Berrys	b	38.7181	-76.753
+Brookland Bowling Alleys	b	38.9362	-76.9937
+Brooks Mansion	b	38.9329	-76.9933
+Buck House	b	38.8195	-76.7425
+Buena Vista	b	38.2979	-76.6362
+Bunker Hill Elementary School	b	38.9417	-76.9849
+Burrages End	b	38.8005	-76.5959
+Bushfield	b	38.1334	-76.7139
+CHESAPEAKE BAY BROGAN MUSTANG	t	38.9769	-76.4861
+CLAUDE W. SOMERS	t	38.8364	-76.2806
+Cannonball House	b	38.7843	-76.2224
+Capt. Salem Avery House	b	38.8519	-76.5117
+Cedar Hill	b	38.5335	-76.6328
+Cedar Park	b	38.8604	-76.5486
+Chance Boatyard	b	38.973	-76.4813
+Chapel of the Incarnation	b	38.6976	-76.8525
+Chesapeake Beach Railway Station	b	38.6901	-76.534
+Children's Country Home	b	38.9417	-76.979
+Christ Church	b	38.4939	-76.5363
+Christ Church	b	38.9806	-76.314
+Christ Church	b	38.8529	-76.5958
+Christ Church	b	38.8817	-76.9973
+Christ Episcopal Church	b	38.3661	-76.7836
+Christ Episcopal Church and Cemetery	b	38.5722	-76.0764
+Clagett House at Cool Spring Manor	b	38.8749	-76.6976
+Clay's Hope	b	38.7073	-76.1887
+College Park Airport	s	38.982	-76.9242
+Commandant's Office, Washington Navy Yard	b	38.8732	-76.995
+Compton	b	38.6416	-76.1069
+Compton Bassett	b	38.816	-76.7174
+Concord	b	38.8785	-76.8667
+Content	b	38.815	-76.7531
+Cornehill	b	38.5896	-76.5554
+Cove Point Lighthouse	t	38.3862	-76.3816
+Cray House	b	38.9816	-76.3153
+Crooked Intention	b	38.7791	-76.231
+Cross Manor	b	38.1618	-76.4233
+Dahlgreen Courts	b	38.923	-76.9928
+Dale's Right	b	38.5498	-76.2511
+Davis, Warner House	b	38.9907	-76.9937
+De La Brooke Tobacco Barn	b	38.4385	-76.6555
+Deep Falls	b	38.3586	-76.7579
+Dorchester County Courthouse and Jail	b	38.5719	-76.0758
+Douglass Summer House	b	38.9303	-76.4668
+Drum Point Lighthouse	t	38.3312	-76.4632
+Duvall Manor Apartments	b	38.8864	-76.9561
+E.C. COLLIER	t	38.713	-76.3311
+EDMEE S. (log canoe)	t	38.7877	-76.219
+ELSWORTH	t	38.713	-76.3311
+East Capitol Street Carbarn	b	38.89	-76.9847
+East Corner Boundary Marker of the Original District of Columbia	o	38.893	-76.909
+Eastern High School	b	38.8915	-76.9796
+Eastern Market	b	38.8865	-76.9963
+Engine Company 17	b	38.9342	-76.9896
+Engine Company 19	b	38.8716	-76.967
+Engine Company 26	b	38.9264	-76.9872
+Engine Company 26, (Old)	b	38.9251	-76.9719
+Engine Company 27	b	38.9021	-76.9438
+Engine House No. 10	b	38.9002	-76.9868
+Etowah	b	38.884	-76.6034
+Evergreen	b	38.8411	-76.5888
+FLYING CLOUD (log canoe)	t	38.7802	-76.2895
+Far Horizons	b	38.748	-76.2168
+Fire Department Headquarters, Fire Alarm Headquarters	b	38.9264	-76.9872
+First Baptist Church of Deanwood	b	38.9032	-76.938
+Fond Hope	b	38.7207	-76.1319
+Franciscan Monastery and Memorial Church of the Holy Land	b	38.9373	-76.9839
+Frederick Douglass National Historic Site	b	38.8627	-76.9847
+Friendship	b	38.9534	-76.3448
+Friendship House	b	38.884	-76.9976
+George Washington House	b	38.9412	-76.941
+Glasgow	b	38.5831	-76.0852
+Glebe House of St. Anne's Parish	b	38.0358	-76.9621
+Goldsborough House	b	38.5727	-76.0754
+Grace Episcopal Church Complex	b	38.471	-76.3086
+Grahame House	b	38.6576	-76.6774
+Gresham	b	38.9103	-76.5285
+Grove Mount	b	38.0113	-76.8334
+HELIANTHUS III (yacht)	t	38.9754	-76.4966
+Harry Smith House	b	38.9609	-76.9332
+Hazelwood	b	38.8955	-76.6801
+Hecht Company Warehouse	b	38.9146	-76.9847
+Hilltop Manor	b	38.9427	-76.9291
+Holly Hill	b	38.7278	-76.5706
+Holy Name College (and James Sherwood Farmhouse)	b	38.9396	-76.9831
+Holy Redeemer College	b	38.9285	-76.9963
+Hooper Island Light Station	t	38.2563	-76.2498
+Hope House	b	38.8346	-76.1859
+House by the "Town Gates"	b	38.9781	-76.4959
+Howard's Inheritance	b	38.9958	-76.522
+Hughes A.M.E. Chapel	b	38.4481	-76.0753
+Hyattsville Armory	b	38.955	-76.9408
+ISLAND BIRD (log canoe)	t	38.8001	-76.2192
+ISLAND BLOSSOM (log canoe)	t	38.8001	-76.2192
+ISLAND LARK (log canoe)	o	38.7862	-76.2217
+Indian Range	b	38.9296	-76.6482
+JAY DEE (log canoe)	t	38.8001	-76.2192
+James Hamilton House	b	38.9085	-76.7119
+James Monroe Family Home Site	b	38.2409	-76.9872
+James Owens Farm	b	38.8029	-76.6621
+Jena	b	38.6881	-76.1379
+John Callahan House	b	38.9775	-76.4785
+John H. Traband House	b	38.819	-76.7586
+John Sands House	b	38.9794	-76.4847
+John W. Coffren House and Store	b	38.7513	-76.7621
+Johnsontown Tobacco Barn No. 2	b	38.488	-76.9707
+Joseph D. Lyons House	b	38.6775	-76.5978
+KATHRYN	t	38.713	-76.3311
+Kenilworth Aquatic Gardens	s	38.913	-76.9437
+Kingston	b	38.8146	-76.7555
+Kirnan - China Hall	b	38.0613	-76.6178
+La Grange	b	38.5245	-76.9906
+La Veille	b	38.4772	-76.5881
+LaGrange	b	38.5666	-76.0598
+Langley Park	b	38.9907	-76.9814
+Langston Terrace Dwellings	b	38.8997	-76.9738
+Larkin's Hill Farm	b	38.8805	-76.584
+Larkin's Hundred	b	38.8887	-76.5823
+Legg's Dependence	b	38.9203	-76.3459
+Lenthall Houses	b	38.9001	-76.9286
+Linden	b	38.5402	-76.5874
+Linden	b	38.0058	-76.9864
+Linthicum Walks	b	38.9989	-76.6704
+Llandaff House	b	38.733	-76.0889
+Lucy Diggs Slowe Elementary School	b	38.9295	-76.9868
+Lula G. Scott Community Center	b	38.8359	-76.5142
+MAGGIE LEE	t	38.713	-76.3311
+MAGIC (log canoe)	t	38.785	-76.2198
+MD 214 over Patuxent River Bridge	t	38.9074	-76.6728
+MINNIE V	t	38.713	-76.3311
+Maidstone	b	38.7354	-76.6273
+Main Gate, Washington Navy Yard	t	38.8765	-76.995
+Marenka House	b	38.976	-76.9143
+Marietta	b	38.9665	-76.7982
+Market Master's House	b	38.9392	-76.9367
+Mary's Mount	b	38.8743	-76.5852
+Mattapax	b	38.9114	-76.3482
+Maxwell Hall	b	38.5348	-76.7005
+Mayfair Mansions Apartments	b	38.9037	-76.9483
+Melford	b	38.9598	-76.7092
+Melwood Park	b	38.813	-76.8167
+Middleham Chapel	b	38.3991	-76.4367
+Miller's House	b	38.9403	-76.0815
+Morgan Hill Farm	b	38.4111	-76.4792
+Mount Air	b	38.4382	-76.9965
+Mount Airy	b	38.9286	-76.6364
+Mount Hope	b	38.9224	-76.9128
+Mount Lubentia	b	38.8824	-76.8161
+Mount Pleasant	b	38.8435	-76.7101
+Mount Pleasant	b	38.0768	-76.643
+Mt. Carmel Monastery	b	38.5559	-77.0
+Mt. Moriah African Methodist Episcopal Church	b	38.9775	-76.4936
+Mulberry Fields	b	38.211	-76.5725
+Myrtle Grove	b	38.8042	-76.1181
+NELLIE L. BYRD	t	38.713	-76.3311
+NODDY (log canoe)	t	38.8016	-76.221
+New Town Center	b	38.9686	-76.95
+Newton Theater	b	38.9355	-76.9906
+Norman's Retreat	b	38.8282	-76.5468
+Northeast No. 3 Boundary Marker of the Original District of Columbia	o	38.9548	-76.9878
+Northeast No. 4 Boundary Marker of the Original District of Columbia	o	38.9548	-76.9878
+Northeast No. 5 Boundary Marker of the Original District of Columbia	o	38.9442	-76.9742
+Northeast No. 6 Boundary Marker of the Original District of Columbia	o	38.9338	-76.9611
+Northeast No. 7 Boundary Marker of the Original District of Columbia	o	38.9241	-76.9486
+Northeast No. 8 Boundary Marker of the Original District of Columbia	o	38.9141	-76.9357
+Northeast No. 9 Boundary Marker of the Original District of Columbia	o	38.9035	-76.9221
+Northeast Savings Bank	b	38.9004	-76.9947
+O'Dea House	b	38.9948	-76.9128
+OLIVER'S GIFT (log canoe)	t	38.9663	-76.6059
+Oak Grove	b	38.5865	-76.9856
+Oakland	b	38.5585	-76.8107
+Oakwood	b	38.857	-76.6177
+Obligation	b	38.8909	-76.6043
+Ocean Hall	b	38.2836	-76.8024
+Old Bloomfield	b	38.767	-76.1186
+Old City Hall and Engine House	b	38.9777	-76.4918
+Old Naval Hospital	b	38.883	-76.9932
+Old Wye Church	b	38.9365	-76.0796
+Orem's Delight	b	38.6861	-76.2026
+Otwell	b	38.6994	-76.1373
+PATRICIA (log canoe)	t	38.5647	-76.0609
+PERSISTENCE (log canoe)	t	38.785	-76.2198
+Parkhurst	b	38.8564	-76.541
+Patrick Creagh House	b	38.9782	-76.4857
+Peace Cross	o	38.9393	-76.9403
+Phillips Packing Company Plant F	b	38.5621	-76.0679
+Piney Point Coast Guard Light Station	t	38.1352	-76.5295
+Pinkney-Callahan House	b	38.9804	-76.4918
+Pleasant Hill	b	38.5892	-76.9931
+Pleasant Hills	b	38.7935	-76.7635
+Pleasant Prospect	b	38.9349	-76.7828
+Plymouth Theater	b	38.9022	-76.9861
+Point No Point Light Station	t	38.128	-76.2905
+Portland Manor	b	38.7896	-76.639
+Porto Bello	b	38.1753	-76.453
+Preston-on-the-Patuxent	b	38.3723	-76.4846
+Primrose Hill	b	38.9605	-76.5028
+Quarter Place	b	38.8248	-76.6268
+Quarters A, Washington Navy Yard	b	38.8763	-76.9944
+Quarters B, Washington Navy Yard	b	38.8757	-76.9939
+RALPH T. WEBSTER	t	38.713	-76.3311
+RELIANCE (Chesapeake Bay skipjack)	t	38.7128	-76.335
+ROVER (log canoe)	t	38.785	-76.2198
+RUBY G. FORD	t	38.713	-76.3311
+Ralph J. Bunche House	b	38.9301	-76.9837
+Randle Highlands School	b	38.8698	-76.9644
+Rich Hill	b	38.482	-76.9508
+Richland	b	38.8725	-76.6328
+Ridgeley School	b	38.8887	-76.86
+Ridgeton Farm	b	38.4612	-76.3063
+Ridgley Methodist Episcopal Church	b	38.8931	-76.8522
+Rochester House	b	38.0022	-76.7164
+Rock Methodist Episcopal Church	b	38.5445	-76.1029
+Roosevelt Apartment Building	b	38.8974	-76.9906
+Rosehill	b	38.9839	-76.6578
+S. C. DOBSON (log canoe)	t	38.6928	-76.1589
+SANDY (log canoe)	t	38.7613	-76.3189
+SIGSBEE	t	38.7194	-76.3335
+STANLEY NORMAN	t	38.7663	-76.26
+Saint Mary's Rectory	b	38.585	-76.7225
+Saint Michaels Mill	b	38.7822	-76.2199
+Sandgates On Cat Creek	b	38.4102	-76.6144
+Sarum	b	38.4069	-76.8941
+Seafarers Boat Club	b	38.8792	-76.9745
+Sharps Island Light	t	38.6386	-76.3677
+Sherwood Manor	b	38.8339	-76.2613
+Smothers Elementary School	b	38.8936	-76.9384
+South River Club	b	38.906	-76.5637
+Southeast Branch Library	b	38.8843	-76.9962
+Southeast No. 1 Boundary Marker of the Original District of Columbia	o	38.8827	-76.9222
+Southeast No. 2 Boundary Marker of the Original District of Columbia	o	38.8723	-76.9356
+Southeast No. 3 Boundary Marker of the Original District of Columbia	o	38.8621	-76.9483
+Southeast No. 5 Boundary Marker of the Original District of Columbia	o	38.842	-76.9744
+Southeast No. 6 Boundary Marker of the Original District of Columbia	o	38.8317	-76.9878
+Spingarn Senior High School	b	38.898	-76.971
+Spring Grove	b	38.0865	-76.7052
+Spye Park	b	38.5929	-76.9544
+St. Andrew's Church	b	38.2884	-76.5514
+St. Catharine	b	38.6096	-76.8262
+St. Clement's Island Historic District	s	38.2105	-76.7451
+St. George's Protestant Episcopal Church	s	38.1954	-76.5213
+St. Ignatius Church	b	38.8045	-76.9668
+St. Ignatius Roman Catholic Church	b	38.1507	-76.4233
+St. James Church	b	38.7898	-76.5983
+St. John's Chapel of St. Michael's Parish	b	38.7963	-76.1281
+St. Joseph’s Seminary	b	38.9429	-76.989
+St. Mary's Benefical Society Hall	b	38.8199	-76.7477
+St. Mary's Roman Catholic Church, Newport	b	38.4323	-76.905
+St. Matthew's Church	b	38.0161	-76.9909
+St. Matthew's Church	b	38.9028	-76.9093
+St. Paul's College	b	38.928	-76.9987
+St. Paul's Parish Church	b	38.6611	-76.7718
+St. Peter's Church	b	38.9783	-76.1338
+St. Peter's Episcopal Church	b	38.1821	-76.9957
+St. Richard's Manor	b	38.2965	-76.4695
+St. Thomas' Church	b	38.7493	-76.7567
+Stanley Institute	b	38.5451	-76.1071
+Stanton Center	b	38.98	-76.4962
+Starr Church	b	38.9752	-76.0075
+Stevensville Bank	b	38.982	-76.3144
+Strand Theater	b	38.8999	-76.9257
+Sudley	b	38.8213	-76.572
+Summer Hill	b	38.921	-76.6067
+Sunnyside	b	38.585	-76.7282
+Surratt House	b	38.7647	-76.8975
+Sycamore Cottage	b	38.5702	-76.079
+Taney Place	b	38.4625	-76.6056
+Tayman Tobacco Barn	b	38.7507	-76.7559
+Texas Gardens Apartments	b	38.868	-76.9682
+The Anchorage	b	38.7951	-76.1301
+The Cottage	b	38.8245	-76.7997
+The Exchange	b	38.5155	-76.9723
+The Hermitage	b	38.5344	-76.9809
+The Lexington	b	38.8976	-76.991
+The Lindens	b	38.5533	-76.8753
+The Old Inn	b	38.7837	-76.2232
+The River View	b	38.2639	-76.7303
+The Wilderness	b	38.6405	-76.1359
+Thomas J. Calloway House	b	38.9647	-76.8194
+Tidewater Inn	b	38.7745	-76.0744
+Tracy's Landing Tobacco House No. 2	b	38.7822	-76.591
+Truck House No. 13	b	38.9015	-76.9866
+Truman's Place	b	38.5665	-76.778
+Tudor Hall	b	38.2878	-76.6346
+U-1105 BLACK Panther (Type VIIC German Submarine)	s	38.1362	-76.5525
+U.S. National Arboretum	s	38.9128	-76.9683
+U.S. Post Office Department Mail Equipment Shops	b	38.9193	-76.9985
+US Post Office, Hyattsville Main	b	38.9528	-76.9411
+Universal Lodge No. 14	b	38.9797	-76.4962
+Upton Scott House	b	38.975	-76.4903
+VIRGINIA W	t	38.7194	-76.3335
+Victorian Corn Cribs	b	38.7863	-76.1362
+Villa DeSales	b	38.5834	-76.722
+Washington Yacht Club	b	38.8756	-76.9863
+Washington and Georgetown Railroad Car House	b	38.879	-76.9954
+Waverley	b	38.3388	-76.9596
+Waverly	b	38.7667	-76.7372
+Wheatland	b	38.0005	-76.5136
+Wiley H. Bates High School	b	38.9746	-76.5118
+William Hilleary House	b	38.939	-76.9376
+William W. Early House	b	38.6982	-76.8486
+Williams Plains	b	38.9766	-76.7216
+Willow Glenn	b	38.5466	-76.6356
+Wilton	b	38.9499	-76.077
+Woodbourne	b	38.0476	-76.6276
+Woodlawn	b	38.108	-76.3882
+Woodlawn Cemetery	s	38.8856	-76.9385
+Woodstock	b	38.7695	-76.8015
+Wye Hall	b	38.8892	-76.1172
+Wye Mill	b	38.9416	-76.0811
+Wye Town Farm House	b	38.8422	-76.1877
+Wyoming	b	38.7279	-76.9192

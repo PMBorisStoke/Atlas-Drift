@@ -1,0 +1,21 @@
+Carriage House Historic District	d	46.4101	-105.8452
+East Main Street Residential Historic District	d	46.4087	-105.8364
+Main Street Historic District	d	46.4067	-105.8464
+Bad Route Creek Bridge	t	46.8896	-105.0101
+Fort Keogh	s	46.3808	-105.8865
+George M. Miles House	b	46.4074	-105.8374
+Grandey Elementary School	b	46.7913	-105.309
+Holy Rosary Hospital	b	46.4132	-105.8357
+Locate Creek Bridge	t	46.4767	-105.305
+Miles City Steam Laundry	b	46.4063	-105.8474
+Miles City Waterworks Building and Pumping Plant Park	b	46.4058	-105.8694
+Mountain States Telephone and Telegraph Company	b	46.4072	-105.8462
+Northern Pacific Railway Depot	b	46.4033	-105.8487
+Olive Hotel	b	46.4059	-105.8514
+Powder River Bridge	t	46.737	-105.4287
+Thomas and Beulah Shore House	b	46.4034	-105.8329
+US Post Office, Miles City Main	b	46.4079	-105.85
+Ursuline Convent of the Sacred Heart	b	46.4122	-105.843
+Walrond and Elizabeth Snell House	b	46.4043	-105.838
+William Harmon House	b	46.4101	-105.8473
+Yellowstone River Bridge	t	46.8558	-105.1163

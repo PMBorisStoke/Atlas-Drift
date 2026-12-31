@@ -1,0 +1,34 @@
+Louis Bolduc House	B	37.9892	-90.0538
+Ste. Genevieve Historic District	D	37.9795	-90.0501
+Caledonia Historic District	d	37.764	-90.7719
+Courthouse Square Historic District	d	37.781	-90.4224
+East Columbia Historic District	d	37.7804	-90.4196
+East Columbia Historic District	d	37.7788	-90.419
+Fredericktown Courthouse Square Historic District	d	37.5601	-90.2944
+Presbyterian Orphanage of Missouri	d	37.7836	-90.4277
+Sam A. Baker State Park Historic District	d	37.258	-90.5201
+Ste. Genevieve Historic District	d	37.9811	-90.0422
+Ursuline Academy, Arcadia College Historic District	d	37.5833	-90.6299
+Bonne Terre Depot	b	37.9187	-90.5489
+Bonne Terre Mine	t	37.9231	-90.5529
+Buford, Carty Farmstead	b	37.5206	-90.9359
+Civil War Fortification at Barnesville	t	37.2194	-90.9873
+Eugene Field School	b	37.8551	-90.5193
+Farmington State Hospital No. 4 Cemetery	s	37.7612	-90.439
+Fort Benton	t	37.1841	-90.554
+Fort Davidson	s	37.6292	-90.6401
+Fredericktown Missouri Pacific Railroad Depot	b	37.5645	-90.2917
+Fredericktown United States Post Office	b	37.558	-90.2943
+Harrison Queen House	b	37.78	-90.7988
+Howlett Gulf	b	37.849	-90.5158
+Immanuel Evangelical Lutheran Church	b	37.6262	-90.6415
+Iron County Courthouse Buildings	b	37.5978	-90.6281
+Ironton Lodge Hall	b	37.6007	-90.6274
+Jacques Dubreuil Guibourd House	b	37.98	-90.0482
+James Robinson McCormick House	b	37.7806	-90.426
+Madison County Courthouse	b	37.5596	-90.2946
+St. Francois County Jail and Sheriff's Residence	b	37.7811	-90.4231
+St. Joe Lead Company Administration Building	b	37.9211	-90.5499
+St. Louis, Iron Mountain and Southern Railroad Depot	b	37.5677	-90.2931
+St. Paul's Episcopal Church	b	37.5998	-90.6268
+Washington County Courthouse	b	37.9386	-90.7882

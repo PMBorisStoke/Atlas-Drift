@@ -1,0 +1,54 @@
+Central Oregon Canal Historic District (Ward Road-Gosney Road Segment)	d	44.0413	-121.2235
+Drake Park Neighborhood Historic District	d	44.0585	-121.3209
+McKenzie Highway Historic District	d	44.2349	-121.8417
+Old Town Historic District	d	44.0545	-121.3092
+Oregon Pacific Railroad Linear Historic District	d	44.4813	-121.9013
+Petersen Rock Garden	d	44.2033	-121.2625
+Pilot Butte Canal Historic District	d	44.1034	-121.2718
+Pilot Butte Canal: Downtown Redmond Segment Historic District	d	44.2866	-121.1689
+Redmond Downtown Historic District	d	44.2736	-121.1746
+William T.E. Wilson Homestead	d	44.3046	-121.5015
+B. A. and Ruth Stover House	b	44.0609	-121.3185
+Bend Amateur Atheletic Club Gymnasium	b	44.0562	-121.3163
+Bend High School	b	44.0562	-121.3163
+Bend Skyliners Lodge	b	44.0312	-121.5218
+Benjamin Hamilton House	b	44.0573	-121.3207
+Camp Sherman Community Hall	b	44.4497	-121.6542
+Charles Boyd Homestead Group	b	44.084	-121.3031
+Congress Apartments	b	44.0553	-121.3225
+D.H. Sphier Building	b	44.0585	-121.3133
+Deschutes County Library	b	44.0562	-121.3176
+Downing Building	b	44.0596	-121.3121
+Emil and Ottilie Wienecke House	b	44.0614	-121.3251
+Enoch and Mary Cyrus Homestead	s	44.4477	-121.1092
+Evan Andreas Sather House	b	44.0561	-121.319
+First Presbyterian Church of Redmond	b	44.2747	-121.1752
+Goodwillie, Allen House	b	44.0596	-121.3149
+Hope, Van Allen House	b	44.0619	-121.3177
+Independence Prairie Ranger Station	b	44.617	-121.9406
+Jefferson County Courthouse	b	44.6339	-121.1288
+Jonathan N.B. Gerking Homestead	b	44.186	-121.3454
+Julius and Sarah McCoin Homestead	s	44.2576	-121.0533
+Madras Army Air Field North Hanger	b	44.6657	-121.1492
+Marion Forks Guard Station	b	44.6141	-121.95
+Max and Ollie Lueddemann House	b	44.6349	-121.1258
+Milton Odem House	b	44.2711	-121.1811
+N. P. Smith Pioneer Hardware Store	b	44.0595	-121.3138
+New Redmond Hotel	b	44.2723	-121.1743
+New Taggart Hotel	b	44.0598	-121.3104
+Norman and Frances Swanson House	b	44.2789	-121.1824
+O'Kane Building	b	44.0591	-121.3124
+Olallie Lake Guard Station	b	44.8143	-121.7906
+Olallie Meadows Guard Station	b	44.8591	-121.7731
+Old US Post Office	b	44.0579	-121.3155
+Oregon Trunk Passenger and Freight Station	b	44.5875	-121.1787
+Peter Byberg House	b	44.053	-121.321
+Putnam, George Palmer and Dorothy Binney House	b	44.0577	-121.3187
+Reid School	b	44.0553	-121.3169
+Robert D. Moore House	b	44.0575	-121.3195
+Rock O' the Range Bridge	t	44.123	-121.2864
+Santiam Pass Ski Lodge	b	44.4221	-121.8653
+Simpson E. Jones House	b	44.054	-121.3163
+Sisters High School	b	44.291	-121.5445
+Thomas McCann House	b	44.057	-121.3194
+Trinity Episcopal Church	b	44.0557	-121.3178

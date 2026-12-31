@@ -1,0 +1,575 @@
+COLUMBIA (steamer)	T	42.3266	-83.0437
+Cranbrook House	B	42.5721	-83.2465
+Fair Lane	D	42.3153	-83.2376
+Fisher Building	B	42.3692	-83.0768
+Fisher and New Center Buildings	B	42.3697	-83.0774
+Ford Piquette Avenue Plant	B	42.3686	-83.0656
+Ford River Rouge Complex	D	42.3052	-83.1627
+Fox Theater Building	B	42.3385	-83.0524
+General Motors Building	B	42.3688	-83.0753
+Greenfield Village and Henry Ford Museum	D	42.3055	-83.2272
+Guardian Building	B	42.3298	-83.0457
+Highland Park Plant, Ford Motor Company	B	42.4109	-83.0949
+McGregor Memorial Conference Center	B	42.3595	-83.071
+Meadow Brook Farms	B	42.6738	-83.1989
+Parke-Davis Research Laboratory	B	42.3369	-83.0144
+Annapolis Park Historic District	d	42.2713	-83.3324
+Arden Park-East Boston Historic District	d	42.3892	-83.0793
+Axford, Coffin Farm	d	42.7864	-83.145
+Bagley-West Vernor Historic District	d	42.322	-83.0905
+Boston-Edison Historic District	d	42.3831	-83.0951
+Bridge Street-Broad Street Historic District	d	42.8108	-83.7819
+Broadway Avenue Historic District	d	42.3351	-83.0461
+Byron Historic Commercial District	d	42.8228	-83.9444
+Capitol Park Historic District	d	42.3329	-83.0495
+Cass Park Historic District	d	42.3418	-83.0596
+Cass, Davenport Historic District	d	42.3462	-83.0611
+Cherry Hill Historic District	d	42.3053	-83.5382
+Church of the Transfiguration Historic District	d	42.2454	-83.0239
+Clarkston Village Historic District	d	42.7378	-83.4194
+Clinton Downtown Historic District	d	42.072	-83.973
+Corktown Historic District	d	42.3304	-83.0703
+Cultural Center Historic District	d	42.3588	-83.0651
+Dearborn City Hall Complex	d	42.3212	-83.1771
+Detroit Financial District	d	42.3301	-83.0469
+Detroit Finnish Co-operative Summer Camp	d	42.5484	-83.5171
+Detroit Zoological Park	d	42.478	-83.1576
+Dibbleville-Fentonville Historic District	d	42.7924	-83.7048
+Downtown Holly Commercial District	d	42.7923	-83.6273
+Druden Community Country Club, General Squier Historic Park Complex	d	42.9264	-83.1251
+Dry Dock Engine Works, Detroit Dry Dock Company Complex	d	42.3328	-83.0264
+East Grand Boulevard Historic District	d	42.3561	-83.0078
+East Michigan Avenue Historic District	d	42.1695	-83.7753
+East River Road Historic District	d	42.1264	-83.142
+Eastern Market Historic District	d	42.3461	-83.0397
+Eastern Market Historic District	d	42.3488	-83.0377
+Eastern Michigan Asylum Historic District	d	42.6477	-83.3203
+Eastern Michigan Asylum Historic District	d	42.6482	-83.3184
+Eastern Michigan University Historic District	d	42.2467	-83.6246
+Eastside Historic Cemetery District	d	42.3505	-83.0176
+Emanuel and Elizabeth Rentschler Farmstead	d	42.1759	-83.7611
+Fairgrove Avenue Historic District	d	42.6444	-83.293
+Farmington Historic District	d	42.4662	-83.3794
+Franklin Boulevard Historic District	d	42.6359	-83.3011
+Franklin Historic District	d	42.529	-83.3055
+Franklin Historic District	d	42.5269	-83.3059
+General Motors Technical Center	d	42.5156	-83.0394
+Genesee Avenue-Walker Street Historic District	d	42.873	-83.9136
+Grand Circus Park Historic District	d	42.3366	-83.0501
+Grand Circus Park Historic District	d	42.3376	-83.0515
+Greektown Historic District	d	42.3352	-83.0415
+Hegel Road Historic District	d	42.9169	-83.5051
+Henry Ford Hospital	d	42.3682	-83.0854
+Highland Cemetery	d	42.2568	-83.6109
+Highland Heights, Stevens` Subdivision Historic District	d	42.3981	-83.0878
+Howell Downtown Historic District	d	42.6078	-83.9306
+Jacob and Rebecca Fuerst Farmstead	d	42.4652	-83.4934
+Jefferson Intermediate School	d	42.3466	-83.0686
+John and Edna Trusdell Fischer Farmstead	d	42.2694	-83.4765
+Jos. Campau Historic District	d	42.4004	-83.0594
+Lake Orion Historic District	d	42.7865	-83.2392
+Landgford and Lydia McMichael Sutherland Farmstead	d	42.1994	-83.7404
+Lathrup Village Historic District	d	42.4953	-83.2248
+Louis G. Redstone Residential Historic District	d	42.4331	-83.1721
+Lower Trout Lake Bathhouse Complex and Contact Station	d	42.7378	-83.2244
+Lower Woodward Avenue Historic District	d	42.3342	-83.0488
+Main Street Historic District	d	42.0848	-83.6834
+Main Street Historic District	d	42.5234	-83.8302
+Marygrove College	d	42.4155	-83.1553
+Medbury`s, Grove Lawn Subdivisions Historic District	d	42.4133	-83.107
+Metamora Crossroads Historic District	d	42.9417	-83.289
+Michigan Avenue Historic Commercial District	d	42.3311	-83.0911
+Midtown Woodward Historic District	d	42.345	-83.0566
+Mies van der Rohe Residential District, Lafayette Park	d	42.343	-83.036
+Modern Housing Corporation Addition Historic District	d	42.6545	-83.2773
+Monroe Avenue Commercial Buildings	d	42.3327	-83.0458
+New Amsterdam Historic District	d	42.3658	-83.0721
+New Center Commercial Historic District	d	42.2211	-83.0423
+North Ann Arbor Street Historic District	d	42.17	-83.7835
+North Milford Village Historic District	d	42.5918	-83.5991
+Northland Gardens	d	42.4477	-83.2149
+Northville Historic District	d	42.4326	-83.4832
+Norwayne Historic District	d	42.2952	-83.3667
+Old West Side Historic District	d	42.276	-83.7588
+Orchard Lake Schools Historic District	d	42.5943	-83.3578
+Oxford Downtown Historic District	d	42.8249	-83.2652
+Packard Proving Grounds Gateway Complex	d	42.6617	-83.0365
+Palmer Park Apartment Building Historic District	d	42.4204	-83.1138
+Palmer Park Apartment Buildings Historic District	d	42.4201	-83.1142
+Palmer Park Boulevard Apartments District	d	42.4173	-83.1208
+Palmer Woods Historic District	d	42.4356	-83.1235
+Park Avenue Historic District	d	42.3367	-83.0634
+Philip A. Hart Plaza	d	42.3273	-83.0449
+Piquette Avenue Industrial Historic District	d	42.3686	-83.0652
+Pleasant Ridge East Historic District	d	42.4741	-83.1423
+Pleasant Ridge Historic District	d	42.4718	-83.1516
+Pleasant Ridge Historic District	d	42.4713	-83.1461
+Plumbrooke Estates	d	42.4623	-83.2482
+Pontiac Commercial Historic District	d	42.6372	-83.2929
+Pontiac Commercial Historic District	d	42.6387	-83.2929
+Randolph Street Commercial Buildings Historic District	d	42.3346	-83.0449
+Romeo Historic District	d	42.8036	-83.016
+Rosedale Gardens Historic District	d	42.3652	-83.3586
+Rosedale Park Historic District	d	42.4017	-83.2279
+Saint Joseph Roman Catholic Parish Complex	d	42.3457	-83.0361
+Schuyler Mill, Ford Soybean Plant Complex	d	42.163	-83.7896
+Sojourner Truth Homes	d	42.4271	-83.0553
+Springwells Park Historic District	d	42.3091	-83.1939
+St. Augustine Catholic Church and Cemetery	d	42.706	-83.8221
+St. Charles Borromeo Roman Catholic Parish Complex	d	42.355	-83.0019
+St. Florian Historic District	d	42.3952	-83.0613
+St. Patrick's Parish Complex	d	42.3582	-83.7502
+Stony Creek Village Historic District	d	42.6971	-83.1132
+Sugar Hill Historic District	d	42.3545	-83.061
+Tecumseh Downtown Historic District	d	42.0041	-83.9452
+Tecumseh Historic District	d	42.0049	-83.951
+Tecumseh Historic District	d	42.0037	-83.956
+University Of Michigan Central Campus Historic District	d	42.2781	-83.7373
+Vermont House and Fenton Grain Elevator	d	42.7984	-83.7046
+Virginia Park Historic District	d	42.3751	-83.0806
+Walter P. and May Wolf Reuther House	d	42.7412	-83.1718
+Warren, Prentis Historic District	d	42.3549	-83.067
+Washington Boulevard Historic District	d	42.3335	-83.0512
+Waterford Village Historic District	d	42.7007	-83.4062
+Wayne State University Buildings	d	42.3549	-83.0674
+West Canfield Historic District	d	42.3507	-83.068
+West Canfield Historic District	d	42.351	-83.0675
+West Saint Clair Street Historic District	d	42.9205	-83.0478
+West Vernor, Junction Historic District	d	42.3177	-83.1018
+West Vernor, Lawndale Historic District	d	42.3093	-83.1325
+West Vernor, Springwells Historic District	d	42.3127	-83.1256
+William Edmund and Nina A. Downey Scripps Estate	d	42.7526	-83.28
+Willis, Selden Historic District	d	42.3496	-83.0645
+Woodbridge Neighborhood Historic District	d	42.3497	-83.0798
+Woodward East Historic District	d	42.3456	-83.0523
+Ypsilanti Historic District	d	42.2455	-83.6135
+Ypsilanti Historic District	d	42.2446	-83.6119
+Alanson Green Farm House	b	42.9042	-83.4853
+Albert Kahn House	b	42.3482	-83.0555
+Alexander Chapoton House	b	42.332	-83.0407
+Alexander Chene House	b	42.3391	-83.0213
+Alonzo W. Olds House	b	42.4579	-83.6969
+Alpha House	b	42.3483	-83.0538
+Andrews, Leggett House	b	42.5941	-83.4903
+Ann Arbor Central Fire Station	b	42.2818	-83.7344
+Ann Arbor Railway Station	b	42.6095	-83.9293
+Antietam Street, Grand Trunk Railroad	t	42.3454	-83.0346
+Apple Island Historic Archaeological Site	s	42.5902	-83.3722
+Architects Building	b	42.3467	-83.0618
+Arnold and Gertrude Goss House	b	42.2907	-83.6989
+Atlas Grange Hall	b	42.9682	-83.5537
+August Westphal Farmstead	b	42.5277	-83.8242
+B and C Grocery Building	b	42.4858	-83.144
+Bagley Memorial Fountain	o	42.3321	-83.0465
+Barlum Tower	b	42.3316	-83.0448
+Barn at 4277 Irish Road	b	42.9682	-83.5537
+Belcrest Hotel	b	42.3601	-83.0686
+Bell Road Bridge	t	42.4016	-83.9088
+Bell, Spalding House	b	42.2654	-83.7181
+Benjamin Bangs House	b	42.7891	-83.7046
+Benjamin and Mary Ann Bradford House	b	42.3353	-83.515
+Bernard Ginsburg House	b	42.3427	-83.0512
+Bessert-Ryan House	b	42.3911	-83.7236
+Bingham House	b	42.4978	-83.6999
+Bird/Boyd Farm House	b	42.8279	-83.8995
+Birwood Wall	t	42.445	-83.1664
+Botsford Inn	b	42.4441	-83.323
+Botsford, Graser House	b	42.4703	-83.3843
+Breitmeyer-Tobin Building	b	42.3351	-83.0458
+Brinkerhoff-Becker House	b	42.2475	-83.6208
+Brooks Farm	b	42.5608	-83.1911
+Brookside Cemetery	t	42.0114	-83.9533
+Caleb Everts House	b	42.726	-83.664
+Carlton D. Wall House	b	42.3712	-83.5116
+Cary Building	b	42.3355	-83.0469
+Casa del Rey Apartments	b	42.6326	-83.3108
+Cass Avenue Methodist Episcopal Church	b	42.3482	-83.063
+Cass Motor Sales	b	42.3546	-83.0699
+Caswell House	b	42.5778	-83.1508
+Cathedral Church of St. Paul Complex	b	42.3563	-83.0637
+Cathedral of the Most Blessed Sacrament	b	42.3885	-83.0848
+Central School	b	42.6379	-83.2883
+Central United Methodist Church	b	42.3375	-83.0508
+Central Woodward Christian Church	b	42.3817	-83.0805
+Century Building and Little Theatre	b	42.3377	-83.0464
+Chapel of St. Theresa, the Little Flower	b	42.3485	-83.0599
+Charles G., Sr. Curtiss House	b	42.3721	-83.4661
+Charles Guthard House	b	42.1687	-83.7779
+Charles Lang Freer House	b	42.3618	-83.0667
+Charles Torrey House	b	42.6161	-83.223
+Charles Trombly House	b	42.3315	-83.039
+Charles Trowbridge House	b	42.3338	-83.0326
+Chatsworth Apartments	b	42.3575	-83.071
+Checker Cab Taxi Garage and Office Building	b	42.3326	-83.0675
+Chestnut Street, Grand Trunk Railroad	t	42.3447	-83.0341
+Christ Church, Detroit	b	42.3325	-83.0348
+Church, Volney-Carlos B. Shotwell House	b	42.7891	-83.7071
+Clinton-Kalamazoo Canal	t	42.6548	-83.0526
+Col. Frank J. Hecker House	b	42.3616	-83.0669
+Col. J. Hinckley House	b	42.7878	-83.7029
+Commandant's Quarters	b	42.3065	-83.2439
+Convent St. Vincent DePaul Catholic Church and School	b	42.6323	-83.2871
+Coronado Apartments	b	42.3469	-83.0645
+Court House U.S. Post Office and Custom House	b	42.3304	-83.0497
+Crescent Brass and Pin Company Building	b	42.359	-83.082
+Croul-Palms House	b	42.3338	-83.0319
+Currier House	b	42.9208	-83.0419
+Dairy Cattle Building Michigan State Fair Riding Coliseum and Agricultural Building	b	42.4434	-83.1175
+David B. Colwell House	b	42.7879	-83.7046
+David Whitney House	b	42.3527	-83.062
+David and Elizabeth Bell Boldman House	b	42.2816	-83.4859
+Dearborn Country Club	b	42.3205	-83.2491
+Dearborn Inn and Colonial Homes	b	42.2969	-83.2282
+Delhi Bridge	t	42.3337	-83.8093
+Delta Upsilon Fraternity House	b	42.2724	-83.7321
+Derby Street, Grand Trunk Western Railroad Bridge	t	42.5541	-83.203
+Detroit Association of Women's Clubs Building	b	42.3624	-83.0623
+Detroit Club	b	42.3299	-83.0508
+Detroit Cornice and Slate Company Building	b	42.3346	-83.0405
+Detroit Edison Company Willis Avenue Station	b	42.3516	-83.062
+Detroit Masonic Temple	b	42.3418	-83.0602
+Detroit News Complex	b	42.3284	-83.0541
+Detroit Observatory	b	42.2819	-83.7316
+Detroit River Light Station	b	42.0008	-83.1411
+Detroit Savings Bank Southwest Branch	b	42.3088	-83.0977
+Detroit, Columbia Central Office Building	b	42.3496	-83.0606
+Detroit, Leland Hotel	b	42.3336	-83.0538
+Dixboro United Methodist Church	b	42.3135	-83.6558
+Dr. Benajah Ticknor House	b	42.2451	-83.7106
+Dr. Henry K. Foote House	b	42.585	-83.6018
+Dr. Samuel Catlin House	b	42.0044	-83.9423
+Duane Doty School	b	42.3886	-83.0921
+Dunbar Hospital	b	42.3618	-83.0587
+Durand High School	b	42.9156	-83.9865
+Eagle Theater	b	42.6373	-83.292
+East River Road, North Hickory Canal Bridge	t	42.0961	-83.1505
+Eddystone Hotel	b	42.3416	-83.0568
+Edmund Atkinson School	b	42.4311	-83.0541
+Edson, Moore and Company Building	b	42.3234	-83.0652
+Edwin S. George Building	b	42.3542	-83.0621
+Edwin Trump House	b	42.7879	-83.7012
+Eighth Precinct Police Station	b	42.3456	-83.0806
+El Tovar Apartments	b	42.3534	-83.0055
+Eli and Sidney Teeter Albertson House	b	42.7338	-83.1264
+Elijah Bull House	b	42.55	-83.2935
+Elisha Taylor House	b	42.3434	-83.0544
+Elmer R. Webster School	b	42.6362	-83.3161
+Elwood Bar	b	42.3379	-83.0513
+Engine House No. 11	b	42.3545	-83.0312
+Engine House No. 18	b	42.3631	-83.0223
+Ephraim and Emma Woodworth Truesdell House	b	42.2991	-83.4482
+Farwell Building	b	42.3334	-83.0499
+Federal Reserve Bank of Chicago Detroit Branch Building	b	42.3308	-83.0487
+Fenton Railroad Depot	b	42.7973	-83.7024
+Ferry Street, Thorofare Canal Bridge	t	42.138	-83.1562
+First Baptist Church of Detroit	b	42.3789	-83.0796
+First Baptist Church of Grand Blanc	b	42.9422	-83.6481
+First Congregational Church	b	42.3554	-83.0628
+First Congregational Church	b	42.2064	-83.1484
+First Federal Building	b	42.3318	-83.0475
+First Methodist Episcopal Church of Farmington	b	42.4622	-83.3736
+First National Bank Building	b	42.2801	-83.7482
+First Presbyterian Church	b	42.3442	-83.0552
+First Unitarian Church of Detroit	b	42.3438	-83.0552
+First United Methodist Church	b	42.4153	-83.1031
+Floyd R. Mechem House	b	42.272	-83.7313
+Ford Valve Plant	b	42.4322	-83.4778
+Ford, Bacon House	b	42.2073	-83.1481
+Fort Shelby Hotel	b	42.3289	-83.0538
+Fort Street Presbyterian Church	b	42.3275	-83.0571
+Fort Wayne, Commanding Officer's House	b	42.2978	-83.0965
+Frances Harper Inn	b	42.3728	-83.0699
+Francis Palms Building & State Theater	b	42.3378	-83.0518
+Francis Palms Building and State Theater	b	42.3378	-83.0518
+Frank D. Bloss and Sons Farm House	b	42.9275	-83.8455
+Frank J. Hecox House	b	42.6288	-83.987
+Franklin H. Walker House	b	42.3393	-83.0196
+Frederic M. Sibley Lumber Company Office Building	b	42.3532	-83.0135
+Frederick Stearns Building	b	42.3458	-83.0067
+Friend, Hack House	b	42.0847	-83.6709
+G. P. Sparks House	b	42.006	-83.9377
+GAR Building	b	42.3351	-83.0553
+Garden Bowl	b	42.3524	-83.0608
+Garden Court Apartments	b	42.3396	-83.0191
+General Motors Research Laboratory	b	42.3681	-83.0748
+George J. Kempf House	b	42.0013	-83.9425
+George Louk Farm	b	42.6282	-83.9769
+George P. MacNichol House	b	42.2075	-83.1487
+George R. Lutz House	b	42.165	-83.7814
+George W. Loomer House	b	42.3556	-83.0644
+George and Mary Pine Smith House	b	42.2797	-83.4768
+German Park Recreation Club	b	42.3579	-83.6771
+Germania Building Complex	b	42.2803	-83.7494
+Gethsemane Evangelical Lutheran Church	b	42.338	-83.11
+Gibraltar Road, Waterway Canal Bridge	t	42.0949	-83.1905
+Gilbert, Horace/Morgan and Enos Miller House	b	42.9566	-83.8316
+Gillespie Street, Clinton River Bridge	t	42.626	-83.2976
+Globe Tobacco Building	b	42.3331	-83.0426
+Gordon Hall	b	42.3404	-83.8987
+Grace Evangelical Lutheran Church	b	42.3977	-83.0922
+Grand Trunk Railway Station	b	42.9094	-83.9826
+Grand Trunk Western Railroad Birmingham Depot	b	42.5467	-83.1951
+Grande Ballroom	b	42.3649	-83.1285
+Graybar Electric Company Building	b	42.3523	-83.0625
+Great Lakes Manor	b	42.3626	-83.0611
+Greenfield Union School	b	42.4299	-83.1073
+Greenmead Farms	b	42.4382	-83.4512
+Gregor S. and Elizabeth B. Affleck House	b	42.5881	-83.2498
+Griggs Brothers, Rochester Elevator Company Grain Elevator	t	42.6815	-83.1437
+Grinnell Brothers Music House	b	42.6362	-83.2917
+Griswold Building	b	42.3331	-83.0489
+Groves Farm	b	42.3657	-83.7027
+H. Augustus and Agnes Cleveland O'Dell House, Inch House	b	42.588	-83.2449
+H.N. Jennings House	b	42.7878	-83.7019
+Hadley Flour and Feed Mill	b	42.9508	-83.4029
+Hamtramck Stadium	t	42.3903	-83.0504
+Harris Hall	b	42.2815	-83.7411
+Helen Newberry Nurses Home	b	42.3523	-83.0592
+Henry Bennett House	b	42.279	-83.7443
+Henry Ford Square House	b	42.3269	-83.3353
+Henry R. Watson House	b	42.1808	-83.7869
+Henry S. Frieze House	b	42.2728	-83.7279
+Henry W. Baker House	b	42.3721	-83.4673
+Herman Strasburg House	b	42.3598	-83.0692
+Highland Park General Hospital	b	42.3949	-83.105
+Highland Park Presbyterian Church	b	42.3968	-83.0917
+Highland United Methodist Church	b	42.6376	-83.6193
+Hillsdale and Indiana Railroad Detroit Saline Depot	b	42.1717	-83.7832
+Hilzinger Block	b	42.4897	-83.1446
+Hirst Hotel	b	42.7909	-83.6267
+Holly Union Depot	b	42.7891	-83.6241
+Hook and Ladder House No. 5, Detroit Fire Department Repair Shop	b	42.3512	-83.043
+Horatio N. Howard House	b	42.6474	-83.2946
+Hotel Stevenson	b	42.3473	-83.059
+House at 4305 South Linden Road	b	42.9644	-83.7712
+House at 7066 Lobdell Road	b	42.7913	-83.8077
+Hubbard, Kesby House	b	42.5637	-83.6355
+Hudson-Evans House	b	42.3386	-83.054
+Hull's Trace North Huron River Corduroy Segment	t	42.0469	-83.2127
+Hunter House	b	42.3454	-83.0674
+Huron River and Harbin Drive Jefferson Avenue Silver Creek Canal Bridges	t	42.0424	-83.2144
+Immaculata High School	b	42.4145	-83.1517
+Indian Lake Road Stone Arch Bridge	t	42.7974	-83.2463
+Isaac R. Middlesworth Farm House	b	42.8248	-83.8993
+Jacob Fishbeck Farmstead	b	42.5578	-83.8506
+Jacob Hoffstetter House	b	42.2801	-83.7451
+James A. Garfield School	b	42.3065	-83.1092
+James H. Murray House	b	42.8109	-83.8144
+James Litchfield House	b	42.339	-83.8817
+Jesse H. Buck Farm House	b	42.884	-83.7925
+John & Mary Elizabeth Booth Endicott House	b	42.5632	-83.2312
+John Grace School	b	42.4457	-83.3116
+John H. and Martha Durfee Galloway House	b	42.6094	-83.9264
+John Harvey House	b	42.3417	-83.0522
+John N. Bagley House	b	42.3409	-83.0173
+John W. Day House	b	42.9457	-83.1453
+John W. Hunter House	b	42.5468	-83.2194
+John and Emma Lacey Eberts House	b	42.2073	-83.152
+Jortin Forbes House	b	42.1682	-83.7825
+Joseph Annin House	b	42.1617	-83.7844
+Joseph Campau House	b	42.3398	-83.0186
+Joseph D. Yerkes House	b	42.4384	-83.4646
+Joseph E. Hall House	b	42.002	-83.9416
+Joshua G. and Nancy (Bly) Leland House	b	42.3654	-83.6858
+Judge Robert S. Wilson House	b	42.282	-83.7436
+Kellogg, Warden House	b	42.2851	-83.7481
+King, L. B. and Co. Building	b	42.3347	-83.0473
+Kingston Arms Apartments	b	42.3544	-83.0077
+Kinyon, Orrin, and Roxanne Fairman, House	b	42.3418	-83.5284
+Kittie C. McCoy House	b	42.5445	-83.5032
+Ladies' Literary Club Building	b	42.2445	-83.6142
+Lancaster and Waumbek Apartments	b	42.3654	-83.0652
+Lansing Artillery Michigan National Guard Armory	b	42.7163	-83.6996
+Lawyers Building	b	42.332	-83.0439
+League of Catholic Women Building	b	42.3479	-83.0613
+Lee Plaza Hotel	b	42.3594	-83.1016
+Lilley Road, Lower Rouge River	t	42.2796	-83.4565
+Lincoln Park Post Office	b	42.2502	-83.1787
+Linden Mill	b	42.8153	-83.7816
+Livingston County Courthouse	b	42.6072	-83.9281
+Louis Sturm House	b	42.1683	-83.7842
+Maccabees Building	b	42.3577	-83.0653
+Main Street Post Office	b	42.2829	-83.7481
+Majestic Theater	b	42.3517	-83.0605
+Malcolm X House	b	42.2775	-83.3129
+Manchester Apartments	b	42.3361	-83.027
+Mariners' Church	b	42.3295	-83.042
+Marwood Apartments	b	42.2232	-83.4032
+Marx House	b	42.2072	-83.1489
+McKinley Elementary School	b	42.196	-83.1584
+Melvyn Maxwell and Sara Stein Smith House	b	42.565	-83.2711
+Merchants Building	b	42.3348	-83.0457
+Methodist Episcopal Church Parsonage	b	42.28	-83.7446
+Metropolitan United Methodist Church	b	42.3747	-83.0756
+Michigan Bell and Western Electric Warehouse	b	42.4029	-83.1142
+Michigan Central Railroad Depot	b	42.2872	-83.7422
+Michigan Soldiers' and Sailors' Monument	o	42.3317	-83.0465
+Michigan Theater Building	b	42.2796	-83.7419
+Milford Rural Agricultural School	b	42.5939	-83.5977
+Miller, Walker House	b	42.1667	-83.7836
+Millwood Apartments	b	42.3692	-83.0717
+Milo Prentice Newberry House	b	42.6772	-83.1193
+Minoru & Teruko Yamasaki House	b	42.5871	-83.2265
+Moross House	b	42.3348	-83.0312
+Most Worshipful Prince Hall Grand Lodge of Michigan	b	42.3571	-83.0285
+Mulford T. Hunter House	b	42.3553	-83.0645
+Musgrove Evans House	b	42.0058	-83.9397
+Myrick-Palmer House	b	42.6366	-83.3009
+Nacirema Club	b	42.3497	-83.1162
+Nathan B. Devereaux Octagon House	b	42.4296	-83.6988
+Nathan Esek and Sarah Emergene Sutton House	b	42.3477	-83.6985
+Nellie Leland School	b	42.3411	-83.0374
+New Bethel Baptist Church	b	42.368	-83.1047
+Newberry Hall	b	42.2769	-83.7409
+Nickels Arcade	b	42.2783	-83.7412
+North Woodward Congregational Church	b	42.3798	-83.0802
+Northern Brewery	b	42.2925	-83.7347
+Oak Hill Cemetery	s	42.6431	-83.2859
+Oakwood Cemetery Mausoleum	b	42.1638	-83.7849
+Orchestra Hall	b	42.3488	-83.0592
+Orrin White House	b	42.2783	-83.7019
+Orsel and Minnie McGhee House	b	42.3554	-83.1195
+Orson Everitt House	b	42.4254	-83.4295
+Ortonville Mill	b	42.8521	-83.4457
+Parke Lane Road, Thorofare Canal Bridge	t	42.168	-83.1439
+Parke-Davis and Company Pharmaceutical Company Plant	b	42.3373	-83.0163
+Parker Mill Complex	b	42.274	-83.6685
+Parks, Rosa L. (McCauley) and Raymond, Flat	b	42.3642	-83.1097
+Pasadena Apartments	b	42.3366	-83.026
+Patterson, John, and Eliza Barr, House	b	42.3262	-83.5277
+Pease Auditorium	b	42.2465	-83.6216
+Penn Central Station	b	42.3285	-83.078
+Pennington, John-Ford, Henry, House	b	42.0661	-83.8678
+Perry McAdow House	b	42.3531	-83.0654
+Philetus W. Norris House	b	42.4252	-83.0386
+Phillip and Maria Hasselbach Dingledey House	b	42.3168	-83.4484
+Pittsburgh Plate Glass Company Detroit Warehouse	b	42.3629	-83.0799
+Ponchartrain Apartments	b	42.3341	-83.0319
+Pontchartrain Club-Town House Apartments	b	42.3292	-83.066
+Prentis Building and DeRoy Auditorium Complex	b	42.3577	-83.0687
+President's House, University Of Michigan	b	42.2753	-83.7386
+Professional Plaza Tower	b	42.3495	-83.0587
+Redford Theatre Building	b	42.4172	-83.2574
+Redford Township District No. 5 School	b	42.4246	-83.2973
+Remick, Jerome H., and Company, Building	b	42.3346	-83.0467
+Robert C. and Bettie J. (Sponseller) Metcalf House	b	42.269	-83.7087
+Robert M. and Matilda (Kitch) Grindley House	b	42.3475	-83.0606
+Robert Yerkes House	b	42.4382	-83.4762
+Rollin Sprague Building, Old Stone Store	b	42.6795	-83.1332
+Rowe House	b	42.6227	-83.6479
+Royal Aldrich House	b	42.4851	-83.3567
+Royal Palm Hotel	b	42.3384	-83.0544
+S. S. Kresge World Headquarters	b	42.3401	-83.0619
+Sacred Heart Roman Catholic Church, Convent and Rectory	b	42.351	-83.0462
+Sacred Heart Seminary	b	42.3749	-83.1112
+Saint Andrew's Memorial Episcopal Church	b	42.3556	-83.0732
+Saint Elizabeth's Church	b	42.0039	-83.9417
+Saint John’s Evangelical Lutheran Church, Parsonage, and Cemetery	b	42.3599	-83.7035
+Saint Mary of Redford Catholic Church	b	42.3972	-83.2057
+Saint Paul Manor Apartments	b	42.3537	-83.0057
+Saint Rita Apartments	b	42.226	-83.4052
+Saints Peter And Paul Church	b	42.3321	-83.0382
+Salem Methodist Episcopal Church and Salem Walker Cemetery	b	42.4108	-83.6236
+Saline First Presbyterian Church	b	42.1672	-83.7805
+Samuel D. Holcomb School	b	42.4214	-83.2525
+Samuel D. Van Duzer House	b	42.1651	-83.7799
+Samuel L. Smith House	b	42.3573	-83.0653
+Samuel W. Temple House	b	42.0071	-83.9466
+Sashabaw Presbyterian Church	b	42.7193	-83.3621
+Scarab Club	b	42.3599	-83.0627
+Second Baptist Church Of Detroit	b	42.335	-83.043
+Sheldon Inn	b	42.2754	-83.4745
+Shrine of the Black Madonna of the Pan African Orthodox Christian Church	b	42.363	-83.1021
+Sibley House	b	42.3359	-83.0355
+Sidney D. Miller Junior High and High School	b	42.35	-83.0313
+Somerset Apartments	b	42.3355	-83.0298
+South Pointe Drive, Frenchman's Creek Bridge	t	42.1025	-83.1723
+St. Albertus Roman Catholic Church	b	42.3601	-83.0419
+St. Bonaventure Monastery	b	42.3511	-83.0144
+St. Catherine of Siena Roman Catholic Parish Complex	b	42.3714	-83.0063
+St. James Episcopal Church	b	42.1622	-83.1425
+St. John's Episcopal Church	b	42.3399	-83.0524
+St. John's-St. Luke's Evangelical Church	b	42.3434	-83.0379
+St. Josaphat's Roman Catholic Church Complex	b	42.3567	-83.0528
+St. Joseph's Episcopal Church	b	42.3647	-83.069
+St. Joseph's Episcopal Church	b	42.3812	-83.0797
+St. Joseph's Roman Catholic Church	b	42.3454	-83.0356
+St. Stanislaus Bishop and Martyr Roman Catholic Parish Complex	b	42.372	-83.047
+St. Theresa of Avila Roman Catholic Parish Complex	b	42.3637	-83.1196
+Starkweather Religious Center	b	42.2466	-83.6242
+Starkweather School	b	42.3783	-83.4589
+State Savings Bank	b	42.3297	-83.0479
+Ste. Anne Roman Catholic Church Complex	b	42.3208	-83.0766
+Stone School	b	42.247	-83.7195
+Sts. Peter and Paul Academy	b	42.3483	-83.0603
+Stuber, Stone Building	b	42.3511	-83.064
+Sweetest Heart Of Mary Roman Catholic Church	b	42.3584	-83.0478
+Temple Baptist Church, King Solomon Baptist Church	b	42.3596	-83.093
+Temple Beth-El	b	42.3461	-83.0568
+Temple Beth-El	b	42.3806	-83.0809
+The Clay School	b	42.345	-83.0617
+The Harmonie Club	b	42.3363	-83.0467
+The Palms	b	42.3335	-83.0343
+The Players	b	42.3424	-83.014
+The Wardell	b	42.3606	-83.0661
+Third Precinct Police Station	b	42.3505	-83.0328
+Thomas A. Parker House	b	42.3332	-83.035
+Thomas Earl House	b	42.2844	-83.7486
+Thomas M. Cooley High School	b	42.4021	-83.1969
+Thomas S. Sprague House	b	42.3618	-83.0697
+Thomas W. and Margaret Taliaferro House	b	42.5762	-83.2311
+Thomas and Isabella Moore Clyde House	b	42.3058	-83.5351
+Thomas and Maria Blackman Bartlett House	b	42.3085	-83.5347
+Thompson Home	b	42.355	-83.0657
+Timothy and Lucretia Jones Warner Homestead	b	42.5479	-83.7141
+Tivadar and Dorothy Balogh House	b	42.3505	-83.5306
+Trinity Episcopal Church	b	42.3413	-83.0728
+Trinity Evangelical Lutheran Church Complex	b	42.3428	-83.0397
+Trinity United Methodist Church	b	42.4013	-83.0935
+Tuomy Hills Service Station	b	42.2597	-83.7121
+Tushiyah United Hebrew School, Scott Memorial Methodist Episcopal Church	b	42.3633	-83.0592
+US 12 Bridges	t	42.3266	-83.1607
+Union Block	b	42.1665	-83.7808
+Unitarian Universalist Church	b	42.2815	-83.7405
+United States Immigration Station	b	42.3437	-83.0088
+United States Post Office Plymouth Station	b	42.3716	-83.4698
+United States Postal Service Roosevelt Park Station	b	42.3269	-83.0783
+Vaughn’s Book Store	b	42.3819	-83.1259
+Verona Apartments	b	42.3611	-83.0692
+Vinton Building	b	42.3306	-83.0456
+WGPR-TV Studio	b	42.3402	-83.0169
+WJBK-TV Studios Building	b	42.3709	-83.078
+Walbri Hall	b	42.5888	-83.2235
+Wallace Block, Old Saline Village Hall	b	42.1662	-83.7807
+Waltz Road, Huron River Bridge	t	42.1611	-83.4028
+Warren Motor Car Company Building	b	42.3623	-83.0825
+Washington Octagon House	b	42.7184	-83.035
+Wayne County Courthouse	b	42.3323	-83.0427
+Weil and Company, Gabriel Richard Building	b	42.1953	-83.0305
+Weinmann Block	b	42.2806	-83.7463
+West Jefferson Avenue, Rouge River Bridge	t	42.2807	-83.1287
+West Side Dom Polski	b	42.3305	-83.1106
+Western House	b	42.5296	-83.7854
+Western Knitting Mills	b	42.6803	-83.1312
+William Anderson House	b	42.2547	-83.7249
+William B. and Mary Shuford Palmer House	b	42.2786	-83.7159
+William C. Boydell House	b	42.3536	-83.0647
+William E. Higginbotham Elementary School	b	42.4415	-83.1586
+William H. Davenport House	b	42.1699	-83.7753
+William H. Wells House	b	42.3411	-83.0167
+William Hayden House	b	42.0053	-83.8375
+William Henry and Lucinda McCaslin Farm House	b	42.8069	-83.855
+William K. and Nellie Sexton House	b	42.6019	-83.9356
+William Upton House	b	42.5914	-83.0116
+William and Elizabeth (Bodanzky) Muschenheim House	b	42.267	-83.7097
+Wilson Barn	b	42.3647	-83.3318
+Wilson Theatre	b	42.3372	-83.0461
+Wisner House	b	42.6483	-83.3048
+Women's City Club	b	42.3374	-83.0528
+Women's Clubs Building	b	42.362	-83.0652
+Woodbridge Neighborhood	b	42.3518	-83.0779
+Woodbridge Neighborhood Historic District	b	42.3436	-83.0757
+Woodward Ave. Presbyterian Church	b	42.378	-83.0794
+Wyandotte Odd Fellows Temple	b	42.2051	-83.149
+Ypsilanti Water Works Stand Pipe	t	42.2456	-83.6247
+Zalmon Church House	b	42.1673	-83.7819

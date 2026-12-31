@@ -1,0 +1,6 @@
+Farmington Historic Downtown Commercial District	d	36.7289	-108.2059
+Aztec Ruins Administration Building, Museum	b	36.8344	-108.0001
+Building at 202 Park Avenue	b	36.8213	-108.0002
+Engleman-Thomas Building	b	36.8208	-108.0027
+Florence and John R. Pond House	b	36.9896	-108.1871
+San Juan River Bridge at Shiprock	t	36.7808	-108.6927

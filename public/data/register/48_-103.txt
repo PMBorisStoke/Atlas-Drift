@@ -1,0 +1,9 @@
+Assyrian Muslim Cemetery	s	48.3056	-102.5059
+Burke County Courthouse	b	48.8009	-102.2486
+Burke County World War Memorial Hall	b	48.8995	-102.3929
+Great Northern Railway Underpass	t	48.3197	-102.3904
+Mountrail County Courthouse	b	48.3212	-102.3913
+Niels Nielsen Fourteen-Side Barn Farm	b	48.8318	-102.9596
+Our Savior's Scandinavian Lutheran Church	b	48.5617	-102.1292
+Portal State Bank	b	48.996	-102.5488
+William E. Metzger House	b	48.9973	-102.5535

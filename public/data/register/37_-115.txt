@@ -1,0 +1,7 @@
+1938 Lincoln County Courthouse	b	37.937	-114.451
+Brown's Hall-Thompson's Opera House	b	37.9301	-114.4513
+Caliente Railroad Depot	b	37.6125	-114.515
+Gem Theater	b	37.9301	-114.4511
+Lincoln County Courthouse	b	37.9317	-114.4527
+Pioche Firehouse	b	37.9302	-114.4517
+Smith Hotel, Cornelius Hotel	b	37.618	-114.5171

@@ -1,0 +1,52 @@
+Quincy Mining Company Historic District	D	47.1413	-88.5673
+Big Traverse Bay Historic District	d	47.1927	-88.2363
+Calumet Downtown Historic District	d	47.2478	-88.4538
+Calumet and Hecla Industrial District	d	47.2431	-88.4508
+Central Mine Historic District	d	47.4063	-88.2006
+Eagle River Historic District	d	47.4136	-88.2973
+East Hancock Neighborhood Historic District	d	47.1356	-88.5754
+Lake Linden Historic District	d	47.1929	-88.4091
+Laurium Historic District	d	47.2366	-88.4416
+Painesdale	d	47.0408	-88.671
+Quincy Mining Company Stamp Mills Historic District	d	47.1411	-88.4626
+Quincy Street Historic District	d	47.127	-88.5812
+Shelden Avenue Historic District	d	47.1225	-88.5673
+Calumet Fire Station	b	47.2477	-88.4537
+Calumet Theatre	b	47.2485	-88.4535
+Central Mine Methodist Church	b	47.4069	-88.2038
+Chassell School Complex	b	47.0313	-88.526
+Church of the Assumption	b	47.3892	-88.2763
+College Club House and Gymnasium	b	47.1199	-88.5496
+County Road C11, Pike River Bridge	t	47.0185	-88.5395
+Douglass House	b	47.1219	-88.5671
+Eagle Harbor Coast Guard Station Boathouse	b	47.4609	-88.1493
+Eagle Harbor Light Station	b	47.4599	-88.1593
+Eagle Harbor Schoolhouse	b	47.4566	-88.1628
+First Congregational Church	b	47.1886	-88.4109
+Hancock Central High School	b	47.1273	-88.5859
+Hancock Town Hall and Fire Hall	b	47.127	-88.5852
+Holy Redeemer Church	b	47.4565	-88.1652
+Houghton County Courthouse	b	47.1205	-88.5709
+Houghton County Traction Company Ahmeek Streetcar Station	b	47.2858	-88.4074
+Ishpeming Fire Tower	t	47.992	-88.9155
+Isle Royale Light Station	b	47.9414	-88.7669
+John J. Michels House	b	47.1194	-88.5572
+Joseph Bosch Building	b	47.1912	-88.4095
+Kaleva Temple	b	47.0701	-88.6429
+Keweenaw National Historical Park	s	47.1556	-88.5576
+Keweenaw Waterway Upper Entrance Light	t	47.2345	-88.6303
+Lake Linden Village Hall and Fire Station	b	47.1923	-88.4085
+Lieblein House	b	47.1268	-88.5888
+M 26, Cedar Creek Culvert	t	47.4554	-88.1501
+M26, Silver River Culvert	t	47.4629	-88.0724
+Old Main, Suomi College	b	47.1269	-88.5885
+Quincy Mine No. 2 Shaft Hoist House	b	47.1374	-88.5738
+Ransom B. Shelden House	b	47.1208	-88.5536
+Redridge Steel and Log Dams	t	47.1489	-88.7638
+Saint Ignatius Loyola Church	b	47.1204	-88.5649
+Sand Hills Light Station	b	47.3916	-88.3656
+Shelden-Dee Block	b	47.1223	-88.5668
+Smith, Dengler House	b	47.2647	-88.4253
+South Range Community Building	b	47.0697	-88.6434
+Thomas H. Hoatson House	b	47.2354	-88.4415
+Vivian, Jr., J., and Company Building	b	47.236	-88.4437

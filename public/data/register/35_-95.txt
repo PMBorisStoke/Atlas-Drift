@@ -1,0 +1,185 @@
+Fort Smith National Historic Site	D	35.389	-94.4314
+Murrell Home	B	35.8492	-94.9644
+Sequoyah's Cabin	B	35.5133	-94.6525
+Camp Chaffee Historic District	d	35.3128	-94.2982
+Camp Chaffee Tank Destroyer Battalion Historic District	d	35.3132	-94.3014
+Charleston Commercial Historic District	d	35.2989	-94.0365
+Devil's Den State Park Historic District	d	35.7842	-94.2559
+Fishback Neighborhood Historic District	d	35.3756	-94.4019
+Fitzgerald Historic District	d	35.3742	-94.4081
+Fort Smith's Belle Grove Historic District	d	35.3916	-94.421
+Hartford Commercial Historic District	d	35.0244	-94.3813
+Lecta May Sweet Historic District	d	35.3814	-94.4019
+North Mock Street Historic District	d	35.9762	-94.3179
+Prairie Grove Commercial Historic District	d	35.9755	-94.3167
+Ross Cemetery	d	35.8509	-94.9482
+Twin Bridges Historic District	d	35.8765	-94.4536
+Twyman Park	d	35.0389	-94.6299
+West Garrison Avenue Historic District	d	35.3877	-94.4241
+West Garrison Avenue Historic District	d	35.3888	-94.4276
+Winslow Commercial Historic District	d	35.7985	-94.1314
+A. R. Carroll Building	b	35.9089	-94.3968
+Adair County Courthouse	b	35.8143	-94.6289
+Alston, Bedwell House	b	35.9167	-94.9746
+American Baptist Home Mission House	b	35.919	-94.9752
+American Legion Hut	b	35.9133	-94.9678
+Arkansas 22, Old, Barling Segment	t	35.3421	-94.3204
+Arkoma School	b	35.355	-94.4335
+Atkinson-Williams Warehouse	b	35.3875	-94.4285
+Bean Cemetery	s	35.9489	-94.4171
+Bethlehem Cemetery	s	35.8683	-94.4592
+Birney Safety Streetcar No. 224	t	35.3858	-94.4299
+Blackburn House	b	35.9105	-94.3963
+Bob Burns House	b	35.4361	-94.3507
+Bonneville House	b	35.3894	-94.4209
+Borden House	b	35.9759	-94.303
+Bryan House	b	35.4382	-94.3527
+Bryant, Lasater House	b	35.5079	-94.0516
+Buffington Hotel	b	35.9935	-94.5683
+Butterfield Overland Mail Route Lee Creek Road Segment	t	35.6716	-94.3416
+Butterfield Overland Mail Route Lucian Wood Road Segment	t	35.5952	-94.3594
+Butterfield Overland Mail Route Segment	t	35.7489	-94.3354
+C. R. Breckinridge House	b	35.3858	-94.4132
+Cane Hill Battlefield	s	35.8732	-94.3812
+Canehill Cemetery	s	35.9139	-94.3991
+Canehill College Building	b	35.911	-94.3978
+Cedarville School Building	b	35.5723	-94.3667
+Cherokee Female Seminary	b	35.9204	-94.9702
+Cherokee National Jail	b	35.912	-94.9675
+Cherokee Supreme Court Building	b	35.9131	-94.9669
+Chester Masonic Lodge and Community Building	b	35.6809	-94.1764
+Choctaw Agency	s	35.2509	-94.5916
+Christ the King Church	b	35.3648	-94.4045
+Citizen's State Bank	b	35.5804	-94.8323
+Col. Jacob Yoes Building	b	35.6791	-94.1743
+Commercial Hotel	b	35.3902	-94.4292
+Comstock Slack Marshall Farm	b	35.5895	-94.4521
+Coop Creek Bridge	t	35.0577	-94.2363
+D. N. Edmiston House	b	35.9109	-94.3961
+Dodson Avenue Methodist Episcopal Church	b	35.372	-94.4127
+Dog Creek School	b	35.0806	-94.8653
+Dr. Charles Fox Brown House	b	35.433	-94.3503
+Dr. Irwin D. Loeser Log Cabin	b	35.9183	-94.9675
+Dr. Neil, Sr. Crow House	b	35.3579	-94.3843
+Drennen-Scott House	b	35.4362	-94.3549
+Dwight Mission	b	35.5476	-94.8527
+E. W. McClellan House	b	35.911	-94.3978
+Earle House	b	35.9052	-94.3962
+Echols Memorial Christian Church	b	35.3844	-94.4019
+Elmwood Cemetery	s	35.3274	-94.4115
+Evansville, Dutch Mills Road Bridge	t	35.8653	-94.4999
+Fairview Cemetery	s	35.4432	-94.3515
+Fairview Cemetery, Confederate Section	s	35.4419	-94.3497
+Ferguson-Calderara House	b	35.3836	-94.4169
+First Cherokee Female Seminary Site	s	35.8665	-94.9533
+First Evangelical Lutheran Church	b	35.3869	-94.4168
+First Presbyterian Church	b	35.4577	-94.7883
+Fort Smith Masonic Temple	b	35.386	-94.4185
+Fort Smith National Cemetery	s	35.3834	-94.4292
+Fort Smith US Post Office and Courthouse	b	35.3863	-94.427
+Franklin County Courthouse, Southern District	b	35.2965	-94.0367
+French-Parks House	b	35.9126	-94.9733
+Frog Bayou Bridge	t	35.6178	-94.1843
+Ft. Smith Confederate Monument	o	35.3874	-94.4281
+Golda's Mill	b	35.8595	-94.7649
+Greenwood Gymnasium	b	35.2208	-94.2553
+Greenwood Presbyterian Church	b	35.2176	-94.2585
+Hackett Creek Bridge	t	35.1933	-94.4145
+Harold Adams Office Building	b	35.3753	-94.4106
+Harrell Clarke Burson House	b	35.4481	-94.3542
+Hartford Water Tower	t	35.0252	-94.377
+Henry "Harry" Charles Pernot House	b	35.439	-94.3529
+Henry Pyeatte House	b	35.9182	-94.3945
+Highway B-29 Bridge	t	35.9968	-94.2983
+Hindman Hall Museum	b	35.9832	-94.2996
+Hines Round Barn	b	35.4488	-94.7883
+Horace Franklin Rogers House	b	35.3755	-94.4003
+Hotel Lowrey	b	35.0523	-94.6214
+Illinois Campground	s	35.8955	-94.9615
+Indian University of Tahlequah	b	35.9181	-94.9725
+James E. Reynolds House	b	35.1343	-94.5301
+James Sparks House	b	35.3856	-94.4155
+Jenson Tunnel	t	35.2192	-94.4432
+Jewish Cemetery	s	35.3756	-94.417
+John Edmiston House	b	35.9138	-94.3963
+John Tilley House	b	35.9929	-94.3858
+Jones Memorial Methodist Church	b	35.025	-94.3775
+Joseph Knoble Brewery	b	35.3926	-94.423
+Joseph M. Thompson House	b	35.9133	-94.9761
+Joseph Starr Dunham House	b	35.4332	-94.3519
+Judge Franklin Faulkner House	b	35.4612	-94.7754
+KCS Railway Depot	b	35.8139	-94.6259
+Karl Edward Bracht House	b	35.3847	-94.4167
+LeFlore County Courthouse	b	35.0541	-94.6245
+Lee Creek Bridge	t	35.4662	-94.3897
+Leonard M. Logan House	b	35.919	-94.974
+M.E. Franklin House	b	35.9176	-94.9706
+Maness Schoolhouse	b	35.2973	-94.335
+Maumelle Ordnance Works Locomotive #1	t	35.3865	-94.4313
+Methodist Manse	b	35.908	-94.397
+Milltown Bridge	t	35.1586	-94.1742
+Mineral Springs Community Building	b	35.927	-94.1353
+Moore House	b	35.9156	-94.4054
+Morrow Farmstead	b	35.8615	-94.4357
+Mount Olive United Methodist Church	b	35.437	-94.3552
+Mulberry Home Economics Building	b	35.4998	-94.0533
+Muxen Building	b	35.7609	-94.1166
+New Theatre	b	35.3854	-94.4218
+No. 12 School	b	35.7037	-94.2537
+Oak Cemetery	s	35.3698	-94.4017
+Old Huntington Jail	b	35.0837	-94.2613
+Old School Presbyterian Church	b	35.4364	-94.3545
+Old Sebastian County Jail	b	35.2121	-94.2545
+Old U.S. 64, Van Buren Segment	t	35.4465	-94.3267
+Old US 71, Greenland Segment	t	35.9849	-94.1739
+Old US 71, Jenny Lind Segment	t	35.2339	-94.3197
+Opera Block	b	35.9933	-94.5682
+Oscar Chambers House	b	35.3284	-94.3986
+Our Lady of the Ozarks Shrine	b	35.7614	-94.1166
+Overstreet House	b	35.3185	-94.7634
+Park Hill Mission Cemetery	s	35.8496	-94.966
+Poteau Community Building	b	35.0537	-94.6235
+Prairie Grove Airlight Outdoor Telephone Booth	b	35.9826	-94.31
+Prairie Grove Battlefield	s	35.9942	-94.3071
+Prairie Grove Battlefield	s	35.9869	-94.3033
+Prairie Grove Battlefield Park	s	35.9867	-94.3152
+Prairie Grove Cemetery Historic Section	s	35.9763	-94.3195
+Pyeatte Mill Site	s	35.8988	-94.402
+R.L. Leach Grocery Store	b	35.8763	-94.4913
+Robert Atlas Harper House	b	35.2161	-94.2564
+Robert Wanslow House	b	35.3662	-94.4018
+Rosamund	b	35.9183	-94.9707
+Saint Scholastica Convent	b	35.3715	-94.3843
+Sallisaw High School	b	35.4571	-94.7916
+Sebastian County Courthouse, Ft. Smith City Hall	b	35.3857	-94.4262
+Shady Point School	b	35.1324	-94.6601
+Singleton Family Cemetery	s	35.2964	-94.0782
+Skullyville County Jail	b	35.1738	-94.7179
+South Side Baptist Church	b	35.372	-94.4068
+Southern Mercantile Building	b	35.9755	-94.317
+Spirit of the American Doughboy Monument, Fort Smith	o	35.4255	-94.3757
+St. Louis San Francisco (Frisco) Railway Steam Locomotive #4003	t	35.3853	-94.4299
+State Highway 96 Bridge	t	35.219	-94.2214
+Summerfield School	b	35.162	-94.873
+Tahlequah Armory	b	35.9131	-94.9691
+Tahlequah Carnegie Library	b	35.9133	-94.973
+Tamaha Jail and Ferry Landing	b	35.401	-94.9787
+Terry House	b	35.0539	-94.629
+Tillman Shaw House	b	35.3789	-94.4133
+Trahern's Station	s	35.1195	-94.8038
+Tucker School	b	35.2989	-94.735
+United Hebrew Congregation Tilles Memorial Temple	b	35.3756	-94.3794
+United Presbyterian Church of Canehill	b	35.9101	-94.3964
+United States Air Force Locomotive #1246	t	35.3861	-94.4314
+Van Buren Confederate Monument	o	35.4339	-94.3555
+Van Buren Historic District	b	35.4355	-94.3536
+Van Buren Overpass	t	35.4325	-94.3553
+Van Buren Post Office	b	35.4357	-94.3498
+W. H. H. Clayton House	b	35.3918	-94.421
+Wilhauf House	b	35.4348	-94.358
+William Ayers House	b	35.399	-94.4131
+William J. Murphy House	b	35.3893	-94.4124
+William Welch House	b	35.908	-94.3962
+Williams School	b	35.1666	-94.55
+Wing School	b	35.6602	-94.402
+Zeb Edmiston House	b	35.9085	-94.3962

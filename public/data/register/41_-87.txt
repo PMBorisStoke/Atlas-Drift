@@ -1,0 +1,221 @@
+Tippecanoe Place	B	41.676	-86.2595
+Akron Historic District	d	41.0401	-86.0248
+Ames Family Homestead	d	41.6288	-86.8038
+Argos Downtown Historic District	d	41.2371	-86.2451
+Argos Northside Historic District,	d	41.24	-86.2468
+Battell Park Historic District	d	41.6658	-86.1864
+Bourbon Commercial Historic District	d	41.296	-86.116
+Bourbon Residential Historic District	d	41.3005	-86.1164
+Bremen Commercial Historic District	d	41.4471	-86.1472
+Bremen Residential Historic District	d	41.4479	-86.1528
+Buchanan Downtown Historic District	d	41.8283	-86.3605
+Buchanan North and West Neighborhoods Historic District	d	41.8277	-86.3637
+Chapin Park Historic District	d	41.6856	-86.256
+Clark Equipment Company Administrative Complex	d	41.8285	-86.3568
+Colonial Gardens Commercial Historic District	d	41.666	-86.2053
+Downtown LaPorte Historic District	d	41.6116	-86.7208
+Downtown Nappanee Historic District	d	41.4425	-86.0009
+East Shore Historic District	d	41.2058	-86.3926
+East Washington Street Historic District	d	41.6768	-86.24
+Edgewater Place Historic District	d	41.6698	-86.2406
+Elston Grove Historic District	d	41.7175	-86.8952
+Evergreen Hill	d	41.6312	-86.2671
+Ferry Street Historic District	d	41.8317	-86.252
+Forest Place Historic District	d	41.2205	-86.4169
+Franklin Street Commercial Historic District	d	41.7177	-86.9014
+Haskell and Barker Historic District	d	41.7135	-86.9017
+Haven Hubbard Home	d	41.7329	-86.4852
+Howard Park Historic District	d	41.6741	-86.2432
+Indiana and Michigan Avenues Historic District	d	41.6015	-86.7135
+Leeper Park	d	41.6865	-86.2512
+Muessel, Drewry's Brewery	d	41.6939	-86.2722
+New Carlisle Historic District	d	41.7066	-86.5097
+Niles Downtown Historic District	d	41.8304	-86.2569
+Ninth District Lighthouse Depot	d	41.9339	-86.4859
+Nissley Stahly Kuhns Farm	d	41.4443	-86.0172
+Normain Heights Historic District	d	41.6842	-86.1804
+Norris Farm, Maxinkuckee Orchard	d	41.2057	-86.3644
+North Liberty Commercial Historic District	d	41.5376	-86.4274
+North Liberty Park	d	41.5383	-86.43
+Oak Ridge Cemetery	d	41.8254	-86.3794
+Plymouth Downtown Historic District	d	41.3411	-86.3092
+Plymouth Northside Historic District	d	41.3494	-86.3104
+Plymouth Southside Historic District	d	41.3371	-86.3062
+Rochester Downtown Historic District	d	41.0676	-86.2161
+Singer Manufacturing, South Bend Lathe Co. Historic District	d	41.6826	-86.2458
+South Bend City Cemetery	d	41.6798	-86.2686
+South Berrien Center Union Church and Cemetery	d	41.9296	-86.272
+South Michigan Street Historic District	d	41.671	-86.2499
+St. Casimir Parish Historic District	d	41.6675	-86.2714
+St. Patrick's Farm	d	41.7602	-86.2678
+Sults-Quivey-Hartman Polygonal Barn and Farm	d	41.2509	-86.3381
+Taylor's Field Historic District	d	41.67	-86.2465
+University of Notre Dame: Main and South Quadrangles	d	41.7028	-86.2398
+Walkerton Historic District	d	41.4663	-86.4834
+Washington Park	d	41.7269	-86.8998
+West LaSalle Avenue Historic District	d	41.6813	-86.2581
+West Washington Historic District	d	41.6763	-86.2568
+All American Bank Building	b	41.6767	-86.2505
+Argos Izaak Walton League Historic District	b	41.2477	-86.1932
+Avery Road, Galien River Bridge	t	41.8742	-86.5549
+Baine Garrettson Bartholomew House	b	41.6972	-86.8943
+Barker House	b	41.688	-86.8828
+Bartlett Real Estate Office	b	41.6734	-86.9868
+Baugo Township Gymnasium	b	41.6355	-86.0244
+Beiger House	b	41.6612	-86.1778
+Berrien Springs Courthouse	b	41.9575	-86.3411
+Bert Leedy Round Barn	b	41.1078	-86.2407
+Berteling Building	b	41.6777	-86.2532
+Beverly Shores South Shore Railroad Station	b	41.6734	-86.9859
+Blackstone-State Theater	b	41.6745	-86.2499
+Bremen Water Tower	t	41.446	-86.1477
+Cathedral of St. James and Parish Hall	b	41.6768	-86.2536
+Cedar Lodge	b	41.5973	-86.7269
+Center Street Stone & Concrete Arch Bridge	t	41.4512	-86.1466
+Central High School & Boys Vocational School	b	41.6771	-86.2547
+Charles McCormick Building	b	41.6777	-86.2433
+Chauncey N. Lawton House	b	41.6738	-86.2548
+Chesapeake & Ohio 2-8-4 Steam Engine No. 2789	o	41.2208	-86.7757
+Chicago and Erie Railroad Tippecanoe River Bridge	t	41.1692	-86.5354
+Chief Menominee Memorial Site	b	41.2955	-86.362
+Children's Dispensary	b	41.6765	-86.2661
+Citizens Bank	b	41.6748	-86.2508
+Commercial Building	b	41.6777	-86.2531
+Criffield-Whiteley House	b	41.9828	-86.1173
+Culver Commercial Historic District	b	41.2167	-86.4236
+Dietrich-Bowen House	b	41.4487	-86.1461
+Dille, Probst House	b	41.6774	-86.2434
+Dodge House	b	41.6608	-86.1763
+Dr. George W. Thompson House	b	41.0536	-86.6062
+Dr. Robert and Amelia Frost House	b	41.6904	-86.8845
+East Laporte Street Footbridge	s	41.3403	-86.3043
+Eller-Hosford House	b	41.6614	-86.1705
+Ellis, Schindler House	b	41.6608	-86.1917
+Erwin House	b	41.2669	-86.1052
+Everel S. Smith House	b	41.5431	-86.8978
+Farmers Security Bank	b	41.6752	-86.252
+Federal Building	b	41.6726	-86.2512
+Fire House No. 3	b	41.6785	-86.2434
+Fire House No. 7	b	41.686	-86.2383
+First Congregational Church of Michigan City	b	41.7159	-86.9034
+First Methodist Episcopal Church of Pokagon	b	41.9121	-86.1739
+Former First Presbyterian Church	b	41.676	-86.2537
+Francis H. Morrison House	b	41.6065	-86.7166
+Fulton County Courthouse	b	41.0732	-86.2249
+Gaskill, Erwin Farm	b	41.2662	-86.1065
+George and Adele Jaworowski House	b	41.7586	-86.8307
+Hager House	b	41.6739	-86.2554
+Heminger Travel Lodge	b	41.3436	-86.2996
+Henry A. Chapin House	b	41.8293	-86.2534
+Hinkle, W. R., and Co.	b	41.6787	-86.2538
+Hoffman Hotel	b	41.6789	-86.2512
+Hoover, Timme House	b	41.7469	-86.8549
+Horatio Chapin House	b	41.6834	-86.2553
+I & M Building	b	41.6777	-86.2529
+I and M Electric Co. Buidling, Transformer House and Garage	b	41.6789	-86.245
+Imre and Maria Horner House	b	41.6925	-86.9796
+Independence Methodist Church	b	41.0669	-86.9496
+J. M. S. Building	b	41.6767	-86.2514
+Jacoby Church and Cemetery	b	41.3094	-86.262
+James A. Judie House	b	41.675	-86.2243
+James and Lavinia Forrester Farmstead	b	41.5925	-86.8112
+Jeremiah H. Service House	b	41.706	-86.5045
+John G. Kerr Company	b	41.678	-86.2514
+John H. Barker Mansion	b	41.715	-86.9024
+John Haimbaugh Round Barn	b	41.1127	-86.1864
+John W. Smith House	b	41.0663	-86.2194
+John and Cynthia Garwood Farmstead	b	41.613	-86.8086
+John and Isabel Burnham House	b	41.7506	-86.85
+Joseph D. Oliver House	b	41.6759	-86.2617
+Kamm and Schellinger Brewery	b	41.6626	-86.1904
+Kelley-Fredrickson House and Office Building	b	41.6788	-86.2536
+Klinghammer Hoham Weckerle House and Brewery Site	b	41.3373	-86.3287
+Knights of Columbus-Indiana Club	b	41.6747	-86.2542
+Knights of Pythias Lodge	b	41.6747	-86.253
+La Salle Street Bridge	t	41.6792	-86.2488
+LaSalle Annex	b	41.6795	-86.25
+LaSalle Hotel	b	41.679	-86.2504
+Lakeside Inn	b	41.8432	-86.6788
+Lakeville High School	b	41.5311	-86.2736
+Lewis and Sarah Boggs House	b	41.2768	-86.2424
+Long Beach School	b	41.7458	-86.8484
+Lowell E. and Paula G. Jackson House	b	41.7539	-86.8397
+Lowell Heights-Olivet African Methodist Episcopal Church	b	41.6848	-86.2383
+Lyman M. Brackett House	b	41.0653	-86.219
+Marion Ridgeway Polygonal Barn	b	41.5902	-86.7026
+Marquette School	b	41.7038	-86.2773
+Marshall County Court House	b	41.3438	-86.3112
+Marshall County Infirmary	b	41.3283	-86.2627
+Martin Hoban House	b	41.6782	-86.2417
+Martin Wenger Farmhouse	b	41.6615	-86.2409
+Maurice Egan House	b	41.691	-86.2383
+Merrifield-Cass House	b	41.6615	-86.1745
+Michigan Central Railroad Dowagiac Depot	b	41.9808	-86.1091
+Michigan City Breakwater Light	t	41.7283	-86.9137
+Michigan City East Pierhead Light Tower and Elevated Walk	t	41.7284	-86.91
+Michigan City Lighthouse	b	41.7227	-86.9058
+Michigan City Post Office	b	41.718	-86.9007
+Mishawaka Carnegie Library	b	41.6615	-86.1846
+Mishawaka Fire Station No. 4	b	41.6628	-86.1412
+Mishawaka Reservoir Caretaker's Residence	b	41.6386	-86.1844
+Morey House	b	41.676	-86.2546
+Morey-Lampert House	b	41.6761	-86.2544
+Nappanee West Park and Pavilion	b	41.4469	-86.0055
+Niles Railroad Depot	b	41.8373	-86.2521
+North Pumping Station	b	41.6861	-86.2502
+Northside Boulevard Riverwall	s	41.6693	-86.2395
+O'Brien Electric Priming Company	b	41.6777	-86.2777
+Old Berrien County Courthoue Complex	b	41.9482	-86.341
+Old Courthouse (Second St. Joseph County Courthouse)	b	41.6495	-86.25
+Old US Post Office	b	41.8296	-86.2671
+Paine Bank	b	41.8265	-86.2473
+Palace Theater	b	41.6783	-86.2505
+Palais Royale Building	b	41.6778	-86.2503
+Pinehurst Hall	b	41.6507	-86.7599
+Pinhook Methodist Church and Cemetery	b	41.5636	-86.8576
+Plymouth Fire Station	b	41.3415	-86.3104
+Polk Township District No. 2 School	b	41.4445	-86.4271
+Prill School	b	41.0764	-86.1136
+Pulaski County Courthouse	b	41.0509	-86.6038
+Pulaski County Home	b	41.0461	-86.6166
+Ramsay, Fox Round Barn and Farm	b	41.348	-86.4225
+Ring Lardner House	b	41.8276	-86.2547
+Samuel, Jr. Leeper House	b	41.689	-86.2509
+Scott, Rumley House	b	41.6126	-86.7135
+Second St. Joseph Hotel	b	41.678	-86.2512
+Smith's Chapel	b	41.7686	-86.1456
+Solomon Enclave	b	41.6995	-86.9621
+Sommerer House	b	41.6721	-86.2362
+Sons of Israel Synagogue	b	41.6733	-86.2558
+South Bend Brewing Association	b	41.6856	-86.2756
+South Bend Remedy Company	b	41.6789	-86.2528
+South Bend Remedy Company Building	b	41.678	-86.2686
+St. Adalbert Church Complex	b	41.6697	-86.284
+St. Joseph County Infirmary	b	41.7201	-86.2808
+St. Joseph School	b	41.6781	-86.2426
+St. Joseph’s Parish Square	b	41.6601	-86.2547
+Starke County Bridge No. 39	t	41.3002	-86.6236
+Starke County Courthouse	b	41.2988	-86.6226
+Stephenson Underwear Mill	b	41.6775	-86.2487
+Studebaker Clubhouse and Tree Sign	b	41.6694	-86.4905
+Summers-Longley House-Building	b	41.6776	-86.2539
+Swedish Evangelical Lutheran Carmel Chapel and Carmel Cemetery	b	41.6004	-86.822
+Tepicon Hall	b	41.1494	-86.5939
+Third St. Joseph County Courthouse	b	41.6758	-86.2523
+Thompson Road, Air Line Railroad Bridge	t	41.8932	-86.1947
+Tippecanoe Twp. District No. 3 Schoolhouse and Cemetery	b	41.2459	-86.0852
+Tower Building	b	41.6762	-86.2528
+Tryon Farm	b	41.7242	-86.8417
+Union Block	b	41.827	-86.3605
+Union Meat Market	b	41.7992	-86.6117
+Utter, Gerig Round Barn	b	41.0645	-86.0921
+Vurpillat's Opera House	b	41.0512	-86.6041
+W.N. Bergan J.C. Lauber Co. Building	b	41.679	-86.2443
+Walker Field Shelterhouse	b	41.6506	-86.2695
+Warren Featherbone Company Office Building	b	41.8013	-86.6106
+Water Street/Darden Road Bridge	t	41.7302	-86.2686
+Weller House	b	41.6074	-86.9512
+Wertz, Bestle Farm	b	41.7468	-86.3004
+William Orr House	b	41.61	-86.7781
+Wynkoop-Taylor-Swanson-Sharp Farmstead	b	41.6588	-86.7382
+Zinc Collar Pad Company Building	b	41.8248	-86.3616

@@ -1,0 +1,83 @@
+Alpine Institute	d	36.3931	-85.2183
+Burgess Falls Hydroelectric Station	d	36.0455	-85.6033
+Carverdale Farms	d	36.2717	-85.757
+Cowen Farmstead	d	36.2165	-85.7402
+Donoho Hotel Historic District	d	36.5298	-85.8412
+Forbus Historic District	d	36.5651	-85.0116
+Gainesboro Historic District	d	36.3554	-85.6581
+Gainesboro Residential Historic District	d	36.3566	-85.6584
+Glasgow Central Business District	d	36.9962	-85.9121
+Glasgow Central Business District	d	36.996	-85.9129
+Liberty Historic District	d	36.0058	-85.9654
+Marrowbone Historic District	d	36.8283	-85.5029
+Officer Farmstead	d	36.1896	-85.2736
+Ralph Bunche Historic District	d	36.9874	-85.9096
+Southwest Glagow Residential District	d	36.9918	-85.9202
+Southwest Glasgow Residential District	d	36.9933	-85.9184
+Standing Stone Rustic Park Historic District	d	36.4644	-85.4084
+Algood Methodist Church	b	36.1936	-85.4492
+American Legion Bohannon Post #4	b	36.3841	-85.3219
+Asa E. Young House	b	36.7972	-85.9283
+Barlow Baxter House	b	36.6536	-85.6283
+Belview School	b	36.6125	-85.9879
+Broad Street Church of Christ	b	36.1635	-85.5158
+Buffalo Valley School	b	36.1433	-85.7826
+Camp Nakanawa Wigwam	b	36.0634	-85.1959
+Carthage United Methodist Church	b	36.2552	-85.951
+Clark C. Fowler House	b	36.644	-85.4858
+Clay County Courthouse	b	36.5505	-85.506
+Cloyd Hotel	b	36.5293	-85.8389
+Coe House	b	36.7966	-85.3664
+Confederate Monument in Glasgow	o	36.9955	-85.9126
+Cookeville Railroad Depot	b	36.1643	-85.5084
+Cordell Hull Birthplace	b	36.5821	-85.1839
+Cordell Hull Bridge	t	36.2517	-85.9524
+Counts Hotel	b	36.5304	-85.8472
+Cullum Mansion	b	36.2554	-85.9476
+Davidson School	b	36.2785	-85.1044
+Davis-Hull House	b	36.2606	-85.9532
+First National Bank	b	36.9964	-85.9126
+First Presbyterian Church	b	36.1654	-85.5019
+First Presbyterian Church	b	36.9943	-85.9111
+Fort Blount-Williamsburg Site	s	36.3168	-85.75
+Fort Williams	s	36.9987	-85.9264
+Free Hills Rosenwald School	b	36.5636	-85.4896
+Galen Elementary School	b	36.577	-85.9621
+George W., Jr. Proffitt House	b	36.644	-85.4858
+Glasgow OMS #9	b	36.9804	-85.9353
+Gov. Albert H. Roberts Law Office	b	36.3833	-85.3224
+Harding Studio	b	36.1643	-85.5071
+Henderson Hall	b	36.1751	-85.5049
+Jackson County High School	b	36.3507	-85.6574
+James Baker House	b	36.8608	-85.3764
+Jesse Noland House	b	36.6488	-85.0976
+John Mayfield House	b	36.9851	-85.9815
+John's Place	b	36.1692	-85.5194
+Joseph Wooten House	b	36.8371	-85.7943
+Judge Killis Huddleston House	b	36.7384	-85.1355
+Landrum	b	36.8822	-85.9346
+Metcalfe County Jail	b	36.9808	-85.6112
+Metcalfe County Kentucky Courthouse	b	36.9792	-85.6114
+Morris Building	b	36.995	-85.9126
+Mount Vernon A.M.E. Church	b	36.6745	-85.7991
+Old Mulkey Meetinghouse	b	36.6777	-85.7076
+Overton County Courthouse	b	36.3828	-85.323
+Page, William House	b	36.9194	-85.9216
+Pickett County Courthouse	b	36.5697	-85.1287
+Ralph’s Donut Shop	b	36.1624	-85.5082
+Red Boiling Springs Bank	b	36.5343	-85.8502
+Russell Lodge No. 284	b	36.9843	-85.0633
+Site Bn-54	b	36.9145	-85.9214
+Smith County Courthouse	b	36.2515	-85.953
+Stockton, Ray House	b	36.9945	-85.6542
+T.B. Sutton General Store	b	36.2717	-85.7971
+The Arcade	b	36.1624	-85.5002
+The Bell House	b	36.998	-85.5158
+The Science Building	b	36.1745	-85.5047
+Third National Bank	b	36.9961	-85.9115
+Thomas P. Evans House	b	36.7023	-85.692
+U.S. Post Office/Board of Education Building	b	36.9955	-85.9137
+United States Post Office and Court House	b	36.163	-85.5058
+West End Church of Christ Silver Point	b	36.0907	-85.7404
+White Plains	b	36.1814	-85.4495
+Williams Fite Ligon House	b	36.2543	-85.9536

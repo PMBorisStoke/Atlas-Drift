@@ -1,0 +1,29 @@
+Durango-Silverton Narrow-Gauge Railroad	D	37.3812	-107.7438
+Old Bank of Telluride Building	B	37.938	-107.8085
+Shenandoah, Dives Mill	B	37.8289	-107.6275
+Silverton Historic District	D	37.8148	-107.6601
+East Third Avenue Historic Residential District	d	37.275	-107.8775
+Lost Trail Station	d	37.7696	-107.3632
+Main Avenue Historic District	d	37.2736	-107.8807
+Martin Mining Complex	d	37.8873	-107.5621
+Silverton Historic District	d	37.8224	-107.6365
+Tobasco Mine and Mill	d	37.9335	-107.5296
+Animas Canon Toll Road	t	37.5404	-107.8069
+Animas City School	b	37.1757	-107.5224
+Cascade Boy Scout Camp	b	37.6566	-107.7999
+Colorado Ute Power Plant	b	37.2789	-107.8803
+Debs School	b	37.4377	-107.1623
+Denver and Rio Grande Western Railroad Locomotive No. 315	t	37.2679	-107.8829
+Durango High School	b	37.2768	-107.8782
+Fort Peabody	s	37.9303	-107.7332
+Frisco-Bagley Mine and Tunnel	b	37.933	-107.5814
+Labo Del Rio Bridge	t	37.076	-107.4053
+Lewis Mill	b	37.8788	-107.7751
+Newman Block	b	37.2725	-107.8812
+Ochsner Hospital	b	37.2712	-107.8755
+Rio Grande Southern Railroad Trout Lake Water Tank	t	37.8231	-107.8796
+Rochester Hotel	b	37.2714	-107.8796
+Rose Lime Kiln	s	37.9732	-107.524
+Smiley Junior High School	b	37.2777	-107.8767
+Smuggler-Union Hydroelectric Power Plant	b	37.9191	-107.7695
+Valley View Leasing and Mining Company Mill	b	37.849	-107.8844

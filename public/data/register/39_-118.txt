@@ -1,0 +1,13 @@
+Austin Historic District	d	39.4949	-117.0743
+Austin Cemetery	s	39.501	-117.0855
+Austin City Hall	b	39.4925	-117.0716
+Austin Masonic and Odd Fellows Hall	b	39.4926	-117.0705
+Austin Methodist Church	b	39.492	-117.0692
+Cold Springs Station Site	s	39.3926	-117.8552
+Gridley Store	b	39.4896	-117.063
+Lander County Courthouse	b	39.4918	-117.0706
+Lander County High School	b	39.4936	-117.0802
+Nevada Central Turntable	s	39.4971	-117.0838
+St. Augustine's Catholic Church	b	39.4931	-117.0707
+St. George's Episcopal Church	b	39.4909	-117.0695
+Stokes Castle	s	39.4935	-117.08

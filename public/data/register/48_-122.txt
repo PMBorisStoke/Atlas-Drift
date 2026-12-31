@@ -1,0 +1,32 @@
+Darrington Ranger Station	d	48.2611	-121.6038
+Diablo Hydroelectric Power Plant	d	48.715	-121.1367
+Gorge Hydroelectric Power Plants	d	48.6908	-121.2192
+Lower Baker River Hydroelectric Power Plant	d	48.5478	-121.7412
+Nooksack Falls Hydroelectric Power Plant	d	48.909	-121.8265
+Skagit River and Newhalem Creek Hydroelectric Projects	d	48.6943	-121.1998
+Skagit River and Newhalem Creek Hydroelectric Projects	d	48.7078	-121.1575
+Austin Pass Warming Hut	b	48.8548	-121.6844
+Backus, Marblemount Ranger Station House No. 1009	b	48.5402	-121.4501
+Backus, Marblemount Ranger Station House No. 1010	b	48.541	-121.4487
+Baker River Bridge	t	48.541	-121.744
+Beaver Pass Shelter	b	48.872	-121.2503
+Black Warrior Mine	t	48.4798	-121.0255
+Copper Mountain Fire Lookout	b	48.909	-121.4626
+Desolation Peak Lookout	b	48.9115	-121.0163
+Devil's Corner Cliff Walk	s	48.691	-121.2242
+Fish and Game, Hozomeen Cabin	b	48.9854	-121.07
+Gilbert's Cabin	s	48.4885	-121.0901
+Glacier Ranger Station	b	48.8875	-121.9366
+Green Mountain Lookout	b	48.2916	-121.2388
+Hidden Lake Peak Lookout	t	48.4953	-121.2053
+Koma Kulshan Ranger Station	b	48.6615	-121.715
+Miners Ridge Lookout	t	48.2071	-121.0294
+Park Butte Lookout	t	48.7163	-121.8563
+Perry Creek Shelter	b	48.9211	-121.1571
+Sourdough Mountain Lookout	b	48.7427	-121.1094
+Suiattle Guard Station	b	48.262	-121.3185
+Swamp, Meadow Cabin East	b	48.5786	-121.0193
+Swamp, Meadow Cabin West	b	48.5786	-121.0193
+Three Fingers Lookout	t	48.17	-121.6876
+Verlot Ranger Station, Public Service Center	b	48.0936	-121.7806
+Winchester Mountain Lookout	t	48.9567	-121.6431

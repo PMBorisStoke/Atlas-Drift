@@ -1,0 +1,58 @@
+Fort David A. Russell	D	41.1535	-104.8586
+Quebec 01 Launch Control Facility	D	41.5428	-104.9035
+Swan Land and Cattle Company Headquarters	B	41.7538	-104.8172
+Union Pacific Railroad Depot	B	41.1318	-104.8145
+Wyoming State Capitol	B	41.1403	-104.8205
+Capitol North Historic District	d	41.1426	-104.8126
+Cheyenne South Side Historic District	d	41.1281	-104.8037
+Downtown Cheyenne Historic District	d	41.1347	-104.8171
+Downtown Cheyenne Historic District	d	41.133	-104.8159
+Downtown Cheyenne Historic District	d	41.1335	-104.8164
+Downtown Cheyenne Historic District	d	41.1322	-104.8158
+Dubois Block	d	41.1456	-104.8348
+Lakeview Historic District	d	41.1422	-104.8158
+Moore Haven Heights Historic District	d	41.1531	-104.8249
+Rainsford Historic District	d	41.1401	-104.8113
+Robert Grant Ranch	d	41.8487	-104.9487
+Union Pacific Roundhouse, Turntable and Machine Shop	d	41.13	-104.8145
+Atlas Theatre	b	41.1325	-104.8155
+Baxter Ranch Headquarters Buildings	b	41.1389	-104.8057
+Boeing/United Airlines Terminal Building, Hangar and Fountain	b	41.1538	-104.8209
+Castle on 19th Street	b	41.1413	-104.8016
+Charles L. Beatty House	b	41.1392	-104.82
+Cheyenne Flour Milling Company	b	41.1364	-104.8268
+Cheyenne High School	b	41.1448	-104.8197
+Cheyenne Veterans Administration Hospital Historic District	b	41.148	-104.7856
+Chugwater Soda Fountain	b	41.7569	-104.8216
+Churchill Public School	b	41.143	-104.8271
+City and County Building	b	41.1351	-104.8188
+Continental Oil Company	b	41.1325	-104.824
+Crook House	b	41.1388	-104.8144
+Deming School	b	41.1502	-104.8294
+Federal Office Building, Cheyenne	b	41.1368	-104.8197
+Ferdinand Lafrentz House	b	41.1375	-104.8154
+First United Methodist Church	b	41.1353	-104.8151
+Governor's Mansion	b	41.1369	-104.8153
+Hebard Public School	b	41.1256	-104.8002
+Henry State Aid Bridges	t	41.9972	-104.0478
+Johnson Public School	b	41.1448	-104.8197
+Keefe Row	b	41.1398	-104.8137
+Laramie County Milk Producers Cooperative Association	b	41.1368	-104.8257
+Lulu McCormick Junior High School	b	41.1369	-104.8174
+Mabel Fincher School	b	41.1428	-104.8073
+Masonic Temple	b	41.1351	-104.8173
+McCord, Brady Company	b	41.1308	-104.8185
+Moreton Frewen House	b	41.1415	-104.8133
+Mt. Sinai Synagogue	b	41.1409	-104.8239
+Nagle-Warren Mansion	b	41.135	-104.8129
+Park Addition School	b	41.1427	-104.8337
+Pine Bluffs High School	b	41.178	-104.0662
+St. Mark's Episcopal Church	b	41.1359	-104.8163
+St. Mary's Catholic Cathedral	b	41.1376	-104.818
+Storey Gymnasium	b	41.1452	-104.8186
+Texas Oil Company	b	41.1351	-104.8299
+United States Post Office and Court House	b	41.1374	-104.8192
+Van Tassell Carriage Barn	b	41.1379	-104.8037
+Whipple-Lacey House	b	41.1351	-104.8124
+William Sturgis House	b	41.1371	-104.8061
+Wyoming Fuel Company	b	41.1324	-104.8229

@@ -1,0 +1,4 @@
+Chatanika Gold Camp	b	65.1121	-147.48
+Discovery Claim on Pedro Creek	s	65.0087	-147.502
+F.E. Company Dredge No. 2	t	65.0421	-147.095
+F.E. Company Gold Dredge No. 5	t	65.0304	-147.5755

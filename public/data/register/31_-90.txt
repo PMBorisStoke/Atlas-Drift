@@ -1,0 +1,59 @@
+Beverly Drive-In Theatre	d	31.281	-89.2877
+Broad Street, Church Street Historic District	d	31.2517	-89.8254
+Columbia Country Club	d	31.2664	-89.8315
+Columbia North Residential Historic District	d	31.2591	-89.8297
+Downtown Columbia Historic District	d	31.2523	-89.8347
+Downtown Columbia Historic District	d	31.2533	-89.8353
+Hub City Historic District	d	31.3279	-89.2896
+Hub City Historic District	d	31.3293	-89.2911
+Keys Hill Historic District	d	31.2522	-89.8157
+Laurel Central Historic District	d	31.6992	-89.1308
+Mount Olive Historic District	d	31.7625	-89.6596
+Oak Park School Complex	d	31.673	-89.1391
+Oaks Historic District	d	31.3212	-89.301
+Parkhaven Historic District	d	31.3226	-89.3231
+Prentiss Normal and Industrial Institute Historic District	d	31.5912	-89.8571
+Southside Neighborhood Historic District	d	31.6823	-89.1322
+The University of Southern Mississippi Historic District	d	31.3271	-89.3331
+(old) Hattiesburg High School	b	31.3276	-89.2915
+1907 House	b	31.5929	-89.8591
+Amos Deason House	b	31.6095	-89.197
+Building 1071, Camp Shelby	b	31.2012	-89.222
+Building 6981, Camp Shelby	b	31.1884	-89.2192
+Bush House	b	31.7269	-89.9803
+Bynum-Anderson House	b	31.6016	-89.1829
+Carver Central High School	b	31.6471	-89.5646
+Covington County Courthouse	b	31.6437	-89.5566
+East Sixth Street USO Building	b	31.3359	-89.2929
+Eaton Elementary School	b	31.3253	-89.2808
+Evans House and Barn	b	31.7078	-89.0979
+Ford House	b	31.0125	-89.7865
+Jefferson Davis County Courthouse	b	31.6007	-89.8653
+John Fielding Holloway House	b	31.6453	-89.788
+Johnson Residence	b	31.337	-89.3005
+Jones County Courthouse and Confederate Monument at Ellisville	b	31.6042	-89.1952
+Lamar Elementary School	b	31.7073	-89.1299
+Mahned Bridge	t	31.2248	-89.0851
+Marion County Courthouse and Jail	b	31.2508	-89.835
+Meador Homestead	b	31.3612	-89.353
+New Orleans and Northeastern Railroad Depot	b	31.6924	-89.1277
+Newell Rogers House	b	31.6971	-89.1336
+Newsom-Lane House	b	31.7212	-89.9838
+Newsom-Smith House	b	31.7408	-89.9785
+Old Hattiesburg High School	b	31.3294	-89.2956
+Old Municipal Courtroon and Jail	b	31.4157	-89.5444
+Saenger Theatre	b	31.3258	-89.2905
+Simpson County Courthouse	b	31.9629	-89.8696
+Sims House	b	31.3218	-89.2865
+Stephen H. Wilkes House	b	31.4353	-89.7492
+Superintendent's Home at Columbia Training School	b	31.2658	-89.8007
+Tall Pines	b	31.2764	-89.2918
+Taylorsville Signal Office and Watkins General Store	b	31.8285	-89.4276
+Temple B'nai Israel	b	31.3197	-89.3085
+The Mendenhall Hotel and Revolving Tables Restaurant	b	31.9595	-89.87
+Thompson Lampton Bourne House	b	31.254	-89.8308
+U.S. District Courthouse	b	31.326	-89.2912
+U.S. Post Office	b	31.2544	-89.8357
+U.S. Post Office	b	31.0006	-89.4532
+U.S. Post Office	b	31.327	-89.2911
+William H. and Marian D. Mason House	b	31.7022	-89.1335

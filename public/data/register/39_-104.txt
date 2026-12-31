@@ -1,0 +1,6 @@
+Flagler Hospital	b	39.2933	-103.0795
+Hugo Municipal Pool	b	39.1335	-103.4658
+Limon Railroad Depot	b	39.2601	-103.6877
+Plum Bush Creek Bridge	t	39.7398	-103.5458
+Rock Island Snow Plow No. 95580	t	39.2606	-103.6858
+West Plum Bush Creek Bridge	t	39.7398	-103.6117

@@ -1,0 +1,3 @@
+Providence Townsite	d	34.9843	-115.5094
+Vulcan Mine Historic District	d	34.9443	-115.6004
+Goffs Schoolhouse	b	34.9201	-115.0557

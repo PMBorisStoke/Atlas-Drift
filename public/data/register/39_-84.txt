@@ -1,0 +1,214 @@
+Adena (Thomas Worthington House)	B	39.3567	-83.015
+Col. Charles Young House	B	39.6898	-83.891
+Serpent Mound	S	39.0253	-83.431
+Barretts Mills	d	39.2021	-83.3871
+Bushnell-Foos Historic District	d	39.9222	-83.7967
+Chillicothe Veterans Administration Hospital	d	39.3908	-83.018
+Dean Family Farm Historic District	d	39.6785	-83.8249
+Downtown Xenia Historic District	d	39.6834	-83.9302
+East High Street District	d	39.9217	-83.7965
+East Main Street Historic District	d	39.2012	-83.6087
+East Second Street District	d	39.6838	-83.9251
+East Second Street District	d	39.6846	-83.9253
+Fifth Avenue and North High Historic District	d	39.9873	-83.0052
+Fleming-Hoffman Farm	d	39.5686	-83.0058
+Gist Settlement Historic District	d	39.3139	-83.6516
+Green Lawn Cemetery	d	39.9368	-83.0269
+Greenfield Commercial Historic District	d	39.3514	-83.3836
+Grinnell Mill Historic District	d	39.7835	-83.8747
+Hillsboro Historic Business District	d	39.2027	-83.6121
+L. Hoster Brewing Company	d	39.9523	-83.0013
+London Commercial Business Historic District	d	39.8853	-83.447
+McDonald Farm	d	39.6416	-83.8797
+Mound City Group National Monument	d	39.3767	-83.0044
+Mount Sterling Historic District	d	39.7202	-83.2649
+Near Northside Historic District	d	39.9869	-83.0139
+North Market Historic District	d	39.9723	-83.0033
+Old North End Historic District	d	39.9849	-83.0022
+Old North End Historic District	d	39.9796	-83.0004
+Pansy Methodist Church and School Historic District	d	39.3488	-83.9446
+Perrysburg Historic District	d	39.7648	-83.5573
+Piketon Historic District	d	39.0698	-83.0123
+Short North Historic District	d	39.9766	-83.0033
+South Charleston Historic District	d	39.8255	-83.6338
+South Fountain Avenue Historic District	d	39.9159	-83.8115
+South South Street Historic District	d	39.4397	-83.8305
+Springfield Country Club	d	39.9567	-83.8118
+Springfield Downtown Historic District	d	39.9253	-83.81
+Third Avenue and North High Historic District	d	39.9834	-83.0046
+Underwood Farms Rural Historic District	d	39.5028	-83.9729
+Washington Cemetery Historic District	d	39.539	-83.4165
+Washington Court House Commercial Historic District	d	39.5364	-83.4389
+Waterstreet Historic District	d	39.6831	-83.9322
+Wilmington Commercial Historic District	d	39.4464	-83.8288
+Wittenberg University Historic District	d	39.935	-83.8112
+Yellow Springs Historic District	d	39.8045	-83.8907
+A. G. Grant Homestead	b	39.8802	-83.0852
+Administration Building-United States Industrial Reformatory	b	39.3711	-83.0023
+Alexander Conner House	b	39.6839	-83.9282
+American Insurance Union Citadel	b	39.9626	-83.0021
+Antioch College Fine Arts Building	b	39.7985	-83.8861
+Antioch Hall, North And South Halls	b	39.7999	-83.8879
+Arcade Hotel	b	39.9227	-83.81
+Ballard Road Covered Bridge	t	39.6782	-83.8151
+Bank Block Building	b	39.9828	-83.0454
+Bank Of Xenia	b	39.6839	-83.9288
+Barney Kelley House	b	39.5367	-83.436
+Bazore Mill	b	39.5512	-83.1086
+Bell Mansion	b	39.2028	-83.6152
+Bell's First Home	b	39.2028	-83.6152
+Bell's Opera House	b	39.2028	-83.6152
+Bell, C.S., Foundry and Showroom	b	39.2028	-83.6152
+Bellows Avenue School	b	39.9527	-83.0183
+Benjamin Whiteman House	b	39.796	-83.817
+Brewer Log House	b	39.851	-83.7645
+C. A. Reeser House	b	39.9142	-83.8353
+C. N. & I. Department Power House	b	39.7186	-83.8745
+Camp Chase Site	s	39.9438	-83.0759
+Campbell Mound	t	39.9901	-83.0807
+Carnegie Library (Old Wilberforce University Campus)	b	39.7176	-83.8819
+Cedarville Opera House	b	39.7419	-83.8068
+Central Building of the Columbus Young Men's Christian Association	b	39.965	-83.0025
+Central High School	b	39.96	-83.0071
+Central Ohio Lunatic Asylum	b	39.9528	-83.0455
+College Hall, Wilmington College	b	39.4449	-83.8183
+Columbia Building	b	39.9659	-83.0016
+Columbus Savings and Trust Building	b	39.9652	-83.0006
+Columbus Transfer Company Warehouse	b	39.9687	-83.0011
+Cowan Creek Circular Enclosure	s	39.3901	-83.9102
+Daniel Hertzler House	b	39.9094	-83.911
+Daniel Murphy Log House	b	39.2055	-83.9068
+David Crabill House	b	39.9608	-83.7476
+Dean Family Farm	b	39.6763	-83.8185
+Doan House	b	39.4445	-83.8124
+Dr. John Harris Dental School	b	39.2274	-83.2724
+Eager Inn	b	39.1424	-83.1958
+Edward Wren Company Building	b	39.921	-83.8089
+Edward, Jr. Smith Farm	b	39.5534	-83.4266
+Eli Harvey House	b	39.4435	-83.9603
+Emery Hall	b	39.7176	-83.8827
+Engine House No. 6	b	39.9607	-83.015
+Eubanks-Tytus House	b	39.1486	-83.3662
+Fayette County Courthouse	b	39.5364	-83.4398
+Felix A. Jacobs House	b	39.9946	-83.0006
+First United Methodist Church	b	39.8873	-83.4498
+Fort Hill State Park	s	39.1124	-83.4035
+Francis Bookwalter House	b	39.9173	-83.8109
+Frank Haines House	b	39.49	-83.6389
+Franklinton Apartments at Broad and Hawkes	b	39.959	-83.026
+Franklinton Apartments at State and May	b	39.9588	-83.0138
+Franklinton Post Office	b	39.9596	-83.0153
+Gaetz Music House	b	39.9627	-83.0027
+Gantz Homestead	b	39.8978	-83.0628
+Gen. William Henry Harrison Headquarters	b	39.9607	-83.0161
+George W. Harper Mausoleum and Harper Memorial Entrance	t	39.7542	-83.8123
+Green Lawn Abbey	b	39.9408	-83.0161
+Green Plain Monthly Meetinghouse	b	39.8099	-83.6911
+Henry Mace House	b	39.3923	-83.0123
+Highland County Courthouse	b	39.2026	-83.612
+Highland Egg and Poultry Company Building	b	39.2037	-83.6139
+Hirons-Brown House	b	39.0641	-83.8644
+Hollencamp House	b	39.6842	-83.9233
+Horsey-Barthelmas Farm	b	39.5552	-83.0088
+J.F. Miller House	b	39.9794	-83.061
+Jacob Light House	b	39.5315	-83.437
+Jaeger Machine Company Office Building	b	39.9655	-83.017
+Jamestown Opera House	b	39.659	-83.7345
+Jones-Cutler House	b	39.0486	-83.0531
+Judy Chapel	b	39.5399	-83.421
+Julian and Kokenge Company	b	39.9544	-83.001
+Kenton-Hunt Farm	b	39.9922	-83.8027
+Lagonda Club Building	b	39.9234	-83.8084
+Lagonda National Bank	b	39.9228	-83.8099
+Lanman-Ingram House	b	39.989	-83.0611
+Levi Anderson House	b	39.3608	-83.0756
+Lucas Sullivant Building	b	39.9609	-83.0197
+Lynchburg Covered Bridge	t	39.2451	-83.7944
+Madison County Courthouse	b	39.8867	-83.4491
+Main Building School	b	39.4434	-83.8343
+Main Street Buildings	b	39.9246	-83.8096
+Main Street Buildings	b	39.898	-83.8085
+Mark Road Bridge	t	39.487	-83.4729
+Marquart-Mercer Farm	b	39.8562	-83.8299
+Martinsville Road Covered Bridge	t	39.3299	-83.8349
+Masonic Temple	b	39.9232	-83.8133
+McCafferty Run Farmstead	b	39.3903	-83.0118
+Millen-Schmidt House	b	39.6872	-83.9317
+Morris Sharp House	b	39.5392	-83.4349
+Morrow-Overman-Fairley House	b	39.2063	-83.6103
+Mother Thompson House	b	39.2052	-83.6095
+Mount Orab Station	b	39.0293	-83.9191
+Municipal Building	b	39.9231	-83.8112
+Municipal Light Plant	b	39.965	-83.0183
+Myers Daily Market	b	39.9211	-83.8107
+Myers Hall	b	39.9348	-83.8139
+New Hayden Building	b	39.9625	-83.0002
+New Market Township Community House	b	39.1375	-83.6683
+Oak Hill	b	39.3263	-83.0243
+Odd Fellows' Home for Orphans, Indigent and Aged	b	39.9403	-83.8002
+Ohio Finance Building	b	39.9627	-83.0025
+Ohio Moline Plow Company Building	b	39.9693	-83.004
+Ohio State Arsenal	b	39.9554	-83.0031
+Old Enon Road Stone Arch Culvert	t	39.8696	-83.8793
+Old Ohio Union	b	39.9969	-83.0115
+Olive Branch High School	b	39.9132	-83.9937
+Orton Memorial Laboratory	b	39.9924	-83.0018
+Pataskala Presbyterian Church	b	39.9889	-83.0269
+Pataskala United Methodist Church	b	39.9881	-83.0263
+Pennsylvania House	b	39.9255	-83.8326
+Pickaway Settlements Battlesite	s	39.9086	-83.9189
+Pringle, Patric House	b	39.9212	-83.79
+Rankin Building	b	39.9637	-83.0013
+Rawlings, Brownell House	b	39.5415	-83.4413
+Red Brick Tavern	b	39.938	-83.4065
+Robert D. Lilley House	b	39.1995	-83.5953
+Robinson, Pavey House	b	39.5326	-83.4441
+Rombach Place	b	39.4466	-83.8256
+Saint Mary's Episcopal Church and Parish House	b	39.2045	-83.6105
+Samuel Henry Davis House	b	39.1833	-83.0989
+Samuel Landes House	b	39.836	-83.0131
+Samuel Lyle Log House	b	39.042	-83.629
+Samuel N. Patterson House	b	39.6898	-83.9322
+Samuel Smith House And Tannery	b	39.3527	-83.3791
+Schlee-Kemmler Building	b	39.9558	-83.0032
+Scioto Township District No. 2 Schoolhouse	b	39.796	-83.0938
+Shawnee Hotel	b	39.9246	-83.807
+Silk City Diner #4655	b	39.488	-83.6419
+South Salem Academy	b	39.3362	-83.3105
+South Salem Covered Bridge	t	39.3344	-83.3143
+South School	b	39.7988	-83.8958
+Springfield Metallic Casket Company	b	39.9247	-83.8119
+St. John's Evangelical Lutheran Church	b	39.9258	-83.8144
+St. Joseph Roman Catholic Church	b	39.9159	-83.7978
+St. Raphael Church	b	39.9229	-83.8064
+Swetland House	b	39.8894	-83.444
+Tawawa Chimney Corner	b	39.7195	-83.8859
+Tecumseh Building	b	39.9237	-83.811
+The Hamlet	b	39.9853	-83.0014
+The Lubal Manufacturing and Distributing Company	b	39.9535	-83.0099
+The Shack	b	39.6355	-83.2296
+Third Presbyterian Church	b	39.9329	-83.8056
+Thomas Manufacturing Company Warehouse	b	39.9202	-83.8084
+Thumann Log House	b	39.1913	-83.8974
+Toledo and Ohio Central Railroad Station	b	39.9606	-83.0107
+Travellers' Rest Inn	b	39.3522	-83.3784
+Trop Farm	b	39.1816	-83.6756
+United States Post Office and Courthouse	b	39.9639	-83.0054
+Ursuline Center	b	39.2098	-83.8874
+Valentine Wilson House	b	39.9431	-83.5058
+Vanmeter Stone House and Outbuildings	b	39.0442	-83.0296
+Warder Public Library	b	39.9228	-83.8072
+Washington School	b	39.5401	-83.4394
+West High School	b	39.9554	-83.0371
+Westcott House	b	39.9217	-83.7892
+Whitehall Farm	b	39.8139	-83.8838
+Whitelaw Reid House	b	39.7516	-83.8358
+Wickersham House	b	39.6563	-83.7335
+William Burnett House	b	39.5246	-83.4582
+William McCafferty Farmhouse	b	39.6591	-83.2699
+William Scott House	b	39.2126	-83.6182
+Williamson Mound State Memorial	s	39.745	-83.8268
+Woodlawn Farm	b	39.5764	-83.4751
+Wyandotte Building	b	39.9618	-83.0128
+Xenia Carnegie Library	b	39.6858	-83.9264
+York Lodge No. 563	b	39.9883	-83.0051

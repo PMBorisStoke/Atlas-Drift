@@ -1,0 +1,141 @@
+Robert and Augusta Brose Ranch	d	42.4444	-114.3032
+Shoshone Historic District	d	42.9363	-114.408
+Toana Freight Wagon Road Historic District	d	42.4006	-114.8748
+Twin Falls City Park Historic District	d	42.5591	-114.4667
+Twin Falls Downtown Historic District	d	42.5569	-114.4718
+Twin Falls Original Townsite Residential Historic District	d	42.5588	-114.4684
+Twin Falls Warehouse Historic District	d	42.5542	-114.4732
+A. G. Newman House	b	42.9318	-114.4053
+Achille Duquesne House	b	42.5714	-114.6145
+Allton Building	b	42.7244	-114.5169
+American Legion Hall	b	42.9344	-114.4079
+Archie Teater Studio	b	42.8795	-114.9161
+Archie Webster House	b	42.7219	-114.5314
+Arnold Stevens House	b	42.7254	-114.5875
+Art and Frieda Maxwell Barn	b	42.5903	-114.7109
+Arthur D. Silva Flume	t	42.9904	-114.4505
+Arthur D. Silva Ranch	b	42.9936	-114.4548
+Arthur D. Silva Water Tank	b	42.9952	-114.4547
+Ben Laughlin Water Tank House-Garage	b	42.6747	-114.3858
+Bert and Fay Havens House	b	42.605	-114.1336
+Bethune-Ayres House	b	42.6832	-114.3647
+Bickel School	b	42.552	-114.4622
+Buhl City Hall	b	42.5999	-114.7615
+Buhl IOOF Building	b	42.5989	-114.7605
+Burton Morse House	b	42.5626	-114.4621
+C. Harvey Smith House	b	42.5564	-114.4651
+Caldron Linn	s	42.498	-114.1637
+Canyonside School	b	42.6666	-114.5188
+Carl Blessing Outbuildings	b	42.7531	-114.5915
+Cedar Draw School	b	42.6221	-114.6685
+Charles Bower House	b	42.816	-114.5382
+Charles C. Vineyard House	b	42.5914	-114.3275
+Charles W. Dill House	b	42.9188	-114.3633
+Citizens State Bank	b	42.9426	-114.7132
+Clarence Keating House	b	42.7573	-114.4623
+Custer Slaughter House	b	42.9447	-114.4123
+D. H. Peck House	b	42.5597	-114.462
+Daniel A. Hunt House	b	42.8683	-114.2955
+Darrah House and Water Tank House	b	42.982	-114.3597
+Dau-Webbenhorst Barn	b	42.5778	-114.7403
+Denton J. Paul Water Tank	b	42.9087	-114.242
+Dick Callen House	b	42.6767	-114.518
+Don Tooley House	b	42.7765	-114.4759
+E. V. Cooke House	b	42.7551	-114.4719
+Edgar Johnson House	b	42.6806	-114.5083
+Edward M. Gregg Farm	b	42.6801	-114.5013
+Edward S. Spencer House and Garage and the Fred Nelson Barn	b	42.8241	-114.5035
+Falls City School House	b	42.6808	-114.4241
+Frank J. Brick House	b	42.7263	-114.5087
+G. H. Erdman House	b	42.7253	-114.6026
+Galo Arambarri Boarding House	b	42.9375	-114.4056
+George Epperson House	b	42.6699	-114.4639
+George Lawshe Well House	b	42.6663	-114.425
+George V. Doughty House and Garage	b	42.7826	-114.4787
+Gleason, F. C. House	b	42.7228	-114.516
+Gooding College Campus	b	42.9231	-114.7098
+Greenwood School	b	42.5767	-114.0502
+Greer and Jennie Quay House	b	42.7637	-114.5017
+Hagerman State Bank, Limited	b	42.8162	-114.8986
+Hazelton Presbyterian Church	b	42.595	-114.1355
+Henry Schick Barn	b	42.5794	-114.7124
+Hollister School	b	42.3567	-114.5928
+Hotel Buhl	b	42.599	-114.7605
+Huer Well House/Water Tank	b	42.767	-114.4446
+Hugh and Susie Goff House	b	42.8115	-114.4729
+Idaho Power Substation	b	42.5706	-114.471
+Ignacio Berriochoa Farm	b	42.9193	-114.3017
+J. O. Lee House	b	42.7291	-114.5138
+J. W. and Rachel Newman House and Bunkhouse	b	42.6645	-114.3254
+J.C. Penney Company Building	b	42.935	-114.4067
+J.O. Lee Honey House	b	42.7291	-114.514
+Jack Oughton House	b	42.9368	-114.4031
+Jacob B. Van Wagener Barn	b	42.6814	-114.4447
+Jacob B. Van Wagener Caretaker's House	b	42.6836	-114.4441
+James Alvis House	b	42.5922	-114.4563
+James Bothwell Water Tank House	b	42.7684	-114.5174
+James Henry and Ida Owen Mays House	b	42.6656	-114.6971
+Jay Van Hook Potato Cellar	b	42.6973	-114.5189
+Jerome City Pump House	b	42.7226	-114.5099
+Jerome Cooperative Creamery	b	42.7224	-114.5226
+Jerome County Courthouse	b	42.7266	-114.5179
+Jerome First Baptist Church	b	42.7255	-114.5146
+Jerome National Bank	b	42.7242	-114.5184
+Jessie Osborne House	b	42.7257	-114.6086
+John F. Schmerschall House	b	42.7241	-114.5157
+John Stickel House	b	42.7117	-114.5784
+Jose and Gertrude Anasola House	b	42.9368	-114.4039
+Joseph Mandl House	b	42.7311	-114.5087
+Julian T. Ricketts House	b	42.6807	-114.4216
+Kelly's Hotel	b	42.9446	-114.7125
+Kimberly High School	b	42.5332	-114.3661
+L. Fay Shepard House	b	42.5114	-114.1499
+Lincoln School	b	42.5617	-114.4752
+Lincoln Street Electric Streetlights	o	42.5642	-114.4614
+Lulu Graves Farm	b	42.7593	-114.5384
+Manuel Silva Barn	b	42.926	-114.3605
+Marion and Julia Kelley House	b	42.5919	-114.1331
+Merrit Fry Farm	b	42.6995	-114.6152
+Milner Dam and the Twin Falls Main Canal	t	42.5088	-114.0604
+Minidoka Internment National Monument	s	42.6783	-114.251
+Morris Roberts Store	b	42.8118	-114.8995
+Myers School	b	42.9578	-114.4899
+North Side Canal Company Slaughter House	b	42.7461	-114.5149
+O. J. Daniels House	b	42.6544	-114.5187
+Owsley Bridge	t	42.7643	-114.89
+Pleasant Valley School	b	42.4467	-114.3635
+Pleasant View School	b	42.52	-114.5591
+Priestly's Hydraulic Ram	t	42.7443	-114.2578
+Purdum Livery Stable	b	42.9358	-114.4055
+Ramona Theater	b	42.5986	-114.7595
+Robert McCollum House	b	42.5599	-114.4641
+Rogerson School	b	42.2165	-114.5958
+Rudolf Kunze Barn	b	42.5846	-114.7125
+S. A. Bate Barn and Chicken House	b	42.8847	-114.2548
+Salmon Falls Dam	t	42.2296	-114.7373
+Schubert Theatre	b	42.9415	-114.7129
+Shoshone Falls Power Plant Caretaker's House	b	42.5971	-114.4032
+Shoshone Historic District	b	42.9369	-114.4061
+Stricker Store and Farm	b	42.4595	-114.3216
+Sugarloaf School	b	42.6904	-114.3659
+T. P. Bowlby Barn	b	42.623	-114.7055
+Thomas J. Kehrer House	b	42.8164	-114.5291
+Thomas Olley House	b	42.941	-114.4065
+Thomas Vipham House	b	42.72	-114.5141
+Thomason Rice Barn	b	42.6944	-114.3842
+Thompson Mortuary Chapel	b	42.9377	-114.713
+Tom Barnes Barn	b	42.6646	-114.2969
+Trinity Episcopal Church	b	42.9383	-114.7136
+Twin Falls Bank and Trust Company Building	b	42.5556	-114.4699
+Twin Falls Canal Company Building	b	42.5559	-114.4722
+Twin Falls Milling and Elevator Company Warehouse	b	42.5519	-114.4729
+US Post Office, Buhl Main	b	42.5999	-114.7588
+Union School	b	42.5635	-114.5498
+W. H. Baugh House	b	42.9606	-114.311
+W. H. Murphy House	b	42.9313	-114.4093
+W. H. Silbaugh House	b	42.7237	-114.5929
+Walter Priebe House	b	42.5594	-114.4631
+West Point Grade School	b	42.7253	-114.7923
+William H. Cook Water Tank House	b	42.6666	-114.4079
+William T. and Clara H. Veazie House	s	42.675	-114.5768
+William Weigle House and Water Tank	b	42.76	-114.5968

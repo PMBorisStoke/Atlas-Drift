@@ -1,0 +1,246 @@
+George Eastman House	B	43.1532	-77.5801
+Susan B. Anthony House	B	43.1532	-77.6281
+Arvine Heights Historic District	d	43.1261	-77.6369
+Azalea-Highland Park Terrace Historic District	d	43.1277	-77.6058
+Brick Church Corners	d	43.2577	-77.306
+Bridge Square Historic District	d	43.1551	-77.6189
+Brockport West Side Historic District	d	43.2134	-77.94
+Brown's Race Historic District	d	43.1609	-77.6162
+Browncroft Historic District	d	43.1554	-77.5452
+Campbell-Whittlesey House	d	43.151	-77.6126
+Chili Mills Conservation Area	d	43.0831	-77.8204
+Chili-West Historic District	d	43.1474	-77.6444
+City Hall Historic District	d	43.1546	-77.6137
+Clarkson Corners Historic District	d	43.2332	-77.9276
+Colgate-Rochester (Crozer) Divinity School	d	43.132	-77.5986
+Crosman Terrace Historic District	d	43.1394	-77.5853
+East Avenue Historic District	d	43.1519	-77.5781
+East Main Street Commercial Historic District	d	43.0636	-77.2299
+East Main Street Historic District	d	43.158	-77.6028
+Ellwanger & Barry-Highland Park Historic District	d	43.1349	-77.6002
+Fernwood Park Historic District	d	43.1801	-77.5622
+Four Corners-Genesee Crossroads Historic District	d	43.1568	-77.6137
+Gregory Tract Historic District	d	43.1424	-77.6012
+Grove Place Historic District	d	43.16	-77.6007
+Hopkins Farm	d	43.0652	-77.5576
+Inglewood and Thurston Historic District	d	43.1408	-77.6523
+John and Chauncey White House	d	43.1793	-77.9845
+Koda-Vista Historic District	d	43.2033	-77.6677
+Leander McCord Houses Historic District	d	43.1964	-77.624
+Linden-South Historic District	d	43.141	-77.6085
+Madison Square, West Main Street Historic District	d	43.1539	-77.6271
+Main Street Historic District	d	43.2169	-77.9381
+Maplewood Historic District	d	43.1876	-77.6338
+Maplewood Historic District	d	43.1724	-77.6288
+Market Street Historic District	d	43.0646	-77.2296
+Mt. Hope-Highland Historic District	d	43.1372	-77.6131
+Oak Hill Country Club	d	43.1141	-77.5319
+Palmyra Village Historic District	d	43.0649	-77.2325
+Park Avenue Historic District	d	43.1457	-77.577
+Park Avenue and State Street Historic District	d	43.2129	-77.9365
+Penfield Road Historic District	d	43.131	-77.4703
+Pines of Perinton Apartments	d	43.1111	-77.4454
+Pittsford Village Historic District	d	43.0904	-77.5182
+Pittsford Village Historic District	d	43.0902	-77.5168
+Potter Historic District	d	43.097	-77.4465
+Pultneyville Historic District	d	43.2804	-77.1816
+Ramona Park Historic District	d	43.1972	-77.6515
+Rochester Street Historic District	d	43.0244	-77.7467
+Shantz Button Factory	d	43.1447	-77.5879
+Sibley-Elmdorf Historic District	d	43.1389	-77.6439
+South Wedge Historic District	d	43.146	-77.6052
+St. Paul-North Water Streets Historic District	d	43.1603	-77.611
+State Street Historic District	d	43.1576	-77.6151
+Tall Maples Miniature Golf Course	d	43.2285	-77.5468
+Teoronto Block Historic District	d	43.1617	-77.6193
+Third Ward Historic District	d	43.1508	-77.6159
+Wimbledon Road Historic District	d	43.2047	-77.6113
+1816 Farmington Quaker Meetinghouse	b	43.0293	-77.3207
+Adam Brown Block	b	43.1588	-77.5995
+Adams-Ryan House	b	43.1961	-77.8544
+Adolph Lomb House	b	43.0889	-77.5237
+Adsit Cobblestone Farmhouse	b	43.0143	-77.5845
+Alcoa Care-free Home	b	43.1275	-77.5471
+Ambrose S. Lapham House	b	43.0308	-77.2398
+Andrews Street Bridge	t	43.159	-77.6122
+Antoinette Louisa Brown Blackwell Childhood Home	b	43.0516	-77.5998
+Aquinas Institute	b	43.1879	-77.6405
+Austin R. Conant House	b	43.0999	-77.4468
+Bevier Memorial Building	b	43.1534	-77.6161
+Brick Presbyterian Church Complex	b	43.1577	-77.6166
+Brockport Cemetery	s	43.2106	-77.9338
+Brockport Central Rural High School	b	43.2095	-77.947
+Building at 216-222 South Avenue	b	43.152	-77.6068
+Building at 551, 555 North Goodman Street	b	43.164	-77.583
+Central Trust Bank Building	b	43.1569	-77.6115
+Chamber of Commerce	b	43.1578	-77.6098
+Charles Bullis House	b	43.0696	-77.3201
+Chase Cobblestone Farmhouse	b	43.257	-77.7541
+Chester Dewey School No. 14	b	43.1598	-77.5974
+Christ Church	b	43.1534	-77.5903
+Church of Saints Peter and Paul Complex	b	43.1539	-77.6322
+Cobblestone Railroad Pumphouse	t	43.0086	-77.4669
+Cole Cobblestone Farmhouse	b	43.0146	-77.496
+Congregation Ahavas Achim Anshi Austria	b	43.1772	-77.6072
+Court Exchange Building, National Casket Company	b	43.1525	-77.6107
+Court Street Bridge	t	43.1535	-77.6093
+Cox Building	b	43.1577	-77.6092
+Cox, Budlong House	b	43.0141	-77.7466
+Curtis, Crumb Farm	b	43.3087	-77.7813
+Daisy Flour Mill, Inc.	b	43.1463	-77.5121
+David Hagaman House	b	43.1307	-77.5955
+David McVean House	b	43.0281	-77.7604
+Dayton's Corners School	b	43.1822	-77.5026
+Delaware, Lackawanna & Western Railroad Station	b	43.0623	-77.1215
+Dipper Dredge No. 3	t	43.0646	-77.0192
+Donald Mann House	b	43.0024	-77.8043
+East High School	b	43.1597	-77.5917
+East Palmyra Presbyterian Church	b	43.084	-77.1474
+East Side Presbyterian Church	b	43.1655	-77.5694
+Eastman Dental Dispensary	b	43.1607	-77.5914
+Ebenezer Watts House	b	43.1536	-77.6137
+Edward Harrison House	b	43.2118	-77.9431
+Edwards Building	b	43.1574	-77.6089
+Ellwanger and Barry Building	b	43.1563	-77.6136
+Emmanuel Presbyterian Church	b	43.1387	-77.6294
+English Evangelical Church of the Reformation and Parish House	b	43.1591	-77.6031
+Erie Canal: Second Genesee Aqueduct	t	43.1547	-77.6096
+Ezra T. Phelps Farm Complex	b	43.1542	-77.1644
+Fairport Public Library	b	43.1004	-77.4442
+Federal Building	b	43.1571	-77.6148
+First Baptist Church	b	43.2139	-77.9395
+First Baptist Church of Fairport	b	43.1006	-77.442
+First Congregational Church of Fairport	b	43.0979	-77.44
+First Methodist Episcopal Church of Walworth	b	43.0089	-77.2683
+First National Bank of Rochester, Old Monroe County Savings Bank Building	b	43.1562	-77.6133
+First Presbyterian Church	b	43.153	-77.6153
+First Presbyterian Church	b	43.2146	-77.9371
+First Presbyterian Church of Ontario Center	b	43.2254	-77.3014
+First Unitarian Church	b	43.1409	-77.5563
+First Universalist Church	b	43.1539	-77.6044
+Florendin Feasel House	b	43.0615	-77.6291
+Franklin Hinchey House	b	43.1393	-77.6885
+G.W. Todd-Wilmot Castle Company Building	b	43.1506	-77.5691
+Gannett Building	b	43.1541	-77.6122
+Garbuttsville Cemetery	s	43.015	-77.7911
+Gates Hall and Pultneyville Public Square	b	43.28	-77.1866
+Genesee Lighthouse	b	43.2528	-77.6108
+George G. Mason House	b	43.2136	-77.4259
+German United Evangelical Church Complex	b	43.1608	-77.6092
+Grace Church	b	43.0228	-77.7516
+Granite Building	b	43.157	-77.6088
+Greece Memorial Hall	b	43.2095	-77.6951
+H. C. Cohen Company Building, Andrews Building	b	43.1598	-77.6093
+H. H. Warner Building	b	43.1583	-77.6092
+Harvey Whalen House	b	43.1416	-77.4456
+Henry DeLand House	b	43.0986	-77.4418
+Hervey Ely House	b	43.1516	-77.618
+Hickey-Freeman Company Building	b	43.1801	-77.6141
+Hipp, Kennedy House	b	43.1429	-77.476
+Holy Rosary Church Complex	b	43.1819	-77.641
+Horace and Grace Bush House	b	43.1425	-77.4765
+House at 235, 237 Reynolds Street	b	43.1433	-77.6263
+House at 288 Wimbledon Road	b	43.2049	-77.61
+Immaculate Conception Roman Catholic Church Complex	b	43.1466	-77.6176
+Immanuel Baptist Church	b	43.1468	-77.5742
+Isaac Shipley House	b	43.2683	-77.1839
+J. Hungerford Smith Company Factory	b	43.1612	-77.5824
+J. and E. Baker Cobblestone Farmstead	b	43.036	-77.3112
+Jackson, Perkins House	b	43.0441	-77.0992
+James H. and Sarah Johnson House	b	43.1409	-77.4891
+Jayne and Mason Bank Building	b	43.214	-77.4294
+Jewish Young Men's and Women's Association	b	43.1605	-77.6043
+Jonathan Child House & Brewster-Burke House Historic District	b	43.153	-77.6166
+Kirstein Building	b	43.1601	-77.6075
+Lake Street Historic District	b	43.0854	-77.9423
+Lake View Cemetery	s	43.1921	-77.9376
+Lawyers Cooperative Publishing Company Complex	b	43.1556	-77.6111
+Lehigh Valley Railroad Station	b	43.1531	-77.6079
+Leopold Street Shule	b	43.1649	-77.6042
+Little Theatre	b	43.156	-77.5974
+Lord Hildreth Hawley Farm	b	43.0942	-77.5131
+Main Street Bridge	t	43.1561	-77.6106
+Martin & Andrew Sperbeck House	b	43.0935	-77.4425
+Mendon Presbyterian Church	b	43.0001	-77.5067
+Michaels, Stern Building	b	43.1587	-77.6074
+Michelsen, George J. Furniture Factory	b	43.1825	-77.6194
+Minerva and Daniel DeLand House	b	43.1687	-77.5894
+Morgan, Manning House	b	43.2125	-77.9392
+Mount Hope Cemetery	s	43.1314	-77.6189
+Mud House	b	43.1421	-77.4596
+National Company Building	b	43.1566	-77.6079
+Naval Armory, Convention Hall	b	43.1523	-77.6049
+Nazareth House	b	43.1443	-77.6094
+North Star School District No. 11	b	43.3188	-77.8599
+Norton Village Historic District	b	43.1872	-77.5662
+O'Kane Market and O'Kane Building	b	43.143	-77.6263
+Oatka Cemetery	s	43.0153	-77.7674
+Old Stone Warehouse	b	43.1484	-77.6063
+Our Lady of Victory Roman Catholic Church	b	43.1591	-77.6089
+Our Mother of Sorrows Roman Catholic Church Complex	b	43.2528	-77.6588
+Phoenix Building	b	43.0906	-77.5153
+Polvino Building	b	43.1687	-77.5894
+Port Gibson United Methodist Church	b	43.037	-77.1562
+Powers Building	b	43.156	-77.6131
+Preston-Gaylord Cobblestone Farmhouse	b	43.2681	-77.0242
+Pulaski Library	b	43.1866	-77.5998
+Red Brick Church	b	43.1996	-77.0114
+Reed Manufacturing Company	b	43.0498	-77.093
+Reynolds Arcade	b	43.156	-77.6121
+Richardson's Tavern	b	43.062	-77.4769
+Riga Academy	b	43.0693	-77.8793
+Rochester City School #24	b	43.1363	-77.601
+Rochester Fire Department Headquarters and Shops	b	43.1609	-77.6043
+Rochester Savings Bank	b	43.1586	-77.6047
+Rundel Memorial Library	b	43.1538	-77.6181
+Saint Andrew's Episcopal Church	b	43.1456	-77.6079
+Saint Bernard's Seminary	b	43.2103	-77.6282
+Saint Mark's and Saint John's Episcopal Church	b	43.1681	-77.5623
+Samuel Rich House	b	43.1241	-77.4757
+Seneca Park East and West	s	43.2037	-77.6226
+Shingleside	b	43.263	-77.6152
+Sibley Triangle Building	b	43.1574	-77.6038
+Sibley's, Lindsay and Curr Building	b	43.1577	-77.6059
+Simeon Sage House	b	43.0131	-77.7585
+Soldiers' Memorial Tower	t	43.208	-77.9183
+Spencerport Methodist Church	b	43.1929	-77.8019
+Spring House	b	43.1091	-77.5462
+St. Joseph Roman Catholic Church and Rectory	b	43.1595	-77.6063
+St. Luke's Episcopal Church	b	43.213	-77.9385
+St. Mary's Roman Catholic Church and Rectory	b	43.1534	-77.6061
+Stephen Phelps House	b	43.1285	-77.3921
+Stewart Cobblestone Farmhouse	b	43.0327	-77.5562
+Stone-Tolan House	b	43.1397	-77.542
+Terminal Building	b	43.1539	-77.6139
+Third Methodist Episcopal Church of Sodus	b	43.2365	-77.0657
+Thomas L. Hulburt House	b	43.0932	-77.453
+Thomas Youngs House	b	43.0834	-77.5043
+Timothy Wallace House	b	43.1165	-77.5969
+Tinker Cobblestone Farmstead	b	43.0676	-77.574
+Todd Union	b	43.1282	-77.6318
+US Post Office, East Rochester	b	43.1136	-77.4883
+US Post Office, Newark	b	43.0438	-77.095
+Union Presbyterian Church	b	43.0217	-77.7515
+United Congregational Church of Irondequoit	b	43.2109	-77.5995
+University Club	b	43.1557	-77.5998
+Valentown Hall	b	43.0262	-77.4359
+Vanderbeck House	b	43.19	-77.6303
+Walker-Warren House	b	43.0413	-77.6611
+Walling Cobblestone Tavern	b	43.2217	-77.0119
+Wallington Cobblestone Schoolhouse District No. 8	b	43.2232	-77.0131
+Washington Street Rowhouses	b	43.1559	-77.6176
+Webster Baptist Church	b	43.2106	-77.4309
+Webster Grange No. 436	b	43.213	-77.4282
+Wheatland Baptist Cemetery	s	43.0259	-77.8467
+Whitcomb Cobblestone Farmhouse	b	43.0069	-77.5328
+Whiteside, Barnett and Co. Agricultural Works	b	43.2165	-77.9413
+Wilbur House	b	43.0944	-77.4415
+Wilder Building	b	43.1554	-77.612
+Wilkinson-Lent House	b	43.0474	-77.3849
+William A. Payne House	b	43.1815	-77.7331
+William C. Jayne House	b	43.2148	-77.4228
+William Covert Cobblestone Farmhouse	b	43.2303	-77.7312
+William Shirts House	b	43.0252	-77.8543
+Windom Hall	b	43.0198	-77.7501
+Wollensack Optical Company Building	b	43.181	-77.5989
+Zion Episcopal Church	b	43.0633	-77.2329

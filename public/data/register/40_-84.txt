@@ -1,0 +1,244 @@
+Warren G. Harding House	B	40.5866	-83.1217
+Camp Pittenger Historic District	d	40.9954	-83.2013
+Downtown Bellefontaine Historic District	d	40.3616	-83.7606
+Dublin High Street Historic District	d	40.0999	-83.1138
+East North Broadway Historic District	d	40.0325	-83.009
+Glen Echo Historic District	d	40.0174	-83.0001
+Historic Northwest District	d	40.3101	-83.0681
+Iuka Ravine Historic District	d	40.0055	-83.0006
+Kenton Courthouse Square Historic District	d	40.6479	-83.61
+Marion Downtown Historic District	d	40.5881	-83.1308
+Marysville Historic District	d	40.2363	-83.3682
+Mechanicsburg Commercial Historic District	d	40.0713	-83.5556
+Mount Victory Historic District	d	40.5341	-83.5202
+North Columbus Commercial Historic District	d	40.0157	-83.0116
+North Main-North Detroit Street Historic District	d	40.6536	-83.6082
+Oakdale Cemetery Historic District	d	40.2444	-83.3936
+Ohio Wesleyan University Fraternity Hill Historic District	d	40.2966	-83.0774
+Old Beechwold Historic District	d	40.0608	-83.0242
+Rush Creek Village Historic District	d	40.0871	-83.0102
+Sandusky Street Historic District	d	40.3	-83.0675
+Scioto Street Historic District	d	40.1084	-83.7468
+South Sandusky Avenue Historic District	d	40.8221	-83.2811
+Sturges Library Elliott Hall And Merrick Hall	d	40.2962	-83.0661
+Upper Arlington Historic District	d	40.0011	-83.0675
+Urbana Country Club	d	40.1067	-83.6613
+Urbana Monument Square Historic District	d	40.1093	-83.7524
+Warren Tavern Complex	d	40.3006	-83.1302
+Worthington Historic District	d	40.09	-83.0193
+A.B. Graham House	b	40.0301	-83.0108
+Abram S. Piatt House and Piatt, Donn S., House	b	40.2537	-83.724
+Ada Pennsylvania Station and Railroad Park	b	40.7705	-83.8222
+Alexander Davis Cabin	b	40.078	-83.1128
+Alexander Davis House	b	40.078	-83.1132
+Anson Davis House	b	40.0652	-83.125
+Anson Davis Springhouse	b	40.0652	-83.125
+Armstrong Farm	b	40.8005	-83.2705
+Artz House	b	40.1009	-83.1132
+Asher Brand Residence	b	40.1183	-83.1323
+Aurora Buttles House	b	40.0911	-83.0175
+Austin Hall	b	40.3016	-83.077
+Austin McDowell House	b	40.0864	-83.1154
+Barr House	b	40.0733	-83.5527
+Benjamin Sells Barn #1	b	40.0682	-83.1155
+Benjamin Sells Barn #2	b	40.0682	-83.1155
+Benjamin Sells House	b	40.0682	-83.1155
+Benjamin Sells Wash House	b	40.0682	-83.1155
+Brelsford-Seese House	b	40.097	-83.1121
+Bretz Farm	b	40.6782	-83.1549
+Bridenbaugh District No. 3 Schoolhouse	b	40.975	-83.9768
+Buttles, Johnson House	b	40.0937	-83.0172
+C. Leppert Barn	b	40.0911	-83.1287
+C. Leppert Cabin	b	40.0909	-83.1283
+C. Leppert Farm	b	40.0909	-83.1283
+Capt. J. S. Skeele House	b	40.0884	-83.0156
+Carl H. Shier Barn	b	40.094	-83.1832
+Carl H. Shier Chicken House	b	40.094	-83.1832
+Carl H. Shier House	b	40.094	-83.1832
+Chapman-Hutchinson House	b	40.099	-83.1125
+Charles Mitchell House	b	40.1093	-83.114
+Church Of Our Savior	b	40.071	-83.5424
+Cleveland, Columbus, Cincinnati & Indianapolis Railroad Depot	b	40.3005	-83.0585
+Col. Crawford Burn Site Monument	o	40.923	-83.3344
+Crist Tavern Annex, Millworkers Boarding House	b	40.2557	-83.0642
+David Marshall House	b	40.0975	-83.1168
+David Sells Barn	b	40.0682	-83.1155
+Delaware County Courthouse	b	40.3018	-83.0682
+Delaware County Jail and Sheriff's Residence	b	40.3018	-83.069
+Delaware Post Office	b	40.2949	-83.0683
+Delaware Public Library	b	40.3023	-83.0655
+Demand-Gest House	b	40.0729	-83.5573
+Demas Adams House	b	40.0887	-83.0187
+Doctor Longenecker Office Building	b	40.0865	-83.0183
+Dr. Adam Mosgrove House	b	40.1082	-83.7539
+Dr. Clark House	b	40.0723	-83.5568
+Dr. David W. Henderson House	b	40.2364	-83.3636
+Dr. Eli Pinney House	b	40.0973	-83.1122
+Dr. James Merryman House	b	40.0335	-83.1565
+Dr. McKitrick House	b	40.0998	-83.1137
+Dr. McKitrick Office	b	40.1	-83.1133
+Dr. Ninchelser House	b	40.0738	-83.5568
+Dublin Cemetery Vaults	b	40.0976	-83.1168
+Dublin Christian Church	b	40.099	-83.116
+Dublin Christian Church	b	40.1001	-83.1139
+Dublin Veterinary Clinic	b	40.0997	-83.1146
+E. Boles Cottage	b	40.0598	-83.1469
+Edward E. Neff House	b	40.3028	-83.0691
+Edwards Gymnasium/Pfieffer Natatorium	b	40.2947	-83.0675
+Eleanor A. Gelpi House	b	40.1127	-83.0988
+Eliud Sells House	b	40.0981	-83.1006
+Elmwood Place	b	40.1196	-83.4842
+F. Riley House	b	40.0959	-83.1127
+Farmers National Bank	b	40.1076	-83.2674
+Felkner, Anderson House	b	40.2839	-83.2388
+First Concrete Street In U.S.	t	40.3608	-83.7592
+Fletcher Coffman House	b	40.1041	-83.1339
+Forrest Meeker House and Farm	b	40.259	-83.0644
+Frantz House	b	40.0955	-83.1245
+Frederick G. Kilgour House	b	40.0198	-83.05
+Frieda Whitmer House	b	40.0793	-83.1975
+Gardner House	b	40.0912	-83.0203
+George Bieber House and Farm	b	40.2659	-83.0648
+George W. King Mansion, Etowah	b	40.5851	-83.1204
+Gilbert House	b	40.0888	-83.0154
+Gilbert, Wilcox House	b	40.0887	-83.0112
+Gilcrist House	b	40.2085	-83.3147
+Gooding House and Tavern	b	40.1816	-83.0245
+Greenwood Farm	b	40.3118	-83.0614
+Hamer's General Store	b	40.0701	-83.5534
+Hardin County Courthouse	b	40.6474	-83.6089
+Harding Tomb	t	40.5731	-83.1228
+Harmon Building-Ohio Reformatory for Women	b	40.2221	-83.3945
+Harvey One-Room School	b	40.7468	-83.0587
+Henry Burnham House	b	40.075	-83.559
+Henry Karrer House	b	40.0995	-83.1123
+Henry Van Deman House	b	40.3087	-83.0748
+High House	b	40.3308	-83.0623
+Hilliard Methodist Episcopal Church	b	40.0347	-83.1583
+Horace Wright House	b	40.0883	-83.0134
+Hotel Central	b	40.0869	-83.0183
+Hotel Harding	b	40.5883	-83.133
+Indian Mill	b	40.8634	-83.2543
+Indian Run Cemetery Stone Walls	t	40.1021	-83.1152
+J. L. Hamilton Residence	b	40.0982	-83.189
+J.G. Butler House	b	40.1529	-83.1154
+Jacob Wilcox Farm	b	40.0749	-83.1949
+James Davis Barn	b	40.0829	-83.1153
+James Davis Farm	b	40.0834	-83.1153
+James Richey Farmhouse	b	40.2998	-83.1651
+James Wilcox House	b	40.0752	-83.1974
+John Baker Tavern	b	40.3796	-83.1495
+John Detwiller Tavern and Farmstead	b	40.3667	-83.1884
+John Dun Homestead	b	40.1385	-83.1267
+John Q. A. Ward House	b	40.1032	-83.7338
+John Snow House	b	40.0866	-83.0191
+Jonathan Park House	b	40.0884	-83.0153
+Karrer Barn	b	40.0949	-83.1137
+Kenton Public Library	b	40.6485	-83.6095
+Kilbourn Commercial Building	b	40.0877	-83.0182
+Kimball House	b	40.0737	-83.5582
+Kiser Mansion	b	40.1278	-83.9574
+Lewis Noble House	b	40.0846	-83.0191
+Limestone Vale	b	40.2478	-83.0604
+Logan County Courthouse	b	40.3607	-83.7591
+Louis Rings Barn #1	b	40.0938	-83.1706
+Louis Rings Barn #2	b	40.0938	-83.1706
+Louis Rings Residence	b	40.0941	-83.17
+Lowler's Tavern	b	40.0723	-83.5568
+Lucy Hart House	b	40.0914	-83.0197
+Magruder Building	b	40.0714	-83.5551
+Maj. John C. Baker House	b	40.0753	-83.5597
+Marion Catholic School	b	40.5777	-83.1048
+Marion Cemetery Receiving Vault	t	40.5761	-83.1222
+Marion County Courthouse	b	40.5935	-83.1402
+Marion County Telephone Company Building	b	40.5867	-83.1291
+Marion Township Sub-District #8 School	b	40.6353	-83.1273
+Marion Women's Club Home	b	40.5883	-83.1013
+Mark Russell House	b	40.08	-83.019
+Martin Marmon House	b	40.328	-83.6666
+Martin and Louise Grieve House	b	40.0864	-83.1145
+Marysville Light and Water Company Plant	b	40.2407	-83.3669
+Masonic Temple	b	40.0727	-83.5563
+Mattoon, Woodrow House	b	40.0929	-83.0154
+McColly Covered Bridge	t	40.401	-83.9242
+McCracken-Sells House	b	40.0356	-83.1031
+Mechanicsburg Baptist Church	b	40.0712	-83.5577
+Mill Worker House No. 1	b	40.2588	-83.0631
+Mill Worker House No. 3	b	40.2607	-83.0628
+Mill Worker House No. 4	b	40.261	-83.0628
+Mill Worker House No. 5	b	40.2611	-83.0628
+Monitor House	b	40.1294	-83.9672
+Mt. Tabor Church Building, Cemetery and Hitching Lot	b	40.229	-83.6939
+Myer House	b	40.0801	-83.1559
+New England Lodge	b	40.0863	-83.0178
+Niles Car & Manufacturing Company Electric Railway Interurban Combine No. 21	t	40.0902	-83.002
+Norman Dewey Perry House	b	40.2628	-83.0628
+North High School	b	40.0183	-83.0084
+North Ward District School	b	40.1152	-83.7567
+Norvall Hunter Farm	b	40.068	-83.5531
+Nutwood Place	b	40.1269	-83.753
+O'Shaughnessy Dam and Bridge	t	40.1538	-83.1371
+Odd Fellows Hall	b	40.0348	-83.1587
+Ohio Stadium	b	40.011	-83.02
+Ohio Wesleyan University Student Observatory	b	40.2988	-83.0763
+Old US Post Office	b	40.5871	-83.1271
+Open Air School	b	40.0145	-83.0141
+Palace Theater	b	40.5888	-83.1379
+Parker Covered Bridge	t	40.9032	-83.2446
+Partridge, Reuben L. House	b	40.2336	-83.3703
+Pinney Road Log Cabin	b	40.0977	-83.1169
+Potter Wright House	b	40.0868	-83.0125
+Price Corners	b	40.0452	-83.2986
+Principal's Cottage	b	40.0859	-83.0191
+Radnor Township Hall	b	40.3841	-83.1509
+Reed Covered Bridge	t	40.1498	-83.3805
+Richard Jr. Berry House	b	40.0317	-83.0066
+Richard W. Evans House	b	40.089	-83.0151
+Richards, Sewall House	b	40.1038	-83.7557
+Ripley House	b	40.086	-83.0184
+Samuel Cooper Farmhouse	b	40.3258	-83.1592
+Samuel Davis House	b	40.0456	-83.1034
+Samuel Lewis Farmhouse	b	40.3832	-83.1833
+Samuel Sharp House	b	40.3999	-83.0352
+Sanborn Hall	b	40.3002	-83.0766
+Schine's Holland Theatre	b	40.3615	-83.7586
+Second Baptist Church	b	40.0724	-83.5547
+Selby Field	b	40.2967	-83.0635
+Sharon Township Town Hall	b	40.0886	-83.0161
+Slocum Hall	b	40.2961	-83.067
+Smith Road Bridge	t	40.927	-83.0356
+Soldiers' and Sailors' Memorial Chapel	b	40.5767	-83.1246
+St. John's Episcopal Church	b	40.0886	-83.0172
+St. John's Lutheran Church	b	40.0801	-83.1565
+St. Mary's Church and Rectory	b	40.2985	-83.066
+St. Michael Catholic Church	b	40.0723	-83.5582
+Stratford Methodist Episcopal Church	b	40.2563	-83.0636
+Stuyvesant Hall	b	40.2985	-83.0759
+Swartz Covered Bridge	t	40.7707	-83.1692
+The Fort	b	40.2321	-83.5501
+Thompson-Builder House	b	40.1169	-83.1275
+Truman and Sylvia Bull Coe House	b	40.0271	-83.012
+United Methodist Church	b	40.074	-83.5219
+University Hall-Gray's Chapel	b	40.2967	-83.0668
+University, Hayes and Orton Halls	b	40.0014	-83.0145
+Urbana College Historic Buildings	b	40.1025	-83.7622
+Village Hobby Shop	b	40.0722	-83.5563
+Walter Datz House	b	40.0778	-83.1279
+Washington Township School	b	40.1173	-83.1257
+Washington Township Voting Hall	b	40.0916	-83.1867
+Wesley Chapel	b	40.0173	-83.1
+West End Elementary School	b	40.9517	-83.3868
+West Orange Road, Thomas Bridge	t	40.1753	-83.0456
+William Culbertson House	b	40.0741	-83.5557
+William Henry Sells House	b	40.0845	-83.1141
+William Kilbourn House	b	40.0984	-83.1121
+William Lawrence House	b	40.3653	-83.7596
+William, Jr. Walker House	b	40.8289	-83.2783
+Winterringer Building and House	b	40.0341	-83.1595
+Worthington Historical Society Museum	b	40.0869	-83.0199
+Worthington Manufacturing Company Boardinghouse	b	40.0774	-83.0288
+Worthington Public Square	s	40.0888	-83.0179
+Worthington United Presbyterian Church	b	40.0897	-83.0189
+Wright, J.E. Farm	b	40.0946	-83.1133
+Wyandot County Courthouse and Jail	b	40.8214	-83.2806
+Wyandot Mission Church	b	40.8362	-83.2785

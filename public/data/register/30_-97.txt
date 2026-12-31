@@ -1,0 +1,138 @@
+Blinn College	d	30.1601	-96.4042
+Brenham Downtown Historic District	d	30.1675	-96.3969
+Burton Commercial Historic District	d	30.1822	-96.5961
+Calvert Historic District	d	30.9812	-96.6723
+Downtown Bryan Historic District	d	30.6756	-96.3739
+East Brenham	d	30.1715	-96.3931
+East Side Historic District	d	30.6691	-96.3679
+English, Dansby House	d	30.6723	-96.3748
+Main Street Historic District	d	30.1437	-96.2573
+Navasota Commercial Historic District	d	30.3903	-96.0901
+Allcorn, Kokemoor Farmstead	b	30.2234	-96.3808
+Allen Academy Memorial Hall	b	30.6765	-96.3622
+Allen Block	b	30.6769	-96.373
+Almot Schlenker House	b	30.1601	-96.3904
+Armstrong House-Allen Academy	b	30.6765	-96.3599
+Asa Hoxey House	b	30.3202	-96.3666
+Bassett and Bassett Banking House	b	30.1676	-96.3964
+Baylor University Male Department	s	30.3161	-96.3458
+Becker, Hildebrandt House	b	30.1564	-96.3965
+Bethlehem Lutheran Church	b	30.0632	-96.6997
+Blue Bell Creameries Complex	b	30.1666	-96.3902
+Brenham High School	b	30.1587	-96.3931
+Brenham High School Gymnasium	b	30.1594	-96.392
+Brenham Normal and Industrial College	b	30.1751	-96.3865
+Brenham School	b	30.1676	-96.3935
+Brenham Water Works	b	30.159	-96.3977
+Brockschmidt, Miller House	b	30.1605	-96.4003
+Bryan Carnegie Library	b	30.673	-96.3735
+Bryan Compress and Warehouse	b	30.682	-96.3725
+Bryan Federal Building and Post Office	b	30.6742	-96.3748
+Bryan Ice House	b	30.674	-96.3779
+Bryan Municipal Building	b	30.6713	-96.3711
+Burton Farmers Gin	b	30.1781	-96.594
+Burton High School	b	30.1841	-96.5984
+CSPS Lodge, Griesser Bakery	b	30.6767	-96.378
+Cavitt House	b	30.6664	-96.3675
+Chappell Hill Circulating Library	b	30.1426	-96.2655
+Chappell Hill Methodist Episcopal Church	b	30.1436	-96.2526
+Chappell Hill Public School and Chappell Hill Female College Bell	b	30.1411	-96.2632
+Cummins Creek Bridge	t	30.0687	-96.7195
+Dr. Charles Laas House	b	30.1846	-96.5957
+Dr. Nathan and Lula Cass House	b	30.8456	-96.9775
+Dr. Robert Lenert House	b	30.1636	-96.3955
+Dr. William Holt Oliver House	b	30.6745	-96.3787
+Droemer Brickyard Site	s	30.1728	-96.9523
+E. A. Kemp House	b	30.6826	-96.3672
+E. J. Blazek House	b	30.6702	-96.3776
+E. King Felder House	b	30.1413	-96.2643
+Edgar Matchett House	b	30.1661	-96.4031
+Edmund Holle House	b	30.1592	-96.4001
+Edward J. Jenkins House	b	30.6718	-96.3675
+English, Poindexter House	b	30.6723	-96.3752
+Ethiopian Star Lodge #308	b	30.5039	-96.4691
+Eugene Edge House	b	30.6651	-96.3658
+F. W. Schuerenberg House	b	30.1654	-96.4029
+First National Bank and Trust Building	b	30.6744	-96.3735
+First State Bank and Trust Building	b	30.6753	-96.3737
+Foster House	b	30.4094	-96.0502
+Fritz Paul and Emma Schroeder House	b	30.2818	-96.3078
+Gantt-Jones House	b	30.2055	-96.6181
+Giddings-Stone Mansion	b	30.1657	-96.4153
+Giddings-Wilkin House	b	30.1738	-96.3917
+Hammond House	b	30.9806	-96.6704
+Hatfield Plantation	b	30.3079	-96.1763
+Herbert Nienstedt House	b	30.1833	-96.5955
+Hodde Drugstore	b	30.1808	-96.5935
+House at 109 N. Sterling	b	30.6754	-96.3768
+House at 1401 Baker	b	30.671	-96.3659
+House at 407 N. Parker	b	30.6681	-96.3747
+House at 600 N. Washington	b	30.6783	-96.3707
+House at 603 E. Thirty-first	b	30.6662	-96.3689
+House at 604 E. Twenty-seventh	b	30.6725	-96.3675
+Humpty Dumpty Store	b	30.6755	-96.3739
+Isaac Applewhite House	b	30.1437	-96.2525
+J. M. Jones House	b	30.664	-96.3669
+J. R. Routt House	b	30.1434	-96.2533
+James O. Chance House	b	30.6737	-96.3754
+James Walker Log House	b	30.1736	-96.3344
+John M. Brown House	b	30.3106	-96.1671
+John Sterling, Jr. Smith House	b	30.1432	-96.2536
+Kneip, Bredthauer House	b	30.185	-96.5959
+Kraitchar, Thomas, Jr. and Mary, House	b	30.5336	-96.6912
+La Salle Hotel	b	30.6797	-96.3736
+Lee County Courthouse	b	30.1815	-96.937
+Liendo Plantation	b	30.0966	-96.03
+Main Building, Blinn College	b	30.1597	-96.4053
+McDougal, Jones House	b	30.6725	-96.3677
+Milam County Courthouse and Jail	b	30.85	-96.9762
+Milton Parker House	b	30.6733	-96.3808
+Minnie Zulch Zimmerman House	b	30.676	-96.3712
+Moore House	b	30.6743	-96.3685
+Mrs. Sam Houston House	b	30.3191	-96.3451
+Mt. Zion Methodist Church	b	30.1621	-96.4071
+Noto House	b	30.6824	-96.3741
+P. A. Smith Hotel	b	30.3877	-96.0885
+Pampell-Day House	b	30.1655	-96.4027
+Parker Lumber Company Complex	b	30.6771	-96.3724
+R. A. Schuerenberg House	b	30.1625	-96.3947
+R. O. Allen House-Allen Academy	b	30.6765	-96.3605
+R. Q. Astin House	b	30.6745	-96.3779
+R.F. and Minta Pool House	b	30.8533	-96.9668
+Red House	b	30.2823	-96.4578
+Reeves, Womack House	b	30.5299	-96.6958
+Reichardt, Low House	b	30.1626	-96.3986
+Reue, Eickenhorst House	b	30.2513	-96.3559
+Robert C. Allen House	b	30.8791	-96.5962
+Roy C. Stone House	b	30.6647	-96.3669
+Saint Andrew's Episcopal Church	b	30.6737	-96.375
+Saint Anthony's Catholic Church	b	30.6714	-96.3759
+Santa Fe Railway Company Freight Depot	b	30.1655	-96.4002
+Sausley House	b	30.6794	-96.3792
+Schlenker, Kolwes House	b	30.1575	-96.394
+Schmidt House	b	30.1579	-96.4066
+Schubert House	b	30.1818	-96.9368
+Sinclair Station, (Old)	b	30.6693	-96.3705
+Smith, Barron House	b	30.6742	-96.3806
+Southern Pacific Railroad Freight Depot	b	30.166	-96.3962
+St. Mary's Catholic Church	b	30.1619	-96.3972
+Stage Coach Inn	b	30.1436	-96.2574
+Steele House	b	30.3893	-96.0834
+Synagogue B'nai Abraham	b	30.1684	-96.3983
+Temple Freda	b	30.6725	-96.375
+US Post Office, Federal Building, Brenham	b	30.1621	-96.4071
+W. E. Seelhorst House	b	30.1659	-96.3915
+W. W. Browning House	b	30.1265	-96.2576
+Walter J. Higgs House	b	30.6823	-96.3708
+Washington County Courthouse	b	30.1671	-96.3977
+Waverly	b	30.1452	-96.2512
+Wehring Shoe Shop and Residence	b	30.1801	-96.5935
+Wesley Brethren Church	b	30.0655	-96.4983
+William Edward Sanders House	b	30.1766	-96.5914
+William Neumann House	b	30.1781	-96.604
+William Nienstedt House	b	30.1824	-96.5943
+William S. Rogers House	b	30.1433	-96.2662
+William, Sr. Neese Homestead	b	30.0183	-96.7317
+Winedale Inn Complex	b	30.086	-96.6378
+Witte, Schmid House	b	30.0021	-96.5607
+Wood, Hughes House	b	30.1621	-96.3992

@@ -1,0 +1,141 @@
+Presidio Nuestra Senora de Loreto de la Bahia	B	28.6474	-97.3824
+Fair Oaks Ranch	d	28.5186	-97.5429
+Goliad County Courthouse Historic District	d	28.6663	-97.392
+Goliad State Park Historic District	d	28.6569	-97.3859
+Panna Maria Historic District	d	28.9493	-97.9112
+South Bridge Street Historic District	d	28.794	-97.0101
+A. Goldman Building	b	28.7984	-97.0048
+Alphonse T. Sengele House	b	28.7962	-97.0026
+Amon B. King's Men Monument	o	28.2965	-97.2749
+B'nai Isreal	b	28.8043	-97.0039
+Barden, O'Connor House	b	28.7936	-97.0084
+Bee County Courthouse	b	28.4014	-97.7484
+Beeville Post Office	b	28.4045	-97.7492
+Bernhard Electric Building	b	28.8005	-97.0048
+Bracht House	b	28.0248	-97.0522
+Braman House	b	28.8042	-97.0059
+Building at 205 East Constitution	b	28.7984	-97.0048
+Burrough, Daniel House	b	28.806	-97.0081
+C. R. Alden Building	b	28.7977	-97.0071
+Calhoun Bakery	b	28.7993	-97.0017
+Callender House	b	28.8081	-97.0071
+Capt. Barton Peck House	b	28.6666	-97.4016
+Charles H. and Catherine B. Baker House	b	28.661	-97.3941
+City of Victoria Pumping Plant, Waterworks	b	28.8063	-97.0163
+Clark House	b	28.7937	-97.0071
+D. H. Regan House	b	28.7943	-97.0061
+DeLeon Plaza and Bandstand	s	28.7995	-97.0064
+Diebel, Hyak House	b	28.7933	-97.001
+Dr. L.W. and Martha E.S. Chilton House	b	28.6704	-97.3942
+E. C. Kaufman House	b	28.7946	-97.0055
+E. H. D. Bendt House	b	28.7951	-97.0049
+E. J. Fossati House	b	28.7932	-97.0055
+E. J. Jecker House	b	28.7989	-97.0019
+Eckhardt Stores	b	28.9807	-97.504
+F. H. Crain House	b	28.803	-97.0092
+Fleming, Welder House	b	28.8061	-97.0102
+Fossati's	b	28.7972	-97.0065
+Frank Alonso House	b	28.794	-97.0006
+Fred Urban House	b	28.7923	-97.0043
+Gaylord, Levy House	b	28.802	-97.0058
+George H. Hauschild Building	b	28.8	-97.0044
+George W. Fulton Mansion	b	28.0582	-97.0358
+George and Adele Hauschild House	b	28.8012	-97.0115
+Gervais House	b	28.8007	-97.0029
+Gramann House	b	28.8004	-97.0029
+Gustave A. Kubach House	b	28.9169	-97.2145
+Guy Mitchell House	b	28.8022	-97.0084
+Henry Shrader House	b	28.7922	-97.0117
+Herman and Alvina Zahn House	b	28.7973	-97.0038
+Hill, Howard House	b	28.8052	-97.0118
+Hiller House	b	28.8214	-97.0093
+Hiller House	b	28.7962	-97.003
+Hoopes, Smith House	b	28.0272	-97.0499
+House at 1602 North Moody	b	28.8093	-97.0066
+House at 304 West Stayton	b	28.8044	-97.0065
+House at 306 East Forrest	b	28.7993	-97.0029
+House at 401 East Stayton	b	28.8021	-97.001
+House at 402 W. Colorado	b	28.8091	-97.0071
+House at 407 East Convent	b	28.7942	-97.0041
+House at 604 East Santa Rosa	b	28.7967	-97.0007
+House at 702 Siegfried	b	28.7919	-97.0158
+House at 706 Siegfried	b	28.7919	-97.0162
+House at 804 Siegfried	b	28.7917	-97.0168
+J. T. Jecker House	b	28.8006	-97.107
+J. V. Vandenberge House	b	28.8023	-97.0094
+Jacob Fox House	b	28.805	-97.011
+James McFaddin House	b	28.802	-97.0066
+Jessie W. Stoddard House	b	28.6651	-97.3883
+John H. Clegg House	b	28.8044	-97.0084
+John Howland Wood House	b	28.0925	-97.2128
+John Ruckman House	b	28.9475	-97.8211
+Jordan, Koch House	b	28.8005	-97.0025
+Judge Alexander H. Phillips House	b	28.8064	-97.01
+Jules Leffland House	b	28.7953	-97.0051
+Karnes County Courthouse	b	28.8869	-97.9019
+Keef, Filley Building	b	28.7975	-97.0062
+Lander, Hopkins House	b	28.8031	-97.0057
+Lane, Tarkington House	b	28.8062	-97.0049
+Lawrence House	b	28.8056	-97.0047
+Levi, Welder House	b	28.802	-97.0051
+Little House	b	28.8044	-97.009
+Lott, Canada School	b	28.3987	-97.7578
+Martin, Fiek-Thumford, Vera, House	b	28.8027	-97.0027
+Max Bettin House	b	28.7967	-97.0005
+McCan, Nave House	b	28.8028	-97.0072
+McDonald House	b	28.7982	-97.0025
+McNamara, O'Conner House	b	28.8024	-97.0033
+Medio Creek Bridge	t	28.5298	-97.7943
+Mission Nuestra Senora del Refugio Monument	o	28.2941	-97.2776
+Mitchell-Simmons House	b	28.2957	-97.276
+Moeller House	b	28.7895	-97.0015
+Mohris, Abschier House	b	28.7984	-97.0034
+Mrs. J. V. Murphy House	b	28.7982	-97.0152
+NAS Chase Field, Building 1001	b	28.373	-97.6636
+NAS Chase Field, Building 1009	b	28.3726	-97.6608
+NAS Chase Field, Building 1015	b	28.3694	-97.6609
+NAS Chase Field, Building 1040	b	28.3753	-97.6621
+NAS Chase Field, Building 1042	b	28.3722	-97.6612
+NAS Chase Field, Quarters R	b	28.3744	-97.6642
+NAS Chase Field, Quarters S	b	28.3746	-97.665
+O'Connor, Proctor Building	b	28.809	-97.0052
+Old Brownson School	b	28.8037	-97.009
+Old Federal Building and Post Office	b	28.7988	-97.0044
+Old Market House Museum	b	28.6669	-97.3908
+Old Nazareth Academy	b	28.7965	-97.0079
+Old Victoria County Courthouse	b	28.7998	-97.0064
+Our Lady of Lourdes Church	b	28.7995	-97.0052
+Pela House	b	28.7971	-97.004
+Pickering House	b	28.8029	-97.007
+Pippert House	b	28.7914	-97.0076
+Praeger Building	b	28.4019	-97.7491
+Presbyterian Iglesia Nicea	b	28.7955	-97.0046
+Proctor House	b	28.8028	-97.0072
+Proctor, Vandenberge House	b	28.8057	-97.0092
+Randall Building	b	28.7982	-97.0069
+Refugio County Courthouse	b	28.2966	-97.2746
+Rialto Theater	b	28.4021	-97.749
+Robert Clark House	b	28.8017	-97.0054
+Robert H. Welder House	b	28.7973	-97.005
+Rockport School	b	28.0287	-97.0529
+Roselle, Smith House	b	28.8012	-97.0103
+Royston Nave Memorial	b	28.8029	-97.0076
+Saint Mary's Catholic Church	b	28.7963	-97.0075
+Schroeder House	b	28.8087	-97.0083
+Schummacker Company Building	b	28.8018	-97.0012
+Sigmund House	b	28.7969	-97.0015
+Stuart House	b	28.7956	-97.0083
+T. H. Mathis House	b	28.0218	-97.0611
+Tasin House	b	28.7989	-97.0013
+Texas Company Filling Station	b	28.7982	-97.004
+Theodore Buhler House	b	28.804	-97.0067
+Thomas M. O'Connor House	b	28.7974	-97.0083
+Townsend, Wilkins House	b	28.798	-97.0007
+Trinity Lutheran Church	b	28.7984	-97.0029
+Victoria Colored School	b	28.7938	-97.0012
+Victoria County Monument	o	28.8013	-97.0013
+Victoria Grist Windmill	t	28.8007	-97.0002
+W. C. Barnes House	b	28.8038	-97.0049
+Weber, Schuchert House	b	28.7987	-97.0038
+Webster Chapel United Methodist Church	b	28.7948	-97.0038
+William Wheeler House	b	28.8007	-97.0035

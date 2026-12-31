@@ -1,0 +1,9 @@
+Beaver County Courthouse	b	36.816	-100.5215
+Floris Grain Elevator	t	36.8703	-100.7083
+Gate School	b	36.855	-100.0568
+Knowles Grain Elevator	b	36.8745	-100.192
+Lane Cabin	b	36.8175	-100.5179
+Lipscomb County Courthouse	b	36.2339	-100.2707
+Plainview Hardware Company Building	b	36.398	-100.8031
+Presbyterian Church	b	36.8142	-100.5207
+Turpin Grain Elevator	b	36.8793	-100.8769

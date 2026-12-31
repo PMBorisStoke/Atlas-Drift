@@ -1,0 +1,22 @@
+Beecher H. Duncan Farm	d	46.5957	-67.9779
+Donovan-Hussey Farms Historic District	d	46.1519	-67.8966
+Market Square Historic District	d	46.1262	-67.8395
+Amazeen House	b	46.119	-67.8376
+Aroostook County Courthouse and Jail	b	46.1248	-67.8391
+Blackhawk Putnam Tavern	b	46.1287	-67.843
+Bridgewater Town Hall and Jail	b	46.246	-67.8468
+Cary Library	b	46.1255	-67.8375
+Church of the Advent	b	46.9107	-67.8245
+Edward L. Cleveland House	b	46.1174	-67.8407
+First National Bank of Houlton	b	46.1237	-67.8444
+Fort Fairfield Public Library	b	46.7721	-67.8338
+Maple Grove Friends Church	b	46.706	-67.8696
+Monticello Grange #338	b	46.3072	-67.841
+Philo Reed House	b	46.7675	-67.8194
+The Elms	b	46.1211	-67.8402
+U.S. Inspection Station, Fort Fairfield, Maine	b	46.7637	-67.7906
+U.S. Inspection Station, Limestone, Maine	b	46.9246	-67.7901
+Unitarian Church of Houlton	b	46.1242	-67.837
+Walter P. Mansur House	b	46.1264	-67.84
+White Memorial Building	b	46.1259	-67.8375
+Wing Family Cemetery	s	46.1211	-67.8402

@@ -1,0 +1,6 @@
+Edwards & McLellan Block	b	48.3595	-107.872
+H. Earl Clack Service Station	b	48.4564	-107.3443
+Milk River Bridge	t	48.3637	-107.874
+Phillips County Carnegie Library	b	48.3598	-107.8767
+Saco Mercantile	b	48.456	-107.3424
+Sleeping Buffalo Rock	o	48.4695	-107.5496

@@ -1,0 +1,14 @@
+Fort Peck Original Houses Historic District	d	48.0113	-106.4475
+Administration Building	b	48.01	-106.4453
+Charles C. Sargent House	b	48.1323	-106.3553
+Employee's Hotel and Garage	b	48.0089	-106.447
+First National Bank of Glasgow	b	48.1945	-106.6359
+Fort Peck Dam	t	48.0066	-106.4159
+Fort Peck Theatre	b	48.0075	-106.4506
+Garage and Fire Station	b	48.0081	-106.4482
+Glasgow Army Airfield Norden Bombsight Storage Vault	t	48.2206	-106.6094
+Hospital	b	48.0079	-106.4449
+Recreation Hall	b	48.0055	-106.4508
+Rundle Building	b	48.1938	-106.6375
+School	b	48.0102	-106.4492
+US Post Office and Courthouse, Glasgow Main	b	48.1944	-106.639

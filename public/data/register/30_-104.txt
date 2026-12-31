@@ -1,0 +1,10 @@
+Fort Davis, Post Hospital	B	30.6003	-103.8995
+Grandview Courts-Siesta Motel	d	30.3607	-103.65
+Brewster County Courthouse and Jail	b	30.3583	-103.6632
+Gage Hotel	b	30.2069	-103.2461
+Grierson-Sproul House	b	30.5906	-103.9051
+Henry M. and Annie V. Trueheart House	b	30.5891	-103.9028
+Holland Hotel	b	30.3576	-103.6628
+Hotel Limpia	b	30.5892	-103.8939
+Jeff Davis County Courthouse	b	30.5885	-103.8953
+Nolte, Rooney House	b	30.3605	-103.6594

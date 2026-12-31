@@ -1,0 +1,159 @@
+Alma Historic District	d	44.3221	-91.9154
+Bridge Street Commercial Historic District	d	44.9368	-91.3929
+Confluence Commercial Historic District	d	44.8129	-91.5002
+Downtown Historic District	d	44.0827	-91.3487
+East Second Street Commercial Historic District	d	44.0533	-91.6353
+Eau Claire Park Company Addition Historic District	d	44.7979	-91.4967
+Emery Street Bungalow District	d	44.811	-91.4792
+Gale College Historic District	d	44.0788	-91.3676
+Main Street Historic District	d	44.005	-91.4425
+Menomonie Downtown Historic District	d	44.8761	-91.9272
+Randall Park Historic District	d	44.8059	-91.5066
+Ridge Avenue Historic District	d	44.0837	-91.3552
+Roosevelt Avenue Historic District	d	44.7969	-91.4933
+Third Ward Historic District	d	44.8008	-91.4932
+Third Ward Historic District	d	44.8018	-91.4946
+Water Street Historic District	d	44.802	-91.5079
+West Hill Residential Historic District	d	44.934	-91.4012
+Windom Park Residential Historic District	d	44.0524	-91.6458
+Winona Commercial Historic District	d	44.0519	-91.6355
+A. L. Kenyon House	b	44.7983	-91.493
+Abner F. Hodgins House	b	44.0521	-91.6462
+Adin Randall House	b	44.8014	-91.5108
+Anderson, Brady and Waldermar Ager House	b	44.8157	-91.5141
+Anger's Block	b	44.0521	-91.6335
+Arcadia Free Public Library	b	44.2521	-91.4958
+Barnes Block	b	44.8128	-91.5012
+Bartlett Blacksmith Shop-Scandinavian Hotel	b	44.082	-91.3484
+Bridge No. 1	t	44.0208	-91.3078
+Bridge No. 2	t	44.021	-91.3107
+Bridge No. 3	t	44.0213	-91.3143
+Bridge No. 4	t	44.0232	-91.3206
+Bridge No. 5	t	44.0234	-91.3291
+Bridge No. 6	t	44.0241	-91.3357
+Bridge No. L1409	t	44.0561	-91.7476
+Burlington Hotel	b	44.3293	-91.9199
+Cance, John, F., House	b	44.0831	-91.3467
+Capt. Alexander A. Arnold Farm	b	44.0926	-91.3401
+Carson Park Baseball Stadium	t	44.8073	-91.5207
+Central Grade School	b	44.0499	-91.6348
+Chicago, Milwaukee and St. Paul Railway Station	b	44.0462	-91.6403
+Chicago, St. Paul, Minneapolis & Omaha Railroad Depot	b	44.8167	-91.4965
+Chicago, St. Paul, Minneapolis, and Omaha Railway Bridge	t	44.8246	-91.5097
+Chippewa Shoe Manufacturing Company	b	44.9343	-91.3918
+Choate Deparment Store	b	44.0525	-91.636
+Christ Church Cathedral and Parish House	b	44.8092	-91.4968
+Christ Evangelical Lutheran Church of Burr Oak	b	44.0496	-91.0417
+Christine Eichert House	b	44.819	-91.5272
+Church of St. Stanislaus, Catholic	b	44.047	-91.6223
+Church of the Holy Trinity, Catholic	b	44.098	-91.8243
+City Hall	b	44.8121	-91.4985
+Clarence Chamberlin House	b	44.8085	-91.5062
+Cobblestone House	b	44.805	-91.4941
+Coman House	b	44.0044	-91.4345
+Community House, First Congregational Church	b	44.8053	-91.5062
+Cook-Rutledge House	b	44.9322	-91.3993
+David Drummond House	b	44.8013	-91.4957
+Dells Mill	b	44.7256	-91.1483
+Downsville Lodge No. 1961 I.O.O.F.	b	44.7748	-91.931
+Dr. J. T. Tenny House	b	44.3254	-91.9161
+Dr. J. W. S. Gallagher House	b	44.0523	-91.6492
+Dr. Nels Werner House	b	44.7967	-91.4911
+Drummond Business Block	b	44.815	-91.5016
+Durand Free Library	b	44.6279	-91.9667
+Eau Claire High School	b	44.8119	-91.4967
+Eau Claire Masonic Temple	b	44.8103	-91.4986
+Eau Claire Public Library	b	44.8118	-91.4983
+Eau Claire Vocational School	b	44.8141	-91.5084
+Einar and Alice Borton House	b	44.8064	-91.4748
+Evergreen Cemetery	s	44.8894	-91.9098
+First Congregational Church	b	44.05	-91.6414
+First Methodist Episcopal Church	b	44.8103	-91.4969
+Frederick Laue House	b	44.3171	-91.9131
+Frederick, Jr. Laue House	b	44.3128	-91.9107
+Fugina House	b	44.1289	-91.715
+George F. Winslow House	b	44.802	-91.496
+Gilbert Gikling House	b	44.8118	-91.4922
+Grain and Lumber Exchange Building	b	44.0509	-91.6367
+Green Bay and Western Railroad Depot	b	44.3683	-91.3177
+Harmonia Hall	b	44.2884	-91.7228
+Herman M. and Hanna Hediger House	b	44.5662	-91.5015
+Hoover, James Stephen and Borland, Elizabeth, Memorial Chapel	b	44.8122	-91.5246
+Hotel Chippewa	b	44.9345	-91.3926
+Huff-Lamberton House	b	44.0508	-91.6413
+Independence City Hall	b	44.3575	-91.4214
+J. R. Watkins Medical Company Complex	b	44.0489	-91.63
+Jacob Berni House	b	44.3307	-91.9208
+James Barber House	b	44.8042	-91.496
+Jane E. Putnam Memorial Chapel	b	44.8084	-91.4883
+Jefferson School	b	44.055	-91.6715
+John Bohrnstedt House	b	44.0854	-91.3597
+John Johnson Saloon	b	44.8027	-91.5098
+John L. Senn House	b	44.3156	-91.9113
+John S. Owen House	b	44.8055	-91.4963
+John Steiner Store	b	44.3135	-91.9112
+Kaiser Lumber Company Office	b	44.8013	-91.5201
+Kirch/Latch Building	b	44.0538	-91.634
+Kline's Department Store	b	44.8127	-91.5008
+Laird, Norton Company Building	b	44.049	-91.6397
+Lake Park Bandshell	t	44.0385	-91.6414
+Levi Merrill House	b	44.7984	-91.5348
+Louis Smith Tainter House	b	44.879	-91.9294
+Mabel Tainter Memorial Building	b	44.8763	-91.9291
+Madison School	b	44.0542	-91.676
+Marsh Rainbow Arch Bridge	t	44.9363	-91.3906
+Martin Van Buren Barron House	b	44.804	-91.4926
+McDonell High School	b	44.9306	-91.3879
+Menomonie Omaha Depot	b	44.8763	-91.9326
+Merchants National Bank	b	44.0519	-91.6329
+Model School Building and College Hall of the Winona Normal School	b	44.0479	-91.6423
+Notre Dame Church and Goldsmith Memorial Chapel	b	44.9358	-91.3867
+Oatman Filling Station	b	44.7988	-91.5349
+Orlando Brice House	b	44.804	-91.4965
+Ottawa House	b	44.8023	-91.5118
+Owen Park Bandshell	t	44.8051	-91.4995
+Paul Watkins House	b	44.0473	-91.6356
+Pearl and Eva Chambers House	b	44.7983	-91.4945
+Pepin County Courthouse and Jail	b	44.6288	-91.9649
+Pioneer Block	b	44.802	-91.508
+Rollingstone Village Hall	b	44.0975	-91.8177
+Roy Wilcox House	b	44.8043	-91.497
+Sacred Heart Church	b	44.8181	-91.4999
+Saint Edward's Chapel	b	44.817	-91.4916
+Salsbury Row House	b	44.8088	-91.5055
+Schlitz Hotel	b	44.053	-91.6393
+Schofield Hall	b	44.7986	-91.5002
+Second Ward School	b	44.8118	-91.4863
+Sheeley House	b	44.9327	-91.3945
+Sherman House	b	44.3216	-91.915
+Soo Line Locomotive 2719	t	44.8068	-91.5207
+Soo Line Railroad Bridge	t	44.8141	-91.4938
+St. Joseph's Chapel	b	44.8241	-91.4808
+St. Patrick's Church	b	44.8112	-91.5084
+Steven House	b	44.8061	-91.5038
+Sugar Loaf	s	44.0291	-91.628
+Sugar Loaf Brewery	b	44.029	-91.6243
+Temple of Free Masonry	b	44.8075	-91.4983
+Tester and Polin General Merchandise Store	b	44.3257	-91.9176
+Tollef Jensen House	b	44.0828	-91.3596
+Trinity Episcopal Church	b	44.0317	-91.7715
+US Post Office and Courthouse	b	44.8088	-91.4985
+Ulrich Walser House	b	44.329	-91.9185
+Union Auto Company	b	44.8093	-91.4977
+Union National Bank	b	44.8118	-91.5001
+Walter-Heins House	b	44.819	-91.5024
+Washington, Kosciusko School	b	44.0539	-91.651
+Weaver Mercantile Building	b	44.2151	-91.9285
+Willard Bunnell House	b	44.0222	-91.5624
+William Hemmelberg House	b	44.0887	-91.9916
+William and Tilla Schwahn House	b	44.7969	-91.4912
+Winona Athletic Club	b	44.0448	-91.6181
+Winona City Hall	b	44.0507	-91.636
+Winona County Courthouse	b	44.0528	-91.6402
+Winona Free Public Library	b	44.0511	-91.6407
+Winona High School and Winona Junior High School	b	44.051	-91.6399
+Winona Hotel	b	44.0529	-91.6394
+Winona Masonic Temple	b	44.0508	-91.6391
+Winona Savings Bank Building	b	44.0512	-91.6385
+Winona and St. Peter Engine House	b	44.0574	-91.6685
+Winona and St. Peter Railroad Freight House	b	44.0539	-91.6351

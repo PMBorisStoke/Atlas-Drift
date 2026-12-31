@@ -1,0 +1,78 @@
+Anaconda Saddle Club	d	46.1583	-113.0311
+East Pine Street Historic District	d	46.8718	-113.9896
+Garnet Historic District	d	46.8278	-113.3375
+Lower Rattlesnake Historic District	d	46.8732	-113.9764
+Missoula Downtown Historic District	d	46.8728	-113.9937
+Missoula Downtown Historic District	d	46.8736	-113.9973
+Moon-Randolph Ranch	d	46.8913	-113.9949
+Moose Lake Camp Historic District	d	46.0542	-113.5322
+Morgan, Case Homestead	d	46.4409	-113.6964
+Northside Missoula Railroad Historic District	d	46.8798	-113.9946
+Philipsburg Historic District	d	46.3348	-113.296
+University Area Historic District	d	46.863	-113.993
+University of Montana Historic District	d	46.8622	-113.9872
+University of Montana Historic District	d	46.8584	-113.9815
+Anderson Lumber Company	b	46.3338	-113.3011
+Apartment Building at 116 Spruce Street	b	46.8745	-113.9932
+Atlantic Hotel	b	46.8746	-113.9927
+Bellows House	b	46.8553	-113.9979
+Belmont Hotel	b	46.8737	-113.9926
+Bluebird Building	b	46.8713	-113.9943
+Brunswick Hotel	b	46.8763	-113.9946
+Carnegie Public Library	b	46.8724	-113.9924
+Clarence R. Prescott House	b	46.8615	-113.9813
+Cook Farm	b	46.8774	-113.9312
+Dixon, Duncan Block	b	46.8716	-113.9941
+Florence Hotel	b	46.8703	-113.9953
+Forkenbrock Funeral Home	b	46.8725	-113.9905
+Fred T. Sterling House	b	46.8588	-113.9955
+Garden City Drug	b	46.8705	-113.9948
+Gird Point Lookout	b	46.2075	-113.9115
+Gleim Building	b	46.8722	-113.9982
+Gleim Building II	b	46.8722	-113.9982
+Grand Pacific Hotel	b	46.8753	-113.9925
+Granite County Jail	b	46.3337	-113.2928
+Hammond Arcade	b	46.8701	-113.9958
+Headquarters Building and Daily Company Annex	b	46.8702	-113.996
+Hellgate Lodge 383 BPOE	b	46.8703	-113.9932
+Higgins Block	b	46.8713	-113.9943
+Independent Telephone Company Building	b	46.8705	-113.9927
+John M. Keith House	b	46.8608	-113.9953
+John R. Toole House	b	46.8619	-113.9961
+John S. Johnston House	b	46.8766	-113.9972
+Knowles Building	b	46.8674	-113.9994
+Labor Temple	b	46.8708	-113.9924
+Lenox Flats	b	46.8735	-113.9968
+Lincoln School	b	46.8845	-113.9654
+Lucy Building	b	46.8729	-113.9932
+M. E. Doe House	b	46.3287	-113.2936
+Marsh and Powell Funeral Home	b	46.8751	-113.9952
+Masonic Lodge	b	46.8721	-113.9932
+Milwaukee Depot	b	46.8675	-113.9983
+Miners Union Hall	b	46.3177	-113.2495
+Missoula County Courthouse	b	46.8733	-113.996
+Missoula Downtown Historic District	s	46.8719	-113.9962
+Missoula Laundry Company	b	46.8738	-113.9924
+Missoula Mercantile	b	46.8703	-113.9949
+Missoula Mercantile Warehouse	b	46.8695	-113.9932
+Model Laundry and Apartments	b	46.8797	-113.9936
+Montgomery Ward	b	46.8714	-113.9947
+Mrs. Lydia McCaffery's Furnished Rooms	b	46.8763	-113.9981
+Northern Pacific Railroad Depot	b	46.8755	-113.9911
+Orange Street Underpass	t	46.8781	-113.9955
+Palace Hotel	b	46.8723	-113.9954
+Philipsburg Grade School	b	46.3288	-113.2962
+Potomac School	b	46.8816	-113.5796
+Reid House	b	46.8692	-113.988
+Ringeling House	b	46.3278	-113.29
+Rock Creek Guard Station (24GN165)	b	46.4223	-113.7166
+Scenic Bridge	t	46.9898	-113.4745
+Simons Block	b	46.8729	-113.9932
+St. Francis Xavier Church	b	46.8747	-113.9977
+Studebaker Building	b	46.8721	-113.9967
+Superintendent's House	b	46.3168	-113.2466
+Thomas J. Christie House	b	46.859	-113.9921
+U.S. Post Office	b	46.8723	-113.9915
+University Apartments	b	46.8625	-113.9977
+Wilma Theatre	b	46.8689	-113.9963
+Zip Auto	b	46.8719	-113.9974

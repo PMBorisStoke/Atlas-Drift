@@ -1,0 +1,29 @@
+Nez Perce Traditional Site, Wallowa Lake	S	45.3366	-117.2229
+Hoodoo Ridge Lookout	d	45.9172	-117.669
+Union Main Street Historic District	d	45.2096	-117.8662
+Wallowa Ranger Station	d	45.5697	-117.5364
+A.B. and Son Hudelson Building	b	45.0286	-117.9196
+Abel E. Eaton House	b	45.2116	-117.8657
+Ascension Episcopal Church and Rectory	b	45.2979	-117.8131
+Billy Meadows Guard Station	b	45.8295	-117.0432
+Cornucopia Jailhouse	b	45.007	-117.1968
+Dr. J. W. Barnard Building and First National Bank of Joseph	b	45.3518	-117.2292
+Elgin City Hall and Opera House	b	45.5657	-117.9175
+Enterprise IOOF Hall	b	45.4279	-117.277
+Enterprise Mercantile and Milling Company Building	b	45.4276	-117.2778
+Enterprise Public Library	b	45.4271	-117.2754
+First Bank of Joseph	b	45.3508	-117.2295
+Flora School	b	45.4142	-117.3079
+Gotter Hotel	b	45.4257	-117.2804
+Hot Lake Resort	b	45.2434	-117.958
+Hunter-Morelock House	b	45.5696	-117.5255
+Kirkland Lookout Ground House (Guard Station)	b	45.8375	-117.1331
+Lick Creek Guard Station	b	45.1634	-117.0331
+Lostine Pharmacy	b	45.4883	-117.4325
+Methodist Episcopal Church of Union	b	45.2132	-117.8652
+O.K. Theatre	b	45.4252	-117.2794
+W. J. Townley House	b	45.2139	-117.8716
+Wallowa County Chieftain Building	b	45.4279	-117.2802
+Wallowa County Courthouse	b	45.425	-117.277
+William P. Warnock House	b	45.4215	-117.2707
+William P. Warnock House	b	45.4211	-117.2699

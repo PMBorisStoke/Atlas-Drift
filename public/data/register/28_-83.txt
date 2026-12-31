@@ -1,0 +1,68 @@
+Crystal River Indian Mounds	S	28.9082	-82.6285
+Dade Battlefield Historic Memorial	S	28.6527	-82.1258
+Safety Harbor Site	S	28.0032	-82.6764
+Church Street Historic District	d	28.3635	-82.1949
+Community of Royal Rural Historic District	d	28.8928	-82.0968
+Downtown Plant City Commercial District	d	28.0163	-82.1232
+Downtown Plant City Historic Residential District	d	28.0208	-82.1316
+Floral City Historic District	d	28.7512	-82.2897
+Hampton Terrace Historic District	d	28.0003	-82.4478
+North Plant City Residential District	d	28.022	-82.1255
+South Brooksville Avenue Historic District	d	28.5522	-82.3861
+St Leo Abbey Historic District	d	28.3377	-82.2601
+Tarpon Springs Greektown Historic District	d	28.1503	-82.7613
+Weeki Wachee Springs	d	28.5182	-82.5747
+Zephyrhills Downtown Historic District	d	28.2353	-82.179
+Anclote Key Lighthouse	t	28.167	-82.8449
+Andrews Memorial Chapel	b	28.0314	-82.7857
+Arcade Hotel	b	28.1447	-82.7566
+Bing Rooming House	b	28.0162	-82.1158
+Capt. Harold B. Jeffries House	b	28.2347	-82.1794
+Capt. William Parker Jackson House	b	28.0086	-82.4471
+Charles B. Anderson House	b	28.2089	-82.719
+Chinsegut Hill Manor House	b	28.6191	-82.3652
+Crystal River Old City Hall	b	28.8989	-82.5932
+Cycadia Cemetery	s	28.1485	-82.7379
+DUCHESS (Sponge Hooking Boat)	t	28.1557	-82.7617
+Dade City Atlantic Coast Line Railroad Depot	b	28.3644	-82.1843
+Dade City Woman's Club	b	28.3584	-82.1896
+Dr. Frank J. Costa House	b	28.0693	-82.484
+Dunedin Isles Golf Club Golf Course	s	28.0426	-82.7727
+E. R. Meres Sponge Packing House	b	28.1494	-82.7616
+Fort Foster	b	28.1506	-82.2204
+Frank Saxon House	b	28.5532	-82.3808
+GEORGE N. CRETEKOS (Sponge Diving Boat)	t	28.1557	-82.7617
+Hacienda Hotel	b	28.2507	-82.7131
+Hillsboro State Bank Building	b	28.0163	-82.1136
+Horace T. Robles House	b	28.0038	-82.4299
+J. O. Douglas House	b	28.0109	-82.7912
+Judge Willis Russell House	b	28.5523	-82.3872
+May, Stringer House	b	28.5558	-82.3811
+N. G. Arfaras Sponge Packing House	b	28.1503	-82.7571
+N.K. SYMI (Sponge Diving Boat)	t	28.1557	-82.7617
+Old Citrus County Courthouse	b	28.8358	-82.3302
+Old Hernando Elementary School	b	28.8982	-82.3725
+Old Lutz Elementary School	b	28.1478	-82.4619
+Old Tarpon Springs City Hall	b	28.1454	-82.7565
+Old Tarpon Springs High School	b	28.1508	-82.7514
+Original Rogers Park Golf Course Site	s	28.0215	-82.4229
+Pasco County Courthouse	b	28.364	-82.1886
+Plant City High School	b	28.0194	-82.1266
+Plant City Union Depot	b	28.0157	-82.1215
+Richloam General Store and Post Office	b	28.5016	-82.1132
+Rose Hill Cemetery	s	28.1484	-82.7353
+ST. NICHOLAS III (Sponge Diving Boat)	t	28.1557	-82.7617
+ST. NICHOLAS VI (Sponge Diving Boat)	t	28.1557	-82.7617
+Safford House	b	28.1484	-82.7596
+Samuel Baker House	b	28.2089	-82.7196
+Sinclair Service Station	b	28.5053	-82.5871
+Spring Lake Community Center	b	28.4919	-82.3024
+Standard Oil Service Station	b	28.0251	-82.1261
+Temple Terrace Golf Course	s	28.0385	-82.3837
+The Masonic Temple of Citrus, Lodge #18, F. and A.M.	b	28.8357	-82.3312
+Thomas R. Pierce House	b	28.6653	-82.1132
+Wild Cow Prairie Cemetery	s	28.6018	-82.2025
+William Sherman Jennings House	b	28.5489	-82.3849
+Willis S. Blatchley House	b	28.0215	-82.7898
+Winston School	b	28.0571	-82.0137
+Yulee Sugar Mill Ruins	t	28.7839	-82.6076

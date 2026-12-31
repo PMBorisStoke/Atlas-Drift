@@ -1,0 +1,93 @@
+Adirondack Forest Preserve	S	43.8911	-74.2101
+Camp Pine Knot	B	43.8215	-74.6233
+Camp Uncas	D	43.7568	-74.6442
+Johnson Hall	D	43.0157	-74.382
+Sagamore	D	43.7651	-74.6272
+Civilian Conservation Corps Camp S-90 (Speculator)	d	43.4848	-74.388
+Dolge Company Factory Complex	d	43.1024	-74.7692
+Downtown Gloversville Historic District	d	43.0514	-74.3446
+Gooley Club	d	43.8831	-74.2546
+Johnstown Colonial Cemetery	d	43.0085	-74.3727
+Kingsboro Historic District	d	43.0673	-74.336
+Northville Historic District	d	43.2237	-74.1738
+Packer Farm and Barkersville Store	d	43.0943	-74.042
+South Ann Street, Mill Street Historic District	d	43.0426	-74.8579
+St. Johnsville Historic District	d	43.0006	-74.6775
+The Hedges	d	43.8568	-74.4515
+Whelan Camp	d	43.8076	-74.6532
+Alfred Dolge Hose Co. No. 1 Building	b	43.1	-74.7741
+Augustus Frisbie House	b	43.1429	-74.7866
+Barker General Store	b	43.2218	-74.104
+Batchellerville Presbyterian Church	b	43.2092	-74.0555
+Benjamin Chamberlain House	b	43.0042	-74.3723
+Big Moose Community Chapel	b	43.8197	-74.8783
+Bleecker District No. 3 School	b	43.1204	-74.3663
+Blue Mountain Fire Observation Station	t	43.8674	-74.4302
+Blue Mountain House Annex	b	43.8554	-74.4335
+Breckwoldt, Ward House	b	43.0948	-74.7689
+Camp Taiga	b	43.9933	-74.4102
+Camp Veery	b	43.8228	-74.8707
+Church of the Transfiguration	b	43.8595	-74.4316
+Copeland Carriage Shop	b	43.2206	-74.1015
+Copeland Covered Bridge	t	43.2209	-74.1001
+Covewood Lodge	b	43.8172	-74.8518
+Dollar Island Camp	b	43.7606	-74.8057
+Echo Camp	b	43.8242	-74.6352
+Eli and Diadama Beecher House	b	43.2214	-74.1029
+Emmanuel Episcopal Church	b	43.0461	-74.8549
+First Methodist Episcopal Church of St. Johnsville	b	43.0012	-74.678
+First United Methodist Church	b	43.052	-74.3461
+Fort Herkimer Church	b	43.0181	-74.954
+Fulton County Courthouse	b	43.0067	-74.3751
+Fulton County Jail	b	43.003	-74.3707
+Gloversville Armory	b	43.05	-74.3402
+Gloversville Free Library	b	43.0504	-74.3429
+Godfrey Shew House	b	43.1453	-74.1234
+Goodsell House	b	43.7077	-74.9784
+Grace Methodist Church Complex	b	43.5011	-74.3658
+Gustav Levor House	b	43.0531	-74.3412
+H.M. Quackenbush Factory	b	43.0267	-74.9889
+Hamilton County Courthouse Complex	b	43.4702	-74.4121
+Herkimer County Courthouse	b	43.0291	-74.9889
+Herkimer County Historical Society	b	43.0293	-74.9892
+Herkimer County Jail	b	43.0285	-74.9897
+Herkimer County Trust Company Building	b	43.0429	-74.8587
+Herkimer House	b	43.0288	-74.8154
+Hildreth Homestead	b	43.102	-74.9886
+Hotel Broadalbin	b	43.0586	-74.1988
+Indian Castle Church	b	43.0028	-74.7774
+Italian Community Bake Oven	t	43.0392	-74.8334
+James Sanders House	b	43.0453	-74.8573
+Kane Mountain Fire Observation Station	t	43.1747	-74.5172
+Knox Mansion	b	43.0005	-74.374
+Lake Pleasant Town Hall	b	43.5027	-74.3653
+Lalino Stone Arch Bridge	t	43.1372	-74.9446
+Little Falls City Hall	b	43.0465	-74.8551
+Log Cabin Church	b	43.043	-74.2921
+Mead House	b	43.0167	-74.0216
+Menge House Complex	b	43.0944	-74.7697
+Norway Baptist Church (former)	b	43.2071	-74.9528
+Old City Road Stone Arch Bridge	t	43.1644	-74.9851
+Oliver Rice House	b	43.0999	-74.2774
+Oppenheim and St. Johnsville Union Society Church	b	43.0418	-74.7141
+Overlook	b	43.0505	-74.8607
+Pillsbury Mountain Forest Fire Observation Station	t	43.5859	-74.4982
+Route 29 Stone Arch Bridge	t	43.1376	-74.9492
+Sacandaga Railroad Station	b	43.2171	-74.1855
+Sagamore Lodge	b	43.7646	-74.6285
+Salisbury Center Covered Bridge	t	43.1409	-74.7876
+Salisbury Center Grange Hall	b	43.1424	-74.7878
+Snells Bush Church and Cemetery	b	43.0384	-74.7734
+Snowy Mountain Fire Observation Station	t	43.702	-74.3346
+St. John's Episcopal Church	b	43.0068	-74.373
+St. William's Catholic Church	b	43.8259	-74.6316
+Stone Grist Mill Complex	b	43.0049	-74.6962
+The Reformed Church	b	43.0289	-74.9899
+Trinity Episcopal Church, Fairfield	b	43.1358	-74.9109
+US Post Office, Dolgeville	b	43.1004	-74.7724
+US Post Office, Herkimer	b	43.0258	-74.9881
+US Post Office, Johnstown	b	43.0072	-74.3738
+US Post Office, Little Falls	b	43.0428	-74.8601
+Van Slyke House	b	43.0096	-74.9324
+Wakely Mountain Fire Observation Station	t	43.7307	-74.4732
+Wells Baptist Church	b	43.4006	-74.2873

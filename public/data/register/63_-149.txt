@@ -1,0 +1,3 @@
+Mount McKinley National Park Headquarters District	d	63.7216	-148.9654
+Lower Windy Creek Ranger Cabin No. 15	b	63.4642	-148.8297
+Riley Creek Ranger Cabin No. 20	b	63.5825	-148.9556

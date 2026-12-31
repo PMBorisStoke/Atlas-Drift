@@ -1,0 +1,5 @@
+Howe Flume Historic District	d	40.8347	-110.8352
+John Grix Cabin	b	40.6802	-110.9605
+John Maycock Cabin	b	40.6806	-110.9581
+Myton Presbyterian Church	b	40.1935	-110.0596
+Stockmore Ranger Station	b	40.4695	-110.8408

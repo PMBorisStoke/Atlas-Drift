@@ -1,0 +1,168 @@
+Marshall Michigan Historic Landmark District	D	42.2759	-84.9652
+Michigan State Capitol	B	42.7339	-84.5551
+Charlotte Central Historic District	d	42.5656	-84.8348
+Chelsea Commercial Historic District	d	42.3191	-84.0197
+Concord Village Historic District	d	42.178	-84.644
+Courthouse Square Historic District	d	42.5796	-84.442
+Ford Motor Company Brooklyn Plant	d	42.1102	-84.2452
+Grand Ledge Chair Company Plant	d	42.757	-84.7559
+Homer Village Historic District	d	42.1448	-84.8082
+Island City Historic District	d	42.5121	-84.6558
+John W. and Erena Alexander Rogers Keeney Farm	d	42.0247	-84.0877
+Kennedy, Frederick A., Jr., and Caroline Hewett, Farm	d	42.1053	-84.5635
+Maple Grove Cemetery	d	42.5844	-84.4458
+Mason Street Historic Residential District	d	42.9995	-84.1644
+Michigan Avenue-Genessee Street Historic Residential District	d	42.9956	-84.1758
+Michigan School for the Blind	d	42.7475	-84.5636
+North Lansing Historic Commercial District	d	42.7481	-84.5503
+Owosso Downtown Historic District	d	42.9611	-84.1751
+Portland Downtown Historic District	d	42.8696	-84.9029
+River Ledge Historic District	d	42.753	-84.7485
+Saint Joseph Church and Shrine	d	42.0568	-84.1642
+Saint Michael and All Angels' Episcopal Church and Cambridge Township Cemetery	d	42.0555	-84.2198
+Superior Street Commercial Historic District	d	42.2449	-84.7541
+West Town Historic Commercial and Industrial District	d	42.9989	-84.1835
+Westside Neighborhood Historic District	d	42.58	-84.4488
+Williamston Downtown Historic District	d	42.6892	-84.2832
+23 Mile Road, Kalamazoo River Bridge	t	42.2683	-84.8479
+9622nd Army Air Corps Reserve Recovery Unit, Civil Air Patrol Quonset Huts	b	42.7755	-84.6024
+Albert Palmer House	b	42.9996	-84.1785
+Andrew Wilcox House	b	42.2326	-84.3982
+Arbaugh's Department Store Building	b	42.7295	-84.5519
+Ash Street, Sycamore Creek Bridge	t	42.5792	-84.4474
+Bailey Buildings	b	42.7359	-84.5592
+Barnes Avenue School	b	42.7155	-84.5667
+Brown-Price House	b	42.745	-84.5525
+Capital Bank Tower	b	42.7329	-84.5532
+Capitol Hill School	b	42.2645	-84.9528
+Central Methodist Episcopal Church	b	42.735	-84.5544
+Central School	b	42.7364	-84.4889
+Charles H. Calkins House	b	42.8242	-84.2179
+Colin McCormick House	b	42.9982	-84.1684
+Collins Manufacturing, Jackson Automobile Company Complex	b	42.2527	-84.3755
+Cortright-Van Patten Mill	b	42.1464	-84.8029
+Corunna High School	b	42.9793	-84.1187
+Curwood Castle	b	42.9928	-84.1753
+Daniel Gould House	b	42.9977	-84.1641
+Darius B. Moon House	b	42.7319	-84.5719
+Davenport Hotel	b	42.0637	-84.1153
+Denton Road, Sparks Foundation Park Pond Bridge	t	42.2273	-84.4318
+Dodge Mansion	b	42.751	-84.5521
+Duff Building	b	42.9986	-84.1715
+Eaton County Courthouse	b	42.5645	-84.8367
+Eaton County Courthouse Complex	b	42.5645	-84.8366
+Ebenezer Gould House	b	42.9974	-84.1786
+Elias Comstock Cabin	b	42.9992	-84.1754
+Ella Sharp House	b	42.215	-84.4167
+Emery Houses	b	42.7348	-84.5568
+Emporium	b	42.2723	-84.9597
+Eugene P. Robertson House	b	42.2423	-84.7548
+Eustace Hall	b	42.6989	-84.4475
+Federal Building	b	42.732	-84.5562
+First Baptist Church	b	42.7357	-84.5544
+First Congregational Church	b	42.2481	-84.4093
+First Congregational Church	b	42.5636	-84.8379
+Fountain-Bessac House	b	42.1495	-84.0405
+Franklin Avenue Presbyterian Church	b	42.748	-84.5523
+Genesee Street School	b	42.7404	-84.5641
+George Perrigo House	b	42.9991	-84.1818
+George W. Palmer House	b	42.3182	-84.0189
+Goetsch, Winckler House	b	42.708	-84.4392
+Goodyear Block	b	42.15	-84.0391
+Gordon Hitt Farmstead	b	42.1258	-84.331
+Governor's Mansion	b	42.2649	-84.9544
+Grand Trunk Western Rail Station/Lansing Depot	b	42.7195	-84.5513
+Grass Lake Public School	b	42.2519	-84.2045
+Grow Block	b	42.9988	-84.1718
+Hance House	b	42.4395	-84.9214
+Hanover High School Complex	b	42.1029	-84.5474
+Harold C. Brooks House	s	42.2746	-84.9638
+Harold C. Brooks House	b	42.2746	-84.9638
+Hayes Hotel	b	42.248	-84.4104
+Hebrew Cemetery	s	42.2551	-84.4227
+Henry and Aurora (Walker) Vinkle House	b	42.249	-84.2187
+Hezekiah W. and Sarah E. Fishell Cobb House	b	42.8248	-84.22
+Honolulu House	b	42.2728	-84.9644
+Hugh H. Richard House	b	42.2481	-84.4168
+Ingham County Courthouse	b	42.5789	-84.4428
+Irish Hills Towers	b	42.0561	-84.1565
+Isaac N. Reynolds House	b	42.5136	-84.6511
+J.H. Moores Memorial Natatorium	t	42.7169	-84.5563
+J.W. Knapp Company Building	b	42.7311	-84.5527
+Jackson District Library	b	42.248	-84.4111
+James M. Jameson Farm	b	42.3806	-84.6013
+John N. Ingersoll House	b	42.9825	-84.1264
+John Raynor House	b	42.5785	-84.4313
+Joy House	b	42.2737	-84.9636
+Julius Frieseke House	b	42.9916	-84.164
+Kentucky Homestead	b	42.1214	-84.3289
+Lansing City Hall	b	42.732	-84.5529
+Lansing Woman's Club Building	b	42.7348	-84.5531
+Lee Woodard and Sons Building	b	42.995	-84.1783
+Lincoln School	b	42.9969	-84.1752
+Lyman Woodard Company Workers' Housing	b	42.9964	-84.1786
+Lyman Woodard Furniture and Casket Company Building	b	42.9957	-84.1787
+M-50, Sandstone Creek Bridge	t	42.3731	-84.5449
+Mann House	b	42.1792	-84.6425
+Marshall Avenue Bridge	t	42.2672	-84.9544
+Martin Road Bridge	t	42.9689	-84.0559
+Masonic Temple Building	b	42.2714	-84.9581
+Masonic Temple Building	b	42.7319	-84.5534
+Masonic Temple Building	b	42.7361	-84.4803
+Merrylees-Post House	b	42.5789	-84.4512
+Michigan Central Railroad Charlotte Depot	b	42.5687	-84.8358
+Michigan Central Railroad Chelsea Depot	b	42.3193	-84.0195
+Michigan Central Railroad Jackson Depot	b	42.2479	-84.3995
+Michigan Central Railroad Mason Depot	b	42.5828	-84.4485
+Michigan Millers Mutual Fire Insurance Company Building	b	42.7348	-84.5533
+Michigan State Medical Society Building	b	42.7495	-84.4843
+Michigan State Prison	b	42.2579	-84.4053
+Michigan Theater	b	42.2481	-84.406
+Mill Street, South Branch Raisin River Bridge	t	42.1101	-84.2455
+Muir Church of Christ	b	42.9997	-84.9412
+Mutual Building	b	42.7353	-84.5535
+Nathaniel S. Wheeler House	b	42.0191	-84.1355
+National House	b	42.272	-84.9644
+Oakhill	b	42.2778	-84.9558
+Old Miller Hospital	b	42.9967	-84.1746
+Otsego Hotel	b	42.2472	-84.4044
+Ottawa Street Power Station	b	42.7352	-84.5502
+Paddock, Hubbard House	b	42.1777	-84.6404
+Penfil Apartments	b	42.7331	-84.5415
+Peoples National Bank Building	b	42.2475	-84.4056
+Pere Marquette Railway Steam Locomotive No. 1225	t	42.9933	-84.1647
+Philip Nice House	b	42.583	-84.4476
+Portland First Congregational Church	b	42.8669	-84.8512
+Portland High School	b	42.8661	-84.9041
+Powers Highway, Battle Creek Bridge	t	42.4544	-84.8066
+Prudden Wheel Company Building	b	42.7436	-84.5425
+Pulver Brothers Filling Station	b	42.7472	-84.5535
+Residential Drive, Townline Brook Bridge	t	42.4775	-84.953
+Richard and Deborah (Brough) Glaister House	b	42.7298	-84.5573
+S. Walker's Hotel	b	42.059	-84.2217
+Saint Mary's School	b	42.3147	-84.0224
+Shiawassee County Courthouse	b	42.9815	-84.1171
+Siebold Farm/Ruehle (Realy) Farm	b	42.3795	-84.1799
+Smith-Turner House	b	42.7477	-84.5566
+Somerville Barn	b	42.6127	-84.4831
+St. Katherine's Chapel	b	42.7186	-84.3619
+St. Mary Cathedral	b	42.7358	-84.556
+State Office Building	b	42.7308	-84.5576
+Stockbridge Town Hall	b	42.4507	-84.1794
+Stone Post Office	b	42.2476	-84.4088
+Stonehall	b	42.2742	-84.9644
+Stony Creek Bridge	t	42.915	-84.58
+Stow, Hasbrouck House	b	42.3427	-84.9846
+Strand Theatre and Arcade	b	42.7319	-84.5515
+Sunfield Grand Army of the Republic Post No. 283 Hall	b	42.7621	-84.9943
+Union Depot	b	42.7345	-84.5432
+Union School	b	42.9977	-84.5608
+W. H. L. McCourtie Estate	s	42.0528	-84.4087
+Wagner's Block	b	42.2717	-84.9597
+Walker Tavern	b	42.0607	-84.2255
+Walter H. French Junior High School	b	42.7113	-84.5487
+Washington Apartments	b	42.7235	-84.552
+William Horton Farmhouse	b	42.8637	-84.1976
+William Prindle Livery Stable	b	42.2714	-84.9638
+Williams, Cole House	b	42.9097	-84.0302
+Wright-Brooks House	b	42.2728	-84.9533

@@ -1,0 +1,98 @@
+Fountain Green Hydroelectric Plant Historic District	d	39.6363	-111.6728
+Great Basin Research Station Historic District	d	39.3115	-111.4685
+Wasatch Academy	d	39.5448	-111.4576
+40 West Main Street	b	39.5464	-111.457
+Alma Staker House	b	39.5425	-111.4538
+Andrew Barentsen House	b	39.6244	-111.6402
+Anthonv W. Bessey House	b	39.2715	-111.6432
+Billings-Hougaard House	b	39.2702	-111.6366
+Canute Peterson House	b	39.36	-111.5864
+Casino Theatre	b	39.154	-111.8185
+Castle Dale Bridge	t	39.2089	-111.0206
+Castle Dale High School Shop	b	39.2163	-111.021
+Castle Dale School	b	39.2141	-111.018
+Centerfield School and Meetinghouse	b	39.1237	-111.8197
+Charles Crawforth Farmstead	b	39.4545	-111.5126
+Claus P. Andersen House	b	39.3559	-111.5937
+Cox Family Big House Complex	b	39.2668	-111.6386
+Cox-Shoemaker-Parry House	b	39.2663	-111.6386
+Cyrus Wheelock House	b	39.5484	-111.4513
+David Morgan House	b	39.9483	-111.901
+David and Evinda Madsen House	b	39.214	-111.3521
+Dykes Sorensen House	b	39.3542	-111.5822
+Edwin Robert Booth House	b	39.7041	-111.8377
+Ephraim Carnegie Library	b	39.3681	-111.5874
+Ephraim Tithing Office-Bishop's Storehouse	b	39.3593	-111.5859
+Ephraim United Order Cooperative Building	b	39.3614	-111.5867
+Ezra and Abigail Shomaker House	b	39.2696	-111.6397
+Fairview Amusement Hall	b	39.6271	-111.4391
+Fairview City Hall	b	39.6268	-111.439
+Fairview Tithing Office/Bishop's Storehouse	b	39.6268	-111.4405
+Ferron Presbyterian Church and Cottage	b	39.0932	-111.1418
+Francis Marion Jolley House	b	39.2625	-111.6329
+Frederick C. Jensen House	b	39.5436	-111.4568
+Fredrick Christian Sorensen House	b	39.3596	-111.5858
+George Carter Whitmore Mansion	b	39.7082	-111.8366
+Greaves-Deakin House	b	39.3576	-111.5876
+Hans A. Hansen House	b	39.3614	-111.5883
+Hans C. Jensen House	b	39.3586	-111.5803
+Hans Ottesen House	b	39.2623	-111.6412
+Hans Peter Olsen House	b	39.6266	-111.634
+Jabez Faux House And Barn	b	39.5329	-111.591
+James Anderson House	b	39.6277	-111.435
+James B. Staker House	b	39.5499	-111.4559
+James and Caroline M. Metcalf House	b	39.1452	-111.8096
+Jens Nielsen House	b	39.3566	-111.5915
+John H. Seely House	b	39.5455	-111.4645
+John Patten House	b	39.2715	-111.6387
+John R. Nielson Cabin	b	39.2664	-111.5013
+John T. Lewellyn House	b	39.4857	-111.6354
+John, Jr. Dorius House	b	39.3618	-111.5879
+Johnson-Nielson House	b	39.3665	-111.5875
+Juab County Jail	b	39.7084	-111.8369
+Justis Wellington II Seeley House	b	39.2111	-111.019
+Lars S. Andersen House	b	39.3637	-111.5822
+Larsen-Noyes House	b	39.3595	-111.5844
+Lewis and Clara Anderson House	b	39.2574	-111.6374
+Manti Carnegie Library	b	39.2652	-111.6339
+Manti City Hall	b	39.2688	-111.5098
+Manti Motor Company Building	b	39.2663	-111.6374
+Manti National Guard Armory	b	39.2665	-111.6362
+Manti Presbyterian Church	b	39.2615	-111.6364
+Manti Temple	b	39.273	-111.6338
+Moroni High School Mechanical Arts Building	b	39.5309	-111.5835
+Moroni Opera House	b	39.525	-111.5904
+Morten Rasmussen House	b	39.5465	-111.4635
+Mortensen, Nelson House	b	39.5238	-111.5785
+Mount Pleasant Carnegie Library	b	39.5465	-111.4546
+Mount Pleasant High School Mechanical Arts Building	b	39.5494	-111.4544
+Mount Pleasant National Guard Armory	b	39.547	-111.4546
+N. S. Nielson House	b	39.5464	-111.4587
+Niels Ole Anderson House	b	39.3543	-111.5845
+Niels P. Hjort House	b	39.6277	-111.4395
+Oberg, Metcalf House	b	39.1553	-111.8188
+Ole Arilsen House	b	39.5475	-111.45
+Olsen House and Mortuary	b	39.3543	-111.5817
+Oluf Larsen House	b	39.3587	-111.5892
+Oscar M. Booth House	b	39.7088	-111.8395
+Paul C. Christensen House	b	39.2138	-111.0193
+Pectol-Works House	b	39.2715	-111.6386
+Peter Hansen House	b	39.2617	-111.633
+Peter Johansen House	b	39.2264	-111.0193
+Poulsen, Hall House	b	39.2643	-111.6363
+Rasmus Jensen House	b	39.3585	-111.5954
+Redmond Hotel	b	39.0061	-111.8641
+Redmond Town Hall	b	39.0061	-111.8646
+Robert Johnson House	b	39.2701	-111.6346
+Samuel Singleton House	b	39.084	-111.1331
+Sanpete County Courthouse	b	39.2679	-111.6364
+Santaquin Junior High School	b	39.9739	-111.7746
+Snow Academy Building	b	39.361	-111.583
+Spring City School	b	39.4778	-111.4937
+Tholman Watkins Larsen Farmstead	b	39.5408	-111.4477
+Tintic Standard Reduction Mill	t	39.9572	-111.8537
+Tuttle-Folsom House	b	39.2696	-111.6405
+US Post Office, Nephi Main	b	39.7088	-111.8358
+W.D. Candland House	b	39.5485	-111.4574
+Wales Co-operative Mercantile Institution	b	39.4876	-111.635
+William Stuart Seeley House	b	39.5446	-111.4557

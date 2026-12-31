@@ -1,0 +1,4 @@
+Coal Village Site	s	59.3975	-151.901
+St. Nicholas Chapel	b	59.4297	-151.7132
+Sts. Sergius and Herman of Valaam Church	b	59.3563	-151.9215
+Thorn, Stingley House	b	59.6551	-151.5051

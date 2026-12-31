@@ -1,0 +1,40 @@
+Blackhawk State Park, Black Hawk Preserve (Area B)	d	42.2935	-95.022
+Blackhawk State Park, Wildlife Preserve Area (Area A)	d	42.2978	-95.0492
+Cherokee Commercial Historic District	d	42.7518	-95.5531
+Illinois Central Railroad Yard, Cherokee	d	42.7467	-95.5559
+Lakeside Park Historic District	d	42.3066	-95.0461
+Alvin Bushnell Bell House	b	42.3522	-95.4732
+Blackhawk State Park, Denison Beach Area (Area C)	b	42.3018	-95.0353
+Brooke Creek Bridge	t	42.8363	-95.2859
+Carey, John T. and Marietta (Greek) House	b	42.0175	-95.352
+Cherokee Public Library	b	42.7486	-95.5515
+Chicago and North Western Passenger Depot	b	42.2702	-95.0899
+Chief Black Hawk Statue	o	42.3085	-95.0427
+Clarence D. Chamberlin House	b	42.0147	-95.3522
+Crawford County Courthouse	b	42.017	-95.3582
+Danish Lutheran Church	b	42.6735	-95.3047
+Denison Opera House	b	42.0164	-95.3549
+Dr. Francis B. Warnock House	b	42.3156	-95.6006
+George A. and Mary Tinkel Bailey House	b	42.4813	-95.7844
+Guy M. and Rose (Freeman) Gillette House	b	42.7505	-95.5649
+Harker House	b	42.6408	-95.2013
+Ida County Courthouse	b	42.342	-95.4676
+Illinois Central Passenger Depot, Storm Lake	b	42.6431	-95.202
+Jesse J. and Mary F. Allee House	b	42.5894	-95.0094
+Lemuel C. and Mary (Vaughn) Boughton House	b	42.752	-95.5601
+Lewis Hotel	b	42.7495	-95.5527
+Lewis “Lew” J. Metcalf Residence	b	42.6391	-95.2039
+Mill Creek Bridge	t	42.7773	-95.5299
+Moorehead Stagecoach Inn	b	42.3542	-95.4792
+Park Motel	b	42.0122	-95.3629
+Philip and Anna Parrish Kirchner Log House	b	42.9284	-95.3468
+Round Barn, Cooper Township	b	42.1331	-95.7376
+Roy C. and Lena (Johnson) Seaman House	b	42.7532	-95.5444
+Sioux Theatre	b	42.8953	-95.1495
+Storm Lake High School	b	42.6379	-95.1985
+Storm Lake Public Library	b	42.6265	-95.2587
+Trinity Memorial Episcopal Church	b	42.1631	-95.7886
+Wanata State Park Picnic Shelter	b	42.9107	-95.3384
+Waveland Round Barn	b	42.4961	-95.7029
+William A. McHenry House	b	42.0182	-95.3522
+Yellow Smoke Park Bridge	t	42.0086	-95.3275

@@ -1,0 +1,385 @@
+Capt. Edward V. Rickenbacker House	B	39.9496	-82.9623
+John Sherman Birthplace	B	39.7139	-82.5952
+Manasseh Cutler Hall, Ohio University	B	39.3261	-82.1004
+Ohio Statehouse	B	39.9525	-82.9986
+Ohio Theatre	B	39.9599	-82.9993
+Athens County Infirmary	d	39.3877	-82.1157
+Athens Downtown Historic District	d	39.3302	-82.1014
+Athens State Hospital	d	39.321	-82.1109
+Brighton-Drydon Historic District	d	39.9307	-82.022
+Buckeye Furnace	d	39.057	-82.4545
+Capital University Historic District	d	39.956	-82.9387
+Capital University Historic District	d	39.9557	-82.9383
+Chillicothe's Old Residential District	d	39.3297	-82.9828
+Circleville Historic District	d	39.6015	-82.9467
+Columbus Near East Side District	d	39.9632	-82.963
+Columbus Near East Side Historic District-Parsons Avenue	d	39.9628	-82.9816
+Columbus Street Historic District	d	39.8408	-82.804
+Downtown Zanesville Historic District	d	39.9409	-82.0052
+East Broad Street Historic District	d	39.9671	-82.9595
+East State Street, Elmwood Place Historic District	d	39.3359	-82.0946
+East Town Street Historic District	d	39.96	-82.9866
+Eastgate Apartments Historic District	d	39.9779	-82.9489
+Fairfield County Children's Home	d	39.7159	-82.5663
+Fairfield County Infirmary	d	39.7372	-82.5885
+Fairmont Avenue Historic District	d	39.9587	-82.0133
+Fort Hayes	d	39.9746	-82.9886
+German Village	d	39.9506	-82.9876
+German Village	d	39.9473	-82.9937
+Grandview Cemetery	d	39.3254	-82.9855
+Hamilton Park Historic District	d	39.9664	-82.9812
+Hanford Village George Washington Carver Addition Historic District	d	39.9523	-82.945
+Haydenville Historic Town	d	39.4789	-82.3254
+High and Gay Streets Historic District	d	39.974	-82.2633
+Hocking Valley Coal Company Town Historic District	d	39.3644	-82.1181
+Hocking Valley Railway Historic District	d	39.4923	-82.326
+Jefferson Avenue Historic District	d	39.9657	-82.9851
+Lancaster Historic District	d	39.714	-82.5988
+Lancaster Methodist Episcopal Camp Ground Historic District	d	39.7286	-82.6383
+Lancaster West Main Street Historic District	d	39.7138	-82.6033
+Logan Historic District	d	39.5424	-82.4074
+Ludowici Roof Tile Company Historic District	d	39.72	-82.2406
+Market-Mohawk Historic District	d	39.9577	-82.9942
+McIntire Terrace Historic District	d	39.9516	-82.0137
+Mt. Vernon Avenue Historic District	d	39.9734	-82.9757
+Muskingum River Lock No. 10 And Canal	d	39.9445	-82.0175
+Nelsonville Historic District	d	39.4625	-82.2326
+New Indianola Historic District	d	39.9937	-82.9974
+North High Street Historic District	d	39.8445	-82.8052
+Ohio University Campus Green Historic District	d	39.3263	-82.1005
+Ohio and Erie Canal Southern Descent Historic District	d	39.5837	-82.9423
+Pomeroy Historic District	d	39.0279	-82.0326
+Pomeroy Historic District	d	39.0279	-82.0333
+Putnam Historic District	d	39.9328	-82.0075
+Rushville Historic District	d	39.7647	-82.4316
+Saint John the Evangelist Catholic Church Complex	d	39.5432	-82.409
+Schlee Brewery Historic District	d	39.9501	-82.9997
+Sessions Village	d	39.9695	-82.9445
+Somerset Historic District	d	39.8096	-82.2989
+South High Street Commercial Grouping	d	39.9557	-82.9989
+Square 13 Historic District	d	39.7147	-82.6008
+Teakwood Heights Historic District	d	39.9971	-82.9441
+The Dawes Arboretum	d	39.9768	-82.4181
+Waverly Canal Historic District	d	39.1281	-82.9837
+Weethee Historic District	d	39.4529	-82.0945
+West Fourth Street Historic District (Amendment)	d	39.0271	-82.2082
+West Mound Street Historic District	d	39.8444	-82.8071
+Abraham Lehman Farmhouse	b	39.8494	-82.8131
+Adam Rider House	b	39.795	-82.0744
+Adams Covered Bridge	t	39.6244	-82.0326
+Adena Court Apartments	b	39.9394	-82.0078
+Alameda Apartments	b	39.9444	-82.0039
+Alexander W. Livingston House	b	39.9479	-82.7961
+Ansel T. Walling House	b	39.5996	-82.9484
+Anthony, Jr. Pitzer House	b	39.9985	-82.428
+Arendt, Seymour House	b	39.8414	-82.808
+Arlington Hotel	b	39.94	-82.0036
+Ashville Depot	b	39.715	-82.9554
+Athens B & O Train Depot	b	39.3291	-82.1058
+Athens Governmental Buildings	b	39.3274	-82.101
+Athens State Hospital Cow Barn	b	39.3145	-82.1152
+Athletic Club of Columbus	b	39.9628	-82.9969
+Baker Brothers Wholesale Grocery	b	39.9401	-82.0119
+Barnhardt, Bolenbaugh House	b	39.8411	-82.8019
+Barr House	b	39.6512	-82.7511
+Battle of Berlin Heights Engagement Site	s	39.0835	-82.536
+Beasley Building	b	39.3289	-82.105
+Beatty-Moore House	b	39.9658	-82.9789
+Bellevue	b	39.4836	-82.9019
+Belt Line and New York Central Freight House	b	39.9431	-82.0101
+Benjamin Smith House	b	39.9624	-82.9959
+Bergstresser Covered Bridge	t	39.8301	-82.8165
+Berry Brothers Bolt Works	b	39.9807	-82.995
+Black-Elliott Block	b	39.9403	-82.0058
+Born Capital Brewery Bottling Works	b	39.9502	-83.0
+Bowman Mill Covered Bridge	t	39.7981	-82.361
+Bradford Shoe Company Building	b	39.968	-82.9946
+Broad Street Apartments	b	39.9651	-82.9771
+Broad Street Christian Church	b	39.9652	-82.9728
+Broad Street United Methodist Church	b	39.9635	-82.9874
+Bruns, Wynkoop House	b	39.8403	-82.8087
+Buchwalter House-Applethorpe Farm	b	39.4529	-82.8205
+Buckeye Furnace Covered Bridge	t	39.0545	-82.4595
+Buckeye State Building and Loan Company Building	b	39.9583	-82.9973
+Budd Dairy Company	b	39.9833	-82.9988
+Byer Covered Bridge	t	39.1795	-82.6311
+C. E. Morris House	b	39.9647	-82.977
+C. W. Ransbottom House	b	39.81	-82.0704
+Cambridge Arms	b	39.9652	-82.9761
+Canal Warehouse	b	39.3342	-82.9787
+Canal Winchester Methodist Church	b	39.841	-82.8061
+Canal Winchester School	b	39.841	-82.8095
+Capt. James Boggs Tannehill House	b	39.9675	-82.004
+Carrie Lovejoy House	b	39.9644	-82.9791
+Casterton House	b	39.9936	-82.6782
+Central Assurance Company	b	39.9642	-82.981
+Charles Brendel House	b	39.9339	-82.0026
+Charles Worth James House	b	39.5425	-82.4101
+Chestnut Ridge Farm	b	39.6832	-82.6627
+Chillicothe Water And Power Company Pumping Station	b	39.3395	-82.9818
+Christian Gayman House	b	39.8416	-82.8021
+Christian S. Herr House	b	39.8611	-82.9594
+Circleville High School	b	39.5948	-82.947
+Clossman Hardware Store	b	39.9402	-82.0048
+Clutts House	b	39.1238	-82.5344
+Columbus Carriage Manufacturing Co. - Seagrave Co. Buildings	b	39.92	-82.9946
+Columbus Center	b	39.9631	-82.9976
+Columbus Gallery of Fine Arts	b	39.9644	-82.9877
+Columbus, Hocking Valley and Toledo Railway Depot	b	39.8445	-82.8058
+Concord Hall	b	39.6991	-82.629
+Crawfis Institute	b	39.6791	-82.5578
+Crescent Hill	b	39.9422	-82.0137
+Dairy Barn–Boys’ Industrial School	b	39.6441	-82.628
+David's Reformed Church	b	39.8418	-82.8085
+Del Monte Apartments	b	39.9554	-82.9969
+Dew House	b	39.4601	-82.232
+Dilger Store	b	39.7636	-82.4475
+Dovel, Bowers House	b	39.8849	-82.7653
+Dr. L. W. Beery House	b	39.8423	-82.809
+Drexel Theater	b	39.9554	-82.9388
+Drill Hall-Boys’ Industrial School	b	39.6406	-82.624
+Eakin Mill Covered Bridge	t	39.1713	-82.3369
+East Broad Street Commercial Building	b	39.9643	-82.9807
+East Broad Street Presbyterian Church	b	39.9649	-82.9799
+Edward Ransbottom House	b	39.8064	-82.0722
+Elias Decker Farmhouse	b	39.8268	-82.8376
+Elijah Pierce Properties	b	39.9666	-82.9866
+Elliot House	b	39.9969	-82.6755
+Elmdale Grange Hall 2162 and Watson One-Room School	b	39.3692	-82.89
+Engine House No. 16	b	39.9683	-82.9968
+Ernest J. Gorsuch House	b	39.963	-82.0051
+Erwin W. Schueller House	b	39.9651	-82.9769
+Ewington Academy	b	39.01	-82.3546
+Factory Site	b	39.8203	-82.064
+Felton School	b	39.9755	-82.9782
+First Congregational Church	b	39.9641	-82.9889
+Five Mile House	b	39.882	-82.0587
+Flint Ridge State Memorial	s	39.9875	-82.267
+Foor, Alspach House	b	39.8417	-82.8026
+Ford Motor Company Columbus Branch Assembly Plant	b	39.9726	-82.9906
+Frank J. Kaufman House	b	39.9658	-82.9678
+Frank M. Ransbottom House	b	39.8098	-82.0707
+Franklin Park Conservatory	b	39.9659	-82.9506
+Franklin Park Medical Center	b	39.9688	-82.9523
+Franz Huntington House	b	39.9624	-82.9373
+Frederick A. Miller House-Broad Gables	b	39.9654	-82.9447
+Frederick Augustus Seborn House	b	39.9208	-82.0099
+Frederick Prentiss House	b	39.9645	-82.9814
+Fridley-Oman Farm	b	39.754	-82.8487
+Friendly Grove	b	39.0629	-82.9711
+Garfield, Broad Apartments	b	39.9647	-82.9779
+George and Edward Kearns Houses	b	39.9352	-82.0178
+Gibson House	b	39.0528	-82.638
+Gill, Morris Farm	b	39.5389	-82.8439
+Glenford Bank	b	39.8885	-82.318
+Granville M. Bulen House and Farm Complex	b	39.7863	-82.9701
+Great Southern Hotel and Theatre	b	39.9562	-82.9903
+Gregg-Crites Octagon House	b	39.5855	-82.942
+Griswold Memorial Young Women's Christian Association	b	39.9609	-82.9963
+Groveport Log Houses	b	39.8494	-82.8853
+Groveport School	b	39.8504	-82.8808
+Groveport Town Hall Historic Group	b	39.8515	-82.8824
+Groveport United Methodist Church	b	39.852	-82.8856
+H. A. Higgins Building	b	39.9687	-82.9979
+H.C. Godman Co. Building	b	39.9635	-82.9969
+Hanna House	b	39.9652	-82.9737
+Harper-Cosgrave Block	b	39.9417	-82.0088
+Harry S. McClelland House	b	39.9543	-82.0151
+Hartman Hotel	b	39.9551	-82.9955
+Harvey Wells House	b	39.1244	-82.5301
+Hayden Building	b	39.9625	-83.0
+Headley Inn., Smith House And Farm	b	39.9541	-82.0944
+Helpman, Chaney House	b	39.8417	-82.8106
+Henry J. Epley House	b	39.8407	-82.808
+Henry Musser House	b	39.8266	-82.5514
+Heyne, Zimmerman House	b	39.9648	-82.9744
+Higby House	b	39.1974	-82.8659
+Highbank Farm	b	39.2709	-82.8968
+Hizey Covered Bridge	t	39.8982	-82.6691
+Holy Cross Church, Rectory and School	b	39.9583	-82.9929
+Holy Rosary Roman Catholic Church Complex	b	39.9568	-82.9554
+Hope Furnace	t	39.332	-82.3402
+House at 753 East Broad Street	b	39.9643	-82.9804
+I.O. of R.M. Building	b	39.6041	-82.2113
+Inter County Highway 360	t	39.5575	-82.4577
+J. Carty R. J. Tussing House	b	39.8452	-82.8078
+J. H. Dovel Farm	b	39.8993	-82.7654
+James Griffith House	b	39.8392	-82.8094
+James Thurber House	b	39.9662	-82.9849
+Jeffrey Manufacturing Company Office Building	b	39.9808	-82.9978
+John Artz Farmhouse	b	39.6409	-82.5054
+John Bright Covered Bridge	t	39.8306	-82.6731
+John Bright No. 1 Iron Bridge	t	39.8293	-82.6742
+John Gill Farmstead	b	39.9034	-82.5583
+John Leist House at Dutch Hollow	b	39.647	-82.8019
+John Rager Farmhouse	b	39.8514	-82.8502
+John, Jr. Downing House	b	39.0032	-82.0478
+Johnson, Campbell House	b	39.9656	-82.9685
+Johnston-Crossland House	b	39.9433	-82.0041
+Joseph Black Farmhouse	b	39.5141	-82.8491
+Joseph Clester House	b	39.3768	-82.098
+Joseph Ijams House	b	39.7636	-82.4599
+Joseph, Cherrington House	b	39.9644	-82.9796
+Joshua Stevenson House	b	39.8794	-82.8038
+Kidwell Covered Bridge	t	39.4558	-82.1036
+Knights of Columbus Building	b	39.9614	-82.992
+Krumm House	b	39.9419	-82.9993
+Lafayette Lodge No. 79	b	39.9422	-82.0076
+Lawndale Farm Complex	b	39.5472	-82.9198
+Leo Petroglyph	s	39.1502	-82.676
+Lilienthal Building	b	39.9391	-82.0055
+Lincoln Theatre	b	39.9669	-82.9811
+Lind Arcade	b	39.9403	-82.006
+Linus B. Kauffman House	b	39.9651	-82.9765
+Lockville Canal Locks	t	39.8218	-82.7429
+Logan City Hall	b	39.5397	-82.4064
+Long and Third Commercial Building	b	39.9653	-82.9992
+Lyman Allen House And Barn	b	39.6967	-82.7944
+Majestic Theatre	b	39.3348	-82.9813
+Malcolm Jeffrey House	b	39.9766	-82.9403
+Market-Mohawk Center	b	39.9599	-82.9931
+Mary Worthington Macomb House	b	39.322	-82.98
+Masonic Lodge #472	b	39.2822	-82.3936
+Masonic Temple	b	39.9638	-82.9965
+Masonic Temple Building	b	39.941	-82.0067
+Matthew McCrea House	b	39.604	-82.9351
+McCarthy-Blosser-Dillon Building	b	39.5402	-82.4087
+McClure-Nesbitt Motor Company	b	39.9573	-82.959
+Mead House	b	39.9983	-82.6756
+Meigs County Fairgrounds, Grandstand and Racetrack	b	39.0611	-82.0155
+Memorial Hall	b	39.6008	-82.9421
+Methodist Church Parsonage	b	39.8414	-82.8081
+Miller Farm	b	39.8153	-82.5886
+Miner's Supply Store	b	39.1135	-82.6104
+Moonville Tunnel	t	39.307	-82.3215
+Morgan Mansion	b	39.1236	-82.5329
+Morgan Thrush Farm Complex	b	39.8403	-82.8295
+Morris House	b	39.5984	-82.9456
+Mort Ransbottom House	b	39.8071	-82.0718
+Mount Oval	b	39.5283	-82.9662
+Mount Zion Baptist Church	b	39.3325	-82.1019
+Mountain House	b	39.3321	-82.9912
+Mt. Olive Road Covered Bridge	t	39.2863	-82.5892
+Muskingum County Courthouse And Jail	b	39.9406	-82.007
+New Straitsville School	b	39.5827	-82.2341
+Nicholas Christman House	b	39.931	-82.0012
+O. P. Chaney Grain Elevator	t	39.8445	-82.8064
+Ohio Asylum for the Blind	b	39.9593	-82.9809
+Ohio Baptist General Association Headquarters	b	39.9681	-82.9596
+Ohio Bell Southwestern Headquarters	b	39.9644	-82.9969
+Ohio Farm Bureau Federation Offices	b	39.9643	-82.9842
+Ohio Institution for the Education of the Deaf and Dumb	b	39.9607	-82.9888
+Ohio National Bank	b	39.9585	-82.9996
+Ohio Power Company	b	39.949	-82.0054
+Ohio State Office Building	b	39.9604	-82.9984
+Old Governor's Mansion	b	39.9665	-82.9564
+Old Port Columbus Airport Control Tower	b	39.987	-82.872
+Outville Depot	b	39.9947	-82.5969
+Outville Hay and Grain Company Building	b	39.9925	-82.5964
+Palos Covered Bridge	t	39.5253	-82.0719
+Parks Covered Bridge	t	39.8523	-82.2793
+Parley Haffey Farm Complex	b	39.832	-82.831
+Pataskala Banking Company	b	39.9958	-82.6751
+Pataskala Jail	b	39.9989	-82.6753
+Pataskala Town Hall	b	39.9938	-82.6748
+Peoples Bank Company Building	b	39.8432	-82.8059
+Perrill-Goodman Farm House	b	39.7884	-82.8822
+Perry County Courthouse and Jail	b	39.714	-82.2083
+Perry Wiles Grocery Company	b	39.9408	-82.0088
+Pickerington Carnegie Library	b	39.8838	-82.7535
+Pickerington Depot	b	39.8855	-82.7541
+Pioneer School	b	39.9394	-82.0012
+Pittsburg, Cincinnati, and St. Louis Depot	b	39.9431	-82.0101
+Plaza Hotel	b	39.9673	-82.9815
+Ponn Humpback Covered Bridge	t	39.0479	-82.3762
+Powell, Redmond House	b	39.0016	-82.0397
+Prentiss, Tulford House	b	39.9656	-82.9723
+Pugh-Kittle House	b	39.8726	-82.5417
+Pythian Temple and James Pythian Theater	b	39.9711	-82.9788
+Railroad Employes Building & Loan Company	b	39.9627	-82.999
+Randolph Mitchell House	b	39.8101	-82.3534
+Redlands	b	39.635	-82.9419
+Renick Farm	b	39.7506	-82.9911
+Renick House, Paint Hill	b	39.3234	-82.9906
+Riley Specialty Shoe Company	b	39.5398	-82.4137
+Robert P. Duncan House	b	39.9763	-82.9418
+Rock Mill	b	39.7485	-82.7131
+Rock Mill Covered Bridge	t	39.7489	-82.7133
+Roseville High School	b	39.81	-82.0732
+Royalton House	b	39.726	-82.7672
+Saint Joseph's Catholic Church	b	39.7772	-82.2771
+Saint Philip's Episcopal Church	b	39.5998	-82.9472
+Samuel Bush House	b	39.7375	-82.6191
+Samuel Deitz Farmhouse	b	39.8331	-82.8154
+Scioto Grange No. 1234	b	39.0136	-82.7476
+Scofield, Sanor House	b	39.9652	-82.973
+Second Presbyterian Church	b	39.9595	-82.9972
+Seip House	b	39.3417	-82.9934
+Seneca Hotel	b	39.9629	-82.9909
+Sharp, Page House	b	39.9652	-82.9737
+Shedd, Dunn House	b	39.965	-82.9744
+Sheltering Arms Hospital	b	39.3357	-82.1119
+Sheridan House	b	39.8003	-82.2936
+Shiloh Baptist Church	b	39.9704	-82.9817
+Shumaker-Lewis House	b	39.0192	-82.0313
+Soloman Levy House	b	39.9646	-82.9759
+Soloman Whitmer House	b	39.9025	-82.4181
+Squire's Glen Farm	b	39.7369	-82.8761
+St. Clair Hospital	b	39.9718	-82.9806
+St. James Episcopal Church	b	39.9431	-82.0053
+St. John's Lutheran Church	b	39.942	-82.0041
+St. Nicholas's Catholic Church	b	39.9392	-82.0171
+St. Peter's Evangelical Lutheran Church	b	39.7166	-82.6014
+St. Thomas Aquinas Church	b	39.943	-82.0065
+Stedman-Shafer Grocery Warehouse Building	b	39.331	-82.1111
+Stevenson Peters House	b	39.6749	-82.8379
+Stoddart Block	b	39.9576	-82.9949
+Story Mound State Memorial	t	39.3421	-82.9995
+Stuart's Opera House	b	39.4608	-82.2318
+Sunday Creek Coal Company Mine No. 6	t	39.4327	-82.0762
+Tallmadge-Mithoff House	b	39.7089	-82.6164
+Tanglewood	b	39.3276	-82.9884
+Tavener-Sears Tavern	b	39.9568	-82.1505
+The Edna	b	39.9686	-82.9523
+The Gold Houses	b	39.0248	-82.0242
+The Kahiki	b	39.9815	-82.9054
+The Standard Building	b	39.9657	-82.9965
+Theresa Building	b	39.9653	-82.9792
+Thomas Jefferson Herrold House and Store	b	39.3323	-82.1101
+Times Building, Lodge Hall	b	39.8423	-82.8052
+Tosheff's Restaurant and Hotel	b	39.9232	-82.9844
+Trinity Episcopal Church	b	39.9624	-82.9976
+Trinity Episcopal Church	b	39.2477	-82.4803
+Trinity German Evangelical Lutheran Church	b	39.9542	-82.9962
+U.S. Post Office and Courthouse	b	39.9603	-82.9946
+US Post Office and Federal Building, Zanesville	b	39.9392	-82.0069
+United States Carriage Company	b	39.9541	-82.9954
+Valentine Reber House	b	39.7073	-82.7614
+Vanmeter Church Street House	b	39.3362	-82.9912
+Vincent Walters House-Walters Music Academy	b	39.9697	-82.9785
+W. H. Jones Mansion	b	39.9641	-82.9808
+Walke, Anthony, and Susan Cardinal, House	b	39.3352	-82.9984
+Warren F. Kauber Funeral Home	b	39.9973	-82.6755
+Watt-Groce-Fickhardt House	b	39.6	-82.9387
+Welsbach Building	b	39.9684	-82.9986
+Welsh Presbyterian Church	b	39.9657	-82.9925
+Wesley Chapel	b	39.3778	-82.9728
+West School	b	39.7709	-82.103
+West View	b	39.9641	-82.0067
+Westminster Church	b	39.9614	-82.993
+White's-Vale Mill	b	39.3211	-82.1254
+William C. Tanner House	b	39.9971	-82.0979
+William D. Lash House	b	39.9655	-82.0062
+William H. Woodruff House	b	39.524	-82.3657
+William King House	b	39.842	-82.803
+William Marshall Anderson House	b	39.5991	-82.9472
+William Medill House	b	39.7164	-82.5995
+William R. Smith House	b	39.9362	-82.0024
+Willow Lane Farm	b	39.6928	-82.645
+Winders Motor Sales Company	b	39.9657	-82.9962
+Y Bridge	t	39.9404	-82.0132
+Yuster Building	b	39.961	-82.9967
+Zanesville YWCA	b	39.9413	-82.0053
+Zellers, Langel House	b	39.8455	-82.8105
+Zettler Grocery and Hardware	b	39.9552	-82.9948
+Zion's Evangelical Lutheran Church	b	39.8762	-82.9477

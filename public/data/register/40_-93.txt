@@ -1,0 +1,70 @@
+James B. Weaver House	B	40.755	-92.4124
+Bloomfield Square	d	40.7514	-92.4147
+Cabins Historic District	d	40.2097	-92.6853
+Courthouse Square Historic District	d	40.734	-92.8746
+Edina Double Square Historic District	d	40.1686	-92.1728
+Edina Double Square Historic District	d	40.1669	-92.173
+Kirksville Courthouse Square Historic District	d	40.1956	-92.5837
+La Plata Square Historic District	d	40.0238	-92.4912
+Orie J. Smith Black and White Stock Farm Historic District	d	40.2255	-92.5593
+"Lockkeeper's" House	b	40.8871	-92.1972
+Adair County Courthouse	b	40.1951	-92.5837
+Agassiz School	b	40.9978	-92.4167
+Appanoose County Courthouse	b	40.7338	-92.8747
+Appanoose County Sheriff's House and Jail	b	40.7338	-92.8818
+Asa Wilson House	b	40.7501	-92.413
+Bear Creek Baptist Church	b	40.2417	-92.6255
+Bible Grove Consolidated District #5 School	b	40.3511	-92.3024
+Big 4 Fair Art Hall	b	40.9087	-92.2149
+Bloomfield Public Library	b	40.7524	-92.4167
+Brick Gothic House	b	40.9916	-92.8039
+C B & Q Passenger Depot	b	40.7252	-92.8684
+Capt. Thomas C. Harris House	b	40.2053	-92.5824
+Chief Wapello's Memorial Park	s	40.9918	-92.2925
+Clark Round Barn	b	40.9794	-92.8807
+Davis County Courthouse	b	40.7527	-92.417
+Dibble House	b	40.9216	-92.2136
+Dockery Hotel	b	40.1938	-92.5847
+Downing House	b	40.4562	-92.1711
+Downing Railroad Depot	b	40.4831	-92.369
+Dr. E. Sanborn Smith House	b	40.1885	-92.583
+Drake Public Library	b	40.6901	-92.8748
+Drs. George and Blanche Laughlin House	b	40.1895	-92.577
+Eisenhower Bridge	t	40.6785	-92.1174
+Eldon Carnegie Public Library	b	40.9201	-92.2257
+First Presbyterian Church	b	40.1937	-92.5806
+Fred and Rosa Fulton Barn	b	40.9013	-92.1385
+Gilbreath-McLorn House	b	40.0253	-92.4934
+Green City Presbyterian Church	b	40.2685	-92.953
+Green City Railroad Depot	b	40.2669	-92.9533
+Grim Building	b	40.1953	-92.5813
+Henry Wishard House	b	40.7515	-92.42
+John T. and Mary M. Doneghy House	b	40.0258	-92.4932
+Journal Printing Company Building	b	40.196	-92.5874
+Lester and Norma Dent House	b	40.0254	-92.4949
+Lincoln School	b	40.1881	-92.588
+Mars Hill	b	40.8994	-92.3574
+Masonic Temple	b	40.1959	-92.5812
+McHaffey Opera House	b	40.9179	-92.2231
+Porter Hall	b	40.7266	-92.8723
+Rutledge School	b	40.3162	-92.088
+Salisbury School	b	40.1465	-92.6973
+Second Baptist Church	b	40.7296	-92.868
+Sojourners Club	b	40.1934	-92.5841
+St. Mary's Church	b	40.2522	-92.3744
+Stratton House	b	40.736	-92.8723
+Stringtown House	b	40.7593	-92.4031
+Sturdivant-Sawyer House	b	40.728	-92.8723
+The Princess Theatre	b	40.1937	-92.5833
+Thousand Hills State Park Petroglyphs Archeological Site	s	40.1867	-92.6413
+Travelers Hotel	b	40.1945	-92.5857
+Trimble, Parker Historic Farmstead District	b	40.7173	-92.3705
+Trinity Episcopal Church	b	40.1973	-92.58
+Troy Academy	b	40.7465	-92.2011
+U.S. Post Office	b	40.7293	-92.8747
+Vermilion Estate	b	40.7275	-92.8907
+Wabash Combination Depot, Moravia	b	40.8919	-92.825
+West Grove United Methodist Church	b	40.7256	-92.5567
+Wickfield Round Barn	b	40.6679	-92.0233
+William Findley House	b	40.7504	-92.4121
+William P. Hall House	b	40.5236	-92.5294

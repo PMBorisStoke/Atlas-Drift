@@ -1,0 +1,8 @@
+City of Rocks	D	43.074	-113.7167
+Experimental Breeder Reactor No. 1	B	43.5113	-113.0064
+Craters of the Moon National Monument Mission 66 Historic District	d	43.4523	-113.5506
+Arco Baptist Community Church	b	43.6339	-113.3047
+Fish Creek Dam	t	43.4227	-113.8305
+Goodale's Cutoff	s	43.4768	-113.5816
+Mackay Episcopal Church	b	43.911	-113.614
+Mackay Methodist Episcopal Church	b	43.9133	-113.6106

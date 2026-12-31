@@ -1,0 +1,18 @@
+Adams Woodframe Grain Elevator	b	36.7572	-101.0731
+Baker Woodframe Elevator	b	36.8706	-101.0178
+Baker Woodframe Grain Elevator	b	36.8701	-101.0172
+CCC Ranch Headquarters	b	36.7478	-101.8984
+Danholt	b	36.362	-101.4772
+Elmer Baker Barn	b	36.8639	-101.1804
+Eva Woodframe Grain Elevator	b	36.7982	-101.9051
+Franklin Hall	b	36.5942	-101.6355
+Hansford County Courthouse	b	36.1982	-101.1921
+Hooker Woodframe Grain Elevator	b	36.8677	-101.2114
+Hotel Dale	b	36.6841	-101.4855
+Hough Woodframe Elevator	b	36.8707	-101.5767
+Mouser Grain Elevator	t	36.8707	-101.4142
+Mouser Woodframe Grain Elevator/Collingwood Elevator	b	36.8706	-101.4165
+Optima Grain Elevator	b	36.7615	-101.3551
+Penick House	b	36.5077	-101.6816
+Texas County Courthouse	b	36.6823	-101.4811
+Tracey Woodframe Grain Elevator	b	36.8209	-101.7612

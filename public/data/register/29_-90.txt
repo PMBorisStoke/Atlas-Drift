@@ -1,0 +1,22 @@
+Fort Jackson	B	29.3568	-89.4548
+Fort St. Philip	T	29.3636	-89.466
+Chalmette Unit of Jean Lafitte National Historical Park Historic District	d	29.9433	-89.9911
+Humble Oil Camp Historic District	d	29.2448	-89.9788
+St. Thomas the Apostle Catholic Church and Cemetery	d	29.586	-89.8061
+1939 St. Bernard Parish Courthouse	b	29.9407	-89.9737
+Dr. Louis A. Ducros House	b	29.868	-89.8602
+Fort Livingston	t	29.2736	-89.9454
+Fort Proctor	b	29.8676	-89.6783
+George Lincoln House	b	29.4445	-89.6165
+Harlem Plantation House	b	29.6247	-89.9027
+Kenilworth Plantation House	b	29.8668	-89.7986
+Kirby-Adam House	b	29.2368	-89.9956
+Mary Plantation House	b	29.8043	-89.9994
+Poche House	b	29.2354	-89.9952
+Robin House	b	29.2344	-89.9976
+Sebastopol Plantation House	b	29.868	-89.8725
+St. Patrick's Catholic Church	b	29.4529	-89.6262
+The Oleander Hotel	b	29.2324	-89.9971
+United States Coast Guard Station No. 79	b	29.2339	-89.9979
+Valence House	b	29.2384	-89.9924
+Woodland Plantation	b	29.5867	-89.8272

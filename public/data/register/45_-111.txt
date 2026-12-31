@@ -1,0 +1,40 @@
+Northeast Entrance Station	B	45.0047	-110.01
+B Street District	d	45.6597	-110.5558
+Chicken Creek Farmstead Historic District	d	45.8882	-110.4373
+Chico Hot Springs	d	45.3361	-110.6937
+Convict Grade Historic District	d	45.7262	-110.4629
+East Side Residential District	d	45.665	-110.5526
+Herbert Summer Cabin	d	45.5504	-110.3119
+Main Boulder Ranger Station	d	45.524	-110.2252
+North Entrance Road Historic District	d	45.0111	-110.7011
+OTO Homestead and Dude Ranch	d	45.1541	-110.7696
+Sacajawea-Miles Parks Historic District	d	45.6549	-110.5564
+West Side Residential District	d	45.658	-110.5625
+Billy Miles & Bros. Grain Elevator	b	45.6663	-110.5542
+Bozeman National Fish Hatchery	b	45.6986	-110.9789
+Carbella Bridge	t	45.2046	-110.9018
+Carter Bridge	t	45.5968	-110.5668
+Detention Hospital	b	45.6676	-110.5604
+Ebert Ranch	b	45.7007	-110.5203
+Flaming Arrow Lodge	b	45.8094	-110.885
+Flaming Arrow Ranch House and Office	b	45.8084	-110.8837
+Frederick and Josephine Bottler House	b	45.3286	-110.7853
+Gardiner Bridge	t	45.0323	-110.7056
+Gardiner Jail	b	45.0318	-110.7059
+Harvat Ranch	b	45.668	-110.5339
+John Hepburn Place	b	45.2944	-110.8322
+KPRK Radio	b	45.6727	-110.5406
+Krohne Island House	b	45.6707	-110.5424
+Krohne Spring House	b	45.6629	-110.5489
+Livingston Depot	b	45.6603	-110.5627
+Livingston Memorial Hospital	b	45.649	-110.5692
+Lower Bridger School	b	45.7031	-110.9296
+Malmborg School	b	45.6723	-110.8358
+Northside School	b	45.6641	-110.5643
+Oliver and Lucy Bonnell Gothic Arch Roofed Barn	b	45.7918	-110.4994
+Rolfson House	b	45.6615	-110.6723
+Sedan School	b	45.9583	-110.8515
+Trowbridge Dairy	b	45.6677	-110.5453
+US Post Office, Livingston Main	b	45.6608	-110.5618
+Urbach Cabin	b	45.6484	-110.5602
+Yellowstone Crossing, Bozeman Trail	s	45.7542	-110.1665

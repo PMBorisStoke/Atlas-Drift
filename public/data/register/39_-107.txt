@@ -1,0 +1,65 @@
+Tabor Opera House	B	39.246	-106.2422
+Breckenridge Historic District	d	39.4814	-106.0443
+Derry Mining Site Camp	d	39.1234	-106.3443
+Hayden Ranch Headquarters	d	39.1287	-106.3164
+Holden Mining and Smelting Co.	d	39.1927	-106.8352
+Independence and Independence Mill Site	d	39.1076	-106.6096
+Interlaken Resort District	d	39.0778	-106.3477
+Matchless Mine	d	39.256	-106.2712
+Soldner Home and Studio	d	39.2092	-106.8555
+South Park City Museum	d	39.2253	-106.0051
+Twin Lakes District	d	39.0826	-106.3832
+Woods Lake Resort	d	39.4264	-106.6263
+Armory Hall, Fraternal Hall	b	39.1897	-106.8181
+Ashcroft, Colorado	s	39.0544	-106.7983
+Aspen Community Church	b	39.1921	-106.8208
+Berger Cabin	b	39.1934	-106.833
+Boat Tow	o	39.1872	-106.8112
+Bowles, Cooley House	b	39.194	-106.8237
+Collins Block, Aspen Lumber and Supply	b	39.1896	-106.8193
+Commercial Hotel	b	39.0448	-106.2651
+D. E. Frantz House	b	39.1927	-106.8259
+Davis Waite House	b	39.1935	-106.8241
+Dexter Cabin	b	39.2519	-106.2886
+Dixon, Markle House	b	39.1887	-106.8226
+E. C. Yust Homestead	b	39.9944	-106.3869
+Fairplay Hotel	b	39.2247	-106.0014
+First Evangelical Lutheran Church	b	39.6455	-106.9527
+Frisco Schoolhouse	b	39.5751	-106.1005
+Golden Burro Cafe and Lounge	b	39.2498	-106.2922
+Healy House	b	39.2522	-106.2889
+Henry Webber House, Pioneer Park	b	39.1933	-106.8267
+Hotel Jerome	b	39.191	-106.8194
+Hyman-Brand Building	b	39.1895	-106.8186
+La Fave Block	b	39.1877	-106.8182
+Leadville National Fish Hatchery	b	39.2245	-106.3907
+Maroon Creek Bridge	t	39.1953	-106.8344
+Masonic Placer Cemetery-Valley Brook Cemetery	s	39.4972	-106.0516
+Matthew Callahan Log Cabin	b	39.1912	-106.8268
+New Brick, The Brick Saloon	b	39.1885	-106.8191
+Newberry House	b	39.1949	-106.8228
+Notch Mountain Shelter	b	39.4695	-106.4593
+Park County Courthouse and Jail	b	39.2256	-106.0022
+Pine Hall	b	39.0445	-106.2651
+Pitkin County Courthouse	b	39.1907	-106.8177
+Red Cliff Bridge	t	39.508	-106.3767
+Riede's City Bakery	b	39.1888	-106.8194
+Samuel I. Hallett House	b	39.1947	-106.838
+Sheely Bridge	t	39.1908	-106.8135
+Shilling, Lamb House	b	39.1953	-106.8244
+Slate Creek Bridge	t	39.7835	-106.1625
+Smith, Elisha House	b	39.1922	-106.8257
+Smuggler Mine	s	39.1935	-106.8069
+South Park Lager Beer Brewery	b	39.2256	-106.0039
+Spring House-Moynahan House	b	39.2821	-106.062
+State Bridge	t	39.8579	-106.6489
+Summer Saloon	b	39.2248	-106.0052
+The Bunk House Lodge	b	39.5257	-106.0463
+Thomas Hynes House	b	39.1907	-106.8201
+Tigiwon Community House	b	39.5232	-106.4206
+Upper Brush Creek School	b	39.5391	-106.7537
+Ute Cemetery	s	39.1826	-106.8125
+Waterwheel	s	39.9029	-106.7174
+Wheeler Opera House	b	39.1894	-106.8173
+Wheeler-Stallard House	b	39.1937	-106.8292
+Wildhack's Grocery Store-Post Office	b	39.576	-106.0954

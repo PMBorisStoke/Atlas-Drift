@@ -1,0 +1,105 @@
+Lolo Trail	S	46.544	-114.9969
+Traveler's Rest	S	46.7419	-114.0679
+Fort Missoula Historic District	d	46.8439	-114.0539
+Fort Missoula Historic District	d	46.846	-114.0594
+Hamilton Commercial Historic District	d	46.2474	-114.1584
+Hamilton Southside Residential Historic District	d	46.2438	-114.1591
+McCormick Neighborhood Historic District	d	46.8675	-114.0073
+Missoula County Fairgrounds Historic District	d	46.8462	-114.0157
+Missoula Southside Historic District	d	46.8666	-114.0007
+Moose Creek Administrative Site	d	46.1154	-114.9212
+Rocky Mountain Laboratory Historic District	d	46.2374	-114.1591
+St. Mary's Mission Historic District	d	46.509	-114.0987
+University Heights Historic District	d	46.0323	-114.2153
+A. J. Gibson House	b	46.8599	-114.0285
+Albert May House	b	46.5099	-114.0919
+Allison, Reinkeh House	b	46.2548	-114.159
+Bass Mansion	b	46.512	-114.0899
+Benjamin Young House	b	46.505	-114.0934
+Bitter Root Cooperative Creamery	b	46.5123	-114.0826
+Brooks Hotel	b	46.3128	-114.1132
+Calvin and Maggie Cook House	b	46.5067	-114.0944
+Canyon Creek Laboratory of the U.S. Public Health Service	b	46.2541	-114.1812
+Carlton Community Church	b	46.6806	-114.0797
+Charles Amos Buck House	b	46.5103	-114.0948
+Charles Fulton House	b	46.506	-114.0909
+Charles Granke House	b	46.2433	-114.1634
+Charles Hoffman House	b	46.2388	-114.1573
+Charles May House	b	46.5118	-114.092
+Como School	b	46.0907	-114.176
+Conway House	b	46.2388	-114.1598
+Daniel V. Bean House	b	46.2529	-114.1584
+DeNayer House	b	46.5086	-114.106
+DeSmet Schoolhouse	b	46.9296	-114.0974
+E. G. Ellis House	b	46.2547	-114.1599
+Edgar Paxson House	b	46.8606	-114.0076
+El Capitan Lodge	b	46.0656	-114.2459
+Emhoff House	b	46.5081	-114.093
+Erick Trosdahl House	b	46.2452	-114.1637
+Etna School	b	46.4332	-114.095
+F. H. Drinkenberg's First Home	b	46.2534	-114.1584
+First Baptist Church	b	46.508	-114.0925
+First State Bank, Dowling and Emhoff Buildings	b	46.5097	-114.0934
+Flynn Farm	b	46.8918	-114.066
+Fort Fizzle Site	s	46.7471	-114.1713
+Fort Owen	b	46.5195	-114.0966
+Foye Rental Houses	b	46.2546	-114.1616
+Frank Wallin House	b	46.2521	-114.1652
+Fred Buck House	b	46.5101	-114.095
+Gavin House	b	46.5098	-114.0911
+George May House	b	46.5088	-114.0846
+Gleason Building	b	46.5109	-114.0917
+Goff House	b	46.2472	-114.1618
+Gordon House	b	46.2394	-114.1589
+Hamilton Town Hall	b	46.246	-114.159
+Harry May House	b	46.5093	-114.0854
+Hayward Lodge	b	46.0654	-114.2446
+IOOF Hall	b	46.5103	-114.0939
+J. M. Herzog House	b	46.8783	-114.0086
+James McCrossin Cabin	b	46.1715	-114.1814
+Jennie Clark House	b	46.507	-114.0902
+John A. Landram House	b	46.5115	-114.0873
+John G. Howe House	b	46.5074	-114.0857
+John Lagerquist House	b	46.2533	-114.1612
+John McLaughlin House	b	46.5121	-114.094
+John Sharp House	b	46.5091	-114.0905
+John Stout House	b	46.2368	-114.1539
+John and Ann Williams House	b	46.5104	-114.0923
+Joseph Fisher House	b	46.512	-114.0907
+Lancaster House	b	46.5091	-114.0888
+Lockridge House	b	46.5096	-114.0835
+Lost Horse Fireman's Cabin (24RA197)	b	46.1305	-114.4935
+Louis May House	b	46.5122	-114.0915
+Maclay Bridge	t	46.853	-114.0975
+Marcus Daly Memorial Hospital	b	46.2452	-114.1604
+Martin Cramer House	b	46.4255	-114.0816
+McFarlane House	b	46.5107	-114.0904
+McGlauflin House	b	46.2418	-114.1647
+Metcalf House	b	46.5095	-114.0828
+Methodist Episcopal Church South	b	46.3159	-114.1144
+Milwaukee Road Railroad Substation No. 10	b	46.928	-114.1677
+Oliver Blood House	b	46.2424	-114.1544
+Other C. Wamsley House	b	46.2482	-114.1612
+Perry Foust House	b	46.5085	-114.0969
+Philip and Ella Morr House	b	46.5067	-114.0957
+Pine Apartments	b	46.239	-114.159
+Popham Ranch	b	46.346	-114.0926
+Ravalli County Courthouse	b	46.2444	-114.1581
+Riverside	b	46.2667	-114.1415
+Rose Harrington House	b	46.5128	-114.0844
+Sherman Gill House	b	46.2518	-114.1598
+St. Mary Peak Lookout	b	46.5117	-114.2439
+St. Mary's Church and Pharmacy	b	46.508	-114.0962
+Stevensville Feed Mill	b	46.5079	-114.0943
+Stevensville Grade School, United Methodist Church	b	46.5099	-114.0903
+Stevensville Mercantile Company Oil Storage Building	b	46.51	-114.0963
+Summers-Quast Farmstead	b	46.3275	-114.1134
+Target Range Elementary School	b	46.8484	-114.0817
+Thornton Hospital	b	46.5098	-114.1055
+VFW Club	b	46.255	-114.1721
+W. T. Caple House	b	46.5104	-114.0921
+West Fork Butte Lookout	b	46.7358	-114.4158
+Whaley Homestead	b	46.551	-114.0776
+Wilbur Cook House	b	46.5128	-114.0839
+William Cochran House	b	46.5128	-114.0841
+Williams House	b	46.5063	-114.0874

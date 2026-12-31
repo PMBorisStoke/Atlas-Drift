@@ -1,4 +1,5 @@
 import { Pigeons } from "./world/pigeons";
+import { Turf } from "./world/turf";
 import "./style.css";
 import * as THREE from "three";
 import { GETTYSBURG as HOME } from "./destinations";
@@ -26,10 +27,10 @@ import { DOORS, type Door } from "./inside/doors";
 import type { Hall } from "./inside/hall";
 import type { Underfoot } from "./render/sound";
 import { LIFT, MOUTH, STOPS } from "./cave/plan";
-import { find } from "./us/sights";
+import { find, alike, merge } from "./us/sights";
 import { outdoors, sights, villages } from "./us/look";
 import type { Sight } from "./us/sights";
-import { anywhere, trips, type Stop, type Trip } from "./us/trips";
+import { anywhere, PAGE, trips, type Stop, type Trip } from "./us/trips";
 import { facing, story, tour, type Tour } from "./us/tour";
 import type { Hike, Outdoors } from "./us/outdoors";
 import { Boards, Falls, under } from "./us/trails";
@@ -61,6 +62,9 @@ const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading
 
 const sound = new Sound(); sound.on = settings.sound; walker.sway = car.sway = settings.sway;
 const pigeons = new Pigeons(); view.scene.add(pigeons.mesh);
+/** still being tried out */
+const GRASS = /[?&]turf/.test(location.search), turf = new Turf(); view.scene.add(turf.mesh);
+const lawn = (x: number, z: number) => (country ? country.lawn(x, z) : town!.lawn(x, z));
 pigeons.onFlight = (near) => sound.flutter(1 / (1 + near / 6));
 const paving = { free: (x: number, z: number) => (country ? country.paved(x, z) : town!.under(x, z) === "stone"), height: (x: number, z: number) => (country ? country.level(x, z) ?? 0 : town!.heightAt(x, z, 1e6)) };
 let around = { water: 0, trees: 0.4, street: 0.3 }, listenAt = 0;
@@ -139,7 +143,7 @@ addEventListener("keydown", (e) => { if (e.code === "KeyF" && input.enabled && !
 
 /** Clears away the world on show, so that another can take its place. */
 function clear(): void {
-  pigeons.clear();
+  pigeons.clear(); turf.clear();
   country?.dispose(); country = null;
   boards?.dispose(); boards = null; falls?.dispose(); falls = null; groups = {}; listed = ""; walked = "";
   if (stage) { view.scene.remove(stage); stage.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); stage = null; }
@@ -151,7 +155,7 @@ const inHome = (lat: number, lon: number, inset = 0) => { const [w, s, e, n] = H
 interface Arrive { heading?: number; pitch?: number; drive?: boolean; exact?: boolean }
 /** Goes to any point in the country. */
 async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: number, what: string) => void = (f, w) => loadBar.set(w, f)): Promise<void> {
-  pigeons.clear();
+  pigeons.clear(); turf.clear();
   busy = true;
   surface();
   await Promise.all([cities(base), atlas()]);
@@ -215,7 +219,7 @@ function arrive(x: number, z: number, how: Arrive): void {
 /** The country's origin moved along with us. */
 function shift(dx: number, dz: number): void {
   if (falls) { falls.mesh.position.x += dx; falls.mesh.position.z += dz; }
-  walker.x += dx; walker.z += dz; car.shift(dx, dz); pigeons.shift(dx, dz);
+  walker.x += dx; walker.z += dz; car.shift(dx, dz); pigeons.shift(dx, dz); turf.clear();
   setOrigin(country!.lat, country!.lon); setZone(tzAt(country!.lat, country!.lon));
   nav.group.position.set(0, 0, 0);
 }
@@ -251,11 +255,13 @@ function describe(force = false): void {
         const t = groups.near && tour(groups.near as Sight[], lat, lon);
         if (t) all.push(["A walk near here", [t]]);
         if (o?.hikes.length) all.push([`Trails${o.park ? ` in ${o.park}` : ""}`, o.hikes]);
-        if (o?.views.length) all.push(["Overlooks and landmarks", o.views]);
-        if (groups.near?.length) all.push(["Sights near here", groups.near]);
+        // Each place once, under the first heading it belongs to.
+        const had: Sight[] = inside.map((d) => ({ name: d.name.replace(/^Inside (the )?/, ""), note: "", lat: d.lat, lon: d.lon })), fresh = (l: Sight[]) => l.filter((p) => { if (had.some((q) => alike(q, p))) return false; had.push(p); return true; }), known = fresh((groups.near ?? []) as Sight[]), views = fresh((o?.views ?? []) as Sight[]);
+        if (views.length) all.push(["Overlooks and landmarks", views]);
+        if (known.length) all.push(["Sights near here", known]);
         menu.setSights(all, note || (all.length ? "" : groups.near ? "Nothing well known within 40 miles." : "Looking for sights nearby"), open && !more);
       };
-      sights(lat, lon).then((s) => { if (listed === key) { groups.near = s; relist(); } }, () => { if (listed === key) { relist("Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 60000); } });
+      Promise.all([sights(lat, lon), countryAt(lat, lon) === "US" ? [] : world(base)]).then(([s, w]) => { if (listed === key) { groups.near = merge(w.filter((c) => c.note && Math.hypot(c.lat - lat, (c.lon - lon) * Math.cos((lat * Math.PI) / 180)) < 0.11).map((c): Sight => ({ name: c.name, note: c.note!, lat: c.lat, lon: c.lon, page: s.find((o) => o.page && alike(o, { name: c.name, note: "", lat: c.lat, lon: c.lon }))?.page ?? PAGE[c.name] ?? c.name })), s).slice(0, 26); relist(); } }, () => { if (listed === key) { relist("Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 60000); } });
     }
   }
   const spot = country ? `${Math.round(lat / 0.02)},${Math.round(lon / 0.02)}` : "";
@@ -311,8 +317,16 @@ async function hike(h: Hike): Promise<void> {
 }
 /** The walk under way: its sights, and the one we are heading for. */
 let walk: { stops: Sight[]; i: number; goal?: Goal } | null = null;
+/** What comes next on a trip, a walk or a lucky dip: it stays on screen while one looks around. */
+const onward = document.createElement("div"); onward.className = "onward"; onward.hidden = true; hud.append(onward);
+function then(label = "", go: () => void = () => {}): void {
+  onward.hidden = !label; if (!label) return;
+  const b = document.createElement("button"), x = document.createElement("button"); b.type = x.type = "button";
+  b.textContent = label; b.addEventListener("click", () => { then(); sheet.hide(); go(); }); x.textContent = "×"; x.setAttribute("aria-label", "End here"); x.addEventListener("click", () => then());
+  onward.replaceChildren(b, x);
+}
 async function visit(stops: Sight[], i: number, jump = false): Promise<void> {
-  const s = stops[i], q = me();
+  const s = stops[i], q = me(); then();
   if (driving) ride(false, q.x, q.z, q.heading);
   if (jump) { await fly(s.lat, s.lon, s.name); walk = { stops, i }; return void meet(s); }
   walk = { stops, i, goal: { lat: s.lat, lon: s.lon, name: `${i + 1} of ${stops.length}: ${s.name}` } };
@@ -323,6 +337,7 @@ async function meet(s: Sight): Promise<void> {
   const w = walk!, next = w.stops[w.i + 1], text = await story(s);
   if (walk !== w) return;
   walk = null;
+  if (next) then(`Next: ${next.name}`, () => void visit(w.stops, w.i + 1));
   sheet.show(s.name, next ? text : `${text} This was the last stop.`, next ? [[`Next: ${next.name}`, () => void visit(w.stops, w.i + 1)]] : [["Done", () => {}]]);
 }
 /** The journey under way: too far apart to walk, so we fly from stop to stop. */
@@ -338,6 +353,7 @@ async function stopAt(stops: Stop[], i: number): Promise<void> {
   if (!await settleAt(s)) return;
   const text = await story(s, true), next = stops[i + 1];
   if (afar !== here || globe?.open || menu.open) return;
+  if (next) then(`Next stop: ${next.name}`, () => void stopAt(stops, i + 1));
   sheet.show(`${i + 1}. ${s.name}`, next ? text : `${text} This was the last stop.`, [["Look around", () => {}], ...(next ? [["Next stop", () => void stopAt(stops, i + 1)] as [string, () => void]] : [])]);
 }
 let chance = 0;
@@ -346,6 +362,7 @@ menu.onSurprise = async () => {
   if (!await settleAt(s)) return;
   const text = await story(s, true);
   if (mine !== chance || globe?.open || menu.open) return;
+  then("Somewhere else", () => menu.onSurprise());
   sheet.show(s.name, text, [["Look around", () => {}], ["Somewhere else", () => menu.onSurprise()]]);
 };
 nav.onArrive = (g) => walk?.goal === g ? void meet(walk!.stops[walk!.i]) : menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
@@ -369,7 +386,7 @@ function openMap(): void {
 /** Down from the sky to a place, while it is being built. */
 async function fly(lat: number, lon: number, name = "", how: Arrive = {}): Promise<boolean> {
   const g = theGlobe();
-  input.setEnabled(false);
+  input.setEnabled(false); then();
   if (!g.open) { const q = me(), [a, b] = land().latLon(q.x, q.z); g.show(a, b, q.heading, true); }
   try {
     await Promise.all([g.dive(lat, lon, name || townName(lat, lon)), goTo(lat, lon, how, (f, w) => g.progress(f, w))]);
@@ -427,6 +444,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   if (country) country.update(q.x, q.z, { x: Math.sin(q.heading) * Math.min(750, v * 16), z: -Math.cos(q.heading) * Math.min(750, v * 16) }); else town!.update(q.x, q.z);
   const at = me(); // the origin may just have moved
   pigeons.update(dt, { x: at.x, z: at.z, heading: at.heading, quick: Math.abs(v) }, paving, () => !view.weather || view.weather.rain < 2 ? !country || country.town(at.x, at.z) : false);
+  if (GRASS) turf.update(at.x, at.z, cave || hall || !(country ?? town) ? null : lawn, driving ? 1.5 : 0.7);
   nav.update(at.x, at.z, at.y, at.heading, driving, view.camera);
   if (now - whereAt > 250) {
     whereAt = now;
@@ -659,10 +677,10 @@ async function start(): Promise<void> {
       const p = y !== undefined || !town ? { x, z } : town.snapWalk(x, z);
       walker.place(p.x, p.z, dir, pitch); land().settle(p.x, p.z); walker.apply(view.camera);
       if (y !== undefined) view.camera.position.y = y;
-      refreshTime(0); land().update(x, z); view.render(0); view.render(0);
+      refreshTime(0); land().update(x, z); turf.clear(); if (GRASS) turf.update(p.x, p.z, cave || hall ? null : lawn); view.render(0); view.render(0);
     },
   } : undefined;
-  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
+  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: () => { openMap(); return globe; }, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
   await loadBar.finish();
   document.body.dataset.ready = "1"; document.body.dataset.detail = "1";

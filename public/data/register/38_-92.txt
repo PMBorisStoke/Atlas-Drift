@@ -1,0 +1,112 @@
+Graham Cave	S	38.9059	-91.5742
+Westminster College Gymnasium	B	38.8461	-91.9562
+Bonnots Mill Historic District	d	38.5775	-91.9631
+Brehe Farmstead Historic District	d	38.5627	-91.0523
+Christopher and Johanna Twelker Farm	d	38.5036	-91.1824
+Court Street Historic Residential District	d	38.8547	-91.9463
+Downtown Fulton Historic District	d	38.8487	-91.9486
+Downtown Washington Historic District	d	38.5606	-91.0138
+Hermann Historic District	d	38.706	-91.4361
+Hermann Historic District	d	38.7032	-91.4232
+John B. Busch Brewery Historic District	d	38.5533	-91.0158
+Locust Street Historic District	d	38.5577	-91.0095
+Meinershagen Starke Boeke Rural Historic District	d	38.6266	-91.0799
+Meramec State Park Beach Area Historic District	d	38.2068	-91.0954
+New Haven Commercial Historic District	d	38.614	-91.2146
+New Haven Residential Historic District	d	38.6135	-91.2159
+Old Stone Hill Historic District	d	38.6969	-91.4457
+Stafford, Olive Historic District	d	38.5604	-91.0187
+Tibbe Historic District	d	38.559	-91.0159
+Treloar Mercantile and Farmer’s Bank of Treloar HD	d	38.644	-91.1879
+Uptown Cuba Historic District	d	38.0638	-91.4073
+Warren County Courthouse and Circuit Court Building	d	38.8109	-91.1493
+AME Church of New Haven	b	38.6133	-91.2146
+Albert Krog House	b	38.5694	-91.0298
+Alvah WAshington Townley Farmstead Historic District	b	38.6737	-91.7696
+Bartsch, Jasper House	b	38.5469	-91.0336
+Bell Brandon Collier House	b	38.8548	-91.9446
+Casper Kruse House	b	38.5624	-91.0189
+Chamois Public School	b	38.6732	-91.7686
+Charles H. Helm House	b	38.5535	-91.0077
+Christian and Anna Keller Farmstead	b	38.4301	-91.3224
+Cuba City Jail	b	38.061	-91.4044
+Cuba High School Annex	b	38.0385	-91.4087
+Cuba Lodge No. 312 A.F. and A.M.	b	38.0629	-91.4072
+Dauphine Hotel	b	38.5789	-91.9644
+Dr. Enoch T. and Amy Zewicki House	b	38.485	-91.8508
+Dr. George M. Willing House	b	38.8456	-91.9504
+Dr. H.A. May House	b	38.5568	-91.0124
+Ernst Schowengerdt House	b	38.8109	-91.1445
+Farmers Mercantile Co. Building	b	38.8782	-91.3845
+Flanders Callaway House	b	38.6176	-91.0504
+Fore Shoe Company Building	b	38.5543	-91.0049
+Frank Mense House	b	38.5603	-91.0247
+Franz Schwarzer House	b	38.5587	-91.008
+Fred Schnier Building	b	38.5588	-91.0116
+George B. Hamilton House	b	38.0638	-91.4003
+George Tamm Building	b	38.559	-91.011
+George Washington Carver School	b	38.8541	-91.9534
+Glosemeyer General Store	b	38.6343	-91.1229
+H.P. Broeker House	b	38.5548	-91.0109
+Heinrich Gloe House	b	38.755	-91.559
+Henry Bartelmann House	b	38.5558	-91.0152
+Henry Beins House	b	38.5536	-91.0109
+Henry C. Thias House	b	38.559	-91.0142
+Henry Charles Eitzen Building	b	38.5583	-91.0108
+Henry Degen House	b	38.5578	-91.0138
+Henry F. Beinke House	b	38.5554	-91.0141
+Henry J. Buhr House	b	38.5583	-91.0131
+Henry and Elizabeth Ernst House	b	38.5523	-91.0195
+Herman H. Fortmann Building	b	38.63	-91.0624
+Hermann High School	b	38.7008	-91.4436
+High Hill School	b	38.8784	-91.3813
+Hotel Cuba	b	38.0632	-91.3991
+John Abkemeyer House	b	38.5549	-91.0134
+John Augustus Hockaday House	b	38.842	-91.9486
+John B. Busch Brewery Historic District	b	38.5526	-91.0146
+John F. Schwegmann House	b	38.5626	-91.0153
+John H. Broeker House	b	38.5543	-91.0114
+John Manson Munro House	b	38.0624	-91.4055
+John Meyer House	b	38.5516	-91.0036
+John and Wilhelmina Helm House	b	38.5531	-91.0068
+Jonathan L. Tuepker House	b	38.5568	-91.0198
+Joseph Raaf House	b	38.5603	-91.0247
+Kotthoff-Weeks Farm Complex	b	38.6346	-91.5307
+Louis H. Peters House	b	38.5534	-91.0098
+Louis Kohmueller House	b	38.5602	-91.0325
+Louis Wehrmann Building	b	38.5579	-91.0113
+M. Fred Bell Rental Cottage	b	38.847	-91.9442
+M. Fred Bell Speculative Cottage	b	38.8471	-91.9438
+Maj. Gen. William S. Harney Summer Home	b	38.2037	-91.1634
+Maries County Jail and Sheriff's House	b	38.1864	-91.9463
+Marthasville Hardware Building	b	38.6299	-91.0618
+McKittrick Farmers Mercantile	b	38.7346	-91.4445
+Meramec State Park Lookout House/Observation Tower	b	38.2126	-91.091
+Meramec State Park Pump House	b	38.2163	-91.0922
+Meramec State Park Shelter House	b	38.2142	-91.0892
+Mount Horeb Baptist Church	b	38.8445	-91.642
+Oakley Chapel African Methodist Episcopal Church	b	38.6308	-91.9638
+Old Gerald School	b	38.402	-91.3329
+Osage County Poorhouse	b	38.4793	-91.8552
+Paul Monje House	b	38.5567	-91.0255
+Pitcher Store	b	38.75	-91.9662
+Richland Christian Church	b	38.9312	-91.9928
+Robnett, Payne House	b	38.8475	-91.9448
+Ruskaup House	b	38.4847	-91.5315
+Sacred Heart Catholic Church and Parsonage	b	38.3971	-91.8816
+Scotia Iron Furnace Stack	t	38.038	-91.1959
+Shamrock Court	b	38.2021	-91.1772
+Shobe-Morrison House	b	38.6735	-91.6379
+Shrine of Our Lady of Sorrows	b	38.7344	-91.5535
+Southwestern Bell Repeater Station, Wright City	b	38.8305	-91.0447
+Spaunhorst and Mayn Building	b	38.5587	-91.0114
+St. Joseph Church	b	38.4411	-91.996
+Stephen M. Jones Building	b	38.559	-91.0104
+Sylvester Marion and Frances Anne Stephens Baker House	b	38.9085	-91.5272
+The Rotunda	b	38.6992	-91.4424
+Vallet-Danuser House	b	38.7045	-91.4152
+Wagon Wheel Motel, Cafe and Station	b	38.0644	-91.3946
+Westminster College Historic District	b	38.8485	-91.9566
+Wilhelm Pelster House-Barn	b	38.4938	-91.2726
+William Poeschel House	b	38.6964	-91.4694
+Winston Churchill Memorial	b	38.9506	-91.9466

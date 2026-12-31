@@ -1,0 +1,46 @@
+La Grande Commercial Historic District	d	45.3292	-118.0931
+Oregon Trail: La Grande to Hilgard Segment	d	45.3204	-118.1513
+South Main Street Commercial Historic District	d	45.6708	-118.7858
+Weston Commercial Historic District	d	45.8137	-118.4241
+Weston School	d	45.8126	-118.423
+Adams Odd Fellows Hall	b	45.7674	-118.5632
+Administration Building	b	45.3215	-118.0902
+Anthony-Buckley House	b	45.3256	-118.0946
+August J. Stange House	b	45.3265	-118.1048
+Bowman Hotel	b	45.6699	-118.7862
+Central School	b	45.9335	-118.3914
+Columbia College	b	45.9287	-118.3853
+Dry Creek School	b	45.5212	-118.0261
+Edgar Sommerville House	b	45.6748	-118.7832
+Ellis, Hampton House	b	45.6753	-118.7798
+Empire Block	b	45.6705	-118.7869
+Foley Building	b	45.3294	-118.0954
+Gonzalez M. and Maude R. Rice House	b	45.6769	-118.7897
+Greasewood Finnish Apostolic Lutheran Church	b	45.7754	-118.6641
+Hamley and Company Leather Goods Store	b	45.6726	-118.7866
+Hendricks Building (K.O.T.M.)	b	45.6706	-118.7864
+Isham Saling House	b	45.8167	-118.4251
+J.L. Elam Bank	b	45.9421	-118.3977
+John Anthony House	b	45.3257	-118.0946
+Johnson, Ellis House	b	45.6719	-118.7842
+Joseph Vey House	b	45.6739	-118.7719
+La Grande Neighborhood Club	b	45.3236	-118.0947
+LaDow Block	b	45.6735	-118.7852
+Liberty Theater	b	45.3291	-118.0957
+M. L. Watts House	b	45.8129	-118.4888
+Masonic Temple	b	45.6704	-118.7862
+Matlock-Brownfield Building	b	45.6702	-118.7861
+Meacham Hotel	b	45.5077	-118.4206
+Milarkey Building	b	45.6728	-118.7877
+Reese and Redman General Merchandise Store	b	45.7663	-118.5633
+Roesch Building	b	45.3267	-118.0928
+Sarah E. Ireland House	b	45.9321	-118.3873
+Slater Building	b	45.3279	-118.0916
+Still, Perkins House	b	45.9302	-118.3841
+U.S. Post Office and Federal Building	b	45.3289	-118.0962
+US Post Office and Courthouse	b	45.671	-118.7881
+Umatilla County Library	b	45.6745	-118.7888
+Walla Walla Valley Traction Company Passenger Station and Powerhouse	b	45.9405	-118.3961
+William J. and Lodema Clarke House	b	45.6748	-118.7895
+Williams Frazier Farmstead	b	45.9231	-118.3776
+Winn Barn	b	45.8409	-118.406

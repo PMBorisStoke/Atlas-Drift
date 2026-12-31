@@ -1,0 +1,111 @@
+Clover Lawn	B	40.4823	-88.9797
+Morrow Plots, University of Illinois	S	40.1045	-88.2259
+University of Illinois Observatory	B	40.1052	-88.2262
+Bloomington Central Business District	d	40.4808	-88.9932
+Cedar Crest Addition Historic District	d	40.4964	-88.9856
+Chanute Field Historic District	d	40.3016	-88.1518
+Children's Village-Illinois Soldiers' and Sailors' Children's School	d	40.5196	-88.9754
+Downtown Urbana Historic District	d	40.1119	-88.2086
+East Grove Street District, Bloomington	d	40.478	-88.9887
+Elm Street Court	d	40.1119	-88.215
+Franklin Square	d	40.4869	-88.9908
+LeRoy Commercial Historic District	d	40.3476	-88.7486
+Monticello Courthouse Square Historic District	d	40.0259	-88.5721
+North State Street Historic District	d	40.0316	-88.5709
+South Charter Street Historic District	d	40.0219	-88.5734
+University of Illinois Experimental Dairy Farm Historic District	d	40.0939	-88.2247
+White Place Historic District	d	40.4913	-88.9847
+A. Herr and E. E. Smith Public Library	b	40.5192	-88.0704
+Alfred Phillips House	b	40.4691	-88.3704
+Alpha Delta Phi Fraternity House	b	40.1093	-88.2338
+Alpha Delta Pi Sorority House	b	40.1062	-88.2243
+Alpha Gamma Delta Fraternity House	b	40.1055	-88.2188
+Alpha Phi Fraternity House, Beta Alpha Chapter	b	40.1076	-88.2313
+Alpha Rho Chi Fraternity House	b	40.1044	-88.2384
+Alpha Xi Delta Sorority Chapter House	b	40.1015	-88.2184
+Altgeld Hall, University of Illinois	b	40.1095	-88.2284
+Benjaminville Friends Meetinghouse and Burial Ground	b	40.4765	-88.8059
+Beta Theta Pi Fraternity House	b	40.108	-88.2358
+Bloomington High School	b	40.4802	-88.9878
+Building at 201 North Market Street	b	40.1172	-88.2417
+Building at 203-205 North Market Street	b	40.1178	-88.2065
+Burnham Athenaeum	b	40.1186	-88.2474
+C. H. Moore House	b	40.1606	-88.9581
+Camelback Bridge	t	40.4983	-88.9826
+Cattle Bank	b	40.1166	-88.2385
+Chemical Laboratory	b	40.109	-88.2267
+Clark R. Griggs House	b	40.1134	-88.2137
+David Hyatt Van Dolah House	b	40.6424	-88.7939
+Davis, David, III & IV, House	b	40.4805	-88.9799
+Delta Kappa Epsilon Fraternity House	b	40.1091	-88.2337
+Delta Upsilon Fraternity House	b	40.1057	-88.2339
+Duncan Manor	b	40.5696	-88.9105
+Dunnan, Hampton House	b	40.4628	-88.1041
+Fairbury City Hall	b	40.7467	-88.5129
+Fairview Sanatorium	b	40.5232	-88.9973
+Farm House	b	40.1028	-88.2281
+Francis and Abbie Solon House	b	40.1115	-88.2469
+Gamma Phi Beta Sorority House	b	40.106	-88.2225
+George H. Cox House	b	40.4778	-88.9856
+George H. Miller House	b	40.4824	-88.9969
+George and Elsie Mattis House	b	40.1194	-88.2584
+Greek Revival Cottage	b	40.1159	-88.2104
+Hazen Bridge	t	40.2525	-88.3836
+Holy Trinity Church Rectory and Convent	b	40.4851	-88.9942
+Hubbard House	b	40.6092	-88.988
+Illinois State Police Office, Pontiac	b	40.853	-88.6557
+Illinois Traction Building	b	40.116	-88.2334
+Inman Hotel	b	40.1162	-88.2423
+John M. Hamilton House	b	40.4758	-88.9861
+John Patton Log Cabin	b	40.6485	-88.7799
+John W. Cook Hall	b	40.5091	-88.9924
+Jones House	b	40.8795	-88.6259
+Joseph W. Royer House and Ella Danely Cottage	b	40.1072	-88.218
+Kappa Delta Rho Fraternity House	b	40.1046	-88.2375
+Kappa Kappa Gamma Sorority House	b	40.1035	-88.2191
+Kappa Sigma Fraternity House	b	40.108	-88.2368
+Library, University of Illinois at Urbana-Champaign	b	40.1047	-88.229
+Lincoln (Statue)	o	40.1044	-88.2104
+Lincoln Building	b	40.1175	-88.2416
+Lincoln Hotel Urbana Lincoln Square Mall	b	40.1108	-88.2074
+Livingston County Courthouse	b	40.8798	-88.6292
+Magill House	b	40.153	-88.9606
+Margaret and Bird Van Leer Broadview Mansion	b	40.4967	-88.9875
+Matthew T. Scott House	b	40.7391	-88.7281
+McLean County Courthouse and Square	b	40.4778	-88.9943
+Metal Shop	b	40.1119	-88.2269
+Military Drill Hall and Men's Gymnasium	b	40.1129	-88.2278
+Miller-Davis Law Buildings	b	40.48	-88.9933
+Natural History Building	b	40.1093	-88.2259
+New Orpheum Theatre	b	40.1195	-88.2426
+Normal Theater	b	40.5092	-88.9866
+Paxton Carnegie Public Library	b	40.4607	-88.0985
+Paxton First Schoolhouse	b	40.4499	-88.0965
+Paxton Water Tower and Pump House	b	40.46	-88.0969
+Phi Delta Theta Fraternity House	b	40.1061	-88.2341
+Phi Mu Sorority House	b	40.1039	-88.2164
+Pontiac City Hall and Fire Station	b	40.8809	-88.629
+Raymond Schultz Round Barn	b	40.841	-88.6417
+Robert Greenlee House	b	40.4852	-88.9873
+Route 66, Cayuga to Chenoa	t	40.7535	-88.7186
+Ruben M. Benjamin House	b	40.478	-88.9879
+Scott-Vrooman House	b	40.4759	-88.9855
+Sigma Alpha Epsilon Fraternity House	b	40.1078	-88.2356
+Sprague's Super Service	b	40.5176	-88.9808
+Stevenson House	b	40.4716	-88.9697
+Stone Arch Bridge	t	40.1127	-88.2373
+Strevell House	b	40.8822	-88.6322
+The Georgian	b	40.1082	-88.2307
+Thomas A. Beach House	b	40.75	-88.5084
+Tina Weedon Smith Memorial Hall	b	40.1056	-88.2259
+U.S. Post Office	b	40.1185	-88.2455
+US Army Aircraft C-53-DO-41-20124	t	40.4854	-88.9312
+Unitarian Church of Urbana	b	40.1067	-88.2251
+University of Illinois Astronomical Observatory	b	40.105	-88.2262
+Virginia Theater	b	40.1169	-88.2452
+Vriner's Confectionery	b	40.1176	-88.241
+Warm Air Research House	b	40.1135	-88.2232
+Wee Haven	b	40.1193	-88.2713
+White Building	b	40.4828	-88.9912
+Women's Gymnasium, University of Illinois at Urbana-Champaign	b	40.1067	-88.2242
+Women's Residence Hall, West Residence Hall, University of Illinois at Urbana-Champaign	b	40.1075	-88.2246

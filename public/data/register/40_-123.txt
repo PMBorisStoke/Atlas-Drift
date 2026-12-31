@@ -1,0 +1,20 @@
+Cottonwood Historic District	d	40.3824	-122.2812
+French Gulch Historic District	d	40.6937	-122.6383
+Lewiston Historic District	d	40.7088	-122.8058
+Shasta State Historic Park	d	40.5995	-122.4914
+Weaverville Historic District	d	40.7328	-122.9405
+Bowerman Barn	b	40.8999	-122.768
+Cascade Theatre	b	40.5819	-122.3893
+Cone and Kimball Building	b	40.1781	-122.2359
+Edward Frisbie House	b	40.5872	-122.3895
+Gladstone Houses	b	40.7209	-122.5822
+Herbert Kraft Memorial Free Library	b	40.1784	-122.2388
+Lorenz Hotel	b	40.5826	-122.3916
+Molino Lodge Building	b	40.0273	-122.1131
+Odd Fellows Building	b	40.1765	-122.2352
+Old Bank of America Building	b	40.1778	-122.235
+Old City Hall Building	b	40.5862	-122.3911
+Pine Street School	b	40.5889	-122.3901
+Reading Adobe Site	s	40.3916	-122.1999
+Saint Mary's Parish	b	40.1755	-122.2339
+State Theatre	b	40.1764	-122.2353

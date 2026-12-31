@@ -1,0 +1,158 @@
+Carlisle Indian School	D	40.2089	-77.1775
+East Broad Top Railroad	D	40.2369	-77.9927
+Old West, Dickinson College	B	40.2029	-77.1953
+Aaronsburg Historic District	d	40.9014	-77.4524
+Bellefonte Historic District	d	40.9145	-77.7777
+Boalsburg Historic District	d	40.777	-77.7943
+Boiling Springs Historic District	d	40.1492	-77.128
+Bower Homestead Farm	d	40.3337	-77.5454
+Burnt Cabins Historic District	d	40.0795	-77.8954
+Carlisle Historic District	d	40.2025	-77.1838
+College Heights Historic District	d	40.801	-77.8738
+Cumberland Valley State Normal School Historic District	d	40.0589	-77.5226
+Curtin Village	d	40.9742	-77.7422
+Farmers' High School	d	40.9508	-77.8737
+Greenwood Furnace	d	40.6504	-77.7639
+Harbison, Walker Refractories Company	d	40.3867	-77.8887
+Holmes-Foster, Highlands Historic District	d	40.7947	-77.8575
+Juniata Terrace Historic District	d	40.5863	-77.5801
+Lemont Historic District	d	40.811	-77.819
+Linden Hall Historic District	d	40.7983	-77.7623
+Little Buffalo Historic District	d	40.4563	-77.1702
+Mechanicsburg Commercial Historic District	d	40.2133	-77.0084
+Mifflinburg Historic District	d	40.9165	-77.0481
+Millheim Historic District	d	40.8944	-77.4773
+Monroe Furnace	d	40.6957	-77.894
+Mount Union Historic District	d	40.3861	-77.8827
+Newport Historic District	d	40.478	-77.1328
+Newville Historic District	d	40.1711	-77.398
+Oak Hall Historic District	d	40.7944	-77.8047
+Potter-Allison Farm	d	40.8025	-77.6298
+Rebersburg Historic District	d	40.9454	-77.4412
+Shippensburg Historic District	d	40.0535	-77.5184
+Unionville Historic District	d	40.9073	-77.8776
+Whipple Dam State Park Day Use District	d	40.6854	-77.8643
+William Henry and Clara Singer Beck Farm	d	40.9829	-77.5771
+Academia Pomeroy Covered Bridge	t	40.4937	-77.4722
+Adairs Covered Bridge	t	40.3415	-77.4238
+Adam Orris House	b	40.2117	-77.0139
+Ag Hill Complex	b	40.8001	-77.8647
+Amelia S. Givin Free Library	b	40.1164	-77.1889
+Andrew Gregg Homestead	b	40.8648	-77.6391
+Bellefonte Armory	b	40.9153	-77.7567
+Bellefonte Forge House	b	40.9058	-77.7779
+Benjamin B. Leas House	b	40.2991	-77.8714
+Benjamin Blythe Homestead	b	40.0342	-77.5115
+Bistline Covered Bridge	t	40.334	-77.4704
+Boal Mansion	b	40.7793	-77.8
+Book's Covered Bridge	t	40.3246	-77.5244
+Bridge in Metal Township	t	40.1203	-77.7773
+Bridge in Newport Borough	t	40.4744	-77.1298
+Brockerhoff Hotel	b	40.9118	-77.7781
+Brockerhoff Mill	b	40.9004	-77.799
+Bucher Ayres Farm	b	40.7227	-77.9631
+Burnt Cabins Gristmill Property	b	40.077	-77.8871
+Camelot	b	40.7891	-77.8577
+Carlisle Armory	b	40.2209	-77.1779
+Carrick Furnace	s	40.0189	-77.8763
+Centre County Courthouse	b	40.9124	-77.7665
+Centre Furnace Mansion House	b	40.8065	-77.8423
+Centre Mills	b	40.9257	-77.4721
+Christian, Jr. Oyer House	b	40.6097	-77.8979
+Clark’s Ferry Tavern	b	40.3965	-77.025
+Clear Spring Mill	b	40.057	-77.0644
+Cline's Church of the United Brethren in Christ	b	40.0005	-77.2203
+Corbin Bridge	t	40.4547	-77.983
+Culbertson-Harbison Farm	b	40.0174	-77.6286
+Cumberland Valley Railroad Station and Station Master's House	b	40.2136	-77.0087
+Daniel Waggoner Log House and Barn	b	40.8314	-77.6194
+Dellville Covered Bridge	t	40.3636	-77.1163
+Dill's Tavern	b	40.1153	-77.0369
+Dimmsville Covered Bridge	t	40.6064	-77.1386
+Dreese's Covered Bridge	t	40.7753	-77.1448
+Dunbar-Creigh House	b	40.3418	-77.3068
+Dykeman's Spring	b	40.043	-77.5159
+East Oriental Covered Bridge	t	40.6389	-77.001
+Egg Hill Church	b	40.8283	-77.6252
+Embassy Theatre	b	40.5969	-77.5743
+Felix Dale Stone House	b	40.8032	-77.8133
+Fleisher Covered Bridge	t	40.4895	-77.1582
+Frehn Bridge	t	40.1335	-77.991
+Gamble Mill	b	40.9141	-77.7833
+Gen. John Thompson House	b	40.7905	-77.832
+George Christian and Anna Catherine Spangler Farm	b	40.8656	-77.0336
+George Trimble House	b	40.2698	-77.0482
+Greenwood Lake Dam	t	40.6488	-77.7587
+Gross Bridge	t	40.7519	-77.2231
+H. O. Andrews Feed Mill	b	40.3953	-77.9428
+Halfway Lake Dam	t	40.99	-77.1894
+Harmony Forge Mansion	b	40.9352	-77.7867
+Hassenplug Bridge	t	40.9237	-77.0496
+Hayes Bridge	t	40.9263	-77.0918
+Heishman Mill	b	40.2137	-77.3149
+Henry and Elizabeth Berkheimer Farm	b	40.0414	-77.0134
+Hessian Powder Magazine	b	40.198	-77.1781
+Hill House	b	40.7729	-77.795
+Horse Valley Bridge	t	40.0659	-77.7591
+Huntingdon Armory	b	40.4851	-77.9929
+Iddings-Baldridge House	b	40.9429	-77.7962
+Israel and Samuel Lupfer Tannery Site and House	s	40.2818	-77.5337
+James Given Tavern	b	40.1809	-77.2193
+John Gray House	b	40.8245	-77.9745
+John Williams House	b	40.1479	-77.0301
+John Zeigler Farm House	b	40.049	-77.1168
+Kochendefer Covered Bridge	t	40.4243	-77.3872
+Lehman's, Port Royal Covered Bridge	t	40.5292	-77.3956
+Leonard Rhone House	b	40.809	-77.7207
+Lewis Smalley Homestead	b	40.3618	-77.831
+Lewistown Armory	b	40.6191	-77.5514
+Locust Grove Cemetery	s	40.0568	-77.5145
+Logan Furnace Mansion	b	40.8773	-77.7639
+Maj. Jared B. Fisher House	b	40.8619	-77.5559
+Maj. John Neff Homestead	b	40.8216	-77.7271
+Marsh Creek Advent Church	b	40.9761	-77.8134
+McAllister-Beaver House	b	40.9138	-77.7642
+McClay's Twin Bridge (East)	t	40.0985	-77.5707
+McClay's Twin Bridge (West)	t	40.0982	-77.5696
+McCoy House	b	40.5982	-77.575
+Melester Barn	b	40.1748	-77.1778
+Mifflin County Courthouse	b	40.5976	-77.5752
+Miles-Humes House	b	40.9134	-77.7789
+Millmont Red Bridge	t	40.8783	-77.1555
+Montgomery Ward Building	b	40.5986	-77.5734
+Mount Tabor AME Zion Church and Cemetery	b	40.1182	-77.1769
+Mt. Pleasant Covered Bridge	t	40.3151	-77.5452
+Neff Round Barn	b	40.8176	-77.7013
+New Germantown Covered Bridge	t	40.3067	-77.568
+North Oriental Covered Bridge	t	40.6618	-77.0112
+O'Donel House and Farm	b	40.2816	-77.6217
+Old Hoopes School	b	40.6402	-77.5067
+Old Stone Arch Bridge	t	40.5848	-77.5563
+Peerless Furniture Company	b	40.0448	-77.5347
+Penn's Cave and Hotel	b	40.8832	-77.6103
+Pennsylvania Canal Guard Lock and Feeder Dam, Raystown Branch	t	40.4509	-77.9702
+Pennsylvania Main Line Canal, Juniata Division, Canal Section	t	40.5662	-77.59
+Pennsylvania Match Company	b	40.9092	-77.7863
+Perry County Courthouse	b	40.4201	-77.1871
+Pine Grove Furnace	s	40.0306	-77.3052
+Ramp Covered Bridge	t	40.1363	-77.5235
+Red Covered Bridge	t	40.5681	-77.0036
+Rev. Anderson B. Quay House	b	40.1114	-77.0355
+Rice Covered Bridge	t	40.3359	-77.3093
+Runk Bridge	t	40.278	-77.887
+Saville Covered Bridge	t	40.4381	-77.3961
+Shade Gap Feed and Flour Mill	b	40.1873	-77.8687
+Shippen House	b	40.05	-77.5213
+Simon Pickle Stone House	b	40.9233	-77.5146
+Simpson Street School	b	40.211	-77.0109
+Skinner Tavern	b	40.0689	-77.7643
+South Ward School	b	40.9113	-77.7729
+St. Mary's Covered Bridge	t	40.2059	-77.8779
+Tuscarora Academy	b	40.4975	-77.4879
+Waggoner Covered Bridge	t	40.3595	-77.3729
+Widow Piper's Tavern	b	40.0545	-77.513
+William A. Heiss House and Buggy Shop	b	40.9148	-77.0484
+William Allison House	b	40.8514	-77.5815
+William Thomas House	b	40.9151	-77.7855
+Wollner Building	b	40.5984	-77.5732
+Woodward Inn	b	40.8986	-77.3567

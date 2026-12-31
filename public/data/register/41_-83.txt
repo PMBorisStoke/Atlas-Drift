@@ -1,0 +1,349 @@
+Jay Cooke House	B	41.6583	-82.8213
+John Mercer Langston House	B	41.2913	-82.2098
+Johnson Island Civil War Prison and Fort Site	S	41.4998	-82.7309
+Oberlin College	S	41.2932	-82.2189
+Spacecraft Propulsion Research Facility	T	41.3671	-82.6836
+Thomas Alva Edison Birthplace	B	41.3	-82.605
+Wilson Bruce Evans House	B	41.2886	-82.2163
+Broadway Historic District	d	41.4661	-82.1772
+Brownhelm Historic District	d	41.3895	-82.2884
+Cable Park Historic District	d	41.4463	-82.7037
+Castalia Trout Club	d	41.407	-82.8074
+Columbus Avenue Historic District	d	41.4568	-82.7118
+Crittenden Farm	d	41.0229	-82.4181
+Downtown Oberlin Historic District	d	41.2907	-82.2182
+Downtown Sandusky Commercial Historic District	d	41.4566	-82.7124
+East Point Manor	d	41.6946	-82.7869
+Elyria Downtown, West Avenue Historic District	d	41.366	-82.1069
+Hunts Corners	d	41.2277	-82.7569
+Huron County Courthouse And Jail	d	41.2421	-82.6151
+Kelleys Island South Shore District	d	41.5952	-82.7121
+Lakeside Historic District	d	41.5431	-82.7483
+Middle Bass Club Historic District	d	41.6848	-82.8246
+Milan Historic District	d	41.2989	-82.6047
+Mitchell Historic District	d	41.2946	-82.6015
+Washington Avenue Historic District	d	41.3568	-82.1039
+Water Street Commercial Buildings	d	41.4574	-82.7124
+Wellington Center Historic District	d	41.1683	-82.2194
+Wellington Historic District	d	41.1662	-82.2174
+West Main Street District	d	41.2396	-82.6254
+103rd Ohio Volunteer Infantry Association Barracks	b	41.5004	-82.0693
+A. R. Webber House	b	41.3699	-82.1057
+Abbott-Page House	b	41.3366	-82.5834
+Adam J. Stoll House	b	41.4519	-82.7074
+Adams Street Double House	b	41.4536	-82.7098
+Addison Lord House	b	41.3649	-82.1107
+Alexander Clemons House	b	41.5425	-82.7232
+American Felsol Company Building	b	41.4628	-82.174
+Amherst Town Hall	b	41.3984	-82.2272
+Ansel Clark House	b	41.1204	-82.22
+Antlers Hotel	b	41.4675	-82.1805
+Arthur L. Garford House	b	41.3655	-82.1056
+August Kuebeler House	b	41.4442	-82.7293
+Avon Isle	b	41.4518	-82.0361
+BOECKLING, G.A., (side-paddlewheel steamboat)	t	41.458	-82.7149
+Barber Shop	b	41.422	-82.3654
+Barker School	b	41.4453	-82.7271
+Bates-Cockrem House	b	41.4518	-82.7169
+Bavarian Brewery	b	41.4493	-82.7251
+Baxtine House	b	41.4197	-82.369
+Benajah Wolcott House	b	41.5144	-82.7482
+Benjamin Wadsworth House	b	41.1359	-82.2197
+Betsy Mo-John Cabin	b	41.5321	-82.8578
+Bing's Hotel	b	41.4582	-82.7087
+Black River Viaduct, Baltimore And Ohio Railroad	t	41.0274	-82.0412
+Boeckling Building	b	41.4576	-82.7128
+Boy with the Boot Fountain	o	41.4544	-82.7128
+Broadway Building	b	41.4683	-82.1774
+Burrell-King House	b	41.291	-82.2058
+Cable, Laurence House	b	41.4476	-82.7145
+Campbell School	b	41.4453	-82.7073
+Capt. Alva Bradley House	b	41.4234	-82.3673
+Capt. Bradley's Second House	b	41.4201	-82.3695
+Capt. Charles Horton House	b	41.423	-82.3669
+Capt. Gilchrist House	b	41.4239	-82.3671
+Capt. Henry Walper House	b	41.4187	-82.3638
+Capt. Meyers House	b	41.4201	-82.3689
+Capt. Minch House	b	41.4201	-82.366
+Capt. Rae House	b	41.4212	-82.3701
+Capt. Young House	b	41.4198	-82.3702
+Capt., Sr. Gilchrist House	b	41.4198	-82.366
+Cargo Warehouse	b	41.4211	-82.3628
+Carlos Avery House	b	41.2089	-82.2195
+Carnegie Library	b	41.4532	-82.7103
+Catawba Island Wine Company	b	41.532	-82.8586
+Cedar Point Light	b	41.488	-82.6934
+Central School	b	41.3866	-82.2255
+Century Block	b	41.3679	-82.1061
+Charles Andres House	b	41.6855	-82.8107
+Charles William and Anna Smith House	b	41.3681	-82.1119
+Christ Episcopal Church	b	41.3959	-82.5549
+Christ Episcopal Church	b	41.2875	-82.218
+Coliseum	b	41.4813	-82.6815
+Commercial Banking & Trust Co.	b	41.4553	-82.7109
+Commercial Building	b	41.3666	-82.1064
+Congregational Church of Christ	b	41.2944	-82.2181
+Converse-Mertz Apartments	b	41.4562	-82.7075
+Cooke-Robertson House	b	41.4531	-82.7098
+Cyrus Butler House	b	41.3317	-82.3511
+Daniel C. Muller Carousel	s	41.4807	-82.6825
+Darlon Allen House	b	41.1129	-82.22
+Dean Road Bridge	t	41.349	-82.3446
+Dentzel, William H., 1921 Carousel	t	41.4855	-82.6932
+Dentzel, William H., 1924 Carousel	t	41.4807	-82.6811
+Dr. Englebry's Office	b	41.4212	-82.3651
+Duane Block	b	41.4674	-82.1767
+Dunton House	b	41.2368	-82.6118
+E. J. Johnson House	b	41.3597	-82.1067
+Eagles Building	b	41.466	-82.1753
+Ebenezer Andrews House	b	41.2908	-82.6117
+Ebenezer Lane House	b	41.455	-82.7086
+Eleutheros Cooke House	b	41.444	-82.7049
+Eleutheros Cooke House	b	41.4533	-82.7099
+Ely Block	b	41.3679	-82.1071
+Elyria Elks Club	b	41.3662	-82.1063
+Elyria High School - Washington Building	b	41.3621	-82.1076
+Emmanuel Church	b	41.4539	-82.7101
+Engels And Krudwig Wine Company Buildings	b	41.4579	-82.7095
+Engine House No. 1	b	41.454	-82.7194
+Engine House No. 3	b	41.4526	-82.698
+Englebry's Dry Goods	b	41.4214	-82.3651
+Erie County Bank Building	b	41.4217	-82.3652
+Erie County Infirmary	b	41.4273	-82.6937
+Erie County Jail	b	41.4534	-82.7109
+Erie County Office Building	b	41.4476	-82.6972
+Erie County Oil Products Co.	b	41.4464	-82.7507
+Ernst Von Schulenburg House	b	41.4511	-82.7173
+Evangelical and Reformed Church	b	41.4201	-82.3667
+Exchange Hotel	b	41.4577	-82.7101
+Facer's Store	b	41.4572	-82.7086
+Falkner Wilson Baldauf House	b	41.4405	-82.0194
+Feick Building	b	41.4563	-82.7103
+First Baptist Church	b	41.4204	-82.3655
+First Church Of Christ, Scientist	b	41.3649	-82.1041
+First Church of Christ Scientist	b	41.4538	-82.709
+First Congregational Church	b	41.5423	-82.7347
+First Congregational Church	b	41.4525	-82.7099
+First National Bank Building	b	41.3678	-82.1051
+First United Methodist Church	b	41.3651	-82.1077
+Florence Corners School	b	41.3222	-82.4152
+Follett-Moss-Moss Residences	b	41.4538	-82.7078
+Foster, Gram House	b	41.6453	-82.8203
+Fox's Brewery-Diamond Wine Co.	b	41.4512	-82.7245
+Frank Cable House	b	41.453	-82.7168
+Frank Jewett House	b	41.29	-82.2194
+Frederick Reefy House	b	41.3651	-82.1089
+Freeland T. Barney House	b	41.4539	-82.716
+G. A. Boeckling House	b	41.4508	-82.7082
+George J. Doerzbach House	b	41.4452	-82.714
+George March House	b	41.452	-82.7067
+Godfrey-Johnson House	b	41.4529	-82.71
+Golden Eagle Wine Cellars	b	41.6768	-82.8094
+Gould Block	b	41.4654	-82.1754
+Grace Episcopal Church	b	41.4548	-82.7093
+Grafton School	b	41.2759	-82.0506
+Great American Racing Derby	t	41.4806	-82.6825
+Great Lakes Historical Society Marine Museum	b	41.4247	-82.367
+Green Island Light	s	41.646	-82.8654
+Gregg House	b	41.1011	-82.2205
+Gregory House	b	41.085	-82.398
+Gunn House	b	41.1407	-82.2186
+Halsey Garfield House	b	41.422	-82.0929
+Hart's Drug Store	b	41.4221	-82.3653
+Hemminger Saloon	b	41.4554	-82.7139
+Henny Barn	b	41.2407	-82.8529
+Henry Bradford Farm	b	41.1367	-82.3071
+Henry Graefe House	b	41.4435	-82.7046
+Henry Harrison Williams House	b	41.4496	-82.0383
+Henry Lotz Stone	b	41.4518	-82.7202
+Henry Stoffel Blacksmith Shop	b	41.4577	-82.7074
+Herman Engels House	b	41.4576	-82.7087
+Heter Farm	b	41.2478	-82.8587
+Hinde & Dauch Paper Co.	b	41.4563	-82.7152
+Hinde & Dauch Paper Co.	b	41.4522	-82.7132
+Hinde & Dauch Paper Co.	b	41.458	-82.7151
+Holy Angels Church	b	41.4493	-82.723
+Horace C. Starr House and Carriage Barns	b	41.3712	-82.1069
+Hotel Rieger	b	41.4554	-82.713
+House at 624 Washinton St.	b	41.4224	-82.368
+House on Huron Ave.	b	41.4232	-82.3681
+Huntington Grange	b	41.101	-82.2198
+Huntington Public School	b	41.1002	-82.2196
+Huntington Township Hall	b	41.0997	-82.2198
+Huron County Children's Home	b	41.232	-82.6083
+Huron Harbor Light	t	41.4046	-82.5438
+Huron School	b	41.3953	-82.5593
+Immaculate Conception Church	b	41.277	-82.0599
+Independent Order of Odd Fellows Temple	b	41.4549	-82.7127
+Inscription Rock	o	41.5928	-82.707
+Inselruhe	b	41.657	-82.8096
+Island House	b	41.5131	-82.9414
+J. B. Wilber House	b	41.1299	-82.2196
+J. C. Lockwood House	b	41.3012	-82.6043
+JOSEPH FRANCIS IRON SURF BOAT	t	41.4248	-82.367
+Jabez and Robbins Burrell House and Cheese Factory	b	41.4549	-82.1055
+Jackson Jr. High School	b	41.45	-82.7095
+James E. Marshall House	b	41.4524	-82.707
+James J. Hinde House	b	41.4523	-82.7151
+James Wadsworth House	b	41.4533	-82.7048
+Jenkins-Perry House	b	41.2977	-82.609
+John A. Chapman House	b	41.1157	-82.2193
+John Boalt House	b	41.4491	-82.7066
+John Crumrine Farm	b	41.0623	-82.2848
+John Denzel House	b	41.4186	-82.362
+John Hosford House	b	41.2457	-82.696
+John J. Shipherd House	b	41.3599	-82.1043
+John Lersch House	b	41.3727	-82.1055
+John Mertz House	b	41.4533	-82.717
+John Stang House	b	41.4502	-82.7084
+John Wright Mansion	b	41.2816	-82.7901
+Johnson Steel Street Railway Company General Offices Building	b	41.4467	-82.1412
+Joseph Root House	b	41.4549	-82.7075
+Justin Breckenridge House	b	41.2642	-82.0453
+Kerber's Marine Grocery	b	41.4461	-82.7267
+Kishman Fish Company Buildings	b	41.4239	-82.3656
+Kuebeler-Stang Block	b	41.4514	-82.7047
+Lake Shore And Michigan Southern Railroad Depot	b	41.4406	-82.7184
+Lea Block	b	41.4563	-82.7099
+Leonard M. Moore House	b	41.4657	-82.178
+Lester Hubbard House	b	41.4539	-82.7086
+Lorain Carnegie Public Library	b	41.4605	-82.1748
+Lorain County Courthouse	b	41.366	-82.1074
+Lorain Fire Station No. 1	b	41.4674	-82.1799
+Lorain Lighthouse	b	41.4774	-82.1903
+Lorain YMCA Building	b	41.4466	-82.1377
+Louis Beatty House	b	41.5949	-82.6976
+Lucas Beecher House	b	41.455	-82.7126
+Luchsinger Gill Bahnsen House and Barn	b	41.5088	-82.9342
+Macksville Tavern	b	41.1697	-82.6419
+Mad River Block	b	41.4505	-82.7183
+Maj. Gen. James B. McPherson House	b	41.3087	-82.9714
+Marblehead Lighthouse	t	41.5364	-82.7116
+Masonic Temple Building	b	41.4216	-82.3652
+McKenster-Groff House	b	41.4563	-82.7063
+Mead-Zimmerman House	b	41.0155	-82.4855
+Michael Crumrine Farm	b	41.0585	-82.2953
+Miller, Bissell Farmstead	b	41.1221	-82.4095
+Milton Garfield House	b	41.4232	-82.0879
+Monroe School	b	41.4514	-82.7035
+Monteith Hall	b	41.3656	-82.1037
+Mosher House	b	41.1536	-82.2174
+Moss-Foster House	b	41.451	-82.7067
+Murschel House	b	41.4407	-82.7181
+New York Central Freight House	b	41.3698	-82.0958
+Nimocks House	b	41.0929	-82.2199
+No. 5 Fire Station	b	41.4452	-82.7282
+North Bass School	b	41.7164	-82.8157
+North Ridgeville City Hall	b	41.389	-82.0205
+Norwalk Memorial Hospital	b	41.2336	-82.6378
+Norwalk Theatre	b	41.2437	-82.6135
+O. T. Baker House	b	41.1073	-82.2451
+Oakland Cemetery Chapel and Superintendent's House and Office	b	41.4307	-82.6867
+Oberlin Gas Lighting Company Gasholder House	t	41.2845	-82.2157
+Oberlin Lake Shore And Michigan Southern Station	b	41.2846	-82.2187
+Ogden Mallory House	b	41.4554	-82.7035
+Ohio Soldiers' And Sailors' Home	b	41.4207	-82.6825
+Old Amherst Freight Depot	b	41.3952	-82.2188
+Old Baptist Parsonage	b	41.1033	-82.2438
+Old City Hall	b	41.3668	-82.1082
+Old Elyria Water Tower	t	41.3525	-82.1149
+Old First Church	b	41.4543	-82.7128
+Old Funeral Palor	b	41.422	-82.3661
+Old Harbour Store	b	41.422	-82.3655
+Old Huntington Inn	b	41.1011	-82.2205
+Old Interurban Station	b	41.4216	-82.3636
+Old Jib's Corner	b	41.4217	-82.3693
+Old Methodist Parsonage	b	41.106	-82.2438
+Old Mill	b	41.4164	-82.3634
+Old Nickel Plate Railroad Depot	b	41.4156	-82.3655
+Old Pelton Hotel	b	41.4221	-82.3696
+Old Railroad Station	b	41.3684	-82.1035
+Old St. Patrick's Church	b	41.1743	-82.2165
+Old Union School Building	b	41.4181	-82.3655
+Old Vermilion Banking Company Building	b	41.4217	-82.3657
+Old Vermilion Mill	b	41.4166	-82.3626
+Omar Chapel	b	41.1183	-82.8628
+Osborne School	b	41.4418	-82.7151
+Ottawa County Courthouse	b	41.5097	-82.9403
+Palace Theatre Building	b	41.4656	-82.1746
+Patrick Carlin House	b	41.3885	-82.1048
+Pelton House	b	41.4186	-82.361
+Perry's Victory and International Peace Memorial	s	41.6542	-82.8115
+Perry's Victory and International Peace Memorial	t	41.6545	-82.8113
+Peter Miller House	b	41.5022	-82.0602
+Phoenix Mills	b	41.0988	-82.6645
+Port Clinton City Hall	b	41.5122	-82.9378
+Red Popcorn Wagon	b	41.4551	-82.7111
+Redington Block	b	41.3668	-82.1064
+Rice Harper House	b	41.4569	-82.7058
+Robinson Building	b	41.368	-82.1067
+Ross Hardware	b	41.4509	-82.7047
+Rush R. Sloane House	b	41.4555	-82.7054
+S. B. Hubbard House	b	41.4458	-82.7057
+Sage House	b	41.1066	-82.2198
+Sail Loft	b	41.4231	-82.3653
+Samuel C. Cahoon House	b	41.3833	-82.0528
+Samuel M. White House	b	41.4547	-82.7067
+Schine State Theatre	b	41.4569	-82.7127
+Second Baptist Church	b	41.4533	-82.7142
+Seth Brown House	b	41.251	-82.7057
+Sheffield Village Hall	b	41.4214	-82.0925
+Soldiers and Sailors Monument	o	41.3674	-82.1073
+South Bass Island Light	t	41.6295	-82.8414
+South Ridge Schoolhouse	b	41.3696	-82.1753
+Sprague House	b	41.1466	-82.2183
+St. Andrew's Episcopal Church	b	41.3651	-82.1071
+St. Ladislaus Roman Catholic Church	b	41.444	-82.1499
+St. Mary Parish Hall	b	41.4207	-82.3635
+St. Mary's Catholic Church	b	41.4513	-82.7138
+St. Mary's Catholic School	b	41.3643	-82.1064
+St. Mary's Girls Grade School	b	41.4509	-82.7238
+St. Mary's Rectory	b	41.4516	-82.7134
+St. Mary's Roman Catholic Church	b	41.3643	-82.1065
+St. Mary's School	b	41.4514	-82.7236
+St. Thomas Episcopal Church	b	41.5115	-82.9389
+St.Stephens' AME Church	b	41.458	-82.7032
+Stagecoach Inn	b	41.4231	-82.3698
+Starr-Truscott House	b	41.3313	-82.3554
+Steamboat Hotel	b	41.4237	-82.3663
+Stone's Block	b	41.456	-82.7113
+Sts. Peter & Paul Church and Rectory	b	41.4523	-82.7088
+Sunbury Tavern	b	41.1424	-82.8852
+Sycamore School	b	41.4509	-82.6974
+Taylor-Frohman House	b	41.4446	-82.705
+The Mill Hollow House	b	41.3819	-82.3149
+The Stone House	b	41.3373	-82.4758
+Third National Bank	b	41.4555	-82.7126
+Thomas W. Laundon House	b	41.3651	-82.1107
+Tremont House	b	41.274	-82.8406
+U.S. Coast Guard Building	b	41.4882	-82.6938
+U.S. Post Office	b	41.3678	-82.1035
+U.S. Post Office	b	41.454	-82.7128
+U.S. Post Office	b	41.4635	-82.1727
+Union Chapel	b	41.5826	-82.8351
+Union Church	b	41.2657	-82.3041
+United Church of Huntington	b	41.1054	-82.2196
+Vermilion Town Hall	b	41.4201	-82.3655
+Wagner Palace	b	41.4485	-82.7073
+Walter Nichols House	b	41.3641	-82.1099
+Walter Simpson House	b	41.4527	-82.7061
+War Of 1812 Battle Site	t	41.5142	-82.7452
+Washington Terrace Apartments	b	41.3696	-82.1067
+West House	b	41.0871	-82.2204
+West Market School	b	41.4541	-82.7163
+Westervelt Hall	b	41.2907	-82.2167
+Wheeling and Lake Erie Railroad Depot	b	41.0306	-82.0129
+Whitney Clark House	b	41.1165	-82.2199
+Wichman's Grocery	b	41.4516	-82.7204
+Wilbur Cahoon House	b	41.4473	-82.0325
+Willdred Flats	b	41.4461	-82.7052
+William  Nooney House	b	41.1078	-82.2437
+William A. Simpson House	b	41.4558	-82.7081
+William D. Curtis House	b	41.4433	-82.7104
+William Gordon Melville-Milne House	b	41.452	-82.7171
+William H. Root House	b	41.4844	-82.1311
+William Seher House	b	41.4615	-82.1757
+William T. Townsend House	b	41.4537	-82.7146
+Wooster Block	b	41.3679	-82.109
+Zion Episcopal Church	b	41.2518	-82.7038
+Zion Lutheran Church	b	41.452	-82.7097

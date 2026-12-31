@@ -1,0 +1,27 @@
+John and Mary Jane Kyte Farmstead District	d	40.9358	-93.6566
+Unionville Square Historic District	d	40.4766	-93.0023
+C. S. Stearns House	b	40.8267	-93.6029
+Camp Ground Church and Cemetary	b	40.1773	-93.3113
+Crowder State Park Vehicle Bridge	t	40.092	-93.6644
+Decatur County Courthouse	b	40.7406	-93.7464
+Franklin Regular Baptist Church	b	40.6241	-93.033
+George Wolz House	b	40.0791	-93.6229
+Grand River Bridge	t	40.7218	-93.8761
+Henry Cemetery	s	40.1286	-93.1989
+Hotel Rea	b	40.7579	-93.3194
+Iowa & Nebraska Railway Co. Depot Missouri Weldon	b	40.8991	-93.734
+J. J. McClung House	b	40.8273	-93.6102
+Jewett Norris Library	b	40.0787	-93.6063
+Leo Ellis Post #22, American Legion Building	b	40.4003	-93.5845
+Liberty Hall	b	40.6251	-93.9521
+Milan Railroad Depot	b	40.2026	-93.1157
+Nelson Round Barn	b	40.7067	-93.3456
+Plaza Hotel	b	40.0741	-93.6191
+Pleasant Hill School	b	40.6238	-93.4968
+Quincy, Omaha and Kansas City Railroad Office Building	b	40.2026	-93.1237
+Slatten House	b	40.2753	-93.9454
+St. Philip's Episcopal Church	b	40.0736	-93.6169
+Trenton High School	b	40.0742	-93.6054
+Union Church	b	40.6391	-93.8067
+W. H. Tedford House	b	40.7568	-93.3236
+WPA Stock Barn and Pavilion	b	40.078	-93.6

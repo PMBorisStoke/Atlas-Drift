@@ -1,0 +1,9 @@
+CM Ranch and Simpson Lake Cabins	d	43.4823	-109.63
+Diamond A Ranch	d	43.479	-109.5034
+T Cross Ranch Rural Historic District	d	43.7099	-109.635
+Torrey Lake Club/Ranch Historic District	d	43.4632	-109.5622
+Twin Pines Lodge and Cabin Camp	d	43.5337	-109.635
+Amoretti, Welty, Helmer & Co Bank	b	43.5335	-109.6334
+ELS Bridge over Big Wind River	t	43.5516	-109.6798
+Union Pass	s	43.4816	-109.874
+Welty's General Store	b	43.5335	-109.6337

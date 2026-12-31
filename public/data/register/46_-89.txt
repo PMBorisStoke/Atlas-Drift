@@ -1,0 +1,94 @@
+Alpha Public Buildings Historic Complex	d	46.0465	-88.3778
+Amasa Historic Business District	d	46.2326	-88.4485
+Assinins	d	46.8132	-88.4761
+Bewabic Park	d	46.0892	-88.433
+Camp Gibbs	d	46.2023	-88.7065
+Courthouse Residential Historic District	d	46.0964	-88.3375
+Falls Location Historic District	d	46.1076	-88.3394
+Herman and Anna Hanka Farm	d	46.894	-88.5387
+Hiawatha Mine Number One Complex	d	46.0758	-88.644
+James Mine Historic District	d	46.1141	-88.6419
+Mansfield Mine Location Historic District	d	46.1191	-88.2201
+Park City Historic District	d	46.2316	-88.4386
+Sam Cohodas Lodge	d	46.5259	-88.0042
+Triangle Ranch Headquarters Historic District	d	46.3156	-88.4209
+Van Ornum's Addition Historic District	d	46.0976	-88.6423
+Van Platen-Fox Lumber Camp Historic Complex	d	46.1763	-88.8892
+Alexander MacKinnon House	b	46.0937	-88.6399
+Avon Township Hall	b	46.877	-88.2196
+Bethany Lutheran Church	b	46.1594	-88.7619
+Big Sand Lake Club	b	46.0704	-88.9535
+Canyon Falls Bridge	t	46.6253	-88.4703
+Caspian Community Center	b	46.0619	-88.6277
+Caspian Mine Headframe	t	46.0676	-88.6254
+Central School	b	46.0939	-88.6408
+Charles Stolberg House	b	46.0854	-88.6305
+Chicago, Milwaukee and Saint Paul Railway Iron River Depot	b	46.0883	-88.6421
+Chicagon Mine Road, Chicagon Creek Bridge	t	46.0954	-88.5088
+Cloverland Hotel	b	46.0924	-88.6417
+Cooks Run Trout Feeding Station	b	46.1553	-88.8925
+Crystal Falls Dam and Power Plant	t	46.1062	-88.3349
+Crystal Inn	b	46.0969	-88.3331
+David M. Ross House	b	46.0949	-88.333
+Dennis J. Haggerty House	b	46.0876	-88.6458
+Dober Mining Company House	b	46.0727	-88.6297
+Donald C. MacKinnon House	b	46.0922	-88.6488
+Ernest Diele House	b	46.0955	-88.3307
+Finnish and Swedish Mercantile Association Building	b	46.0969	-88.3325
+First National Bank Building	b	46.0458	-88.3766
+Forest Route 157, Tamarack River Bridge	t	46.2471	-88.9783
+Fort Eagle	b	46.0534	-88.992
+Frank C. Huse House	b	46.0919	-88.3343
+Frank W. Cole House	b	46.0949	-88.3309
+George Hamilton House	b	46.0841	-88.6432
+Gottfried Hane House	b	46.0934	-88.6462
+H.W. Harte Block-Chrystal Falls Village Hall	b	46.0969	-88.3338
+Harvey Van Wagner House	b	46.089	-88.646
+Hebard-Ford Summer House	b	46.8592	-88.3973
+Henry H. Frailing House	b	46.0933	-88.6386
+Herman Rau House	b	46.0955	-88.3319
+House at 902 Selden Road	b	46.0802	-88.6434
+Iron County Courthouse	b	46.0966	-88.3355
+Iron County Fair Exhibition Hall	b	46.1006	-88.6465
+Iron River Creamery	b	46.0932	-88.6381
+Iron River Town Hall	b	46.0919	-88.6392
+Isaac W. Byers House	b	46.0876	-88.6475
+Italian Society Duke of Abruzzi Hall	b	46.0613	-88.6216
+Jacob Jacobson House	b	46.2352	-88.4489
+Jacobsville Finnish Lutheran Church	b	46.9844	-88.4186
+John H. Parks Company-Wills Hardware Building	b	46.0965	-88.3317
+John Hasselstrom House	b	46.0979	-88.333
+John S. McLean House	b	46.0842	-88.6316
+John Soderman Farmhouse	b	46.1045	-88.3368
+John Swanson House	b	46.0842	-88.6319
+John W. Hanson House	b	46.0828	-88.6259
+Joseph Bowers House	b	46.2346	-88.4494
+Joseph Harris House	b	46.0823	-88.6322
+Joseph Joseph House	b	46.0901	-88.6474
+Joseph Windsor House	b	46.0916	-88.6458
+Kewawenon Mission	b	46.7937	-88.4282
+Keweenaw Waterway Lower Entrance Light	t	46.9669	-88.431
+Lafayette McQuown House	b	46.0847	-88.6312
+Lincoln School	b	46.1007	-88.6408
+Louis Levine House	b	46.0843	-88.6432
+M 95 (old), Michigamme River Bridge	t	46.2465	-88.0128
+M.A. Hanna Company Michigan District Superintendent's House	b	46.084	-88.6434
+Mansfield Road, Michigamme River Bridge	t	46.1135	-88.2166
+Munro-M.A. Hanna Mining Company Office Building	b	46.089	-88.6431
+Nels A. Holmes Farmstead	b	46.0506	-88.6444
+Nelson E. Fisher House-High Banks	b	46.0975	-88.6749
+Robert H. Sturgeon House	b	46.0938	-88.6391
+Rudolf Ericson House	b	46.09	-88.6466
+Saint Henry's Evangelical Lutheran Church and Cemetery	b	46.7646	-88.7846
+Scalcucci's Grocery	b	46.1082	-88.6375
+Spies Boardinghouse	b	46.1095	-88.6321
+St. Mary's Assumption Catholic Church	b	46.0893	-88.6448
+Steven Royce House	b	46.0969	-88.3417
+Timothy Murphy House	b	46.0975	-88.3325
+Truck Line Bridge No. 1	t	46.5282	-88.0039
+US 2, Iron River Bridge	t	46.1019	-88.5002
+US-41 (old), Backwater Creek Bridge	t	46.7543	-88.495
+Wall-Seppanen House	b	46.088	-88.6459
+William J. Tully House	b	46.0934	-88.6444
+William Moss House	b	46.0919	-88.6446
+William Russell House	b	46.0945	-88.3301

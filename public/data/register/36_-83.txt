@@ -1,0 +1,178 @@
+Long Island of the Holston	D	36.5352	-82.5648
+Mountain Branch, National Home For Disabled Volunteer Soldiers	D	36.3082	-82.3738
+Sycamore Shoals	S	36.3429	-82.2561
+Alexander Doak Hall Farm	d	36.4476	-82.4774
+Allen, Birdwell Farm	d	36.0585	-82.9125
+Andrew Johnson National Historic Site	d	36.1595	-82.8341
+Appalachia Commercial Historic District	d	36.9042	-82.7838
+Benham Historic District	d	36.9635	-82.9503
+Big Stone Gap Downtown Historic District	d	36.8674	-82.7751
+Blountville Historic District	d	36.5336	-82.3255
+Blountville Historic District	d	36.5343	-82.3295
+Boatyard Historic District	d	36.5515	-82.6054
+Boone Hydroelectric Project	d	36.4416	-82.4394
+Bristol Commercial Historic District	d	36.5942	-82.1847
+Bristol Warehouse Historic District	d	36.6003	-82.1803
+Broylesville Historic District	d	36.2136	-82.604
+Castlerun Historic District	d	36.8509	-82.3142
+Church Circle District	d	36.5502	-82.5585
+Cumberland Central Business District	d	36.9753	-82.9906
+Dante Downtown Historic District	d	36.9785	-82.2977
+Derby Historic District	d	36.9348	-82.824
+Earnest Farms Historic District	d	36.2029	-82.6768
+Edenton Historic District	d	36.0655	-82.6105
+Elizabethton Historic District	d	36.3483	-82.2109
+Euclid Avenue Historic District	d	36.6056	-82.1852
+Fairmount Neighborhood Historic District	d	36.5915	-82.1713
+Fort Patrick Henry Hydroelectric Project	d	36.5003	-82.5097
+Gate City Historic District	d	36.6386	-82.5815
+Greeneville Historic District	d	36.1619	-82.8297
+Holston Avenue Neighborhood Historic District	d	36.5867	-82.1883
+John N. Peterson Farm	d	36.0907	-82.3294
+Johnson City Commercial Historic District	d	36.3174	-82.3507
+Johnson City Country Club	d	36.3458	-82.3395
+Johnson City Warehouse and Commerce Historic District	d	36.3172	-82.3539
+Jonesboro Historic District	d	36.2946	-82.4717
+Knob Creek Historic District	d	36.3434	-82.4111
+Lynch Historic District	d	36.9646	-82.9141
+Maden Hall Farm	d	36.2217	-82.7961
+Miller Farmstead	d	36.1794	-82.1142
+Piney Flats Historic District	d	36.4219	-82.302
+Renfro, Allen Farm	d	36.3786	-82.1787
+Solar Hill Historic District	d	36.6008	-82.1859
+South Holston Hydroelectric Project	d	36.5249	-82.1014
+St. Paul Historic District	d	36.9067	-82.3106
+Tree Streets Historic District	d	36.3096	-82.3538
+Tusculum College Historic District	d	36.174	-82.7617
+Virginia Hill Historic District	d	36.6019	-82.1904
+Washington College Historic District	d	36.2188	-82.5721
+Watauga Hydroelectric Project	d	36.3277	-82.1203
+"June Tolliver" House	b	36.8674	-82.7728
+A. P. Carter Homeplace	b	36.6675	-82.3947
+A. P. Carter Store	b	36.6683	-82.413
+A. P. and Sara Carter House	b	36.6688	-82.4104
+A.R. Brown House	b	36.1442	-82.4182
+Adam Alexander Broyles House	b	36.2216	-82.6016
+Amis House	b	36.4195	-82.9556
+Arcadia	b	36.5885	-82.4086
+Baker, St. John House	b	36.6827	-82.0413
+Blackford Bridge	t	36.9643	-82.0104
+Blue Springs Lutheran Church and Cemetery	b	36.19	-82.9585
+Bristol Municipal Stadium	t	36.5825	-82.1831
+Bristol Railroad Station	b	36.5956	-82.1795
+Bristol Virginia, Tennessee Slogan Sign	o	36.5947	-82.1791
+Brown Farm	b	36.2075	-82.4885
+Brown-Neas House	b	36.1839	-82.7344
+Bush Mill	b	36.7576	-82.4353
+Carolina, Clinchfield & Ohio Railroad Station and Depot	b	36.3143	-82.3527
+Carter Hill	b	36.8768	-82.1587
+Christ Episcopal Church	b	36.864	-82.7764
+Clarksville Iron Furnace	s	36.1482	-82.5276
+Clinchfield Depot	b	36.1454	-82.4188
+Clinchfield Railroad Station	b	36.5446	-82.5624
+Col. George Gillespie House	b	36.2233	-82.6327
+Colonial Hotel	b	36.9776	-82.5806
+Country Cabin	b	36.9265	-82.6732
+Crescent School	b	36.1579	-82.8401
+David Rankin House	b	36.2084	-82.7699
+DeVault Tavern	b	36.2926	-82.5421
+DeVault-Masengill House	b	36.4057	-82.3444
+Dellinger Mill	b	36.0169	-82.098
+Douglass School	b	36.6092	-82.1751
+Duff Mansion House	b	36.7408	-82.8552
+Dungan's Mill and Stone House	b	36.3689	-82.3042
+E.M. Fulton House	b	36.98	-82.5804
+Earles Drug Store	b	36.5481	-82.5606
+East Hill Cemetery	s	36.5973	-82.172
+Edward Washington King House	b	36.5922	-82.1858
+Embree House	b	36.2453	-82.5586
+Erwin Farm	b	36.5235	-82.3748
+Finlay Alison House	b	36.4229	-82.3593
+First Baptist Church	b	36.5951	-82.1779
+First National Bank of Bristol	b	36.5947	-82.1824
+Fudge Farm	b	36.4866	-82.8266
+Gammon House	b	36.5926	-82.183
+George Washington School	b	36.5484	-82.5536
+Grass Dale	b	36.5584	-82.556
+Henry County Courthouse	b	36.6924	-82.0463
+Henry Hoss House	b	36.3055	-82.4636
+Henson Hunt House	b	36.2991	-82.3236
+Hotel Norton	b	36.9341	-82.6314
+Isaac Cooper House	b	36.3227	-82.6183
+Isaac Hammer House	b	36.3696	-82.3821
+J. Fred Johnson House	b	36.544	-82.5394
+James A. Bland High School	b	36.8622	-82.7726
+James Lowry House	b	36.1212	-82.8608
+Jessees Mill	b	36.9157	-82.1708
+John T. Wilder House	b	36.196	-82.0709
+John and Landon Carter House	b	36.3537	-82.2046
+John, Jr. Fox House	b	36.8659	-82.7782
+Johnson City Postal Savings Bank and Post Office	b	36.3129	-82.3532
+Kelly View School	b	36.9271	-82.744
+Keokee Store No. 1	b	36.8653	-82.8998
+Killgore Fort House	b	36.7347	-82.4342
+King, Lancaster, McCoy, Mitchell House	b	36.5975	-82.1872
+Kingsport Hosiery Mills	b	36.5514	-82.5635
+Martin Kitzmiller House	b	36.3965	-82.4147
+Martin, Dobyns House	b	36.5429	-82.5344
+Mason, Dorton School	b	36.8028	-82.2874
+Mauris-Earnest Fort House	b	36.2055	-82.6844
+Maybelle and Ezra Carter House	b	36.6741	-82.4025
+Mitchell County Courthouse	b	36.0158	-82.1582
+Montrose Court Apartments	b	36.3064	-82.3571
+Moonlite Theatre	b	36.6788	-82.0487
+Mount Ida	b	36.558	-82.5698
+Mount Zion Methodist Episcopal Church South	b	36.2349	-82.7479
+Mt. Vernon Methodist Church	b	36.6765	-82.3873
+Netherland Inn and Complex	b	36.5514	-82.5966
+New Bethel Cumberland Presbyterian Church	b	36.1954	-82.8835
+New Providence Presbyterian Church, Academy, and Cemetery	b	36.4958	-82.8241
+Old Deery Inn	b	36.5332	-82.326
+Old Kingsport Presbyterian Church	b	36.5561	-82.5921
+Old Russell County Courthouse	b	36.8407	-82.2376
+Paramount Theatre and Office Building	b	36.5949	-82.1829
+Parlett House	b	36.5885	-82.1676
+Pemberton Mansion and Oak	b	36.5625	-82.0731
+Peter Range Stone House	b	36.3588	-82.3781
+Pierce Chapel AME Church Cemetery	s	36.5013	-82.5776
+Preston Farm	b	36.544	-82.4861
+Rainbow Bridge	t	36.1189	-82.7571
+Ripley Stone House	b	36.1982	-82.7085
+Robin's Roost	b	36.3107	-82.3445
+Rock Ledge	b	36.5767	-82.5141
+Rocky Mount	b	36.406	-82.3365
+Roller-Pettyjohn Mill	b	36.53	-82.4477
+Rueben Brooks Farmstead	b	36.3962	-82.1066
+Sabine Hill	b	36.326	-82.2695
+Salem Presbyterian Church	b	36.219	-82.5721
+Samuel Doak House	b	36.1746	-82.7649
+Samuel Gilmer House	b	36.9074	-82.0346
+Shelbridge	b	36.3274	-82.3644
+Shelving Rock Encampment	s	36.1852	-82.074
+Simerly, Butler House	b	36.2834	-82.1731
+Southwest Virginia Museum Historical State Park	b	36.8635	-82.7802
+Spring Place	b	36.5908	-82.6034
+St. Paul AME Zion Church	b	36.3209	-82.3529
+Steel-Seneker Houses	b	36.5663	-82.2616
+Stephen B. Quillen House	b	36.9027	-82.0807
+Stone-Penn House	b	36.5442	-82.5403
+Stony Point	b	36.4892	-82.8213
+Sulphur Springs Methodist Campground	b	36.3481	-82.5412
+Tacoma School	b	36.935	-82.532
+Terrace Park Girl Scout Cabin	b	36.8654	-82.7803
+Thankful Baptist Church	b	36.3195	-82.3509
+The Grove	b	36.6402	-82.1107
+Thomas Telford House	b	36.2085	-82.6045
+Tilson Farm	b	36.0409	-82.5353
+Tipton-Haynes House	b	36.2938	-82.335
+U.S. Post Office	b	36.3489	-82.2149
+U.S. Post Office and Courthouse	b	36.8666	-82.7749
+US Post Office, Shelby Street Station	b	36.5937	-82.1843
+Valentine DeVault House	b	36.389	-82.3531
+Virginia City Church	b	36.9201	-82.3459
+Virginia High School	b	36.6049	-82.1835
+Virginia Intermont College	b	36.6051	-82.1763
+Walnut Grove	b	36.6395	-82.1183
+Wills-Dickey Stone House	b	36.5897	-82.5715
+Wise County Courthouse	b	36.9769	-82.5796
+Yancey's Tavern	b	36.5487	-82.4576

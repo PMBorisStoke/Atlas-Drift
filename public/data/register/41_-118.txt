@@ -1,0 +1,4 @@
+Paradise Valley Ranger Station	d	41.4886	-117.5345
+Andorno Station	b	41.4585	-117.8033
+Micca House	b	41.4928	-117.5326
+Silver State Flour Mill	b	41.5121	-117.4395

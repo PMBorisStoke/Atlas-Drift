@@ -1,0 +1,240 @@
+BOWDOIN (schooner)	T	44.3868	-68.7964
+Daniel Coit Gilman Summer Home	B	44.292	-68.2816
+Fort Knox State Park	T	44.5652	-68.8049
+Baker Island Light Station	d	44.2412	-68.1988
+Bangor Theological Seminary Historic District	d	44.8017	-68.7801
+Bass Harbor Head Light Station	d	44.2221	-68.3372
+Bayside Historic District	d	44.3807	-68.9687
+Bear Island Light Station	d	44.2834	-68.2701
+Blackwoods Campground	d	44.3113	-68.2071
+Blue Hill Historic District	d	44.4144	-68.5886
+Bodwell Water Power Company Plant	d	44.9417	-68.6469
+Broadway Historic District	d	44.8061	-68.7552
+Burnt Coat Harbor Light Station	d	44.1342	-68.4472
+Carriage Paths, Bridges and Gatehouses	d	44.3505	-68.2504
+Castine Historic District	d	44.3936	-68.8008
+Cover Farm	d	44.4185	-68.2552
+East Main Street Historic District	d	44.4582	-68.9141
+Egg Rock Light Station	d	44.3544	-68.1384
+Ellsworth Power House and Dam	d	44.5443	-68.43
+Forest Farm	d	44.3268	-68.8174
+Fort Point Light Station	d	44.4669	-68.8119
+Garland Farm	d	44.4279	-68.3246
+Great Duck Island Light Station	d	44.1426	-68.245
+Great Fire of 1911 Historic District	d	44.804	-68.7705
+Harbor Lane, Eden Street Historic District	d	44.3914	-68.2175
+Haystack Mountain School of Crafts	d	44.1884	-68.5838
+Heron Neck Light Station	d	44.0253	-68.8619
+Isle Au Haut Light Station	d	44.0648	-68.6514
+Moonspring Hermitage	d	44.4611	-68.4853
+Mortland Family Farm	d	44.4778	-68.9222
+Mount Desert Island Hiking Trail System	d	44.3193	-68.2933
+Mount Hope Cemetery District	d	44.8258	-68.7233
+Off-the-Neck Historic District	d	44.4064	-68.7908
+Orono Main Street Historic District	d	44.8786	-68.6764
+Penobscot Marine Museum	d	44.4601	-68.9247
+Penobscot Marine Museum	d	44.4593	-68.9246
+Prospect Harbor Light Station	d	44.4032	-68.0128
+Pumpkin Island Light Station	d	44.3092	-68.7428
+Schoodic Peninsula Historic District	d	44.3579	-68.0584
+Sea Change	d	44.2867	-68.2806
+Searsport Historic District	d	44.4587	-68.9251
+Seawall Campground	d	44.2415	-68.3061
+Sedgwick Historic District	d	44.3169	-68.6106
+Somesville Historic District	d	44.3646	-68.3316
+Stone Barn Farm	d	44.4186	-68.3004
+The Farm House	d	44.3884	-68.2187
+University of Maine at Orono Historic District	d	44.8994	-68.6708
+West Market Square Historic District	d	44.8015	-68.7709
+West Street Historic District	d	44.3914	-68.2102
+Whitney Park Historic District	d	44.8021	-68.7829
+Winter Harbor Light Station	d	44.3618	-68.0879
+Winterport Historic District	d	44.6384	-68.847
+Abbe, Robert, Museum of Stone Antiquities	b	44.3611	-68.2079
+Adams-Pickering Block	b	44.8002	-68.7725
+Agassiz Bedrock Outcrop	s	44.5611	-68.438
+All Souls Congregational Church	b	44.8026	-68.7675
+Alpha Tau Omega House	b	44.8926	-68.6732
+Bangor Children's Home	b	44.8078	-68.7814
+Bangor Fire Engine House No. 6	b	44.8135	-68.7732
+Bangor Hose House No. 5	b	44.8057	-68.7597
+Bangor House	b	44.7983	-68.7725
+Bangor Mental Health Institute	b	44.8175	-68.741
+Bangor Standpipe	t	44.8069	-68.7829
+Barncastle	b	44.3976	-68.5879
+Bass Harbor Memorial Library	b	44.2418	-68.3563
+Battleship Maine Monument	o	44.7974	-68.7737
+Black Horse Tavern	b	44.4289	-68.9833
+Black Mansion	b	44.5371	-68.4368
+Blake House	b	44.8038	-68.7763
+Brewer High School	b	44.792	-68.7597
+Brick School House	b	44.8475	-68.3282
+Brooklin IOOF Hall	b	44.2654	-68.5803
+Brown, Pilsbury Double House	b	44.5741	-68.7963
+Browns Head Light Station	b	44.1116	-68.9091
+Buck Memorial Library	b	44.5715	-68.7918
+Bucksport Railroad Station	b	44.572	-68.7967
+Building at 84-96 Hammond Street	b	44.8012	-68.7726
+Capt. John McGilvery House	b	44.4587	-68.9161
+Capt. John P. Nichols House	b	44.4579	-68.9151
+Capt. William McGilvery House	b	44.4592	-68.9138
+Carver Memorial Library	b	44.4606	-68.9224
+Cate House	b	44.3883	-68.7999
+Charles G. Bryant Double House	b	44.8086	-68.7753
+Charles W. Jenkins House	b	44.8028	-68.7659
+Church of Our Father	b	44.4208	-68.2499
+Claremont Hotel	b	44.279	-68.3122
+Cleftstone	b	44.3934	-68.2215
+Cliffwood Hall	b	44.8055	-68.5399
+Cobe Estate	b	44.3744	-68.968
+Col. Charles and Mary Ann Jarvis Homestead	b	44.5385	-68.4289
+Col. Gabriel Johonnot House	b	44.7179	-68.8898
+College Club Inn	b	44.4446	-68.9346
+Colonial Apartments	b	44.8004	-68.7743
+Connors House	b	44.806	-68.7587
+Criterion Theatre	b	44.39	-68.2057
+Crosby Lodge	b	44.4658	-68.2301
+Dark Harbor Shop	b	44.2612	-68.914
+District #5 School House	b	44.8118	-68.9094
+Dix Family Stable	b	44.2425	-68.3442
+Drexel Estate	b	44.3436	-68.88
+Duck Cove School	b	44.5934	-68.742
+E. B. White House	b	44.6182	-68.5524
+East Blue Hill Library	b	44.4171	-68.5218
+East Blue Hill Post Office	b	44.417	-68.5216
+East Eddington Public Hall	b	44.7923	-68.5859
+Eastbrook Baptist Church and Eastbrook Town House	b	44.6783	-68.2662
+Edgecliff	b	44.2845	-68.3167
+Edith Marion Patch House	b	44.9105	-68.6761
+Edward J. Hammond Hall	b	44.3912	-68.0893
+Eegonos	b	44.4042	-68.2322
+Ellsworth City Hall	b	44.5426	-68.4243
+Ellsworth Congregational Church	b	44.5437	-68.4305
+Elm Street Congregational Church and Parish House	b	44.5735	-68.7942
+Enterprise Grange, No. 173	b	44.7205	-68.7884
+Eric E. Soderholtz Cottage	b	44.4644	-68.0941
+Far From the Wolf	b	44.3798	-68.0978
+First Baptist Church	b	44.4675	-68.3207
+First Baptist Church	b	44.3046	-68.614
+Fort George	t	44.391	-68.8055
+Fort Pownall Memorial	s	44.468	-68.8122
+Frankfort Dam	t	44.6092	-68.8728
+Frederick Law Olmsted Summer Home	b	44.1786	-68.7176
+Free Will Baptist Church and Cemetery	b	44.3532	-68.8941
+Gen. John Williams House	b	44.7996	-68.7738
+George S. Tiffany Cottage	b	44.2491	-68.9223
+Godfrey-Kellogg House	b	44.815	-68.7832
+Gooden Grant House	b	44.024	-68.6187
+Goose Rocks Light Station	t	44.1354	-68.8305
+Gov. Israel Washburn House	b	44.8771	-68.6773
+Grand Army Memorial Home	b	44.7997	-68.7744
+Granite Store	b	44.5202	-68.1985
+Grindle Point Light Station	b	44.2814	-68.9428
+Hammond Street Congregation Church	b	44.801	-68.774
+Hampden Academy	b	44.7399	-68.8375
+Hampden Congregational Church	b	44.7465	-68.836
+Hancock County Jail	b	44.5424	-68.4257
+Hancock Point School	b	44.4872	-68.2478
+Hannibal Hamlin House	b	44.8006	-68.7801
+Harmony Hall	b	44.7326	-68.844
+Harold Allan Schoolhouse	b	44.8057	-68.5403
+Hasey's Maine Stages Building	b	44.8183	-68.7749
+Higgins Barn	b	44.38	-68.3628
+Highseas	b	44.3558	-68.183
+Holden Town Hall	b	44.7476	-68.6505
+Hulls Cove High School	b	44.4199	-68.2504
+Islesboro Free Library	b	44.3027	-68.9007
+Islesford Historical Museum and Blue Ducks Ships Store	b	44.2617	-68.2397
+James Emery House	b	44.5711	-68.7973
+James G. Pendleton House	b	44.4528	-68.9326
+Jed Prouty Tavern and Inn	b	44.5715	-68.7912
+Jesup Memorial Library	b	44.3867	-68.2065
+John Innes Kane Cottage	b	44.3859	-68.1976
+John Perkins House	b	44.3838	-68.8055
+John Peters House	b	44.4116	-68.574
+Jonas Cutting-Edward Kent House	b	44.8046	-68.7671
+Jonathan Fisher Memorial	b	44.4051	-68.5968
+Jones P. Veazie House	b	44.8127	-68.7767
+Jordon, Col, Meltiah, House	b	44.5424	-68.4251
+Joseph W. Low House	b	44.8065	-68.7829
+Lucerne Inn	b	44.7028	-68.5991
+Maine Experiment Station Barn	b	44.8976	-68.6661
+Marsh School	b	44.5511	-68.8647
+Martin Kinsley House	b	44.7373	-68.8451
+Milford Congregational Church	b	44.9467	-68.6452
+Moore-Mayo House	b	44.228	-68.3389
+Morse & Co. Office Building	b	44.8074	-68.7769
+Moses Webster House	b	44.0475	-68.831
+Murch Family House	b	44.1001	-68.8176
+Nannau	b	44.3753	-68.1954
+Nathan G. Hichborn House	b	44.4902	-68.8576
+Nathaniel Treat House	b	44.88	-68.6627
+Nazi Spy Landing Site	s	44.4738	-68.2443
+Old Fire Engine House	b	44.8852	-68.6642
+Old Hancock County Buildings	b	44.5395	-68.4288
+Old Red Store	b	44.2397	-68.3541
+Parker House	b	44.3971	-68.588
+Paul and Lucena Webster Summer House	b	44.4663	-68.8183
+Penobscot Salmon Club and Pool	b	44.8084	-68.7339
+Peter Powers House	b	44.2167	-68.6737
+Phi Gamma Delta House	b	44.8926	-68.6733
+Philler Cottage	b	44.2586	-68.9119
+Phineas Heywood House	b	44.5721	-68.7946
+Pleasant River Grange No. 492	b	44.0759	-68.8383
+Raventhorp	b	44.2829	-68.3028
+Redwood	b	44.3828	-68.1962
+Reverie Cove	b	44.3904	-68.2149
+Robertson Quarry Galamander	t	44.5792	-68.2638
+Robyville Bridge	t	44.943	-68.9684
+Rural Hall	b	44.4952	-68.4456
+Saddleback Ledge Light Station	t	44.0144	-68.7263
+Saint Jude's Episcopal Church	b	44.2938	-68.2463
+Saint Saviour's Episcopal Church and Rectory	b	44.3873	-68.2059
+Salome Sellers House	b	44.1992	-68.7046
+Samuel Farrar House	b	44.8042	-68.7772
+Samuel Kidder Whiting House	b	44.5437	-68.421
+Sargent, Daniel House	s	44.7675	-68.7843
+Sargent, Roberts House	b	44.8049	-68.7635
+Seal Harbor Congregational Church	b	44.2938	-68.2478
+Shore Acres	b	44.4535	-68.2848
+Sorrento Library	b	44.4729	-68.1878
+Sound Schoolhouse	b	44.3535	-68.303
+Sproul's Cafe	b	44.389	-68.2035
+Squire Ignatius Haskell House	b	44.2239	-68.6797
+St. Anne's Church and Mission Site	b	44.9428	-68.6522
+St. Edward's Convent, (Former)	b	44.3852	-68.2077
+St. James Episcopal Church	b	44.934	-68.6459
+St. John's Catholic Church	b	44.8037	-68.7605
+St. Mary's-By-The-Sea	b	44.2887	-68.2853
+Stanwood Homestead	b	44.5287	-68.4036
+Star of Hope Lodge	b	44.0478	-68.8326
+Stockton Springs Community Church	b	44.4911	-68.8576
+Stonington Opera House	b	44.1559	-68.6664
+Surry Town Hall	b	44.4961	-68.4969
+Surry Village School	b	44.4944	-68.5074
+Symphony House	b	44.7995	-68.7751
+The Free Baptist Church of Great Pond	b	44.9373	-68.2803
+The Grand	b	44.5417	-68.423
+The Turrets	b	44.3948	-68.2197
+The Vinalhaven Galamander	o	44.0476	-68.832
+Topside	b	44.344	-68.6937
+US Post Office, Bar Harbor Main	b	44.3879	-68.2201
+US Post Office, Old Town Main	b	44.9308	-68.6566
+US Post Office, Orono Main	b	44.8768	-68.682
+Union Church of Northeast Harbor	b	44.2947	-68.2909
+Union Church of Vinalhaven	b	44.0484	-68.8307
+Union Hall	b	44.4596	-68.924
+Union School	b	44.4607	-68.9282
+Vinalhaven Public Library	b	44.0487	-68.8315
+Wardwell, Trickey Double House	b	44.8034	-68.7791
+West Brooksville Congregational Church	b	44.395	-68.7571
+West Gouldsboro Union Church	b	44.4653	-68.0941
+West Gouldsboro Village Library	b	44.4656	-68.0942
+Wharf House	b	44.1269	-68.8705
+Wheelwright Block	b	44.8015	-68.7706
+William Colburn House	b	44.8886	-68.6778
+Wilson Hall	b	44.5752	-68.7971
+Wilson Museum	b	44.3839	-68.8061
+Winter Harbor Schoolhouse	b	44.3927	-68.0869
+Winterport Congregational Church	b	44.636	-68.8463
+Zebulon Smith House	b	44.7966	-68.7729

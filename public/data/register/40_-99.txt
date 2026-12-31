@@ -1,0 +1,111 @@
+Cather House	B	40.0876	-98.521
+4th Street Commercial Historic District	d	40.9274	-98.344
+Central Hastings Historic District	d	40.5934	-98.3905
+Eddie Eugene and Harriet Cotton Carpenter Farmstead	d	40.6484	-98.859
+Elm St. Historic District	d	40.0936	-98.5177
+Grand Island Historic District	d	40.9249	-98.3411
+Grand Island VA Hospital	d	40.9441	-98.3575
+Hastings College	d	40.5928	-98.3733
+Hastings Downtown Historic District	d	40.5851	-98.3901
+Heartwell Park Historic District	d	40.5954	-98.3788
+Kearney County Courthouse	d	40.499	-98.9483
+Main Street Historic District	d	40.089	-98.5195
+Nuckolls County Courthouse	d	40.204	-98.068
+Railroad Addition Historic District	d	40.0799	-98.5223
+Seward Street Historic District	d	40.0905	-98.5219
+Soldiers and Sailors Home	d	40.9481	-98.3655
+Superior Downtown Historic District	d	40.0201	-98.071
+Andrew M. Hargis House	b	40.9202	-98.3504
+Auld Public Library	b	40.0906	-98.5198
+Burlington Depot	b	40.0774	-98.5218
+Burlington Railroad Depot	b	40.9324	-98.3379
+Burlington Station	b	40.584	-98.3873
+Cathedral of the Nativity of the Blessed Virgin Mary	b	40.9212	-98.3427
+Chalk Cliff and Republican River	s	40.0624	-98.524
+Chautauqua Pavilion	t	40.5873	-98.4125
+City Pharmacy	b	40.0891	-98.519
+Clarke Hotel	b	40.5859	-98.3903
+Clay Center Library and Gymnasium	b	40.5206	-98.0553
+Clay County Courthouse	b	40.5213	-98.0549
+Crossroads Grave Site	s	40.1908	-98.6138
+Dr. Gilbert McKeeby House	b	40.0917	-98.5265
+Evangelische Lutherische Dreienigkeit Kirche	b	40.9272	-98.3347
+Fairfield Carnegie Library	b	40.4312	-98.1051
+Farmer's and Merchant's Bank Building	b	40.0885	-98.5191
+Farrell Block	b	40.585	-98.3885
+First Baptist Church	b	40.0897	-98.5217
+Foote Clinic	b	40.5877	-98.3894
+Franklin County Courthouse	b	40.0976	-98.9541
+Garber Grove	s	40.0852	-98.5158
+George Cather Farmstead	b	40.2491	-98.6411
+Gibbon Baptist Church	b	40.7468	-98.8454
+Glade, Donald House	b	40.9193	-98.3483
+Glenvil Fire Hall and Town Jail	b	40.5042	-98.2558
+Glenville School	b	40.5022	-98.2565
+Gloe Brothers Service Station	b	40.8223	-98.5942
+Grace Protestant Episcopal Church	b	40.0906	-98.5203
+Grand Island Carnegie Library	b	40.9236	-98.342
+Grand Island FCC Monitoring Station	s	40.9272	-98.4368
+Grand Island Senior High School	b	40.929	-98.3507
+Grand Island United States Post Office and Courthouse	b	40.9241	-98.3406
+H. J. Bartenbach House	b	40.9202	-98.3457
+Hall County Courthouse	b	40.9235	-98.3393
+Hamilton County Courthouse	b	40.8679	-98.002
+Hamilton, Donald House	b	40.9216	-98.3482
+Harvard Carnegie Library	b	40.6193	-98.0974
+Hastings Brewery Building and Bottling Works	b	40.5849	-98.3841
+Hastings Masonic Temple	b	40.5874	-98.3905
+Hastings Municipal Airport Hangar, Building No. 1	b	40.5974	-98.4261
+Heinrich Giese House	b	40.8999	-98.3655
+Hotel Yancey (The)	b	40.9244	-98.34
+IOOF Hall and Opera House	b	40.3224	-98.5952
+Inavale Community Hall and Gymnasium	b	40.092	-98.6492
+Inland School	b	40.5935	-98.223
+Jackson's Reserve	s	40.0809	-98.5208
+Kilgore Bridge	t	40.6838	-98.9513
+Lawrence Opera House	b	40.2919	-98.2602
+Lee Huff Apartment Complex	b	40.9212	-98.3407
+Liederkranz	b	40.9224	-98.3421
+Lincoln Highway, Grand Island Seedling Mile	t	40.9329	-98.3244
+Matthew R. Bentley House	b	40.0938	-98.521
+McCormick Hall	b	40.5923	-98.374
+Meisner Bank Building	b	40.7806	-98.7344
+Miner Brothers Store	b	40.088	-98.5198
+Miner House	b	40.0876	-98.5224
+Moon Block	b	40.0894	-98.5198
+Nebraska Loan and Trust Company Building	b	40.5855	-98.3913
+Nelson Cemetery Walk	t	40.2055	-98.0779
+Nine Bridges Bridge	t	40.8278	-98.3801
+Nowlan-Dietrich House	b	40.5958	-98.3863
+Opera House	b	40.0891	-98.5198
+Oscar Roeser House	b	40.9191	-98.3449
+Pavelka Farmstead	b	40.2818	-98.5441
+Perkins-Wiener House	b	40.0874	-98.5218
+Red Cloud Bridge	t	40.0629	-98.519
+Republican River Bridge	t	40.0696	-98.7441
+Saint Martin's Catholic Church	b	40.3647	-98.1953
+Shady Bend Gas Station, Grocery, and Diner	b	40.9379	-98.3012
+Shelton Public Library	b	40.7774	-98.7336
+St. Juliana Falconieri Catholic Church	b	40.0806	-98.5236
+St. Mark's Episcopal Pro-Catherdral	b	40.5877	-98.3918
+St. Stephenie Scandinavian Evangelical Lutheran Church	b	40.1904	-98.5951
+Starke Round Barn	b	40.0892	-98.4395
+Stein Brothers Building	b	40.5854	-98.3892
+Streeter, Peterson House	b	40.8681	-98.007
+Stuhr Museum of the Prairie Pioneer	b	40.8857	-98.373
+Superior City Hall and Auditorium	b	40.0226	-98.07
+Temple Craft Building	b	40.8682	-98.0034
+Townsley, Murdock Immigrant Trail Site	s	40.8449	-98.4745
+US Post Office, Minden	b	40.4988	-98.9474
+US Post Office, Red Cloud	b	40.088	-98.519
+United Brethren Church	b	40.8664	-98.0039
+Victory Building	b	40.585	-98.3872
+W. T. Thorne Building	b	40.4996	-98.9488
+Wallace Warren and Lillian Genevieve Bradshaw Kendall House	b	40.0233	-98.067
+Warner-Cather House	b	40.0907	-98.5223
+Webster County Courthouse	b	40.0914	-98.5215
+Willa Cather Memorial Prairie	s	40.0111	-98.5265
+William Brach House	b	40.5926	-98.3911
+William Cather Homestead Site	s	40.2187	-98.6591
+William Ducker House	b	40.0935	-98.5281
+William Stolley Homestead and Site of Fort Independence	b	40.9005	-98.3595

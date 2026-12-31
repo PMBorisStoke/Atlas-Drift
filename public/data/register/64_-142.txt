@@ -1,0 +1,4 @@
+Eagle Historic District	D	64.7894	-141.2132
+Chicken Historic District	d	64.0765	-141.9332
+F.E. Company Dredge No. 4	t	64.0731	-141.9397
+Steele Creek Roadhouse	b	64.2705	-141.2865

@@ -1,0 +1,288 @@
+Centennial Building	B	32.7807	-96.7615
+Dealey Plaza Historic District	D	32.7787	-96.8075
+Highland Park Shopping Village	B	32.8359	-96.8057
+Walter C. Porter Farm	S	32.7792	-96.2748
+Alcalde Street, Crockett School Historic District	d	32.7934	-96.7704
+Bryan, Peak Commercial Historic District	d	32.8008	-96.7796
+Cedar Springs Place	d	32.8144	-96.8208
+Colonial Hill Historic District	d	32.7531	-96.7678
+Corsicana Commercial Historic District	d	32.095	-96.4643
+Dallas Downtown Historic District	d	32.7831	-96.797
+Dallas Downtown Historic District	d	32.7823	-96.7961
+Dallas High School Historic District	d	32.7864	-96.7932
+Deep Ellum Historic District	d	32.7833	-96.7787
+Ellis County Courthouse Historic District	d	32.3847	-96.8481
+Ennis Commercial Historic District	d	32.3284	-96.6265
+Everard Jr. Sharrock Farmstead	d	32.684	-96.9397
+Garland Downtown Historic District	d	32.9129	-96.6372
+Greenway Parks Historic District	d	32.8417	-96.8184
+Gulf Oil Distribution Facility	d	32.7838	-96.773
+Kessler Park Historic District	d	32.7586	-96.8434
+Kessler Park Historic District	d	32.7586	-96.8375
+King's Highway Historic District	d	32.7528	-96.8433
+Lake Cliff Historic District	d	32.7572	-96.8178
+Lancaster Avenue Commercial Historic District	d	32.7489	-96.8148
+Magnolia Petroleum Company City Sales and Warehouse	d	32.793	-96.8105
+Miller and Stemmons Historic District	d	32.7535	-96.8285
+Mills Place Historic District	d	32.1025	-96.478
+Munger Place Historic District	d	32.8004	-96.7652
+North Bishop Avenue Commercial Historic District	d	32.748	-96.8285
+North Rogers Street Historic District	d	32.3913	-96.846
+Oldham Avenue Historic District	d	32.3882	-96.8429
+Peak's Suburban Addition Historic District	d	32.7972	-96.7734
+Queen City Heights Historic District	d	32.7608	-96.7638
+Romine Avenue Historic District	d	32.759	-96.7653
+Rosemont Crest Historic District	d	32.7477	-96.851
+Second Trinity University Campus	d	32.4045	-96.8535
+South Boulevard-Park Row Historic District	d	32.7687	-96.7729
+Stephen Decatur Lawrence Farmstead	d	32.7707	-96.5893
+Strain Farm, Strain, W.A., House	d	32.5937	-96.749
+Swiss Avenue Historic District	d	32.8083	-96.7623
+Tenth Street Historic District	d	32.7489	-96.8068
+Travis College Hill Historic District	d	32.9099	-96.6436
+West End Historic District	d	32.392	-96.8574
+West Marvin Avenue-Patrick Street Historic District	d	32.3955	-96.8535
+West Side Historic District	d	32.0887	-96.4774
+Westend Historic District	d	32.7799	-96.8058
+Wilson Block	d	32.7885	-96.7852
+Winnetka Heights Historic District	d	32.7458	-96.8459
+Wyatt Street Shotgun House Historic District	d	32.385	-96.8396
+1926 Republic National Bank	b	32.7825	-96.801
+2618 Warren Ave, Juanita Craft House	b	32.766	-96.7613
+4928 Bryan Street Apartments	b	32.8044	-96.7724
+511 Akard Building	b	32.7839	-96.8011
+Alfred Horatio Belo House	b	32.7881	-96.798
+Alfred and Juanita Bromberg House	b	32.8263	-96.7413
+Ambassador Hotel	b	32.7729	-96.7904
+Ascher Silberstein School	b	32.7561	-96.7613
+Barkley, Floyd House	b	32.3326	-96.6317
+Barrington House	b	32.3297	-96.6303
+Bella Villa Apartments	b	32.8211	-96.7743
+Bluitt Sanitarium	b	32.7828	-96.7927
+Boedeker Ice Cream Company	b	32.7731	-96.792
+Braniff International Hostess College	b	32.8125	-96.8172
+Bryan Tower	b	32.7853	-96.7963
+Building at 3525 Turtle Creek Boulevard	b	32.8108	-96.8028
+Building at 441 East Main	b	32.3838	-96.8419
+Building at 500, 502 East Main	b	32.384	-96.8426
+Busch Building	b	32.7806	-96.7993
+Busch, Kirby Building	b	32.7806	-96.7993
+Cabana Motor Hotel	b	32.7864	-96.8135
+Capt. R. A. Rawlins House	b	32.5804	-96.7563
+Central Congregational Church	b	32.8022	-96.7789
+Central Presbyterian Church	b	32.3891	-96.8448
+Chevrolet Motor Company Building	b	32.7847	-96.777
+Claremont Apartments	b	32.8049	-96.7771
+Clements Hall	b	32.8434	-96.7843
+Cole, Hipp House	b	32.3915	-96.8411
+Continental Gin Company	b	32.7862	-96.7772
+Corsicana Oil Field Discovery Well	s	32.0893	-96.4641
+D. H. Thompson House	b	32.3865	-96.841
+D. M. Angle House	b	32.5897	-96.9586
+Dallas Coffin Company	b	32.7695	-96.7964
+Dallas County Courthouse	b	32.7793	-96.8073
+Dallas Fire Station No. 16	b	32.7991	-96.7553
+Dallas Hall	b	32.8452	-96.7849
+Dallas National Bank	b	32.7823	-96.7985
+Dallas Scottish Rite Temple	b	32.7789	-96.7922
+Dallas Tent and Awning Building	b	32.7852	-96.7748
+Dallas Times Herald Pasadena Perfect Home	b	32.8189	-96.7379
+Dallas Union Terminal	b	32.776	-96.8076
+DeGolyer Estate	b	32.8223	-96.7184
+Didaco and Ida Bianchi House	b	32.7932	-96.7689
+Dixon, Moore House	b	32.8022	-96.7789
+Dr. L. H. Graham House	b	32.3963	-96.8533
+Dr. Rufus A. Roberts House	b	32.5881	-96.9574
+E. F. Phillips House	b	32.3966	-96.8529
+E. K. Atwood House	b	32.3299	-96.6339
+E. M. Hines House	b	32.3854	-96.8434
+E. T. Boren House	b	32.329	-96.6359
+Emanuel Lutheran Church	b	32.8006	-96.7811
+Ennis Cotton Compress	b	32.3236	-96.6231
+Ennis High School	b	32.3285	-96.6344
+F. R. Adamson House	b	32.4019	-96.8542
+Fain House	b	32.3284	-96.6329
+Farrar House	b	32.3214	-96.6223
+Ferris School	b	32.3865	-96.8435
+Fidelity Union Life Insurance Building	b	32.784	-96.8001
+First Independent Baptist Church	b	32.0969	-96.4587
+First Methodist Church of Rockwall	b	32.9309	-96.4583
+First National Bank Building	b	32.7366	-96.2769
+First National Bank Tower	b	32.7814	-96.8008
+Forest Theatre	b	32.7635	-96.7742
+Fred Florence Hall	b	32.8453	-96.7863
+G & J Manufacturing	b	32.7856	-96.7706
+G. G. Dunkerly House	b	32.3267	-96.6334
+Garland Bank & Trust Company	b	32.9119	-96.6486
+Garland Downtown Historic District	b	32.9138	-96.6387
+George C. Dillon House	b	32.399	-96.8543
+George C. Greer House	b	32.8066	-96.7651
+Goodyear Tire and Rubber Company Building and B.F. Goodrich Building	b	32.7747	-96.7659
+Gospel Lighthouse Church	b	32.7245	-96.8105
+Grace Methodist Episcopal Church	b	32.7934	-96.7759
+Grand Lodge of the Colored Knights of Pythias, Texas	b	32.7843	-96.7871
+Harlan Building	b	32.7805	-96.7913
+Highway Garage	b	32.3864	-96.8493
+Hilton Hotel	b	32.7819	-96.7943
+Hotel Adolphus	b	32.7799	-96.7994
+House at 104 Kaufman	b	32.3849	-96.8442
+House at 106 East Denton	b	32.3327	-96.6286
+House at 106 Kaufman	b	32.3851	-96.8438
+House at 111 Brown	b	32.3934	-96.8438
+House at 111 Williams	b	32.3886	-96.8418
+House at 113 East Ross	b	32.3958	-96.8408
+House at 1423 Sycamore	b	32.4042	-96.8576
+House at 301 Turner	b	32.3807	-96.8547
+House at 320 East Marvin	b	32.3906	-96.8405
+House at 404 East Crockett	b	32.3284	-96.6238
+House at 418 North College	b	32.3901	-96.8445
+House at 500 North Main, East	b	32.3318	-96.6286
+House at 501 North Grand	b	32.4027	-96.8589
+House at 508 North Dallas	b	32.3311	-96.6303
+House at 509 West Brown	b	32.3246	-96.6311
+House at 512 North Grand	b	32.401	-96.8591
+House at 523 Highland	b	32.4014	-96.8572
+House at 625 Cantrell	b	32.3811	-96.8543
+House at 700 South Rogers	b	32.3793	-96.8543
+House at 703 South College	b	32.3782	-96.8537
+House at 708 East Brown	b	32.3307	-96.6197
+House at 712 East Marvin	b	32.3884	-96.835
+House at 722 West Madison	b	32.3166	-96.6288
+House at 802 East Ennis	b	32.3316	-96.6203
+House at 803 Cantrell	b	32.3811	-96.8567
+House at 806 South Dallas	b	32.3214	-96.6223
+House at 807 North Preston	b	32.3328	-96.6354
+House at 810 North Preston	b	32.3325	-96.6349
+House at 816 Cantrell	b	32.382	-96.8547
+House at 901 Cantrell	b	32.3805	-96.8611
+Houston Street Viaduct	t	32.7711	-96.8081
+Hughes Brothers Manufacturing Company Building	b	32.7722	-96.7903
+Hyer Hall	b	32.8448	-96.784
+I. R. Allen House	b	32.3313	-96.6312
+Interstate Forwarding Company Warehouse	b	32.7849	-96.7772
+J. D. Kirven House	b	32.4005	-96.8468
+J. M. Alderdice House	b	32.398	-96.8639
+J. R. Erwin House	b	32.3943	-96.848
+J. S. Berry House	b	32.3995	-96.8541
+Jacob and Eliza Spake House	b	32.7954	-96.7998
+James H. and Molly Ellis House	b	32.755	-96.7619
+James S. Sanderson House	b	32.3274	-96.6327
+James W. Fannin Elementary School	b	32.8054	-96.7758
+Jesse and Mary Story House	b	32.3252	-96.6309
+Joe Cohn House	b	32.3997	-96.8456
+Joe Novy House	b	32.3272	-96.6349
+Joffre-Gilbert House	b	32.8114	-96.9505
+John E. Mitchell Company Plant	b	32.7848	-96.7714
+John Hickman Miller House	b	32.8068	-96.8059
+John M. Weekley House	b	32.3297	-96.6344
+John Solon House	b	32.3907	-96.8537
+Johnson Rooming House	b	32.7558	-96.8226
+Jolesch House	b	32.3268	-96.6321
+Joshua Chapel A.M.E. Church	b	32.3811	-96.846
+Judge M. B. Templeton House	b	32.3982	-96.8622
+Lamar-McKinney Bridge	t	32.7809	-96.8228
+Levi, Moses House	b	32.7657	-96.7725
+Levi, Topletz House	b	32.7674	-96.7706
+Lincoln Paint and Color Company Building	b	32.785	-96.777
+Longhorn Ballroom	b	32.7596	-96.793
+M. B. Ray House	b	32.3897	-96.8482
+M. S. Payne House	b	32.4043	-96.8586
+Magnolia Building	b	32.78	-96.7991
+Majestic Theatre	b	32.7836	-96.7948
+Mark and Maybelle Lemmon House	b	32.8383	-96.7847
+Marshall T. Patrick House	b	32.3956	-96.8552
+Mary Apartments	b	32.7996	-96.7753
+Mary Ralston House	b	32.3984	-96.8539
+Matthew Cartwright House	b	32.7458	-96.2848
+Matthews, Atwood House	b	32.3284	-96.6316
+Matthews, Templeton House	b	32.3292	-96.6355
+Max J. and Jennie Rosenfield House	b	32.769	-96.7892
+Mayflower Building	b	32.783	-96.8008
+McCanless, Williams House	b	32.3321	-96.6343
+McCartney House	b	32.3949	-96.8502
+McFarlin Memorial Auditorium	b	32.8441	-96.7863
+McGaugh Hosiery Mills - Airmaid Mills Building	b	32.7644	-96.748
+Medical Dental Building	b	32.7435	-96.8271
+Meredith, McDowal House	b	32.3303	-96.6352
+Monroe Shops	b	32.7243	-96.8046
+Moore House	b	32.3304	-96.6331
+Morton House	b	32.3344	-96.6343
+Mrs. Baird's Bread Company Building	b	32.8004	-96.777
+National Compress Company Building	b	32.3811	-96.846
+Navarro County Courthouse	b	32.0955	-96.4684
+Neal House	b	32.3312	-96.6341
+Number 4 Hook and Ladder Company	b	32.8099	-96.8091
+O. B. Sims House	b	32.3978	-96.8635
+Oak Lawn Methodist Episcopal Church, South	b	32.8092	-96.8084
+Old City Mills	b	32.3283	-96.6257
+Old Forest Avenue High School	b	32.7713	-96.7649
+Oldham, Mary and Frank House	b	32.3968	-96.8533
+One Main Place	b	32.7803	-96.8019
+Oscar H. Chapman House	b	32.404	-96.8455
+Paillet House	b	32.3781	-96.855
+Paine House	b	32.8097	-96.9793
+Paris Q. Rockett House	b	32.402	-96.8528
+Parkland Hospital	b	32.8062	-96.816
+Pat Witten House	b	32.3948	-96.8427
+Perkins Hall of Administration	b	32.8449	-96.786
+Plumhoff House	b	32.38	-96.8533
+Porter L. Williams House	b	32.3993	-96.8534
+Purvin, Hexter Building	b	32.7828	-96.7935
+Randlett House	b	32.5906	-96.756
+Ransom House	b	32.3302	-96.6316
+Raphael House	b	32.3261	-96.6313
+Republic National Bank	b	32.785	-96.7977
+Richard Vickery House	b	32.3882	-96.8295
+Roger D. McIntosh House	b	32.8072	-96.754
+Rosemont House	b	32.3789	-96.8539
+Roy Connally House	b	32.3999	-96.8539
+Royse City Lodge No. 663 A.F. & A.M.	b	32.975	-96.3308
+Rush, Crabb House	b	32.7659	-96.7672
+Saint Paul's Episcopal Church	b	32.3886	-96.837
+Samuel Langsford House	b	32.3884	-96.8282
+Samuel and Julia Gilbert House	b	32.9181	-96.8908
+Sanger Brothers Complex	b	32.7798	-96.8046
+Santa Fe Terminal Building No. 4	b	32.7789	-96.8022
+Santa Fe Terminal Buildings No.1 and No. 2	b	32.7968	-96.8012
+Sharp House	b	32.327	-96.6323
+Snider Hall	b	32.8427	-96.786
+St. Paul Methodist Episcopal Church	b	32.7922	-96.7964
+Stanard, Tilton Flour Mill	b	32.7667	-96.7821
+Stanley Patterson Hall	b	32.8436	-96.7825
+State Highway 34 Bridge at the Trinity River	t	32.4267	-96.4629
+Stoneleigh Court Hotel	b	32.7975	-96.8072
+Straus House	b	32.5884	-96.9544
+Strickland-Sawyer House	b	32.3874	-96.8418
+T. J. Bullard House	b	32.3954	-96.8555
+Telfair House	b	32.3274	-96.6321
+Temple Beth-El	b	32.0895	-96.4686
+Terrell Carnegie Library	b	32.7401	-96.2785
+Terrell Times Star Building	b	32.736	-96.2776
+Texas Farm and Ranch Building	b	32.7854	-96.7757
+Texas Theatre	b	32.7435	-96.8258
+Thomas Shiels House	b	32.7937	-96.7676
+Titche, Goettinger Department Store	b	32.7908	-96.7952
+Trinity English Lutheran Church	b	32.7722	-96.7647
+Trippet-Shive House	b	32.3993	-96.8611
+Turtle Creek Pump Station	b	32.7685	-96.8028
+U.S. Courthouse and Federal Office Building	b	32.7789	-96.8021
+Viola Courts Apartments	b	32.8013	-96.771
+Virginia Hall	b	32.843	-96.7866
+W. A. Strain House	b	32.588	-96.7497
+W. B. Moore House	b	32.3878	-96.8325
+W. B. Reinmiller House	b	32.3914	-96.8424
+W.H. Adamson High School	b	32.7492	-96.8227
+Waples-Platter Buildings	b	32.7847	-96.8085
+Warren-Crowell House	b	32.7476	-96.2869
+Waxahachie Chautauqua Building	b	32.3948	-96.8665
+Waxahachie Lumber Company	b	32.386	-96.8438
+Weatherford House	b	32.3292	-96.6335
+Wedgwood Apartments	b	32.7574	-96.8596
+Wesley Chapel Colored Methodist Episcopal Church	b	32.0981	-96.4565
+William Koger House	b	32.3875	-96.8399
+William Lewis House	b	32.3888	-96.8293
+William and Blanche Brooks House	b	32.743	-96.4735
+William, Jr. Bryant House	b	32.586	-96.9572
+Williams-Erwin House	b	32.3945	-96.848
+Wilson Building	b	32.7814	-96.7973
+Z. T. (Tip) Hawkes House	b	32.5914	-96.9595

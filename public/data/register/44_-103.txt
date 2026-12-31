@@ -1,0 +1,7 @@
+Calumet Hotel	b	44.0677	-102.4468
+Dakota Club Library	b	44.9702	-102.388
+H O Ranch Log House	b	44.6637	-102.3366
+Royal Center School	b	44.9078	-102.6553
+South Dakota Department of Transportation Bridge No. 52-824-300	t	44.081	-102.4017
+Wasta Rest Stop Tipi, Eastbound	o	44.0649	-102.4344
+Wasta Rest Stop Tipi, Westbound	o	44.063	-102.4397

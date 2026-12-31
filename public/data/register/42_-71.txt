@@ -1,0 +1,475 @@
+ADVENTURE (schooner)	T	42.6107	-70.6581
+Beauport	B	42.5909	-70.6596
+Boston Light	T	42.3281	-70.8908
+Brick Kitchen & Slave Quarters	B	42.5036	-70.8514
+Caleb Cushing House	B	42.8067	-70.8704
+Daniel Webster Law Office and Library	B	42.0718	-70.6734
+Derby Summerhouse	B	42.5732	-70.9661
+Elihu Thomson House	B	42.4695	-70.9185
+Fort Warren	D	42.3195	-70.928
+Gardiner-Pingree House	B	42.5225	-70.8911
+Gen. Benjamin Lincoln House	B	42.2429	-70.8922
+Gen. John Glover House	B	42.5052	-70.8473
+Great House	B	42.6873	-70.7796
+Hamilton Hall	B	42.5197	-70.8993
+Henry Cabot Lodge House	B	42.4215	-70.9108
+House of Seven Gables Historic District	D	42.5218	-70.8839
+John Greenleaf Whittier House	B	42.8557	-70.9352
+John Ward House	B	42.523	-70.8916
+John Whipple House	B	42.6767	-70.8362
+John and Priscilla Alden Family Sites	B	42.045	-70.684
+Joseph Story House	B	42.5251	-70.89
+Ladd, Gilman House	B	42.9818	-70.9491
+Lowell's Boat Shop	B	42.8424	-70.9141
+Lydia Pinkham House	B	42.4757	-70.9507
+Mary Baker Eddy House	B	42.464	-70.935
+Nathaniel Bowditch House	B	42.5218	-70.899
+Old Ship Meetinghouse	B	42.2413	-70.8866
+Oliver Wendell Holmes House	B	42.5646	-70.8057
+Parson Capen House	B	42.6435	-70.9494
+Peabody Museum of Salem	B	42.5216	-70.8925
+Peirce-Nichols House	B	42.5228	-70.8997
+Revere Beach Reservation	S	42.418	-70.9837
+Sampson-White Joiner Shop	B	42.0215	-70.7439
+Spencer-Pierce-Little House	B	42.7941	-70.8538
+Twin Lights Historic District, Cape Ann Light Station	D	42.6371	-70.5763
+Amesbury and Salisbury Mills Village Historic District	d	42.8582	-70.9305
+Asbury Grove Historic District	d	42.6235	-70.8879
+Baxter Street Historic District	d	42.249	-70.9958
+Beverly Center Business District	d	42.5477	-70.8786
+Beverly Depot-Odell Park Historic District	d	42.5474	-70.8843
+Boxford Village Historic District	d	42.6609	-70.9985
+Bridge Street Neck Historic District	d	42.5281	-70.8899
+Brown Stocking Mill Historic District	d	42.6772	-70.8464
+Camp Kiwanee Historic District	d	42.058	-70.8493
+Capt. John Wilson House and Bates Ship Chandlery	d	42.2338	-70.8006
+Cardinal Cushing Center Historic District	d	42.1166	-70.8194
+Central Gloucester Historic District	d	42.6138	-70.6642
+Central Square Historic District	d	42.4636	-70.9453
+Central Square Historic District	d	42.2171	-70.9362
+Charter Street Historic District	d	42.5205	-70.8923
+Chestnut Street District	d	42.5204	-70.9013
+Chestnut Street District	d	42.5223	-70.9021
+Cohasset Common Historic District	d	42.2437	-70.8038
+Cove Street Historic District	d	42.0501	-70.6721
+Crombie Street District	d	42.5208	-70.8973
+David S. Lynch Memorial Park	d	42.5464	-70.8611
+Derby Waterfront District	d	42.522	-70.8835
+Diamond Historic District	d	42.4633	-70.9322
+Downtown Salem District	d	42.5213	-70.8951
+Dune Shacks of Peaked Hill Bars Historic District	d	42.0728	-70.1744
+East Bridgewater Common Historic District	d	42.0293	-70.9514
+East End Historic District	d	42.6829	-70.8308
+East Gloucester Square Historic District	d	42.6074	-70.6508
+Eastern Point Light Station	d	42.5774	-70.664
+Essex Insitiute Historic District	d	42.5223	-70.892
+Exeter Waterfront Commercial Historic District	d	42.9831	-70.9468
+Exeter Waterfront Commercial Historic District	d	42.9834	-70.9499
+Federal Street District	d	42.5234	-70.8973
+Fish Flake Hill Historic District	d	42.5434	-70.8816
+Fish Flake Hill Historic District	d	42.5416	-70.883
+Front Street Block	d	42.6126	-70.6648
+Front Street Historic District	d	42.2142	-70.9659
+Front Street Historic District	d	42.9799	-70.9518
+Government Island Historic District	d	42.2384	-70.7886
+Greenlawn Cemetery	d	42.4272	-70.9271
+Hamilton Historic District	d	42.6217	-70.8537
+Hanover Center Historic District	d	42.1182	-70.844
+Hatch Homestead and Mill Historic District	d	42.1228	-70.7697
+High Rock Tower, High Rock Cottage and Daisy Cottage	d	42.4676	-70.9479
+High Street Historic District	d	42.6851	-70.8403
+Highland Road Historic District	d	42.8961	-70.9354
+Holy Family Church Complex Historic District	d	42.1336	-70.9163
+Howe Village Historic District	d	42.6758	-70.9687
+Ipswich Mills Historic District	d	42.6766	-70.8396
+Island Grove Park National Register District	d	42.1112	-70.9392
+Isles of Shoals	d	42.9996	-70.6086
+Jewell Town District	d	42.8744	-70.9691
+Kensington Town Center Historic District	d	42.9301	-70.9438
+Lincoln Historic District	d	42.2412	-70.8905
+Little Boar's Head Historic District	d	42.9612	-70.7781
+Lower Union Street Historic District	d	42.1251	-70.9147
+Lynn Common Historic District	d	42.4633	-70.9587
+Lynn Woods Historic District	d	42.4879	-70.9819
+Manchester Village Historic District	d	42.5748	-70.7715
+Marblehead Historic District	d	42.5083	-70.8478
+Market Square Historic District	d	42.8112	-70.8698
+Marshfield Hills Historic District	d	42.147	-70.7394
+Meetinghouse Green Historic District	d	42.6817	-70.8362
+Mount Wollaston Cemetery	d	42.2585	-70.9986
+Munroe Street Historic District	d	42.463	-70.9475
+Nahant Beach Boulevard-Metropolitan Park System of Greater Boston	d	42.4367	-70.9374
+Nahant Civic Historic District	d	42.4243	-70.9135
+Newbury Historic District	d	42.7981	-70.8617
+Newburyport Historic District	d	42.8147	-70.8825
+Norwell Village Area Historic District	d	42.1615	-70.7917
+Oak Grove Cemetery	d	42.6199	-70.6698
+Old Shipbuilder's Historic District	d	42.0372	-70.6742
+Old Town Hall Historic District	d	42.0342	-70.6952
+Old Town Hall Historic District	d	42.5212	-70.8948
+Olmsted Subdivision Historic District	d	42.4716	-70.9147
+Peabody Civic Center Historic District	d	42.5255	-70.9293
+Provincetown Historic District	d	42.0525	-70.1847
+Revere Beach Reservation Historic District	d	42.4166	-70.9849
+River Road, Cross Street Historic District	d	42.6298	-70.9586
+Rockport Downtown Main Street Historic District	d	42.6584	-70.6184
+Rocky Neck Historic District	d	42.6061	-70.6564
+Sachem Rock Farm	d	42.019	-70.9512
+Salem Common Historic District	d	42.5246	-70.8894
+Salem Common Historic District	d	42.5272	-70.8899
+Salem Maritime National Historic Site	d	42.5197	-70.8861
+Salem Village Historic District	d	42.5663	-70.961
+Salem Willows Historic District	d	42.5332	-70.8705
+Sea Street Historic District	d	42.2424	-70.9454
+Smith's Corner Historic District	d	42.8928	-70.9887
+South Green Historic District	d	42.6752	-70.8362
+South Hingham Historic District	d	42.2121	-70.8848
+State Lunatic Hospital at Danvers	d	42.5824	-70.9739
+Topsfield Town Common District	d	42.6424	-70.9505
+Town Center Historic District	d	42.8835	-70.9587
+Truro Highlands Historic District	d	42.0378	-70.0628
+Washington Street Historic District	d	42.5227	-70.9233
+Wenham Historic District	d	42.6031	-70.8842
+Weymouth Civic District	d	42.2213	-70.9391
+Weymouth Meeting House Historic District	d	42.2318	-70.945
+Winter Island Historic District and Archeological District	d	42.5291	-70.8682
+Winthrop Center/Metcalf Square Historic District	d	42.3773	-70.9826
+Winthrop Parkway, Metropolitan Parkway System of Greater Boston	d	42.3915	-70.9815
+Winthrop Shore Dr., Metropolitan Park System of Greater Boston	d	42.3697	-70.9677
+Woodman Road Historic District	d	42.8866	-70.9384
+Abbot Hall	b	42.5026	-70.8523
+Abbot Tavern	b	42.6643	-70.9174
+Abraham Adams House	b	42.7549	-70.928
+Adams, Clarke House	b	42.7287	-70.9985
+Agawan Diner	b	42.7047	-70.9097
+Alexander Standish House	b	42.0084	-70.6787
+Amesbury Friends Meeting House	b	42.855	-70.9382
+Amesbury Public Library	b	42.8554	-70.933
+Ann's Diner	b	42.84	-70.8605
+Annisquam Harbor Light Station	t	42.6636	-70.6748
+Austin Brown House	b	42.6405	-70.8481
+Babson, Alling House	b	42.6225	-70.6777
+Bailey House	b	42.6786	-70.8394
+Baker's Island Light Station	b	42.5372	-70.7868
+Beauport	b	42.5913	-70.6601
+Benaiah Titcomb House	b	42.6514	-70.7965
+Benjamin Coker House	b	42.8014	-70.8747
+Benjamin Grant House	b	42.6781	-70.8353
+Benjamin James House	b	42.9439	-70.8618
+Benjamin Stickney Cable Memorial Hospital	b	42.6665	-70.8369
+Bessie Monroe House	b	42.5236	-70.8948
+Beverly Depot	b	42.5484	-70.8851
+Beverly Grammar School	b	42.5518	-70.8756
+Beverly High School	b	42.5594	-70.8782
+Beverly Powder House	t	42.5534	-70.8754
+Bowker Place	b	42.5221	-70.8925
+Briggs Carriage Company	b	42.8614	-70.9277
+Brockton Edison Electric Illuminating Company Power Station	b	42.0834	-70.9955
+Brown House	b	42.6162	-70.8511
+Brown Square House	b	42.8111	-70.8737
+Brown's Manor	b	42.6889	-70.8491
+Brown, Hodgkinson House	b	42.2522	-70.9645
+Bryant-Cushing House	b	42.1597	-70.7866
+Burnham-Patch House	b	42.6764	-70.8331
+C. F. Pettengill House	b	42.248	-71.0
+Caldwell Block	b	42.6796	-70.8376
+Caleb Lothrop House	b	42.2366	-70.7972
+Capitol Diner	b	42.4633	-70.9442
+Capt. Benjamin James House	b	42.1771	-70.7425
+Capt. Gamaliel Bradford House	b	42.0385	-70.689
+Capt. Gershom Bradford House	b	42.038	-70.6886
+Capt. John Cabot House	b	42.5458	-70.8797
+Capt. John Thorndike House	b	42.5803	-70.8393
+Capt. Joseph Gould House	b	42.6418	-70.9668
+Captain Daniel Bradford House	b	42.0393	-70.6851
+Captain Robert Haskell House	b	42.5617	-70.8174
+Centennial Hall	b	42.9785	-70.846
+Center Methodist Church	b	42.0536	-70.1843
+Central Fire Station	b	42.2446	-70.9985
+Chaplin-Clarke House	b	42.7094	-70.8917
+Charles Lovejoy House	b	42.4634	-70.938
+Choate Bridge	t	42.6795	-70.8373
+Christ Church	b	42.2453	-70.9992
+City Hall	b	42.522	-70.8953
+Claflin-Richards House	b	42.604	-70.8873
+Cogswell's Grant	b	42.6394	-70.7714
+Cohasset Central Cemetery	s	42.2466	-70.8079
+Commonwealth Shoe and Leather Co.	b	42.0806	-70.9326
+Community House	b	42.615	-70.8722
+Cushing Homestead	b	42.2416	-70.8623
+Dalton House	b	42.8081	-70.8712
+David Burnham House	b	42.616	-70.8015
+David Gray House	b	42.6356	-70.5559
+Davis, Freeman House	b	42.6107	-70.7084
+Deacon Edward, Jr. Putnam House	b	42.5946	-70.9922
+Deane Winthrop House	b	42.3825	-70.9775
+Derby Wharf Light Station	t	42.5145	-70.8838
+District 7 School House	b	42.0404	-70.8623
+Dodge Building	b	42.8101	-70.8799
+Dr. Frank Davis House	b	42.2467	-70.9986
+Dr. John Calef House	b	42.6761	-70.8342
+Drake Farm	b	42.991	-70.8215
+Dudley House	b	42.9805	-70.9464
+Dyke, Wheeler House	b	42.6435	-70.6804
+Edward B. Newton School	b	42.376	-70.9863
+Edward Harraden House	b	42.6538	-70.6792
+Edward Miller House	b	42.2499	-70.9992
+Edward Sewall Garrison	b	42.9934	-70.9608
+Elijah Locke House	b	42.9925	-70.7715
+Ella Proctor Herrick House	b	42.6425	-70.7235
+Emeline Patch House	b	42.6452	-70.8446
+Emerson Shoe Company	b	42.125	-70.9212
+English High School	b	42.4772	-70.9438
+Essex County Court Buildings	b	42.5233	-70.897
+Essex Town Hall and TOHP Burnham Library	b	42.6314	-70.783
+Exercise Conant House	b	42.5759	-70.8958
+Fabens Building	b	42.4647	-70.9433
+First Baptist Church of Scituate	b	42.2157	-70.7766
+First Church	b	42.9807	-70.947
+First Parish Burial Ground	s	42.6174	-70.6743
+First Parish Church	b	42.035	-70.692
+First Religious Society Church and Parish Hall	b	42.8108	-70.8713
+First Trinitarian Congregational Church	b	42.2002	-70.7599
+First Unitarian Church	b	42.5245	-70.9266
+First Universalist Chruch	b	42.0509	-70.1875
+First Universalist Church	b	42.5239	-70.8951
+Fiske Newman Dodge House	b	42.6036	-70.9144
+Fitz Henry (formerly known as Fitz Hugh) Lane House	b	42.6114	-70.6595
+Fogg Building	b	42.1746	-70.9514
+Fogg Library	b	42.1745	-70.9506
+Fore River Club House	b	42.2503	-70.9784
+Fort Banks Mortar Battery	s	42.391	-70.9909
+Fort Pickering	s	42.5268	-70.9
+Fort Sewall	s	42.509	-70.8411
+Fowler House	b	42.5562	-70.9242
+Fox Hill School	b	42.5504	-70.9228
+French, Andrews House	b	42.6427	-70.938
+G.A.R. Hall and Museum	b	42.4629	-70.9475
+Gedney and Cox Houses	b	42.5184	-70.8976
+Gen. Gideon Foster House	b	42.523	-70.9245
+Gen. Israel Putnam House	b	42.5827	-70.9668
+George E. Keith Company Factory No. 8	b	42.2212	-70.9254
+George Giddings House and Barn	b	42.6465	-70.8062
+George O. Stacy House	b	42.6083	-70.6336
+George Peabody House	b	42.5213	-70.9355
+Georgetown Central School	b	42.7227	-70.9933
+Giddings, Burnham House	b	42.6736	-70.8313
+Gilman Garrison House	b	42.9808	-70.9446
+Gloucester City Hall	b	42.614	-70.6626
+Gloucester Fisherman's Memorial	o	42.6102	-70.6709
+Gloucester Net and Twine Company	b	42.6211	-70.668
+Gott House	b	42.6872	-70.6309
+Gov. Meshech Weare House	b	42.9174	-70.8662
+Grand Army of the Republic Hall	b	42.1269	-70.9139
+Granite Keystone Bridge	t	42.6671	-70.6253
+Graves Light Station	t	42.3651	-70.8692
+Greeley House	b	42.9218	-70.9948
+Hale-Boynton House	b	42.7514	-70.9004
+Hammond Castle	b	42.5851	-70.6925
+Hancock Cemetery	s	42.2507	-70.9955
+Harris Farm	b	42.5076	-70.8688
+Hawthorne Class Studio	b	42.0577	-70.1824
+Hazadiah Smith House	b	42.5546	-70.8782
+Heard-Lakeman House	b	42.6766	-70.8336
+Hickey, Osborne Block	b	42.5255	-70.9254
+High Street Cemetery	s	42.5641	-70.934
+Highland House	b	42.0404	-70.065
+Highland Light Station	t	42.0468	-70.0688
+Highland School	b	42.3851	-70.9731
+Holyoke-French House	b	42.6614	-70.9968
+Hose House No. 2	b	42.5432	-70.8853
+Hospital Point Light Station	t	42.5446	-70.858
+House at 25 High School Avenue	b	42.2453	-70.9988
+House at 32 Bayview Avenue	b	42.2716	-70.9502
+House on Labor-in-Vain Road	b	42.678	-70.8055
+Howe Barn	b	42.6774	-70.9349
+Isaac Goodale House	b	42.6606	-70.799
+Isaac Winslow House	b	42.072	-70.6738
+James Burnham House	b	42.6649	-70.8298
+James Friend House	b	42.5963	-70.9058
+James Noyes House	b	42.7975	-70.8623
+James, Jr. Putnam House	b	42.576	-70.9489
+Jedediah Higgins House	t	42.0099	-70.0512
+Jefferson School	b	42.2168	-70.937
+John Adams School	b	42.2297	-70.9456
+John Balch House	b	42.5623	-70.8843
+John P. Peabody House	b	42.5204	-70.8983
+John Perkins House	b	42.6136	-70.8882
+John Proctor House	b	42.5336	-70.954
+Joseph Fenno House, Woman's Friend Society	b	42.5218	-70.8909
+Josephine M. Hagerty House	b	42.2587	-70.8027
+Joshua Ward House	b	42.5202	-70.8961
+Kensington Social Library	b	42.9282	-70.9434
+Kimball Hazen Aldrich House	b	42.7165	-70.975
+King Caesar House	b	42.0453	-70.664
+Larch Farm	b	42.6022	-70.8787
+Lawson Tower	t	42.2004	-70.7554
+Long Island Head Light	t	42.3278	-70.9559
+Long Point Light Station	t	42.0314	-70.1664
+Lucian Newhall House	b	42.461	-70.9362
+Lynn Bank Block	b	42.4635	-70.9446
+Lynn Item Building	b	42.4635	-70.9432
+Lynn Masonic Hall	b	42.4634	-70.9492
+Lynn Memorial City Hall and Auditorium	b	42.4649	-70.9512
+Lynn Public Library	b	42.4644	-70.9536
+Lynn Realty Company Building No. 2	b	42.4622	-70.9443
+Lynn, Armory	b	42.4633	-70.954
+Macy-Colby House	b	42.8462	-70.9301
+Maj. John Gilman House	b	42.9843	-70.9541
+Marblehead Light	t	42.501	-70.8311
+Men of Kent Cemetery	s	42.1908	-70.7282
+Merrifield House	b	42.6773	-70.8307
+Minot's Ledge Light	t	42.2679	-70.7601
+Moore, Hill House	b	42.5282	-70.9347
+Moses, Kent House	b	42.9769	-70.9546
+Mowers' Block	b	42.4643	-70.9451
+Myles Standish Park and Myles Standish House Site	s	42.007	-70.6748
+Nahant Life, Saving Station	b	42.4305	-70.9338
+Nathaniel Felton Houses	b	42.5459	-70.9608
+Nathaniel Rust Mansion	b	42.6727	-70.8371
+Newburyport Harbor Front Range Light	t	42.7985	-70.8093
+Newburyport Harbor Light	t	42.8146	-70.8146
+Newburyport Harbor Rear Range Light	t	42.794	-70.8067
+Newell Farm	b	42.7926	-70.9967
+Nix's Mate Daybeacon	t	42.3323	-70.9444
+Noah Curtis House	b	42.2339	-70.9997
+North Abington Depot	b	42.1292	-70.9418
+North Hampton Library	b	42.9751	-70.8299
+North Hampton Town Hall	b	42.9735	-70.8299
+North School	b	42.9416	-70.9489
+North Street Fire Station	b	42.5304	-70.9024
+Norwood, Hyatt House	b	42.6512	-70.6735
+O'Shea Building	b	42.5255	-70.9268
+Odd Fellows' Hall	b	42.5479	-70.8794
+Old Castle	b	42.6766	-70.6248
+Old Farm	b	42.5988	-70.917
+Old Garrison House	b	42.6809	-70.6277
+Old Lynn High School	b	42.4665	-70.9454
+Old North Cemetery	s	42.0259	-70.073
+Old Post Office Building	b	42.4649	-70.9479
+Old Rockport High School	b	42.6554	-70.6224
+Old South Union Church	b	42.1751	-70.9512
+Old Town House	b	42.5053	-70.8497
+Our Lady of Good Voyage Church	b	42.6171	-70.6572
+Paine, Dodge House	b	42.6935	-70.8162
+Paragon Park Carousel	t	42.2702	-70.8567
+Peabody Central Fire Station	b	42.5273	-70.9307
+Peabody City Hall	b	42.5265	-70.9284
+Peabody Institute	b	42.5614	-70.9413
+Peabody Institute Library	b	42.5249	-70.924
+Pembroke Friends Meetinghouse	b	42.1048	-70.8044
+Peter Woodbury House	b	42.5785	-70.8889
+Phineas Foster House	b	42.6489	-70.9801
+Phoenix Building	b	42.138	-70.9159
+Pillsbury Dickinson Witham House	b	42.7291	-70.9444
+Pillsbury Summer House	b	42.0511	-70.6702
+Pine Grove Cemetery	s	42.4791	-70.9625
+Platts-Bradstreet House	b	42.7187	-70.8749
+Plymouth Light Station	t	42.0035	-70.6005
+Point Allerton Lifesaving Station	b	42.3058	-70.8997
+Pond Street School	b	42.1647	-70.9614
+Pratt Historic Building	b	42.2385	-70.7995
+Pratt, Faxon House	b	42.2417	-70.9969
+Prince Osborne House	b	42.5739	-70.9537
+Provincetown Public Library	b	42.0526	-70.1852
+Puritan House	b	42.6114	-70.6661
+Quincy Electric Light and Power Company Station	b	42.2547	-70.9915
+Quincy Point Fire Station	b	42.2462	-70.9763
+Quincy Police Station	b	42.256	-70.9958
+Race Point Light Station	t	42.0613	-70.2419
+Rea Putnam Fowler House	b	42.5771	-70.9353
+Rea-Proctor Homestead	b	42.5705	-70.9142
+Reuben Lamprey Homestead	b	42.931	-70.8122
+Rev. John Tufts House	b	42.8082	-70.9562
+Reverend John Hale House	b	42.5491	-70.8744
+Robert "King" Hooper Mansion	b	42.5033	-70.8506
+Rockland Almshouse	b	42.1148	-70.9118
+Rockland High School	b	42.1489	-70.9175
+Rockland Memorial Library	b	42.139	-70.9172
+Rockland Trust Company	b	42.1362	-70.9159
+Rockport High School	b	42.6578	-70.6171
+Rocky Hill Meetinghouse and Parsonage	b	42.8526	-70.9101
+Ronan, Mary, T., School	b	42.3961	-70.9868
+Ross Tavern	b	42.698	-70.8287
+Rufus Choate House	b	42.5225	-70.8962
+Salem Diner	b	42.5012	-70.8958
+Salem Landry	b	42.5202	-70.8934
+Samuel Brown School	b	42.5038	-70.9507
+Samuel Corning House	b	42.5803	-70.8393
+Samuel March House	b	42.8031	-70.9847
+Samuel Tenney House	b	42.9804	-70.9393
+Sarah H. Harding House	b	42.6668	-70.9244
+Sargent-Robinson House	b	42.6711	-70.6651
+Sawyer House	b	42.628	-70.9769
+Scituate Light	t	42.202	-70.7146
+Seaside Park	s	42.4952	-70.8656
+Second O'Shea Building	b	42.5257	-70.9271
+Sewall-Scripture House	b	42.6577	-70.6263
+Shepard Block	b	42.5216	-70.8985
+Shoreborne Wilson House	b	42.6789	-70.8368
+Sir John Humphreys House	b	42.4727	-70.9179
+Smith House	b	42.6711	-70.7948
+Soldiers and Sailors Memorial Building	b	42.7995	-70.9911
+Solomon Kimball House	b	42.601	-70.9197
+Solon Dogget House	b	42.249	-70.9972
+Southwick House	b	42.5307	-70.9361
+Spofford-Barnes House	b	42.6837	-70.9845
+Sprague House	b	42.5501	-70.9268
+St. Andrew's By-The-Sea	b	42.9742	-70.7666
+St. Michael's Church	b	42.5043	-70.8509
+St. Nicholas Orthodox Church and Rectory	b	42.5258	-70.8847
+St. Stephen's Memorial Church	b	42.4629	-70.9562
+Stanley Lake House	b	42.6339	-70.9624
+Stephen Foster House	b	42.6598	-70.9335
+Stetson House	b	42.1162	-70.8437
+Stetson, Ford House	b	42.1218	-70.7843
+Story Grammar School	b	42.5046	-70.8548
+Straightsmouth Island Light	t	42.6586	-70.5856
+Superior Courthouse and Bartlett Mall	b	42.8034	-70.8741
+Sutton Block	b	42.5252	-70.9249
+Swampscott Cemetery	s	42.4864	-70.9121
+Swampscott Fish House	b	42.4677	-70.9097
+Swampscott Railroad Depot	b	42.474	-70.922
+Tapley Building	b	42.4626	-70.9443
+Tarklin School	b	42.0359	-70.7401
+Ten Pound Island Light	t	42.5368	-70.7014
+The Beach Club	b	42.9802	-70.7649
+The New Hampshire	s	42.5707	-70.7451
+The Tack Factory	b	42.1227	-70.8085
+Thomas Lambert House	b	42.715	-70.8802
+Thomas Low House	b	42.6637	-70.8281
+Thomas March Woodbridge House	b	42.5328	-70.8885
+Thomas, Jr. Chubbuck House	b	42.1771	-70.8854
+Thomas, Webster Estate	b	42.0798	-70.6791
+Timothy Morse House	b	42.807	-70.9678
+Turner Hill	b	42.6643	-70.8826
+US Customhouse	b	42.8122	-70.8688
+US Post Office, Beverly Main	b	42.5472	-70.8838
+US Post Office, Lynn Main	b	42.465	-70.9461
+US Post Office, Provincetown Main	b	42.0493	-70.1884
+US Post Office, Weymouth Landing	b	42.2182	-70.9668
+Union Meetinghouse, Universalist Church	b	42.9333	-70.9448
+Unitarian Church	b	42.9335	-70.8893
+United Shoe Machinery Corporation Clubhouse	b	42.5645	-70.8947
+Vamp Building	b	42.4626	-70.9467
+WPA Field House	b	42.2185	-70.7868
+Wade House	b	42.6766	-70.831
+Walker Body Company Factory	b	42.8547	-70.9232
+Washington School	b	42.2149	-70.9215
+Webster, Lane House	b	42.6155	-70.657
+Wesley Methodist Church	b	42.522	-70.8984
+West Cogswell House	b	42.5209	-70.8983
+White, Ellery House	b	42.623	-70.6757
+White, Preston House	b	42.5913	-70.98
+Whitman Park	s	42.0831	-70.9347
+Whittemore House	b	42.6187	-70.674
+William Haskell House	b	42.6273	-70.7378
+William Livermore House	b	42.5668	-70.8608
+William Murray House	b	42.5235	-70.8856
+Winslow Cemetery	s	42.0858	-70.6809
+Wood End Light Lookout Station	t	42.0204	-70.1928
+Woodberry, Quarrels House	b	42.6155	-70.8446
+Woodworth House	b	42.1777	-70.7559
+Wright Memorial Library	b	42.0489	-70.6796
+YMCA	b	42.5216	-70.8982
+Zaccheus Gould House	b	42.6335	-70.9601

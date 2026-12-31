@@ -1,0 +1,14 @@
+The Forty Acres	D	35.7653	-119.288
+Allensworth Historic District	d	35.8631	-119.3886
+Shafter Research Station	d	35.5313	-119.2795
+Bakersfield California Building	b	35.3749	-119.0205
+First Baptist Church	b	35.3737	-119.0158
+Green Hotel	b	35.5016	-119.286
+Jastro Building	b	35.3763	-119.0226
+Midway-Sunset Jack Plant	t	35.2329	-119.5758
+National Farm Workers Association Headquarters	b	35.7579	-119.2582
+Santa Fe Passenger and Freight Depot	b	35.505	-119.2772
+Tevis Block	b	35.3765	-119.0215
+The Fort	b	35.1506	-119.466
+Wasco Union High School Auditorium	b	35.5947	-119.3465
+Woman’s Club of Bakersfield	b	35.3757	-119.0255

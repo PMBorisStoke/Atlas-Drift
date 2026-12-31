@@ -1,0 +1,110 @@
+Bear River Battleground	S	42.1384	-111.9208
+Montpelier Historic District	d	42.3178	-111.3024
+Wives of Charles C. Rich Historic District	d	42.2239	-111.4044
+Alfred Budge House	b	42.2287	-111.4045
+Amos Hulme Barn	b	42.23	-111.3982
+Anna Nielsen Scofield House	b	42.0383	-111.3967
+Arthur Pendrey Cottage	b	42.2309	-111.4014
+Arthur Taylor House	b	42.2315	-111.4069
+Bear Lake County Courthouse	b	42.2272	-111.4005
+Bear Lake Market	b	42.2272	-111.4013
+Bear Lake Stake Tabernacle	b	42.2258	-111.4002
+Beck Barns and Automobile Storage	b	42.2263	-111.4021
+Bishop West Barn	b	42.2222	-111.4044
+Browning Block	b	42.2265	-111.4012
+Budge Cottage	b	42.227	-111.4056
+Caribou County Courthouse	b	42.6557	-111.6031
+Cole House	b	42.2165	-111.4104
+Dan Price House	b	42.2293	-111.4033
+Dr. George Ashley House	b	42.2313	-111.4025
+E. F. Davis House	b	42.2315	-111.4015
+Earl Shepherd Bungalow	b	42.2271	-111.4041
+Edgar Walter, Sr. Largilliere House	b	42.655	-111.6044
+Enders Hotel	b	42.6573	-111.604
+Ezra Allred Bungalow	b	42.2266	-111.4037
+Ezra Allred Cottage	b	42.2304	-111.4015
+Franklin City Hall	b	42.017	-111.8001
+Franklin Co-operative Mercantile Institution	b	42.0175	-111.8008
+Franklin County Courthouse	b	42.0958	-111.878
+Franklin Rogers Bungalow	b	42.2632	-111.4
+Fred Lewis Cottage	b	42.2316	-111.4062
+Fred Price Bungalow	b	42.2296	-111.4042
+Frederick Rogers House	b	42.2309	-111.4078
+George Spencer House	b	42.2272	-111.3976
+George, Sr. Ashley House	b	42.2315	-111.403
+Georgetown Relief Society Hall	b	42.474	-111.3702
+Grace Pegram Truss Railroad Bridge	t	42.5849	-111.7356
+Grunder Cabin and Outbuildings	b	42.2292	-111.3928
+Gus Weilermann House	b	42.2181	-111.4117
+Henry Stoker House and Outbuildings	b	42.2228	-111.3954
+Herber Price Bungalow	b	42.2293	-111.4024
+Hoffman Barn	b	42.23	-111.3937
+Hotel Paris	b	42.2266	-111.4005
+J. L. Linvall House and Outbuilding	b	42.2229	-111.3946
+J. R. Shepherd House	b	42.2273	-111.4028
+J. U. Stucki House and Outbuildings	b	42.2258	-111.4045
+Jacob, Jr. Tueller House	b	42.2254	-111.3975
+Jacob, Sr. Tueller House	b	42.225	-111.397
+James Nye House	b	42.2271	-111.3969
+James, Jr. Collings House	b	42.2166	-111.4006
+Jaussi Bungalow	b	42.2309	-111.3961
+Jim Poulson House	b	42.2287	-111.397
+Joe Price House	b	42.2293	-111.4018
+Joe and Zina Pendrey Bungalow	b	42.2278	-111.4014
+John A. Bagley House	b	42.325	-111.3011
+John Sheidigger House and Outbuildings	b	42.2271	-111.3969
+John Sutton House	b	42.2239	-111.4013
+John, Jr. Grimmett House and Outbuildings	b	42.2309	-111.4047
+Joseph Cook House	b	42.2223	-111.4031
+Joseph Rich Barn	b	42.2228	-111.402
+Julia Budge House	b	42.2286	-111.4025
+Kate Innes House	b	42.2222	-111.3981
+Keller House and Derick	b	42.2286	-111.3946
+L. H. Hatch House	b	42.018	-111.803
+LDS Seminary	b	42.226	-111.3997
+LDS Stake Office Building	b	42.2255	-111.4015
+Lander Road	t	42.8914	-111.2003
+Landon Rich House	b	42.2251	-111.407
+Latham Bungalow	b	42.2238	-111.3984
+Les and Hazel Shepherd Bungalow	b	42.2308	-111.4014
+Lewis Barn	b	42.2309	-111.4061
+Lewis Bungalow	b	42.2316	-111.4059
+Matthias Cowley House	b	42.0939	-111.8744
+Meetinghouse	b	42.8699	-111.9143
+Montpelier Odd Fellows Hall	b	42.3173	-111.3083
+Morris Low Bungalow	b	42.2273	-111.4025
+Old LDS Tithing/Paris Post Building	b	42.2256	-111.4015
+Oneida Stake Academy	b	42.093	-111.8724
+Oren Law House and Outbuildings	b	42.241	-111.4005
+Orson Grimmett Bungalow	b	42.2315	-111.4022
+Paris Cemetery	s	42.2135	-111.4079
+Paris Lumber Company Building	b	42.2231	-111.4012
+Paris Photo Studio	b	42.2266	-111.4016
+Paris Public School	b	42.2286	-111.4003
+Pendrey Drug Store Building	b	42.2271	-111.4013
+Preston Bungalow	b	42.2273	-111.4023
+Relic Hall	b	42.0175	-111.8008
+Rich-Grandy Cabin	b	42.2229	-111.4004
+Robb Linvall House	b	42.2219	-111.4112
+Robert Kelsey Bungalow	b	42.2222	-111.4001
+Robert Price House	b	42.2294	-111.4042
+Rock Church	b	42.7915	-111.0017
+Russell Clayton Bungalow	b	42.2271	-111.3969
+Sam Athay House	b	42.2315	-111.4019
+Shepherd Bungalow	b	42.2287	-111.4024
+Shepherd Hardware	b	42.2272	-111.4015
+Soda Springs City Hall	b	42.6567	-111.6031
+Taft Budge Bungalow	b	42.2271	-111.4031
+Taylor's Candy Factory	b	42.2283	-111.4014
+Ted Shepherd Cottage	b	42.2283	-111.4045
+Telephone Company Bungalow	b	42.2271	-111.4021
+Thomas Innes House	b	42.2249	-111.4021
+Thomas Sleight Cabin	b	42.2238	-111.4016
+Thomas Smedley House	b	42.2293	-111.3959
+US Post Office, Preston Main	b	42.0964	-111.8753
+Wallentine Farmstead	b	42.2382	-111.4129
+Walter Hoge House	b	42.2271	-111.3984
+Wilhelmina Nelson House and Cabins	b	42.1098	-111.3883
+William Hopkins House	b	42.6591	-111.5931
+William L. Rich House	b	42.2228	-111.403
+William and Nora Ream House	b	42.2024	-111.2669

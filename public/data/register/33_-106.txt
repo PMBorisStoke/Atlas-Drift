@@ -1,0 +1,19 @@
+Dr. Woods Annex	B	33.4983	-105.3859
+Peter and Henriette Wyeth Hurd House	D	33.4011	-105.3257
+Aguayo Family Homestead	d	33.5357	-105.7524
+Carrizozo Commercial Historic District	d	33.6424	-105.8772
+Flying H Ranch	d	33.0106	-105.1285
+Fort Stanton Historic District	d	33.4937	-105.5241
+Peter and Henriette Wyeth Hurd House	d	33.4044	-105.3311
+White Oaks Historic District	d	33.7533	-105.7595
+Carrizozo Woman's Club	b	33.6426	-105.8791
+El Paso And Southwestern Railway Water Supply System	s	33.496	-105.6796
+Fort Stanton Administration Building	b	33.4951	-105.5277
+Hopeful Lode	s	33.489	-105.7819
+Jicarilla Schoolhouse	b	33.8612	-105.6549
+Mesa Ranger Station Barn, Lincoln County, New Mexico	b	33.5176	-105.6904
+Monjeau Lookout	b	33.4309	-105.7318
+New Mexico Military Institute Summer Camp, Main Building	b	33.3063	-105.6695
+Paden's Drug Store	b	33.6431	-105.8788
+Ruidoso Lookout Tower	t	33.3318	-105.6624
+St. Joseph Apache Mission Church	b	33.1568	-105.7681

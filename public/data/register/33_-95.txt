@@ -1,0 +1,77 @@
+Pushmataha Hall	B	33.9954	-94.9891
+Ashdown Commercial Historic District	d	33.6742	-94.1302
+Beech Street Historic District	d	33.4438	-94.0396
+Buhrman, Pharr Hardware Company Historic District	d	33.4269	-94.0377
+East Broad Street Historic District	d	33.4235	-94.0426
+Little River County Training School Historic District	d	33.668	-94.1302
+Alvah Horace Whitmarsh House	b	33.4327	-94.0407
+Anderson, Hobson Mercantile Store	b	33.722	-94.3972
+Arkansas Texarkana Municipal Building	b	33.4237	-94.0396
+Barnes-Steverson House	b	33.8939	-94.8233
+Beech Street Brick Street	t	33.4475	-94.0393
+Bottoms House	b	33.429	-94.0349
+Bowie County Jail	b	33.4423	-94.4218
+Canaan Baptist Church	b	33.4331	-94.0417
+Cass County Courthouse	b	33.0113	-94.365
+Charles J. Neif House	b	33.4367	-94.037
+Cotton Belt Railroad Office Building	b	33.4244	-94.0401
+De Queen & Eastern Railroad Overpass	t	33.9699	-94.1684
+Dean House	b	33.4387	-94.0389
+Draughn-Moore House	b	33.4242	-94.0444
+Earl, Rochelle House	b	33.4356	-94.0439
+First United Methodist Church	b	33.9681	-94.1655
+Frisco Station	b	33.8943	-94.8294
+Garland Community School Teacherage	b	33.5162	-94.67
+Garrison, Augustus M. House	b	33.4293	-94.0365
+Garvin Rock Church	b	33.955	-94.9405
+Harris House	b	33.7684	-94.6835
+Hawkins House	b	33.7234	-94.401
+Hopkins Feed and Seed Store	b	33.4256	-94.0359
+Hotel Grim	b	33.4227	-94.0433
+Hotel McCartney	b	33.4205	-94.0433
+Hunter, Coulter House	b	33.6728	-94.1323
+Idabel Armory	b	33.8954	-94.8214
+J.K. Wadley House	b	33.4297	-94.0366
+John Clifton House	b	33.4399	-94.0375
+Judge Jefferson Thomas Cowling House	b	33.6789	-94.129
+Kittrell House	b	33.4339	-94.0364
+Little Cossatot River Bridge	t	33.9749	-94.2052
+Little River County Courthouse	b	33.6723	-94.133
+Lockesburg High School Gymnasium	b	33.9669	-94.1657
+Lockesburg Waterworks	t	33.9687	-94.1672
+Macedonia School Vocational Building	b	33.0095	-94.3769
+Mathews-Powell House	b	33.1498	-94.1473
+Memphis, Paris and Gulf Railroad Depot	b	33.6741	-94.1284
+Miller County Courthouse	b	33.4265	-94.0274
+Mills Cemetery	s	33.7728	-94.1515
+Mullins Court	b	33.4314	-94.0358
+New Rocky Comfort Jail	b	33.7229	-94.3963
+Oak Grove Rosenwald School	b	33.8864	-94.1335
+Offenhauser Insurance Building	b	33.4222	-94.0432
+Old Morris County Courthouse	b	33.0317	-94.7216
+Old US 71, Ashdown Segment	t	33.6847	-94.1351
+Old US 71, Little River Approach	t	33.8002	-94.1441
+Old US 71, Wilton Segement	t	33.7702	-94.1469
+Old US 71-Ogden Segment	t	33.5809	-94.0383
+Orr School	b	33.4302	-94.0422
+Patrick J. Ahern House	b	33.4264	-94.0399
+Pleasant Hill School	b	33.0532	-94.3962
+Porter-McClure Paint Company Store	b	33.4218	-94.0414
+Rialto Building	b	33.4233	-94.0541
+Ritchie Grocery Building	b	33.421	-94.0414
+Rouleau Hotel	b	33.8957	-94.8271
+Saenger Theater	b	33.4215	-94.0448
+Spaulding-Olive House	b	33.8942	-94.8194
+St. Barnabas Episcopal Church	b	33.7308	-94.3956
+Swift Building	b	33.4249	-94.0391
+Texarkana National Bank	b	33.4216	-94.0433
+Texarkana National Bank (Motor Bank and Parking Garage)	b	33.422	-94.0437
+Texarkana US Post Office and Courthouse	b	33.4252	-94.0429
+Texarkana Union Station	b	33.4201	-94.0426
+Texarkana and Fort Smith Railway Depot	b	33.7422	-94.1491
+Wallace Adams Service Station	b	33.4268	-94.0386
+Waterhole Cemetery	s	33.9904	-94.9901
+Wheelock Church	b	33.9907	-94.9905
+Whitaker House	b	33.422	-94.0573
+Will Reed Farm House	b	33.7723	-94.2602
+Williams-Arnold-Staley House	b	33.433	-94.0377

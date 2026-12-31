@@ -1,0 +1,10 @@
+Laguna Pueblo	d	35.0361	-107.386
+Route 66 Rural Historic District: Laguna to McCarty's	d	35.0745	-107.5198
+Acoma Curio Shop	b	35.084	-107.5979
+Bowlin's Old Crater Trading Post	b	35.2843	-107.987
+Charley's Automotive Service	b	35.1556	-107.8637
+Grants-Milan Flight Service Station	b	35.1665	-107.8983
+Route 66, State Maintained from McCartys to Grants	t	35.0999	-107.7584
+San Jose de la Laguna Mission and Convento	b	35.0348	-107.3887
+St. Theresa Community Center	b	35.1498	-107.8446
+Village of Encinal Day School	b	35.1207	-107.4639

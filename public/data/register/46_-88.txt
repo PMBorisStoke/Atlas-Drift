@@ -1,0 +1,35 @@
+Arch and Ridge Streets Historic District	d	46.5456	-87.3883
+Big Bay Point Light Station	d	46.8409	-87.6824
+Cliffs Shaft Mine	d	46.4912	-87.6757
+Granot Loma	d	46.7023	-87.551
+Gwinn Model Town Historic District	d	46.284	-87.4402
+Ishpeming Main Street Historic District	d	46.4896	-87.6694
+Negaunee Downtown Historic District	d	46.5	-87.6107
+Braastad-Gossard Building	b	46.4898	-87.6662
+Call House	b	46.5455	-87.3846
+Cleveland Mine Engine House Number 3	b	46.4887	-87.6588
+County Road 557, West Branch Escanaba River Bridge	t	46.1466	-87.4626
+Granite Island Light Station	b	46.7207	-87.4121
+Harlow Block	b	46.5435	-87.393
+Holy Family Orphanage	b	46.54	-87.4042
+Huron Islands Lighthouse	b	46.9632	-87.9996
+Ishpeming Municipal Building	b	46.4884	-87.6681
+Jackson Iron Company Site	s	46.5213	-87.5658
+Jackson Mine	s	46.4986	-87.6229
+King Road, Whitefish River Bridge	t	46.2634	-87.0929
+Longyear Building	b	46.5444	-87.3925
+M-28, Sand River Bridge	t	46.4951	-87.1075
+Marquette City Hall	b	46.5438	-87.396
+Marquette County Courthouse	b	46.5416	-87.3966
+Marquette Harbor Light Station	b	46.5466	-87.3764
+Marquette and Western Railroad Negaunee Freight Depot	b	46.4982	-87.6126
+Mather Inn	b	46.4916	-87.6683
+Negaunee Fire Station	b	46.4984	-87.6088
+Negaunee State Bank Building	b	46.4985	-87.6104
+Park Hotel and Cabins	b	46.4123	-87.983
+Presque Isle Harbor Breakwater Light	t	46.5741	-87.3746
+Savings Bank Building	b	46.5429	-87.3926
+St. Peter Cathedral	b	46.5413	-87.3988
+State House of Correction and Branch Prison	b	46.5121	-87.3826
+Upper Peninsula Brewing Company Building	b	46.547	-87.423
+Vista Theater	b	46.4975	-87.8451

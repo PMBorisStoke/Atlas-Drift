@@ -1,0 +1,7 @@
+Valenzuela Ranch Headquarters	d	28.2314	-99.6779
+Welhausen School and Florita Plaza	d	28.4306	-99.2287
+Asher and Mary Isabelle Richardson House	b	28.4422	-99.7626
+Cotulla Ranch	b	28.4403	-99.2677
+Dimmit County Courthouse	b	28.522	-99.86
+La Salle County Courthouse	b	28.4374	-99.2369
+Old Frio County Jail	b	28.8874	-99.0914

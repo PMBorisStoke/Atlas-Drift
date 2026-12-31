@@ -1,0 +1,79 @@
+Agana Historic District	d	13.4742	144.7644
+Dungcas Beach Defense Guns	d	13.4896	144.773
+Inarajan Village	d	13.2726	144.7466
+War in the Pacific National Historical Park	d	13.3871	144.6575
+Agana Spanish Bridge	t	13.4741	144.7482
+Agana-Hagatna Pillbox	t	13.478	144.7495
+Agat Invasion Beach	s	13.3868	144.6558
+Aratama Maru	s	13.335	144.7675
+As Sombreru Pillbox II	t	13.5052	144.7968
+As Sombreru Pillbox III	t	13.5048	144.797
+Asan Invasion Beach	s	13.4738	144.7155
+Asan Ridge Battle Area	s	13.4703	144.7169
+Atantano Shrine	t	13.4224	144.6762
+Baza Outdoor Oven	t	13.404	144.7676
+Cable Station Ruins	b	13.4384	144.6494
+Canada Water Wells	t	13.4609	144.7815
+Chaqui'an Massacre Site	s	13.5717	144.892
+Cruz Water Catchment	t	13.5849	144.8663
+Faha Massacre Site	s	13.2719	144.6639
+Fonte River Dam	t	13.4586	144.7224
+Fort Nuestra Senora de la Soledad	s	13.2925	144.6577
+Fort San Jose	s	13.2985	144.656
+Fort Santa Agueda	t	13.4713	144.7456
+Fort Santo Angel	t	13.2964	144.6561
+Francisco Q. Sanchez Elementary School	b	13.2967	144.6613
+Gongna Beach Gun Emplacement	t	13.5236	144.8014
+Gongna Beach Gun Mount	s	13.5222	144.8018
+Gongna Beach Mount Pillbox	s	13.5232	144.8019
+Guam Congress Building	b	13.4739	144.7501
+Guam Institute	b	13.474	144.7458
+Guzman Water Catchment	t	13.4674	144.8063
+Ha. 62-76 JAPANESE MIDGET ATTACK SUBMARINE	t	13.4278	144.6463
+Hill 40	s	13.3743	144.6522
+Ilik River Fortification II	t	13.3864	144.7731
+Inalahan Pillbox	s	13.273	144.7483
+Ipao Pillbox I	t	13.5053	144.7838
+Light Model Tank No. 95	o	13.3797	144.7573
+Malesso Japanese Rice Mill	b	13.2639	144.6715
+Malessu' Pillbox	t	13.2586	144.6723
+Mana Pillbox	t	13.3401	144.7701
+Mataguac Hill Command Post	t	13.5435	144.8823
+Matgue River Valley Battle Area	s	13.4653	144.7047
+Memorial Beach Park	s	13.4708	144.7125
+Merizo Bell Tower	b	13.2635	144.6659
+Merizo Conbento	b	13.2636	144.6662
+Merlyn G. Cook School	b	13.2666	144.6621
+Mesa House	b	13.4721	144.752
+Mount Tenjo Fortifications	s	13.4196	144.697
+Orote Field	t	13.4363	144.6397
+Pagu' Pillbox I	t	13.4217	144.7823
+Pagu' Pillbox II	t	13.4163	144.7826
+Paulino Outdoor Oven	t	13.2662	144.7406
+Piti Coastal Defense Guns	o	13.4606	144.6923
+Plaza de Espana	s	13.4739	144.7517
+Quan Outdoor Oven	t	13.4641	144.6934
+San Dionisio Church Ruins	s	13.2967	144.661
+San Vitores Martyrdom Site	s	13.5138	144.8036
+Sanvitores Beach Japanese Fortification	s	13.5143	144.8032
+South Finegayan Latte Stone Park	s	13.5523	144.8264
+Spanish Dikes	t	13.4633	144.7661
+Sumay Cemetery	s	13.4336	144.6518
+TOKAI MARU	s	13.4591	144.6543
+Taelayag Spanish Bridge	t	13.3526	144.6436
+Taleyfac Spanish Bridge	t	13.3591	144.6472
+Talofofo-Talu'fofu' Pillbox	t	13.3647	144.7676
+Tinta Massacre Site	s	13.2637	144.6778
+Tokcha' Pillbox	t	13.3708	144.7694
+Tomhum Cliffline Fortification I	s	13.5064	144.8057
+Tomhum Cliffline Fortification II	s	13.5083	144.8064
+Tomhum Pillbox I	t	13.5122	144.8021
+Tomhum Pillbox II	t	13.5105	144.8009
+Tomhum Pillbox III	t	13.5057	144.7979
+Torre Water Catchment	t	13.582	144.8634
+Toves House	b	13.4746	144.7409
+Tumon-Maui Well	t	13.5099	144.8105
+U.S. Naval Cemetery	s	13.4775	144.7578
+Umang Dam	t	13.3759	144.6584
+Umatac Outdoor Library	t	13.2975	144.658
+Won Pat Outdoor Oven	t	13.4623	144.7575

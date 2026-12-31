@@ -1,0 +1,172 @@
+Barrio de Analco Historic District	D	35.6837	-105.9362
+El Santuario de Chimayo	B	35.9901	-105.929
+Glorieta Pass Battlefield	S	35.5644	-105.7844
+National Park Service Southwest Regional Office	B	35.667	-105.9232
+Palace of the Governors	B	35.6878	-105.9381
+Pecos National Monument	D	35.5498	-105.6893
+Santa Fe Plaza	S	35.6872	-105.9381
+Seton Village	D	35.598	-105.9325
+Watrous	D	35.8073	-105.0024
+Bridge Street Historic District	d	35.5935	-105.2246
+Camino del Monte Sol Historic District	d	35.6785	-105.9306
+Distrito de las Escuelas	d	35.5924	-105.2258
+Don Gaspar Historic District	d	35.6777	-105.9421
+Douglas-Sixth Street Historic District	d	35.5947	-105.2044
+Fairview Cemetery	d	35.6772	-105.9597
+Hyde Memorial State Park	d	35.7395	-105.8369
+Immaculate Heart of Mary Seminary	d	35.6691	-105.9202
+La Cueva Historic District	d	35.9433	-105.2487
+Las Acequias	d	35.8952	-105.9923
+Las Vegas Plaza	d	35.5928	-105.2269
+Library Park Historic District	d	35.5982	-105.2152
+Lincoln Park Historic District	d	35.5923	-105.2169
+Lincoln Park Historic District	d	35.5931	-105.2164
+Montezuma Hotel Complex	d	35.6548	-105.2817
+North New Town Historic District	d	35.6	-105.2187
+Old Town Residential Historic District	d	35.5939	-105.2288
+Pecos National Historical Park	d	35.5506	-105.6821
+Pueblo of Nambe	d	35.8848	-105.9651
+Pueblo of Tesuque	d	35.803	-105.976
+Railroad Avenue Historic District	d	35.5944	-105.2132
+San Geronimo Historic District	d	35.5804	-105.3966
+San Miguel del Vado Historic District	d	35.3637	-105.4515
+Santa Fe Historic District	d	35.6892	-105.9395
+Santa Fe National Cemetery	d	35.6994	-105.9478
+St. John's College-Santa Fe, New Mexico	d	35.3974	-105.544
+AT & SF Roundhouse	b	35.5867	-105.2154
+Acequia Madre	t	35.5878	-105.2241
+Adele Ilfeld Auditorium	b	35.5947	-105.2198
+Albert Schmidt House and Studio	b	35.7559	-105.9243
+Alfred M. Bergere House	b	35.6893	-105.94
+Allison Dormitory	b	35.6929	-105.9369
+Apache Canyon Railroad Bridge	t	35.5143	-105.8552
+Archbishop Lamy's Chapel	b	35.7305	-105.9094
+Arturo Angel House	b	35.5868	-105.2233
+B. J. O. and Margaret Doolittle Nordfeldt House	b	35.6769	-105.9348
+Baca-Korte House	b	35.5829	-105.2214
+Bean-Newlee House	b	35.6011	-105.2179
+Building at 1202 9th Street	b	35.6007	-105.2228
+Building at 1214 Bridge	b	35.5947	-105.2234
+Building at 1406 Romero	b	35.5874	-105.2314
+Building at 2005 Montezuma	b	35.5921	-105.2331
+C. W. G. Ward House	b	35.6023	-105.2246
+Carlos Vierra House	b	35.6745	-105.9372
+Casita Desiderio y Pablita Ortega	b	35.9997	-105.9349
+Cassidy Mill	b	35.9857	-105.3586
+Charles Ilfeld Memorial Chapel	b	35.5967	-105.2382
+Charles and Lewis Arthur E. N. House	b	35.5937	-105.2177
+Connor Hall	b	35.6762	-105.9575
+Daniel Cassidy and Sons General Merchandise Store	b	35.9947	-105.3718
+Daniel T. Kelly House	b	35.6874	-105.9295
+Delgado Street Bridge	t	35.6845	-105.9311
+Digneo-Valdes House	b	35.6814	-105.94
+Dodge, Bailey House	b	35.7238	-105.9008
+Don Gaspar Bridge	t	35.685	-105.9402
+Donaciano Vigil House	b	35.6878	-105.9464
+Douglas Avenue School	b	35.5932	-105.219
+El Puente de Los Hidalgos	t	35.6929	-105.9394
+El Zaguan	b	35.6805	-105.929
+Eldorado Hotel	b	35.5943	-105.2139
+Esperansa Herrera House	b	35.5947	-105.2314
+Eugenio Gatignole House	b	35.5883	-105.224
+Everret Jones House	b	35.7238	-105.9008
+Federal Building	b	35.6871	-105.9371
+First Baptist Church	b	35.5964	-105.2179
+Fort Marcy Officer's Residence	b	35.6887	-105.9386
+Fort Marcy Ruins	s	35.6901	-105.931
+Fort Union National Monument	s	35.9093	-105.0227
+Glorieta Baldy Lookout Tower	t	35.65	-105.7998
+Gregorio Crespin House	b	35.684	-105.9393
+Hayt, Wientge House	b	35.6942	-105.9398
+Hospital	b	35.6771	-105.957
+House at 1007 11th Street	b	35.5964	-105.2226
+House at 1025 Railroad	b	35.6018	-105.2113
+House at 1114 10th	b	35.5981	-105.2217
+House at 1116 Columbia	b	35.5955	-105.2229
+House at 119 Railroad	b	35.5889	-105.2146
+House at 12 Grand	b	35.5882	-105.2155
+House at 1221 San Francisco	b	35.5969	-105.225
+House at 1513 8th	b	35.6052	-105.225
+House at 16 Grand	b	35.5885	-105.2154
+House at 1616 8th	b	35.6066	-105.2251
+House at 1717 8th	b	35.6078	-105.2267
+House at 2203 New Mexico	b	35.5945	-105.233
+House at 2501 Taos Alley	b	35.5968	-105.2354
+House at 309 Railroad	b	35.5914	-105.2142
+House at 312 Tecolote	b	35.5863	-105.2243
+House at 508 University	b	35.5979	-105.2146
+House at 514 University	b	35.5977	-105.215
+House at 521 S. Pacific	b	35.5816	-105.2205
+House at 613 Mora	b	35.5959	-105.2345
+House at 618 Mora	b	35.5891	-105.2345
+House at 733 Railroad	b	35.5974	-105.2124
+House at 800 Pecos	b	35.5966	-105.2089
+House at 810 Douglas	b	35.5964	-105.2177
+House at 812 Douglas	b	35.5941	-105.2178
+House at 814 Douglas	b	35.594	-105.218
+House at 818 Douglas	b	35.594	-105.2181
+House at 821 12th	b	35.5947	-105.2234
+House at 822 Douglas	b	35.5939	-105.2184
+House at 913 2nd	b	35.6003	-105.2128
+House at 915 2nd	b	35.6005	-105.2129
+House at 919 2nd	b	35.6007	-105.213
+House at 919 Railroad	b	35.5999	-105.2116
+House at 921 Chavez	b	35.586	-105.2249
+House at 921 S. Pacific	b	35.5862	-105.2233
+House at 931 Prince	b	35.5884	-105.2169
+House at 933 12th	b	35.5955	-105.2239
+James Cook House	b	35.5968	-105.2231
+Jane and Gustave Baumann House and Studio	b	35.6795	-105.9374
+John Gaw Meem Architects Office	b	35.6703	-105.9218
+John Gaw and Faith Bemis Meem House	b	35.6671	-105.9189
+Johnsen House	b	35.6054	-105.2252
+Johnsen Mortuary	b	35.5938	-105.2174
+Kromer House	b	35.1889	-105.5424
+La Armeria de Santa Fe	b	35.6736	-105.9368
+Laboratory of Anthropology	b	35.6644	-105.9251
+Laboratory of Anthropology Director’s Residence	b	35.6659	-105.9241
+Las Vegas Municipal Building	b	35.5978	-105.2136
+Las Vegas Railroad and Power Company Building	b	35.5978	-105.2242
+Lowery Clevenger House	b	35.6022	-105.2135
+M. M. Sundt House	b	35.6059	-105.2256
+New Mexico Supreme Court Building	b	35.6844	-105.9397
+New Mexico Territorial and State Capitol	b	35.6838	-105.9416
+Nolan House	b	35.5894	-105.218
+Norman L. King Memorial Stadium	t	35.6111	-105.2592
+Nuestra Senora de Luz Church and Cemetery	b	35.5496	-105.826
+Old Las Vegas Post Office	b	35.5933	-105.2187
+Our Lady of Sorrows Church	b	35.5919	-105.2291
+Pecos River Bridge at Terrero	t	35.7405	-105.6783
+Pendaries Grist Mill	b	35.8431	-105.3963
+Pflueger General Merchandise Store and Annex Saloon	b	35.4809	-105.8806
+Pimter-O'Neil Rooming House	b	35.5919	-105.2141
+Pinckney R. Tully House	b	35.6906	-105.9406
+Pond-Kelly House	b	35.6854	-105.9284
+Presbyterian Mission Church	b	35.5894	-105.2267
+Randall Davey House	b	35.6859	-105.8942
+Reredos of Our Lady of Light	o	35.6786	-105.9172
+Ricardo Alarid House	b	35.6824	-105.9525
+Rogers Administration Building	b	35.5953	-105.22
+San Antonio de Padua Church	b	35.583	-105.6758
+San Jose Hall	b	35.3961	-105.947
+Santa Fe River Park Channel	t	35.6868	-105.9408
+Santa Fe Trail, San Miguel County Trail Segments	s	35.4532	-105.2805
+Schmitt-Laemmle House	b	35.5956	-105.2226
+School Building Number 2	b	35.6764	-105.9572
+Scottish Rite Cathedral	b	35.6917	-105.9365
+Second Ward School	b	35.6857	-105.9441
+Serna-Blanchard House	b	35.5961	-105.2287
+Shawn-Guerin House	b	35.5964	-105.2282
+Spiegelberg House	b	35.6869	-105.934
+St. Anthony's Hospital Annex	b	35.6028	-105.2226
+St. Paul's Memorial Episcopal Church and Guild Hall	b	35.5962	-105.2184
+St. Vrain's Mill	s	35.9757	-105.3293
+Superintendent's Residence	b	35.6771	-105.9553
+Taichert Building	b	35.5938	-105.2228
+Taichert Warehouse	b	35.5932	-105.2225
+Truder Park	t	35.6008	-105.2126
+Trujillo-Gonzales House	b	35.5863	-105.2273
+U.S. Courthouse	b	35.6908	-105.9373
+U.S. Post Office and Federal Building	b	35.6913	-105.9387
+Vidal and Elisa Salazar House	b	35.5986	-105.2113
+Wheelwright Museum of the American Indian	b	35.6625	-105.9278

@@ -1,0 +1,19 @@
+Wailua Complex of Heiaus	D	22.046	-159.344
+Coco Palms Resort	d	22.05	-159.336
+Kaua'i Belt Road, North Shore section	d	22.2105	-159.5208
+Waioli Mission District	d	22.2017	-159.501
+Albert Spencer Wilcox Beach House	b	22.2117	-159.4958
+Camp Sloggett	b	22.1235	-159.6504
+Civilian Conservation Corps Camp in Kok'e State Park	b	22.1301	-159.6593
+Hanalei Elementary School	b	22.2045	-159.4955
+Hanalei Pier	t	22.214	-159.4979
+Haraguchi Rice Mill	t	22.2064	-159.474
+Kilauea Plantation Head Bookkeeper's House	b	22.2051	-159.4099
+Kilauea Plantation Head Luna's House	b	22.2051	-159.4099
+Kilauea Plantation Manager's House	b	22.2023	-159.4094
+Kilauea Point Lighthouse	t	22.2284	-159.3991
+Kilauea School	b	22.2078	-159.4095
+Kong Lung Store	b	22.2122	-159.407
+Opaekaa Road Bridge	t	22.0605	-159.3781
+Pu'u'opae Bridge	t	22.0665	-159.3703
+Seto Building	b	22.1153	-159.3169

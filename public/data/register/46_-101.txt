@@ -1,0 +1,40 @@
+Huff State Historic Site (32MO11)	S	46.6189	-100.6426
+Bismarck Cathedral Area Historic District	d	46.8104	-100.7945
+Bismarck Cathedral Area Historic District	d	46.813	-100.7907
+Bismarck Cathedral Area Historic District	d	46.8133	-100.7931
+Downtown Bismarck Historic District	d	46.8051	-100.7892
+Highland Acres Historic District	d	46.8151	-100.8083
+Highland Acres Historic District	d	46.815	-100.8094
+Mandan Commercial Historic District	d	46.827	-100.8925
+St. Mary's Church Non-Contiguous Historic District	d	46.0283	-100.0196
+Bismarck Civic Auditorium	b	46.8068	-100.7826
+Bismarck Tribune Building	b	46.8073	-100.7864
+Burleigh County Courthouse	b	46.8079	-100.7839
+Camp Hancock Site	s	46.8054	-100.7919
+Chief Looking's Village site (32BL3)	s	46.831	-100.8305
+Depression Era Work Relief Construction Features at Double Ditch Indian Village Site State Historic Site	b	46.9361	-100.8988
+Depression Era Work Relief Construction Features at Menoken State Historic Site	b	46.8403	-100.5191
+Dr. Albert M. and Evelyn M. Brandt House	b	46.8003	-100.7863
+E. G. Patterson Building	b	46.8057	-100.7852
+Emmons County Courthouse	b	46.267	-100.2369
+Former North Dakota Executive Mansion	b	46.8111	-100.7864
+Fred and Gladys Grady House	b	46.8155	-100.7852
+Lewis and Clark Hotel	b	46.826	-100.8949
+Ludwig and Christina Welk Homestead	b	46.1505	-100.2083
+Mandan High School	b	46.8302	-100.8962
+Northern Pacific Railway Depot	b	46.8051	-100.7857
+Oliver and Gertrude Lundquist House	b	46.8079	-100.8003
+Our Lady of the Annunciation Chapel at Annunciation Priory	b	46.7225	-100.7447
+Patrick E. Byrne House	b	46.8099	-100.7917
+Patterson Hotel	b	46.8059	-100.785
+Saints Peter and Paul Catholic Church Complex	b	46.1362	-100.1621
+Soo Hotel	b	46.8059	-100.7852
+St. George's Episcopal Memorial Church	b	46.8109	-100.7856
+Stuart Dunlap House	b	46.8262	-100.9009
+Sunnyside Farm Barn	b	46.8207	-100.9474
+Towne-Williams House	b	46.8126	-100.7817
+U.S. Post Office and Courthouse	b	46.8068	-100.7873
+Van Horn Hotel	b	46.8061	-100.788
+Webb Brothers Block	b	46.8052	-100.7867
+Welsh House	b	46.8272	-100.8973
+Willows Hotel	b	46.2664	-100.2332

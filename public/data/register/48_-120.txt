@@ -1,0 +1,12 @@
+Bonaparte Mountain Cabin	b	48.785	-119.1225
+Columbia River Bridge at Bridgeport	t	48.0011	-119.6548
+Enloe Dam and Powerplant	t	48.9657	-119.5022
+Fort Okanogan Interpretive Center	b	48.1007	-119.6791
+Fort Okanogan, Sites of	s	48.0997	-119.7195
+Gallaher House	b	48.0077	-119.6766
+Hiram F. Smith Orchard	s	48.9666	-119.4294
+Lost Lake Guard Station	b	48.845	-119.0495
+Okanogan County Courthouse	b	48.3652	-119.5815
+Okanogan Project: Conconully Resevoir Dam	t	48.5376	-119.7492
+US Post Office, Okanogan Main	b	48.3646	-119.5794
+US Post Office, Omak Main	b	48.4092	-119.529

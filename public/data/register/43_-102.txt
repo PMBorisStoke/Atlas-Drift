@@ -1,0 +1,9 @@
+Prairie Homestead	d	43.8037	-101.9073
+Tom Jones Ranch	d	43.9932	-101.1835
+Chicago, Milwaukee, and St. Paul Railroad Depot	b	43.8321	-101.5098
+He Dog Consolidated School	b	43.2986	-101.0607
+Inland Theater	b	43.1773	-101.7364
+Mt. Moriah Masonic Lodge #155	b	43.8366	-101.5102
+Pearl Hotel	b	43.8341	-101.5109
+Stamford Bridge	t	43.851	-101.0393
+Triangle Ranch	b	43.9323	-101.7905

@@ -1,0 +1,244 @@
+Champion Hill Battlefield	D	32.3263	-90.5367
+Eudora Welty House	B	32.317	-90.1702
+Mississippi Governor's Mansion	B	32.3001	-90.1834
+Mississippi State Capitol	B	32.3163	-90.1974
+Old Courthouse, Warren County	B	32.3522	-90.8787
+Old State Capitol	B	32.2991	-90.1799
+Pemberton's Headquarters	B	32.3484	-90.8778
+Belhaven Heights Historic District	d	32.3099	-90.175
+Belhaven Heights Historic District	d	32.3088	-90.1744
+Belhaven Historic District	d	32.3225	-90.1676
+Brandon South College Street Historic District	d	32.3133	-90.1887
+Bull Homestead	d	32.7669	-90.1726
+Canton Courthouse Square Historic District	d	32.6126	-90.0391
+Clinton Olde Towne Historic District	d	32.3395	-90.3316
+Dorroh Street Historic District	d	32.459	-90.1145
+Downtown Fondren Historic District	d	32.3354	-90.1751
+East Canton Historic District	d	32.6128	-90.0288
+East Clinton Historic District	d	32.3384	-90.3299
+East Midtown Historic District	d	32.3156	-90.1846
+Farish Street Neighborhood Historic District	d	32.308	-90.1874
+Glenwood-Vicklan Historic District	d	32.3399	-90.8697
+Grove Street, Jackson Historic District	d	32.3531	-90.8755
+Houses at 500, 505, 512 and 513 North State Street	d	32.3038	-90.1793
+J.W. Woolwine Homes	d	32.8738	-90.4023
+John R. Lynch Street Civil Rights District	d	32.2981	-90.2056
+Leonard Court Historic District	d	32.3093	-90.1897
+Lindsey Lawn Apartments	d	32.8621	-90.4052
+Main Street Historic District	d	32.3543	-90.8772
+Main Street Historic District	d	32.3536	-90.8758
+Medgar Evers Historic District	d	32.3442	-90.2113
+Poindexter Park Historic District	d	32.3023	-90.1974
+Raymond Historic District	d	32.2593	-90.4195
+Rolling Acres Historic District	d	32.3566	-90.8526
+Smith Park Architectural District	d	32.2997	-90.1855
+Smith Park Architectural District	d	32.3011	-90.183
+Smith Park Architectural District	d	32.3015	-90.1819
+South Cherry Street Historic District	d	32.342	-90.8788
+South Drummond Street Neighborhood Historic District	d	32.328	-90.8817
+Southern Christian Institute	d	32.3359	-90.6347
+Southwest Midtown Historic District	d	32.3145	-90.1883
+Spengler's Corner Historic District	d	32.2995	-90.1807
+Upper Midtown Historic District	d	32.3214	-90.1851
+Upper Midtown Historic District	d	32.3203	-90.1846
+Uptown Vicksburg Historic District	d	32.3491	-90.8797
+Uptown Vicksburg Historic District	d	32.3516	-90.8825
+Vicksburg National Military Park	d	32.349	-90.8533
+Waterways Experiment Station	d	32.2975	-90.8698
+West Capitol Street Historic District	d	32.3009	-90.1903
+Yazoo City Town Center Historic District	d	32.8475	-90.411
+1300 Grove Street House	b	32.3511	-90.8746
+505-507-509 North Farish Street	b	32.3051	-90.1888
+A. J. Lewis House	b	32.3302	-90.6039
+Admiral Benbow Inn	b	32.3106	-90.1788
+Adolph Rose Building	b	32.3505	-90.882
+Afro-American Sons and Daughters Hospital	b	32.8563	-90.401
+Ailes House	b	32.0256	-90.3712
+Alex Williams House	b	32.3095	-90.1845
+Anchuca	b	32.3545	-90.8773
+Anshe Chesed Cemetery	s	32.3449	-90.8536
+Augustus J. Oakes House	b	32.8439	-90.4138
+Ayer Hall	b	32.2968	-90.2079
+Bailey Hill Civil War Earthworks	s	32.2743	-90.1993
+Balfour House	b	32.3476	-90.8787
+Ballard Hall	b	32.4044	-90.1588
+Battery #4 Powder Magazine	t	32.3593	-90.8777
+Bayou Pierre Bridge	t	32.0029	-90.6899
+Beck House	b	32.3479	-90.8773
+Belle Fleur	b	32.348	-90.8881
+Bellevue Court Apartments	b	32.311	-90.176
+Bethel African Methodist Episcopal Church	b	32.3547	-90.879
+Beulah Cemetery	s	32.3578	-90.8501
+Biedenharn Candy Company Building	b	32.3516	-90.8815
+Big Black River Battlefield	s	32.3625	-90.7183
+Big Black River Railroad Bridge	t	32.3471	-90.7047
+Big John Hart House	b	32.7558	-90.3685
+Bobb House	b	32.346	-90.8725
+Brewer Place	b	32.0222	-90.3833
+Building at 733 North State Street	b	32.3075	-90.179
+Byram Bridge	t	32.1767	-90.2438
+Calvary Baptist Church	b	32.3109	-90.2025
+Canton Cemetery	s	32.6327	-90.0352
+Canton High School	b	32.6162	-90.0343
+Capitol Green	s	32.299	-90.1798
+Carpenter United Methodist Church	b	32.0357	-90.6816
+Carr Junior High School	b	32.345	-90.8786
+Casey Elementary School	b	32.3428	-90.1405
+Casey Jones Wreck Site	s	32.8168	-90.0354
+Cedar Grove	b	32.3403	-90.8858
+Central Fire Station	b	32.2982	-90.1821
+Chambliss Building	b	32.2995	-90.201
+Chapel of the Cross	b	32.5219	-90.1906
+Charles F. Smith House	b	32.6074	-90.0331
+Cherry Grove	b	32.0439	-90.3205
+Chickasaw Bayou Battlefield	s	32.4154	-90.8563
+Christian and Brough Building	b	32.3736	-90.9094
+Church of the Holy Trinity	b	32.3475	-90.8799
+City Hall	b	32.2979	-90.1823
+Col. Charles C. Flowerree House	b	32.3404	-90.8874
+Confederate Avenue Brick Arch Bridge	t	32.329	-90.8754
+Craig-Flowers House	b	32.3415	-90.8787
+Davis-Mitchell House	b	32.3492	-90.8795
+Dr. Isaac Cecil Knox House	b	32.3207	-90.884
+Dr. Jacob and Mrs. Daisy Reddix House	b	32.2988	-90.2156
+Dr. Julian and Kathryn Wiener House	b	32.3391	-90.14
+Dudley Jones House	b	32.0953	-90.2949
+Duff Green House	b	32.3542	-90.8755
+Dupree House	b	32.2568	-90.5057
+Dupree, Ratliff House	b	32.2623	-90.4259
+Edwards Hotel	b	32.2999	-90.1904
+Ervin Lewis House	b	32.1814	-90.2435
+Fairground Street Bridge	t	32.3379	-90.8904
+Fairview School	b	32.5119	-90.0372
+Fannie Willis Johnson House	b	32.3361	-90.8819
+Farr Mercantile Co., R. B. Price Mercantile Co.	b	32.462	-90.1157
+Federal Fortifications Along Bear Creek	s	32.4293	-90.6347
+Feld House	b	32.3407	-90.8794
+Fitz-Hugh Hall	b	32.3385	-90.8782
+Fonsylvania	b	32.1927	-90.8205
+Fountainhead	b	32.336	-90.169
+Galloway, Williams House	b	32.3119	-90.1805
+Garner Wynn Green House	b	32.3057	-90.1792
+George Street Grocery	b	32.3067	-90.182
+Georgianna	b	32.792	-90.9527
+Gibbs, Von Seutter House	b	32.2617	-90.426
+Gilland-Hudson House	b	32.3447	-90.8797
+Greenwood Cemetery	s	32.3088	-90.1835
+Griffith Memorial Baptist Church	b	32.2909	-90.1959
+Grove Street Houses	b	32.3517	-90.8762
+Guider House	b	32.3516	-90.8766
+Hinds County Armory	b	32.3022	-90.1741
+Hinds County Courthouse	b	32.2968	-90.1827
+Hinds County Courthouse	b	32.2605	-90.4233
+Holly Grove Plantation House	b	32.3904	-90.4179
+Home Place	b	32.8845	-90.1616
+Hotel Vicksburg	b	32.3502	-90.8807
+Illinois Central Railroad Depot	b	32.2585	-90.4217
+Illinois Central Railroad Depot	b	32.0953	-90.2931
+Isaac Bonham House	b	32.3417	-90.8851
+Jackson Holiday Inn Southwest	b	32.2906	-90.231
+Jackson Street Missionary Baptist Church	b	32.3517	-90.8722
+James M. Futch House	b	32.2192	-90.4254
+Joel and Margaret Hullum House	b	32.2133	-90.8743
+John Curran House	b	32.4628	-90.1166
+John F. Cates House	b	32.4519	-90.4203
+John Lane House	b	32.3489	-90.8795
+John W. Boddie House	b	32.4042	-90.1607
+Joseph Henry Morris House	b	32.3038	-90.1797
+Keith Press Building	b	32.2599	-90.4226
+Kirkpatrick Dental Office	b	32.6142	-90.0309
+Lanier Junior-Senior High School (Colored)	b	32.3269	-90.2177
+Lebanon Presbyterian Church	b	32.1488	-90.5228
+Liberty Hall	b	32.0628	-90.4959
+Lillian Boteler House	b	32.2581	-90.4244
+Lorena Duling School	b	32.338	-90.1752
+Luckett Compound	b	32.3481	-90.8768
+Madison County Courthouse	b	32.6133	-90.0358
+Madison County Jail	b	32.6106	-90.0316
+Madison, Ridgeland Public School	b	32.4605	-90.1144
+Magnolia Vale	b	32.2048	-90.4735
+Magruder-Morrissey House	b	32.3511	-90.878
+Main Hall	b	32.2555	-90.4174
+Manship House	b	32.3126	-90.1815
+Manship House	b	32.3127	-90.1914
+McDermott House	b	32.3474	-90.8778
+McNair Plantation	b	32.1722	-90.5083
+McNutt House	b	32.355	-90.8792
+McRae's Department Store at Meadowbrook Mart	b	32.3606	-90.1678
+Medgar Evers House	b	32.341	-90.2127
+Merrill-Maley House	b	32.3076	-90.1791
+Meyer and Genevieve Falk House	b	32.3417	-90.1382
+Millsaps-Buie House	b	32.3051	-90.1787
+Mississippi Federation of Women's Clubs	b	32.3272	-90.176
+Mississippi Foundry and Machine Company Building	b	32.2973	-90.1916
+Mississippi Institute of Aeronautics Aircraft Hangars	b	32.4446	-90.1055
+Mississippi River Bridge	t	32.315	-90.9056
+Misterfeldt Home Place	b	32.216	-90.1644
+Montgomery House	b	32.462	-90.1185
+Morris Ice Company	b	32.2927	-90.1797
+Mosely, Woods House	b	32.8225	-90.4354
+Mt. Olive Cemetery	s	32.2968	-90.2026
+Mt. Zion Baptist Church	b	32.6153	-90.0416
+Municipal Art Gallery	b	32.3096	-90.1791
+N & W Overall Company Building	b	32.2928	-90.1828
+Naval and Marine Corps Reserve Center	b	32.3002	-90.1786
+New Orleans Great Northern Railroad Passenger Depot	b	32.2986	-90.1793
+North Manor Apartments	b	32.3106	-90.1771
+Old Natchez Trace (132-3T)	t	32.0029	-90.8962
+Old Natchez Trace (170-30)	t	32.4243	-90.0888
+Old Natchez Trace and Choctaw Agency Site	s	32.4277	-90.1704
+Old Terminal Building, Hawkins Field	b	32.329	-90.2168
+Old Vicksburg Public Library	b	32.3483	-90.8808
+Owens Creek Bridge	t	32.0915	-90.7294
+P. M. Harding House	b	32.3386	-90.8766
+Pearl Spann Elementary School	b	32.359	-90.1412
+Peyton House	b	32.2671	-90.4201
+Phoenix Hall, Johnson-Harper House	b	32.2536	-90.4193
+Planters Hall	b	32.354	-90.8796
+Planters Hall	b	32.3537	-90.8793
+Polk-Sherard-Hinman House	b	32.3266	-90.8787
+Porter House	b	32.2617	-90.4227
+Provine Chapel	b	32.3364	-90.3297
+R.H. Henry Bridge	t	32.3477	-90.6972
+Railroad Section Foreman's House	b	32.6363	-90.8651
+Raymond Battlefield Site	s	32.2451	-90.4501
+Ricks Memorial Library	b	32.8489	-90.4119
+Rolling Fork Mounds	s	32.8965	-90.879
+Rosedale Plantation	b	32.7953	-90.0675
+Saint Mark's Episcopal Church	b	32.2608	-90.424
+Sedgewood Plantation	b	32.6186	-90.2733
+Shelton House	b	32.2669	-90.4278
+Shlenker House	b	32.3388	-90.8794
+Sims House	b	32.3041	-90.1795
+Smith Apartments	b	32.2502	-90.4375
+Smith Park Architectural District	b	32.2986	-90.1854
+Smith Robertson Elementary School	b	32.3054	-90.1866
+South Vicksburg Public School No. 200	b	32.3385	-90.885
+Spengler's Corner	b	32.2994	-90.1805
+Spengler, Thomas Building	b	32.3003	-90.1821
+St. Francis Xavier Convent	b	32.3487	-90.8776
+Stamp’s Super Burgers	b	32.2906	-90.206
+Strawberry Patch, McKay House	b	32.4482	-90.1059
+Sub Rosa	b	32.4426	-90.2926
+Terry Colored School	b	32.0999	-90.2949
+The Cedars	b	32.3373	-90.3239
+The Galleries	b	32.3372	-90.8845
+The Magnolias	b	32.3455	-90.8804
+The Oaks	b	32.309	-90.1762
+Tri-State Motor Coach Station	b	32.3474	-90.8812
+Tucker House	b	32.8093	-90.9255
+Vicksburg Siege Cave	t	32.3665	-90.8615
+Virden-Patton House	b	32.3039	-90.1791
+W. W. Lassiter Wholesale Grocery Warehouse	b	32.3503	-90.8844
+WJDX Transmitter Building	b	32.3837	-90.1574
+Walnut Hills	b	32.3499	-90.8776
+Warren-Guild-Simmons House	b	32.3206	-90.1766
+Waterhouse-Simmons House	b	32.3415	-90.1728
+Whitehead and Lloyd Motor Company	b	32.2952	-90.1805
+Wiener House at 228 Ridge Drive	b	32.3403	-90.1671
+Wolfe House	b	32.097	-90.2989
+Woodrow Wilson Bridge	t	32.2896	-90.179
+Yazoo & Mississippi Valley Railroad Depot	b	32.5434	-90.3094
+Yokena Presbyterian Church	b	32.1736	-90.9419
+Young House	b	32.6249	-90.0368
+Young-Bradfield House	b	32.349	-90.879

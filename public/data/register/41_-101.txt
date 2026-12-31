@@ -1,0 +1,10 @@
+Bessey Nursery	d	41.9009	-100.3081
+Fort McPherson National Cemetery	d	41.0249	-100.5256
+Lincoln County Courthouse	d	41.136	-100.7628
+North Platte Commercial Historic District	d	41.1398	-100.761
+Finch Memorial Library	b	41.4244	-100.1933
+Fox Theatre	b	41.1373	-100.7604
+Hotel Yancey	b	41.1374	-100.7608
+North Platte US Post Office and Federal Building	b	41.1372	-100.7635
+Scout's Rest Ranch	b	41.1635	-100.7957
+Sutherland State Aid Bridge	t	41.2114	-100.998

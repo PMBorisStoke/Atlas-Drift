@@ -1,0 +1,238 @@
+Berry Hill	B	36.6991	-78.9384
+Duke Homestead and Tobacco Factory	B	36.0358	-78.9205
+Prestwould	D	36.6489	-78.5631
+Allen, Mangum House	d	36.1057	-78.6169
+Annefield	d	36.928	-78.6228
+Averett School and Wharton Memorial Baptist Church and Cemetery	d	36.5774	-78.6561
+Boydton Historic District	d	36.6663	-78.3894
+Bright Leaf Historic District	d	36.0024	-78.905
+Brookland	d	36.5184	-78.5753
+Burch Avenue Historic District	d	36.0008	-78.917
+Buxton Place	d	36.2453	-78.1058
+Cascine	d	36.0451	-78.3294
+Cedar Grove	d	36.6099	-78.9928
+Chase City Warehouse and Commercial Historic District	d	36.7989	-78.4589
+Clarksville Historic District	d	36.6234	-78.5581
+Clarkton	d	36.9953	-78.9211
+Cleveland Street District	d	36.0002	-78.8949
+Col. Richard P. Taylor House	d	36.3365	-78.5385
+Dean Farm	d	36.09	-78.1784
+Edgewood	d	36.5077	-78.6355
+Eldon B. Tunstall Farm	d	36.5327	-78.5314
+Elijah Sherman Farm	d	36.3299	-78.7799
+Fifth Avenue Historic District	d	36.961	-78.1106
+Foster and West Geer Streets Historic District	d	36.0057	-78.9017
+Henderson Central Business Historic District	d	36.3273	-78.4056
+James Blackwell House	d	36.4611	-78.6911
+James W. Freeman House	d	36.1722	-78.5556
+John P. Lawrence Plantation	d	36.1163	-78.5915
+John W. Stovall Farm	d	36.457	-78.5562
+John, Jr. Peace House	d	36.1524	-78.5184
+Joseph P. Hunt Farm	d	36.3859	-78.547
+Lewis Wimbish Plantation	d	36.5231	-78.5887
+Long Grass	d	36.5553	-78.3456
+Louisburg Historic District	d	36.106	-78.298
+Lunenburg Courthouse Historic District	d	36.9607	-78.2653
+Marcus Royster Plantation	d	36.473	-78.7281
+Maurice Hart House	d	36.4493	-78.5763
+More, MacCallum and Hudgins House Historic District	d	36.804	-78.4556
+Mount Energy Historic District	d	36.1256	-78.6422
+Mountain Road Historic District	d	36.7622	-78.9489
+Mountain Road Historic District	d	36.7668	-78.9351
+North Durham-Duke Park District	d	36.0078	-78.8937
+Obediah Winston Farm	d	36.1399	-78.6664
+Oliver, Morton Farm	d	36.4279	-78.6805
+Pearl Mill Village Historic District	d	36.0057	-78.9018
+Puckett Family Farm	d	36.3676	-78.6692
+Rock Cliff Farm	d	36.0016	-78.6461
+Rose Hill	d	36.5238	-78.6094
+Roxboro Commercial Historic District	d	36.3947	-78.9839
+Salem Methodist Church	d	36.3506	-78.5394
+South Boston Historic District	d	36.701	-78.9027
+South Hill Commercial Historic District	d	36.7258	-78.1307
+Speed Farm	d	36.1893	-78.1891
+Staunton River State Park Historic District	d	36.6984	-78.6691
+Sycamore Valley	d	36.5186	-78.6323
+Thomas A. Morgan Farm	d	36.4791	-78.4627
+Thorndale	d	36.3038	-78.6062
+Town of Halifax Court House Historic District	d	36.7672	-78.9258
+Trinity Historic District	d	36.0156	-78.9093
+Trinity Historic District	d	36.008	-78.9134
+Trinity Historic District	d	36.0033	-78.9085
+Watts, Hillandale Historic District	d	36.0215	-78.9309
+West Durham Historic District	d	36.0126	-78.9243
+West Point on the Eno	d	36.0703	-78.9083
+William G. Smith House	d	36.5397	-78.5173
+Abrams Plains	b	36.4831	-78.5133
+Adolphus W. Umstead House	b	36.186	-78.855
+Adoniram Masonic Lodge	b	36.4799	-78.6658
+Aldridge H. Vann House	b	36.1058	-78.4562
+All Saints Episcopal Church	b	36.3971	-78.1569
+Andrews, Moore House	b	36.0026	-78.1869
+Archibald H. Davis Plantation	b	36.0538	-78.195
+Archibald Taylor Plantation House	b	36.322	-78.5414
+Ashburn Hall	b	36.2051	-78.5024
+Ashland	b	36.4241	-78.3694
+Bailey, Estes House	b	36.0369	-78.6019
+Barker House	b	36.3783	-78.5024
+Bassett House	b	36.0057	-78.9102
+Belvidere	b	36.4712	-78.3846
+Bennett Place State Historic Site	s	36.0294	-78.975
+Black Walnut	b	36.8637	-78.7228
+Boyd's Tavern	b	36.6678	-78.3882
+Brassfield Baptist Church	b	36.1153	-78.5748
+Brickland	b	36.882	-78.0885
+Buck Spring Plantation	s	36.4811	-78.0028
+Buckshoal Farm	b	36.6426	-78.7705
+Bullington Warehouse	b	36.0031	-78.9057
+Burnside Plantation House	b	36.434	-78.4627
+C.L. and Bessie G. McGhee House	b	36.1039	-78.4592
+Cannady, Brogden Farm	b	36.0644	-78.684
+Cascine	b	36.0397	-78.3229
+Castalia School	b	36.0778	-78.0687
+Cedar Grove	b	36.5663	-78.5788
+Central Orphanage	b	36.2933	-78.5722
+Chapel of the Good Shepherd	b	36.4364	-78.2224
+Chase City High School	b	36.7988	-78.4622
+Cherry Hill	b	36.2696	-78.094
+City Garage Yard and Fire Drill Tower	b	36.0107	-78.9099
+Clark Royster House	b	36.6275	-78.5577
+Clark and Sorrell Garage	b	36.0009	-78.9129
+Clarkton Bridge	t	36.9806	-78.8926
+Clifton House and Mill Site	b	36.0012	-78.3484
+Coleman-White House	b	36.3913	-78.1539
+Colonial Theatre	b	36.7248	-78.1306
+Concord School	b	36.1629	-78.3798
+Cooke House	b	36.0554	-78.3394
+Cranford-Wannamaker House	b	36.0062	-78.9102
+Crowell House	b	36.0062	-78.9111
+D.C. Umstead Store and House	b	36.1788	-78.8489
+Dillard-Gamble Houses	b	36.0092	-78.8938
+Dr. J. A. Savage House	b	36.0988	-78.4573
+Dr. J. H. Harris House	b	36.1043	-78.4508
+Dr. Samuel Perry House	b	36.1979	-78.1514
+E.L. Evans House	b	36.7045	-78.9007
+Elgin	b	36.386	-78.1015
+Elm Hill	b	36.6107	-78.2934
+Ephphatha Church	b	36.0058	-78.8977
+Erwin Cotton Mills Company Mill No. 1 Headquarters Building	b	36.0084	-78.9231
+Eubank Hall	b	36.9576	-78.4732
+Eureka	b	36.633	-78.2353
+Fairntosh Plantation	b	36.0997	-78.8271
+First National Bank Building	b	36.1192	-78.6863
+Flat Rock	b	36.9376	-78.149
+Fort Mitchell Depot	b	36.9196	-78.4847
+Fourqurean House	b	36.656	-78.9401
+Franklin County Training School, Riverside Union School	b	36.0949	-78.3067
+Franklinton Depot	b	36.1032	-78.4552
+Fuller House	b	36.1038	-78.2992
+George Poland House	b	36.1394	-78.8934
+Glennmary	b	36.6788	-78.9329
+Granville County Courthouse	b	36.3118	-78.5872
+Green Duke House	b	36.4099	-78.2639
+Green Hill House	b	36.081	-78.305
+Halifax County Courthouse	b	36.7657	-78.9293
+Hampton, Ellis Farm	b	36.1718	-78.9576
+Hardscrabble	b	36.1337	-78.9597
+Hebron Methodist Church	b	36.5087	-78.0837
+Henderson Fire Station and Municipal Building	b	36.328	-78.4018
+Hill Airy	b	36.4104	-78.5643
+Holloway-Walker Dollarhite House	b	36.4861	-78.9074
+Horton Grove Complex	b	36.1278	-78.8385
+James A. and Laura Thompson Long House	b	36.397	-78.9915
+John Groom Elementary School	b	36.7263	-78.146
+John Mask Peace House	b	36.2209	-78.5111
+John Watson House	b	36.3644	-78.1822
+Jones Farm	b	36.9016	-78.1112
+Jones Holloway Day House	b	36.4938	-78.9182
+Jones, Wright House	b	36.2125	-78.3479
+Joseph B. Littlejohn House	b	36.3122	-78.5805
+Josiah Crudup House	b	36.2229	-78.4436
+Judge Henry Wood Jr. House	b	36.6249	-78.5594
+Kinchen Holloway House	b	36.0743	-78.934
+La Crosse Hotel	b	36.6976	-78.0929
+LaGrange	b	36.4057	-78.41
+Lake O'Woods	b	36.3034	-78.0852
+Laurel Mill and Col. Jordan Jones House	b	36.1788	-78.1904
+Liberia School	b	36.3619	-78.1007
+Library and Laboratory Building, Henderson Institute	b	36.3384	-78.4021
+Little River High School	b	36.1459	-78.9079
+Locust Grove	b	36.1754	-78.2903
+Machpelah	b	36.4885	-78.4317
+Main Building, Louisburg College	b	36.1049	-78.2997
+Mansfield Thornton House	b	36.3868	-78.1457
+Marcus Tilley House	b	36.156	-78.8401
+Maria Parham Hospital	b	36.327	-78.408
+Mary Potter School Shop	b	36.3141	-78.5919
+Massenburg Plantation	b	36.1185	-78.2686
+Mecklenburg County Courthouse	b	36.667	-78.3885
+Merritt, Winstead House	b	36.4825	-78.9183
+Mistletoe Villa	b	36.3208	-78.4088
+Monreath	b	36.1668	-78.2925
+Mulberry Hill	b	36.9086	-78.6958
+O.H.P. Tanner House	b	36.6161	-78.1355
+Oak Cliff	b	36.5781	-78.9014
+Office Scott and Roberts Dry Cleaning Plant and Store	b	36.007	-78.9014
+Old Providence Presybterian Church	b	36.9377	-78.8193
+On the Hill	b	36.667	-78.393
+Park View High School	b	36.7026	-78.1836
+Pegram House	b	36.0057	-78.9102
+Perry School	b	36.1914	-78.1261
+Person County Courthouse	b	36.3942	-78.9832
+Person Place	b	36.1054	-78.2966
+Person-McGhee Farm	b	36.1632	-78.4523
+Pleasant Hill/Hawkins House	b	36.4006	-78.3425
+Pool Rock Plantation	b	36.4544	-78.4178
+Portridge	b	36.0903	-78.3508
+Powe House	b	36.0051	-78.9194
+Prestwould	b	36.6577	-78.5667
+Red Fox Farm	b	36.7166	-78.4841
+Red Hill	b	36.5292	-78.5201
+Reedy Rill	b	36.3467	-78.1577
+Richard D. Blacknall House	b	36.0039	-78.927
+Roanoke Plantation	b	36.916	-78.7115
+Rose Hill	b	36.0013	-78.025
+Rose Hill	b	36.071	-78.3315
+Roxboro Cotton Mill	b	36.392	-78.9797
+Roxboro Male Academy and Methodist Parsonage	b	36.3953	-78.9798
+Russell School	b	36.1251	-78.9451
+Saint Catherine of Siena Catholic Church	b	36.3135	-78.5857
+Salem School	b	36.7695	-78.6369
+Seaton	b	36.745	-78.9228
+Shadow Lawn	b	36.7973	-78.458
+Shady Oaks	b	36.3804	-78.1419
+Shemuel Kearney House	b	36.0769	-78.4811
+Sledge-Hayley House	b	36.3978	-78.16
+Smith Warehouse	b	36.0014	-78.9156
+Solomon and Kate Williams Jr. House	b	36.2747	-78.0944
+Spring Bank	b	36.8694	-78.4094
+St. James Episcopal Church and Rectory	b	36.2219	-78.44
+St. John's Episcopal Church	b	36.3376	-78.3935
+St. Mary's Chapel	b	36.1175	-79.0
+Staunton Hill	b	36.993	-78.8524
+Sterling Cotton Mill	b	36.1	-78.4566
+Sunnyside	b	36.6139	-78.5703
+Tarover	b	36.7012	-78.9643
+The Cove	b	36.9923	-78.7485
+Thomas Capehart House	b	36.2296	-78.4666
+Thomas and Lois Wheless House	b	36.1004	-78.2954
+Toombs Tobacco Farm	b	36.785	-78.5923
+Tusculum	b	36.2854	-78.0175
+Vance County Courthouse	b	36.3288	-78.4022
+Vaughan House	b	36.7032	-78.9008
+Victoria High School	b	36.9961	-78.2244
+Wade Archeological Site (44CH0062)	s	36.8872	-78.7045
+Wakefields	b	36.0025	-78.5229
+Walters-Moshier House	b	36.7081	-78.8989
+Warren County Community Center	b	36.3969	-78.1563
+Warren County Fire Tower	t	36.361	-78.0807
+Warren County Training School	b	36.5156	-78.1662
+Warrenton Historic District	s	36.3963	-78.1535
+Watts Hospital	b	36.0197	-78.9209
+Watts and Yuille Warehouses	b	36.0004	-78.9101
+West End School	b	36.3234	-78.4131
+William J. Hawkins House	b	36.4279	-78.2443
+William Thomas O'Brien House	b	36.0019	-78.9151
+Williamson House	b	36.101	-78.2956
+Woodburn	b	36.8971	-78.4506
+Zollicoffer's Law Office	b	36.3283	-78.4013

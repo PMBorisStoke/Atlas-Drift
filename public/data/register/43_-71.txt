@@ -1,0 +1,499 @@
+Eagle Island	B	43.7116	-70.0527
+Gen. John Sullivan House	B	43.1308	-70.9171
+Gen. Neal Dow House	B	43.6529	-70.2691
+Gov. John Langdon Mansion	B	43.0753	-70.7553
+John Paul Jones House	B	43.0753	-70.7603
+Jonathan Hamilton House	B	43.2138	-70.812
+Lady Pepperrell House	B	43.0816	-70.7161
+MacPheadris, Warner House	B	43.078	-70.755
+McIntire Garrison House	B	43.1679	-70.7129
+McLellan-Sweat Mansion	B	43.6536	-70.262
+Moffatt, Ladd House	B	43.0787	-70.7586
+Morse-Libby Mansion	B	43.6515	-70.2607
+Old York Gaol	B	43.1438	-70.6515
+Portland Observatory	B	43.6654	-70.2483
+Richard Jackson House	B	43.0807	-70.7669
+Sarah Orne Jewett House	B	43.2352	-70.809
+Shaker Church Family Barns	B	43.9895	-70.3663
+Tate House	B	43.6573	-70.3124
+Thomas Brackett Reed House	B	43.6541	-70.2668
+USS Alabacore	T	43.0823	-70.767
+Wadsworth-Longfellow House	B	43.6572	-70.2603
+Wentworth, Coolidge Mansion	B	43.0618	-70.7388
+Wentworth, Gardner House	B	43.0745	-70.7502
+Winslow Homer Studio	B	43.5279	-70.3198
+Alfred Historic District	d	43.4739	-70.7135
+Alfred Shaker Historic District	d	43.5002	-70.7132
+Atlantic Heights Development	d	43.093	-70.7735
+Auburn-Harpswell Association Historic District	d	43.7466	-70.0128
+Back Cove	d	43.6753	-70.2714
+Berwick Academy	d	43.2305	-70.8045
+Berwick Academy Historic District	d	43.2287	-70.8062
+Biddeford Main Street Historic District	d	43.4925	-70.4522
+Biddeford, Saco Mills Historic District	d	43.4947	-70.4536
+Boon Island Light Station	d	43.1176	-70.4678
+Brave Boat Harbor Farm	d	43.1041	-70.6513
+Cape Arundel Golf Club	d	43.3734	-70.4809
+Cape Arundel Summer Colony Historic District	d	43.3458	-70.4689
+Cocheco Mills	d	43.1956	-70.8721
+Colonial Inn	d	43.2448	-70.596
+Cumberland Mills Historic District	d	43.6831	-70.3503
+Deering Oaks	d	43.6598	-70.2719
+Deering Street Historic District	d	43.6552	-70.2679
+Durham Historic District	d	43.131	-70.9212
+Dyer, Hutchinson Farm	d	43.6057	-70.2623
+Eastern Promenade	d	43.6732	-70.2481
+Evergreen Cemetery	d	43.6828	-70.3003
+First Congregational Church and Parsonage	d	43.0818	-70.7151
+Forest Glade Cemetery	d	43.2519	-70.8829
+Fort McKinley Historic District	d	43.6842	-70.196
+Freeman Farm Historic District	d	43.8554	-70.3847
+Freeport Main Street Historic District	d	43.8563	-70.1047
+Frost Garrison and House	d	43.1636	-70.7509
+Goat Island Light Station	d	43.3579	-70.4253
+Gorham Historic District	d	43.6801	-70.4447
+Great Chebeague Golf Club	d	43.7506	-70.1063
+Great Falls Historic District	d	43.8032	-70.4471
+Hamblen Development Historic District	d	43.6485	-70.2634
+Harraseeket Historic District	d	43.8348	-70.0929
+How Houses	d	43.6541	-70.2579
+Isaac E. Dyer Estate	d	43.6883	-70.4483
+John Paul Jones Memorial Park	d	43.0852	-70.7501
+Kennebunk Historic District	d	43.3839	-70.5265
+Kennebunkport Historic District	d	43.3644	-70.4751
+Laudholm Farm	d	43.3401	-70.5475
+Limerick Upper Village Historic District	d	43.6887	-70.7949
+Limington Historic District	d	43.7333	-70.708
+Lincoln Park	d	43.6599	-70.2546
+Lord's Hill Historic District	d	43.765	-70.9977
+Lower Alewive Historic District	d	43.4371	-70.5577
+Maplewood Farm	d	43.7149	-70.3903
+New Gloucester Historic District	d	43.9637	-70.2814
+Newfield (Willowbrook) Historic District	d	43.655	-70.8516
+Newington Center Historic District	d	43.0997	-70.8333
+Newington Center Historic District	d	43.0979	-70.8265
+Newmarket Industrial and Commercial Historic District	d	43.0805	-70.9372
+Paine Neighborhood Historic District	d	43.7412	-70.6011
+Paul Family Farm	d	43.1567	-70.7899
+Peabody, Fitch House	d	43.9838	-70.7238
+Portland Waterfront	d	43.6561	-70.2577
+Portland Waterfront	d	43.654	-70.2544
+Portland Waterfront Historic District	d	43.6542	-70.2489
+Portsmouth Naval Shipyard	d	43.0836	-70.7372
+Richman Margeson Estate	d	43.0794	-70.8579
+Rochester Commercial and Industrial District	d	43.3036	-70.9759
+Saco Historic District	d	43.5046	-70.4476
+Sagamore Village Historic District	d	43.6771	-70.321
+Salmon Falls (East) Historic District	d	43.5934	-70.5513
+Salmon Falls (West) Historic District	d	43.5987	-70.5565
+Salmon Falls Mill Historic District	d	43.2368	-70.8176
+Sanford Mills Historic District	d	43.4402	-70.7711
+Sawyer Woolen Mills	d	43.179	-70.8758
+Scammon Farm Historic District	d	43.0004	-70.9307
+South Berwick Village Historic District	d	43.2372	-70.8057
+South Street Historic District	d	43.6774	-70.4408
+Spring Street Historic District	d	43.653	-70.2634
+St. Andre's Parish	d	43.4907	-70.4504
+Standish Corner Historic District	d	43.7351	-70.5504
+State Reform School Historic District	d	43.6376	-70.3063
+Strawberry Banke Historic District	d	43.0762	-70.7537
+Stroudwater Historic District	d	43.6577	-70.314
+Timber Point	d	43.4008	-70.3963
+Watkins House and Cabins	d	43.9123	-70.5168
+Wentworth, Gardner and Tobias Lear Houses	d	43.0744	-70.7501
+West Lebanon Historic District	d	43.3849	-70.9503
+Western Promenade	d	43.6484	-70.2753
+Western Promenade Historic District	d	43.6486	-70.2726
+Wood Island Light Station	d	43.4568	-70.3291
+York Cliffs Historic District	d	43.1925	-70.5974
+York Historic District	d	43.141	-70.6524
+A. B. Butler House	b	43.6477	-70.2692
+A. B. Seavey House	b	43.501	-70.4494
+Abbott Graves House	b	43.3541	-70.4723
+Abyssinian Meeting House	b	43.6622	-70.2488
+Academy Building	b	43.682	-70.4453
+Adam P. Leighton House	b	43.6511	-70.2757
+Andrew Welch Homestead	b	43.7132	-70.8889
+Art Gallery	b	43.6799	-70.4476
+Asa Hanson Block	b	43.6553	-70.2614
+Austin-Hennessey Homestead	b	43.3457	-70.6186
+BAGHEERA (schooner)	t	43.656	-70.2473
+Back River Farm	b	43.1401	-70.8543
+Bagley, Bliss House	b	43.9466	-70.1194
+Barrell Homestead	b	43.1449	-70.7073
+Bartlett, Cushman House	b	43.0106	-70.9189
+Battery Steele	t	43.6593	-70.1798
+Baxter House	b	43.6771	-70.4422
+Baxter Summer Home	b	43.688	-70.2324
+Beckett's Castle	b	43.6154	-70.2112
+Benedict House	b	43.0755	-70.7609
+Berwick High School	b	43.2688	-70.8615
+Biddeford City Hall	b	43.4935	-70.4567
+Blazo-Leavitt House	b	43.7619	-70.9396
+Bourne Mansion	b	43.3893	-70.5407
+Bray House	b	43.083	-70.7022
+Burnell Tavern	b	43.8337	-70.7789
+Buxton Powder House	b	43.6484	-70.546
+Byron Greenough Block	b	43.6571	-70.2574
+C. A. Brown Cottage	b	43.6199	-70.2106
+Caleb R. Ayer House	b	43.8047	-70.8036
+Camp Hammond	b	43.8029	-70.1891
+Cape Neddick Light Station	b	43.1653	-70.591
+Capt. Greenfield Pote House	b	43.8303	-70.0823
+Capt. James Morison House	b	43.6907	-70.875
+Capt. Johnson H. Jr. Stover House	b	43.753	-70.0087
+Capt. Josiah E. Chase Octagon House	b	43.7275	-70.6606
+Capt. Nathaniel Lord Mansion	b	43.359	-70.4737
+Capt. Reuben Merrill House	b	43.8038	-70.2165
+Capt. Reuel and Lucy Merrill House	b	43.7812	-70.2631
+Capt. S. C. Blanchard House	b	43.8026	-70.1909
+Cathedral of the Immaculate Conception	b	43.6615	-70.2542
+Central Parish Church	b	43.7992	-70.1824
+Charles Perkins House	b	43.2538	-70.6016
+Charles Q. Clapp Block	b	43.6544	-70.2624
+Charles Q. Clapp House	b	43.6536	-70.2615
+Chestnut Street Methodist Church	b	43.6595	-70.2578
+Children's Hospital	b	43.6521	-70.2597
+Clock Farm	b	43.4056	-70.427
+Conant, Sawyer Cottage	b	43.1729	-70.5992
+Conway Junction Railroad Turntable Site	s	43.2092	-70.7889
+Cornet Thomas Wiggin House	b	43.041	-70.8985
+County Farm Bridge	t	43.2206	-70.9435
+Cousins Island Chapel	b	43.7608	-70.1411
+Crescent Lodge	b	43.5722	-70.2207
+Cumberland and Oxford Canal	t	43.7674	-70.4341
+Cummings Shoe Factory	b	43.2373	-70.8211
+Cummings' Guest House	b	43.5185	-70.3747
+Cushing and Hannah Prince House	b	43.7978	-70.223
+Daniel How House	b	43.6539	-70.2578
+Daniel Marrett House	b	43.7321	-70.5508
+Daniel Pinkham House	b	43.079	-70.7609
+Deacon Samuel and Jabez Lane Homestead	b	43.0228	-70.9163
+Deering Estate Barn	b	43.6637	-70.2773
+Dennett Garrison	b	43.1009	-70.7592
+Dennis Johnson Lumber Company Mill	b	43.6192	-70.7316
+District No. 5 School	b	43.5243	-70.7651
+Division No. 9 School	b	43.3064	-70.6904
+Dorfield Farm	b	43.3583	-70.5667
+Dow Bridge	t	43.723	-70.5935
+Dry Mills School	b	43.9286	-70.3505
+Dudley Block	b	43.4922	-70.4497
+Dunstan Methodist Episcopal Church	b	43.5674	-70.3905
+Dyke Mountain Annex	b	43.8721	-70.7098
+E. B. Mallett Office Building	b	43.8562	-70.1031
+Early Post Office	b	43.3209	-70.6031
+East Raymond Union Chapel	b	43.934	-70.4408
+Eastern Cemetery	s	43.6627	-70.2503
+Eaton House	b	43.3593	-70.663
+Edmund E. Goodwin House	b	43.4632	-70.7959
+Eighth Maine Regiment Memorial	b	43.6526	-70.1917
+Elden's Store	b	43.6488	-70.5414
+Elder Grey Meetinghouse	b	43.6362	-70.7135
+Elisha Purington House	b	43.7644	-70.3433
+Emery Farm	b	43.0144	-70.9192
+Emery Homestead	b	43.4408	-70.7785
+Emery House	b	43.3657	-70.669
+Emery School	b	43.4886	-70.4546
+Engine Company Number Nine Firehouse	b	43.6854	-70.2922
+Everett Chambers	b	43.655	-70.2613
+F.O.J. Smith Tomb	s	43.6805	-70.3105
+Falmouth High School	b	43.7231	-70.2454
+Falmouth House	b	43.7726	-70.3006
+Fifth Maine Regiment Community Center	b	43.653	-70.1929
+First Baptist Church	b	43.5378	-70.7361
+First Congregational Church and Parsonage	b	43.0818	-70.7151
+First Congregational Church of Buxton	b	43.6066	-70.5368
+First Congregational Church, Former	b	43.3015	-70.5862
+First Parish Church	b	43.1822	-70.8737
+First Parish Church	b	43.6585	-70.2583
+First Parish Church Site-Dover Point	s	43.1405	-70.8387
+First Parish Congregational Church	b	43.7988	-70.1839
+First Parish Meetinghouse	b	43.4753	-70.4152
+First Parish Meetinghouse	b	43.7382	-70.5552
+Fitch's General Store and House	b	43.8573	-70.6418
+Fletcher's Neck Lifesaving Station	b	43.4427	-70.3421
+Fort Constitution	s	43.0714	-70.7097
+Fort Gorges	t	43.6628	-70.2212
+Fort McClary	b	43.0818	-70.7102
+Fort McKinley Torpedo Storehouse	b	43.6833	-70.1897
+Frank C. Frisbee Elementary School	b	43.0973	-70.7361
+Franklin Block	b	43.0768	-70.7591
+Franklin Towers	b	43.6617	-70.2563
+Freewill Baptist Church, Peoples Baptist Church, New Hope Church	b	43.0755	-70.763
+Friends Meetinghouse	b	43.9698	-70.5315
+Garrison Hill Park and Tower	s	43.2096	-70.8698
+General Porter House	b	43.0735	-70.754
+George F. Clifford House	b	43.8044	-70.8029
+George Rogers House	b	43.0814	-70.7662
+Goodale-Bourne Farm	b	43.2633	-70.6342
+Goodale-Stevens Farm	b	43.2637	-70.6311
+Goodall Worsted Company Alpaca Mill No. 2 - Jagger Brothers Mill	b	43.4679	-70.7961
+Goold House	b	43.7866	-70.4019
+Gorham Campus Historic District	b	43.6813	-70.4457
+Gov. John Wentworth House	b	43.0738	-70.7532
+Grand Trunk Railroad Station	b	43.8019	-70.1907
+Grant Family House	b	43.5798	-70.5036
+Green Memorial A.M.E. Zion Church	b	43.6641	-70.2491
+Green Street School	b	43.2564	-70.8635
+Greene Cottage	b	43.74	-70.0419
+Greenwood Garden Playhouse	b	43.6537	-70.1993
+Griffin House	b	43.6558	-70.2659
+Grist Mill Bridge	t	43.3918	-70.8511
+Halfway Rock Light Station	t	43.656	-70.0368
+Hall's Tavern	b	43.7774	-70.3021
+Hamblen Block	b	43.6486	-70.2632
+Harper Family House	b	43.6688	-70.7753
+Harrison B. Brown House	b	43.6442	-70.2714
+Hart-Rice House	b	43.079	-70.7609
+Hatch House	b	43.359	-70.6642
+Haven, White House	b	43.0733	-70.7542
+Hawkes Pharmacy	b	43.176	-70.6106
+Henry Sherburne House	b	43.079	-70.7609
+Henry Wadsworth Longfellow Monument	o	43.653	-70.2668
+Hubbard, Cotton Store	b	43.8746	-70.8049
+Hussey Plow Company Building	b	43.3042	-70.7287
+Intervale Farm	b	43.9281	-70.2514
+Isabella Breckinridge House	b	43.1408	-70.6879
+J. B. Brown Memorial Block	b	43.656	-70.2613
+J. G. Deering House	b	43.5013	-70.4418
+J. L. Prescott House	b	43.311	-70.738
+Jacob Randall House	b	43.9301	-70.1917
+Jacobs Houses and Store	b	43.4991	-70.4501
+James Leavitt House	b	43.5889	-70.7088
+James Montgomery Flagg House	b	43.45	-70.3434
+James Neal House	b	43.079	-70.7609
+James Smith Homestead	b	43.4322	-70.5644
+Jenness Farm	b	43.2442	-70.9368
+Jeremiah Hart House	b	43.079	-70.7609
+Jewett-Eastman House	b	43.2351	-70.8086
+John B. Russwurm House	b	43.679	-70.2796
+John Calvin Stevens House	b	43.6466	-70.2746
+John Crockett House	b	43.0408	-70.8992
+John Hancock Warehouse	b	43.1367	-70.6572
+John Hart House	b	43.079	-70.7609
+John Sedgley Homestead	b	43.1645	-70.6673
+John Tarr House	b	43.4691	-70.3978
+John Watson House	b	43.8977	-70.8141
+Joseph Holt Ingraham House	b	43.6501	-70.2608
+Kate Douglas Wiggin House	b	43.5973	-70.5552
+Kennebunk High School	b	43.3851	-70.5348
+Kennebunk River Club	b	43.3503	-70.473
+Kezar Falls Circulating Library	b	43.8064	-70.8859
+Lancaster Block	b	43.657	-70.2592
+Langley Boardman House	b	43.0739	-70.7612
+Larkin, Rice House	b	43.0735	-70.7613
+Laudholm Farm	b	43.3374	-70.551
+LeRoy F. Pike Memorial Building	b	43.8059	-70.8057
+Lehoullier Building	b	43.2586	-70.8622
+Leonard Bond Chapman House	b	43.6622	-70.3023
+Levi Foss House	b	43.5105	-70.5805
+Libby's Colonial Tea Room	b	43.3576	-70.5588
+Libby-MacArthur House	b	43.7318	-70.7102
+Limington Academy	b	43.7301	-70.7095
+Lincoln School	b	43.4915	-70.9113
+Little Mark Island Monument	t	43.7092	-70.0315
+Littlefield Homestead	b	43.375	-70.5973
+Littlefield Tavern	b	43.3001	-70.6395
+Littlefield-Chase Farmstead	b	43.3073	-70.6746
+Littlefield-Dustin Farm	b	43.3085	-70.6851
+Littlefield-Keeping House	b	43.3075	-70.664
+Lord Farm	b	43.3365	-70.5511
+Lord Mansion	b	43.3869	-70.5335
+Lord, Dane House	b	43.4994	-70.7292
+Louis B. Goodall Memorial Library	b	43.4363	-70.7728
+Lt. Robert Andrews House	b	43.9952	-70.7069
+Maine Central Railroad General Office Building	b	43.6509	-70.2795
+Maine Eye and Ear Infirmary	b	43.6538	-70.2727
+Maine Historical Society	b	43.657	-70.2601
+Maine Publicity Bureau Building	b	43.6442	-70.2762
+Maine Trolley Cars	t	43.4078	-70.4889
+Mallett Hall	b	43.893	-70.1836
+Manor House	b	43.9785	-70.6248
+Marginal Way	t	43.2435	-70.5925
+Marine Hospital	b	43.6884	-70.247
+Mariner's Church	b	43.6565	-70.2526
+Mark F. and Eliza J. Wentworth House	b	43.0868	-70.7429
+Mary R. Hurd House	b	43.3055	-70.7391
+Masonic Temple	b	43.6589	-70.2578
+McLellan House	b	43.685	-70.4464
+Mechanics' Hall	b	43.6564	-70.2614
+Memorial Chapel	b	43.2872	-70.8578
+Michael Reade House	b	43.1973	-70.8721
+Mill House	b	43.2879	-70.5935
+Milton Town House	b	43.441	-70.9843
+Mitchell House	b	43.803	-70.1917
+Moody Homestead	b	43.1564	-70.6335
+Morrell House	b	43.3558	-70.7383
+Nathan Clifford School	b	43.6593	-70.2803
+Nathan Harris House	b	43.6815	-70.3482
+Nathaniel Dyer House	b	43.6493	-70.2602
+Nathaniel Hawthorne Boyhood Home	b	43.9054	-70.5129
+Nathaniel Osgood House	b	43.9323	-70.1131
+New Castle Congregational Church	b	43.0711	-70.7164
+New Hampshire Bank Building	b	43.0769	-70.7569
+Newington Railroad Depot	b	43.1172	-70.8211
+North Berwick Woolen Mill	b	43.3047	-70.737
+North School	b	43.6622	-70.2514
+North Yarmouth Academy	b	43.8	-70.1839
+North Yarmouth and Freeport Baptist Meetinghouse	b	43.8036	-70.1957
+Norton House Historic District	b	43.7316	-70.2094
+Nutter, Rymes House	b	43.079	-70.7609
+Ocean Park Historic Buildings	b	43.5055	-70.389
+Odd Fellows-Rebekah Hall	b	43.804	-70.8029
+Ogunquit Memorial Library	b	43.2452	-70.5972
+Ogunquit Playhouse	b	43.2389	-70.6001
+Old Grist Mill	b	43.3952	-70.852
+Old North Cemetery	s	43.078	-70.7627
+Old Schoolhouse	b	43.1439	-70.6531
+Old Town House	b	43.7284	-70.9292
+Park Street Row	b	43.6519	-70.2623
+Parson Smith House	b	43.7163	-70.3919
+Parsons Homestead	b	43.0136	-70.7702
+Parsons, Piper, Lord, Roy Farm	b	43.7099	-70.8461
+Parsonsfield Seminary	b	43.7629	-70.9385
+Payson House at Thornhurst	b	43.7156	-70.2182
+Pebbledene	b	43.1808	-70.6047
+Pennell Institute	b	43.8878	-70.3277
+Pettengill House and Farm	b	43.8515	-70.0779
+Phoebe Hart House	b	43.079	-70.7609
+Plumer, Jones Farm	b	43.4629	-70.9935
+Plummer Homestead	b	43.4604	-70.9919
+Porteous, Mitchell and Braun Company Building	b	43.656	-70.2607
+Porter Old Meetinghouse	b	43.8181	-70.9469
+Porter-Parsonfield Bridge	t	43.7917	-70.9378
+Portland Breakwater Light	b	43.6554	-70.2349
+Portland City Hall	b	43.6595	-70.257
+Portland City Hospital	b	43.6771	-70.3249
+Portland Club	b	43.652	-70.2656
+Portland Headlight	b	43.6231	-70.2077
+Portland High School	b	43.6591	-70.259
+Portland Packing Company Factory	b	43.6539	-70.257
+Portland Railroad Company Substation	b	43.5685	-70.3914
+Portland Soldiers and Sailors Monument	o	43.6574	-70.2588
+Portsmouth Athenaeum	b	43.0772	-70.7575
+Portsmouth Company Cotton Mills: Counting House	b	43.2272	-70.811
+Portsmouth Cottage Hospital	b	43.0707	-70.7541
+Portsmouth Harbor Light	b	43.0711	-70.7086
+Portsmouth Public Library	b	43.0755	-70.7608
+Pownal Cattle Pound	t	43.9019	-70.1776
+Proprietors Meeting House and Parish House	b	43.6206	-70.4786
+Public Market	b	43.1954	-70.8749
+Pulpit Rock Base-End Station (N. 142)	t	43.0335	-70.7206
+Queensbury Mill	b	43.2651	-70.8657
+Rackleff Building	b	43.6587	-70.2533
+Ram Island Ledge Light Station	t	43.6315	-70.1874
+Religious Society of Friends Meetinghouse	b	43.1866	-70.8731
+Rendezvous Point Burying Ground	s	43.4795	-70.4059
+Rice Public Library	b	43.0869	-70.7423
+Richard Hayes House	b	43.2608	-70.9785
+Richard Hunniwell House	b	43.5807	-70.3313
+Richard Manning House	b	43.9091	-70.5143
+Richard Vines Monument	o	43.4351	-70.3724
+Robert C. Ingraham School	b	43.4226	-70.9781
+Robert Rose Tavern	b	43.1539	-70.6273
+Robert and Louisa Traip House	b	43.0864	-70.7426
+Rock Rest	b	43.1056	-70.6755
+Rockingham Hotel	b	43.0758	-70.7601
+Rollinsford Grade School	b	43.2319	-70.8236
+Rollinsford Town Hall	b	43.2356	-70.821
+Royal Brewster House	b	43.6061	-70.5353
+Rundlet, May House	b	43.0713	-70.7626
+Rye Town Hall	b	43.0105	-70.7736
+Saco Central Fire Station	b	43.4986	-70.4462
+Saco City Hall	b	43.4992	-70.4449
+Saco High School (old)	b	43.5026	-70.4386
+Sam Perley Farm	b	43.9859	-70.6624
+Samuel Beck House	b	43.0784	-70.7602
+Samuel Wyatt House	b	43.1917	-70.8748
+Sanford Town Hall (Former)	b	43.4632	-70.7956
+Sawyer Building	b	43.1968	-70.8721
+Scamman Farm	b	43.0111	-70.9288
+Scarborough High School	b	43.5886	-70.3407
+Schlotterbeck and Foss Building	b	43.6604	-70.2629
+Seavey, Robinson House	b	43.6258	-70.2501
+Sen. John Holmes House	b	43.4777	-70.7172
+Shapley Town House	b	43.077	-70.7533
+Shiloh Temple	b	43.9804	-70.0468
+Simeon P. Smith House	b	43.079	-70.7609
+Smith Chapel	b	43.1297	-70.9238
+Smith, Emery House	b	43.4688	-70.8015
+Soldiers Memorial Library	b	43.8819	-70.7973
+Somoresworth High School	b	43.2622	-70.868
+Songo Lock	t	43.932	-70.5795
+South Bridgton Congregational Church	b	43.9887	-70.7058
+South Meetinghouse	b	43.0747	-70.7523
+South Parish	b	43.0756	-70.7575
+Sparrow House	b	43.6701	-70.2822
+Spring Point Ledge Light Station	t	43.652	-70.224
+Spurwink Congregational Church	b	43.5797	-70.2518
+St. Cyril and St. Methodius Church	b	43.9992	-70.0584
+St. Hyacinth School and Convent	b	43.6806	-70.3654
+St. John's Church	b	43.0785	-70.7551
+St. Joseph's Academy and Convent	b	43.6791	-70.2934
+St. Joseph's School	b	43.4903	-70.4581
+St. Lawrence Church	b	43.6671	-70.246
+St. Paul's Church and Rectory	b	43.6621	-70.2529
+St. Peter's By-The-Sea Protestant Episcopal Church	b	43.2179	-70.5835
+St. Thomas Episcopal Church	b	43.1936	-70.8745
+Stage Island Monument	t	43.4568	-70.3515
+Staples Inn	b	43.5177	-70.3779
+Steep Falls Library	b	43.7922	-70.6503
+Stephen Longfellow House	b	43.6687	-70.3979
+Stimson Memorial Hall	b	43.8866	-70.3307
+Stone School	b	43.0789	-70.9379
+Strafford County Farm	b	43.2176	-70.9415
+Summer Street Block	b	43.4907	-70.4557
+Sunnycroft	b	43.6896	-70.7939
+Thacher-Goodale House	b	43.5031	-70.445
+The Gothic House	b	43.6458	-70.2745
+The Temple	b	43.5024	-70.3888
+Thomas B. Reed School	b	43.6953	-70.3017
+Thomas Goodall House	b	43.4374	-70.7732
+Thomas Skelton House	b	43.7078	-70.2368
+Thomas, Jr. Hobbs House	b	43.3054	-70.7376
+Thompson Block	b	43.659	-70.2527
+Thompson Hall	b	43.1359	-70.9326
+Tracy, Causer Block	b	43.6551	-70.2567
+Trefethen-Evergreen Improvement Association	b	43.6693	-70.1915
+Two Lights	t	43.5653	-70.2008
+U.S. Courthouse	b	43.6587	-70.2612
+U.S. Customhouse	b	43.3618	-70.4751
+U.S. Customhouse	b	43.6572	-70.2508
+U.S. Post Office	b	43.4923	-70.4553
+US Post Office, Dover Main	b	43.195	-70.8771
+US Post Office, Portland Main	b	43.6585	-70.2662
+US Post Office, Sanford Main	b	43.4378	-70.7725
+US Post Office, Somersworth Main	b	43.2594	-70.8713
+Union Church	b	43.9818	-70.1288
+Union Church	b	43.9697	-70.6064
+Universalist Meeting House	b	43.9427	-70.2551
+Vallee Family House	b	43.6743	-70.3583
+Valley Lodge	b	43.8291	-70.7137
+Wadsworth Hall	b	43.8638	-70.8122
+Walker Memorial Library	b	43.6762	-70.3636
+Walking Man Sign	o	43.7436	-70.355
+Wallingford Hall	b	43.3827	-70.5462
+Warren Block	b	43.6814	-70.3481
+Waterboro Grange, No. 432	b	43.5367	-70.7174
+Way Way General Store	b	43.5325	-70.472
+Weeks House	b	43.0377	-70.8401
+Wells Baptist Church Parsonage	b	43.3743	-70.599
+Wells Homestead	b	43.3226	-70.5855
+West Durham Methodist Church	b	43.9494	-70.1493
+Westbrook College Historic District	b	43.6835	-70.2956
+Westbrook High School	b	43.6769	-70.3623
+Western Cemetery	s	43.6455	-70.2745
+Whaleback Light Station	t	43.0587	-70.6962
+Whidden-Ward House	b	43.0787	-70.7609
+Wiggin Memorial Library	b	43.0252	-70.9112
+William Dean Howels House	b	43.0811	-70.7121
+William Fogg Library	b	43.1284	-70.7975
+William Hale House	b	43.1936	-70.8745
+William Minott House	b	43.651	-70.26
+William Pepperrell House	b	43.083	-70.703
+Williston-West Church and Parish House	b	43.6479	-70.2707
+Winn House	b	43.2517	-70.6006
+Winn Road School	b	43.7781	-70.2596
+Woodbury Mill	b	43.2022	-70.8742
+Woodman Building	b	43.6587	-70.2535
+Woodman Institute	b	43.1889	-70.8741

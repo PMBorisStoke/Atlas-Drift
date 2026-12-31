@@ -1,0 +1,150 @@
+Brunswick County Courthouse Square	d	36.7585	-77.8467
+Courtland Historic District	d	36.7187	-77.0678
+Dr. Franklin Hart Farm	d	36.0373	-77.805
+Enfield Historic District	d	36.1811	-77.6667
+Garner Farm	d	36.4003	-77.6471
+Halifax County Home and Tubercular Hospital	d	36.3543	-77.6205
+Halifax Historic District	d	36.3334	-77.5883
+Jackson Historic District	d	36.394	-77.4232
+Lawrenceville Historic District	d	36.7598	-77.8476
+Murfreesboro Historic District	d	36.443	-77.1013
+Myrtle Lawn	d	36.1418	-77.5938
+Roanoke Rapids Historic District	d	36.4628	-77.6552
+Rotherwood	d	36.6991	-77.2416
+Scotland Neck Historic District	d	36.1348	-77.4215
+Seabord Historic District	d	36.4884	-77.4422
+Sebrell Rural Historic District	d	36.7803	-77.1279
+Sussex County Courthouse Historic District	d	36.9161	-77.28
+Town of Halifax Historic District	d	36.3276	-77.5909
+Weldon Historic District	d	36.4261	-77.5959
+Woodville Historic District	d	36.1047	-77.1832
+Zehmer Farm	d	36.9862	-77.7369
+Alexander Watson Batte House	b	36.801	-77.5558
+Allen Grove School	b	36.346	-77.6207
+Amis-Bragg House	b	36.3916	-77.4204
+Andrew Jackson Elementary School	b	36.3318	-77.5873
+Aspen Lawn	b	36.6679	-77.4348
+Beaton-Powell House	b	36.5833	-77.2004
+Beechwood	b	36.753	-77.0012
+Bell, Sherrod House	b	36.1783	-77.6679
+Bellamy's Mill	b	36.1548	-77.7429
+Bellamy-Philips House	b	36.0545	-77.7832
+Bellemonte	b	36.0191	-77.7768
+Belmont	b	36.7281	-77.1721
+Bethesda Methodist Protestant Church	b	36.2738	-77.841
+Black Jack	b	36.0954	-77.875
+Brick House	b	36.6493	-77.9875
+Brown's Ferry	b	36.6105	-77.0009
+Burt, Arrington House	b	36.0997	-77.9383
+Chester	b	36.972	-77.1794
+Church Home for Aged, Infirm and Disabled Colored People	b	36.7462	-77.8808
+Church of the Immaculate Conception and the Michael Ferrall Family Cemetery	b	36.3261	-77.5911
+Church of the Saviour and Cemetery	b	36.3912	-77.4218
+Courtland School	b	36.7219	-77.0677
+Cowper, Thompson House	b	36.4454	-77.0965
+Dalkeith	b	36.2805	-77.9872
+David A. Barnes House	b	36.4418	-77.1102
+Dortch House	b	36.0099	-77.8597
+Dr. Charles and Susan Skinner House and Outbuildings	b	36.4271	-77.9375
+Dromgoole House-Canaan	b	36.5806	-77.8199
+Duke-Lawrence House	b	36.2679	-77.2521
+Eagle Tavern	b	36.3295	-77.589
+Edmunds-Heptinstall House	b	36.3722	-77.8367
+Elm Grove	b	36.7443	-77.0277
+Enfield Graded School	b	36.1849	-77.6768
+Fortsville	b	36.7138	-77.4147
+Francis Parker House	b	36.4384	-77.1483
+Freeman House	b	36.4443	-77.0994
+Garysburg United Methodist Church and Cemetery	b	36.4464	-77.5614
+Gaston School	b	36.4965	-77.6461
+Gen. Joseph Arrington House	b	36.1157	-77.9111
+Gholson Bridge	t	36.7167	-77.8312
+Glenview	b	36.8715	-77.4049
+Grace Episcopal Church	b	36.4254	-77.5987
+Gray-Brownlow-Wilcox House	b	36.2597	-77.859
+Greensville County Courthouse Complex	b	36.6863	-77.5423
+Greensville County Training School	b	36.6992	-77.5356
+H. T. Klugel Architectural Sheet Metal Work Building	b	36.6945	-77.5363
+Halifax County Courthouse	b	36.3311	-77.5891
+Hardee Mason Capel House	b	36.4562	-77.5079
+Hare Plantation House	b	36.506	-77.0391
+Hobson's Choice	b	36.872	-77.8163
+Hoffman, Bowers, Josey, Riddick House	b	36.1298	-77.4233
+Holoman, Outland House	b	36.2768	-77.2907
+Hope Plantation	b	36.1776	-77.0189
+Hunting Quarter	b	36.8684	-77.2248
+J.E. Piland House	b	36.516	-77.3348
+James H. Parker House	b	36.184	-77.668
+James Newsome House	b	36.2805	-77.0565
+John Wheeler House	b	36.4443	-77.098
+Kehukee Primative Baptist Church	b	36.1061	-77.4148
+King House	b	36.0305	-77.019
+King-Casper-Ward-Bazemore House	b	36.2772	-77.0504
+King-Freeman-Speight House	b	36.0773	-77.0946
+Little Town	b	36.9065	-77.173
+Magnolia	b	36.1616	-77.4076
+Mahone's Tavern	b	36.7146	-77.0674
+Mary Ann Browne House	b	36.4143	-77.9867
+Mason, Tillett House	b	36.5609	-77.8032
+Matthews Place	b	36.2555	-77.9352
+Melrose	b	36.4443	-77.1
+Millie Woodson-Turner Home Site	s	36.726	-77.1055
+Mount Prospect	b	36.0079	-77.6414
+Mowfield	b	36.3995	-77.4749
+Mulberry Grove	b	36.2925	-77.1499
+Myrick House	b	36.444	-77.0983
+Myrick-Yeates-Vaughan House	b	36.4422	-77.1055
+Northampton County Courthouse Square	b	36.3901	-77.4194
+Oaklana	b	36.2197	-77.2225
+Oakland	b	36.3368	-77.8844
+Old Merchants and Farmers Bank Building	b	36.6849	-77.5428
+Person's Ordinary	b	36.4312	-77.9147
+Pineview	b	36.1954	-77.2329
+Porter Houses and Armstrong Kitchen	b	36.0654	-77.6666
+Rebecca Vaughan House	b	36.7109	-77.0578
+Red Oak Community House	b	36.0381	-77.9051
+Roanoke Canal	t	36.4576	-77.6351
+Roanoke Rapids Junior-Senior High School	b	36.459	-77.654
+Roberts-Vaughan House	b	36.4427	-77.1
+Rochelle, Prince House	b	36.7155	-77.0661
+Rocky Run Methodist Church	b	36.932	-77.9393
+Rose Bower	b	36.9374	-77.5426
+Rose Hill	b	36.7462	-77.1352
+Sally-Billy House	b	36.3304	-77.5851
+Samuel Warren Branch House	b	36.2244	-77.5573
+Samuel Warren Branch House	b	36.1986	-77.6273
+Sappony Church	b	36.9709	-77.6359
+Sebrell Simmons Camp House	b	36.7879	-77.1317
+Shell Castle	b	36.187	-77.7038
+St. Alban's Episcopal Church	b	36.4301	-77.913
+St. Frances Methodist Church	b	36.1235	-77.1776
+St. John's Episcopal Church	b	36.0465	-77.7477
+St. Mark's Episcopal Church	b	36.3263	-77.5918
+St. Paul's College	b	36.761	-77.8497
+St. Paul's School	b	36.8251	-77.9585
+Strawberry Hill	b	36.1605	-77.6001
+Sunnyside	b	36.645	-77.1421
+The Cedars	b	36.3941	-77.0691
+The Cellar	b	36.1848	-77.6728
+The Columns	b	36.4427	-77.0994
+The Hermitage	b	36.2421	-77.5061
+The Meadows	b	36.0905	-77.787
+Tillery, Fries House	b	36.2438	-77.4946
+Trinity Church	b	36.1397	-77.4146
+United States Post Office and Court House	b	36.4968	-77.6465
+Vernon Place	b	36.5053	-77.0014
+Verona	b	36.3877	-77.4805
+Village View	b	36.681	-77.5429
+Warren Place	b	36.49	-77.1775
+Weaver House	b	36.7599	-77.5131
+Whitaker's Chapel	b	36.1401	-77.5921
+White Rock Plantation	b	36.295	-77.9239
+Wiley and Jane Vann Brown House	b	36.3212	-77.0293
+William H. Lee House	b	36.1424	-77.1414
+William H. Vincent House	b	36.7082	-77.2005
+William Mitchell House	b	36.2811	-77.0477
+William R. Davie House	b	36.331	-77.592
+William Rea Store	b	36.444	-77.098
+Woodbourne	b	36.1876	-77.2647
+Woodland, Olney School	b	36.328	-77.2186
+Woodstock	b	36.1535	-77.418

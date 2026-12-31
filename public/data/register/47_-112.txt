@@ -1,0 +1,36 @@
+Charles M. Russell House and Studio	B	47.5099	-111.2857
+Great Falls Portage	D	47.5268	-111.1485
+East Side Neighborhood Historic District	d	47.5055	-111.2809
+Fort Shaw Historic District and Cemetery	d	47.51	-111.8211
+Great Falls Central Business Historic District	d	47.5062	-111.3003
+Great Falls High School Historic District	d	47.502	-111.275
+Great Falls Northside Residential Historic District	d	47.5092	-111.2993
+Great Falls Railroad Historic District	d	47.5077	-111.2928
+Great Falls West Bank Historic District	d	47.5108	-111.3161
+Northern Montana State Fairground Historic District	d	47.5117	-111.3182
+Old U.S. Highway 91 Historic District	d	47.0799	-111.9468
+Robert Vaughn Homestead	d	47.5497	-111.5535
+Arvon Block	b	47.504	-111.3049
+Baatz Block	b	47.5028	-111.3006
+Cascade County Courthouse	b	47.5081	-111.3003
+Charlie and Nancy Russell Honeymoon Cabin	b	47.2699	-111.6989
+Chicago, Milwaukee and St. Paul Passenger Depot	b	47.5068	-111.3089
+First United Methodist Church Parsonage	b	47.5071	-111.2973
+Franklin School	b	47.5065	-111.3267
+Great Falls Central High School	b	47.5059	-111.2827
+Hardy Bridge	t	47.1669	-111.8344
+Harry E. Randall House	b	47.5098	-111.29
+J. C. Adam's Stone Barn	b	47.5403	-111.6871
+Lee M. Ford House	b	47.5101	-111.3007
+Margaret Block	b	47.5055	-111.3001
+Masonic Temple	b	47.5072	-111.2931
+Mullan Road	s	47.6971	-111.3191
+O.S. Warden Bridge	t	47.4951	-111.314
+Roberts Building	b	47.505	-111.2977
+St. Peter's Mission Church and Cemetery	b	47.3004	-111.9215
+Tenth Street Bridge	t	47.5223	-111.2904
+Timothy Edwards Collins Mansion	b	47.5099	-111.3294
+Tower Rock	s	47.1844	-111.8143
+US Post Office and Courthouse, Great Falls	b	47.5067	-111.3038
+Union Bethel African Methodist Episcopal Church	b	47.4993	-111.2912
+Ursuline Academy	b	47.504	-111.267

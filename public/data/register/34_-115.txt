@@ -1,0 +1,4 @@
+El Garces	b	34.8407	-114.6064
+Old Presbyterian Church	b	34.1146	-114.3123
+Old Trails Bridge	t	34.7159	-114.4855
+Parker Jail	b	34.1486	-114.295

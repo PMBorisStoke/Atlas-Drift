@@ -1,0 +1,33 @@
+Barnwell Corral and Wells	d	35.2906	-115.2272
+Barnwell RSLCC Headquarters	d	35.2919	-115.2356
+Kelso Depot, Restaurant and Employees Hotel	d	35.0122	-115.6532
+Mescal Mining District	d	35.3596	-115.5443
+Mojave Road	d	35.1598	-115.6087
+OX Ranch Headquarters	d	35.2024	-115.2018
+Potosi	d	35.969	-115.5426
+Rock Tank Corral	d	35.3882	-115.7027
+Valley View Ranch Headquarters	d	35.3195	-115.5845
+Walking Box Ranch	d	35.4892	-115.0403
+10 Mile Corral	t	35.31	-115.3972
+6 Mile Corral	t	35.3092	-115.4542
+8 Mile Corral	t	35.165	-115.5306
+Black Tank Corral	t	35.2939	-115.7294
+Cottonwood Corral	t	35.2492	-115.41
+Cut Spring Corral	t	35.2786	-115.5539
+Cut Tank Corral	t	35.2541	-115.4829
+Deer Spring Corral	t	35.2853	-115.6111
+Dove Corral	t	35.3708	-115.1975
+Goodsprings Schoolhouse	b	35.8316	-115.4356
+Government Holes	t	35.1483	-115.3594
+Hackberry Corral	t	35.0822	-115.1986
+Lanfair Corral	t	35.1191	-115.1644
+Marl Springs Corral	t	35.1686	-115.648
+Murphy Well Corral	t	35.4533	-115.3461
+Natural Corral	t	35.2672	-115.715
+Payne Corral	t	35.1183	-115.1639
+Pipeline Corral	t	35.2244	-115.1392
+Piute Dry Corral	t	35.1039	-115.0125
+Thomas Place Corral	t	35.1753	-115.4642
+Valley View Ranch Corral	t	35.3158	-115.5831
+Watson Well Corral	t	35.1131	-115.3036
+White Rock Spring Corral	t	35.2656	-115.5489

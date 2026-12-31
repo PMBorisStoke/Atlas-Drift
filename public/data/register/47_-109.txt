@@ -1,0 +1,10 @@
+Gus Nelson Homestead	d	47.7518	-108.929
+Lewistown Satellite Airfield Historic District	d	47.1726	-108.4273
+Zortman Ranger Station Historic District	d	47.9182	-108.5281
+Cat Creek Oil Field Sign	o	47.008	-108.0095
+Fred Robinson Bridge	t	47.6326	-108.6856
+Rocky Point	s	47.6065	-108.4454
+St. Paul’s Mission Church	b	47.9767	-108.6734
+Superior School	b	47.195	-108.8901
+Winnett Block	b	47.0043	-108.3488
+Winnett School	b	47.0035	-108.3538

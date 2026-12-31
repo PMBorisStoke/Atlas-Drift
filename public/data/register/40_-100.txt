@@ -1,0 +1,38 @@
+Bethphage Mission	d	40.4892	-99.1209
+Cozad Downtown Historic District	d	40.8599	-99.9862
+Dawson County Courthouse	d	40.7804	-99.7406
+Fort Kearney	d	40.6438	-99.0079
+Harmon Park	d	40.7067	-99.0899
+Kearney Downtown Historic District	d	40.6967	-99.0819
+Allen's Opera House	b	40.8597	-99.9857
+Alma Carnegie Library	b	40.0991	-99.3624
+Alma City Auditorium and Sale Barn	b	40.0971	-99.3641
+Brenstrom Farmstead	b	40.688	-99.5641
+C B & Q Holdrege Depot	b	40.4359	-99.3711
+Cordelia Bennett Preston Memorial Library	b	40.1285	-99.4545
+Dr. A. O. Thomas House	b	40.6987	-99.0945
+Farmers State Bank	b	40.4796	-99.5078
+First Congregational Church, U.C.C.	b	40.0784	-99.1424
+Fort Theater	b	40.6979	-99.0814
+George W. Frank House	b	40.7008	-99.1088
+Gosper County Courthouse	b	40.5878	-99.861
+Hanson-Downing House	b	40.6981	-99.0926
+Harry V. Temple House	b	40.7871	-99.7376
+Hendee Hotel	b	40.8597	-99.9833
+Hotel Orleans	b	40.1302	-99.4548
+Ira Webster Olive House	b	40.7871	-99.7366
+John Barnd House	b	40.7065	-99.0766
+John J. and Lenora Bartlett House	b	40.6887	-99.0946
+Kearney Junior High School	b	40.6991	-99.0861
+Kearney National Guard Armory	b	40.6906	-99.0828
+Kinner House	b	40.4396	-99.3826
+Klehm House	b	40.6982	-99.0945
+Lowe and Fair Commercial Block	b	40.6955	-99.0815
+Masonic Temple and World Theater Building	b	40.6947	-99.0762
+Phelps County Courthouse	b	40.4396	-99.3705
+Prairie Dog Creek Bridge	t	40.0044	-99.4802
+Saint Luke's Protestant Episcopal Church	b	40.7056	-99.0934
+Salem Swedish Methodist Episcopal Church	b	40.4532	-99.1788
+Sappa Creek Bridge	t	40.1315	-99.5551
+Turkey Creek Bridge	t	40.2926	-99.3329
+U.S. Post Office	b	40.6997	-99.0815

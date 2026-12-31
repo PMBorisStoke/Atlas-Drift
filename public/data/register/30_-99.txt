@@ -1,0 +1,33 @@
+Lyndon B. Johnson National Historical Park	D	30.2724	-98.4137
+Austin and Northwestern Railroad Historic District, Fairland to Llano	d	30.6932	-98.4397
+Camp Ben McCulloch	d	30.1299	-98.0149
+Dripping Springs Downtown Historic District	d	30.1945	-98.0907
+Feller-Barsch Homestead	d	30.2123	-98.7297
+Fredericksburg Historic District	d	30.2779	-98.8754
+Klein Frankreich Rural Historic District	d	30.3336	-98.9116
+Llano County Courthouse Historic District	d	30.7521	-98.6767
+Park Road 4 Historic District	d	30.7135	-98.3563
+Adrian Edwards Conn House	b	30.0967	-98.4228
+Badu Building	b	30.7568	-98.6764
+Burnet County Courthouse	b	30.7569	-98.2271
+Cave Creek School	b	30.309	-98.7273
+Cherry Spring School	b	30.4641	-98.9488
+Crabapple School	b	30.4418	-98.8319
+Dr. Joseph M. and Sarah Pound Farmstead	b	30.2007	-98.0809
+Fredericksburg Memorial Library	b	30.2754	-98.8737
+Llano County Courthouse and Jail	b	30.7497	-98.6766
+Lower South Grape Creek School	b	30.2249	-98.7285
+Luckenbach School	b	30.1868	-98.7549
+Meusebach Creek School	b	30.2063	-98.8566
+Nebgen School	b	30.3173	-98.622
+Pecan Creek School	b	30.3833	-98.9954
+Rheingold School	b	30.347	-98.6874
+Roper Hotel	b	30.5713	-98.2755
+Round Mountain Stage-Coach Inn and Stable	b	30.4282	-98.3399
+Seymour and Barbara Fogel House	b	30.2493	-98.8147
+Southern Hotel	b	30.7505	-98.6775
+St. Mary's Catholic Church	b	30.2771	-98.8767
+State Highway 29 Bridge at the Colorado River	t	30.7483	-98.397
+Williams Creek School	b	30.1959	-98.6007
+Willow City School	b	30.4029	-98.7029
+Wrede School	b	30.233	-98.9097

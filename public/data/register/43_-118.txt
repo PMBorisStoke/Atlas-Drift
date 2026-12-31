@@ -1,0 +1,12 @@
+Birch Creek Ranch Historic Rural Landscape	d	43.2286	-117.5003
+Oregon Trail Historic District	d	43.9156	-117.176
+Owyhee Dam Historic District	d	43.6498	-117.2467
+Camp Lyon Site	s	43.1388	-117.0186
+First Bank of Vale	b	43.9815	-117.2398
+Fort Boise and Riverside Ferry Sites	s	43.828	-117.019
+Moses and Mary Hart Stone House and Ranch Complex	b	43.9816	-117.7225
+Old Stone House	b	43.9807	-117.2404
+Owyhee Grocery	b	43.7948	-117.056
+Rex Theater	b	43.9821	-117.2416
+Vale Drug Store	b	43.9821	-117.2399
+Vale Hotel and Grand Opera House	b	43.982	-117.2464

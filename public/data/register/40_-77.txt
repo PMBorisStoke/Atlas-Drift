@@ -1,0 +1,364 @@
+Bomberger's Distillery	B	40.2767	-76.3195
+Conrad Weiser House	B	40.3593	-76.1728
+Cornwall Iron Furnace	D	40.2686	-76.4062
+Ephrata Cloister	D	40.1836	-76.1886
+Fulton Opera House	B	40.038	-76.3084
+Harrisburg Central Railroad Station and Trainshed	B	40.262	-76.8775
+James Buchanan House	B	40.0433	-76.3304
+John Harris Mansion	B	40.2567	-76.8787
+Joseph Priestley House	B	40.8903	-76.7897
+Milton S. Hershey Mansion	B	40.2897	-76.6436
+Pennsylvania State Capitol Complex	D	40.2657	-76.8806
+Schaeffer House	B	40.2957	-76.3004
+State Capitol Building, Pennsylvania	B	40.2644	-76.8838
+Stiegel-Coleman House	B	40.2386	-76.2955
+Union Canal Tunnel	T	40.3501	-76.4617
+Annville Historic District	d	40.329	-76.5133
+Bowmansville Roller Mill	d	40.191	-76.0066
+Bucher Thal Historic District	d	40.2262	-76.1321
+Chickies Historic District	d	40.0624	-76.526
+Christian Habeck Farm	d	40.0748	-76.365
+Codorus Forge and Furnace Historic District	d	40.0516	-76.6569
+Columbia Historic District	d	40.0352	-76.5017
+Danville Historic District	d	40.9629	-76.6163
+Danville West Market Street Historic District	d	40.0611	-76.6012
+David Davis Farm	d	40.124	-76.079
+Donegal Presbyterian Church Complex	d	40.1015	-76.5664
+Eisenlohr, Bayuk Tobacco Historic District	d	40.0511	-76.3115
+Ephrata Commercial Historic District	d	40.1783	-76.1771
+Fighter’s Heaven	d	40.6377	-76.0948
+Fort Hunter Historic District	d	40.3422	-76.9079
+Franklin and Marshall College Campus Historic District	d	40.0467	-76.3202
+Goldsboro Historic District	d	40.1535	-76.7506
+Grand View Dairy Farm	d	40.3151	-76.0855
+Harrisburg Avenue Tobacco Historic District	d	40.0466	-76.3123
+Harrisburg Cemetery	d	40.2731	-76.8629
+Harrisburg Historic District	d	40.2601	-76.8821
+Harrisburg Military Post	d	40.2795	-76.8752
+Henry Smith Farm	d	40.2128	-76.7154
+John Todd House	d	40.3521	-76.6706
+Kissling Farm	d	40.3681	-76.1001
+Knorr, Bare Farm	d	40.3245	-76.0634
+Lancaster City Historic District	d	40.0428	-76.3073
+Lancaster Historic District	d	40.0379	-76.3009
+Lancaster Historic District	d	40.0376	-76.3029
+Landis Valley Museum	d	40.0935	-76.2797
+Lebanon Veterans Administration Hospital Historic District	d	40.3179	-76.3991
+Lewisburg Historic District	d	40.9658	-76.8826
+Lititz Moravian Historic District	d	40.1551	-76.3027
+Manheim Borough Historic District	d	40.1645	-76.3968
+Marietta Historic District	d	40.0565	-76.557
+Marietta Historic District	d	40.0595	-76.5438
+Midtown Harrisburg Historic District	d	40.268	-76.8905
+Mothers’ Memorial, Hoffman Memorial, and Veterans’ Memorial	d	40.783	-76.3381
+Mount Hope Estate	d	40.2281	-76.4263
+Mount Pleasant Historic District	d	40.2652	-76.8707
+Mount Pleasant Historic District	d	40.2627	-76.8645
+Mt. Gretna Campmeeting Historic District	d	40.2513	-76.4683
+N. Shippen, Tobacco Avenue Historic District	d	40.043	-76.2933
+North Charlotte Street Historic District	d	40.0465	-76.3143
+North Prince Street Historic District	d	40.0441	-76.3088
+Northeast Lancaster Township Historic District	d	40.0431	-76.3327
+Northumberland Historic District	d	40.8913	-76.7926
+Old Downtown Harrisburg Commercial Historic District	d	40.2611	-76.8795
+Old Downtown Harrisburg Commercial Historic District	d	40.2606	-76.8795
+Old Uptown Harrisburg Historic District	d	40.2751	-76.8952
+Pennsylvania Chautauqua Historic District	d	40.2456	-76.4735
+Pine Grove Historic District	d	40.5479	-76.3846
+Pleasureville Historic Historic	d	40.0031	-76.703
+Pottsville Downtown Historic District	d	40.6839	-76.1948
+Robesonia Furnace Historic District	d	40.3437	-76.1407
+Shreiner Farm	d	40.1013	-76.2653
+Sinking Springs Farms	d	40.0111	-76.7392
+Stouchsburg Historic District	d	40.3801	-76.232
+Stupp, Oxenrider Farm	d	40.3828	-76.1573
+Sunbury Historic District	d	40.8617	-76.793
+Swatara Furnace	d	40.5434	-76.4907
+Teller Brothers, Reed Tobacco Historic District	d	40.0431	-76.2934
+Totten House	d	40.0394	-76.2819
+Tulpehocken Creek Historic District	d	40.3932	-76.1882
+Wellsville Historic District	d	40.0515	-76.941
+Windom Mill Farm	d	40.0114	-76.3972
+Womelsdorf Historic District	d	40.3635	-76.1866
+Woodward Hill Cemetery	d	40.0268	-76.3009
+Wrightsville Historic District	d	40.025	-76.528
+Abbeville	b	40.0379	-76.3347
+Abraham Bomberger Farmhouse	b	40.3052	-76.826
+Alden Villa	b	40.2757	-76.43
+Aline Covered Bridge	t	40.6766	-76.9792
+American/Consolidated Tobacco Companies	b	40.0504	-76.3103
+Andrew Ellicott House	b	40.0395	-76.3076
+Archibald McAllister House	b	40.3428	-76.9101
+Ashley and Bailey Silk Mill	b	40.0593	-76.5471
+Ashton, Hursh House	b	40.2171	-76.8728
+B'Nai Jacob Synagogue	b	40.1967	-76.7344
+B. B. Martin Tobacco Warehouse	b	40.0451	-76.3106
+B.F. Good & Company Leaf Tobacco Warehouse	b	40.0358	-76.3084
+Bachman and Forry Tobacco Warehouse	b	40.0295	-76.5033
+Basch & Fisher Tobacco Warehouse	b	40.044	-76.299
+Bausman Farmstead	b	40.0214	-76.3332
+Beck House	b	40.8641	-76.7958
+Bellman's Union Church	b	40.4587	-76.0308
+Biever House	b	40.3282	-76.5152
+Bindnagles Evangelical Lutheran Church	b	40.3441	-76.6167
+Bitzer's Mill Covered Bridge	t	40.1403	-76.1519
+Bixler, Michael and Magdealena Farmstead	b	40.0209	-76.7041
+Brendle Farms	b	40.2965	-76.3037
+Bridge between East Manchester and Newberry Townships	t	40.0814	-76.7172
+Bridge between Monroe and Penn Townships	t	40.8256	-76.871
+Bridge in Lykens Township No. 1	t	40.6439	-76.6925
+Bridge in Lykens Township No. 2	t	40.6327	-76.6641
+Bridge in Reed Township	t	40.4098	-76.9848
+Bridge in Washington Township	t	40.0088	-76.9745
+Bridge in West Earl Township	t	40.1284	-76.1999
+Broad Street Market	b	40.2701	-76.8878
+Buck Hill Farm Covered Bridge	t	40.1321	-76.3005
+Buffalo Presbyterian Church	b	40.9631	-76.9675
+Burd Patterson House	b	40.6816	-76.2001
+Butcher's Mill Covered Bridge	t	40.2079	-76.1345
+Byers, Muma House	b	40.0867	-76.5509
+Cameron Estate	b	40.1032	-76.5661
+Camp Curtin Fire Station	b	40.2871	-76.8939
+Camp Curtin Memorial Methodist Episcopal Church	b	40.2846	-76.8907
+Caspar Snyder House	b	40.7814	-76.8418
+Catawissa Friends Meetinghouse	b	40.9535	-76.4611
+Central Hotel	b	40.1116	-76.503
+Central Market	b	40.0384	-76.3065
+Chamberlin Iron Front Building	b	40.9634	-76.8872
+Charles and Joseph Raymond Houses	b	40.1956	-76.7315
+Charlie Wagner's Cafe	b	40.0391	-76.3055
+Chestnut Street Log House	b	40.3375	-76.4291
+Christian Stauffer House	b	40.0603	-76.2546
+Cloud Home	b	40.6803	-76.1947
+Colebrook Iron Master's House	b	40.2399	-76.5125
+Colonial Theatre	b	40.2606	-76.8807
+Columbia Wagon Works	b	40.0277	-76.4895
+Conestoga Cork Works Building	b	40.0423	-76.3009
+Congregational Store	b	40.1564	-76.3035
+Connell Mansion	b	40.1809	-76.1811
+Conrad and Margaret Allerman House	b	40.2392	-76.7625
+Cornwall & Lebanon Railroad Station	b	40.3424	-76.4253
+D. G. Yuengling and Son Brewing Complex	b	40.6826	-76.2057
+Dauphin County Bridge No. 27	t	40.6349	-76.8561
+Dauphin County Courthouse	b	40.2584	-76.8823
+David H. Miller Tobacco Warehouse	b	40.0465	-76.2968
+David M. Mayer House	b	40.065	-76.3152
+Davis Covered Bridge	t	40.9111	-76.4397
+Derry Session House and Enclosure	b	40.2937	-76.6452
+Donegal Mills Plantation	b	40.0852	-76.5402
+Dr. B. Stauffer House	b	40.277	-76.5909
+Dr. Joseph Priestley House	b	40.8891	-76.7932
+Dr. William Henderson House	b	40.2652	-76.707
+Eby Shoe Corporation	b	40.1806	-76.1744
+Edward McGovern Tobacco Warehouse	b	40.0436	-76.2984
+Emig Mansion	b	40.0199	-76.7164
+Englehart Melchinger House	b	40.0017	-76.8504
+Enoch Matlack House	b	40.2659	-76.7019
+Erb's Covered Bridge	t	40.1677	-76.2439
+Etters Bridge	t	40.2241	-76.8973
+Farmer's Southern Market	b	40.0358	-76.3056
+Follmer, Clogg and Company Umbrella Factory	b	40.0463	-76.3105
+Forry's Mill Covered Bridge	t	40.0665	-76.4781
+Frank D. Yuengling Mansion	b	40.679	-76.2085
+Furnace Covered Bridge No. 11	t	40.9067	-76.4598
+Furnace Hills Tenant House	b	40.2655	-76.2054
+GAR Building	b	40.5679	-76.6999
+Gen. Edward Hand House	b	40.0201	-76.2876
+Gen. William Montgomery House	b	40.9647	-76.6163
+George Brown's Sons Cotton and Woolen Mill	b	40.1089	-76.4962
+German Evangelical Zion Lutheran Church	b	40.2675	-76.8855
+Germania Turnverein Building	b	40.0389	-76.3061
+Gilbert Bridge	t	40.1536	-76.9821
+Gloninger Estate	b	40.3236	-76.453
+Goethean Hall Old Main and Diagnothian Hall	b	40.0451	-76.3203
+Gov. Simon Snyder Mansion	b	40.8007	-76.8617
+Grove Mansion	b	40.0727	-76.5799
+Hager Building	b	40.0381	-76.3068
+Hain Mill	b	40.3548	-76.0825
+Hamilton Apartments	b	40.0426	-76.306
+Hammer Creek Bridge	t	40.1968	-76.2789
+Hammersly-Strominger House	b	40.1436	-76.85
+Harris Switch Tower, Pennsylvania Railroad	b	40.2653	-76.8793
+Harrisburg 19th Street Armory	b	40.2506	-76.8522
+Harrisburg Polyclinic Hospital	b	40.2877	-76.8984
+Harrisburg Technical High School	b	40.2633	-76.8803
+Heinrich Zeller House	b	40.3491	-76.2254
+Henniger Farm Covered Bridge	t	40.5774	-76.7839
+Henry B. Friedman Tobacco Warehouse	b	40.0478	-76.3122
+Henry Krauskap House, and Store	b	40.0339	-76.3106
+Henry Walter House	b	40.2706	-76.1543
+Henry Weaver Farmstead	b	40.1345	-76.0602
+Herr's Mill Covered Bridge	t	40.0099	-76.1619
+Hershey Community Center Building	b	40.2855	-76.6486
+Hess, A. B., Cigar Factory, and Warehouses	b	40.0439	-76.299
+Hibshman Farm	b	40.2055	-76.1737
+Highspire High School	b	40.21	-76.7906
+Himmel's Church Covered Bridge	t	40.7232	-76.7196
+Hollingshead Covered Bridge No. 40	t	40.9519	-76.4475
+Hotel Lykens	b	40.5668	-76.7003
+House of Miller at Millbach	b	40.3304	-76.2383
+Irving Female College	b	40.2147	-76.9999
+Isaac Meier Homestead	b	40.3692	-76.305
+Israel Building	b	40.5673	-76.7003
+Jacob Bowman Tobacco Warehouse	b	40.04	-76.3004
+Jacob Keller Farm	b	40.1703	-76.2054
+Jacob L. Frey Tobacco Warehouse	b	40.038	-76.3211
+Jasper Yeates House	b	40.0372	-76.3054
+Johann Agust Sutter House	b	40.1574	-76.3063
+Johannes Eberly House	b	40.2404	-76.9777
+Johannes Harnish Farmstead	b	40.0018	-76.2864
+John & Son Berger Company Tobacco Warehouse	b	40.0981	-76.4136
+John Ayres House	b	40.3989	-76.9476
+John B. Good House	s	40.1968	-76.0171
+John Brimmer Tobacco Warehouse	b	40.0419	-76.297
+John Casper Stoever Log House	b	40.1012	-76.092
+John Nicholas and Elizabeth Moyer House	b	40.4248	-76.1758
+John O'Hara House	b	40.6829	-76.1994
+John Wormley House	b	40.2565	-76.9005
+John and Elizabeth Swarr House	b	40.0581	-76.3412
+Johnson Covered Bridge No. 28	t	40.878	-76.4835
+Joseph Bucher House	b	40.0554	-76.5543
+Josiah Funck Mansion	b	40.3396	-76.419
+Julius Sturgis Pretzel House	b	40.1565	-76.3002
+Kagerise Store and House	b	40.2426	-76.058
+Kauffman Mill	b	40.5251	-76.0628
+Kaufman's Distillery Covered Bridge	t	40.1482	-76.4099
+Keefer Station Covered Bridge	t	40.8706	-76.7233
+Keller's Covered Bridge	t	40.17	-76.2048
+Keystone Building	b	40.2603	-76.8799
+Keystone Hotel	b	40.266	-76.7054
+Kirk Johnson Building	b	40.0374	-76.3065
+Kise Mill Bridge	t	40.1155	-76.8102
+Kreider Shoe Manufacturing Company	b	40.1488	-76.6057
+Kreigbaum Covered Bridge	t	40.8475	-76.5076
+Kunkel Building	b	40.261	-76.8805
+L. G. Sherman Tobacco Warehouse	b	40.0414	-76.2932
+Lancaster Armory	b	40.0448	-76.3074
+Lancaster County Courthouse	b	40.0386	-76.3038
+Lancaster County House of Employment	b	40.038	-76.2853
+Lancaster Crematorium	b	40.0269	-76.3045
+Lancaster Trust Company	b	40.0382	-76.3075
+Lancaster Watch Company	b	40.0391	-76.3295
+Landis Mill Covered Bridge	t	40.0685	-76.3451
+Landis Shoe Company Building	b	40.3105	-76.5969
+Lawrence L. Knoebel Covered Bridge	t	40.8772	-76.5055
+Leaman Place Covered Bridge	t	40.0122	-76.108
+Legislative Route 1 Sycamore Allee	s	40.4405	-76.9473
+Lerch Tavern	b	40.3299	-76.0838
+Lewisburg Armory	b	40.9468	-76.88
+Linden House	b	40.0599	-76.5413
+Locust Grove	b	40.0791	-76.6602
+Manor Street Elementary School	b	40.0277	-76.4895
+Market Street Bridge	t	40.2575	-76.883
+Martin Schultz House	b	40.0006	-76.6088
+Mascot Roller Mills	b	40.0629	-76.157
+Mascot Roller Mills	b	40.0644	-76.1574
+Mentzer Building	b	40.1799	-76.1785
+Michael Dohner Farmhouse	b	40.0276	-76.2299
+Midland Cemetery	s	40.2376	-76.8261
+Millersburg Ferry	s	40.545	-76.9754
+Millersburg Passenger Rail Station	b	40.5403	-76.9629
+Milleysack, J. B. Cigar Factory	b	40.0377	-76.3224
+Mooresburg School	b	40.985	-76.6966
+Mount Hope Estate	b	40.2276	-76.4297
+Mountain Springs Hotel	b	40.1755	-76.172
+New Berlin Presbyterian Church	b	40.8797	-76.9867
+New Era Building	b	40.0385	-76.3054
+New Holland Machine Company	b	40.1011	-76.0882
+New Ringgold Gristmill	b	40.6903	-76.0063
+Nissly Swiss Chocolate Company	b	40.1135	-76.527
+Nissly, Stauffer Tobacco Warehouses	b	40.0431	-76.3109
+Northumberland County Courthouse	b	40.8618	-76.7949
+Nutting Hall	b	40.5469	-76.3845
+Old City Hall	b	40.0381	-76.306
+Old Columbia, Wrightsville Bridge	t	40.0306	-76.511
+Old Dry Road	b	40.374	-76.0579
+Old Union County Courthouse	b	40.8786	-76.9864
+Oregon Mill Complex	b	40.1136	-76.2496
+Packwood House-American Hotel	b	40.9664	-76.8821
+Parr's Mill Covered Bridge No. 10	t	40.9064	-76.4727
+Peace Church	b	40.2317	-76.9566
+Pennsylvania Railroad GG1 Streamlined Electric Locomotive #4859	t	40.2737	-76.1719
+Pennsylvania State Lunatic Hospital	b	40.2841	-76.8755
+Peter Spicker House	b	40.3812	-76.2371
+Peter and Catherine Reyer Farmhouse	b	40.1942	-76.1787
+Philip Erpff House	b	40.2966	-76.2933
+Pinetown Covered Bridge	t	40.1057	-76.2483
+Pottsville Armory	b	40.6913	-76.1981
+Quarries of the Hummelstown Brownstone Company	s	40.2353	-76.6933
+R. K. & Sons Schnader Tobacco Warehouse	b	40.038	-76.3146
+Reading Railroad Freight Station	b	40.9634	-76.8872
+Reading Railroad Station	b	40.3432	-76.4243
+Red Run Covered Bridge	t	40.1757	-76.0817
+Reilly Brothers and Raub Building	b	40.0391	-76.3054
+Reinholds Station Trinity Chapel	b	40.2659	-76.1122
+Rex House	b	40.2981	-76.293
+Richards Covered Bridge	t	40.8475	-76.5076
+Riegel Covered Bridge No. 6	t	40.9123	-76.5134
+Rishel Covered Bridge	t	40.9602	-76.8157
+Rockville Bridge	t	40.3331	-76.9113
+Rohrbach Covered Bridge No. 24	t	40.9001	-76.5117
+Romberger-Stover House	b	40.6026	-76.8113
+Rupert Covered Bridge No. 56	t	40.9814	-76.4727
+S Bridge	t	40.3736	-76.2183
+Salem Evangelical Lutheran Church	b	40.343	-76.4249
+Salem United Church of Christ	b	40.2596	-76.8789
+Samuel N. Mumma Tobacco Warehouse	b	40.0963	-76.4186
+Schuylkill County Bridge No. 113	t	40.5452	-76.2949
+Schuylkill County Bridge No. 114	t	40.5442	-76.3256
+Seigrist's Mill Covered Bridge	t	40.076	-76.471
+Selinsgrove Hall and Seibert Hall	b	40.7989	-76.8716
+Seyfert Mill	b	40.51	-76.1255
+Shearer's Covered Bridge	t	40.1721	-76.3899
+Sheffield Apartments	b	40.2779	-76.8946
+Shenk's Mill Covered Bridge	t	40.1158	-76.4252
+Simon Cameron House and Bank	b	40.1998	-76.7305
+Simon Cameron School	b	40.2758	-76.8945
+Sixth Ward School	b	40.8691	-76.7866
+Slater Cigar Company	b	40.0373	-76.3177
+Slifer House	b	40.976	-76.8828
+Snyder Covered Bridge No. 17	t	40.9013	-76.3944
+Sodom Schoolhouse	b	40.9659	-76.827
+Soldiers and Sailors Memorial Bridge	t	40.2673	-76.8783
+Soldiers and Sailors Monument	s	40.0379	-76.3056
+Spannuth Mill	b	40.4479	-76.3543
+Speedwell Forge Mansion	b	40.2156	-76.3309
+Sprenger Brewery	b	40.0387	-76.3024
+Spring Grove Forge Mansion	b	40.1449	-76.021
+St. Lukes Episcopal Church	b	40.3381	-76.4208
+St. Paul's Union Church and Cemetery	b	40.8591	-76.2103
+St. Peter's Kierch	b	40.2009	-76.7322
+Star Barn Complex	b	40.2236	-76.771
+Steelton High School	b	40.238	-76.837
+Stehli Silk Mill	b	40.0548	-76.2938
+Steinman Hardware Store	b	40.0369	-76.3054
+Stevens High School	b	40.0406	-76.3127
+Sunbury Armory	b	40.8728	-76.7774
+Swatara Ferry House	b	40.1915	-76.7322
+Tabor Reformed Church	b	40.337	-76.4272
+Thomas Beaver Free Library and Danville YMCA	b	40.9602	-76.606
+Tulpehocken Manor Plantation	b	40.3644	-76.339
+U.S. Post Office	b	40.0407	-76.3076
+Union Hotel	b	40.178	-76.9914
+W.W. Griest Building	b	40.0382	-76.3064
+Wagner Covered Bridge No. 19	t	40.8924	-76.374
+Walnut Street Bridge	t	40.2551	-76.8883
+Walter Schnader Tobacco Warehouse	b	40.0382	-76.3136
+Warrington Meetinghouse	b	40.0531	-76.9299
+Waterville Bridge	t	40.4804	-76.5316
+Weber, Weaver Farm	b	40.0045	-76.2321
+Wertz Mill	b	40.3283	-76.0793
+West Lawn	b	40.0406	-76.3137
+William Black Homestead	b	40.2224	-76.884
+William Donaldson House	b	40.278	-76.8946
+William Montgomery House	b	40.0285	-76.3049
+William Penn Memorial Museum and State Archives Building	b	40.2658	-76.8854
+William R. Griffith House	b	40.2605	-76.8856
+William Seel Building	b	40.2616	-76.8798
+William Shelly School and Annex	b	40.0463	-76.7633
+William Werner House	b	40.1566	-76.3049
+Witmer's Tavern	b	40.0399	-76.2417
+Wright's Ferry Mansion	b	40.0296	-76.503
+Zembo Shrine	b	40.2908	-76.9004
+Zion Lutheran Church and Graveyard	b	40.2663	-76.7105
+Zook's Mill Covered Bridge	t	40.1306	-76.2314

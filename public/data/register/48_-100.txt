@@ -1,0 +1,12 @@
+Benson County Courthouse	b	48.069	-99.2502
+Coghlan Castle	b	48.9325	-99.6548
+Grace Episcopal Church	b	48.0706	-99.2478
+Great Northern Passenger Depot	b	48.3696	-99.9977
+Pierce County Courthouse	b	48.3683	-99.991
+Pierson Farm	b	48.2617	-99.5689
+St. Paul's Episcopal Church	b	48.3661	-99.9989
+Towner County Courthouse	b	48.4934	-99.2059
+Towner County Fairgrounds Pavilion	b	48.4947	-99.1981
+U.S. Inspection Station, Ambrose, North Dakota	b	48.8712	-99.3988
+U.S. Inspection Station, St. John, North Dakota	b	48.9986	-99.6586
+US Post Office, Rugby	b	48.3699	-99.9942

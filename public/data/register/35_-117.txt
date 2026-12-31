@@ -1,0 +1,3 @@
+Pioneer Deep Space Station	T	35.3895	-116.8494
+Harmony Borax Works	d	35.4883	-116.8737
+Soda Springs Historic District	d	35.1414	-116.1001

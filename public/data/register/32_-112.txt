@@ -1,0 +1,61 @@
+Desert Laboratory	B	32.2184	-111.012
+San Xavier del Bac	B	32.1074	-111.0073
+Casa Grande National Monument	d	32.9981	-111.531
+Evergreen Addition Historic District	d	32.8859	-111.7458
+Randolph Community Historic District	d	32.9136	-111.5133
+The Tumamoc Hill Archeological District	d	32.2243	-111.0058
+Baylis, Wilbur O./Grasty House	b	32.8781	-111.7479
+Benjamin Templeton House	b	32.8825	-111.7539
+Bien/McNatt House	b	32.8775	-111.7543
+Building at 121 North Florence Street	b	32.8763	-111.7546
+Building at 400 East Third Street	b	32.8765	-111.7501
+C. J. (Blinky) Wilson House	b	32.8825	-111.7557
+Casa Grande Dispatch	b	32.8768	-111.7536
+Casa Grande Hospital	b	32.879	-111.7479
+Casa Grande Hotel	b	32.8758	-111.7564
+Casa Grande Stone Church	b	32.8799	-111.7543
+Casa Grande Union High School and Gymnasium	b	32.8804	-111.7477
+Casa Grande Woman's Club Building	b	32.8794	-111.7548
+Central Creditors Association Building	b	32.8772	-111.7559
+Church of the Nazarene	b	32.8775	-111.7507
+Coolidge Woman's Club	b	32.9791	-111.5191
+Cruz Trading Post	b	32.8767	-111.7558
+Dr. H. B. Lehmberg House	b	32.883	-111.7437
+Earl Bayless House	b	32.8784	-111.7479
+First Baptist Church	b	32.8808	-111.7512
+Gus Kratzka House	b	32.8791	-111.7556
+Henry and Anna Kochsmeier House	b	32.8758	-111.7596
+House at 222 West Ninth St.	b	32.8818	-111.7559
+House at 317 East Eighth Street	b	32.8804	-111.7499
+House at 320 West Eighth Street	b	32.8807	-111.7572
+House at 323 West Eighth St.	b	32.8803	-111.7572
+House at 59 North Brown Avenue	b	32.8729	-111.7451
+House at 736 North Center Avenue	b	32.8801	-111.7533
+House at North Lehmberg Avenue	b	32.8856	-111.7436
+Johnson's Grocery Store	b	32.8767	-111.7513
+Judge William T. Day House	b	32.878	-111.7562
+Laundry Building	b	32.8802	-111.7568
+Lincoln Hospital	b	32.8743	-111.7449
+Mandell and Meyer Building	b	32.8769	-111.7541
+Meehan/Gaar House	b	32.877	-111.7547
+Paramount Theatre	b	32.8784	-111.7526
+Period Revival House	b	32.8824	-111.7437
+Picacho Pass Skirmish Site, Overland Mail Co. Stage Station at Picacho Pass	s	32.673	-111.4198
+Pioneer Market	b	32.8765	-111.7547
+Prettyman's Meat Market and Grocery/Brigg's Jeweler	b	32.8763	-111.755
+Robles Ranch House	b	32.0793	-111.31
+S.S. Blinky Jr. Building	b	32.8797	-111.7592
+Saint Anthony's Church and Rectory	b	32.8757	-111.7526
+Shonessy Building/Don Chun Wo Store	b	32.8755	-111.7561
+Shonessy House	b	32.8754	-111.7561
+Stone Bungalow	b	32.8756	-111.7495
+Stone Warehouse	b	32.8767	-111.755
+USDA Tucson Plant Materials Center	b	32.2663	-111.0039
+V.W. Kilcrease Building	b	32.8767	-111.7552
+Valley National Bank	b	32.8706	-111.7539
+Vasquez House	b	32.8799	-111.7528
+Viewpoint	b	32.2614	-111.0542
+Walter Wilbur House	b	32.8807	-111.743
+Ward's Variety Store	b	32.877	-111.756
+White House	b	32.8819	-111.7471
+William Cox Building	b	32.8785	-111.7516

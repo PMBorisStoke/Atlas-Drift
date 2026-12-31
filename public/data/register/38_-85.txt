@@ -1,0 +1,623 @@
+Ashland	B	38.0291	-84.4797
+Big Bone Lick Archeological District	D	38.8847	-84.7491
+George T. Stagg Distillery	B	38.2172	-84.8688
+Keeneland, Keeneland Racetrack	D	38.0507	-84.6074
+Labrot & Graham Distillery	D	38.1138	-84.8118
+Liberty Hall	B	38.1998	-84.8812
+Old Morrison, Transylvania College	B	38.0515	-84.4934
+Old Statehouse	B	38.2003	-84.8767
+Arrowhead	d	38.1789	-84.8194
+Ashland Park Historic District	d	38.0305	-84.4835
+Augusta Historic District	d	38.7728	-84.0055
+Bell Court Neighborhood Historic District	d	38.0401	-84.4859
+Big Sink Rural Historic District	d	38.1315	-84.7324
+Bowman Mill Road Rural Historic District	d	38.0142	-84.5961
+Byrns Landing	d	38.4234	-84.8847
+Cane Ridge Rural Historic District	d	38.2061	-84.1386
+Carlisle Historic District	d	38.3158	-84.0306
+Central Falmouth Historic District	d	38.6782	-84.3304
+Central Owenton Historic District	d	38.5361	-84.8371
+Charles Black Farm	d	38.1051	-84.6426
+Clifton Country Club	d	38.0724	-84.838
+Clifton, McCraken Rural Historic District	d	38.0784	-84.8034
+Coleman, Desha Plantation	d	38.4006	-84.2722
+Constitution Historic District	d	38.049	-84.4919
+Cooper's Run Rural Historic District	d	38.2526	-84.297
+Cynthiana Commercial District	d	38.3918	-84.4111
+Downtown Commercial District	d	38.0476	-84.497
+Downtown Versailles Historic District	d	38.0528	-84.7308
+Duncan Avenue Historic District	d	38.2103	-84.2469
+Elmendorf	d	38.1158	-84.4159
+Elsmere Park Historic District	d	38.0564	-84.4868
+Enos Hardin Farm	d	38.3826	-84.8959
+Frankfort Barracks District	d	38.1889	-84.8774
+Frankfort Commercial Historic District	d	38.1992	-84.8734
+Georgetown College Historic Buildings	d	38.207	-84.5548
+Georgetown East Main Street Residential District	d	38.2098	-84.5549
+Gratz Park Historic District	d	38.0505	-84.4959
+Hillside Farm	d	38.203	-84.1888
+Hollywood Terrace Historic District	d	38.0304	-84.4946
+Independence Historic District	d	38.944	-84.5425
+Jacob Aker Farm	d	38.1657	-84.2655
+Julian Farm	d	38.1661	-84.9297
+Lane's Run Historic District	d	38.2333	-84.5206
+Lawrenceburg Commercial Historic District	d	38.037	-84.8954
+Lexington Veterans Administration Hospital	d	38.0735	-84.5398
+Little Rock, Jackstown Road Rural Historic District	d	38.2251	-84.0589
+Main Street Commercial District	d	38.2637	-84.5569
+Main Street Historic Commercial District	d	38.2101	-84.5592
+Mentelle Park	d	38.0354	-84.4797
+Midway Historic District	d	38.1498	-84.6839
+Miller's Run Historic District	d	38.2408	-84.4924
+Millersburg Historic District	d	38.3032	-84.1462
+Monterey Historic District	d	38.4228	-84.8741
+Morgan Street Historic District	d	38.0519	-84.7275
+New Liberty Historic District	d	38.6152	-84.907
+New Zion Historic District	d	38.1798	-84.4877
+Newton Craig House and Penitentiary Buildings Complex	d	38.2103	-84.6357
+North Broadway-Short Street Historic District	d	38.05	-84.4989
+North Limestone Commercial District	d	38.0489	-84.4945
+North Main-North Adams Historic District	d	38.5388	-84.8349
+Northeast Residential Historic District	d	38.0498	-84.4883
+Northside Residential Historic District	d	38.0517	-84.4897
+Old Statehouse Historic District	d	38.2012	-84.8765
+Old Taylor Distillery	d	38.1472	-84.8314
+Owen, Gay Farm	d	38.1052	-84.1153
+Paris Courthouse Square Historic District	d	38.2133	-84.2498
+Pensacola Park Historic District	d	38.0173	-84.5195
+Pisgah Rural Historic District	d	38.0931	-84.6628
+Pocket Rural Historic District	d	38.2036	-84.0221
+Rabbit Hash Historic District	d	38.9428	-84.8474
+Redd Road Rural Historic District	d	38.095	-84.6246
+Rising Sun Historic District	d	38.9485	-84.8577
+Rose Hill Historic District	d	38.0521	-84.7342
+Sadieville Historic District	d	38.3909	-84.5361
+Scott and Wilson Houses District	d	38.0464	-84.5006
+South Broadway Neighborhood District	d	38.204	-84.5612
+South Frankfort Neighborhood Historic District	d	38.1942	-84.8778
+South Frankfort Neighborhood Historic District	d	38.1918	-84.8754
+South Hill Historic District	d	38.0455	-84.5017
+South Main Street Historic District	d	38.0477	-84.7297
+South Main Street Historic District	d	38.859	-84.6131
+Southeast Lexington Residential and Commercial District	d	38.0391	-84.4961
+Spindletop Farm	d	38.1332	-84.5039
+Springview Farm	d	38.056	-84.3792
+Stewart Home School	d	38.1267	-84.9084
+Stoner Creek Rural Historic District	d	38.1819	-84.1949
+Suggett, William, Agricultural and Industrial District	d	38.2058	-84.6127
+Thomas Champ House	d	38.2611	-84.1913
+U.S. Grant Birthplace and Grant Commemorative Sites Historic District	d	38.8944	-84.2327
+Upper Reaches of Boone Creek Rural Historic District	d	38.0156	-84.3203
+Versailles Elementary School	d	38.0484	-84.7307
+Victorian Commercial Block	d	38.0498	-84.4999
+Wallace Station Historic District	d	38.1215	-84.6942
+Ward Hall	d	38.2067	-84.5872
+Warsaw Historic District	d	38.7826	-84.8999
+Water Street Historic District	d	38.775	-84.0067
+Weisenberger Mills and Related Buildings	d	38.1281	-84.6377
+West Fayette County Rural Historic District	d	38.0737	-84.5817
+West Main Street Historic District	d	38.2111	-84.5663
+West Millersburg Rural Historic District	d	38.3084	-84.1785
+Western Suburb Historic District	d	38.0528	-84.5027
+William A. Yeager and Edward Mohr Farmstead	d	38.9602	-84.5378
+Woodlands Historic District	d	38.0356	-84.49
+Woodward Heights Neighborhood Historic District	d	38.0505	-84.507
+A. T. Harris House	b	38.1063	-84.6718
+Aaron Fagin House	b	38.9748	-84.18
+Abraham Barton House	b	38.049	-84.4948
+African Cemetery No. 2	s	38.0513	-84.4779
+Airy Castle	b	38.2959	-84.2749
+Airy Mount	b	38.0274	-84.7744
+Alexander Bradford House	b	38.2725	-84.6879
+Alexander Plantation House	b	38.1459	-84.7414
+Alfonso McKibben House	b	38.7706	-84.0084
+Allen Worley and Foushee Houses	b	38.0468	-84.5033
+Allen, James House	b	38.0328	-84.5531
+Allen-Alexander House	b	38.2201	-84.2356
+Allenhurst	b	38.1921	-84.6153
+Alpheus Lewis House	b	38.0756	-84.115
+Andrew Hearn Log House and Farm	b	38.1572	-84.8356
+Andrew Muldrow Quarters	b	38.0185	-84.8198
+Andrew Ritter Farm	b	38.9836	-84.358
+Andrew Trumbo Log House	b	38.1748	-84.8479
+Arnold-Wooldridge House	b	38.0063	-84.7646
+Asa Payne House	b	38.1465	-84.6224
+Ash Emison Quarters	b	38.2595	-84.5564
+Audubon	b	38.1552	-84.6227
+Augusta College Historic Buildings	b	38.7739	-84.0042
+Ayres House	b	38.1755	-84.7738
+B. C. Calvert House	b	38.9407	-84.8464
+B. M. Allen House	b	38.9149	-84.8002
+Bates Log House	b	38.1198	-84.5696
+Baumann House	b	38.9889	-84.3634
+Bayless Quarters	b	38.2447	-84.0946
+Beeches	b	38.213	-84.867
+Bell Place	b	38.0393	-84.4856
+Belleview Baptist Church	b	38.9859	-84.8262
+Belleview Post Office	b	38.986	-84.8264
+Benjamin F. Turley House	b	38.6989	-84.9117
+Benjamin Piatt Fowler House	b	38.9602	-84.6816
+Benjamin Wilson House	b	38.112	-84.6947
+Big Bone Lick State Park	s	38.8867	-84.7537
+Big Bone Methodist Church	b	38.8886	-84.751
+Big Spring Church	b	38.0427	-84.7321
+Bishop House	b	38.6768	-84.3318
+Blankenbecker, Riley Farm	b	38.9537	-84.7141
+Blanton-Crutcher Farm	b	38.1612	-84.8195
+Blau's Four Mile House	b	38.9969	-84.3628
+Blenk House	b	38.99	-84.3569
+Bold House	b	38.7999	-84.2133
+Botherum	b	38.0497	-84.5072
+Bourbon County Confederate Monument	o	38.203	-84.2653
+Bourbon County Courthouse	b	38.2135	-84.2498
+Bowman Houses	b	38.0103	-84.5987
+Bracken County Infirmary	b	38.7174	-84.0132
+Bradford School House	b	38.7824	-84.1401
+Brand-Barrow House	b	38.0494	-84.4886
+Branham House	b	38.2081	-84.5598
+Bridgeport School	b	38.1606	-84.9481
+Brown, Henry House	b	38.2137	-84.8565
+Buck Pond	b	38.0669	-84.6868
+Buenna Hill	b	38.173	-84.4049
+Buford-Duke House	b	38.172	-84.5316
+C. Scott Chambers House and Funeral Parlor	b	38.8705	-84.6137
+Cadentown School	b	38.0106	-84.4298
+Cantrill House	b	38.2065	-84.556
+Capital Plaza Hotel	b	38.2025	-84.8784
+Capt. James Wright House and Cabin	b	38.1908	-84.2802
+Cardinal Hill Reservoir	b	38.1298	-84.6629
+Cardome	b	38.2226	-84.5673
+Carlisle Armory	b	38.3116	-84.0258
+Carlisle, Louisville and Nashville Passenger Depot	b	38.3115	-84.0286
+Carter House	b	38.0512	-84.7301
+Cave Place	b	38.0186	-84.5844
+Central Christian Church	b	38.0454	-84.4942
+Central Kentucky Blue Grass Seed Co.	b	38.0581	-84.5004
+Chandler House	b	38.8554	-84.6054
+Chandler Normal School Building and Webster Hall	b	38.0637	-84.5017
+Chapel on the Forks	b	38.215	-84.88
+Charity's House	b	38.68	-84.3319
+Charles McPheeters House	b	38.0458	-84.5016
+Charles Patterson House	b	38.2335	-84.7758
+Charles Whitaker House	b	38.2396	-84.5008
+Chipman House	b	38.68	-84.3378
+Choctaw Indian Academy	b	38.232	-84.6345
+Christ Church Episcopal	b	38.0485	-84.4962
+Church of the Advent, Episcopal	b	38.3915	-84.2994
+Claiborne W. Nuckols Farmstead	b	38.0999	-84.7457
+Clark Hardware Company Building	b	38.0495	-84.4988
+Cleveland House	b	38.0527	-84.7319
+Clinton Blankenbeker House	b	38.9964	-84.6311
+Clore House	b	38.9936	-84.8241
+Clore Plow Works, J.W. Whitlock and Company	b	38.9479	-84.8556
+Cloud House	b	38.0346	-84.5879
+Code House	b	38.8746	-84.6496
+Col. Abner Gaines House	b	38.8842	-84.6082
+Col. Edmund Pendleton House	b	38.0569	-84.2525
+Col. R. T. P. Allen House	b	38.1708	-84.8611
+Colored Soldiers Monument in Frankfort	o	38.205	-84.8382
+Colville Covered Bridge	t	38.3248	-84.2033
+Confederate Monument in Augusta	o	38.7693	-84.0122
+Confederate Monument in Cynthiana	o	38.3949	-84.2807
+Confederate Monument in Frankfort	o	38.1968	-84.8679
+Confederate Monument in Georgetown	o	38.1982	-84.5605
+Confederate Monument in Lawrenceburg	o	38.0352	-84.8956
+Confederate Monument in Versailles	o	38.0493	-84.7289
+Confederate Soldier Monument in Lexington	o	38.0598	-84.5092
+Cooper House	b	38.1516	-84.6629
+Cooper's Run Baptist Church	b	38.2537	-84.2734
+Corinthia	b	38.1728	-84.4137
+Courtney Mathews House	b	38.0481	-84.477
+Craig-Peak House	b	38.1919	-84.6093
+Cyrus McCrackin House and Quarters	b	38.1063	-84.7811
+D. W. Huey House	b	38.9779	-84.739
+David Gist House	b	38.0838	-84.1129
+DeLong Agricultural Implements Warehouse	b	38.0502	-84.5026
+Dinsmore House	b	38.3114	-84.0323
+Dolph Aluck Smokehouse	b	38.5924	-84.2054
+Douglass School	b	38.0701	-84.5062
+Dowling House	b	38.0329	-84.8943
+Dr. H. C. Herndon House	b	38.2179	-84.6092
+Dr. Henry Clay House	b	38.1384	-84.2312
+Dr. John E. Stevenson House	b	38.889	-84.7508
+Dr. John McGarvey House	b	38.0455	-84.5022
+Dr. Lucy Dupuy Montz House	b	38.7829	-84.9054
+Dr. M. J. Crouch House	b	38.9438	-84.6849
+Dr. Walter Warfield Building	b	38.0475	-84.4971
+Dr. William Addison Smith House	b	38.2034	-84.4816
+Drewsilla Steele House	b	38.0897	-84.5984
+Duncan Tavern	b	38.2131	-84.2505
+E. E. Hume Hall	b	38.2019	-84.8557
+E. E. Settle House	b	38.5408	-84.8358
+E. W. Taylor House	b	38.1271	-84.6844
+Eades Tavern	b	38.2123	-84.2516
+East Bend Church	b	38.9192	-84.8585
+Edge Hill Farm	b	38.1876	-84.5959
+Edgewood	b	38.0268	-84.3051
+Edgewood	b	38.0533	-84.7041
+Edward M. Blackburn House	b	38.1586	-84.7338
+Edwards House	b	38.8565	-84.6075
+Elias Rymill House	b	38.2685	-84.341
+Elijah Herndon House	b	38.9272	-84.2943
+Elkwood	b	38.163	-84.6821
+Elkwood	b	38.2265	-84.5965
+Elley Villa	b	38.0383	-84.4967
+Elmwood	b	38.226	-84.5141
+Elzey Hughes House	b	38.6798	-84.332
+Emery Row	b	38.9917	-84.5115
+Ephram Harrod House	b	38.1715	-84.1229
+Episcopal Burying Ground and Chapel	s	38.0472	-84.4891
+Erasmus Riggs House	b	38.2655	-84.0538
+Escondida	b	38.1183	-84.2459
+Evan Griffith's Grocery	b	38.7738	-84.0009
+F.W. Woolworth Building	b	38.0472	-84.5016
+Fairlawn	b	38.1153	-84.3928
+Fayette National Bank	b	38.0472	-84.4978
+Fayette National Bank Building	b	38.0473	-84.4979
+Fayette Safety Vault and Trust Company Building	b	38.048	-84.4981
+Featherston, Edmonson and Clark Houses	b	38.0404	-84.4984
+Fielding Bradford House	b	38.245	-84.5793
+First African Baptist Church	b	38.0431	-84.4587
+First African Baptist Church and Parsonage	b	38.2126	-84.5611
+First Presbyterian Church	b	38.0492	-84.4968
+Flick House	b	38.987	-84.8271
+Floral Hall	b	38.0409	-84.5174
+Flournoy-Nutter House	b	38.1811	-84.4789
+Ford House	b	38.5331	-84.8347
+Ford Stone House	b	38.7166	-84.7496
+Forest Retreat Farm and Tavern	b	38.3355	-84.0607
+Frankfort Cemetery and Chapel	t	38.1949	-84.8657
+Frankfort Greenhouses	b	38.1985	-84.8668
+Frankfort Storage Building, Armory	b	38.1967	-84.8586
+Frederich Kremer House	b	38.983	-84.3737
+Frederick Reed House	b	38.6751	-84.3288
+Frederick Shryack House	b	38.0622	-84.3341
+Fryer House	b	38.7937	-84.3525
+Garth School	b	38.2061	-84.5594
+Gen. John Payne House	b	38.2132	-84.5895
+Gen. Thomas Hart House	b	38.0029	-84.1535
+George F. Berry House	b	38.1881	-84.8827
+George F. Moore Place	b	38.1013	-84.6928
+George Headley House	b	38.0951	-84.6094
+George W. Grant House	b	38.0577	-84.4967
+George W. Jameson House	b	38.6782	-84.3337
+George, Vest House	b	38.8428	-84.6402
+Giddings Hall, Georgetown College	b	38.2071	-84.5547
+Giltner-Holt House	b	38.251	-84.8337
+Glen Oak	b	38.1084	-84.1365
+Glen Willis	b	38.2103	-84.8721
+Gooch House	b	38.1951	-84.8746
+Goshen Primitive Baptist Church	b	38.0189	-84.0709
+Gov. Charles S. Morehead House	b	38.1943	-84.8798
+Graves Tavern	b	38.0411	-84.6269
+Green Hill Cemetery	s	38.2044	-84.8384
+Green Hill Missionary Baptist Church	b	38.2034	-84.8359
+Griffith House	b	38.1596	-84.6285
+Gubser-Schuchter Farm	b	38.9837	-84.3629
+Haggin Farm	b	38.19	-84.7403
+Hal Price, Sr. Headley House	b	38.0429	-84.5623
+Halley Place	b	38.1455	-84.6177
+Hamilton School	b	38.9012	-84.7959
+Handy Farm	b	38.3967	-84.2852
+Harrison County Courthouse	b	38.3894	-84.2978
+Harvey A. Hicks House	b	38.9108	-84.662
+Haviland House	b	38.4245	-84.265
+Heartland	b	38.0589	-84.7576
+Helm Place	b	38.0028	-84.5885
+Henry C. Peak House	b	38.7816	-84.9013
+Henry Clay Law Office	b	38.0496	-84.4969
+Henry Colvin House	b	38.6145	-84.2593
+Henry P. Kinkead House	b	38.0496	-84.4886
+Henry Payne House	b	38.1156	-84.6168
+Henry Stevenson House	b	38.1535	-84.612
+Henry Watt House	b	38.0503	-84.5047
+Higgins Block	b	38.0472	-84.4976
+Highfield	b	38.5367	-84.8413
+Hogan Quarters	b	38.0217	-84.7215
+Holy Trinity Episcopal Church	b	38.2078	-84.5604
+Hopeful Lutheran Church	b	38.9996	-84.6591
+Hopewell Museum	b	38.2103	-84.2519
+Hopkins House	b	38.2053	-84.0683
+House at 206 Park Street	b	38.6792	-84.3331
+Hubbard Williams House	b	38.3627	-84.1838
+Hudson House	b	38.8875	-84.6319
+Hughes House	b	38.8941	-84.6452
+Humphries Estate Quarters	b	38.0019	-84.6684
+Hurricane Hall	b	38.136	-84.5363
+Immaculate Conception Catholic Church and Cemetery	b	38.8411	-84.2643
+Independent Order of Odd Fellows Hall	b	38.6373	-84.5608
+Innes House	b	38.1731	-84.4082
+J. R. Minor House	b	38.7734	-84.0094
+J.Q.A. Stephens House	b	38.9373	-84.8036
+Jackson Hall, Kentucky State University	b	38.2029	-84.8579
+Jacob Hunter House	s	38.5554	-84.9629
+Jacob Spears Distillery	b	38.268	-84.3083
+Jacob Spears House	b	38.2681	-84.3072
+James Briscoe Quarters	b	38.2522	-84.5607
+James Burnie Beck House	b	38.0431	-84.496
+James E. Pepper Distillery	b	38.056	-84.5187
+James Eales House	b	38.3157	-84.2768
+James Ellis Stone Tavern	b	38.3956	-84.0177
+James Gaines House	b	38.1543	-84.566
+James Garrard House	b	38.2548	-84.2631
+James Johnson Quarters	b	38.2133	-84.6139
+James Kiser House	b	38.4824	-84.2355
+James Lemon Houses	b	38.0465	-84.5015
+James McConnell House	b	38.0575	-84.5244
+James Rogers House	b	38.9853	-84.8251
+James Weldon House	b	38.7738	-84.0007
+James William Kite Store	b	38.9722	-84.7898
+Joel DuPuy House	b	38.0147	-84.7969
+Joel Fraizer House	b	38.4185	-84.272
+John Andrew Miller House	b	38.2225	-84.4994
+John Bell House	b	38.0831	-84.5299
+John Burrier House	b	38.013	-84.6204
+John C. Breckinridge Memorial	o	38.0482	-84.4986
+John Clark House	b	38.0133	-84.4932
+John Clifton Mayhugh House	b	38.8709	-84.6138
+John Clifton and Ann Catherine Mayhugh House	b	38.872	-84.6132
+John G. Tomlin House	b	38.8704	-84.6139
+John Graham House	b	38.1389	-84.6738
+John Henry Thompson House	b	38.349	-84.1456
+John Hinkson House	b	38.3416	-84.3111
+John Hunt Morgan Memorial	o	38.0477	-84.4985
+John Lair House	b	38.3402	-84.2915
+John M. Garth House	b	38.1777	-84.5043
+John McCauley House	b	38.0411	-84.5003
+John McKee House	b	38.3476	-84.2676
+John Stevens House	b	38.9095	-84.3389
+John Suggett House	b	38.2033	-84.6192
+John Tucker House	b	38.2749	-84.3266
+John W. Bradley House	b	38.1923	-84.5977
+John Williams House	b	38.3698	-84.2542
+Johnson, George W., Slave Quarters and Smokehouse	b	38.1736	-84.6122
+Johnson-Pence House	b	38.2233	-84.6251
+Johnston's Inn	b	38.2205	-84.3507
+Johnston-Jacobs House	b	38.2118	-84.5582
+Jonas Clore House	b	38.986	-84.8264
+Jonas Clore Log House	b	38.9648	-84.8009
+Joseph Fields Burgess House	b	38.4326	-84.5665
+Joseph Hale Rogers House	b	38.0772	-84.4147
+Joseph Kennedy House	b	38.2719	-84.2366
+Joseph L. Stephens House	b	38.3098	-84.2414
+Joseph Patterson Quarters	b	38.15	-84.6388
+Joseph Shawhan House	b	38.3153	-84.3118
+Joshua Brown House	b	38.0119	-84.4958
+Julius Blackburn House	b	38.2303	-84.7241
+Kellum House	b	38.6799	-84.3363
+Kentucky Governor's Mansion	b	38.1874	-84.8737
+Kentucky State Arsenal	b	38.1977	-84.8727
+Kentucky State Capitol	b	38.1867	-84.8758
+Kimbrough-Hehr House	b	38.3276	-84.3633
+Kinkead House	b	38.0489	-84.4891
+Kiser Station	b	38.2765	-84.2785
+L. 0. Cox House	b	38.5395	-84.8367
+L. C. Norman House	b	38.9463	-84.68
+Laban Shipp House	b	38.2828	-84.2545
+Leatherer-Lemon House	b	38.1823	-84.4939
+Leavy Tobacco Barn	b	38.1679	-84.6581
+Lee's Tavern	b	38.1233	-84.7
+Leick House	b	38.9952	-84.3608
+Lemon Hill	b	38.0547	-84.3436
+Leonidas Johnson House	b	38.2458	-84.6597
+Leslie T. Applegate House	b	38.676	-84.3329
+Levi Prewitt House	b	38.1505	-84.5816
+Lewis Manor	b	38.0769	-84.552
+Lewis Nuckols House	b	38.1319	-84.6236
+Lewis Payne House	b	38.1246	-84.6648
+Lewis, Jr. Ramsey House	b	38.0882	-84.5932
+Lexington Cemetery and Henry Clay Monument	s	38.0644	-84.5091
+Lexington City National Bank Building	b	38.0479	-84.4985
+Lexington Dry Goods Company Building	b	38.0438	-84.4938
+Lexington Extension of the Louisville Southern Railroad	t	38.0387	-84.82
+Lexington Herald Building	b	38.0455	-84.4942
+Lexington Hospitality Motor Inn	b	38.0785	-84.4543
+Lexington National Cemetery	s	38.058	-84.511
+Lexington-Fayette County Government Building Block	b	38.0447	-84.4953
+Liggett and Meyers Harpring Tobacco Storage Warehouse	b	38.0581	-84.5208
+Liggett and Myers Tobacco Re-handling Facility	b	38.0424	-84.5063
+Lindsay, James-Trotter, William, House	b	38.1376	-84.6285
+Longview	b	38.2197	-84.6512
+Loudoun Hall	b	38.0962	-84.2201
+Loudoun House	b	38.0554	-84.4761
+Lucas Broadhead House	b	38.0952	-84.7225
+Luigart Malt House	b	38.0517	-84.4824
+M. Miller House	b	38.8905	-84.7655
+Mansfield	b	38.0202	-84.4683
+Margaret Hall	b	38.0572	-84.7318
+Marquis Calmes Tomb	t	38.0591	-84.6743
+Martyrs Monument in Midway	o	38.1481	-84.6943
+Mary Todd Lincoln House	b	38.0515	-84.5027
+Mason Brown House	b	38.4312	-84.9412
+Matthew Flournoy House	b	38.1963	-84.4904
+Matthew Henry House	b	38.2053	-84.4819
+Matthew Kennedy House	b	38.0484	-84.4937
+Matthias Kremer House	b	38.993	-84.3626
+Maxwell Place	b	38.0364	-84.5029
+McAdams and Morford Building	b	38.0474	-84.4984
+McBrayer-Clark House	b	38.0682	-84.9052
+McBride House	b	38.6762	-84.3308
+McCracken-Wilgus House	b	38.0452	-84.4861
+McCrackin Distillery and Mill	b	38.092	-84.788
+McFarland House	b	38.2046	-84.5501
+McKay House	b	38.5324	-84.7096
+McKee-Vimont Row Houses	b	38.2991	-84.1501
+McLeod Spring House	b	38.1409	-84.3299
+Mentelle House	b	38.0315	-84.4786
+Merit-Tandy Farmstead	b	38.8683	-84.7932
+Merritt Williams House	b	38.1631	-84.6422
+Metcalfe, Stephens House	b	38.9451	-84.5434
+Miller Brothers Building	b	38.049	-84.4994
+Miller's House at Ruddels Mills	b	38.3058	-84.2383
+Millville General Store	b	38.1332	-84.8231
+Mitchell Baker Smith Company Building	b	38.0472	-84.4972
+Monsieur Giron's Confectionary	b	38.0486	-84.4986
+Monterey Grade School	b	38.4313	-84.8714
+Monticello	b	38.3832	-84.2934
+Moore-Redd-Frazer House	b	38.08	-84.5131
+Mordecai Chalfant House	b	38.7667	-84.084
+Morris Lassing House	b	38.9278	-84.6769
+Moss Side	b	38.0198	-84.7703
+Nelson and Clifton Rodes Smith House	b	38.2474	-84.4508
+New Richmond Water Works and Electric Station	b	38.9451	-84.2775
+Nicholas Kremer House	b	38.9892	-84.3546
+Nicholas S. and Gertrude E. Blau House	b	38.8662	-84.6135
+Northside Historic Residential District	b	38.0568	-84.494
+Nugent's Crossroad Historic District	b	38.1241	-84.699
+Odd Fellows Temple	b	38.0468	-84.4978
+Old Cedar Baptist Church	b	38.397	-84.8485
+Old Governor's Mansion	b	38.1996	-84.8739
+Old Stone Tavern	b	38.1878	-84.8004
+Old U.S. Courthouse and Post Office	b	38.1975	-84.8785
+Opera House and Yates Bookshop Building	b	38.0502	-84.4988
+Orlando Brown House	b	38.199	-84.8818
+Ort-Heeb Farm	b	38.9802	-84.367
+Osburn House	b	38.2647	-84.5671
+Owen County Courthouse and Jail	b	38.5363	-84.8375
+Oxford Historic District	b	38.2695	-84.5007
+Paris Cemetery Gatehouse	b	38.202	-84.2627
+Paris Railroad Depot	b	38.2066	-84.2507
+Payne-Desha House	b	38.2127	-84.5633
+Pendleton House	b	38.679	-84.3339
+Penn-Marshall Stone House	b	38.2578	-84.8952
+Peoples Federal Savings and Loan Association	b	38.047	-84.5032
+Peter Gregory House	b	38.9017	-84.8036
+Piatt's Landing	b	38.9015	-84.8591
+Pinkerton Hall	b	38.1462	-84.6788
+Pisgah Presbyterian Church	b	38.0541	-84.6546
+Pleasant Lawn	b	38.0862	-84.7079
+Point Breeze	b	38.1854	-84.8781
+Pope Villa	b	38.0395	-84.4958
+Poplar Grove	b	38.0283	-84.5742
+Poplar Hill	b	38.3832	-84.2754
+Pugh Price House	b	38.028	-84.4431
+Rabbit Hash General Store	b	38.9424	-84.846
+Randall Building Bogaert's Jewelry Store	b	38.0472	-84.4972
+Ransom House	b	38.8078	-84.6474
+Ready-Twyman House	b	38.0552	-84.7292
+Redmond House	b	38.0254	-84.0616
+Reitman House	b	38.9955	-84.3751
+Reitman's St.Joseph House	b	38.9954	-84.3633
+Rev. Jesse R. Zeigler House	b	38.1905	-84.8763
+Rhodin Coppage Spring House	b	38.2456	-84.5603
+Richard Branham House	b	38.2297	-84.6579
+Richard Cole Homestead	b	38.1662	-84.7089
+Ridgely House	b	38.0494	-84.4959
+Robert Chamber House	b	38.8894	-84.609
+Robert Russel House	b	38.1487	-84.4284
+Robert Sanders House	b	38.1698	-84.5579
+Robert Scobee House	b	38.0547	-84.0911
+Robert Todd Summer Home	b	38.1806	-84.7869
+Robertson County Courthouse	b	38.5319	-84.0363
+Robertson Place	b	38.0773	-84.8082
+Rock Spring Warehouse	b	38.7696	-84.093
+Rose Hill	b	38.0523	-84.4895
+Ross-Gowdy House	b	38.9492	-84.2817
+Royal Spring Park	s	38.2103	-84.5591
+Rudolph Mauck House	b	38.3115	-84.2578
+Russell School	b	38.0541	-84.4895
+Sacred Home	b	38.1886	-84.3409
+Salt House	b	38.9197	-84.1397
+Samuel Hind House	b	38.8551	-84.6342
+Samuel McMillan House	b	38.3371	-84.3609
+Samuel Wallace House	b	38.1199	-84.6879
+Sandusky House	b	38.2834	-84.1217
+Sayre Female Institute	b	38.0481	-84.4941
+Scearce House	b	38.093	-84.7749
+Schafer House	b	38.7989	-84.1751
+Scotland	b	38.1719	-84.8042
+Scott County Courthouse	b	38.2101	-84.5595
+Scott County Jail Complex	b	38.2081	-84.5624
+Seaman Sisters' House	b	38.6796	-84.3356
+Second Battle of Cynthiana Battlefield	s	38.4094	-84.3104
+Second Presbyterian Church	b	38.0398	-84.4906
+Shady Side	b	38.0909	-84.4292
+Sheehan House	b	38.6786	-84.3315
+Sherman Tavern	b	38.7257	-84.5981
+Showalter House	b	38.2136	-84.5571
+Shropshire House	b	38.21	-84.5554
+Smith House	b	38.3554	-84.2797
+Snow Hill	b	38.2055	-84.0559
+Southeast Greyhound Line Building	b	38.0577	-84.4815
+Southern Railway Passenger Depot	b	38.043	-84.5103
+Southgate House	b	38.6801	-84.3318
+Spring Hill Farm	b	38.0585	-84.5319
+Springhill	b	38.0083	-84.2864
+Spur Gasoline Station	b	38.3875	-84.2961
+St. Francis Mission at White Sulphur	b	38.2079	-84.6971
+St. Joseph's Catholic Church and Cemetery	b	38.9941	-84.3615
+Stanley F. Tebbs House	b	38.0006	-84.2843
+Stipp House	b	38.0615	-84.2492
+Stone Barn on Brushy Creek	b	38.3308	-84.0676
+Stone House at Fisher's Mill	b	38.1726	-84.7043
+Stone House of Indian Creek	b	38.4185	-84.272
+Stone House on Beale's Run	b	38.184	-84.742
+Stone House on Clifton Pike	b	38.0698	-84.7859
+Stone House on Steele's Grant	b	38.0716	-84.8162
+Stone-Grant House	b	38.2068	-84.5439
+Stoney Castle	b	38.5183	-84.4024
+Stony Point	b	38.0262	-84.6195
+Strauder Goff House	b	38.0468	-84.1982
+Sugar Grove	b	38.2423	-84.3358
+Swigert-Taylor House	b	38.1991	-84.8763
+Switzer Covered Bridge	t	38.254	-84.7522
+T. B. Ripy House	b	38.0327	-84.8956
+T. D. Basye House	b	38.1268	-84.5271
+Taylor Knight Hockensmith House	b	38.2694	-84.8133
+The Grange	b	38.2545	-84.1965
+The Ladies' Confederate Memorial	o	38.0596	-84.5088
+Thomas A. Dorsey Farmhouse	b	38.3104	-84.0227
+Thomas B. Watkins House	b	38.0385	-84.5148
+Thomas Edwards House and Quarters	b	38.0839	-84.7789
+Thomas H. Hanks House	b	38.0394	-84.8864
+Thomas Huey Farm	b	38.929	-84.722
+Thomas January House	b	38.0524	-84.4986
+Thomas Kennedy House	b	38.1685	-84.2305
+Thomas Kennedy House	b	38.312	-84.0196
+Thomas Metcalf House	b	38.4994	-84.0934
+Thomas Rodgers House	b	38.1943	-84.1793
+Thomas Zane Roberts House and Workshop	b	38.9955	-84.7891
+Thomsons Mill Warehouse	b	38.2184	-84.5747
+Trotter's Warehouse	b	38.0476	-84.4993
+Uebel House	b	38.9928	-84.3855
+United States Post Office and Court House	b	38.047	-84.4922
+Van Meter Distillery	b	38.0378	-84.2142
+Verona High School	b	38.8193	-84.6575
+Victory Heights Elementary School	b	38.0015	-84.194
+Vinewood	b	38.0353	-84.1263
+Virginia Corey Goodridge House	b	38.1013	-84.6557
+Vivion Upshaw Brooking House	b	38.2211	-84.6387
+W. Pruett House	b	38.0112	-84.0456
+W.B. Spring House	b	38.112	-84.6943
+Wade Farmstead	b	38.1071	-84.0853
+Walcott Covered Bridge	t	38.7335	-84.1005
+Walker Buckner House	b	38.1997	-84.1324
+Wallace House	b	38.8596	-84.6101
+Wallace, Alford Farmstead	b	38.1284	-84.6559
+Walter House	b	38.9975	-84.3264
+Ward Hall	b	38.2065	-84.5891
+Watson Store	b	38.679	-84.3338
+Weehawken	b	38.1957	-84.8221
+Welcome Hall	b	38.0745	-84.7958
+Wells-Keith House	b	38.7736	-84.0012
+Wesley Roberts House	b	38.3913	-84.2975
+Widow McDowell House	b	38.22	-84.187
+Will Morton Tavern Stand	b	38.0457	-84.4983
+William Campbell House	b	38.2621	-84.6653
+William Clinkenbeard House	b	38.0467	-84.1781
+William Conant House	b	38.0784	-84.6069
+William David House	b	38.3186	-84.2655
+William Linsey House	b	38.5341	-84.713
+William Lytle Todd House	b	38.0222	-84.5946
+William Mathers House	b	38.3122	-84.0432
+William McConnell House	b	38.0575	-84.5244
+William Milburn Glore House	b	38.8989	-84.7355
+William Morton House	b	38.0523	-84.4873
+William Poindexter House	b	38.0459	-84.5025
+William T. Lafferty House	b	38.3875	-84.2815
+William Winter Stone House	b	38.8908	-84.0925
+Williamson Price House	b	38.0207	-84.4359
+Wolf Wile Department Store Building	b	38.0437	-84.4943
+Woodlawn	b	38.2448	-84.2563
+Wright-Evans House	b	38.0994	-84.1375
+Young, Charles, Park and Community Center	b	38.0431	-84.4847

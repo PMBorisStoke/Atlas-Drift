@@ -1,0 +1,849 @@
+Bennington Battlefield	S	42.9355	-73.3079
+Chesterwood	D	42.284	-73.3548
+Clermont	B	42.0825	-73.9185
+Crane and Company Old Stone Mill Rag Room	B	42.4691	-73.1787
+Davis-Ferris Organ	O	42.9368	-73.7939
+Dr. Oliver Bronson House and Estate	B	42.2432	-73.7855
+Fort Crailo	B	42.6346	-73.7494
+Fort Orange Archeological Site	S	42.6449	-73.7499
+Gardner Earl Memorial Chapel and Crematorium	B	42.7557	-73.6713
+General Electric Research Laboratory	B	42.8205	-73.9113
+Hancock Shaker Village Trustees House	B	42.4355	-73.3358
+Harmony Mill Historic District	D	42.7861	-73.7088
+Harmony Mill No. 3	B	42.7817	-73.7049
+Herman Melville House	B	42.4174	-73.2512
+Irving Langmuir House	B	42.8152	-73.9195
+Jacob's Pillow Dance Festival	D	42.2624	-73.1166
+James Hall Office	B	42.646	-73.7688
+Kate Mullany House	B	42.7401	-73.6812
+Luycas Van Alen House	B	42.382	-73.6962
+Martin Van Buren National Historic Site	B	42.3703	-73.7036
+Mission House	B	42.2834	-73.3159
+Naumkeag	D	42.2881	-73.3189
+New York State Capitol	B	42.6526	-73.7574
+Nott Memorial Hall	B	42.8173	-73.9299
+Olana	B	42.2142	-73.8271
+Philip Schuyler Mansion	B	42.6414	-73.7594
+Pieter Bronck House	B	42.3457	-73.8461
+Robert Frost Farm	B	42.9423	-73.1954
+Shaker North Family Barn	B	42.4519	-73.3823
+St. Peter's Church	B	42.651	-73.754
+Steepletop	B	42.3218	-73.4465
+The Mount	B	42.3318	-73.2815
+Thomas Cole House	B	42.2257	-73.861
+Troy Savings Bank and Music Hall	B	42.7305	-73.6914
+USS Slater (Destroyer Escort)	T	42.6425	-73.7497
+W. & L. E. Gurley Building	B	42.7325	-73.6871
+Watervliet Arsenal	D	42.7187	-73.709
+William E.B. Du Bois Boyhood Homesite	S	42.1781	-73.3941
+Albany Avenue Historic District	d	42.5174	-73.6154
+Albany Rural Cemetery	d	42.7071	-73.7345
+Alcove Historic District	d	42.4697	-73.9264
+Ancram Hamlet Historic District	d	42.0528	-73.6364
+Ancramdale Historic District	d	42.0178	-73.5915
+Arbor Hill Historic District, Ten Broeck Triangle	d	42.6576	-73.7513
+Arbor Hill Historic District, Ten Broeck Triangle	d	42.6583	-73.7526
+Asbury Historic District	d	42.1415	-73.9563
+Athens Lower Village Historic District	d	42.2608	-73.8127
+Auclair, Button Farmstead	d	42.8207	-73.5707
+Austerlitz Historic District	d	42.3089	-73.4729
+Bacon Westover Potts Farm	d	42.1494	-73.4154
+Becket Center Historic District	d	42.2841	-73.068
+Bennington College Historic District	d	42.9198	-73.2372
+Bennington Fish Hatchery	d	42.8571	-73.1664
+Bigelow-Finch-Fowler Farm	d	42.4844	-73.4697
+Blackinton Historic District	d	42.7044	-73.1631
+Brick Row Historic District	d	42.2776	-73.7983
+Broadway, Livingston Avenue Historic District	d	42.6598	-73.7372
+Brownell Cannon Herrington Farmstead	d	42.8826	-73.5016
+Buildings at 744, 746, 748, 750 Broadway	d	42.6564	-73.7485
+Canaan Village Historic District	d	42.0292	-73.3301
+Carrigan Lane Historic District	d	42.8831	-73.1883
+Center Shaftsbury Historic District	d	42.9869	-73.2132
+Center Square/Hudson-Park Historic District	d	42.653	-73.7659
+Central Lansingburgh Historic District	d	42.775	-73.6759
+Central Troy Historic District	d	42.7289	-73.6917
+Central Troy Historic District	d	42.7294	-73.6911
+Charles H. Coons Farm	d	42.1041	-73.8747
+Charlton Historic District	d	42.9345	-73.9633
+Cheshire Town Hall Complex	d	42.5619	-73.1627
+Church Hill Historic District	d	42.8265	-73.7273
+Church Street Historic District	d	42.6972	-73.1072
+Church Street Historic District	d	42.5155	-73.6074
+Church Street, Caddy Hill Historic District	d	42.6972	-73.1066
+Clermont Civic Historic District	d	42.0874	-73.8257
+Clermont Estates Historic District	d	42.1063	-73.9144
+Clinton Avenue Historic District	d	42.6616	-73.7602
+Coeymans Landing Historic District	d	42.4721	-73.7941
+Copake Iron Works Historic District	d	42.1208	-73.5163
+Corliss Park Historic District	d	42.7885	-73.6646
+Cornell Brownell Gibbs Farmstead	d	42.8832	-73.4369
+Cornell, Manchester Farmstead	d	42.8759	-73.4326
+Cranesville Historic District	d	42.4715	-73.1812
+De Meyer-Burhans-Felten Farm	d	42.0047	-73.9953
+Downtown Albany Historic District	d	42.65	-73.7525
+Downtown Bennington Historic District	d	42.8791	-73.1972
+Downtown Bennington Historic District	d	42.8792	-73.1961
+Downtown Cohoes Historic District	d	42.7738	-73.7007
+Dr. Oliver Bronson House and Stables	d	42.2432	-73.7853
+East Lawn Cemetery and Sherman Burbank Memorial Chapel	d	42.7077	-73.1955
+East Side Historic District	d	42.2204	-73.862
+Eaton, Crane & Pike Company Factory	d	42.4466	-73.26
+Elm-Maple-South Streets Historic District	d	42.2796	-73.312
+Enlarged Erie Canal Historic District (Discontiguous)	d	42.7835	-73.7076
+Farnams Village Historic District	d	42.546	-73.1932
+Fifth Avenue, Fulton Street Historic District	d	42.7334	-73.6826
+Five Corners Historic District	d	42.6601	-73.242
+Freeman's Grove Historic District	d	42.7039	-73.1092
+Freight Yard Historic District	d	42.6885	-73.1145
+Frelinghuysen Morris House and Studio	d	42.3527	-73.3004
+Front Street-Parade Hill-Lower Warren Street Historic District	d	42.2559	-73.7945
+Furnace Grove Historic District	d	42.8857	-73.1573
+Gallatin Reformed Church & Cemetery	d	42.0203	-73.7029
+General Electric Realty Plot	d	42.8173	-73.9203
+Glendale Power House	d	42.2811	-73.3531
+Gooding Farm	d	42.9358	-73.3596
+Grand Street Historic District	d	42.7332	-73.6866
+Griswold Heights Historic District	d	42.7117	-73.6757
+Halford, Hayner Farmstead	d	42.8079	-73.59
+Hillsdale Hamlet Historic District	d	42.1829	-73.5213
+Holden, Leonard Workers Housing Historic District	d	42.8826	-73.2026
+Hoosick Falls Historic District	d	42.9015	-73.3509
+Houses at 37-47 North Fifth St.	d	42.2507	-73.7853
+Jacob's Pillow Dance Festival	d	42.2633	-73.1171
+Joachim Staats House and Gerrit Staats Ruin	d	42.5712	-73.7493
+John S. Williams House and Farm	d	42.4409	-73.5818
+Kinderhook Village District	d	42.3937	-73.6978
+Knox Street Historic District	d	42.6551	-73.7705
+Lafayette Park Historic	d	42.6536	-73.7569
+Lee Lower Main Street Historic District	d	42.3053	-73.2489
+Lenox Village Historic District	d	42.3602	-73.2821
+Loudon Road Historic District	d	42.7016	-73.7545
+Lower Historic District	d	42.3404	-73.1157
+Main Street Historic District	d	42.2835	-73.317
+Main-Partition Streets Historic District	d	42.0773	-73.9526
+Mansion Historic District	d	42.6456	-73.758
+Marsh-Link-Pollock Farm	d	42.7387	-73.5516
+Martin Van Buren National Historic Site	d	42.3688	-73.7081
+Matton Shipyard	d	42.781	-73.6801
+McKownville-Country Club Highlands Historic District	d	42.6817	-73.8347
+Mechanicville Hydroelectric Plant	d	42.879	-73.6795
+Menand Park Historic District	d	42.6941	-73.7238
+Middlefield Center Historic District	d	42.3511	-73.0169
+Middlefield-Becket Stone Arch Railroad Bridge District	d	42.31	-73.0198
+Mill River Historic District	d	42.1155	-73.2679
+Mill Village Historic District	d	42.7167	-73.1896
+Monument Square, Eagle Street Historic District	d	42.6992	-73.1098
+Monument Square, Eagle Street Historic District	d	42.6989	-73.1094
+Mount Greylock Summit Historic District	d	42.6375	-73.1677
+Muitzes Kill Historic District	d	42.4781	-73.7247
+Myers Adams Bryan Farmstead	d	42.8949	-73.5588
+New Baltimore Hamlet Historic District	d	42.4471	-73.7876
+New Boston Village Historic District	d	42.0925	-73.0798
+New Concord Historic District	d	42.3974	-73.525
+New Marlborough Village	d	42.1221	-73.2312
+Newton-Taber-Martin Farm	d	42.5824	-73.5805
+Normal School Historic District	d	42.6912	-73.1021
+Normanskill Farm	d	42.6374	-73.7996
+North Becket Village Historic District	d	42.3325	-73.0823
+North Bennington Historic District	d	42.9309	-73.2414
+North Egremont Historic District	d	42.2007	-73.441
+Northern River Street Historic District	d	42.736	-73.6876
+Northside Historic District	d	42.7861	-73.6913
+Old Bennington Historic District	d	42.8854	-73.2119
+Old Curtisville Historic District	d	42.3153	-73.3332
+Olmstead Street Historic District	d	42.7751	-73.7029
+Onesquethaw Valley Historic District	d	42.5621	-73.9037
+Otis Center Historic District	d	42.1938	-73.0926
+Park Square Historic District	d	42.4477	-73.2536
+Pastures Historic District	d	42.6442	-73.7538
+Peebles (Peobles) Island	d	42.7825	-73.6846
+Peter Houghtaling Farm and Lime Kiln	d	42.3951	-73.8541
+Pettibone Farm	d	42.5338	-73.2
+Phelps Farms Historic District	d	42.0169	-73.1138
+Philmont Historic District	d	42.2472	-73.6464
+Rapp Road Community Historic District	d	42.6968	-73.8524
+Reed Street Historic District	d	42.3518	-73.796
+Rev. Adonijah Bidwell House	d	42.2081	-73.2184
+Richmond Furnace Historical and Archeological District	d	42.3577	-73.3744
+Riders Mills Historic District	d	42.48	-73.56
+River Street Historic District	d	42.7307	-73.6947
+Rossman, Prospect Avenue Historic District	d	42.2445	-73.7789
+Roulier Heights Historic District	d	42.7741	-73.7062
+Rowland Coletti Agan Farmstead	d	42.8132	-73.5614
+Schodack Landing Historic District	d	42.4858	-73.7688
+Scott, R. and W., Ice Company Powerhouse and Ice House Site	d	42.3578	-73.7891
+Second Street Historic District	d	42.7315	-73.694
+Shadow Brook Farm Historic District	d	42.3452	-73.3271
+Sheffield Center Historic District	d	42.1072	-73.3523
+Sheffield Plain Historic District	d	42.1203	-73.3556
+Slingerlands Historic District	d	42.6317	-73.863
+Snyder Cartin Overacker Farmstead	d	42.8357	-73.5564
+South Egremont Village Historic District	d	42.1593	-73.4108
+South End-Groesbeckville Historic District	d	42.6403	-73.7601
+South Lee Historic District	d	42.2767	-73.2812
+Spencertown Historic District	d	42.3267	-73.5479
+St Casimir's Church Complex	d	42.6607	-73.7638
+St. Mary's Catholic Church Complex	d	42.8113	-73.9283
+Steamboat Square Historic District	d	42.6399	-73.7547
+Stockade Historic District	d	42.8159	-73.9506
+Stockade Historic District	d	42.8192	-73.9451
+Stuyvesant Falls Mill District	d	42.3575	-73.7334
+Summer Street Historic District	d	42.6195	-73.1165
+Sweet-Sherman Homestead	d	42.1201	-73.561
+Taconic State Parkway	d	42.0139	-73.6499
+Taconic and West Avenues Historic District	d	42.1927	-73.3692
+The Orchards	d	42.8699	-73.2194
+Trinity Church Lansingburgh	d	42.7745	-73.6751
+Tyringham Shaker Settlement Historic District	d	42.2462	-73.2239
+Union Street Historic District	d	42.8139	-73.9315
+Upper Historic District	d	42.3657	-73.1429
+Upper North Street Commercial District	d	42.4539	-73.252
+Valley Falls Historic District	d	42.9029	-73.5624
+Ventfort Hall	d	42.3525	-73.28
+Vischer Ferry Historic District	d	42.7951	-73.8089
+Vischer Ferry Historic District	d	42.7973	-73.8216
+Washington Avenue Corridor Historic District	d	42.6591	-73.7675
+Washington Park Historic District	d	42.7243	-73.6928
+Washington Park Historic District	d	42.6583	-73.7725
+Waterford Village Historic District	d	42.7916	-73.678
+Watervliet Shaker Historic District	d	42.7415	-73.8181
+Watervliet Shaker Historic District	d	42.7418	-73.8158
+Wheeler Family Farmstead	d	42.178	-73.3621
+White Creek Historic District	d	42.9726	-73.2895
+Wild's Mill Complex	d	42.4131	-73.6807
+Wiley Thomas Abbott Farmstead	d	42.8736	-73.5008
+William Barnet & Son Shoddy Mill	d	42.659	-73.7328
+Williamstown Rail Yard and Station Historic District	d	42.7199	-73.1901
+A. Mendelson and Son Company Building	b	42.6378	-73.7539
+A.H. Rice Silk Mill	b	42.4565	-73.2425
+Abraham Best House	b	42.8142	-73.8252
+Abraham Glen House	b	42.8242	-73.9594
+Abraham Houghtaling House	b	42.4746	-73.7985
+Abrams Building	b	42.6482	-73.7538
+Aiken House	b	42.6356	-73.7489
+Albany Academy	b	42.6531	-73.7549
+Albany City Hall	b	42.6518	-73.7546
+Albany Felt Company Complex	b	42.6793	-73.7334
+Albany Institute of History and Art	b	42.6557	-73.7602
+Albany Perforated Wrapping Paper Co.	b	42.6638	-73.7384
+Albany Union Station	b	42.6514	-73.7495
+Albany VA Main Hospital Building	b	42.6513	-73.7732
+Albert R. Fox House	b	42.6345	-73.5378
+Albert Slingerlands House	b	42.6287	-73.8576
+Albertus Van Loon House	b	42.2675	-73.805
+Alexander Willis House	b	42.4746	-73.7963
+Alexandra Apartment Hotel	b	42.8155	-73.9491
+Alfred H. Renshaw House	b	42.7241	-73.7502
+Allen Hotel	b	42.4488	-73.252
+Anthony House	b	42.6155	-73.1023
+Apple Tavern	b	42.7103	-73.9741
+Arah Phelps Inn	b	42.0176	-73.1145
+Ariaanje Coeymans House	b	42.4767	-73.7914
+Armory Block	b	42.6223	-73.12
+Armstrong House	b	42.7073	-73.1126
+Arnold Print Works	b	42.7017	-73.1165
+Augusta Savage House and Studio	b	42.1125	-73.9763
+Bacon, Stickney House	b	42.7066	-73.7546
+Baker, Merrill House	b	42.9912	-73.5513
+Bartlett House	b	42.3292	-73.6179
+Baum, Wallis Farmstead	b	42.893	-73.5031
+Beattie Machine Works	b	42.7706	-73.7122
+Beaver Mill	b	42.7034	-73.0982
+Beckley Furnace	t	42.011	-73.2922
+Benjamin DuBois Stone House, Captain Martin Stone House	b	42.2205	-73.8695
+Benjamin Osborn House	b	42.118	-73.4688
+Benjamin Ten Broeck House	b	42.4287	-73.9493
+Bennett Hill Farm	b	42.5715	-73.9548
+Bennington Battle Monument	t	42.889	-73.2162
+Bennington Falls Covered Bridge	t	42.9128	-73.2337
+Bennington High School	b	42.8802	-73.1897
+Bennington Post Office	b	42.8757	-73.1969
+Bennington Railroad Station	b	42.8818	-73.199
+Berkshie Mill No. 1	b	42.625	-73.1185
+Berkshire Life Insurance Company Building	b	42.449	-73.2546
+Bethlehem Grange No. 137	b	42.5484	-73.8101
+Bethlehem House	b	42.5441	-73.7662
+Beverwyck Manor	b	42.6634	-73.7224
+Bishop Family Lustron House	b	42.8889	-73.9139
+Blink Bonnie	b	42.5683	-73.7021
+Blinn, Pulver Farmhouse	b	42.3492	-73.6033
+Boardman and Gray Piano Company	b	42.6605	-73.7449
+Boston Finishing Works	b	42.7064	-73.2001
+Bouwerie	b	42.0906	-73.8144
+Braman Camp	b	42.0147	-73.1547
+Brandywine Avenue School	b	42.8024	-73.9242
+Breese, Reynolds House	b	42.8582	-73.3252
+Brigadier General David McCarty Stone Cottage	b	42.4745	-73.7922
+Bronck Farm 13-Sided Barn	b	42.3462	-73.8447
+Bronk, Silvester House	b	42.3592	-73.8137
+Bryan's Store	b	42.7057	-73.7542
+Building at 44 Central Avenue	b	42.6603	-73.765
+Burden Ironworks Office Building	b	42.7098	-73.699
+Burroughs-Foland Farm	b	42.1187	-73.8135
+Buskirk Covered Bridge	t	42.9583	-73.433
+C. Van Der Zee House	b	42.4702	-73.8788
+CATAWISSA (tugboat)	t	42.7993	-73.6889
+Calvary Episcopal Church	b	42.91	-73.8916
+Calvary Methodist Episcopal Church	b	42.6668	-73.7915
+Cannon Building	b	42.7314	-73.6918
+Capt. John Brewer House	b	42.178	-73.2078
+Captain Joseph Allen House	b	42.2334	-73.8808
+Casparus F. Pruyn House	b	42.7321	-73.7783
+Cathedral of All Saints	b	42.6546	-73.7577
+Cathedral of the Immaculate Conception	b	42.6477	-73.7599
+Catholic Central High School	b	42.7741	-73.6708
+Central Fire Station	b	42.8133	-73.946
+Chapel House	b	42.6819	-73.8305
+Chapel and Cultural Center	b	42.7337	-73.672
+Charles Browne House	b	42.6788	-73.0973
+Charles Parker House	b	42.7425	-73.9887
+Charles Whittlesey Power House	b	42.4292	-73.2561
+Chatham Street Row	b	42.515	-73.6108
+Cherry Hill	b	42.6348	-73.7635
+Church of Our Saviour	b	42.4743	-73.3802
+Church of St. John in the Wilderness	b	42.1208	-73.5186
+Church of St. John the Evangelist	b	42.3084	-73.7471
+Church of the Holy Cross	b	42.7325	-73.6832
+Church of the Holy Innocents	b	42.6586	-73.7485
+Church on the Hill	b	42.364	-73.2835
+Citizens Hall	b	42.3162	-73.3307
+Clark Witbeck Co. Warehouse	b	42.814	-73.9424
+Clark, Eames House	b	42.3434	-73.0749
+Clarkson Chapel	b	42.0937	-73.8962
+Clarksville Elementary School	b	42.5788	-73.9544
+Claverack Free Library	b	42.2229	-73.7355
+Clermont Academy	b	42.0868	-73.8256
+Clifton Park Center Baptist Church and Cemetery	b	42.859	-73.8314
+Clifton Park Hotel	b	42.8658	-73.7704
+Clinton African Methodist Episcopal Zion Church	b	42.1965	-73.3628
+Cluett, Peabody & Co. Factory and Power Boiler House Complex	b	42.7376	-73.6811
+Coeymans School	b	42.4728	-73.7981
+Coeymans, Bronck Stone House	b	42.4665	-73.7913
+Col. Benjamin Simond House	b	42.7298	-73.2052
+Col. John Ashley House	b	42.0594	-73.3559
+Col. John Ashley House	s	42.0584	-73.3529
+Colonial Theatre	b	42.4483	-73.2532
+Columbia Turnpike East Tollhouse	b	42.1847	-73.4903
+Columbia Turnpike, West Tollhouse	b	42.2394	-73.7598
+Commercial Building at 32 West Bridge Street	b	42.2171	-73.8697
+Congregational Church of West Stockbridge	b	42.3327	-73.3664
+Consolidated Car Heating Company Complex	b	42.6622	-73.7446
+Conyn Van Rensselaer House	b	42.2003	-73.7516
+Coons House	b	42.093	-73.8945
+Copake Falls Methodist Episcopal Church	b	42.1215	-73.5237
+Copake Grange Hall	b	42.1026	-73.5498
+Copake Memorial Clock	s	42.1056	-73.5493
+Copake Railroad Depot	b	42.0952	-73.5441
+Copake United Methodist Church and Copake Cemetery	b	42.1041	-73.5511
+Cora B. Whitney School	b	42.8816	-73.1827
+Cornelius H. Evans House	b	42.2511	-73.7881
+Cornelius S. Muller House	b	42.2228	-73.7383
+Court House United States Post Office and Custom House	b	42.6495	-73.7502
+Crandell Theatre	b	42.3634	-73.5959
+Craver Farmstead	b	42.6234	-73.6426
+Crescent Methodist Episcopal Church	b	42.8249	-73.7311
+Croswell, Parsons Paper Mill Ruin	s	42.4614	-73.7994
+Crow Hill	b	42.3897	-73.6892
+Crowley House	b	42.6998	-73.1274
+Cyrus Rexford House	b	42.8575	-73.8889
+D. D. T. Moore Farmhouse	b	42.6934	-73.755
+Dalton Grange Hall No. 23	b	42.4607	-73.1823
+Daniel and Clarissa Baldwin House	b	42.3183	-73.5372
+David Mathews House	b	42.9409	-73.2741
+David Van Gelder Octagon House	b	42.2179	-73.8734
+Dearstyne Clark Miller Inn	b	42.6589	-73.7345
+Defreest Homestead	b	42.676	-73.694
+Delaney Hotel	b	42.9271	-73.3435
+Delaware and Hudson Railroad Company Building	b	42.6482	-73.7497
+Delaware and Hudson Railroad Freight House	b	42.7724	-73.6983
+Dick House	b	42.1286	-73.8551
+Dickinson Hill Fire Tower	t	42.7951	-73.4132
+District No. 6 Schoolhouse	b	42.753	-73.5742
+District School No. 1	b	42.5531	-73.7697
+District School No. 11	b	42.231	-73.8804
+District School No. 3	b	42.5027	-73.7067
+District School No. 7	b	42.4739	-73.8997
+Dolgeville Universalist Church	b	42.6341	-73.7925
+Donnelly House	b	42.4474	-73.4333
+Double-Span Whipple Bowstring Truss Bridge	t	42.2152	-73.7288
+Dr. Abram Jordan House	b	42.2249	-73.7236
+Dr. Jay McDonald Towers	b	42.7763	-73.7013
+Dr. John Babcock House	b	42.5496	-73.8126
+Dr. Joseph P. Dorr House	b	42.183	-73.5175
+Dr. Wesely Blaisdell House	b	42.4744	-73.7928
+DuBois Stone House	b	42.2193	-73.8693
+Dubois, Henry A., and Evanlina, House	b	42.2397	-73.7811
+Dubois, Kierstede Stone House	b	42.0791	-73.9493
+Dunning Street Cemetery	s	42.9717	-73.7956
+Dwight-Henderson House	b	42.1916	-73.3651
+ELEANOR (Sailing Sloop)	t	42.2124	-73.861
+East Main Street Cemetery	s	42.4735	-73.1508
+East Nassau Central School	b	42.5092	-73.5049
+East Otis Schoolhouse	b	42.1718	-73.0339
+Eber Sherman Farm	b	42.7	-73.1708
+Elisha Gilbert House	b	42.4694	-73.4287
+Elisha Williams House	b	42.2474	-73.7728
+Ellsworth, Col. Elmer E., Monument and Grave	o	42.8981	-73.6917
+Elm Court	b	42.3391	-73.2926
+Elmbrook Farm	b	42.5731	-73.7102
+Elmer Avenue School	b	42.8103	-73.9215
+Emma Willard School	b	42.7142	-73.6617
+Emmanuel Lutheran Church of Harlemville and Cemetery	b	42.2652	-73.5838
+Empire Stove Works	b	42.7204	-73.6943
+Enlarged Double Lock No. 23, Old Erie Canal	t	42.8236	-73.9866
+Esek Bussey Firehouse	b	42.7392	-73.6736
+Estabrook Octagon House	b	42.8965	-73.3525
+Fairview Cemetery	s	42.4772	-73.1721
+Fairview Manor	b	42.2247	-73.7332
+Fire Alarm, Telegraph and Police Signaling Building	b	42.7299	-73.6861
+First Columbia County Courthouse	b	42.2232	-73.7426
+First Congregational Church of Albany	b	42.6542	-73.7861
+First Congregational Church of Bennington	b	42.8834	-73.2129
+First Presbyterian Church	b	42.4154	-73.6763
+First Presbyterian Church of Lansingburgh	b	42.7746	-73.6756
+First Reformed Church	b	42.6559	-73.7487
+First Reformed Dutch Church of Bethlehem	b	42.5659	-73.8023
+First Trust Company Building	b	42.6493	-73.751
+First Unitarian Society Church	b	42.8189	-73.9217
+Fitch-Hoose House	b	42.4809	-73.1756
+Fitzgerald Brothers Brewing Company Bottling Works	b	42.7389	-73.6859
+Fitzgerald Building	b	42.8126	-73.9404
+Fletcher Blaisdell Farm Complex	b	42.4727	-73.7996
+Fonda House	b	42.7692	-73.7275
+Forth House	b	42.1384	-73.7877
+Foster Building	b	42.8117	-73.9404
+Francis Jr. Benedict House	b	42.0298	-73.1537
+Franklin School	b	42.823	-73.9221
+Frederick Cramer House	b	42.698	-73.7697
+Frederick Squire House	b	42.8827	-73.1969
+Freeman House	b	42.7024	-73.9634
+Friend Humphrey House	b	42.6922	-73.7633
+Fuller's Tavern	b	42.7202	-73.9568
+Garfield School	b	42.7311	-73.5984
+General Electric Building 31	b	42.8114	-73.9489
+General Electric Building 32	b	42.8113	-73.9491
+General John and Mary Fellows Farmstead	b	42.0589	-73.3984
+George Felpel House	b	42.2286	-73.7317
+George H. Lawton House	b	42.7244	-73.7562
+George Trimble House	b	42.7138	-73.7256
+George Washington Carver Community Center	b	42.8023	-73.9375
+George Westinghouse Jones House	b	42.7943	-73.8859
+German Reformed Sanctity Church Parsonage	b	42.1418	-73.8826
+Gillespie House	b	42.7127	-73.9296
+Glenco Mills Methodist Church	b	42.1505	-73.742
+Glenwood	b	42.7511	-73.6753
+Godfrey Farmhouse	b	42.8079	-73.7342
+Golden Hill Bridge	t	42.3216	-73.242
+Goodrich School	b	42.7288	-73.7457
+Goodwood	b	42.3975	-73.3553
+Gorham House	b	42.6917	-73.7512
+Gov. Jonas Galusha Homestead	b	42.9907	-73.2154
+Gov. Samuel J. Tilden Monument	o	42.475	-73.3855
+Graceland Cemetery Receiving Vault	b	42.6341	-73.7925
+Grooms Tavern Complex	b	42.8348	-73.8441
+Guilderland Cemetery Vault	s	42.7125	-73.9872
+H. S. Barney Building	b	42.8154	-73.9451
+H.C. White Company Mill Complex	b	42.9178	-73.2462
+H.W. Clark Biscuit Company	b	42.6941	-73.1089
+Hall's Tavern	b	42.563	-73.1656
+Hamilton Union Church Rectory	b	42.7027	-73.9071
+Hamilton Union Presbyterian Church	b	42.704	-73.9084
+Hancock Town Hall	b	42.5482	-73.3103
+Harder Knitting Mill	b	42.2503	-73.7818
+Harder Manufacturing Company-Albany Woolen Company Inc. Building	b	42.6365	-73.7456
+Harmanus Bleecker Library	b	42.5564	-73.7635
+Harmon Miller House	b	42.217	-73.7339
+Harriet Phillips Bungalow	b	42.228	-73.749
+Hart-Cluett Mansion	b	42.7296	-73.6936
+Hathaway Tenement	b	42.7036	-73.1195
+Haxton, Griffin Farm	b	42.2596	-73.8394
+Haystack Mountain Tower	t	42.0047	-73.2082
+Hedge Lawn	b	42.7059	-73.7148
+Heermance Farmhouse	b	42.0453	-73.8623
+Helderberg Reformed Dutch Church	b	42.7029	-73.9639
+Hendrick Martin House	b	42.005	-73.876
+Henry (Hendrick) I. Van Rensselaer House	b	42.1891	-73.7574
+Henry A. and Jennie Belden House	b	42.3566	-73.3021
+Henry Covered Bridge	t	42.9126	-73.2546
+Henry Koon House	b	42.7167	-73.6699
+Henry M. Sage Estate	b	42.6944	-73.734
+Henry Tunis Smith Farm	b	42.4946	-73.618
+Henry W. Livingston House	b	42.1768	-73.7489
+Henry, Remsen House	b	42.7163	-73.7501
+Herman Melville House	b	42.7733	-73.6787
+Hickory Hill	b	42.0943	-73.8179
+Hills, Ebenezer, Jr., Farmhouse	b	42.7625	-73.8024
+Hillside Cemetery	s	42.7005	-73.1227
+Holden, Leonard Mill Complex	b	42.8854	-73.2034
+Hook and Ladder No. 4	b	42.6418	-73.7798
+Hoosac Street School	b	42.6253	-73.1142
+Hoosac Tunnel	t	42.6754	-73.0354
+Hoosick Falls Armory	b	42.8992	-73.3538
+Hop-O-Nose Knitting Mill	b	42.213	-73.8665
+Horace Mann School	b	42.8034	-73.9377
+Hotel Van Curler	b	42.815	-73.9491
+Houck Farmhouse	b	42.6981	-73.9463
+Housatonic Congregational Church	b	42.2581	-73.3652
+House at 698 Kenwood Avenue	b	42.6304	-73.8621
+House at New Forge	b	42.1067	-73.6751
+Hudson Almshouse	b	42.2546	-73.7864
+Hudson/Athens Lighthouse	t	42.2518	-73.8086
+Hughson Mansion	b	42.696	-73.7549
+Hyde House	b	42.3037	-73.2528
+Hyde School	b	42.3078	-73.2471
+Ilium Building	b	42.7326	-73.6884
+International Shirt and Collar Company	b	42.7238	-73.6954
+Isaac Lawrence House	b	42.0232	-73.3255
+Isaac M. Haswell House	b	42.7484	-73.7257
+Israel Shear House	b	42.4723	-73.8984
+J. Leonard Lackman House	b	42.7709	-73.7061
+J.C. Osgood Firehouse	b	42.7195	-73.6927
+Jacob H. Patten House	b	42.7621	-73.68
+Jacob P. Mesick House	b	42.2134	-73.7268
+Jacob Rutsen Van Rensselaer House and Mill Complex	b	42.2216	-73.7106
+James Lynch House	b	42.3563	-73.7856
+Jan Van Hoesen House	b	42.2563	-73.7521
+Jedediah Strong House	b	42.7668	-73.8278
+Johannis L. Van Alen Farm	b	42.4377	-73.7407
+John Evert Van Alen House	b	42.6531	-73.6986
+John Jr. Carner House	b	42.6307	-73.6656
+John S. Tilley Ladders Company	b	42.7081	-73.7093
+John Schoolcraft House	b	42.7039	-73.9095
+John Van Vechten House	b	42.2555	-73.9034
+John Wolf Kemp House	b	42.7259	-73.7987
+Johnson Manufacturing Company	b	42.7025	-73.1212
+Johnson School	b	42.705	-73.1184
+Jones Block	b	42.6226	-73.12
+Jonesville Cemetery	b	42.9115	-73.8208
+Jonesville Store	b	42.9122	-73.823
+Joseph Hallock House	b	42.2165	-73.8684
+Julius and Sophia Norton House	b	42.8793	-73.1928
+Kenmore	b	42.3941	-73.3648
+Knickerbocker Mansion	b	42.9051	-73.6518
+Knollcroft	b	42.3926	-73.5302
+Lace House	b	42.3768	-73.4287
+Lansingburgh Academy	b	42.773	-73.6758
+Lansingburgh Village Burial Ground	s	42.7646	-73.6796
+LeGrange Farmstead	b	42.654	-73.8817
+Lebanon Springs Union Free School	b	42.474	-73.3824
+Lee Station	b	42.3079	-73.2522
+Leeds Dutch Reformed Church	b	42.2549	-73.9006
+Lenox Academy	b	42.359	-73.2843
+Lenox High School	b	42.3564	-73.2866
+Lenox Library	b	42.3576	-73.2846
+Lenox Railroad Station	b	42.3504	-73.2452
+Lil's Diner	b	42.6613	-73.7443
+Linlithgo Reformed Church of Livingston	b	42.1446	-73.7762
+Lion Factory	b	42.7812	-73.674
+Livingston Memorial Church and Burial Ground	b	42.1711	-73.8469
+Lock 18 of Enlarged Erie Canal	t	42.7855	-73.7117
+Loerzel Beer Hall	b	42.0749	-73.9508
+Louis Menand House	b	42.7029	-73.7229
+Ludlow, Van Rensselaer House	b	42.2254	-73.7463
+Lustron Houses of Jermain Street Historic District	b	42.6817	-73.8011
+Lynch Hotel	b	42.3563	-73.7861
+Mahaiwe Block	b	42.1925	-73.3636
+Main Street Cemetery	s	42.4747	-73.1749
+Maple Street Cemetery	s	42.627	-73.1248
+Mark House	b	42.7646	-73.7336
+Martin Dunsbach House	b	42.7851	-73.7565
+Mausert Block	b	42.6215	-73.1202
+McCarthy Building	b	42.7322	-73.6912
+McDaniels Pratt LaFlamme HOuse	b	42.8725	-73.1967
+Mead Camp	b	42.0123	-73.1622
+Melius-Bentley House	b	42.0061	-73.7103
+Mellenville Railroad Station	b	42.2533	-73.6677
+Menands Manor	b	42.6931	-73.7248
+Merrell Tavern	b	42.2769	-73.2826
+Methodist Episcopal Church of Lansingburgh	b	42.7757	-73.6751
+Methodist Episcopal Society of Tyringham	b	42.2439	-73.2023
+Mica Insulator Company	b	42.8053	-73.9515
+Miller, Hall & Hartwell Shirt Collar Factory	b	42.7405	-73.686
+Mohawk Valley Grange Hall	b	42.8354	-73.8431
+Montville Baptist Church	b	42.1187	-73.1128
+Monument Mills	b	42.2555	-73.3635
+Moore-Howland Estate	b	42.2439	-73.8561
+Morewood School	b	42.4301	-73.2606
+Moseley House-Farm	b	42.0065	-73.2409
+Muldor-Miller House	b	42.2228	-73.7408
+Mull House and Cemetery	b	42.5048	-73.7816
+Munro-Hawkins House	b	42.9567	-73.2082
+Music Hall	b	42.7761	-73.7016
+Mynderse-Frederick House	b	42.7029	-73.9648
+Nathan Garnsey House	b	42.872	-73.8659
+Nathan Wild House	b	42.4141	-73.679
+National Biscuit Company Complex	b	42.6583	-73.7487
+National State Bank Building	b	42.7325	-73.6904
+Neemes Foundry	b	42.7228	-73.6943
+New Boston Inn	b	42.094	-73.0773
+New Lebanon District No. 8 School	b	42.4646	-73.3949
+New York Executive Mansion	b	42.6469	-73.7609
+New York State Court of Appeals Building	b	42.6522	-73.754
+New York State Department of Education Building	b	42.654	-73.7576
+Newkirk Homestead	b	42.2669	-73.907
+Newtonville Post Office	b	42.7223	-73.7569
+Newtonville School	b	42.721	-73.7553
+Newtonville United Methodist Church	b	42.7246	-73.7595
+Nichols, Sterner House	b	42.4075	-73.3191
+Niskayuna Railroad Station	b	42.7797	-73.8231
+Niskayuna Reformed Church	b	42.7762	-73.8317
+Norad Mill	b	42.6988	-73.1385
+Norman Vale	b	42.6915	-73.905
+North Bennington Depot	b	42.9342	-73.2416
+North Hillsdale Methodist Church	b	42.2394	-73.5076
+Northeast School	b	42.4001	-73.3313
+Nott Street School	b	42.823	-73.9307
+Noxon Bank Building	b	42.8238	-73.7322
+Nut Grove	b	42.6339	-73.768
+Oak Hill	b	42.2005	-73.8448
+Oakcliff	b	42.8245	-73.7297
+Oakwood Avenue Presbyterian Church	b	42.7419	-73.6795
+Oakwood Cemetery	s	42.7626	-73.6674
+Oaterhoudt Stone House	b	42.0175	-73.9584
+Odmin Howard Sherman Farmstead	b	42.8679	-73.5119
+Ohio Street Methodist Episcopal Church Complex	b	42.7305	-73.7027
+Old Central Fire Station	b	42.4495	-73.2521
+Old Central High School	b	42.4511	-73.2483
+Old Churchyard Cemetery	s	42.5829	-73.1235
+Old Covered Bridge	t	42.1241	-73.3543
+Old Parsonage	b	42.0922	-73.8182
+Old Post Office	b	42.6491	-73.7503
+Old Town Hall	b	42.4484	-73.2526
+Old Troy Hospital	b	42.7317	-73.6829
+Oliver Wiswall House	b	42.2468	-73.8094
+Ormsby, Laughlin Textile Companies Mill	b	42.7884	-73.683
+Overbaugh Barringer Lasher House	b	42.1305	-73.8731
+P. J. Barrett Block	b	42.6236	-73.1205
+Palace Theatre	b	42.6545	-73.75
+Park Mart	b	42.6527	-73.7504
+Park Street Firehouse	b	42.6226	-73.12
+Park-McCullough House	b	42.9284	-73.2465
+Parker Training Academy Dutch Barn	b	42.0203	-73.8172
+Patroon Agent's House and Office	b	42.6573	-73.735
+Patterson Farmhouse	b	42.6106	-73.8422
+Peck House	b	42.4752	-73.6329
+Persons of Color Cemetery at Kinderhook	s	42.3955	-73.7043
+Peter Sander Van Alstyne House	b	42.3861	-73.7173
+Petersburgh United Methodist Church	b	42.7524	-73.345
+Philemon Sage House	b	42.0551	-73.1504
+Philip Eames House	b	42.3806	-73.1187
+Philip Livingston Junior High School	b	42.6685	-73.7582
+Phillips Woolen Mill	b	42.6064	-73.1341
+Pilgrim Memorial Church and Parish House	b	42.4657	-73.2534
+Pine View Farm	b	42.2165	-73.5041
+Pittsfield & North Adams Passenger Station and Baggage & Express House	b	42.6219	-73.1193
+Pittsfield Cemetery	s	42.467	-73.2613
+Powers Home	b	42.784	-73.6723
+Pratt Homestead	b	42.3287	-73.546
+Presbyterian Church in New Scotland and the New Scotland Cemetery	b	42.6327	-73.906
+Proctor's Theater	b	42.732	-73.6897
+Proctor, F. F., Theatre and Arcade	b	42.8124	-73.9416
+Prospect Hill Cemetery Building	b	42.6994	-73.8989
+Providence Court	b	42.4477	-73.2459
+Public School No. 1	b	42.7469	-73.6824
+Public School No. 10	b	42.7228	-73.6925
+Pumpkin House	b	42.7263	-73.69
+Quackenbush House	b	42.6529	-73.749
+Quackenbush Pumping Station, Albany Water Works	b	42.6543	-73.7481
+Quaker Meetinghouse	b	42.6272	-73.1256
+Ramsdell Public Library	b	42.2582	-73.3655
+Red Rock Schoolhouse	b	42.3629	-73.4955
+Reformed Dutch Church of Claverack	b	42.2286	-73.7319
+Reformed Dutch Church of Rensselaer in Watervliet	b	42.7478	-73.7592
+Renfrew Mill No. 2	b	42.6378	-73.1057
+Rensselaer Society of Engineers House	b	42.7298	-73.6752
+Rensselaer and Saratoga Railroad: Green Island Shops	b	42.7511	-73.6924
+Requa House	b	42.4592	-73.767
+Richmond Hill	b	42.1276	-73.8185
+Rising Paper Mill	b	42.2422	-73.3571
+Ritchie Block	b	42.8777	-73.195
+Robert Jenkins House	b	42.2507	-73.7888
+Rock Ridge	b	42.1859	-73.2212
+Rose Hill	b	42.7027	-73.905
+Rosendale Common School	b	42.7978	-73.8601
+Round Lake Auditorium	b	42.9383	-73.7933
+Rowe Farm	b	42.5397	-73.8257
+Rowe-Lant Farm	b	42.4075	-73.5343
+Royal K. Fuller House	b	42.6834	-73.7526
+Ruhle Road Lenticular Metal Truss Bridge	t	42.9584	-73.8168
+Rushmore Farm	b	42.2559	-73.8573
+Saint Andrew's Chapel	b	42.3576	-73.1324
+Salisbury Manor	b	42.2635	-73.9184
+Samuel Forbes Homestead	b	42.0135	-73.3193
+Samuel Harrison House	b	42.4517	-73.2457
+Sand Lake Baptist Church	b	42.6353	-73.5493
+Sanford W. and Maude Smith House	b	42.3672	-73.5909
+Saugerties Lighthouse	t	42.0721	-73.9298
+Saugerties and New York Steamboat Company Warehouse	b	42.0702	-73.944
+Schenectady Armory	b	42.8133	-73.9489
+Schenectady City Hall and Post Office	b	42.8146	-73.9389
+Schenectady Police Department	b	42.8108	-73.9421
+Schenectady Public Market and Scale House	b	42.8104	-73.9453
+Schenectady Savings Bank	b	42.8116	-73.9408
+School No. 5 "The Little Red Schoolhouse"	b	42.8402	-73.7942
+School Street Duplexes	b	42.8859	-73.194
+Schoolhouse #6	b	42.704	-73.9683
+Schoonmaker House	b	42.5446	-73.796
+Scoville Powerhouse	b	42.0313	-73.4104
+Searle, Gardner and Company Cuff and Collar Factory	b	42.7483	-73.6833
+Searles Castle	b	42.1906	-73.3604
+Seeley Farmhouse	b	42.8317	-73.9302
+Selfridge & Langford Building	b	42.6598	-73.7662
+Senator William T. Byrne House	b	42.7098	-73.7548
+Shaker Farm	b	42.3815	-73.3535
+Sharp Brothers House	b	42.7355	-73.9886
+Sharp Farmhouse	b	42.7361	-73.9886
+Sharpe Homestead and Cemetery	b	42.6613	-73.6987
+Sherman Farm	b	42.8574	-73.5095
+Sibley, Corcoran House	b	42.3764	-73.1138
+Silk Covered Bridge	t	42.9095	-73.2254
+Silliman Memorial Presbyterian Church	b	42.7745	-73.7002
+Silvernail Homestead	b	42.0296	-73.6227
+Simeon Rockefeller House	b	42.1323	-73.8615
+Simmons Block	b	42.6236	-73.12
+Simmons Stone House	b	42.7837	-73.7372
+Simons General Store	b	42.0505	-73.6375
+Smith Octagon House	b	42.3286	-73.7529
+Smith's Grain and Feed Store	b	42.895	-73.8199
+Snyderville Schoolhouse	b	42.0811	-73.7524
+Society of the Congregational Church of Great Barrington	b	42.1952	-73.3609
+South Bay Mill	b	42.2531	-73.7961
+South Center School House	b	42.3502	-73.1255
+South Mountain Concert Hall	b	42.4183	-73.2887
+Spencertown Academy	b	42.322	-73.5437
+Spengler Bridge	t	42.4309	-73.5993
+Springside House	b	42.4675	-73.2377
+Springwood Manor	b	42.7139	-73.7569
+St. Agnes Cemetery	s	42.7026	-73.7265
+St. Andrew's Episcopal Church	b	42.6648	-73.7881
+St. Barnabas Epicopal Church	b	42.7461	-73.6825
+St. Columba School	b	42.8051	-73.9368
+St. George's Lodge No. 6 Masonic Temple and Club	b	42.8139	-73.9441
+St. John's Evangelical Lutheran Church	b	42.0934	-73.7965
+St. John's Lutheran Church	b	42.0513	-73.6387
+St. Joseph's School	b	42.7012	-73.1088
+St. Luke's Church	b	42.0874	-73.8251
+St. Luke's Episcopal Church	b	42.6017	-73.2298
+St. Mark's Episcopal Church	b	42.7418	-73.6911
+St. Mark's Episcopal Church	b	42.8999	-73.3502
+St. Mark's Lutheran Church	b	42.7044	-73.9689
+St. Mary's Church	b	42.6521	-73.753
+St. Nicholas Ukranian Catholic Church	b	42.7344	-73.7031
+St. Paul's Episcopal Church Complex	b	42.7303	-73.6895
+St. Peter's Presbyterian Church and Spencertown Cemetery	b	42.3222	-73.5459
+Stafford Hill Memorial	t	42.5746	-73.1158
+Stanton Hill Cemetery	s	42.4312	-73.8731
+Starling Childs Camp	b	42.0112	-73.156
+Stephen Hogeboom House	b	42.2227	-73.7421
+Stephen Miller House	b	42.2223	-73.7262
+Stephen Pangburn House	b	42.7432	-73.9822
+Stephen Storm House	b	42.2265	-73.7142
+Stephen and Harriet Myers House	b	42.6611	-73.7547
+Stillwater United Church	b	42.939	-73.6538
+Stockbridge Casino	b	42.2823	-73.3012
+Stone Jug	b	42.1032	-73.8959
+Stranahan-DelVecchio House	b	42.2688	-73.8045
+Stuyvesant Railroad Station	b	42.389	-73.7832
+Sykes House	b	42.6989	-73.1326
+Ten Broeck Mansion	b	42.6586	-73.7512
+Teunis Houghtaling House	b	42.5648	-73.975
+Teviotdale	b	42.1537	-73.8401
+The Boardman	b	42.6925	-73.1059
+The Red Rock Monument	o	42.3575	-73.5066
+The University Club of Albany	b	42.6577	-73.7607
+The Wilbor House	b	42.4455	-73.5594
+Theta Xi Fraternity Chapter House	b	42.7325	-73.6746
+Thomas Brodhead House	b	42.0902	-73.822
+Thomas S. Fagan & Mary Kate Fagan House	b	42.7176	-73.6716
+Thomas Shepard House	b	42.0906	-73.2004
+Tibbits House	b	42.858	-73.3432
+Tobias Ten Eyck House and Cemeteries	b	42.5129	-73.8049
+Tomhannock Methodist Episcopal Church	b	42.8695	-73.5479
+Tracy Memorial Village Hall Complex	b	42.3639	-73.595
+Treemont Manor	b	42.7147	-73.7632
+Trinity Episcopal Church	b	42.3547	-73.2818
+Trinity Episcopal Church	b	42.223	-73.7377
+Trinity Episcopal Church Complex	b	42.0679	-73.9482
+Troy Gas Light Company	b	42.7214	-73.6902
+Troy Public Library	b	42.7462	-73.6826
+Troy Waste Manufacturing Company Building	b	42.7385	-73.6863
+Trumpbour Homestead Farm	b	42.1422	-73.95
+Tudor House	b	42.7515	-73.0692
+Turner Farmhouse	b	42.7112	-73.7552
+Turtle House	b	42.2608	-73.7675
+Tyringham Cemetery	s	42.2444	-73.3228
+Tyringham Center School	b	42.2441	-73.2042
+Tyringham Library	b	42.2459	-73.2043
+URGER (canal tugboat)	t	42.7964	-73.6871
+US Post Office, Catskill	b	42.2157	-73.8636
+US Post Office, Delmar	b	42.6229	-73.832
+US Post Office, Great Barrington Main	b	42.2002	-73.3596
+US Post Office, Hoosick Falls	b	42.9007	-73.351
+US Post Office, Hudson	b	42.2505	-73.7891
+US Post Office, Schenectady	b	42.8149	-73.9388
+US Post Office, Scotia Station	b	42.8273	-73.966
+US Post Office, Troy	b	42.7314	-73.6886
+US Post Office, Williamstown Main	b	42.7107	-73.2036
+Union Depot	b	42.0261	-73.3295
+Union Station	b	42.3618	-73.5976
+United Traction Company Building	b	42.6519	-73.7494
+United Waste Manufacturing Company Building	b	42.7177	-73.6962
+Vale Cemetery and Vale Park	s	42.8075	-73.9283
+Valley Paper Mill Chimney and Site	s	42.4734	-73.923
+Van Bergen House	b	42.3845	-73.8339
+Van Denbergh, Simmons House	b	42.7854	-73.7343
+Van Derheyden House	b	42.6103	-73.8668
+Van Ostrande, Radliff House	b	42.6472	-73.7519
+Van Patten Barn Complex	b	42.7264	-73.9637
+Van Rensselaer High School	b	42.6625	-73.7232
+Van Rensselaer Lower Manor House	b	42.2248	-73.7251
+Van Salsbergen House	b	42.2738	-73.7697
+Van Schaick House	b	42.7677	-73.6865
+Van Valkenburgh, Isbister Farm	b	42.321	-73.6908
+Van Valkenburgh, James G. House	b	42.4219	-73.6072
+Van Zandt, Jacobs and Company Collar and Cuff Factory	b	42.7448	-73.6852
+Van derzee, Cornelius and Agnietje House	b	42.457	-73.8634
+Verdoy School	b	42.7634	-73.7981
+Verdoy Schoolhouse	b	42.7323	-73.778
+Villa Virginia	b	42.2744	-73.3108
+Village of Coxsackie Cemetery	s	42.3571	-73.8116
+W.H. Bradford Hook and Ladder Fire House	b	42.8811	-73.1881
+W.P. Irwin Bank Building	b	42.6405	-73.7466
+Wahconah Park	s	42.462	-73.2531
+Walter Merchant House	b	42.656	-73.7623
+Washington Avenue (Tenth Battalion) Armory	b	42.657	-73.7625
+Washington Park Historic District	b	42.6586	-73.7679
+Watervliet Side Cut Locks	t	42.7319	-73.6981
+Watts De Peyster Fireman's Hall	b	42.059	-73.9114
+Wedgeway Building	b	42.8146	-73.9441
+Wells House	b	42.6985	-73.1343
+West Stockbridge Grange No. 246	b	42.3359	-73.368
+West Stockbridge Town Hall	b	42.3341	-73.367
+Wheatleigh	b	42.3415	-73.3037
+Wheeler Home	b	42.7128	-73.7525
+Whipple Cast and Wrought Iron Bowstring Truss Bridge	t	42.6358	-73.8007
+Whitney Mansion	b	42.7141	-73.7532
+Wiggins, Collamer House	b	42.9965	-73.7906
+Wilbur, Campbell, Stephens Company Cuff and Collar Factory	b	42.7423	-73.6858
+Wiley Hose Company Building	b	42.2171	-73.8689
+William A. Witbeck House	b	42.3884	-73.7593
+William B. Sherman Farm	b	42.7009	-73.1728
+William Brandow House	b	42.2527	-73.8375
+William C. Bull House	b	42.8789	-73.1926
+William Connors Paint Manufacturing Company Building	b	42.7449	-73.6847
+William Henry House	b	42.9095	-73.2554
+William Henry Ludlow House	b	42.2249	-73.7456
+William J. Dickey House	b	42.7712	-73.706
+William Lampman House	b	42.2118	-73.8722
+William Russell Allen House	b	42.448	-73.2466
+William W. Van Ness House	b	42.2404	-73.725
+William and Victoria Pulver House	b	42.0838	-73.758
+Windsor Print Works	b	42.7007	-73.1046
+Winslow Chemical Laboratory	b	42.7312	-73.6842
+Wollison-Shipton Building	b	42.4506	-73.2528
+Wynkoop House	b	42.0879	-73.9743
+Yates House	b	42.8582	-73.9083
+Young Men's Christian Association Building	b	42.6516	-73.7528
+Young Men's Christian Association of Schenectady	b	42.8158	-73.9483
+Zion Lutheran Church	b	42.2683	-73.8053

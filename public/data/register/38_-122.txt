@@ -1,0 +1,177 @@
+"Big Four" House	B	38.5847	-121.5044
+Folsom Powerhouse	B	38.6806	-121.1764
+Locke Historic Boarding House	B	38.2508	-121.5088
+Old Sacramento Historic District	D	38.5834	-121.5052
+Pony Express Terminal	B	38.5831	-121.5043
+Stanford, Leland House	B	38.5762	-121.4979
+Sutter's Fort	S	38.5727	-121.4714
+USCGC FIR	T	38.0582	-121.5006
+Alkali Flat Central Historic District	d	38.5845	-121.4907
+Alkali Flat North Historic District	d	38.5865	-121.489
+Alkali Flat West Historic District	d	38.5859	-121.494
+Capitol Extension District	d	38.5769	-121.4972
+DeWitt General Hospital	d	38.9371	-121.104
+Downtown Woodland Historic District	d	38.678	-121.7726
+Edwin Witter Ranch	d	38.6317	-121.5354
+Elk Grove Historic District	d	38.4091	-121.3651
+Isleton Chinese and Japanese Commercial Districts	d	38.1624	-121.606
+Main Street Historic District, Winters	d	38.5215	-121.9694
+McKinley Park	d	38.5759	-121.4609
+Montgomery Way Gateway Historic District	d	38.5467	-121.4775
+New Helvetia Historic District	d	38.563	-121.5041
+Old Auburn Historic District	d	38.895	-121.0778
+Sacramento Air Depot Historic District	d	38.6602	-121.3871
+Sacramento Junior College Annex and Extensions	d	38.5412	-121.4894
+Sacramento Northern Railway Historic District	d	38.2197	-121.8555
+Sacramento Shops Historic District	d	38.5873	-121.5003
+Walnut Grove Chinese-American Historic District	d	38.2422	-121.514
+Walnut Grove Commercial/Residential Historic District	d	38.2392	-121.5161
+Walnut Grove Japanese-American Historic District	d	38.2431	-121.5132
+Alta Mesa Farm Bureau Hall	b	38.3871	-121.2234
+American Cash Apartments-American Cash Store	b	38.5792	-121.4967
+American River Grange Hall No. 172	b	38.6008	-121.2754
+Animal Science Building	b	38.5408	-121.751
+Anne Hathaway Cottage	b	38.5465	-121.4786
+Anton Wagner Duplex	b	38.5869	-121.4942
+Auburn City Hall and Fire House	b	38.8983	-121.0705
+Auburn Fire House No. 1	b	38.9034	-121.0668
+Auburn Fire House No. 2	b	38.8961	-121.0794
+Auburn Grammar School	b	38.8976	-121.0744
+Auburn Masonic Temple	b	38.8991	-121.0711
+Auburn Public Library	b	38.8998	-121.0721
+Bayley Hotel	b	38.8441	-121.0149
+Bird and Dinkelspiel Store	b	38.1326	-121.871
+Blue Anchor Building	b	38.5757	-121.496
+Brewster Building	b	38.2535	-121.3626
+Brewster House	b	38.2533	-121.3048
+Brighton School	s	38.5622	-121.3368
+C.K. McClatchy Senior High School	b	38.5512	-121.494
+California Governor's Mansion	b	38.58	-121.4848
+California Granite Company	s	38.7891	-121.2356
+California State Capitol	b	38.5764	-121.4922
+Calpak Plant No. 11	b	38.584	-121.4809
+Carnegie Library	b	38.7556	-121.2866
+Charles Lais House	b	38.5815	-121.4879
+Chung Wah Cemetery	s	38.6703	-121.1964
+Cohn House	b	38.6786	-121.1748
+Cole's Five Cypress Farm	b	38.0619	-121.1826
+Coolot Company Building	b	38.5808	-121.4958
+Cranston, Geary House	b	38.5796	-121.4766
+DELTA KING	t	38.1708	-121.6773
+Davis Subway	t	38.5416	-121.7399
+Dixon Carnegie Library	b	38.4469	-121.8218
+Dresbach-Hunt-Boyer House	b	38.5432	-121.7406
+Dunlap's Dining Room	b	38.5478	-121.4562
+E. B. Crocker Art Gallery	b	38.577	-121.5059
+Earl Crabbe Gymnasium	b	38.895	-121.0704
+Eastern Star Hall	b	38.5723	-121.4739
+Edward P., Jr. Howe House	b	38.5627	-121.4841
+El Toyon	b	38.8965	-121.0611
+Fair Oaks Bridge, Old,	t	38.6379	-121.2662
+Fiddyment Ranch Main Complex	b	38.7897	-121.3752
+Fire Station No. 6	b	38.5505	-121.4698
+Firehouse No. 3	b	38.5742	-121.4821
+Folsom Depot	s	38.6791	-121.1807
+George & Mabel Barr House	b	38.5465	-121.4778
+Goethe House	b	38.5591	-121.4606
+Griffith House	b	38.8522	-121.1663
+Griffith Quarry	s	38.8498	-121.1629
+Haman House	b	38.7468	-121.2854
+Harmony Grove Church	b	38.1472	-121.1763
+Hastings Adobe	b	38.0765	-121.8316
+Heilbron House	b	38.576	-121.4995
+Hotel Lenhart	b	38.5787	-121.4954
+Hotel Lodi	b	38.1338	-121.2743
+Hotel Regis	b	38.5787	-121.4928
+Hotel Senator	b	38.5777	-121.4921
+Hotel Woodland	b	38.6773	-121.7749
+Hubbard-Upson House	b	38.5844	-121.4912
+I Street Bridge	t	38.5774	-121.5062
+I.O.O.F. Building	b	38.6776	-121.7709
+I.O.O.F. Hall	b	38.1545	-121.3008
+IOOF Lodge #355	b	38.1915	-121.0861
+Imperial Theatre	b	38.2414	-121.5137
+Irene Burns House	b	38.8984	-121.0665
+J Street Wreck	s	38.5837	-121.5062
+J. Neely Johnson House	b	38.5845	-121.4904
+J.C. Carly House	b	38.5487	-121.4769
+Jackson Fay Brown House	b	38.3339	-121.8143
+Jacob Zentgraf House	b	38.709	-121.0227
+James C. Dodd & Associates Offices	b	38.5585	-121.4769
+James Moore House	b	38.6416	-121.8383
+John Stanford Brown House	b	38.2481	-121.5123
+John T. Greene House	b	38.5752	-121.4633
+Joshua B. Tufts House	b	38.5478	-121.7361
+Julius Wetzlar House	b	38.5827	-121.4918
+Kuchler Row	b	38.5842	-121.4919
+Lawrence Warehouse	b	38.5724	-121.4965
+Libby McNeil and Libby Fruit and Vegetable Cannery	b	38.5643	-121.4675
+Lincoln Public Library	b	38.8912	-121.2916
+Locke House and Barn	b	38.1646	-121.1508
+Locke's Meat Market	b	38.1632	-121.1501
+Lodi Arch	t	38.1341	-121.2718
+Mary Haley Galarneaux House	b	38.5709	-121.5
+Maydestone Apartments	b	38.5783	-121.4865
+Merchants National Bank of Sacramento	b	38.581	-121.4976
+Merrium Apartments	b	38.578	-121.4878
+Mesick House	b	38.586	-121.4938
+Mohr and Yoerk Market	b	38.5791	-121.4928
+Morse, Skinner Ranch House	b	38.0975	-121.2608
+Mountain Quarries Bridge	t	38.9126	-121.0415
+Murer House and Gardens	b	38.6733	-121.1818
+Nelson Ranch	b	38.7115	-121.742
+Newcastle Portuguese Hall	b	38.8734	-121.141
+Nisei VFW Post 8985	b	38.5764	-121.5036
+North Sacramento School	b	38.6088	-121.4514
+Oddfellows Hall	b	38.8981	-121.075
+Old Tavern	b	38.5708	-121.4701
+Placer County Administrative Center	b	38.9047	-121.0807
+Placer County Bank	b	38.8997	-121.0693
+Porter Building	b	38.6776	-121.7745
+R. H. Beamer House	b	38.6837	-121.7702
+Riverview Union High School Building	b	38.0156	-121.8266
+Rosebud Ranch	b	38.3853	-121.5139
+Roswell Butler Hard House	b	38.0171	-121.8167
+Ruhstaller Building	b	38.5804	-121.4948
+Runyon House	b	38.2888	-121.5566
+SMUD Headquarters Building	b	38.5546	-121.433
+Sacramento Bank Building	b	38.5518	-121.469
+Sacramento City Cemetery	s	38.5614	-121.5025
+Sacramento City Library	b	38.5816	-121.4948
+Sacramento Hall of Justice	b	38.5834	-121.4861
+Sacramento Masonic Temple	b	38.5819	-121.4918
+Sacramento Memorial Auditorium	b	38.5789	-121.4857
+Shiloh Baptist Church	b	38.5444	-121.4684
+Slocum House	b	38.6412	-121.2691
+Southern Pacific Railroad Company's Sacramento Depot	b	38.5841	-121.5012
+Southern Pacific Railroad Section Superintendent House	b	38.6699	-121.1815
+Southern Pacific Railroad Station	b	38.5435	-121.7377
+Southside Park	s	38.5691	-121.503
+Sutter Club	b	38.5778	-121.4964
+TB-9	b	38.5398	-121.7461
+Terminous Culling Chute	b	38.1098	-121.5001
+Theodore Judah School	b	38.5775	-121.4628
+Thomas Jefferson School	b	38.5739	-121.4862
+Tower Bridge	t	38.5716	-121.5081
+Travelers' Hotel	b	38.5817	-121.5004
+U.S. Post Office, Courthouse and Federal Building	b	38.5824	-121.4946
+Union Church of Dunnigan	b	38.8864	-121.9684
+Vacaville Town Hall	b	38.3563	-121.9859
+Van Voorhies House	b	38.584	-121.4925
+Vernon School	b	38.787	-121.6191
+Walnut Grove Gakuen Hall	b	38.242	-121.5103
+Walnut Street School	b	38.6805	-121.7781
+Washington Firehouse	b	38.588	-121.5099
+Westminster Presbyterian Church	b	38.5763	-121.4919
+Westminster Presbyterian Church and Cemetery of Tremont	b	38.4944	-121.7044
+Will H. Buck House	b	38.3565	-121.9951
+William B. Gibson House	b	38.6624	-121.7738
+William Ehrhardt House	b	38.403	-121.4494
+Winters House	b	38.5774	-121.4741
+Woman's Club of Lincoln	b	38.8914	-121.2897
+Woman's Club of Lodi	b	38.1345	-121.2772
+Woodbridge Masonic Lodge No. 131	b	38.1537	-121.3019
+Woodland Opera House	b	38.6778	-121.7719
+Woodland Public Library	b	38.679	-121.7736
+Yolo Branch Library	b	38.7331	-121.8071
+Yolo County Courthouse	b	38.6793	-121.771

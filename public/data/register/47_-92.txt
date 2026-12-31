@@ -1,0 +1,19 @@
+Split Rock Lighthouse	D	47.2003	-91.3682
+Burntside Lodge Historic District	d	47.9243	-91.9515
+Gooseberry Falls State Park CCC/WPA/Rustic Style Historic Resources	d	47.1468	-91.4635
+Halfway Ranger Station	d	47.8149	-91.7386
+Kawishiwi Lodge	d	47.943	-91.4655
+Pioneer Mine Buildings and A Headframe	d	47.912	-91.8605
+Tettegouche Camp Historic District	d	47.3473	-91.261
+Bridge No. 3589, Silver Creek Township	t	47.0497	-91.6308
+Duluth and Iron Range Railroad Company Depot	b	47.019	-91.6702
+EDNA G (tugboat)	t	47.017	-91.6713
+Edward and Lisa Mattson House and Fish House	b	47.2672	-91.2824
+Ely Community Center	b	47.8998	-91.8651
+Ely State Theater	b	47.9031	-91.8629
+John Dwan Office Building	b	47.0208	-91.6711
+Lake County Courthouse and Sheriff's Residence	b	47.0221	-91.6712
+Sigurd F. Olson Writing Shack	b	47.8955	-91.8651
+Tanner's Hospital	b	47.9046	-91.862
+Two Harbors Carnegie Library	b	47.0226	-91.6706
+Two Harbors Light Station	b	47.014	-91.6637

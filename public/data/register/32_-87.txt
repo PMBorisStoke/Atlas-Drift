@@ -1,0 +1,107 @@
+Alabama State Capitol	B	32.3776	-86.3009
+Dexter Avenue Baptist Church	B	32.3773	-86.3027
+Fort Toulouse	S	32.5033	-86.2594
+Montgomery Union Station and Trainshed	T	32.3805	-86.3145
+United States Post Office and Courthouse, Montgomery	B	32.3754	-86.3102
+William Lowndes Yancey Law Office	B	32.3762	-86.3072
+Campsite 3: The Gardner Farm	d	32.2658	-86.5332
+Centennial Hill Historic District	d	32.3709	-86.2953
+City of St. Jude Historic District	d	32.3533	-86.3275
+Cloverdale Historic District	d	32.3565	-86.2954
+Cottage Hill Historic District	d	32.3753	-86.3186
+Court Square Historic District	d	32.3776	-86.3089
+Court Square Urban Renewal Area Historic District	d	32.3716	-86.3092
+Court Square-Dexter Avenue Historic District	d	32.3774	-86.308
+Daniel Pratt Historic District	d	32.4613	-86.4723
+East Wetumpka Commercial Historic District	d	32.5374	-86.2046
+East Wetumpka Commercial Historic District	d	32.5366	-86.206
+Furman Historic District	d	32.0032	-86.9655
+Garden District	d	32.3587	-86.3054
+Gragg Field Historic District	d	32.8494	-86.6096
+Huntingdon College Campus Historic District	d	32.3505	-86.2857
+Lower Commerce Street Historic District	d	32.3808	-86.3103
+Lower Commerce Street Historic District	d	32.381	-86.3104
+Lower Commerce Street Historic District	d	32.3812	-86.3066
+Lowndesboro	d	32.2917	-86.6001
+Maxwell Air Force Base Senior Officer's Quarters Historic District	d	32.3816	-86.3386
+Montgomery Veterans Administration Hospital Historic District	d	32.3783	-86.2433
+Old Pell City Historic District	d	32.6867	-86.2932
+Ordeman-Shaw Historic District	d	32.3804	-86.3039
+Peacock Tract Historic District	d	32.3633	-86.3195
+South Perry Street Historic District	d	32.3766	-86.3073
+State Park No. 4-Weogufka State Park	d	32.9809	-86.3545
+Verbena	d	32.7554	-86.5125
+Walker, Klinner Farm	d	32.7941	-86.809
+Abel Hagerty House	b	32.474	-86.1876
+Alabama State Penitentiary	b	32.5518	-86.1919
+Antique Store	b	32.6587	-86.9227
+Bell Building	b	32.3763	-86.3106
+Bell House	b	32.4714	-86.4777
+Brame House	b	32.3734	-86.3037
+Bricklayers Hall	b	32.3712	-86.3
+Building 800, Austin Hall	b	32.378	-86.3509
+Building 836, Community College of the Air Force Building	b	32.3802	-86.352
+Calhoun School Principal's House	b	32.0579	-86.5494
+Campsite 2: Rosie Steele Property	s	32.2683	-86.7063
+Cassimus House	b	32.3786	-86.2964
+Christian Church and Parsonage	b	32.6569	-86.9248
+Cleveland Court Apartments 620, 638	b	32.3633	-86.3174
+Coosa County Jail	b	32.8904	-86.2203
+Doctor's Office	b	32.6574	-86.9232
+Dowe Historic District	b	32.3758	-86.3039
+Dr. C. A. Thigpen House	b	32.3592	-86.307
+Driskell, Martin House	b	32.6601	-86.924
+Edgewood	b	32.3468	-86.2864
+Ellerslie	b	32.4528	-86.3751
+First Baptist Church	b	32.382	-86.299
+First Baptist Church of Wetumpka	b	32.5389	-86.2099
+First Presbyterian Church Of Wetumpka	b	32.5394	-86.2087
+First United Methodist Church	b	32.5404	-86.2033
+First White House of the Confederacy	b	32.376	-86.3
+G.W. Trenholm Hall	b	32.3645	-86.2982
+Gay House	b	32.3629	-86.3046
+Gerald-Dowdell House	b	32.3734	-86.3031
+Gov. Thomas G. Jones House	b	32.3753	-86.3039
+Governor's Mansion	b	32.3621	-86.3072
+Grace Episcopal Church	b	32.3551	-86.0971
+Grove Court Apartments	b	32.3704	-86.3082
+H. Bruce Hain House	b	32.2882	-86.9871
+James Spullock Williamson House	b	32.0253	-86.4518
+Janes Montgomery Whittaker House	b	32.4246	-86.4519
+Jefferson Davis Hotel	b	32.3758	-86.3125
+Jefferson Franklin Jackson House	b	32.3735	-86.299
+Joseph Smith Stratton House	b	32.3747	-86.3046
+Lassiter House	b	32.4724	-86.805
+Lowndes County Courthouse	b	32.1829	-86.5786
+McBryde-Screws-Tyson House	b	32.3704	-86.3151
+Montgomery Greyhound Bus Station	b	32.3746	-86.3091
+Moore Building	b	32.3746	-86.3086
+Mount Sinai School	b	32.5503	-86.5452
+Mt. Zion AME Zion Church	b	32.3684	-86.3205
+Old Ship African Methodist Episcopal Zion Church	b	32.3714	-86.3116
+Opp Cottage	b	32.3659	-86.3099
+Pastorium, Dexter Avenue Baptist Church	b	32.3727	-86.2959
+Patrick Henry Brittan House	b	32.3823	-86.3019
+Pepperman House	b	32.3708	-86.3093
+Pleasant Hill Presbyterian Church	b	32.1649	-86.9082
+Powder Magazine	b	32.3815	-86.328
+Riverdale	b	32.434	-86.8697
+Robinson Springs United Methodist Church	b	32.5153	-86.3745
+Sayre Street School	b	32.3707	-86.3105
+Scott Street Firehouse	b	32.3734	-86.3029
+Semple House	b	32.379	-86.2989
+Shepherd Building	b	32.3758	-86.3118
+St. John's Episcopal Church	b	32.38	-86.3072
+Stay House	b	32.3695	-86.3031
+Steiner-Lobman and Teague Hardware Buildings	b	32.38	-86.3115
+Stone Plantation	b	32.349	-86.4898
+Tankersley Rosenwald School	b	32.1304	-86.3522
+Teague House	b	32.3752	-86.3069
+The Murphy House	b	32.3798	-86.3097
+Todd House	b	32.656	-86.9312
+Tulane Building	b	32.3718	-86.2976
+Tyson-Maner House	b	32.3631	-86.3044
+Wetumpka L & N Depot	b	32.5408	-86.2114
+Wharton, Chappell House	b	32.3745	-86.3286
+Winter Building	b	32.3771	-86.3086
+Winter Place	b	32.3713	-86.3156

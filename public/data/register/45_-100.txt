@@ -1,0 +1,26 @@
+Bank of Bowdle	b	45.4553	-99.654
+D. H. and Leah Curran House	b	45.01	-99.9502
+DeRouchey-Hageman Barn and Farmyard	b	45.1472	-99.9021
+Dr. William Edgerton House	b	45.0346	-99.1279
+Edmunds County Courthouse	b	45.4457	-99.0259
+Faulk County Courthouse	b	45.0339	-99.1264
+Faulkton American Legion Hall	b	45.0373	-99.1242
+Frank and Clara Turner House	b	45.0355	-99.1337
+G. L. Stocker Blacksmith Shop	b	45.0111	-99.9574
+George Holland House	b	45.0144	-99.956
+Gov. Frank M. Byrne House	b	45.0328	-99.1282
+Ipswich Baptist Church	b	45.4447	-99.0259
+Ipswich Masonic Temple	b	45.4455	-99.0276
+Ipswich State Bank	b	45.4366	-99.0254
+J. W. Parmley House	b	45.4439	-99.0304
+Java Depot	b	45.5046	-99.8872
+Maj. John A. Pickler Homestead	b	45.0272	-99.1248
+Marcus Beebe House	b	45.4489	-99.0296
+Marcus P. Beebe Library	b	45.4375	-99.0257
+North Canton School, District No. 12	b	45.0561	-99.6128
+Parker, C.W., Carousel No. 825	t	45.034	-99.1255
+Parmley Land Office	b	45.4364	-99.0293
+Potter County Courthouse	b	45.0098	-99.9549
+South Dakota Dept. of Transportation Bridge No. 25-218-141	t	45.0639	-99.1297
+St. Bernard's Catholic Church	b	45.2393	-99.7765
+Zeeland Hall	b	45.9715	-99.83

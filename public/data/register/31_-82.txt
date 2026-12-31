@@ -1,0 +1,64 @@
+Dorchester Academy Boys' Dormitory	B	31.8008	-81.4653
+Jekyll Island Club	D	31.0606	-81.4227
+St. Catherine's Island	D	31.6369	-81.1579
+Bethesda Home for Boys	d	31.9657	-81.0949
+Brunswick Old Town Historic District	d	31.1476	-81.4909
+Dixville Historic District	d	31.1454	-81.4833
+Hog Hammock Historic District	d	31.4293	-81.2602
+Isle of Hope Historic District	d	31.9821	-81.0547
+Midway Historic District	d	31.8067	-81.4312
+Rockefeller Cottage	d	31.0577	-81.4218
+Sapelo Island Lighthouse	d	31.4204	-81.2792
+St. Simons Lighthouse and Lighthouse Keepers' Building	d	31.1333	-81.3915
+The Ridge	d	31.4045	-81.4038
+Vernon Square-Columbus Square Historic District	d	31.3702	-81.4319
+Vernonburg Historic District	d	31.9723	-81.126
+West Darien Historic District	d	31.3743	-81.4371
+Windsor Park Historic District	d	31.1521	-81.4823
+Wormsloe Plantation	d	31.9683	-81.0729
+Ashantilly	b	31.3807	-81.4144
+Bacon-Fraser House	b	31.8483	-81.5935
+Ballard School	b	31.2048	-81.5063
+Behavior Cemetery	s	31.4287	-81.281
+Brantley County Courthouse	b	31.2029	-81.9816
+Bryan Neck Presbyterian Church	b	31.8418	-81.2609
+Cassel's Store	b	31.8265	-81.529
+Clarence and Louise Golden Williams House	b	31.9877	-81.0715
+Colored Memorial School and Risley High School	b	31.1555	-81.4904
+Community House	b	31.9416	-81.3067
+Eddie Bowens Farm	b	31.7442	-81.3192
+Eureka Club, Farr's Point	b	31.9718	-81.0003
+Faith Chapel	b	31.0608	-81.4216
+First African Baptist Church at Raccoon Bluff	b	31.4669	-81.2322
+Flemington Presbyterian Church	b	31.87	-81.5705
+Fort Barrington	s	31.4805	-81.6165
+Fort King George	s	31.3655	-81.4158
+Fort McAllister	s	31.8924	-81.1953
+Glennwanis Hotel	b	31.9352	-81.926
+Glynn Academy	b	31.1488	-81.4899
+Hofwyl-Broadfield Plantation	b	31.3132	-81.4489
+Horton-duBignon House	b	31.1018	-81.4146
+John W. C. Trowell House	b	31.603	-81.8811
+Kilkenny	b	31.7899	-81.2033
+King and Prince Hotel	b	31.1386	-81.3789
+Leonard Carter House	b	31.6005	-81.8821
+Liberty County Courthouse	b	31.8477	-81.5955
+Liberty County Jail	b	31.8462	-81.5965
+Long County Courthouse	b	31.7078	-81.7415
+Ludowici Well Pavilion	t	31.71	-81.7455
+Needwood Baptist Church and School	b	31.2819	-81.4408
+New Ogeechee Missionary Baptist Church	b	31.9779	-81.249
+Nicholsonville Baptist Church	b	31.9585	-81.138
+Richmond Hill Plantation	b	31.9254	-81.2761
+Sam Ripley Farm	b	31.7611	-81.3697
+St. Bartholomew's Church	b	31.9704	-81.2449
+Strachan House Garage	b	31.1354	-81.398
+Strathy Hall	b	31.9042	-81.2513
+Sylvester Mumford House	b	31.2348	-81.7784
+Tabby Slave Quarter #1	b	31.8027	-81.127
+US Coast Guard Station, St. Simons Island	b	31.1453	-81.3712
+United States Post Office and Court House	b	31.1521	-81.4922
+Walthourville Presbyterian Church	b	31.7502	-81.6139
+Wayne County Courthouse	b	31.6041	-81.8798
+Wild Heron	b	31.9708	-81.2188
+Woodmanston Site	s	31.699	-81.4725

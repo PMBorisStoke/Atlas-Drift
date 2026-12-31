@@ -1,0 +1,34 @@
+American and English Camps, San Juan Island	D	48.4978	-123.0554
+San Juan Island National Historic Site	D	48.4674	-123.0154
+Elwha Ranger Station	d	48.0168	-123.5907
+Elwha River Hydroelectric Power Plant	d	48.095	-123.5564
+Glines Canyon Hydroelectric Power Plant	d	48.0029	-123.5997
+Krumdiack Homestead	d	48.7175	-123.0235
+New Dungeness Light Station	d	48.1821	-123.1067
+Olympic National Park Headquarters Historic District	d	48.1012	-123.4339
+Roche Harbor	d	48.6101	-123.1516
+San Juan Lime Company, Cowell's	d	48.522	-123.1493
+Singer's Lake Crescent Tavern	d	48.0624	-123.8002
+Aircraft Warning Service Observation Tower	t	48.1034	-123.2511
+Altair Campground Community Kitchen	t	48.0114	-123.5929
+Blue Mountain School	b	48.0504	-123.2738
+Clallam County Courthouse	b	48.1158	-123.4331
+Dungeness River Bridge	t	48.0854	-123.1474
+Dungeness School	b	48.1427	-123.1285
+Elwah Campground Community Kitchen	t	48.0274	-123.5883
+Elwha River Bridge	t	48.1009	-123.5578
+Emery Farmstead	b	48.0699	-123.2628
+Joseph Paris House	b	48.1156	-123.4363
+Masonic Temple	b	48.1132	-123.4367
+McAlmond House	b	48.1507	-123.136
+Naval Lodge Elks Building	b	48.1184	-123.4321
+Port Angeles Carnegie Library	b	48.1181	-123.4339
+Pyramid Peak Aircraft Warning Service Lookout	t	48.0748	-123.8136
+Rosemary Inn	b	48.06	-123.7936
+San Juan County Courthouse	b	48.5358	-123.0182
+San Juan Island, Lime Kiln Light Station	s	48.5156	-123.1517
+Sequim Opera House	b	48.08	-123.1024
+St. Andrew's Episcopal Church	b	48.1158	-123.4293
+Storm King Ranger Station	b	48.0579	-123.7886
+U.S. Post Office	b	48.1193	-123.4353
+Wendel Property	b	48.0948	-123.8011
