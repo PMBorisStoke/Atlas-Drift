@@ -15,6 +15,7 @@ import { shared } from "./render/materials";
 import { Input } from "./player/input";
 import { Walker } from "./player/walker";
 import { Car } from "./player/car";
+import { Report } from "./ui/report";
 import { loadSettings, Menu, type Pick } from "./ui/menu";
 import { CAVE_ABOUT, COUNTRY_ABOUT, GETTYSBURG_ABOUT } from "./ui/about";
 import { Nav, type Goal } from "./ui/nav";
@@ -381,6 +382,25 @@ let queued = 0;
 menu.onChange = () => { void outside(); sound.on = settings.sound; walker.sway = car.sway = settings.sway; cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
 menu.onToggle = (open) => { input.setEnabled(!open); if (!open) return; sheet.hide(); if (!menu.journeys.length) void world(base).then((w) => { if (w.length) menu.setJourneys(trips(w)); }); };
 menu.onMap = () => openMap();
+// --- Problems found on the way ------------------------------------------------------------------------------------
+const report = new Report(hud), version = new URL(import.meta.url).pathname.split("/").pop();
+report.onClose = () => { input.setEnabled(true); canvas.focus(); }; report.onSay = (t) => menu.say(t);
+/** What stands in the middle of the view, and how far off. */
+function sighted(): THREE.Vector3 | null {
+  const cast = new THREE.Raycaster(); cast.setFromCamera(new THREE.Vector2(0, 0), view.camera); cast.near = 0.3; cast.far = 700;
+  const list: THREE.Object3D[] = []; (cave?.scene ?? hall?.scene ?? view.scene).traverseVisible((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m.geometry instanceof THREE.InstancedBufferGeometry) && o !== car.group && m.geometry.attributes.position) list.push(o); });
+  try { return cast.intersectObjects(list, false)[0]?.point ?? null; } catch { return null; }
+}
+menu.onReport = () => {
+  if (busy) return;
+  const q = me(), at = land().latLon(q.x, q.z), deg = (r: number) => ((((r * 180) / Math.PI) % 360) + 360) % 360, dir = deg(driving ? car.heading : walker.heading), pitch = driving ? 0 : (walker.pitch * 180) / Math.PI, hit = sighted(), m = menu.clock24, u = new URL(location.pathname, location.origin), g = (v: number, n: number) => String(+v.toFixed(n));
+  u.search = `live=${at[0].toFixed(6)},${at[1].toFixed(6)}&dir=${g(dir, 1)}&pitch=${g(pitch, 1)}&hour=${g(m, 2)}${cave || hall ? `&in=${hall ? hall.plan.id : "cave"}&spot=${g(walker.x, 2)},${g(walker.z, 2)},${g(walker.y, 2)}` : ""}`;
+  const lines = [`Standing: ${at.map((v) => v.toFixed(6)).join(", ")}, feet at ${g(driving ? car.group.position.y : walker.y, 1)} m, ${driving ? "driving" : "walking"}, facing ${Math.round(dir)}°, looking ${Math.abs(Math.round(pitch))}° ${pitch < 0 ? "down" : "up"}`];
+  if (hit) { const c = view.camera.position; lines.push(`Middle of the view: ${land().latLon(hit.x, hit.z).map((v) => v.toFixed(6)).join(", ")}, height ${g(hit.y, 1)} m, ${g(hit.distanceTo(c), 1)} m away`); }
+  lines.push(`Time there: ${String(Math.floor(m)).padStart(2, "0")}:${String(Math.floor((m % 1) * 60)).padStart(2, "0")}${settings.hour === null ? "" : " (set by hand)"}${settings.weather && view.weather ? `, ${view.weather.text.toLowerCase()}` : ""}; view ${innerWidth} by ${innerHeight}; ${version}`);
+  sheet.hide(); document.exitPointerLock?.(); input.setEnabled(false); report.show({ place: menu.here || title, lines, link: u.href });
+};
+addEventListener("keydown", (e) => { if (e.code === "KeyR" && input.enabled && !e.repeat && !e.metaKey && !e.ctrlKey) { e.preventDefault(); menu.onReport(); } });
 
 // --- The globe ----------------------------------------------------------------------------------------------------
 let globe: Globe | null = null;
@@ -679,7 +699,7 @@ function border(x: number, z: number): void {
 function hint(): void {
   const el = document.createElement("div");
   el.id = "hint";
-  el.textContent = phone ? "Left thumb walks, right thumb looks" : "Click to look around with the mouse. W A S D to walk, Shift to run, F to drive, M for the map";
+  el.textContent = phone ? "Left thumb walks, right thumb looks" : "Click to look around with the mouse. W A S D to walk, Shift to run, F to drive, M for the map, R to report a problem";
   hud.append(el);
   const gone = () => { el.style.opacity = "0"; setTimeout(() => el.remove(), 900); removeEventListener("pointerdown", gone); removeEventListener("keydown", gone); };
   setTimeout(gone, 7000);
@@ -698,7 +718,7 @@ async function start(): Promise<void> {
   if (spot && Number.isFinite(spot.lat) && countryAt(spot.lat, spot.lon) !== "US") await world(base);
   if (spot && Number.isFinite(spot.lat) && Number.isFinite(spot.lon) && Math.abs(spot.lat) < 82 && !inHome(spot.lat, spot.lon)) {
     loadBar.show(townName(spot.lat, spot.lon));
-    await goTo(spot.lat, spot.lon, live ? { heading: params.has("dir") ? spot.heading : undefined, exact: params.has("dir") } : { heading: spot.heading, exact: true, drive: spot.driving });
+    await goTo(spot.lat, spot.lon, live ? { heading: params.has("dir") ? spot.heading : undefined, exact: params.has("dir"), pitch: params.has("pitch") ? n("pitch", 0) : undefined } : { heading: spot.heading, exact: true, drive: spot.driving });
   } else {
     loadBar.show(HOME.region);
     const x = n("x", place.x), z = n("z", place.z);
@@ -719,6 +739,12 @@ async function start(): Promise<void> {
   } : undefined;
   if (params.has("probe")) Object.assign(window, { atlasStop: async (t: number, i: number) => { const l = trips(await world(base))[t].stops; await stopAt(l, i); return l[i].name; }, atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: () => { openMap(); return globe; }, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
+  // A report from inside a building or the cave leads back to the same spot.
+  const inside = params.get("in"), exact = params.get("spot")?.split(",").map(Number);
+  if (inside && exact?.length === 3 && exact.every(Number.isFinite)) {
+    const d = DOORS.find((q) => q.id === inside); busy = false; if (d) await enterHall(d, -1); else if (inside === "cave") await enter(-1);
+    if (hall || cave) { cave?.forget(); walker.place(exact[0], exact[1], n("dir", 0), n("pitch", 0)); walker.y = exact[2]; }
+  }
   await loadBar.finish();
   document.body.dataset.ready = "1"; document.body.dataset.detail = "1";
 }

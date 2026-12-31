@@ -11,4 +11,5 @@ export const DOORS: Door[] = [
   { id: "lincoln", name: "Inside the Lincoln Memorial", note: "The great statue and both speeches on the walls", lat: 38.88927, lon: -77.04985, reach: 22, load: async () => (await import("./lincoln")).LINCOLN },
   { id: "khufu", name: "Inside the Great Pyramid", note: "Up the Grand Gallery to the King's Chamber", lat: 29.98048, lon: 31.1342, reach: 24, load: async () => (await import("./khufu")).KHUFU },
   { id: "notre", name: "Inside Notre-Dame", note: "The nave, the three rose windows and the choir", lat: 48.85326, lon: 2.34895, reach: 22, load: async () => (await import("./notre")).NOTRE },
+  { id: "abbey", name: "Inside Westminster Abbey", note: "Royal tombs, Poets' Corner and the fan vault of Henry VII", lat: 51.499475, lon: -0.12866, reach: 22, load: async () => (await import("./abbey")).ABBEY },
 ];
