@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { hash } from "../geo";
-import { dressed } from "../render/materials";
+import { dressed, leafy } from "../render/materials";
 import { rgb } from "../render/mesh";
 import { Model } from "../world/trees";
 
@@ -40,6 +40,7 @@ export class Brush {
       // They grow out of the ground at the edge of sight instead of jumping up.
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform vec4 uView;").replace("#include <begin_vertex>", "#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed*=1.-smoothstep(uView.z*.8,uView.z*.96,distance(instanceMatrix[3].xz,cameraPosition.xz));\n#endif");
       s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;");
+      leafy(s);
     });
     const add = (g: THREE.BufferGeometry, n: number) => { const q = new THREE.InstancedMesh(g, mat, n); q.setColorAt(0, new THREE.Color(1, 1, 1)); q.frustumCulled = false; q.receiveShadow = true; q.count = 0; this.group.add(q); return q; };
     for (const k of Object.keys(LOOK).map(Number)) { const q = add(model(k), FEW); q.castShadow = true; this.close.set(k, q); }

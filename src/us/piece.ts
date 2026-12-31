@@ -18,7 +18,7 @@ export interface Deck { p: number[]; y: number[]; /** planks */ wood?: boolean }
 export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
-  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; decks: Deck[];
+  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; /** how closed in the ground is, 0 to 255 */ near: Uint8Array; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
   /** footpaths, squares and lanes for walkers */ walks: Float32Array[];
   shops: Spot[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
@@ -282,7 +282,7 @@ const h = over(x, z); if (h > y) return h;
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
+  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;
@@ -718,6 +718,25 @@ function texture(P: Place, ox: number, oz: number, size: number): Uint8Array {
   void size;
   for (let j = 0; j < TEX; j++) for (let i = 0; i < TEX; i++) { const k = P.cover[(j0 + j) * PX + i0 + i]; if (k !== GREEN) out[(j * TEX + i) * 4 + slot[k]] = 255; }
   return out;
+}
+/** Where walls and trees keep the open sky from the ground: their outlines, blurred. */
+function closeness(P: Place, ox: number, oz: number, size: number, trees: Float32Array): Uint8Array {
+  const n = 256, c = size / n; let a = new Float32Array(n * n);
+  for (const b of P.houses) {
+    if (b.min > 2.5 || b.h < 1.5) continue;
+    let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; const r = b.ring.map((v, i) => (v - (i % 2 ? oz : ox)) / c - 0.5);
+    for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); z0 = Math.min(z0, r[i + 1]); z1 = Math.max(z1, r[i + 1]); }
+    if (x1 < 0 || z1 < 0 || x0 > n || z0 > n) continue;
+    const k = Math.min(1, b.h / 5);
+    for (let j = Math.max(0, Math.ceil(z0)); j <= Math.min(n - 1, z1); j++) {
+      const xs: number[] = []; for (let i = 0, m = r.length; i < m; i += 2) { const az = r[i + 1], e = (i + 2) % m, bz = r[e + 1]; if (az <= j !== bz <= j) xs.push(r[i] + ((j - az) / (bz - az)) * (r[e] - r[i])); }
+      xs.sort((p, q) => p - q);
+      for (let i = 1; i < xs.length; i += 2) for (let u = Math.max(0, Math.ceil(xs[i - 1])); u <= Math.min(n - 1, xs[i]); u++) a[j * n + u] = Math.max(a[j * n + u], k);
+    }
+  }
+  for (let t = 0; t < trees.length; t += 6) { const x = trees[t] / c - 0.5, z = trees[t + 2] / c - 0.5, r = Math.max(0.8, (trees[t + 4] * 0.8) / c); for (let j = Math.max(0, Math.floor(z - r)); j <= Math.min(n - 1, z + r); j++) for (let i = Math.max(0, Math.floor(x - r)); i <= Math.min(n - 1, x + r); i++) { const d = Math.hypot(i - x, j - z) / r; if (d < 1) a[j * n + i] = Math.max(a[j * n + i], 0.75 * (1 - d * d * 0.6)); } }
+  for (let pass = 0; pass < 2; pass++) for (const [s, l] of [[1, n], [n, 1]]) { const b = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * l + i * s; b[k] = (a[k] * 2 + a[i ? k - s : k] + a[i < n - 1 ? k + s : k]) / 4; } a = b; }
+  return Uint8Array.from(a, (v) => Math.min(1, v) * 255);
 }
 function shade(P: Place, cx: number, cy: number): Uint8Array {
   const n = 128 / CUT, out = new Uint8Array((n + 2) ** 2 * 4);

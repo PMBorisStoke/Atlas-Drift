@@ -6,13 +6,13 @@ import { skyAt, type SkyState } from "./sun";
 import { Falling, veil, type Weather } from "./weather";
 
 const PHONE = matchMedia("(pointer: coarse)").matches;
-const AMBIENT = 4.4;
+const AMBIENT = 3.7;
 const NEAR_SHADE = PHONE ? 42 : 64;
 
 // Colours stay exactly as painted up to three quarters of full brightness, then roll off softly.
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
   /vec3 CustomToneMapping\( vec3 color \) \{[^}]*\}/,
-  "vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; vec3 over = max( color - 0.7, 0.0 ); return min( color, 0.7 ) + 0.3 * over / ( over + 0.3 ); }",
+  "vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; float l = dot( color, vec3( .25, .65, .1 ) ); color = max( mix( vec3( l ), color, 1.13 ), 0. ); color *= mix( vec3( .9, .94, 1.04 ), vec3( 1.045, 1.02, .98 ), smoothstep( .0, .42, l ) ); vec3 over = max( color - 0.7, 0.0 ); return min( color, 0.7 ) + 0.3 * over / ( over + 0.3 ); }",
 );
 
 export class View {
@@ -86,8 +86,8 @@ export class View {
     this.sky.update(s, a, time);
     // Light from the open sky, mostly neutral once it has bounced off everything else.
     const l = a.zenith.r * 0.25 + a.zenith.g * 0.6 + a.zenith.b * 0.15 + a.horizon.g * 0.35;
-    this.hemi.color.copy(a.zenith).lerp(a.horizon, 0.5).lerp(new THREE.Color(l, l, l), 0.6);
-    this.hemi.groundColor.copy(this.hemi.color).multiply(new THREE.Color(0.5, 0.45, 0.38));
+    this.hemi.color.copy(a.zenith).lerp(a.horizon, 0.5).lerp(new THREE.Color(l, l, l), 0.35 + 0.3 * a.night);
+    this.hemi.groundColor.copy(this.hemi.color).lerp(new THREE.Color(l, l, l), 0.5).multiply(new THREE.Color(0.6, 0.5, 0.38));
     this.hemi.intensity = a.ambient * AMBIENT;
     this.renderer.toneMappingExposure = a.exposure;
     // Once the sun is down the same lamp becomes the moon.
