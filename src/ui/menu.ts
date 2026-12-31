@@ -51,6 +51,7 @@ export class Menu {
   private about: HTMLElement;
   /** Finds places anywhere, for when the built-in list has none. */
   lookup: ((text: string) => Promise<Pick[]>) | null = null;
+  onReport: () => void = () => {};
   onPick: (p: Pick) => void = () => {};
 
   private books: Promise<Addresses> | null = null;
@@ -85,6 +86,7 @@ export class Menu {
       <label class="check"><input type="checkbox" id="weather"> <span>The real weather here</span></label>
       <label class="check"><input type="checkbox" id="sound"> Sounds of the place</label>
       <label class="check"><input type="checkbox" id="sway"> Gentle sway as you move</label>
+      <button type="button" id="report">Report a problem</button>
       <details class="about"><summary>Where this comes from</summary><div></div></details>`;
     this.sights = this.panel.querySelector("#places")!;
     this.about = this.panel.querySelector(".about div")!;
@@ -105,6 +107,7 @@ export class Menu {
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.body.classList.contains("map-open")) this.toggle(!this.open); });
     this.panel.querySelector("#open-map")!.addEventListener("click", () => { this.toggle(false); this.onMap(); });
     this.panel.querySelector("#surprise")!.addEventListener("click", () => { this.toggle(false); this.onSurprise(); });
+    this.panel.querySelector("#report")!.addEventListener("click", () => { this.toggle(false); this.onReport(); });
     const live = this.panel.querySelector<HTMLInputElement>("#live")!;
     const hour = this.panel.querySelector<HTMLInputElement>("#hour")!;
     live.checked = settings.hour === null;
@@ -222,7 +225,11 @@ export class Menu {
 
   /** What it is like outside, beside its checkbox. */
   setWeather(text: string): void { this.panel.querySelector("#weather + span")!.textContent = `The real weather here${text ? `: ${text}` : ""}`; }
+  /** the hour there now, from 0 to 24, and the street and town as shown */
+  clock24 = 12;
+  get here(): string { return [this.street.textContent, this.town.textContent].filter(Boolean).join(", "); }
   setClock(text: string, hour: number, live: boolean): void {
+    this.clock24 = hour;
     this.clock.textContent = live ? `${text}, the real time here` : text;
     if (live) this.panel.querySelector<HTMLInputElement>("#hour")!.value = String(hour);
   }
