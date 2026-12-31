@@ -474,6 +474,11 @@ const KNOWN: Record<string, Tags> = {
   "46910dd2-90a7-43a7-a93b-45f494ca8d01": { height: 16, facade_color: "#cbbd9d", facade_material: "stone" },
   "72cd2ec8-f432-3e18-a089-11e0414570be": { height: 34, roof_height: 14, roof_shape: "dome", facade_color: "#cbbd9d", roof_color: "#6a7075" },
   "11ac4e57-3784-427d-869b-a7a9a398d0f2": { height: 40, roof_height: 8, roof_shape: "pyramidal", facade_color: "#cbbd9d", roof_color: "#6a7075", class: "tower" },
+  // Rome: the senate house of the Forum is a bare brick hall under a gable, 21 m high; the drum of the Pantheon is brick too.
+  "fe6ed88f-7d1c-4da8-a454-b69d6471f126": { height: 24, roof_shape: "gabled", facade_material: "brick", facade_color: "#b58463", roof_color: "#a5704f", class: "temple", subtype: "religious" },
+  "40fa430d-55dc-4301-aa4e-efcdf66bf3d3": { height: 27, facade_color: "#d8b98c", facade_material: "stucco" },
+  "af149bd1-d970-3a6f-9da9-29eadb9f5609": { facade_material: "brick", facade_color: "#ad8f78" }, "5db44203-1d7d-3dd2-bed0-95ca04bb3603": { facade_material: "brick", facade_color: "#ad8f78" },
+  "33b9891d-6cfa-4fcf-976e-4599fb3735b6": { height: 2.4, facade_color: "#8d8a82", roof_color: "#8d8a82", facade_material: "concrete" }, "e5d2d0e5-f5e9-4fe8-b981-ac45bd48a270": { height: 25, facade_color: "#d3c2a4", facade_material: "stucco" },
   // Saint Catherine's Monastery in Sinai: low roofs behind its walls, over which the church and the mosque rise. Heights set by eye.
   "09badfe2-ba92-49bd-99cb-14af401ce157": { height: 8, roof_shape: "flat" }, "c07a55ee-b7d7-4749-b868-10e9145fa957": { height: 15, roof_shape: "gabled", roof_color: "#8d8f8e" }, "faa3ac3c-65fa-4142-8652-3ccc73432e03": { height: 11, roof_shape: "flat" }, "7da61348-cc40-493b-ab63-cea1bee82672": { height: 10, roof_shape: "flat" },
   // The stalls facing the two great fronts of Petra are low.

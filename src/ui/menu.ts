@@ -33,6 +33,11 @@ export class Menu {
   onToggle: (open: boolean) => void = () => {};
   onChange: (s: Settings) => void = () => {};
   onMap: () => void = () => {};
+  onSurprise: () => void = () => {};
+  /** Journeys, listed after whatever is near. */
+  journeys: Pick[] = [];
+  private shown: [[string, Pick[]][], string, boolean] = [[], "", false];
+  setJourneys(list: Pick[]): void { this.journeys = list; this.setSights(...this.shown); }
   private button: HTMLButtonElement;
   private panel: HTMLElement;
   private clock: HTMLElement;
@@ -69,6 +74,7 @@ export class Menu {
     this.panel.innerHTML = `
       <h2></h2>
       <button type="button" id="open-map">World map</button>
+      <button type="button" id="surprise">Take me somewhere</button>
       <form role="search"><input id="find" type="search" placeholder="Any address or place" aria-label="Go to an address or place" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></form>
       <nav id="found" aria-label="Search results" aria-live="polite" hidden></nav>
       <nav id="places" aria-label="Places"></nav>
@@ -95,6 +101,7 @@ export class Menu {
     this.button.addEventListener("click", () => this.toggle(!this.open));
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.body.classList.contains("map-open")) this.toggle(!this.open); });
     this.panel.querySelector("#open-map")!.addEventListener("click", () => { this.toggle(false); this.onMap(); });
+    this.panel.querySelector("#surprise")!.addEventListener("click", () => { this.toggle(false); this.onSurprise(); });
     const live = this.panel.querySelector<HTMLInputElement>("#live")!;
     const hour = this.panel.querySelector<HTMLInputElement>("#hour")!;
     live.checked = settings.hour === null;
@@ -112,13 +119,15 @@ export class Menu {
   }
   /** Lists what there is to see, by area. */
   setSights(areas: [string, Pick[]][], note = "", open = false): void {
+    this.shown = [areas, note, open];
     this.places = areas.flatMap((a) => a[1]).filter((p): p is Place => "x" in p);
-    this.sights.replaceChildren(...areas.map(([area, list]) => {
+    const last = "Trips";
+    this.sights.replaceChildren(...[...areas, ...(this.journeys.length ? [[last, this.journeys] as [string, Pick[]]] : [])].map(([area, list]) => {
       const d = document.createElement("details"), h = document.createElement("summary");
-      d.open = open; h.textContent = area; d.append(h, ...list.map((p) => this.row(p)));
+      d.open = open && area !== last; h.textContent = area; d.append(h, ...list.map((p) => this.row(p)));
       return d;
     }));
-    if (note) { const p = document.createElement("p"); p.className = "note"; p.textContent = note; this.sights.append(p); }
+    if (note) { const p = document.createElement("p"); p.className = "note"; p.textContent = note; this.sights.prepend(p); }
   }
   private row(p: Pick): HTMLButtonElement {
     const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");

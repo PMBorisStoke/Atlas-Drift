@@ -7,6 +7,7 @@ import { homes, tidy } from "./homes";
 import { ages } from "./ages";
 import { align, gridded, survey, surveyed } from "./survey";
 import { cliffs } from "./petra";
+import { piers, TRIUMPHS } from "./rome";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -233,8 +234,9 @@ export async function piece(px: number, py: number): Promise<Piece> {
     const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
     if (r.length < 3) continue;
     sculpt(art, b, r, low);
-    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb|triumph)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
+  for (const b of mine) if (b.tags.form === "triumph") for (const [u0, u1] of piers(b.id)) { const c = Math.cos((Number(b.tags.turn) * Math.PI) / 180), s = Math.sin((Number(b.tags.turn) * Math.PI) / 180); bars.push(b.cx + c * u0, b.cz + s * u0, b.cx + c * u1, b.cz + s * u1, TRIUMPHS[b.id].d / 2 + 0.8, land(b.cx, b.cz) + b.h); }
   if (P.cliffs.length) {
     const fronts = P.houses.filter((b) => b.tags.form === "tomb").map((b) => ({ x: b.cx - ox, z: b.cz - oz, turn: Number(b.tags.turn), half: Number(b.tags.wide) / 2, h: b.h }));
     for (const f of fronts) if (inSquare(f.x, f.z)) { const c = Math.cos((f.turn * Math.PI) / 180) * f.half, s = Math.sin((f.turn * Math.PI) / 180) * f.half; bars.push(f.x - c, f.z - s, f.x + c, f.z + s, 0.8, land(f.x, f.z) + f.h); }

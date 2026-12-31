@@ -26,7 +26,7 @@ button, input, summary, label { font: inherit; color: inherit; }
 .compass i { position: absolute; inset: 0; border-radius: 50%; background: rgb(22 40 44 / .45); }
 .compass i::before { content: ""; position: absolute; left: 50%; top: 2px; margin-left: -4px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 8px solid var(--brass); }
 .compass b { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-size: 10px; line-height: 1.3; font-weight: 600; }
-.menu-open :is(.where, .compass, .ride, .pace, .goal), .map-open :is(.where, .compass, .ride, .pace, .goal, .burger, .stick) { opacity: 0; pointer-events: none; }
+.menu-open :is(.what, .where, .compass, .ride, .pace, .goal), .map-open :is(.what, .where, .compass, .ride, .pace, .goal, .burger, .stick) { opacity: 0; pointer-events: none; }
 .ride { position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; background: rgb(22 40 44 / .62); display: grid; place-items: center; pointer-events: auto; cursor: pointer; backdrop-filter: blur(6px); }
 .ride svg { width: 30px; height: 30px; fill: var(--paper); }
 .pace { position: absolute; right: calc(84px + env(safe-area-inset-right)); bottom: calc(34px + env(safe-area-inset-bottom)); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 3px rgb(10 25 30 / .9), 0 0 7px rgb(10 25 30 / .7); }
@@ -81,7 +81,7 @@ button, input, summary, label { font: inherit; color: inherit; }
 .mist p { min-height: 1.5em; margin: 10px 0 14px; color: #48626b; }
 .mist b { width: min(240px, 60vw); height: 4px; border-radius: 2px; background: rgb(32 53 60 / .16); overflow: hidden; }
 .mist i { display: block; height: 100%; background: #b17c22; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
-#open-map { display: block; width: 100%; height: 44px; margin: 0 0 12px; border: 1px solid rgb(243 238 226 / .35); border-radius: 10px; background: rgb(0 0 0 / .22); cursor: pointer; }
+#open-map, #surprise { display: block; width: 100%; height: 44px; margin: 0 0 12px; border: 1px solid rgb(243 238 226 / .35); border-radius: 10px; background: rgb(0 0 0 / .22); cursor: pointer; }
 [hidden] { display: none !important; }
 #find { width: 100%; height: 46px; padding: 0 14px; border: 1px solid rgb(243 238 226 / .35); border-radius: 10px; background: rgb(0 0 0 / .22); font-size: 16px; -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
 #find::placeholder { color: #b9c6c4; opacity: 1; }

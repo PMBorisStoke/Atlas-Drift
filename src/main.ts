@@ -23,6 +23,7 @@ import { LIFT, MOUTH, STOPS } from "./cave/plan";
 import { find } from "./us/sights";
 import { outdoors, sights, villages } from "./us/look";
 import type { Sight } from "./us/sights";
+import { anywhere, trips, type Stop, type Trip } from "./us/trips";
 import { facing, story, tour, type Tour } from "./us/tour";
 import type { Hike, Outdoors } from "./us/outdoors";
 import { Boards, Falls, under } from "./us/trails";
@@ -234,6 +235,10 @@ menu.onPick = (p) => {
   if ("id" in p && String(p.id).startsWith("cave-")) return void travel(p);
   const s = spotOf(p);
   if ("way" in p) { const h = p as Hike; return sheet.show(h.name, h.note, [["Hike it", () => void hike(h)], ["Guide me to the trailhead", () => nav.set({ ...s, name: `${h.name} trailhead` })]]); }
+  if ("trip" in p) {
+    const t = p as Trip, i = afar?.stops[0].name === t.stops[0].name ? afar.i + 1 : 0, on = i > 0 && i < t.stops.length;
+    return sheet.show(t.name, t.stops.map((q) => q.name).join(", "), [...(on ? [[`Go on: ${t.stops[i].name}`, () => void stopAt(t.stops, i)] as [string, () => void]] : []), [on ? "Start again" : "Start the trip", () => void stopAt(t.stops, 0)]]);
+  }
   if ("stops" in p) { const t = p as Tour, [a, b] = land().latLon(me().x, me().z), far = Math.hypot(a - t.lat, (b - t.lon) * Math.cos((a * Math.PI) / 180)) * 111320 > 700; return sheet.show(t.name, t.note, [["Start walking", () => void visit(t.stops, 0, far)]]); }
   sheet.show(p.name, p.note, [["Guide me there", () => { nav.set({ ...s, name: p.name }); }], ["Jump there", () => void travel(p)]]);
 };
@@ -261,10 +266,33 @@ async function meet(s: Sight): Promise<void> {
   walk = null;
   sheet.show(s.name, next ? text : `${text} This was the last stop.`, next ? [[`Next: ${next.name}`, () => void visit(w.stops, w.i + 1)]] : [["Done", () => {}]]);
 }
+/** The journey under way: too far apart to walk, so we fly from stop to stop. */
+let afar: { stops: Stop[]; i: number } | null = null;
+async function settleAt(s: Stop): Promise<boolean> {
+  if (driving) { const q = me(); ride(false, q.x, q.z, q.heading); }
+  const v = s.view, rad = Math.PI / 180;
+  void story(s, true);
+  return v ? fly(v[0], v[1], s.name, { heading: v[2] * rad, pitch: v[3], exact: true, drive: false }) : fly(s.lat, s.lon, s.name);
+}
+async function stopAt(stops: Stop[], i: number): Promise<void> {
+  const s = stops[i], here = (afar = { stops, i });
+  if (!await settleAt(s)) return;
+  const text = await story(s, true), next = stops[i + 1];
+  if (afar !== here || globe?.open || menu.open) return;
+  sheet.show(`${i + 1}. ${s.name}`, next ? text : `${text} This was the last stop.`, [["Look around", () => {}], ...(next ? [["Next stop", () => void stopAt(stops, i + 1)] as [string, () => void]] : [])]);
+}
+let chance = 0;
+menu.onSurprise = async () => {
+  const mine = ++chance, s = anywhere(await world(base));
+  if (!await settleAt(s)) return;
+  const text = await story(s, true);
+  if (mine !== chance || globe?.open || menu.open) return;
+  sheet.show(s.name, text, [["Look around", () => {}], ["Somewhere else", () => menu.onSurprise()]]);
+};
 nav.onArrive = (g) => walk?.goal === g ? void meet(walk!.stops[walk!.i]) : menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
 let queued = 0;
 menu.onChange = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
-menu.onToggle = (open) => { input.setEnabled(!open); if (open) sheet.hide(); };
+menu.onToggle = (open) => { input.setEnabled(!open); if (!open) return; sheet.hide(); if (!menu.journeys.length) void world(base).then((w) => { if (w.length) menu.setJourneys(trips(w)); }); };
 menu.onMap = () => openMap();
 
 // --- The globe ----------------------------------------------------------------------------------------------------
@@ -280,7 +308,7 @@ function openMap(): void {
   g.show(lat, lon, q.heading);
 }
 /** Down from the sky to a place, while it is being built. */
-async function fly(lat: number, lon: number, name = "", how: Arrive = {}): Promise<void> {
+async function fly(lat: number, lon: number, name = "", how: Arrive = {}): Promise<boolean> {
   const g = theGlobe();
   input.setEnabled(false);
   if (!g.open) { const q = me(), [a, b] = land().latLon(q.x, q.z); g.show(a, b, q.heading, true); }
@@ -291,7 +319,8 @@ async function fly(lat: number, lon: number, name = "", how: Arrive = {}): Promi
     descent = { t: 0, from: country ? 260 : 170 };
     g.hide();
     input.setEnabled(true);
-  } catch (e) { console.error(e); g.say("That place could not load. Check the connection and try another."); g.rise(); }
+    return true;
+  } catch (e) { console.error(e); g.say("That place could not load. Check the connection and try another."); g.rise(); return false; }
 }
 /** The camera sinking from the clouds to eye height. */
 let descent: { t: number; from: number } | null = null;

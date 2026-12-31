@@ -1,6 +1,7 @@
 import type { Tags } from "./data";
 import { ARCHES } from "./arches";
 import { TOMBS } from "./petra";
+import { castor, faustina, phocas, saturn } from "./rome";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
  *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
@@ -46,10 +47,18 @@ function citadel(): Piece3[] {
 }
 export const MADE: Made[] = [
   { id: "citadel", lat: 31.7761, lon: 35.2281, name: "Tower of David", pieces: citadel() },
+  { id: "severus", lat: 41.892834, lon: 12.484739, name: "Arch of Septimius Severus", form: ["triumph", 20.9, 23.3, -53.9], rgb: "ddd2bf", instead: ["1593ffbb-b20f-42c5-9480-8e79fdc6f8b5"] },
+  { id: "titus", lat: 41.890673, lon: 12.488585, name: "Arch of Titus", form: ["triumph", 15.4, 13.5, -67.4], rgb: "e0d8c8", instead: ["a5df64bb-e258-4011-954e-1e46983532f0"] },
+  { id: "constantine", lat: 41.889763, lon: 12.490667, name: "Arch of Constantine", form: ["triumph", 21, 25.9, 12.9], rgb: "ddd3c0", instead: ["a815371f-9848-4bdf-8ca6-c8fa2603d919"] },
+  { id: "saturn", lat: 41.8926, lon: 12.485, name: "Temple of Saturn", pieces: saturn() },
+  { id: "faustina", lat: 41.8926, lon: 12.485, name: "Temple of Antoninus and Faustina", pieces: faustina(), instead: ["068fde2a-d656-474a-bd4f-52a4d4822b9d"] },
+  { id: "castor", lat: 41.8926, lon: 12.485, name: "Temple of Castor and Pollux", pieces: castor() },
+  { id: "phocas", lat: 41.8926, lon: 12.485, name: "Column of Phocas", pieces: phocas() },
   ...TOMBS.map((t): Made => ({ id: t.id, lat: t.lat, lon: t.lon, name: t.name, form: ["tomb", t.h, t.wide, t.turn], rgb: t.rgb, clear: 30, instead: t.instead })),
   ...ARCHES.map((a): Made => ({ id: a.id, lat: a.lat, lon: a.lon, name: a.name, form: ["stone", 40, a.post ? 20 : 12, a.turn], rgb: a.rgb, clear: 34 })),
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
+  { id: "manger", lat: 31.70452, lon: 35.2069, name: "", clear: 16 }, // the open square before the Church of the Nativity
   { id: "marienbruecke", lat: 47.55508, lon: 10.74937, name: "", clear: 26 }, // the open view from the bridge to Neuschwanstein
   { id: "sannicolas", lat: 37.18095, lon: -3.59255, name: "", clear: 34 }, // the open terrace facing the Alhambra
   // The front is 49 m wide and 26 m high to the top of the attic; its place is the front of the palace on the map.

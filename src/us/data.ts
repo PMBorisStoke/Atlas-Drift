@@ -103,7 +103,15 @@ function curve(z: number, x: number, y: number): number {
 
 export async function vector(theme: string, z: number, x: number, y: number): Promise<Layer[]> {
   const b = await tile(await archive(theme), z, x, y);
-  return b ? layers(await gunzip(b)) : [];
+  const all = b ? layers(await gunzip(b)) : [];
+  return theme === "buildings" ? all.map((l) => ({ ...l, list: l.list.flatMap(apart) })) : all;
+}
+/** One entry on the map can hold many separate outlines, such as all columns of a temple. Each becomes a building part of its own, with the courtyards that follow it. */
+function apart(q: Feature): Feature[] {
+  if (q.type !== 3 || q.parts.length < 2) return [q];
+  const way = (l: Float64Array) => { let a = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += (l[j] - l[0]) * (l[i + 1] - l[1]) - (l[i] - l[0]) * (l[j + 1] - l[1]); return Math.sign(a); }, out: Feature[] = [], first = way(q.parts[0]);
+  for (const p of q.parts) if (!out.length || way(p) === first) out.push({ type: 3, tags: out.length ? { ...q.tags, id: `${q.tags.id}#${out.length}` } : q.tags, parts: [p] }); else out[out.length - 1].parts.push(p);
+  return out;
 }
 async function tile(a: Archive, z: number, x: number, y: number): Promise<ArrayBuffer | null> {
   const id = curve(z, x, y);
