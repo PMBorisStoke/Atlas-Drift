@@ -534,6 +534,7 @@ let stops: ReturnType<Cave["places"]> | null = null;
 async function enterHall(d: Door, stop: number): Promise<void> {
   if (busy) return;
   busy = true; sheet.hide(); input.setEnabled(false);
+  gate = null; what.hidden = true;
   loadBar.show(d.name, true); loadBar.set("", 0.1);
   try {
     if (!hall || hall.plan.id !== d.id) {
