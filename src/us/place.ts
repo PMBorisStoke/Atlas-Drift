@@ -2,6 +2,7 @@ import { basins } from "./basin";
 import { canals, type Water } from "./quay";
 import { remains } from "./remains";
 import { GEAR, type Gear } from "./gear";
+import { guides, type Guide } from "./guides";
 import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
@@ -41,7 +42,7 @@ export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
   /** swimming pools */ swims: Float64Array[];
-  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** what stands along the streets */ gear: Gear[]; /** cliffs of gorges the survey cannot see */ cliffs: Cliff[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
+  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** what stands along the streets */ gear: Gear[]; /** direction signs of the roads */ guides: Guide[]; /** cliffs of gorges the survey cannot see */ cliffs: Cliff[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
   /** canals between quay walls: outlines, and where they lie */ canals?: Float64Array[][]; canal?: Uint8Array | null;
   cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; /** shrubs in open country: x and z in pixels, and how dark each is against the ground */ brush: Float32Array | null; tint: Uint8Array; seen: boolean;
 }
@@ -312,6 +313,8 @@ async function make(x: number, y: number): Promise<Place> {
   const spots: Spot[] = [];
   const point = (q: Feature): [number, number] | null => { const p = deep(q.parts[0]); return p[0] >= 0 && p[1] >= 0 && p[0] < size && p[1] < size ? [p[0], p[1]] : null; };
   for (const q of layer(base, "infrastructure")) if (q.type === 1) { const p = point(q); if (p) spots.push({ kind: String(q.tags.class ?? ""), x: p[0], z: p[1], name: english(q.tags) }); }
+  // Eight ancient olive trees stand in the garden of Gethsemane. That there are eight is known; where each stands in it is set by eye.
+  if (Math.abs(lat - 31.78) < 0.02 && Math.abs(lon - 35.24) < 0.02) for (const [u, v] of [[-23, -47], [-13, -46], [-4, -43], [-22, -34], [-12, -33], [-2, -31], [-20, -21], [-8, -20]]) { const a = ((35.2398 + u / 94640 + 180) / 360 * n - x) * size, b = ((1 - Math.asinh(Math.tan(((31.7793 - v / 111132) * Math.PI) / 180)) / Math.PI) / 2 * n - y) * size; if (a >= 0 && b >= 0 && a < size && b < size) spots.push({ kind: "tree", x: a, z: b, name: "" }); }
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) { const [a, b] = geo(...p); spots.push({ kind: "tree", x: p[0], z: p[1], name: /cupress/i.test(String(q.tags.source_tags)) || Math.abs(a - 27.17375) < 0.0011 && Math.abs(b - 78.04215) < 0.0003 ? "cypress" : "" }); } }
   const things: Gear[] = [];
   for (const q of layer(base, "infrastructure")) if (q.type === 1 && GEAR.test(String(q.tags.class))) { const p = point(q); if (p) things.push({ kind: String(q.tags.class), x: p[0], z: p[1], tags: json<Record<string, string>>(q.tags.source_tags, {}) }); }
@@ -353,7 +356,7 @@ async function make(x: number, y: number): Promise<Place> {
     if (w.clear) fell(ax, az, w.clear);
     if (w.clear && low) { const k = PX / size, r = w.form?.[0] === "stone" ? 22 * k : w.clear * k; for (let i = 0; i < low.length; i += 3) if (Math.hypot(low[i] - ax * k, low[i + 1] - az * k) < r) low[i] = -9; }
     if (w.form) { const [form, h, wide, turn, sides] = w.form, l = outline({ x: ax, z: az, w: wide, d: form === "front" ? 1.5 : wide, turn, min: 0, top: h, rgb: "", n: sides }).flat(); houses.push({ id: w.id, ring: Float64Array.from(l), h, floors: 0, kind: "monument", name: w.name, tags: { form, turn, wide, facade_color: `#${w.rgb}` }, roof: "", cx: ax, cz: az, area: form === "front" ? wide * 1.5 : wide * wide, part: true, own: w.own ?? w.id, solid: true, min: 0, rank: -1 }); }
-    w.pieces?.forEach((p, i) => { const l = outline(p).flat(), own = w.id === "stonehenge" ? `${w.id}${i}` : w.id; houses.push({ id: `${w.id}${i}`, ring: Float64Array.from(l, (v, k) => v + (k % 2 ? az : ax)), h: p.top, floors: 0, kind: "monument", name: "", tags: { facade_color: `#${p.rgb}`, roof_color: `#${p.rgb}`, ...(p.roof ? { roof_shape: p.roof, roof_height: p.rise ?? 1.6 } : {}) }, roof: "", cx: w.id === "stonehenge" ? ax + p.x : ax, cz: w.id === "stonehenge" ? az + p.z : az, area: p.w * p.d, part: true, own, solid: true, min: p.min, rank: -1 }); });
+    w.pieces?.forEach((p, i) => { const l = outline(p).flat(), alone = w.id === "stonehenge" || p.set !== undefined, own = p.set !== undefined ? `${w.id}-${p.set}` : alone ? `${w.id}${i}` : w.id; houses.push({ id: `${w.id}${i}`, ring: Float64Array.from(l, (v, k) => v + (k % 2 ? az : ax)), h: p.top, floors: 0, kind: "monument", name: "", tags: { facade_color: `#${p.rgb}`, roof_color: `#${p.rgb}`, ...(p.roof ? { roof_shape: p.roof, roof_height: p.rise ?? 1.6 } : {}) }, roof: "", cx: alone ? ax + p.x : ax, cz: alone ? az + p.z : az, area: p.w * p.d, part: true, own, solid: true, min: p.min, rank: -1 }); });
   }
   const benches = layer(base, "infrastructure").filter((q) => q.type === 2 && q.tags.class === "bench").flatMap((q) => q.parts.map(deep));
   // Graves stand in rows wherever the map knows a cemetery. How they are laid out is worked out, not mapped.
@@ -420,7 +423,7 @@ async function make(x: number, y: number): Promise<Place> {
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
   walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT || deck[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)] > 0; }, photo && tones(photo.rgb.data, size), (x, z) => deck[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)] > 0));
   if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
-  return { swims, canals: cut, canal, x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, gear: things, cliffs, graves, cover, tree, high, brush: low, tint, seen: !!photo };
+  return { swims, canals: cut, canal, x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, gear: things, guides: guides(layer(streets, "segment"), size, country, (k) => HALF[k] ?? 3), cliffs, graves, cover, tree, high, brush: low, tint, seen: !!photo };
 }
 
 /** Nothing hangs in the air: a raised piece that no other piece reaches up to is taken down to the ground. */

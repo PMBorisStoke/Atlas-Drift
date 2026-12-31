@@ -2,7 +2,7 @@ import type { Place } from "./ui/menu";
 
 /** Stand at x, z and look toward a target. */
 const at = (id: string, name: string, note: string, x: number, z: number, tx: number, tz: number, pitch = 3): Place =>
-  ({ id, name, note, x, z, heading: ((Math.atan2(tx - x, z - tz) * 180) / Math.PI + 360) % 360, pitch });
+  ({ id, name, note, x, z, heading: ((Math.atan2(tx - x, z - tz) * 180) / Math.PI + 360) % 360, pitch, aim: [tx, tz] });
 
 export const PLACES: [area: string, places: Place[]][] = [
   ["Town", [
@@ -24,7 +24,7 @@ export const PLACES: [area: string, places: Place[]][] = [
     at("lee", "Lee's Headquarters", "Mary Thompson's stone house", -1212, -428, -1197, -447, 5),
   ]],
   ["Cemetery Hill and Culp's Hill", [
-    { id: "cemetery", name: "Soldiers' National Monument", note: "The cemetery Lincoln dedicated", x: -29.5, z: 1220.5, heading: 125, pitch: 11 },
+    { id: "cemetery", name: "Soldiers' National Monument", note: "The cemetery Lincoln dedicated", x: -29.5, z: 1220.5, heading: 125, pitch: 11, aim: [-9.1, 1234.6] },
     at("newyork", "New York Memorial", "Over the state's 867 graves", 24, 1093, 45.3, 1117.2, 24),
     at("gatehouse", "Evergreen Cemetery Gatehouse", "The gate that gave the hill its name", 163, 1117, 145.4, 1125.5, 8),
     at("eastcemetery", "East Cemetery Hill", "Stormed at dusk on the second day", 204, 1048, 190.9, 1064.3, 8),
@@ -39,7 +39,7 @@ export const PLACES: [area: string, places: Place[]][] = [
     at("angle", "The Angle", "Where the charge broke", -398, 2012, -444, 2016, -3),
     at("highwater", "High Water Mark", "The book that lists who fought here", -374, 2034.5, -386.5, 2033.5, 3),
     at("meade", "Meade's Headquarters", "Lydia Leister's farmhouse", -66, 1816, -85, 1822, 2),
-    { id: "penn", name: "Pennsylvania State Memorial", note: "The largest monument on the field", x: -391, z: 2587, heading: 86, pitch: 13 },
+    { id: "penn", name: "Pennsylvania State Memorial", note: "The largest monument on the field", x: -391, z: 2587, heading: 86, pitch: 13, aim: [-352, 2584] },
     at("visitor", "Museum and Visitor Center", "Home of the Cyclorama painting", 506, 2196, 470, 2178, 7),
   ]],
   ["Second day", [

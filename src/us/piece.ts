@@ -1,6 +1,7 @@
 import { pool } from "./basin";
 import { gates } from "./torii";
 import { gear } from "./gear";
+import type { Guide } from "./guides";
 import { ground } from "./data";
 import { wildOf as W0 } from "./wild";
 import { climbs, level, rims, stair, type Level } from "./terrace";
@@ -25,7 +26,7 @@ export interface Piece {
   soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; /** how closed in the ground is, 0 to 255 */ near: Uint8Array; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
   /** footpaths, squares and lanes for walkers */ walks: Float32Array[];
-  shops: Spot[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
+  shops: Spot[]; guides: Guide[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
 }
 
 export const N = 64, SUB = 4, M = N * SUB, KERB = 0.13;
@@ -245,7 +246,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   for (let i = mine.length - 1; i >= 0; i--) if (quay && (mine[i].kind === "houseboat" || mine[i].area < 420 && !mine[i].part && quay.wet(mine[i].cx, mine[i].cz))) { const b = mine[i]; mine.splice(i, 1); if (b.area > 12) barge(art, b, quay.level(b.cx, b.cz)); }
   const steps = climbs(mine), levels: Level[] = [];
   for (const b of mine) if (b.solid) {
-    const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
+    const r = tidy(b.ring), low = b.foot ?? (b.id === "front-humility" ? land(b.cx - 0.9, b.cz) : undefined) ?? b.base ?? land(b.cx, b.cz);
     if (r.length < 3) continue;
     if (steps.has(b)) {
       const marble = country === "CN" && !b.tags.facade_color;
@@ -298,7 +299,7 @@ const h = over(x, z); if (h > y) return h;
   const level2 = quay ? new Float32Array((N + 1) ** 2) : null; if (quay && level2) for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) level2[j * (N + 1) + i] = quay.level(i * step, j * step);
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { levels, pool: level2, x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
+  return { levels, pool: level2, x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), guides: P.guides.filter((g) => inSquare(g.x - ox, g.z - oz)).map((g) => { let [x, z] = [g.x - ox, g.z - oz]; const a = ((g.heading + 90) * Math.PI) / 180, side = keepsLeft(country) ? -1 : 1; for (let i = 0; i < 12 && edgeAt(x, z) < 0.7; i++) { x -= Math.sin(a) * 0.6 * side; z += Math.cos(a) * 0.6 * side; } return { ...g, x, z }; }).filter((g) => edgeAt(g.x, g.z) >= 0.7 && !P.houses.some((h) => !h.min && within(h.ring, g.x + ox, g.z + oz))), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;

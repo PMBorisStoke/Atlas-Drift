@@ -81,7 +81,18 @@ const PANTHEON_DOOR: Draw = (f) => {
   f.block(-5.6, 5.6, -1, 13.6, -4, 0, "b9ab92"); f.block(-3.7, -3, 0, 12.4, 0, 0.3, "ddd3c0"); f.block(3, 3.7, 0, 12.4, 0, 0.3, "ddd3c0"); f.block(-3.7, 3.7, 11.7, 12.6, 0, 0.45, "ddd3c0"); f.flat(-3, 3, 0, 11.7, 0.03, "3d3a2a"); f.block(-3, 3, 7.3, 7.8, 0, 0.2, "5a563c");
   for (const s of [-1.5, 1.5]) for (const y of [0.4, 2.7, 5]) f.flat(s - 1.2, s + 1.2, y, y + 2, 0.07, "57543b"); f.row(9, -2.7, 2.7, (u) => f.block(u - 0.06, u + 0.06, 7.8, 11.7, 0.02, 0.12, "5a563c"));
 };
-const FORMS: Record<string, Draw> = { NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
+/** The west door of the Church of the Nativity, after the photographs in the survey of 1910: the great doorway of the sixth century under its long cornice, walled up to a crusader arch, and that walled up again to a door a person must bow to pass. A sloping buttress covers what lies to the left. */
+const HUMILITY: Draw = (f) => {
+  const s = "c9b994", l = "d8caa8", d = "a8987a", k = "0c0a08", j = "8f8166"; f.block(-1.4, 4.1, -1, 7.6, -0.6, 0.12, s);
+  for (let r = 0; r < 15; r++) for (let i = 0; i < 6; i++) { const u = -1.4 + i * 0.95 + (r % 2) * 0.45, y = 0.02 + r * 0.5; f.flat(Math.max(-1.39, u), Math.min(4.09, u + 0.92), y, y + 0.47, 0.13, ["cdbd98", "c3b28c", "d2c4a2", "bfae8a"][(r * 5 + i * 3) % 4]); }
+  f.block(-1.25, 2.6, 5.1, 5.32, 0.1, 0.34, l); f.block(-1.32, 2.7, 5.32, 5.5, 0.1, 0.48, d); f.block(-1.4, 2.8, 5.5, 5.75, 0.1, 0.62, l); f.block(1.95, 2.35, 4.4, 5.1, 0.1, 0.4, l); f.block(1.7, 1.78, 0, 5.1, 0.1, 0.17, j);
+  f.hole(-0.38, 1.95, 0, 2.85, 0.14, [j, l], 1.25, 0.1); f.flat(-1.12, 0.36, 0, 1.75, 0.18, "cbbb96");
+  f.block(-0.66, -0.4, 0, 1.2, 0.12, 0.28, l); f.block(0.4, 0.7, 0, 1.2, 0.12, 0.28, l); f.block(-0.78, 0.82, 1.2, 1.62, 0.12, 0.32, l); f.flat(-0.4, 0.4, -0.05, 1.2, 0.2, k); f.block(-0.4, 0.4, -0.2, 0.05, 0.1, 0.45, d);
+  f.block(0.9, 4.1, -0.5, 0.48, 0.1, 0.55, l);
+  // The buttress, in courses that step back.
+  for (let i = 0; i < 20; i++) f.block(-7.9 + i * 0.03, -1.35, i ? i * 0.32 - 0.3 : -2, i * 0.32 + 0.02, 0, 2 - i * 0.092, ["c9b994", "c3b28c", "cdbd98", "bfae8a"][(i * 3) % 4]);
+};
+const FORMS: Record<string, Draw> = { HUMILITY, NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
 
 const TAJ_ID = "b8313fde-ded1-46f8-9ed6-50198107bfe2";
 const T = 27.17501, U = 78.04215, taj = (e: number, n: number): [number, number] => [T + n / 111320, U + e / (111320 * Math.cos((T * Math.PI) / 180))];
@@ -94,5 +105,6 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-taj-dome", "TAJ_DOME", ...taj(-7, 3), 0, 30, 73, TAJ_ID, ["82463d8b", "61b48c17"]],
   ["front-pantheon", "PANTHEON_DOOR", 41.898846, 12.476811, 176.6, 11, 14, "822cd1fd-1a37-4301-a86e-74015683d1ee"],
   ["front-fiore", "FIORE", 43.773154, 11.255602, 90, 43, 50, "ba87e752-7c15-41b2-8bdd-8b12888617b9"],
+  ["front-humility", "HUMILITY", 31.7043645, 35.207083, 94.5, 2.4, 8, "33459f99-d648-4c4a-84eb-0c77781febc5"],
 ];
 export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id)!; FORMS[w[1]](new Front(m, b.cx, low, b.cz, w[4])); }

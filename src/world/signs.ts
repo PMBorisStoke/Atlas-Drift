@@ -22,10 +22,10 @@ function fresh(): Sheet {
   return s;
 }
 
-function print(lines: string[], ratio: number, back: string, fore: string): Print {
-  const key = `${lines.join("|")}|${back}|${ratio.toFixed(2)}`;
+function print(lines: string[], ratio: number, back: string, fore: string, road = false): Print {
+  const key = `${lines.join("|")}|${back}|${ratio.toFixed(2)}${road ? "r" : ""}`;
   for (const s of sheets) { const had = s.placed.get(key); if (had) return had; }
-  const wide = lines.join("").length > 24 ? 320 : lines.join("").length > 16 ? 256 : 176;
+  const wide = road ? Math.min(512, Math.max(192, Math.max(...lines.map((t) => t.length)) * 18)) : lines.join("").length > 24 ? 320 : lines.join("").length > 16 ? 256 : 176;
   const w = Math.round(ratio > 1 ? wide : 256 * ratio), h = Math.round(w / ratio);
   let on = (now ??= fresh());
   if (on.x + w > SIZE) { on.x = 0; on.y += on.row + 4; on.row = 0; }
@@ -37,10 +37,10 @@ function print(lines: string[], ratio: number, back: string, fore: string): Prin
   ink.textAlign = "center";
   ink.textBaseline = "middle";
   const each = h / lines.length;
-  const s = each * 0.66;
-  ink.font = `600 ${s}px Georgia, serif`;
+  const s = each * (road ? 0.74 : 0.66), face = road ? 'Figtree, "Helvetica Neue", Arial, sans-serif' : "Georgia, serif";
+  ink.font = `600 ${s}px ${face}`;
   const over = Math.max(1, ...lines.map((t) => ink.measureText(t).width / (w * 0.9)));
-  ink.font = `600 ${s / over}px Georgia, serif`;
+  ink.font = `600 ${s / over}px ${face}`;
   lines.forEach((t, i) => ink.fillText(t, x + w / 2, y + each * (i + 0.52)));
   const got: Print = { on, uv: [x / SIZE, 1 - (y + h) / SIZE, (x + w) / SIZE, 1 - y / SIZE] };
   on.placed.set(key, got);
@@ -53,11 +53,11 @@ function print(lines: string[], ratio: number, back: string, fore: string): Prin
 export interface SignMesh { pos: number[]; nor: number[]; uv: number[]; idx: number[]; on: Sheet[] }
 const waiting = new WeakMap<MeshBuilder, SignMesh>();
 
-/** Adds a flat sign centred on `c`, running along `r`. `turn` stands the words on end, reading downwards. */
-export function sign(m: MeshBuilder, lines: string[], c: V3, r: V3, w: number, h: number, back: string, fore: string, turn = false): void {
+/** Adds a flat sign centred on `c`, running along `r`. `turn` stands the words on end, reading downwards. `road` letters it like a traffic sign. */
+export function sign(m: MeshBuilder, lines: string[], c: V3, r: V3, w: number, h: number, back: string, fore: string, turn = false, road = false): void {
   let s = waiting.get(m);
   if (!s) waiting.set(m, (s = { pos: [], nor: [], uv: [], idx: [], on: [] }));
-  const { on, uv: [u0, v0, u1, v1] } = print(lines, turn ? h / w : w / h, back, fore);
+  const { on, uv: [u0, v0, u1, v1] } = print(lines, turn ? h / w : w / h, back, fore, road);
   s.on.push(on);
   const b = s.pos.length / 3;
   for (const [a, k, u, v] of [[-1, -1, ...(turn ? [u1, v0] : [u0, v0])], [1, -1, ...(turn ? [u1, v1] : [u1, v0])], [1, 1, ...(turn ? [u0, v1] : [u1, v1])], [-1, 1, ...(turn ? [u0, v0] : [u0, v1])]] as number[][]) {

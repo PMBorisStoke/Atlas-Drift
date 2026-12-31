@@ -30,15 +30,16 @@ export function tour(list: Sight[], lat: number, lon: number): Tour | null {
 
 const told = new Map<string, string>();
 /** The sight in front of a visitor: close by, or a little further off and straight ahead. The better known wins over the slightly nearer. `heading` in radians. */
-export function facing(list: Sight[], lat: number, lon: number, heading: number): Sight | null {
-  let best: Sight | null = null, least = 1;
+export function facing(list: Sight[], lat: number, lon: number, heading: number, clear: (s: Sight) => boolean = () => true): Sight | null {
+  const found: [number, Sight, number][] = [];
   list.forEach((s, i) => {
     const d = gap({ lat, lon }, s); if (d > 260) return;
     const turn = Math.abs(Math.atan2(Math.sin(Math.atan2((s.lon - lon) * Math.cos((lat * Math.PI) / 180), s.lat - lat) - heading), Math.cos(Math.atan2((s.lon - lon) * Math.cos((lat * Math.PI) / 180), s.lat - lat) - heading)));
     const v = d / (d < 45 ? 130 : turn < 0.45 ? 260 : turn < 1 ? 110 : 60) + Math.min(i, 30) * 0.008;
-    if (v < least) { least = v; best = s; }
+    if (v < 1) found.push([v, s, d]);
   });
-  return best;
+  // What stands behind other buildings is not what one is looking at.
+  return found.sort((a, b) => a[0] - b[0]).slice(0, 5).find(([, s, d]) => d < 25 || clear(s))?.[1] ?? null;
 }
 /** A few sentences about a sight, from Wikipedia. Falls back on the short note. */
 export async function story(s: Sight, long = false): Promise<string> {

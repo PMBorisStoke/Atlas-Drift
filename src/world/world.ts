@@ -280,6 +280,12 @@ export class World implements Ground {
     };
   }
 
+  /** The top of what stands at a point, and whether a building hides it from someone at `ax`, `az`. */
+  mark(x: number, z: number, ax: number, az: number): { y: number; clear: boolean } {
+    const goal = this.buildings.over(x, z), ground = this.heightAt(x, z, 1e6), d = Math.hypot(ax - x, az - z);
+    let clear = true; for (let t = 3; t < d - 4 && clear; t += 2.5) { const o = this.buildings.over(ax + ((x - ax) * t) / d, az + ((z - az) * t) / d); if (o === goal && o) break; if (o) clear = false; }
+    return { y: goal ? goal.part.r : ground + 5, clear };
+  }
   /** The grass at a point: mown around the town, longer on the battlefield. */
   lawn(x: number, z: number): Lawn | null {
     if (this.under(x, z) !== "grass" || this.buildings.over(x, z)) return null;

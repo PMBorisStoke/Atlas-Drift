@@ -14,6 +14,7 @@ export interface Plan {
   /** round openings to the sky: middle, radius, the way they face */ open: { at: V; r: number; face: V }[];
   lamps: [number, number, number, number][]; /** light that has bounced about, by day and by night */ glow: [number, number]; floor: string; /** lettering around the walls, up to three lines */ words?: string[];
   /** raised or sunken floors and the stairs between them, sloping from x0 to x1 */ floors?: { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }[];
+  /** the floor at a spot, where one lies over another: the highest within reach from `from` */ level?: (x: number, z: number, from: number) => number;
   stops: Stop[]; build(b: Build): void;
 }
 
@@ -72,7 +73,8 @@ export const ink = (h: string): V => { let c = inks.get(h); if (!c) inks.set(h, 
 
 /** Puts surfaces together in the building's own metres: x east, y up, z south, as if its front looked exactly north or east. */
 export class Build {
-  p: number[] = []; n: number[] = []; t: number[] = []; l: number[] = []; a: number[] = []; i: number[] = []; walls: number[] = []; posts: number[] = [];
+  p: number[] = []; n: number[] = []; t: number[] = []; l: number[] = []; a: number[] = []; i: number[] = []; walls: number[] = []; posts: number[] = []; spans: number[] = []; reach: number[] = [];
+  /** heights of the feet at which walls and posts now being added stop a visitor */ band: [number, number] = [-1e9, 1e9];
   /** darker in corners and deep places */ dim = 1;
   private c: number; private s: number;
   constructor(turn: number) { const a = (turn * Math.PI) / 180; this.c = Math.cos(a); this.s = Math.sin(a); }
@@ -127,8 +129,8 @@ export class Build {
     this.lump(P(-odd * 0.185, 0.72, 0.03), 0.04 * h, 0.1 * h, 0.045 * h, d, col, look, -odd * 0.7); this.lump(P(-odd * 0.255, 0.78, 0.08), 0.03 * h, 0.1 * h, 0.035 * h, d, col, look, -odd * 0.15);
     this.sheet(8, 1, (u, v) => { const a = -0.17 + 0.3 * u, b = 0.74 - 0.42 * u; return P(odd * a, b + (v - 0.5) * (0.07 + 0.1 * u), 0.1 + 0.02 * Math.sin(v * 9 + u * 5)); }, col, look); // a fold of cloak across
   }
-  wall(x0: number, z0: number, x1: number, z1: number): void { this.walls.push(...this.spin(x0, z0), ...this.spin(x1, z1)); }
-  post(x: number, z: number, r: number): void { this.posts.push(...this.spin(x, z), r); }
+  wall(x0: number, z0: number, x1: number, z1: number): void { this.walls.push(...this.spin(x0, z0), ...this.spin(x1, z1)); this.spans.push(...this.band); }
+  post(x: number, z: number, r: number): void { this.posts.push(...this.spin(x, z), r); this.reach.push(...this.band); }
 }
 
 /** Three lines of capitals, each spread over the full width. */
@@ -164,22 +166,23 @@ export class Hall {
     u.uSun.value.copy(state.sun); u.uSunC.value.copy(sun).multiplyScalar(elevation > 0 ? power * 0.85 : 0);
     u.uWarm.value.set("#ffd2a0").multiplyScalar(0.55 + 0.45 * (1 - day)); u.uGlow.value = this.plan.glow[1] + (this.plan.glow[0] - this.plan.glow[1]) * day;
   }
-  heightAt(x: number, z: number): number {
-    if (!this.plan.floors) return 0; const a = (-this.plan.turn * Math.PI) / 180, X = x * Math.cos(a) - z * Math.sin(a), Z = x * Math.sin(a) + z * Math.cos(a);
-    for (const f of this.plan.floors) if (X >= f.x0 && X <= f.x1 && Z >= f.z0 && Z <= f.z1) return f.y0 + ((f.y1 - f.y0) * (X - f.x0)) / (f.x1 - f.x0);
+  heightAt(x: number, z: number, from = 1e6): number {
+    if (!this.plan.floors && !this.plan.level) return 0; const a = (-this.plan.turn * Math.PI) / 180, X = x * Math.cos(a) - z * Math.sin(a), Z = x * Math.sin(a) + z * Math.cos(a);
+    if (this.plan.level) return this.plan.level(X, Z, from);
+    for (const f of this.plan.floors!) if (X >= f.x0 && X <= f.x1 && Z >= f.z0 && Z <= f.z1) return f.y0 + ((f.y1 - f.y0) * (X - f.x0)) / (f.x1 - f.x0);
     return 0;
   }
-  resolve(p: { x: number; z: number }, radius: number): void {
-    const w = this.b.walls, o = this.b.posts;
+  resolve(p: { x: number; z: number }, radius: number, y = 0): void {
+    const w = this.b.walls, o = this.b.posts, sp = this.b.spans, re = this.b.reach;
     for (let k = 0; k < 3; k++) {
-      for (let i = 0; i < w.length; i += 4) { const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((p.x - w[i]) * dx + (p.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = p.x - w[i] - dx * t, ez = p.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), r = radius + 0.12; if (d < r && d > 1e-6) { p.x += (ex / d) * (r - d); p.z += (ez / d) * (r - d); } }
-      for (let i = 0; i < o.length; i += 3) { const ex = p.x - o[i], ez = p.z - o[i + 1], d = Math.hypot(ex, ez), r = radius + o[i + 2]; if (d < r && d > 1e-6) { p.x += (ex / d) * (r - d); p.z += (ez / d) * (r - d); } }
+      for (let i = 0; i < w.length; i += 4) { if (y < sp[i / 2] || y > sp[i / 2 + 1]) continue; const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], t = Math.max(0, Math.min(1, ((p.x - w[i]) * dx + (p.z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))), ex = p.x - w[i] - dx * t, ez = p.z - w[i + 1] - dz * t, d = Math.hypot(ex, ez), r = radius + 0.12; if (d < r && d > 1e-6) { p.x += (ex / d) * (r - d); p.z += (ez / d) * (r - d); } }
+      for (let i = 0; i < o.length; i += 3) { if (y < re[(i / 3) * 2] || y > re[(i / 3) * 2 + 1]) continue; const ex = p.x - o[i], ez = p.z - o[i + 1], d = Math.hypot(ex, ez), r = radius + o[i + 2]; if (d < r && d > 1e-6) { p.x += (ex / d) * (r - d); p.z += (ez / d) * (r - d); } }
     }
   }
   spot(x: number, z: number): { x: number; z: number } { const [a, b] = this.b.spin(x, z); return { x: a, z: b }; }
   latLon(x: number, z: number): [number, number] { return [this.lat - z / 111132, this.lon + x / (111320 * Math.cos((this.lat * Math.PI) / 180))]; }
   local(lat: number, lon: number): { x: number; z: number } { return { x: (lon - this.lon) * 111320 * Math.cos((this.lat * Math.PI) / 180), z: (this.lat - lat) * 111132 }; }
-  places(): (Place & { y: number })[] { return this.plan.stops.map((s, i) => { const a = this.spot(...s.at), b = this.spot(...s.to); return { id: `hall-${this.plan.id}-${i}`, name: s.name, note: s.note, x: a.x, z: a.z, y: this.heightAt(a.x, a.z), heading: (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI, pitch: s.pitch }; }); }
+  places(): (Place & { y: number })[] { return this.plan.stops.map((s, i) => { const a = this.spot(...s.at), b = this.spot(...s.to); return { id: `hall-${this.plan.id}-${i}`, name: s.name, note: s.note, x: a.x, z: a.z, y: this.heightAt(a.x, a.z, s.y === undefined ? 1e6 : s.y + 0.2), heading: (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI, pitch: s.pitch }; }); }
   street(): Near | null { return null; }
   lane(): null { return null; }
   settle(): void { /* all of it is there at once */ }

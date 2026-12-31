@@ -9,6 +9,7 @@ const RED = finish(Mat.Plain, "#b42318");
 const WHITE = finish(Mat.Plain, "#eceae4");
 const YELLOW = finish(Mat.Plain, "#d6a93a");
 const HYDRANT = finish(Mat.Plain, "#b42318");
+const STEEL = finish(Mat.Plain, "#a9adac");
 const WOOD = finish(Mat.Wood, "#7a5a3c");
 
 export interface FurnitureData {
@@ -18,6 +19,7 @@ export interface FurnitureData {
   benches?: ([number, number] | { x: number; z: number })[];
   landmarks?: { kind: string; x: number; z: number; h: number; name?: string; form?: string; material?: string; colour?: string }[];
   shops?: ShopSign[];
+  /** direction signs, one panel for each way on */ guides?: { x: number; z: number; heading: number; big: boolean; panels: { rows: string[]; back: string; fore: string }[] }[];
   steps?: { line: [number, number][]; width?: number; count?: number; handrail?: boolean }[];
   thermal?: ThermalSpot[];
   drive?: number[][][];
@@ -95,6 +97,12 @@ export class Furniture {
         m.box([mk.x, y + 0.55, mk.z], [1, 0, 0], [0, 0, 1], 0.18, 0.7, 0.28, finish(Mat.Plain, "#2a4a7a"));
         this.posts.push({ x: mk.x, z: mk.z, r: 0.16 });
       }
+    }
+    for (const g of data.guides ?? []) {
+      const y = height(g.x, g.z), face = dirOf(g.heading), right: V3 = [-face[2], 0, face[0]], to: V3 = [-right[0], 0, -right[2]], line = g.big ? 0.5 : 0.3;
+      const wide = Math.max(...g.panels.flatMap((p) => p.rows.map((r) => r.length))) * line * 0.44 + line * 0.7; let up = y + 2.1;
+      for (const p of [...g.panels].reverse()) { const h = (p.rows.length + 0.5) * line; m.box([g.x, up + h / 2, g.z], right, face, wide / 2, h / 2, 0.025, STEEL); sign(m, p.rows, [g.x + face[0] * 0.03, up + h / 2, g.z + face[2] * 0.03], to, wide - 0.08, h - 0.08, p.back, p.fore, false, true); up += h + 0.06; }
+      for (const s of wide > 1.6 ? [-0.36, 0.36] : [0]) { const px = g.x + right[0] * wide * s - face[0] * 0.07, pz = g.z + right[2] * wide * s - face[2] * 0.07; m.lathe([px, y, pz], [[0.045, -0.4], [0.045, up - y - 0.1], [0, up - y - 0.08]], IRON, 6); this.posts.push({ x: px, z: pz, r: 0.08 }); }
     }
     for (const lamp of data.lamps ?? []) {
       const [x, z] = xz(lamp);
