@@ -4,8 +4,8 @@ import { beam, linear, turned, type V } from "./sculpt";
 
 /** More carved fronts and whole monuments. Overall sizes are published; how each front is divided follows photographs by eye. */
 type Draw = (f: Front) => void;
-const row = (f: Front, us: number[], w: number, y0: number, y1: number, r: number, c: string, n = 12) => { for (const u of us) f.column(u, w, y0, y1, r, c, n); };
-const span = (n: number, half: number): number[] => Array.from({ length: n }, (_, i) => -half + (2 * half * i) / (n - 1));
+export const row = (f: Front, us: number[], w: number, y0: number, y1: number, r: number, c: string, n = 12) => { for (const u of us) f.column(u, w, y0, y1, r, c, n); };
+export const span = (n: number, half: number): number[] => Array.from({ length: n }, (_, i) => -half + (2 * half * i) / (n - 1));
 /** A temple front: steps or a plinth, columns, a beam and a pediment with its shadowed field. `d` is how far it stands out. */
 export function portico(f: Front, us: number[], y0: number, y1: number, r: number, d: number, rise: number, c: string, dark: string): void {
   const h = Math.max(...us.map(Math.abs)) + r * 1.6, b = (y1 - y0) * 0.17;
@@ -214,4 +214,6 @@ const CAPITOL_DOME: Draw = (f) => {
   f.body(0, 0, [[5.4, 66.6], [5.6, 67.4], [5.6, 68.4], [3.2, 68.5], [3.2, 75], [4.4, 75.2], [4.4, 75.8], [3.4, 76.4], [2.2, 79], [1.6, 80.8], [1.6, 82]], l, 24); for (let i = 0; i < 12; i++) f.side(i / 3).column(0, 3.9, 68.4, 75.2, 0.26, l, 7); for (let i = 0; i < 12; i++) f.side((i + 0.5) / 3).hole(0, 0.9, 69, 74, 3.24, [k]);
   f.statue(0, 82, 0, 6, g);
 };
+/** A temple front described in its name: PORT:columns:half width:foot:head:radius:depth:rise of the gable:colour. */
+export const port = (k: string): Draw => (f) => { const [, n, half, y0, y1, r, d, rise, c] = k.split(":"), dark = "a59d8c"; f.block(-half - +r * 2, +half + +r * 2, 0, +y0, 0, +d + 0.4, c); for (let i = 0; i < 8; i++) f.block(-half, +half, 0, +y0 * (1 - i / 8), +d, +d + 0.4 + i * 0.42, c); f.flat(-half - +r, +half + +r, +y0, +y1, 0.05, "6f6a60"); portico(f, span(+n, +half), +y0, +y1, +r, +d, +rise, c, dark); };
 export const MORE: Record<string, Draw> = { BUCK, MARCO, CAMPANILE, PAUL, PAUL_DOME, DUOMO, MADONNINA, COEUR, PISA, SENSO, CHRIST, TOWERBRIDGE, WH_SOUTH, WH_NORTH, CAPITOL_DOME };

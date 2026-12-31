@@ -1,4 +1,5 @@
-import { MORE } from "./fronts2";
+import { MORE, port } from "./fronts2";
+import { stopsOf, WHOLE } from "./fronts3";
 import { FRONTS } from "./frontlist";
 import type { House } from "./place";
 import { linear, pane, turned, type Sink, type V } from "./sculpt";
@@ -113,4 +114,6 @@ const ANNE: Draw = (q) => {
 };
 const FORMS: Record<string, Draw> = { ANNE, HUMILITY, NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
 
-export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id), k = w?.[1] ?? "CHRIST"; (FORMS[k] ?? MORE[k])(new Front(m, b.cx, low, b.cz, w?.[4] ?? Number(b.tags.turn))); }
+export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id), k = w?.[1] ?? "CHRIST"; (FORMS[k] ?? MORE[k] ?? WHOLE[k] ?? port(k))(new Front(m, b.cx, low, b.cz, w?.[4] ?? Number(b.tags.turn))); }
+/** Walls of such a monument that stop a walker, as the square keeps them: two ends, half the thickness, top. */
+export function frontStops(b: House, low: number): number[] { const w = FRONTS.find((f) => f[0] === b.id), t = ((w?.[4] ?? 0) * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t); return w ? stopsOf(w[1]).flatMap(([u0, w0, u1, w1, half, top]) => [b.cx + u0 * c - w0 * s, b.cz + u0 * s + w0 * c, b.cx + u1 * c - w1 * s, b.cz + u1 * s + w1 * c, half, low + top]) : []; }

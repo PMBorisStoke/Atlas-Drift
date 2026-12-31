@@ -25,4 +25,11 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-wh-south", "WH_SOUTH", 38.8975635, -77.0365485, 0, 18, 19, "8c6f7587", ["d4e60b61"]],
   ["front-wh-north", "WH_NORTH", 38.8977988, -77.0365519, 180, 18, 19, "8c6f7587", ["ea72efba", "1b26013c", "cbad4a4a"]],
   ["front-capitol", "CAPITOL_DOME", 38.8898057, -77.0090727, 90, 42, 88, "efd6d69b", ["1d599231", "29bc59ee", "48c03955", "56cab2eb", "4774a313", "8f721bb6", "e778f422", "79ac56f3"]],
+  ["front-colosseum", "COLOSSEUM", 41.8902, 12.4923213, 0, 189, 48.5, "", ["3828708b", "4730d633", "8651c2e0", "10381af1", "83b1f612", "8709486f", "c0cb7c32", "7d994b55"]],
+  ["front-karnak", "KARNAK", 25.7191108, 32.6567366, 118, 113, 30, "", ["dfdcbc06", "37bfa0cf", "55f6cdb3"]],
+  ["front-isaac", "ISAAC", 59.934081, 30.3061444, 143, 98, 101.5, "", ["f05164d7", "d0a02156", "3a44fd3e", "dfe5fd34"]],
+  ["front-loc", "LOC", 38.8887, -77.0046, 90, 44, 59, "b5100adc"],
+  ["front-supreme", "PORT:8:14.4:3:19.4:0.95:3:6:e9e4d8", 38.8906256, -77.0051259, 90, 30, 24, "9d69c52f"],
+  ["front-reichstag", "PORT:6:12.6:4:19:1:2.6:5.2:d3c3a2", 52.5185973, 13.3753334, 90, 28, 27, "b402b8a3"],
+  ["front-karls", "PORT:6:8:2.2:13.2:0.75:2.4:4.4:ece2cf", 48.1985304, 16.3716864, 154, 19, 20, "f98dee03"],
 ];

@@ -237,7 +237,7 @@ const peristyle: Draw = (m, b, ring, low) => {
   if (k.cell) { const wall = shade(f.c, 0.96), cw = engaged ? W - D * 1.5 : cellW; f.slab(0, cellZ, cw, cellL, up, eave + beam * 0.3, 1, wall); f.door(0, cellZ + cellL / 2 + 0.05, Math.min(3.2, cw * 0.3), up, up + H * 0.72); }
 };
 /** A wall with one opening in each bay, seen through; round or pointed head. */
-function pierce(m: Sink, a: P2, b: P2, y0: number, y1: number, t: number, c: V, hole: { w: number; y0: number; y1: number; rise: number; sharp?: boolean } | null, cap = true): void {
+export function pierce(m: Sink, a: P2, b: P2, y0: number, y1: number, t: number, c: V, hole: { w: number; y0: number; y1: number; rise: number; sharp?: boolean } | null, cap = true): void {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u: P2 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n: P2 = [u[1], -u[0]], f = new Frame(m, a[0], 0, a[1], n, c);
   const at = (s: number, y: number, k: number): V => [a[0] + u[0] * s + n[0] * k * (t / 2), y, a[1] + u[1] * s + n[1] * k * (t / 2)], face4 = (s0: number, s1: number, ya0: number, ya1: number, yb0: number, yb1: number) => { for (const k of [1, -1]) { const p = at(s0, ya0, k), q = at(s1, yb0, k), r = at(s1, yb1, k), o = at(s0, ya1, k), v = [p, q, r, o].map((w) => m.v(w[0], w[1], w[2], [n[0] * k, 0, n[1] * k], 3, c[0], c[1], c[2])); if (k > 0) m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); else m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); } };
   const lie = (p: V, q: V, r: V, o: V, col = c) => { const v = [p, q, r, o]; f.quad(v[0], v[1], v[2], v[3], col); };

@@ -16,6 +16,7 @@ import { align, gridded, survey, surveyed } from "./survey";
 import { cliffs } from "./petra";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
+import { frontStops } from "./fronts";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -281,6 +282,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     if (dressing) dressWalls(art, b, r, low, dressing, (p, q) => [p, q].every(([x, z]) => { const u = x + ox, v = z + oz; return u < -1 || v < -1 || u > P.size + 1 || v > P.size + 1; }));
     const own = ancientStops(b, r, low);
     if (own) bars.push(...own);
+    else if (b.tags.form === "front") bars.push(...frontStops(b, low));
     else if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb|triumph|front)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
   for (const b of mine) if (b.tags.form === "triumph") for (const [u0, u1] of piers(b.id)) { const c = Math.cos((Number(b.tags.turn) * Math.PI) / 180), s = Math.sin((Number(b.tags.turn) * Math.PI) / 180); bars.push(b.cx + c * u0, b.cz + s * u0, b.cx + c * u1, b.cz + s * u1, TRIUMPHS[b.id].d / 2 + 0.8, land(b.cx, b.cz) + b.h); }
