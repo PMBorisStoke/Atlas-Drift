@@ -9,7 +9,7 @@ export function canals(list: Water[], lines: Float64Array[], houses: House[], ro
   const cell = 24, seen = new Uint8Array(Math.ceil(size / cell + 3) ** 2), w = Math.ceil(size / cell + 3), put = (x: number, z: number) => { const i = Math.floor(x / cell) + 1, j = Math.floor(z / cell) + 1; if (i >= 0 && j >= 0 && i < w && j < w) seen[j * w + i] = 1; };
   for (const b of houses) for (let i = 0; i < b.ring.length; i += 2) put(b.ring[i], b.ring[i + 1]);
   for (const r of roads) if (!r.bridge && (r.rank > 0 || r.kind === "service" || r.kind === "pedestrian")) for (let i = 2; i < r.line.length; i += 2) { const n = Math.ceil(Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]) / 12); for (let k = 0; k <= n; k++) put(r.line[i - 2] + ((r.line[i] - r.line[i - 2]) * k) / n, r.line[i - 1] + ((r.line[i + 1] - r.line[i - 1]) * k) / n); }
-  const out: Float64Array[][] = [];
+  const out: Float64Array[][] = [], built = houses.reduce((t, b) => t + (!b.part && b.cx > 0 && b.cz > 0 && b.cx < size && b.cz < size ? b.area : 0), 0) / size ** 2; // how much of the ground is under roofs
   for (const { rings, kind } of list) {
     const l = rings[0]; let all = 0, by = 0, hit = kind === "canal" || kind === "dock" || kind === "basin" || kind === "moat";
     for (let i = 0; i < l.length; i += 2) {
@@ -19,7 +19,7 @@ export function canals(list: Water[], lines: Float64Array[], houses: House[], ro
       for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, a = Math.floor((l[i] + (l[j] - l[i]) * t) / cell) + 1, b = Math.floor((l[i + 1] + (l[j + 1] - l[i + 1]) * t) / cell) + 1; all += d / n; if (seen[b * w + a]) by += d / n; }
     }
     if (!hit && kind !== "river") hit = lines.some((q) => { for (let i = 0; i < q.length; i += 2) if (q[i] > 0 && q[i + 1] > 0 && q[i] < size && q[i + 1] < size && inRing(l, q[i], q[i + 1])) return true; return false; });
-    if (hit && all > 30 && by / all > 0.4) out.push(rings);
+    if (hit && all > 30 && by / all > 0.4 || kind === "river" && all > 200 && (built > 0.19 || built > 0.15 && by / all > 0.45)) out.push(rings); // a river between the embankments of a city
   }
   return out;
 }

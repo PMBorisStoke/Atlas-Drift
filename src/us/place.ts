@@ -35,6 +35,12 @@ export interface Spot { kind: string; x: number; z: number; name: string; dir?: 
 export const CIVIC = /government|civic|public|courthouse|capitol|museum|library|monument|memorial|townhall|city_hall|entertainment|cathedral|basilica|theatre|university|triumphal_arch|train_station/;
 const nearRing = (l: Float64Array, x: number, z: number) => { let d = 1e9; for (let i = 2; i < l.length; i += 2) d = Math.min(d, toSegment(x, z, l, i)); return d; };
 /** The way the longest side of an outline runs. */
+/** Direction in which a many-cornered outline is longest as a whole. */
+function grain(l: Float64Array): number {
+  let x = 0, z = 0, w = 0, xx = 0, zz = 0, xz = 0; const each = (f: (px: number, pz: number, d: number) => void) => { for (let i = 0; i < l.length; i += 2) { const j = (i + 2) % l.length, d = Math.hypot(l[j] - l[i], l[j + 1] - l[i + 1]), n = Math.max(1, Math.ceil(d / 3)); for (let k = 0; k < n; k++) f(l[i] + ((l[j] - l[i]) * (k + 0.5)) / n, l[i + 1] + ((l[j + 1] - l[i + 1]) * (k + 0.5)) / n, d / n); } };
+  each((a, b, d) => { x += a * d; z += b * d; w += d; }); x /= w; z /= w; each((a, b, d) => { xx += (a - x) ** 2 * d; zz += (b - z) ** 2 * d; xz += (a - x) * (b - z) * d; });
+  return Math.atan2(2 * xz, xx - zz) / 2;
+}
 function axis(l: Float64Array): number { let best = 0, a = 0; for (let i = 0; i < l.length; i += 2) { const j = (i + 2) % l.length, dx = l[j] - l[i], dz = l[j + 1] - l[i + 1], d = Math.hypot(dx, dz); if (d > best) { best = d; a = Math.atan2(dz, dx); } } return a; }
 /** A tower that carries a bridge: its middle, the way it spans the road, half its width and thickness, top, colour. */
 export interface Pylon { x: number; z: number; ux: number; uz: number; wide: number; thick: number; h: number; stone: boolean; /** already mapped piece by piece */ done?: boolean; rgb: [number, number, number] }
@@ -154,7 +160,7 @@ async function make(x: number, y: number): Promise<Place> {
   for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "bridge") {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), said = `${t.material ?? ""} ${t["building:material"] ?? ""}`;
     if (t["bridge:structure"] !== "arch" || /steel|iron|metal|wood/.test(said)) continue;
-    const l = deep(q.parts[0]), a = axis(l), ux = Math.cos(a), uz = Math.sin(a), x = l[0], z = l[1]; let u0 = 1e9, u1 = -1e9;
+    const l = deep(q.parts[0]), a = l.length > 16 ? grain(l) : axis(l), ux = Math.cos(a), uz = Math.sin(a), x = l[0], z = l[1]; let u0 = 1e9, u1 = -1e9;
     for (let i = 0; i < l.length; i += 2) { const u = (l[i] - x) * ux + (l[i + 1] - z) * uz; u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
     const long = u1 - u0, wide = Math.abs(turn(l)) / 2 / long, old = /stone|brick|granite|marble|masonry/.test(said) || !!t.historic || !!t.heritage || Number(t.start_date?.slice(0, 4)) < 1880;
     if (long < 8 || (long > 420 && !old) || wide > 45) continue;
@@ -168,6 +174,22 @@ async function make(x: number, y: number): Promise<Place> {
     const arch: Arches = { x, z, ux, uz, piers: [u0 - 1, ...piers.filter((u) => u > u0 + 4 && u < u1 - 4), u1 + 1], half: main.length ? Math.max(...main.map((r) => r.half)) : wide / 2, statues: /^(Karlův most|Charles Bridge|Ponte Sant'Angelo)$/.test(String(q.tags["@name"])) };
     // One roadway fills the bridge from parapet to parapet, and its sidewalks need no decks of their own.
     const abreast = main.some((r) => main.some((o) => { if (o === r) return false; const [a2, b2] = midway(o.line), [c, d] = midway(r.line); return Math.abs(-(a2 - c) * uz + (b2 - d) * ux) > 3 && Math.abs((a2 - c) * ux + (b2 - d) * uz) < (length(o.line) + length(r.line)) / 2; }));
+    // Where the pieces of one bridge were given different heights, the higher ones are right: the low ones were read off the water.
+    const parts = mine.map((r) => ({ r, L: length(r.line), n: r.deck?.length ?? 0 })).filter((p) => p.n > 1), bins = Math.max(3, Math.round(long / 12)), seen: number[][] = Array.from({ length: bins + 1 }, () => []), at = (p: number[]) => Math.max(0, Math.min(bins, ((p[0] - x) * ux + (p[1] - z) * uz - u0) / long * bins));
+    for (const p of parts) for (let i = 0; i < p.n; i++) seen[Math.round(at(midway(stretch(p.r.line, Math.max(0, i / (p.n - 1) - 0.01), Math.min(1, i / (p.n - 1) + 0.01)))))].push(p.r.deck![i]);
+    const best = seen.map((v) => v.sort((a2, b2) => a2 - b2)[Math.floor(v.length * 0.7)]); for (let i = 0; i <= bins; i++) if (best[i] === undefined) { let k = 1; while (k <= bins && best[i - k] === undefined && best[i + k] === undefined) k++; best[i] = best[i - k] ?? best[i + k]; }
+    const torn = parts.length > 1 && seen.some((v) => v.length > 1 && v[v.length - 1] - v[0] > 2.2), even = best.map((_, i) => { let t = 0, c = 0; for (let k = -2; k < 3; k++) if (best[i + k] !== undefined) { t += best[i + k]; c++; } return t / c; }), curve = (u: number) => { const k = Math.max(0, Math.min(bins - 0.001, u)), i = Math.floor(k); return even[i] + (even[i + 1] - even[i]) * (k - i); };
+    if (torn) for (const p of parts) for (let i = 0; i < p.n; i++) p.r.deck![i] = curve(at(midway(stretch(p.r.line, Math.max(0, i / (p.n - 1) - 0.01), Math.min(1, i / (p.n - 1) + 0.01)))));
+    // Two one-way roadways and their sidewalks share one bridge: a single deck as wide as all of them.
+    if (abreast && torn) {
+      let v0 = 1e9, v1 = -1e9; for (const { r, L } of parts) { const e = r.line.length, dx = r.line[e - 2] - r.line[0], dz = r.line[e - 1] - r.line[1]; if (L < 12 || Math.abs(dx * ux + dz * uz) < 0.94 * L) continue; for (let i = 0; i < e; i += 2) { const v = -(r.line[i] - x) * uz + (r.line[i + 1] - z) * ux; v0 = Math.min(v0, v - r.half); v1 = Math.max(v1, v + r.half); } }
+      if (v1 - v0 > 6 && v1 - v0 < 34) {
+        const c = (v0 + v1) / 2, half = (v1 - v0) / 2 + 0.4, lead = main.reduce((a2, b2) => length(b2.line) > length(a2.line) ? b2 : a2), n = Math.max(3, Math.round(long / 4)), p = (u: number): [number, number] => [x + ux * u - uz * c, z + uz * u + ux * c];
+        for (const r of mine) roads.splice(roads.indexOf(r), 1);
+        roads.push({ ...lead, line: Float64Array.from([...p(u0), ...p((u0 + u1) / 2), ...p(u1)]), half, oneway: false, deck: Float64Array.from({ length: n }, (_, i) => curve((i / (n - 1)) * bins)), len: long, arch: { ...arch, half } });
+        continue;
+      }
+    }
     if (main.length && !abreast) { arch.half = Math.max(arch.half, wide / 2 - 0.5); for (const r of mine) if (!main.includes(r)) roads.splice(roads.indexOf(r), 1); }
     for (const r of main.length ? main : mine) r.arch = abreast ? { ...arch, half: r.half } : arch;
   }
