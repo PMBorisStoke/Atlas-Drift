@@ -74,7 +74,7 @@ const FOG = /* glsl */ `
 { vec3 vd=vWorld-cameraPosition; float dist=length(vd); vd/=max(dist,.001);
   float s=pow(max(dot(vd,uSunDir),0.),6.);
   float f=1.-exp(-dist*uFogDensity*exp(-max(vWorld.y-cameraPosition.y,0.)*.006));
-  gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(uFogNear,uFogSun,s),f); }
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(mix(uFogNear,uZenith,.3*(1.-f)*(1.-uNight)),uFogSun,s),f); } // what is not quite so far turns blue before it pales
 `;
 
 /** Beyond the near shadow map the coarse shade height takes over. */
