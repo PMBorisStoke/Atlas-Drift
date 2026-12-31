@@ -44,7 +44,7 @@ export function limb(b: Build, path: [number, number, number, number, number?][]
 /** A carved head, chin to crown `h` metres high, its middle at `c`, looking along `f` and bent forward by `nod`. */
 export function head(b: Build, c: V, h: number, f: [number, number], col: string, look: Look, how: { beard?: number; hair?: number; nod?: number; lean?: number } = {}): void {
   const bump = (t: number, y: number, t0: number, y0: number, st: number, sy: number) => Math.exp(-(((t - t0) / st) ** 2) - (((y - y0) / sy) ** 2)), beard = how.beard ?? 0, hair = how.hair ?? 1, thin = how.lean ?? 0, cn = Math.cos(how.nod ?? 0), sn = Math.sin(how.nod ?? 0);
-  b.sheet(56, 48, (u, v) => {
+  const n = h > 0.7 ? 56 : 30; b.sheet(n, Math.round(n * 0.86), (u, v) => {
     // angle from the front, and height from chin (-0.5) to crown (0.5)
     const t = (u - 0.5) * Math.PI * 2, a = Math.abs(t), y = -0.56 + v * 1.09, e = Math.sqrt(Math.max(0, 1 - ((y - 0.04) / 0.53) ** 2)), low = Math.max(0, -y - 0.05) * 1.1;
     let r = e ** 0.8 * (0.37 + 0.06 * Math.cos(t) ** 2 + (a > 1.6 ? 0.04 : 0)) * (1 - low * (a < 1.7 ? 0.42 : 0.7));
