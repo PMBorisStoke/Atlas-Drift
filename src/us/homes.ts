@@ -254,7 +254,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
 
     const row = party >= 2 && b.area <= 520;
     const kind = b.kind, shed = SHED.has(kind) || (!HOMEY.has(kind) && b.area < 46), big = b.area > 520;
-    const busy = own.length > 0 && !HOMEY.has(kind) || /retail|commercial|supermarket|store|restaurant|mall/.test(kind);
+    const busy = !MUSEUM.test(b.id) && (own.length > 0 && !HOMEY.has(kind) || /retail|commercial|supermarket|store|restaurant|mall/.test(kind));
     let h = b.h || (b.floors ? b.floors * 3.1 + 0.8 : 0);
     const home = !shed && !busy && !b.part && (HOMEY.has(kind) || (!kind || kind === "residential" || kind === "outbuilding") && b.area < 460) && h < 11.5 && b.area < 700;
     if (!h) h = W ? (shed ? 2.8 : W.rise[0]) : shed ? 3 : home ? (west || b.area < 90 ? 4.6 : 7) : busy ? 5.6 : big ? 7 : 6;
@@ -282,7 +282,8 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
     // A house stands on a pad cut into its slope: the eaves tell how low the floor lies.
     if (real) base.g = Math.max(low + 0.12, Math.min(base.g, (real.one?.roof ?? real.boxes[0].roof!).e - 2.45));
     const g = base.g!;
-    if (W && base.c !== "shrine" && base.c !== "wall" && h > 9 && h < 60 && !glass && /palace|theat|opera|entertainment|museum|government|townhall|town_hall|courthouse|parliament|public|civic|train_station|library/.test(kind)) base.c = "civic";
+    if (MUSEUM.test(b.id)) base.c = "warehouse";
+    if (W && base.c !== "shrine" && base.c !== "wall" && h > 9 && h < 60 && !glass && !MUSEUM.test(b.id) && /palace|theat|opera|entertainment|museum|government|townhall|town_hall|courthouse|parliament|public|civic|train_station|library/.test(kind)) base.c = "civic";
     if (b.tags.arcade) base.win = "arcade", base.wc ??= "cdbd9c", base.mat ??= "stone";
     if (b.min > 2) base.mh = b.min, base.g = low + b.min;
     const plain = (ringP: P2[], top: number, t: Part["t"], ridge: number, extra: Partial<Part> = {}): Part => {
@@ -525,8 +526,11 @@ function entrance(walls: Wall[], cover: (x: number, z: number) => number, street
   return out;
 }
 
+/** The Anne Frank House has a front of its own in fronts.ts, not a shop's. */
+const MUSEUM = /^e6ea860d/;
 /** Puts each business's name over a bay on the wall that faces its street or car park. */
 function front(p: Part, own: Spot[], walls: Wall[], land: (x: number, z: number) => number): void {
+  own = own.filter((s) => !/anne fran[kf]/i.test(s.name)); if (!own.length) return; // the museum, listed again under a slip of the pen
   const wide = (n: string) => Math.min(5.4, shopSignWidth(shopSignLines(n))), boards: number[] = [];
   const face = walls.filter((w) => w.len > 4 && w.beside < 0).sort((a, b) => (b.to > 0.5 ? 1 : 0) * 50 + b.len - ((a.to > 0.5 ? 1 : 0) * 50 + a.len));
   if (!face.length) return;

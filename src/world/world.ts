@@ -280,12 +280,18 @@ export class World implements Ground {
     };
   }
 
+  /** The top of what stands at a point, and whether a building hides it from someone at `ax`, `az`. */
+  mark(x: number, z: number, ax: number, az: number): { y: number; clear: boolean } {
+    const goal = this.buildings.over(x, z), ground = this.heightAt(x, z, 1e6), d = Math.hypot(ax - x, az - z);
+    let clear = true; for (let t = 3; t < d - 4 && clear; t += 2.5) { const o = this.buildings.over(ax + ((x - ax) * t) / d, az + ((z - az) * t) / d); if (o === goal && o) break; if (o) clear = false; }
+    return { y: goal ? goal.part.r : ground + 5, clear };
+  }
   /** The grass at a point: mown around the town, longer on the battlefield. */
   lawn(x: number, z: number): Lawn | null {
     if (this.under(x, z) !== "grass" || this.buildings.over(x, z)) return null;
     const t = this.terrain, y = t.heightAt(x, z); if (this.solids.heightAt(x, z, y + 1) > y + 0.05) return null;
     const c = [0, 0, 0, 0]; t.tint(x, z, c); if (c[3] !== Mat.Grass) return null;
-    return { y, dx: (t.heightAt(x + 0.4, z) - y) / 0.4, dz: (t.heightAt(x, z + 0.4) - y) / 0.4, r: c[0], g: c[1], b: c[2], tall: Math.hypot(x, z) < 520 ? 0.07 : 0.16 + 0.04 * (Math.sin(x * 0.11 + z * 0.05) + Math.sin(z * 0.13 - x * 0.04)) };
+    return { y, dx: (t.heightAt(x + 0.4, z) - y) / 0.4, dz: (t.heightAt(x, z + 0.4) - y) / 0.4, r: c[0], g: c[1], b: c[2], tall: Math.hypot(x, z) < 520 ? 0.12 : 0.26 + 0.06 * (Math.sin(x * 0.11 + z * 0.05) + Math.sin(z * 0.13 - x * 0.04)) };
   }
   /** What a foot or a wheel meets at a point. */
   under(x: number, z: number): "stone" | "asphalt" | "grass" { return Number.isNaN(this.streets.heightAt(x, z, 1e6)) ? "grass" : this.streets.heightAt(x, z, 1e6) > this.terrain.heightAt(x, z) + 0.11 ? "stone" : "asphalt"; }

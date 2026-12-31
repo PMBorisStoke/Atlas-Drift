@@ -1,3 +1,4 @@
+import { hash } from "../geo";
 import { Flags } from "./flags";
 import * as THREE from "three";
 import type { Ground } from "../player/walker";
@@ -196,7 +197,7 @@ export class Country implements Ground {
       marks: Array.from({ length: p.stops.length / 4 }, (_, i) => ({ kind: "stop", x: p.stops[i * 4], z: p.stops[i * 4 + 2], heading: deg(p.stops[i * 4 + 3]) })),
       junctions: p.signs.map((q) => ({ x: q.x, z: q.z, names: [q.name, q.other], blades: [{ name: q.name, dir: [Math.cos(q.a), Math.sin(q.a)] as [number, number] }, { name: q.other, dir: [-Math.sin(q.a), Math.cos(q.a)] as [number, number] }] })),
       lamps: Array.from({ length: p.lamps.length / 3 }, (_, i) => [p.lamps[i * 3], p.lamps[i * 3 + 2]] as [number, number]),
-      shops: [],
+      shops: [], guides: p.guides,
     }, (x, z) => this.floor(p, x, z));
     this.signs(s, g);
     s.free.push(() => s.boards?.traverse((o) => (o as THREE.Mesh).geometry?.dispose()));
@@ -461,8 +462,9 @@ export class Country implements Ground {
     const e = p.edge[Math.min(M, Math.floor((pz / p.size) * M)) * (M + 1) + Math.min(M, Math.floor((px / p.size) * M))]; if (e >= 0 && e < 0.5) return null;
     const n = Math.sqrt(p.tint.length / 4), u = Math.min(n - 1.001, (px / p.size) * (n - 2) + 0.5), v = Math.min(n - 1.001, (pz / p.size) * (n - 2) + 0.5), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
     const c = [0, 1, 2].map((k) => { const t = (i: number, j: number) => p.tint[(j * n + i) * 4 + k]; return ((((t(i, j) * (1 - a) + t(i + 1, j) * a) * (1 - b) + (t(i, j + 1) * (1 - a) + t(i + 1, j + 1) * a) * b) / 255) ** 2.2) * 1.12 * [1.2, 1.34, 0.84][k]; });
+    const lush = (c[1] / 1.34) / Math.max(1e-4, c[0] / 1.2); if (c[2] / 0.84 > (c[1] / 1.34) * 0.88 || lush < 0.84 + 0.2 * hash(Math.round(x * 9), Math.round(z * 9), 8)) return null; // paving, sand, gravel and bare earth
     const l = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) * 0.14, wild = Math.sin(x * 0.11 + z * 0.05) + Math.sin(z * 0.13 - x * 0.04);
-    return { y, dx, dz, r: c[0] * 0.86 + l, g: c[1] * 0.86 + l, b: c[2] * 0.86 + l, tall: p.parts.length > 40 || (e >= 0 && e < 9) ? 0.07 : 0.17 + 0.05 * wild };
+    return { y, dx, dz, r: c[0] * 0.86 + l, g: c[1] * 0.86 + l, b: c[2] * 0.86 + l, tall: p.parts.length > 40 || (e >= 0 && e < 9) ? 0.12 : 0.24 + 0.07 * wild };
   }
   /** Open paving away from cars and walls. */
   paved(x: number, z: number): boolean {
@@ -515,6 +517,13 @@ export class Country implements Ground {
       if (own && own !== best) best = { ...own, x: s.ox + own.x * s.k, z: s.oz + own.z * s.k };
     }
     return best;
+  }
+  /** The top of what stands at a point, and whether a building hides it from someone at `ax`, `az`. */
+  mark(x: number, z: number, ax: number, az: number): { y: number; clear: boolean } {
+    const over = (a: number, b: number) => { const s = this.at(a, b); return s?.houses?.over((a - s.ox) / s.k, (b - s.oz) / s.k); };
+    const keep = this.last, goal = over(x, z), ground = this.heightAt(x, z, 1e6), d = Math.hypot(ax - x, az - z); this.last = keep;
+    let clear = true; for (let t = 3; t < d - 4 && clear; t += 2.5) { const o = over(ax + ((x - ax) * t) / d, az + ((z - az) * t) / d); if (o && o !== goal) clear = !!goal && d - t < 30 && goal.part.r > o.part.r + 3; else if (o) break; }
+    return { y: goal ? Math.max(goal.part.r, ground + 3) : ground + 5, clear };
   }
   /** Where a visitor on foot would stand to look at a place: on a path, with nothing in between, far enough back to take it in. */
   vantage(x: number, z: number): { x: number; z: number; pitch: number } | null {

@@ -1,4 +1,4 @@
-export interface Place { id: string; name: string; note: string; x: number; z: number; heading: number; pitch: number }
+export interface Place { id: string; name: string; note: string; x: number; z: number; heading: number; pitch: number; /** the thing to look at */ aim?: [number, number] }
 
 /** Every address by street: number, x, z, compass heading, and so on. Fetched the first time someone searches. */
 type Addresses = Record<string, number[]>;

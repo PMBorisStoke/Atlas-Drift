@@ -1,3 +1,4 @@
+import { constantine } from "./constantine";
 import type { Piece3 } from "./made";
 import type { House } from "./place";
 import { linear, pane, turned, type Sink, type V } from "./sculpt";
@@ -35,6 +36,7 @@ export function triumph(m: Sink, b: House, low: number): void {
   }
   box(from, W, -2, top, D, stone);
   box(-W - 0.3, W + 0.3, top - 0.1, top + 0.5, D + 0.7, stone); box(-W + 0.2, W - 0.2, top + 0.5, T.h - 0.6, D - 0.2, stone); box(-W - 0.1, W + 0.1, T.h - 0.6, T.h, D + 0.25, stone);
+  if (b.id === "constantine") return constantine(m, at, (o, rows, c, n) => turned(m, o[0], low, o[2], rows, c, n), a);
   for (const [n, k] of [[N, D - 0.15], [S, -D + 0.15]] as const) pane(m, (u, y) => at(u, y, k), n, -W * (holes.length > 1 ? 0.86 : 0.4), W * (holes.length > 1 ? 0.86 : 0.4), top + 1.3, T.h - 1.5, shade);
   // Free columns on pedestals, each under its own piece of cornice.
   const foot = T.attic * (holes.length > 1 ? 0.27 : 0.33), r = holes.length > 1 ? 0.45 : 0.34;
@@ -59,3 +61,18 @@ export const faustina = (): Piece3[] => [...stand([...row(126.3, -55.3, 3.04, -2
 export const castor = (): Piece3[] => [...stand(row(62.9, -97.5, -1.62, -3.45, 3), 64.9, 7, 14.8, 0.72, "e2dac8", [[61.3, -101, 9.2, 1.6]], 2.6), { x: 61.3, z: 101, w: 11, d: 3.4, turn: 64.9, min: -3, top: 7, rgb: "b5a68d" }];
 /** Column of Phocas, on its pedestal and steps. */
 export const phocas = (): Piece3[] => [{ x: -12.5, z: 17.2, w: 7, d: 7, turn: 23, min: -2, top: 1.2, rgb: "c5b9a2" }, { x: -12.5, z: 17.2, w: 2.8, d: 2.8, turn: 23, min: 1.2, top: 4, rgb: "ddd5c4" }, ...stand([[-12.5, -17.2]], 23, 4, 13.6, 0.68, "e2dac8")];
+
+/** The forum of Pompeii: 37 columns of the porches around it, each where the map records it, the base of the Temple of Jupiter with its steps, and the two brick arches beside it. How much of each stands is set by eye. */
+export const pompeii = (): Piece3[] => {
+  const t = -22.9, c = Math.cos((t * Math.PI) / 180), s = Math.sin((t * Math.PI) / 180), at = (u: number, v: number): [number, number] => [-16.25 + u * c - v * s, -83 + u * s + v * c], tufa = "b7ab94", brick = "a8816a";
+  const b = (u: number, v: number, w: number, d: number, min: number, top: number, rgb = tufa, n = 4): Piece3 => { const [x, z] = at(u, v); return { x, z, w, d, turn: t, min, top, rgb, n, set: "t" }; };
+  const list: [number, number][] = [[52.5, -35.7], [49.2, -37.2], [36.6, -42.7], [27.7, -46.6], [24.9, -47.8], [21.8, -49.2], [56.8, -33.8], [55.0, -29.8], [53.9, -27.3], [52.8, -24.7], [51.4, -21.5], [50.0, -18.2], [48.5, -14.8], [46.9, -11.3], [38.8, -3.8], [37.9, -1.7], [37.0, 0.5], [36.1, 2.5], [35.2, 4.7], [34.3, 6.8], [31.5, 13.2], [30.6, 15.2], [29.7, 17.5], [42.8, -13.0], [18.9, -41.7], [17.6, -38.8], [16.3, -35.8], [13.9, -30.1], [12.7, -27.5], [10.2, -21.8], [8.2, -17.2], [6.0, -12.1], [2.7, -4.6], [1.6, -2.1], [0.5, 0.4], [-0.6, 2.9], [20.1, -44.6]];
+  const out = stand(list, t, 0, 3.9, 0.36, "d3c9b4").map((p, i): Piece3 => ({ ...p, set: `c${Math.floor(i / 3)}` })); // u across the temple, v along it toward the square
+  for (let i = 0; i < 10; i++) out.push(b(0, 11.4 + (9 - i) * 0.42, 16.6 - i * 0.2, 0.44, -1, 0.3 * (i + 1)));
+  out.push(b(0, -3, 17, 28.6, -1, 3), b(-7.2, -8.5, 0.7, 17, 3, 5.6, brick), b(7.2, -8.5, 0.7, 17, 3, 6.2, brick), b(0, -16.6, 15, 0.7, 3, 5.4, brick));
+  for (let i = 0; i < 6; i++) { const u = -7.2 + i * 2.88, up = [6.2, 4.4, 5.1, 3.9, 5.8, 7.4][i]; out.push(b(u, 9.6, 1.7, 1.7, 3, 3.35), b(u, 9.6, 1.15, 1.15, 3.35, up, "d3c9b4", 14)); }
+  for (const u of [-7.2, 7.2]) for (const v of [6.2, 2.9]) out.push(b(u, v, 1.15, 1.15, 3, 4.6 + (v > 5 ? 1.1 : 0), "d3c9b4", 14));
+  const arch = (x: number, z: number, wide: number, deep: number, h: number, hole: number, turn: number) => { const k = (turn * Math.PI) / 180, set = `a${Math.round(x)}`; for (const q of [-1, 1]) out.push({ set, x: x + Math.cos(k) * q * (wide + hole) * 0.25, z: z + Math.sin(k) * q * (wide + hole) * 0.25, w: (wide - hole) / 2, d: deep, turn, min: -1, top: h * 0.72, rgb: brick, n: 4 }); out.push({ set, x, z, w: wide, d: deep, turn, min: h * 0.72, top: h, rgb: brick, n: 4 }); };
+  arch(-21.3, -65.5, 5.7, 2, 5.8, 2.6, t); arch(-12.1, -102.8, 10.4, 2.6, 8.6, 4.6, t + 4);
+  return out;
+};

@@ -27,6 +27,7 @@ export class View {
   private lightDir = new THREE.Vector3();
   private scale = 1;
   private slow = 0;
+  /** the phone is struggling: leave out what is only nice to have */ weary = false;
   private fast = 0;
   /** A place under the ground, shown instead of the world above. */
   /** how thick the air is, against Gettysburg's */ haze = 1;
@@ -149,11 +150,11 @@ export class View {
     if (dt > 1 / 40) { this.slow += dt; this.fast = 0; } else if (dt < 1 / 55) { this.fast += dt; this.slow = Math.max(0, this.slow - dt); }
     if (this.slow > 1.2 && this.scale > 0.55) {
       this.scale = Math.max(0.55, this.scale * 0.85);
-      this.slow = 0;
+      this.slow = 0; if (this.scale < 0.66) this.weary = true;
       this.resize();
     } else if (this.fast > 12 && this.scale < 1) {
       this.scale = Math.min(1, this.scale * 1.08);
-      this.fast = 0;
+      this.fast = 0; if (this.scale > 0.9) this.weary = false;
       this.resize();
     }
   }

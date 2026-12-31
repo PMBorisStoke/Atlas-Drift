@@ -1,5 +1,6 @@
 import { Pigeons } from "./world/pigeons";
 import { Turf } from "./world/turf";
+import { Pin } from "./ui/pin";
 import "./style.css";
 import * as THREE from "three";
 import { GETTYSBURG as HOME } from "./destinations";
@@ -63,7 +64,7 @@ const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading
 const sound = new Sound(); sound.on = settings.sound; walker.sway = car.sway = settings.sway;
 const pigeons = new Pigeons(); view.scene.add(pigeons.mesh);
 /** still being tried out */
-const GRASS = /[?&]turf/.test(location.search), turf = new Turf(); view.scene.add(turf.mesh);
+const GRASS = !/[?&]turf=0/.test(location.search), turf = new Turf(); view.scene.add(turf.mesh);
 const lawn = (x: number, z: number) => (country ? country.lawn(x, z) : town!.lawn(x, z));
 pigeons.onFlight = (near) => sound.flutter(1 / (1 + near / 6));
 const paving = { free: (x: number, z: number) => (country ? country.paved(x, z) : town!.under(x, z) === "stone"), height: (x: number, z: number) => (country ? country.level(x, z) ?? 0 : town!.heightAt(x, z, 1e6)) };
@@ -336,12 +337,17 @@ async function visit(stops: Sight[], i: number, jump = false): Promise<void> {
 async function meet(s: Sight): Promise<void> {
   const w = walk!, next = w.stops[w.i + 1], text = await story(s);
   if (walk !== w) return;
-  walk = null;
+  walk = null; aim = s; ahead = null; look(); if (ahead) face(ahead);
   if (next) then(`Next: ${next.name}`, () => void visit(w.stops, w.i + 1));
-  sheet.show(s.name, next ? text : `${text} This was the last stop.`, next ? [[`Next: ${next.name}`, () => void visit(w.stops, w.i + 1)]] : [["Done", () => {}]]);
+  sheet.show(s.name, next ? text : ended(text), next ? [[`Next: ${next.name}`, () => void visit(w.stops, w.i + 1)]] : [["Done", () => {}]]);
 }
+const ended = (t: string) => `${t}${/[.!?]\s*$/.test(t) ? "" : "."} This was the last stop.`;
+/** What to look at comes first, then the story. */
+const told = async (s: Stop) => { const t = await story(s, true); return !s.see ? t : t === s.note ? s.see : `${s.see}\n\n${t}`; };
 /** The journey under way: too far apart to walk, so we fly from stop to stop. */
 let afar: { stops: Stop[]; i: number } | null = null;
+/** Hangs the pin on what the stop is about. Where the stop is a view, there is no one thing to mark. */
+function point(s: Stop): void { stood = s; aim = s.aim ? { ...s, lat: s.aim[0], lon: s.aim[1], high: s.aim[2], name: s.aim[3] ?? s.name } : s.aim === null ? null : s.view && Math.hypot(s.lat - s.view[0], s.lon - s.view[1]) * 111320 < 50 ? null : s; ahead = null; look(); }
 async function settleAt(s: Stop): Promise<boolean> {
   if (driving) { const q = me(); ride(false, q.x, q.z, q.heading); }
   const v = s.view, rad = Math.PI / 180;
@@ -351,17 +357,19 @@ async function settleAt(s: Stop): Promise<boolean> {
 async function stopAt(stops: Stop[], i: number): Promise<void> {
   const s = stops[i], here = (afar = { stops, i });
   if (!await settleAt(s)) return;
-  const text = await story(s, true), next = stops[i + 1];
+  const text = await told(s), next = stops[i + 1];
   if (afar !== here || globe?.open || menu.open) return;
+  point(s);
   if (next) then(`Next stop: ${next.name}`, () => void stopAt(stops, i + 1));
-  sheet.show(`${i + 1}. ${s.name}`, next ? text : `${text} This was the last stop.`, [["Look around", () => {}], ...(next ? [["Next stop", () => void stopAt(stops, i + 1)] as [string, () => void]] : [])]);
+  sheet.show(`${i + 1}. ${s.name}`, next ? text : ended(text), [["Look around", () => {}], ...(next ? [["Next stop", () => void stopAt(stops, i + 1)] as [string, () => void]] : [])]);
 }
 let chance = 0;
 menu.onSurprise = async () => {
   const mine = ++chance, s = anywhere(await world(base));
   if (!await settleAt(s)) return;
-  const text = await story(s, true);
+  const text = await told(s);
   if (mine !== chance || globe?.open || menu.open) return;
+  point(s);
   then("Somewhere else", () => menu.onSurprise());
   sheet.show(s.name, text, [["Look around", () => {}], ["Somewhere else", () => menu.onSurprise()]]);
 };
@@ -386,7 +394,7 @@ function openMap(): void {
 /** Down from the sky to a place, while it is being built. */
 async function fly(lat: number, lon: number, name = "", how: Arrive = {}): Promise<boolean> {
   const g = theGlobe();
-  input.setEnabled(false); then();
+  input.setEnabled(false); then(); aim = stood = null;
   if (!g.open) { const q = me(), [a, b] = land().latLon(q.x, q.z); g.show(a, b, q.heading, true); }
   try {
     await Promise.all([g.dive(lat, lon, name || townName(lat, lon)), goTo(lat, lon, how, (f, w) => g.progress(f, w))]);
@@ -399,6 +407,7 @@ async function fly(lat: number, lon: number, name = "", how: Arrive = {}): Promi
   } catch (e) { console.error(e); g.say("That place could not load. Check the connection and try another."); g.rise(); return false; }
 }
 /** The camera sinking from the clouds to eye height. */
+let lapse = 0;
 let descent: { t: number; from: number } | null = null;
 function sink(dt: number): void {
   if (!descent) return;
@@ -416,7 +425,7 @@ function frame(now: number): void {
   if (globe?.open) { globe.frame(now); last = now; return; }
   if (document.hidden || busy || probing) { last = now; return; }
   // After a long wait the first frame can carry a time from before it, and time must never run backwards.
-  const raw = Math.max(0, (now - last) / 1000), dt = Math.min(raw, 0.05);
+  const raw = Math.max(0, (now - last) / 1000), dt = Math.min(raw, 0.05); lapse = raw;
   last = now;
   tick(dt, input.sample(dt), now);
   if (raw < 0.25) view.adapt(raw);
@@ -436,16 +445,16 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
     if (now - roughAt > 150) { roughAt = now; car.rough = { stone: 0.45, asphalt: 0.06, grass: 0.8, gravel: 0.7, wood: 0.35, snow: 0.3, water: 0.9 }[underfoot2(car.x, car.z, car.y)]; }
     car.step(move, dt, limit);
     car.apply(view.camera, dt);
-  } else { walker.step(move, dt); walker.apply(view.camera); }
-  sink(dt);
+  } else { turning(dt, move); walker.step(move, dt); walker.apply(view.camera); }
+  sink(Math.min(lapse, 0.25));
   const q = me(), v = driving ? car.speed : 0;
   view.town = country && !hall ? country.lights : town ? 0.4 : 0;
   if (now - clockAt > 30000) refreshTime(now);
   if (country) country.update(q.x, q.z, { x: Math.sin(q.heading) * Math.min(750, v * 16), z: -Math.cos(q.heading) * Math.min(750, v * 16) }); else town!.update(q.x, q.z);
   const at = me(); // the origin may just have moved
   pigeons.update(dt, { x: at.x, z: at.z, heading: at.heading, quick: Math.abs(v) }, paving, () => !view.weather || view.weather.rain < 2 ? !country || country.town(at.x, at.z) : false);
-  if (GRASS) turf.update(at.x, at.z, cave || hall || !(country ?? town) ? null : lawn, driving ? 1.5 : 0.7);
-  nav.update(at.x, at.z, at.y, at.heading, driving, view.camera);
+  if (GRASS) turf.update(at.x, at.z, driving || view.weary || cave || hall || !(country ?? town) ? null : lawn);
+  nav.update(at.x, at.z, at.y, at.heading, driving, view.camera); pin.update(view.camera);
   if (now - whereAt > 250) {
     whereAt = now;
     menu.setWhere(land().latLon(at.x, at.z)); menu.setHeading(driving ? car.heading : walker.heading);
@@ -456,22 +465,43 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   if (country && now - doorAt > 400) { doorAt = now; door(at.x, at.z); }
 }
 // --- What is that? -------------------------------------------------------------------------------------------------
-/** The name of the landmark ahead. A tap tells its story. */
-const what = document.createElement("button"); what.type = "button"; what.className = "what"; what.hidden = true; hud.append(what);
-let ahead: Sight | null = null, gate: Door | null = null;
-const HERE = HOME.places.flatMap((a) => a[1]).map((p): Sight => ({ lat: HOME.lat - p.z / 111030, lon: HOME.lon + p.x / (111320 * Math.cos((HOME.lat * Math.PI) / 180)), name: p.name, note: p.note }));
+/** The name of the landmark ahead, hung over it. A tap turns us toward it and tells its story. */
+const pin = new Pin(hud), what = pin.el;
+let ahead: Sight | null = null, gate: Door | null = null, turnTo: { h: number; p: number } | null = null;
+/** The stop just reached on a trip or walk: it keeps its pin until we have left it behind. */
+let aim: Target | null = null;
+/** The stop we stand at: where it is a view, its own name needs no pin. */
+let stood: Sight | null = null;
+interface Target extends Sight { /** height of the pin above the ground */ high?: number }
+const HERE = HOME.places.flatMap((a) => a[1]).map((p): Sight => { const [x, z] = p.aim ?? [p.x, p.z]; return { lat: HOME.lat - z / 111030, lon: HOME.lon + x / (111320 * Math.cos((HOME.lat * Math.PI) / 180)), name: p.name, note: p.note }; });
+const spotIn = (s: Sight) => country ? country.local(s.lat, s.lon) : { x: (s.lon - HOME.lon) * 111320 * Math.cos((HOME.lat * Math.PI) / 180), z: (HOME.lat - s.lat) * 111030 };
+const markOf = (s: Target) => { const p = spotIn(s), q = me(); if (s.high !== undefined) return { ...p, y: land().heightAt(p.x, p.z, 1e6) + s.high, clear: true }; return { ...p, ...(country ?? town)!.mark(p.x, p.z, q.x, q.z) }; };
 function look(): void {
   const q = me(), [lat, lon] = land().latLon(q.x, q.z), way = (!driving && !cave && !hall && DOORS.find((d) => Math.hypot((d.lat - lat) * 111132, (d.lon - lon) * 111320 * Math.cos((lat * Math.PI) / 180)) < d.reach)) || null;
-  if (way !== gate) { gate = way; ahead = null; what.hidden = !way; if (way) { what.textContent = `Go ${way.name.replace(/^I/, "i")}`; what.title = "Go inside (E)"; what.setAttribute("aria-label", what.textContent); } }
+  if (way !== gate) { gate = way; ahead = null; pin.set(way ? `Go ${way.name.replace(/^I/, "i")}` : "", "Go inside (E)", null); if (way) what.setAttribute("aria-label", what.textContent!); }
   if (way) return;
-  const s = driving || cave || hall ? null : facing(town ? HERE : (groups.near ?? []) as Sight[], lat, lon, q.heading);
-  if (s?.name === ahead?.name) return;
-  ahead = s; what.hidden = !s;
-  if (s) { what.textContent = s.name; what.title = "What is this? (E)"; what.setAttribute("aria-label", `About ${s.name}`); }
+  const far = (s: Sight) => Math.hypot((s.lat - lat) * 111132, (s.lon - lon) * 111320 * Math.cos((lat * Math.PI) / 180));
+  if (aim && far(aim) > 700) aim = null;
+  const none = driving || cave || hall, list = (town ? HERE : (groups.near ?? []) as Sight[]).filter((s) => !(aim && alike(aim, s)) && !(stood && s.name === stood.name));
+  let s = none ? null : facing(list, lat, lon, q.heading, (s) => markOf(s).clear);
+  if (aim && !none && !(s && far(s) < 40 && far(aim) > 90)) s = aim;
+  if (s?.name !== ahead?.name) { ahead = s; if (s) { pin.set(s.name, "What is this? (E)", markOf(s)); what.setAttribute("aria-label", `About ${s.name}`); } else pin.set("", "", null); }
+  if (s) pin.say(((m) => (m < 12 || m > 900 ? "" : !country || mph(countryAt(lat, lon)) ? `${Math.round((m * 3.281) / 10) * 10} ft` : `${Math.round(m / 5) * 5} m`))(far(s)));
+}
+/** Turns the head smoothly toward what the pin marks. */
+function face(s: Sight): void {
+  const m = markOf(s), q = me(), c = view.camera.position, d = Math.max(4, Math.hypot(m.x - q.x, m.z - q.z)), high = Math.atan2(m.y - c.y, d);
+  turnTo = { h: Math.atan2(m.x - q.x, -(m.z - q.z)), p: Math.max(-0.2, Math.min(0.5, high * 0.6)) };
+}
+function turning(dt: number, move: { yaw: number; pitch: number }): void {
+  if (!turnTo) return; if (Math.abs(move.yaw) + Math.abs(move.pitch) > 0.002 || driving) { turnTo = null; return; }
+  const k = 1 - Math.exp(-dt * 6), e = Math.atan2(Math.sin(turnTo.h - walker.heading), Math.cos(turnTo.h - walker.heading));
+  walker.heading += e * k; walker.pitch += (turnTo.p - walker.pitch) * k; if (Math.abs(e) < 0.004) turnTo = null;
 }
 async function about(): Promise<void> {
   if (gate && !busy && !sheet.open) return void enterHall(gate, -1);
   const s = ahead; if (!s || busy || sheet.open) return;
+  face(s);
   const page = s.page, text = await story(s, true);
   if (ahead !== s && ahead?.name !== s.name) return;
   sheet.show(s.name, text, page ? [["Read more", () => void open(`https://en.wikipedia.org/wiki/${encodeURIComponent(page.replace(/ /g, "_"))}`, "_blank", "noopener")]] : []);
@@ -571,7 +601,7 @@ let stops: ReturnType<Cave["places"]> | null = null;
 async function enterHall(d: Door, stop: number): Promise<void> {
   if (busy) return;
   busy = true; sheet.hide(); input.setEnabled(false);
-  gate = null; what.hidden = true;
+  gate = null; ahead = null; pin.set("", "", null);
   loadBar.show(d.name, true); loadBar.set("", 0.1);
   try {
     if (!hall || hall.plan.id !== d.id) {
@@ -584,7 +614,7 @@ async function enterHall(d: Door, stop: number): Promise<void> {
     const h = hall, p = h.places()[stop];
     if (p) walker.place(p.x, p.z, p.heading, p.pitch);
     else { const s = h.plan.start, a = h.spot(s.x, s.z), b = h.spot(...s.to); walker.place(a.x, a.z, (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI, 6); }
-    walker.y = h.heightAt(walker.x, walker.z); heard = p ? stop : -1; stops = h.places();
+    walker.y = p ? p.y : h.heightAt(walker.x, walker.z); heard = p ? stop : -1; stops = h.places();
     refreshTime(performance.now()); describe(true);
     if (p) menu.say(`${p.name}. ${p.note}`);
   } catch (e) { console.error(e); surface(); menu.say("The inside could not load. Check the connection and try again."); }
@@ -616,7 +646,7 @@ function within(h: Hall, dt: number, move: ReturnType<Input["sample"]>, now: num
   if (now - whereAt < 250) return;
   whereAt = now;
   menu.setWhere(h.latLon(walker.x, walker.z)); menu.setHeading(walker.heading);
-  const all = stops ?? [], d = all.map((p, i) => ({ i, d: Math.hypot(p.x - walker.x, p.z - walker.z) })).sort((a, b) => a.d - b.d)[0];
+  const all = stops ?? [], d = all.map((p, i) => ({ i, d: Math.hypot(p.x - walker.x, p.z - walker.z) + Math.abs(p.y - walker.y) * 3 })).sort((a, b) => a.d - b.d)[0];
   menu.setStreet(d && d.d < 9 ? all[d.i].name : "", title.replace(/^Inside (.)/, (_, c: string) => c.toUpperCase()));
   if (d && d.d < 3.5 && heard !== d.i) { heard = d.i; menu.say(`${all[d.i].name}. ${all[d.i].note}`); }
   const e = h.spot(h.plan.exit.x, h.plan.exit.z);
@@ -680,7 +710,7 @@ async function start(): Promise<void> {
       refreshTime(0); land().update(x, z); turf.clear(); if (GRASS) turf.update(p.x, p.z, cave || hall ? null : lawn); view.render(0); view.render(0);
     },
   } : undefined;
-  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: () => { openMap(); return globe; }, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
+  if (params.has("probe")) Object.assign(window, { atlasStop: async (t: number, i: number) => { const l = trips(await world(base))[t].stops; await stopAt(l, i); return l[i].name; }, atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: () => { openMap(); return globe; }, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
   await loadBar.finish();
   document.body.dataset.ready = "1"; document.body.dataset.detail = "1";
