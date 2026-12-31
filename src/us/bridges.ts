@@ -1,8 +1,8 @@
 import { EARTH, ground, vector, type Feature } from "./data";
 
 /** Bridges and tunnels are long: they are read from a map square of sixteen kilometres, so that every small square agrees on their course. */
-interface Piece { id: string; line: Float64Array; at: Float64Array; from: number; to: number; level: number; link: boolean; chain?: Chain; start: number; flip: boolean }
-interface Chain { list: Piece[]; len: number; y?: Promise<{ y: Float64Array; step: number }>; open: [boolean, boolean] }
+interface Piece { id: string; line: Float64Array; at: Float64Array; from: number; to: number; level: number; link: boolean; chain?: Chain; start: number; flip: boolean; foot: boolean }
+interface Chain { list: Piece[]; len: number; y?: Promise<{ y: Float64Array; step: number }>; open: [boolean, boolean]; /** for walkers only, and not above a street */ foot?: boolean }
 export interface Whole { line: Float64Array; at: Float64Array; pieces: Piece[]; gone: [number, number][] }
 type Mark = { values?: string[]; between?: [number, number] }[];
 const json = <T,>(v: unknown, d: T): T => { try { return typeof v === "string" ? JSON.parse(v) as T : d; } catch { return d; } };
@@ -33,7 +33,7 @@ export function book(list: { id: string; line: Float64Array; q: Feature }[], k: 
       const last = w.pieces[w.pieces.length - 1];
       if (last && Math.abs(last.to - a * L) < 3) { last.to = b * L; continue; }
       const level = Math.max(1, ...levels.filter((v) => (v.between?.[0] ?? 0) < b - 1e-6 && (v.between?.[1] ?? 1) > a + 1e-6).map((v) => v.value));
-      w.pieces.push({ id, line, at, from: a * L, to: b * L, level: Math.min(4, level), link: q.tags.subclass === "link", start: 0, flip: false });
+      w.pieces.push({ id, line, at, from: a * L, to: b * L, level: Math.min(4, level), link: q.tags.subclass === "link", start: 0, flip: false, foot: /^(footway|path|steps)$/.test(String(q.tags.class)) });
     }
     if (!w.pieces.length && !w.gone.length) continue;
     all.push(...w.pieces);
@@ -59,6 +59,7 @@ export function book(list: { id: string; line: Float64Array; q: Feature }[], k: 
     const last: [Piece, 0 | 1] = [at, e];
     at = p; e = 0;
     for (let n; (n = next(at, e)); ) { n[0].chain = c; flips.set(n[0], n[1] === 0); c.list.unshift(n[0]); at = n[0]; e = n[1] ? 0 : 1; }
+    c.foot = c.list.every((q) => q.foot);
     for (const q of c.list) { q.flip = flips.get(q)!; q.start = c.len; c.len += q.to - q.from; }
     c.open = [edge(...end(at, e)), edge(...end(...last))];
   }
@@ -98,7 +99,7 @@ function profile(c: Chain): Promise<{ y: Float64Array; step: number }> {
     const ship = c.len > 500 && c.len < 3600 && g.filter((v) => v < low + 1.5 && v > low - 1.5).length > n * 0.4 && Math.min(y0, y1) - Math.min(...g) < 60 ? Math.min(38, c.len * 0.021) : 0;
     const y = new Float64Array(n);
     for (let i = 0; i < n; i++) {
-      const s = i * step, base = y0 + ((y1 - y0) * s) / c.len, over = c.len > 40 ? 5.4 * pts[i][2] : 0.15, mid = Math.sin((Math.PI * s) / c.len);
+      const s = i * step, base = y0 + ((y1 - y0) * s) / c.len, over = c.len > 40 ? (c.foot && c.len < 200 ? 2.2 : 5.4 * pts[i][2]) : 0.15, mid = Math.sin((Math.PI * s) / c.len);
       need[i] = Math.max(0, g[i] + Math.max(over, 0) - base, ship ? low + ship * Math.min(1, mid * 1.6) - base : 0);
       y[i] = base;
     }

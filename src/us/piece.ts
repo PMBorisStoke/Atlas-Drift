@@ -75,7 +75,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   }
   for (let q = 0; q < h.length; q++) if (wt[q]) h[q] += (acc[q] / wt[q] - h[q]) * Math.min(1, wt[q]);
   // Nothing sticks up through a bridge: the survey is too coarse to know a small stream runs lower than the road.
-  for (const r of bridges) {
+  for (const r of bridges) if (!r.board) {
     const pts = along(r.line, 2), L = pts.length ? pts[pts.length - 1][4] || 1 : 1, D = r.deck!, reach = r.half + 1 + step * 0.7;
     for (const [x, z, , , s] of pts) {
       const k = (s / L) * (D.length - 1), q = Math.min(D.length - 2, Math.floor(k)), end = Math.min(s, L - s), top = D[q] + (D[q + 1] - D[q]) * (k - q) - 0.12 - Math.min(1.3, end * 0.22);
@@ -217,7 +217,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     });
   }
   const bars: number[] = [];
-  const { deck, decks } = spans(country, bridges, (x, z) => land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars);
+  const { deck, decks } = spans(country, bridges, (x, z) => land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))));
 
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
   const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), yards: b.yards?.map((r) => r.map((v, i) => v - (i % 2 ? oz : ox))), cx: b.cx - ox, cz: b.cz - oz }));
@@ -346,7 +346,7 @@ function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: n
     if (gate && (w.kind !== "city" || top[i] - foot[i][1] < 5)) continue;
     block(ax, az, bx, bz, w.thick / 2, gate ? Math.max(foot[i - 1][1], foot[i][1]) + 4.2 : Math.min(foot[i - 1][0], foot[i][0]) - 0.6, top[i - 1], top[i]);
     if (!gate) bars.push(ax, az, bx, bz, w.thick / 2, Math.min(top[i - 1], top[i]));
-    if (w.kind === "city") for (const t of [0.1, 0.6]) { const x = ax + (bx - ax) * t, z = az + (bz - az) * t, y = top[i - 1] + (top[i] - top[i - 1]) * t; block(x, z, x + (bx - ax) * 0.3, z + (bz - az) * 0.3, w.thick / 2, y - 0.3, y + 1.1, y + 1.1); }
+    if (w.kind === "city" && !w.plain) for (const t of [0.1, 0.6]) { const x = ax + (bx - ax) * t, z = az + (bz - az) * t, y = top[i - 1] + (top[i] - top[i - 1]) * t; block(x, z, x + (bx - ax) * 0.3, z + (bz - az) * 0.3, w.thick / 2, y - 0.3, y + 1.1, y + 1.1); }
   }
 }
 
@@ -459,14 +459,36 @@ function tower(m: Build, r: Road, land: (x: number, z: number) => number, mine: 
   void dark;
   for (const s of [-1, 1]) { const p = at(-R, s * (R - T / 2), 0), q = at(R, s * (R - T / 2), 0); bars.push(p[0], p[2], q[0], q[2], T / 2, H); for (const e of [-1, 1]) { const a = at(e * (R - T / 2), s * door, 0), b = at(e * (R - T / 2), s * R, 0); bars.push(a[0] + (b[0] - a[0]) * 0.05, a[2] + (b[2] - a[2]) * 0.05, b[0], b[2], 0.12, H); } }
 }
+/** Planks laid a hand above the ground, bridging what is narrow, and wide enough for the benches that stand along them. */
+function boards(m: Build, pts: ReturnType<typeof along>, half: number, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, decks: Deck[], benches: Float64Array[]): void {
+  const n = pts.length, g = pts.map((p) => land(p[0], p[1])), W = 4, over = (v: number[], f: (...a: number[]) => number) => v.map((_, i) => f(...v.slice(Math.max(0, i - W), i + W + 1)));
+  let y = over(over(g, Math.max), Math.min);
+  for (let k = 0; k < 2; k++) y = y.map((v, i) => (y[Math.max(0, i - 1)] + 2 * v + y[Math.min(n - 1, i + 1)]) / 4);
+  y = y.map((v, i) => Math.max(v + 0.3, g[i] + 0.2));
+  const side = [1, -1].map((s) => { const w = pts.map((p) => { let far = half + 0.15; for (const l of benches) for (let i = 2; i < l.length; i += 2) { const d = toSegment(p[0], p[1], l, i); if (d > 7) continue; const c = (((l[i] + l[i - 2]) / 2 - p[0]) * -p[3] + ((l[i + 1] + l[i - 1]) / 2 - p[1]) * p[2]) * s; if (c > 0) far = Math.max(far, d + 0.9); } return far; }); return w.map((v, i) => (w[Math.max(0, i - 1)] + v + w[Math.min(n - 1, i + 1)]) / 3); });
+  const P = (i: number, t: number, o: number, h: number): [number, number, number] => { const a = pts[i - 1], b = pts[i], e = (k: 0 | 1 | 2 | 3) => a[k] + (b[k] - a[k]) * t; return [e(0) - e(3) * o, y[i - 1] + (y[i] - y[i - 1]) * t + h, e(1) + e(2) * o]; };
+  const at = (i: number, t: number, s: 0 | 1) => (side[s][i - 1] + (side[s][i] - side[s][i - 1]) * t) * (s ? -1 : 1);
+  const quad = (A: [number, number, number], B: [number, number, number], C: [number, number, number], D: [number, number, number], nn: readonly [number, number, number], k: number) => { const v = [A, B, C, D].map((t) => m.v(t[0], t[1], t[2], nn, 2, 0.3 * k, 0.262 * k, 0.215 * k)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
+  const p: number[] = [], ys: number[] = [];
+  for (let i = 0; i < n; i++) { const c = (side[0][i] - side[1][i]) / 2; p.push(pts[i][0] - pts[i][3] * c, pts[i][1] + pts[i][2] * c, (side[0][i] + side[1][i]) / 2); ys.push(y[i]); }
+  if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys });
+  for (let i = 1; i < n; i++) {
+    const a = pts[i - 1], b = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (!mine((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
+    const N = Math.max(1, Math.round(d / 0.42));
+    for (let k = 0; k < N; k++) { const t = k / N, u = (k + 1) / N, tone = 0.86 + ((Math.sin((i * 31 + k) * 12.9898) * 43758.5453) % 1) * 0.14; quad(P(i, t, at(i, t, 0), 0), P(i, u, at(i, u, 0), 0), P(i, u, at(i, u, 1), 0), P(i, t, at(i, t, 1), 0), UP, tone); }
+    for (const s of [0, 1] as const) { const o = s ? -1 : 1, q = [P(i, 0, at(i, 0, s), -0.75), P(i, 1, at(i, 1, s), -0.75), P(i, 1, at(i, 1, s), 0), P(i, 0, at(i, 0, s), 0)]; if (s) q.reverse(); quad(q[0], q[1], q[2], q[3], [-a[3] * o, 0, a[2] * o], 0.6); }
+  }
+}
 const PATHWAY = /^(footway|path|steps|cycleway|track|bridleway)$/;
 /** Bridges run straight from one bank to the other, high enough over any street below. */
-function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[]): { deck: Sheet | null; decks: Deck[] } {
+function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[], benches: Float64Array[]): { deck: Sheet | null; decks: Deck[] } {
   const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
     const pts = along(r.line, r.kind === "rampart" ? 2 : 4), n = pts.length;
     if (n < 2) continue;
     if (r.kind === "watch") { tower(m, r, land, mine, bars); decks.push({ p: [r.line[0], r.line[1], r.half - 0.8, r.line[2], r.line[3], r.half - 0.8], y: [...r.deck!] }); continue; }
+    if (r.board) { boards(m, along(r.line, 2.5), r.half, land, mine, decks, benches); continue; }
     const L = pts[n - 1][4] || 1, D = r.deck!, y = pts.map((q) => { const k = Math.max(0, Math.min(D.length - 1.0001, (q[4] / L) * (D.length - 1))), i = Math.floor(k); return D[i] + (D[i + 1] - D[i]) * (k - i); });
     const foot = PATHWAY.test(r.kind) && r.half < 2.6, h = r.half + (foot ? 0.15 : 0.6), p: number[] = [], ys: number[] = [];
     for (let i = 0; i < n; i++) p.push(pts[i][0], pts[i][1], h), ys.push(y[i]);
@@ -524,8 +546,16 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
       }
     }
   }
-  // Towers, with openings where the roads go through.
   type V = [number, number, number];
+  // Long benches, as they stand in rows before Old Faithful.
+  for (const l of benches) { const q = along(l, 3); for (let i = 1; i < q.length; i++) {
+    const a = q[i - 1], b = q[i]; if (!mine((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
+    const lift = decks.some((d) => { for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((a[0] - ax) * dx + (a[1] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(a[0] - ax - dx * t, a[1] - az - dz * t) < d.p[k * 3 + 2]) return true; } return false; }) ? 0.3 : 0;
+    const y = [a, b].map((p) => land(p[0], p[1]) + lift + 0.46), P = (p: typeof a, o: number, h: number): V => [p[0] - p[3] * o, h, p[1] + p[2] * o], face = (v: V[], n: V, k: number) => { const t = v.map((c) => m.v(c[0], c[1], c[2], n, 2, 0.34 * k, 0.27 * k, 0.2 * k)); m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]); };
+    face([P(a, 0.2, y[0]), P(b, 0.2, y[1]), P(b, -0.2, y[1]), P(a, -0.2, y[0])], [0, 1, 0], 1);
+    for (const o of [1, -1]) { const v = [P(a, 0.2 * o, y[0] - 0.09), P(b, 0.2 * o, y[1] - 0.09), P(b, 0.2 * o, y[1]), P(a, 0.2 * o, y[0])]; if (o < 0) v.reverse(); face(v, [-a[3] * o, 0, a[2] * o], 0.7); const f = [P(a, 0.03 * o, y[0] - 0.46), [a[0] - a[3] * 0.03 * o + a[2] * 0.12, y[0] - 0.46, a[1] + a[2] * 0.03 * o + a[3] * 0.12] as V, [a[0] - a[3] * 0.03 * o + a[2] * 0.12, y[0] - 0.05, a[1] + a[2] * 0.03 * o + a[3] * 0.12] as V, P(a, 0.03 * o, y[0] - 0.05)]; if (o < 0) f.reverse(); face(f, [-a[3] * o, 0, a[2] * o], 0.6); }
+  } }
+  // Towers, with openings where the roads go through.
   const box = (o: V, ax: V, ay: V, az: V, rgb: V) => { // middle, and three half sides
     for (const [n, u, v] of [[ax, ay, az], [ay, az, ax], [az, ax, ay]] as const) for (const s of [1, -1]) {
       const l = Math.hypot(...n), k = [1, 1, -1, -1].map((a, i) => { const b = [1, -1, -1, 1][i] * s; return m.v(o[0] + n[0] * s + u[0] * a + v[0] * b, o[1] + n[1] * s + u[1] * a + v[1] * b, o[2] + n[2] * s + u[2] * a + v[2] * b, [(n[0] * s) / l, (n[1] * s) / l, (n[2] * s) / l], 2, ...rgb); });
