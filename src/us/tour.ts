@@ -29,17 +29,28 @@ export function tour(list: Sight[], lat: number, lon: number): Tour | null {
 }
 
 const told = new Map<string, string>();
-/** Two sentences about a sight, from Wikipedia. Falls back on the short note. */
-export async function story(s: Sight): Promise<string> {
+/** The sight in front of a visitor: close by, or a little further off and straight ahead. The better known wins over the slightly nearer. `heading` in radians. */
+export function facing(list: Sight[], lat: number, lon: number, heading: number): Sight | null {
+  let best: Sight | null = null, least = 1;
+  list.forEach((s, i) => {
+    const d = gap({ lat, lon }, s); if (d > 260) return;
+    const turn = Math.abs(Math.atan2(Math.sin(Math.atan2((s.lon - lon) * Math.cos((lat * Math.PI) / 180), s.lat - lat) - heading), Math.cos(Math.atan2((s.lon - lon) * Math.cos((lat * Math.PI) / 180), s.lat - lat) - heading)));
+    const v = d / (d < 45 ? 130 : turn < 0.45 ? 260 : turn < 1 ? 110 : 60) + Math.min(i, 30) * 0.008;
+    if (v < least) { least = v; best = s; }
+  });
+  return best;
+}
+/** A few sentences about a sight, from Wikipedia. Falls back on the short note. */
+export async function story(s: Sight, long = false): Promise<string> {
   if (!s.page) return s.note;
-  const had = told.get(s.page); if (had) return had;
+  const key = `${long ? 4 : 2}${s.page}`, most = long ? 620 : 340, had = told.get(key); if (had) return had;
   try {
-    const q = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", prop: "extracts", exintro: "1", explaintext: "1", exsentences: "2", redirects: "1", titles: s.page });
+    const q = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", prop: "extracts", exintro: "1", explaintext: "1", exsentences: long ? "4" : "2", redirects: "1", titles: s.page });
     const j = await (await fetch(`https://en.wikipedia.org/w/api.php?${q}`, { signal: AbortSignal.timeout(6000) })).json() as { query?: { pages?: { extract?: string }[] } };
     // Pronunciations and names in other scripts read badly on a small card.
     let t = (j.query?.pages?.[0]?.extract ?? "").replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)/g, "").replace(/\s+/g, " ").replace(/ ([,.])/g, "$1").trim();
-    if (t.length > 340) { const k = t.lastIndexOf(". ", 340); t = k > 80 ? t.slice(0, k + 1) : `${t.slice(0, 330).replace(/\s\S*$/, "")}…`; }
+    if (t.length > most) { const k = t.lastIndexOf(". ", most); t = k > 80 ? t.slice(0, k + 1) : `${t.slice(0, most - 10).replace(/\s\S*$/, "")}…`; }
     if (t.length < 30) return s.note;
-    told.set(s.page, (t += " (Wikipedia)")); return t;
+    told.set(key, (t += " (Wikipedia)")); return t;
   } catch { return s.note; }
 }

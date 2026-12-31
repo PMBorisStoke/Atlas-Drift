@@ -178,7 +178,7 @@ export class Country implements Ground {
     };
     const ground = skin.soil(p.cover, p.tint, p.size, bedded(this.lat, this.lon));
     s.free.push(ground.free);
-    mesh(p.soil, ground.mat); mesh(p.road, skin.road); mesh(p.deck, skin.deck); mesh(p.art, skin.deck); mesh(p.paint, skin.paint, 1);
+    mesh(p.soil, ground.mat); mesh(p.road, skin.road); mesh(p.deck, skin.deck); mesh(p.art, skin.deck); mesh(p.stones, skin.deck); mesh(p.paint, skin.paint, 1);
     s.houses = new Buildings();
     s.houses.addTile(p.parts);
     s.free.push(() => { s.houses!.free(); s.next?.free(); s.next = undefined; });

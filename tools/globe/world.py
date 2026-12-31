@@ -13,6 +13,10 @@ Capernaum|Israel|Ruined fishing town on the Sea of Galilee
 Mount of Beatitudes|Israel|Hill of the Sermon on the Mount
 Masada|Israel|Desert fortress above the Dead Sea
 Qasr el Yahud|West Bank|Baptism site on the Jordan
+Petra Treasury|Jordan|Al-Khazneh, cut into the rock at the end of the Siq
+Petra Monastery|Jordan|Ad Deir, the largest front of Petra, high above the city
+Tower of David|Jerusalem|Citadel beside Jaffa Gate
+Saint Catherine's Monastery|Sinai|Monastery at the foot of Mount Sinai, 6th century
 Great Pyramid of Giza|Egypt|Pyramid of Khufu
 Great Sphinx of Giza|Egypt|Limestone statue beside the pyramids
 Karnak Temple Complex|Luxor|Temples of ancient Thebes
@@ -69,7 +73,8 @@ towns.sort(key=lambda t: -t[4])
 # What to ask for where the plain name finds something else.
 ASK = {"Basilica of the Annunciation": "כנסיית הבשורה, נצרת", "Qasr el Yahud": "Al-Maghtas, Jordan", "Great Sphinx of Giza": "أبو الهول, الجيزة", "Versailles Palace": "Château de Versailles, Versailles, France",
        "Pompei Scavi": "Parco Archeologico di Pompei", "Duomo di Firenze": "Cattedrale di Santa Maria del Fiore", "Colosseum": "Colosseo, Piazza del Colosseo"}
-FIXED = {"Western Wall": ("IL", 31.7768, 35.23431), "Pompei Scavi": ("IT", 40.7497, 14.4869),
+FIXED = {"Petra Treasury": ("JO", 30.322082, 35.451564), "Petra Monastery": ("JO", 30.33818, 35.430917), "Tower of David": ("IL", 31.7761, 35.2281), "Saint Catherine's Monastery": ("EG", 28.55594, 33.97595),
+         "Western Wall": ("IL", 31.7768, 35.23431), "Pompei Scavi": ("IT", 40.7497, 14.4869),
          "Trevi Fountain": ("IT", 41.90106, 12.48325), "Alhambra": ("ES", 37.1772, -3.5895), "Neuschwanstein Castle": ("DE", 47.55756, 10.74921), "Fushimi Inari Shrine": ("JP", 34.96716, 135.77424), "Great Wall at Mutianyu": ("CN", 40.43451, 116.5632)}  # not found by the search; the Western Wall is seen from its square
 only = set(sys.argv[3].split(";")) if len(sys.argv) > 3 else None
 out = []

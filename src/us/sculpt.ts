@@ -1,11 +1,12 @@
 import { ARCHES } from "./arches";
 import type { House } from "./place";
 import { SHELLS } from "./made";
+import { tomb } from "./petra";
 
 /** Landmarks are mapped piece by piece: columns, drums, domes, spires. Each is drawn as the solid it is described as. */
 type P2 = [number, number];
-type V = [number, number, number];
-interface Sink { v(x: number, y: number, z: number, n: readonly [number, number, number], a: number, b: number, c: number, d: number): number; idx: number[] }
+export type V = [number, number, number];
+export interface Sink { v(x: number, y: number, z: number, n: readonly [number, number, number], a: number, b: number, c: number, d: number): number; idx: number[] }
 
 const LOOK: [RegExp, string][] = [[/marble|limestone|plaster|stucco/, "e9e4d8"], [/sandstone/, "cbb692"], [/stone|granite/, "d9d2c3"], [/concrete|cement/, "c2bdb1"], [/brick/, "9a5d4a"], [/copper/, "86a594"], [/gold/, "d3ad45"], [/glass/, "8ea7b4"], [/metal|steel|iron|alumin|zinc/, "8f979b"], [/slate|tar|asphalt|bitumen/, "74777a"], [/wood|timber/, "97765a"], [/tile|terracotta/, "b26a4c"]];
 const NAMES: Record<string, string> = { white: "f2f0ea", black: "26282b", grey: "8f9193", gray: "8f9193", red: "a33b32", green: "4f7a5c", blue: "4a6f96", brown: "7a5a44", beige: "d9cdb2", yellow: "d8bd6a", silver: "b7bcc0", gold: "d3ad45", tan: "cdb896" };
@@ -15,7 +16,7 @@ const PURE: Record<string, string> = { "0000ff": "4a76a8", ff0000: "ab3b2f", "00
 const FOOT: Record<string, { up: number; rgb: string }> = { "43ed5830-761a-4860-b518-99de8d83c613": { up: 0.46, rgb: "d9d3c6" } };
 const calm = (h: string): string => { if (PURE[h]) return PURE[h]; const v = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)), hi = Math.max(...v), lo = Math.min(...v), k = hi - lo > 200 ? 0.5 : hi - lo > 150 ? 0.25 : 0, l = v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; return v.map((c) => Math.round(c + (l * 0.6 + 60 - c) * k).toString(16).padStart(2, "0")).join(""); };
 export const paintOf = (c: unknown, m: unknown): string => { const s = String(c ?? "").toLowerCase(); if (/^#[0-9a-f]{6}$/.test(s)) return calm(s.slice(1)); if (NAMES[s]) return NAMES[s]; const t = String(m ?? ""); return t ? LOOK.find(([k]) => k.test(t))?.[1] ?? "" : ""; };
-const linear = (h: string): V => [0, 2, 4].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92) as V;
+export const linear = (h: string): V => [0, 2, 4].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2 * 0.92) as V;
 
 /** Triangles of a simple outline, by cutting off ears. */
 function ears(p: P2[]): number[] {
@@ -124,7 +125,7 @@ function sculptBase(m: Sink, b: House, ring: P2[], low: number, h: number): void
 }
 
 /** A beam between two points. */
-function beam(m: Sink, a: V, b: V, w: number, c: V, w1 = w): void {
+export function beam(m: Sink, a: V, b: V, w: number, c: V, w1 = w): void {
   const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d) || 1, u = d.map((v) => v / l), side: V = Math.abs(u[1]) > 0.95 ? [1, 0, 0] : [u[2] / Math.hypot(u[0], u[2]), 0, -u[0] / Math.hypot(u[0], u[2])], up: V = [u[1] * side[2] - u[2] * side[1], u[2] * side[0] - u[0] * side[2], u[0] * side[1] - u[1] * side[0]];
   for (const [p, q, s] of [[side, up, 1], [side, up, -1], [up, side, 1], [up, side, -1]] as [V, V, number][]) {
     const at = (o: V, k: number, h: number): V => [0, 1, 2].map((i) => o[i] + (p[i] * s * h + q[i] * k * h) / 2) as V, n = p.map((v) => v * s) as V, v = [at(a, -1, w), at(a, 1, w), at(b, 1, w1), at(b, -1, w1)].map((o) => m.v(o[0], o[1], o[2], n, 2, c[0], c[1], c[2]));
@@ -133,14 +134,14 @@ function beam(m: Sink, a: V, b: V, w: number, c: V, w1 = w): void {
   }
 }
 /** A round body turned from a profile of radius and height. */
-function turned(m: Sink, x: number, y: number, z: number, list: [number, number][], c: V, n = 24): void {
+export function turned(m: Sink, x: number, y: number, z: number, list: [number, number][], c: V, n = 24): void {
   for (let k = 0; k + 1 < list.length; k++) {
     const [r0, y0] = list[k], [r1, y1] = list[k + 1], l = Math.hypot(r1 - r0, y1 - y0) || 1, ny = (r0 - r1) / l, nr = (y1 - y0) / l;
     for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, b = ((i + 1) / n) * Math.PI * 2, p = (t: number, r: number, h: number) => m.v(x + Math.cos(t) * r, y + h, z + Math.sin(t) * r, [Math.cos(t) * nr, ny, Math.sin(t) * nr], 2, c[0], c[1], c[2]), v = [p(a, r0, y0), p(b, r0, y0), p(b, r1, y1), p(a, r1, y1)]; m.idx.push(v[0], v[2], v[1], v[0], v[3], v[2]); }
   }
 }
 /** A flat shape with a pointed or level head on an upright wall. `at` gives the place of a point so far along and so high. */
-function pane(m: Sink, at: (u: number, y: number) => V, n: V, u0: number, u1: number, y0: number, y1: number, c: V, arch = 0): void {
+export function pane(m: Sink, at: (u: number, y: number) => V, n: V, u0: number, u1: number, y0: number, y1: number, c: V, arch = 0): void {
   const mid = (u0 + u1) / 2, q: [number, number][] = [[u0, y0], [u1, y0], [u1, y1]];
   if (arch) for (let i = 1; i < 6; i++) { const t = (i / 6) * Math.PI; q.push([mid + Math.cos(t) * (u1 - u0) / 2, y1 + Math.sin(t) * arch]); }
   q.push([u0, y1]);
@@ -155,6 +156,7 @@ const onion = (r: number, y: number, h: number): [number, number][] => ([[0.8, 0
 const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
 const FORMS: Record<string, Form> = {
+  tomb(m, b, _ring, low) { tomb(m, b, low); },
   /** A natural arch, or a boulder on its pillar, in beds of sandstone. */
   stone(m, b) {
     const A = ARCHES.find((q) => q.id === b.id)!, a = (A.turn * Math.PI) / 180, ux = Math.sin(a), uz = -Math.cos(a), vx = Math.sin(a - Math.PI / 2), vz = -Math.cos(a - Math.PI / 2), base = linear(A.rgb).map((k) => k * 1.25) as V;

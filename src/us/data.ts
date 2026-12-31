@@ -275,7 +275,7 @@ export async function ground(z: number, x: number, y: number): Promise<Float32Ar
   const k = `${z}/${x}/${y}`;
   let p = bare.get(k);
   if (!p) {
-    bare.set(k, p = surveyed(z, x, y).then((ok) => ok ? best(z, x, y) : level(z, x, y, Math.round(75 / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256)))).then((h) => summit(h, z, x, y)));
+    bare.set(k, p = surveyed(z, x, y).then((ok) => ok ? best(z, x, y) : level(z, x, y, Math.round(75 / ((EARTH * Math.cos((lat * Math.PI) / 180)) / n / 256)))).then((h) => opened(summit(h, z, x, y), z, x, y)));
     p.catch(() => bare.delete(k));
     if (bare.size > 40) bare.delete(bare.keys().next().value!);
   }

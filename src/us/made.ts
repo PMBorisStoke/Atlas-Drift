@@ -1,5 +1,6 @@
 import type { Tags } from "./data";
 import { ARCHES } from "./arches";
+import { TOMBS } from "./petra";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
  *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
@@ -36,7 +37,16 @@ function welcome(): Piece3[] {
   const b = (x: number, w: number, d: number, min: number, top: number, rgb: string, n = 4): Piece3 => ({ x, z: 0, w, d, turn: 0, min, top, rgb, n });
   return [b(-2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(0, 4.6, 0.42, 2.1, 2.7, "e8c23c"), b(0, 6, 0.42, 2.7, 3.3, "f2efe6"), b(0, 7.2, 0.42, 3.3, 3.9, "f2efe6"), b(0, 7.8, 0.44, 3.9, 4.6, "c5352c"), b(0, 7.2, 0.42, 4.6, 5.2, "f2efe6"), b(0, 6, 0.42, 5.2, 5.8, "f2efe6"), b(0, 4.6, 0.42, 5.8, 6.3, "e8c23c"), b(0, 1.5, 0.4, 6.3, 7.6, "d23a2e", 8)];
 }
+/** The citadel by Jaffa Gate: Herod's great tower on the north-east corner, about 22 by 17 m and 20 m high, and the minaret of 1655 at the south-west. The minaret's height is set by eye. */
+function citadel(): Piece3[] {
+  const rgb = "c8b890", out: Piece3[] = [{ x: 28, z: -31, w: 22, d: 17, turn: 25, min: 0, top: 20, rgb }], c = Math.cos(25 * rad), s = Math.sin(25 * rad), put = (u: number, v: number) => out.push({ x: 28 + u * c - v * s, z: -31 + u * s + v * c, w: 1.2, d: 1.2, turn: 25, min: 20, top: 21.3, rgb });
+  for (let u = -10.4; u < 10.5; u += 2.6) { put(u, -7.9); put(u, 7.9); } for (let v = -5.2; v < 6; v += 2.6) { put(-10.4, v); put(10.4, v); }
+  const b = (w: number, min: number, top: number, n = 10, roof?: string, rise?: number): Piece3 => ({ x: -37, z: 42, w, d: w, turn: 0, min, top, rgb: "d2c6a6", n, roof, rise });
+  return [...out, b(6, 0, 13, 4), b(4, 13, 23.5), b(5.6, 23.5, 24, 12), b(5.8, 24, 25, 12), b(2.8, 25, 29), b(3, 29, 31, 12, "dome", 1.7), b(0.3, 31, 32.4, 6)];
+}
 export const MADE: Made[] = [
+  { id: "citadel", lat: 31.7761, lon: 35.2281, name: "Tower of David", pieces: citadel() },
+  ...TOMBS.map((t): Made => ({ id: t.id, lat: t.lat, lon: t.lon, name: t.name, form: ["tomb", t.h, t.wide, t.turn], rgb: t.rgb, clear: 30, instead: t.instead })),
   ...ARCHES.map((a): Made => ({ id: a.id, lat: a.lat, lon: a.lon, name: a.name, form: ["stone", 40, a.post ? 20 : 12, a.turn], rgb: a.rgb, clear: 34 })),
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
@@ -73,6 +83,7 @@ export function outline(p: Piece3): [number, number][] {
 const FALLEN: [number, number, number, number][] = [
   [40.7505, 14.4885, 900, 3.2], [40.806, 14.3478, 170, 6], [41.7545, 12.29, 800, 2.6], [41.8923, 12.4853, 190, 2.4], [41.8888, 12.4872, 240, 3], [-13.1635, -72.5452, 380, 2.6], [25.719, 32.6585, 420, 5],
   [31.3156, 35.3537, 380, 2], [37.94, 27.3412, 900, 1.6], [38.4822, 22.501, 260, 1.2], [37.638, 21.6302, 300, 1.2], [32.8808, 35.5752, 90, 1.4], [32.4995, 35.503, 600, 2.5], [32.5, 34.8915, 500, 1.6], [35.2979, 25.1631, 110, 2.4],
+  [31.7765, 35.23429, 22, 1.4], [31.7756, 35.2346, 39, 2.4], [31.77512, 35.2349, 22, 2], [31.77535, 35.23645, 88, 1.8], [31.7757, 35.23715, 62, 1.8], // the dig below the Temple Mount: Umayyad palaces, Robinson's Arch, Ophel
 ];
 export const fallen = (lat: number, lon: number): number => { for (const [a, b, r, h] of FALLEN) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return h; return 0; };
 /** Colour of walls and roofs in places built to one scheme. */
@@ -83,10 +94,13 @@ const SCHEME: [number, number, number, Tags][] = [
   [35.7143, 139.7966, 120, { facade_color: "#a63c2c", roof_color: "#6a6d70" }],
   // Fushimi Inari: vermilion halls under brown bark roofs.
   [34.96715, 135.7731, 82, { facade_color: "#b8432c", roof_color: "#6b5a4b" }], [34.96656, 135.7756, 22, { facade_color: "#b8432c", roof_color: "#6b5a4b" }],
+  // Saint Catherine's Monastery: granite and plaster in the colours of the mountain.
+  [28.5559, 33.9754, 135, { facade_color: "#b89a78", facade_material: "stone", roof_color: "#a8937a" }],
 ];
 export const scheme = (lat: number, lon: number): Tags | null => { for (const [a, b, r, t] of SCHEME) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return t; return null; };
 /** What the walls of well known buildings are made of, where the map does not say or gives a sign painter's colour: first part of the map's id, colour, material, roof, height, roof form. */
 const DRESS: Record<string, [string, string, string?, number?, string?]> = {
+  "cb5cf5aa": ["cdbf9f", "stone"], // the Western Wall
   // Las Vegas Strip, south to north.
   "ba814064": ["cfc3a8", "stone", "8b8f90"], "6c17fcff": ["7d8387", "", "7d8387", 27], "95b888cd": ["ded7c9", "stone", "a9a498", 5.6], "cd6738be": ["8f8b84", "concrete", "7f7c76", 8], "ccbb8f18": ["b8924a", "glass"], "439611b0": ["b8924a", "glass"], "44cd2acc": ["e6e2da", "stucco"], "54bd64fb": ["e6e2da", "stucco"], "2a242127": ["1f6b50", "glass"], "ac1f7907": ["1f6b50", "glass"],
   "a37eefff": ["7f98a3", "glass"], "d7b83b1d": ["7f98a3", "glass"], "63a30aeb": ["7f98a3", "glass"], "77697833": ["7f98a3", "glass"], "4a3072ad": ["7f98a3", "glass"], "116e5f4e": ["6e7f86", "glass"], "27c2e870": ["6e7f86", "glass"], "701f0e84": ["6e7f86", "glass"],
@@ -99,6 +113,7 @@ const DRESS: Record<string, [string, string, string?, number?, string?]> = {
 /** The platform around the Dome of the Rock: open arcades stand at the head of its stairs, and small domed shrines about it. Elsewhere in the country a building called a dome is one too. */
 export function mount(t: Tags, area: number, [lat, lon]: [number, number]): void {
   const name = String(t["@name"] ?? ""), on = lat > 31.7756 && lat < 31.7812 && lon > 35.2343 && lon < 35.2372;
+  if (String(t.id).startsWith("e4af1405")) { Object.assign(t, { height: 11, facade_color: "#c8b890", facade_material: "stone", class: "castle", battlements: 1 }); return; }
   if (t.height && Number(t.height) !== 6 || t.num_floors && !on) return;
   if (on && /ممر|Arkade|قناطر/.test(name)) { t.form = "arcade"; t.height = 6.4; }
   else if (/^(قبة|כיפת)/.test(name) && area < 130) { t.form = "shrine"; t.height = Math.min(11, 4 + Math.sqrt(area)); }
