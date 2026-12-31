@@ -1,3 +1,5 @@
+import { cladOf } from "./clad";
+import { dressWalls } from "./walls";
 import { pool } from "./basin";
 import { gates } from "./torii";
 import { gear } from "./gear";
@@ -275,6 +277,8 @@ export async function piece(px: number, py: number): Promise<Piece> {
       continue;
     }
     sculpt(art, b, r, low);
+    const dressing = b.tags.form ? undefined : cladOf(b.id, b.own);
+    if (dressing) dressWalls(art, b, r, low, dressing, (p, q) => [p, q].every(([x, z]) => { const u = x + ox, v = z + oz; return u < -1 || v < -1 || u > P.size + 1 || v > P.size + 1; }));
     const own = ancientStops(b, r, low);
     if (own) bars.push(...own);
     else if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb|triumph|front)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });

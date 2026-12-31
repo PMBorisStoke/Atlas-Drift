@@ -1,7 +1,7 @@
 import type { Tags } from "./data";
 import { ARCHES } from "./arches";
 import { TOMBS } from "./petra";
-import { FRONTS } from "./fronts";
+import { FRONTS } from "./frontlist";
 import { castor, faustina, phocas, pompeii, saturn } from "./rome";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
@@ -23,11 +23,6 @@ function henge(): Piece3[] {
   return out;
 }
 /** Christ the Redeemer: 30 m tall on an 8 m pedestal, arms 28 m from hand to hand, facing east over the bay. */
-const christ = (): Piece3[] => {
-  const rgb = "d9d6cb", b = (x: number, z: number, w: number, d: number, min: number, top: number, n = 4, roof?: string, c = rgb): Piece3 => ({ x, z, w, d, turn: 84, min, top, rgb: c, n, roof });
-  return [b(0, 0, 9, 9, 0, 8, 4, undefined, "5d5a55"), b(0, 0, 7.6, 6.6, 8, 14, 8), b(0, 0, 6.8, 5.8, 14, 21, 8), b(0, 0, 6.6, 5.2, 21, 27.5, 8), b(0, 0, 7.6, 4.4, 27.5, 33.4, 8),
-    b(0, 0, 28, 2.1, 30.6, 32.6), b(0, 0, 18, 2.8, 28.6, 32.8), b(0, 0, 11, 3.4, 26.5, 33), b(0, 0, 1.9, 1.9, 33.4, 34.4, 8), b(0, 0, 3, 3.3, 34.3, 38, 10, "dome")];
-};
 /** New York New York's Statue of Liberty: 46 m from the street to the torch. */
 function liberty(): Piece3[] {
   const g = "7fa898", t = "cdbb98", b = (x: number, z: number, w: number, d: number, min: number, top: number, n = 4, rgb = g, roof?: string): Piece3 => ({ x, z, w, d, turn: 0, min, top, rgb, n, roof });
@@ -69,7 +64,7 @@ export const MADE: Made[] = [
   // Fountains Abbey: the tower Abbot Huby built at the end of the north transept, about 1500.
   { id: "huby", lat: 54.110203, lon: -1.581224, name: "Huby's Tower", pieces: [{ x: 0, z: 0, w: 11, d: 11, turn: -10, min: 0, top: 48, rgb: "a9a091" }, ...[8, 19, 29, 38].flatMap((y) => [0, 90, 180, 270].map((a) => ({ x: Math.sin((a + 10) * rad) * 5.2, z: Math.cos((a + 10) * rad) * 5.2, w: 2.6, d: 0.8, turn: -10 + a, min: y, top: y + 6, rgb: "2a2622" })))] },
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
-  { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
+  { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", form: ["front", 38, 9, 277.7], rgb: "cfcabb", clear: 44 },
   { id: "manger", lat: 31.70452, lon: 35.2069, name: "", clear: 16 }, // the open square before the Church of the Nativity
   ...[27.17335, 27.17365, 27.17395, 27.1742].map((lat, i): Made => ({ id: `charbagh${i}`, lat, lon: 78.04215, name: "", clear: 17 })), // the long pool before the Taj Mahal; its cypresses are planted from the map
   { id: "marienbruecke", lat: 47.55508, lon: 10.74937, name: "", clear: 26 }, // the open view from the bridge to Neuschwanstein
