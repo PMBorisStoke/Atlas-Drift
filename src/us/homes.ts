@@ -210,7 +210,7 @@ function measure(s: Points, ring: P2[], area: number, land: (x: number, z: numbe
 
 /** Height of a neighbour that is not there. Zero would do on dry land, but Jericho, Death Valley and half of Holland lie below the sea. */
 const NONE = -9999;
-export function homes(list: House[], roads: Road[], land: (x: number, z: number) => number, cover: (x: number, z: number) => number, seen: boolean, lat: number, lon: number, shops: Spot[], laser: Points | null = null): Part[] {
+export function homes(list: House[], roads: Road[], land: (x: number, z: number) => number, cover: (x: number, z: number) => number, seen: boolean, lat: number, lon: number, shops: Spot[], laser: Points | null = null, aged: ((x: number, z: number) => [old: number, mid: number]) | null = null): Part[] {
   const style = regionOf(lat, lon), W = style.ways, out: Part[] = [], west = !W && lon < -102, sw = style.roofShape === "flat";
   // Level roofs on houses are the rule around Santa Fe and Taos, common in Tucson and the rest of New Mexico, and rare in Phoenix and Las Vegas.
   const level = lat > 35.3 && lat < 36.9 && lon > -106.6 && lon < -105 ? 0.88 : lon > -109.05 ? 0.38 : lat < 32.6 ? 0.42 : 0.07;
@@ -266,6 +266,7 @@ export function homes(list: House[], roads: Road[], land: (x: number, z: number)
       id: b.id, g: 0, name: b.name || undefined, rc: hex(b.tags.roof_color) || b.roof || undefined, wc: wc || undefined, mat: mat || undefined, c: W && /mosque|religious|shrine|temple|synagogue|monastery|ruins|castle|fort|monument|tomb|cathedral|basilica|chapel/.test(kind) && !/wall|kotel|הכותל|muralla|mura /i.test(b.name) ? "shrine" : W && /wall|kotel|הכותל/i.test(b.name) ? "wall" : home ? "house" : busy ? "retail" : kind === "" ? (h > 11 || b.area > 700 ? "commercial" : "") : kind === "outbuilding" ? "shed" : kind, n: b.floors || undefined, rm: String(b.tags.roof_material ?? "") || undefined,
     };
     if (party && b.area <= 520 && !b.part) base.row = 1;
+    if (aged && !W) { const [old, mid] = aged(b.cx, b.cz), k = h1(61); base.age = k < old ? 0 : k < old + mid ? 1 : 2; }
     if (W) {
       const grand = CIVIC.test(kind) || /church|chapel|cathedral|mosque|temple|synagogue|shrine|castle|ruins|palace|fort|monastery/.test(kind);
       const tint = (v: string) => { const k = 0.94 + h1(31) * 0.12; return [0, 2, 4].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(v.slice(i, i + 2), 16) * k))).toString(16).padStart(2, "0")).join(""); };

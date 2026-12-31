@@ -4,6 +4,7 @@ import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
+import { ages } from "./ages";
 import { align, gridded, survey, surveyed } from "./survey";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
@@ -236,9 +237,10 @@ export async function piece(px: number, py: number): Promise<Piece> {
   if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
+  const top = (Math.atan(Math.sinh(Math.PI * (1 - (2 * py) / 2 ** (Z + 2)))) * 180) / Math.PI, age = country === "US" ? ages(top, lon).then((f) => f && ((x: number, z: number) => f(top - z / 111320, lon + (x - size / 2) / (111320 * Math.cos((top * Math.PI) / 180))))) : null;
   // The laser survey comes later, once the visitor is near; the same houses are then built anew.
-  const fresh = () => shops.map((s) => ({ ...s })), first = shops.map((s) => ({ ...s })), parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, first);
-  if (surveyed(country)) { again.set(`${px}/${py}`, async () => { const rings = mine.filter((b) => b.area > 14).map((b) => b.ring), p = await (country === "US" ? survey(Z + 2, px, py, size, rings) : gridded(country, Z + 2, px, py, size, rings)); if (!p) return null; align(p, rings, size); const s = fresh(); return { parts: homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, s, p), shops: s.filter((q) => q.kind === "wall") }; }); for (const k of again.keys()) { if (again.size <= 20) break; again.delete(k); } }
+  const fresh = () => shops.map((s) => ({ ...s })), first = shops.map((s) => ({ ...s })), aged = await age, parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, first, null, aged);
+  if (surveyed(country)) { again.set(`${px}/${py}`, async () => { const rings = mine.filter((b) => b.area > 14).map((b) => b.ring), p = await (country === "US" ? survey(Z + 2, px, py, size, rings) : gridded(country, Z + 2, px, py, size, rings)); if (!p) return null; align(p, rings, size); const s = fresh(); return { parts: homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, s, p, aged), shops: s.filter((q) => q.kind === "wall") }; }); for (const k of again.keys()) { if (again.size <= 20) break; again.delete(k); } }
   const trees = plant(P, ox, oz, size, land, edgeAt, mine, P.lat, lon);
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);

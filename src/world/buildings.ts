@@ -10,7 +10,7 @@ import { CHAMBERSBURG } from "./chambersburg";
 import { signMesh } from "./signs";
 import { retailFloors, shopFasciaY, shopSignBand, shopSignLines, shopSignWidth } from "./shopsign";
 import { regionOf } from "../us/region";
-import { draw, mannerOf, mixOf, oldShare, type Stuff } from "../us/manners";
+import { draw, mannerOf, mixOf, oldShare, TERRACES, type Stuff } from "../us/manners";
 import { panels } from "../us/lands";
 
 /** One roofed volume from tools/buildings.py. Complex buildings are several of these with one id. */
@@ -24,6 +24,7 @@ export interface Part {
   /** roof material, window pattern, storefront, and part base height above ground */   rm?: string; win?: string; sf?: number; mh?: number;
   /** Garage wall index, garage centre and front-door centre along that wall, in metres. */ gw?: number; ga?: number; da?: number; gx?: number; gz?: number; /** Width of the paving up to the garage, and the wall with the front door (-1 none), both seen in the survey. */ gs?: number; dw?: number;
   /** Measured roof planes instead of `t`, `a`, `ax` and `m`: a, b, c of y = a·x + b·z + c, one after the other. */ pl?: number[];
+  /** Built before 1940 (0), by 1979 (1) or since (2): the shares are the census tract's, which house is chance. */ age?: number;
   /** Built against a neighbour. */ row?: number; /** The wall's colour and material are a guess, not mapped. */ gm?: number;
   /** Explicit flat roof tag, kept so inferred suburban houses are not flattened. */ rf?: number;
   /** Storefront bay centres, flat `[x, z, …]` in metres, on the wall facing the lot or street. */ sb?: number[];
@@ -388,7 +389,7 @@ function style(s: Solid): Look {
     winW: big ? 1.3 : LOOK === "clapboard" || wood ? 1.08 : 0.92, winH: big ? 1.8 : LOOK === "clapboard" || wood ? 1.78 : 1.62,
     shop: finish(Mat.Plain, pick(SHOPS, h(11))), awning: (GETTYSBURG ? h(12) < 0.35 : (kind === "shop" || s.town || !!s.part.shop) && h(12) < 0.62) ? finish(Mat.Plain, pick(["#23402f", "#5b1f22", "#1f2f4a", "#8a7a5a"], h(13))) : undefined,
   };
-  if (region && !region.ways && kind === "house") plain.old = h(42) < oldShare(SITE.lat, SITE.lon, region.id);
+  if (region && !region.ways && kind === "house") plain.old = s.part.age !== undefined ? s.part.age === 0 : h(42) < oldShare(SITE.lat, SITE.lon, region.id);
   if (s.part.dw != null && kind === "house" && plain.old) plain.garage = finish(Mat.Plain, pick(["#efece4", "#e9e2d2", "#d9cdb6"], h(17)));
   if (s.part.dw != null && kind === "house" && !plain.old) {
     plain.garage = finish(Mat.Plain, pick(["#efece4", "#e9e2d2", "#efece4", "#d9cdb6", "#c9b99c", "#7a5c44"], h(17)));
@@ -413,8 +414,9 @@ function local(s: Solid, look: Look, kind: ReturnType<typeof archetype>, h: (k: 
   const rise = s.part.e - (s.part.g ?? s.part.y), m = mannerOf(SITE.lat, SITE.lon), home = kind === "house";
   if (kind === "fuel" || rise > 27 || TOWER[s.part.win ?? ""] || tagged.includes("glass")) return;
   const row = !!s.part.row, own = m && kind !== "church" && kind !== "warehouse" && s.area < 1500;
-  if (!own && home) return;
-  const mix = own ? home && !row ? m.homes : !row && kind === "block" || s.area > 420 ? m.blocks ?? m.rows : m.rows : mixOf(kind, SITE.lon < -102);
+  if (!own && home && !(row && look.old && SITE.lon > -91.5 && SITE.lat > 36.5)) return;
+  const terrace = !own && home && row && look.old && SITE.lon > -91.5 && SITE.lat > 36.5;
+  const mix = terrace ? TERRACES : own ? home && !row ? m.homes : !row && kind === "block" || s.area > 420 ? m.blocks ?? m.rows : m.rows : mixOf(kind, SITE.lon < -102);
   let brick = look.wall.mat === Mat.Brick || look.wall.mat === Mat.PaintedBrick;
   if (s.part.gm || !tagged && !coloured) {
     const d = draw(mix, h(31), h(32)), [mat, cols] = STUFF[d.stuff];
@@ -423,6 +425,7 @@ function local(s: Solid, look: Look, kind: ReturnType<typeof archetype>, h: (k: 
     look.lintel = brick || d.stuff === "stone" ? pick(["stone", "arch", "hood"] as const, h(8)) : d.stuff === "wood" ? "wood" : "none";
     look.lintelFinish = brick ? finish(Mat.Concrete, "#b9b0a0") : look.trim;
   }
+  if (terrace) look.cornice = s.part.t === "flat" && h(36) < 0.85 ? 0.5 : 0;
   if (!own) return;
   const modern = s.part.dw != null && !look.old;
   if (m.trim && !modern) { look.trim = finish(Mat.Plain, pick(m.trim, h(34))); if (!brick) look.lintelFinish = look.trim; }

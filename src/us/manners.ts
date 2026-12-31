@@ -93,6 +93,8 @@ const PLACES: [lat: number, lon: number, km: number, m: Manner][] = [
 /** Shops, offices and halls anywhere else in the country. East of the plains they are mostly brick, in the west mostly rendered. */
 const EAST: Mix = [["brick", 60, [...RED, "#a57c5c", "#b09070"]], ["stucco", 16, SAND], ["concrete", 12, ["#b5afa3", "#a8a398", "#c2bcae"]], ["wood", 12]], WEST: Mix = [["stucco", 62, [...SAND, ...PALE]], ["brick", 16, [...RED, "#a57c5c"]], ["concrete", 16, ["#b9b3a7", "#c6bfb0", "#aaa59a"]], ["wood", 6]];
 const SHEDS: Mix = [["metal", 46, ["#b9bbb6", "#a4a9a8", "#c9c4b4", "#8f9a9c"]], ["concrete", 36, ["#b5afa3", "#c6c0b2", "#a8a398"]], ["brick", 18, RED]];
+/** Old houses built wall to wall in the towns of the North-east. */
+export const TERRACES: Mix = [["brick", 62, RED], ["painted", 14, PALE], ["wood", 24]];
 const CHURCHES: Mix = [["brick", 56, RED], ["stone", 18, GREY], ["wood", 26, WHITE]];
 /** Share of houses from before the Second World War in the rest of the country, roughly as the census has it. */
 const OLD: Record<string, number> = { northeast: 0.36, midwest: 0.32, plains: 0.3, chicago: 0.3, norcal: 0.18, pnw: 0.22, socal: 0.12, mountain: 0.16, southwest: 0.14, southeast: 0.12, texas: 0.07, florida: 0.05, desert: 0.03 };
