@@ -4,4 +4,5 @@ import type { Plan } from "./hall";
 export interface Door { id: string; name: string; note: string; lat: number; lon: number; reach: number; load: () => Promise<Plan> }
 export const DOORS: Door[] = [
   { id: "pantheon", name: "Inside the Pantheon", note: "The great dome and its open eye", lat: 41.89893, lon: 12.476805, reach: 17, load: async () => (await import("./pantheon")).PANTHEON },
+  { id: "peter", name: "Inside St. Peter's", note: "The nave, the Pietà, Bernini's canopy and the great dome", lat: 41.90218, lon: 12.45505, reach: 26, load: async () => (await import("./peter")).PETER },
 ];

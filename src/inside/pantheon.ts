@@ -86,7 +86,7 @@ function build(b: Build): void {
     }
     b.dim = 1;
   }
-  const y = SPRING + R * Math.sin(top * rad); b.sheet(48, 1, (u, v) => at(u * 360, EYE - 0.02, y + v * 1.4), "6d6a52", Look.Bronze, [27, 1]); b.sheet(48, 1, (u, v) => at(u * 360, EYE * v, y + 1.4), "ffffff", Look.Sky);
+  const y = SPRING + R * Math.sin(top * rad); b.sheet(48, 1, (u, v) => at(u * 360, EYE - 0.02, y + v * 1.4), "6d6a52", Look.Bronze, [27, 1]); b.sheet(48, 1, (u, v) => at(u * 360, EYE * v, y + 1.4), "000000", Look.Sky);
   // The high altar and a rope before it.
   b.box(-1.7, 0, 21.5, 1.7, 1.15, 22.6, PALE, Look.Marble, true); b.box(-0.35, 1.15, 22, 0.35, 2.4, 22.3, "b98a3a", Look.Gold); b.box(-3.4, 0, 20.4, 3.4, 0.16, 26, PALE, Look.Marble);
   for (const s of [-1, 1]) for (const z of [9, 11.2, 13.4]) { b.box(s * 3.2 - 1.9, 0.42, z, s * 3.2 + 1.9, 0.5, z + 0.42, "5a3d26"); b.box(s * 3.2 - 1.9, 0.5, z + 0.36, s * 3.2 + 1.9, 0.95, z + 0.42, "5a3d26"); }

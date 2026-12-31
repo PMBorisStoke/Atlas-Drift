@@ -5,14 +5,14 @@ import type { SkyState } from "../render/sun";
 
 export type V = [number, number, number];
 /** Surfaces: plaster, veined marble, a floor with its own pattern, gilding, cut stone, bronze, something that shines, the open sky, mosaic. */
-export const enum Look { Plain, Marble, Floor, Gold, Stone, Bronze, Glow, Sky, Mosaic, Brick }
+export const enum Look { Plain, Marble, Floor, Gold, Stone, Bronze, Glow, Sky, Mosaic, Brick, Coffer, Flute, Script }
 export interface Stop { name: string; note: string; at: [number, number]; to: [number, number]; pitch: number; y?: number }
 export interface Plan {
   id: string; name: string; about: string; lat: number; lon: number; /** degrees clockwise that the building's own north is turned from true north */ turn: number;
   /** where a visitor comes out again, looking back */ out: { lat: number; lon: number; heading: number };
   /** just inside the door, in the building's own metres: east, south */ start: { x: number; z: number; to: [number, number] }; exit: { x: number; z: number; r: number };
   /** round openings to the sky: middle, radius, the way they face */ open: { at: V; r: number; face: V }[];
-  lamps: [number, number, number, number][]; /** light that has bounced about, by day and by night */ glow: [number, number]; floor: string;
+  lamps: [number, number, number, number][]; /** light that has bounced about, by day and by night */ glow: [number, number]; floor: string; /** lettering around the walls, up to three lines */ words?: string[];
   stops: Stop[]; build(b: Build): void;
 }
 
@@ -21,7 +21,7 @@ attribute vec3 tint; attribute vec2 look; attribute vec2 at; varying vec3 vP,vN,
 void main(){ vP=position; vN=normal; vT=tint; vL=look; vA=at; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`;
 const FRAG = (floor: string) => /* glsl */ `
 precision highp float;
-uniform vec4 uOpen[8]; uniform vec3 uFace[8]; uniform int uOpens,uLamps; uniform vec4 uLamp[16]; uniform vec3 uSky,uSun,uSunC,uWarm,uTop; uniform float uGlow; 
+uniform vec4 uOpen[8]; uniform vec3 uFace[8]; uniform int uOpens,uLamps; uniform vec4 uLamp[16]; uniform vec3 uSky,uSun,uSunC,uWarm,uTop; uniform float uGlow; uniform sampler2D uText;
 varying vec3 vP,vN,vT; varying vec2 vL,vA;
 float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float h3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
@@ -34,7 +34,7 @@ vec3 floorOf(vec2 m,float px,vec3 c){ ${floor} }
 void main(){
   vec3 n=normalize(vN), v=cameraPosition-vP; float far=length(v); v/=max(far,.01); if(dot(n,v)<0.) n=-n;
   int L=int(vL.x+.5); vec3 c=vT; float shine=.0;
-  if(L==7){ gl_FragColor=vec4(uTop,1.); 
+  if(L==7){ gl_FragColor=vec4(vT.r<.5?uTop:mix(uTop,vec3(dot(uTop,vec3(.3,.59,.11))*1.25),.8)*1.15,1.); 
     #include <colorspace_fragment>
     return; }
   float px=max(length(dFdx(vA)),length(dFdy(vA)))*.7+.001;
@@ -46,6 +46,10 @@ void main(){
   else if(L==5){ c*=.8+.35*vn(vP*4.); shine=.7; }
   else if(L==8){ vec2 q=floor(vA*18.); c*=mix(.9+.35*h2(q),1.,smoothstep(.02,.08,px)); shine=.7*step(.5,h2(q+3.))+.2; }
   else if(L==9){ vec2 q=vA/vec2(.45,.06); q.x+=.5*mod(floor(q.y),2.); c*=.8+.35*mix(h2(floor(q)),.5,smoothstep(.01,.06,px)); }
+  else if(L==10){ float o=smoothstep(.12,.9,px); vec2 q=abs(fract(vA/2.3)-.5)*2.; float s=max(q.x,q.y),z=length(q); vec3 g=vec3(.62,.42,.15); float w=max(px*1.4,.03); vec3 k=mix(g,c*.72,smoothstep(.3-w,.3+w,z)); k=mix(k,g*1.1,smoothstep(.6-w,.6+w,s)); k=mix(k,c*.98,smoothstep(.76-w,.76+w,s)); c=mix(k,mix(c,g,.3)*.9,o); shine=.25; }
+  else if(L==11){ float q=abs(fract(vA.x/.42)-.5)*2.; c*=mix(1.02-.3*smoothstep(.75,.35,q),.88,smoothstep(.06,.25,px)); }
+  else if(L==12){ c*=.85+.3*vn(vP*2.); vec2 q; float row=-1.; if(vP.y>40.){ row=0.; q=vec2(vA.x/130.,(vP.y-48.4)/2.6); } else if(vP.x>24.&&abs(vP.z)>11.){ q.y=(vP.y-27.7)/2.2; if(vP.z<0.){ row=1.; q.x=(vP.x-24.)/91.3; } else { row=2.; q.x=(115.3-vP.x)/91.3; } }
+    float t=row<0.?0.:texture2D(uText,vec2(q.x,1.-(row+1.-clamp(q.y,.02,.98))/3.)).r; c=mix(c,vec3(.03,.03,.035),t); shine=.4*(1.-t); }
   vec3 light=vec3(0.), r=reflect(-v,n);
   for(int i=0;i<uOpens;i++){ vec3 d=uOpen[i].xyz-vP; float R=uOpen[i].w,q=dot(d,d); vec3 l=d/sqrt(q); float f=max(dot(uFace[i],-l),0.)*max(dot(n,l)*.9+.1,0.)*R*R/(q+R*R);
     light+=uSky*f*2.6; light+=uSky*shine*f*.0; float hit=pow(max(dot(r,l),0.),60.); light+=uSky*shine*hit*max(dot(uFace[i],-l),0.)*R*.12;
@@ -108,9 +112,29 @@ export class Build {
     this.turned(x, z, [[r * 0.86, y1 - k], [r * 1.02, y1 - k * 0.92], [r * 0.95, y1 - k * 0.6], [r * 1.14, y1 - k * 0.55], [r * 1.02, y1 - k * 0.28], [r * 1.42, y1 - k * 0.12]], cap, Look.Plain, 12); this.box(x - r * 1.2, y1 - k * 0.12, z - r * 1.2, x + r * 1.2, y1, z + r * 1.2, cap);
     if (solid) this.post(x, z, r * 1.3);
   }
-  statue(x: number, z: number, y: number, h: number, col = "e9e2d4", look: Look = Look.Marble): void { this.turned(x, z, [[h * 0.2, y], [h * 0.17, y + h * 0.3], [h * 0.21, y + h * 0.62], [h * 0.19, y + h * 0.76], [h * 0.06, y + h * 0.82], [h * 0.085, y + h * 0.9], [h * 0.07, y + h * 0.97], [0, y + h]], col, look, 10); }
+  /** Something round and lumpy: middle, half sizes, tilt in the plane across `f`. */
+  lump(c: V, a: number, h: number, w: number, f: [number, number], col: string, look: Look = Look.Marble, tilt = 0, nod = 0): void {
+    const ct = Math.cos(tilt), st = Math.sin(tilt), cn = Math.cos(nod), sn = Math.sin(nod);
+    this.sheet(10, 6, (i, j) => { const t = i * 6.2832, e = (j - 0.5) * Math.PI, X0 = Math.cos(e) * Math.cos(t) * a, Y0 = Math.sin(e) * h, Z0 = Math.cos(e) * Math.sin(t) * w, X = X0 * ct - Y0 * st, Y1 = X0 * st + Y0 * ct, Y = Y1 * cn - Z0 * sn, Z = Y1 * sn + Z0 * cn; return [c[0] - f[1] * X + f[0] * Z, c[1] + Y, c[2] + f[0] * X + f[1] * Z]; }, col, look);
+  }
+  /** A standing figure in long robes, facing `f` (the middle of the building if not said). */
+  statue(x: number, z: number, y: number, h: number, col = "e9e2d4", look: Look = Look.Marble, f?: [number, number]): void {
+    const k = Math.hypot(x, z) || 1, d = f ?? [-x / k, -z / k], odd = Math.sin(x * 3.1 + z * 1.7) > 0 ? 1 : -1, rows: [number, number, number][] = [[0, 0.17, 0.13], [0.06, 0.16, 0.125], [0.3, 0.13, 0.1], [0.48, 0.135, 0.1], [0.58, 0.12, 0.09], [0.72, 0.155, 0.095], [0.8, 0.13, 0.08], [0.835, 0.05, 0.05], [0.87, 0.04, 0.045]];
+    this.sheet(20, rows.length - 1, (u, v) => { const g = v * (rows.length - 1), i = Math.min(rows.length - 2, Math.floor(g)), t = g - i, A = rows[i], B = rows[i + 1], a = u * 6.2832, fold = 1 + (0.09 * Math.sin(a * 7 + v * 4) + 0.05 * Math.sin(a * 4 - v * 7)) * Math.max(0, 1 - v * 1.15), X = Math.cos(a) * (A[1] + (B[1] - A[1]) * t) * h * fold + odd * 0.02 * h * Math.sin(v * 3), Z = Math.sin(a) * (A[2] + (B[2] - A[2]) * t) * h * fold; return [x - d[1] * X + d[0] * Z, y + (A[0] + (B[0] - A[0]) * t) * h, z + d[0] * X + d[1] * Z]; }, col, look, [h, h]);
+    const P = (a: number, b: number, c: number): V => [x - d[1] * a * h + d[0] * c * h, y + b * h, z + d[0] * a * h + d[1] * c * h]; this.lump(P(0, 0.925, 0.012), 0.052 * h, 0.075 * h, 0.062 * h, d, col, look);
+    this.lump(P(odd * 0.165, 0.66, 0.02), 0.042 * h, 0.13 * h, 0.05 * h, d, col, look, odd * 0.12); this.lump(P(odd * 0.13, 0.57, 0.12), 0.036 * h, 0.04 * h, 0.11 * h, d, col, look); // one arm bent before the chest, the other lifted
+    this.lump(P(-odd * 0.185, 0.72, 0.03), 0.04 * h, 0.1 * h, 0.045 * h, d, col, look, -odd * 0.7); this.lump(P(-odd * 0.255, 0.78, 0.08), 0.03 * h, 0.1 * h, 0.035 * h, d, col, look, -odd * 0.15);
+    this.sheet(8, 1, (u, v) => { const a = -0.17 + 0.3 * u, b = 0.74 - 0.42 * u; return P(odd * a, b + (v - 0.5) * (0.07 + 0.1 * u), 0.1 + 0.02 * Math.sin(v * 9 + u * 5)); }, col, look); // a fold of cloak across
+  }
   wall(x0: number, z0: number, x1: number, z1: number): void { this.walls.push(...this.spin(x0, z0), ...this.spin(x1, z1)); }
   post(x: number, z: number, r: number): void { this.posts.push(...this.spin(x, z), r); }
+}
+
+/** Three lines of capitals, each spread over the full width. */
+function letters(lines: string[]): THREE.Texture {
+  const c = document.createElement("canvas"), g = c.getContext("2d")!; c.width = 4096; c.height = 288; g.fillStyle = "#000"; g.fillRect(0, 0, 4096, 288); g.fillStyle = "#fff"; g.font = "600 78px Georgia, 'Times New Roman', serif"; g.textBaseline = "alphabetic";
+  lines.forEach((l, i) => { const w = [...l].reduce((s, ch) => s + g.measureText(ch).width, 0), gap = (4096 - w) / l.length; let x = gap / 2; for (const ch of l) { g.fillText(ch, x, i * 96 + 76); x += g.measureText(ch).width + gap; } });
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
 }
 
 /** The inside of one building. It keeps a visitor within its walls and is lit by the real sky through its openings. */
@@ -122,7 +146,7 @@ export class Hall {
     this.mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG(plan.floor), side: THREE.DoubleSide, uniforms: {
       uOpen: { value: pad(plan.open.map((o) => { const [x, z] = b.spin(o.at[0], o.at[2]); return new THREE.Vector4(x, o.at[1], z, o.r); }), 8, new THREE.Vector4()) }, uFace: { value: pad(plan.open.map((o) => { const [x, z] = b.spin(o.face[0], o.face[2]); return new THREE.Vector3(x, o.face[1], z).normalize(); }), 8, new THREE.Vector3(0, -1, 0)) },
       uLamp: { value: pad(plan.lamps.map((l) => { const [x, z] = b.spin(l[0], l[2]); return new THREE.Vector4(x, l[1], z, l[3]); }), 16, new THREE.Vector4()) }, uOpens: { value: plan.open.length }, uLamps: { value: plan.lamps.length },
-      uSky: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color() }, uWarm: { value: new THREE.Color() }, uTop: { value: new THREE.Color() }, uGlow: { value: 0.3 } } });
+      uSky: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color() }, uWarm: { value: new THREE.Color() }, uTop: { value: new THREE.Color() }, uGlow: { value: 0.3 }, uText: { value: plan.words ? letters(plan.words) : null } } });
   }
   async build(progress: (f: number) => void): Promise<void> {
     progress(0.2); await new Promise((r) => setTimeout(r, 0));
@@ -157,5 +181,5 @@ export class Hall {
   setDate(): void { /* the sky tells the hour */ }
   update(): void { /* nothing comes or goes */ }
   forget(): void { /* nothing to forget */ }
-  dispose(): void { this.mesh?.geometry.dispose(); this.mat.dispose(); }
+  dispose(): void { this.mesh?.geometry.dispose(); (this.mat.uniforms.uText.value as THREE.Texture | null)?.dispose(); this.mat.dispose(); }
 }

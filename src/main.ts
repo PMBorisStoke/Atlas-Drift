@@ -233,7 +233,7 @@ function describe(force = false): void {
         const all: [string, Pick[]][] = [];
         if (underfoot(lat, lon)) all.push(["Inside Carlsbad Cavern", STOPS.map(([name, n], i) => ({ id: `cave-${i}`, name, note: n, lat: MOUTH[0], lon: MOUTH[1] }))]);
         const inside = DOORS.filter((d) => Math.hypot(d.lat - lat, (d.lon - lon) * Math.cos((lat * Math.PI) / 180)) < 0.03);
-        if (inside.length) all.push(["Go inside", inside.map((d) => ({ id: `hall-${d.id}`, name: d.name.replace(/^Inside t/, "T"), note: d.note, lat: d.lat, lon: d.lon }))]);
+        if (inside.length) all.push(["Go inside", inside.map((d) => ({ id: `hall-${d.id}`, name: d.name.replace(/^Inside (.)/, (_, c: string) => c.toUpperCase()), note: d.note, lat: d.lat, lon: d.lon }))]);
         const t = groups.near && tour(groups.near as Sight[], lat, lon);
         if (t) all.push(["A walk near here", [t]]);
         if (o?.hikes.length) all.push([`Trails${o.park ? ` in ${o.park}` : ""}`, o.hikes]);
@@ -569,7 +569,7 @@ function toldHall(h: Hall): void {
   if (title === h.plan.name) return;
   title = h.plan.name; listed = "";
   document.title = `Atlas Drift · ${title}`; canvas.setAttribute("aria-label", `3D view: ${title}`);
-  menu.setTown(title.replace(/^Inside t/, "T"), h.plan.about, "");
+  menu.setTown(title.replace(/^Inside (.)/, (_, c: string) => c.toUpperCase()), h.plan.about, "");
   menu.setSights([["What to see inside", h.places()], ["Way out", [{ id: "hall-out", name: "Go outside", note: "Back to the street", lat: h.plan.out.lat, lon: h.plan.out.lon } as Pick]]], "", true);
 }
 function within(h: Hall, dt: number, move: ReturnType<Input["sample"]>, now: number): void {
@@ -579,7 +579,7 @@ function within(h: Hall, dt: number, move: ReturnType<Input["sample"]>, now: num
   whereAt = now;
   menu.setWhere(h.latLon(walker.x, walker.z)); menu.setHeading(walker.heading);
   const all = stops ?? [], d = all.map((p, i) => ({ i, d: Math.hypot(p.x - walker.x, p.z - walker.z) })).sort((a, b) => a.d - b.d)[0];
-  menu.setStreet(d && d.d < 9 ? all[d.i].name : "", title.replace(/^Inside t/, "T"));
+  menu.setStreet(d && d.d < 9 ? all[d.i].name : "", title.replace(/^Inside (.)/, (_, c: string) => c.toUpperCase()));
   if (d && d.d < 3.5 && heard !== d.i) { heard = d.i; menu.say(`${all[d.i].name}. ${all[d.i].note}`); }
   const e = h.spot(h.plan.exit.x, h.plan.exit.z);
   if (Math.hypot(e.x - walker.x, e.z - walker.z) < h.plan.exit.r) void leaveHall();
