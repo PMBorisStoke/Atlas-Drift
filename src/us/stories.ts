@@ -9,14 +9,14 @@ const KINDS: [key: string, title: string, label: string][] = [
   ["m", "Mysteries", "Mystery"], ["h", "Hidden history", "Hidden history"], ["d", "Disasters", "Disaster"], ["z", "The Zodiac case", "Unsolved case"], ["r", "Jack the Ripper", "Unsolved case"], ["g", "Ghost tour stops", "Ghost tour stop"],
 ];
 let all: Tale[] = [];
-/** Reads the stories, one to a line: kind, year, name, place, latitude, longitude, article, text and, where the nearest street will not do, where to stand: latitude, longitude, heading, pitch. */
+/** Reads the stories, one to a line: kind (with ~ after it where the spot is approximate), year, name, place, latitude, longitude, article, text and, where the nearest street will not do, where to stand: latitude, longitude, heading, pitch. */
 export const tellTales = (base: string): Promise<void> => (told ??= read(base));
 let told: Promise<void> | null = null;
 async function read(base: string): Promise<void> {
   try {
     const r = await fetch(`${base}data/stories.txt`); if (!r.ok) throw new Error(String(r.status));
     all = (await r.text()).split("\n").filter(Boolean).map((l) => {
-      const [kind, year, name, place, lat, lon, page, tale, view] = l.split("|"), at: [number, number] = [Number(lat), Number(lon)];
+      const [mark, year, name, place, lat, lon, page, text, view] = l.split("|"), kind = mark[0], tale = mark[1] ? `${text} The spot is approximate.` : text, at: [number, number] = [Number(lat), Number(lon)];
       return { kind, name, note: `${KINDS.find((k) => k[0] === kind)![2]}, ${kind === "g" ? "" : `${year}, `}${place}`, lat: at[0], lon: at[1], page, tale, aim: [...at, 2.4], view: view ? view.split(",").map(Number) as Stop["view"] : undefined };
     });
   } catch { told = null; /* the world does without them, until asked again */ }
