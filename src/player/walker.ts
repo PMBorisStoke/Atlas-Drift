@@ -41,11 +41,12 @@ export class Walker {
     this.z = p.z;
     this.heading = (headingDeg * Math.PI) / 180;
     this.pitch = (pitchDeg * Math.PI) / 180;
-    this.vx = this.vz = this.speed = this.yaw = this.tilt = 0;
+    this.vx = this.vz = this.speed = this.yaw = this.tilt = this.bob = this.dip = this.sink = this.lean = 0;
     this.y = this.world.heightAt(p.x, p.z, 1e6);
   }
 
   step(input: { x: number; y: number; run: boolean; yaw: number; pitch: number }, dt: number): void {
+    if (!(dt > 0)) return;
     // Look input is spread over a few frames, which hides uneven touch events.
     this.yaw += input.yaw;
     this.tilt += input.pitch;

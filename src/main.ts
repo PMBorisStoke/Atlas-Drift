@@ -398,7 +398,8 @@ function frame(now: number): void {
   requestAnimationFrame(frame);
   if (globe?.open) { globe.frame(now); last = now; return; }
   if (document.hidden || busy || probing) { last = now; return; }
-  const raw = (now - last) / 1000, dt = Math.min(raw, 0.05);
+  // After a long wait the first frame can carry a time from before it, and time must never run backwards.
+  const raw = Math.max(0, (now - last) / 1000), dt = Math.min(raw, 0.05);
   last = now;
   tick(dt, input.sample(dt), now);
   if (raw < 0.25) view.adapt(raw);
