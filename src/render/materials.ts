@@ -10,6 +10,8 @@ export const shared = {
   uFogDensity: { value: 0.0006 },
   /** 0 by day, 1 once the street lamps and windows are on. */
   uNight: { value: 0 },
+  /** The wind where the visitor is: metres a second towards the east and the south. */
+  uWind: { value: new THREE.Vector2(2.2, 0.8) },
   /** How well snow covers what faces up, 0 to 1. */
   uSnow: { value: 0 },
   /** Lamplight baked on a grid: r = strength, g/b = direction to the lamps. */

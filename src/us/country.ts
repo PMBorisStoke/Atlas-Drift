@@ -1,3 +1,4 @@
+import { Flags } from "./flags";
 import * as THREE from "three";
 import type { Ground } from "../player/walker";
 import type { Atmosphere } from "../render/sky";
@@ -57,12 +58,13 @@ export class Country implements Ground {
   private season: Season | null = null;
   private woodsDirty = false;
   private woodsAt = 0;
+  private flags = new Flags();
   private lampsAt = { x: 1e9, z: 1e9, n: 0 };
   lat = 0; lon = 0;
 
   constructor(private parent: THREE.Scene, private renderer: THREE.WebGLRenderer) {
     for (const w of this.workers) w.onmessage = (e) => { const { id, got, error } = e.data, c = this.calls.get(id); this.calls.delete(id); if (!c) return; if (error) c.no(new Error(error)); else c.ok(got as never); };
-    this.scene.add(this.trees.group, this.brush.group, this.signals.group);
+    this.scene.add(this.trees.group, this.brush.group, this.signals.group, this.flags.group);
     parent.add(this.scene);
   }
 
@@ -387,6 +389,7 @@ export class Country implements Ground {
     this.plant();
     this.trees.update(x, z); this.brush.update(x, z);
     this.signals.update(x, z);
+    this.flags.update(x, z, (a, b) => this.local(a, b), (a, b) => this.level(a, b), shared.uNight.value);
     this.lamps(x, z);
     this.swap();
   }
@@ -428,6 +431,16 @@ export class Country implements Ground {
     const f = (p.edge[k] * (1 - a) + p.edge[k + 1] * a) * (1 - b) + (p.edge[k + M + 1] * (1 - a) + p.edge[k + M + 2] * a) * b;
     return f > 0 && p.kerb[k] ? y + KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : y;
   }
+  /** The height underfoot for something that is not the visitor, or null where nothing is built yet. */
+  level(x: number, z: number, from = 1e6): number | null { if (!this.at(x, z)) return null; const keep = this.last, y = this.heightAt(x, z, from); this.last = keep; return y; }
+  /** Open paving away from cars and walls. */
+  paved(x: number, z: number): boolean {
+    const s = this.at(x, z), p = s?.p; if (!s || !p) return false;
+    const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k, u = Math.max(0, Math.min(M, Math.round((px / p.size) * M))), v = Math.max(0, Math.min(M, Math.round((pz / p.size) * M)));
+    return p.edge[v * (M + 1) + u] > 0.6 && this.under(x, z, -1e6) === "stone" && !s.houses?.over(px, pz);
+  }
+  /** Whether many buildings stand around. */
+  town(x: number, z: number): boolean { return (this.at(x, z)?.p?.parts.length ?? 0) > 40; }
   heightAt(x: number, z: number, from: number): number {
     const s = this.at(x, z);
     if (!s) return this.last;

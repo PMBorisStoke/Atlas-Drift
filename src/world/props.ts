@@ -1,6 +1,7 @@
 import * as THREE from "three";
-import { dressed, surfaceMaterial } from "../render/materials";
+import { surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder, type V3 } from "../render/mesh";
+import { banner } from "./flag";
 import { sign, signMesh } from "./signs";
 
 const IRON = finish(Mat.Plain, "#1c2321");
@@ -71,12 +72,8 @@ export class Props {
     this.glow = new THREE.Points(g, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), size: 3.4, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
     this.group.add(this.glow);
 
-    this.flag = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.55, 14, 4).translate(1.5, 0, 0), dressed(new THREE.MeshLambertMaterial({ map: stars(), emissiveMap: stars(), emissive: "#000", side: THREE.DoubleSide }), "flag", (s) => {
-      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
-        .replace("#include <begin_vertex>", `vec3 transformed=position; { float k=position.x/3.; transformed.z+=sin(position.x*3.2-uTime*4.2+position.y)*.2*k; transformed.y-=k*k*.35+sin(position.x*2.-uTime*3.)*.05*k; }`);
-    }));
+    this.flag = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.55, 14, 4).translate(1.5, 0, 0), banner());
     this.flag.position.set(fx + 0.05, fy + 16.2, fz);
-    this.flag.rotation.y = -0.6;
     this.flag.castShadow = true;
     this.group.add(this.flag);
   }
@@ -143,22 +140,3 @@ function bench(m: MeshBuilder, o: V3, a: number): void {
   }
 }
 
-function stars(): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = 380; c.height = 200;
-  const g = c.getContext("2d")!;
-  const h = 200 / 13;
-  for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? "#f4f1ea" : "#a8243a"; g.fillRect(0, i * h, 380, h + 1); }
-  g.fillStyle = "#2a3560"; g.fillRect(0, 0, 152, h * 7);
-  g.fillStyle = "#fff";
-  for (let r = 0; r < 9; r++) for (let k = 0; k < (r % 2 ? 5 : 6); k++) {
-    const x = (k + (r % 2 ? 1 : 0.5)) * 25.3, y = (r + 1) * 10.77;
-    g.beginPath();
-    for (let q = 0; q < 10; q++) { const a = (q * Math.PI) / 5 - Math.PI / 2, d = q % 2 ? 1.9 : 4.7; g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
-    g.fill();
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
-}

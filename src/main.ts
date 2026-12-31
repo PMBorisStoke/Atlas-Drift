@@ -1,3 +1,4 @@
+import { Pigeons } from "./world/pigeons";
 import "./style.css";
 import * as THREE from "three";
 import { GETTYSBURG as HOME } from "./destinations";
@@ -59,6 +60,9 @@ let driving = false, probing = false, busy = true, last = 0, clockAt = -1e9, whe
 const me = () => (driving ? { x: car.x, y: car.y, z: car.z, heading: car.heading } : { x: walker.x, y: walker.y, z: walker.z, heading: walker.heading });
 
 const sound = new Sound(); sound.on = settings.sound; walker.sway = car.sway = settings.sway;
+const pigeons = new Pigeons(); view.scene.add(pigeons.mesh);
+pigeons.onFlight = (near) => sound.flutter(1 / (1 + near / 6));
+const paving = { free: (x: number, z: number) => (country ? country.paved(x, z) : town!.under(x, z) === "stone"), height: (x: number, z: number) => (country ? country.level(x, z) ?? 0 : town!.heightAt(x, z, 1e6)) };
 let around = { water: 0, trees: 0.4, street: 0.3 }, listenAt = 0;
 walker.onStep = (hard, side) => sound.step(underfoot2(walker.x, walker.z, walker.y), hard, side);
 car.onKnock = (hard, what) => sound.knock(hard, what);
@@ -135,6 +139,7 @@ addEventListener("keydown", (e) => { if (e.code === "KeyF" && input.enabled && !
 
 /** Clears away the world on show, so that another can take its place. */
 function clear(): void {
+  pigeons.clear();
   country?.dispose(); country = null;
   boards?.dispose(); boards = null; falls?.dispose(); falls = null; groups = {}; listed = ""; walked = "";
   if (stage) { view.scene.remove(stage); stage.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); stage = null; }
@@ -146,6 +151,7 @@ const inHome = (lat: number, lon: number, inset = 0) => { const [w, s, e, n] = H
 interface Arrive { heading?: number; pitch?: number; drive?: boolean; exact?: boolean }
 /** Goes to any point in the country. */
 async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: number, what: string) => void = (f, w) => loadBar.set(w, f)): Promise<void> {
+  pigeons.clear();
   busy = true;
   surface();
   await Promise.all([cities(base), atlas()]);
@@ -209,7 +215,7 @@ function arrive(x: number, z: number, how: Arrive): void {
 /** The country's origin moved along with us. */
 function shift(dx: number, dz: number): void {
   if (falls) { falls.mesh.position.x += dx; falls.mesh.position.z += dz; }
-  walker.x += dx; walker.z += dz; car.shift(dx, dz);
+  walker.x += dx; walker.z += dz; car.shift(dx, dz); pigeons.shift(dx, dz);
   setOrigin(country!.lat, country!.lon); setZone(tzAt(country!.lat, country!.lon));
   nav.group.position.set(0, 0, 0);
 }
@@ -418,6 +424,7 @@ function tick(dt: number, move: ReturnType<Input["sample"]>, now: number): void 
   if (now - clockAt > 30000) refreshTime(now);
   if (country) country.update(q.x, q.z, { x: Math.sin(q.heading) * Math.min(750, v * 16), z: -Math.cos(q.heading) * Math.min(750, v * 16) }); else town!.update(q.x, q.z);
   const at = me(); // the origin may just have moved
+  pigeons.update(dt, { x: at.x, z: at.z, heading: at.heading, quick: Math.abs(v) }, paving, () => !view.weather || view.weather.rain < 2 ? !country || country.town(at.x, at.z) : false);
   nav.update(at.x, at.z, at.y, at.heading, driving, view.camera);
   if (now - whereAt > 250) {
     whereAt = now;
@@ -653,7 +660,7 @@ async function start(): Promise<void> {
       refreshTime(0); land().update(x, z); view.render(0); view.render(0);
     },
   } : undefined;
-  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasSound: sound, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
+  if (params.has("probe")) Object.assign(window, { atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: openMap, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
   await loadBar.finish();
   document.body.dataset.ready = "1"; document.body.dataset.detail = "1";

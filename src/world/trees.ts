@@ -286,10 +286,15 @@ export class Trees {
     const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season, mild)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4))).concat([0, 1, 2].map((v) => liveOak(73 + v * 6))).concat([0, 1, 2].map((v) => saguaro(72 + v))).concat([0, 1, 2].map((v) => joshua(81 + v * 5))).concat([0, 1, 2].map((v) => loblolly(95 + v * 7)));
     this.photograph(models, season, renderer);
     const mat = dressed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), "tree", (s) => {
-      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
+      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform vec2 uWind;")
         .replace("#include <begin_vertex>", `#include <begin_vertex>
           #ifdef USE_INSTANCING
-          { vec3 ip=instanceMatrix[3].xyz; transformed.xz+=sin(uTime*1.3+ip.x*.7+position.yx*7.)*.01*position.y*position.y; }
+          { // Gusts travel over the wood with the wind; the crown leans with them and the twigs flutter.
+            vec3 ip=instanceMatrix[3].xyz; float w=length(uWind),k=position.y*position.y; vec2 d=uWind/max(w,.1);
+            float gust=.5+.5*sin(uTime*.7-dot(ip.xz,d)*.045+.6*sin(uTime*.31+ip.z*.02));
+            float lean=w*w*.00022*(.35+gust)+w*.0011*gust*sin(uTime*(1.5+.2*fract(ip.x*.37))+ip.x*.7+ip.z*.4);
+            vec3 to=vec3(d.x,0.,d.y)*mat3(instanceMatrix); transformed.xz+=normalize(to.xz+1e-5)*lean*k;
+            transformed.xz+=sin(uTime*(1.3+w*.12)+ip.x*.7+position.yx*(7.+w*.6))*(.003+.0007*w)*(.5+gust)*k; }
           #endif`);
       // Both sides of a leaf or twig are lit alike, so crowns read as one soft mass.
       s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;");

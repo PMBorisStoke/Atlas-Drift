@@ -81,6 +81,7 @@ export class View {
     }
     this.sky.cover(w ? w.cloud : null, Math.max(shut, murk));
     this.fall.set(w);
+    { const a = (((w?.from ?? 290) + 180) * Math.PI) / 180, v = Math.min(20, (w?.wind ?? 8) / 3.6); shared.uWind.value.set(Math.sin(a) * v, -Math.cos(a) * v); }
     shared.uSnow.value = w ? smooth(0.3, 9, w.lying) : 0;
     this.sky.update(s, a, time);
     // Light from the open sky, mostly neutral once it has bounced off everything else.

@@ -57,6 +57,11 @@ export class Sound {
     else { this.hiss(t, 700 * r, 0.8, 0.2, 0.25 * k, p); this.hiss(t + 0.05, 1700 * r, 0.8, 0.18, 0.1 * k, p); }
     if (this.scene?.weather && this.scene.weather.rain > 0.3 && !this.scene.hall && !this.scene.cave && kind !== "water") this.hiss(t + 0.02, 2600 * r, 0.7, 0.09, 0.07 * k, p); // wet ground
   }
+  /** Many wings going up at once. */
+  flutter(near: number): void {
+    const c = this.ctx; if (!c || c.state !== "running" || !this.want) return;
+    for (let b = 0; b < 5; b++) { const from = c.currentTime + 0.05 + Math.random() * 0.25, beat = 0.085 + Math.random() * 0.03, pan = Math.random() * 1.2 - 0.6; for (let i = 0; i < 9; i++) this.hiss(from + i * beat, 700 + Math.random() * 900, 1.3, 0.05, 0.13 * near * (1 - i / 10), pan); }
+  }
   knock(hard: number, what: "land" | "bump" | "wall"): void {
     const c = this.ctx; if (!c || c.state !== "running" || !this.want) return;
     const t = c.currentTime + 0.005; this.tone(t, what === "wall" ? 150 : 88, 40, 0.2, 0.32 * hard, 0); this.hiss(t, what === "wall" ? 900 : 260, 0.8, 0.16, 0.65 * hard, 0); if (what === "land") this.hiss(t + 0.03, 1900, 1.2, 0.18, 0.13 * hard, 0, "bandpass");

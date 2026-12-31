@@ -222,10 +222,14 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const bars: number[] = [];
   const { deck, decks } = spans(country, bridges, (x, z) => land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))));
   // Lamps on a bridge stand on its deck, not in the river.
-  for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 1.6) lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); }
+  const dry = new Set<number>();
+  for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 1.6) { dry.add(i); lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); } }
 
   const stones = tombs(P, ox, oz, size, land, inSquare);
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
+  // What stands on a bridge that the map draws too narrow would end up in the river.
+  const texels = Math.round(Math.sqrt(cover.length / 4)), wet = (x: number, z: number) => cover[(Math.max(0, Math.min(texels - 1, Math.floor((z / size) * texels))) * texels + Math.max(0, Math.min(texels - 1, Math.floor((x / size) * texels)))) * 4 + 3] > 120;
+  for (let i = lamps.length - 3; i >= 0; i -= 3) if (!dry.has(i) && wet(lamps[i], lamps[i + 2])) lamps.splice(i, 3);
   const mine = P.houses.filter((b) => b.cx >= ox && b.cx < ox + size && b.cz >= oz && b.cz < oz + size).map((b): House => ({ ...b, ring: b.ring.map((v, i) => v - (i % 2 ? oz : ox)), yards: b.yards?.map((r) => r.map((v, i) => v - (i % 2 ? oz : ox))), cx: b.cx - ox, cz: b.cz - oz }));
   // A palace reaches far beyond this square; the ground under its ends comes from the survey.
   const ground0 = await ground(Z, tx, ty), wideLand = (x: number, z: number) => (x > -4 && z > -4 && x < size + 4 && z < size + 4 ? land(x, z) : bilinear(ground0, 256, ((x + ox) / P.size) * 256 - 0.5, ((z + oz) / P.size) * 256 - 0.5));
@@ -249,12 +253,13 @@ export async function piece(px: number, py: number): Promise<Piece> {
   if (P.gear.length) {
     const near = P.houses.filter((b) => b.min < 2 && b.cx > ox - 150 && b.cz > oz - 150 && b.cx < ox + size + 150 && b.cz < oz + size + 150).map((b) => { let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < b.ring.length; i += 2) { x0 = Math.min(x0, b.ring[i]); x1 = Math.max(x1, b.ring[i]); z0 = Math.min(z0, b.ring[i + 1]); z1 = Math.max(z1, b.ring[i + 1]); } return { r: b.ring, x0, z0, x1, z1 }; });
     const walks = paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing" && r.sub !== "sidewalk"), roads = all.filter((r) => r.rank > 0);
+    const over = (x: number, z: number) => { let h = -1e9; for (const d of decks) for (let i = 1; i < d.y.length; i++) { const ax = d.p[i * 3 - 3], az = d.p[i * 3 - 2], dx = d.p[i * 3] - ax, dz = d.p[i * 3 + 1] - az, q = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - ax - dx * q, z - az - dz * q) < d.p[i * 3 + 2]) h = Math.max(h, d.y[i - 1] + (d.y[i] - d.y[i - 1]) * q); } return h; };
     gear(art, P.gear.map((g) => ({ ...g, x: g.x - ox, z: g.z - oz })).filter((g) => inSquare(g.x, g.z)), {
       bars, country, lat: P.lat, lon: P.lon, edge: edgeAt,
-      free: (x, z) => inSquare(x, z) && !near.some((b) => x + ox > b.x0 && x + ox < b.x1 && z + oz > b.z0 && z + oz < b.z1 && within(b.r, x + ox, z + oz)),
+      free: (x, z) => inSquare(x, z) && (!wet(x, z) || over(x, z) > -1e8) && !near.some((b) => x + ox > b.x0 && x + ox < b.x1 && z + oz > b.z0 && z + oz < b.z1 && within(b.r, x + ox, z + oz)),
       top: (x, z) => {
         const y = land(x, z), f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))];
-        for (const d of decks) for (let i = 1; i < d.y.length; i++) { const ax = d.p[i * 3 - 3], az = d.p[i * 3 - 2], dx = d.p[i * 3] - ax, dz = d.p[i * 3 + 1] - az, q = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - ax - dx * q, z - az - dz * q) < d.p[i * 3 + 2]) { const h = d.y[i - 1] + (d.y[i] - d.y[i - 1]) * q; if (h > y && h < y + 1.5) return h; } }
+const h = over(x, z); if (h > y) return h;
         return y + (k && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0);
       },
       way: (x, z, street) => {
