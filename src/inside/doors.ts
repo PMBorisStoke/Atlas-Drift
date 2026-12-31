@@ -1,0 +1,7 @@
+import type { Plan } from "./hall";
+
+/** Buildings that can be entered, and how near to come: a tap on the name then goes in. The rest of each is fetched only when someone goes in. */
+export interface Door { id: string; name: string; note: string; lat: number; lon: number; reach: number; load: () => Promise<Plan> }
+export const DOORS: Door[] = [
+  { id: "pantheon", name: "Inside the Pantheon", note: "The great dome and its open eye", lat: 41.89893, lon: 12.476805, reach: 17, load: async () => (await import("./pantheon")).PANTHEON },
+];

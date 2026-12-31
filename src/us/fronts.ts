@@ -76,7 +76,12 @@ const FIORE: Draw = (f) => {
   f.block(-21.4, 21.4, 18, 18.8, 0, 0.8, s); f.flat(-19.4, 19.4, 18.8, 22.6, 0.05, g); f.row(13, -18.3, 18.3, (u) => { f.flat(u - 0.95, u + 0.95, 18.8, 21.4, 0.08, d, 0.9); f.statue(u, 18.9, 0.4, 2.8, s); }); f.block(-21.4, 21.4, 22.6, 23.4, 0, 0.8, s);
   f.rose(0, 34, 4, 0.05, s, "35465f", 12); for (const u of [-14.8, 14.8]) f.rose(u, 26.6, 2.4, 0.05, s, "35465f", 8); f.block(-21.4, 21.4, 30, 31.4, 0, 0.9, s); f.row(26, -20.6, 20.6, (u) => { if (Math.abs(u) > 10) f.block(u - 0.15, u + 0.15, 31.4, 32.8, 0.4, 0.7, s); }); f.flat(-7.8, 7.8, 40.4, 44.4, 0.05, g); f.row(9, -7, 7, (u) => f.flat(u - 0.6, u + 0.6, 40.8, 43.2, 0.08, d, 0.6)); f.block(-9.6, 9.6, 44.8, 46.2, 0, 0.9, s); void k;
 };
-const FORMS: Record<string, Draw> = { NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE };
+/** The Pantheon's doorway at the back of the porch: marble jambs, two bronze doors and a bronze grille over them. */
+const PANTHEON_DOOR: Draw = (f) => {
+  f.block(-5.6, 5.6, -1, 13.6, -4, 0, "b9ab92"); f.block(-3.7, -3, 0, 12.4, 0, 0.3, "ddd3c0"); f.block(3, 3.7, 0, 12.4, 0, 0.3, "ddd3c0"); f.block(-3.7, 3.7, 11.7, 12.6, 0, 0.45, "ddd3c0"); f.flat(-3, 3, 0, 11.7, 0.03, "3d3a2a"); f.block(-3, 3, 7.3, 7.8, 0, 0.2, "5a563c");
+  for (const s of [-1.5, 1.5]) for (const y of [0.4, 2.7, 5]) f.flat(s - 1.2, s + 1.2, y, y + 2, 0.07, "57543b"); f.row(9, -2.7, 2.7, (u) => f.block(u - 0.06, u + 0.06, 7.8, 11.7, 0.02, 0.12, "5a563c"));
+};
+const FORMS: Record<string, Draw> = { NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
 
 const TAJ_ID = "b8313fde-ded1-46f8-9ed6-50198107bfe2";
 const T = 27.17501, U = 78.04215, taj = (e: number, n: number): [number, number] => [T + n / 111320, U + e / (111320 * Math.cos((T * Math.PI) / 180))];
@@ -87,6 +92,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-taj-s", "TAJ_FACE", ...taj(-5.7, -26.9), 0, 42, 33, TAJ_ID], ["front-taj-n", "TAJ_FACE", ...taj(-6.1, 29.7), 180, 42, 33, TAJ_ID], ["front-taj-e", "TAJ_FACE", ...taj(21.9, 1.5), 270, 42, 33, TAJ_ID], ["front-taj-w", "TAJ_FACE", ...taj(-34.2, 1.4), 90, 42, 33, TAJ_ID],
   ["front-taj-se", "TAJ_CORNER", ...taj(18.9, -23.3), 315, 9, 30, TAJ_ID], ["front-taj-sw", "TAJ_CORNER", ...taj(-30.5, -23), 45, 9, 30, TAJ_ID], ["front-taj-nw", "TAJ_CORNER", ...taj(-30.8, 25.7), 135, 9, 30, TAJ_ID], ["front-taj-ne", "TAJ_CORNER", ...taj(18.3, 26.4), 225, 9, 30, TAJ_ID],
   ["front-taj-dome", "TAJ_DOME", ...taj(-7, 3), 0, 30, 73, TAJ_ID, ["82463d8b", "61b48c17"]],
+  ["front-pantheon", "PANTHEON_DOOR", 41.898846, 12.476811, 176.6, 11, 14, "822cd1fd-1a37-4301-a86e-74015683d1ee"],
   ["front-fiore", "FIORE", 43.773154, 11.255602, 90, 43, 50, "ba87e752-7c15-41b2-8bdd-8b12888617b9"],
 ];
 export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id)!; FORMS[w[1]](new Front(m, b.cx, low, b.cz, w[4])); }

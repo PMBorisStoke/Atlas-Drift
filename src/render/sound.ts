@@ -3,7 +3,7 @@ import type { Weather } from "./weather";
 
 /** What can be heard where the visitor stands, 0 to 1 each. */
 export interface Around { water: number; trees: number; street: number }
-interface Scene extends Around { weather: Weather | null; /** degrees above the horizon */ sun: number; speed: number; driving: boolean; cave: boolean }
+interface Scene extends Around { weather: Weather | null; /** degrees above the horizon */ sun: number; speed: number; driving: boolean; cave: boolean; /** under a great roof */ hall: boolean }
 
 /** Quiet sounds made on the spot from noise and a few tones, so that nothing has to be loaded. They follow the place, the hour and the weather; none is a recording. */
 export class Sound {
@@ -41,9 +41,9 @@ export class Sound {
   hear(s: Scene): void {
     this.scene = s;
     const c = this.ctx; if (!c || c.state !== "running" || !this.want) return;
-    const t = c.currentTime, w = s.weather, blow = clamp((w?.wind ?? 7) / 45, 0.05, 1), gust = 0.75 + 0.25 * Math.sin(t * 0.31) * Math.sin(t * 0.17 + 1), open = s.cave ? 0 : 1, hush = s.driving ? 0.55 : 1;
+    const t = c.currentTime, w = s.weather, blow = clamp((w?.wind ?? 7) / 45, 0.05, 1), gust = 0.75 + 0.25 * Math.sin(t * 0.31) * Math.sin(t * 0.17 + 1), open = s.cave || s.hall ? 0 : 1, hush = s.driving ? 0.55 : 1;
     const to = (k: string, v: number, hz?: number) => { const l = this.lines[k]; l.g.gain.setTargetAtTime(v, t, 0.6); if (hz) l.f.frequency.setTargetAtTime(hz, t, 0.8); };
-    to("wind", s.cave ? 0.05 : (0.05 + blow * 0.6 + (s.driving ? clamp(s.speed / 40, 0, 0.5) : 0)) * gust, s.cave ? 110 : 160 + blow * 420 + (s.driving ? s.speed * 9 : 0));
+    to("wind", s.cave || s.hall ? 0.05 : (0.05 + blow * 0.6 + (s.driving ? clamp(s.speed / 40, 0, 0.5) : 0)) * gust, s.cave || s.hall ? 110 : 160 + blow * 420 + (s.driving ? s.speed * 9 : 0));
     to("leaves", open * hush * s.trees * blow * 0.4 * gust);
     to("water", open * hush * s.water * 0.3 * (0.65 + 0.35 * Math.sin(t * 0.75)));
     to("rain", open * (w?.rain ? clamp(0.12 + w.rain * 0.07, 0, 0.5) : 0));
@@ -51,6 +51,7 @@ export class Sound {
     this.motor.frequency.setTargetAtTime(38 + (Math.abs(s.speed) % 11) * 3.4 + Math.abs(s.speed) * 0.9, t, 0.12); this.motorGain.gain.setTargetAtTime(s.driving ? 0.035 + Math.min(0.05, Math.abs(s.speed) * 0.003) : 0, t, 0.2);
     const warm = w?.celsius ?? 15, quiet = !w || (w.rain < 0.8 && !w.snow && w.wind < 38), r = Math.random;
     if (s.cave) { if (t > this.next.drip) { this.next.drip = t + 1.5 + r() * 6; const p = r() * 1.6 - 0.8, h = 900 + r() * 900; for (let k = 0; k < 4; k++) this.tone(t + k * 0.23, h, h * 1.5, 0.07, 0.05 / (1 + k * 1.6), p * (1 - k * 0.3)); } return; }
+    if (s.hall) return;
     if (t > this.next.bird && s.trees > 0.05 && s.sun > -5 && warm > -4 && quiet) {
       this.next.bird = t + (0.8 + r() * 6) / (0.35 + s.trees) * (s.sun < 14 ? 0.6 : 1.3) * (warm < 5 ? 2.5 : 1);
       const p = r() * 1.8 - 0.9, far = 0.008 + r() * r() * 0.035, h = 2300 + r() * 2300, n = 2 + Math.floor(r() * 5), kind = Math.floor(r() * 3), gap = 0.09 + r() * 0.12;
