@@ -30,6 +30,8 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-isaac", "ISAAC", 59.934081, 30.3061444, 143, 98, 101.5, "", ["f05164d7", "d0a02156", "3a44fd3e", "dfe5fd34"]],
   ["front-loc", "LOC", 38.8887, -77.0046, 90, 44, 59, "b5100adc"],
   ["front-sphinx", "SPHINX", 29.975281, 31.13758, 270, 20, 20.2, "", ["014ac039", "5d1c9834", "3d84187d", "14b8ead4"]],
+  ["front-ramesses", "SIMBEL", 22.336865, 31.625478, 284, 38, 34, "", ["eebbe888"]],
+  ["front-nefertari", "NEFERTARI", 22.3375775, 31.6267446, 326.7, 28, 13, "", ["cff189a1"]],
   ["front-edfu", "EDFU", 24.977355, 32.873484, 1.95, 73, 36, "", ["52f552a0", "f097cb4c", "7967a4ef", "037f38dc", "c79b2d19"]],
   ["front-philae", "PHILAE", 24.0252, 32.8843, 0, 120, 18, "", ["0eab62a0", "ff636797", "c582b971", "c1efa2f6", "1c497be9", "acce1042", "171892d8", "9afabb7d", "a11c29ed", "6d51fb1a", "ec40c2f7", "3d5d3fdb", "7952678a", "ef9afba2", "338b6408", "949ce78b", "39ecba2f", "15de71c4", "2ea9d16a"]],
   ["front-luxor", "LUXOR", 25.6997, 32.639, 214.8, 60, 25, "", ["62f79bc2"]],

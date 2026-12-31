@@ -7,19 +7,21 @@ import { linear, type Sink, type V } from "./sculpt";
 /** Edfu and Philae, the great temples of the Ptolemies. Walls after the mapped outlines, heights and widths of the gateways from published descriptions, single columns placed by their published numbers.
  *  Carvings: Lepsius, Denkmaeler, division IV. Philae's second gateway bears its own two pictures (plates 51 and 52), Trajan's kiosk its own (84); the smiting king on the first gateways is from Philae's great temple (74). */
 const SAND = linear("cbab7c"), PALE = linear("d2b78b"), WALL = linear("c4a478"), GREY = linear("66605a"), ROSE = linear("b08a72"), NIGHT = linear("2c241b");
-type Art = [string, number, number, number]; // name, foot, head, width over height
+export type Art = [string, number, number, number]; // name, foot, head, width over height
 type Pic = [string, number, number, number, number];
 /** Draws when there is a sink, and always remembers what one bumps into. Everything is in the frame of `place`: u right, y up, w toward the visitor. */
-class Site {
+export class Site {
   stops: Stop[] = [];
+  /** what the walls are of: courses of stone, or living rock */ mat = 3;
   constructor(readonly m: Sink | null, readonly out: Put) {}
   /** A part of the site at `o`, turned by `turn` degrees counter to the clock's hands seen from above. */
   at(o: P2, turn: number): Part { const a = (turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), flat = (u: number, w: number): P2 => [o[0] + u * c + w * s, o[1] - u * s + w * c]; return new Part(this, (p) => { const [u, w] = flat(p[0], p[2]); return this.out([u, p[1], w]); }, flat); }
 }
-class Part {
+export class Part {
   constructor(readonly s: Site, readonly put: Put, readonly flat: (u: number, w: number) => P2) {}
   stop(a: P2, b: P2, half: number, top: number): void { this.s.stops.push([...this.flat(...a), ...this.flat(...b), half, top] as unknown as Stop); }
-  wall(a: P2, b: P2, t: number, h: number, left?: Art | null, right?: Art | null, c = WALL, y = 0): void { if (this.s.m) wall(this.s.m, this.put, a, b, t, y, h, c, left ?? undefined, right ?? undefined); if (y < 2) this.stop(a, b, t / 2, h); }
+  wall(a: P2, b: P2, t: number, h: number, left?: Art | null, right?: Art | null, c = WALL, y = 0): void { if (this.s.m) wall(this.s.m, this.put, a, b, t, y, h, c, left ?? undefined, right ?? undefined, this.s.mat); if (y < 2) { // in rock the doors are narrow: the rounded ends stay within the wall
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = this.s.mat === 2 ? Math.min(0.49, t / 2 / l) : 0; this.stop([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], [b[0] - (b[0] - a[0]) * k, b[1] - (b[1] - a[1]) * k], t / 2, h); } }
   col(at: P2, h: number, r: number, wound: Wound[] = [], kind: "flower" | "bud" = "flower", c = SAND): void { if (this.s.m) papyrus(this.s.m, this.put, at, 0, h, r, c, kind, wound); this.stop(at, [at[0] + 0.05, at[1]], r * 1.1, h); }
   box(u0: number, u1: number, y0: number, y1: number, w0: number, w1: number, c = WALL): void { if (this.s.m) brick3(this.s.m, this.put, [(u0 + u1) / 2, (y0 + y1) / 2, (w0 + w1) / 2], [Math.abs(u1 - u0) / 2, (y1 - y0) / 2, Math.abs(w1 - w0) / 2], c); }
   beam(a: P2, b: P2, y: number, h: number, t: number, c = SAND): void { if (!this.s.m) return; const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k: P2 = [((b[1] - a[1]) / l) * t * 0.5, (-(b[0] - a[0]) / l) * t * 0.5], P = (e: number, s: number, Y: number): V => { const q = e ? b : a; return [q[0] + k[0] * s, y + Y, q[1] + k[1] * s]; }; const m = this.s.m; for (const q of [[P(1, 1, 0), P(0, 1, 0), P(0, 1, h), P(1, 1, h)], [P(0, -1, 0), P(1, -1, 0), P(1, -1, h), P(0, -1, h)], [P(0, 1, 0), P(0, -1, 0), P(0, -1, h), P(0, 1, h)], [P(1, -1, 0), P(1, 1, 0), P(1, 1, h), P(1, -1, h)], [P(0, 1, h), P(0, -1, h), P(1, -1, h), P(1, 1, h)], [P(0, -1, 0), P(0, 1, 0), P(1, 1, 0), P(1, -1, 0)]]) face(m, this.put, q, c, 2); }

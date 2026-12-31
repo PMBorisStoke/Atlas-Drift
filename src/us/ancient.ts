@@ -67,8 +67,6 @@ const FACTS: Record<string, Fact> = {
   apadana: { form: "apadana", h: 20, rgb: "a79f92", face: 340, floor: [112, 112] }, nations: { form: "gate", h: 16.6, rgb: "aaa193", face: 250, floor: [25, 25] },
   // Giza: the temple before the Sphinx, and Khafre's Valley Temple beside it. Heights by eye.
   "59ff5013": { form: "hewn", h: 4.8, rgb: "c0a378" }, "95f6b87b": { form: "hewn", h: 3.6, rgb: "c0a378" }, "29c1a828": { form: "hewn", h: 9, rgb: "c4a87e" }, a26a5303: { form: "hewn", h: 1.5, rgb: "c0a378" },
-  // Abu Simbel: width and height of the two fronts.
-  ramesses: { form: "colossi", h: 30, rgb: "c39a68", face: 104, floor: [38, 4] }, nefertar: { form: "colossi", h: 12, rgb: "c39a68", face: 146, floor: [28, 4] },
   // The Baths of Caracalla: brick to nearly thirty metres.
   a4c7bdf9: { form: "bath", h: 27, rgb: "b08163" }, cb5f4dca: { form: "bath", h: 20, rgb: "b08163" }, "8bab4ada": { form: "bath", h: 22, rgb: "b08163" }, "030eab62": { form: "bath", h: 9, rgb: "b08163" }, c598e873: { form: "bath", h: 6, rgb: "b08163" },
   // Abbeys left without roofs at the Dissolution.
@@ -328,34 +326,6 @@ const gateway: Draw = (m, b, _ring, low) => {
     if (o < 0) for (let i = 0; i < 4; i++) f.slab(u, v - o * (0.2 + i * 0.7), w + 0.24, 0.5, 4 + i * 0.5, 6.2 + i * 0.6, 1, shade(f.c, 0.9)); }
   for (const [u, v] of INNER) persian(f, u, v, 16.5);
 };
-/** The rock fronts of Abu Simbel: Ramses four times over, seated, and beside the smaller temple standing with his queen. */
-const colossi: Draw = (m, b, _ring, low) => {
-  const k = fact(b.id)!, f = new Frame(m, b.cx, low, b.cz, facing(k.face!), linear(k.rgb!)), W = k.floor![0], H = k.h, big = H > 20, dim = shade(f.c, 0.84), lit = shade(f.c, 1.06), v = big ? 5.2 : 1.6;
-  const wall = (u0: number, u1: number, w0: number, w1: number, y0: number, y1: number, v0: number, v1: number, c: V) => { const q = (u: number, y: number, z: number) => f.at(u, y, z); f.quad(q(u0, y0, v0), q(u1, y0, v0), q(w1, y1, v1), q(w0, y1, v1), c); f.quad(q(u1, y0, v0), q(u1, y0, v0 - 9), q(w1, y1, v1 - 9), q(w1, y1, v1), dim); f.quad(q(u0, y0, v0 - 9), q(u0, y0, v0), q(w0, y1, v1), q(w0, y1, v1 - 9), dim); f.quad(q(w0, y1, v1), q(w1, y1, v1), q(w1, y1, v1 - 9), q(w0, y1, v1 - 9), lit); };
-  wall(-W / 2, W / 2, -W * 0.44, W * 0.44, -9, H * 0.92, 0, big ? -3.6 : -1, f.c); f.slab(0, big ? -7.4 : -5, W * 0.9, 8, H * 0.92, H, 1.02, lit);
-  if (big) { for (let i = 0; i < 20; i++) f.slab((i / 19 - 0.5) * W * 0.84, -3.4, 0.9, 1, H, H + 2, 0.7, dim); f.slab(0, v / 2, W * 0.98, v + 2.6, -9, 1.6, 1, f.c); f.door(0, v + 1.35, 3, -0.2, 1.6); f.slab(0, -1.6, 2, 1.2, 13.4, 18, 0.9, lit); }
-  // The hill the temples were moved into in 1968, heaped up over a concrete vault. The survey does not show it; its size is a guess from the depth of the rooms.
-  const R = big ? 46 : 34, hill = new Frame(m, ...f.at(0, 0, -R - 3), f.o, [f.c[0] * 0.86, f.c[1] * 0.93, f.c[2] * 1.05]), ringed = (k: number): P2[] => Array.from({ length: 22 }, (_, i) => { const t = (-i / 22) * Math.PI * 2, q = R * k * (1 + 0.05 * Math.sin(i * 2.7 + (big ? 0 : 2)) + 0.03 * Math.sin(i * 5.1)); return [Math.cos(t) * q * 1.1, Math.sin(t) * q]; });
-  for (let i = 0; i < 6; i++) { const y = (t: number) => (H + 5) * Math.sin((t * Math.PI) / 2), k = (t: number) => Math.cos((t * Math.PI) / 2) ** 0.62; const a = i / 6.5, e = (i + 1) / 6.5; hill.body(ringed(k(a)), i ? y(a) : -6, y(e), k(e) / k(a), i % 2 ? hill.c : shade(hill.c, 0.97), i === 5, 2); }
-  f.door(0, big ? 0.12 : 0.1, big ? 3.2 : 2, big ? 1.6 : 0, big ? 9.4 : 4.6);
-  const at = big ? [-14.3, -6.1, 6.1, 14.3] : [-11.4, -7.3, -3.2, 3.2, 7.3, 11.4];
-  at.forEach((u, i) => {
-    const g = new Frame(m, ...f.at(u, big ? 1.6 : 0, big ? 0 : -0.1), f.o, lit);
-    if (big) {
-      g.slab(0, 1, 6.2, 4, 0, 9, 1, dim); g.slab(0, 0, 4.8, 2.4, 9, 13, 1, dim);
-      for (const s of [-1, 1]) { g.slab(s * 1.15, 4.1, 1.7, 1.8, 0.7, 7.6, 1); g.slab(s * 1.15, 4.7, 1.8, 2.9, 0, 0.9, 1); g.slab(s * 1.2, 3.1, 2, 4, 6.9, 8.7, 1); }
-      if (i === 1) { g.slab(0, 1.2, 4.6, 2.2, 8.7, 11, 0.8); g.slab(-2.6, 8.2, 3.4, 3, -1.6, 1, 0.8); return; } // its head and chest fell in an earthquake
-      g.slab(0, 1.5, 4, 2.3, 8.7, 12.4, 1.14); g.slab(0, 1.5, 5.8, 2.4, 12.2, 14.4, 0.86); for (const s of [-1, 1]) { g.slab(s * 2.6, 1.7, 1.2, 1.7, 9, 13.6, 1); g.slab(s * 2, 3.2, 1.1, 3.4, 8.6, 9.5, 1); }
-      g.slab(0, 1.2, 4.3, 1.7, 13.9, 17.6, 0.72, shade(lit, 0.92)); g.slab(0, 2, 2.3, 1.9, 14.4, 17.3, 1.04); g.slab(0, 3.1, 0.8, 0.7, 13, 14.9, 1); g.slab(0, 3.05, 0.44, 0.5, 15.5, 16.2, 0.7);
-      for (const s of [-1, 1]) g.slab(s * 0.55, 2.98, 0.6, 0.1, 16.3, 16.5, 1, shade(lit, 0.5));
-      const p = g.at(0, 17.3, 1.7); turned(m, p[0], p[1], p[2], [[1.35, 0], [1.75, 1.7], [1.1, 1.8], [1, 2.8], [0.55, 3.7], [0.1, 3.9]], lit, 12);
-      for (const s of [-1.9, 0, 1.9]) if (s || i !== 2) g.slab(s * 1.35, 4.7, 0.9, 0.8, 0, s ? 4.2 : 3, 0.86); // family at the knees
-    } else {
-      for (const s of [-1, 1]) g.slab(s * 1.95, 0.6, 0.7, 1.4, 0, 10.6, 0.9, f.c);
-      for (const s of [-1, 1]) g.slab(s * 0.45, 0.7 + (s > 0 ? 0.35 : 0), 0.72, 0.9, 0, 4.6, 1); g.slab(0, 0.7, 1.8, 1, 4.2, 6.2, 0.9); g.slab(0, 0.7, 2.3, 1, 6, 7.4, 0.9); for (const s of [-1, 1]) g.slab(s * 1.15, 0.7, 0.45, 0.7, 4, 7.2, 1); g.slab(0, 0.7, 1.4, 0.9, 7.3, 8.6, 0.9); g.slab(0, 0.95, 0.86, 0.8, 7.5, 8.6, 1); g.slab(0, 0.7, 1, 0.7, 8.6, 10, 0.7);
-    }
-  });
-};
 const bayon: Draw = (m, b, ring, low) => {
   const q = box(ring), f = new Frame(m, q.x, low, q.z, q.u, linear(String(b.tags.facade_color).slice(1))), W = q.w, L = q.l;
   f.slab(0, 0, W, L, -9, 1.6, 0.995, shade(f.c, 0.92));
@@ -368,7 +338,7 @@ const bayon: Draw = (m, b, ring, low) => {
   for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1], [0, -1], [1, 0], [-1, 0]]) spots.push([u * (W / 2 - 4), v * (L / 2 - 4), 5.5, 9]);
   for (const [x, z, y, h] of spots) tower(f, x, z, h * 0.27, y, h, "bayon", 0);
 };
-export const ANCIENT: Record<string, Draw> = { maya: stepped(true, false), comb: stepped(true, true), mexica: stepped(false, false), range, block: slab, prang: lone("prang"), java: lone("java"), shikhara: lone("shikhara"), chedi: bell, gallery, rim, hewn, hall, pillar: pillars, peristyle, arena, abbey, bath: abbey, bayon, six, colossi, apadana, gate: gateway };
+export const ANCIENT: Record<string, Draw> = { maya: stepped(true, false), comb: stepped(true, true), mexica: stepped(false, false), range, block: slab, prang: lone("prang"), java: lone("java"), shikhara: lone("shikhara"), chedi: bell, gallery, rim, hewn, hall, pillar: pillars, peristyle, arena, abbey, bath: abbey, bayon, six, apadana, gate: gateway };
 
 /** What stops a visitor, where that is not the outline. Same layout as the list of bars in piece.ts. */
 export function stops(b: House, ring: P2[], low: number): number[] | null {
@@ -381,9 +351,8 @@ export function stops(b: House, ring: P2[], low: number): number[] | null {
   if (b.tags.wide !== undefined) { // set down by hand: its own floor, not the square around it
     const k = fact(b.id), f = k?.floor ?? (k ? [30, 4.4] : null); if (!k || !f) return null;
     if (b.tags.form === "apadana" || b.tags.form === "gate") { const o = facing(k.face!), at = (u: number, w: number): P2 => [b.cx + o[1] * u + o[0] * w, b.cz - o[0] * u + o[1] * w]; for (const [u, v] of b.tags.form === "gate" ? INNER : STANDING) bar(at(u, v), at(u + 0.05, v), 0.9, 12); if (b.tags.form === "gate") for (const [u, v, w, d] of PIERS) bar(at(u, v - d / 2), at(u, v + d / 2 + Math.sign(v) * 0.8), w / 2, 10); return out; }
-    const o = facing(k.face!), v = b.tags.form === "colossi" ? [-10, k.h > 20 ? 6.6 : 1.4] : [-f[1] / 2, f[1] / 2 + (k.podium ? 3.6 : 0)], at = (u: number, w: number): P2 => [b.cx + o[1] * u + o[0] * w, b.cz - o[0] * u + o[1] * w], q = [at(-f[0] / 2, v[0]), at(f[0] / 2, v[0]), at(f[0] / 2, v[1]), at(-f[0] / 2, v[1])];
+    const o = facing(k.face!), v = [-f[1] / 2, f[1] / 2 + (k.podium ? 3.6 : 0)], at = (u: number, w: number): P2 => [b.cx + o[1] * u + o[0] * w, b.cz - o[0] * u + o[1] * w], q = [at(-f[0] / 2, v[0]), at(f[0] / 2, v[0]), at(f[0] / 2, v[1]), at(-f[0] / 2, v[1])];
     q.forEach((a, i) => bar(a, q[(i + 1) % 4], 0.05, b.h));
-    if (b.tags.form === "colossi") { const R = k.h > 20 ? 46 : 34, c = at(0, -R - 3), p = (i: number): P2 => [c[0] + Math.cos((i / 16) * Math.PI * 2) * R, c[1] + Math.sin((i / 16) * Math.PI * 2) * R]; for (let i = 0; i < 16; i++) { const a = p(i), e = p(i + 1); if (((a[0] + e[0]) / 2 - b.cx) * o[0] + ((a[1] + e[1]) / 2 - b.cz) * o[1] < -2) bar(a, e, 0.05, 8); } }
     return out;
   }
   if (b.tags.form !== "arena") return null;

@@ -20,10 +20,10 @@ export function papyrus(m: Sink, put: Put, o: P2, y: number, h: number, r: numbe
 /** Four corners given from the lower left the way a clock's hands do not go, in courses of cut stone. */
 export function face(m: Sink, put: Put, q: V[], c: V, mat = 3): void { const p = q.map(put), n = unit(cross(sub(p[1], p[0]), sub(p[2], p[0]))), v = p.map((a) => m.v(a[0], a[1], a[2], n, mat, c[0], c[1], c[2])); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); }
 /** A wall from place to place, `t` thick and `h` high from `y`; pictures on its left and right side as one walks along: name, foot, head, width over height. */
-export function wall(m: Sink, put: Put, a: P2, b: P2, t: number, y: number, h: number, c: V, left?: [string, number, number, number], right = left): void {
+export function wall(m: Sink, put: Put, a: P2, b: P2, t: number, y: number, h: number, c: V, left?: [string, number, number, number], right = left, mat = 3): void {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]), d: P2 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], k: P2 = [d[1] * t * 0.5, -d[0] * t * 0.5], P = (s: number, e: number, Y: number): V => [a[0] + d[0] * l * s + k[0] * e, Y, a[1] + d[1] * l * s + k[1] * e], y0 = y - 1, y1 = y + h;
   // `k` points to the left of the way.
-  face(m, put, [P(1, 1, y0), P(0, 1, y0), P(0, 1, y1), P(1, 1, y1)], c); face(m, put, [P(0, -1, y0), P(1, -1, y0), P(1, -1, y1), P(0, -1, y1)], c); face(m, put, [P(0, 1, y0), P(0, -1, y0), P(0, -1, y1), P(0, 1, y1)], c); face(m, put, [P(1, -1, y0), P(1, 1, y0), P(1, 1, y1), P(1, -1, y1)], c); face(m, put, [P(0, 1, y1), P(0, -1, y1), P(1, -1, y1), P(1, 1, y1)], shade(c, 1.06), 2);
+  face(m, put, [P(1, 1, y0), P(0, 1, y0), P(0, 1, y1), P(1, 1, y1)], c, mat); face(m, put, [P(0, -1, y0), P(1, -1, y0), P(1, -1, y1), P(0, -1, y1)], c, mat); face(m, put, [P(0, 1, y0), P(0, -1, y0), P(0, -1, y1), P(0, 1, y1)], c, mat); face(m, put, [P(1, -1, y0), P(1, 1, y0), P(1, 1, y1), P(1, -1, y1)], c, mat); face(m, put, [P(0, 1, y1), P(0, -1, y1), P(1, -1, y1), P(1, 1, y1)], shade(c, 1.06), 2);
   for (const [s, g] of [[1, left], [-1, right]] as const) if (g) { const [name, f0, f1, wide] = g, e = s * (1 + 0.03 / t), n = l / ((f1 - f0) * wide), from = Math.abs(Math.round(a[0] + a[1])) % 3 / 3; engrave(m, put, name, [f1, f0].map((v) => (s > 0 ? [1, 0] : [0, 1]).map((q) => P(q, e, y + v))), [from, 0, from + n, 1]); }
 }
 /** One tower of a pylon between `u0` and `u1`, its front at `w`, with leaning faces and slots for flag masts; a picture may cover its front. */
@@ -51,7 +51,7 @@ export function obelisk(m: Sink, put: Put, o: P2, y: number, h: number, wide: nu
 }
 /** A king of the New Kingdom in his pleated kilt, broad collar and royal headcloth, enthroned or striding, `h` high to the top of his crown. */
 export function king(m: Sink, base: Put, h: number, c: V, how: "seated" | "standing", crown = true): void {
-  const S = h / (how === "seated" ? (crown ? 15.4 : 13) : crown ? 12.4 : 10), put: Put = (p) => base([p[0] * S, p[1] * S, p[2] * S]), d = shade(c, 0.78), B = (x: number, y: number, z: number, a: number, b: number, e: number, k = c) => brick3(m, put, [x, y, z], [a, b, e], k), up = how === "seated" ? 3.1 : 5.1;
+  const S = h / (how === "seated" ? (crown ? 14.4 : 11.9) : crown ? 15 : 12.4), put: Put = (p) => base([p[0] * S, p[1] * S, p[2] * S]), d = shade(c, 0.78), B = (x: number, y: number, z: number, a: number, b: number, e: number, k = c) => brick3(m, put, [x, y, z], [a, b, e], k), up = how === "seated" ? 3.1 : 5.1;
   const at = (y: number, a: number, f: number, b: number, z = 0, n = 20): V[] => Array.from({ length: n }, (_, j): V => { const t = (j / n) * Math.PI * 2, s = Math.sin(t), k = Math.cos(t); return [Math.sign(s) * Math.abs(s) ** 0.8 * a, y, z + Math.sign(k) * Math.abs(k) ** 0.8 * (k > 0 ? f : b)]; });
   if (how === "seated") {
     B(0, 0.4, 0.8, 2.9, 0.4, 4.3); B(0, 2.2, -0.9, 2.3, 1.5, 2.2); B(0, 5.6, -2.9, 1.5, 4.8, 0.5);
@@ -88,4 +88,20 @@ export function falcon(m: Sink, base: Put, h: number, c: V): void {
   for (const s of [-1, 1]) { skin(m, put, [[2.6, 0.55, 0.25], [1.7, 0.86, -0.2], [0.9, 0.62, -0.75], [0.35, 0.2, -1.2]].map(([y, a, z]) => [-0.45, -0.15, 0.15, 0.45].map((e): V => [s * (a + 0.03 - Math.abs(e) * 0.12), y, z + e * 1.3])), d, (_, j) => (j % 2 ? 0.88 : 1), true); limb(m, put, [[s * 0.3, 1, 0.2, 0.28], [s * 0.3, 0.45, 0.42, 0.2], [s * 0.3, 0.3, 0.8, 0.14]], c, 7); ball(m, put, [s * 0.4, 3.52, 0.5], [0.07, 0.12, 0.13], shade(c, 0.45), 7, 4); }
   limb(m, put, [[0, 3.5, 0.75, 0.22], [0, 3.42, 1, 0.13], [0, 3.22, 1.06, 0.04]], d, 7);
   skin(m, put, [[3.75, 0.46, 0.5], [4.1, 0.5, 0.52], [4.15, 0.4, 0.42], [4.6, 0.34, 0.34], [4.85, 0.2, 0.2], [5, 0.16, 0.16], [5.05, 0.02, 0.02]].map(([y, a, f]) => Array.from({ length: 12 }, (_, j): V => { const t = (j / 12) * Math.PI * 2; return [Math.sin(t) * a, y, 0.1 + Math.cos(t) * f]; })), c);
+}
+/** A queen in a long pleated sheath, wig to the breast, with the horns, sun and tall feathers of Hathor, `h` high to their tips; or without them. */
+export function queen(m: Sink, base: Put, h: number, c: V, crown = true): void {
+  const S = h / (crown ? 13 : 9.6), put: Put = (p) => base([p[0] * S, p[1] * S, p[2] * S]), d = shade(c, 0.78);
+  const at = (y: number, a: number, f: number, b: number, z = 0, n = 20): V[] => Array.from({ length: n }, (_, j): V => { const t = (j / n) * Math.PI * 2, k = Math.cos(t); return [Math.sin(t) * a, y, z + (k > 0 ? k * f : k * b)]; });
+  brick3(m, put, [0, -0.3, 0.2], [1.5, 0.3, 1.7], c); brick3(m, put, [0, 4.4, -1], [0.8, 4.4, 0.4], c);
+  for (const [s, z] of [[-1, 0.3], [1, 0.8]]) brick3(m, put, [s * 0.42, 0.14, z], [0.3, 0.14, 0.75], c);
+  skin(m, put, [[0.25, 0.95, 0.85, 0.7], [1.2, 0.92, 0.72, 0.7], [2.6, 0.98, 0.68, 0.7], [4.1, 1.2, 0.75, 0.75], [5.2, 0.92, 0.66, 0.65], [6.2, 1.1, 0.82, 0.65], [6.9, 1.42, 0.66, 0.6], [7.25, 1.1, 0.5, 0.5], [7.45, 0.42, 0.4, 0.4], [7.9, 0.36, 0.36, 0.36]].map(([y, a, f, b]) => at(y, a, f, b)), c, (i, j) => (i < 4 && j % 2 ? 0.88 : 1));
+  // One arm hangs, the other holds a sistrum to the breast.
+  limb(m, put, [[-1.4, 6.9, 0, 0.32], [-1.55, 5.4, 0, 0.28], [-1.42, 4, 0.15, 0.22], [-1.38, 3.5, 0.2, 0.2]], c, 8); limb(m, put, [[1.4, 6.9, 0, 0.32], [1.6, 5.5, 0.1, 0.28], [0.9, 5.6, 0.75, 0.22], [0.2, 5.9, 0.9, 0.2]], c, 8); limb(m, put, [[0.15, 5.2, 1, 0.07], [0.15, 6.7, 0.98, 0.09]], d, 6);
+  const q = 7.7; skin(m, put, [[-0.05, 0.3, 0.45], [0.15, 0.48, 0.62], [0.6, 0.6, 0.7], [1.1, 0.62, 0.66], [1.4, 0.5, 0.5]].map(([y, a, f]) => at(q + y, a, f, 0.5)), c);
+  for (const s of [-1, 1]) { ball(m, put, [s * 0.25, q + 0.85, 0.6], [0.16, 0.06, 0.09], shade(c, 0.6), 8, 4); skin(m, put, [[1.2, 0.62, 0.42], [0.4, 0.85, 0.5], [-0.6, 0.8, 0.62], [-1.5, 0.72, 0.78]].map(([y, x, z]) => [-0.32, -0.1, 0.1, 0.32].map((e): V => [s * (x + e * 0.9), q + y, z - Math.abs(e) * 0.2])), d, (_, j) => (j % 2 ? 0.84 : 1), true); }
+  ball(m, put, [0, q + 0.62, 0.7], [0.09, 0.2, 0.12], c, 6, 4); ball(m, put, [0, q + 0.33, 0.64], [0.2, 0.05, 0.08], shade(c, 0.86), 8, 4);
+  skin(m, put, [[-1.2, 0.95, -0.1, 0.65], [0, 0.95, 0, 0.75], [0.9, 0.85, 0.2, 0.8], [1.35, 0.7, 0.66, 0.72], [1.75, 0.45, 0.45, 0.5], [1.85, 0.03, 0.03, 0.03]].map(([y, a, f, b]) => at(q + y, a, f, b)), d, (_, j) => (j % 2 ? 0.88 : 1));
+  if (crown) { skin(m, put, [[1.7, 0.5], [2.2, 0.55], [2.22, 0.02]].map(([y, r]) => at(q + y, r, r, r)), c); skin(m, put, [0.12, -0.12].map((z) => Array.from({ length: 16 }, (_, j): V => { const t = (j / 16) * Math.PI * 2; return [Math.sin(t) * 0.62, q + 2.85 + Math.cos(t) * 0.62, z]; })), c); ball(m, put, [0, q + 2.85, 0.02], [0.6, 0.6, 0.2], c, 10, 5);
+    for (const s of [-1, 1]) { limb(m, put, [[s * 0.2, q + 2.15, 0, 0.14], [s * 0.75, q + 2.6, 0, 0.13], [s * 0.88, q + 3.4, 0, 0.1], [s * 0.62, q + 4.2, 0, 0.04]], c, 6); skin(m, put, [[3.2, 0.3], [4.4, 0.36], [5, 0.3], [5.3, 0.1]].map(([y, r]) => [[-r, 0.05], [r, 0.05], [r, -0.12], [-r, -0.12]].map(([x, z]): V => [s * 0.34 + x, q + y, z])), c); } }
 }
