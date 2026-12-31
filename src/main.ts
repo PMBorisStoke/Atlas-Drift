@@ -644,8 +644,11 @@ function toldHall(h: Hall): void {
   menu.setTown(title.replace(/^Inside (.)/, (_, c: string) => c.toUpperCase()), h.plan.about, "");
   menu.setSights([["What to see inside", h.places()], ["Way out", [{ id: "hall-out", name: "Go outside", note: "Back to the street", lat: h.plan.out.lat, lon: h.plan.out.lon } as Pick]]], "", true);
 }
+/** how far a visitor stoops under a low ceiling */
+let stoop = 0;
 function within(h: Hall, dt: number, move: ReturnType<Input["sample"]>, now: number): void {
   walker.step(move, dt); walker.apply(view.camera);
+  const low = Math.max(0, view.camera.position.y - walker.y - h.eyeAt(walker.x, walker.z, walker.y)); stoop += (low - stoop) * Math.min(1, dt * 7); view.camera.position.y -= stoop;
   if (now - clockAt > 30000) refreshTime(now);
   if (now - whereAt < 250) return;
   whereAt = now;

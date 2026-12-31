@@ -30,3 +30,29 @@ export function beam(b: Build, p: V, q: V, w: number, h: number, col = WOOD): vo
   const c = (o: V, a: number, d: number): V => [o[0] + sx * a + ux * d, o[1] + uy * d, o[2] + sz * a + uz * d];
   for (const [a, d, e, g] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) b.quad(c(p, a, d), c(q, a, d), c(q, e, g), c(p, e, g), col, Look.Plain);
 }
+/** Something round that follows a path and swells and thins: points with their radii across and up or along. */
+export function limb(b: Build, path: [number, number, number, number, number?][], col: string, look: Look = Look.Marble, sides = 12): void {
+  const n = path.length - 1, mix = (v: number) => { const g = Math.min(n - 1e-6, Math.max(0, v * n)), i = Math.floor(g), t = g - i, A = path[i], B = path[i + 1], P = path[Math.max(0, i - 1)], Q = path[Math.min(n, i + 2)]; const c = (k: number) => { const p0 = P[k] ?? P[3], p1 = A[k] ?? A[3], p2 = B[k] ?? B[3], p3 = Q[k] ?? Q[3]; return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t); }; return [c(0), c(1), c(2), Math.max(0.001, c(3)), Math.max(0.001, c(4))]; };
+  // One frame carried along the path, so that it never turns over at a bend.
+  const N = 48, frames: V[] = [], dir = (v: number): V => { const a = mix(Math.max(0, v - 0.015)), e = mix(Math.min(1, v + 0.015)), d = [e[0] - a[0], e[1] - a[1], e[2] - a[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; return [d[0] / l, d[1] / l, d[2] / l]; };
+  for (let i = 0; i <= N; i++) { const t = dir(i / N), o: V = i ? frames[i - 1] : Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], k = o[0] * t[0] + o[1] * t[1] + o[2] * t[2], s: V = [o[0] - t[0] * k, o[1] - t[1] * k, o[2] - t[2] * k], l = Math.hypot(...s); frames.push([s[0] / l, s[1] / l, s[2] / l]); }
+  b.sheet(sides, n * 4, (u, v) => {
+    const q = mix(v), t = dir(v), g = Math.min(N - 1e-6, v * N), i = Math.floor(g), f = g - i, s = [0, 1, 2].map((k) => frames[i][k] * (1 - f) + frames[i + 1][k] * f), w = [s[1] * t[2] - s[2] * t[1], s[2] * t[0] - s[0] * t[2], s[0] * t[1] - s[1] * t[0]], a = u * Math.PI * 2, c = Math.cos(a) * q[3], h = Math.sin(a) * q[4];
+    return [q[0] + s[0] * c + w[0] * h, q[1] + s[1] * c + w[1] * h, q[2] + s[2] * c + w[2] * h];
+  }, col, look, [2, 4]);
+}
+/** A carved head, chin to crown `h` metres high, its middle at `c`, looking along `f` and bent forward by `nod`. */
+export function head(b: Build, c: V, h: number, f: [number, number], col: string, look: Look, how: { beard?: number; hair?: number; nod?: number; lean?: number } = {}): void {
+  const bump = (t: number, y: number, t0: number, y0: number, st: number, sy: number) => Math.exp(-(((t - t0) / st) ** 2) - (((y - y0) / sy) ** 2)), beard = how.beard ?? 0, hair = how.hair ?? 1, thin = how.lean ?? 0, cn = Math.cos(how.nod ?? 0), sn = Math.sin(how.nod ?? 0);
+  b.sheet(56, 48, (u, v) => {
+    // angle from the front, and height from chin (-0.5) to crown (0.5)
+    const t = (u - 0.5) * Math.PI * 2, a = Math.abs(t), y = -0.56 + v * 1.09, e = Math.sqrt(Math.max(0, 1 - ((y - 0.04) / 0.53) ** 2)), low = Math.max(0, -y - 0.05) * 1.1;
+    let r = e ** 0.8 * (0.37 + 0.06 * Math.cos(t) ** 2 + (a > 1.6 ? 0.04 : 0)) * (1 - low * (a < 1.7 ? 0.42 : 0.7));
+    r += 0.13 * bump(t, y, 0, -0.045, 0.13, 0.075) + 0.065 * bump(t, y, 0, 0.05, 0.1, 0.08); // nose
+    for (const s of [-1, 1]) r += -0.05 * bump(t, y, s * 0.4, 0.065, 0.19, 0.045) + 0.022 * bump(t, y, s * 0.4, 0.06, 0.11, 0.025) + 0.03 * bump(t, y, s * 0.42, 0.135, 0.3, 0.03) + 0.022 * bump(t, y, s * 0.72, -0.03, 0.2, 0.06) - thin * 0.035 * bump(t, y, s * 0.72, -0.17, 0.24, 0.08) + 0.06 * bump(t, y, s * 1.55, 0.02, 0.09, 0.09);
+    r += 0.024 * bump(t, y, 0, -0.17, 0.22, 0.016) + 0.026 * bump(t, y, 0, -0.215, 0.19, 0.02) - 0.018 * bump(t, y, 0, -0.193, 0.24, 0.009) + 0.035 * bump(t, y, 0, -0.36, 0.25, 0.08);
+    const curl = 0.5 + 0.5 * Math.sin(t * 13 + y * 9 + 2 * Math.sin(y * 17)) * Math.sin(y * 23 + t * 5), jaw = a < 1.5 ? 1 / (1 + Math.exp((y + 0.2 - Math.max(0, a - 0.42) * 0.34) * 45)) : 0; r += beard * jaw * (0.055 + 0.03 * curl);
+    const line = 0.27 - Math.max(0, a - 0.85) * 0.75, wig = 1 / (1 + Math.exp((Math.max(line, -0.34) - y) * 40)); r += hair * wig * (0.045 + 0.04 * curl) * (e > 0.05 ? 1 : 0.3);
+    const X = Math.cos(t) * r * h, Z = Math.sin(t) * r * h * 0.93, Y = y * h, x1 = X * cn + Y * sn, y1 = Y * cn - X * sn; return [c[0] + f[0] * x1 - f[1] * Z, c[1] + y1, c[2] + f[1] * x1 + f[0] * Z];
+  }, col, look, [2, 2]);
+}
