@@ -28,7 +28,7 @@ export interface Piece {
   x: number; y: number; size: number; lat: number;
   /** ground height every size/64 metres, and the distance to the nearest kerb every size/256 */ h: Float32Array; edge: Float32Array; kerb: Uint8Array;
   /** the level of canal water, on the same grid as `h` */ pool: Float32Array | null; /** terraces and stairs one can stand on */ levels: Level[];
-  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; /** how closed in the ground is, 0 to 255 */ near: Uint8Array; decks: Deck[];
+  soil: Sheet; road: Sheet; paint: Sheet; deck: Sheet | null; art: Sheet | null; cuts: [string, Sheet][]; stones: Sheet | null; /** walls that stop a walker: two ends, half the thickness, top */ bars: Float32Array; /** how closed in the ground is, 0 to 255 */ near: Uint8Array; decks: Deck[];
   cover: Uint8Array; tint: Uint8Array; parts: Part[]; trees: Float32Array;
   /** footpaths, squares and lanes for walkers */ walks: Float32Array[]; /** the same with the pavements, each led by half its width, below nought where paved: no grass grows there */ trod: Float32Array[];
   shops: Spot[]; guides: Guide[]; vents: Spot[]; signals: number[]; stops: number[]; signs: { x: number; z: number; a: number; name: string; other: string }[]; lamps: number[]; streets: { name: string; line: Float32Array; half: number; rank: number; oneway: boolean; /** usual speed, metres a second */ pace: number }[];
@@ -43,6 +43,9 @@ export class Build {
     this.pos.push(x, y, z); this.nor.push(n[0] * 127, n[1] * 127, n[2] * 127); this.a.push(a, b, c, d);
     return this.pos.length / 3 - 1;
   }
+  /** Drawings cut into the stone, each on a sheet of its own: `a` is how far along and how far down the drawing a corner lies, and how deep it is cut. */
+  cuts: Record<string, Build> = {};
+  carve(name: string): Build { return (this.cuts[name] ??= new Build()); }
   done(): Sheet { return { pos: Float32Array.from(this.pos), nor: Int8Array.from(this.nor), a: Float32Array.from(this.a), idx: Uint32Array.from(this.idx) }; }
 }
 
@@ -339,7 +342,7 @@ const h = over(x, z); if (h > y) return h;
   const level2 = quay ? new Float32Array((N + 1) ** 2) : null; if (quay && level2) for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) level2[j * (N + 1) + i] = quay.level(i * step, j * step);
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { trod: paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from([r.paved ? -r.half : r.half, ...r.line])), levels, pool: level2, x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), guides: P.guides.filter((g) => inSquare(g.x - ox, g.z - oz)).map((g) => { let [x, z] = [g.x - ox, g.z - oz]; const a = ((g.heading + 90) * Math.PI) / 180, side = keepsLeft(country) ? -1 : 1; for (let i = 0; i < 12 && edgeAt(x, z) < 0.7; i++) { x -= Math.sin(a) * 0.6 * side; z += Math.cos(a) * 0.6 * side; } return { ...g, x, z }; }).filter((g) => edgeAt(g.x, g.z) >= 0.7 && !P.houses.some((h) => !h.min && within(h.ring, g.x + ox, g.z + oz))), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
+  return { trod: paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from([r.paved ? -r.half : r.half, ...r.line])), levels, pool: level2, x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, stones, art: art.idx.length ? art.done() : null, cuts: Object.entries(art.cuts).map(([k, b]) => [k, b.done()] as [string, Sheet]), bars: Float32Array.from(bars), near: closeness(P, ox, oz, size, trees), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), guides: P.guides.filter((g) => inSquare(g.x - ox, g.z - oz)).map((g) => { let [x, z] = [g.x - ox, g.z - oz]; const a = ((g.heading + 90) * Math.PI) / 180, side = keepsLeft(country) ? -1 : 1; for (let i = 0; i < 12 && edgeAt(x, z) < 0.7; i++) { x -= Math.sin(a) * 0.6 * side; z += Math.cos(a) * 0.6 * side; } return { ...g, x, z }; }).filter((g) => edgeAt(g.x, g.z) >= 0.7 && !P.houses.some((h) => !h.min && within(h.ring, g.x + ox, g.z + oz))), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;
