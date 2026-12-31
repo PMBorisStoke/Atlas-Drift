@@ -66,13 +66,16 @@ export function place(x: number, y: number): Promise<Place> {
   return p;
 }
 
+/** Whether a large road runs over a bridge here: its deck is worked out from a coarser map. */
+const bridged = (ls: Awaited<ReturnType<typeof vector>>) => !!ls.find((l) => l.name === "segment")?.list.some((q) => typeof q.tags.road_flags === "string" && /is_bridge|is_tunnel/.test(q.tags.road_flags) && (RANK[String(q.tags.class)] ?? 0) >= 4);
+
 async function make(x: number, y: number): Promise<Place> {
   const n = 2 ** Z, lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n))) * 180) / Math.PI, lon = ((x + 0.5) / n) * 360 - 180;
   const size = (EARTH / n) * Math.cos((lat * Math.PI) / 180);
   await atlas();
   const country = countryAt(lat, lon), ways = waysOf(lat, lon);
   const zb = await deepest("base"), d = Z - zb, f = 2 ** d;
-  const [streets, blocks, base, trade, photo, high] = await Promise.all([vector("transportation", Z, x, y), vector("buildings", Z, x, y), vector("base", zb, x >> d, y >> d).catch(() => []), vector("places", Z, x, y).catch(() => []), aerial(Z, x, y, PX, country), country === "US" ? null : crown(x, y).catch(() => null)]).then(async (all) => { if (!all[4] && !all[5]) all[5] = await crown(x, y).catch(() => null); return all; });
+  const [streets, blocks, base, trade, photo, high] = await Promise.all([vector("transportation", Z, x, y).then((ls) => { if (bridged(ls)) void bigBook(Z, x, y).catch(() => {}); return ls; }), vector("buildings", Z, x, y), vector("base", zb, x >> d, y >> d).catch(() => []), vector("places", Z, x, y).catch(() => []), aerial(Z, x, y, PX, country), country === "US" ? null : crown(x, y).catch(() => null)]).then(async (all) => { if (!all[4] && !all[5]) all[5] = await crown(x, y).catch(() => null); return all; });
   const local = (p: Float64Array) => p.map((v) => v * size);
   const deep = (p: Float64Array) => p.map((v, i) => (v * f - (i % 2 ? y - (y >> d) * f : x - (x >> d) * f)) * size);
   const layer = (ls: typeof base, name: string) => ls.find((l) => l.name === name)?.list ?? [];
@@ -552,35 +555,43 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], s
   // Between what the streets show and what the greenest tenth shows, a little nearer the streets. Deserts keep a floor.
   const dull = bare.length > 60 ? bare[(bare.length * 0.4) | 0] : q ? -0.05 : 0, lush = dull + Math.max(q ? 0.16 : 0.09, (leafy[(leafy.length * 0.9) | 0] - dull) * 0.42);
   const haze = Math.min(60, darks[(darks.length * 0.02) | 0]), tar = mids.length > 60 ? Math.max(75, Math.min(165, mids[(mids.length * 0.55) | 0])) : 112, pale = Math.max(132, haze + (tar - haze) * 1.42), shady = Math.max(70, Math.min(100, haze + (tar - haze) * 0.62));
-  for (let i = 0; i < N; i++) {
-    const r = c[i * 4], g = c[i * 4 + 1], b = c[i * 4 + 2], lum = r * 0.3 + g * 0.59 + b * 0.11, warm = r - b, tan = warm / (lum + 1);
-    const veg = shine(i * 4);
-    let k = veg > lush ? GREEN : lum < 40 ? HIDE : tan > 0.165 && warm > 13 ? SOIL : lum >= pale || (lum >= pale - 16 && warm > 14) ? CONCRETE : ASPHALT;
-    if (b > r + 26 && g > r + 20) k = CONCRETE; // pools and their decks
-    if ((k === ASPHALT || k === CONCRETE) && !tame[((((i / PX) | 0) * 64) / PX | 0) * 64 + (((i % PX) * 64) / PX | 0)]) k = SOIL;
-    if (k === GREEN && r >= g - 3 && !tame[((((i / PX) | 0) * 64) / PX | 0) * 64 + (((i % PX) * 64) / PX | 0)]) k = SOIL; // dry grass and brush, not lawn
-    raw[i] = k;
-    if (veg > lush + 0.03 && lum < shady) tree[i] = 1;
-    if ((k === GREEN || k === SOIL) && !tree[i]) { const t = (((i / PX) | 0) / f | 0) * TINT + ((i % PX) / f | 0); sum[t * 4] += r; sum[t * 4 + 1] += g; sum[t * 4 + 2] += b; sum[t * 4 + 3]++; }
+  // Rows and columns of the coarse grids, worked out once: this loop runs four million times.
+  const part = Uint8Array.from({ length: PX }, (_, x) => (x * 64) / PX), tile = Uint16Array.from({ length: PX }, (_, x) => x / f);
+  for (let y = 0, i = 0; y < PX; y++) {
+    const street = part[y] * 64, tr = tile[y] * TINT;
+    for (let x = 0; x < PX; x++, i++) {
+      const o = i * 4, r = c[o], g = c[o + 1], b = c[o + 2], lum = r * 0.3 + g * 0.59 + b * 0.11, warm = r - b;
+      const veg = q ? (q[o] - r) / (q[o] + r + 1) : (2 * g - r - b) / (lum + 1);
+      let k = veg > lush ? GREEN : lum < 40 ? HIDE : warm > 13 && warm / (lum + 1) > 0.165 ? SOIL : lum >= pale || (lum >= pale - 16 && warm > 14) ? CONCRETE : ASPHALT;
+      if (b > r + 26 && g > r + 20) k = CONCRETE; // pools and their decks
+      if ((k === ASPHALT || k === CONCRETE || (k === GREEN && r >= g - 3)) && !tame[street + part[x]]) k = SOIL; // also dry grass and brush, not lawn
+      raw[i] = k;
+      if (veg > lush + 0.03 && lum < shady) tree[i] = 1;
+      else if (k === GREEN || k === SOIL) { const t = (tr + tile[x]) * 4; sum[t] += r; sum[t + 1] += g; sum[t + 2] += b; sum[t + 3]++; }
+    }
   }
   // Deep shadow says nothing: take what lies next to it.
   for (let i = 1; i < N; i++) if (raw[i] === HIDE) raw[i] = raw[i - 1] !== HIDE ? raw[i - 1] : i >= PX ? raw[i - PX] : ASPHALT;
   for (let i = N - 2; i >= 0; i--) if (raw[i] === HIDE) raw[i] = raw[i + 1];
   // The commonest kind within a car's length wins, so vehicles, bay lines and cracks disappear.
-  const cover = new Uint8Array(N), best = new Float32Array(N).fill(-1), row = new Uint16Array(N);
-  for (let k = 0; k < 4; k++) {
-    for (const [R, w] of [[1, 1], [3, 0.6]] as const) {
-      const area = (2 * R + 1) ** 2;
-      for (let y = 0; y < PX; y++) { let s = 0; const o = y * PX; for (let x = -R; x < PX; x++) { if (x + R < PX && raw[o + x + R] === k) s++; if (x - R - 1 >= 0 && raw[o + x - R - 1] === k) s--; if (x >= 0) row[o + x] = s; } }
-      const col = new Uint32Array(PX);
-      const into = R === 1 ? (scratch ??= new Float32Array(N)) : scratch!;
-      for (let y = -R; y < PX; y++) {
-        const a = (y + R) * PX, b = (y - R - 1) * PX, o = y * PX;
-        for (let x = 0; x < PX; x++) { if (y + R < PX) col[x] += row[a + x]; if (y - R - 1 >= 0) col[x] -= row[b + x]; if (y >= 0) into[o + x] = (R === 1 ? 0 : into[o + x]) + (col[x] * w) / area; }
+  // Counts within one and within three metres, the near ones worth more: 245 to 27 is 1 / 9 to 0.6 / 49.
+  const cover = new Uint8Array(N), near = new Uint8Array(5 * PX), wider = new Uint8Array(5 * PX), best = new Int32Array(PX);
+  const line = (col: Uint8Array, y: number, by: number) => { if (y >= 0 && y < PX) for (let x = 0, i = y * PX; x < PX; x++, i++) col[raw[i] * PX + x] += by; };
+  for (let y = -3; y < PX; y++) {
+    line(wider, y + 3, 1); line(wider, y - 4, -1);
+    if (y >= -1) { line(near, y + 1, 1); line(near, y - 2, -1); }
+    if (y < 0) continue;
+    best.fill(-1);
+    for (let k = 0, row = y * PX; k < 4; k++) {
+      const a = k * PX;
+      let s1 = near[a], s3 = wider[a] + wider[a + 1] + wider[a + 2];
+      for (let x = 0; x < PX; x++) {
+        if (x + 1 < PX) s1 += near[a + x + 1]; if (x > 1) s1 -= near[a + x - 2];
+        if (x + 3 < PX) s3 += wider[a + x + 3]; if (x > 3) s3 -= wider[a + x - 4];
+        const v = s1 * 245 + s3 * 27;
+        if (v > best[x]) { best[x] = v; cover[row + x] = k; }
       }
     }
-    const v = scratch!;
-    for (let i = 0; i < N; i++) if (v[i] > best[i]) { best[i] = v[i]; cover[i] = k; }
   }
   specks(cover, [9, 40, 30, 30]);
   // Colour of the open ground, averaged over sixteen metres.
@@ -596,15 +607,15 @@ function sort(photo: { rgb: ImageData; nir: ImageData | null }, roads: Road[], s
   // Away from streets and houses a small dark dot on lighter ground is a shrub, or a stone and its shadow.
   const lum = new Uint8Array(N), low: number[] = []; for (let i = 0; i < N; i++) lum[i] = c[i * 4] * 0.3 + c[i * 4 + 1] * 0.59 + c[i * 4 + 2] * 0.11;
   for (let v = 5; v < PX - 5; v++) for (let u = 5; u < PX - 5; u++) {
+    if (homed[part[v] * 64 + part[u]]) { u |= PX / 64 - 1; continue; }
     const i = v * PX + u, l = lum[i];
-    if (homed[((v * 64) / PX | 0) * 64 + ((u * 64) / PX | 0)] || l > lum[i - 1] || l >= lum[i + 1] || l > lum[i - PX] || l >= lum[i + PX] || l < 24) continue;
+    if (l > lum[i - 1] || l >= lum[i + 1] || l > lum[i - PX] || l >= lum[i + PX] || l < 24) continue;
     const ring = (lum[i - 4] + lum[i + 4] + lum[i - 4 * PX] + lum[i + 4 * PX] + lum[i - 3 - 3 * PX] + lum[i + 3 - 3 * PX] + lum[i - 3 + 3 * PX] + lum[i + 3 + 3 * PX]) / 8, deep = 1 - l / ring;
     if (deep < 0.13 || cover[i] !== SOIL && cover[i] !== GREEN || tree[i] && tree[i - 2] && tree[i + 2] && tree[i - 2 * PX] && tree[i + 2 * PX]) continue;
     low.push(u, v, deep);
   }
   return { cover, tree, brush: Float32Array.from(low), tint };
 }
-let scratch: Float32Array | null = null;
 
 const near2 = (x: number, z: number, a: number, b: number, c: number, d: number) => { const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - u * t, z - b - v * t); };
 /** Patches smaller than a kind's least size take on what lies beside them. */

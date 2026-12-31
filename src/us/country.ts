@@ -4,7 +4,7 @@ import type { Atmosphere } from "../render/sky";
 import type { SkyState } from "../render/sun";
 import { shared, surfaceMaterial } from "../render/materials";
 import { finish, Mat, MeshBuilder } from "../render/mesh";
-import { Buildings, setBuildingLook } from "../world/buildings";
+import { Buildings, setBuildingLook, type Part } from "../world/buildings";
 import { Furniture } from "../world/furniture";
 import { horizon } from "../world/horizon";
 import { bakeLamps } from "../world/light";
@@ -66,8 +66,22 @@ export class Country implements Ground {
     parent.add(this.scene);
   }
 
+  private primed = false;
+  /** Graphics cards take a second to get ready for each kind of surface. They do so while the map comes in, on a small sample of everything. */
+  private prime(): void {
+    if (this.primed) return;
+    this.primed = true;
+    const g = new THREE.Group(), box = new THREE.BoxGeometry(1, 1, 1), p: Part = { id: "0", p: [0, 0, 0, 900, 900, 900, 900, 0], f: [1, -9999, 0, 0, -9999, 0, 0, -9999, 0, 0, -9999, 0], y: 0, g: 0, a: 0, e: 6, r: 6, t: "flat" } as Part;
+    // Kept for good: a surface that nothing uses any more would have to be made ready again at the next place.
+    for (const m of [skin.soil(new Uint8Array(4), new Uint8Array(4), 1).mat, skin.road, skin.deck, skin.paint, (this.block ??= surfaceMaterial())]) { const o = new THREE.Mesh(box, m); o.receiveShadow = true; g.add(o); }
+    const b = new Buildings(); b.addTile([p]); b.update(0, 0, 1e9);
+    g.add(b.group, new Furniture({ marks: [{ kind: "stop", x: 0, z: 0, heading: 0 }], junctions: [{ x: 0, z: 0, names: ["A", "B"], blades: [{ name: "A", dir: [1, 0] }, { name: "B", dir: [0, 1] }] }], lamps: [[0, 0]], shops: [{ x: 0, z: 0, name: "A", heading: 0, mount: "wall", y: 3 }] }, () => 0).group);
+    this.renderer.compile(g, new THREE.PerspectiveCamera(), this.parent);
+    this.renderer.compile(this.scene, new THREE.PerspectiveCamera(), this.parent);
+  }
+
   private ask<T>(job: string, a: number, b: number): Promise<T> {
-    return new Promise<T>((ok, no) => { this.calls.set(++this.id, { ok: ok as never, no }); this.workers[job === "far" ? 1 : job === "piece" || job === "roofs" ? ((a >> 2) + (b >> 2)) & 1 : (a + b) & 1].postMessage({ id: this.id, job, a, b }); });
+    return new Promise<T>((ok, no) => { this.calls.set(++this.id, { ok: ok as never, no }); this.workers[job === "far" ? 1 : job === "piece" || job === "roofs" || job === "scout" ? ((a >> 2) + (b >> 2)) & 1 : (a + b) & 1].postMessage({ id: this.id, job, a, b }); });
   }
 
   // --- Where things are --------------------------------------------------------------------------------------------
@@ -112,16 +126,18 @@ export class Country implements Ground {
     this.clear();
     this.anchor(lat, lon);
     progress(0.05, "Finding the streets");
+    setTimeout(() => this.prime());
     const u = Math.floor(this.mx * COUNT), v = Math.floor(this.my * COUNT), fx = this.mx * COUNT - u, fz = this.my * COUNT - v;
-    const first = [[0, 0], [fx < 0.5 ? -1 : 1, 0], [0, fz < 0.5 ? -1 : 1], [fx < 0.5 ? -1 : 1, fz < 0.5 ? -1 : 1]];
-    let done = 0;
-    void this.view(0, 0);
+    if (SHARP > 0 && countryAt(lat, lon) === "US") this.ask("scout", u, v).catch(() => {});
     await this.fetch(u, v);
-    const here = this.spots.get(`${u}/${v}`), sharp = here?.p && SHARP > 0 ? this.measure(here) : null;
-    progress(0.6, "Building the streets");
-    await Promise.all(first.slice(1).map(([a, b]) => this.fetch(u + a, v + b).catch(() => {}).then(() => progress(0.6 + (++done / 3) * 0.35, "Building the streets"))));
-    // Better a moment longer than a roof that changes before one's eyes.
-    if (sharp) await Promise.race([sharp, new Promise((r) => setTimeout(r, 2500))]);
+    // The mountains behind weigh as much as the streets in front, so they wait their turn.
+    void this.view(0, 0);
+    const here = this.spots.get(`${u}/${v}`);
+    if (here?.p && SHARP > 0) { this.measuring = true; void this.measure(here).finally(() => { this.measuring = false; }); }
+    progress(0.8, "Building the streets");
+    // The squares beside it come first only where one arrives close to them; the others follow while one looks around. One from another sheet of the map takes as long again as the first.
+    const w = this.span / COUNT, near = this.street(0, 0, 400), reach = near ? Math.max(70, Math.hypot(near.x, near.z) + 50) : 1e9;
+    await Promise.all([[fx < 0.5 ? -1 : 1, 0, Math.min(fx, 1 - fx)], [0, fz < 0.5 ? -1 : 1, Math.min(fz, 1 - fz)], [fx < 0.5 ? -1 : 1, fz < 0.5 ? -1 : 1, Math.hypot(Math.min(fx, 1 - fx), Math.min(fz, 1 - fz))]].filter(([a, b, d]) => d * w < ((u + a) >> 2 === u >> 2 && (v + b) >> 2 === v >> 2 || !near ? reach : 30)).map(([a, b]) => this.fetch(u + a, v + b).catch(() => {})));
     this.plant(true);
   }
   clear(): void {

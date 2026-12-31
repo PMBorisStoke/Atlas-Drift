@@ -24,6 +24,8 @@ export class Nav {
   private lost = 0;
   private drawn = { x: 1e9, z: 1e9, i: -1, n: 0 };
   private leg = false;
+  /** where the streets come closest to the place */ private door: [number, number] | null = null;
+  /** until when the way for walkers is not asked for, because the service did not answer */ private static lame = 0;
 
   constructor(hud: HTMLElement, private frame: () => Frame, private ground: () => Ground & { solid?(x: number, z: number): boolean }) {
     const g = new THREE.CylinderGeometry(1, 1, 1, 24, 1, true).translate(0, 0.5, 0);
@@ -42,7 +44,7 @@ export class Nav {
   }
 
   set(goal: Goal | null): void {
-    this.goal = goal; this.known = false;
+    this.goal = goal; this.known = false; this.door = null;
     this.way = []; this.left = []; this.i = 0; this.asked = 0; this.lost = 0; this.trail.count = 0; this.drawn.i = -1;
     this.label.hidden = this.beam.visible = !goal; this.beam.visible = !!goal;
   }
@@ -60,15 +62,17 @@ export class Nav {
   private async route(x: number, z: number, driving: boolean): Promise<void> {
     const g = this.goal!, [lat, lon] = this.frame().latLon(x, z), c = Math.cos((lat * Math.PI) / 180), far = Math.hypot((g.lat - lat) * 111320, (g.lon - lon) * 111320 * c);
     this.asked = performance.now();
-    void driving;
     const ask = async (a: [number, number], b: [number, number], full: boolean) => {
-      const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1].toFixed(5)},${a[0].toFixed(5)};${b[1].toFixed(5)},${b[0].toFixed(5)}?overview=${full ? "full" : "simplified"}&geometries=geojson`, { signal: AbortSignal.timeout(15000) });
+      // On foot one may go against the traffic and through parks.
+      const r = await fetch(`${driving || Nav.lame > performance.now() ? "https://router.project-osrm.org/route/v1/driving" : "https://routing.openstreetmap.de/routed-foot/route/v1/foot"}/${a[1].toFixed(5)},${a[0].toFixed(5)};${b[1].toFixed(5)},${b[0].toFixed(5)}?overview=${full ? "full" : "simplified"}&geometries=geojson`, { signal: AbortSignal.timeout(15000) });
       const j = await r.json() as { code: string; routes?: { distance: number; geometry: { coordinates: [number, number][] } }[] };
       if (j.code !== "Ok" || !j.routes?.[0]) throw new Error(j.code);
       return { pts: j.routes[0].geometry.coordinates.map(([o, a2]) => [a2, o] as [number, number]), len: j.routes[0].distance };
     };
     try {
-      const near = far < 150000, all = await ask([lat, lon], [g.lat, g.lon], near);
+      const near = far < 150000;
+      if (far > 40000) driving = true;
+      const all = await ask([lat, lon], [g.lat, g.lon], near).catch((e) => { if (driving) throw e; Nav.lame = performance.now() + 600000; return ask([lat, lon], [g.lat, g.lon], near); });
       let pts = all.pts, rest = 0;
       if (!near) {
         // Across the country: the next stretch in detail, the rest as a distance only.
@@ -77,6 +81,8 @@ export class Nav {
         rest = Math.max(0, all.len - first.len); pts = first.pts;
       }
       if (this.goal !== g) return;
+      // Many sights are marked in the middle of a building or a garden: the street in front of them will do.
+      const end = pts[pts.length - 1]; this.door = near && this.gap(end, [g.lat, g.lon]) < 140 ? end : null;
       if (near) pts.push([g.lat, g.lon]);
       this.leg = !near;
       const left = new Array<number>(pts.length); left[pts.length - 1] = rest;
@@ -112,7 +118,8 @@ export class Nav {
     const g = this.goal;
     if (!g) return;
     const f = this.frame(), at = f.local(g.lat, g.lon), straight = Math.hypot(at.x - x, at.z - z), now = performance.now();
-    if (straight < (driving ? 28 : 16)) { this.set(null); this.onArrive(g); return; }
+    const gate = this.door && f.local(...this.door);
+    if (straight < (driving ? 28 : 16) || gate && Math.hypot(gate.x - x, gate.z - z) < (driving ? 20 : 11)) { this.set(null); this.onArrive(g); return; }
     if (!this.known && (!this.asked || (this.way.length && this.lost > 4000 && now - this.asked > 8000) || (!this.way.length && now - this.asked > 30000) || (this.leg && this.i > this.way.length * 0.7 && now - this.asked > 8000))) void this.route(x, z, driving);
     // How far along the way we are.
     let off = 1e9, along = straight;

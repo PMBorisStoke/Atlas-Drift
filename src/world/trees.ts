@@ -13,7 +13,7 @@ export function seasonAt(d: Date): Season {
 
 const NEAR = matchMedia("(pointer: coarse)").matches ? 55 : 80;
 const VARIANTS = 3;
-const ATLAS = matchMedia("(pointer: coarse)").matches ? 192 : 256;
+const ATLAS = matchMedia("(pointer: coarse)").matches ? 168 : 256;
 const MAX = 260;
 
 type Rng = () => number;
@@ -213,6 +213,18 @@ function liveOak(seed: number): THREE.BufferGeometry {
   return m.geometry();
 }
 
+/** The pines of the South: a long bare trunk under an open, rounded crown. */
+function loblolly(seed: number): THREE.BufferGeometry {
+  const r = rng(seed), m = new Model(), bark = rgb("#7a5a46"), greens = ["#4f6b3f", "#5a7646", "#456038"].map((c) => rgb(c));
+  m.tube(v3(0, -0.02, 0), v3((r() - 0.5) * 0.08, 0.9, 0), 0.055, 0.02, 7, bark);
+  for (let k = 0; k < 12; k++) {
+    const t = k / 11, a = k * 2.4 + r(), o = (0.62 - t * 0.5) * (0.75 + r() * 0.35), y = 0.55 + t * 0.36;
+    if (k < 7) m.tube(v3(0, y - 0.03, 0), v3(Math.cos(a) * o, y, Math.sin(a) * o), 0.018, 0.008, 4, bark);
+    m.blob(v3(Math.cos(a) * o, y, Math.sin(a) * o), 0.34 - t * 0.08, 0.065 + r() * 0.02, seed + k * 3, greens[k % 3]);
+  }
+  return m.geometry();
+}
+
 /** Saguaro: a ribbed column, and with age a few arms that turn up. */
 function saguaro(seed: number): THREE.BufferGeometry {
   const r = rng(seed), m = new Model(), c = rgb(["#5f7548", "#68794c", "#586d47"][seed % 3]);
@@ -271,7 +283,7 @@ export class Trees {
     this.mild = mild;
     this.group.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose?.(); });
     this.group.clear();
-    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season, mild)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4))).concat([0, 1, 2].map((v) => liveOak(73 + v * 6))).concat([0, 1, 2].map((v) => saguaro(72 + v))).concat([0, 1, 2].map((v) => joshua(81 + v * 5)));
+    const models = [0, 1, 2].map((v) => broadleaf(12 + v * 7, season, mild)).concat([0, 1, 2].map((v) => conifer(31 + v * 5))).concat([0, 1, 2].map((v) => palm(47 + v * 3))).concat([0, 1, 2].map((v) => pinon(61 + v * 4))).concat([0, 1, 2].map((v) => liveOak(73 + v * 6))).concat([0, 1, 2].map((v) => saguaro(72 + v))).concat([0, 1, 2].map((v) => joshua(81 + v * 5))).concat([0, 1, 2].map((v) => loblolly(95 + v * 7)));
     this.photograph(models, season, renderer);
     const mat = dressed(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), "tree", (s) => {
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;")
@@ -324,7 +336,7 @@ export class Trees {
   }
 
   private buildFar(): void {
-    const n = VARIANTS * 7;
+    const n = VARIANTS * 8;
     const quad = new THREE.BufferGeometry();
     quad.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
     quad.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3));

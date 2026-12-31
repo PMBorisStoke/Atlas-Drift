@@ -4,7 +4,8 @@ import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
-import { align, survey } from "./survey";
+import { ages } from "./ages";
+import { align, gridded, survey, surveyed } from "./survey";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -42,6 +43,7 @@ export async function roofs(px: number, py: number): Promise<Roofs | null> { con
 
 export async function piece(px: number, py: number): Promise<Piece> {
   const tx = Math.floor(px / CUT), ty = Math.floor(py / CUT);
+  void heights(px, py).catch(() => {}); // on its way while the map comes in
   const P = await place(tx, ty);
   const size = P.size / CUT, ox = (px - tx * CUT) * size, oz = (py - ty * CUT) * size;
   const raw = await heights(px, py);
@@ -235,9 +237,10 @@ export async function piece(px: number, py: number): Promise<Piece> {
   if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
+  const top = (Math.atan(Math.sinh(Math.PI * (1 - (2 * py) / 2 ** (Z + 2)))) * 180) / Math.PI, age = country === "US" ? ages(top, lon).then((f) => f && ((x: number, z: number) => f(top - z / 111320, lon + (x - size / 2) / (111320 * Math.cos((top * Math.PI) / 180))))) : null;
   // The laser survey comes later, once the visitor is near; the same houses are then built anew.
-  const fresh = () => shops.map((s) => ({ ...s })), first = shops.map((s) => ({ ...s })), parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, first);
-  if (country === "US") { again.set(`${px}/${py}`, async () => { const rings = mine.filter((b) => b.area > 14).map((b) => b.ring), p = await survey(Z + 2, px, py, size, rings); if (!p) return null; align(p, rings, size); const s = fresh(); return { parts: homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, s, p), shops: s.filter((q) => q.kind === "wall") }; }); for (const k of again.keys()) { if (again.size <= 20) break; again.delete(k); } }
+  const fresh = () => shops.map((s) => ({ ...s })), first = shops.map((s) => ({ ...s })), aged = await age, parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, first, null, aged);
+  if (surveyed(country)) { again.set(`${px}/${py}`, async () => { const rings = mine.filter((b) => b.area > 14).map((b) => b.ring), p = await (country === "US" ? survey(Z + 2, px, py, size, rings) : gridded(country, Z + 2, px, py, size, rings, wideLand)); if (!p) return null; align(p, rings, size); const s = fresh(); return { parts: homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, s, p, aged), shops: s.filter((q) => q.kind === "wall") }; }); for (const k of again.keys()) { if (again.size <= 20) break; again.delete(k); } }
   const trees = plant(P, ox, oz, size, land, edgeAt, mine, P.lat, lon);
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
@@ -593,8 +596,9 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
     if (edge(x, z) < 0.5) return;
     if (P.cover[Math.max(0, Math.min(PX - 1, Math.round((z + oz) * s))) * PX + Math.max(0, Math.min(PX - 1, Math.round((x + ox) * s)))] === WATER) return; // dark swell is not a tree
     const a = rnd(x, z), palmy = lat < 34.6 && lon < -114 || lat < 28.5 && lon > -83 || lat < 34.05 && lon < -109.8 || lat < 36.6 && lon < -114 || lat < 23, ever = (west ? 0.5 : 0.2) + (lat > 44 ? 0.2 : 0) + (lat > 30 && lat < 36 && lon > -95 ? 0.25 : 0);
-    const lone = wild && !near0.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)), kind = lone && lon < -102 ? (r > 3.3 ? wild.wide : wild.small) || (rnd(z, x) < 0.12 && lat > 40 ? 1 : 0) : W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? 1 : 0;
-    const h = kind === 3 ? 2.2 + r * 0.9 + a * 1.4 : kind === 2 ? 8 + a * 9 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
+    const southern = lon > -97 && lat < (lon > -79 ? 37.5 : 35.3);
+    const lone = wild && !near0.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)), kind = lone && lon < -102 ? (r > 3.3 ? wild.wide : wild.small) || (rnd(z, x) < 0.12 && lat > 40 ? 1 : 0) : W ? (a < W.palm && r < 3 ? 2 : rnd(z, x) < W.ever * (W.mild ? 1 : town.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.04 : near.has(Math.floor(z / 32) * 999 + Math.floor(x / 32)) ? 0.3 : 1) ? (W.mild ? 4 : 1) : 0) : palmy ? (r < 2.3 && a < 0.45 ? 2 : 4) : lat < 31 ? (a < 0.6 ? 4 : southern ? 7 : 1) : deep && a < ever + 0.3 || a < ever * 0.5 ? (southern ? 7 : 1) : 0;
+    const h = kind === 3 ? 2.2 + r * 0.9 + a * 1.4 : kind === 2 ? 8 + a * 9 : kind === 7 ? 9 + r * 2 + a * 7 : kind === 1 ? 5 + r * 2.3 + a * 5 : 3.2 + r * 1.75 + a * 2.5;
     if (P.high) { let top = 0; const u = Math.round((x + ox) * s), v = Math.round((z + oz) * s), e = Math.max(1, Math.round(r * s * 0.6)); for (let b = -e; b <= e; b++) for (let a = -e; a <= e; a++) if (u + a >= 0 && v + b >= 0 && u + a < PX && v + b < PX) top = Math.max(top, P.high[(v + b) * PX + u + a]); if (top > 2 && top < 70) { const k = Math.max(top, r * 1.25) * (0.95 + a * 0.12); out.push(x, land(x, z), z, k, kind === 2 ? Math.min(r, 2) : r, kind); return; } }
     out.push(x, land(x, z), z, h, kind === 2 ? Math.min(r, 2) : r, kind);
   };
