@@ -11,7 +11,7 @@ import { Walker } from "./player/walker";
 import { Car } from "./player/car";
 import { loadSettings, Menu, type Pick } from "./ui/menu";
 import { CAVE_ABOUT, COUNTRY_ABOUT, GETTYSBURG_ABOUT } from "./ui/about";
-import { Nav } from "./ui/nav";
+import { Nav, type Goal } from "./ui/nav";
 import { Sheet } from "./ui/sheet";
 import { Globe } from "./ui/globe";
 import { setBuildingLook } from "./world/buildings";
@@ -22,6 +22,8 @@ import type { Cave } from "./cave/cave";
 import { LIFT, MOUTH, STOPS } from "./cave/plan";
 import { find } from "./us/sights";
 import { outdoors, sights, villages } from "./us/look";
+import type { Sight } from "./us/sights";
+import { story, tour, type Tour } from "./us/tour";
 import type { Hike, Outdoors } from "./us/outdoors";
 import { Boards, Falls, under } from "./us/trails";
 import { hand, setHand } from "./world/lanes";
@@ -173,7 +175,7 @@ function describe(force = false): void {
     document.title = `Atlas Drift · ${name}`;
     canvas.setAttribute("aria-label", `3D view of ${name}`);
     menu.setTown(name, town ? GETTYSBURG_ABOUT : COUNTRY_ABOUT, town ? `${base}data/addresses.json` : "");
-    if (town) menu.setSights(HOME.places);
+    if (town) { const t = tour(HOME.places.flatMap((a) => a[1]).map((p) => ({ ...spotOf(p), name: p.name, note: p.note })), lat, lon); menu.setSights([...(t ? [["A walk near here", [t]] as [string, Pick[]]] : []), ...HOME.places]); }
   }
   const key = town ? "home" : `${lat.toFixed(1)},${lon.toFixed(1)}`;
   if (key !== listed || force) {
@@ -186,6 +188,8 @@ function describe(force = false): void {
         const o = groups.out, more = (o?.hikes.length ?? 0) + (o?.views.length ?? 0) > 0;
         const all: [string, Pick[]][] = [];
         if (underfoot(lat, lon)) all.push(["Inside Carlsbad Cavern", STOPS.map(([name, n], i) => ({ id: `cave-${i}`, name, note: n, lat: MOUTH[0], lon: MOUTH[1] }))]);
+        const t = groups.near && tour(groups.near as Sight[], lat, lon);
+        if (t) all.push(["A walk near here", [t]]);
         if (o?.hikes.length) all.push([`Trails${o.park ? ` in ${o.park}` : ""}`, o.hikes]);
         if (o?.views.length) all.push(["Overlooks and landmarks", o.views]);
         if (groups.near?.length) all.push(["Sights near here", groups.near]);
@@ -227,6 +231,7 @@ menu.onPick = (p) => {
   if ("id" in p && String(p.id).startsWith("cave-")) return void travel(p);
   const s = spotOf(p);
   if ("way" in p) { const h = p as Hike; return sheet.show(h.name, h.note, [["Hike it", () => void hike(h)], ["Guide me to the trailhead", () => nav.set({ ...s, name: `${h.name} trailhead` })]]); }
+  if ("stops" in p) { const t = p as Tour, [a, b] = land().latLon(me().x, me().z), far = Math.hypot(a - t.lat, (b - t.lon) * Math.cos((a * Math.PI) / 180)) * 111320 > 700; return sheet.show(t.name, t.note, [["Start walking", () => void visit(t.stops, 0, far)]]); }
   sheet.show(p.name, p.note, [["Guide me there", () => { nav.set({ ...s, name: p.name }); }], ["Jump there", () => void travel(p)]]);
 };
 /** Puts us at the start of a trail with the way ahead marked out. */
@@ -237,7 +242,23 @@ async function hike(h: Hike): Promise<void> {
   if (Math.hypot(at[0] - a[0], (at[1] - a[1]) * c) * 111320 > 40) await fly(a[0], a[1], h.name, { heading, exact: true, drive: false, pitch: 2 });
   nav.follow({ lat: h.way[h.way.length - 1][0], lon: h.way[h.way.length - 1][1], name: h.name, note: "You have reached the end of the trail" }, h.way);
 }
-nav.onArrive = (g) => menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
+/** The walk under way: its sights, and the one we are heading for. */
+let walk: { stops: Sight[]; i: number; goal?: Goal } | null = null;
+async function visit(stops: Sight[], i: number, jump = false): Promise<void> {
+  const s = stops[i], q = me();
+  if (driving) ride(false, q.x, q.z, q.heading);
+  if (jump) { await fly(s.lat, s.lon, s.name); walk = { stops, i }; return void meet(s); }
+  walk = { stops, i, goal: { lat: s.lat, lon: s.lon, name: `${i + 1} of ${stops.length}: ${s.name}` } };
+  nav.set(walk.goal!);
+  void story(s); // ready by the time we get there
+}
+async function meet(s: Sight): Promise<void> {
+  const w = walk!, next = w.stops[w.i + 1], text = await story(s);
+  if (walk !== w) return;
+  walk = null;
+  sheet.show(s.name, next ? text : `${text} This was the last stop.`, next ? [[`Next: ${next.name}`, () => void visit(w.stops, w.i + 1)]] : [["Done", () => {}]]);
+}
+nav.onArrive = (g) => walk?.goal === g ? void meet(walk!.stops[walk!.i]) : menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
 let queued = 0;
 menu.onChange = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
 menu.onToggle = (open) => { input.setEnabled(!open); if (open) sheet.hide(); };

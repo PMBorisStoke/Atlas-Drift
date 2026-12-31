@@ -1,7 +1,7 @@
 import { english, vector } from "./data";
 import type { City } from "./where";
 
-export interface Sight { name: string; note: string; lat: number; lon: number }
+export interface Sight { name: string; note: string; lat: number; lon: number; /** its article */ page?: string }
 
 /** What an article is about, when it is not somewhere to go and look at. */
 const DULL = /\b(city|cities|town|village|borough|county|neighbou?rhood|census|unincorporated|community|metropolitan|company|corporation|newspaper|radio|television|channel|airline|school district|high school|bank |murder|shooting|attack|riot|crash|accident|disaster|fire in|event|festival|season|team|franchise|club|band|person|politician|agency|organi[sz]ation|union|law firm|publisher|magazine|railway line|rapid transit|bus |route|highway|interstate|expressway|street in|avenue in|road in|subway|train station|metro station|station on|district of|ward|constituency|diocese|hospital|broadcast|department store chain|brand|website|film|song|album|book)\b/i;
@@ -61,7 +61,7 @@ export function sights(lat: number, lon: number): Promise<Sight[]> {
       for (const a of (j.query?.pages ?? []).sort((m, n) => m.index - n.index)) {
         const c = a.coordinates?.[0], d = a.description ?? "";
         if (!c || !d || DULL.test(d) || /,\s[A-Z][a-z]+$/.test(a.title) || got.some((s) => s.name === a.title)) continue;
-        got.push({ name: a.title.replace(/ \([^)]*\)$/, ""), note: cut(d[0].toUpperCase() + d.slice(1)), lat: c.lat, lon: c.lon });
+        got.push({ name: a.title.replace(/ \([^)]*\)$/, ""), note: cut(d[0].toUpperCase() + d.slice(1)), lat: c.lat, lon: c.lon, page: a.title });
       }
       if (got.length >= 12) break;
     } } catch { silent = true; }
