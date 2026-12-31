@@ -34,6 +34,7 @@ export class View {
   private fall = new Falling();
   /** News of the weather, or none: then the sky is fair. */
   weather: Weather | null = null;
+  /** How much of a town is around, 0 to 1. */ town = 0;
   onSky: (state: SkyState, a: Atmosphere) => void = () => {};
 
   constructor(private canvas: HTMLCanvasElement) {
@@ -82,6 +83,7 @@ export class View {
     this.sky.cover(w ? w.cloud : null, Math.max(shut, murk));
     this.fall.set(w);
     { const a = (((w?.from ?? 290) + 180) * Math.PI) / 180, v = Math.min(20, (w?.wind ?? 8) / 3.6); shared.uWind.value.set(Math.sin(a) * v, -Math.cos(a) * v); }
+    shared.uWet.value = w && w.rain > 0 && w.celsius > -1 ? 0.6 + 0.4 * smooth(0, 1.5, w.rain) : 0;
     shared.uSnow.value = w ? smooth(0.3, 9, w.lying) : 0;
     this.sky.update(s, a, time);
     // Light from the open sky, mostly neutral once it has bounced off everything else.
@@ -135,7 +137,7 @@ export class View {
 
   render(time: number): void {
     if (this.inside) { this.renderer.toneMappingExposure = 1; this.renderer.render(this.inside, this.camera); return; }
-    this.sky.time = time;
+    this.sky.time = time; this.sky.town = this.town; shared.uTown.value += (this.town - shared.uTown.value) * 0.05;
     shared.uTime.value = time;
     this.aimSun();
     this.fall.update(time, this.camera, this.atmosphere.horizon, this.renderer.domElement.height);

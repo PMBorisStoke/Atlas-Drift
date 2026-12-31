@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { surfaceMaterial } from "../render/materials";
+import type { Shine } from "./glow";
 import { finish, Mat, MeshBuilder, type V3 } from "../render/mesh";
 
 const STEEL = finish(Mat.Plain, "#7d8482"), CASE = finish(Mat.Plain, "#20221f");
-const LAMPS = [new THREE.Color("#ff3b28"), new THREE.Color("#ffb629"), new THREE.Color("#3dff9a")], OFF = new THREE.Color("#141512");
+const LAMPS = [new THREE.Color("#ff3b28"), new THREE.Color("#ffb629"), new THREE.Color("#3dff9a")], HUES: [number, number, number][] = [[1, 0.13, 0.07], [1, 0.5, 0.08], [0.12, 1, 0.5]], OFF = new THREE.Color("#141512");
 
 /** Traffic lights on masts that reach over the lanes. All lights of one direction change together. */
 export class Signals {
@@ -14,6 +15,7 @@ export class Signals {
   private bulbs: THREE.InstancedMesh | null = null;
   private phase: number[] = [];
   private shown = -1;
+  /** the bulbs, for their glow; `built` counts how often they were set up anew */ readonly shine: Shine[] = []; built = 0;
 
   set(list: number[]): void { this.list = list; this.at.x = 1e9; }
 
@@ -23,6 +25,7 @@ export class Signals {
     if (t !== this.shown && this.bulbs) { this.shown = t; this.light(t / 2); }
   }
   /** Red, amber or green for a direction, at a second of the 50-second cycle. */
+  get cycle(): number { return (Math.max(0, this.shown) / 2) % 50; }
   private light(t: number): void {
     const b = this.bulbs!;
     for (let i = 0; i < this.phase.length; i++) { const u = (t + (this.phase[i] ? 25 : 0)) % 50, on = u < 20 ? 2 : u < 23.5 ? 1 : 0; for (let k = 0; k < 3; k++) b.setColorAt(i * 3 + k, on === k ? LAMPS[k] : OFF); }
@@ -31,7 +34,7 @@ export class Signals {
   private build(x: number, z: number): void {
     this.at = { x, z };
     for (const o of [this.mesh, this.bulbs]) if (o) { this.group.remove(o); o.geometry.dispose(); }
-    this.mesh = this.bulbs = null; this.phase = [];
+    this.mesh = this.bulbs = null; this.phase = []; this.shine.length = 0; this.built++;
     const m = new MeshBuilder(), spots: V3[] = [], turn: number[] = [];
     for (let i = 0; i < this.list.length; i += 6) {
       const [px, py, pz, a, arm, lanes] = this.list.slice(i, i + 6);
@@ -44,7 +47,7 @@ export class Signals {
       m.box([px + X[0] * arm * 0.5, py + 5.75, pz + X[2] * arm * 0.5], R, out, Math.abs(arm), 0.12, 0.12, STEEL); }
       const put = (hx: number, hy: number, hz: number) => {
         m.box([hx, hy, hz], R, out, 0.36, 1.06, 0.2, CASE);
-        for (let k = 0; k < 3; k++) { spots.push([hx + out[0] * 0.12, hy + 0.87 - k * 0.33, hz + out[2] * 0.12]); turn.push(a); }
+        for (let k = 0; k < 3; k++) { spots.push([hx + out[0] * 0.12, hy + 0.87 - k * 0.33, hz + out[2] * 0.12]); turn.push(a); this.shine.push({ x: hx + out[0] * 0.14, y: hy + 0.87 - k * 0.33, z: hz + out[2] * 0.14, ground: py, rgb: HUES[k], size: 1.5, out: [out[0], out[2]], phase: Math.abs(Math.sin(a)) > 0.707 ? 1 : 0, k }); }
         this.phase.push(Math.abs(Math.sin(a)) > 0.707 ? 1 : 0);
       };
       for (let h = 0; h < heads; h++) { const d = Math.abs(arm) - 0.4 - h * 3.2, k = Math.sign(arm) * d; if (d > 1.5) put(px + X[0] * k, py + 5.25, pz + X[2] * k); }

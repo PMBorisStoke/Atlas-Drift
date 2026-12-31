@@ -6,12 +6,12 @@ import type { Solid } from "./buildings";
 import type { Tree } from "./trees";
 
 /** Pools of lamplight on a 1 m grid: brightness and the direction it comes from, for any number of lamps. */
-export function bakeLamps(lamps: { x: number; z: number; power: number }[]): void {
+export function bakeLamps(lamps: { x: number; z: number; power: number; reach?: number }[]): void {
   const n = 640;
   const x0 = -n / 2, z0 = -n / 2;
   const e = new Float32Array(n * n), dx = new Float32Array(n * n), dz = new Float32Array(n * n);
   for (const l of lamps) {
-    const R = 24;
+    const R = l.reach ?? 24;
     for (let j = Math.max(0, Math.floor(l.z - z0 - R)); j < Math.min(n, l.z - z0 + R); j++)
       for (let i = Math.max(0, Math.floor(l.x - x0 - R)); i < Math.min(n, l.x - x0 + R); i++) {
         const u = l.x - (x0 + i + 0.5), v = l.z - (z0 + j + 0.5), d2 = u * u + v * v;

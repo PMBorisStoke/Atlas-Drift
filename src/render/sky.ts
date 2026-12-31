@@ -85,11 +85,11 @@ export class Sky {
       uniforms: {
         uZenith: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() },
         uGround: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3() }, uMoon: { value: new THREE.Vector3() }, uMoonLit: { value: 1 },
-        uNight: { value: 0 }, uTime: { value: 0 }, uSid: { value: 0 }, uCloud: { value: 0.46 }, uWool: { value: wool() }, uVeil: { value: 0 },
+        uNight: { value: 0 }, uTime: { value: 0 }, uSid: { value: 0 }, uCloud: { value: 0.46 }, uWool: { value: wool() }, uVeil: { value: 0 }, uTown: { value: 0 },
       },
       vertexShader: `varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }`,
       fragmentShader: `
-        varying vec3 vD; uniform vec3 uZenith,uHorizon,uGlow,uGround,uSun,uMoon; uniform float uNight,uTime,uSid,uMoonLit,uCloud,uVeil;
+        varying vec3 vD; uniform vec3 uZenith,uHorizon,uGlow,uGround,uSun,uMoon; uniform float uNight,uTime,uSid,uMoonLit,uCloud,uVeil,uTown;
         float h12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
         float h13(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
         float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h12(i),h12(i+vec2(1,0)),f.x),mix(h12(i+vec2(0,1)),h12(i+vec2(1,1)),f.x),f.y); }
@@ -113,6 +113,8 @@ export class Sky {
             float st=smoothstep(.988,1.,r)*smoothstep(.32,.0,length(f))*(.35+.65*h13(id+9.));
             c+=vec3(.85,.9,1.)*st*uNight*smoothstep(0.,.25,y)*1.4;
           }
+          // A town lights the air over it, and the clouds more than the clear sky.
+          vec3 lamps=vec3(.24,.165,.105)*uTown*uNight*exp(-y*4.); c+=lamps*.3;
           float md=dot(d,uMoon);
           { float disc=smoothstep(.99992,.99996,md);
             vec3 mx=normalize(cross(uMoon,vec3(0,1,0))); vec2 q=vec2(dot(d,mx),d.y-uMoon.y)*110.;
@@ -125,7 +127,7 @@ export class Sky {
             float az=atan(d.z,d.x)*.1591549, toSun=pow(max(sd,0.),3.);
             c*=1.+(wisp(vec2(az*2.,y*2.6))-.5)*.10*(1.-uNight); // the brush in the open sky
             vec3 shade=mix(mix(uHorizon,uZenith,.42)*.86,uGlow*.62,.22*toSun)*mix(1.,.8,smoothstep(.3,.02,uSun.y)), lit=mix(mix(vec3(.98,.97,.95)*max(uHorizon.g,uHorizon.r)*1.12,vec3(1.04),.35),uGlow*1.08,.22+.5*toSun);
-            vec3 dark=uHorizon*.8+vec3(.012,.014,.02);
+            vec3 dark=uHorizon*.8+vec3(.012,.014,.02)+lamps*(.42+.4*uVeil);
             float fair=1.-uVeil;
             // High, combed cloud.
             { vec2 p=(d.xz/(y+.22))*.16+uTime*vec2(.00012,.00006); float n=wisp(vec2(dot(p,vec2(.8,.6)),dot(p,vec2(-.6,.8))*4.2)+wisp(p*.7)*.35);
@@ -183,6 +185,7 @@ export class Sky {
     u.uVeil.value = veil;
   }
 
+  set town(t: number) { const u = this.mat.uniforms.uTown; u.value += (t - u.value) * 0.05; }
   set time(t: number) {
     this.mat.uniforms.uTime.value = t;
   }
