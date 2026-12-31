@@ -1,5 +1,6 @@
 import type { Tags } from "./data";
 import { ARCHES } from "./arches";
+import { TOMBS } from "./petra";
 
 /** Famous works the map holds only as a point or leaves out, put together from published measurements.
  *  Every piece is an upright solid: centre (metres east and south of the anchor), width, depth, turn in degrees, bottom, top, colour, roof. */
@@ -45,6 +46,7 @@ function citadel(): Piece3[] {
 }
 export const MADE: Made[] = [
   { id: "citadel", lat: 31.7761, lon: 35.2281, name: "Tower of David", pieces: citadel() },
+  ...TOMBS.map((t): Made => ({ id: t.id, lat: t.lat, lon: t.lon, name: t.name, form: ["tomb", t.h, t.wide, t.turn], rgb: t.rgb, clear: 30, instead: t.instead })),
   ...ARCHES.map((a): Made => ({ id: a.id, lat: a.lat, lon: a.lon, name: a.name, form: ["stone", 40, a.post ? 20 : 12, a.turn], rgb: a.rgb, clear: 34 })),
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
@@ -92,6 +94,8 @@ const SCHEME: [number, number, number, Tags][] = [
   [35.7143, 139.7966, 120, { facade_color: "#a63c2c", roof_color: "#6a6d70" }],
   // Fushimi Inari: vermilion halls under brown bark roofs.
   [34.96715, 135.7731, 82, { facade_color: "#b8432c", roof_color: "#6b5a4b" }], [34.96656, 135.7756, 22, { facade_color: "#b8432c", roof_color: "#6b5a4b" }],
+  // Saint Catherine's Monastery: granite and plaster in the colours of the mountain.
+  [28.5559, 33.9754, 135, { facade_color: "#b89a78", facade_material: "stone", roof_color: "#a8937a" }],
 ];
 export const scheme = (lat: number, lon: number): Tags | null => { for (const [a, b, r, t] of SCHEME) if (Math.hypot((lat - a) * 111320, (lon - b) * 111320 * Math.cos(a * rad)) < r) return t; return null; };
 /** What the walls of well known buildings are made of, where the map does not say or gives a sign painter's colour: first part of the map's id, colour, material, roof, height, roof form. */

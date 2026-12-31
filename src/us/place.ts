@@ -2,6 +2,7 @@ import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
 import { dress, fallen, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
+import { type Cliff, gorge } from "./petra";
 import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
 import { bigBook, book, cuts, deckNear, land as height } from "./bridges";
@@ -32,7 +33,7 @@ export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: num
 export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge" | "wood"; h: number; thick: number; rgb: string; /** worked out from the houses, not mapped */ yard?: boolean; /** rendered instead of laid in blocks */ smooth?: boolean; /** without battlements */ plain?: boolean }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
-  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
+  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** cliffs of gorges the survey cannot see */ cliffs: Cliff[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
   cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; /** shrubs in open country: x and z in pixels, and how dark each is against the ground */ brush: Float32Array | null; tint: Uint8Array; seen: boolean;
 }
 
@@ -284,7 +285,7 @@ async function make(x: number, y: number): Promise<Place> {
     if (kind === "city" && country === "CN" && /imperial_chinese|长城/.test(`${q.tags.source_tags} ${q.tags["@name"]}`)) { for (const p of q.parts) great.push(deep(p)); continue; }
     // The west side of the Temple Mount: great dressed blocks of Herod's time below, small stones above, and no battlements.
     if (String(q.tags.id).startsWith("1e51fb2f")) { for (const p of q.parts) walls.push({ line: deep(p), kind, h: 11, thick: 2.2, rgb: "cdbf9f", plain: true }); continue; }
-    for (const p of q.parts) walls.push({ line: deep(p), kind, h: Math.min(40, h || (kind === "city" ? 10 : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
+    for (const p of q.parts) walls.push({ line: deep(p), kind, h: Math.min(40, h || (kind === "city" ? 10 : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
   }
   // The outline of the Alhambra is its ring of walls.
   if (country === "ES") for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags["@name"] === "Alhambra") { const l = deep(q.parts[0]); walls.push({ line: Float64Array.from([...l, l[0], l[1]]), kind: "city", h: 9, thick: 1.6, rgb: "b98660", smooth: true }); }
@@ -317,6 +318,11 @@ async function make(x: number, y: number): Promise<Place> {
   const benches = layer(base, "infrastructure").filter((q) => q.type === 2 && q.tags.class === "bench").flatMap((q) => q.parts.map(deep));
   // Graves stand in rows wherever the map knows a cemetery. How they are laid out is worked out, not mapped.
   const graves = [...layer(base, "land_use"), ...layer(base, "infrastructure")].filter((q) => q.type === 3 && /^(cemetery|grave_yard)$/.test(String(q.tags.class))).map((q) => ({ rings: q.parts.map(deep), flat: /jewish|muslim/.test(String(q.tags.source_tags)) || country === "IL" || country === "PS" }));
+  const cliffs: Cliff[] = []; if (gorge(lat, lon) || abroad && MADE.some((w) => w.form?.[0] === "tomb" && Math.abs(w.lat - lat) < 0.02 && Math.abs(w.lon - lon) < 0.02)) for (const q of layer(base, "land")) if (q.type === 2 && q.tags.class === "cliff") for (const p of q.parts) {
+    let run: number[] = [], as: ReturnType<typeof gorge> = null; const l = deep(p), end = () => { if (run.length > 2 && as) cliffs.push({ line: Float64Array.from(run), ...as }); run = []; };
+    for (let i = 0; i < l.length; i += 2) { const g = gorge((Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + l[i + 1] / size)) / n))) * 180) / Math.PI, ((x + l[i] / size) / n) * 360 - 180); if (!g) end(); else { as = g; run.push(l[i], l[i + 1]); } }
+    end();
+  }
   const open: Float64Array[] = [];
   for (const q of layer(base, "land_use")) if (q.type === 3 && /^(pedestrian|plaza)$/.test(String(q.tags.class ?? q.tags.subtype))) {
     const l = deep(q.parts[0]); let u = 0, v = 0; for (let i = 0; i < l.length; i += 2) { u += (l[i] * 2) / l.length; v += (l[i + 1] * 2) / l.length; }
@@ -361,7 +367,7 @@ async function make(x: number, y: number): Promise<Place> {
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
   walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT; }));
   if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
-  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, graves, cover, tree, high, brush: low, tint, seen: !!photo };
+  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, cliffs, graves, cover, tree, high, brush: low, tint, seen: !!photo };
 }
 
 /** Nothing hangs in the air: a raised piece that no other piece reaches up to is taken down to the ground. */
@@ -468,6 +474,10 @@ const KNOWN: Record<string, Tags> = {
   "46910dd2-90a7-43a7-a93b-45f494ca8d01": { height: 16, facade_color: "#cbbd9d", facade_material: "stone" },
   "72cd2ec8-f432-3e18-a089-11e0414570be": { height: 34, roof_height: 14, roof_shape: "dome", facade_color: "#cbbd9d", roof_color: "#6a7075" },
   "11ac4e57-3784-427d-869b-a7a9a398d0f2": { height: 40, roof_height: 8, roof_shape: "pyramidal", facade_color: "#cbbd9d", roof_color: "#6a7075", class: "tower" },
+  // Saint Catherine's Monastery in Sinai: low roofs behind its walls, over which the church and the mosque rise. Heights set by eye.
+  "09badfe2-ba92-49bd-99cb-14af401ce157": { height: 8, roof_shape: "flat" }, "c07a55ee-b7d7-4749-b868-10e9145fa957": { height: 15, roof_shape: "gabled", roof_color: "#8d8f8e" }, "faa3ac3c-65fa-4142-8652-3ccc73432e03": { height: 11, roof_shape: "flat" }, "7da61348-cc40-493b-ab63-cea1bee82672": { height: 10, roof_shape: "flat" },
+  // The stalls facing the two great fronts of Petra are low.
+  "ad45608b-cd9f-4010-bfef-2b4e1d76f77e": { height: 3.2 }, "9c173ffc-9d78-4b34-b754-b0f7d474589a": { height: 3.2 },
   // Lantern of the Basilica of the Annunciation, Nazareth.
   "26b0555c-2ba6-3f1c-940f-60e3260c10dd": { height: 55, min_height: 17, roof_shape: "cone", roof_height: 30, roof_color: "#b9b6ac", facade_color: "#cfc6b0" },
   // The Great Sphinx: its head is rounded.

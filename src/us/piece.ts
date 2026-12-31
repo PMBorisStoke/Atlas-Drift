@@ -6,6 +6,7 @@ import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
 import { ages } from "./ages";
 import { align, gridded, survey, surveyed } from "./survey";
+import { cliffs } from "./petra";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -232,7 +233,12 @@ export async function piece(px: number, py: number): Promise<Piece> {
     const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
     if (r.length < 3) continue;
     sculpt(art, b, r, low);
-    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+  }
+  if (P.cliffs.length) {
+    const fronts = P.houses.filter((b) => b.tags.form === "tomb").map((b) => ({ x: b.cx - ox, z: b.cz - oz, turn: Number(b.tags.turn), half: Number(b.tags.wide) / 2, h: b.h }));
+    for (const f of fronts) if (inSquare(f.x, f.z)) { const c = Math.cos((f.turn * Math.PI) / 180) * f.half, s = Math.sin((f.turn * Math.PI) / 180) * f.half; bars.push(f.x - c, f.z - s, f.x + c, f.z + s, 0.8, land(f.x, f.z) + f.h); }
+    cliffs(art, P.cliffs.map((c) => ({ ...c, line: c.line.map((v, i) => v - (i % 2 ? oz : ox)) })), wideLand, inSquare, fronts, bars);
   }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
   if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);

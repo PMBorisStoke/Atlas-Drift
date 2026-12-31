@@ -44,6 +44,8 @@ export function standAt(lat: number, lon: number): number[] | undefined {
   const a = w.turn * rad, b = a - Math.PI / 2, [u, v, up] = w.stand, c = Math.cos(lat * rad);
   return [w.lat + (Math.cos(a) * u + Math.cos(b) * v) / M, w.lon + (Math.sin(a) * u + Math.sin(b) * v) / (M * c), w.lat, w.lon, up];
 }
+/** Latitude, longitude, level out to, blended out to (metres), height. */
+const COURTS = [[30.32215, 35.45172, 32, 75, 996], [30.33806, 35.4307, 42, 85, 1068]];
 /** Takes away the hill that the survey saw where an arch stands over open air. */
 export function opened(h: Float32Array, z: number, x: number, y: number): Float32Array {
   const n = 2 ** z;
@@ -56,6 +58,13 @@ export function opened(h: Float32Array, z: number, x: number, y: number): Float3
       const e = (i + 0.5 - u0) * m, s = (j + 0.5 - v0) * m, u = e * Math.sin(a) - s * Math.cos(a), v = -e * Math.cos(a) - s * Math.sin(a);
       for (const [p, q, f, t, level, slope = 0] of w.cut) if (u > p && u < q && v > f && v < t) h[j * 256 + i] = Math.min(h[j * 256 + i], level + slope * u);
     }
+  }
+  // Courts before the cut fronts of Petra are level; between tall rocks the radar smears them into a slope.
+  for (const [lat, lon, near, far, level] of COURTS) {
+    const m = (40075016.686 * Math.cos(lat * rad)) / n / 256, u0 = (((lon + 180) / 360) * n - x) * 256, v0 = (((1 - Math.asinh(Math.tan(lat * rad)) / Math.PI) / 2) * n - y) * 256, r = far / m;
+    if (u0 < -r || v0 < -r || u0 > 256 + r || v0 > 256 + r) continue;
+    h = h.slice();
+    for (let j = Math.max(0, Math.floor(v0 - r)); j < Math.min(256, v0 + r); j++) for (let i = Math.max(0, Math.floor(u0 - r)); i < Math.min(256, u0 + r); i++) { const d = Math.hypot(i + 0.5 - u0, j + 0.5 - v0) * m, t = Math.max(0, Math.min(1, (far - d) / (far - near))), k = t * t * (3 - 2 * t); h[j * 256 + i] += (level - h[j * 256 + i]) * k; }
   }
   return h;
 }
