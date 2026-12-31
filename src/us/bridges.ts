@@ -33,7 +33,7 @@ export function book(list: { id: string; line: Float64Array; q: Feature }[], k: 
       const last = w.pieces[w.pieces.length - 1];
       if (last && Math.abs(last.to - a * L) < 3) { last.to = b * L; continue; }
       const level = Math.max(1, ...levels.filter((v) => (v.between?.[0] ?? 0) < b - 1e-6 && (v.between?.[1] ?? 1) > a + 1e-6).map((v) => v.value));
-      w.pieces.push({ id, line, at, from: a * L, to: b * L, level: Math.min(4, level), link: q.tags.subclass === "link", start: 0, flip: false, foot: /^(footway|path|steps)$/.test(String(q.tags.class)) });
+      w.pieces.push({ id, line, at, from: a * L, to: b * L, level: Math.min(4, level), link: q.tags.subclass === "link", start: 0, flip: false, foot: /^(footway|path|steps|pedestrian)$/.test(String(q.tags.class)) });
     }
     if (!w.pieces.length && !w.gone.length) continue;
     all.push(...w.pieces);
@@ -96,7 +96,7 @@ function profile(c: Chain): Promise<{ y: Float64Array; step: number }> {
     const g = await Promise.all(pts.map(([x, y]) => land(x, y, z).catch(() => 0)));
     const y0 = g[0], y1 = g[n - 1], low = [...g].sort((a, b) => a - b)[n >> 1];
     // Long crossings of open water leave room for ships; causeways and viaducts stay low.
-    const ship = c.len > 500 && c.len < 3600 && g.filter((v) => v < low + 1.5 && v > low - 1.5).length > n * 0.4 && Math.min(y0, y1) - Math.min(...g) < 60 ? Math.min(38, c.len * 0.021) : 0;
+    const ship = !c.foot && c.len > 500 && c.len < 3600 && g.filter((v) => v < low + 1.5 && v > low - 1.5).length > n * 0.4 && Math.min(y0, y1) - Math.min(...g) < 60 ? Math.min(38, c.len * 0.021) : 0;
     const y = new Float64Array(n);
     for (let i = 0; i < n; i++) {
       const s = i * step, base = y0 + ((y1 - y0) * s) / c.len, over = c.len > 40 ? (c.foot && c.len < 200 ? 2.2 : 5.4 * pts[i][2]) : 0.15, mid = Math.sin((Math.PI * s) / c.len);

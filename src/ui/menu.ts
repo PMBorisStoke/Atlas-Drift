@@ -6,7 +6,7 @@ type Addresses = Record<string, number[]>;
 const SHORT: Record<string, string> = { street: "st", avenue: "ave", road: "rd", drive: "dr", lane: "ln", court: "ct", place: "pl", square: "sq", highway: "hwy", alley: "aly", circle: "cir", terrace: "ter", boulevard: "blvd", extension: "ext", north: "n", south: "s", east: "e", west: "w", first: "1st", second: "2nd", third: "3rd", fourth: "4th", fifth: "5th", sixth: "6th", seventh: "7th", eighth: "8th" };
 const plain = (s: string) => s.toLowerCase().replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map((w) => SHORT[w] ?? w);
 
-export interface Settings { hour: number | null }
+export interface Settings { hour: number | null; /** the real weather, or a fair sky */ weather: boolean; sound: boolean }
 
 /** Somewhere to go: in Gettysburg by its position there, elsewhere by latitude and longitude. */
 export type Pick = Place | { name: string; note: string; lat: number; lon: number };
@@ -14,10 +14,10 @@ export type Pick = Place | { name: string; note: string; lat: number; lon: numbe
 const KEY = "atlas-drift-v3";
 
 export function loadSettings(): Settings {
-  const base: Settings = { hour: null };
+  const base: Settings = { hour: null, weather: true, sound: true };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>;
-    return { hour: saved.hour ?? base.hour };
+    return { hour: saved.hour ?? base.hour, weather: saved.weather ?? base.weather, sound: saved.sound ?? base.sound };
   } catch {
     return base;
   }
@@ -33,6 +33,11 @@ export class Menu {
   onToggle: (open: boolean) => void = () => {};
   onChange: (s: Settings) => void = () => {};
   onMap: () => void = () => {};
+  onSurprise: () => void = () => {};
+  /** Journeys, listed after whatever is near. */
+  journeys: Pick[] = [];
+  private shown: [[string, Pick[]][], string, boolean] = [[], "", false];
+  setJourneys(list: Pick[]): void { this.journeys = list; this.setSights(...this.shown); }
   private button: HTMLButtonElement;
   private panel: HTMLElement;
   private clock: HTMLElement;
@@ -69,13 +74,16 @@ export class Menu {
     this.panel.innerHTML = `
       <h2></h2>
       <button type="button" id="open-map">World map</button>
+      <button type="button" id="surprise">Take me somewhere</button>
       <form role="search"><input id="find" type="search" placeholder="Any address or place" aria-label="Go to an address or place" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></form>
       <nav id="found" aria-label="Search results" aria-live="polite" hidden></nav>
       <nav id="places" aria-label="Places"></nav>
-      <h3 id="tod">Time of day</h3>
+      <h3 id="tod">Time and weather</h3>
       <p class="clock" aria-live="polite"></p>
       <label class="check"><input type="checkbox" id="live"> Follow the real time here</label>
-      <input type="range" id="hour" min="0" max="24" step="0.25" aria-labelledby="tod">
+      <input type="range" id="hour" min="0" max="24" step="0.25" aria-label="Time of day">
+      <label class="check"><input type="checkbox" id="weather"> <span>The real weather here</span></label>
+      <label class="check"><input type="checkbox" id="sound"> Sounds of the place</label>
       <details class="about"><summary>Where this comes from</summary><div></div></details>`;
     this.sights = this.panel.querySelector("#places")!;
     this.about = this.panel.querySelector(".about div")!;
@@ -95,12 +103,14 @@ export class Menu {
     this.button.addEventListener("click", () => this.toggle(!this.open));
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.body.classList.contains("map-open")) this.toggle(!this.open); });
     this.panel.querySelector("#open-map")!.addEventListener("click", () => { this.toggle(false); this.onMap(); });
+    this.panel.querySelector("#surprise")!.addEventListener("click", () => { this.toggle(false); this.onSurprise(); });
     const live = this.panel.querySelector<HTMLInputElement>("#live")!;
     const hour = this.panel.querySelector<HTMLInputElement>("#hour")!;
     live.checked = settings.hour === null;
     hour.value = String(settings.hour ?? 14);
     const changed = () => { save(this.settings); this.onChange(this.settings); };
     live.addEventListener("change", () => { this.settings.hour = live.checked ? null : Number(hour.value); changed(); });
+    for (const k of ["weather", "sound"] as const) { const box = this.panel.querySelector<HTMLInputElement>(`#${k}`)!; box.checked = settings[k]; box.addEventListener("change", () => { this.settings[k] = box.checked; changed(); }); }
     hour.addEventListener("input", () => { live.checked = false; this.settings.hour = Number(hour.value); changed(); });
   }
 
@@ -112,13 +122,15 @@ export class Menu {
   }
   /** Lists what there is to see, by area. */
   setSights(areas: [string, Pick[]][], note = "", open = false): void {
+    this.shown = [areas, note, open];
     this.places = areas.flatMap((a) => a[1]).filter((p): p is Place => "x" in p);
-    this.sights.replaceChildren(...areas.map(([area, list]) => {
+    const last = "Trips";
+    this.sights.replaceChildren(...[...areas, ...(this.journeys.length ? [[last, this.journeys] as [string, Pick[]]] : [])].map(([area, list]) => {
       const d = document.createElement("details"), h = document.createElement("summary");
-      d.open = open; h.textContent = area; d.append(h, ...list.map((p) => this.row(p)));
+      d.open = open && area !== last; h.textContent = area; d.append(h, ...list.map((p) => this.row(p)));
       return d;
     }));
-    if (note) { const p = document.createElement("p"); p.className = "note"; p.textContent = note; this.sights.append(p); }
+    if (note) { const p = document.createElement("p"); p.className = "note"; p.textContent = note; this.sights.prepend(p); }
   }
   private row(p: Pick): HTMLButtonElement {
     const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("span");
@@ -207,6 +219,8 @@ export class Menu {
     setTimeout(() => el.remove(), 5000);
   }
 
+  /** What it is like outside, beside its checkbox. */
+  setWeather(text: string): void { this.panel.querySelector("#weather + span")!.textContent = `The real weather here${text ? `: ${text}` : ""}`; }
   setClock(text: string, hour: number, live: boolean): void {
     this.clock.textContent = live ? `${text}, the real time here` : text;
     if (live) this.panel.querySelector<HTMLInputElement>("#hour")!.value = String(hour);

@@ -52,7 +52,7 @@ vec3 lay(int k,vec2 m,vec3 land){
           col=mix(col,lay(2,m,land)*(1.-.22*line((e-a0)/1.55,.008,px/1.55)),s*step(-.5,vA.w)); }
         float s=1.-smoothstep(.16-aa,.16+aa,e); col=mix(col,pattern(16,m,vec3(.38,.365,.335)),s);
       } else if(vA.z<.5){ float s=1.-smoothstep(.3,1.3,e+(vnoise(m*1.7)-.5)*.8); col=mix(col,pattern(14,m,land*.55+vec3(.12,.11,.095)),s*.85); }
-      diffuseColor.rgb=col; }`,
+      snowKeep=1.-wet; diffuseColor.rgb=col; }`,
     glow: /* glsl */ `wet*=1.-fall; if(wet>.01){ vec3 v=normalize(vWorld-cameraPosition); vec2 q=vWorld.xz; float k=exp(-distance(vWorld,cameraPosition)*.01);
       vec3 nn=normalize(vec3((vnoise(q*.9)-.5)*.1*k,1.,(vnoise(q*.9+31.)-.5)*.1*k)); vec3 r=reflect(v,nn); r.y=abs(r.y);
       vec3 sky=mix(uFogNear,uZenith,pow(r.y,.5))+uFogSun*pow(max(dot(r,uSunDir),0.),180.)*3.*(1.-uNight);
@@ -65,7 +65,7 @@ vec3 lay(int k,vec2 m,vec3 land){
 export const road = groundMaterial("us-road", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;",
   fragment: "varying vec4 vA; varying vec2 vP;",
-  map: /* glsl */ `{ vec2 m=vP; float px=max(length(dFdx(m)),length(dFdy(m))); float big=vnoise(m*.045);
+  map: /* glsl */ `{ snowKeep=vA.y>.5?.8:.3; vec2 m=vP; float px=max(length(dFdx(m)),length(dFdy(m))); float big=vnoise(m*.045);
     vec3 col=pattern(8,m,mix(vec3(.128,.128,.130),vec3(.195,.190,.182),big));
 col*=.96+.07*vnoise(m*.35);
     if(vA.w>.5) col=mix(col,pattern(8,m,vec3(.31,.30,.275)),smoothstep(-.5-px,-.46+px,vA.x));
@@ -75,7 +75,7 @@ col*=.96+.07*vnoise(m*.35);
 
 export const paint = groundMaterial("us-paint", {
   vertex: "attribute vec4 a; varying vec4 vA;", begin: "vA=a;", fragment: "varying vec4 vA;",
-  map: `diffuseColor.rgb=vA.x>2.5?pattern(14,vWorld.xz,vec3(.30,.255,.19)):vA.x>1.5?pattern(16,vWorld.xz,vec3(.33,.315,.28)):mix(vec3(.62,.62,.60),vec3(.62,.42,.055),vA.x)*(.78+.3*vnoise(vWorld.xz*6.));`,
+  map: `snowKeep=.4; diffuseColor.rgb=vA.x>2.5?pattern(14,vWorld.xz,vec3(.30,.255,.19)):vA.x>1.5?pattern(16,vWorld.xz,vec3(.33,.315,.28)):mix(vec3(.62,.62,.60),vec3(.62,.42,.055),vA.x)*(.78+.3*vnoise(vWorld.xz*6.));`,
 }, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
 
 export const deck = groundMaterial("us-deck", {

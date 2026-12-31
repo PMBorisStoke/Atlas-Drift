@@ -1,12 +1,13 @@
 import { gates } from "./torii";
 import { ground } from "./data";
 import { wildOf as W0 } from "./wild";
-import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
+import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type Arches, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
 import { ages } from "./ages";
 import { align, gridded, survey, surveyed } from "./survey";
 import { cliffs } from "./petra";
+import { piers, TRIUMPHS } from "./rome";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -53,7 +54,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const step = size / N, fine = size / M;
 
   // Streets near this piece, in its own coordinates.
-  const move = (r: Road): Road => ({ ...r, line: r.line.map((v, i) => v - (i % 2 ? oz : ox)) });
+  const move = (r: Road): Road => ({ ...r, line: r.line.map((v, i) => v - (i % 2 ? oz : ox)), arch: r.arch && { ...r.arch, x: r.arch.x - ox, z: r.arch.z - oz } });
   const close = (r: Road, pad: number) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = 0; i < r.line.length; i += 2) { a = Math.min(a, r.line[i]); b = Math.max(b, r.line[i]); c = Math.min(c, r.line[i + 1]); d = Math.max(d, r.line[i + 1]); } return b > -pad && a < size + pad && d > -pad && c < size + pad; };
   const all = P.roads.map(move).filter((r) => close(r, 60)), roads = all.filter((r) => !r.bridge), bridges = all.filter((r) => r.bridge);
   const paths = P.paths.map(move).filter((r) => close(r, 12));
@@ -219,6 +220,8 @@ export async function piece(px: number, py: number): Promise<Piece> {
   }
   const bars: number[] = [];
   const { deck, decks } = spans(country, bridges, (x, z) => land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))));
+  // Lamps on a bridge stand on its deck, not in the river.
+  for (let i = 0; i < lamps.length; i += 3) for (const d of decks) for (let k = 1; k < d.y.length; k++) { const ax = d.p[k * 3 - 3], az = d.p[k * 3 - 2], dx = d.p[k * 3] - ax, dz = d.p[k * 3 + 1] - az, t = Math.max(0, Math.min(1, ((lamps[i] - ax) * dx + (lamps[i + 2] - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(lamps[i] - ax - dx * t, lamps[i + 2] - az - dz * t) < d.p[k * 3 + 2] + 1.6) lamps[i + 1] = Math.max(lamps[i + 1], d.y[k - 1] + (d.y[k] - d.y[k - 1]) * t); }
 
   const stones = tombs(P, ox, oz, size, land, inSquare);
   const cover = texture(P, ox, oz, size), tint = shade(P, px - tx * CUT, py - ty * CUT);
@@ -233,8 +236,9 @@ export async function piece(px: number, py: number): Promise<Piece> {
     const r = tidy(b.ring), low = b.foot ?? b.base ?? land(b.cx, b.cz);
     if (r.length < 3) continue;
     sculpt(art, b, r, low);
-    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
+    if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb|triumph|front)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
+  for (const b of mine) if (b.tags.form === "triumph") for (const [u0, u1] of piers(b.id)) { const c = Math.cos((Number(b.tags.turn) * Math.PI) / 180), s = Math.sin((Number(b.tags.turn) * Math.PI) / 180); bars.push(b.cx + c * u0, b.cz + s * u0, b.cx + c * u1, b.cz + s * u1, TRIUMPHS[b.id].d / 2 + 0.8, land(b.cx, b.cz) + b.h); }
   if (P.cliffs.length) {
     const fronts = P.houses.filter((b) => b.tags.form === "tomb").map((b) => ({ x: b.cx - ox, z: b.cz - oz, turn: Number(b.tags.turn), half: Number(b.tags.wide) / 2, h: b.h }));
     for (const f of fronts) if (inSquare(f.x, f.z)) { const c = Math.cos((f.turn * Math.PI) / 180) * f.half, s = Math.sin((f.turn * Math.PI) / 180) * f.half; bars.push(f.x - c, f.z - s, f.x + c, f.z + s, 0.8, land(f.x, f.z) + f.h); }
@@ -517,6 +521,50 @@ function tombs(P: Place, ox: number, oz: number, size: number, land: (x: number,
 }
 const PATHWAY = /^(footway|path|steps|cycleway|track|bridleway)$/;
 /** Bridges run straight from one bank to the other, high enough over any street below. */
+/** Masonry arches from pier to pier under a roadway, solid parapets on it, and pointed cutwaters at the foot of each pier. */
+function masonry(m: Build, A: Arches, pts: ReturnType<typeof along>, y: number[], h: number, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, bars: number[]): void {
+  type V = [number, number, number];
+  const stone: V = [0.4, 0.35, 0.27], dark: V = [0.26, 0.23, 0.18], face = (v: V[], n: V, c: V) => { const k = v.map((p) => m.v(p[0], p[1], p[2], n, 3, c[0], c[1], c[2])), a = v[0], b = v[1], d = v[2], x = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), yy = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), z = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]), up = x * n[0] + yy * n[1] + z * n[2] > 0; for (let i = 2; i < k.length; i++) if (up) m.idx.push(k[0], k[i - 1], k[i]); else m.idx.push(k[0], k[i], k[i - 1]); };
+  const { piers } = A, gaps = piers.slice(1).map((u, i) => u - piers[i]), typical = [...gaps].sort((a, b) => a - b)[gaps.length >> 1], thick = Math.min(3.2, typical * 0.11), beds = new Map<number, number>();
+  /** Lowest ground near a place on the bridge, so that arches spring from the water and not from a bump. */
+  const bed = (i: number, p: number[], q: number[]) => { let g = beds.get(i); if (g === undefined) beds.set(i, g = Math.min(...[-1, 0, 1].map((o) => land((p[0] + q[0]) / 2 - p[3] * h * o, (p[1] + q[1]) / 2 + p[2] * h * o)))); return g; };
+  let old: { q: number[]; y: number; low: number } | null = null;
+  const done = new Set<number>();
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.7));
+    for (let e = i === 1 ? 0 : 1; e <= n; e++) {
+      const t = e / n, q = [0, 1, 2, 3].map((k) => a[k] + (b[k] - a[k]) * t), top = y[i - 1] + (y[i] - y[i - 1]) * t, u = (q[0] - A.x) * A.ux + (q[1] - A.z) * A.uz;
+      let k = 0; while (k < piers.length - 2 && u > piers[k + 1]) k++;
+      const lo = piers[k] + (k ? thick : 0), hi = piers[k + 1] - (k < piers.length - 2 ? thick : 0), g = Math.min(...[-1, 1].map((o) => land(q[0] - q[3] * h * o, q[1] + q[2] * h * o))), f = (u - (lo + hi) / 2) / ((hi - lo) / 2), water = bed(k * 1000 + Math.round(u / 12), q, q), spring = water + Math.min(1.6, Math.max(0.3, (top - water) * 0.2)), crown = top - 1.1, rise = Math.min(crown - spring, (hi - lo) / 2);
+      let low = g - 1.5;
+      if (Math.abs(f) < 1 && rise > 0.8) low = Math.max(low, crown - rise + rise * Math.sqrt(1 - f * f));
+      if (old && mine((old.q[0] + q[0]) / 2, (old.q[1] + q[1]) / 2)) for (const s of [-1, 1]) {
+        const P = (w: number[], o: number, v: number): V => [w[0] - w[3] * o, v, w[1] + w[2] * o], N: V = [-q[3] * s, 0, q[2] * s], o = h * s, inner = (h - 0.4) * s, p = old;
+        face([P(p.q, o, p.low), P(q, o, low), P(q, o, top + 0.95), P(p.q, o, p.y + 0.95)], N, stone);
+        face([P(p.q, inner, p.y), P(q, inner, top), P(q, inner, top + 0.95), P(p.q, inner, p.y + 0.95)], [-N[0], 0, -N[2]], stone);
+        face([P(p.q, inner, p.y + 0.95), P(q, inner, top + 0.95), P(q, o, top + 0.95), P(p.q, o, p.y + 0.95)], [0, 1, 0], stone);
+        if (s > 0) { const dx = q[2] * (p.low - low), l = Math.hypot(dx, 0.7) || 1; face([P(p.q, -h, p.low), P(q, -h, low), P(q, h, low), P(p.q, h, p.low)], [(q[2] * (low - p.low)) / l, -0.7 / l, (q[3] * (low - p.low)) / l], dark); }
+      }
+      for (const j of [k, k + 1]) if (j > 0 && j < piers.length - 1 && !done.has(j) && Math.abs(u - piers[j]) < 0.5) {
+        done.add(j); if (!mine(q[0], q[1])) continue;
+        for (const s of [-1, 1]) {
+          const at = (along2: number, out: number, v: number): V => [q[0] + q[2] * along2 - q[3] * (h + out) * s, v, q[1] + q[3] * along2 + q[2] * (h + out) * s], T = thick + 0.2, R = Math.min(3.4, thick * 1.5), hi2 = Math.min(spring + 1.4, top - 1.4), nn = (c: number): V => { const l = Math.hypot(T, R); return [(q[2] * c * R - q[3] * s * T) / l, 0, (q[3] * c * R + q[2] * s * T) / l]; };
+          if (hi2 > g + 0.5) for (const c of [-1, 1]) { face([at(c * T, -0.1, g - 1.5), at(0, R, g - 1.5), at(0, R, hi2), at(c * T, -0.1, hi2)], nn(c), stone); face([at(c * T, -0.1, hi2), at(0, R, hi2), at(0, -0.1, hi2 + 1.6)], [nn(c)[0] * 0.7, 0.7, nn(c)[2] * 0.7], stone); }
+          if (A.statues) statue(m, at(0, 0.1, top + 0.95), [q[3] * s, 0, -q[2] * s], [q[2], 0, q[3]]);
+        }
+      }
+      old = { q, y: top, low };
+    }
+    if (mine((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) for (const s of [-1, 1]) { const o = (h - 0.2) * s; bars.push(a[0] - a[3] * o, a[1] + a[2] * o, b[0] - b[3] * o, b[1] + b[2] * o, 0.2, Math.max(y[i - 1], y[i]) + 1.2); }
+  }
+}
+/** A robed stone figure on a pedestal; which saint or angel it is cannot be told. */
+function statue(m: Build, at: [number, number, number], n: [number, number, number], u: [number, number, number]): void {
+  const c = [0.3, 0.27, 0.22], ring: [number, number, number][] = [[0, 0.7, 0.62], [1.5, 0.7, 0.62], [1.5, 0.82, 0.74], [1.7, 0.82, 0.74], [1.7, 0.46, 0.4], [2.5, 0.4, 0.34], [3.1, 0.5, 0.36], [3.35, 0.3, 0.26], [3.42, 0.12, 0.12], [3.55, 0.19, 0.2], [3.75, 0.17, 0.19], [3.88, 0.02, 0.02]], K = 8;
+  const rows = ring.map(([y, a, b]) => Array.from({ length: K }, (_, i) => { const t = ((i + 0.5) / K) * Math.PI * 2, p = Math.cos(t), q = Math.sin(t), box = y < 1.71 ? 1.25 : 1; return m.v(at[0] + (u[0] * p * a + n[0] * q * b) * box, at[1] + y - 0.02, at[2] + (u[2] * p * a + n[2] * q * b) * box, [u[0] * p + n[0] * q, 0.15, u[2] * p + n[2] * q], 2, c[0], c[1], c[2]); }));
+  const flip = u[0] * n[2] - u[2] * n[0] > 0;
+  for (let r = 1; r < rows.length; r++) for (let i = 0; i < K; i++) { const j = (i + 1) % K, q = [rows[r - 1][i], rows[r - 1][j], rows[r][j], rows[r][i]]; if (flip) q.reverse(); m.idx.push(q[0], q[2], q[1], q[0], q[3], q[2]); }
+}
 function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[], benches: Float64Array[]): { deck: Sheet | null; decks: Deck[] } {
   const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
@@ -525,10 +573,11 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
     if (r.kind === "watch") { tower(m, r, land, mine, bars); decks.push({ p: [r.line[0], r.line[1], r.half - 0.8, r.line[2], r.line[3], r.half - 0.8], y: [...r.deck!] }); continue; }
     if (r.board) { boards(m, along(r.line, 2.5), r.half, land, mine, decks, benches); continue; }
     const L = pts[n - 1][4] || 1, D = r.deck!, y = pts.map((q) => { const k = Math.max(0, Math.min(D.length - 1.0001, (q[4] / L) * (D.length - 1))), i = Math.floor(k); return D[i] + (D[i + 1] - D[i]) * (k - i); });
-    const foot = PATHWAY.test(r.kind) && r.half < 2.6, h = r.half + (foot ? 0.15 : 0.6), p: number[] = [], ys: number[] = [];
+    const foot = PATHWAY.test(r.kind) && r.half < 2.6, h = r.arch ? r.arch.half + 0.5 : r.half + (foot ? 0.15 : 0.6), p: number[] = [], ys: number[] = [];
     for (let i = 0; i < n; i++) p.push(pts[i][0], pts[i][1], h), ys.push(y[i]);
     if (pts.some(([x, z]) => mine(x, z))) decks.push({ p, y: ys });
     const colour = 0.62;
+    if (r.arch) masonry(m, r.arch, pts, y, h, land, mine, bars);
     for (let i = 1; i < n; i++) {
       const a = pts[i - 1], b = pts[i];
       if (!mine((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
@@ -554,14 +603,14 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
         }
         continue;
       }
-      if (foot) { // a light deck with a handrail
+      if (foot && !r.arch) { // a light deck with a handrail
         const w = r.paved ? 0.5 : 0.36, bar = (o: number, lo: number, hi: number, k: number) => { const q = P(a, o, ya + lo), t = P(b, o, yb + lo), v = P(b, o, yb + hi), z = P(a, o, ya + hi), nn = [-a[3], 0, a[2]] as const; quad(q, t, v, z, nn, 1, k); quad(t, q, z, v, [-nn[0], 0, -nn[2]], 1, k); };
         quad(P(a, -h, ya - 0.35), P(b, -h, yb - 0.35), P(b, h, yb - 0.35), P(a, h, ya - 0.35), [0, -1, 0], 1, w * 0.7);
         for (const s of [-1, 1]) { bar(h * s, -0.35, 0.06, w); bar(h * s, 1, 1.09, w); bar(h * s, 0.5, 0.55, w); const c = P(b, h * s, yb), e = 0.05, u = [b[2] * e, b[3] * e]; for (const f of [1, -1]) quad([c[0] - u[0] * f, yb, c[2] - u[1] * f], [c[0] + u[0] * f, yb, c[2] + u[1] * f], [c[0] + u[0] * f, yb + 1.05, c[2] + u[1] * f], [c[0] - u[0] * f, yb + 1.05, c[2] - u[1] * f], [-b[3] * f, 0, b[2] * f], 1, w); }
         continue;
       }
-      quad(P(a, -h, ya - 1.1), P(b, -h, yb - 1.1), P(b, h, yb - 1.1), P(a, h, ya - 1.1), [0, -1, 0], 1, colour);
-      for (const s of [-1, 1]) {
+      if (!r.arch) quad(P(a, -h, ya - 1.1), P(b, -h, yb - 1.1), P(b, h, yb - 1.1), P(a, h, ya - 1.1), [0, -1, 0], 1, colour);
+      if (!r.arch) for (const s of [-1, 1]) {
         const nn = [-a[3] * s, 0, a[2] * s] as const, o = h * s, w = (h - 0.25) * s, up = 0.85;
         const f = (A: number, B: number, C: number, k: readonly [number, number, number], flip: boolean) => { const q: [[number, number, number], [number, number, number], [number, number, number], [number, number, number]] = [P(a, A, ya + B), P(b, A, yb + B), P(b, A, yb + C), P(a, A, ya + C)]; quad(...(flip ? [q[1], q[0], q[3], q[2]] as typeof q : q), k, 1, colour); };
         f(o, -1.1, up, nn, s > 0 ? false : true);
@@ -575,7 +624,7 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
         if (!r.oneway) { if (us) { line(-0.12, YELLOW); line(0.12, YELLOW); } else if (dash || each > 1) line(0, mid); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
         else { line((-r.half + 0.5) * H, us ? YELLOW : WHITE); line((r.half - 0.5) * H, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
       }
-      if (i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
+      if (!r.arch && i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
         const c = P(b, r.half * s, 0), g = land(c[0], c[2]) - 1;
         for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (e: number, yy: number): [number, number, number] => [c[0] + ux * 0.55 - uz * e, yy, c[2] + uz * 0.55 + ux * e]; quad(q(0.55, g), q(-0.55, g), q(-0.55, y[i] - 1), q(0.55, y[i] - 1), [ux, 0, uz], 1, colour); }
       }
@@ -698,7 +747,7 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
       out.push(x, y, z, h, kind === 16 ? r * 0.5 : kind === 14 ? r * 0.7 : r, kind);
     }
   };
-  for (const t of P.spots) if (t.kind === "tree" && t.x >= ox && t.z >= oz && t.x < ox + size && t.z < oz + size) add(t.x - ox, t.z - oz, 2.6 + rnd(t.x, t.z) * 1.6, false);
+  for (const t of P.spots) if (t.kind === "tree" && t.x >= ox && t.z >= oz && t.x < ox + size && t.z < oz + size) if (t.name === "cypress") out.push(t.x - ox, land(t.x - ox, t.z - oz), t.z - oz, 4.6 + rnd(t.x, t.z), 0.9, 7); else add(t.x - ox, t.z - oz, 2.6 + rnd(t.x, t.z) * 1.6, false);
   if (P.tree) {
     // How much of the disc around a point is crown, from running totals.
     const w = n + 1, sum = new Int32Array(w * w), used = new Uint8Array(n * n), T = (i: number, j: number) => P.tree![(j0 + j) * PX + i0 + i];

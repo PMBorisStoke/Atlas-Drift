@@ -1,7 +1,9 @@
 import * as THREE from "three";
+import { smooth } from "../geo";
 import { shared } from "./materials";
 import { atmosphereAt, Sky, type Atmosphere } from "./sky";
 import { skyAt, type SkyState } from "./sun";
+import { Falling, veil, type Weather } from "./weather";
 
 const PHONE = matchMedia("(pointer: coarse)").matches;
 const AMBIENT = 4.4;
@@ -29,6 +31,9 @@ export class View {
   /** A place under the ground, shown instead of the world above. */
   /** how thick the air is, against Gettysburg's */ haze = 1;
   inside: THREE.Scene | null = null;
+  private fall = new Falling();
+  /** News of the weather, or none: then the sky is fair. */
+  weather: Weather | null = null;
   onSky: (state: SkyState, a: Atmosphere) => void = () => {};
 
   constructor(private canvas: HTMLCanvasElement) {
@@ -37,7 +42,7 @@ export class View {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.sky = new Sky();
-    this.scene.add(this.sky.mesh, this.sun, this.sun.target, this.hemi);
+    this.scene.add(this.sky.mesh, this.sun, this.sun.target, this.hemi, this.fall.group);
     this.sun.castShadow = true;
     const s = this.sun.shadow;
     s.camera.left = s.camera.bottom = -NEAR_SHADE;
@@ -66,6 +71,17 @@ export class View {
   setTime(date: Date, time: number): void {
     const s = (this.state = skyAt(date));
     const a = (this.atmosphere = atmosphereAt(s.sunElevation));
+    const w = this.weather, shut = veil(w), murk = w ? 1 - smooth(400, 6000, w.sight) : 0;
+    if (w) {
+      // Under cloud the light comes from everywhere: colours grey, shadows go.
+      const grey = (c: THREE.Color, k: number, by: number) => { const l = c.r * 0.3 + c.g * 0.59 + c.b * 0.11; c.lerp(new THREE.Color(l * k, l * k * 1.01, l * k * 1.04), by); };
+      grey(a.horizon, 0.86, shut * 0.9); grey(a.zenith, 1.5, shut * 0.85); grey(a.glow, 0.8, shut);
+      a.zenith.lerp(a.horizon, Math.max(murk * 0.95, shut * 0.35)); a.glow.lerp(a.horizon, shut * 0.8);
+      a.sunIntensity *= 1 - 0.9 * Math.max(shut, murk); a.ambient *= 1 + 0.16 * shut;
+    }
+    this.sky.cover(w ? w.cloud : null, Math.max(shut, murk));
+    this.fall.set(w);
+    shared.uSnow.value = w ? smooth(0.3, 9, w.lying) : 0;
     this.sky.update(s, a, time);
     // Light from the open sky, mostly neutral once it has bounced off everything else.
     const l = a.zenith.r * 0.25 + a.zenith.g * 0.6 + a.zenith.b * 0.15 + a.horizon.g * 0.35;
@@ -90,6 +106,7 @@ export class View {
     shared.uFogNear.value.copy(a.horizon).multiplyScalar(0.94);
     shared.uFogSun.value.copy(a.horizon).lerp(a.glow, 0.7);
     shared.uFogDensity.value = (a.night > 0.5 ? 0.00075 : 0.00042) * this.haze;
+    if (w) shared.uFogDensity.value = Math.max(shared.uFogDensity.value, 2.6 / w.sight * smooth(24000, 9000, w.sight));
     shared.uNight.value = a.night;
     this.onSky(s, a);
   }
@@ -120,6 +137,7 @@ export class View {
     this.sky.time = time;
     shared.uTime.value = time;
     this.aimSun();
+    this.fall.update(time, this.camera, this.atmosphere.horizon, this.renderer.domElement.height);
     this.renderer.render(this.scene, this.camera);
   }
 

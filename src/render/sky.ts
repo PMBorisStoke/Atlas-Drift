@@ -45,11 +45,11 @@ export class Sky {
       uniforms: {
         uZenith: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() },
         uGround: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3() }, uMoon: { value: new THREE.Vector3() }, uMoonLit: { value: 1 },
-        uNight: { value: 0 }, uTime: { value: 0 }, uSid: { value: 0 }, uCloud: { value: 0.46 },
+        uNight: { value: 0 }, uTime: { value: 0 }, uSid: { value: 0 }, uCloud: { value: 0.46 }, uVeil: { value: 0 },
       },
       vertexShader: `varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }`,
       fragmentShader: `
-        varying vec3 vD; uniform vec3 uZenith,uHorizon,uGlow,uGround,uSun,uMoon; uniform float uNight,uTime,uSid,uMoonLit,uCloud;
+        varying vec3 vD; uniform vec3 uZenith,uHorizon,uGlow,uGround,uSun,uMoon; uniform float uNight,uTime,uSid,uMoonLit,uCloud,uVeil;
         float h12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
         float h13(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
         float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h12(i),h12(i+vec2(1,0)),f.x),mix(h12(i+vec2(0,1)),h12(i+vec2(1,1)),f.x),f.y); }
@@ -80,9 +80,9 @@ export class Sky {
             float n2=fbm(p*1.35+3.+uSun.xz*.16); float lit=clamp(.62+(n-n2)*2.6,0.,1.);
             vec3 day=mix(mix(uHorizon,uZenith,.35)*.95,mix(vec3(1.02),uGlow,.35)*1.08,lit);
             vec3 cl=mix(day,uHorizon*.8+vec3(.012,.014,.02),uNight);
-            c=mix(c,cl,cov*smoothstep(.02,.2,d.y)*.82);
+            c=mix(c,cl,max(cov*smoothstep(.02,.2,d.y)*mix(.82,1.,uVeil),uVeil*.9*smoothstep(.0,.05,d.y)));
           }
-          c+=uGlow*smoothstep(.99985,.99993,sd)*14.*(1.-uNight)*smoothstep(-.02,.01,d.y);
+          c+=uGlow*smoothstep(.99985,.99993,sd)*14.*(1.-uVeil)*(1.-uNight)*smoothstep(-.02,.01,d.y);
           if(d.y<0.) c=mix(uHorizon,uGround,smoothstep(0.,.18,-d.y));
           gl_FragColor=vec4(c,1.);
           #include <tonemapping_fragment>
@@ -106,6 +106,13 @@ export class Sky {
     u.uNight.value = a.night;
     u.uSid.value = state.sidereal;
     u.uTime.value = time;
+  }
+
+  /** Share of the sky under cloud, and how closed that cloud is. Without news of the weather: fair. */
+  cover(cloud: number | null, veil: number): void {
+    const u = this.mat.uniforms;
+    u.uCloud.value = cloud === null ? 0.46 : cloud < 0.4 ? 0.12 + cloud * 0.85 : 0.46 + (cloud - 0.4) * 0.9;
+    u.uVeil.value = veil;
   }
 
   set time(t: number) {

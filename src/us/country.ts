@@ -337,6 +337,18 @@ export class Country implements Ground {
   async ready(x: number, z: number): Promise<void> { const u = Math.floor((this.mx + x / this.span) * COUNT), v = Math.floor((this.my + z / this.span) * COUNT); await this.fetch(u, v); }
   /** Whether there is ground to stand on. */
   solid(x: number, z: number): boolean { return !!this.at(x, z); }
+  /** What could be heard here: how much water, how many trees and how much street lie around. */
+  around(x: number, z: number): { water: number; trees: number; street: number } {
+    let water = 0, street = 0, all = 0, trees = 0;
+    for (const r of [6, 16, 30, 50, 80]) for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + r, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r, s = this.at(X, Z);
+      if (!s?.p) continue;
+      const w = 1 / (1 + r / 14), n = Math.sqrt(s.p.cover.length / 4), u = Math.floor(((X - s.ox) / s.k / s.p.size) * n), v = Math.floor(((Z - s.oz) / s.k / s.p.size) * n), o = (Math.max(0, Math.min(n - 1, v)) * n + Math.max(0, Math.min(n - 1, u))) * 4;
+      all += w; if (s.p.cover[o + 3] > 120) water += w; if (s.p.cover[o] > 120) street += w;
+    }
+    for (const s of this.spots.values()) if (s.p) for (const t of s.trees) if (Math.hypot(t.x - x, t.z - z) < 45) trees++;
+    return { water: Math.min(1, (water / (all || 1)) * 2.2), trees: Math.min(1, trees / 22), street: Math.min(1, (street / (all || 1)) * 3) };
+  }
   /** How much of what is close still has to come. */
   waiting(): number { return this.busy; }
 

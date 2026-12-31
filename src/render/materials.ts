@@ -10,6 +10,8 @@ export const shared = {
   uFogDensity: { value: 0.0006 },
   /** 0 by day, 1 once the street lamps and windows are on. */
   uNight: { value: 0 },
+  /** How well snow covers what faces up, 0 to 1. */
+  uSnow: { value: 0 },
   /** Lamplight baked on a grid: r = strength, g/b = direction to the lamps. */
   uLampMap: { value: null as THREE.Texture | null },
   uLampRect: { value: new THREE.Vector4(0, 0, 1, 1) },
@@ -31,7 +33,7 @@ const COMMON = /* glsl */ `
 uniform vec3 uSunDir,uFogNear,uFogSun,uZenith; uniform float uFogDensity;
 uniform float uNight; uniform sampler2D uLampMap; uniform vec4 uLampRect; uniform vec3 uLampColor;
 uniform sampler2D uShade; uniform vec4 uShadeRect; uniform float uShadeOn; uniform vec2 uShadeFrom;
-varying vec3 vWorld;
+varying vec3 vWorld; uniform float uSnow; float snowKeep=1.;
 float hash12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash12(i),hash12(i+vec2(1,0)),f.x),mix(hash12(i+vec2(0,1)),hash12(i+vec2(1,1)),f.x),f.y); }
@@ -135,6 +137,9 @@ function patchCommon(s: Shader): void {
       #endif`);
   s.fragmentShader = s.fragmentShader
     .replace("#include <common>", `#include <common>\n${COMMON}\n//more`)
+    .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      if(uSnow>0.){ float up=inverseTransformDirection(normal,viewMatrix).y+(vnoise(vWorld.xz*.55)-.5)*.5*(1.-uSnow);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.83,.88)*(.95+.08*vnoise(vWorld.xz*.21)),smoothstep(.42,.78,up)*uSnow*snowKeep); }`)
     .replace("#include <lights_fragment_begin>", LIGHTS)
     .replace("#include <fog_fragment>", "")
     .replace("#include <opaque_fragment>", `#include <opaque_fragment>\n${FOG}`);
@@ -152,7 +157,7 @@ export function surfaceMaterial(): THREE.MeshLambertMaterial {
       .replace("#include <uv_vertex>", `vTint=vec4(tint.rgb*tint.rgb,tint.a*tint.a); vMet=uv; vLayer=layer;`);
     s.fragmentShader = s.fragmentShader
       .replace("//more", `varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;\n${PATTERN}`)
-      .replace("#include <map_fragment>", `diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.84);`)
+      .replace("#include <map_fragment>", `snowKeep=vLayer>7.5&&vLayer<8.5?.3:1.; diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.84);`)
       .replace("#include <emissivemap_fragment>", `if(vLayer>17.5&&uNight>.01){ int L=int(vLayer+.5); vec2 w=fwidth(vMet); float on=step(.66,hash12(floor(vMet*vec2(L==18?1.:.34,1.))+3.));
         float a=mix(windowOf(L,vMet)*on,.12,clamp(max(w.x,w.y)*2.-.5,0.,1.)); totalEmissiveRadiance+=vec3(1.,.8,.55)*.55*a*uNight; }`)
       .replace("#include <aomap_fragment>", `
