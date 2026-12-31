@@ -45,7 +45,7 @@ button, input, summary, label { font: inherit; color: inherit; }
 .what small { margin-left: 8px; font: 400 13px/1 Figtree, system-ui, sans-serif; color: #cbd6d2; font-variant-numeric: tabular-nums; }
 .what small:empty { display: none; }
 .what i { display: none; }
-.what.pin { white-space: nowrap; min-height: 0; left: 0; width: max-content; top: 0; bottom: auto; max-width: min(300px, calc(100vw - 24px)); height: 38px; padding: 0 14px; border-radius: 19px; background: rgb(22 40 44 / .82); overflow: visible; animation: none; will-change: transform; }
+.what.pin { pointer-events: auto; white-space: nowrap; min-height: 0; left: 0; width: max-content; top: 0; bottom: auto; max-width: min(300px, calc(100vw - 24px)); height: 38px; padding: 0 14px; border-radius: 19px; background: rgb(22 40 44 / .82); overflow: visible; animation: none; will-change: transform; }
 .what.pin span { display: inline-block; max-width: 210px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; line-height: 1.3; }
 .what.pin i { display: block; position: absolute; top: 100%; left: 50%; width: 2px; height: 14px; margin-left: -1px; background: var(--brass); box-shadow: 0 0 3px rgb(10 25 30 / .6); }
 .what.pin i::after { content: ""; position: absolute; left: -4px; bottom: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 2px rgb(22 40 44 / .7); }
@@ -53,11 +53,13 @@ button, input, summary, label { font: inherit; color: inherit; }
 .what.pin:is([data-at=left], [data-at=right]) i::after { display: none; }
 .what.pin[data-at=left] { padding-left: 32px; } .what.pin[data-at=left] i { left: 16px; }
 .what.pin[data-at=right] { padding-right: 32px; } .what.pin[data-at=right] i { right: 16px; transform: rotate(135deg); }
+.what.tale { --brass: #a9d3e6; } .what.tale span { max-width: 232px; }
 .what[hidden], body:has(.sheet:not([hidden])) .what:not(.pin), body:has(.said:not([hidden]), #hint) .what { display: none; }
 .sheet, .card { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(400px, calc(100vw - 24px)); padding: 16px 18px 18px; border-radius: 16px; background: rgb(22 40 44 / .94); pointer-events: auto; animation: rise .28s cubic-bezier(.2, .8, .2, 1); z-index: 2; }
 @keyframes rise { from { opacity: 0; translate: 0 24px; } }
 :is(.sheet, .card) h2 { margin: 0 40px 4px 0; font: 400 24px/1.15 "Libre Caslon Text", Georgia, serif; }
 :is(.sheet, .card) p { margin: 0 24px 14px 0; font-size: 14px; white-space: pre-line; color: #b9c6c4; }
+@media (max-height: 430px) { .sheet { width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; bottom: calc(10px + env(safe-area-inset-bottom)); } }
 .sheet div { display: flex; gap: 10px; margin-top: 12px; }
 :is(.sheet div, .card) button { flex: 1; height: 46px; border: 1px solid rgb(243 238 226 / .35); border-radius: 12px; background: none; cursor: pointer; }
 :is(.sheet div, .card) .main { border-color: var(--brass); background: var(--brass); color: var(--ink); font-weight: 600; }
@@ -117,6 +119,7 @@ button, input, summary, label { font: inherit; color: inherit; }
 .menu nav summary::-webkit-details-marker { display: none; }
 .menu nav summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border: solid var(--brass); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
 .menu nav [open] > summary::after { transform: rotate(-135deg); }
+.menu .tales details { margin-left: 14px; }
 .menu nav button:hover { background: rgb(255 255 255 / .08); }
 .menu nav b { display: block; font-weight: 600; }
 .menu nav span { font-size: 14px; color: #b9c6c4; }

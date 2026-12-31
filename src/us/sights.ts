@@ -2,7 +2,7 @@ import { english, vector } from "./data";
 import { countryAt } from "./lands";
 import type { City } from "./where";
 
-export interface Sight { name: string; note: string; lat: number; lon: number; /** its article */ page?: string }
+export interface Sight { name: string; note: string; lat: number; lon: number; /** its article */ page?: string; /** a story of our own, told instead of the article */ tale?: string }
 
 /** Lists hold places with a history or a name of their own, not everything an encyclopedia has a page on: no schools, offices or shops. */
 const WORTH = /histor|official (?:residence|home)|seat of|heritage|landmark|monument|memorial|museum|castle|palace|fort\b|fortress|fortified|citadel|ruin|archaeolog|ancient|roman |medieval|\bold |church|cathedral|basilica|chapel|abbey|priory|monastery|convent|temple|synagogue|mosque|shrine|\bmission\b|tomb|mausoleum|cemetery|catacomb|statue|sculpture|battlefield|lighthouse|bridge|tower|\bgates?\b|city wall|defensive wall|mansion|manor|villa\b|birthplace|residence of|plaza|piazza|square in|national park|state park|national seashore|natural (?:arch|bridge|monument|landmark)|botanical|gardens?\b|opera|theat(?:re|er)|concert hall|library|city hall|town hall|courthouse|capitol|pyramid|amphithea|aqueduct|obelisk|\barch\b|waterfall|canyon|geyser|\bcaves?\b|fountain|canal|observatory|market|pier\b|museum ship|covered bridge|bathhouse|hot spring|holy|sacred|pilgrim/i;

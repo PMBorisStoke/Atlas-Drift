@@ -543,6 +543,11 @@ export class Country implements Ground {
     }
     return best;
   }
+  /** Whether one can stand at a point with a view: dry ground, under open sky and not among branches. */
+  open(x: number, z: number): boolean {
+    const s = this.at(x, z); if (!s || s.houses?.over((x - s.ox) / s.k, (z - s.oz) / s.k) || this.under(x, z, this.heightAt(x, z, 1e6)) === "water") return false;
+    return !s.trees.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + 1.5);
+  }
   /** The top of what stands at a point, and whether a building hides it from someone at `ax`, `az`. */
   mark(x: number, z: number, ax: number, az: number): { y: number; clear: boolean } {
     const over = (a: number, b: number) => { const s = this.at(a, b); return s?.houses?.over((a - s.ox) / s.k, (b - s.oz) / s.k); };
