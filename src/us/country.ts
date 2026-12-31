@@ -17,7 +17,7 @@ import { lookOfRegion, mildWinter } from "./region";
 import type { Skyline, Towers } from "./far";
 import { atlas, countryAt, keepsLeft } from "./lands";
 import { closest, laneOf, setHand, type Lane, type Near } from "../world/lanes";
-import { KERB, M, N, plane, type Piece, type Sheet } from "./piece";
+import { KERB, M, N, plane, type Piece, type Roofs, type Sheet } from "./piece";
 import * as skin from "./skin";
 import { Signals } from "./signals";
 
@@ -25,8 +25,10 @@ const EARTH = 40075016.685578488, Z = 16, COUNT = 2 ** Z;
 const PHONE = matchMedia("(pointer: coarse)").matches;
 /** Streets are built in full this far out, in metres. */
 const REACH = PHONE ? 620 : 950;
+/** Roofs are measured this far out. The survey weighs a few megabytes for each piece, so not on a line that the visitor wants to spare. */
+const SHARP = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData ? -1 : PHONE ? 110 : 320;
 
-interface Spot { x: number; y: number; key: string; state: "wait" | "ready" | "failed"; until: number; p?: Piece; group?: THREE.Group; ox: number; oz: number; k: number; houses?: Buildings; hot?: Thermal; things?: { posts: { x: number; z: number; r: number }[] }; free: (() => void)[]; trees: Tree[] }
+interface Spot { x: number; y: number; key: string; state: "wait" | "ready" | "failed"; until: number; p?: Piece; group?: THREE.Group; ox: number; oz: number; k: number; houses?: Buildings; /** with measured roofs, until all of it is drawn */ next?: Buildings; /** whether the survey has been asked */ asked?: boolean; boards?: THREE.Group; hot?: Thermal; things?: { posts: { x: number; z: number; r: number }[] }; free: (() => void)[]; trees: Tree[] }
 
 const mercX = (lon: number) => (lon + 180) / 360;
 const mercY = (lat: number) => { const s = Math.sin((lat * Math.PI) / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
@@ -46,6 +48,7 @@ export class Country implements Ground {
   private calls = new Map<number, { ok: (v: never) => void; no: (e: Error) => void }>();
   private id = 0;
   private busy = 0;
+  private measuring = false;
   private signals = new Signals();
   private sky: THREE.Object3D | null = null;
   private skyAt = { x: 1e9, z: 1e9, busy: false };
@@ -64,7 +67,7 @@ export class Country implements Ground {
   }
 
   private ask<T>(job: string, a: number, b: number): Promise<T> {
-    return new Promise<T>((ok, no) => { this.calls.set(++this.id, { ok: ok as never, no }); this.workers[job === "far" ? 1 : job === "piece" ? ((a >> 2) + (b >> 2)) & 1 : (a + b) & 1].postMessage({ id: this.id, job, a, b }); });
+    return new Promise<T>((ok, no) => { this.calls.set(++this.id, { ok: ok as never, no }); this.workers[job === "far" ? 1 : job === "piece" || job === "roofs" ? ((a >> 2) + (b >> 2)) & 1 : (a + b) & 1].postMessage({ id: this.id, job, a, b }); });
   }
 
   // --- Where things are --------------------------------------------------------------------------------------------
@@ -114,8 +117,11 @@ export class Country implements Ground {
     let done = 0;
     void this.view(0, 0);
     await this.fetch(u, v);
+    const here = this.spots.get(`${u}/${v}`), sharp = here?.p && SHARP > 0 ? this.measure(here) : null;
     progress(0.6, "Building the streets");
     await Promise.all(first.slice(1).map(([a, b]) => this.fetch(u + a, v + b).catch(() => {}).then(() => progress(0.6 + (++done / 3) * 0.35, "Building the streets"))));
+    // Better a moment longer than a roof that changes before one's eyes.
+    if (sharp) await Promise.race([sharp, new Promise((r) => setTimeout(r, 2500))]);
     this.plant(true);
   }
   clear(): void {
@@ -159,15 +165,17 @@ export class Country implements Ground {
     mesh(p.soil, ground.mat); mesh(p.road, skin.road); mesh(p.deck, skin.deck); mesh(p.art, skin.deck); mesh(p.paint, skin.paint, 1);
     s.houses = new Buildings();
     s.houses.addTile(p.parts);
-    s.free.push(() => s.houses!.free());
+    s.free.push(() => { s.houses!.free(); s.next?.free(); s.next = undefined; });
     g.add(s.houses.group);
     const deg = (a: number) => (a * 180) / Math.PI;
     const f = new Furniture({
       marks: Array.from({ length: p.stops.length / 4 }, (_, i) => ({ kind: "stop", x: p.stops[i * 4], z: p.stops[i * 4 + 2], heading: deg(p.stops[i * 4 + 3]) })),
       junctions: p.signs.map((q) => ({ x: q.x, z: q.z, names: [q.name, q.other], blades: [{ name: q.name, dir: [Math.cos(q.a), Math.sin(q.a)] as [number, number] }, { name: q.other, dir: [-Math.sin(q.a), Math.cos(q.a)] as [number, number] }] })),
       lamps: Array.from({ length: p.lamps.length / 3 }, (_, i) => [p.lamps[i * 3], p.lamps[i * 3 + 2]] as [number, number]),
-      shops: p.shops.map((q) => ({ x: q.x, z: q.z, name: q.name, heading: q.dir, mount: "wall" as const, y: this.floor(p, q.x, q.z) + (q.up ?? 3.4) })),
+      shops: [],
     }, (x, z) => this.floor(p, x, z));
+    this.signs(s, g);
+    s.free.push(() => s.boards?.traverse((o) => (o as THREE.Mesh).geometry?.dispose()));
     s.things = f;
     g.add(f.group);
     s.free.push(() => f.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose()));
@@ -268,6 +276,31 @@ export class Country implements Ground {
       return;
     }
   }
+  /** Shop signs on walls. */
+  private signs(s: Spot, g: THREE.Group): void {
+    const p = s.p!;
+    if (s.boards) { g.remove(s.boards); s.boards.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); s.boards = undefined; }
+    if (!p.shops.length) return;
+    g.add(s.boards = new Furniture({ marks: [], junctions: [], lamps: [], shops: p.shops.map((q) => ({ x: q.x, z: q.z, name: q.name, heading: q.dir, mount: "wall" as const, y: this.floor(p, q.x, q.z) + (q.up ?? 3.4) })) }, (x, z) => this.floor(p, x, z)).group);
+  }
+  /** Fetches the measured roofs of a piece and puts them up in place of the guessed ones, all at once. */
+  private async measure(s: Spot): Promise<void> {
+    s.asked = true;
+    const got = await this.ask<Roofs | null>("roofs", s.x, s.y).catch(() => null);
+    if (!got || !s.group || this.spots.get(s.key) !== s) return;
+    s.next = new Buildings();
+    s.next.addTile(got.parts);
+    s.next.group.visible = false;
+    s.group.add(s.next.group);
+    s.p!.parts = got.parts; s.p!.shops = got.shops;
+    if (!s.houses!.begun) this.renew(s);
+  }
+  private renew(s: Spot): void {
+    s.group!.remove(s.houses!.group); s.houses!.free();
+    s.houses = s.next!; s.next = undefined;
+    s.houses.group.visible = true;
+    this.signs(s, s.group!);
+  }
   private block: THREE.Material | null = null;
   private fell(g: THREE.Group): void { this.scene.remove(g); for (const o of g.children) (o as THREE.Mesh).geometry.dispose(); }
   /** A distant shape goes once the building itself is up, and never before. */
@@ -310,6 +343,8 @@ export class Country implements Ground {
     for (const [k, s] of this.spots) if (s.state !== "wait" && Math.min(gap(s.x, s.y, x, z), gap(s.x, s.y, cx, cz)) > REACH + 260) { this.drop(s); this.spots.delete(k); this.woodsDirty = true; }
     let budget = 1;
     const order = [...this.spots.values()].filter((s) => s.houses).sort((a, b) => gap(a.x, a.y, x, z) - gap(b.x, b.y, x, z));
+    if (!this.measuring) { const s = order.find((s) => !s.asked && gap(s.x, s.y, x, z) < SHARP); if (s && Math.hypot(ahead.x, ahead.z) < 60) { this.measuring = true; void this.measure(s).finally(() => { this.measuring = false; }); } }
+    for (const s of order) if (s.next) { if (budget && s.next.update((x - s.ox) / s.k, (z - s.oz) / s.k, budget)) budget = 0; if (s.next.up) this.renew(s); }
     for (const s of order) { const px = (x - s.ox) / s.k, pz = (z - s.oz) / s.k; if (s.houses!.update(px, pz, budget)) budget = 0; }
     this.plant();
     this.trees.update(x, z); this.brush.update(x, z);
@@ -320,6 +355,7 @@ export class Country implements Ground {
   /** Builds everything around a point before it is seen. */
   settle(x: number, z: number): void {
     for (const s of this.spots.values()) s.hot?.update();
+    for (const s of this.spots.values()) if (s.next) { s.next.update((x - s.ox) / s.k, (z - s.oz) / s.k, 1e9); if (s.next.up) this.renew(s); }
     for (const s of this.spots.values()) s.houses?.update((x - s.ox) / s.k, (z - s.oz) / s.k, 1e9);
     this.plant(true);
     this.trees.update(x, z, true); this.brush.update(x, z, true);

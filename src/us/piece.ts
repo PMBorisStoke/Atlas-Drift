@@ -4,6 +4,7 @@ import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
 import { countryAt, keepsLeft, PACE, waysOf, yellow } from "./lands";
 import { homes, tidy } from "./homes";
+import { align, survey } from "./survey";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -33,8 +34,15 @@ export class Build {
 
 const UP = [0, 1, 0] as const;
 
+/** How to build the houses of a piece anew with measured roofs. */
+const again = new Map<string, () => Promise<Roofs | null>>();
+export interface Roofs { parts: Part[]; shops: Spot[] }
+/** The houses of a piece with the roofs that the laser survey found, or null where it has none. */
+export async function roofs(px: number, py: number): Promise<Roofs | null> { const k = `${px}/${py}`, job = again.get(k); again.delete(k); return job ? job() : null; }
+
 export async function piece(px: number, py: number): Promise<Piece> {
-  const tx = Math.floor(px / CUT), ty = Math.floor(py / CUT), P = await place(tx, ty);
+  const tx = Math.floor(px / CUT), ty = Math.floor(py / CUT);
+  const P = await place(tx, ty);
   const size = P.size / CUT, ox = (px - tx * CUT) * size, oz = (py - ty * CUT) * size;
   const raw = await heights(px, py);
   await footing(P, tx, ty);
@@ -227,12 +235,14 @@ export async function piece(px: number, py: number): Promise<Piece> {
   if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
-  const parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, shops);
+  // The laser survey comes later, once the visitor is near; the same houses are then built anew.
+  const fresh = () => shops.map((s) => ({ ...s })), first = shops.map((s) => ({ ...s })), parts = homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, first);
+  if (country === "US") { again.set(`${px}/${py}`, async () => { const rings = mine.filter((b) => b.area > 14).map((b) => b.ring), p = await survey(Z + 2, px, py, size, rings); if (!p) return null; align(p, rings, size); const s = fresh(); return { parts: homes(mine, roads, wideLand, kinds, P.seen, P.lat, lon, s, p), shops: s.filter((q) => q.kind === "wall") }; }); for (const k of again.keys()) { if (again.size <= 20) break; again.delete(k); } }
   const trees = plant(P, ox, oz, size, land, edgeAt, mine, P.lat, lon);
   const streets = all.filter((r) => r.rank > 0 || r.kind === "service").map((r) => ({ name: r.name, line: Float32Array.from(r.line), half: r.half, rank: r.rank, oneway: r.oneway, pace: (r.speed || (country === "US" ? [15, 15, 25, 30, 35, 40, 55, 65] : PACE.map((v) => v / 1.609))[r.rank]) * 0.447 }));
   const hh = new Float32Array((N + 1) ** 2);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) hh[j * (N + 1) + i] = H(i, j);
-  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), cover, tint, parts, trees, shops: shops.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
+  return { x: px, y: py, size, lat: P.lat, h: hh, edge: F, kerb, soil: soil.done(), road: road.done(), paint: paint.done(), deck, decks, art: art.idx.length ? art.done() : null, bars: Float32Array.from(bars), cover, tint, parts, trees, shops: first.filter((s) => s.kind === "wall"), vents: P.spots.filter((s) => (s.kind === "geyser" || s.kind === "hot_spring") && inSquare(s.x - ox, s.z - oz)).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), signals, stops, signs, lamps, streets, walks: [...paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing").map((r) => Float32Array.from(r.line)), ...P.open.filter((l) => l[0] > ox - 80 && l[1] > oz - 80 && l[0] < ox + size + 80 && l[1] < oz + size + 80).map((l) => Float32Array.from(l, (v, i) => v - (i % 2 ? oz : ox)))] };
 }
 
 const PAD = 3;
