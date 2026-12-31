@@ -35,6 +35,8 @@ button, input, summary, label { font: inherit; color: inherit; }
 .goal svg { display: block; width: 24px; height: 24px; fill: var(--brass); }
 .goal span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .goal button { width: 44px; height: 44px; flex: none; border: 0; background: none; font-size: 22px; cursor: pointer; }
+.what { position: absolute; pointer-events: auto; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 180px); height: 42px; padding: 0 18px; border: 0; border-radius: 21px; background: rgb(22 40 44 / .62); font: 400 17px/1 "Libre Caslon Text", Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; animation: rise .28s; }
+.what[hidden], body:has(.sheet:not([hidden]), .said:not([hidden]), #hint) .what { display: none; }
 .sheet, .card { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(400px, calc(100vw - 24px)); padding: 16px 18px 18px; border-radius: 16px; background: rgb(22 40 44 / .94); pointer-events: auto; animation: rise .28s cubic-bezier(.2, .8, .2, 1); z-index: 2; }
 @keyframes rise { from { opacity: 0; translate: 0 24px; } }
 :is(.sheet, .card) h2 { margin: 0 40px 4px 0; font: 400 24px/1.15 "Libre Caslon Text", Georgia, serif; }
