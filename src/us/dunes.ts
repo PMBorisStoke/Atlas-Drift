@@ -2,7 +2,7 @@
  * Sand seas. The survey from orbit shows every dune wider than about thirty metres; the clean-up that takes roofs and trees out of it would
  * plane their crests off, so where the map says sand it is left alone. Smaller dunes between them, and the ripples, are made up.
  */
-import { vector } from "./data";
+import { type Feature, type Layer, vector } from "./data";
 
 const EARTH = 40075016.68, rad = Math.PI / 180;
 /** Colour of the sand in well known dune fields: latitude, longitude, reach in kilometres, colour, and where the dune-building wind comes from. */
@@ -20,9 +20,24 @@ export function sandAt(lat: number, lon: number): Sand {
   return { rgb: [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number], from, sure: 1 - near ** 4 };
 }
 
+/** Sand on the map, but not the bunkers of a golf course or a sand pit in a playground: only what is large enough to carry dunes. */
+const seas = new Map<string, Promise<Feature[]>>();
+function sea(z: number, x: number, y: number): Promise<Feature[]> {
+  const k = `${z}/${x}/${y}`, w = (EARTH * Math.cos(Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / 2 ** z))))) / 2 ** z;
+  let p = seas.get(k);
+  if (!p) {
+    seas.set(k, p = vector("base", z, x, y).catch(() => []).then((ls: Layer[]) => ls.filter((l) => l.name === "land").flatMap((l) => l.list).filter((q) => {
+      if (q.type !== 3 || !/^(sand|dune)$/.test(String(q.tags.class))) return false;
+      const r = q.parts[0]; let a = 0; for (let i = 0, e = r.length - 2; i < r.length; e = i, i += 2) a += r[e] * r[i + 1] - r[i] * r[e + 1];
+      return (Math.abs(a) / 2) * w * w > 60000;
+    })));
+    if (seas.size > 40) seas.delete(seas.keys().next().value!);
+  }
+  return p;
+}
 /** How much of each point of a square of 256 is open sand, softened at its edges; null where there is none. */
 export async function sandy(z: number, x: number, y: number): Promise<Float32Array | null> {
-  const d = Math.max(0, z - 13), k = 1 << d, ls = await vector("base", z - d, x >> d, y >> d).catch(() => []), list = ls.filter((l) => l.name === "land").flatMap((l) => l.list).filter((q) => q.type === 3 && /^(sand|dune)$/.test(String(q.tags.class)));
+  const d = Math.max(0, z - 13), k = 1 << d, list = await sea(z - d, x >> d, y >> d);
   if (!list.length) return null;
   const m = new Float32Array(65536), xs: number[] = []; let any = false;
   for (const q of list) {
