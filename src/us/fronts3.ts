@@ -1,8 +1,10 @@
 import { pierce } from "./ancient";
 import type { Front } from "./fronts";
 import { portico, row, span } from "./fronts2";
-import { letters, skin } from "./carve";
+import { engrave, letters, skin } from "./carve";
 import { linear, type V } from "./sculpt";
+import { luxor, LUXOR_STOPS } from "./luxor";
+import { papyrus as reed, wall } from "./nile";
 import { PILLARS, valley } from "./hewn";
 import { sphinx, SPHINX_STOPS } from "./sphinx";
 
@@ -116,12 +118,22 @@ const KARNAK: Draw = (f) => {
   const g = "bfa888"; f.block(-14, -10.6, 0, 1.4, -93, -89.4, g); f.block(-13.2, -12.4, 1.4, 6, -91.8, -90.6, g); f.block(-12.2, -11.4, 1.4, 6, -91.6, -90.4, g); f.block(-13.4, -11.2, 5.4, 7.2, -91.9, -90.5, g); f.block(-13.3, -11.3, 7.2, 8, -91.7, -90.7, g); f.block(-13.7, -10.9, 8, 10.1, -91.8, -90.6, g); f.block(-13.9, -13.3, 6.6, 10, -91.6, -90.8, g); f.block(-11.3, -10.7, 6.6, 10, -91.6, -90.8, g); f.body(-12.3, -91.1, [[0.45, 10.1], [0.78, 10.6], [0.8, 11.6], [0.5, 12], [0.62, 12.3], [0.6, 13.4], [0.3, 14.6], [0, 14.8]], g, 10); f.block(-12.7, -11.9, 1.4, 4.2, -90.6, -90, g);
   // Second gateway, much fallen, its doorway tall; then the hall.
   towerBlock(f, -56.4, -7, 95.4, 106, 17, s, false); towerBlock(f, 4.6, 42, 96.6, 107, 20, s, false); for (const u of [-6.6, 4]) f.block(u - 1.5, u + 1.5, 0, 22, -107, -94.4, "c9b080"); for (const q of [-1, 1] as const) for (let i = 0; i < 4; i++) king(f, HALL.c + q * 5.3, 1.5 + i * 4.8, 4, -94.36, cut, q > 0 ? -1 : 1, false, i % 2);
-  const P = pillars(); for (const p of P) papyrus(f, p.u, -p.d, p.big ? 21 : 13, p.big ? 1.72 : 1.35, p.big, p.big ? "d2b98b" : s, p.big ? 14 : 10);
+  const put = (p: V): V => f.at(p[0], p[1], p[2]), P = pillars();
+  // Scenes of offering from two of the hall's own columns, Lepsius III plate 125; ribbons of names between them.
+  P.forEach((p, i) => { const g = (i * 5) % 7 / 7; reed(f.sink, put, [p.u, -p.d], 0, p.big ? 21 : 13, p.big ? 1.72 : 1.35, linear(p.big ? "d2b98b" : s), p.big ? "open" : "bud", p.big ? [["kar-col1", 5.4, 8.7, 3, g], ["kar-col2", 9.6, 12.7, 2.6, g], ["lux-band", 4.4, 5.1, 0.5, g], ["lux-band", 13.2, 13.9, 0.5, g]] : [[i % 2 ? "kar-col1" : "kar-col2", 3.5, 6.3, i % 2 ? 3 : 2.25, g], ["lux-band", 2.7, 3.2, 0.5, g], ["lux-band", 6.8, 7.3, 0.45, g]]); });
   // Beams that still join the columns, and stone window grilles that lit the middle aisle.
   P.forEach((p, i) => { const q = P[i + 1]; if (!q || q.u !== p.u || (!p.big && rnd(i, 3) < 0.22)) return; const y = p.big ? 21 : 13, r = p.big ? 1.15 : 0.95, t = p.big ? 2 : 1.7; f.block(p.u - r, p.u + r, y, y + t, -q.d - r, -p.d + r, "c7ad7e"); });
   for (const q of [-1, 1]) for (let i = 0; i < 6; i++) { if (q < 0 && i > 1 && i < 5) continue; const u = HALL.c + q * 12.6, w = -(HALL.d - 19.8 + i * 6.6), k = 3.3; f.block(u - 0.8, u + 0.8, 14.7, 22.6, w - 0.8, w + 0.8, s); f.block(u - 0.8, u + 0.8, 14.7, 22.6, w - 6.6 - 0.8, w - 6.6 + 0.8, s); f.block(u - 0.8, u + 0.8, 22.6, 23.6, w - 7.4, w + 0.8, "c7ad7e"); for (let j = 0; j < 9; j++) f.block(u - 0.2, u + 0.2, 16, 21.6, w - 1.2 - j * 0.53 - 0.12, w - 1.2 - j * 0.53 + 0.12, "bfa576"); f.block(u - 0.22, u + 0.22, 18.6, 19.1, w - 2 * k + 0.8, w - 0.8, "bfa576"); f.block(u - 0.4, u + 0.4, 14.7, 16, w - 6, w - 0.8, s); }
   // Outer walls of the hall with the wars of Seti I on the north and Ramses II on the south.
-  for (const [u, o] of [[-52.4, -1], [50, 1]]) { const t = f.shift(0).side(o > 0 ? 1 : -1); for (const [a, b] of [[107, 131.6], [137, 161]]) { f.block(u - 1.1, u + 1.1, -2, a < 120 ? 12.4 : 11.2, -b, -a, s); const x0 = o > 0 ? 0 : 0, face = Math.abs(u) + 1.13; void x0; for (let i = 0; i < 6; i++) { const at = a + 2 + (i * (b - a - 4)) / 5; king(t, o > 0 ? at : -at, 1.2, 3.6, face, cut, i % 2 ? 1 : -1, i === 3, i % 2); king(t, o > 0 ? at : -at, 6.2, 3.6, face, cut, i % 2 ? -1 : 1, i === 1, (i + 1) % 2); } } }
+  for (const [u, o] of [[-52.4, -1], [50, 1]]) for (const [a, b] of [[107, 131.6], [137, 161]]) {
+    const top = a < 120 ? 12.4 : 11.2, near = a < 120; wall(f.sink, put, [u, -a], [u, -b], 2.2, -1, top + 1, linear(s));
+    // A drawing on the outer or inner face between two distances from the front, `lo` to `hi` high.
+    const art = (out: boolean, d0: number, d1: number, lo: number, hi: number, name: string) => { const e = u + (out ? o : -o) * 1.13, first = e < u ? d1 : d0, last = e < u ? d0 : d1; engrave(f.sink, put, name, [hi, lo].map((y) => [first, last].map((d): V => [e, y, -d]))); };
+    // The wars of Seti I on the north, Lepsius III plates 129 and 130; Ramesses II before the gods on the south, plate 147; the hall's own west wall inside, plate 124.
+    if (o < 0) { const door = near ? b - 0.6 : a + 0.6, k = near ? -1 : 1, S = (m: number, n: number): [number, number] => [Math.min(door + k * m, door + k * n), Math.max(door + k * m, door + k * n)]; art(true, ...S(0, 11.3), 1, 10.2, "kar-smite"); art(true, ...S(11.7, 23.4), 1, 5.7, "kar-war2"); art(true, ...S(11.7, 23.4), 5.9, 10.7, "kar-war1"); }
+    else for (const [y, n] of [[1, "ram-offer"], [5.1, "ram-offer"]] as [number, string][]) for (let i = 0; i < 2; i++) art(true, a + 0.4 + i * 11.9, a + 12.2 + i * 11.9, y, y + 3.93, n);
+    for (let i = 0; i < 2; i++) for (const y of [1, 6]) art(false, a + 0.4 + i * 11.9, a + 12.1 + i * 11.9, y, Math.min(top - 0.2, y + 4.9), i !== +(y > 2) ? "kar-west" : "ram-offer2");
+  }
   // Third gateway, a stump.
   towerBlock(f, -49, -5, 162, 170, 9, s, false); towerBlock(f, 3, 43, 163, 171, 8, s, false);
 };
@@ -225,14 +237,14 @@ const BIGBEN: Draw = (f) => {
   }
   f.body(0, 0, [[0.14, 92.6], [0.45, 93.2], [0.12, 93.8], [0.1, 95.2], [0.35, 95.5], [0, 96.3]], gold, 8);
 };
-export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
+export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, LUXOR: luxor, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
 const round = (u: number, w: number, r: number, top: number): Stop[] => Array.from({ length: 12 }, (_, i): Stop => { const a = (i / 12) * Math.PI * 2, b = ((i + 1) / 12) * Math.PI * 2; return [u + Math.cos(a) * r, w + Math.sin(a) * r, u + Math.cos(b) * r, w + Math.sin(b) * r, 0.05, top]; });
 const post = (u: number, w: number, r: number, top: number): Stop => [u, w, u + 0.05, w, r, top];
 const STOPS: Record<string, () => Stop[]> = { COLOSSEUM: colosseumStops, KARNAK: karnakStops,
   ISAAC: () => [...box(-32, 32, -25, 25, 30), ...box(-45.6, 45.6, -16.8, 16.8, 26), ...box(-18.4, 18.4, -31, 31, 25), ...[-1, 1].flatMap((e) => [...span(8, 17.6).map((u) => post(u, e * 39.2, 1, 19)), ...span(8, 16.4).map((u) => post(e * 45.6, u, 1, 19))])],
   LINCOLN: () => [...span(12, 27.7).flatMap((u) => [post(u, 16.85, 0.95, 20), post(u, -16.85, 0.95, 20)]), ...span(8, 16.85).slice(1, -1).flatMap((w) => [post(27.7, w, 0.95, 20), post(-27.7, w, 0.95, 20)]), ...box(-20.5, 20.5, -12.1, 12.1, 20),
     ...[-1, 1].flatMap((e): Stop[] => [[e * 17.5, 20.6, e * 17.5, 30.6, 0.05, 5.6], [e * 20.2, 28.5, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 17.5, 38.3, 0.05, 1.95], [e * 20.2, 30.6, e * 20.2, 38.3, 0.05, 1.95], [e * 17.5, 38.3, e * 20.2, 38.3, 0.05, 1.95], [e * 20.2, 28.6, e * 39.3, 28.6, 0.05, 4], [e * 39.3, 28.6, e * 39.3, -28.6, 0.05, 4], [e * 20.2, 20.4, e * 31.2, 20.4, 0.05, 6.4], [e * 31.2, 20.4, e * 31.2, -20.4, 0.05, 6.4], [e * 20.2, 20.4, e * 20.2, 28.6, 0.05, 5.6]]), [-39.3, -28.6, 39.3, -28.6, 0.05, 4], [-31.2, -20.4, 31.2, -20.4, 0.05, 6.4]],
-  SPHINX: () => [...SPHINX_STOPS(), ...PILLARS.map(([e, n]) => post(n - 2.3, e, 0.55, 3))], BIGBEN: () => box(-6.4, 6.4, -6.4, 6.4, 90),
+  LUXOR: LUXOR_STOPS, SPHINX: () => [...SPHINX_STOPS(), ...PILLARS.map(([e, n]) => post(n - 2.3, e, 0.55, 3))], BIGBEN: () => box(-6.4, 6.4, -6.4, 6.4, 90),
   PISA: () => round(0, 0, 8.1, 50), CAMPANILE: () => box(-7, 7, -7, 7, 90), SENSO: () => [[-20, -19, -20, 19, 0.1, 2.9], [20, -19, 20, 19, 0.1, 2.9], [-20, -19, 20, -19, 0.1, 2.9], [-20, 19, -11.4, 19, 0.1, 2.9], [11.4, 19, 20, 19, 0.1, 2.9], ...[-11.4, 11.4].map((u): Stop => [u, 19, u, 23.6, 0.3, 3.4]), ...box(-15.6, 15.6, -13, 14.4, 13), ...[-1, 1].flatMap((e) => [...span(8, 17.2).map((u) => post(u, e * 15.6, 0.45, 12)), ...span(8, 15).map((u) => post(e * 17.2, u, 0.45, 12))])], CHRIST: () => box(-4.9, 4.9, -4.9, 4.9, 38),
   WH_SOUTH: () => [...round(0, 0, 5.6, 17), ...Array.from({ length: 6 }, (_, i) => { const a = ((-72 + 28.8 * i) * Math.PI) / 180; return post(Math.sin(a) * 7.9, Math.cos(a) * 7.9, 0.65, 15); })], WH_NORTH: () => box(-9, 9, -11.6, 0, 1.6),
 };

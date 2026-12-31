@@ -117,5 +117,3 @@ function head(f: Front): void {
 
 const AROUND: [number, number][] = [[7.4, 39.2], [7.3, 17], [8.6, 12], [6.6, 6], [6.2, -6.4], [9.9, -7.6], [9.8, -31], [5, -36.8], [-5.4, -36.8], [-10.8, -31], [-10.8, -7.6], [-6.2, -6.4], [-6.6, 6], [-8.8, 12], [-7.8, 17], [-7.9, 39.2], [-2.7, 39.2], [-2.6, 20.8], [2.4, 20.8], [2.5, 39.2]];
 export const SPHINX_STOPS = (): Stop[] => [...AROUND.map((p, i): Stop => { const q = AROUND[(i + 1) % AROUND.length]; return [p[0], p[1], q[0], q[1], 0.1, i < 1 || i > 13 ? 3.6 : 9]; }), [-7, 1.2, -7, 5.2, 1.5, 3.4], [-1, 21, 1, 21, 0.4, 3.6]];
-/** Hollows the quarrymen left, and the levelled ground of the two temples before it: corners in metres east and north of its middle, and the height of the floor above the sea. */
-export const HOLLOW = { lat: 29.97526, lon: 31.13758, floors: [{ y: 20.6, ring: [-43, -15, -20, -21, 43, -25, 43, 26, -20, 27, -43, 18] }, { y: 19.2, ring: [43.5, -86, 94, -86, 94, 23, 43.5, 23] }] };
