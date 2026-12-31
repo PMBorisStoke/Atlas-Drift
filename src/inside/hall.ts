@@ -15,6 +15,7 @@ export interface Plan {
   lamps: [number, number, number, number][]; /** light that has bounced about, by day and by night */ glow: [number, number]; floor: string; /** lettering around the walls, up to three lines */ words?: string[];
   /** raised or sunken floors and the stairs between them, sloping from x0 to x1 */ floors?: { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }[];
   /** the floor at a spot, where one lies over another: the highest within reach from `from` */ level?: (x: number, z: number, from: number) => number;
+  /** what the floor sounds like, where it is not stone */ tread?: "wood";
   /** how far beyond the body walls keep a visitor away; less where doors are narrow */ gap?: number;
   /** Inscriptions: text laid out in columns on a panel so many metres wide and high. */ plates?: { text: string; w: number; h: number; cols?: number; /** height of a capital in metres */ size: number; middle?: boolean }[];
   /** how high the eyes are where the ceiling is low */ eye?: (x: number, z: number, y: number) => number;

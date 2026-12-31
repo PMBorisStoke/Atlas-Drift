@@ -8,8 +8,8 @@ const mixV = (a: V, b: V, t: number): V => [a[0] + (b[0] - a[0]) * t, a[1] + (b[
 /** Where a carved point ends up in the world. */
 export type Put = (p: V) => V;
 
-/** A smooth skin over rows of points that run round a body, or across a face when `open`. `tint` shades each point. */
-export function skin(m: Sink, put: Put, rows: V[][], c: V, tint: (i: number, j: number) => number = () => 1, open = false): void {
+/** A smooth skin over rows of points that run round a body, or across a face when `open`. `tint` shades each point; `mat` 3 shows courses of cut stone. */
+export function skin(m: Sink, put: Put, rows: V[][], c: V, tint: (i: number, j: number) => number = () => 1, open = false, mat = 2): void {
   const R = rows.length, C = rows[0].length, W = rows.map((r) => r.map(put)), N: V[][] = W.map((r) => r.map((): V => [0, 0, 0])), last = open ? C - 1 : C, q: [number, number, number, number, number, number][] = [];
   for (let i = 0; i + 1 < R; i++) for (let j = 0; j < last; j++) {
     const k = (j + 1) % C; q.push([i, j, i, k, i + 1, k]); q.push([i, j, i + 1, k, i + 1, j]);
@@ -17,7 +17,7 @@ export function skin(m: Sink, put: Put, rows: V[][], c: V, tint: (i: number, j: 
   // Which way is out: away from the middle of each row, or for an open skin the way its first corner turns.
   let out = 0;
   for (const [a, b, d, e, f, g] of q) { const n = cross(sub(W[d][e], W[a][b]), sub(W[f][g], W[a][b])); for (const [x, y] of [[a, b], [d, e], [f, g]]) for (let k = 0; k < 3; k++) N[x][y][k] += n[k]; if (!open) { const mid = W[a].reduce((s, p): V => [s[0] + p[0] / C, s[1] + p[1] / C, s[2] + p[2] / C], [0, 0, 0] as V), o = sub(W[a][b], mid); out += n[0] * o[0] + n[1] * o[1] + n[2] * o[2]; } }
-  const s = open || out >= 0 ? 1 : -1, id = W.map((r, i) => r.map((p, j) => { const n = unit(N[i][j]), t = tint(i, j); return m.v(p[0], p[1], p[2], [n[0] * s, n[1] * s, n[2] * s], 2, c[0] * t, c[1] * t, c[2] * t); }));
+  const s = open || out >= 0 ? 1 : -1, id = W.map((r, i) => r.map((p, j) => { const n = unit(N[i][j]), t = tint(i, j); return m.v(p[0], p[1], p[2], [n[0] * s, n[1] * s, n[2] * s], mat, c[0] * t, c[1] * t, c[2] * t); }));
   for (const [a, b, d, e, f, g] of q) if (s > 0) m.idx.push(id[a][b], id[d][e], id[f][g]); else m.idx.push(id[a][b], id[f][g], id[d][e]);
 }
 /** A limb through points with a radius at each: x, y, z, r. */
@@ -52,7 +52,7 @@ const ABC: Record<string, [number, [number, number][][]]> = {
   E: [0.5, [[[0.48, 0], [0.05, 0], [0.05, 1], [0.48, 1]], [[0.05, 0.52], [0.42, 0.52]]]], F: [0.5, [[[0.05, 0], [0.05, 1], [0.48, 1]], [[0.05, 0.52], [0.42, 0.52]]]], G: [0.8, [[...ROUND, [0.78, 0.42], [0.56, 0.42]]]], H: [0.75, [[[0.05, 0], [0.05, 1]], [[0.7, 0], [0.7, 1]], [[0.05, 0.5], [0.7, 0.5]]]],
   I: [0.12, [[[0.06, 0], [0.06, 1]]]], J: [0.36, [[[0.3, 1], [0.3, 0.15], [0.16, 0], [0, 0.08]]]], L: [0.5, [[[0.05, 1], [0.05, 0], [0.48, 0]]]], M: [0.95, [[[0.02, 0], [0.12, 1], [0.47, 0.1], [0.82, 1], [0.93, 0]]]], N: [0.8, [[[0.05, 0], [0.05, 1], [0.75, 0], [0.75, 1]]]], O: [0.84, [O]],
   P: [0.52, [[[0.05, 0], [0.05, 1]], bow(0.05, 0.46, 1, 0.44)]], Q: [0.9, [O, [[0.48, 0.12], [0.95, -0.16]]]], R: [0.6, [[[0.05, 0], [0.05, 1]], bow(0.05, 0.5, 1, 0.42), [[0.28, 0.5], [0.6, 0]]]], S: [0.52, [[[0.46, 0.86], [0.28, 1], [0.08, 0.86], [0.08, 0.66], [0.26, 0.54], [0.46, 0.36], [0.46, 0.14], [0.26, 0], [0.04, 0.13]]]],
-  T: [0.66, [[[0, 1], [0.66, 1]], [[0.33, 0], [0.33, 1]]]], U: [0.7, [[[0.05, 1], [0.05, 0.25], [0.2, 0], [0.5, 0], [0.65, 0.25], [0.65, 1]]]], V: [0.76, [[[0, 1], [0.38, 0], [0.76, 1]]]], X: [0.72, [[[0, 0], [0.72, 1]], [[0, 1], [0.72, 0]]]], Y: [0.72, [[[0, 1], [0.36, 0.5], [0.72, 1]], [[0.36, 0.5], [0.36, 0]]]], "·": [0.12, [[[0.02, 0.5], [0.14, 0.5]]]],
+  T: [0.66, [[[0, 1], [0.66, 1]], [[0.33, 0], [0.33, 1]]]], U: [0.7, [[[0.05, 1], [0.05, 0.25], [0.2, 0], [0.5, 0], [0.65, 0.25], [0.65, 1]]]], V: [0.76, [[[0, 1], [0.38, 0], [0.76, 1]]]], W: [1.06, [[[0, 1], [0.27, 0], [0.53, 0.92], [0.79, 0], [1.06, 1]]]], K: [0.66, [[[0.05, 0], [0.05, 1]], [[0.6, 1], [0.05, 0.42]], [[0.22, 0.58], [0.66, 0]]]], Z: [0.6, [[[0.02, 1], [0.58, 1], [0.02, 0], [0.6, 0]]]], X: [0.72, [[[0, 0], [0.72, 1]], [[0, 1], [0.72, 0]]]], Y: [0.72, [[[0, 1], [0.36, 0.5], [0.72, 1]], [[0.36, 0.5], [0.36, 0]]]], "·": [0.12, [[[0.02, 0.5], [0.14, 0.5]]]],
 };
 const GAP = 0.2, wide = (s: string) => { let w = 0; for (const ch of s) w += ch === " " ? 0.3 : (ABC[ch]?.[0] ?? 0.5) + GAP; return w - GAP; };
 /** Lettering in the plane of `at`: along, up. It is centred on `x`, with its foot at `y`, `h` high, and squeezed to at most `most`. */

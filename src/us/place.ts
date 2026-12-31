@@ -581,7 +581,6 @@ const KNOWN: Record<string, Tags> = {
   // Lantern of the Basilica of the Annunciation, Nazareth.
   "26b0555c-2ba6-3f1c-940f-60e3260c10dd": { height: 55, min_height: 17, roof_shape: "cone", roof_height: 30, roof_color: "#b9b6ac", facade_color: "#cfc6b0" },
   // The Great Sphinx: its head is rounded.
-  "14b8ead4-58f6-3e94-9838-3f316d300315": { roof_shape: "dome", roof_height: 4 },
   // Capernaum: the white limestone synagogue, roofless with part of its columns up again, and the dark modern church over Saint Peter's house.
   "07f80afa-a0ed-4bd1-afdf-23efc22e0b07": { columns: 6.6, height: 3.4, facade_color: "#e2dac6" },
   "cd6738be-2aa4-4b88-afdf-66fbf031a071": { height: 8, facade_color: "#8b8780", facade_material: "concrete", roof_color: "#77746e" },

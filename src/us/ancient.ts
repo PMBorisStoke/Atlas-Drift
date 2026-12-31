@@ -1,4 +1,5 @@
 /** Ancient sites. The map gives outlines here and there a name, hardly ever a height, and nowhere says that nobody has lived there for a thousand years. */
+import { hewn } from "./hewn";
 import type { House } from "./place";
 import type { Tags } from "./data";
 import { linear, turned, type Sink, type V } from "./sculpt";
@@ -64,6 +65,8 @@ const FACTS: Record<string, Fact> = {
   jupiter6: { form: "six", h: 25, rgb: "c8a680", face: 165.5 },
   // Persepolis: the columns still standing in the audience hall of Darius and Xerxes, and the Gate of All Nations.
   apadana: { form: "apadana", h: 20, rgb: "a79f92", face: 340, floor: [112, 112] }, nations: { form: "gate", h: 16.6, rgb: "aaa193", face: 250, floor: [25, 25] },
+  // Giza: the temple before the Sphinx, and Khafre's Valley Temple beside it. Heights by eye.
+  "59ff5013": { form: "hewn", h: 4.8, rgb: "c0a378" }, "95f6b87b": { form: "hewn", h: 3.6, rgb: "c0a378" }, "29c1a828": { form: "hewn", h: 9, rgb: "c4a87e" }, a26a5303: { form: "hewn", h: 1.5, rgb: "c0a378" },
   // Abu Simbel: width and height of the two fronts.
   ramesses: { form: "colossi", h: 30, rgb: "c39a68", face: 104, floor: [38, 4] }, nefertar: { form: "colossi", h: 12, rgb: "c39a68", face: 146, floor: [28, 4] },
   // The Baths of Caracalla: brick to nearly thirty metres.
@@ -365,7 +368,7 @@ const bayon: Draw = (m, b, ring, low) => {
   for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1], [0, -1], [1, 0], [-1, 0]]) spots.push([u * (W / 2 - 4), v * (L / 2 - 4), 5.5, 9]);
   for (const [x, z, y, h] of spots) tower(f, x, z, h * 0.27, y, h, "bayon", 0);
 };
-export const ANCIENT: Record<string, Draw> = { maya: stepped(true, false), comb: stepped(true, true), mexica: stepped(false, false), range, block: slab, prang: lone("prang"), java: lone("java"), shikhara: lone("shikhara"), chedi: bell, gallery, rim, hall, pillar: pillars, peristyle, arena, abbey, bath: abbey, bayon, six, colossi, apadana, gate: gateway };
+export const ANCIENT: Record<string, Draw> = { maya: stepped(true, false), comb: stepped(true, true), mexica: stepped(false, false), range, block: slab, prang: lone("prang"), java: lone("java"), shikhara: lone("shikhara"), chedi: bell, gallery, rim, hewn, hall, pillar: pillars, peristyle, arena, abbey, bath: abbey, bayon, six, colossi, apadana, gate: gateway };
 
 /** What stops a visitor, where that is not the outline. Same layout as the list of bars in piece.ts. */
 export function stops(b: House, ring: P2[], low: number): number[] | null {

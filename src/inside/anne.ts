@@ -157,7 +157,7 @@ export const ANNE: Plan = {
   out: { lat: 52.375365, lon: 4.88398, heading: 119 }, start: { x: 4.5, z: -2.17, to: [12, -2.17] }, exit: { x: 2.7, z: -2.17, r: 0.95 }, level,
   open: [{ at: [0.1, 1.7, 0], r: 1.3, face: [1, -0.2, 0] }, { at: [0.1, UP + 1.5, 0], r: 1.2, face: [1, -0.2, 0] }, { at: [A1 + 0.2, ATTIC + 1.1, 0], r: 0.7, face: [-1, -0.3, 0] }, { at: [A1 + 0.2, LOFT + 1.1, 0], r: 0.8, face: [-1, -0.3, 0] }],
   lamps: [[7.9, 2.4, 0.6, 0.2], [8.5, 2.5, -2.1, 0.14], [14.8, 2.4, 0.3, 0.2], [14.6, UP + 2.4, -0.6, 0.26], [9, UP + 2.4, 0, 0.2], [16.4, HIDE + 2.2, -1.9, 0.14], [21.2, HIDE + 2.2, -1.1, 0.24], [21.4, HIDE + 2.2, 1.6, 0.2], [17.8, HIDE + 2.2, 0.4, 0.14], [21.3, TOP + 1.7, 0.3, 0.3], [17.6, TOP + 2.2, 1.4, 0.16], [19, ATTIC + 1.6, 0.6, 0.14], [18.5, LOFT + 1.4, 0, 0.12]],
-  glow: [0.34, 0.2], gap: -0.04,
+  glow: [0.34, 0.2], gap: -0.04, tread: "wood",
   // Old pine boards along the house; grey lino in the office passage.
   floor: `vec2 q=vec2(m.y/.19,m.x/3.1); float k=floor(q.x); q.y+=h2(vec2(k,3.)); vec2 i=vec2(k,floor(q.y)); float e=min(.5-abs(fract(q.x)-.5),(.5-abs(fract(q.y)-.5))*14.); vec3 s=mix(vec3(.33,.22,.13),vec3(.46,.32,.2),h2(i))*(.82+.3*vn(vec3(m.x*1.3,m.y*14.,k))); return mix(s*.45,s,mix(smoothstep(.01,.05+px*4.,e),.92,smoothstep(.03,.2,px)));`,
   stops: [

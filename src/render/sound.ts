@@ -5,7 +5,7 @@ import type { Weather } from "./weather";
 export interface Around { water: number; trees: number; street: number }
 interface Scene extends Around { weather: Weather | null; /** degrees above the horizon */ sun: number; speed: number; driving: boolean; cave: boolean; /** under a great roof */ hall: boolean }
 
-export type Underfoot = "stone" | "asphalt" | "grass" | "gravel" | "wood" | "snow" | "water";
+export type Underfoot = "stone" | "asphalt" | "grass" | "gravel" | "wood" | "snow" | "water" | "sand";
 const PHONE = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 /** Quiet sounds made on the spot from noise and a few tones, so that nothing has to be loaded. They follow the place, the hour and the weather; none is a recording. */
 export class Sound {
@@ -53,10 +53,11 @@ export class Sound {
   /** A foot comes down on some kind of ground. */
   step(kind: Underfoot, hard: number, side: number): void {
     const c = this.ctx; if (!c || c.state !== "running" || !this.want) return;
-    const t = c.currentTime + 0.005, r = 0.85 + Math.random() * 0.3, k = hard * r, p = side * 0.12;
+    const t = c.currentTime + 0.005, r = 0.85 + Math.random() * 0.3, k = hard * r * 1.7, p = side * 0.12;
     if (kind === "stone" || kind === "asphalt") { const a = kind === "stone" ? 1 : 0.7; this.hiss(t, 1500 * r, 1.4, 0.045, 0.16 * k * a, p); this.hiss(t, 190 * r, 1, 0.07, 0.42 * k * a, p); this.hiss(t + 0.07, 2400 * r, 0.9, 0.05, 0.05 * k, p); }
     else if (kind === "grass") { this.hiss(t, 900 * r, 0.5, 0.13, 0.13 * k, p); this.hiss(t + 0.03, 3200 * r, 0.6, 0.12, 0.05 * k, p); }
     else if (kind === "gravel") { for (let i = 0; i < 5; i++) this.hiss(t + i * 0.017 + Math.random() * 0.01, (1900 + Math.random() * 2600) * r, 2.2, 0.03, 0.15 * k * (1 - i * 0.13), p); this.hiss(t, 260, 0.8, 0.08, 0.2 * k, p); }
+    else if (kind === "sand") { this.hiss(t, 420 * r, 0.6, 0.16, 0.2 * k, p, "lowpass"); this.hiss(t + 0.05, 1500 * r, 0.5, 0.2, 0.075 * k, p); } // soft and dull, then the grains running back
     else if (kind === "wood") { this.hiss(t, 320 * r, 3.5, 0.11, 0.6 * k, p); this.hiss(t, 1100 * r, 1.5, 0.04, 0.13 * k, p); }
     else if (kind === "snow") { for (let i = 0; i < 4; i++) this.hiss(t + i * 0.028, (700 + i * 160) * r, 1.6, 0.06, 0.14 * k, p); }
     else { this.hiss(t, 700 * r, 0.8, 0.2, 0.25 * k, p); this.hiss(t + 0.05, 1700 * r, 0.8, 0.18, 0.1 * k, p); }
@@ -75,13 +76,13 @@ export class Sound {
   hear(s: Scene): void {
     this.scene = s;
     const c = this.ctx; if (!c || c.state !== "running" || !this.want) return;
-    const t = c.currentTime, w = s.weather, blow = clamp((w?.wind ?? 7) / 45, 0.05, 1), gust = 0.75 + 0.25 * Math.sin(t * 0.31) * Math.sin(t * 0.17 + 1), open = s.cave || s.hall ? 0 : 1, hush = s.driving ? 0.55 : 1;
+    const t = c.currentTime, w = s.weather, blow = clamp((w?.wind ?? 7) / 45, 0.05, 1), gale = smooth(16, 60, w?.wind ?? 7), gust = 0.75 + 0.25 * Math.sin(t * 0.31) * Math.sin(t * 0.17 + 1), open = s.cave || s.hall ? 0 : 1, hush = s.driving ? 0.55 : 1;
     const to = (k: string, v: number, hz?: number) => { const l = this.lines[k]; l.g.gain.setTargetAtTime(v, t, 0.6); if (hz) l.f.frequency.setTargetAtTime(hz, t, 0.8); };
-    to("wind", s.cave || s.hall ? 0.05 : (0.05 + blow * 0.6 + (s.driving ? clamp(s.speed / 40, 0, 0.5) : 0)) * gust, s.cave || s.hall ? 110 : 160 + blow * 420 + (s.driving ? s.speed * 9 : 0));
-    to("leaves", open * hush * s.trees * blow * 0.4 * gust);
+    to("wind", s.cave || s.hall ? 0.012 : (0.012 + gale * 0.6 + (s.driving ? clamp(s.speed / 40, 0, 0.5) : 0)) * gust, s.cave || s.hall ? 110 : 160 + blow * 420 + (s.driving ? s.speed * 9 : 0));
+    to("leaves", open * hush * s.trees * (blow * 0.12 + gale * 0.3) * gust);
     to("water", open * hush * s.water * 0.3 * (0.65 + 0.35 * Math.sin(t * 0.75)));
     to("rain", open * (w?.rain ? clamp(0.12 + w.rain * 0.07, 0, 0.5) : 0));
-    to("street", open * hush * s.street * 0.75 * smooth(-30, 10, s.sun) + open * hush * s.street * 0.2);
+    to("street", open * hush * s.street * 0.32 * smooth(-30, 10, s.sun) + open * hush * s.street * 0.1);
     this.motor.frequency.setTargetAtTime(38 + (Math.abs(s.speed) % 11) * 3.4 + Math.abs(s.speed) * 0.9, t, 0.12); this.motorGain.gain.setTargetAtTime(s.driving ? 0.035 + Math.min(0.05, Math.abs(s.speed) * 0.003) : 0, t, 0.2);
     const warm = w?.celsius ?? 15, quiet = !w || (w.rain < 0.8 && !w.snow && w.wind < 38), r = Math.random;
     if (s.cave) { if (t > this.next.drip) { this.next.drip = t + 1.5 + r() * 6; const p = r() * 1.6 - 0.8, h = 900 + r() * 900; for (let k = 0; k < 4; k++) this.tone(t + k * 0.23, h, h * 1.5, 0.07, 0.05 / (1 + k * 1.6), p * (1 - k * 0.3)); } return; }

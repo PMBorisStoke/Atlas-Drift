@@ -7,6 +7,8 @@ export interface Ground {
   heightAt(x: number, z: number, from: number): number;
   /** Pushes a circle out of walls. */
   resolve(p: { x: number; z: number }, radius: number, y: number): void;
+  /** How the ground walks: a made way, open sand, or anything else. */
+  going?(x: number, z: number, y: number): "way" | "sand" | "open";
 }
 
 export const EYE = 1.68;
@@ -62,9 +64,9 @@ export class Walker {
     const s = Math.sin(this.heading);
     const c = Math.cos(this.heading);
     let wx = (s * input.y + c * input.x) * k * top, wz = (-c * input.y + s * input.x) * k * top;
-    // Steep ground is slower: up it a good deal, down it a little.
+    // Steep open ground is a little slower, and so is sand. Paths, streets and stairs are walked at full speed.
     const want = Math.hypot(wx, wz);
-    if (want > 0.1) { const ux = wx / want, uz = wz / want, rise = clamp((this.world.heightAt(this.x + ux * 0.9, this.z + uz * 0.9, this.y + STEP) - this.y) / 0.9, -1, 1), hold = rise > 0 ? 1 / (1 + 1.5 * Math.max(0, rise - 0.04)) : 1 / (1 + 0.8 * Math.max(0, -rise - 0.12)); wx *= hold; wz *= hold; }
+    if (want > 0.1) { const ux = wx / want, uz = wz / want, rise = clamp((this.world.heightAt(this.x + ux * 0.9, this.z + uz * 0.9, this.y + STEP) - this.y) / 0.9, -1, 1), on = this.world.going?.(this.x, this.z, this.y) ?? "way", hold = on === "way" ? 1 : (on === "sand" ? 0.93 : 1) / (1 + (on === "sand" ? 0.35 : 0.8) * Math.max(0, (rise > 0 ? rise : -rise * 0.4) - 0.08)); wx *= hold; wz *= hold; }
     // A body takes a moment to get going, and a shorter one to stop.
     const rate = m > 0.02 ? 5.5 : 8;
     this.vx = damp(this.vx, wx, rate, dt);

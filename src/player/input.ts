@@ -29,6 +29,7 @@ export class Input {
 
     addEventListener("keydown", (e) => {
       if (!this.enabled || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code === "Tab") { e.preventDefault(); if (!e.repeat) this.mouse(); return; }
       this.keys.add(e.code);
       if (/^Arrow|Space/.test(e.code)) e.preventDefault();
     });
@@ -51,6 +52,12 @@ export class Input {
     if (document.pointerLockElement === this.el) document.exitPointerLock();
   }
 
+  /** Hands the mouse to the view, or gives it back to the person. */
+  private mouse(): void {
+    if (document.pointerLockElement === this.el) { document.exitPointerLock(); return; }
+    this.lookId = -1; try { void Promise.resolve(this.el.requestPointerLock()).catch(() => {}); } catch { /* not allowed here */ }
+  }
+
   private release(): void {
     this.keys.clear();
     this.walkId = this.lookId = -1;
@@ -60,7 +67,7 @@ export class Input {
 
   private down(e: PointerEvent): void {
     if (!this.enabled || document.pointerLockElement === this.el) return;
-    // Mouselook: a click hands the mouse to the view until Escape. Dragging still works where that is refused.
+    // Mouselook: a click hands the mouse to the view until Tab or Escape. Dragging still works where that is refused.
     if (e.pointerType === "mouse") { try { void Promise.resolve(this.el.requestPointerLock()).catch(() => {}); } catch { /* not allowed here */ } }
     try { this.el.setPointerCapture(e.pointerId); } catch { /* the pointer may already be gone */ }
     if (e.pointerType === "touch" && e.clientX < innerWidth * 0.45 && this.walkId < 0) {
