@@ -1,4 +1,5 @@
 import { gates } from "./torii";
+import { gear } from "./gear";
 import { ground } from "./data";
 import { wildOf as W0 } from "./wild";
 import { ASPHALT, CONCRETE, CUT, GREEN, place, PX, SOIL, toSegment, WATER, within, Z, type Arches, type House, type Place, type Wall, type Pylon, type Cable, type Road, type Spot } from "./place";
@@ -245,6 +246,26 @@ export async function piece(px: number, py: number): Promise<Piece> {
     cliffs(art, P.cliffs.map((c) => ({ ...c, line: c.line.map((v, i) => v - (i % 2 ? oz : ox)) })), wideLand, inSquare, fronts, bars);
   }
   for (const w of P.walls) fence(art, w, ox, oz, land, inSquare, [...all, ...paths], bars);
+  if (P.gear.length) {
+    const near = P.houses.filter((b) => b.min < 2 && b.cx > ox - 150 && b.cz > oz - 150 && b.cx < ox + size + 150 && b.cz < oz + size + 150).map((b) => { let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < b.ring.length; i += 2) { x0 = Math.min(x0, b.ring[i]); x1 = Math.max(x1, b.ring[i]); z0 = Math.min(z0, b.ring[i + 1]); z1 = Math.max(z1, b.ring[i + 1]); } return { r: b.ring, x0, z0, x1, z1 }; });
+    const walks = paths.filter((r) => r.sub !== "crosswalk" && r.sub !== "crossing" && r.sub !== "sidewalk"), roads = all.filter((r) => r.rank > 0);
+    gear(art, P.gear.map((g) => ({ ...g, x: g.x - ox, z: g.z - oz })).filter((g) => inSquare(g.x, g.z)), {
+      bars, country, lat: P.lat, lon: P.lon, edge: edgeAt,
+      free: (x, z) => inSquare(x, z) && !near.some((b) => x + ox > b.x0 && x + ox < b.x1 && z + oz > b.z0 && z + oz < b.z1 && within(b.r, x + ox, z + oz)),
+      top: (x, z) => {
+        const y = land(x, z), f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))];
+        for (const d of decks) for (let i = 1; i < d.y.length; i++) { const ax = d.p[i * 3 - 3], az = d.p[i * 3 - 2], dx = d.p[i * 3] - ax, dz = d.p[i * 3 + 1] - az, q = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - ax - dx * q, z - az - dz * q) < d.p[i * 3 + 2]) { const h = d.y[i - 1] + (d.y[i] - d.y[i - 1]) * q; if (h > y && h < y + 1.5) return h; } }
+        return y + (k && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0);
+      },
+      way: (x, z, street) => {
+        let d = 14, b: [Road, number] | null = null;
+        for (const r of street ? roads : [...walks, ...roads]) for (let i = 2; i < r.line.length; i += 2) { const q = toSegment(x, z, r.line, i) - (r.rank > 0 && !street ? -4 : 0); if (q < d) { d = q; b = [r, i]; } }
+        if (!b) return null;
+        const [r, i] = b, ax = r.line[i - 2], az = r.line[i - 1], ex = r.line[i] - ax, ez = r.line[i + 1] - az, q = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))), dx = ax + ex * q - x, dz = az + ez * q - z, l = Math.hypot(dx, dz) || 1;
+        return { dx: dx / l, dz: dz / l, d: l };
+      },
+    });
+  }
   if (country === "JP") gates(art, (a, b) => { const n = 2 ** (Z + 2); return [(((b + 180) / 360) * n - px) * size, (((1 - Math.asinh(Math.tan((a * Math.PI) / 180)) / Math.PI) / 2) * n - py) * size]; }, land, inSquare, bars);
   const lon = ((px + 0.5) / 2 ** (Z + 2)) * 360 - 180;
   const shops = P.shops.filter((s) => s.x >= ox && s.z >= oz && s.x < ox + size && s.z < oz + size).map((s) => ({ ...s, x: s.x - ox, z: s.z - oz }));
