@@ -594,6 +594,12 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
   const near = crowded(blocks), kept = new Uint8Array(N);
   for (let i = 0; i < N; i++) { const u = ((i % PX) / PX) * G - 0.5, v = (((i / PX) | 0) / PX) * G - 0.5, a = Math.max(0, Math.min(G - 2, u | 0)), b = Math.max(0, Math.min(G - 2, v | 0)), p = u - a, q = v - b, k = b * G + a; if ((near[k] * (1 - p) + near[k + 1] * p) * (1 - q) + (near[k + G] * (1 - p) + near[k + G + 1] * p) * q > (dry ? 0.24 : 0.33)) cover[i] = CONCRETE; }
   const KIND: [RegExp, number][] = [[/^(residential|commercial|protected|national_park|nature_reserve|education|school|university|college|kindergarten|religious|hospital|medical|clinic|military|base|barracks|land|island|peninsula|hill|valley|archaeological|theme_park|resort|zoo)$/, -1], [/^(pedestrian|plaza|platform|marina|pier|schoolyard)$/, CONCRETE], [/^(industrial|retail|garages|aeroway|helipad)$/, ASPHALT], [/^(railway|construction|brownfield|quarry|landfill|bunker|playground|bare_rock|rock|scree|shingle|sand|beach|dune|desert|farmyard|cave_entrance|cliff|stone|greenfield|track)$/, SOIL], [/^(cemetery|grave_yard|scrub|shrub|heath|orchard|olive|vineyard|meadow|recreation_ground|dog_park|animal_keeping|shrubbery|farmland|grassland)$/, dry ? SOIL : GREEN], [/^(peak|water_hazard|stadium)$/, -1]];
+  // Paving seldom stops where a square is drawn: it runs on to the walls around it, unless something else is mapped there.
+  for (const q of uses) if (q.type === 3 && /^(pedestrian|plaza)$/.test(String(q.tags.class ?? q.tags.subtype))) {
+    const l = deep(q.parts[0]), n = l.length / 2; let a = 0; for (let i = 0, j = n - 1; i < n; j = i++) a += l[j * 2] * l[i * 2 + 1] - l[i * 2] * l[j * 2 + 1];
+    if (Math.abs(a) < 2400) continue;
+    fill(cover, [Float64Array.from(l, (t, k) => { const i = k >> 1, p = (i + n - 1) % n, m = (i + 1) % n, dx = l[m * 2] - l[p * 2], dz = l[m * 2 + 1] - l[p * 2 + 1], d = Math.hypot(dx, dz) || 1, o = 14 * Math.sign(a); return t + (k % 2 ? -dx / d : dz / d) * o; })], s, CONCRETE);
+  }
   for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
   void roads;
   // Colours of open land from a satellite picture of the whole world, sharp to half a kilometre.
