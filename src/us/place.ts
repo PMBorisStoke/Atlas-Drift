@@ -32,7 +32,7 @@ export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: num
 export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge" | "wood"; h: number; thick: number; rgb: string; /** worked out from the houses, not mapped */ yard?: boolean; /** rendered instead of laid in blocks */ smooth?: boolean; /** without battlements */ plain?: boolean }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
-  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[];
+  pylons: Pylon[]; cables: Cable[]; walls: Wall[]; /** lines across squares, for standing on */ open: Float64Array[]; /** benches mapped as lines */ benches: Float64Array[]; /** cemeteries, with slabs or upright stones */ graves: { rings: Float64Array[]; flat: boolean }[];
   cover: Uint8Array; tree: Uint8Array | null; /** heights of crowns in metres */ high: Uint8Array | null; /** shrubs in open country: x and z in pixels, and how dark each is against the ground */ brush: Float32Array | null; tint: Uint8Array; seen: boolean;
 }
 
@@ -315,6 +315,8 @@ async function make(x: number, y: number): Promise<Place> {
     w.pieces?.forEach((p, i) => { const l = outline(p).flat(), own = w.id === "stonehenge" ? `${w.id}${i}` : w.id; houses.push({ id: `${w.id}${i}`, ring: Float64Array.from(l, (v, k) => v + (k % 2 ? az : ax)), h: p.top, floors: 0, kind: "monument", name: "", tags: { facade_color: `#${p.rgb}`, roof_color: `#${p.rgb}`, ...(p.roof ? { roof_shape: p.roof, roof_height: p.rise ?? 1.6 } : {}) }, roof: "", cx: w.id === "stonehenge" ? ax + p.x : ax, cz: w.id === "stonehenge" ? az + p.z : az, area: p.w * p.d, part: true, own, solid: true, min: p.min, rank: -1 }); });
   }
   const benches = layer(base, "infrastructure").filter((q) => q.type === 2 && q.tags.class === "bench").flatMap((q) => q.parts.map(deep));
+  // Graves stand in rows wherever the map knows a cemetery. How they are laid out is worked out, not mapped.
+  const graves = [...layer(base, "land_use"), ...layer(base, "infrastructure")].filter((q) => q.type === 3 && /^(cemetery|grave_yard)$/.test(String(q.tags.class))).map((q) => ({ rings: q.parts.map(deep), flat: /jewish|muslim/.test(String(q.tags.source_tags)) || country === "IL" || country === "PS" }));
   const open: Float64Array[] = [];
   for (const q of layer(base, "land_use")) if (q.type === 3 && /^(pedestrian|plaza)$/.test(String(q.tags.class ?? q.tags.subtype))) {
     const l = deep(q.parts[0]); let u = 0, v = 0; for (let i = 0; i < l.length; i += 2) { u += (l[i] * 2) / l.length; v += (l[i + 1] * 2) / l.length; }
@@ -359,7 +361,7 @@ async function make(x: number, y: number): Promise<Place> {
   settle(roads, paths, houses, cover, tree, photo?.rgb.data ?? null, size);
   walls.push(...yards(houses, roads, walls, size, lat, lon, (x, z) => { const k = cover[Math.floor((z / size) * PX) * PX + Math.floor((x / size) * PX)]; return k === WATER || k === ASPHALT; }));
   if (ways && !photo) for (const r of roads) if (r.urban) r.walk = [10, 10];
-  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, cover, tree, high, brush: low, tint, seen: !!photo };
+  return { x, y, size, lat, lon, roads, paths, houses, spots, shops, pylons, cables, walls, open, benches, graves, cover, tree, high, brush: low, tint, seen: !!photo };
 }
 
 /** Nothing hangs in the air: a raised piece that no other piece reaches up to is taken down to the ground. */
@@ -460,6 +462,12 @@ const TINT = 128;
 /** Walls to sit on, which the map gives no height for: the rim of the Trevi Fountain and the terrace of San Nicolás in Granada. */
 const LOW: Record<string, number> = { "13562e61": 0.55, "375e0005": 0.5 };
 const KNOWN: Record<string, Tags> = {
+  // The cloister of Saint Catherine's beside the Church of the Nativity: a low walk around a court.
+  "ed1aba2a-d6a1-434f-a3cb-9ec18c51dd08": { height: 5, facade_color: "#cbbd9d", facade_material: "stone" }, "054d7dab-e2fb-43e6-ab01-f15549287c2a": { height: 6, facade_color: "#cbbd9d", facade_material: "stone" },
+  // The Dormition Abbey on Mount Zion: a round church under a steep lead roof, and its bell tower. Heights set by eye.
+  "46910dd2-90a7-43a7-a93b-45f494ca8d01": { height: 16, facade_color: "#cbbd9d", facade_material: "stone" },
+  "72cd2ec8-f432-3e18-a089-11e0414570be": { height: 34, roof_height: 14, roof_shape: "dome", facade_color: "#cbbd9d", roof_color: "#6a7075" },
+  "11ac4e57-3784-427d-869b-a7a9a398d0f2": { height: 40, roof_height: 8, roof_shape: "pyramidal", facade_color: "#cbbd9d", roof_color: "#6a7075", class: "tower" },
   // Lantern of the Basilica of the Annunciation, Nazareth.
   "26b0555c-2ba6-3f1c-940f-60e3260c10dd": { height: 55, min_height: 17, roof_shape: "cone", roof_height: 30, roof_color: "#b9b6ac", facade_color: "#cfc6b0" },
   // The Great Sphinx: its head is rounded.

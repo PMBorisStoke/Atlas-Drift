@@ -36,7 +36,15 @@ function welcome(): Piece3[] {
   const b = (x: number, w: number, d: number, min: number, top: number, rgb: string, n = 4): Piece3 => ({ x, z: 0, w, d, turn: 0, min, top, rgb, n });
   return [b(-2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(2.3, 0.3, 0.3, 0, 7, "3f5f9a"), b(0, 4.6, 0.42, 2.1, 2.7, "e8c23c"), b(0, 6, 0.42, 2.7, 3.3, "f2efe6"), b(0, 7.2, 0.42, 3.3, 3.9, "f2efe6"), b(0, 7.8, 0.44, 3.9, 4.6, "c5352c"), b(0, 7.2, 0.42, 4.6, 5.2, "f2efe6"), b(0, 6, 0.42, 5.2, 5.8, "f2efe6"), b(0, 4.6, 0.42, 5.8, 6.3, "e8c23c"), b(0, 1.5, 0.4, 6.3, 7.6, "d23a2e", 8)];
 }
+/** The citadel by Jaffa Gate: Herod's great tower on the north-east corner, about 22 by 17 m and 20 m high, and the minaret of 1655 at the south-west. The minaret's height is set by eye. */
+function citadel(): Piece3[] {
+  const rgb = "c8b890", out: Piece3[] = [{ x: 28, z: -31, w: 22, d: 17, turn: 25, min: 0, top: 20, rgb }], c = Math.cos(25 * rad), s = Math.sin(25 * rad), put = (u: number, v: number) => out.push({ x: 28 + u * c - v * s, z: -31 + u * s + v * c, w: 1.2, d: 1.2, turn: 25, min: 20, top: 21.3, rgb });
+  for (let u = -10.4; u < 10.5; u += 2.6) { put(u, -7.9); put(u, 7.9); } for (let v = -5.2; v < 6; v += 2.6) { put(-10.4, v); put(10.4, v); }
+  const b = (w: number, min: number, top: number, n = 10, roof?: string, rise?: number): Piece3 => ({ x: -37, z: 42, w, d: w, turn: 0, min, top, rgb: "d2c6a6", n, roof, rise });
+  return [...out, b(6, 0, 13, 4), b(4, 13, 23.5), b(5.6, 23.5, 24, 12), b(5.8, 24, 25, 12), b(2.8, 25, 29), b(3, 29, 31, 12, "dome", 1.7), b(0.3, 31, 32.4, 6)];
+}
 export const MADE: Made[] = [
+  { id: "citadel", lat: 31.7761, lon: 35.2281, name: "Tower of David", pieces: citadel() },
   ...ARCHES.map((a): Made => ({ id: a.id, lat: a.lat, lon: a.lon, name: a.name, form: ["stone", 40, a.post ? 20 : 12, a.turn], rgb: a.rgb, clear: 34 })),
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
   { id: "corcovado", lat: -22.951916, lon: -43.210487, name: "Christ the Redeemer", pieces: christ(), clear: 44 },
@@ -101,6 +109,7 @@ const DRESS: Record<string, [string, string, string?, number?, string?]> = {
 /** The platform around the Dome of the Rock: open arcades stand at the head of its stairs, and small domed shrines about it. Elsewhere in the country a building called a dome is one too. */
 export function mount(t: Tags, area: number, [lat, lon]: [number, number]): void {
   const name = String(t["@name"] ?? ""), on = lat > 31.7756 && lat < 31.7812 && lon > 35.2343 && lon < 35.2372;
+  if (String(t.id).startsWith("e4af1405")) { Object.assign(t, { height: 11, facade_color: "#c8b890", facade_material: "stone", class: "castle", battlements: 1 }); return; }
   if (t.height && Number(t.height) !== 6 || t.num_floors && !on) return;
   if (on && /ممر|Arkade|قناطر/.test(name)) { t.form = "arcade"; t.height = 6.4; }
   else if (/^(قبة|כיפת)/.test(name) && area < 130) { t.form = "shrine"; t.height = Math.min(11, 4 + Math.sqrt(area)); }
