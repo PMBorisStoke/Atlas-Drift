@@ -39,6 +39,16 @@ varying vec3 vWorld; uniform float uSnow; float snowKeep=1.;
 float hash12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash12(i),hash12(i+vec2(1,0)),f.x),mix(hash12(i+vec2(0,1)),hash12(i+vec2(1,1)),f.x),f.y); }
+// Short dabs of a brush: x is the tone of the dab at a place, y how far its middle is.
+vec2 dab(vec2 p){ vec2 i=floor(p),f=p-i,o=step(.5,f)-1.; float best=9.,v=0.;
+  for(int j=0;j<2;j++) for(int k=0;k<2;k++){ vec2 c=o+vec2(k,j); vec2 h=vec2(hash12(i+c),hash12(i+c+71.)); vec2 e=c+.22+.56*h-f; float d=dot(e,e); if(d<best){ best=d; v=h.x; } }
+  return vec2(v,sqrt(best)); }
+// A painter's hand: washes that drift warm and cool, and strokes laid over them. The average colour stays as it was.
+vec3 brush(vec3 c,vec3 p,vec3 n){
+  float far=distance(p,cameraPosition),k=1./(1.+far*.03); vec2 q=abs(n.y)>.6?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x)+1e-4)),p.y);
+  float a=vnoise(q*.21),b=vnoise(q*.13+31.),s=vnoise((q+a*2.4)*vec2(1.1,3.7)+b*3.);
+  c*=1.+(a-.5)*.32+(s-.5)*.3*k;
+  return c*mix(vec3(1.07,1.005,.91),vec3(.94,.995,1.09),smoothstep(.2,.8,b)); }
 vec3 lampLight(vec3 p, vec3 n){
   if(uNight<.01) return vec3(0.);
   vec2 uv=(p.xz-uLampRect.xy)/uLampRect.zw;
@@ -109,7 +119,7 @@ vec3 pattern(int L,vec2 m,vec3 c){
   if(L==11||L==12){ // grass, leaf litter
     float p=max(f.x,f.y); float a=vnoise(m*1.3)*near(p*1.3),b=vnoise(m*vec2(17.,11.))*near(p*17.);
     float e=vnoise(m*.027+3.);
-    if(L==11) return c*(.8+.26*big+.1*a+.12*b)*mix(vec3(1.09,1.02,.84),vec3(.92,1.,.95),e);
+    if(L==11) { float d=near(p*7.)>.01?(dab(vec2(m.x*7.+m.y*2.,m.y*2.8-m.x)+2.*a).x-.5)*near(p*7.):0.; return c*(.8+.26*big+.1*a+.12*b+.24*d)*mix(vec3(1.09,1.02,.84),vec3(.92,1.,.95),e); }
     return c*(.72+.3*big+.16*a+.36*b); }
   if(L==13){ o=floor(m.y/.14); return c*(.88+.2*hash12(vec2(o,1.))*near(f.y/.14))*(1.-.4*line(m.y/.14,.04,f.y/.14)); } // boards
   if(L==14){ return c*(.86+.18*big+.18*vnoise(m*23.)*near(max(f.x,f.y)*23.)); } // gravel
@@ -140,11 +150,26 @@ function patchCommon(s: Shader): void {
   s.fragmentShader = s.fragmentShader
     .replace("#include <common>", `#include <common>\n${COMMON}\n//more`)
     .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      #ifndef PLAIN
+      diffuseColor.rgb=brush(diffuseColor.rgb,vWorld,inverseTransformDirection(normal,viewMatrix));
+      #endif
       if(uSnow>0.){ float up=inverseTransformDirection(normal,viewMatrix).y+(vnoise(vWorld.xz*.55)-.5)*.5*(1.-uSnow);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.83,.88)*(.95+.08*vnoise(vWorld.xz*.21)),smoothstep(.42,.78,up)*uSnow*snowKeep); }`)
     .replace("#include <lights_fragment_begin>", LIGHTS)
     .replace("#include <fog_fragment>", "")
     .replace("#include <opaque_fragment>", `#include <opaque_fragment>\n${FOG}`);
+}
+
+/** Leaves: dabs of light and dark, ragged edges, and a glow where the sun stands behind them. Works on any material with coloured vertices. */
+export function leafy(s: Shader): void {
+  s.fragmentShader = s.fragmentShader
+    .replace("#include <color_fragment>", `#include <color_fragment>
+      float hi=max(vColor.r,max(vColor.g,vColor.b)),leaf=smoothstep(.45,.6,(hi-min(vColor.r,min(vColor.g,vColor.b)))/max(hi,.001));
+      if(leaf>.01){ vec3 p=vWorld,w=abs(inverseTransformDirection(normalize(vNormal),viewMatrix)); vec2 q=w.y>w.x&&w.y>w.z?p.xz:w.x>w.z?p.zy:p.xy; q=mat2(.8,.6,-.6,.8)*q+.35*vec2(sin(q.y*2.3),sin(q.x*2.9));
+        float px=max(length(dFdx(p)),length(dFdy(p))),k=clamp(1.6-px*9.,0.,1.); vec2 a=dab(q*2.3),b=k>0.?dab(q*vec2(7.,5.2)+9.):vec2(.5); float cl=mix(.5,a.x,.45)+(b.x-.5)*.75*k; float kk=clamp(1.7-px*150.,0.,1.); if(kk>0.) cl=mix(cl,.35*cl+.65*dab(q*vec2(24.,15.)+b.x*3.).x,kk*.75);
+        if(leaf>.5&&abs(dot(normalize(vNormal),normalize(vViewPosition)))<.6*k*smoothstep(.35,.9,b.x)+.12*k*step(.3,b.y)) discard;
+        cl=clamp(cl,0.,1.); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*(.52+.96*cl)*mix(vec3(.84,.98,1.06),vec3(1.2,1.1,.72),smoothstep(.3,.8,cl)),leaf); }`)
+    .replace("#include <emissivemap_fragment>", `{ float b=max(dot(normalize(vWorld-cameraPosition),uSunDir),0.); totalEmissiveRadiance+=diffuseColor.rgb*uFogSun*leaf*b*b*.55*(1.-uNight); }`);
 }
 
 /** The one opaque material used for streets, buildings, terrain and monuments. */
@@ -154,16 +179,18 @@ export function surfaceMaterial(): THREE.MeshLambertMaterial {
     patchCommon(s);
     s.vertexShader = s.vertexShader
       .replace("#include <common>", `#include <common>
-        attribute vec4 tint; attribute float layer;
+        attribute vec4 tint; attribute float layer; attribute vec2 rise; varying vec2 vRise;
         varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;`)
-      .replace("#include <uv_vertex>", `vTint=vec4(tint.rgb*tint.rgb,tint.a*tint.a); vMet=uv; vLayer=layer;`);
+      .replace("#include <uv_vertex>", `vTint=vec4(tint.rgb*tint.rgb,tint.a*tint.a); vMet=uv; vLayer=layer; vRise=rise*.01;`);
     s.fragmentShader = s.fragmentShader
-      .replace("//more", `varying vec4 vTint; varying vec2 vMet; flat varying float vLayer;\n${PATTERN}`)
-      .replace("#include <map_fragment>", `snowKeep=vLayer>7.5&&vLayer<8.5?.3:1.; diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.84);`)
+      .replace("//more", `varying vec4 vTint; varying vec2 vMet,vRise; flat varying float vLayer; float nook=1.;\n${PATTERN}`)
+      .replace("#include <map_fragment>", `snowKeep=vLayer>7.5&&vLayer<8.5?.3:1.; diffuseColor.rgb=pattern(int(vLayer+.5),vMet,vTint.rgb);
+        // Less light reaches a wall down at the ground and up under the eaves.
+        if(vRise.x!=0.||vRise.y!=0.){ nook=(1.-.5*exp(-max(vRise.x,0.)*1.1))*(1.-.42*exp(-max(vRise.y,0.)*1.7)*step(-.2,vRise.y)); diffuseColor.rgb*=mix(1.,nook,.4)*mix(.95,1.05,clamp(vRise.x*.1,0.,1.)); }`)
       .replace("#include <emissivemap_fragment>", `if(vLayer>17.5&&uNight>.01){ int L=int(vLayer+.5); vec2 w=fwidth(vMet); float on=step(.66,hash12(floor(vMet*vec2(L==18?1.:.34,1.))+3.));
         float a=mix(windowOf(L,vMet)*on,.12,clamp(max(w.x,w.y)*2.-.5,0.,1.)); totalEmissiveRadiance+=vec3(1.,.8,.55)*.55*a*uNight; }`)
       .replace("#include <aomap_fragment>", `
-        reflectedLight.indirectDiffuse*=vTint.a;
+        reflectedLight.indirectDiffuse*=vTint.a*nook;
         reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,inverseTransformDirection(normal,viewMatrix))*mix(.5,1.,vTint.a);`);
   };
   m.customProgramCacheKey = () => "surface";
@@ -233,9 +260,9 @@ export function groundMaterial(key: string, more: { uniforms?: Shader["uniforms"
     Object.assign(s.uniforms, more.uniforms);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${more.vertex}`).replace("#include <uv_vertex>", more.begin);
     s.fragmentShader = s.fragmentShader
-      .replace("//more", `${PATTERN}\n${more.fragment}`)
-      .replace("#include <map_fragment>", `${more.map}\n diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.84);`)
-      .replace("#include <aomap_fragment>", `reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,vec3(0.,1.,0.));`)
+      .replace("//more", `float nook=1.;\n${PATTERN}\n${more.fragment}`)
+      .replace("#include <map_fragment>", `${more.map}\n diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.86);`)
+      .replace("#include <aomap_fragment>", `reflectedLight.indirectDiffuse*=nook; reflectedLight.indirectDiffuse+=diffuseColor.rgb*lampLight(vWorld,vec3(0.,1.,0.));`)
       .replace("#include <emissivemap_fragment>", more.glow ?? "");
   };
   m.customProgramCacheKey = () => key;

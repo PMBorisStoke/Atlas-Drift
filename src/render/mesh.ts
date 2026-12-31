@@ -46,6 +46,9 @@ export class MeshBuilder {
   col: number[] = [];
   lay: number[] = [];
   idx: number[] = [];
+  /** While a wall is being drawn: the height of the ground at its foot, and of the eaves. */
+  span: V2 | null = null;
+  private rise: number[] = []; private drop: number[] = [];
 
   get empty(): boolean {
     return this.idx.length === 0;
@@ -57,6 +60,8 @@ export class MeshBuilder {
     this.uv.push(u, v);
     this.col.push(f.color[0], f.color[1], f.color[2], ao);
     this.lay.push(f.mat);
+    if (this.span) this.rise[this.pos.length / 3 - 1] = Math.max(-30, Math.min(300, p[1] - this.span[0])) || 0.01;
+    if (this.span) this.drop[this.pos.length / 3 - 1] = Math.max(-30, Math.min(300, this.span[1] - p[1])) || 0.01;
     return this.pos.length / 3 - 1;
   }
 
@@ -192,6 +197,7 @@ export class MeshBuilder {
     g.setAttribute("tint", new THREE.BufferAttribute(col, 4, true));
     g.setAttribute("layer", new THREE.BufferAttribute(new Uint8Array(this.lay), 1));
     const n = this.pos.length / 3;
+    if (this.rise.length) { const a = new Int16Array(n * 2); for (let i = 0; i < n; i++) if (this.rise[i] !== undefined) { a[i * 2] = this.rise[i] * 100 || 1; a[i * 2 + 1] = this.drop[i] * 100 || 1; } g.setAttribute("rise", new THREE.BufferAttribute(a, 2)); }
     g.setIndex(new THREE.BufferAttribute(n > 65535 ? new Uint32Array(this.idx) : new Uint16Array(this.idx), 1));
     g.computeBoundingSphere();
     g.computeBoundingBox();

@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { clamp, hash, lerp } from "../geo";
-import { dressed } from "../render/materials";
+import { dressed, leafy } from "../render/materials";
 import { rgb, type V3 } from "../render/mesh";
 
 export type Season = "summer" | "autumn" | "winter";
@@ -298,6 +298,7 @@ export class Trees {
           #endif`);
       // Both sides of a leaf or twig are lit alike, so crowns read as one soft mass.
       s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;");
+      leafy(s);
     });
     this.near = models.map((g) => {
       const q = new THREE.InstancedMesh(g, mat, MAX);
@@ -362,7 +363,7 @@ export class Trees {
         .replace("#include <common>", "#include <common>\nvarying vec2 vQ; varying float vTone;")
         .replace("#include <map_fragment>", `#include <map_fragment>
           { vec2 q=vMapUv*vec2(textureSize(map,0)); float mip=max(0.,.5*log2(max(dot(dFdx(q),dFdx(q)),dot(dFdy(q),dFdy(q)))));
-            diffuseColor.a=clamp(diffuseColor.a*(1.+mip*.45),0.,1.); diffuseColor.rgb*=vTone; }`)
+            diffuseColor.a=clamp(diffuseColor.a*(1.+mip*.45),0.,1.); diffuseColor.rgb*=vTone*(.74+.52*vnoise(vQ*vec2(5.,6.)+vTone*90.)); }`)
         .replace("#include <normal_fragment_begin>", `
           vec3 normal; { vec3 f=normalize(vNormal); vec3 up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz); vec3 sd=normalize(cross(up,f));
           normal=normalize(f*.55+sd*vQ.x*.9+up*(vQ.y*.6+.35)); } vec3 nonPerturbedNormal=normal;`);

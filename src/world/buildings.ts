@@ -468,6 +468,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     cuts.sort((a, b) => a - b);
     const line = cuts.map((c) => [c, top(s, q[0] + right[0] * c, q[1] + right[2] * c) + parapet] as V2);
     const low = Math.min(...line.map((v) => v[1]));
+    m.span = [Math.max(Math.min(ground, floor), floor - 4), low];
     const y0 = GETTYSBURG ? part.y - skirt : part.mh ? (part.g ?? part.y) : Math.min(part.y, ground) - 0.4;
     // Party height 0 means "no neighbour" in Gettysburg, where eaves sit above zero. Baked towns
     // subtract median elevation, so a missing neighbour must be tested against this building's base.
@@ -551,6 +552,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
       }
     }
   }
+  m.span = null;
 }
 
 function build(s: Solid, m: MeshBuilder, g: GlassBuilder, near: boolean): void {
