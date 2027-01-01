@@ -30,7 +30,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-osaka", "OSAKA", 34.6873725, 135.5258555, 5.2, 38, 55, "", ["e4f6b4be", "31d2db80", "547919d7"]],
   ["front-kinkaku", "KINKAKU", 35.0395099, 135.728456, 2, 16, 13, "", ["ec507641", "0544aa2a", "f18895d2", "8dec5ed0", "5788b253", "5815bf01", "c436b143", "2507ee1b", "288b7915", "356449e4", "ee8ecc5d", "14f3d179", "9d5bb63d", "3b0683fd", "6170be14", "6ef27626", "629c9ece", "6bd36ce7", "ca9ca8b2", "51583d3f"]],
   ["front-prayer", "PRAYER", 39.8822505, 116.4066246, 0, 91, 38, "", ["6d85094e"]],
-  ["front-victoria", "VICTORIA", 51.5018402, -0.1405856, 236.7, 38, 25, "", ["1a82c1a4", "d80fda21", "808e7911", "510be795", "f4363488"]], ["front-buckrail", "RAILINGS", 51.5013683, -0.1417655, 236.7, 104, 5, ""],
+  ["front-sistine", "CHAPEL", 41.902966, 12.454403, 179.4, 46, 30, "", ["bf254f40"]], ["front-victoria", "VICTORIA", 51.5018402, -0.1405856, 236.7, 38, 25, "", ["1a82c1a4", "d80fda21", "808e7911", "510be795", "f4363488"]], ["front-buckrail", "RAILINGS", 51.5013683, -0.1417655, 236.7, 104, 5, ""],
   ["front-sepulchre", "SEPULCHRE", 31.7782672, 35.2297930, -4.3, 30, 27, "", ["50874db0", "afc0712d"]],
   ["front-persepolis", "PERSEPOLIS", 29.9360118, 52.8897975, 71, 440, 20, "", ["800d286c", "0fa5d22d", "85707128", "6f3238d7", "cd7df712", "0654ac7c", "27211a6f", "e466c0fb", "c8a39901", "4dd77e1d", "f9991485"]],
   ["front-propylaea", "PROPYLAEA", 37.9717234, 23.7251659, 76.1, 56, 14, "", ["985fc349", "a3459b4c"]],

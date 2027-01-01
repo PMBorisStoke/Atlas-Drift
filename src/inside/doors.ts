@@ -5,6 +5,7 @@ export interface Door { id: string; name: string; note: string; lat: number; lon
 export const DOORS: Door[] = [
   { id: "pantheon", name: "Inside the Pantheon", note: "The great dome and its open eye", lat: 41.89893, lon: 12.476805, reach: 17, load: async () => (await import("./pantheon")).PANTHEON },
   { id: "peter", name: "Inside St. Peter's", note: "The nave, the Pietà, Bernini's canopy and the great dome", lat: 41.90218, lon: 12.45505, reach: 26, load: async () => (await import("./peter")).PETER },
+  { id: "sistine", name: "Inside the Sistine Chapel", note: "Michelangelo's ceiling and the Last Judgment", lat: 41.90313, lon: 12.45445, reach: 15, load: async () => (await import("./sistine")).SISTINE },
   { id: "sepulchre", name: "Inside the Church of the Holy Sepulchre", note: "The empty tomb, Calvary and the Stone of Unction", lat: 31.77825, lon: 35.2298, reach: 11, load: async () => (await import("./sepulchre")).SEPULCHRE },
   { id: "nativity", name: "Inside the Church of the Nativity", note: "Through the Door of Humility to the cave and the silver star", lat: 31.704356, lon: 35.207068, reach: 9, load: async () => (await import("./nativity")).NATIVITY },
   { id: "hagia", name: "Inside Hagia Sophia", note: "The floating dome, the great names and the galleries", lat: 41.00882, lon: 28.97934, reach: 26, load: async () => (await import("./hagia")).HAGIA },
