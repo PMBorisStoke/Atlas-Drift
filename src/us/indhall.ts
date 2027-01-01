@@ -7,25 +7,25 @@ import type { Floor, Stop } from "./fronts3";
  *  Seen from Chestnut Street: u runs to the right, west; w north; y from the pavement. */
 const BRICK = "9a5846", RUB = "a9614a", TRIM = "ebe6d9", MARBLE = "dddad0", SOAP = "9b9d98", SHAKE = "857b6c", PALE = "e6e1d3", SHADE = "cfc8b8", GLASS = "2f363c", COPPER = "8b9a90", GOLD = "c8a24a", DARK = "3a3530";
 const H = 16.28, D = 6.77, T = 5.2, TS = -16.22; // half the length and depth of the main block, half the tower, and its south face
-function bricks(f: Front, u0: number, u1: number, y0: number, y1: number, w0: number, w1: number, top: string | null = SHAKE): void {
+export function bricks(f: Front, u0: number, u1: number, y0: number, y1: number, w0: number, w1: number, top: string | null = SHAKE): void {
   const k = linear(BRICK), put = (p: [number, number, number][], a: [number, number, number]): void => { const o = f.at(0, 0, 0), q = f.at(...a), n: V = [q[0] - o[0], q[1] - o[1], q[2] - o[2]], v = p.map((x) => { const s = f.at(...x); return f.sink.v(s[0], s[1], s[2], n, 5, k[0], k[1], k[2]); }); f.sink.idx.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]); };
   put([[u0, y0, w1], [u1, y0, w1], [u1, y1, w1], [u0, y1, w1]], [0, 0, 1]); put([[u0, y0, w0], [u1, y0, w0], [u1, y1, w0], [u0, y1, w0]], [0, 0, -1]);
   put([[u0, y0, w0], [u0, y0, w1], [u0, y1, w1], [u0, y1, w0]], [-1, 0, 0]); put([[u1, y0, w0], [u1, y0, w1], [u1, y1, w1], [u1, y1, w0]], [1, 0, 0]);
   if (top) f.block(u0, u1, y1 - 0.02, y1, w0, w1, top);
 }
 /** A flat-sided face given by its corners, both sides drawn. */
-function slab(f: Front, p: [number, number, number][], c: string, kind = 2): void {
+export function slab(f: Front, p: [number, number, number][], c: string, kind = 2): void {
   const k = linear(c), q = p.map((x) => f.at(...x)), a = q[0], b = q[1], d = q[2], e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], g = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
   let n: V = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]]; const l = Math.hypot(...n) || 1, s = n[1] < 0 ? -1 : 1; n = [(n[0] / l) * s, (n[1] / l) * s, (n[2] / l) * s];
   const v = q.map((x) => f.sink.v(x[0], x[1], x[2], n, kind, k[0], k[1], k[2])); for (let i = 1; i + 1 < v.length; i++) f.sink.idx.push(v[0], v[i], v[i + 1], v[0], v[i + 1], v[i]);
 }
 /** A sash window in its white frame, under a flat arch of rubbed brick with a marble keystone. */
-function sash(f: Front, u: number, y: number, wide: number, high: number, w: number, cols = 4, rows = 6, key = true): void {
+export function sash(f: Front, u: number, y: number, wide: number, high: number, w: number, cols = 4, rows = 6, key = true): void {
   const h = wide / 2; f.flat(u - h - 0.12, u + h + 0.12, y - 0.1, y + high + 0.1, w + 0.02, TRIM); f.flat(u - h, u + h, y, y + high, w + 0.035, GLASS); f.block(u - h - 0.2, u + h + 0.2, y - 0.22, y - 0.08, w, w + 0.14, TRIM);
   for (let i = 1; i < cols; i++) { const x = u - h + (wide * i) / cols; f.flat(x - 0.02, x + 0.02, y, y + high, w + 0.05, TRIM); } for (let i = 1; i < rows; i++) { const e = y + (high * i) / rows, t = i * 2 === rows ? 0.045 : 0.02; f.flat(u - h, u + h, e - t, e + t, w + 0.05, TRIM); }
   if (!key) return; f.tri([[u - h - 0.1, y + high + 0.1], [u + h + 0.1, y + high + 0.1], [u + h + 0.38, y + high + 0.48], [u - h - 0.38, y + high + 0.48]], w + 0.03, RUB); f.tri([[u - 0.12, y + high + 0.1], [u + 0.12, y + high + 0.1], [u + 0.2, y + high + 0.58], [u - 0.2, y + high + 0.58]], w + 0.08, MARBLE);
 }
-function cornice(f: Front, a: number, b: number, y: number, h: number, w: number, out: number, c = TRIM, mod = 0.62): void {
+export function cornice(f: Front, a: number, b: number, y: number, h: number, w: number, out: number, c = TRIM, mod = 0.62): void {
   f.block(a, b, y, y + h * 0.35, w - 0.3, w + out * 0.25, c); f.block(a - out * 0.6, b + out * 0.6, y + h * 0.6, y + h * 0.82, w - 0.3, w + out * 0.85, c); f.block(a - out * 0.75, b + out * 0.75, y + h * 0.82, y + h, w - 0.3, w + out, c);
   const n = Math.max(2, Math.round((b - a) / mod)); for (let i = 0; i < n; i++) { const u = a + ((i + 0.5) * (b - a)) / n; f.block(u - 0.11, u + 0.11, y + h * 0.36, y + h * 0.6, w, w + out * 0.72, c); }
 }
