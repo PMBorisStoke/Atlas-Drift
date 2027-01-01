@@ -1,10 +1,16 @@
 import { LUXOR } from "./luxor";
+import { EDGE, ROCK } from "./masada";
 
 /** Levelled floors of ruins: a middle, a frame turned as the monument is (u right, w toward the visitor), corners in metres, the height above the sea, and whether the ground is bare earth. */
-export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only the soil is known */ y?: number; bare?: boolean; /** walls the map has here are drawn with the building itself */ own?: boolean; /** trees seen from the air here are only shadows of the building */ clear?: boolean; /** colour of the bare rock */ rock?: number[]; ring: number[] }[] = [
+export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only the soil is known */ y?: number; bare?: boolean; /** walls the map has here are drawn with the building itself */ own?: boolean; /** trees seen from the air here are only shadows of the building */ clear?: boolean; /** colour of the bare rock */ rock?: number[]; /** a table mountain: how far in from its edge the survey is right, in metres */ mesa?: number; ring: number[] }[] = [
   // The hollow the quarrymen left around the Great Sphinx, and the ground of the two temples before it (east, south).
   { lat: 29.97526, lon: 31.13758, turn: 0, y: 20.6, ring: [-43, 15, -20, 21, 43, 25, 43, -26, -20, -27, -43, -18] }, { lat: 29.97526, lon: 31.13758, turn: 0, y: 19.2, ring: [43.5, 86, 94, 86, 94, -23, 43.5, -23] },
   LUXOR,
+  // Masada: the whole rock is brown; its top ends in cliffs; the three terraces of the palace at the northern tip step down between them.
+  { lat: ROCK.lat, lon: ROCK.lon, turn: 0, rock: [150, 131, 110], bare: true, ring: [-330, 260, -330, -330, -60, -460, 230, -430, 420, -300, 420, 320, 200, 420, -100, 420] }, { lat: ROCK.lat, lon: ROCK.lon, turn: 0, mesa: 42, bare: true, rock: [178, 160, 136], ring: EDGE.flatMap(([e, n]) => [e, -n]) },
+  { lat: ROCK.lat, lon: ROCK.lon, turn: 0, y: 44, bare: true, ring: [40, -240, 72, -240, 72, -284, 62, -293, 50, -293, 40, -284] }, { lat: ROCK.lat, lon: ROCK.lon, turn: 0, y: 24, bare: true, ring: [58, -296, 76, -296, 76, -312, 58, -312] }, { lat: ROCK.lat, lon: ROCK.lon, turn: 0, y: 12, bare: true, ring: [60, -318, 79, -318, 79, -337, 60, -337] },
+  // Capernaum's synagogue and Saint Peter's house stood on one gently level shore, which the survey from space sees as lumps; the walk around the Church of the Beatitudes.
+  { lat: 32.881046, lon: 35.575337, turn: 0, y: -205.6, ring: [-17, -16, 48, -16, 48, 22, -17, 22] }, { lat: 32.881046, lon: 35.575337, turn: 0, y: -206.7, ring: [-20, 31, 62, 31, 62, 84, -20, 84] }, { lat: 32.880773, lon: 35.555921, turn: 172, y: -90.3, ring: [-13, -13, 13, -13, 13, 13, -13, 13] },
   // Edfu's temple was dug out of the town that had grown over it, down to the old floor; Philae's stands on ground levelled by engineers. No grass grows between either's walls.
   { lat: 24.977355, lon: 32.873484, turn: 1.95, y: 86.5, bare: true, ring: [-42, 22, 42, 22, 42, -14, 27.5, -14, 27.5, -145, -27.5, -145, -27.5, -14, -42, -14] },
   { lat: 24.0252, lon: 32.8843, turn: 0, y: 107.3, bare: true, ring: [-64, 88, -34, 88, -26, 50, -18, 8, -4, -12, 8, -66, -14, -80, -46, -62, -58, -20] }, { lat: 24.0252, lon: 32.8843, turn: 0, bare: true, ring: [-34, 70, -26, 50, -18, 8, 10, 4, 14, 24, 47, 24, 47, -4, 20, -10, 14, -66, 4, -70, -4, -12] },
@@ -43,11 +49,11 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   { lat: 31.776684, lon: 35.23442, turn: 80.3, y: 729.2, ring: [-38, -14, 34, -14, 34, 29, -38, 29] }, { lat: 31.776684, lon: 35.23442, turn: 80.3, own: true, ring: [-31, -3, 30, -3, 30, 17, -31, 17] },
 ];
 /** Their corners in metres from the north-west corner of a map square. */
-export function oldFloors(x: number, y: number, size: number): { y?: number; bare?: boolean; own?: boolean; clear?: boolean; rock?: number[]; ring: number[] }[] {
-  const k = 2 ** 14, out: { y?: number; bare?: boolean; own?: boolean; clear?: boolean; rock?: number[]; ring: number[] }[] = [];
+export function oldFloors(x: number, y: number, size: number): { y?: number; bare?: boolean; own?: boolean; clear?: boolean; rock?: number[]; /** a table mountain: how far in from its edge the survey is right, in metres */ mesa?: number; ring: number[] }[] {
+  const k = 2 ** 14, out: { y?: number; bare?: boolean; own?: boolean; clear?: boolean; rock?: number[]; /** a table mountain: how far in from its edge the survey is right, in metres */ mesa?: number; ring: number[] }[] = [];
   for (const g of GROUNDS) {
     const x0 = (((g.lon + 180) / 360) * k - x) * size, z0 = ((0.5 - Math.asinh(Math.tan((g.lat * Math.PI) / 180)) / (2 * Math.PI)) * k - y) * size; if (Math.abs(x0 - size / 2) > size || Math.abs(z0 - size / 2) > size) continue;
-    const a = (g.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); out.push({ y: g.y, bare: g.bare, own: g.own, clear: g.clear, rock: g.rock, ring: g.ring.map((v, q) => (q % 2 ? z0 + g.ring[q - 1] * s + v * c : x0 + v * c - g.ring[q + 1] * s)) });
+    const a = (g.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); out.push({ y: g.y, bare: g.bare, own: g.own, clear: g.clear, rock: g.rock, mesa: g.mesa, ring: g.ring.map((v, q) => (q % 2 ? z0 + g.ring[q - 1] * s + v * c : x0 + v * c - g.ring[q + 1] * s)) });
   }
   return out;
 }

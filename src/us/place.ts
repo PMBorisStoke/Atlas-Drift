@@ -1,4 +1,5 @@
 import { oldFloors } from "./grounds";
+import { masada } from "./masada";
 import { cladOf } from "./clad";
 import { HARBOUR, roadway } from "./harbour";
 import { sandAt, RUST, rustAt } from "./dunes";
@@ -52,7 +53,7 @@ export interface Pylon { x: number; z: number; ux: number; uz: number; wide: num
 /** A main cable from one tower top to the next, or down to the bank: ends, their heights, the height at its lowest point, and the roadway under each end. */
 export interface Cable { x0: number; z0: number; y0: number; x1: number; z1: number; y1: number; low: number; deck0: number; deck1: number; rgb: [number, number, number] }
 /** A wall or hedge along a line. */
-export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge" | "wood"; h: number; thick: number; rgb: string; /** worked out from the houses, not mapped */ yard?: boolean; /** rendered instead of laid in blocks */ smooth?: boolean; /** without battlements */ plain?: boolean }
+export interface Wall { line: Float64Array; kind: "wall" | "city" | "retain" | "hedge" | "wood"; h: number; thick: number; rgb: string; /** worked out from the houses, not mapped */ yard?: boolean; /** rendered instead of laid in blocks */ smooth?: boolean; /** without battlements */ plain?: boolean; /** rough stones */ rubble?: boolean }
 export interface Place {
   x: number; y: number; size: number; lat: number; lon: number; roads: Road[]; paths: Road[]; houses: House[]; spots: Spot[]; shops: Spot[];
   /** swimming pools */ swims: Float64Array[];
@@ -280,6 +281,8 @@ async function make(x: number, y: number): Promise<Place> {
   for (const r of roads) if (r.paved) { const n = Math.max(1, Math.ceil(r.len / 25)); for (let i = 2; i < r.line.length; i += 2) for (let k = 0; k <= n; k++) tame(r.line[i - 2] + ((r.line[i] - r.line[i - 2]) * k) / n, r.line[i - 1] + ((r.line[i + 1] - r.line[i - 1]) * k) / n); }
   const { cover, tree: seenTrees, tint, brush: low } = photo ? sort(photo, roads, size, lived0, homed) : await guess(x, y, size, !!(ways ? ways.dry : /^(desert|southwest)$/.test(regionOf(lat, lon).id)), layer(base, "land_cover"), [...layer(base, "land"), ...layer(base, "land_use")], layer(blocks, "building"), roads, deep);
   const sand = sands(layer(base, "land"), cover, tint, size, lat, lon, !!photo, deep);
+  // A mountain of known rock is not sand, whatever the map calls its slopes.
+  if (sand) for (const g of oldFloors(x, y, size)) if (g.rock) for (let j = 0; j < TINT; j++) for (let i = 0; i < TINT; i++) if (within(g.ring, ((i + 0.5) * size) / TINT, ((j + 0.5) * size) / TINT)) { sand[j * TINT + i] = 0; for (let c = 0; c < 3; c++) tint[(j * TINT + i) * 3 + c] = g.rock[c]; }
   // Abroad crowns come from the map of tree heights, which shadows and green roofs cannot fool.
   // Its edges blur, so between close walls only tall crowns count.
   const packed = high && crowded(layer(blocks, "building")), tree = high ? high.map((v, i) => (v < 90 && v > (packed![((i / PX) >> 4) * 128 + ((i % PX) >> 4)] > 0.2 ? 6 : 2) ? 1 : 0)) : seenTrees;
@@ -405,6 +408,7 @@ async function make(x: number, y: number): Promise<Place> {
     for (const p of q.parts) if (!onBridge(deep(p))) for (const line of clear(deep(p))) walls.push({ line, kind, plain: relic || undefined, h: Math.min(40, h || (kind === "city" ? (relic ? 3.6 : 10) : kind === "hedge" ? 1.4 : kind === "wall" ? (rustic ? 1.05 : 1.7) : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : rustic ? 0.5 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : rustic ? "94836a" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
   }
   const crags = oldFloors(x, y, size).filter((g) => g.rock); if (crags.length) for (const w of walls) if (w.kind !== "hedge" && crags.some((g) => within(g.ring, ...midway(w.line)))) { w.rgb = "85786a"; if (w.kind === "wall") { w.h = 2.6; w.thick = 0.8; } } // the castle's own walls
+  const rock = masada(x, y, size); if (rock) { for (let i = walls.length - 1; i >= 0; i--) if (rock.gone(...midway(walls[i].line))) walls.splice(i, 1); else { walls[i].rubble = true; } for (let i = ruins.length - 1; i >= 0; i--) if (rock.gone(ruins[i].cx, ruins[i].cz)) ruins.splice(i, 1); walls.push(...rock.walls); }
   // The outline of the Alhambra is its ring of walls.
   if (country === "ES") for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags["@name"] === "Alhambra") { const l = deep(q.parts[0]); walls.push({ line: Float64Array.from([...l, l[0], l[1]]), kind: "city", h: 9, thick: 1.6, rgb: "b98660", smooth: true }); }
   if (country === "CN") palace(houses, (b) => inPalace(...geo(b.cx, b.cz)));
@@ -416,7 +420,7 @@ async function make(x: number, y: number): Promise<Place> {
     const [ax, az] = P(e), [bx, bz] = P(e + 1), l = L(e) || 1, ux = (bx - ax) / l, uz = (bz - az) / l, gap = Math.min(2.2, l * 0.3), rgb = String(r.tags.facade_color ?? "#cdbf9f").slice(1), line = [ax + ux * (l / 2 + gap), az + uz * (l / 2 + gap)];
     for (let i = 1; i <= n; i++) line.push(...P(e + i));
     line.push(ax + ux * (l / 2 - gap), az + uz * (l / 2 - gap));
-    walls.push({ line: Float64Array.from(line), kind: "wall", h: Math.min(6, Number(r.tags.height) || (country === "EG" ? 4 : 1.6)), thick: 0.8, rgb });
+    walls.push({ rubble: !!rock || undefined, line: Float64Array.from(line), kind: "wall", h: Math.min(6, Number(r.tags.height) || (country === "EG" ? 4 : 1.6)), thick: 0.8, rgb });
     if (r.tags.columns) for (const side of [-1, 1]) for (let t = -0.36; t < 0.37; t += 0.12) {
       const w = r.area / l, x = r.cx + ux * l * t - uz * w * 0.24 * side, z = r.cz + uz * l * t + ux * w * 0.24 * side, h = Number(r.tags.columns), at = (q: number, k: number) => Float64Array.from({ length: k * 2 }, (_, i) => (i % 2 ? z + Math.sin(((i >> 1) / k) * Math.PI * 2 + 0.785) * q : x + Math.cos(((i >> 1) / k) * Math.PI * 2 + 0.785) * q));
       for (const [q, k, min, top] of [[0.55, 4, 0, 0.7], [0.34, 10, 0.7, h - 0.7], [0.6, 4, h - 0.7, h]]) houses.push({ id: `column${x | 0},${z | 0},${min}`, ring: at(q, k), h: top, floors: 0, kind: "tower", name: "", tags: { facade_color: `#${rgb}`, roof_color: `#${rgb}` }, roof: "", cx: x, cz: z, area: q * q * 3, part: true, own: `column${x | 0},${z | 0}`, solid: true, min, rank: -1 });

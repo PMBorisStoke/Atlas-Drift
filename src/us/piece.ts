@@ -20,6 +20,7 @@ import { stops as ancientStops } from "./ancient";
 import { hallStops, openings } from "./halls";
 import { frontFloors, frontStops } from "./fronts";
 import { oldFloors } from "./grounds";
+import { rubble } from "./masada";
 import { sculpt, shellStops } from "./sculpt";
 import { SHELLS } from "./made";
 import type { Part } from "../world/buildings";
@@ -108,6 +109,8 @@ export async function piece(px: number, py: number): Promise<Piece> {
     for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const x = (i - PAD) * step, z = (j - PAD) * step; if (Math.hypot(x - cx, z - cz) > R) continue; let d = 1e9; if (within(ring, x, z)) d = 0; else for (let k = 0; k < ring.length; k += 2) { const e = (k + 2) % ring.length; d = Math.min(d, toSegment(x, z, Float64Array.of(ring[k], ring[k + 1], ring[e], ring[e + 1]), 2)); } if (d < 90) h[j * wide + i] = Math.min(h[j * wide + i], b.foot! + Math.max(0, d - 12) * 0.1); }
   }
   // The survey is too coarse for the floors of some great ruins, which lie in hollows or were cleared level.
+  // A table mountain ends in a cliff, which the survey from space rounds off: near its edge the top is as high as further in.
+  for (const g of oldFloors(P.x, P.y, P.size)) if (g.mesa) { const ring = g.ring.map((v, q) => v - (q % 2 ? oz : ox)), was = h.slice(), R = g.mesa; for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const x = (i - PAD) * step, z = (j - PAD) * step; if (!within(ring, x, z)) continue; let d = 1e9, px = 0, pz = 0; for (let k = 0; k < ring.length; k += 2) { const e = (k + 2) % ring.length, ax = ring[k], az = ring[k + 1], dx = ring[e] - ax, dz = ring[e + 1] - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), l = Math.hypot(x - ax - dx * t, z - az - dz * t); if (l < d) { d = l; px = ax + dx * t; pz = az + dz * t; } } if (d < R) { const f = R / Math.max(d, 0.5), u = Math.max(0, Math.min(wide - 1, Math.round((px + (x - px) * f) / step) + PAD)), v = Math.max(0, Math.min(wide - 1, Math.round((pz + (z - pz) * f) / step) + PAD)); if (within(ring, (u - PAD) * step, (v - PAD) * step)) h[j * wide + i] = Math.max(h[j * wide + i], was[v * wide + u] - 0.5); } } }
   for (const g of oldFloors(P.x, P.y, P.size)) if (g.y != null) { const ring = g.ring.map((v, q) => v - (q % 2 ? oz : ox)); for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (within(ring, (i - PAD) * step, (j - PAD) * step)) h[j * wide + i] = g.y; }
   const H = (i: number, j: number) => h[(j + PAD) * wide + i + PAD];
   const nrm = (x: number, z: number): [number, number, number] => {
@@ -468,7 +471,7 @@ function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: n
     const mx = (ax + bx) / 2, mz = (az + bz) / 2, reach = Math.hypot(bx - ax, bz - az) / 2, gate = ways.some((r) => { for (let k = 2; k < r.line.length; k += 2) { const ex = r.line[k] - r.line[k - 2], ez = r.line[k + 1] - r.line[k - 1], l = Math.hypot(ex, ez) || 1; if (Math.abs((ex * (bz - az) - ez * (bx - ax)) / l) > reach * 0.7 && toSegment(mx, mz, r.line, k) < reach * 0.8 + Math.min(r.half, 2) * 0.4) return true; } return false; });
     if (w.yard) { if (gate) flush(i - 1); else { if (from < 0) from = i - 1; if (i === pts.length - 1) flush(i); } continue; }
     if (gate && (w.kind !== "city" || top[i] - foot[i][1] < 5)) continue;
-    block(ax, az, bx, bz, w.thick / 2, gate ? Math.max(foot[i - 1][1], foot[i][1]) + 4.2 : Math.min(foot[i - 1][0], foot[i][0]) - 0.6, top[i - 1], top[i]);
+    if (w.rubble) { if (!gate) rubble(m, ax, az, bx, bz, w.thick / 2, Math.min(foot[i - 1][0], foot[i][0]) - 0.6, top[i - 1], top[i]); } else block(ax, az, bx, bz, w.thick / 2, gate ? Math.max(foot[i - 1][1], foot[i][1]) + 4.2 : Math.min(foot[i - 1][0], foot[i][0]) - 0.6, top[i - 1], top[i]);
     if (!gate) bars.push(ax, az, bx, bz, w.thick / 2, Math.min(top[i - 1], top[i]));
     if (w.kind === "city" && !w.plain) for (const t of [0.1, 0.6]) { const x = ax + (bx - ax) * t, z = az + (bz - az) * t, y = top[i - 1] + (top[i] - top[i - 1]) * t; block(x, z, x + (bx - ax) * 0.3, z + (bz - az) * 0.3, w.thick / 2, y - 0.3, y + 1.1, y + 1.1); }
   }
