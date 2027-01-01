@@ -12,7 +12,7 @@ import { sphinx, SPHINX_STOPS } from "./sphinx";
 import { spasskaya, SPAS_STOPS } from "./spasskaya";
 import { familia, FAMILIA_STOPS } from "./familia";
 import { edinburgh, EDIN_STOPS } from "./edinburgh";
-import { harbour, HARBOUR_STOPS } from "./harbour";
+import { harbour, HARBOUR_STOPS, operaStair, OPERA_FLOORS } from "./harbour";
 import { basil, BASIL_STOPS } from "./basil";
 import { kotel } from "./kotel";
 import { michel, MICHEL_FLOORS, MICHEL_STOPS } from "./michel";
@@ -246,7 +246,7 @@ const BIGBEN: Draw = (f) => {
   }
   f.body(0, 0, [[0.14, 92.6], [0.45, 93.2], [0.12, 93.8], [0.1, 95.2], [0.35, 95.5], [0, 96.3]], gold, 8);
 };
-export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, MICHEL: michel, KOTEL: kotel, BASIL: basil, HARBOUR: harbour, EDIN: edinburgh, FAMILIA: familia, SPAS: spasskaya, LUXOR: luxor, EDFU: edfu, PHILAE: philae, SIMBEL: ramesses, NEFERTARI: nefertari, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
+export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, MICHEL: michel, KOTEL: kotel, BASIL: basil, HARBOUR: harbour, OPERA: operaStair, EDIN: edinburgh, FAMILIA: familia, SPAS: spasskaya, LUXOR: luxor, EDFU: edfu, PHILAE: philae, SIMBEL: ramesses, NEFERTARI: nefertari, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
 const round = (u: number, w: number, r: number, top: number): Stop[] => Array.from({ length: 12 }, (_, i): Stop => { const a = (i / 12) * Math.PI * 2, b = ((i + 1) / 12) * Math.PI * 2; return [u + Math.cos(a) * r, w + Math.sin(a) * r, u + Math.cos(b) * r, w + Math.sin(b) * r, 0.05, top]; });
 const post = (u: number, w: number, r: number, top: number): Stop => [u, w, u + 0.05, w, r, top];
 const STOPS: Record<string, () => Stop[]> = { MICHEL: MICHEL_STOPS, BASIL: BASIL_STOPS, HARBOUR: HARBOUR_STOPS, EDIN: EDIN_STOPS, FAMILIA: FAMILIA_STOPS, SPAS: SPAS_STOPS, KOTEL: () => [[-29.9, 0, 29.9, 0, 0.42, 19]], COLOSSEUM: colosseumStops, KARNAK: karnakStops,
@@ -262,7 +262,7 @@ const portStops = (form: string): Stop[] => { const [, n, half, y0, y1, r, d] = 
 export const stopsOf = (form: string): Stop[] => STOPS[form]?.() ?? (form.startsWith("PORT:") ? portStops(form) : []);
 /** Floors and steps to walk on: from u to u, from w to w, and the height at both of the latter. */
 export type Floor = [number, number, number, number, number, number];
-const FLOORS: Record<string, Floor[]> = { MICHEL: MICHEL_FLOORS,
+const FLOORS: Record<string, Floor[]> = { MICHEL: MICHEL_FLOORS, OPERA: OPERA_FLOORS,
   LINCOLN: [[-29.25, 29.25, -18.4, 18.4, 6.7, 6.7], [-17.5, 17.5, 18.4, 20.4, 6.7, 6.7], [-17.5, 17.5, 20.4, 28.5, 6.7, 3.05], [-17.5, 17.5, 28.5, 31.5, 3.05, 3.05], [-17.5, 17.5, 31.5, 37.5, 3.05, 0], [-39.2, 39.2, -28.5, -18.4, 4.05, 4.05], [-39.2, -29.25, -18.4, 18.4, 4.05, 4.05], [29.25, 39.2, -18.4, 18.4, 4.05, 4.05], [-39.2, -20.2, 18.4, 28.5, 4.05, 4.05], [20.2, 39.2, 18.4, 28.5, 4.05, 4.05]],
   SENSO: [[-20, 20, -19, 19, 3, 3], [-11, 11, 19, 23.4, 3, 0]],
   ISAAC: [-1, 1].flatMap((e): Floor[] => [[-20, 20, e * 31, e * 41.6, 2.52, 2.52], [-20, 20, e * 41.6, e * 44.1, 2.52, 0], [-47.5, 47.5, e * 16.8, e * 25.6, 2.52, 2.52], [-47.5, 47.5, e * 25.6, e * 28.1, 2.52, 0], [Math.min(e * 45.6, e * 47.5), Math.max(e * 45.6, e * 47.5), -25.6, 25.6, 2.52, 2.52], ...[0, 1, 2, 3, 4].map((i): Floor => { const a = e * (47.5 + i * 0.5), b = a + e * 0.5, y = 2.1 - i * 0.42; return [Math.min(a, b), Math.max(a, b), -25.6, 25.6, y, y]; })]),

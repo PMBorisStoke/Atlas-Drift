@@ -121,23 +121,28 @@ export function sculpt(m: Sink, b: House, ring: P2[], low: number): void {
 
 /** Vaults like the sails of the Sydney Opera House: two curved halves rise from a foot on either side to a common ridge that leans out over the glass front. */
 function shells(m: Sink, b: House, ring: P2[], low: number): void {
-  const [ox, oz] = ring[0], from = [-53.3, 16.3], white = linear("efece2"), glass = linear("4f5f68"), base = 9;
-  const face = (q: V[], c: V, k?: V[]) => { const e = [0, 1, 2].map((i) => q[1][i] - q[0][i]), f = [0, 1, 2].map((i) => q[2][i] - q[0][i]), n: V = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1, o: V = [n[0] / l, n[1] / l, n[2] / l];
+  const X0 = b.cx - 0.3, Z0 = b.cz + 9.6 /* the halls are laid out from here; the order of corners in the map changes between its releases */, white = linear("efece2"), glass = linear("4f5f68"), base = 9;
+  const face = (q: V[], c: V, k?: V[]) => { const e = [0, 1, 2].map((i) => q[1][i] - q[0][i]), same = q.length > 3 && Math.hypot(...[0, 1, 2].map((i) => q[2][i] - q[1][i])) < 0.01 ? 3 : 2, f = [0, 1, 2].map((i) => q[same][i] - q[0][i]), n: V = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1, o: V = [n[0] / l, n[1] / l, n[2] / l];
     for (const s of [1, -1]) { const v = q.map((p, i) => m.v(p[0], p[1], p[2], (k ? k[i] : o).map((a) => a * s) as V, 2, c[0], c[1], c[2])); for (let i = 1; i + 1 < v.length; i++) if (s > 0) m.idx.push(v[0], v[i], v[i + 1]); else m.idx.push(v[0], v[i + 1], v[i]); } };
   // The broad stepped podium.
   sculptBase(m, b, ring, low, base);
   for (const h of SHELLS[b.id].halls) {
-    const a = (h.dir * Math.PI) / 180, ux = Math.sin(a), uz = -Math.cos(a), at = (u: number, w: number, y: number): V => [ox - from[0] + h.x + ux * u - uz * w, low + y, oz - from[1] + h.z + uz * u + ux * w];
+    const a = (h.dir * Math.PI) / 180, ux = Math.sin(a), uz = -Math.cos(a), at = (u: number, w: number, y: number): V => [X0 + h.x + ux * u - uz * w, low + y, Z0 + h.z + uz * u + ux * w];
     for (const [rear, feet, tip, half, H] of h.list) {
       const ridge = (t: number): [number, number] => { const s = Math.sin(t * Math.PI / 2); return [rear + (tip - rear) * t, base + (H - base) * (0.3 + 0.7 * s)]; }, N = 8, M = 7;
       for (const side of [-1, 1]) {
         const P = (i: number, j: number): V => { const [u, y] = ridge(i / N), q = j / M, up = 1 - q, bulge = Math.sin(q * Math.PI) * 0.17; const w = side * (half * up + bulge * half), yy = base + (y - base) * q + bulge * (y - base) * 0.75; return at(feet + (u - feet) * q, w, yy); };
         for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) face(j ? [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)] : [P(i, 0), P(i + 1, 1), P(i, 1)], white);
         // Glass a little inside the mouth.
-        for (let j = 0; j < M; j++) { const o = P(N, j), p = P(N, j + 1), back = Math.sign(rear - tip) * 3, mid = (v: V): V => { const w = (v[0] - (ox - from[0] + h.x)) * -uz + (v[2] - (oz - from[1] + h.z)) * ux, u = (v[0] - (ox - from[0] + h.x)) * ux + (v[2] - (oz - from[1] + h.z)) * uz; return at(u + back, w * 0.96, v[1] - low); }, A = mid(o), B = mid(p), axis = (v: V): V => { const u = (v[0] - (ox - from[0] + h.x)) * ux + (v[2] - (oz - from[1] + h.z)) * uz; return at(u, 0, v[1] - low); }; face([A, B, axis(B), axis(A)], glass); }
+        for (let j = 0; j < M; j++) { const o = P(N, j), p = P(N, j + 1), back = Math.sign(rear - tip) * 3, mid = (v: V): V => { const w = (v[0] - (X0 + h.x)) * -uz + (v[2] - (Z0 + h.z)) * ux, u = (v[0] - (X0 + h.x)) * ux + (v[2] - (Z0 + h.z)) * uz; return at(u + back, w * 0.96, v[1] - low); }, A = mid(o), B = mid(p), axis = (v: V): V => { const u = (v[0] - (X0 + h.x)) * ux + (v[2] - (Z0 + h.z)) * uz; return at(u, 0, v[1] - low); }; face([A, B, axis(B), axis(A)], glass); }
       }
     }
   }
+}
+/** What stops a walker on the podium: the sides of each shell and the glass between its feet. */
+export function shellStops(b: House, low: number): number[] {
+  const out: number[] = [], ox = b.cx - 0.3, oz = b.cz + 9.6; for (const h of SHELLS[b.id].halls) { const a = (h.dir * Math.PI) / 180, ux = Math.sin(a), uz = -Math.cos(a), at = (u: number, w: number): [number, number] => [ox + h.x + ux * u - uz * w, oz + h.z + uz * u + ux * w]; for (const [rear, feet, , half, H] of h.list) { const A = at(feet, -half), B = at(feet, half), C = at(rear, 0); for (const [p, q] of [[A, B], [B, C], [C, A]]) out.push(...p, ...q, 0.3, low + H); } }
+  return out;
 }
 function sculptBase(m: Sink, b: House, ring: P2[], low: number, h: number): void {
   sculpt(m, { ...b, id: "", h, min: 0, tags: { facade_color: "#b39c86", roof_color: "#b8a18b" } }, ring, low);

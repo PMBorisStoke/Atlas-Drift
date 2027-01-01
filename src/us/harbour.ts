@@ -48,4 +48,7 @@ export function harbour(f: Front): void {
     }
   }
 }
+/** The broad stair of the Opera House, 86 m wide, from the forecourt up to the podium: its foot is the mapped edge. */
+export function operaStair(f: Front): void { for (let i = 0; i < 30; i++) { const y = i * 0.3, w = -i * 1; f.flat(-43, 43, y, y + 0.3, w, "a58d78"); f.block(-43, 43, y, y + 0.3, w - 1.02, w, i % 2 ? "bda58e" : "b79f88"); } for (const s of [-1, 1]) f.block(s * 43.4 - 0.5, s * 43.4 + 0.5, 0, 9.05, -30, -14, "b39c86"); }
+export const OPERA_FLOORS: [number, number, number, number, number, number][] = [[-43, 43, -30.7, 0.1, 9, 0]];
 export const HARBOUR_STOPS = (): Stop[] => [-1, 1].flatMap((e) => [-1, 1].flatMap((s): Stop[] => [[e * 283 - 12, s * 21.4, e * 283 + 12, s * 21.4, 0.3, 90]]));

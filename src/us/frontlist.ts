@@ -46,5 +46,6 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-familia", "FAMILIA", 41.403589, 2.174347, 225, 110, 172.5, "f87a293b"],
   ["front-edinburgh", "EDIN", 55.948569, -3.198505, 0, 60, 40, "4cb91527"],
   ["front-harbour", "HARBOUR", -33.852283, 151.210673, -62.5, 60, 134, "", ["98f51750", "4d8046dc"]],
+  ["front-opera", "OPERA", -33.857841, 151.214879, 13.3, 86, 9, ""],
   ["front-basil", "BASIL", 55.75252, 37.6231, 0, 50, 65, ""],
 ];
