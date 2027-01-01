@@ -415,9 +415,14 @@ const YELLOW = 1, WHITE = 0;
 /** The level a pyramid stands on: the lowest ground just outside it. */
 async function footing(P: Place, tx: number, ty: number): Promise<void> {
   const list = P.houses.filter((b) => b.foot === undefined && b.solid && b.area > 300 && b.tags.roof_shape === "pyramidal" && b.h > 12);
-  if (!list.length) return;
+  const open = P.houses.filter((b) => b.kind === "shelter" && b.solid && b.own && b.foot === undefined);
+  if (!list.length && !open.length) return;
   const g = await ground(Z, tx, ty), at = (x: number, z: number) => g[Math.max(0, Math.min(255, Math.floor((z / P.size) * 256))) * 256 + Math.max(0, Math.min(255, Math.floor((x / P.size) * 256)))];
   for (const b of list) { const v: number[] = []; for (let i = 0; i < b.ring.length; i += 2) v.push(at(b.cx + (b.ring[i] - b.cx) * 1.4, b.cz + (b.ring[i + 1] - b.cz) * 1.4)); v.sort((p, q) => p - q); b.foot = v[1] ?? v[0]; }
+  // An open roof keeps its headroom at the uphill end, and each post reaches down to its own ground.
+  const decks = new Map<string, number>();
+  for (const b of open) if (b.min > 0) { let hi = -1e9, sum = 0; for (let i = 0; i < b.ring.length; i += 2) { const y = at(b.ring[i], b.ring[i + 1]); hi = Math.max(hi, y); sum += y; } b.foot = Math.min(hi, sum / (b.ring.length / 2) + 2.5); decks.set(b.own!, b.foot + b.min); }
+  for (const b of open) if (!(b.min > 0)) { const under = decks.get(b.own!); if (under === undefined) continue; b.foot = at(b.cx, b.cz) - 0.8; b.h = under - b.foot; }
 }
 
 /** Walls and hedges, each stretch on its own footing; town walls carry battlements. */
