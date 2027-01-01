@@ -14,6 +14,8 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   { lat: 48.6360316, lon: -1.5114798, turn: -18.5, y: 80, ring: [14, 9, -28.1, 9, -45.6, 9, -45.1, 14.4, -39.1, 21.4, -42.5, 27, -62, 16, -68, 14, -67, 9.2, -65, 5.4, -65, -3.7, -55.9, -8, -55, -17.4, -51, -19, -47, -21, -30, -19, -28.2, -10, 14, -10] },
   { lat: 48.6360316, lon: -1.5114798, turn: -18.5, own: true, ring: [-72, 17, -42.6, 31.5, -15.5, 35.3, 16.2, 38.5, 34.2, 31.9, 33.6, 11.7, 45.6, -11.7, 54.2, -34.2, 12.1, -44, -23.6, -50.7, -34.7, -23.8, -61.9, -24.5, -70, -4] },
   // The Sagrada Família: the survey saw its towers as a hill.
+  // Angkor Wat: the survey from space sees treetops and towers; the ground inside the moat is level.
+  { lat: 13.41245, lon: 103.866934, turn: 0, y: 24.2, ring: [-585, -425, 480, -425, 480, 395, -585, 395] },
   { lat: 41.403589, lon: 2.174347, turn: 225, y: 33.4, ring: [-56, 41, 52, 41, 54, -22, 53, -43, 24, -51, -24, -51, -56, -42] },
   { lat: 41.403589, lon: 2.174347, turn: 225, clear: true, ring: [-57, 53, 54, 53, 54, -58, -57, -58] },
   // Edinburgh Castle: its crag is black basalt; the floor of the two batteries, and the bridge and the way in under the gatehouse.
