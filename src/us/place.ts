@@ -1,5 +1,6 @@
 import { oldFloors } from "./grounds";
 import { cladOf } from "./clad";
+import { HARBOUR, roadway } from "./harbour";
 import { sandAt, RUST, rustAt } from "./dunes";
 import { basins } from "./basin";
 import { canals, type Water } from "./quay";
@@ -205,9 +206,15 @@ async function make(x: number, y: number): Promise<Place> {
     if (main.length && !abreast) { arch.half = Math.max(arch.half, wide / 2 - 0.5); for (const r of mine) if (!main.includes(r)) roads.splice(roads.indexOf(r), 1); }
     for (const r of main.length ? main : mine) r.arch = abreast ? { ...arch, half: r.half } : arch;
   }
+  // The Sydney Harbour Bridge hangs from an arch, drawn in `harbour.ts`; every lane, track and path on it lies at the height of its one deck.
+  const sydney = Math.abs(lat - HARBOUR.lat) < 0.03 && Math.abs(lon - HARBOUR.lon) < 0.03;
+  if (sydney) {
+    const k = (HARBOUR.turn * Math.PI) / 180, c = Math.cos(k), s = Math.sin(k), X = ((HARBOUR.lon + 180) / 360 * n - x) * size, v = Math.sin((HARBOUR.lat * Math.PI) / 180), Y = ((0.5 - Math.log((1 + v) / (1 - v)) / (4 * Math.PI)) * n - y) * size;
+    for (const r of roads) if (r.bridge && r.deck) { const d = Float64Array.from({ length: Math.max(r.deck.length, 2 + Math.ceil(r.len / 30)) }, (_, i) => i), m = d.length - 1; let on = 0; for (let i = 0; i <= m; i++) { const p = midway(stretch(r.line, Math.max(0, i / m - 0.005), Math.min(1, i / m + 0.005))), u = (p[0] - X) * c + (p[1] - Y) * s, w = -(p[0] - X) * s + (p[1] - Y) * c, q = (i / m) * (r.deck.length - 1), a = Math.floor(Math.min(q, r.deck.length - 2)), was = r.deck[a] + (r.deck[a + 1] - r.deck[a]) * (q - a); const inside = Math.abs(w) < 27 && Math.abs(u) < 700; if (inside && Math.abs(u) < 290) on++; d[i] = inside ? Math.abs(u) < 290 ? roadway(u) : Math.max(was, roadway(u)) : was; } if (on) r.deck = d; }
+  }
   // Great bridges hang from towers.
   const pylons: Pylon[] = [], cables: Cable[] = [];
-  for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "bridge_support" && Number(q.tags.height) > 40) {
+  for (const q of layer(base, "infrastructure")) if (!sydney && q.type === 3 && q.tags.class === "bridge_support" && Number(q.tags.height) > 40) {
     const l = deep(q.parts[0]), a = axis(l), c = Math.cos(a), d = Math.sin(a), t = json<Record<string, string>>(q.tags.source_tags, {});
     let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
     for (let i = 0; i < l.length; i += 2) { const u = l[i] * c + l[i + 1] * d, v = -l[i] * d + l[i + 1] * c; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
@@ -226,7 +233,7 @@ async function make(x: number, y: number): Promise<Place> {
     }
     return [...tall.values()].filter((w) => w.h > 90 && w.b - w.a < 60 && w.d - w.c < 60);
   };
-  if (spans.length) {
+  if (spans.length && !sydney) {
     const add = (list: typeof blocks, u: number, v: number, dir?: [number, number]): [number, number][] => towers(list, u, v).flatMap((w) => {
       const X = (w.a + w.b) / 2, Y = (w.c + w.d) / 2; let d = dir ?? null;
       if (!d) for (const r of spans) for (let i = 2; i < r.line.length; i += 2) { const s = toSegment(X, Y, r.line, i); if (s < 16) { const l = Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]) || 1; d = [(r.line[i] - r.line[i - 2]) / l, (r.line[i + 1] - r.line[i - 1]) / l]; } }
@@ -465,7 +472,7 @@ async function make(x: number, y: number): Promise<Place> {
   }
 
   // A bay that the survey saw lying dry is sand, which the sea covers for an hour or two at the highest tides: Mont-Saint-Michel.
-  if (layer(base, "water").some((q) => q.type === 3 && (q.tags.subtype === "ocean" || q.tags.class === "ocean" || q.tags.class === "bay"))) { const h = await flats(Z, x, y); if (h) for (let j = 0; j < PX; j++) for (let i = 0; i < PX; i++) if (cover[j * PX + i] === WATER && h[Math.floor((j / PX) * 256) * 256 + Math.floor((i / PX) * 256)] > 2.2) cover[j * PX + i] = SOIL; }
+  if (Math.abs(lat - 48.65) < 0.13 && Math.abs(lon + 1.5) < 0.25 && layer(base, "water").some((q) => q.type === 3 && (q.tags.subtype === "ocean" || q.tags.class === "ocean" || q.tags.class === "bay"))) { const h = await flats(Z, x, y); if (h) for (let j = 0; j < PX; j++) for (let i = 0; i < PX; i++) if (cover[j * PX + i] === WATER && h[Math.floor((j / PX) * 256) * 256 + Math.floor((i / PX) * 256)] > 2.2) cover[j * PX + i] = SOIL; }
 
   if (photo) for (const l of basins(photo.rgb.data, photo.nir?.data ?? null, PX, size, (x, z) => homed[Math.floor((z / size) * 64) * 64 + Math.floor((x / size) * 64)] > 0)) {
     let a = 0, b = 0; for (let i = 0; i < l.length; i += 2) { a += l[i]; b += l[i + 1]; } a /= l.length / 2; b /= l.length / 2;

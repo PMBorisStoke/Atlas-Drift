@@ -14,6 +14,7 @@ import { homes, tidy } from "./homes";
 import { ages } from "./ages";
 import { align, gridded, survey, surveyed } from "./survey";
 import { cliffs } from "./petra";
+import { HARBOUR } from "./harbour";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
 import { frontFloors, frontStops } from "./fronts";
@@ -262,7 +263,8 @@ export async function piece(px: number, py: number): Promise<Piece> {
   }
   const bars: number[] = [];
   // The side spans of Tower Bridge hang from its chains.
-  const k14 = 2 ** 14, tb = [((-0.0753639 + 180) / 360) * k14, (0.5 - Math.asinh(Math.tan((51.5055157 * Math.PI) / 180)) / (2 * Math.PI)) * k14], hung: [number, number] | null = Math.hypot(tb[0] - P.x, tb[1] - P.y) < 3 ? [(tb[0] - P.x) * P.size - ox, (tb[1] - P.y) * P.size - oz] : null;
+  // Roadways that hang without piers: the Tower Bridge and the Sydney Harbour Bridge.
+  const k14 = 2 ** 14, hung = [[51.5055157, -0.0753639, 135], [HARBOUR.lat, HARBOUR.lon, 284]].map(([la, lo, r]): [number, number, number] => [(((lo + 180) / 360) * k14 - P.x) * P.size - ox, ((0.5 - Math.asinh(Math.tan((la * Math.PI) / 180)) / (2 * Math.PI)) * k14 - P.y) * P.size - oz, r]).find((t) => Math.hypot(t[0], t[1]) < 9000) ?? null;
   const { deck, decks } = spans(country, bridges, (x, z) => quay?.wet(x, z) ? quay.level(x, z) - 0.5 : land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))), hung);
   // Lamps on a bridge stand on its deck, not in the river.
   const dry = new Set<number>();
@@ -658,7 +660,7 @@ function statue(m: Build, at: [number, number, number], n: [number, number, numb
   const flip = u[0] * n[2] - u[2] * n[0] > 0;
   for (let r = 1; r < rows.length; r++) for (let i = 0; i < K; i++) { const j = (i + 1) % K, q = [rows[r - 1][i], rows[r - 1][j], rows[r][j], rows[r][i]]; if (flip) q.reverse(); m.idx.push(q[0], q[2], q[1], q[0], q[3], q[2]); }
 }
-function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[], benches: Float64Array[], hung: [number, number] | null): { deck: Sheet | null; decks: Deck[] } {
+function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[], benches: Float64Array[], hung: [number, number, number] | null): { deck: Sheet | null; decks: Deck[] } {
   const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
     const pts = along(r.line, r.kind === "rampart" ? 2 : 4), n = pts.length;
@@ -717,7 +719,7 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
         if (!r.oneway) { if (us) { line(-0.12, YELLOW); line(0.12, YELLOW); } else if (dash || each > 1) line(0, mid); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
         else { line((-r.half + 0.5) * H, us ? YELLOW : WHITE); line((r.half - 0.5) * H, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
       }
-      if (!r.arch && !(hung && Math.hypot(b[0] - hung[0], b[1] - hung[1]) < 135) && i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
+      if (!r.arch && !(hung && Math.hypot(b[0] - hung[0], b[1] - hung[1]) < hung[2]) && i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
         const c = P(b, r.half * s, 0), g = land(c[0], c[2]) - 1;
         for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (e: number, yy: number): [number, number, number] => [c[0] + ux * 0.55 - uz * e, yy, c[2] + uz * 0.55 + ux * e]; quad(q(0.55, g), q(-0.55, g), q(-0.55, y[i] - 1), q(0.55, y[i] - 1), [ux, 0, uz], 1, colour); }
       }
