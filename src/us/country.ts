@@ -520,7 +520,7 @@ export class Country implements Ground {
   }
   private last = 0;
   resolve(p: { x: number; z: number }, radius: number): void {
-    for (const s of this.spots.values()) if (s.houses && p.x > s.ox - 60 && p.z > s.oz - 60 && p.x < s.ox + s.p!.size + 60 && p.z < s.oz + s.p!.size + 60) {
+    for (const s of this.spots.values()) if (s.houses && p.x > s.ox - 130 && p.z > s.oz - 130 && p.x < s.ox + s.p!.size + 130 && p.z < s.oz + s.p!.size + 130) {
       const q = { x: (p.x - s.ox) / s.k, z: (p.z - s.oz) / s.k };
       s.houses.resolve(q, radius, this.last);
       const w = s.p!.bars;

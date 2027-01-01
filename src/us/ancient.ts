@@ -63,8 +63,6 @@ const FACTS: Record<string, Fact> = {
   // Baalbek: the temple of Bacchus, and the six columns left of Jupiter's.
   bacchus: { form: "peristyle", h: 27, rgb: "c4a07a", face: 75.5, col: [8, 15, 18, 1.9], floor: [33, 58.4], cell: true, podium: 4.6, porch: 2, keep: [0, 1, 0.6, 0.3] },
   jupiter6: { form: "six", h: 25, rgb: "c8a680", face: 165.5 },
-  // Persepolis: the columns still standing in the audience hall of Darius and Xerxes, and the Gate of All Nations.
-  apadana: { form: "apadana", h: 20, rgb: "a79f92", face: 340, floor: [112, 112] }, nations: { form: "gate", h: 16.6, rgb: "aaa193", face: 250, floor: [25, 25] },
   // Giza: the temple before the Sphinx, and Khafre's Valley Temple beside it. Heights by eye.
   "59ff5013": { form: "hewn", h: 4.8, rgb: "c0a378" }, "95f6b87b": { form: "hewn", h: 3.6, rgb: "c0a378" }, "29c1a828": { form: "hewn", h: 9, rgb: "c4a87e" }, a26a5303: { form: "hewn", h: 1.5, rgb: "c0a378" },
   // The Baths of Caracalla: brick to nearly thirty metres.
@@ -312,20 +310,6 @@ const six: Draw = (m, b, _ring, low) => {
   for (let i = 0; i < 6; i++) { const u = (i / 5 - 0.5) * 24.4, p = f.at(u, up, 0); f.slab(u, 0, 2.9, 2.9, up, up + 0.5, 1, f.c); turned(m, p[0], p[1], p[2], [[D * 0.62, 0.5], [D * 0.62, 1], [D * 0.5, 1.3], [D * 0.43, H - 2.4], [D * 0.44, H - 2.3], [D * 0.68, H]], f.c, 16); }
   f.slab(0, 0, 27, 2.3, up + H, up + H + 1.5, 1, f.c); f.slab(0, 0, 27, 2.1, up + H + 1.5, up + H + 2.6, 1, shade(f.c, 0.9)); f.slab(0, 0, 27.6, 3.4, up + H + 2.6, up + H + 3.4, 1.02, shade(f.c, 1.06));
 };
-/** Slender fluted columns on bell-shaped feet, with a capital of scrolls and two kneeling bulls. */
-const persian = (f: Frame, u: number, v: number, H: number): void => { const p = f.at(u, 0, v), c = f.c; turned(f.m, p[0], p[1], p[2], [[1.15, -2], [1.2, 0.5], [0.95, 1.5], [0.72, 1.9], [0.78, 2.1], [0.74, 2.3], [0.62, H * 0.78], [0.8, H * 0.8], [0.62, H * 0.83], [0.82, H * 0.88], [0.6, H * 0.9]], c, 14); f.slab(u, v, 1.1, 1.1, H * 0.9, H * 0.95, 1, c); f.slab(u, v, 2.6, 0.9, H * 0.95, H, 0.9, shade(c, 0.94)); };
-/** Which of the seventy-two columns stand: thirteen, more of them in the porches than in the hall. Their places here are set by eye. */
-const STANDING: [number, number][] = [[-52, -21.6], [-52, -4.3], [-52, 13], [-52, 21.6], [-43.4, 4.3], [52, -13], [52, 4.3], [52, 21.6], [-13, 52], [4.3, 52], [21.6, 43.4], [-4.3, -4.3], [13, 13]];
-const apadana: Draw = (m, b, _ring, low) => { const k = fact(b.id)!, f = new Frame(m, b.cx, low, b.cz, facing(k.face!), linear(k.rgb!)); for (const [u, v] of STANDING) persian(f, u, v, 19); for (let i = -2.5; i < 3; i++) for (let j = -2.5; j < 3; j++) if (!STANDING.some(([u, v]) => Math.hypot(u - i * 8.65, v - j * 8.65) < 2)) { const p = f.at(i * 8.65, 0, j * 8.65); turned(m, p[0], p[1], p[2], [[1.2, -2], [1.2, 0.35], [0.02, 0.4]], f.c, 12); } };
-const PIERS: [number, number, number, number][] = [[-2.9, 11.2, 1.5, 5.6], [2.9, 11.2, 1.5, 5.6], [-2.9, -11.2, 1.5, 5.6], [2.9, -11.2, 1.5, 5.6]], INNER: [number, number][] = [[-4.4, -4.4], [4.4, -4.4], [4.4, 4.4]];
-/** The Gate of All Nations: bulls to the west, winged bulls with the heads of men to the east. */
-const gateway: Draw = (m, b, _ring, low) => {
-  const k = fact(b.id)!, f = new Frame(m, b.cx, low, b.cz, facing(k.face!), linear(k.rgb!)), lit = shade(f.c, 1.06);
-  for (const [u, v, w, d] of PIERS) { const o = Math.sign(v), H = 10.6; f.slab(u, v, w, d, -3, H, 0.98, f.c); f.slab(u, v, w * 1.15, d * 1.05, H, H + 0.8, 1, lit);
-    f.slab(u, v + o * (d / 2 + 0.5), w * 1.05, 1.6, 1.6, 5.4, 0.92, lit); for (const s of [-1, 1]) f.slab(u + s * 0.45, v + o * (d / 2 + 0.9), 0.5, 0.7, -1, 1.7, 1, lit); f.slab(u, v + o * (d / 2 + 0.9), w * 0.72, 1.3, 5.2, 7.4, 0.86, lit);
-    if (o < 0) for (let i = 0; i < 4; i++) f.slab(u, v - o * (0.2 + i * 0.7), w + 0.24, 0.5, 4 + i * 0.5, 6.2 + i * 0.6, 1, shade(f.c, 0.9)); }
-  for (const [u, v] of INNER) persian(f, u, v, 16.5);
-};
 const bayon: Draw = (m, b, ring, low) => {
   const q = box(ring), f = new Frame(m, q.x, low, q.z, q.u, linear(String(b.tags.facade_color).slice(1))), W = q.w, L = q.l;
   f.slab(0, 0, W, L, -9, 1.6, 0.995, shade(f.c, 0.92));
@@ -338,7 +322,7 @@ const bayon: Draw = (m, b, ring, low) => {
   for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1], [0, -1], [1, 0], [-1, 0]]) spots.push([u * (W / 2 - 4), v * (L / 2 - 4), 5.5, 9]);
   for (const [x, z, y, h] of spots) tower(f, x, z, h * 0.27, y, h, "bayon", 0);
 };
-export const ANCIENT: Record<string, Draw> = { maya: stepped(true, false), comb: stepped(true, true), mexica: stepped(false, false), range, block: slab, prang: lone("prang"), java: lone("java"), shikhara: lone("shikhara"), chedi: bell, gallery, rim, hewn, hall, pillar: pillars, peristyle, arena, abbey, bath: abbey, bayon, six, apadana, gate: gateway };
+export const ANCIENT: Record<string, Draw> = { maya: stepped(true, false), comb: stepped(true, true), mexica: stepped(false, false), range, block: slab, prang: lone("prang"), java: lone("java"), shikhara: lone("shikhara"), chedi: bell, gallery, rim, hewn, hall, pillar: pillars, peristyle, arena, abbey, bath: abbey, bayon, six };
 
 /** What stops a visitor, where that is not the outline. Same layout as the list of bars in piece.ts. */
 export function stops(b: House, ring: P2[], low: number): number[] | null {
@@ -350,7 +334,6 @@ export function stops(b: House, ring: P2[], low: number): number[] | null {
   if (b.tags.form === "abbey" || b.tags.form === "bath") { for (const [r, k] of [[spin(ring), 1], ...(b.yards ?? []).map((y) => [pairs(y), 0.6])] as [P2[], number][]) for (const [a, e, open] of entries(r, 5.4)) { const l = Math.hypot(e[0] - a[0], e[1] - a[1]); if (!open || l < 3.4) bar(a, e, 0.65, b.h * k); else { const w = (l - Math.min(3, l * 0.6)) / 2 / l, at = (t: number): P2 => [a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t]; bar(a, at(w), 0.65, b.h); bar(at(1 - w), e, 0.65, b.h); } } return out; }
   if (b.tags.wide !== undefined) { // set down by hand: its own floor, not the square around it
     const k = fact(b.id), f = k?.floor ?? (k ? [30, 4.4] : null); if (!k || !f) return null;
-    if (b.tags.form === "apadana" || b.tags.form === "gate") { const o = facing(k.face!), at = (u: number, w: number): P2 => [b.cx + o[1] * u + o[0] * w, b.cz - o[0] * u + o[1] * w]; for (const [u, v] of b.tags.form === "gate" ? INNER : STANDING) bar(at(u, v), at(u + 0.05, v), 0.9, 12); if (b.tags.form === "gate") for (const [u, v, w, d] of PIERS) bar(at(u, v - d / 2), at(u, v + d / 2 + Math.sign(v) * 0.8), w / 2, 10); return out; }
     const o = facing(k.face!), v = [-f[1] / 2, f[1] / 2 + (k.podium ? 3.6 : 0)], at = (u: number, w: number): P2 => [b.cx + o[1] * u + o[0] * w, b.cz - o[0] * u + o[1] * w], q = [at(-f[0] / 2, v[0]), at(f[0] / 2, v[0]), at(f[0] / 2, v[1]), at(-f[0] / 2, v[1])];
     q.forEach((a, i) => bar(a, q[(i + 1) % 4], 0.05, b.h));
     return out;

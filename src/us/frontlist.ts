@@ -32,6 +32,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-prayer", "PRAYER", 39.8822505, 116.4066246, 0, 91, 38, "", ["6d85094e"]],
   ["front-victoria", "VICTORIA", 51.5018402, -0.1405856, 236.7, 38, 25, "", ["1a82c1a4", "d80fda21", "808e7911", "510be795", "f4363488"]], ["front-buckrail", "RAILINGS", 51.5013683, -0.1417655, 236.7, 104, 5, ""],
   ["front-sepulchre", "SEPULCHRE", 31.7782672, 35.2297930, -4.3, 30, 27, "", ["50874db0", "afc0712d"]],
+  ["front-persepolis", "PERSEPOLIS", 29.9360118, 52.8897975, 71, 440, 20, "", ["800d286c", "0fa5d22d", "85707128", "6f3238d7", "cd7df712", "0654ac7c", "27211a6f", "e466c0fb", "c8a39901", "4dd77e1d", "f9991485"]],
   ["front-propylaea", "PROPYLAEA", 37.9717234, 23.7251659, 76.1, 56, 14, "", ["985fc349", "a3459b4c"]],
   ["front-nike", "NIKE", 37.9715288, 23.7248867, -86, 7, 7, "", ["dd81f677"]],
   ["front-beule", "BEULE", 37.971624, 23.7245866, 76.1, 24, 9, "", ["1645d803"]],

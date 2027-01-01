@@ -58,7 +58,6 @@ export const MADE: Made[] = [
   { id: "bacchus", lat: 34.006105, lon: 36.203976, name: "Temple of Bacchus", form: ["peristyle", 27, 34, 0], rgb: "c4a07a", clear: 36 },
   { id: "jupiter6", lat: 34.006610, lon: 36.203189, name: "Temple of Jupiter", form: ["six", 25, 30, 0], rgb: "c8a680", clear: 18 },
   { id: "baalcourt", lat: 34.007058, lon: 36.204416, name: "Great Court", pieces: [{ x: -11.6, z: -47.5, w: 92, d: 1.6, turn: -14.4, min: 0, top: 7, rgb: "c4a07a" }, { x: 11.4, z: 47.3, w: 92, d: 1.6, turn: -14.4, min: 0, top: 7, rgb: "c4a07a" }] },
-  { id: "apadana", lat: 29.935090, lon: 52.889523, name: "Apadana", form: ["apadana", 20, 112, 0], rgb: "a79f92" }, { id: "nations", lat: 29.936145, lon: 52.889088, name: "Gate of All Nations", form: ["gate", 16.6, 25, 0], rgb: "aaa193" },
   // Fountains Abbey: the tower Abbot Huby built at the end of the north transept, about 1500.
   { id: "huby", lat: 54.110203, lon: -1.581224, name: "Huby's Tower", pieces: [{ x: 0, z: 0, w: 11, d: 11, turn: -10, min: 0, top: 48, rgb: "a9a091" }, ...[8, 19, 29, 38].flatMap((y) => [0, 90, 180, 270].map((a) => ({ x: Math.sin((a + 10) * rad) * 5.2, z: Math.cos((a + 10) * rad) * 5.2, w: 2.6, d: 0.8, turn: -10 + a, min: y, top: y + 6, rgb: "2a2622" })))] },
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
