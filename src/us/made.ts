@@ -81,7 +81,6 @@ export const MADE: Made[] = [
   { id: "rock", lat: 31.77802, lon: 35.235296, name: "Dome of the Rock", form: ["rock", 35, 53.6, -8.1, 8], rgb: "4a7096", instead: ["43ed5830-761a-4860-b518-99de8d83c613", "28f89ab5-8f5f-348a-89b5-7d8b30902dd7"], clear: 40 },
   { id: "chain", lat: 31.778073, lon: 35.235738, name: "Dome of the Chain", form: ["chain", 11, 5, 0, 6], rgb: "4a7096", instead: ["ff27d048-7bbe-409b-8107-abd4ad304731"], clear: 12 },
   { id: "sepulchre", lat: 31.778463, lon: 35.22952, name: "Church of the Holy Sepulchre", form: ["sepulchre", 35, 4, 0], rgb: "d2c3a2", instead: ["d2784cc2", "ba14f52e"] },
-  { id: "sepulchre-front", lat: 31.778274, lon: 35.229793, name: "", form: ["parvis", 14, 1, 0], rgb: "d2c3a2" },
   { id: "aqsa-porch", lat: 31.776549, lon: 35.235547, name: "", form: ["porch", 12, 1, 0], rgb: "cfc3a8" },
   { id: "nations", lat: 31.77928, lon: 35.23977, name: "Church of All Nations", form: ["nations", 19, 14, 0], rgb: "d6c8ab" },
   { id: "magdalene", lat: 31.778915, lon: 35.240858, name: "Church of Mary Magdalene", form: ["magdalene", 30, 8, 0], rgb: "e6dfd0" },
