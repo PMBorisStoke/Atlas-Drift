@@ -38,6 +38,9 @@ export class Menu {
   journeys: Pick[] = [];
   private shown: [[string, Pick[]][], string, boolean] = [[], "", false];
   setJourneys(list: Pick[]): void { this.journeys = list; this.setSights(...this.shown); }
+  /** True stories from all over the world, by kind, listed last. */
+  private tales: [string, Pick[]][] = [];
+  setTales(list: [string, Pick[]][]): void { this.tales = list; this.setSights(...this.shown); }
   private button: HTMLButtonElement;
   private panel: HTMLElement;
   private clock: HTMLElement;
@@ -134,6 +137,11 @@ export class Menu {
       d.open = open && area !== last; h.textContent = area; d.append(h, ...list.map((p) => this.row(p)));
       return d;
     }));
+    if (this.tales.length) {
+      const all = document.createElement("details"), h = document.createElement("summary"); all.className = "tales"; h.textContent = "True stories worldwide";
+      all.append(h, ...this.tales.map(([kind, list]) => { const d = document.createElement("details"), s = document.createElement("summary"); s.textContent = kind; d.append(s, ...list.map((p) => this.row(p))); return d; }));
+      this.sights.append(all);
+    }
     if (note) { const p = document.createElement("p"); p.className = "note"; p.textContent = note; this.sights.prepend(p); }
   }
   private row(p: Pick): HTMLButtonElement {

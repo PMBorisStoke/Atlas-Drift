@@ -35,6 +35,7 @@ import { outdoors, sights, villages } from "./us/look";
 import type { Sight } from "./us/sights";
 import { anywhere, PAGE, trips, type Stop, type Trip } from "./us/trips";
 import { facing, story, tour, type Tour } from "./us/tour";
+import { byKind, nearby, talesOf, taleTrips, tellTales, type Tale } from "./us/stories";
 import type { Hike, Outdoors } from "./us/outdoors";
 import { Boards, Falls, under } from "./us/trails";
 import { hand, setHand } from "./world/lanes";
@@ -157,13 +158,14 @@ function clear(): void {
 }
 const inHome = (lat: number, lon: number, inset = 0) => { const [w, s, e, n] = HOME.bbox, a = inset / 111320, b = a / Math.cos((lat * Math.PI) / 180); return lat > s + a && lat < n - a && lon > w + b && lon < e - b; };
 
-interface Arrive { heading?: number; pitch?: number; drive?: boolean; exact?: boolean }
+interface Arrive { heading?: number; pitch?: number; drive?: boolean; exact?: boolean; /** at the spot itself when no street comes near it */ close?: boolean }
 /** Goes to any point in the country. */
 async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: number, what: string) => void = (f, w) => loadBar.set(w, f)): Promise<void> {
   pigeons.clear(); turf.clear();
   busy = true;
   surface();
-  await Promise.all([cities(base), atlas()]);
+  await Promise.all([cities(base), atlas(), tellTales(base)]);
+  if (nearby(lat, lon, 3).length) how = { ...how, close: true };
   if (countryAt(lat, lon) !== "US") await world(base);
   const spot = how.exact || how.heading !== undefined || how.drive ? undefined : viewOf(lat, lon);
   if (spot) { how = { ...how, heading: Math.atan2((spot[3] - spot[1]) * Math.cos((lat * Math.PI) / 180), spot[2] - spot[0]), pitch: spot[4], exact: true, drive: false }; [lat, lon] = spot; }
@@ -199,6 +201,7 @@ async function goTo(lat: number, lon: number, how: Arrive = {}, progress: (f: nu
   } finally { busy = false; last = performance.now(); }
 }
 function arrive(x: number, z: number, how: Arrive): void {
+  const tx = x, tz = z;
   let heading = how.heading ?? 0;
   const drive = how.drive ?? driving;
   if (country && !how.exact) {
@@ -214,6 +217,14 @@ function arrive(x: number, z: number, how: Arrive): void {
       else if (!drive) for (let k = 1; k < 24 && country.onRoad(px, pz); k++) { const d = Math.ceil(k / 2) * (k % 2 ? 3 : -3); px = r.x + Math.cos(r.dir) * o + Math.sin(r.dir) * d; pz = r.z + Math.sin(r.dir) * o - Math.cos(r.dir) * d; }
       heading = drive || away < 6 ? r.dir : Math.atan2(x - px, -(z - pz));
       x = px; z = pz;
+    }
+    if (how.close && !drive && (Math.hypot(x - tx, z - tz) > 80 || !country.open(x, z))) {
+      // No good street: the nearest open ground around the spot itself, on the street's side if it can be.
+      const side = Math.atan2(z - tz, x - tx);
+      search: for (let k = 14; k < 400; k *= 1.25) for (let i = 0; i < 16; i++) {
+        const a = side + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8), px = tx + Math.cos(a) * k, pz = tz + Math.sin(a) * k;
+        if (country.open(px, pz)) { x = px; z = pz; heading = Math.atan2(tx - x, z - tz); break search; }
+      }
     }
   } else if (town && drive) {
     const r = town.street(x, z, 120);
@@ -242,7 +253,7 @@ function describe(force = false): void {
     document.title = `Atlas Drift · ${name}`;
     canvas.setAttribute("aria-label", `3D view of ${name}`);
     menu.setTown(name, town ? GETTYSBURG_ABOUT : COUNTRY_ABOUT, town ? `${base}data/addresses.json` : "");
-    if (town) { const t = tour(HOME.places.flatMap((a) => a[1]).map((p) => ({ ...spotOf(p), name: p.name, note: p.note })), lat, lon); menu.setSights([...(t ? [["A walk near here", [t]] as [string, Pick[]]] : []), ...HOME.places]); }
+    if (town) { const t = tour(HOME.places.flatMap((a) => a[1]).map((p) => ({ ...spotOf(p), name: p.name, note: p.note })), lat, lon); const own = nearby(lat, lon, 12000); menu.setSights([...(t ? [["A walk near here", [t]] as [string, Pick[]]] : []), ...HOME.places, ...(own.length ? [["True stories near here", own] as [string, Pick[]]] : [])]); }
   }
   const key = town ? "home" : `${lat.toFixed(1)},${lon.toFixed(1)}`;
   if (key !== listed || force) {
@@ -264,6 +275,7 @@ function describe(force = false): void {
         const had: Sight[] = inside.map((d) => ({ name: d.name.replace(/^Inside (the )?/, ""), note: "", lat: d.lat, lon: d.lon })), fresh = (l: Sight[]) => l.filter((p) => { if (had.some((q) => alike(q, p))) return false; had.push(p); return true; }), known = fresh((groups.near ?? []) as Sight[]), views = fresh((o?.views ?? []) as Sight[]);
         if (views.length) all.push(["Overlooks and landmarks", views]);
         if (known.length) all.push(["Sights near here", known]);
+        const own = nearby(lat, lon, 40000).slice(0, 14); if (own.length) all.push(["True stories near here", own]);
         menu.setSights(all, note || (all.length ? "" : groups.near ? "Nothing well known within 40 miles." : "Looking for sights nearby"), open && !more);
       };
       Promise.all([sights(lat, lon), countryAt(lat, lon) === "US" ? [] : world(base)]).then(([s, w]) => { if (listed === key) { groups.near = merge(w.filter((c) => c.note && Math.hypot(c.lat - lat, (c.lon - lon) * Math.cos((lat * Math.PI) / 180)) < 0.11).map((c): Sight => ({ name: c.name, note: c.note!, lat: c.lat, lon: c.lon, page: s.find((o) => o.page && alike(o, { name: c.name, note: "", lat: c.lat, lon: c.lon }))?.page ?? PAGE[c.name] ?? c.name })), s).slice(0, 26); relist(); } }, () => { if (listed === key) { relist("Sights could not load. Check the connection."); setTimeout(() => { if (listed === key) listed = ""; }, 60000); } });
@@ -294,10 +306,13 @@ async function travel(p: Pick): Promise<void> {
     await loadBar.finish(); busy = false;
     return;
   }
-  await fly(s.lat, s.lon, p.name);
+  if (!("tale" in p)) return void await fly(s.lat, s.lon, p.name);
+  const t = p as Tale; if (!await settleAt(t)) return;
+  point(t); if (ahead) face(ahead);
+  if (!menu.open && !globe?.open) sheet.show(t.name, t.tale, more(t));
 }
 menu.lookup = async (text) => {
-  const q = me(), [lat, lon] = land().latLon(q.x, q.z), own = match(text, lat, lon).map((c) => ({ name: c.name, note: placeOf(c), lat: c.lat, lon: c.lon }));
+  const q = me(), [lat, lon] = land().latLon(q.x, q.z), own: Pick[] = [...match(text, lat, lon).map((c) => ({ name: c.name, note: placeOf(c), lat: c.lat, lon: c.lon })), ...talesOf(text)];
   const more = await find(text, lat, lon).catch((e) => { if (own.length) return []; throw e; });
   return [...own, ...more.filter((m) => !own.some((o) => o.name === m.name && m.note.endsWith(o.note)))];
 };
@@ -333,7 +348,7 @@ function then(label = "", go: () => void = () => {}): void {
 async function visit(stops: Sight[], i: number, jump = false): Promise<void> {
   const s = stops[i], q = me(); then();
   if (driving) ride(false, q.x, q.z, q.heading);
-  if (jump) { await fly(s.lat, s.lon, s.name); walk = { stops, i }; return void meet(s); }
+  if (jump) { if (!await settleAt(s)) return; walk = { stops, i }; return void meet(s); }
   walk = { stops, i, goal: { lat: s.lat, lon: s.lon, name: `${i + 1} of ${stops.length}: ${s.name}` } };
   nav.set(walk.goal!);
   void story(s); // ready by the time we get there
@@ -380,7 +395,7 @@ menu.onSurprise = async () => {
 nav.onArrive = (g) => walk?.goal === g ? void meet(walk!.stops[walk!.i]) : menu.say(g.note ? `${g.name}. ${g.note}` : `You are at ${g.name}`);
 let queued = 0;
 menu.onChange = () => { void outside(); sound.on = settings.sound; walker.sway = car.sway = settings.sway; cancelAnimationFrame(queued); queued = requestAnimationFrame((t) => refreshTime(t)); };
-menu.onToggle = (open) => { input.setEnabled(!open); if (!open) return; sheet.hide(); if (!menu.journeys.length) void world(base).then((w) => { if (w.length) menu.setJourneys(trips(w)); }); };
+menu.onToggle = (open) => { input.setEnabled(!open); if (!open) return; sheet.hide(); if (!menu.journeys.length) void world(base).then((w) => { if (w.length) menu.setJourneys([...trips(w), ...taleTrips()]); }); };
 menu.onMap = () => openMap();
 // --- Problems found on the way ------------------------------------------------------------------------------------
 const report = new Report(hud), version = new URL(import.meta.url).pathname.split("/").pop();
@@ -496,6 +511,8 @@ let ahead: Sight | null = null, gate: Door | null = null, turnTo: { h: number; p
 let aim: Target | null = null;
 /** The stop we stand at: where it is a view, its own name needs no pin. */
 let stood: Sight | null = null;
+/** The other thing to tell about the place ahead: the story behind a landmark, or the landmark where a story happened. */
+let beside: Sight | null = null;
 interface Target extends Sight { /** height of the pin above the ground */ high?: number }
 const HERE = HOME.places.flatMap((a) => a[1]).map((p): Sight => { const [x, z] = p.aim ?? [p.x, p.z]; return { lat: HOME.lat - z / 111030, lon: HOME.lon + x / (111320 * Math.cos((HOME.lat * Math.PI) / 180)), name: p.name, note: p.note }; });
 const spotIn = (s: Sight) => country ? country.local(s.lat, s.lon) : { x: (s.lon - HOME.lon) * 111320 * Math.cos((HOME.lat * Math.PI) / 180), z: (HOME.lat - s.lat) * 111030 };
@@ -509,6 +526,10 @@ function look(): void {
   const none = driving || cave || hall, list = (town ? HERE : (groups.near ?? []) as Sight[]).filter((s) => !(aim && alike(aim, s)) && !(stood && s.name === stood.name));
   let s = none ? null : facing(list, lat, lon, q.heading, (s) => markOf(s).clear);
   if (aim && !none && !(s && far(s) < 40 && far(aim) > 90)) s = aim;
+  // What happened on the spot, once we are close to it and closer than to anything else worth naming.
+  const own = none || s && s === aim ? null : facing(nearby(lat, lon, 200).filter((t) => t.name !== stood?.name), lat, lon, q.heading);
+  if (own && (!s || far(own) < far(s) + 20)) { beside = s; s = own; } else beside = s ? nearby(s.lat, s.lon, 70).find((t) => t.name !== s!.name) ?? null : null;
+  what.classList.toggle("tale", !!s?.tale);
   if (s?.name !== ahead?.name) { ahead = s; if (s) { pin.set(s.name, "What is this? (E)", markOf(s)); what.setAttribute("aria-label", `About ${s.name}`); } else pin.set("", "", null); }
   if (s) pin.say(((m) => (m < 12 || m > 900 ? "" : !country || mph(countryAt(lat, lon)) ? `${Math.round((m * 3.281) / 10) * 10} ft` : `${Math.round(m / 5) * 5} m`))(far(s)));
 }
@@ -524,11 +545,15 @@ function turning(dt: number, move: { yaw: number; pitch: number }): void {
 }
 async function about(): Promise<void> {
   if (gate && !busy && !sheet.open) return void enterHall(gate, -1);
-  const s = ahead; if (!s || busy || sheet.open) return;
+  const s = ahead, other = beside; if (!s || busy || sheet.open) return;
   face(s);
-  const page = s.page, text = await story(s, true);
+  const text = await story(s, true);
   if (ahead !== s && ahead?.name !== s.name) return;
-  sheet.show(s.name, text, page ? [["Read more", () => void open(`https://en.wikipedia.org/wiki/${encodeURIComponent(page.replace(/ /g, "_"))}`, "_blank", "noopener")]] : []);
+  sheet.show(s.name, text, [...more(s), ...(other ? [[other.tale ? "What happened here" : `About ${other.name}`, () => void story(other, true).then((t) => sheet.show(other.name, t, more(other)))] as [string, () => void]] : [])]);
+}
+/** The way to the whole article. */
+function more(s: Sight): [string, () => void][] {
+  const page = s.page; return page ? [["Read more", () => void open(`https://en.wikipedia.org/wiki/${encodeURIComponent(page.replace(/ /g, "_"))}`, "_blank", "noopener")]] : [];
 }
 what.addEventListener("click", () => void about());
 addEventListener("keydown", (e) => { if (e.code === "KeyE" && input.enabled && !e.repeat) void about(); });
@@ -716,6 +741,7 @@ async function start(): Promise<void> {
   if (live && live.every(Number.isFinite) && Math.abs(live[0]) < 82) spot = { lat: live[0], lon: live[1], heading: (n("dir", 0) * Math.PI) / 180 };
   else if (!still && !location.search) try { spot = JSON.parse(localStorage.getItem("atlas-last") ?? "null"); } catch { /* nothing saved */ }
   await Promise.all([cities(base), atlas()]);
+  void tellTales(base).then(() => { menu.setTales(byKind()); listed = ""; });
   if (spot && Number.isFinite(spot.lat) && countryAt(spot.lat, spot.lon) !== "US") await world(base);
   if (spot && Number.isFinite(spot.lat) && Number.isFinite(spot.lon) && Math.abs(spot.lat) < 82 && !inHome(spot.lat, spot.lon)) {
     loadBar.show(townName(spot.lat, spot.lon));
@@ -738,7 +764,7 @@ async function start(): Promise<void> {
       refreshTime(0); land().update(x, z); turf.clear(); if (GRASS) turf.update(p.x, p.z, cave || hall ? null : lawn); view.render(0); view.render(0);
     },
   } : undefined;
-  if (params.has("probe")) Object.assign(window, { atlasStop: async (t: number, i: number) => { const l = trips(await world(base))[t].stops; await stopAt(l, i); return l[i].name; }, atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: () => { openMap(); return globe; }, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
+  if (params.has("probe")) Object.assign(window, { atlasTale: (n: string) => travel(byKind().flatMap((k) => k[1]).find((q) => q.name === n)!), atlasStop: async (t: number, i: number) => { const l = trips(await world(base))[t].stops; await stopAt(l, i); return l[i].name; }, atlasWalker: walker, atlasSound: sound, atlasBirds: pigeons, atlasView: view, atlasHall: () => hall, atlasDoors: (id: string, k: number) => enterHall(DOORS.find((d) => d.id === id)!, k), atlasCar: car, atlasNav: nav, atlasLand: land, atlasFalls: () => falls, atlasRide: swap, atlasFly: fly, atlasEnter: enter, atlasCave: () => cave, atlasMap: () => { openMap(); return globe; }, atlasRun: async (s: number, y = 1, x = 0, run = false) => { probing = true; for (let i = 0; i < s * 60; i++) { while (busy) await new Promise((r) => setTimeout(r, 100)); tick(1 / 60, { x, y, run, yaw: 0, pitch: 0 }, performance.now()); if (i % 12 === 11) await new Promise((r) => setTimeout(r, 40)); } probing = false; } });
   if (!still) { input.setEnabled(true); last = performance.now(); requestAnimationFrame(frame); hint(); }
   // A report from inside a building or the cave leads back to the same spot.
   const inside = params.get("in"), exact = params.get("spot")?.split(",").map(Number);
