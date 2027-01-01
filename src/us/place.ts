@@ -14,7 +14,7 @@ import { antique, fact, revive } from "./ancient";
 import { ancientGraves, below, shelter, tomb } from "./necropolis";
 import { dress, fallen, mastaba, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
 import { type Cliff, gorge } from "./petra";
-import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
+import { aerial, crown, deepest, EARTH, english, far, flats, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
 import { bigBook, book, cuts, deckNear, land as height } from "./bridges";
 
@@ -455,6 +455,9 @@ async function make(x: number, y: number): Promise<Place> {
       if (falls.length) for (let i = 2; i < d.length; i += 2) if (falls.some(([x, z]) => near2(x, z, d[i - 2], d[i - 1], d[i], d[i + 1]) < 260)) brush(cover, d.subarray(i - 2, i + 2), s, 2.6, WATER);
     }
   }
+
+  // A bay that the survey saw lying dry is sand, which the sea covers for an hour or two at the highest tides: Mont-Saint-Michel.
+  if (layer(base, "water").some((q) => q.type === 3 && (q.tags.subtype === "ocean" || q.tags.class === "ocean" || q.tags.class === "bay"))) { const h = await flats(Z, x, y); if (h) for (let j = 0; j < PX; j++) for (let i = 0; i < PX; i++) if (cover[j * PX + i] === WATER && h[Math.floor((j / PX) * 256) * 256 + Math.floor((i / PX) * 256)] > 2.2) cover[j * PX + i] = SOIL; }
 
   if (photo) for (const l of basins(photo.rgb.data, photo.nir?.data ?? null, PX, size, (x, z) => homed[Math.floor((z / size) * 64) * 64 + Math.floor((x / size) * 64)] > 0)) {
     let a = 0, b = 0; for (let i = 0; i < l.length; i += 2) { a += l[i]; b += l[i + 1]; } a /= l.length / 2; b /= l.length / 2;

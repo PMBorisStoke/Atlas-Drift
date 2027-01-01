@@ -13,6 +13,8 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   // The abbey on Mont-Saint-Michel: the level before its west door and under the nave, and the ground its buildings cover.
   { lat: 48.6360316, lon: -1.5114798, turn: -18.5, y: 80, ring: [14, 9, -28.1, 9, -45.6, 9, -45.1, 14.4, -39.1, 21.4, -42.5, 27, -62, 16, -68, 14, -67, 9.2, -65, 5.4, -65, -3.7, -55.9, -8, -55, -17.4, -51, -19, -47, -21, -30, -19, -28.2, -10, 14, -10] },
   { lat: 48.6360316, lon: -1.5114798, turn: -18.5, own: true, ring: [-72, 17, -42.6, 31.5, -15.5, 35.3, 16.2, 38.5, 34.2, 31.9, 33.6, 11.7, 45.6, -11.7, 54.2, -34.2, 12.1, -44, -23.6, -50.7, -34.7, -23.8, -61.9, -24.5, -70, -4] },
+  // The old causeway and car parks beside the Mount, still in the survey, were cleared away in 2015.
+  { lat: 48.6335, lon: -1.5105, turn: 0, y: 4.6, ring: [-16, -105, 2, 0, 24, 75, 70, 180, 106, 310, 174, 310, 138, 180, 92, 75, 70, 0, 52, -105] },
 ];
 /** Their corners in metres from the north-west corner of a map square. */
 export function oldFloors(x: number, y: number, size: number): { y?: number; bare?: boolean; own?: boolean; ring: number[] }[] {
