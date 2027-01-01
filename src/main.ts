@@ -663,7 +663,7 @@ async function enterHall(d: Door, stop: number): Promise<void> {
     const h = hall, p = h.places()[stop];
     if (p) walker.place(p.x, p.z, p.heading, p.pitch);
     else { const s = h.plan.start, a = h.spot(s.x, s.z), b = h.spot(...s.to); walker.place(a.x, a.z, (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI, 6); }
-    walker.y = p ? p.y : h.heightAt(walker.x, walker.z); heard = p ? stop : -1; stops = h.places();
+    walker.y = p ? p.y : h.heightAt(walker.x, walker.z); heard = p ? stop : -1; stops = h.places(); h.update(walker.x, walker.z, walker.y);
     refreshTime(performance.now()); describe(true);
     if (p) menu.say(`${p.name}. ${p.note}`);
   } catch (e) { console.error(e); surface(); menu.say("The inside could not load. Check the connection and try again."); }
@@ -697,6 +697,7 @@ function within(h: Hall, dt: number, move: ReturnType<Input["sample"]>, now: num
   if (now - clockAt > 30000) refreshTime(now);
   if (now - whereAt < 250) return;
   whereAt = now;
+  h.update(walker.x, walker.z, walker.y);
   menu.setWhere(h.latLon(walker.x, walker.z)); menu.setHeading(walker.heading);
   const all = stops ?? [], d = all.map((p, i) => ({ i, d: Math.hypot(p.x - walker.x, p.z - walker.z) + Math.abs(p.y - walker.y) * 3 })).sort((a, b) => a.d - b.d)[0];
   menu.setStreet(d && d.d < 9 ? all[d.i].name : "", title.replace(/^Inside (.)/, (_, c: string) => c.toUpperCase()));

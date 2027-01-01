@@ -5,7 +5,7 @@ import type { SkyState } from "../render/sun";
 
 export type V = [number, number, number];
 /** Surfaces: plaster, veined marble, a floor with its own pattern, gilding, cut stone, bronze, something that shines, the open sky, mosaic. */
-export const enum Look { Plain, Marble, Floor, Gold, Stone, Bronze, Glow, Sky, Mosaic, Brick, Coffer, Flute, Script, /** stained glass, lit from outside */ Glass, /** lettering of `plates` */ Plate, /** the world seen through a doorway, as bright as the day */ Out }
+export const enum Look { Plain, Marble, Floor, Gold, Stone, Bronze, Glow, Sky, Mosaic, Brick, Coffer, Flute, Script, /** stained glass, lit from outside */ Glass, /** lettering of `plates` */ Plate, /** the world seen through a doorway, as bright as the day */ Out, /** a drawing laid on the wall, fetched when a visitor comes near */ Pic, /** yellow stars on a painted ceiling */ Stars, /** a picture in its own colours */ Paint }
 export interface Stop { name: string; note: string; at: [number, number]; to: [number, number]; pitch: number; y?: number }
 export interface Plan {
   id: string; name: string; about: string; lat: number; lon: number; /** degrees clockwise that the building's own north is turned from true north */ turn: number;
@@ -18,6 +18,7 @@ export interface Plan {
   /** what the floor sounds like, where it is not stone */ tread?: "wood";
   /** how far beyond the body walls keep a visitor away; less where doors are narrow */ gap?: number;
   /** Inscriptions: text laid out in columns on a panel so many metres wide and high. */ plates?: { text: string; w: number; h: number; cols?: number; /** height of a capital in metres */ size: number; middle?: boolean }[];
+  /** folder of the drawings that `pic` lays on walls */ art?: string;
   /** how high the eyes are where the ceiling is low */ eye?: (x: number, z: number, y: number) => number;
   stops: Stop[]; build(b: Build): void;
 }
@@ -60,6 +61,9 @@ void main(){
   else if(L==12){ c*=.85+.3*vn(vP*2.); vec2 q; float row=-1.; if(vP.y>40.){ row=0.; q=vec2(vA.x/130.,(vP.y-48.4)/2.6); } else if(vP.x>24.&&abs(vP.z)>11.){ q.y=(vP.y-27.7)/2.2; if(vP.z<0.){ row=1.; q.x=(vP.x-24.)/91.3; } else { row=2.; q.x=(115.3-vP.x)/91.3; } }
     float t=row<0.?0.:texture2D(uText,vec2(q.x,1.-(row+1.-clamp(q.y,.02,.98))/3.)).r; c=mix(c,vec3(.03,.03,.035),t); shine=.4*(1.-t); }
   else if(L==14){ c*=.93+.1*vn(vP*1.5); c=mix(c,c*.3,texture2D(uText,vA).r); }
+  else if(L==16){ float k=texture2D(uText,vA).r; vec3 i=c.b>c.r*1.3?vec3(.78,.55,.12):vec3(.03,.026,.026); c=mix(c*(.9+.14*vn(vP*1.3))*(.97+.05*vn(vP*9.)),i,k*.94); }
+  else if(L==18) c*=texture2D(uText,vA).rgb*(.9+.14*vn(vP*1.3));
+  else if(L==17){ vec2 q=vA/.19,i=floor(q),f=fract(q)-.5; float a=atan(f.x,f.y),R=length(f),w=.15+.2*pow(abs(cos(a*2.5)),5.); c=mix(c*(.85+.25*vn(vP*1.6)),vec3(.78,.55,.12),smoothstep(w+px*4.,w-px*4.,R)*.95); }
   float pane=0.; if(L==13){ pane=1.; float far2=smoothstep(.05,.3,px); vec2 q=vA/vec2(.62,.8),i=floor(q),f=fract(q)-.5; float R=length(f*vec2(1.,1.15)); vec2 s=floor(vA*7.); float a=h2(s+i*3.),k=h2(i+7.);
     vec3 blue=vec3(.05,.12,.62),red=vec3(.62,.04,.05),gold=vec3(.85,.6,.14),grn=vec3(.06,.4,.2),pale=vec3(.75,.8,.82);
     vec3 g=R<.4?(a<.4?red:a<.62?gold:a<.8?pale:grn):(a<.72?blue:a<.9?red:gold); if(k>.5) g=R<.4?(a<.5?blue:a<.7?red:a<.88?pale:gold):(a<.6?red:a<.85?blue:gold);
@@ -84,6 +88,9 @@ const lin = (h: string): V => { const c = new THREE.Color(`#${h}`); return [c.r,
 const inks = new Map<string, V>();
 export const ink = (h: string): V => { let c = inks.get(h); if (!c) inks.set(h, (c = lin(h))); return c; };
 
+/** The way four corners face, also where two of them fall together. */
+const facing = (a: V, b: V, c: V, d: V): V => { const p = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], q = [d[0] - b[0], d[1] - b[1], d[2] - b[2]]; return [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; };
+
 /** Puts surfaces together in the building's own metres: x east, y up, z south, as if its front looked exactly north or east. */
 export class Build {
   p: number[] = []; n: number[] = []; t: number[] = []; l: number[] = []; a: number[] = []; i: number[] = []; walls: number[] = []; posts: number[] = []; spans: number[] = []; reach: number[] = [];
@@ -95,7 +102,7 @@ export class Build {
   v(p: V, n: V, c: V, look: Look, a: [number, number]): number { const [x, z] = this.spin(p[0], p[2]), [u, w] = this.spin(n[0], n[2]); this.p.push(x, p[1], z); this.n.push(u, n[1], w); this.t.push(...c); this.l.push(look, this.dim); this.a.push(...a); return this.p.length / 3 - 1; }
   /** Four corners in order; the pattern is laid by true lengths along its first two sides. */
   quad(a: V, b: V, c: V, d: V, col: string, look: Look = Look.Plain, n?: V): void {
-    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], m: V = n ?? [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], k = Math.hypot(...m) || 1, N: V = [m[0] / k, m[1] / k, m[2] / k], I = ink(col), lu = Math.hypot(...u), lw = Math.hypot(...w);
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], m: V = n ?? facing(a, b, c, d), k = Math.hypot(...m) || 1, N: V = [m[0] / k, m[1] / k, m[2] / k], I = ink(col), lu = Math.hypot(...u), lw = Math.hypot(...w);
     const flat = Math.abs(N[1]) > 0.8, q = (p: V, s: number, t: number): [number, number] => (flat ? [p[0], p[2]] : [s * lu + (Math.abs(N[0]) > 0.7 ? a[2] : a[0]), t * lw + a[1]]);
     const e = [this.v(a, N, I, look, q(a, 0, 0)), this.v(b, N, I, look, q(b, 1, 0)), this.v(c, N, I, look, q(c, 1, 1)), this.v(d, N, I, look, q(d, 0, 1))]; this.i.push(e[0], e[1], e[2], e[0], e[2], e[3]);
   }
@@ -148,6 +155,12 @@ export class Build {
     const [u0, v0, u1, v1] = this.rects[k], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n: V = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n), N: V = [n[0] / l, n[1] / l, n[2] / l], I = ink(col);
     const e = [this.v(a, N, I, Look.Plate, [u0, v0]), this.v(b, N, I, Look.Plate, [u1, v0]), this.v(c, N, I, Look.Plate, [u1, v1]), this.v(d, N, I, Look.Plate, [u0, v1])]; this.i.push(e[0], e[1], e[2], e[0], e[2], e[3]);
   }
+  /** drawings by file, each with its own corners */ pics = new Map<string, { p: number[]; n: number[]; t: number[]; l: number[]; a: number[]; i: number[] }>();
+  /** Part of a drawing on a wall (or of a picture in its own colours, if the name ends in c): lower left, lower right, upper right, upper left as seen, and the piece of the drawing that fills it: left, foot, right, top from 0 to 1. */
+  pic(file: string, a: V, b: V, c: V, d: V, col: string, [u0, v0, u1, v1]: [number, number, number, number] = [0, 0, 1, 1], uv?: [number, number][]): void {
+    let g = this.pics.get(file); if (!g) this.pics.set(file, (g = { p: [], n: [], t: [], l: [], a: [], i: [] })); const k = this.p.length, n = facing(a, b, c, d), m = Math.hypot(...n) || 1, N: V = [n[0] / m, n[1] / m, n[2] / m], I = ink(col), at = g.p.length / 3, e = uv ?? [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+    [a, b, c, d].forEach((q, j) => this.v(q, N, I, file.endsWith("c") ? Look.Paint : Look.Pic, e[j] as [number, number])); g.p.push(...this.p.splice(k)); g.n.push(...this.n.splice(k)); g.t.push(...this.t.splice(k)); g.l.push(...this.l.splice((k / 3) * 2)); g.a.push(...this.a.splice((k / 3) * 2)); g.i.push(at, at + 1, at + 2, at, at + 2, at + 3);
+  }
   wall(x0: number, z0: number, x1: number, z1: number): void { this.walls.push(...this.spin(x0, z0), ...this.spin(x1, z1)); this.spans.push(...this.band); }
   post(x: number, z: number, r: number): void { this.posts.push(...this.spin(x, z), r); this.reach.push(...this.band); }
 }
@@ -189,9 +202,21 @@ export class Hall {
   async build(progress: (f: number) => void): Promise<void> {
     progress(0.2); await new Promise((r) => setTimeout(r, 0));
     const b = this.b, g = new THREE.BufferGeometry(); this.plan.build(b); progress(0.8);
-    g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.BufferAttribute(Int8Array.from(b.n, (v) => v * 127), 3, true)); g.setAttribute("tint", new THREE.Float32BufferAttribute(b.t, 3)); g.setAttribute("look", new THREE.Float32BufferAttribute(b.l, 2)); g.setAttribute("at", new THREE.Float32BufferAttribute(b.a, 2)); g.setIndex(b.i);
-    this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.scene.add(this.mesh);
+    const fill = (g: THREE.BufferGeometry, b: { p: number[]; n: number[]; t: number[]; l: number[]; a: number[]; i: number[] }) => { g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.BufferAttribute(Int8Array.from(b.n, (v) => v * 127), 3, true)); g.setAttribute("tint", new THREE.Float32BufferAttribute(b.t, 3)); g.setAttribute("look", new THREE.Float32BufferAttribute(b.l, 2)); g.setAttribute("at", new THREE.Float32BufferAttribute(b.a, 2)); g.setIndex(b.i); return g; };
+    this.mesh = new THREE.Mesh(fill(g, b), this.mat); this.mesh.frustumCulled = false; this.scene.add(this.mesh);
+    for (const [file, q] of b.pics) { const mat = this.mat.clone(); mat.uniforms = { ...this.mat.uniforms, uText: { value: this.blank } }; const mesh = new THREE.Mesh(fill(new THREE.BufferGeometry(), q), mat); mesh.geometry.computeBoundingBox(); this.scene.add(mesh); this.art.push({ file, mesh, box: mesh.geometry.boundingBox!, tex: null, busy: false }); }
+    b.pics.clear();
     b.p = b.n = b.t = b.l = b.a = b.i = [];
+  }
+  private art: { file: string; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; box: THREE.Box3; tex: THREE.Texture | null; busy: boolean }[] = []; private blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); private gone = false;
+  /** Fetches the drawings around a visitor, nearest first, and lets go of those left far behind. */
+  update(x: number, z: number, y = this.heightAt(x, z)): void {
+    if (!this.art.length) return; const at = new THREE.Vector3(x, y + 1.5, z), far = this.art.map((a) => ({ a, d: a.box.distanceToPoint(at) })).sort((p, q) => p.d - q.d); let busy = this.art.filter((a) => a.busy).length;
+    for (const { a, d } of far) {
+      if (d > 34 && a.tex) { a.mesh.material.uniforms.uText.value = this.blank; a.tex.dispose(); a.tex = null; }
+      if (d > 21 || a.tex || a.busy || busy > 5) continue; a.busy = true; busy++;
+      new THREE.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}data/relief/${this.plan.art}/${a.file}.webp`).then((t) => { if (this.gone) return t.dispose(); if (a.file.endsWith("c")) t.colorSpace = THREE.SRGBColorSpace; else t.format = THREE.RedFormat; t.anisotropy = 8; a.tex = t; a.mesh.material.uniforms.uText.value = t; }, () => { /* the wall stays bare until the next try */ }).finally(() => { a.busy = false; });
+    }
   }
   setSky(elevation: number, zenith: THREE.Color, horizon: THREE.Color, state: SkyState, sun: THREE.Color, power: number): void {
     const u = this.mat.uniforms, day = Math.max(0, Math.min(1, (elevation + 5) / 17)), sky = zenith.clone().lerp(horizon, 0.45), l = sky.r * 0.3 + sky.g * 0.59 + sky.b * 0.11;
@@ -224,7 +249,6 @@ export class Hall {
   lane(): null { return null; }
   settle(): void { /* all of it is there at once */ }
   setDate(): void { /* the sky tells the hour */ }
-  update(): void { /* nothing comes or goes */ }
   forget(): void { /* nothing to forget */ }
-  dispose(): void { this.mesh?.geometry.dispose(); (this.mat.uniforms.uText.value as THREE.Texture | null)?.dispose(); this.mat.dispose(); }
+  dispose(): void { this.gone = true; for (const a of this.art) { a.mesh.geometry.dispose(); a.tex?.dispose(); a.mesh.material.dispose(); } this.blank.dispose(); this.mesh?.geometry.dispose(); (this.mat.uniforms.uText.value as THREE.Texture | null)?.dispose(); this.mat.dispose(); }
 }

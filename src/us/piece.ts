@@ -17,7 +17,7 @@ import { cliffs } from "./petra";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
 import { frontFloors, frontStops } from "./fronts";
-import { GROUNDS } from "./grounds";
+import { oldFloors } from "./grounds";
 import { sculpt } from "./sculpt";
 import type { Part } from "../world/buildings";
 
@@ -105,9 +105,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) { const x = (i - PAD) * step, z = (j - PAD) * step; if (Math.hypot(x - cx, z - cz) > R) continue; let d = 1e9; if (within(ring, x, z)) d = 0; else for (let k = 0; k < ring.length; k += 2) { const e = (k + 2) % ring.length; d = Math.min(d, toSegment(x, z, Float64Array.of(ring[k], ring[k + 1], ring[e], ring[e + 1]), 2)); } if (d < 90) h[j * wide + i] = Math.min(h[j * wide + i], b.foot! + Math.max(0, d - 12) * 0.1); }
   }
   // The survey is too coarse for the floors of some great ruins, which lie in hollows or were cleared level.
-  for (const g of GROUNDS) { const k = 2 ** 14, x0 = (((g.lon + 180) / 360) * k - P.x) * P.size - ox, z0 = ((0.5 - Math.asinh(Math.tan((g.lat * Math.PI) / 180)) / (2 * Math.PI)) * k - P.y) * P.size - oz; if (Math.abs(x0) > size * 2 || Math.abs(z0) > size * 2) continue;
-    const a = (g.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), ring = g.ring.map((v, q) => (q % 2 ? z0 + g.ring[q - 1] * s + v * c : x0 + v * c - g.ring[q + 1] * s));
-    for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (within(ring, (i - PAD) * step, (j - PAD) * step)) h[j * wide + i] = g.y; }
+  for (const g of oldFloors(P.x, P.y, P.size)) if (g.y != null) { const ring = g.ring.map((v, q) => v - (q % 2 ? oz : ox)); for (let j = 0; j < wide; j++) for (let i = 0; i < wide; i++) if (within(ring, (i - PAD) * step, (j - PAD) * step)) h[j * wide + i] = g.y; }
   const H = (i: number, j: number) => h[(j + PAD) * wide + i + PAD];
   const nrm = (x: number, z: number): [number, number, number] => {
     const e = step, g = (a: number, b: number) => bilinear(h, wide, a / step + PAD, b / step + PAD), dx = (g(x + e, z) - g(x - e, z)) / (2 * e), dz = (g(x, z + e) - g(x, z - e)) / (2 * e), l = Math.hypot(dx, 1, dz);
@@ -417,9 +415,14 @@ const YELLOW = 1, WHITE = 0;
 /** The level a pyramid stands on: the lowest ground just outside it. */
 async function footing(P: Place, tx: number, ty: number): Promise<void> {
   const list = P.houses.filter((b) => b.foot === undefined && b.solid && b.area > 300 && b.tags.roof_shape === "pyramidal" && b.h > 12);
-  if (!list.length) return;
+  const open = P.houses.filter((b) => b.kind === "shelter" && b.solid && b.own && b.foot === undefined);
+  if (!list.length && !open.length) return;
   const g = await ground(Z, tx, ty), at = (x: number, z: number) => g[Math.max(0, Math.min(255, Math.floor((z / P.size) * 256))) * 256 + Math.max(0, Math.min(255, Math.floor((x / P.size) * 256)))];
   for (const b of list) { const v: number[] = []; for (let i = 0; i < b.ring.length; i += 2) v.push(at(b.cx + (b.ring[i] - b.cx) * 1.4, b.cz + (b.ring[i + 1] - b.cz) * 1.4)); v.sort((p, q) => p - q); b.foot = v[1] ?? v[0]; }
+  // An open roof keeps its headroom at the uphill end, and each post reaches down to its own ground.
+  const decks = new Map<string, number>();
+  for (const b of open) if (b.min > 0) { let hi = -1e9, sum = 0; for (let i = 0; i < b.ring.length; i += 2) { const y = at(b.ring[i], b.ring[i + 1]); hi = Math.max(hi, y); sum += y; } b.foot = Math.min(hi, sum / (b.ring.length / 2) + 2.5); decks.set(b.own!, b.foot + b.min); }
+  for (const b of open) if (!(b.min > 0)) { const under = decks.get(b.own!); if (under === undefined) continue; b.foot = at(b.cx, b.cz) - 0.8; b.h = under - b.foot; }
 }
 
 /** Walls and hedges, each stretch on its own footing; town walls carry battlements. */

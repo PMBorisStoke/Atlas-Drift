@@ -4,6 +4,8 @@ import { portico, row, span } from "./fronts2";
 import { engrave, letters, skin } from "./carve";
 import { linear, type V } from "./sculpt";
 import { luxor, LUXOR_STOPS } from "./luxor";
+import { EDFU_STOPS, edfu, PHILAE_STOPS, philae } from "./ptolemy";
+import { NEFERTARI_STOPS, nefertari, ramesses, SIMBEL_STOPS } from "./simbel";
 import { papyrus as reed, wall } from "./nile";
 import { PILLARS, valley } from "./hewn";
 import { sphinx, SPHINX_STOPS } from "./sphinx";
@@ -237,14 +239,14 @@ const BIGBEN: Draw = (f) => {
   }
   f.body(0, 0, [[0.14, 92.6], [0.45, 93.2], [0.12, 93.8], [0.1, 95.2], [0.35, 95.5], [0, 96.3]], gold, 8);
 };
-export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, LUXOR: luxor, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
+export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, LUXOR: luxor, EDFU: edfu, PHILAE: philae, SIMBEL: ramesses, NEFERTARI: nefertari, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
 const round = (u: number, w: number, r: number, top: number): Stop[] => Array.from({ length: 12 }, (_, i): Stop => { const a = (i / 12) * Math.PI * 2, b = ((i + 1) / 12) * Math.PI * 2; return [u + Math.cos(a) * r, w + Math.sin(a) * r, u + Math.cos(b) * r, w + Math.sin(b) * r, 0.05, top]; });
 const post = (u: number, w: number, r: number, top: number): Stop => [u, w, u + 0.05, w, r, top];
 const STOPS: Record<string, () => Stop[]> = { COLOSSEUM: colosseumStops, KARNAK: karnakStops,
   ISAAC: () => [...box(-32, 32, -25, 25, 30), ...box(-45.6, 45.6, -16.8, 16.8, 26), ...box(-18.4, 18.4, -31, 31, 25), ...[-1, 1].flatMap((e) => [...span(8, 17.6).map((u) => post(u, e * 39.2, 1, 19)), ...span(8, 16.4).map((u) => post(e * 45.6, u, 1, 19))])],
   LINCOLN: () => [...span(12, 27.7).flatMap((u) => [post(u, 16.85, 0.95, 20), post(u, -16.85, 0.95, 20)]), ...span(8, 16.85).slice(1, -1).flatMap((w) => [post(27.7, w, 0.95, 20), post(-27.7, w, 0.95, 20)]), ...box(-20.5, 20.5, -12.1, 12.1, 20),
     ...[-1, 1].flatMap((e): Stop[] => [[e * 17.5, 20.6, e * 17.5, 30.6, 0.05, 5.6], [e * 20.2, 28.5, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 17.5, 38.3, 0.05, 1.95], [e * 20.2, 30.6, e * 20.2, 38.3, 0.05, 1.95], [e * 17.5, 38.3, e * 20.2, 38.3, 0.05, 1.95], [e * 20.2, 28.6, e * 39.3, 28.6, 0.05, 4], [e * 39.3, 28.6, e * 39.3, -28.6, 0.05, 4], [e * 20.2, 20.4, e * 31.2, 20.4, 0.05, 6.4], [e * 31.2, 20.4, e * 31.2, -20.4, 0.05, 6.4], [e * 20.2, 20.4, e * 20.2, 28.6, 0.05, 5.6]]), [-39.3, -28.6, 39.3, -28.6, 0.05, 4], [-31.2, -20.4, 31.2, -20.4, 0.05, 6.4]],
-  LUXOR: LUXOR_STOPS, SPHINX: () => [...SPHINX_STOPS(), ...PILLARS.map(([e, n]) => post(n - 2.3, e, 0.55, 3))], BIGBEN: () => box(-6.4, 6.4, -6.4, 6.4, 90),
+  LUXOR: LUXOR_STOPS, EDFU: EDFU_STOPS, PHILAE: PHILAE_STOPS, SIMBEL: SIMBEL_STOPS, NEFERTARI: NEFERTARI_STOPS, SPHINX: () => [...SPHINX_STOPS(), ...PILLARS.map(([e, n]) => post(n - 2.3, e, 0.55, 3))], BIGBEN: () => box(-6.4, 6.4, -6.4, 6.4, 90),
   PISA: () => round(0, 0, 8.1, 50), CAMPANILE: () => box(-7, 7, -7, 7, 90), SENSO: () => [[-20, -19, -20, 19, 0.1, 2.9], [20, -19, 20, 19, 0.1, 2.9], [-20, -19, 20, -19, 0.1, 2.9], [-20, 19, -11.4, 19, 0.1, 2.9], [11.4, 19, 20, 19, 0.1, 2.9], ...[-11.4, 11.4].map((u): Stop => [u, 19, u, 23.6, 0.3, 3.4]), ...box(-15.6, 15.6, -13, 14.4, 13), ...[-1, 1].flatMap((e) => [...span(8, 17.2).map((u) => post(u, e * 15.6, 0.45, 12)), ...span(8, 15).map((u) => post(e * 17.2, u, 0.45, 12))])], CHRIST: () => box(-4.9, 4.9, -4.9, 4.9, 38),
   WH_SOUTH: () => [...round(0, 0, 5.6, 17), ...Array.from({ length: 6 }, (_, i) => { const a = ((-72 + 28.8 * i) * Math.PI) / 180; return post(Math.sin(a) * 7.9, Math.cos(a) * 7.9, 0.65, 15); })], WH_NORTH: () => box(-9, 9, -11.6, 0, 1.6),
 };
