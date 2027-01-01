@@ -43,6 +43,7 @@ export function facing(list: Sight[], lat: number, lon: number, heading: number,
 }
 /** A few sentences about a sight, from Wikipedia. Falls back on the short note. */
 export async function story(s: Sight, long = false): Promise<string> {
+  if (s.tale) return s.tale;
   if (!s.page) return s.note;
   const key = `${long ? 4 : 2}${s.page}`, most = long ? 620 : 340, had = told.get(key); if (had) return had;
   try {
