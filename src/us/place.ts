@@ -6,6 +6,7 @@ import { canals, type Water } from "./quay";
 import { remains } from "./remains";
 import { GEAR, type Gear } from "./gear";
 import { guides, type Guide } from "./guides";
+import { signed } from "./signlist";
 import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
@@ -359,18 +360,19 @@ async function make(x: number, y: number): Promise<Place> {
   if (Math.abs(lat - 31.78) < 0.02 && Math.abs(lon - 35.24) < 0.02) for (const [u, v] of [[-23, -47], [-13, -46], [-4, -43], [-22, -34], [-12, -33], [-2, -31], [-20, -21], [-8, -20]]) { const a = ((35.2398 + u / 94640 + 180) / 360 * n - x) * size, b = ((1 - Math.asinh(Math.tan(((31.7793 - v / 111132) * Math.PI) / 180)) / Math.PI) / 2 * n - y) * size; if (a >= 0 && b >= 0 && a < size && b < size) spots.push({ kind: "tree", x: a, z: b, name: "" }); }
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) { const [a, b] = geo(...p); spots.push({ kind: "tree", x: p[0], z: p[1], name: /cupress/i.test(String(q.tags.source_tags)) || Math.abs(a - 27.17375) < 0.0011 && Math.abs(b - 78.04215) < 0.0003 ? "cypress" : "" }); } }
   const things: Gear[] = [];
-  for (const q of layer(base, "infrastructure")) if (q.type === 1 && GEAR.test(String(q.tags.class))) { const p = point(q); if (p) things.push({ kind: String(q.tags.class), x: p[0], z: p[1], tags: json<Record<string, string>>(q.tags.source_tags, {}) }); }
+  for (const q of layer(base, "infrastructure")) if (q.type === 1 && GEAR.test(String(q.tags.class))) { const p = point(q); if (p && !(q.tags.class === "information" && signed(...geo(...p), 16))) things.push({ kind: String(q.tags.class), x: p[0], z: p[1], tags: json<Record<string, string>>(q.tags.source_tags, {}) }); }
+  const parks = layer(base, "land_use").filter((q) => q.type === 3 && q.tags.class === "national_park").flatMap((q) => q.parts.map(deep));
   const walls: Wall[] = pits, great: Float64Array[] = [];
   // Parapets are drawn with their bridge; as walls they would stand in the river below.
   const spansOver = layer(base, "infrastructure").filter((q) => q.type === 3 && q.tags.class === "bridge").map((q) => deep(q.parts[0])), onBridge = (l: Float64Array) => { const p = midway(l); return spansOver.some((b) => within(b, ...p) || nearRing(b, ...p) < 1.5); };
   for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class)) && !below(q.tags)) {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), kind = q.tags.class === "city_wall" ? "city" : q.tags.class === "hedge" ? "hedge" : q.tags.class === "retaining_wall" ? "retain" : "wall", hex = t["barrier:colour"] ?? t.colour ?? "";
-    const relic = antique(...geo(...midway(deep(q.parts[0])))); const h = LOW[String(q.tags.id).slice(0, 8)] || parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
+    const relic = antique(...geo(...midway(deep(q.parts[0])))), rustic = country === "US" && kind === "wall" && parks.some((l) => within(l, ...midway(deep(q.parts[0])))); /* the low walls of field stone in America's parks */ const h = LOW[String(q.tags.id).slice(0, 8)] || parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
     // The Great Wall is walked along its top.
     if (kind === "city" && country === "CN" && /imperial_chinese|长城/.test(`${q.tags.source_tags} ${q.tags["@name"]}`)) { for (const p of q.parts) great.push(deep(p)); continue; }
     // The west side of the Temple Mount: great dressed blocks of Herod's time below, small stones above, and no battlements.
     if (String(q.tags.id).startsWith("1e51fb2f")) { for (const p of q.parts) walls.push({ line: deep(p), kind, h: 11, thick: 2.2, rgb: "cdbf9f", plain: true }); continue; }
-    for (const p of q.parts) if (!onBridge(deep(p))) walls.push({ line: deep(p), kind, plain: relic || undefined, h: Math.min(40, h || (kind === "city" ? (relic ? 3.6 : 10) : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
+    for (const p of q.parts) if (!onBridge(deep(p))) walls.push({ line: deep(p), kind, plain: relic || undefined, h: Math.min(40, h || (kind === "city" ? (relic ? 3.6 : 10) : kind === "hedge" ? 1.4 : kind === "wall" ? (rustic ? 1.05 : 1.7) : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : rustic ? 0.5 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : rustic ? "94836a" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
   }
   // The outline of the Alhambra is its ring of walls.
   if (country === "ES") for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags["@name"] === "Alhambra") { const l = deep(q.parts[0]); walls.push({ line: Float64Array.from([...l, l[0], l[1]]), kind: "city", h: 9, thick: 1.6, rgb: "b98660", smooth: true }); }

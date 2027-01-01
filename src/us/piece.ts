@@ -249,13 +249,14 @@ export async function piece(px: number, py: number): Promise<Piece> {
     return [4, ...own.map((v, k) => v * (1 - t) + Math.min(0.62, c[k] * 0.92) * t)] as [number, number, number, number];
   };
   // Footpaths lie on top of the ground and stop at the kerb.
-  for (const r of paths) {
+  // Where a trodden trail meets a paved walk, the paving lies on top.
+  for (const r of [...paths].sort((a, b) => Number(a.paved) - Number(b.paved))) {
     if (r.sub === "crosswalk" || r.sub === "crossing") continue;
     const pts = along(r.line, 2), reach = r.half; let last: { x: number; z: number; l: [number, number]; r: [number, number] } | null = null;
     pts.forEach(([x, z, dx, dz]) => {
       if (!inSquare(x, z) || edgeAt(x, z) < 0.25) { last = null; return; }
       const now = { x, z, l: [x - dz * reach, z + dx * reach] as [number, number], r: [x + dz * reach, z - dx * reach] as [number, number] };
-      if (last) { const a = last, ex = x - a.x, ez = z - a.z, l = Math.hypot(ex, ez) || 1; if (l > 0.05) drape(paint, [a.l, now.l, now.r, a.r], 0.02, (u, v) => worn(u, v, r.paved) ?? [r.paved ? 2 : 3, Math.max(-1, Math.min(1, ((u - a.x) * -ez + (v - a.z) * ex) / l / reach)), 0, 0], true); }
+      if (last) { const a = last; if (Math.hypot(x - a.x, z - a.z) > 0.05) drape(paint, [a.l, now.l, now.r, a.r], r.paved ? 0.026 : 0.02, (u, v) => worn(u, v, r.paved) ?? (r.paved ? [2, 0.33, 0.315, 0.28] : [4, 0.3, 0.255, 0.19]), true); }
       last = now;
     });
   }
