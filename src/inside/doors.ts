@@ -10,6 +10,7 @@ export const DOORS: Door[] = [
   { id: "hagia", name: "Inside Hagia Sophia", note: "The floating dome, the great names and the galleries", lat: 41.00882, lon: 28.97934, reach: 26, load: async () => (await import("./hagia")).HAGIA },
   { id: "anne", name: "Inside the Anne Frank House", note: "Behind the bookcase to the rooms where Anne wrote her diary", lat: 52.37535, lon: 4.88401, reach: 12, load: async () => (await import("./anne")).ANNE },
   { id: "indhall", name: "Inside Independence Hall", note: "The Assembly Room, the courtroom and the Long Gallery upstairs", lat: 39.94899, lon: -75.150005, reach: 13, load: async () => (await import("./indhall")).INDHALL },
+  { id: "rotunda", name: "Inside the U.S. Capitol", note: "The Rotunda, its eight great paintings and the fresco in the dome", lat: 38.8898, lon: -77.00855, reach: 30, load: async () => (await import("./rotunda")).ROTUNDA },
   { id: "lincoln", name: "Inside the Lincoln Memorial", note: "The great statue and both speeches on the walls", lat: 38.88927, lon: -77.049995, reach: 10, load: async () => (await import("./lincoln")).LINCOLN },
   { id: "khufu", name: "Inside the Great Pyramid", note: "Up the Grand Gallery to the King's Chamber", lat: 29.98048, lon: 31.1342, reach: 24, load: async () => (await import("./khufu")).KHUFU },
   { id: "seti", name: "Inside the tomb of Seti I", note: "Down painted corridors to the vault with the star map", lat: 25.73997, lon: 32.60199, reach: 9, load: async () => (await import("./seti")).SETI },

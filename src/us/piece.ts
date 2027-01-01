@@ -17,6 +17,7 @@ import { cliffs } from "./petra";
 import { HARBOUR } from "./harbour";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
+import { hallStops, openings } from "./halls";
 import { frontFloors, frontStops } from "./fronts";
 import { oldFloors } from "./grounds";
 import { sculpt, shellStops } from "./sculpt";
@@ -298,6 +299,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const art = new Build();
   if (quay) quays(P, quay, soil, art, ox, oz, size, step, N, (x, z) => { const f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))]; return land(x, z) + (k && f > 0 && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0); }, inSquare, country);
   for (let i = mine.length - 1; i >= 0; i--) if (quay && (mine[i].kind === "houseboat" || mine[i].area < 420 && !mine[i].part && quay.wet(mine[i].cx, mine[i].cz))) { const b = mine[i]; mine.splice(i, 1); if (b.area > 12) barge(art, b, quay.level(b.cx, b.cz)); }
+  openings(mine);
   const steps = climbs(mine), levels: Level[] = [];
   for (const b of mine) if (b.solid) {
     const r = tidy(b.ring), low = b.foot ?? (b.id === "front-humility" ? land(b.cx - 0.9, b.cz) : undefined) ?? b.base ?? land(b.cx, b.cz);
@@ -312,7 +314,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     sculpt(art, b, r, low);
     const dressing = b.tags.form ? undefined : cladOf(b.id, b.own);
     if (dressing) dressWalls(art, b, r, low, dressing, (p, q) => [p, q].every(([x, z]) => { const u = x + ox, v = z + oz; return u < -1 || v < -1 || u > P.size + 1 || v > P.size + 1; }));
-    const own = ancientStops(b, r, low);
+    const own = hallStops(b, r, low) ?? ancientStops(b, r, low);
     if (own) bars.push(...own);
     else if (b.tags.form === "front") { bars.push(...frontStops(b, low)); levels.push(...frontFloors(b, low)); }
     else if (SHELLS[b.id]) { r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + 8.8); }); levels.push({ ring: b.ring, a: low + 9, b: 0, c: 0 }); bars.push(...shellStops(b, low)); }

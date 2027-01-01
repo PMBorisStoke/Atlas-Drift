@@ -58,7 +58,6 @@ export const MADE: Made[] = [
   { id: "bacchus", lat: 34.006105, lon: 36.203976, name: "Temple of Bacchus", form: ["peristyle", 27, 34, 0], rgb: "c4a07a", clear: 36 },
   { id: "jupiter6", lat: 34.006610, lon: 36.203189, name: "Temple of Jupiter", form: ["six", 25, 30, 0], rgb: "c8a680", clear: 18 },
   { id: "baalcourt", lat: 34.007058, lon: 36.204416, name: "Great Court", pieces: [{ x: -11.6, z: -47.5, w: 92, d: 1.6, turn: -14.4, min: 0, top: 7, rgb: "c4a07a" }, { x: 11.4, z: 47.3, w: 92, d: 1.6, turn: -14.4, min: 0, top: 7, rgb: "c4a07a" }] },
-  { id: "apadana", lat: 29.935090, lon: 52.889523, name: "Apadana", form: ["apadana", 20, 112, 0], rgb: "a79f92" }, { id: "nations", lat: 29.936145, lon: 52.889088, name: "Gate of All Nations", form: ["gate", 16.6, 25, 0], rgb: "aaa193" },
   // Fountains Abbey: the tower Abbot Huby built at the end of the north transept, about 1500.
   { id: "huby", lat: 54.110203, lon: -1.581224, name: "Huby's Tower", pieces: [{ x: 0, z: 0, w: 11, d: 11, turn: -10, min: 0, top: 48, rgb: "a9a091" }, ...[8, 19, 29, 38].flatMap((y) => [0, 90, 180, 270].map((a) => ({ x: Math.sin((a + 10) * rad) * 5.2, z: Math.cos((a + 10) * rad) * 5.2, w: 2.6, d: 0.8, turn: -10 + a, min: y, top: y + 6, rgb: "2a2622" })))] },
   { id: "stonehenge", lat: 51.17888, lon: -1.82622, name: "Stonehenge", pieces: henge(), clear: 40 },
@@ -81,7 +80,6 @@ export const MADE: Made[] = [
   { id: "rock", lat: 31.77802, lon: 35.235296, name: "Dome of the Rock", form: ["rock", 35, 53.6, -8.1, 8], rgb: "4a7096", instead: ["43ed5830-761a-4860-b518-99de8d83c613", "28f89ab5-8f5f-348a-89b5-7d8b30902dd7"], clear: 40 },
   { id: "chain", lat: 31.778073, lon: 35.235738, name: "Dome of the Chain", form: ["chain", 11, 5, 0, 6], rgb: "4a7096", instead: ["ff27d048-7bbe-409b-8107-abd4ad304731"], clear: 12 },
   { id: "sepulchre", lat: 31.778463, lon: 35.22952, name: "Church of the Holy Sepulchre", form: ["sepulchre", 35, 4, 0], rgb: "d2c3a2", instead: ["d2784cc2", "ba14f52e"] },
-  { id: "sepulchre-front", lat: 31.778274, lon: 35.229793, name: "", form: ["parvis", 14, 1, 0], rgb: "d2c3a2" },
   { id: "aqsa-porch", lat: 31.776549, lon: 35.235547, name: "", form: ["porch", 12, 1, 0], rgb: "cfc3a8" },
   { id: "nations", lat: 31.77928, lon: 35.23977, name: "Church of All Nations", form: ["nations", 19, 14, 0], rgb: "d6c8ab" },
   { id: "magdalene", lat: 31.778915, lon: 35.240858, name: "Church of Mary Magdalene", form: ["magdalene", 30, 8, 0], rgb: "e6dfd0" },
@@ -96,6 +94,7 @@ export function outline(p: Piece3): [number, number][] {
 
 /** Cities that lie in ruins: walls stand to about this height, and nothing has a roof. */
 const FALLEN: [number, number, number, number][] = [
+  [37.9716, 23.726, 135, 0.7],
   [40.7505, 14.4885, 900, 3.2], [40.806, 14.3478, 170, 6], [41.7545, 12.29, 800, 2.6], [41.8923, 12.4853, 190, 2.4], [41.8888, 12.4872, 240, 3], [-13.1635, -72.5452, 380, 2.6], [25.719, 32.6585, 420, 5],
   [31.3156, 35.3537, 380, 2], [37.94, 27.3412, 900, 1.6], [38.4822, 22.501, 260, 1.2], [37.638, 21.6302, 300, 1.2], [32.8808, 35.5752, 90, 1.4], [32.4995, 35.503, 600, 2.5], [32.5, 34.8915, 500, 1.6], [35.2979, 25.1631, 110, 2.4],
   [31.7765, 35.23429, 22, 1.4], [31.7756, 35.2346, 39, 2.4], [31.77512, 35.2349, 22, 2], [31.77535, 35.23645, 88, 1.8], [31.7757, 35.23715, 62, 1.8], // the dig below the Temple Mount: Umayyad palaces, Robinson's Arch, Ophel
@@ -111,8 +110,6 @@ export const mastaba = (lat: number, lon: number): boolean => MASTABAS.some(([a,
 const SCHEME: [number, number, number, Tags][] = [
   // The Forbidden City: vermilion halls under yellow glazed tiles.
   [39.9163, 116.3907, 640, { facade_color: "#8e3b2c", roof_color: "#c99a3a" }],
-  // Senso-ji and its gates: vermilion timber under grey tiles.
-  [35.7143, 139.7966, 120, { facade_color: "#a63c2c", roof_color: "#6a6d70" }],
   // Fushimi Inari: vermilion halls under brown bark roofs.
   [34.96715, 135.7731, 82, { facade_color: "#b8432c", roof_color: "#6b5a4b" }], [34.96656, 135.7756, 22, { facade_color: "#b8432c", roof_color: "#6b5a4b" }],
   // Saint Catherine's Monastery: granite and plaster in the colours of the mountain.

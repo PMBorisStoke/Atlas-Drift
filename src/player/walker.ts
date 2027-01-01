@@ -44,8 +44,10 @@ export class Walker {
     this.heading = (headingDeg * Math.PI) / 180;
     this.pitch = (pitchDeg * Math.PI) / 180;
     this.vx = this.vz = this.speed = this.yaw = this.tilt = this.bob = this.dip = this.sink = this.lean = 0;
-    this.y = this.world.heightAt(p.x, p.z, 1e6);
+    this.rest = this.y = this.world.heightAt(p.x, p.z, 1e6);
   }
+  /** The height one was set down at, until the first step: what loads later, such as a terrace, still lifts one onto it. */
+  private rest: number | null = null;
 
   step(input: { x: number; y: number; run: boolean; yaw: number; pitch: number }, dt: number): void {
     if (!(dt > 0)) return;
@@ -60,6 +62,8 @@ export class Walker {
 
     const m = Math.hypot(input.x, input.y);
     const k = m > 1 ? 1 / m : 1;
+    const idle = this.rest === this.y && m < 0.02;
+    if (idle) { const p = { x: this.x, z: this.z }; this.world.resolve(p, RADIUS, this.y); this.x = p.x; this.z = p.z; this.y = this.world.heightAt(p.x, p.z, 1e6); }
     const top = input.run ? RUN : WALK;
     const s = Math.sin(this.heading);
     const c = Math.cos(this.heading);
@@ -85,6 +89,7 @@ export class Walker {
       this.y = h > this.y ? damp(this.y, h, 16, dt / n) : damp(this.y, h, 12, dt / n);
       if (h - this.y > 0.35) this.y = h - 0.35;
     }
+    this.rest = idle ? this.y : null;
     const moved = Math.hypot(this.x - from.x, this.z - from.z);
     this.speed = damp(this.speed, moved / Math.max(dt, 1e-4), 10, dt);
     this.travelled += moved;

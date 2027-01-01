@@ -94,12 +94,14 @@ export const paint = groundMaterial("us-paint", {
 export const deck = groundMaterial("us-deck", {
   vertex: "attribute vec4 a; varying vec4 vA; varying vec2 vP;", begin: "vA=a; vP=(modelMatrix*vec4(position,1.)).xz;", fragment: `varying vec4 vA; varying vec2 vP;
   // Glass walls: a storey every 4 m with a darker band at each floor, a slim post every 1.5 m, panes that differ a little, and sky in them at a slant.
+  // A tiled roof: round cover tiles in rows down the slope, every row in lengths, with shade between.
+  float tiles(vec3 p,vec3 n,vec2 t){ float u=dot(p.xz,t)/.34,v=p.y/max(.25,sqrt(1.-n.y*n.y))/.42,a=fwidth(u),b=fwidth(v); float near=1.-smoothstep(.35,1.1,a); float r=abs(fract(u)-.5)*2.; float k=mix(.82,.58+.62*(1.-r*r),near); return k*(1.-.16*near*(1.-smoothstep(.3,.9,b))*smoothstep(.82,.98,fract(v)))*(.93+.14*vnoise(vec2(floor(u)*1.7,v*.3))); }
   vec3 curtainWall(vec2 m,vec3 c,vec3 eye,vec3 n){ vec2 w=fwidth(m)+1e-5, q=m/vec2(1.5,4.), id=floor(q); float r=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453);
     float near=1.-smoothstep(.25,.9,w.x/1.5); float f=fract(q.y), a=w.y/4.; float band=smoothstep(-a,a,f)*(1.-smoothstep(.22-a,.22+a,f)); band=mix(.22,band,1.-smoothstep(.3,.9,a));
     float slant=pow(1.-min(1.,abs(dot(eye,n))),2.); vec3 pane=mix(c*(.62+.22*mix(.5,r,near)),vec3(.52,.66,.82)*.8,.12+.5*slant);
     pane=mix(pane,c*.95+.04,band*.75); return mix(pane,c*1.15+.08,near*.7*line(q.x,.045,w.x/1.5)); }`,
   map: `gloss=.9; vec3 fn=normalize(cross(dFdx(vWorld),dFdy(vWorld))+1e-9); vec2 ft=normalize(vec2(-fn.z,fn.x)+1e-5);
-    diffuseColor.rgb=vA.x>5.5?(abs(fn.y)<.8?curtainWall(vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw,normalize(vWorld-cameraPosition),fn):vA.yzw):vA.x>4.5?pattern(0,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP+vWorld.y*vec2(.62,-.86),vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
+    diffuseColor.rgb=vA.x>6.5?vA.yzw*tiles(vWorld,fn,ft):vA.x>5.5?(abs(fn.y)<.8?curtainWall(vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw,normalize(vWorld-cameraPosition),fn):vA.yzw):vA.x>4.5?pattern(0,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>3.5?pattern(6,vP,vA.yzw)*(1.-.45*line((abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145,.05,fwidth(abs(ft.x)>abs(ft.y)?vWorld.x:vWorld.z)/.145)):vA.x>2.5&&abs(fn.y)<.8?pattern(4,vec2(dot(vWorld.xz,ft),vWorld.y),vA.yzw):vA.x>1.5?vA.yzw*(.9+.1*pattern(16,vP+vWorld.y*vec2(.62,-.86),vec3(1.)).r):vA.x<.5?pattern(8,vP,vec3(.19,.187,.18)):pattern(16,vP,vec3(.44,.425,.39));`,
 }, { side: THREE.DoubleSide });
 
 const reliefs = new Map<string, THREE.Material>();

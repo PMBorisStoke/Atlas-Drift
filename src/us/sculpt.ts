@@ -1,6 +1,7 @@
 import { ARCHES } from "./arches";
 import type { House } from "./place";
 import { ANCIENT } from "./ancient";
+import { gallery, hall, partRoof, partWall, tower } from "./halls";
 import { SHELLS } from "./made";
 import { tomb } from "./petra";
 import { front } from "./fronts";
@@ -181,7 +182,7 @@ const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
 let kept: Record<string, Form> | undefined;
 const forms = (): Record<string, Form> => (kept ??= {
-  ...ANCIENT,
+  ...ANCIENT, eaves: hall, eavestower: tower, eavesroof: partRoof, eavesgallery: gallery, eaveswall: partWall,
   tomb(m, b, _ring, low) { tomb(m, b, low); },
   front(m, b, _ring, low) { front(m, b, low); },
   triumph(m, b, _ring, low) { triumph(m, b, low); },
@@ -280,23 +281,6 @@ const forms = (): Record<string, Form> => (kept ??= {
     turned(m, X, low, Z, [[2, 33], [2, 34.2], [0, 35]], white, 12); cross(0, 34.6, 0, 3);
     turned(m, X + 25, low, Z - 2, [[6.4, 8], [6.4, 23.6], [6.8, 23.8], [6.8, 24.3], [6, 24.5]], stone, 16); for (let k = 0; k < 8; k++) { const s = side(X + 25, low, Z - 2, ((k + 0.5) / 8) * Math.PI * 2, 6.45); pane(m, s.at, s.n, -0.5, 0.5, 20.6, 22.2, dark, 0.5); }
     turned(m, X + 25, low, Z - 2, swell(5.9, 24.5, 5.8, 0), white, 24); cross(25, 30.2, -2, 2.4);
-  },
-  /** The front of that church on its courtyard. */
-  parvis(m, b, _ring, low) {
-    const X = b.cx, Z = b.cz, stone = linear("d2c3a2"), shade = linear("a8987a"), dark = linear("3b3a38"), wood = linear("54402e"), at = (x: number, y: number, z: number): V => [X + x, low + y, Z + z];
-    // The front on the courtyard, which looks south.
-    const z = -0.75, tilt = -0.075, f = (d: number) => ({ at: (u: number, y: number): V => at(u - 8.7, y, z + d + u * tilt), n: [0.075, 0, 0.997] as V });
-    const g = f(0), h = f(0.1), i2 = f(0.18), k2 = f(0.26);
-    pane(m, g.at, g.n, 1.2, 16.2, 0, 13.6, stone); for (const y of [7.6, 13.6]) beam(m, g.at(1, y), g.at(16.4, y), 0.7, shade);
-    for (const [c, open] of [[5.6, true], [11.4, false]] as [number, boolean][]) {
-      pane(m, h.at, h.n, c - 2.5, c + 2.5, 0, 4.3, shade, 2.6); pane(m, i2.at, i2.n, c - 2, c + 2, 0, 4.2, linear("c2b28f"), 2.2); pane(m, k2.at, k2.n, c - 1.55, c + 1.55, 0, 4, open ? wood : linear("b9a987"), open ? 0 : 1.6);
-      pane(m, h.at, h.n, c - 2.2, c + 2.2, 8.2, 10.6, shade, 2.1); pane(m, i2.at, i2.n, c - 1.7, c + 1.7, 8.4, 10.5, linear("c2b28f"), 1.7); pane(m, k2.at, k2.n, c - 1.05, c + 1.05, 8.5, 10.3, dark, 1.1);
-      for (const s of [-2.6, 2.6]) turned(m, X - 8.7 + c + s, low, Z + z + 0.45 + (c + s) * tilt, [[0.24, 0], [0.16, 0.3], [0.16, 3.7], [0.3, 4.2]], linear("cfc8ba"), 8);
-    }
-    for (const u of [10.6, 11]) beam(m, f(0.7).at(u, 8), f(0.35).at(u, 10.2), 0.08, wood); for (let y = 8.3; y < 10.1; y += 0.42) beam(m, f(0.6).at(10.6, y), f(0.6).at(11, y), 0.06, wood); // the ladder nobody may move
-    const T = (y0: number, y1: number, w: number) => sculpt(m, { ...b, id: "", h: y1, min: y0, tags: { facade_color: "#cbbb98", roof_color: "#b7a888" } }, [[X - 13.3 - w, Z + 4.4 - w], [X - 13.3 + w, Z + 4.4 - w], [X - 13.3 + w, Z + 4.4 + w], [X - 13.3 - w, Z + 4.4 + w]], low);
-    T(0, 23.5, 4.3); T(23.5, 24.1, 4.5); for (const a of [0, 1, 2, 3]) { const s = side(X - 13.3, low, Z + 4.4, a * Math.PI / 2, 4.36), o = side(X - 13.3, low, Z + 4.4, a * Math.PI / 2, 4.42); for (const y of [9, 16.4]) { pane(m, s.at, s.n, -2.5, 2.5, y, y + 3.2, shade, 2.4); for (const u of [-1.1, 1.1]) pane(m, o.at, o.n, u - 0.8, u + 0.8, y + 0.2, y + 3, dark, 0.8); } }
-    turned(m, X - 13.3, low, Z + 4.4, [[2.2, 24], [2.2, 25.4]], stone, 12); turned(m, X - 13.3, low, Z + 4.4, swell(2.1, 25.4, 2, 0), linear("a4553f"), 12);
   },
   /** The porch along the north side of Al-Aqsa: seven arches, the middle one tallest, under battlements. */
   porch(m, b, _ring, low) {

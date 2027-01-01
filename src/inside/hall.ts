@@ -19,6 +19,7 @@ export interface Plan {
   /** how far beyond the body walls keep a visitor away; less where doors are narrow */ gap?: number;
   /** Inscriptions: text laid out in columns on a panel so many metres wide and high. */ plates?: { text: string; w: number; h: number; cols?: number; /** height of a capital in metres */ size: number; /** and in pixels, for letters seen from near or very large */ px?: number; middle?: boolean }[];
   /** folder of the drawings that `pic` lays on walls */ art?: string;
+  /** from how far away pictures are fetched, 21 m if not said */ view?: number;
   /** how high the eyes are where the ceiling is low */ eye?: (x: number, z: number, y: number) => number;
   stops: Stop[]; build(b: Build): void;
 }
@@ -211,10 +212,10 @@ export class Hall {
   private art: { file: string; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; box: THREE.Box3; tex: THREE.Texture | null; busy: boolean }[] = []; private blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); private gone = false;
   /** Fetches the drawings around a visitor, nearest first, and lets go of those left far behind. */
   update(x: number, z: number, y = this.heightAt(x, z)): void {
-    if (!this.art.length) return; const at = new THREE.Vector3(x, y + 1.5, z), far = this.art.map((a) => ({ a, d: a.box.distanceToPoint(at) })).sort((p, q) => p.d - q.d); let busy = this.art.filter((a) => a.busy).length;
+    if (!this.art.length) return; const at = new THREE.Vector3(x, y + 1.5, z), far = this.art.map((a) => ({ a, d: a.file.startsWith("far-") ? 1 : a.box.distanceToPoint(at) })).sort((p, q) => p.d - q.d); let busy = this.art.filter((a) => a.busy).length;
     for (const { a, d } of far) {
-      if (d > 34 && a.tex) { a.mesh.material.uniforms.uText.value = this.blank; a.tex.dispose(); a.tex = null; }
-      if (d > 21 || a.tex || a.busy || busy > 5) continue; a.busy = true; busy++;
+      const near = this.plan.view ?? 21; if (d > near + 13 && a.tex) { a.mesh.material.uniforms.uText.value = this.blank; a.tex.dispose(); a.tex = null; }
+      if (d > near || a.tex || a.busy || busy > 5) continue; a.busy = true; busy++;
       new THREE.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}data/relief/${this.plan.art}/${a.file}.webp`).then((t) => { if (this.gone) return t.dispose(); if (a.file.endsWith("c")) t.colorSpace = THREE.SRGBColorSpace; else t.format = THREE.RedFormat; t.anisotropy = 8; a.tex = t; a.mesh.material.uniforms.uText.value = t; }, () => { /* the wall stays bare until the next try */ }).finally(() => { a.busy = false; });
     }
   }
