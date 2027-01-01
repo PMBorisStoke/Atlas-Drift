@@ -111,8 +111,6 @@ export const mastaba = (lat: number, lon: number): boolean => MASTABAS.some(([a,
 const SCHEME: [number, number, number, Tags][] = [
   // The Forbidden City: vermilion halls under yellow glazed tiles.
   [39.9163, 116.3907, 640, { facade_color: "#8e3b2c", roof_color: "#c99a3a" }],
-  // Senso-ji and its gates: vermilion timber under grey tiles.
-  [35.7143, 139.7966, 120, { facade_color: "#a63c2c", roof_color: "#6a6d70" }],
   // Fushimi Inari: vermilion halls under brown bark roofs.
   [34.96715, 135.7731, 82, { facade_color: "#b8432c", roof_color: "#6b5a4b" }], [34.96656, 135.7756, 22, { facade_color: "#b8432c", roof_color: "#6b5a4b" }],
   // Saint Catherine's Monastery: granite and plaster in the colours of the mountain.

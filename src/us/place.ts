@@ -12,6 +12,7 @@ import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
 import { antique, fact, revive } from "./ancient";
+import { pieceOf, wholeOf, eastern, easternLand, inPalace, palace } from "./halls";
 import { ancientGraves, below, shelter, tomb } from "./necropolis";
 import { dress, fallen, mastaba, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
 import { type Cliff, gorge } from "./petra";
@@ -284,7 +285,7 @@ async function make(x: number, y: number): Promise<Place> {
   const packed = high && crowded(layer(blocks, "building")), tree = high ? high.map((v, i) => (v < 90 && v > (packed![((i / PX) >> 4) * 128 + ((i % PX) >> 4)] > 0.2 ? 6 : 2) ? 1 : 0)) : seenTrees;
 
   const houses: House[] = [], abroad = !!ways, ruins: { ring: Float64Array; cx: number; cz: number; area: number; tags: Tags }[] = [];
-  const shapes = [...layer(blocks, "building").filter((q) => q.tags.has_parts !== true), ...layer(blocks, "building_part")];
+  const shapes = [...layer(blocks, "building").filter((q) => q.tags.has_parts !== true || wholeOf(q.tags.id)), ...layer(blocks, "building_part").filter((q) => !pieceOf(q.tags.building_id))];
   const whole = layer(blocks, "building").filter((q) => q.tags.has_parts === true);
   // A building mapped in pieces is drawn from them; the pieces take after the whole where they say nothing themselves.
   const covered = new Map<string, number>(), lifted = new Map<string, [number, number]>();
@@ -307,6 +308,7 @@ async function make(x: number, y: number): Promise<Place> {
   }
   const instead = new Set(MADE.flatMap((w) => w.instead ?? []));
   const geo = (a: number, b: number): [number, number] => [lat - (b - size / 2) / 111320, lon + (a - size / 2) / (111320 * Math.cos((lat * Math.PI) / 180))];
+  const east = easternLand(country), holy = east ? layer(base, "land_use").filter((q) => q.type === 3 && q.tags.class === "religious" && !/church|教会|教堂|성당|교회/i.test(String(q.tags["@name"]))).map((q) => deep(q.parts[0])) : [];
   const pharaohs = country === "EG", grounds = pharaohs ? [...layer(base, "land"), ...layer(base, "land_use")].filter((q) => q.type === 3 && ancientGraves(q.tags)).map((q) => deep(q.parts[0])) : [], rooms = pharaohs ? layer(base, "infrastructure").filter((q) => q.type !== 1 && below(q.tags)).map((q) => deep(q.parts[0])) : [], pits: Wall[] = [];
   for (const q of shapes) if (q.type === 3 && !q.tags.is_underground) {
     const ring = local(q.parts[0]);
@@ -326,6 +328,7 @@ async function make(x: number, y: number): Promise<Place> {
     if (piece && SHELLS[String(q.tags.building_id)] || instead.has(String(q.tags.id)) || instead.has(String(q.tags.id).slice(0, 8)) || instead.has(String(q.tags.building_id)) || instead.has(String(q.tags.building_id).slice(0, 8))) continue;
     dress(q.tags);
     if (abroad && !revive(q.tags, Math.abs(area) / 2, ring, geo(cx, cz), piece)) continue;
+    if (east && !piece && !home) eastern(q.tags, Math.abs(area) / 2, ring, geo(cx, cz), country, holy.some((g) => within(g, cx, cz))); if (q.tags.skip) continue;
     if (String(q.tags.building_id ?? q.tags.id).startsWith("901ab1bd")) Object.assign(q.tags, { statue: true, facade_material: "stone" }); // the Statue of Liberty's pedestal and star fort: solid granite
     if (country === "ES") granada(q.tags, Math.abs(area) / 2, geo(cx, cz));
     if ((country === "IL" || country === "PS") && !fallen(...geo(cx, cz))) mount(q.tags, Math.abs(area) / 2, geo(cx, cz));
@@ -395,6 +398,7 @@ async function make(x: number, y: number): Promise<Place> {
   const crags = oldFloors(x, y, size).filter((g) => g.rock); if (crags.length) for (const w of walls) if (w.kind !== "hedge" && crags.some((g) => within(g.ring, ...midway(w.line)))) { w.rgb = "85786a"; if (w.kind === "wall") { w.h = 2.6; w.thick = 0.8; } } // the castle's own walls
   // The outline of the Alhambra is its ring of walls.
   if (country === "ES") for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags["@name"] === "Alhambra") { const l = deep(q.parts[0]); walls.push({ line: Float64Array.from([...l, l[0], l[1]]), kind: "city", h: 9, thick: 1.6, rgb: "b98660", smooth: true }); }
+  if (country === "CN") palace(houses, (b) => inPalace(...geo(b.cx, b.cz)));
   if (great.length) await rampart(great, houses, roads, size, (a, b) => height((x + a / size) / n, (y + b / size) / n, Z));
   // Ruins: what is left of the walls, with a way in, and rows of columns where some still stand.
   for (const r of ruins) {

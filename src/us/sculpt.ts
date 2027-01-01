@@ -1,6 +1,7 @@
 import { ARCHES } from "./arches";
 import type { House } from "./place";
 import { ANCIENT } from "./ancient";
+import { gallery, hall, partRoof, partWall, tower } from "./halls";
 import { SHELLS } from "./made";
 import { tomb } from "./petra";
 import { front } from "./fronts";
@@ -181,7 +182,7 @@ const GOLD = "d8a83a";
 type Form = (m: Sink, b: House, ring: P2[], low: number) => void;
 let kept: Record<string, Form> | undefined;
 const forms = (): Record<string, Form> => (kept ??= {
-  ...ANCIENT,
+  ...ANCIENT, eaves: hall, eavestower: tower, eavesroof: partRoof, eavesgallery: gallery, eaveswall: partWall,
   tomb(m, b, _ring, low) { tomb(m, b, low); },
   front(m, b, _ring, low) { front(m, b, low); },
   triumph(m, b, _ring, low) { triumph(m, b, low); },

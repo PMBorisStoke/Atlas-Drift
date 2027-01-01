@@ -17,6 +17,7 @@ import { cliffs } from "./petra";
 import { HARBOUR } from "./harbour";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
+import { hallStops } from "./halls";
 import { frontFloors, frontStops } from "./fronts";
 import { oldFloors } from "./grounds";
 import { sculpt, shellStops } from "./sculpt";
@@ -312,7 +313,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     sculpt(art, b, r, low);
     const dressing = b.tags.form ? undefined : cladOf(b.id, b.own);
     if (dressing) dressWalls(art, b, r, low, dressing, (p, q) => [p, q].every(([x, z]) => { const u = x + ox, v = z + oz; return u < -1 || v < -1 || u > P.size + 1 || v > P.size + 1; }));
-    const own = ancientStops(b, r, low);
+    const own = hallStops(b, r, low) ?? ancientStops(b, r, low);
     if (own) bars.push(...own);
     else if (b.tags.form === "front") { bars.push(...frontStops(b, low)); levels.push(...frontFloors(b, low)); }
     else if (SHELLS[b.id]) { r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + 8.8); }); levels.push({ ring: b.ring, a: low + 9, b: 0, c: 0 }); bars.push(...shellStops(b, low)); }
