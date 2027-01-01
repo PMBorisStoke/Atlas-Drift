@@ -50,6 +50,8 @@ export const S: Record<string, Clad> = {
   // Travertine that whitens in the rain.
   coeur: { again: 11, wall: "eeebe3", trim: "f6f4ee", glass: "4b5157", bay: 4.4, roof: "e9e6de", rows: [{ y: [3.4, 8.6], w: 1.3, k: "round", head: "hood" }, { y: [13, 19], w: 1.4, k: "round", head: "hood" }, { y: [25, 29.6], w: 1.2, k: "round" }], courses: [[10.4, 0.5, 0.3], [21.6, 0.6, 0.4]], post: [[0, 60, 0.3, 0.3]], top: "corbel" },
   // Plaster over brick, windows in rows under round heads.
+  // The sultans' tombs beside Hagia Sophia: marble, a lower row of square windows and an upper row of pointed ones.
+  turbe: { wall: "ddd8cb", trim: "ebe7dc", glass: "3c4144", bay: 3.4, roof: "9aa5a8", rows: [{ y: [1.1, 3.6], w: 1.3, k: "flat", head: "hood" }, { y: [5.8, 8.4], w: 1.3, k: "point" }, { y: [12.8, 14.6], w: 1, k: "round" }], courses: [[4.7, 0.3, 0.14], [10.2, 0.6, 0.35]], top: "plain" },
   sophia: { wall: "d9b59b", trim: "e2c4ac", glass: "3c3f42", bay: 5.2, roof: "8d9799", rows: [{ y: [3, 6], w: 1.7, k: "round" }, { y: [10, 13.6], w: 1.8, k: "round" }, { y: [17.5, 20.5], w: 1.7, k: "round" }], top: "plain" },
   // The Upper Trading Rows on Red Square: three floors of arched shop windows in pale Finnish granite and Tarusa marble.
   gum: { tall: 21, wall: "d9ccb0", trim: "e9dfc8", glass: "3a3f44", bay: 4.3, roof: "8d918f", rows: [{ y: [0.6, 5.2], w: 2.7, k: "round", head: "hood" }, { y: [7.4, 12], w: 2.1, k: "round", twin: true, head: "hood" }, { y: [14.2, 17.6], w: 2, k: "round", twin: true }], courses: [[6, 0.8, 0.45], [13, 0.5, 0.35], [18.6, 0.9, 0.55]], post: [[0, 18.6, 0.36, 0.3], [18.6, 60, 0.3, 0.2]], top: "corbel" },
@@ -67,7 +69,7 @@ export const S: Record<string, Clad> = {
 S.iver = { ...S.istoria, wall: "a34a38", trim: "ece5d8", roof: "3f7a5c" }; S.kazan = { ...S.basil, wall: "b4604c", trim: "f0eade", roof: "55806a" };
 S.senate = { ...S.court, wall: "e2c688", trim: "f2ebd8", roof: "4f8a67" };
 const WHO: Record<string, string> = {
-  "763f2909": "braccio", "976ecda9": "braccio",
+  "89eb11a8": "turbe", "66265008": "turbe", "6d60d77b": "turbe", "8e54c937": "turbe", "611323f4": "turbe:c9b393:dccbb0", "763f2909": "braccio", "976ecda9": "braccio",
   "6c4452d6": "basil", "209367a5": "blank:857868:a09280", "2b004a50": "blank:857868:a09280", "d0dd9275": "edin", "adfe7778": "edin", "0571ef2b": "edin", "6401e130": "edin", "a0b856cf": "edin", "455272e9": "edin", "f7f63043": "edin", "4eab98d7": "edin", "a831aa50": "edin", "eb70b071": "edin", "ba61dcf7": "edin", "4d59d491": "edin", "b57c8d79": "edin", "cf98e483": "edin", "3f202392": "gum", "3dfd8136": "istoria", db797aed: "senate", "0d0a80ae": "iver", "3d90cd4e": "kazan", "2f30b3f5": "buckingham", "1226e1ed": "versailles", e80238ff: "procuratie", "551debe5": "paul", "47a4fcf6": "milan", cd5df908: "gothic", f37ff5b3: "coeur", "2e1ae02f": "marco", "6a55a090": "procuratie", "44544456": "marciana", "8c6f7587": "whitehouse", efd6d69b: "capitol",
   ea404c57: "doge", c7670add: "louvre", "358eb2c0": "perpendicular", b0aa5388: "perpendicular", "694e005f": "sophia", "1a9d66b5": "baroque", c06f50fc: "baroque", b402b8a3: "grand:c8b48f:d8c6a4", "93fdec9f": "grand:e3ddcd:efeadc", d5c0898e: "court", "64a0a1a0": "winter", "898ef479": "grand:e2ddd0:efebe0",
   da1e2463: "gothic:9b958a:aca69a", "12e9d75d": "gothic:d6c8a9:e3d7bc", "0c3bf410": "gothic:cdc1a4:dbd0b6", df05e84b: "gothic:c4b89c:d3c8ae", "02a4b671": "garnier", "663695b1": "grand:d9cdb0:e6dcc4", "842cd9ed": "baroque", "1be3a05e": "blank:d9cfb6:e6ddc8", "5706f8cd": "grand:dcd7ca:e8e4d9", "08e653c6": "blank:cfcabd:dedace",
