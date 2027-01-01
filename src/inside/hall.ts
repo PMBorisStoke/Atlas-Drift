@@ -17,7 +17,7 @@ export interface Plan {
   /** the floor at a spot, where one lies over another: the highest within reach from `from` */ level?: (x: number, z: number, from: number) => number;
   /** what the floor sounds like, where it is not stone */ tread?: "wood";
   /** how far beyond the body walls keep a visitor away; less where doors are narrow */ gap?: number;
-  /** Inscriptions: text laid out in columns on a panel so many metres wide and high. */ plates?: { text: string; w: number; h: number; cols?: number; /** height of a capital in metres */ size: number; middle?: boolean }[];
+  /** Inscriptions: text laid out in columns on a panel so many metres wide and high. */ plates?: { text: string; w: number; h: number; cols?: number; /** height of a capital in metres */ size: number; /** and in pixels, for letters seen from near or very large */ px?: number; middle?: boolean }[];
   /** folder of the drawings that `pic` lays on walls */ art?: string;
   /** how high the eyes are where the ceiling is low */ eye?: (x: number, z: number, y: number) => number;
   stops: Stop[]; build(b: Build): void;
@@ -60,7 +60,7 @@ void main(){
   else if(L==11){ float q=abs(fract(vA.x/.42)-.5)*2.; c*=mix(1.02-.3*smoothstep(.75,.35,q),.88,smoothstep(.06,.25,px)); }
   else if(L==12){ c*=.85+.3*vn(vP*2.); vec2 q; float row=-1.; if(vP.y>40.){ row=0.; q=vec2(vA.x/130.,(vP.y-48.4)/2.6); } else if(vP.x>24.&&abs(vP.z)>11.){ q.y=(vP.y-27.7)/2.2; if(vP.z<0.){ row=1.; q.x=(vP.x-24.)/91.3; } else { row=2.; q.x=(115.3-vP.x)/91.3; } }
     float t=row<0.?0.:texture2D(uText,vec2(q.x,1.-(row+1.-clamp(q.y,.02,.98))/3.)).r; c=mix(c,vec3(.03,.03,.035),t); shine=.4*(1.-t); }
-  else if(L==14){ c*=.93+.1*vn(vP*1.5); c=mix(c,c*.3,texture2D(uText,vA).r); }
+  else if(L==14){ bool gilt=c.g>c.r*1.3; c*=.93+.1*vn(vP*1.5); c=mix(c,gilt?vec3(.8,.58,.16):c*.3,texture2D(uText,vA).r); }
   else if(L==16){ float k=texture2D(uText,vA).r; vec3 i=c.b>c.r*1.3?vec3(.78,.55,.12):vec3(.03,.026,.026); c=mix(c*(.9+.14*vn(vP*1.3))*(.97+.05*vn(vP*9.)),i,k*.94); }
   else if(L==18) c*=texture2D(uText,vA).rgb*(.9+.14*vn(vP*1.3));
   else if(L==17){ vec2 q=vA/.19,i=floor(q),f=fract(q)-.5; float a=atan(f.x,f.y),R=length(f),w=.15+.2*pow(abs(cos(a*2.5)),5.); c=mix(c*(.85+.25*vn(vP*1.6)),vec3(.78,.55,.12),smoothstep(w+px*4.,w-px*4.,R)*.95); }
@@ -175,7 +175,7 @@ function letters(lines: string[]): THREE.Texture {
 /** All inscriptions of a building on one sheet, each as sharp as its letters need. */
 function sheet(plates: NonNullable<Plan["plates"]>): [THREE.Texture, [number, number, number, number][]] {
   const W = 2048, at: [number, number, number][] = []; let y = 0;
-  for (const p of plates) { const k = Math.min(W / p.w, 26 / p.size); at.push([k, y, Math.ceil(p.h * k)]); y += Math.ceil(p.h * k) + 8; }
+  for (const p of plates) { const k = Math.min(W / p.w, (p.px ?? 26) / p.size); at.push([k, y, Math.ceil(p.h * k)]); y += Math.ceil(p.h * k) + 8; }
   const H = Math.min(4096, 2 ** Math.ceil(Math.log2(Math.max(64, y)))), c = document.createElement("canvas"), g = c.getContext("2d")!; c.width = W; c.height = H; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
   const rects = plates.map((p, i): [number, number, number, number] => {
     const [k, top, h] = at[i], cols = p.cols ?? 1, gap = p.size * 3 * k, w = (p.w * k - gap * (cols + 1)) / cols, line = p.size * 1.62 * k; g.font = `600 ${p.size * k * 1.42}px Georgia, 'Times New Roman', serif`;
