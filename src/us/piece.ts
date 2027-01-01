@@ -17,7 +17,7 @@ import { cliffs } from "./petra";
 import { HARBOUR } from "./harbour";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
-import { hallStops } from "./halls";
+import { hallStops, openings } from "./halls";
 import { frontFloors, frontStops } from "./fronts";
 import { oldFloors } from "./grounds";
 import { sculpt, shellStops } from "./sculpt";
@@ -299,6 +299,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
   const art = new Build();
   if (quay) quays(P, quay, soil, art, ox, oz, size, step, N, (x, z) => { const f = edgeAt(x, z), k = kerb[Math.max(0, Math.min(M, Math.round(z / fine))) * W + Math.max(0, Math.min(M, Math.round(x / fine)))]; return land(x, z) + (k && f > 0 && f < 12 ? KERB * Math.max(0, Math.min(1, (12 - f) / 5)) : 0); }, inSquare, country);
   for (let i = mine.length - 1; i >= 0; i--) if (quay && (mine[i].kind === "houseboat" || mine[i].area < 420 && !mine[i].part && quay.wet(mine[i].cx, mine[i].cz))) { const b = mine[i]; mine.splice(i, 1); if (b.area > 12) barge(art, b, quay.level(b.cx, b.cz)); }
+  openings(mine);
   const steps = climbs(mine), levels: Level[] = [];
   for (const b of mine) if (b.solid) {
     const r = tidy(b.ring), low = b.foot ?? (b.id === "front-humility" ? land(b.cx - 0.9, b.cz) : undefined) ?? b.base ?? land(b.cx, b.cz);
