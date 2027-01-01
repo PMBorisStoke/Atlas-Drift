@@ -30,6 +30,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-osaka", "OSAKA", 34.6873725, 135.5258555, 5.2, 38, 55, "", ["e4f6b4be", "31d2db80", "547919d7"]],
   ["front-kinkaku", "KINKAKU", 35.0395099, 135.728456, 2, 16, 13, "", ["ec507641", "0544aa2a", "f18895d2", "8dec5ed0", "5788b253", "5815bf01", "c436b143", "2507ee1b", "288b7915", "356449e4", "ee8ecc5d", "14f3d179", "9d5bb63d", "3b0683fd", "6170be14", "6ef27626", "629c9ece", "6bd36ce7", "ca9ca8b2", "51583d3f"]],
   ["front-prayer", "PRAYER", 39.8822505, 116.4066246, 0, 91, 38, "", ["6d85094e"]],
+  ["front-victoria", "VICTORIA", 51.5018402, -0.1405856, 236.7, 38, 25, "", ["1a82c1a4", "d80fda21", "808e7911", "510be795", "f4363488"]], ["front-buckrail", "RAILINGS", 51.5013683, -0.1417655, 236.7, 104, 5, ""],
   ["front-senso", "SENSO", 35.7147359, 139.7967498, 354.2, 48, 31, "", ["03cb55be"]],
   ["front-towerbridge", "TOWERBRIDGE", 51.5055157, -0.0753639, 292.7, 40, 65, "f8578f77", ["21e24213", "6f7179cf", "99db0342", "b53d3ff0"]],
   ["front-wh-south", "WH_SOUTH", 38.8975635, -77.0365485, 0, 18, 19, "8c6f7587", ["d4e60b61"]],

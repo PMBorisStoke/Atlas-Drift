@@ -25,6 +25,8 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   { lat: 55.948569, lon: -3.198505, turn: 0, own: true, ring: [-41.5, 45.4, -30, 43.4, -22, 33.4, -22, 21.4, -28, 11.4, -40, 0.4, -48, -4.6, -62, -17.1, -77, -28.6, -81, -23.6, -54, 2.4, -46, 7.4, -36, 15.4, -31, 27.4, -34, 37.4, -41.5, 39.4] },
   // Osaka Castle: the survey took the foot of its keep for a hill.
   { lat: 34.6873725, lon: 135.5258555, turn: 5.2, y: 31.5, ring: [-26, -28, 26, -28, 26, 27, -26, 27] },
+  // The forecourt of Buckingham Palace: red tarmac, not lawn.
+  { lat: 51.5013683, lon: -0.1417655, turn: 236.7, bare: true, rock: [150, 118, 108], ring: [-52, 44, 52, 44, 52, 0, -52, 0] },
   // The old causeway and car parks beside the Mount, still in the survey, were cleared away in 2015.
   { lat: 48.6335, lon: -1.5105, turn: 0, y: 4.6, ring: [-16, -105, 2, 0, 24, 75, 70, 180, 106, 310, 174, 310, 138, 180, 92, 75, 70, 0, 52, -105] },
   // The paved space before the Western Wall.
