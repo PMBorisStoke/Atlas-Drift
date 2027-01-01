@@ -1,5 +1,6 @@
 import { MORE, port } from "./fronts2";
 import { floorsOf, stopsOf, WHOLE } from "./fronts3";
+import { peterFront } from "./vatican";
 import { FRONTS } from "./frontlist";
 import type { House } from "./place";
 import type { Level } from "./terrace";
@@ -54,20 +55,6 @@ const NOTRE: Draw = (f) => {
   f.block(-21.7, 21.7, 36, 36.7, 0, 0.9, l); f.flat(-21.5, 21.5, 36.7, 42.2, 0.04, k); f.row(41, -21.3, 21.3, (u) => f.column(u, 0.45, 36.7, 41, 0.14, l, 6)); f.row(20, -20.2, 20.2, (u) => f.disc(u, 41.1, 0.35, 0.5, l, 8)); f.block(-21.7, 21.7, 41.3, 42.3, 0, 0.7, l); f.block(-22, 22, 42.3, 43, 0, 1.3, l); f.row(44, -21.6, 21.6, (u) => f.block(u - 0.12, u + 0.12, 43, 44.2, 0.9, 1.1, l)); f.block(-22, 22, 44.2, 44.5, 0.85, 1.15, l);
   for (const c of [-15.1, 16]) { for (const o of [-2.9, 2.9]) f.hole(c + o, 3.7, 46.5, 64.5, -3.2, [l, d, k], 1.4); for (const o of [-7, 0, 7]) f.block(c + o - 0.8, c + o + 0.8, 44, 66.5, -3.4, -2.4, l); f.block(c - 8, c + 8, 66.5, 67.5, -3.4, -2.2, l); f.row(17, c - 7.6, c + 7.6, (u) => f.block(u - 0.12, u + 0.12, 67.5, 69.6, -2.6, -2.4, l)); f.block(c - 8, c + 8, 69.6, 69.9, -2.7, -2.3, l); }
 };
-const PETER: Draw = (f) => {
-  const s = "dccfb4", l = "e8dcc4", d = "b3a387", k = "3b342c", m = "cdbb9c";
-  f.block(-28, 28, -1, 30, -3, -1.3, s); for (const q of [-1, 1]) f.block(Math.min(q * 28, q * 57), Math.max(q * 28, q * 57), -1, 45.5, -3, 0.25, s);
-  // Pilasters and half columns 27 m tall carry one great beam with the pope's name.
-  for (const u of [-55, -45.5, -33, -29.6, 29.6, 33, 45.5, 55]) { f.block(u - 1.5, u + 1.5, 0, 3, 0.2, 0.9, l); f.block(u - 1.3, u + 1.3, 3, 27.5, 0.2, 0.75, l); f.block(u - 1.6, u + 1.6, 27.5, 30, 0.2, 1, l); }
-  f.block(-57.3, 57.3, 30, 31.4, -1, 1.5, l); f.flat(-28, 28, 31.4, 33.8, 1.35, m); f.row(46, -26, 26, (u) => f.block(u - 0.28, u + 0.28, 32, 33.2, 1.35, 1.42, "6b5a42")); f.block(-57.3, 57.3, 31.4, 33.8, -1, 1.3, l); f.block(-57.6, 57.6, 33.8, 35, -1, 2.3, l);
-  f.tri([[-15.5, 35], [15.5, 35], [0, 41.6]], 2.1, m); for (const q of [-1, 1]) f.tri([[q * 16.3, 35], [q * 15.2, 35], [0, 41.4], [0, 42.4]], 2.3, l); f.disc(0, 37.4, 1.6, 2.2, l, 16);
-  // Doors and the loggias above them.
-  for (const [u, w, h] of [[0, 6.6, 12.8], [-8.6, 4, 10], [8.6, 4, 10], [-22, 5.4, 12.8], [22, 5.4, 12.8]]) { f.flat(u - w / 2 - 0.6, u + w / 2 + 0.6, 0, h + 0.7, -1.25, l); f.flat(u - w / 2, u + w / 2, 0, h, -1.2, k); f.block(u - w / 2 - 0.9, u + w / 2 + 0.9, 14.6, 15.2, -1.3, 0, l); f.flat(u - w / 2 - 0.4, u + w / 2 + 0.4, 15.2, 24.6, -1.25, l); f.flat(u - w / 2 + 0.3, u + w / 2 - 0.3, 15.8, 22, -1.2, k, w / 2 - 0.4); f.tri([[u - w / 2 - 0.9, 25], [u + w / 2 + 0.9, 25], [u, 27.2]], -1.1, l); }
-  for (const u of [-39.2, 39.2]) { f.flat(u - 2.4, u + 2.4, 3, 12, 0.3, d); f.flat(u - 2.6, u + 2.6, 15.4, 24, 0.3, l); f.flat(u - 2, u + 2, 15.8, 22, 0.35, k, 1.9); } for (const u of [-50.3, 50.3]) { f.hole(u, 7, 0, 14, 0.3, [l, d, k]); f.flat(u - 2.3, u + 2.3, 16, 23, 0.3, k); }
-  // The attic, a balustrade, and thirteen statues: Christ among John the Baptist and the apostles.
-  f.block(-57, 57, 35, 44, -1, 0.4, s); for (const u of [-50, -39, -31, -22.5, 22.5, 31, 39, 50]) { f.flat(u - 1.9, u + 1.9, 36.6, 41.4, 0.5, l); f.flat(u - 1.3, u + 1.3, 37.2, 40.8, 0.55, k); } f.block(-57.5, 57.5, 44, 45, -1, 1.2, l); f.block(-57.2, 57.2, 45, 46.4, 0, 0.6, l);
-  f.row(13, -46, 46, (u, i) => f.statue(u, 46.4, 0.3, i === 6 ? 6.4 : 5.7, l)); for (const u of [-51.5, 51.5]) { f.block(u - 3.2, u + 3.2, 45, 52, -0.4, 0.8, l); f.disc(u, 48.6, 2.4, 0.9, "efe8d6", 24); f.disc(u, 48.6, 0.35, 0.95, k, 8); }
-};
 const iwan = (f: Front, u: number, w: number, y0: number, y1: number, c: string, out: number) => { f.flat(u - w / 2 - 0.7, u + w / 2 + 0.7, y0, y1 + 1.3, out, "b9b4aa"); f.flat(u - w / 2 - 0.45, u + w / 2 + 0.45, y0, y1 + 1, out + 0.03, "f4f1ea"); f.hole(u, w, y0, y1, out + 0.06, ["d9d4ca", "a9a49b", c], 1.15, 0.07); };
 const TAJ_FACE: Draw = (f) => {
   f.block(-10.4, 10.4, 0, 33, -2, 1.1, "f4f1ea"); f.flat(-9.4, 9.4, 1, 32, 1.13, "8f8c86"); f.flat(-8.7, 8.7, 1, 31.3, 1.16, "f4f1ea"); iwan(f, 0, 13.4, 0.5, 25.4, "8a857d", 1.2); f.flat(-2.6, 2.6, 0.5, 8.4, 1.5, "f0ece4", 2.6); f.flat(-1.7, 1.7, 0.5, 7, 1.55, "4b4640", 1.7); f.flat(-2, 2, 13, 19, 1.5, "5d574f", 2);
@@ -113,7 +100,7 @@ const ANNE: Draw = (q) => {
   // Warehouse doors to the left as one faces the house, then the offices and the stairs.
   for (const [a, b] of [[-2.7, -1.6], [-1.55, -0.45], [0, 0.95], [1.5, 2.45]]) { f.flat(a, b, 0.18, 2.5, 0.31, "2f3b35"); for (const [y0, y1] of [[0.35, 1.2], [1.35, 2.35]]) f.flat(a + 0.12, b - 0.12, y0, y1, 0.325, y0 > 1 && a > -1 ? g : "26312c"); f.flat(a + 0.04, b - 0.04, 2.62, 3.2, 0.32, g); for (const t of [0.33, 0.66]) f.flat(a + (b - a) * t - 0.015, a + (b - a) * t + 0.015, 2.62, 3.2, 0.33, c); }
 };
-const FORMS: Record<string, Draw> = { ANNE, HUMILITY, NOTRE, PETER, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
+const FORMS: Record<string, Draw> = { ANNE, HUMILITY, NOTRE, PETER: peterFront, TAJ_FACE, TAJ_CORNER, TAJ_DOME, FIORE, PANTHEON_DOOR };
 
 export function front(m: Sink, b: House, low: number): void { const w = FRONTS.find((f) => f[0] === b.id), k = w?.[1] ?? "CHRIST"; (FORMS[k] ?? MORE[k] ?? WHOLE[k] ?? port(k))(new Front(m, b.cx, low, b.cz, w?.[4] ?? Number(b.tags.turn))); }
 /** Walls of such a monument that stop a walker, as the square keeps them: two ends, half the thickness, top. */

@@ -593,6 +593,11 @@ const TINT = 128;
 /** Walls to sit on, which the map gives no height for: the rim of the Trevi Fountain and the terrace of San Nicolás in Granada. */
 const LOW: Record<string, number> = { "13562e61": 0.55, "375e0005": 0.5 };
 const KNOWN: Record<string, Tags> = {
+  // St Peter's: walls and attic reach 45 m, and the nave's roof hides behind the front.
+  "da91a21b-adba-357b-8471-a4833ab939fd": { height: 45, facade_color: "#ddd0b4", roof_color: "#a9967c" }, "0ad0177c-991a-301e-8e43-1d8b0cefe58e": { min_height: 45, height: 49.5, roof_height: 4, roof_color: "#a98468", facade_color: "#ddd0b4" },
+  "87f13649-6ff8-3287-8846-966f838d14f8": { min_height: 45, height: 67, roof_height: 9, facade_color: "#ddd0b4", roof_color: "#a3acac" }, "628ec748-c245-3c4c-8080-fc30d632de6e": { min_height: 45, height: 67, roof_height: 9, facade_color: "#ddd0b4", roof_color: "#a3acac" },
+  "702a83e0-6f74-30d5-80c2-6dcf81502cbe": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, "4a39d628-cbde-3956-9c06-a49aea61d502": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, "7f051142-10c8-3267-a104-1730bf60f41c": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, "f4a1249d-2b3e-3480-8e2b-8f38bb761c51": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, 
+  "0c7976be-4075-36a6-9dad-14b313afabe5": { min_height: 45, height: 51 }, "70550dbd-b122-3252-a753-2d3aa7a0a5d7": { min_height: 45, height: 51 }, "31ee0cd2-1242-38ad-8eed-0813af5a62cc": { min_height: 45, height: 48 }, "ba3b7975-72eb-3f25-ae4b-715a33e657ba": { min_height: 45, height: 48 },
   // The cloister of Saint Catherine's beside the Church of the Nativity: a low walk around a court.
   "ed1aba2a-d6a1-434f-a3cb-9ec18c51dd08": { height: 5, facade_color: "#cbbd9d", facade_material: "stone" }, "054d7dab-e2fb-43e6-ab01-f15549287c2a": { height: 6, facade_color: "#cbbd9d", facade_material: "stone" },
   // The Dormition Abbey on Mount Zion: a round church under a steep lead roof, and its bell tower. Heights set by eye.

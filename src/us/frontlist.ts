@@ -3,7 +3,9 @@ const T = 27.17501, U = 78.04215, taj = (e: number, n: number): [number, number]
 /** id, form, place, turn in degrees, width, height, and the building on the map it belongs to. */
 export const FRONTS: [string, string, number, number, number, number, number, string, string[]?][] = [
   ["front-notre", "NOTRE", 48.853264, 2.349093, 115.8, 43.4, 69, "417173a5-339e-4475-8b61-a3728947d338"],
-  ["front-peter", "PETER", 41.902182, 12.455026, 269.5, 114.7, 46, "4aa92bd2-86fe-4228-bdd4-56bb66efa205", ["305ec6c9", "8d8f9ec5", "ac1d9951"]],
+  ["front-peter", "PETER", 41.902182, 12.455026, 269.5, 114.7, 46, "4aa92bd2-86fe-4228-bdd4-56bb66efa205", ["305ec6c9", "8d8f9ec5", "ac1d9951", "c5586b61", "a53a3c0c", "f398a152", "f93fcd45", "2ad934fd", "1b1b834b", "5f6ea584", "c6fefb78", "a2d14dd0", "f6e463c0", "a70a7726", "a5327c9b", "b7de78bc", "f6504b58", "212d98fa", "31a230dc"]],
+  ["front-peter-dome", "CUPOLA", 41.902156, 12.453373, 0, 58, 137, "4aa92bd2-86fe-4228-bdd4-56bb66efa205", ["d3780216", "7ec22aab", "a26b1dc5"]],
+  ["front-bernini-s", "BERNINI_S", 41.901929, 12.457278, 0, 176, 23, "", ["f1cb69ce"]], ["front-bernini-n", "BERNINI_N", 41.902522, 12.457258, 180, 176, 23, "", ["e1dc8d0a"]], ["front-piazza", "PIAZZA", 41.902239, 12.45726, 0, 124, 41, "", ["59e92d30", "4138d0be"]],
   ["front-taj-s", "TAJ_FACE", ...taj(-5.7, -26.9), 0, 42, 33, TAJ_ID], ["front-taj-n", "TAJ_FACE", ...taj(-6.1, 29.7), 180, 42, 33, TAJ_ID], ["front-taj-e", "TAJ_FACE", ...taj(21.9, 1.5), 270, 42, 33, TAJ_ID], ["front-taj-w", "TAJ_FACE", ...taj(-34.2, 1.4), 90, 42, 33, TAJ_ID],
   ["front-taj-se", "TAJ_CORNER", ...taj(18.9, -23.3), 315, 9, 30, TAJ_ID], ["front-taj-sw", "TAJ_CORNER", ...taj(-30.5, -23), 45, 9, 30, TAJ_ID], ["front-taj-nw", "TAJ_CORNER", ...taj(-30.8, 25.7), 135, 9, 30, TAJ_ID], ["front-taj-ne", "TAJ_CORNER", ...taj(18.3, 26.4), 225, 9, 30, TAJ_ID],
   ["front-taj-dome", "TAJ_DOME", ...taj(-7, 3), 0, 30, 73, TAJ_ID, ["82463d8b", "61b48c17"]],
