@@ -27,6 +27,8 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   { lat: 34.6873725, lon: 135.5258555, turn: 5.2, y: 31.5, ring: [-26, -28, 26, -28, 26, 27, -26, 27] },
   // The forecourt of Buckingham Palace: red tarmac, not lawn.
   { lat: 51.5013683, lon: -0.1417655, turn: 236.7, bare: true, rock: [150, 118, 108], ring: [-52, 44, 52, 44, 52, 0, -52, 0] },
+  // The Capitol stands level with the plaza to its east; a terrace carries it out over the hillside to the west.
+  { lat: 38.889805, lon: -77.009065, turn: 0, y: 26.3, ring: [-62, 124, 66, 124, 66, -124, -62, -124] },
   // Persepolis: the survey blurs the edge of its terrace into a slope. The terrace, the platform of the Apadana and the palaces south of it, and the plain at its foot.
   { lat: 29.9355, lon: 52.89, turn: 71, y: 1624, bare: true, rock: [178, 164, 140], ring: [-190, 97, -120, 97, -120, 82, -61, 82, -61, 97, -26, 97, -26, 112, 73, 112, 73, 96, 234, 96, 234, -60, 234, -150, 60, -140, -60, -130, -190, -60] },
   { lat: 29.9355, lon: 52.89, turn: 71, y: 1626.6, bare: true, rock: [178, 164, 140], ring: [-23, 112, 73, 112, 73, 96, 206, 96, 206, 8, 78, 8, 76, 5, -23, 5] },

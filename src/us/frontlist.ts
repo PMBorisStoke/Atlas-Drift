@@ -41,6 +41,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-towerbridge", "TOWERBRIDGE", 51.5055157, -0.0753639, 292.7, 40, 65, "f8578f77", ["21e24213", "6f7179cf", "99db0342", "b53d3ff0"]],
   ["front-wh-south", "WH_SOUTH", 38.8975635, -77.0365485, 0, 18, 19, "8c6f7587", ["d4e60b61"]],
   ["front-wh-north", "WH_NORTH", 38.8977988, -77.0365519, 180, 18, 19, "8c6f7587", ["ea72efba", "1b26013c", "cbad4a4a"]],
+  ["front-capitol-east", "CAPITOL", 38.889805, -77.009065, -90, 268, 26, "", ["bd215bc0", "cd56d2bf", "eeccd18a", "42514ad2"]],
   ["front-capitol", "CAPITOL_DOME", 38.8898057, -77.0090727, 90, 42, 88, "efd6d69b", ["1d599231", "29bc59ee", "48c03955", "56cab2eb", "4774a313", "8f721bb6", "e778f422", "79ac56f3"]],
   ["front-colosseum", "COLOSSEUM", 41.8902, 12.4923213, 0, 189, 48.5, "", ["3828708b", "4730d633", "8651c2e0", "10381af1", "83b1f612", "8709486f", "c0cb7c32", "7d994b55"]],
   ["front-karnak", "KARNAK", 25.7191108, 32.6567366, 118, 113, 30, "", ["dfdcbc06", "37bfa0cf", "55f6cdb3"]],
