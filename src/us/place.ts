@@ -367,6 +367,14 @@ async function make(x: number, y: number): Promise<Place> {
     houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: english(t), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, yards: yards.length ? yards : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
   }
 
+  // A tower mapped twice, as a part of its church and again as a plain building on the same spot: the part is the better drawing.
+  const mid = (r: ArrayLike<number>): [number, number] => { let x = 0, z = 0; for (let i = 0; i < r.length; i += 2) { x += r[i]; z += r[i + 1]; } return [(x * 2) / r.length, (z * 2) / r.length]; };
+  for (let k = houses.length - 1; k >= 0; k--) {
+    const b = houses[k]; if (b.part || b.own || b.h < 20 || b.tags.form || b.tags.has_parts) continue;
+    const [x, z] = mid(b.ring), twin = houses.find((p) => { if (!p.part || Math.abs(p.h - b.h) > b.h * 0.05 || p.area > b.area * 2 || p.area < b.area * 0.5) return false; const [u, v] = mid(p.ring); return Math.hypot(u - x, v - z) < 3; });
+    if (twin && houses.some((p) => p.part && p.own === twin.own && p.min < 2 && within(p.ring, x, z))) houses.splice(k, 1);
+  }
+
   if (ways) stand(houses, ways);
   ground(houses);
   // Mapped heights of houses run metres low in some towns and not in others; their order is right even so.
