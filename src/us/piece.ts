@@ -136,6 +136,17 @@ export async function piece(px: number, py: number): Promise<Piece> {
     const k = roads[who[q]]?.rank >= 2 ? 11 : 5, d = Math.max(0, k - Math.abs(F[q] - F2[q]));
     F[q] -= (d * d) / (4 * k);
   }
+  // The crossing at Shibuya is one open roadway from kerb to kerb, not five streets with islands between them.
+  const k14s = 2 ** 14, sx = (((139.7005 + 180) / 360) * k14s - P.x) * P.size - ox, sz = ((0.5 - Math.asinh(Math.tan((35.6595 * Math.PI) / 180)) / (2 * Math.PI)) * k14s - P.y) * P.size - oz;
+  if (Math.hypot(sx, sz) < 1200) {
+    const ring = [[-25, -12], [-29, 7], [-18, 16], [9, 22], [22, 26], [26, -4], [22, -13], [5, -19]].map(([x, z]) => [x + sx, z + sz]), n = ring.length, street = roads.reduce((b, r, i) => (r.rank > (roads[b]?.rank ?? -1) ? i : b), 0);
+    for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+      const x = i * fine, z = j * fine; if (Math.hypot(x - sx, z - sz) > 60) continue;
+      let d = 1e9, inn = false;
+      for (let e = 0, f = n - 1; e < n; f = e++) { const [ax, az] = ring[f], [bx, bz] = ring[e], t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2))); d = Math.min(d, Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az))); if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) inn = !inn; }
+      const q = j * W + i, v = (inn ? -d : d) - 2; if (v < F[q]) { F[q] = v; if (who[q] < 0) who[q] = street; }
+    }
+  }
   const kerb = new Uint8Array(W * W);
   // How strongly a corner belongs to a street with kerbs, and where its sidewalk starts.
   const kinds = (x: number, z: number) => { const i = Math.floor(((x + ox) / P.size) * PX), j = Math.floor(((z + oz) / P.size) * PX); return i < 0 || j < 0 || i >= PX || j >= PX ? GREEN : P.cover[j * PX + i]; };
@@ -242,7 +253,9 @@ export async function piece(px: number, py: number): Promise<Piece> {
   };
   const paint = new Build(), edgeAt = (x: number, z: number) => bilinear(F, W, x / fine, z / fine);
   const inSquare = (x: number, z: number) => x >= 0 && z >= 0 && x < size && z < size;
-  mark(roads, P.spots.map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), paint, land, inSquare, { signals, stops, signs, lamps }, edgeAt, country, drape);
+  // The great crossing of Shibuya: the ways around it are its crossings too, and broad.
+  const scramble = country === "JP" && Math.hypot(P.lat - 35.6595, P.lon - 139.7005) < 0.02;
+  mark(roads, P.spots.map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), paint, land, inSquare, { signals, stops, signs, lamps }, edgeAt, country, drape, paths.filter((r) => r.sub === "crosswalk" || scramble && r.kind === "footway" && !r.sub).map((r) => r.line), scramble ? 2.6 : 1.6);
   // In sand and on bare tawny earth a path is the same stuff trodden hard, and a paved one is dusted with it.
   const worn = (x: number, z: number, paved: boolean): [number, number, number, number] | null => {
     const cell = (v: number) => Math.max(0, Math.min(127, Math.floor((v / P.size) * 128))), i = cell(z + oz) * 128 + cell(x + ox), c = [0, 1, 2].map((k) => (P.tint[i * 3 + k] / 255) ** 2.2), sand = (P.sand?.[i] ?? 0) / 255;
@@ -460,7 +473,7 @@ function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: n
 }
 
 /** Lane lines, stop lines and crosswalks; signals, stop signs and street names at the corners. */
-function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, out: Pick<Piece, "signals" | "stops" | "signs" | "lamps">, edge: (x: number, z: number) => number, country: string, drape: (m: Build, shape: [number, number][], up: number, dye: (x: number, z: number) => [number, number, number, number]) => void): void {
+function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, out: Pick<Piece, "signals" | "stops" | "signs" | "lamps">, edge: (x: number, z: number) => number, country: string, drape: (m: Build, shape: [number, number][], up: number, dye: (x: number, z: number) => [number, number, number, number]) => void, ways: Float64Array[] = [], broad = 1.6): void {
   const us = country === "US" || country === "CA", H = keepsLeft(country) ? -1 : 1, mid = yellow(country) ? YELLOW : WHITE;
   const strip = (x0: number, z0: number, x1: number, z1: number, half: number, col: number) => {
     const l = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (-(z1 - z0) / l) * half, nz = ((x1 - x0) / l) * half;
@@ -525,8 +538,19 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
     }
   }
   // Mapped crosswalks, ladder style, across the street they lie on.
+  // Where the map draws the way people cross, at whatever slant, the bars follow it from kerb to kerb.
+  const drawn: number[] = [];
+  for (const w of ways) {
+    const p = along(w, 0.9), n = p.length; let run: number[] = [];
+    for (let i = 0; i <= n; i++) {
+      if (i < n && edge(p[i][0], p[i][1]) < -0.35) { run.push(i); continue; }
+      if (run.length > 3) { const [x, z] = p[run[run.length >> 1]]; if (signalAt(x, z, 42)) for (const k of run) { const [a, b, dx, dz] = p[k]; drawn.push(a, b); if (mine(a, b)) strip(a + dz * broad, b - dx * broad, a - dz * broad, b + dx * broad, 0.23, WHITE); } }
+      run = [];
+    }
+  }
   for (const c of walks) {
     if (!mine(c.x, c.z)) continue;
+    let near = false; for (let i = 0; i < drawn.length && !near; i += 2) near = Math.hypot(drawn[i] - c.x, drawn[i + 1] - c.z) < 5; if (near) continue;
     let best: Road | null = null, dir = [1, 0], d = 4;
     for (const [r, i] of grid.get(key(c.x, c.z)) ?? []) { const t = toSegment(c.x, c.z, r.line, i); if (t < d && r.rank > 0) { d = t; best = r; const l = Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]) || 1; dir = [(r.line[i] - r.line[i - 2]) / l, (r.line[i + 1] - r.line[i - 1]) / l]; } }
     if (!best || !signalAt(c.x, c.z, 40) && best.rank < 3) continue;
