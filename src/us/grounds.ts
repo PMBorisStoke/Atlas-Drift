@@ -1,7 +1,7 @@
 import { LUXOR } from "./luxor";
 
 /** Levelled floors of ruins: a middle, a frame turned as the monument is (u right, w toward the visitor), corners in metres, the height above the sea, and whether the ground is bare earth. */
-export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only the soil is known */ y?: number; bare?: boolean; /** walls the map has here are drawn with the building itself */ own?: boolean; ring: number[] }[] = [
+export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only the soil is known */ y?: number; bare?: boolean; /** walls the map has here are drawn with the building itself */ own?: boolean; /** trees seen from the air here are only shadows of the building */ clear?: boolean; ring: number[] }[] = [
   // The hollow the quarrymen left around the Great Sphinx, and the ground of the two temples before it (east, south).
   { lat: 29.97526, lon: 31.13758, turn: 0, y: 20.6, ring: [-43, 15, -20, 21, 43, 25, 43, -26, -20, -27, -43, -18] }, { lat: 29.97526, lon: 31.13758, turn: 0, y: 19.2, ring: [43.5, 86, 94, 86, 94, -23, 43.5, -23] },
   LUXOR,
@@ -13,17 +13,20 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   // The abbey on Mont-Saint-Michel: the level before its west door and under the nave, and the ground its buildings cover.
   { lat: 48.6360316, lon: -1.5114798, turn: -18.5, y: 80, ring: [14, 9, -28.1, 9, -45.6, 9, -45.1, 14.4, -39.1, 21.4, -42.5, 27, -62, 16, -68, 14, -67, 9.2, -65, 5.4, -65, -3.7, -55.9, -8, -55, -17.4, -51, -19, -47, -21, -30, -19, -28.2, -10, 14, -10] },
   { lat: 48.6360316, lon: -1.5114798, turn: -18.5, own: true, ring: [-72, 17, -42.6, 31.5, -15.5, 35.3, 16.2, 38.5, 34.2, 31.9, 33.6, 11.7, 45.6, -11.7, 54.2, -34.2, 12.1, -44, -23.6, -50.7, -34.7, -23.8, -61.9, -24.5, -70, -4] },
+  // The Sagrada Família: the survey saw its towers as a hill.
+  { lat: 41.403589, lon: 2.174347, turn: 225, y: 33.4, ring: [-56, 41, 52, 41, 54, -22, 53, -43, 24, -51, -24, -51, -56, -42] },
+  { lat: 41.403589, lon: 2.174347, turn: 225, clear: true, ring: [-57, 53, 54, 53, 54, -58, -57, -58] },
   // The old causeway and car parks beside the Mount, still in the survey, were cleared away in 2015.
   { lat: 48.6335, lon: -1.5105, turn: 0, y: 4.6, ring: [-16, -105, 2, 0, 24, 75, 70, 180, 106, 310, 174, 310, 138, 180, 92, 75, 70, 0, 52, -105] },
   // The paved space before the Western Wall.
   { lat: 31.776684, lon: 35.23442, turn: 80.3, y: 729.2, ring: [-38, -14, 34, -14, 34, 29, -38, 29] }, { lat: 31.776684, lon: 35.23442, turn: 80.3, own: true, ring: [-31, -3, 30, -3, 30, 17, -31, 17] },
 ];
 /** Their corners in metres from the north-west corner of a map square. */
-export function oldFloors(x: number, y: number, size: number): { y?: number; bare?: boolean; own?: boolean; ring: number[] }[] {
-  const k = 2 ** 14, out: { y?: number; bare?: boolean; own?: boolean; ring: number[] }[] = [];
+export function oldFloors(x: number, y: number, size: number): { y?: number; bare?: boolean; own?: boolean; clear?: boolean; ring: number[] }[] {
+  const k = 2 ** 14, out: { y?: number; bare?: boolean; own?: boolean; clear?: boolean; ring: number[] }[] = [];
   for (const g of GROUNDS) {
     const x0 = (((g.lon + 180) / 360) * k - x) * size, z0 = ((0.5 - Math.asinh(Math.tan((g.lat * Math.PI) / 180)) / (2 * Math.PI)) * k - y) * size; if (Math.abs(x0 - size / 2) > size || Math.abs(z0 - size / 2) > size) continue;
-    const a = (g.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); out.push({ y: g.y, bare: g.bare, own: g.own, ring: g.ring.map((v, q) => (q % 2 ? z0 + g.ring[q - 1] * s + v * c : x0 + v * c - g.ring[q + 1] * s)) });
+    const a = (g.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); out.push({ y: g.y, bare: g.bare, own: g.own, clear: g.clear, ring: g.ring.map((v, q) => (q % 2 ? z0 + g.ring[q - 1] * s + v * c : x0 + v * c - g.ring[q + 1] * s)) });
   }
   return out;
 }

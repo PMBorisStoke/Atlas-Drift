@@ -865,11 +865,12 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
     const w = n + 1, sum = new Int32Array(w * w), used = new Uint8Array(n * n), T = (i: number, j: number) => P.tree![(j0 + j) * PX + i0 + i];
     const hit = new Uint8Array(n * n);
     for (const b of houses) { let x0 = 1e9, x1 = 0, z0 = 1e9, z1 = 0; for (let i = 0; i < b.ring.length; i += 2) { x0 = Math.min(x0, b.ring[i]); x1 = Math.max(x1, b.ring[i]); z0 = Math.min(z0, b.ring[i + 1]); z1 = Math.max(z1, b.ring[i + 1]); } for (let j = Math.max(0, Math.floor(z0 * s)); j <= Math.min(n - 1, z1 * s); j++) for (let i = Math.max(0, Math.floor(x0 * s)); i <= Math.min(n - 1, x1 * s); i++) if (within(b.ring, (i + 0.5) / s, (j + 0.5) / s)) hit[j * n + i] = 1; }
+    for (const g of oldFloors(P.x, P.y, P.size)) if (g.clear) { const r = g.ring.map((v, q) => v - (q % 2 ? oz : ox)); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (within(r, (i + 0.5) / s, (j + 0.5) / s)) hit[j * n + i] = 1; }
     for (let j = 0; j < n; j++) for (let i = 0, r = 0; i < n; i++) { r += T(i, j) && !hit[j * n + i] ? 1 : 0; sum[(j + 1) * w + i + 1] = sum[j * w + i + 1] + r; }
     const share = (i: number, j: number, r: number) => { const a = Math.max(0, i - r), b = Math.min(n, i + r + 1), c = Math.max(0, j - r), d = Math.min(n, j + r + 1); return (sum[d * w + b] - sum[c * w + b] - sum[d * w + a] + sum[c * w + a]) / ((b - a) * (d - c)); };
     const woods = share(n >> 1, n >> 1, n >> 1) > 0.45;
     for (const r of woods ? [5, 4, 3, 2] : [6, 5, 4, 3, 2, 1]) for (let j = r; j < n - r; j += 1) for (let i = r + (j % 2); i < n - r; i += 2) {
-      if (used[j * n + i] || !T(i, j) || share(i, j, r) < (r === 1 ? 1 : 0.86)) continue;
+      if (used[j * n + i] || hit[j * n + i] || !T(i, j) || share(i, j, r) < (r === 1 ? 1 : 0.86)) continue;
       const q = Math.round(r * (woods ? 1.7 : 1.45));
       let clash = false;
       for (const [a, b] of [[q, 0], [-q, 0], [0, q], [0, -q]]) { const u = i + a, v = j + b; if (u >= 0 && v >= 0 && u < n && v < n && used[v * n + u] === 1 && rnd(i, j) < 0.7) { clash = true; break; } }

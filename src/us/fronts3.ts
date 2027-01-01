@@ -10,6 +10,7 @@ import { papyrus as reed, wall } from "./nile";
 import { PILLARS, valley } from "./hewn";
 import { sphinx, SPHINX_STOPS } from "./sphinx";
 import { spasskaya, SPAS_STOPS } from "./spasskaya";
+import { familia, FAMILIA_STOPS } from "./familia";
 import { basil, BASIL_STOPS } from "./basil";
 import { kotel } from "./kotel";
 import { michel, MICHEL_FLOORS, MICHEL_STOPS } from "./michel";
@@ -243,10 +244,10 @@ const BIGBEN: Draw = (f) => {
   }
   f.body(0, 0, [[0.14, 92.6], [0.45, 93.2], [0.12, 93.8], [0.1, 95.2], [0.35, 95.5], [0, 96.3]], gold, 8);
 };
-export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, MICHEL: michel, KOTEL: kotel, BASIL: basil, SPAS: spasskaya, LUXOR: luxor, EDFU: edfu, PHILAE: philae, SIMBEL: ramesses, NEFERTARI: nefertari, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
+export const WHOLE: Record<string, Draw> = { COLOSSEUM, KARNAK, ISAAC, LOC, LINCOLN, BIGBEN, MICHEL: michel, KOTEL: kotel, BASIL: basil, FAMILIA: familia, SPAS: spasskaya, LUXOR: luxor, EDFU: edfu, PHILAE: philae, SIMBEL: ramesses, NEFERTARI: nefertari, SPHINX: (f) => { sphinx(f); const o = f.at(-2.3, 0, 0); valley(f.sink, o[0], f.foot - 1.4, o[2]); } };
 const round = (u: number, w: number, r: number, top: number): Stop[] => Array.from({ length: 12 }, (_, i): Stop => { const a = (i / 12) * Math.PI * 2, b = ((i + 1) / 12) * Math.PI * 2; return [u + Math.cos(a) * r, w + Math.sin(a) * r, u + Math.cos(b) * r, w + Math.sin(b) * r, 0.05, top]; });
 const post = (u: number, w: number, r: number, top: number): Stop => [u, w, u + 0.05, w, r, top];
-const STOPS: Record<string, () => Stop[]> = { MICHEL: MICHEL_STOPS, BASIL: BASIL_STOPS, SPAS: SPAS_STOPS, KOTEL: () => [[-29.9, 0, 29.9, 0, 0.42, 19]], COLOSSEUM: colosseumStops, KARNAK: karnakStops,
+const STOPS: Record<string, () => Stop[]> = { MICHEL: MICHEL_STOPS, BASIL: BASIL_STOPS, FAMILIA: FAMILIA_STOPS, SPAS: SPAS_STOPS, KOTEL: () => [[-29.9, 0, 29.9, 0, 0.42, 19]], COLOSSEUM: colosseumStops, KARNAK: karnakStops,
   ISAAC: () => [...box(-32, 32, -25, 25, 30), ...box(-45.6, 45.6, -16.8, 16.8, 26), ...box(-18.4, 18.4, -31, 31, 25), ...[-1, 1].flatMap((e) => [...span(8, 17.6).map((u) => post(u, e * 39.2, 1, 19)), ...span(8, 16.4).map((u) => post(e * 45.6, u, 1, 19))])],
   LINCOLN: () => [...span(12, 27.7).flatMap((u) => [post(u, 16.85, 0.95, 20), post(u, -16.85, 0.95, 20)]), ...span(8, 16.85).slice(1, -1).flatMap((w) => [post(27.7, w, 0.95, 20), post(-27.7, w, 0.95, 20)]), ...box(-20.5, 20.5, -12.1, 12.1, 20),
     ...[-1, 1].flatMap((e): Stop[] => [[e * 17.5, 20.6, e * 17.5, 30.6, 0.05, 5.6], [e * 20.2, 28.5, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 20.2, 30.6, 0.05, 5.6], [e * 17.5, 30.6, e * 17.5, 38.3, 0.05, 1.95], [e * 20.2, 30.6, e * 20.2, 38.3, 0.05, 1.95], [e * 17.5, 38.3, e * 20.2, 38.3, 0.05, 1.95], [e * 20.2, 28.6, e * 39.3, 28.6, 0.05, 4], [e * 39.3, 28.6, e * 39.3, -28.6, 0.05, 4], [e * 20.2, 20.4, e * 31.2, 20.4, 0.05, 6.4], [e * 31.2, 20.4, e * 31.2, -20.4, 0.05, 6.4], [e * 20.2, 20.4, e * 20.2, 28.6, 0.05, 5.6]]), [-39.3, -28.6, 39.3, -28.6, 0.05, 4], [-31.2, -20.4, 31.2, -20.4, 0.05, 6.4]],
