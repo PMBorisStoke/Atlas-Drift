@@ -311,6 +311,11 @@ async function make(x: number, y: number): Promise<Place> {
     const piece = q.tags.has_parts === undefined, home = piece ? wholes.get(String(q.tags.building_id)) : undefined;
     if (Math.abs(area) < (piece ? 0.6 : country === "IT" ? 9 : 16)) continue;
     cx /= 3 * area; cz /= 3 * area;
+    // The Kremlin: dark red brick, and walls without windows that end in swallow-tailed merlons.
+    if (country === "RU" && String(q.tags.facade_color).toUpperCase() === "#EC8859" || country === "RU" && String(q.tags.facade_color).toUpperCase() === "#BA5744") { const red = String(q.tags.facade_color).toUpperCase() === String(q.tags.roof_color).toUpperCase(); Object.assign(q.tags, { facade_color: "#944837", facade_material: "brick", statue: true, ...(red || /EC8859/i.test(String(q.tags.roof_color)) ? { roof_color: "#854336" } : {}), ...(q.tags.roof_shape === "flat" && Number(q.tags.height) < 13 ? { battlements: 2 } : {}) }); }
+    if (country === "RU" && q.tags.roof_shape === "skillion" && String(q.tags.facade_color).toUpperCase() === "#AFAC9D") q.tags.statue = true; // the stands on Red Square
+    // Saint Basil's: its towers are drawn by hand in `basil.ts`; the galleries and porches below keep their mapped shapes, in brick and white under green roofs.
+    if (String(q.tags.building_id).startsWith("6c4452d6")) { const top = Number(q.tags.height) || 0; if (top > 14.6 || Number(q.tags.min_height) >= 12) continue; Object.assign(q.tags, { facade_color: top < 5 ? "#ece4d4" : "#a5452f", roof_color: "#3f7f55", facade_material: "brick" }); }
     if (piece && SHELLS[String(q.tags.building_id)] || instead.has(String(q.tags.id)) || instead.has(String(q.tags.id).slice(0, 8)) || instead.has(String(q.tags.building_id)) || instead.has(String(q.tags.building_id).slice(0, 8))) continue;
     dress(q.tags);
     if (abroad && !revive(q.tags, Math.abs(area) / 2, ring, geo(cx, cz), piece)) continue;
@@ -420,6 +425,7 @@ async function make(x: number, y: number): Promise<Place> {
   for (const q of layer(base, "infrastructure")) if (q.type === 1 && /^(minaret|bell_tower)$/.test(String(q.tags.class))) {
     const p = deep(q.parts[0]); if (p[0] < 0 || p[1] < 0 || p[0] >= size || p[1] >= size) continue;
     if (houses.some((b) => b.part && b.area < 90 && Math.hypot(b.cx - p[0], b.cz - p[1]) < 8)) continue;
+    const [pa, po] = geo(p[0], p[1]); if (Math.hypot(pa - 55.75245, (po - 37.6235) * 0.563) < 0.0002) continue; // drawn by hand with Saint Basil's
     const h = Number(q.tags.height) || 27, disc = (r: number, n: number) => Float64Array.from({ length: n * 2 }, (_, i) => (i % 2 ? p[1] + Math.sin(((i >> 1) / n) * Math.PI * 2 + 0.4) * r : p[0] + Math.cos(((i >> 1) / n) * Math.PI * 2 + 0.4) * r));
     const stack: [number, number, number, number, Tags][] = q.tags.class === "minaret" ? [[2, 4, 0, h * 0.62, {}], [2.6, 8, h * 0.62, h * 0.66, {}], [1.3, 8, h * 0.66, h, { roof_shape: "dome" }]] : [[2.6, 4, 0, h, { roof_shape: "pyramidal", roof_height: 3 }]];
     stack.forEach(([r, n, min, top, tags], i) => houses.push({ id: `tower${p[0] | 0},${p[1] | 0},${i}`, ring: disc(r, n), h: top, floors: 0, kind: "tower", name: "", tags: { facade_color: `#${ways?.tall[0][0] ?? "d6cfc0"}`, roof_color: `#${ways?.tall[0][0] ?? "d6cfc0"}`, ...tags }, roof: "", cx: p[0], cz: p[1], area: r * r * 3, part: true, own: `tower${p[0] | 0},${p[1] | 0}`, solid: true, min, rank: -1 }));
