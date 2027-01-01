@@ -17,5 +17,6 @@ export const DOORS: Door[] = [
   { id: "seti", name: "Inside the tomb of Seti I", note: "Down painted corridors to the vault with the star map", lat: 25.73997, lon: 32.60199, reach: 9, load: async () => (await import("./seti")).SETI },
   { id: "tut", name: "Inside the tomb of Tutankhamun", note: "Four small rooms, and a burial chamber with every wall painted", lat: 25.740354, lon: 32.60157, reach: 9, load: async () => (await import("./tut")).TUT },
   { id: "notre", name: "Inside Notre-Dame", note: "The nave, the three rose windows and the choir", lat: 48.85326, lon: 2.34895, reach: 22, load: async () => (await import("./notre")).NOTRE },
+  { id: "paul", name: "Inside St Paul's Cathedral", note: "Wren's dome, the Whispering Gallery and the carved choir", lat: 51.51369, lon: -0.09966, reach: 16, load: async () => (await import("./paul")).PAUL },
   { id: "abbey", name: "Inside Westminster Abbey", note: "Royal tombs, Poets' Corner and the fan vault of Henry VII", lat: 51.499475, lon: -0.12866, reach: 22, load: async () => (await import("./abbey")).ABBEY },
 ];
