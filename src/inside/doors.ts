@@ -19,6 +19,6 @@ export const DOORS: Door[] = [
   { id: "notre", name: "Inside Notre-Dame", note: "The nave, the three rose windows and the choir", lat: 48.85326, lon: 2.34895, reach: 22, load: async () => (await import("./notre")).NOTRE },
   { id: "paul", name: "Inside St Paul's Cathedral", note: "Wren's dome, the Whispering Gallery and the carved choir", lat: 51.51369, lon: -0.09966, reach: 16, load: async () => (await import("./paul")).PAUL },
   { id: "fiore", name: "Inside Florence Cathedral", note: "Brunelleschi's dome, painted from edge to edge, and two painted captains on horseback", lat: 43.77315, lon: 11.25545, reach: 16, load: async () => (await import("./fiore")).FIORE },
-  { id: "grand", name: "Inside Grand Central Terminal", note: "The painted stars, the four-faced clock, and the whispering gallery below", lat: 40.75240, lon: -73.97758, reach: 18, load: async () => (await import("./grand")).GRAND },
+  { id: "grand", name: "Inside Grand Central Terminal", note: "The painted stars, the four-faced clock, and the whispering gallery below", lat: 40.752202, lon: -73.97748, reach: 13, load: async () => (await import("./grand")).GRAND },
   { id: "abbey", name: "Inside Westminster Abbey", note: "Royal tombs, Poets' Corner and the fan vault of Henry VII", lat: 51.499475, lon: -0.12866, reach: 22, load: async () => (await import("./abbey")).ABBEY },
 ];

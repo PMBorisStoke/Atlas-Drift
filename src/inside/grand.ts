@@ -179,7 +179,7 @@ const PLATES = [{ text: "TO VANDERBILT AVENUE", w: 6, h: 0.55, size: 0.36 }, { t
 
 export const GRAND: Plan = {
   id: "grand", name: "Inside Grand Central Terminal", about: `<p>The terminal opened on February 2, 1913, and the city saved it from demolition in a case that reached the Supreme Court in 1978.</p><p>The main hall has its published size. Its stairs, windows, lanterns and painted sky follow photographs from March 1913 and one from 2007. The stars run backward, as they really do. The slope of the ramps and the rooms of the lower level are simplified, and shop signs are left out.</p>`, lat: 40.752848, lon: -73.977249, turn: 29, art: "grand", view: 60,
-  out: { lat: 40.75238, lon: -73.9776, heading: 29 }, start: { x: 0, z: 47, to: [0, 0], y: 1.5 }, exit: { x: 0, z: 50.6, r: 1.1 }, gap: 0.3, level,
+  out: { lat: 40.752165, lon: -73.977503, heading: 29 }, start: { x: 0, z: 47, to: [0, 0], y: 1.5 }, exit: { x: 0, z: 50.6, r: 1.1 }, gap: 0.3, level,
   open: [...[-12.7, 0, 12.7].flatMap((z) => [-1, 1].map((e) => ({ at: [e * (X + 0.5), 21, z] as V, r: 5.5, face: [-e, -0.35, 0] as V, soft: true }))), { at: [0, 20, 24.7], r: 4.5, face: [0, -1, 0], soft: true }, { at: [0, 10, 50.6], r: 5, face: [0, -0.3, -1], soft: true }],
   lamps: [[-25, 22, 0, 1.1], [0, 22, 0, 1.1], [25, 22, 0, 1.1], [-13, 7, -6, 0.7], [13, 7, -6, 0.7], [0, 12, 24.7, 0.7], [-27, 11, 24.7, 0.8], [27, 11, 24.7, 0.8], [0, 11, -24.7, 0.8], [-27, 11, -24.7, 0.8], [27, 11, -24.7, 0.8], [-18, 9, 40, 0.9], [0, 9, 40, 0.9], [18, 9, 40, 0.9], [-16, -2, 0, 0.7], [16, -2, 0, 0.7]], glow: [0.36, 0.3], floor: FLOOR,
   plates: PLATES.map((p) => ({ ...p, text: p.text.replace(/ /g, "\u00a0"), px: 60, middle: true })),

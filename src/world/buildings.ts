@@ -478,7 +478,7 @@ function wallLoop(s: Solid, ring: V2[], f0: number, m: MeshBuilder, g: GlassBuil
     if (open && party > Math.max(...line.map((v) => v[1])) - 0.05 && (GETTYSBURG || !front)) continue;
     const from = Math.max(y0, neighbour ? party - 0.4 : y0);
     const body = low;
-    if (part.f[fi] === 2 && from > part.y + 1 && body - from > 1.9 && len > 2) {
+    if ((part.f[fi] === 2 || !GETTYSBURG && !!part.mh && !spec && body - from > 6) && from > part.y + 1 && body - from > 1.9 && len > 2) {
       // The part of a taller volume that shows above a lower one of the same building keeps its windows.
       let y = from;
       for (const b of layout(s, look, len, false, h, body, seed, shedSize, ground, i)) {
