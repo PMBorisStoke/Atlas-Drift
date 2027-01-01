@@ -663,7 +663,7 @@ async function enterHall(d: Door, stop: number): Promise<void> {
     const h = hall, p = h.places()[stop];
     if (p) walker.place(p.x, p.z, p.heading, p.pitch);
     else { const s = h.plan.start, a = h.spot(s.x, s.z), b = h.spot(...s.to); walker.place(a.x, a.z, (Math.atan2(b.x - a.x, -(b.z - a.z)) * 180) / Math.PI, 6); }
-    walker.y = p ? p.y : h.heightAt(walker.x, walker.z); heard = p ? stop : -1; stops = h.places(); h.update(walker.x, walker.z, walker.y);
+    walker.y = p ? p.y : h.heightAt(walker.x, walker.z, h.plan.start.y === undefined ? 1e6 : h.plan.start.y + 0.5); heard = p ? stop : -1; stops = h.places(); h.update(walker.x, walker.z, walker.y);
     refreshTime(performance.now()); describe(true);
     if (p) menu.say(`${p.name}. ${p.note}`);
   } catch (e) { console.error(e); surface(); menu.say("The inside could not load. Check the connection and try again."); }

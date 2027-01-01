@@ -1,6 +1,7 @@
 import { sandAt } from "./dunes";
 import { hash } from "../geo";
 import { Flags } from "./flags";
+import { RealSigns } from "./realsigns";
 import * as THREE from "three";
 import type { Ground } from "../player/walker";
 import type { Atmosphere } from "../render/sky";
@@ -65,14 +66,14 @@ export class Country implements Ground {
   private season: Season | null = null;
   private woodsDirty = false;
   private woodsAt = 0;
-  private flags = new Flags();
+  private flags = new Flags(); private real = new RealSigns();
   private lampsAt = { x: 1e9, z: 1e9, n: 0, s: 0 };
   /** how much of a town surrounds the visitor, 0 to 1: its lights brighten the night sky */ lights = 0;
   lat = 0; lon = 0;
 
   constructor(private parent: THREE.Scene, private renderer: THREE.WebGLRenderer) {
     for (const w of this.workers) w.onmessage = (e) => { const { id, got, error } = e.data, c = this.calls.get(id); this.calls.delete(id); if (!c) return; if (error) c.no(new Error(error)); else c.ok(got as never); };
-    this.scene.add(this.trees.group, this.brush.group, this.signals.group, this.flags.group, this.glow.group);
+    this.scene.add(this.trees.group, this.brush.group, this.signals.group, this.flags.group, this.real.group, this.glow.group);
     parent.add(this.scene);
   }
 
@@ -405,6 +406,7 @@ export class Country implements Ground {
     this.trees.update(x, z); this.brush.update(x, z);
     this.signals.update(x, z);
     this.flags.update(x, z, (a, b) => this.local(a, b), (a, b) => this.level(a, b), shared.uNight.value);
+    this.real.update(x, z, ...this.latLon(x, z), (a, b) => this.local(a, b), (a, b) => this.level(a, b), (a, b) => this.going(a, b, -1e6) === "way");
     this.lamps(x, z);
     this.swap();
   }
@@ -530,6 +532,7 @@ export class Country implements Ground {
       for (const o of s.things?.posts ?? []) { const dx = q.x - o.x, dz = q.z - o.z, d = Math.hypot(dx, dz), need = radius + o.r; if (d < need && d > 1e-4) { q.x = o.x + (dx / d) * need; q.z = o.z + (dz / d) * need; } }
       p.x = s.ox + q.x * s.k; p.z = s.oz + q.z * s.k;
     }
+    for (const o of this.real.posts) { const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz), need = radius + o.r; if (d < need && d > 1e-4) { p.x = o.x + (dx / d) * need; p.z = o.z + (dz / d) * need; } }
     this.trees.resolve(p, radius);
   }
 

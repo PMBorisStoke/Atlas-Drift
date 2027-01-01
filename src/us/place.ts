@@ -1,11 +1,13 @@
 import { oldFloors } from "./grounds";
 import { cladOf } from "./clad";
-import { sandAt } from "./dunes";
+import { HARBOUR, roadway } from "./harbour";
+import { sandAt, RUST, rustAt } from "./dunes";
 import { basins } from "./basin";
 import { canals, type Water } from "./quay";
 import { remains } from "./remains";
 import { GEAR, type Gear } from "./gear";
 import { guides, type Guide } from "./guides";
+import { signed } from "./signlist";
 import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
@@ -13,7 +15,7 @@ import { antique, fact, revive } from "./ancient";
 import { ancientGraves, below, shelter, tomb } from "./necropolis";
 import { dress, fallen, mastaba, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
 import { type Cliff, gorge } from "./petra";
-import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
+import { aerial, crown, deepest, EARTH, english, far, flats, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
 import { bigBook, book, cuts, deckNear, land as height } from "./bridges";
 
@@ -204,9 +206,15 @@ async function make(x: number, y: number): Promise<Place> {
     if (main.length && !abreast) { arch.half = Math.max(arch.half, wide / 2 - 0.5); for (const r of mine) if (!main.includes(r)) roads.splice(roads.indexOf(r), 1); }
     for (const r of main.length ? main : mine) r.arch = abreast ? { ...arch, half: r.half } : arch;
   }
+  // The Sydney Harbour Bridge hangs from an arch, drawn in `harbour.ts`; every lane, track and path on it lies at the height of its one deck.
+  const sydney = Math.abs(lat - HARBOUR.lat) < 0.03 && Math.abs(lon - HARBOUR.lon) < 0.03;
+  if (sydney) {
+    const k = (HARBOUR.turn * Math.PI) / 180, c = Math.cos(k), s = Math.sin(k), X = ((HARBOUR.lon + 180) / 360 * n - x) * size, v = Math.sin((HARBOUR.lat * Math.PI) / 180), Y = ((0.5 - Math.log((1 + v) / (1 - v)) / (4 * Math.PI)) * n - y) * size;
+    for (const r of roads) if (r.bridge && r.deck) { const d = Float64Array.from({ length: Math.max(r.deck.length, 2 + Math.ceil(r.len / 30)) }, (_, i) => i), m = d.length - 1; let on = 0; for (let i = 0; i <= m; i++) { const p = midway(stretch(r.line, Math.max(0, i / m - 0.005), Math.min(1, i / m + 0.005))), u = (p[0] - X) * c + (p[1] - Y) * s, w = -(p[0] - X) * s + (p[1] - Y) * c, q = (i / m) * (r.deck.length - 1), a = Math.floor(Math.min(q, r.deck.length - 2)), was = r.deck[a] + (r.deck[a + 1] - r.deck[a]) * (q - a); const inside = Math.abs(w) < 27 && Math.abs(u) < 700; if (inside && Math.abs(u) < 290) on++; d[i] = inside ? Math.abs(u) < 290 ? roadway(u) : Math.max(was, roadway(u)) : was; } if (on) r.deck = d; }
+  }
   // Great bridges hang from towers.
   const pylons: Pylon[] = [], cables: Cable[] = [];
-  for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags.class === "bridge_support" && Number(q.tags.height) > 40) {
+  for (const q of layer(base, "infrastructure")) if (!sydney && q.type === 3 && q.tags.class === "bridge_support" && Number(q.tags.height) > 40) {
     const l = deep(q.parts[0]), a = axis(l), c = Math.cos(a), d = Math.sin(a), t = json<Record<string, string>>(q.tags.source_tags, {});
     let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
     for (let i = 0; i < l.length; i += 2) { const u = l[i] * c + l[i + 1] * d, v = -l[i] * d + l[i + 1] * c; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
@@ -225,7 +233,7 @@ async function make(x: number, y: number): Promise<Place> {
     }
     return [...tall.values()].filter((w) => w.h > 90 && w.b - w.a < 60 && w.d - w.c < 60);
   };
-  if (spans.length) {
+  if (spans.length && !sydney) {
     const add = (list: typeof blocks, u: number, v: number, dir?: [number, number]): [number, number][] => towers(list, u, v).flatMap((w) => {
       const X = (w.a + w.b) / 2, Y = (w.c + w.d) / 2; let d = dir ?? null;
       if (!d) for (const r of spans) for (let i = 2; i < r.line.length; i += 2) { const s = toSegment(X, Y, r.line, i); if (s < 16) { const l = Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]) || 1; d = [(r.line[i] - r.line[i - 2]) / l, (r.line[i + 1] - r.line[i - 1]) / l]; } }
@@ -310,6 +318,11 @@ async function make(x: number, y: number): Promise<Place> {
     const piece = q.tags.has_parts === undefined, home = piece ? wholes.get(String(q.tags.building_id)) : undefined;
     if (Math.abs(area) < (piece ? 0.6 : country === "IT" ? 9 : 16)) continue;
     cx /= 3 * area; cz /= 3 * area;
+    // The Kremlin: dark red brick, and walls without windows that end in swallow-tailed merlons.
+    if (country === "RU" && String(q.tags.facade_color).toUpperCase() === "#EC8859" || country === "RU" && String(q.tags.facade_color).toUpperCase() === "#BA5744") { const red = String(q.tags.facade_color).toUpperCase() === String(q.tags.roof_color).toUpperCase(); Object.assign(q.tags, { facade_color: "#944837", facade_material: "brick", statue: true, ...(red || /EC8859/i.test(String(q.tags.roof_color)) ? { roof_color: "#854336" } : {}), ...(q.tags.roof_shape === "flat" && Number(q.tags.height) < 13 ? { battlements: 2 } : {}) }); }
+    if (country === "RU" && q.tags.roof_shape === "skillion" && String(q.tags.facade_color).toUpperCase() === "#AFAC9D") q.tags.statue = true; // the stands on Red Square
+    // Saint Basil's: its towers are drawn by hand in `basil.ts`; the galleries and porches below keep their mapped shapes, in brick and white under green roofs.
+    if (String(q.tags.building_id).startsWith("6c4452d6")) { const top = Number(q.tags.height) || 0; if (top > 14.6 || Number(q.tags.min_height) >= 12) continue; Object.assign(q.tags, { facade_color: top < 5 ? "#ece4d4" : "#a5452f", roof_color: "#3f7f55", facade_material: "brick" }); }
     if (piece && SHELLS[String(q.tags.building_id)] || instead.has(String(q.tags.id)) || instead.has(String(q.tags.id).slice(0, 8)) || instead.has(String(q.tags.building_id)) || instead.has(String(q.tags.building_id).slice(0, 8))) continue;
     dress(q.tags);
     if (abroad && !revive(q.tags, Math.abs(area) / 2, ring, geo(cx, cz), piece)) continue;
@@ -329,7 +342,7 @@ async function make(x: number, y: number): Promise<Place> {
     if (country === "EG" && /^#f[0-9a-f]9[0-9a-f]3/i.test(String(q.tags.facade_color ?? ""))) { q.tags.facade_color = q.tags.roof_color = "#cbb489"; q.tags.facade_material = "stone"; q.tags.statue = true; }
     if (home?.t.arcade && !q.tags.facade_color) q.tags.arcade = true;
     // Egypt's pyramids are mapped in a bright orange, or without a height.
-    if (q.tags.roof_shape === "pyramidal" && (country === "EG" || country === "SD") && !/house|residential/.test(String(q.tags.class)) && Math.abs(area) > 300 && !(Number(q.tags.height) > 0 && Number(q.tags.roof_height) < Number(q.tags.height) * 0.8)) { const h = Number(q.tags.height) || Math.sqrt(Math.abs(area) / 2) * 0.62; Object.assign(q.tags, { height: h, roof_height: h - 0.5, roof_color: "#c9ad7f", facade_color: "#c9ad7f", class: "monument" }); }
+    if (q.tags.roof_shape === "pyramidal" && (country === "EG" || country === "SD") && !/house|residential/.test(String(q.tags.class)) && Math.abs(area) > 300 && !(Number(q.tags.height) > 0 && Number(q.tags.roof_height) < Number(q.tags.height) * 0.8)) { const h = Number(q.tags.height) || Math.sqrt(Math.abs(area) / 2) * 0.62; Object.assign(q.tags, { height: h, roof_height: h - 0.5, roof_color: "#c9ad7f", facade_color: "#c9ad7f", class: "monument", courses: !/^(10a51925|fc5a22de)/.test(String(q.tags.id)) || undefined }); }
     if (pharaohs && !piece && !q.tags.ancient && tomb(q.tags, ring, cx, cz, Math.abs(area) / 2, rooms, grounds.some((g) => within(g, cx, cz)), cx < 0 || cz < 0 || cx >= size || cz >= size ? [] : houses, cx < 0 || cz < 0 || cx >= size || cz >= size ? [] : pits)) continue;
     if (cx < 0 || cz < 0 || cx >= size || cz >= size) continue; // the neighbouring square draws it
     if (!piece && !home && q.tags.class === "roof" && !q.tags.form && !q.tags.ancient && !q.tags.has_parts && !Number(q.tags.num_floors) && !(Number(q.tags.height) > 12) && Math.abs(area) < 8000 && !cladOf(q.tags.id, q.tags.building_id)) { houses.push(...shelter(q.tags, ring, cx, cz, Math.abs(area) / 2)); continue; }
@@ -342,7 +355,11 @@ async function make(x: number, y: number): Promise<Place> {
     const tall = Number(t.height) || Number(t.num_floors) * 3.6 || 0, m2 = Math.abs(area) / 2, rs = String(t.roof_shape ?? "flat");
     const plinth = abroad && piece && tall > 0 && tall < 10 && (!!scheme(...geo(cx, cz)) || (peak.get(String(q.tags.building_id)) ?? 0) > tall * 1.9); // the terrace a hall stands on
     const broad = abroad && !t.statue && !plinth && m2 > 120 && !(Number(t.min_height) > 3) && !/dome|onion|cone|spire|pyramid|round/.test(rs) && !SHELLS[String(t.id)] && !(tall > 0 && tall - (Number(t.min_height) || 0) < 3 && piece) && !(m2 < 460 && (tall > Math.sqrt(m2) * 2.4 || disc(ring, m2))); // big enough for windows and stonework
-    const solid = !!t.statue || !!cladOf(t.id, q.tags.building_id) && (tall > 5 || !!t.form) || !!t.battlements || !!t.form || plinth || !!SHELLS[String(t.id)] || abroad && piece && tall > 0 && tall - (Number(t.min_height) || 0) < 3 || abroad && m2 < 460 && (tall > 12 && disc(ring, m2) || tall > 25 && tall > Math.sqrt(m2) * 2.4 && /religious|entertainment|tower|church|cathedral|monument|castle|mosque/.test(String(t.class || t.subtype))) || !broad && (piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire|pyramid/.test(rs) && /monument|memorial|tower/.test(String(t.class)) || !piece && /pyramid|cone|spire/.test(rs) && tall > 25 && tall > Math.sqrt(m2) * 4 || !piece && /pyramid|cone|dome|onion/.test(rs) && tall > 4 && Number(t.roof_height) > tall * 0.7 || !piece && Number(t.roof_height) > 0 && rs !== "flat" && /mosque|shrine|temple|religious|church|cathedral/.test(String(t.class ?? t.subtype)));
+    // Towers mapped in parts: a part without a material of its own is clad like the whole, and glass is drawn as a curtain of panes.
+    if (piece && !t.facade_material && !t.facade_color && /glass/.test(String(home?.t.facade_material ?? ""))) t.facade_material = "glass";
+    const solid = !!t.statue || (piece && tall > 25 || tall > 60 && rs !== "" && rs !== "flat") && /glass/.test(String(t.facade_material ?? "")) || !!cladOf(t.id, q.tags.building_id) && (tall > 5 || !!t.form) || !!t.battlements || !!t.form || plinth || !!SHELLS[String(t.id)] || abroad && piece && tall > 0 && tall - (Number(t.min_height) || 0) < 3 || abroad && m2 < 460 && (tall > 12 && disc(ring, m2) || tall > 25 && tall > Math.sqrt(m2) * 2.4 && /religious|entertainment|tower|church|cathedral|monument|castle|mosque/.test(String(t.class || t.subtype))) || !broad && (piece && (rs !== "flat" && rs !== "" || m2 < 70 || Number(t.min_height) > 0 && tall - Number(t.min_height) < 9 || /bridge/.test(String(t.class)) || CIVIC.test(String(t.class ?? t.subtype)) && (Number(t.min_height) > 0 || tall < 9 && !Number(t.num_floors))) || !piece && /dome|onion|cone|spire|pyramid/.test(rs) && /monument|memorial|tower/.test(String(t.class)) || !piece && /pyramid|cone|spire/.test(rs) && tall > 25 && tall > Math.sqrt(m2) * 4 || !piece && /pyramid|cone|dome|onion/.test(rs) && tall > 4 && Number(t.roof_height) > tall * 0.7 || !piece && Number(t.roof_height) > 0 && rs !== "flat" && /mosque|shrine|temple|religious|church|cathedral/.test(String(t.class ?? t.subtype)));
+    // The mapped edge of the Opera House is the foot of its great stair; the podium begins thirty metres behind.
+    if (String(t.id).startsWith("50aedfbd")) for (const i of [ring.length - 4, ring.length - 2]) { ring[i] += 6.9; ring[i + 1] -= 29.2; }
     houses.push({ id: String(t.id ?? `${cx | 0},${cz | 0}`), ring, h: Number(t.height) || 0, floors: Number(t.num_floors) || 0, kind: String(t.class ?? t.subtype ?? ""), name: english(t), tags: t, roof: photo ? roofColour(photo.rgb, ring, size) : "", cx, cz, area: Math.abs(area) / 2, part: piece, own: home ? String(q.tags.building_id) : undefined, yards: yards.length ? yards : undefined, solid, min: Number(t.min_height) || 0, rank: -1 });
   }
 
@@ -359,19 +376,23 @@ async function make(x: number, y: number): Promise<Place> {
   if (Math.abs(lat - 31.78) < 0.02 && Math.abs(lon - 35.24) < 0.02) for (const [u, v] of [[-23, -47], [-13, -46], [-4, -43], [-22, -34], [-12, -33], [-2, -31], [-20, -21], [-8, -20]]) { const a = ((35.2398 + u / 94640 + 180) / 360 * n - x) * size, b = ((1 - Math.asinh(Math.tan(((31.7793 - v / 111132) * Math.PI) / 180)) / Math.PI) / 2 * n - y) * size; if (a >= 0 && b >= 0 && a < size && b < size) spots.push({ kind: "tree", x: a, z: b, name: "" }); }
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) { const [a, b] = geo(...p); spots.push({ kind: "tree", x: p[0], z: p[1], name: /cupress/i.test(String(q.tags.source_tags)) || Math.abs(a - 27.17375) < 0.0011 && Math.abs(b - 78.04215) < 0.0003 ? "cypress" : "" }); } }
   const things: Gear[] = [];
-  for (const q of layer(base, "infrastructure")) if (q.type === 1 && GEAR.test(String(q.tags.class))) { const p = point(q); if (p) things.push({ kind: String(q.tags.class), x: p[0], z: p[1], tags: json<Record<string, string>>(q.tags.source_tags, {}) }); }
+  for (const q of layer(base, "infrastructure")) if (q.type === 1 && GEAR.test(String(q.tags.class))) { const p = point(q); if (p && !(q.tags.class === "information" && signed(...geo(...p), 16))) things.push({ kind: String(q.tags.class), x: p[0], z: p[1], tags: json<Record<string, string>>(q.tags.source_tags, {}) }); }
+  const parks = layer(base, "land_use").filter((q) => q.type === 3 && q.tags.class === "national_park").flatMap((q) => q.parts.map(deep));
   const walls: Wall[] = pits, great: Float64Array[] = [];
   // Parapets are drawn with their bridge; as walls they would stand in the river below.
   const spansOver = layer(base, "infrastructure").filter((q) => q.type === 3 && q.tags.class === "bridge").map((q) => deep(q.parts[0])), onBridge = (l: Float64Array) => { const p = midway(l); return spansOver.some((b) => within(b, ...p) || nearRing(b, ...p) < 1.5); };
+  const owned = oldFloors(x, y, size).filter((g) => g.own).map((g) => Float64Array.from(g.ring));
+  const clear = (l: Float64Array): Float64Array[] => { if (!owned.length) return [l]; const out: Float64Array[] = []; let run: number[] = []; for (let i = 0; i + 3 < l.length; i += 2) { const mx = (l[i] + l[i + 2]) / 2, mz = (l[i + 1] + l[i + 3]) / 2; if (owned.some((o) => within(o, mx, mz))) { if (run.length > 2) out.push(Float64Array.from(run)); run = []; } else { if (!run.length) run.push(l[i], l[i + 1]); run.push(l[i + 2], l[i + 3]); } } if (run.length > 2) out.push(Float64Array.from(run)); return out; };
   for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class)) && !below(q.tags)) {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), kind = q.tags.class === "city_wall" ? "city" : q.tags.class === "hedge" ? "hedge" : q.tags.class === "retaining_wall" ? "retain" : "wall", hex = t["barrier:colour"] ?? t.colour ?? "";
-    const relic = antique(...geo(...midway(deep(q.parts[0])))); const h = LOW[String(q.tags.id).slice(0, 8)] || parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
+    const relic = antique(...geo(...midway(deep(q.parts[0])))), rustic = country === "US" && kind === "wall" && parks.some((l) => within(l, ...midway(deep(q.parts[0])))); /* the low walls of field stone in America's parks */ const h = LOW[String(q.tags.id).slice(0, 8)] || parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
     // The Great Wall is walked along its top.
     if (kind === "city" && country === "CN" && /imperial_chinese|长城/.test(`${q.tags.source_tags} ${q.tags["@name"]}`)) { for (const p of q.parts) great.push(deep(p)); continue; }
     // The west side of the Temple Mount: great dressed blocks of Herod's time below, small stones above, and no battlements.
-    if (String(q.tags.id).startsWith("1e51fb2f")) { for (const p of q.parts) walls.push({ line: deep(p), kind, h: 11, thick: 2.2, rgb: "cdbf9f", plain: true }); continue; }
-    for (const p of q.parts) if (!onBridge(deep(p))) walls.push({ line: deep(p), kind, plain: relic || undefined, h: Math.min(40, h || (kind === "city" ? (relic ? 3.6 : 10) : kind === "hedge" ? 1.4 : kind === "wall" ? 1.7 : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
+    if (String(q.tags.id).startsWith("1e51fb2f")) { for (const p of q.parts) { let run: number[] = []; const end = () => { if (run.length > 2) walls.push({ line: Float64Array.from(run), kind, h: 11, thick: 2.2, rgb: "cdbf9f", plain: true }); run = []; }; const l = deep(p); for (let i = 0; i + 3 < l.length; i += 2) { const n = Math.ceil(Math.hypot(l[i + 2] - l[i], l[i + 3] - l[i + 1]) / 2); for (let k = 0; k <= n; k++) { const a = l[i] + ((l[i + 2] - l[i]) * k) / n, b = l[i + 1] + ((l[i + 3] - l[i + 1]) * k) / n; if (owned.some((o) => within(o, a, b))) end(); else if (k === 0 || k === n || !run.length) run.push(a, b); else if (owned.some((o) => within(o, l[i] + ((l[i + 2] - l[i]) * (k + 1)) / n, l[i + 1] + ((l[i + 3] - l[i + 1]) * (k + 1)) / n))) run.push(a, b); } } end(); } continue; }
+    for (const p of q.parts) if (!onBridge(deep(p))) for (const line of clear(deep(p))) walls.push({ line, kind, plain: relic || undefined, h: Math.min(40, h || (kind === "city" ? (relic ? 3.6 : 10) : kind === "hedge" ? 1.4 : kind === "wall" ? (rustic ? 1.05 : 1.7) : 0)), thick: Math.min(8, wide || (kind === "city" ? 2.2 : kind === "hedge" ? 0.8 : rustic ? 0.5 : 0.3)), rgb: /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : country === "EG" && lat < 28.6 && lon > 33.9 ? "bd9f7e" : kind === "hedge" ? "3f5a2c" : rustic ? "94836a" : ways && ways.walls[0][1] === "stone" || kind === "city" || country === "US" ? "c9bd9f" : "bfb29a" });
   }
+  const crags = oldFloors(x, y, size).filter((g) => g.rock); if (crags.length) for (const w of walls) if (w.kind !== "hedge" && crags.some((g) => within(g.ring, ...midway(w.line)))) { w.rgb = "85786a"; if (w.kind === "wall") { w.h = 2.6; w.thick = 0.8; } } // the castle's own walls
   // The outline of the Alhambra is its ring of walls.
   if (country === "ES") for (const q of layer(base, "infrastructure")) if (q.type === 3 && q.tags["@name"] === "Alhambra") { const l = deep(q.parts[0]); walls.push({ line: Float64Array.from([...l, l[0], l[1]]), kind: "city", h: 9, thick: 1.6, rgb: "b98660", smooth: true }); }
   if (great.length) await rampart(great, houses, roads, size, (a, b) => height((x + a / size) / n, (y + b / size) / n, Z));
@@ -417,6 +438,7 @@ async function make(x: number, y: number): Promise<Place> {
   for (const q of layer(base, "infrastructure")) if (q.type === 1 && /^(minaret|bell_tower)$/.test(String(q.tags.class))) {
     const p = deep(q.parts[0]); if (p[0] < 0 || p[1] < 0 || p[0] >= size || p[1] >= size) continue;
     if (houses.some((b) => b.part && b.area < 90 && Math.hypot(b.cx - p[0], b.cz - p[1]) < 8)) continue;
+    const [pa, po] = geo(p[0], p[1]); if (Math.hypot(pa - 55.75245, (po - 37.6235) * 0.563) < 0.0002) continue; // drawn by hand with Saint Basil's
     const h = Number(q.tags.height) || 27, disc = (r: number, n: number) => Float64Array.from({ length: n * 2 }, (_, i) => (i % 2 ? p[1] + Math.sin(((i >> 1) / n) * Math.PI * 2 + 0.4) * r : p[0] + Math.cos(((i >> 1) / n) * Math.PI * 2 + 0.4) * r));
     const stack: [number, number, number, number, Tags][] = q.tags.class === "minaret" ? [[2, 4, 0, h * 0.62, {}], [2.6, 8, h * 0.62, h * 0.66, {}], [1.3, 8, h * 0.66, h, { roof_shape: "dome" }]] : [[2.6, 4, 0, h, { roof_shape: "pyramidal", roof_height: 3 }]];
     stack.forEach(([r, n, min, top, tags], i) => houses.push({ id: `tower${p[0] | 0},${p[1] | 0},${i}`, ring: disc(r, n), h: top, floors: 0, kind: "tower", name: "", tags: { facade_color: `#${ways?.tall[0][0] ?? "d6cfc0"}`, roof_color: `#${ways?.tall[0][0] ?? "d6cfc0"}`, ...tags }, roof: "", cx: p[0], cz: p[1], area: r * r * 3, part: true, own: `tower${p[0] | 0},${p[1] | 0}`, solid: true, min, rank: -1 }));
@@ -452,6 +474,9 @@ async function make(x: number, y: number): Promise<Place> {
       if (falls.length) for (let i = 2; i < d.length; i += 2) if (falls.some(([x, z]) => near2(x, z, d[i - 2], d[i - 1], d[i], d[i + 1]) < 260)) brush(cover, d.subarray(i - 2, i + 2), s, 2.6, WATER);
     }
   }
+
+  // A bay that the survey saw lying dry is sand, which the sea covers for an hour or two at the highest tides: Mont-Saint-Michel.
+  if (Math.abs(lat - 48.65) < 0.13 && Math.abs(lon + 1.5) < 0.25 && layer(base, "water").some((q) => q.type === 3 && (q.tags.subtype === "ocean" || q.tags.class === "ocean" || q.tags.class === "bay"))) { const h = await flats(Z, x, y); if (h) for (let j = 0; j < PX; j++) for (let i = 0; i < PX; i++) if (cover[j * PX + i] === WATER && h[Math.floor((j / PX) * 256) * 256 + Math.floor((i / PX) * 256)] > 2.2) cover[j * PX + i] = SOIL; }
 
   if (photo) for (const l of basins(photo.rgb.data, photo.nir?.data ?? null, PX, size, (x, z) => homed[Math.floor((z / size) * 64) * 64 + Math.floor((x / size) * 64)] > 0)) {
     let a = 0, b = 0; for (let i = 0; i < l.length; i += 2) { a += l[i]; b += l[i + 1]; } a /= l.length / 2; b /= l.length / 2;
@@ -568,6 +593,11 @@ const TINT = 128;
 /** Walls to sit on, which the map gives no height for: the rim of the Trevi Fountain and the terrace of San Nicolás in Granada. */
 const LOW: Record<string, number> = { "13562e61": 0.55, "375e0005": 0.5 };
 const KNOWN: Record<string, Tags> = {
+  // St Peter's: walls and attic reach 45 m, and the nave's roof hides behind the front.
+  "da91a21b-adba-357b-8471-a4833ab939fd": { height: 45, facade_color: "#ddd0b4", roof_color: "#a9967c" }, "0ad0177c-991a-301e-8e43-1d8b0cefe58e": { min_height: 45, height: 49.5, roof_height: 4, roof_color: "#a98468", facade_color: "#ddd0b4" },
+  "87f13649-6ff8-3287-8846-966f838d14f8": { min_height: 45, height: 67, roof_height: 9, facade_color: "#ddd0b4", roof_color: "#a3acac" }, "628ec748-c245-3c4c-8080-fc30d632de6e": { min_height: 45, height: 67, roof_height: 9, facade_color: "#ddd0b4", roof_color: "#a3acac" },
+  "702a83e0-6f74-30d5-80c2-6dcf81502cbe": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, "4a39d628-cbde-3956-9c06-a49aea61d502": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, "7f051142-10c8-3267-a104-1730bf60f41c": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, "f4a1249d-2b3e-3480-8e2b-8f38bb761c51": { height: 44, facade_color: "#ddd1b6", roof_color: "#b3a387" }, 
+  "0c7976be-4075-36a6-9dad-14b313afabe5": { min_height: 45, height: 51 }, "70550dbd-b122-3252-a753-2d3aa7a0a5d7": { min_height: 45, height: 51 }, "31ee0cd2-1242-38ad-8eed-0813af5a62cc": { min_height: 45, height: 48 }, "ba3b7975-72eb-3f25-ae4b-715a33e657ba": { min_height: 45, height: 48 },
   // The cloister of Saint Catherine's beside the Church of the Nativity: a low walk around a court.
   "ed1aba2a-d6a1-434f-a3cb-9ec18c51dd08": { height: 5, facade_color: "#cbbd9d", facade_material: "stone" }, "054d7dab-e2fb-43e6-ab01-f15549287c2a": { height: 6, facade_color: "#cbbd9d", facade_material: "stone" },
   // The Dormition Abbey on Mount Zion: a round church under a steep lead roof, and its bell tower. Heights set by eye.
@@ -595,6 +625,11 @@ const KNOWN: Record<string, Tags> = {
   // The Sphere in Las Vegas: 112 m high, a single round shell.
   "579c1e8d-d00f-4a63-bd24-db4e9adf6ce2": { height: 112, roof_height: 111, statue: true },
   "50aedfbd-7dfc-4ab7-89a6-f9f4ea7cd58e": { height: 67 }, // Sydney Opera House
+  // Shibuya: glass fronts over the crossing, and the low entrances of the subway around it.
+  "6998eb53-fa9a-4061-9dd1-4f7b07cec7aa": { facade_material: "glass", facade_color: "#8f9fae", statue: true }, "2e3d3476-bc60-4d92-a59a-4cb2aaeaa3d3": { facade_color: "#aeb4bb", facade_material: "metal" },
+  "902f4dee-2632-4432-9d7a-7c9dffe15f73": { height: 3, roof_shape: "flat", facade_material: "glass", facade_color: "#a9b4ba", roof_color: "#8d9295", statue: true }, "e592a415-451a-4014-a8c8-7acaf4cbea1b": { height: 3, roof_shape: "flat", facade_material: "glass", facade_color: "#a9b4ba", roof_color: "#8d9295", statue: true }, "5b6bfe3f-9cb3-4a39-9943-8fb35ee33b3b": { height: 3, roof_shape: "flat", facade_material: "glass", facade_color: "#a9b4ba", roof_color: "#8d9295", statue: true }, "23f68c5b-71c1-4e47-a535-4a092bd91854": { height: 3, roof_shape: "flat", facade_material: "glass", facade_color: "#a9b4ba", roof_color: "#8d9295", statue: true }, "d2ccd83d-76f2-4030-8627-7408892b3691": { height: 3, roof_shape: "flat", facade_material: "glass", facade_color: "#a9b4ba", roof_color: "#8d9295", statue: true }, "5b78aaa2-f38b-489b-b588-1fca076f9241": { height: 3, roof_shape: "flat", facade_material: "glass", facade_color: "#a9b4ba", roof_color: "#8d9295", statue: true }, "738b9c6f-6187-4bda-80d8-57bd648ddaaa": { height: 3, roof_shape: "flat", facade_material: "glass", facade_color: "#a9b4ba", roof_color: "#8d9295", statue: true },
+  // Dubai Opera: a hull of glass and steel.
+  "8af10775-e28e-4074-84eb-2becc91529c3": { facade_material: "glass", facade_color: "#93a6b0", statue: true },
   // Karnak: the two great gate towers in front.
   "dfdcbc06-aec8-4370-94b7-e14b9cc1d94f": { height: 30, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
   "37bfa0cf-ab30-47a4-bc30-5e649cfc9ff1": { height: 24, facade_color: "#cbb489", facade_material: "stone", roof_color: "#cbb489", statue: true },
@@ -660,7 +695,10 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
   const order = (q: Feature) => Number(q.tags["cartography:sort_key"] ?? 0), size2 = (q: Feature) => { let a = 0; for (const l of q.parts) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; return Math.abs(a); };
   // Where most of the land is bare the rest is desert too, whatever the country is like elsewhere.
   let bald = 0; for (const q of covers) if (q.type === 3 && q.tags.subtype === "barren") for (const l of q.parts) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) bald += (l[j] * l[i + 1] - l[i] * l[j + 1]) / 2;
-  const waste = Math.abs(bald) > 0.55; dry ||= waste;
+  const north = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / 2 ** Z))) * (180 / Math.PI), east = ((x + 0.5) / 2 ** Z) * 360 - 180;
+  // The red middle of Australia: sand and rock coated in rust.
+  const rust = rustAt(north, east);
+  const waste = Math.abs(bald) > 0.55; dry ||= waste || rust > 0.5;
   const N = PX * PX, cover = new Uint8Array(N), s = PX / size, G = 128, bare = dry ? SOIL : GREEN; cover.fill(bare);
   for (const q of [...covers].sort((a, b) => order(a) - order(b))) if (q.type === 3) { const k = String(q.tags.subtype); fill(cover, q.parts.map(deep), s, k === "barren" ? SOIL : k === "urban" ? bare : k === "shrub" && dry ? SOIL : GREEN); }
   // How much of the ground is under roofs, within about fifty metres.
@@ -673,7 +711,7 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
     if (Math.abs(a) < 2400) continue;
     fill(cover, [Float64Array.from(l, (t, k) => { const i = k >> 1, p = (i + n - 1) % n, m = (i + 1) % n, dx = l[m * 2] - l[p * 2], dz = l[m * 2 + 1] - l[p * 2 + 1], d = Math.hypot(dx, dz) || 1, o = 14 * Math.sign(a); return t + (k % 2 ? -dx / d : dz / d) * o; })], s, CONCRETE);
   }
-  for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = waste && /^(wetland|grass|grassland|salt|physical)$/.test(c) ? SOIL : KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
+  for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = waste && /^(wetland|grass|grassland|salt|physical)$/.test(c) || dry && c === "garden" && size2(q) * size * size > 8000 ? SOIL : KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
   for (const g of oldFloors(x, y, size)) if (g.bare) { fill(cover, [Float64Array.from(g.ring)], s, SOIL); fill(kept, [Float64Array.from(g.ring)], s, 0); }
   void roads;
   // Colours of open land from a satellite picture of the whole world, sharp to half a kilometre.
@@ -681,8 +719,9 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
   for (let j = 0; j < TINT; j++) for (let i = 0; i < TINT; i++) {
     let green = 0, lawns = 0; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) if (cover[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2] === GREEN) { green++; lawns += kept[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2]; }
     const o = (j * 2 * 256 + i * 2) * 4, c = p ? [p.data[o], p.data[o + 1], p.data[o + 2]] : [120, 110, 84], l = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 || 1, want = dry ? 150 : 112, g = (lawns + (green - lawns) * (dry ? 0.35 : 0.8)) / 16, sea = c[2] > c[0] + 14;
-    for (let k = 0; k < 3; k++) { const soil = sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (dry ? [6, 0, -4][k] : 0), lawn = (dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
+    for (let k = 0; k < 3; k++) { const soil = (sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (dry ? [6, 0, -4][k] : 0)) * (1 - rust * 0.75) + RUST[k] * rust * 0.75, lawn = (dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
   }
+  for (const g of oldFloors(x, y, size)) if (g.rock) for (let j = 0; j < TINT; j++) for (let i = 0; i < TINT; i++) if (within(g.ring, ((i + 0.5) * size) / TINT, ((j + 0.5) * size) / TINT)) for (let k = 0; k < 3; k++) tint[(j * TINT + i) * 3 + k] = g.rock[k];
   return { cover, tree: null, brush: null, tint };
 }
 /** Marks open sand and gives it its colour; what a picture shows as paving there is only pale. */

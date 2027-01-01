@@ -69,3 +69,6 @@ export function dunes(raw: Float32Array, smooth: Float32Array, mask: Float32Arra
   }
   return out;
 }
+
+/** The red middle of Australia, where sand and rock are coated in rust: how much, from nought to one. */
+export const RUST = [154, 78, 52], rustAt = (lat: number, lon: number): number => Math.max(0, Math.min(1, 1.6 - Math.hypot((lat + 24.5) / 5.5, (lon - 131) / 9)));

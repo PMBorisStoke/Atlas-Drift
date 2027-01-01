@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { EARTH, ground } from "./data";
 import type { Sight } from "./sights";
 import type { Country } from "./country";
+import { signed } from "./signlist";
 import type { Hike } from "./outdoors";
 
 type P = [number, number];
@@ -29,7 +30,7 @@ export class Boards {
     const taken: { x: number; z: number }[] = [];
     for (const s of this.list) {
       const p = land.local(s.h.lat, s.h.lon), d = Math.hypot(p.x - x, p.z - z);
-      s.mesh.visible = d < 500 && land.solid(p.x, p.z);
+      s.mesh.visible = d < 500 && !signed(s.h.lat, s.h.lon, 60) && land.solid(p.x, p.z);
       if (!s.mesh.visible) continue;
       const w = s.h.way, q = land.local(...w[Math.min(w.length - 1, 2)]), l = Math.hypot(q.x - p.x, q.z - p.z) || 1, ux = (q.x - p.x) / l, uz = (q.z - p.z) / l;
       let k = 0; while (taken.some((t) => Math.hypot(t.x - (p.x + uz * (1.9 + k)), t.z - (p.z - ux * (1.9 + k))) < 1.7)) k += 1.8;

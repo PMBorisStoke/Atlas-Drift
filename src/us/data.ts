@@ -296,6 +296,9 @@ export async function ground(z: number, x: number, y: number): Promise<Float32Ar
   return p;
 }
 
+/** Heights where a country has surveyed them from the air, else nothing. */
+export const flats = async (z: number, x: number, y: number): Promise<Float32Array | null> => ((await surveyed(z, x, y)) ? ground(z, x, y) : null);
+
 const bare = new Map<string, Promise<Float32Array>>();
 async function level(z: number, x: number, y: number, r: number): Promise<Float32Array> {
   r = Math.min(r, 20);

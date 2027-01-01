@@ -3,7 +3,10 @@ const T = 27.17501, U = 78.04215, taj = (e: number, n: number): [number, number]
 /** id, form, place, turn in degrees, width, height, and the building on the map it belongs to. */
 export const FRONTS: [string, string, number, number, number, number, number, string, string[]?][] = [
   ["front-notre", "NOTRE", 48.853264, 2.349093, 115.8, 43.4, 69, "417173a5-339e-4475-8b61-a3728947d338"],
-  ["front-peter", "PETER", 41.902182, 12.455026, 269.5, 114.7, 46, "4aa92bd2-86fe-4228-bdd4-56bb66efa205", ["305ec6c9", "8d8f9ec5", "ac1d9951"]],
+  ["front-peter", "PETER", 41.902182, 12.455026, 269.5, 114.7, 46, "4aa92bd2-86fe-4228-bdd4-56bb66efa205", ["305ec6c9", "8d8f9ec5", "ac1d9951", "c5586b61", "a53a3c0c", "f398a152", "f93fcd45", "2ad934fd", "1b1b834b", "5f6ea584", "c6fefb78", "a2d14dd0", "f6e463c0", "a70a7726", "a5327c9b", "b7de78bc", "f6504b58", "212d98fa", "31a230dc"]],
+  ["front-hagia", "HAGIA", 41.008526, 28.980048, 123, 80, 75, "", ["a3f7d6eb", "b5fb5201", "2cdf9ec4", "069fde1b", "e6bd5223", "d6ba4df8", "c1f188b0", "a6d46276", "e63e6d5c", "a6d4540d", "1d08e078", "9e3260b6", "f81e3c32", "0ed2c065", "dc6657f1", "99f67cfd", "a4e31e53", "563a3a48", "dd6d86eb", "ce7df9e8", "d8c0c3f9", "9b0098b1", "03b36d93", "3938beb4", "3913e1e8", "ab0d1fcd", "08acdef2", "f9726d54", "199e1c9e", "2aef1c51", "b906fa31", "a78abc59", "854d253d", "97c5355e", "c903558d", "c2a3f1a8", "4a7784e9"]],
+  ["front-peter-dome", "CUPOLA", 41.902156, 12.453373, 0, 58, 137, "4aa92bd2-86fe-4228-bdd4-56bb66efa205", ["d3780216", "7ec22aab", "a26b1dc5"]],
+  ["front-bernini-s", "BERNINI_S", 41.901929, 12.457278, 0, 176, 23, "", ["f1cb69ce"]], ["front-bernini-n", "BERNINI_N", 41.902522, 12.457258, 180, 176, 23, "", ["e1dc8d0a"]], ["front-piazza", "PIAZZA", 41.902239, 12.45726, 0, 124, 41, "", ["59e92d30", "4138d0be"]],
   ["front-taj-s", "TAJ_FACE", ...taj(-5.7, -26.9), 0, 42, 33, TAJ_ID], ["front-taj-n", "TAJ_FACE", ...taj(-6.1, 29.7), 180, 42, 33, TAJ_ID], ["front-taj-e", "TAJ_FACE", ...taj(21.9, 1.5), 270, 42, 33, TAJ_ID], ["front-taj-w", "TAJ_FACE", ...taj(-34.2, 1.4), 90, 42, 33, TAJ_ID],
   ["front-taj-se", "TAJ_CORNER", ...taj(18.9, -23.3), 315, 9, 30, TAJ_ID], ["front-taj-sw", "TAJ_CORNER", ...taj(-30.5, -23), 45, 9, 30, TAJ_ID], ["front-taj-nw", "TAJ_CORNER", ...taj(-30.8, 25.7), 135, 9, 30, TAJ_ID], ["front-taj-ne", "TAJ_CORNER", ...taj(18.3, 26.4), 225, 9, 30, TAJ_ID],
   ["front-taj-dome", "TAJ_DOME", ...taj(-7, 3), 0, 30, 73, TAJ_ID, ["82463d8b", "61b48c17"]],
@@ -40,4 +43,16 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-reichstag", "PORT:6:12.6:4:19:1:2.6:5.2:d3c3a2", 52.5185973, 13.3753334, 90, 28, 27, "b402b8a3"],
   ["front-karls", "PORT:6:8:2.2:13.2:0.75:2.4:4.4:ece2cf", 48.1985304, 16.3716864, 154, 19, 20, "f98dee03"],
   ["front-bigben", "BIGBEN", 51.5007004, -0.1245776, 6.4, 13.4, 96.3, "", ["e8b13135", "8ac593da", "fb547d35", "80890688", "febb6d66", "18c0d454", "d1d2d99c"]],
+  ["front-michel", "MICHEL", 48.6360316, -1.5114798, -18.5, 120, 86, "", ["b3640649", "03fcd390", "d05229d8", "431da842", "0f095c83", "a823ce6f", "00d8afdd", "52cc98d9", "5175da7c", "aa250166", "e5fe5dad", "65cd8270", "8c85de64", "5b1138fc", "baed8e08", "07fb05a2", "96b750cd", "10a67f49", "da5172fe", "46de4ad7", "af7db9b2", "e3abc083"]],
+  ["front-kotel", "KOTEL", 31.776684, 35.23442, 80.3, 60, 19, "", ["7dd3f76d", "cb5cf5aa"]],
+  ["front-spasskaya", "SPAS", 55.752511, 37.621355, 225, 24, 71, "fd07e8cd"],
+  ["front-familia", "FAMILIA", 41.403589, 2.174347, 225, 110, 172.5, "f87a293b"],
+  ["front-edinburgh", "EDIN", 55.948569, -3.198505, 0, 60, 40, "4cb91527"],
+  ["front-angkor", "ANGKOR", 13.41245, 103.866934, 90, 172, 65, "", ["42662176", "3d863a8f", "6378658d", "95fdb3b0", "ae319c0f", "56004147", "cae5718d", "0df2b6d9", "b469915d", "97988434"]],
+  ["front-angkorgate", "ANGKORGATE", 13.412525, 103.861785, 90, 232, 24, "", ["a929d297"]],
+  ["front-angkorbook-n", "ANGKORBOOK", 13.412774, 103.863526, 90, 28, 12, "", ["7cf12662"]], ["front-angkorbook-s", "ANGKORBOOK", 13.412195, 103.86352, 90, 28, 12, "", ["7e186328"]],
+  ["front-independence", "INDHALL", 39.948903, -75.150024, 190, 32.6, 51, "", ["631c84f1"]],
+  ["front-harbour", "HARBOUR", -33.852283, 151.210673, -62.5, 60, 134, "", ["98f51750", "4d8046dc"]],
+  ["front-opera", "OPERA", -33.857841, 151.214879, 13.3, 86, 9, ""],
+  ["front-basil", "BASIL", 55.75252, 37.6231, 0, 50, 65, ""],
 ];

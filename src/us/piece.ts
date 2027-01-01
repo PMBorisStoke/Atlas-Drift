@@ -14,11 +14,13 @@ import { homes, tidy } from "./homes";
 import { ages } from "./ages";
 import { align, gridded, survey, surveyed } from "./survey";
 import { cliffs } from "./petra";
+import { HARBOUR } from "./harbour";
 import { piers, TRIUMPHS } from "./rome";
 import { stops as ancientStops } from "./ancient";
 import { frontFloors, frontStops } from "./fronts";
 import { oldFloors } from "./grounds";
-import { sculpt } from "./sculpt";
+import { sculpt, shellStops } from "./sculpt";
+import { SHELLS } from "./made";
 import type { Part } from "../world/buildings";
 
 /** Triangles ready to draw. `a` holds four small numbers per corner whose meaning depends on the sheet. */
@@ -134,6 +136,17 @@ export async function piece(px: number, py: number): Promise<Piece> {
     const k = roads[who[q]]?.rank >= 2 ? 11 : 5, d = Math.max(0, k - Math.abs(F[q] - F2[q]));
     F[q] -= (d * d) / (4 * k);
   }
+  // The crossing at Shibuya is one open roadway from kerb to kerb, not five streets with islands between them.
+  const k14s = 2 ** 14, sx = (((139.7005 + 180) / 360) * k14s - P.x) * P.size - ox, sz = ((0.5 - Math.asinh(Math.tan((35.6595 * Math.PI) / 180)) / (2 * Math.PI)) * k14s - P.y) * P.size - oz;
+  if (Math.hypot(sx, sz) < 1200) {
+    const ring = [[-25, -12], [-29, 7], [-18, 16], [9, 22], [22, 26], [26, -4], [22, -13], [5, -19]].map(([x, z]) => [x + sx, z + sz]), n = ring.length, street = roads.reduce((b, r, i) => (r.rank > (roads[b]?.rank ?? -1) ? i : b), 0);
+    for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+      const x = i * fine, z = j * fine; if (Math.hypot(x - sx, z - sz) > 60) continue;
+      let d = 1e9, inn = false;
+      for (let e = 0, f = n - 1; e < n; f = e++) { const [ax, az] = ring[f], [bx, bz] = ring[e], t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2))); d = Math.min(d, Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az))); if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) inn = !inn; }
+      const q = j * W + i, v = (inn ? -d : d) - 2; if (v < F[q]) { F[q] = v; if (who[q] < 0) who[q] = street; }
+    }
+  }
   const kerb = new Uint8Array(W * W);
   // How strongly a corner belongs to a street with kerbs, and where its sidewalk starts.
   const kinds = (x: number, z: number) => { const i = Math.floor(((x + ox) / P.size) * PX), j = Math.floor(((z + oz) / P.size) * PX); return i < 0 || j < 0 || i >= PX || j >= PX ? GREEN : P.cover[j * PX + i]; };
@@ -240,7 +253,9 @@ export async function piece(px: number, py: number): Promise<Piece> {
   };
   const paint = new Build(), edgeAt = (x: number, z: number) => bilinear(F, W, x / fine, z / fine);
   const inSquare = (x: number, z: number) => x >= 0 && z >= 0 && x < size && z < size;
-  mark(roads, P.spots.map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), paint, land, inSquare, { signals, stops, signs, lamps }, edgeAt, country, drape);
+  // The great crossing of Shibuya: the ways around it are its crossings too, and broad.
+  const scramble = country === "JP" && Math.hypot(P.lat - 35.6595, P.lon - 139.7005) < 0.02;
+  mark(roads, P.spots.map((s) => ({ ...s, x: s.x - ox, z: s.z - oz })), paint, land, inSquare, { signals, stops, signs, lamps }, edgeAt, country, drape, paths.filter((r) => r.sub === "crosswalk" || scramble && r.kind === "footway" && !r.sub).map((r) => r.line), scramble ? 2.6 : 1.6);
   // In sand and on bare tawny earth a path is the same stuff trodden hard, and a paved one is dusted with it.
   const worn = (x: number, z: number, paved: boolean): [number, number, number, number] | null => {
     const cell = (v: number) => Math.max(0, Math.min(127, Math.floor((v / P.size) * 128))), i = cell(z + oz) * 128 + cell(x + ox), c = [0, 1, 2].map((k) => (P.tint[i * 3 + k] / 255) ** 2.2), sand = (P.sand?.[i] ?? 0) / 255;
@@ -249,19 +264,21 @@ export async function piece(px: number, py: number): Promise<Piece> {
     return [4, ...own.map((v, k) => v * (1 - t) + Math.min(0.62, c[k] * 0.92) * t)] as [number, number, number, number];
   };
   // Footpaths lie on top of the ground and stop at the kerb.
-  for (const r of paths) {
+  // Where a trodden trail meets a paved walk, the paving lies on top.
+  for (const r of [...paths].sort((a, b) => Number(a.paved) - Number(b.paved))) {
     if (r.sub === "crosswalk" || r.sub === "crossing") continue;
     const pts = along(r.line, 2), reach = r.half; let last: { x: number; z: number; l: [number, number]; r: [number, number] } | null = null;
     pts.forEach(([x, z, dx, dz]) => {
       if (!inSquare(x, z) || edgeAt(x, z) < 0.25) { last = null; return; }
       const now = { x, z, l: [x - dz * reach, z + dx * reach] as [number, number], r: [x + dz * reach, z - dx * reach] as [number, number] };
-      if (last) { const a = last, ex = x - a.x, ez = z - a.z, l = Math.hypot(ex, ez) || 1; if (l > 0.05) drape(paint, [a.l, now.l, now.r, a.r], 0.02, (u, v) => worn(u, v, r.paved) ?? [r.paved ? 2 : 3, Math.max(-1, Math.min(1, ((u - a.x) * -ez + (v - a.z) * ex) / l / reach)), 0, 0], true); }
+      if (last) { const a = last; if (Math.hypot(x - a.x, z - a.z) > 0.05) drape(paint, [a.l, now.l, now.r, a.r], r.paved ? 0.026 : 0.02, (u, v) => worn(u, v, r.paved) ?? (r.paved ? [2, 0.33, 0.315, 0.28] : [4, 0.3, 0.255, 0.19]), true); }
       last = now;
     });
   }
   const bars: number[] = [];
   // The side spans of Tower Bridge hang from its chains.
-  const k14 = 2 ** 14, tb = [((-0.0753639 + 180) / 360) * k14, (0.5 - Math.asinh(Math.tan((51.5055157 * Math.PI) / 180)) / (2 * Math.PI)) * k14], hung: [number, number] | null = Math.hypot(tb[0] - P.x, tb[1] - P.y) < 3 ? [(tb[0] - P.x) * P.size - ox, (tb[1] - P.y) * P.size - oz] : null;
+  // Roadways that hang without piers: the Tower Bridge and the Sydney Harbour Bridge.
+  const k14 = 2 ** 14, hung = [[51.5055157, -0.0753639, 135], [HARBOUR.lat, HARBOUR.lon, 284]].map(([la, lo, r]): [number, number, number] => [(((lo + 180) / 360) * k14 - P.x) * P.size - ox, ((0.5 - Math.asinh(Math.tan((la * Math.PI) / 180)) / (2 * Math.PI)) * k14 - P.y) * P.size - oz, r]).find((t) => Math.hypot(t[0], t[1]) < 9000) ?? null;
   const { deck, decks } = spans(country, bridges, (x, z) => quay?.wet(x, z) ? quay.level(x, z) - 0.5 : land(Math.max(-4, Math.min(size + 4, x)), Math.max(-4, Math.min(size + 4, z))), inSquare, paint, P.pylons.map((p) => ({ ...p, x: p.x - ox, z: p.z - oz })), P.cables.map((c) => ({ ...c, x0: c.x0 - ox, z0: c.z0 - oz, x1: c.x1 - ox, z1: c.z1 - oz })), bars, P.benches.map((l) => l.map((v, i) => v - (i % 2 ? oz : ox))), hung);
   // Lamps on a bridge stand on its deck, not in the river.
   const dry = new Set<number>();
@@ -298,6 +315,7 @@ export async function piece(px: number, py: number): Promise<Piece> {
     const own = ancientStops(b, r, low);
     if (own) bars.push(...own);
     else if (b.tags.form === "front") { bars.push(...frontStops(b, low)); levels.push(...frontFloors(b, low)); }
+    else if (SHELLS[b.id]) { r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + 8.8); }); levels.push({ ring: b.ring, a: low + 9, b: 0, c: 0 }); bars.push(...shellStops(b, low)); }
     else if (b.min < 2 && b.h > 1 && b.area > 0.8 && !/^(eiffel|wheel|arcade|chain|cavemouth|stone|tomb|triumph|front)$/.test(String(b.tags.form))) r.forEach(([x, z], i) => { const q = r[(i + 1) % r.length]; bars.push(x, z, q[0], q[1], 0.05, low + b.h); });
   }
   for (const b of mine) if (b.tags.form === "triumph") for (const [u0, u1] of piers(b.id)) { const c = Math.cos((Number(b.tags.turn) * Math.PI) / 180), s = Math.sin((Number(b.tags.turn) * Math.PI) / 180); bars.push(b.cx + c * u0, b.cz + s * u0, b.cx + c * u1, b.cz + s * u1, TRIUMPHS[b.id].d / 2 + 0.8, land(b.cx, b.cz) + b.h); }
@@ -455,7 +473,7 @@ function fence(m: Build, w: Wall, ox: number, oz: number, land: (x: number, z: n
 }
 
 /** Lane lines, stop lines and crosswalks; signals, stop signs and street names at the corners. */
-function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, out: Pick<Piece, "signals" | "stops" | "signs" | "lamps">, edge: (x: number, z: number) => number, country: string, drape: (m: Build, shape: [number, number][], up: number, dye: (x: number, z: number) => [number, number, number, number]) => void): void {
+function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, out: Pick<Piece, "signals" | "stops" | "signs" | "lamps">, edge: (x: number, z: number) => number, country: string, drape: (m: Build, shape: [number, number][], up: number, dye: (x: number, z: number) => [number, number, number, number]) => void, ways: Float64Array[] = [], broad = 1.6): void {
   const us = country === "US" || country === "CA", H = keepsLeft(country) ? -1 : 1, mid = yellow(country) ? YELLOW : WHITE;
   const strip = (x0: number, z0: number, x1: number, z1: number, half: number, col: number) => {
     const l = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (-(z1 - z0) / l) * half, nz = ((x1 - x0) / l) * half;
@@ -520,8 +538,19 @@ function mark(roads: Road[], spots: Spot[], m: Build, land: (x: number, z: numbe
     }
   }
   // Mapped crosswalks, ladder style, across the street they lie on.
+  // Where the map draws the way people cross, at whatever slant, the bars follow it from kerb to kerb.
+  const drawn: number[] = [];
+  for (const w of ways) {
+    const p = along(w, 0.9), n = p.length; let run: number[] = [];
+    for (let i = 0; i <= n; i++) {
+      if (i < n && edge(p[i][0], p[i][1]) < -0.35) { run.push(i); continue; }
+      if (run.length > 3) { const [x, z] = p[run[run.length >> 1]]; if (signalAt(x, z, 42)) for (const k of run) { const [a, b, dx, dz] = p[k]; drawn.push(a, b); if (mine(a, b)) strip(a + dz * broad, b - dx * broad, a - dz * broad, b + dx * broad, 0.23, WHITE); } }
+      run = [];
+    }
+  }
   for (const c of walks) {
     if (!mine(c.x, c.z)) continue;
+    let near = false; for (let i = 0; i < drawn.length && !near; i += 2) near = Math.hypot(drawn[i] - c.x, drawn[i + 1] - c.z) < 5; if (near) continue;
     let best: Road | null = null, dir = [1, 0], d = 4;
     for (const [r, i] of grid.get(key(c.x, c.z)) ?? []) { const t = toSegment(c.x, c.z, r.line, i); if (t < d && r.rank > 0) { d = t; best = r; const l = Math.hypot(r.line[i] - r.line[i - 2], r.line[i + 1] - r.line[i - 1]) || 1; dir = [(r.line[i] - r.line[i - 2]) / l, (r.line[i + 1] - r.line[i - 1]) / l]; } }
     if (!best || !signalAt(c.x, c.z, 40) && best.rank < 3) continue;
@@ -657,7 +686,7 @@ function statue(m: Build, at: [number, number, number], n: [number, number, numb
   const flip = u[0] * n[2] - u[2] * n[0] > 0;
   for (let r = 1; r < rows.length; r++) for (let i = 0; i < K; i++) { const j = (i + 1) % K, q = [rows[r - 1][i], rows[r - 1][j], rows[r][j], rows[r][i]]; if (flip) q.reverse(); m.idx.push(q[0], q[2], q[1], q[0], q[3], q[2]); }
 }
-function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[], benches: Float64Array[], hung: [number, number] | null): { deck: Sheet | null; decks: Deck[] } {
+function spans(country: string, list: Road[], land: (x: number, z: number) => number, mine: (x: number, z: number) => boolean, paint: Build, pylons: Pylon[], cables: Cable[], bars: number[], benches: Float64Array[], hung: [number, number, number] | null): { deck: Sheet | null; decks: Deck[] } {
   const m = new Build(), decks: Deck[] = [], us = country === "US" || country === "CA", mid = yellow(country) ? YELLOW : WHITE, H = us || !keepsLeft(country) ? 1 : -1;
   for (const r of list) {
     const pts = along(r.line, r.kind === "rampart" ? 2 : 4), n = pts.length;
@@ -716,7 +745,7 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
         if (!r.oneway) { if (us) { line(-0.12, YELLOW); line(0.12, YELLOW); } else if (dash || each > 1) line(0, mid); if (dash) for (let k = 1; k < each; k++) { line(k * 3.4, WHITE); line(-k * 3.4, WHITE); } }
         else { line((-r.half + 0.5) * H, us ? YELLOW : WHITE); line((r.half - 0.5) * H, WHITE); if (dash) for (let k = 1; k < each; k++) line(-r.half + 0.6 + k * 3.4, WHITE); }
       }
-      if (!r.arch && !(hung && Math.hypot(b[0] - hung[0], b[1] - hung[1]) < 135) && i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
+      if (!r.arch && !(hung && Math.hypot(b[0] - hung[0], b[1] - hung[1]) < hung[2]) && i % 5 === 0 && y[i] - land(b[0], b[1]) > 3.5 && L > 30 && !cables.some((c) => { const dx = c.x1 - c.x0, dz = c.z1 - c.z0, l = Math.hypot(dx, dz), t = ((b[0] - c.x0) * dx + (b[1] - c.z0) * dz) / l; return t > -8 && t < l - 12 && Math.abs((b[0] - c.x0) * dz - (b[1] - c.z0) * dx) / l < 45; })) for (const s of [-0.55, 0.55]) { // piers
         const c = P(b, r.half * s, 0), g = land(c[0], c[2]) - 1;
         for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (e: number, yy: number): [number, number, number] => [c[0] + ux * 0.55 - uz * e, yy, c[2] + uz * 0.55 + ux * e]; quad(q(0.55, g), q(-0.55, g), q(-0.55, y[i] - 1), q(0.55, y[i] - 1), [ux, 0, uz], 1, colour); }
       }
@@ -864,11 +893,12 @@ function plant(P: Place, ox: number, oz: number, size: number, land: (x: number,
     const w = n + 1, sum = new Int32Array(w * w), used = new Uint8Array(n * n), T = (i: number, j: number) => P.tree![(j0 + j) * PX + i0 + i];
     const hit = new Uint8Array(n * n);
     for (const b of houses) { let x0 = 1e9, x1 = 0, z0 = 1e9, z1 = 0; for (let i = 0; i < b.ring.length; i += 2) { x0 = Math.min(x0, b.ring[i]); x1 = Math.max(x1, b.ring[i]); z0 = Math.min(z0, b.ring[i + 1]); z1 = Math.max(z1, b.ring[i + 1]); } for (let j = Math.max(0, Math.floor(z0 * s)); j <= Math.min(n - 1, z1 * s); j++) for (let i = Math.max(0, Math.floor(x0 * s)); i <= Math.min(n - 1, x1 * s); i++) if (within(b.ring, (i + 0.5) / s, (j + 0.5) / s)) hit[j * n + i] = 1; }
+    for (const g of oldFloors(P.x, P.y, P.size)) if (g.clear) { const r = g.ring.map((v, q) => v - (q % 2 ? oz : ox)); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (within(r, (i + 0.5) / s, (j + 0.5) / s)) hit[j * n + i] = 1; }
     for (let j = 0; j < n; j++) for (let i = 0, r = 0; i < n; i++) { r += T(i, j) && !hit[j * n + i] ? 1 : 0; sum[(j + 1) * w + i + 1] = sum[j * w + i + 1] + r; }
     const share = (i: number, j: number, r: number) => { const a = Math.max(0, i - r), b = Math.min(n, i + r + 1), c = Math.max(0, j - r), d = Math.min(n, j + r + 1); return (sum[d * w + b] - sum[c * w + b] - sum[d * w + a] + sum[c * w + a]) / ((b - a) * (d - c)); };
     const woods = share(n >> 1, n >> 1, n >> 1) > 0.45;
     for (const r of woods ? [5, 4, 3, 2] : [6, 5, 4, 3, 2, 1]) for (let j = r; j < n - r; j += 1) for (let i = r + (j % 2); i < n - r; i += 2) {
-      if (used[j * n + i] || !T(i, j) || share(i, j, r) < (r === 1 ? 1 : 0.86)) continue;
+      if (used[j * n + i] || hit[j * n + i] || !T(i, j) || share(i, j, r) < (r === 1 ? 1 : 0.86)) continue;
       const q = Math.round(r * (woods ? 1.7 : 1.45));
       let clash = false;
       for (const [a, b] of [[q, 0], [-q, 0], [0, q], [0, -q]]) { const u = i + a, v = j + b; if (u >= 0 && v >= 0 && u < n && v < n && used[v * n + u] === 1 && rnd(i, j) < 0.7) { clash = true; break; } }
