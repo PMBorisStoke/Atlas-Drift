@@ -70,6 +70,8 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-synagogue", "SYNAGOGUE", 32.881046, 35.575337, 0, 36, 9, "", ["07f80afa"]],
   ["front-peterhouse", "PETERHOUSE", 32.880499, 35.575383, 0, 28, 9, "", ["cd6738be"]],
   ["front-beatitudes", "BEATITUDES", 32.880773, 35.555921, 172, 22, 18, "", ["95b888cd"]],
+  ["front-masadabench", "MASADABENCH", 31.317448, 35.353235, -37, 13, 3, ""],
+  ["front-masadalow", "MASADALOW", 31.318654, 35.354431, 180, 15, 5, ""],
   ["front-congress", "CONGRESS", 39.948993, -75.150644, 190, 15.4, 28, "", ["5b9066f8"]],
   ["front-oldcityhall", "CITYHALL", 39.948875, -75.149413, 190, 15.4, 28, "", ["9dad277b"]],
   ["front-independence", "INDHALL", 39.948903, -75.150024, 190, 32.6, 51, "", ["631c84f1"]],
