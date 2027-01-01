@@ -19,7 +19,8 @@ import { dress, fallen, mastaba, granada, MADE, mount, outline, scheme, SHELLS }
 import { type Cliff, gorge } from "./petra";
 import { aerial, crown, deepest, EARTH, english, far, flats, vector, type Feature, type Tags } from "./data";
 import { atlas, countryAt, waysOf, type Ways } from "./lands";
-import { bigBook, book, cuts, deckNear, land as height } from "./bridges";
+import { jetty } from "./jetty";
+import { bigBook, wholeLine, book, cuts, deckNear, land as height } from "./bridges";
 
 /** What covers the ground, sorted from the aerial. */
 export const GREEN = 0, ASPHALT = 1, CONCRETE = 2, SOIL = 3, WATER = 4;
@@ -31,7 +32,7 @@ export const Z = 14, CUT = 4;
 export interface Arches { x: number; z: number; ux: number; uz: number; piers: number[]; half: number; statues: boolean }
 export interface Road {
   line: Float64Array; kind: string; sub: string; name: string; half: number; oneway: boolean; bridge: boolean; paved: boolean;
-  /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; /** a boardwalk: planks a hand above the ground, all along */ board?: boolean; /** masonry arches carry it */ arch?: Arches; /** half the width of the whole bridge, sidewalks and all */ broad?: number; speed: number;
+  /** Kerbs, and the strip between kerb and sidewalk on each side (-1: no sidewalk). */ urban: boolean; walk: [number, number]; rank: number; len: number; /** heights of a bridge's roadway, evenly spaced */ deck?: Float64Array; /** a boardwalk: planks a hand above the ground, all along */ board?: boolean; /** masonry arches carry it */ arch?: Arches; /** half the width of the whole bridge, sidewalks and all */ broad?: number; /** the bridge to Mont-Saint-Michel */ jetty?: boolean; speed: number;
   /** ends that meet nothing */ loose: [boolean, boolean]; bulb: [number, number];
 }
 /** Twice the area inside a ring, with its sign telling which way it runs. */
@@ -131,7 +132,9 @@ async function make(x: number, y: number): Promise<Place> {
   }
   if (flagged.length) {
     const big = flagged.some((f) => f.base.rank >= 4) ? await bigBook(Z, x, y).catch(() => null) : null, rest = flagged.filter((f) => !big?.has(String(f.q.tags.id)));
-    const near = book(rest.map((f) => ({ id: String(f.q.tags.id), line: f.world, q: f.q })), EARTH * Math.cos((lat * Math.PI) / 180), () => false);
+    // Those that go on into the next square are followed there.
+    const lines = await Promise.all(rest.map(async (f) => (f.world.some((v, i) => { const u = v * n - (i % 2 ? y : x); return u < 0 || u > 1; }) ? await wholeLine(String(f.q.tags.id), Z, x, y).catch(() => null) : null) ?? f.world));
+    const near = book(rest.map((f, i) => ({ id: String(f.q.tags.id), line: lines[i], q: f.q })), EARTH * Math.cos((lat * Math.PI) / 180), () => false);
     for (const { base, q, afoot, world } of flagged) {
       const rest = afoot ? paths : roads;
       const w = big?.get(String(q.tags.id)) ?? near.get(String(q.tags.id));
@@ -159,6 +162,7 @@ async function make(x: number, y: number): Promise<Place> {
     }
     for (const l of planks) roads.push({ line: l, kind: "footway", sub: "", name: "", half: 1.15, oneway: false, bridge: true, board: true, deck: new Float64Array(2), paved: true, urban: false, walk: [-1, -1], rank: 0, len: 0, speed: 0, loose: [false, false], bulb: [0, 0] });
   }
+  jetty(lat, lon, roads, paths, (a, b) => [(((b + 180) / 360) * n - x) * size, ((0.5 - Math.asinh(Math.tan((a * Math.PI) / 180)) / (2 * Math.PI)) * n - y) * size]);
   for (const r of roads) r.len = length(r.line);
 
   // Old bridges stand on masonry arches. The map tells which, and often where their piers are; otherwise the spans are made even.

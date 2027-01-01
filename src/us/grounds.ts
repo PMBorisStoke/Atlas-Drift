@@ -45,6 +45,10 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   { lat: 37.9716, lon: 23.726, turn: 0, bare: true, rock: [176, 164, 146], ring: [-60, -10, -60, -40, 0, -66, 60, -70, 130, -60, 150, 0, 130, 60, 40, 50, -40, 40] },
   // The old causeway and car parks beside the Mount, still in the survey, were cleared away in 2015.
   { lat: 48.6335, lon: -1.5105, turn: 0, y: 4.6, ring: [-16, -105, 2, 0, 24, 75, 70, 180, 106, 310, 174, 310, 138, 180, 92, 75, 70, 0, 52, -105] },
+  // The dyke where that bridge begins.
+  { lat: 48.633, lon: -1.5097, turn: 0, y: 5.75, ring: [242, 503, 276, 503, 278, 522, 276, 560, 242, 560] },
+  // The platform before its gates, level with the end of the bridge.
+  { lat: 48.633, lon: -1.5097, turn: 0, y: 7.2, ring: [-122, -112, -101, -126, -92, -150, -84, -205, -100, -226, -126, -240, -160, -232, -166, -204, -148, -160, -134, -130] },
   // The paved space before the Western Wall.
   { lat: 31.776684, lon: 35.23442, turn: 80.3, y: 729.2, ring: [-38, -14, 34, -14, 34, 29, -38, 29] }, { lat: 31.776684, lon: 35.23442, turn: 80.3, own: true, ring: [-31, -3, 30, -3, 30, 17, -31, 17] },
 ];

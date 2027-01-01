@@ -47,9 +47,9 @@ button, input, summary, label { font: inherit; color: inherit; }
 .what i { display: none; }
 .what.pin { pointer-events: auto; white-space: nowrap; min-height: 0; left: 0; width: max-content; top: 0; bottom: auto; max-width: min(300px, calc(100vw - 24px)); height: 38px; padding: 0 14px; border-radius: 19px; background: rgb(22 40 44 / .82); overflow: visible; animation: none; will-change: transform; }
 .what.pin span { display: inline-block; max-width: 210px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; line-height: 1.3; }
-.what.pin i { display: block; position: absolute; top: 100%; left: 50%; width: 2px; height: 14px; margin-left: -1px; background: var(--brass); box-shadow: 0 0 3px rgb(10 25 30 / .6); }
-.what.pin i::after { content: ""; position: absolute; left: -4px; bottom: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 2px rgb(22 40 44 / .7); }
-.what.pin:is([data-at=left], [data-at=right]) i { top: 50%; left: auto; width: 10px; height: 10px; margin: -5px 0 0; border: solid var(--brass); border-width: 2px 0 0 2px; background: none; box-shadow: none; transform: rotate(-45deg); }
+.what.pin i { display: block; position: absolute; bottom: 100%; left: 50%; width: 2px; height: 14px; margin-left: -1px; background: var(--brass); box-shadow: 0 0 3px rgb(10 25 30 / .6); }
+.what.pin i::after { content: ""; position: absolute; left: -4px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 2px rgb(22 40 44 / .7); }
+.what.pin:is([data-at=left], [data-at=right]) i { top: 50%; bottom: auto; left: auto; width: 10px; height: 10px; margin: -5px 0 0; border: solid var(--brass); border-width: 2px 0 0 2px; background: none; box-shadow: none; transform: rotate(-45deg); }
 .what.pin:is([data-at=left], [data-at=right]) i::after { display: none; }
 .what.pin[data-at=left] { padding-left: 32px; } .what.pin[data-at=left] i { left: 16px; }
 .what.pin[data-at=right] { padding-right: 32px; } .what.pin[data-at=right] i { right: 16px; transform: rotate(135deg); }
