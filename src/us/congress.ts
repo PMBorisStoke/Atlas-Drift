@@ -1,6 +1,7 @@
 import type { Front } from "./fronts";
 import type { Floor, Stop } from "./fronts3";
 import { bricks, cornice, sash, slab } from "./indhall";
+import { octa } from "./octa";
 
 /** Congress Hall (1789, lengthened 1793) and its twin Old City Hall (1791), either side of Independence Hall. Sizes from the measured drawings of the
  *  Historic American Buildings Survey, PA-1431 and PA-1432 (Library of Congress, public domain). By eye: shades, the scrolls of the balcony, the back gables.
@@ -64,11 +65,11 @@ function hall(f: Front, k: Kind): void {
   f.block(-A, A, EAVE - 0.06, EAVE, -L, L, TRIM); pediment(f, 4.2, EAVE, 2.55, W); if (k.back > 2) pediment(back, k.back, EAVE, 2.55, D);
   else { back.block(-1.35, 1.35, EAVE, 15.2, D - 3.2, D - 0.6, SHADE); back.hole(0, 1.9, EAVE + 0.3, 15.5, D - 0.58, [TRIM, GLASS], 1, 0.12); for (const x of [-0.42, 0, 0.42]) back.flat(x - 0.025, x + 0.025, EAVE + 0.3, 14.6, D - 0.5, TRIM); for (const v of [13.7, 14.2, 14.6]) back.flat(-0.8, 0.8, v, v + 0.05, D - 0.5, TRIM); back.tri([[-1.7, 15.15], [1.7, 15.15], [0, 16.3]], D - 0.57, TRIM); for (const e of [-1, 1]) slab(back, [[e * 1.8, 15.1, D - 0.3], [0, 16.4, D - 0.3], [0, 16.4, D - 7.2], [e * 1.8, 15.1, D - 4.6]], SHAKE); }
   // The cupola: eight arches under a shingled dome, and the weathervane.
-  const C = f.constructor as new (...x: unknown[]) => Front, c = f.at(0, 0, k.cup), oct = (q: number): Front => new C(f.sink, c[0], c[1], c[2], f.turn + q * 45), b = k.cup;
-  f.block(-1.86, 1.86, 16, 18.1, b - 1.86, b + 1.86, TRIM); f.block(-1.95, 1.95, 18.02, 18.2, b - 1.95, b + 1.95, TRIM); f.body(0, b, [[1.66, 18.2], [1.66, 18.75], [1.74, 18.78], [1.74, 18.9], [0, 18.9]], TRIM, 8); f.body(0, b, [[1, 18.9], [1, 20.6]], "8f949a", 8);
+  const C = f.constructor as new (...x: unknown[]) => Front, c = f.at(0, 0, k.cup), oct = (q: number): Front => new C(f.sink, c[0], c[1], c[2], f.turn + q * 45), b = k.cup, cu = oct(0);
+  f.block(-1.86, 1.86, 16, 18.1, b - 1.86, b + 1.86, TRIM); f.block(-1.95, 1.95, 18.02, 18.2, b - 1.95, b + 1.95, TRIM); octa(cu, [[1.66, 18.2], [1.66, 18.75], [1.74, 18.78], [1.74, 18.9], [0, 18.9]], TRIM); octa(cu, [[1, 18.9], [1, 20.6]], "8f949a");
   for (let q = 0; q < 8; q++) { const g = oct(q), t = Math.PI / 8, v = Math.cos(t) * 1.56, x = Math.sin(t) * 1.56, S = 20.05, R = x - 0.16; g.column(x, v - 0.06, 18.9, S, 0.13, TRIM, 8); g.column(-x + 0.24, v - 0.02, 18.9, S, 0.07, TRIM, 6); g.column(x - 0.24, v - 0.02, 18.9, S, 0.07, TRIM, 6);
     for (let j = 0; j < 8; j++) { const a = (Math.PI * j) / 8, d = (Math.PI * (j + 1)) / 8; slab(g, [[Math.cos(a) * R, S + Math.sin(a) * R, v], [Math.cos(d) * R, S + Math.sin(d) * R, v], [Math.cos(d) * x * 1.02, 20.75, v], [Math.cos(a) * x * 1.02, 20.75, v]], TRIM); } for (const e of [-1, 1]) slab(g, [[e * R, S, v], [e * x, S, v], [e * x, 20.75, v]], TRIM); g.tri([[-0.06, S + R - 0.03], [0.06, S + R - 0.03], [0.1, S + R + 0.22], [-0.1, S + R + 0.22]], v + 0.05, SHADE); for (const u of [-0.45, -0.15, 0.15, 0.45]) g.block(u - 0.04, u + 0.04, 20.9, 21.04, v, v + 0.2, TRIM); }
-  f.body(0, b, [[1.5, 20.7], [1.58, 20.86], [1.6, 21], [1.86, 21.06], [1.88, 21.2], [1.7, 21.24]], TRIM, 8); f.body(0, b, [[1.72, 21.22], [1.5, 21.5], [1.36, 21.9], [1.16, 22.3], [0.8, 22.62], [0.52, 22.76]], SHAKE, 16); f.body(0, b, [[0.6, 22.72], [0.6, 22.86], [0.42, 22.95], [0.3, 23.2], [0.17, 23.5], [0.1, 23.85], [0.16, 23.95], [0.03, 24.05], [0.03, 27.5]], TRIM, 10); f.body(0, b, [[0, 24.62], [0.19, 24.7], [0.26, 24.9], [0.19, 25.1], [0, 25.18]], GOLD, 12); f.body(0, b, [[0.03, 27.3], [0.09, 27.45], [0, 27.83]], GOLD, 6);
+  octa(cu, [[1.5, 20.7], [1.58, 20.86], [1.6, 21], [1.86, 21.06], [1.88, 21.2], [1.7, 21.24]], TRIM); f.body(0, b, [[1.72, 21.22], [1.5, 21.5], [1.36, 21.9], [1.16, 22.3], [0.8, 22.62], [0.52, 22.76]], SHAKE, 16); f.body(0, b, [[0.6, 22.72], [0.6, 22.86], [0.42, 22.95], [0.3, 23.2], [0.17, 23.5], [0.1, 23.85], [0.16, 23.95], [0.03, 24.05], [0.03, 27.5]], TRIM, 10); f.body(0, b, [[0, 24.62], [0.19, 24.7], [0.26, 24.9], [0.19, 25.1], [0, 25.18]], GOLD, 12); f.body(0, b, [[0.03, 27.3], [0.09, 27.45], [0, 27.83]], GOLD, 6);
   const m = oct(0); for (const d of [-0.02, 0.02]) m.tri([[-0.85, 26.5], [-0.55, 26.62], [0.75, 26.72], [1.05, 26.62], [0.75, 26.5], [-0.55, 26.58], [-0.85, 26.8]], d, GOLD);
 }
 export const congress = (f: Front): void => hall(f, CONGRESS), cityhall = (f: Front): void => hall(f, CITY);

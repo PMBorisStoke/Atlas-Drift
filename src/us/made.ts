@@ -83,7 +83,6 @@ export const MADE: Made[] = [
   { id: "aqsa-porch", lat: 31.776549, lon: 35.235547, name: "", form: ["porch", 12, 1, 0], rgb: "cfc3a8" },
   { id: "nations", lat: 31.77928, lon: 35.23977, name: "Church of All Nations", form: ["nations", 19, 14, 0], rgb: "d6c8ab" },
   { id: "magdalene", lat: 31.778915, lon: 35.240858, name: "Church of Mary Magdalene", form: ["magdalene", 30, 8, 0], rgb: "e6dfd0" },
-  { id: "beatitudes", lat: 32.880747, lon: 35.555935, name: "", pieces: [{ x: 0, z: 0, w: 16, d: 16, turn: 0, min: 0, top: 12, rgb: "d9d2c4", n: 8 }, { x: 0, z: 0, w: 17, d: 17, turn: 0, min: 12, top: 12.6, rgb: "8a8780", n: 8 }, { x: 0, z: 0, w: 14, d: 14, turn: 0, min: 12.6, top: 19, rgb: "5d6266", n: 24, roof: "dome", rise: 6 }, { x: 0, z: 0, w: 1.6, d: 1.6, turn: 0, min: 18.6, top: 21, rgb: "8a8780", n: 8 }] },
   { id: "annunciation", lat: 32.701993, lon: 35.297915, name: "Basilica of the Annunciation", form: ["annunciation", 55, 18, 0, 8], rgb: "d9cfba", instead: ["26b0555c-2ba6-3f1c-940f-60e3260c10dd"] },
 ];
 /** Outline of one piece, in metres from the anchor. */

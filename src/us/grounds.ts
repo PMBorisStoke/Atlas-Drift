@@ -5,6 +5,8 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   // The hollow the quarrymen left around the Great Sphinx, and the ground of the two temples before it (east, south).
   { lat: 29.97526, lon: 31.13758, turn: 0, y: 20.6, ring: [-43, 15, -20, 21, 43, 25, 43, -26, -20, -27, -43, -18] }, { lat: 29.97526, lon: 31.13758, turn: 0, y: 19.2, ring: [43.5, 86, 94, 86, 94, -23, 43.5, -23] },
   LUXOR,
+  // Capernaum's synagogue and Saint Peter's house stood on one gently level shore, which the survey from space sees as lumps; the walk around the Church of the Beatitudes.
+  { lat: 32.881046, lon: 35.575337, turn: 0, y: -205.6, ring: [-17, -16, 48, -16, 48, 22, -17, 22] }, { lat: 32.881046, lon: 35.575337, turn: 0, y: -206.7, ring: [-20, 31, 62, 31, 62, 84, -20, 84] }, { lat: 32.880773, lon: 35.555921, turn: 172, y: -90.3, ring: [-13, -13, 13, -13, 13, 13, -13, 13] },
   // Edfu's temple was dug out of the town that had grown over it, down to the old floor; Philae's stands on ground levelled by engineers. No grass grows between either's walls.
   { lat: 24.977355, lon: 32.873484, turn: 1.95, y: 86.5, bare: true, ring: [-42, 22, 42, 22, 42, -14, 27.5, -14, 27.5, -145, -27.5, -145, -27.5, -14, -42, -14] },
   { lat: 24.0252, lon: 32.8843, turn: 0, y: 107.3, bare: true, ring: [-64, 88, -34, 88, -26, 50, -18, 8, -4, -12, 8, -66, -14, -80, -46, -62, -58, -20] }, { lat: 24.0252, lon: 32.8843, turn: 0, bare: true, ring: [-34, 70, -26, 50, -18, 8, 10, 4, 14, 24, 47, 24, 47, -4, 20, -10, 14, -66, 4, -70, -4, -12] },
