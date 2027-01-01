@@ -48,6 +48,7 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-angkor", "ANGKOR", 13.41245, 103.866934, 90, 172, 65, "", ["42662176", "3d863a8f", "6378658d", "95fdb3b0", "ae319c0f", "56004147", "cae5718d", "0df2b6d9", "b469915d", "97988434"]],
   ["front-angkorgate", "ANGKORGATE", 13.412525, 103.861785, 90, 232, 24, "", ["a929d297"]],
   ["front-angkorbook-n", "ANGKORBOOK", 13.412774, 103.863526, 90, 28, 12, "", ["7cf12662"]], ["front-angkorbook-s", "ANGKORBOOK", 13.412195, 103.86352, 90, 28, 12, "", ["7e186328"]],
+  ["front-independence", "INDHALL", 39.948903, -75.150024, 190, 32.6, 51, "", ["631c84f1"]],
   ["front-harbour", "HARBOUR", -33.852283, 151.210673, -62.5, 60, 134, "", ["98f51750", "4d8046dc"]],
   ["front-opera", "OPERA", -33.857841, 151.214879, 13.3, 86, 9, ""],
   ["front-basil", "BASIL", 55.75252, 37.6231, 0, 50, 65, ""],

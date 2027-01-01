@@ -10,7 +10,7 @@ export interface Stop { name: string; note: string; at: [number, number]; to: [n
 export interface Plan {
   id: string; name: string; about: string; lat: number; lon: number; /** degrees clockwise that the building's own north is turned from true north */ turn: number;
   /** where a visitor comes out again, looking back */ out: { lat: number; lon: number; heading: number };
-  /** just inside the door, in the building's own metres: east, south */ start: { x: number; z: number; to: [number, number] }; exit: { x: number; z: number; r: number };
+  /** just inside the door, in the building's own metres: east, south */ start: { x: number; z: number; to: [number, number]; /** which floor, where one lies over another */ y?: number }; exit: { x: number; z: number; r: number };
   /** round openings to the sky: middle, radius, the way they face */ open: { at: V; r: number; face: V; /** glazed so that no sunbeam falls through */ soft?: boolean }[];
   lamps: [number, number, number, number][]; /** light that has bounced about, by day and by night */ glow: [number, number]; floor: string; /** lettering around the walls, up to three lines */ words?: string[];
   /** raised or sunken floors and the stairs between them, sloping from x0 to x1 */ floors?: { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }[];

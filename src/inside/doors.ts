@@ -8,6 +8,7 @@ export const DOORS: Door[] = [
   { id: "sepulchre", name: "Inside the Church of the Holy Sepulchre", note: "The empty tomb, Calvary and the Stone of Unction", lat: 31.77825, lon: 35.2298, reach: 11, load: async () => (await import("./sepulchre")).SEPULCHRE },
   { id: "nativity", name: "Inside the Church of the Nativity", note: "Through the Door of Humility to the cave and the silver star", lat: 31.704356, lon: 35.207068, reach: 9, load: async () => (await import("./nativity")).NATIVITY },
   { id: "anne", name: "Inside the Anne Frank House", note: "Behind the bookcase to the rooms where Anne wrote her diary", lat: 52.37535, lon: 4.88401, reach: 12, load: async () => (await import("./anne")).ANNE },
+  { id: "indhall", name: "Inside Independence Hall", note: "The Assembly Room, the courtroom and the Long Gallery upstairs", lat: 39.94899, lon: -75.150005, reach: 13, load: async () => (await import("./indhall")).INDHALL },
   { id: "lincoln", name: "Inside the Lincoln Memorial", note: "The great statue and both speeches on the walls", lat: 38.88927, lon: -77.049995, reach: 10, load: async () => (await import("./lincoln")).LINCOLN },
   { id: "khufu", name: "Inside the Great Pyramid", note: "Up the Grand Gallery to the King's Chamber", lat: 29.98048, lon: 31.1342, reach: 24, load: async () => (await import("./khufu")).KHUFU },
   { id: "seti", name: "Inside the tomb of Seti I", note: "Down painted corridors to the vault with the star map", lat: 25.73997, lon: 32.60199, reach: 9, load: async () => (await import("./seti")).SETI },
