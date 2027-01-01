@@ -329,6 +329,7 @@ async function make(x: number, y: number): Promise<Place> {
     dress(q.tags);
     if (abroad && !revive(q.tags, Math.abs(area) / 2, ring, geo(cx, cz), piece)) continue;
     if (east && !piece && !home) eastern(q.tags, Math.abs(area) / 2, ring, geo(cx, cz), country, holy.some((g) => within(g, cx, cz))); if (q.tags.skip) continue;
+    if (String(q.tags.building_id).startsWith("6e59981f")) Object.assign(q.tags, { facade_color: "#e0d3b9", roof_color: "#e0d3b9" }); // the Parthenon is honey-coloured, not chalk
     if (String(q.tags.building_id ?? q.tags.id).startsWith("901ab1bd")) Object.assign(q.tags, { statue: true, facade_material: "stone" }); // the Statue of Liberty's pedestal and star fort: solid granite
     if (country === "ES") granada(q.tags, Math.abs(area) / 2, geo(cx, cz));
     if ((country === "IL" || country === "PS") && !fallen(...geo(cx, cz))) mount(q.tags, Math.abs(area) / 2, geo(cx, cz));

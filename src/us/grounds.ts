@@ -27,6 +27,10 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   { lat: 34.6873725, lon: 135.5258555, turn: 5.2, y: 31.5, ring: [-26, -28, 26, -28, 26, 27, -26, 27] },
   // The forecourt of Buckingham Palace: red tarmac, not lawn.
   { lat: 51.5013683, lon: -0.1417655, turn: 236.7, bare: true, rock: [150, 118, 108], ring: [-52, 44, 52, 44, 52, 0, -52, 0] },
+  // The Acropolis: from space its rock looks like one smooth hill. The ground inside the gateway, before it, on Nike's bastion and around the Erechtheion, and the bare rock between.
+  { lat: 37.9717234, lon: 23.7251659, turn: 76.1, y: 114.7, bare: true, rock: [176, 164, 146], ring: [-30, 21, 10, 21, 10, 15, 21, 15, 21, -13, -30, -13] }, { lat: 37.9717234, lon: 23.7251659, turn: 76.1, y: 117.6, bare: true, rock: [176, 164, 146], ring: [-16, -13, 16, -13, 16, -24, -16, -24] }, { lat: 37.9717234, lon: 23.7251659, turn: 76.1, y: 116, ring: [11, 21, 20, 21, 20, 35, 11, 35] },
+  { lat: 37.972091, lon: 23.7264809, turn: -4.9, y: 123.6, bare: true, rock: [176, 164, 146], ring: [-22, -5.7, 20, -5.7, 20, 20, -22, 20] }, { lat: 37.972091, lon: 23.7264809, turn: -4.9, y: 119.6, bare: true, rock: [176, 164, 146], ring: [-22, -20, 8, -20, 8, -6.2, -22, -6.2] },
+  { lat: 37.9716, lon: 23.726, turn: 0, bare: true, rock: [176, 164, 146], ring: [-60, -10, -60, -40, 0, -66, 60, -70, 130, -60, 150, 0, 130, 60, 40, 50, -40, 40] },
   // The old causeway and car parks beside the Mount, still in the survey, were cleared away in 2015.
   { lat: 48.6335, lon: -1.5105, turn: 0, y: 4.6, ring: [-16, -105, 2, 0, 24, 75, 70, 180, 106, 310, 174, 310, 138, 180, 92, 75, 70, 0, 52, -105] },
   // The paved space before the Western Wall.
