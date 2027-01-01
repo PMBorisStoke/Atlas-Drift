@@ -15,6 +15,8 @@ export const GROUNDS: { lat: number; lon: number; turn: number; /** none: only t
   { lat: 48.6360316, lon: -1.5114798, turn: -18.5, own: true, ring: [-72, 17, -42.6, 31.5, -15.5, 35.3, 16.2, 38.5, 34.2, 31.9, 33.6, 11.7, 45.6, -11.7, 54.2, -34.2, 12.1, -44, -23.6, -50.7, -34.7, -23.8, -61.9, -24.5, -70, -4] },
   // The old causeway and car parks beside the Mount, still in the survey, were cleared away in 2015.
   { lat: 48.6335, lon: -1.5105, turn: 0, y: 4.6, ring: [-16, -105, 2, 0, 24, 75, 70, 180, 106, 310, 174, 310, 138, 180, 92, 75, 70, 0, 52, -105] },
+  // The paved space before the Western Wall.
+  { lat: 31.776684, lon: 35.23442, turn: 80.3, y: 729.2, ring: [-38, -14, 34, -14, 34, 29, -38, 29] }, { lat: 31.776684, lon: 35.23442, turn: 80.3, own: true, ring: [-31, -3, 30, -3, 30, 17, -31, 17] },
 ];
 /** Their corners in metres from the north-west corner of a map square. */
 export function oldFloors(x: number, y: number, size: number): { y?: number; bare?: boolean; own?: boolean; ring: number[] }[] {

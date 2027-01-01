@@ -41,4 +41,5 @@ export const FRONTS: [string, string, number, number, number, number, number, st
   ["front-karls", "PORT:6:8:2.2:13.2:0.75:2.4:4.4:ece2cf", 48.1985304, 16.3716864, 154, 19, 20, "f98dee03"],
   ["front-bigben", "BIGBEN", 51.5007004, -0.1245776, 6.4, 13.4, 96.3, "", ["e8b13135", "8ac593da", "fb547d35", "80890688", "febb6d66", "18c0d454", "d1d2d99c"]],
   ["front-michel", "MICHEL", 48.6360316, -1.5114798, -18.5, 120, 86, "", ["b3640649", "03fcd390", "d05229d8", "431da842", "0f095c83", "a823ce6f", "00d8afdd", "52cc98d9", "5175da7c", "aa250166", "e5fe5dad", "65cd8270", "8c85de64", "5b1138fc", "baed8e08", "07fb05a2", "96b750cd", "10a67f49", "da5172fe", "46de4ad7", "af7db9b2", "e3abc083"]],
+  ["front-kotel", "KOTEL", 31.776684, 35.23442, 80.3, 60, 19, "", ["7dd3f76d", "cb5cf5aa"]],
 ];
