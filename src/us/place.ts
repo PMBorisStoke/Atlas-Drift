@@ -10,6 +10,7 @@ import { ROWS } from "./torii";
 import { yards } from "./yards";
 import { regionOf } from "./region";
 import { antique, fact, revive } from "./ancient";
+import { ancientGraves, below, shelter, tomb } from "./necropolis";
 import { dress, fallen, mastaba, granada, MADE, mount, outline, scheme, SHELLS } from "./made";
 import { type Cliff, gorge } from "./petra";
 import { aerial, crown, deepest, EARTH, english, far, vector, type Feature, type Tags } from "./data";
@@ -298,6 +299,7 @@ async function make(x: number, y: number): Promise<Place> {
   }
   const instead = new Set(MADE.flatMap((w) => w.instead ?? []));
   const geo = (a: number, b: number): [number, number] => [lat - (b - size / 2) / 111320, lon + (a - size / 2) / (111320 * Math.cos((lat * Math.PI) / 180))];
+  const pharaohs = country === "EG", grounds = pharaohs ? [...layer(base, "land"), ...layer(base, "land_use")].filter((q) => q.type === 3 && ancientGraves(q.tags)).map((q) => deep(q.parts[0])) : [], rooms = pharaohs ? layer(base, "infrastructure").filter((q) => q.type !== 1 && below(q.tags)).map((q) => deep(q.parts[0])) : [], pits: Wall[] = [];
   for (const q of shapes) if (q.type === 3 && !q.tags.is_underground) {
     const ring = local(q.parts[0]);
     // Courtyards run the other way round than the outline they follow.
@@ -328,7 +330,9 @@ async function make(x: number, y: number): Promise<Place> {
     if (home?.t.arcade && !q.tags.facade_color) q.tags.arcade = true;
     // Egypt's pyramids are mapped in a bright orange, or without a height.
     if (q.tags.roof_shape === "pyramidal" && (country === "EG" || country === "SD") && !/house|residential/.test(String(q.tags.class)) && Math.abs(area) > 300 && !(Number(q.tags.height) > 0 && Number(q.tags.roof_height) < Number(q.tags.height) * 0.8)) { const h = Number(q.tags.height) || Math.sqrt(Math.abs(area) / 2) * 0.62; Object.assign(q.tags, { height: h, roof_height: h - 0.5, roof_color: "#c9ad7f", facade_color: "#c9ad7f", class: "monument" }); }
+    if (pharaohs && !piece && !q.tags.ancient && tomb(q.tags, ring, cx, cz, Math.abs(area) / 2, rooms, grounds.some((g) => within(g, cx, cz)), cx < 0 || cz < 0 || cx >= size || cz >= size ? [] : houses, cx < 0 || cz < 0 || cx >= size || cz >= size ? [] : pits)) continue;
     if (cx < 0 || cz < 0 || cx >= size || cz >= size) continue; // the neighbouring square draws it
+    if (!piece && !home && q.tags.class === "roof" && !q.tags.form && !q.tags.ancient && !q.tags.has_parts && !Number(q.tags.num_floors) && !(Number(q.tags.height) > 12) && Math.abs(area) < 8000 && !cladOf(q.tags.id, q.tags.building_id)) { houses.push(...shelter(q.tags, ring, cx, cz, Math.abs(area) / 2)); continue; }
     const t: Tags = home ? { ...q.tags, class: q.tags.class ?? home.t.class ?? home.t.subtype ?? "", facade_color: q.tags.facade_color ?? home.t.facade_color ?? "", facade_material: q.tags.facade_material ?? (q.tags.facade_color ? "" : home.t.facade_material) ?? "", num_floors: q.tags.num_floors ?? (q.tags.height ? 0 : home.t.num_floors) ?? 0, height: q.tags.height ?? (q.tags.num_floors || home.t.num_floors ? 0 : home.t.height) ?? 0 } : q.tags;
     if (/^(cabin|hut|shed|garage)$/.test(String(t.class)) && Math.abs(area) > 1600 && !t.height && !t.num_floors) continue; // no cabin is that big: a slip on the map, such as one laid over the Lincoln Memorial's steps
     const coat = abroad && !t.facade_color && !(Number(t.height) < 10 && piece) ? scheme(...geo(cx, cz)) : null;
@@ -356,10 +360,10 @@ async function make(x: number, y: number): Promise<Place> {
   for (const q of layer(base, "land")) if (q.type === 1 && q.tags.class === "tree") { const p = point(q); if (p) { const [a, b] = geo(...p); spots.push({ kind: "tree", x: p[0], z: p[1], name: /cupress/i.test(String(q.tags.source_tags)) || Math.abs(a - 27.17375) < 0.0011 && Math.abs(b - 78.04215) < 0.0003 ? "cypress" : "" }); } }
   const things: Gear[] = [];
   for (const q of layer(base, "infrastructure")) if (q.type === 1 && GEAR.test(String(q.tags.class))) { const p = point(q); if (p) things.push({ kind: String(q.tags.class), x: p[0], z: p[1], tags: json<Record<string, string>>(q.tags.source_tags, {}) }); }
-  const walls: Wall[] = [], great: Float64Array[] = [];
+  const walls: Wall[] = pits, great: Float64Array[] = [];
   // Parapets are drawn with their bridge; as walls they would stand in the river below.
   const spansOver = layer(base, "infrastructure").filter((q) => q.type === 3 && q.tags.class === "bridge").map((q) => deep(q.parts[0])), onBridge = (l: Float64Array) => { const p = midway(l); return spansOver.some((b) => within(b, ...p) || nearRing(b, ...p) < 1.5); };
-  for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class))) {
+  for (const q of layer(base, "infrastructure")) if (q.type === 2 && /^(wall|city_wall|retaining_wall|hedge)$/.test(String(q.tags.class)) && !below(q.tags)) {
     const t = json<Record<string, string>>(q.tags.source_tags, {}), kind = q.tags.class === "city_wall" ? "city" : q.tags.class === "hedge" ? "hedge" : q.tags.class === "retaining_wall" ? "retain" : "wall", hex = t["barrier:colour"] ?? t.colour ?? "";
     const relic = antique(...geo(...midway(deep(q.parts[0])))); const h = LOW[String(q.tags.id).slice(0, 8)] || parseFloat(String(q.tags.height ?? t.height ?? "")) || 0, wide = parseFloat(String(t.width ?? "")) || 0;
     // The Great Wall is walked along its top.
@@ -398,7 +402,7 @@ async function make(x: number, y: number): Promise<Place> {
   }
   const benches = layer(base, "infrastructure").filter((q) => q.type === 2 && q.tags.class === "bench").flatMap((q) => q.parts.map(deep));
   // Graves stand in rows wherever the map knows a cemetery. How they are laid out is worked out, not mapped.
-  const graves = [...layer(base, "land_use"), ...layer(base, "infrastructure")].filter((q) => q.type === 3 && /^(cemetery|grave_yard)$/.test(String(q.tags.class))).map((q) => ({ rings: q.parts.map(deep), flat: /jewish|muslim/.test(String(q.tags.source_tags)) || country === "IL" || country === "PS" }));
+  const graves = [...layer(base, "land_use"), ...layer(base, "infrastructure")].filter((q) => q.type === 3 && /^(cemetery|grave_yard)$/.test(String(q.tags.class)) && !ancientGraves(q.tags)).map((q) => ({ rings: q.parts.map(deep), flat: /jewish|muslim/.test(String(q.tags.source_tags)) || country === "IL" || country === "PS" || country === "EG" }));
   const cliffs: Cliff[] = []; if (gorge(lat, lon) || abroad && MADE.some((w) => w.form?.[0] === "tomb" && Math.abs(w.lat - lat) < 0.02 && Math.abs(w.lon - lon) < 0.02)) for (const q of layer(base, "land")) if (q.type === 2 && q.tags.class === "cliff") for (const p of q.parts) {
     let run: number[] = [], as: ReturnType<typeof gorge> = null; const l = deep(p), end = () => { if (run.length > 2 && as) cliffs.push({ line: Float64Array.from(run), ...as }); run = []; };
     for (let i = 0; i < l.length; i += 2) { const g = gorge((Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + l[i + 1] / size)) / n))) * 180) / Math.PI, ((x + l[i] / size) / n) * 360 - 180); if (!g) end(); else { as = g; run.push(l[i], l[i + 1]); } }
