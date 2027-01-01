@@ -1,4 +1,4 @@
-import { sandAt } from "./dunes";
+import { RUST, rustAt, sandAt } from "./dunes";
 import { EARTH, far, ground } from "./data";
 import { CUT, place, type House } from "./place";
 import { Build, type Sheet } from "./piece";
@@ -48,6 +48,7 @@ export async function skyline(lat: number, lon: number): Promise<Skyline> {
   });
   // Known sand seas keep the colour they have underfoot.
   const sand = sandAt(lat, lon); if (sand.sure > 0 && land !== "US") for (let i = 0; i < rgb.length; i += 3) { const warm = Math.max(0, Math.min(1, (rgb[i] - rgb[i + 2] - 22) / 30)) * sand.sure * 0.75 * Math.max(0, 1 - rings[Math.floor(i / 3 / turn)] / 45000); for (let c = 0; c < 3; c++) rgb[i + c] += (sand.rgb[c] - rgb[i + c]) * warm; }
+  const red = rustAt(lat, lon) * 0.75; if (red > 0) for (let i = 0; i < rgb.length; i += 3) { const l = rgb[i] * 0.3 + rgb[i + 1] * 0.59 + rgb[i + 2] * 0.11, w = rgb[i] >= rgb[i + 2] ? red : 0; for (let c = 0; c < 3; c++) rgb[i + c] += ((RUST[c] * (0.55 * 98 + 0.45 * l)) / 98 - rgb[i + c]) * w; }
   return { r: Float32Array.from(rings), turn, h, rgb };
 }
 

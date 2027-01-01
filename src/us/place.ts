@@ -1,6 +1,6 @@
 import { oldFloors } from "./grounds";
 import { cladOf } from "./clad";
-import { sandAt } from "./dunes";
+import { sandAt, RUST, rustAt } from "./dunes";
 import { basins } from "./basin";
 import { canals, type Water } from "./quay";
 import { remains } from "./remains";
@@ -666,7 +666,10 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
   const order = (q: Feature) => Number(q.tags["cartography:sort_key"] ?? 0), size2 = (q: Feature) => { let a = 0; for (const l of q.parts) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) a += l[j] * l[i + 1] - l[i] * l[j + 1]; return Math.abs(a); };
   // Where most of the land is bare the rest is desert too, whatever the country is like elsewhere.
   let bald = 0; for (const q of covers) if (q.type === 3 && q.tags.subtype === "barren") for (const l of q.parts) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) bald += (l[j] * l[i + 1] - l[i] * l[j + 1]) / 2;
-  const waste = Math.abs(bald) > 0.55; dry ||= waste;
+  const north = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / 2 ** Z))) * (180 / Math.PI), east = ((x + 0.5) / 2 ** Z) * 360 - 180;
+  // The red middle of Australia: sand and rock coated in rust.
+  const rust = rustAt(north, east);
+  const waste = Math.abs(bald) > 0.55; dry ||= waste || rust > 0.5;
   const N = PX * PX, cover = new Uint8Array(N), s = PX / size, G = 128, bare = dry ? SOIL : GREEN; cover.fill(bare);
   for (const q of [...covers].sort((a, b) => order(a) - order(b))) if (q.type === 3) { const k = String(q.tags.subtype); fill(cover, q.parts.map(deep), s, k === "barren" ? SOIL : k === "urban" ? bare : k === "shrub" && dry ? SOIL : GREEN); }
   // How much of the ground is under roofs, within about fifty metres.
@@ -679,7 +682,7 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
     if (Math.abs(a) < 2400) continue;
     fill(cover, [Float64Array.from(l, (t, k) => { const i = k >> 1, p = (i + n - 1) % n, m = (i + 1) % n, dx = l[m * 2] - l[p * 2], dz = l[m * 2 + 1] - l[p * 2 + 1], d = Math.hypot(dx, dz) || 1, o = 14 * Math.sign(a); return t + (k % 2 ? -dx / d : dz / d) * o; })], s, CONCRETE);
   }
-  for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = waste && /^(wetland|grass|grassland|salt|physical)$/.test(c) ? SOIL : KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
+  for (const q of [...uses].filter((q) => q.type === 3).sort((a, b) => size2(b) - size2(a))) { const c = String(q.tags.class ?? q.tags.subtype), k = waste && /^(wetland|grass|grassland|salt|physical)$/.test(c) || dry && c === "garden" && size2(q) * size * size > 8000 ? SOIL : KIND.find(([t]) => t.test(c))?.[1] ?? GREEN; if (k >= 0) { fill(cover, q.parts.map(deep), s, k); fill(kept, q.parts.map(deep), s, k === GREEN && !/meadow|farmland|grassland|scrub|heath|orchard|forest|wood/.test(c) ? 1 : 0); } }
   for (const g of oldFloors(x, y, size)) if (g.bare) { fill(cover, [Float64Array.from(g.ring)], s, SOIL); fill(kept, [Float64Array.from(g.ring)], s, 0); }
   void roads;
   // Colours of open land from a satellite picture of the whole world, sharp to half a kilometre.
@@ -687,7 +690,7 @@ async function guess(x: number, y: number, size: number, dry: boolean, covers: F
   for (let j = 0; j < TINT; j++) for (let i = 0; i < TINT; i++) {
     let green = 0, lawns = 0; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) if (cover[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2] === GREEN) { green++; lawns += kept[(j * f + b * 4 + 2) * PX + i * f + a * 4 + 2]; }
     const o = (j * 2 * 256 + i * 2) * 4, c = p ? [p.data[o], p.data[o + 1], p.data[o + 2]] : [120, 110, 84], l = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 || 1, want = dry ? 150 : 112, g = (lawns + (green - lawns) * (dry ? 0.35 : 0.8)) / 16, sea = c[2] > c[0] + 14;
-    for (let k = 0; k < 3; k++) { const soil = sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (dry ? [6, 0, -4][k] : 0), lawn = (dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
+    for (let k = 0; k < 3; k++) { const soil = (sea ? [156, 140, 108][k] : ((c[k] - l) * 0.55 + l) * (want * 0.55 + l * 0.45) / l + (dry ? [6, 0, -4][k] : 0)) * (1 - rust * 0.75) + RUST[k] * rust * 0.75, lawn = (dry ? [86, 106, 56] : [84, 108, 56])[k]; tint[(j * TINT + i) * 3 + k] = Math.max(0, Math.min(205, soil + (lawn - soil) * g * 0.8)); }
   }
   return { cover, tree: null, brush: null, tint };
 }
