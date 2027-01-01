@@ -4,6 +4,7 @@ import { ANCIENT } from "./ancient";
 import { SHELLS } from "./made";
 import { tomb } from "./petra";
 import { front } from "./fronts";
+import { courses } from "./pyramids";
 import { triumph } from "./rome";
 import { liberty } from "./liberty";
 
@@ -43,6 +44,7 @@ export function ears(p: P2[]): number[] {
 export function sculpt(m: Sink, b: House, ring: P2[], low: number): void {
   if (b.tags.form) { forms()[String(b.tags.form)](m, b, ring, low); return; }
   if (SHELLS[b.id] && !b.part) { shells(m, b, ring, low); return; }
+  if (b.tags.courses) { courses(m, b, low); return; }
   const t = b.tags, wall = linear(paintOf(t.facade_color, t.facade_material) || "d6cfc0"), shape = String(t.roof_shape ?? "flat"), round = /dome|onion|round/.test(shape);
   const roof = /dome|onion|cone|pyram|spire/.test(shape) && !t.roof_color ? wall : linear(paintOf(t.roof_color, t.roof_material) || "b9b4a8");
   const n = ring.length, top = low + (b.h || Math.max(3, b.floors * 3.6)), y0 = low + b.min - (b.min ? 0 : 1);
