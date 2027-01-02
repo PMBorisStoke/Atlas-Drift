@@ -1,0 +1,11 @@
+Old Oraibi	D	35.8789	-110.6376
+La Posada Historic District	d	35.0219	-110.6957
+Winslow Commercial Historic District	d	35.023	-110.698
+Winslow Commercial Historic District	d	35.0234	-110.698
+Winslow Municipal Airport Historic District	d	35.0221	-110.7161
+Winslow Residential Historic District	d	35.0264	-110.6962
+Brigham City	b	35.0419	-110.6842
+Hubbell, Lorenzo, Trading Post and Warehouse	b	35.0268	-110.704
+Inscription Rock	s	35.8123	-110.1691
+Winslow Bridge	t	35.0066	-110.6556
+Winslow Underpass	t	35.0215	-110.6555

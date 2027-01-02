@@ -1,0 +1,3 @@
+Hutmacher Farm	d	47.2792	-102.9275
+Independence Congregational Church	b	47.6944	-102.3772
+Saints Peter and Paul Church	b	47.0006	-102.8839

@@ -1,0 +1,10 @@
+South Pass	S	42.3499	-108.8784
+South Pass City	D	42.4725	-108.8041
+Carpenter Hotel Historic District	d	42.4945	-108.7328
+Hamilton City	d	42.5332	-108.681
+Lander Downtown Historic District	d	42.8332	-108.7327
+Atlantic City Mercantile	b	42.4875	-108.7305
+Jackson Park Town Site Addition Brick Row	b	42.8275	-108.7335
+Shoshone-Episcopal Mission	b	42.9865	-108.904
+St. Andrew's Episcopal Church	b	42.4976	-108.7306
+US Post Office and Courthouse, Lander Main	b	42.834	-108.7312

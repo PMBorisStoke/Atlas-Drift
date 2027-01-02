@@ -1,0 +1,8 @@
+Bull River Guard Station	b	48.1088	-115.7777
+Eureka Community Hall	b	48.8796	-115.0509
+Farmers and Merchants State Bank	b	48.8806	-115.0533
+Libby High School	b	48.3908	-115.5539
+The Coram Hotel	b	48.3933	-115.5527
+The Heritage Museum	b	48.3724	-115.5438
+Theodore Roosevelt Memorial Bridge	t	48.47	-115.8875
+Troy Jail	b	48.4629	-115.8901

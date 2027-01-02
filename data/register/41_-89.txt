@@ -1,0 +1,188 @@
+Farnsworth House	B	41.635	-88.5357
+Illinois and Michigan Canal	T	41.5749	-88.068
+Mazon Creek Fossil Beds	S	41.3278	-88.3641
+Sam and Ruth Van Sickle Ford House	B	41.7535	-88.3587
+Starved Rock	S	41.3208	-88.991
+Aurora Broadway Historic District	d	41.7573	-88.3139
+Brandon Road Lock and Dam Historic District	d	41.5069	-88.0984
+Central Geneva Historic District	d	41.8875	-88.3092
+Central Geneva Historic District	d	41.8852	-88.309
+Chicago Golf Club	d	41.849	-88.116
+Downtown Joliet Historic District	d	41.5305	-88.0813
+Downtown Oswego Historic District	d	41.6842	-88.3523
+Downtown Plainfield Historic District	d	41.6107	-88.2049
+Dresden Island Lock and Dam Historic District	d	41.3986	-88.2819
+Garfield Farm and Tavern	d	41.911	-88.4024
+George M. Crego Farm	d	41.8138	-88.4791
+Glen Ellyn Downtown North Historic District	d	41.8791	-88.0661
+Glen Ellyn Downtown South Historic District	d	41.8772	-88.066
+Glen Ellyn Main Street Historic District	d	41.8806	-88.0671
+Illinois State Penitentiary-Joliet Historic District	d	41.5493	-88.0719
+Joliet East Side Historic District	d	41.5196	-88.0748
+Joliet Steel Works	d	41.5413	-88.0753
+LaSalle Street Auto Row Historic District	d	41.7553	-88.3134
+Lake Ellyn Park	d	41.8847	-88.0573
+Lemont Downtown Historic District	d	41.6744	-88.0038
+Lockport Historic District	d	41.59	-88.0572
+Lockport Lock, Dam and Power House Historic District	d	41.5699	-88.0783
+Marseilles Hydro Plant	d	41.3271	-88.7155
+Marseilles Lock and Dam Historic District	d	41.3265	-88.7333
+Middle Avenue Historic District	d	41.4518	-88.1924
+Morris Downtown Commercial Historic District	d	41.3601	-88.4241
+Naperville Historic District	d	41.7768	-88.1521
+North Geneva Historic District	d	41.8895	-88.3034
+North Geneva Historic District	d	41.8898	-88.3089
+Oaklawn Farm	d	41.9513	-88.2705
+Ottawa Commercial Historic District	d	41.3504	-88.8434
+Ottawa East Side Historic District	d	41.3494	-88.8311
+Riverbank Laboratories	d	41.8717	-88.3141
+Spring Valley House, Sulfur Springs Hotel	d	41.3232	-88.9632
+Starved Rock Lock and Dam Historic District	d	41.3241	-88.9859
+Stolp Island Historic District	d	41.758	-88.3153
+Sycamore Historic District	d	41.9862	-88.6866
+Upper Bluff Historic District	d	41.5298	-88.0971
+Washington Park Historic District	d	41.3495	-88.8418
+Wayne Village Historic District	d	41.9514	-88.2466
+West Side Historic District	d	41.7564	-88.3266
+Abraham Lincoln School	b	41.7492	-88.3331
+Adams Memorial Library	b	41.8751	-88.1066
+Adolphus W. Brower House	b	41.9864	-88.694
+Albert H. Sears House	b	41.6654	-88.5303
+Alternate Route 66, Wilmington to Joilet	t	41.4192	-88.1048
+Ambler's Texaco Gas Station	s	41.0941	-88.4407
+Andrew J., III O'Conor House	b	41.3487	-88.8294
+Andrew Weisel House	b	41.9165	-88.3117
+Arcada Theater Building	b	41.9137	-88.3121
+Armour's Warehouse	t	41.3244	-88.611
+Aurora College Complex	b	41.7548	-88.3479
+Aurora Elks Lodge No. 705	b	41.7564	-88.3172
+Avery Coonley School	b	41.789	-88.0199
+Batavia Institute	b	41.8446	-88.3163
+Big Woods School	b	41.8187	-88.231
+Blanchard Hall	b	41.8686	-88.0996
+Bloomingdale School, Village Hall	b	41.9572	-88.0822
+Bristol Congregational Church	b	41.6617	-88.4487
+Campana Factory	b	41.8655	-88.3167
+Campana Factory	b	41.8648	-88.3157
+Camptown Town Hall	b	41.9324	-88.4294
+Chicago and Northwestern Depot	b	41.9879	-88.6902
+Chicago, Burlington & Quincy Railroad Depot	b	41.6622	-88.5381
+Chicago, Burlington, & Quincy Roundhouse and Locomotive Shop	b	41.7611	-88.3087
+Chicago, Burlington, and Quincy Railroad Depot	b	41.8515	-88.3105
+Chicago, Rock Island and Pacific Railroad Depot	b	41.3288	-88.706
+Christ Episcopal Church	b	41.526	-88.0843
+City Building	b	41.9141	-88.3127
+Col. Ira C. Copley Mansion	b	41.7591	-88.3242
+Coleman Hardware Company Building	b	41.3568	-88.4292
+Copley Hospital	b	41.7463	-88.3185
+Du Page County Courthouse	b	41.864	-88.104
+Durant House	b	41.9273	-88.3474
+Dutch Mill	t	41.8715	-88.3055
+Dwight Chicago and Alton Railroad Depot	b	41.0861	-88.4286
+Eagle Hotel	b	41.3079	-88.1474
+Egyptian Theatre	b	41.9312	-88.7526
+Elizabeth Place	b	41.8817	-88.3109
+Ellwood Mansion	b	41.9354	-88.7528
+Elmwood Cemetery Gates	t	41.9826	-88.6979
+Ephraim Smith House	b	41.7715	-88.4287
+Fabyan Villa	b	41.8713	-88.3121
+First Church of Lombard	b	41.8831	-88.0187
+First Methodist Church of Batavia	b	41.8484	-88.3139
+Fitzpatrick House	b	41.6007	-88.0709
+Flanders House	b	41.6124	-88.2029
+Fox River House	b	41.759	-88.3177
+GAR Memorial Building	b	41.7567	-88.3157
+Geneva Country Day School	b	41.8832	-88.3203
+George Baker House	b	41.8526	-88.0555
+George H. Gurler House	b	41.9333	-88.7507
+Graham Building	b	41.7574	-88.3158
+Grand Theater	b	41.8674	-88.1082
+Gray-Watkins Mill	b	41.7285	-88.4364
+Gridley, Mrs., A. W., House	b	41.86	-88.3138
+Haish Memorial Library	b	41.9323	-88.75
+Hauge Lutheran Church	b	41.4644	-88.6655
+Healy Chapel	b	41.7593	-88.3231
+Himmelfarb, Samuel and Eleanor House and Studio	b	41.8653	-88.1685
+Hiram B. Scutt Mansion	b	41.5268	-88.0885
+Hobbs Building	b	41.7595	-88.3169
+Holy Cross Church	b	41.8502	-88.3027
+Hotel Arthur	b	41.7592	-88.3132
+Hotel Aurora	b	41.7583	-88.3151
+Hotel Baker	b	41.9136	-88.3151
+Hunt House	b	41.9151	-88.3106
+International Corset Company Building	b	41.7491	-88.3023
+International Harvester Showroom and Warehouse	b	41.7594	-88.3168
+Jacob H. Henry House	b	41.523	-88.0763
+Jeremiah Strawn House	b	41.347	-88.8335
+Joel H. Hubbard House	b	41.9184	-88.3118
+John Heck House	b	41.5852	-88.0582
+John Hossack House	b	41.3401	-88.8413
+John R. Oughton House	b	41.0858	-88.4286
+Joilet YMCA	b	41.5306	-88.0836
+Joliet Municipal Airport	b	41.5232	-88.1794
+Joliet Township High School	b	41.5257	-88.0745
+Joseph F. Glidden House	b	41.9407	-88.7704
+Judge Isaac Wilson House	b	41.8501	-88.3011
+Kendall County Courthouse	b	41.6404	-88.4481
+Keystone Building	b	41.7574	-88.3158
+Knuessl Building	b	41.3456	-88.8434
+Lemont Methodist Episcopal Church	b	41.673	-88.0001
+Lewis Steward House	b	41.6651	-88.5297
+Lilacia Park Historic District	s	41.8848	-88.0205
+Louis Joliet Hotel	b	41.5268	-88.0801
+Louise White School	b	41.8507	-88.3041
+Mary A. Todd School	b	41.7619	-88.3195
+Masonic Temple	b	41.7533	-88.3128
+McAuley School District No. 27	b	41.9049	-88.2407
+Memorial Bandstand of Long Point	t	41.0056	-88.8934
+Morris Wide Water Canal Boat Site	t	41.3666	-88.4036
+Nash Fisher Griggs House	b	41.3422	-88.8109
+Nisbet Homestead Farm	b	41.6707	-88.8632
+Norway Temperance Hall	b	41.4635	-88.6669
+Old Second National Bank	b	41.7579	-88.3184
+Paramount Theatre	b	41.757	-88.3152
+Pine Craig	b	41.7696	-88.1537
+Pioneer Gothic Church	b	41.0945	-88.4286
+Plainfield Halfway House	b	41.6115	-88.2043
+Plano Hotel	b	41.6624	-88.5393
+Potter and Barker Grain Elevator	t	41.8865	-88.4111
+President John Williston Cook Mansion	b	41.9339	-88.7573
+Pure Oil Station	b	41.89	-88.3111
+Randecker's Hardware Store	b	41.9565	-88.0814
+Ransom Water Tower	t	41.1566	-88.6492
+Reorganized Church of Jesus Christ of Latter Day Saints	b	41.6592	-88.536
+Robert Milne House	b	41.5895	-88.0491
+Rollo Congregational United Church of Christ	b	41.6723	-88.8872
+Ron George Round Barn	b	41.6673	-88.1305
+Rubens Rialto Square Theater	b	41.526	-88.0814
+Ruffin Drew Fletcher House	b	41.1264	-88.8278
+Sandwich City Hall	b	41.6449	-88.62
+Schiller, Alfred A.,House	b	41.8866	-88.0605
+Shabbona Hotel	b	41.7683	-88.8726
+Silas Williams House	b	41.1248	-88.8256
+Small, Towle House	b	41.3109	-88.1419
+St. Charles Hospital	b	41.7583	-88.3084
+St. Charles Municipal Building	b	41.9141	-88.313
+Stacy's Tavern	b	41.8896	-88.0641
+Standard Oil Gasoline Station	b	41.6082	-88.2057
+Standard Oil Gasoline Station	b	41.002	-88.5289
+Starved Rock Lodge and Cabins	b	41.3188	-88.9929
+Stearns-Wadsworth House	b	41.8446	-88.4074
+Stephen Wright House	b	41.6925	-88.9882
+Stolp Woolen Mill Store	b	41.757	-88.3165
+Streator Public Library	b	41.1196	-88.8345
+Theosophical Society in America Headquarters	b	41.8863	-88.1086
+Trinity Episcopal Church	b	41.8657	-88.1119
+Turner Town Hall	b	41.8837	-88.2043
+U.S. Post Office	b	41.5275	-88.0802
+Union Station	b	41.5244	-88.0798
+United Methodist Church of Batavia	b	41.8505	-88.3117
+Wayne Depot	b	41.9502	-88.2497
+White and Company's Goose Lake Stoneware Manufactury	s	41.3473	-88.3222
+White and Company's Goose Lake Tile Works	s	41.3456	-88.3174
+Will County Historical Society Headquarters	b	41.5892	-88.0548
+William A. Tanner House	b	41.7635	-88.3183
+William Beith House	b	41.9111	-88.3129
+William W. Marsh House	b	41.9896	-88.6967
+Yorkville School	b	41.6477	-88.448
+von KleinSmid Mansion	b	41.6452	-88.625

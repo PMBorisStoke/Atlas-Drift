@@ -1,0 +1,91 @@
+Cooke, Jay, State Park CCC/Rustic Style Historic District	D	46.6545	-92.3713
+Chester and Clara Congdon Estate	d	46.8167	-92.0536
+Cooke, Jay, State Park CCC/WPA/Rustic Style Picnic Grounds	d	46.6555	-92.3523
+Cooke, Jay, State Park CCC/WPA/Rustic Style Service Yard	d	46.6611	-92.3473
+Duluth Civic Center Historic District	d	46.7835	-92.1064
+Duluth Commercial Historic District	d	46.7884	-92.0979
+Duluth State Normal School Historic District	d	46.8129	-92.0767
+Kettle River Sandstone Company Quarry	d	46.1351	-92.8594
+Park Place Historic District	d	46.7214	-92.4685
+United States Army Corps of Engineers Duluth Vessel Yard	d	46.7754	-92.093
+Aerial Lift Bridge	t	46.779	-92.0929
+Bergetta Moe Bakery	b	46.7924	-92.0909
+Berkshire Block	b	46.7269	-92.1043
+Bethlehem Lutheran Church	b	46.1879	-92.778
+Bishop Stanislaus Vincent Bona Cabin	b	46.1248	-92.0254
+Bridge No. 5757	t	46.6604	-92.2757
+Bridge No. L6007	t	46.7036	-92.2282
+Bridge No. L6113	t	46.8119	-92.0734
+Carlton County Courthouse	b	46.6649	-92.4245
+Chester Terrace	b	46.7997	-92.0829
+Church of Sts. Joseph and Mary, Catholic	b	46.684	-92.6369
+Cloquet City Hall	b	46.7231	-92.465
+Cloquet High School	b	46.7184	-92.4583
+Cloquet-Northern Office Building	b	46.7224	-92.4647
+DeWitt-Seitz Building	b	46.782	-92.0945
+District No. 74 School	b	46.143	-92.6384
+Douglas County Courthouse	b	46.721	-92.097
+Duluth Armory	b	46.7991	-92.0806
+Duluth Central High School	b	46.789	-92.1002
+Duluth Harbor North Pier Light	t	46.781	-92.0881
+Duluth Harbor South Breakwater Outer Light	t	46.7801	-92.0877
+Duluth Masonic Temple	b	46.7861	-92.1003
+Duluth Missabe and Iron Range Depot (Endion)	b	46.7996	-92.0769
+Duluth Public Library	b	46.7872	-92.1022
+Duluth South Breakwater Inner (Duluth Range Rear) Lighthouse	t	46.7785	-92.092
+Duluth Union Depot	b	46.7815	-92.1039
+Empire Block	b	46.724	-92.1035
+Endion School	b	46.8052	-92.077
+Engine House No. 1	b	46.7924	-92.1006
+Fire House No. 1	b	46.7903	-92.1002
+Fitger Brewing Company	b	46.7922	-92.0906
+Grand Portage of the St. Louis River	s	46.674	-92.3184
+Henry C. Oldenburg House	b	46.6633	-92.4176
+Hinckley Fire Relief House	b	46.1328	-92.8625
+Hinckley State Line Marker	o	46.0126	-92.4501
+Irving School	b	46.7355	-92.1684
+John A. Oldenburg House	b	46.2013	-92.9153
+John Doboszenski Farmstead	b	46.3091	-92.771
+Kettle River Bridge	t	46.1289	-92.8565
+Kitchi Gammi Club	b	46.7955	-92.0879
+Lester River Bridge, Bridge No. 5772	t	46.8366	-92.0063
+Lincoln Branch Library	b	46.7668	-92.1289
+Lindholm Oil Company Service Station	b	46.7214	-92.4609
+Louis Hultgren House and Sand Pit	b	46.3391	-92.5904
+METEOR (Whaleback carrier)	t	46.7231	-92.0631
+Martin Pattison House	b	46.7179	-92.063
+Maryland Block	b	46.7234	-92.1043
+Minneapolis Trust Company Commercial Building	b	46.1321	-92.8663
+Minneapolis, St. Paul, and Sault Ste. Marie Depot	b	46.4539	-92.7687
+Minnesota Block-Board of Trade Bldg.	b	46.7204	-92.1042
+Minnesota Point Lighthouse	s	46.71	-92.0259
+Munger Terrace	b	46.7857	-92.1093
+New Jersey Building	b	46.721	-92.1032
+New York Block	b	46.7217	-92.1036
+Northeastern Hotel	b	46.7258	-92.4634
+Northern Block	b	46.7038	-92.0489
+Northern Pacific Depot	b	46.0154	-92.9434
+Northern Pacific Depot	b	46.2005	-92.9161
+Northland	t	46.7458	-92.2262
+Oliver G. Traphagen House	b	46.8019	-92.0797
+Ordean Building	b	46.7822	-92.1036
+Partridge Township Hall	b	46.1896	-92.7807
+Peter P. Kilstofte Farmstead	b	46.1971	-92.7845
+Red Clover Land Company Demonstration Farm	b	46.1711	-92.3505
+Roosevelt Terrace	b	46.7152	-92.1031
+Sacred Heart Cathedral and Cathedral School	b	46.7875	-92.1058
+Sacred Heart Cathedral, Sacred Heart School and Christian Brothers	b	46.7875	-92.1058
+Sandstone School	b	46.1324	-92.8643
+Shaw Memorial Library	b	46.7214	-92.459
+St. George Serbian Orthodox Church	b	46.6694	-92.2306
+St. Mark's African Methodist Episcopal Church	b	46.7964	-92.0961
+Superior Entry South Breakwater Light	t	46.7101	-92.0063
+Trade and Commerce Building	b	46.7271	-92.0975
+US Fisheries Station, Duluth	b	46.8359	-92.0062
+United Protestant Church	b	46.6947	-92.2115
+WILLIAM A. IRVIN (freighter)	t	46.7832	-92.0976
+Washington Block	b	46.7199	-92.1042
+Wemyss Building	b	46.7229	-92.1043
+Willow River Rutabaga Warehouse and Processing Plant	b	46.3189	-92.8408
+Wirth Building	b	46.7869	-92.099
+YWCA of Duluth	b	46.7861	-92.1028

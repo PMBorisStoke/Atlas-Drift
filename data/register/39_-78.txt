@@ -1,0 +1,649 @@
+Eisenhower National Historic Site	D	39.797	-77.2625
+Gaithersburg Latitude Observatory	D	39.1367	-77.1988
+Gen. George C. Marshall House	B	39.1135	-77.5597
+Jefferson County Courthouse	B	39.2895	-77.8601
+John Brown's Headquarters	B	39.3798	-77.7153
+Loudoun County Courthouse	B	39.1156	-77.5637
+Monocacy National Battlefield	S	39.3852	-77.383
+Oatlands	B	39.0456	-77.6143
+Rachel Carson House	B	39.0468	-77.0003
+Roundhouse, Baltimore and Ohio Railroad Martinsburg Shops	B	39.4611	-77.9592
+Scheifferstadt	B	39.4234	-77.4271
+Tolson's Chapel	B	39.4582	-77.7465
+Traveller's Rest	B	39.3889	-77.9013
+Waterford Historic District	D	39.1886	-77.6153
+Airview Historic District	d	39.4406	-77.5292
+Antietam Iron Furnace Site and Antietam Village	d	39.4174	-77.7426
+Antietam National Battlefield	d	39.4698	-77.7392
+Baltimore and Ohio and Related Industries Historic District	d	39.4624	-77.962
+Bear's Den Rural Historic District	d	39.1077	-77.8541
+Berryville Historic District	d	39.1523	-77.9838
+Bluemont Historic District	d	39.1114	-77.8329
+Boidstones Place	d	39.4726	-77.8021
+Boomtown Historic District	d	39.4546	-77.9793
+Boonsboro Historic District	d	39.5077	-77.6534
+Boyd Avenue Historic District	d	39.4661	-77.9643
+Boydville	d	39.4519	-77.968
+Boydville Historic District	d	39.4522	-77.9672
+Broad Run Bridge and Tollhouse	d	39.0469	-77.4327
+Brookeville Historic District	d	39.1818	-77.0598
+Brookeville Woolen Mill and House	d	39.198	-77.048
+Brown-Koerner House	d	39.1726	-77.6753
+Brunswick Historic District	d	39.3128	-77.6271
+Buckeystown Historic District	d	39.3341	-77.4332
+Burkittsville	d	39.3932	-77.6292
+Camp Greentop Historic District	d	39.6448	-77.4768
+Camp Misty Mount Historic District	d	39.6429	-77.4475
+Chambersburg Historic District	d	39.9339	-77.6615
+Chapel Rural Historic District	d	39.1243	-77.9873
+Chesapeake and Ohio Canal National Historical Park	d	39.3896	-77.778
+Clary's Mountain Historic District	d	39.5593	-77.9894
+Cool Spring Battlefield	d	39.1352	-77.8746
+Cowans Gap State Park Family Cabin District	d	39.9907	-77.9297
+Crampton's Gap Historic District	d	39.4007	-77.6336
+Doub's Mill Historic District	d	39.579	-77.6554
+Downtown Martinsburg Historic District	d	39.459	-77.9662
+East Martinsburg Historic District	d	39.4636	-77.9555
+Emmitsburg Historic District	d	39.7054	-77.3292
+Fairfield Historic District	d	39.7952	-77.3678
+Falling Spring, Morgan's Grove	d	39.4212	-77.8153
+Franklin Furnace Historic District	d	39.959	-77.8223
+Frederick Historic District	d	39.4179	-77.4108
+Frederick Historic District	d	39.4161	-77.412
+Friends Advice	d	39.1667	-77.3585
+Funkstown Historic District	d	39.6098	-77.7103
+Gap View Farm	d	39.3449	-77.8483
+Garrett Park Historic District	d	39.037	-77.0946
+Gettysburg National Military Park	d	39.8237	-77.2439
+Goose Creek Historic District	d	39.1059	-77.6925
+Green Hill Cemetery Historic District	d	39.454	-77.9555
+Greencastle Historic District	d	39.7897	-77.7254
+Hagerstown City Park Historic District	d	39.6377	-77.7294
+Hagerstown Commercial Core Historic District	d	39.6431	-77.7214
+Hagerstown Historic District	d	39.6406	-77.7183
+Hammond Wood Historic District	d	39.0481	-77.0685
+Harlan Spring Historic District	d	39.5504	-77.955
+Harpers Ferry National Historical Park	d	39.3267	-77.7194
+Hays Bridge Historic District	d	39.7891	-77.8539
+Hedgesville Historic District	d	39.554	-77.9937
+Hillsboro Historic District	d	39.1983	-77.7244
+Hillsboro Historic District	d	39.1987	-77.7252
+Hogmire-Berryman Farm	d	39.5423	-77.7663
+Hood College Historic District	d	39.4227	-77.4187
+Hunterstown Historic District	d	39.8849	-77.1598
+Isaac Clymer Farm	d	39.3753	-77.7715
+James Farm	d	39.2041	-77.7165
+Jones Mill Run Historic District	d	39.4878	-77.8287
+Josephine City Historic District	d	39.1431	-77.9829
+Keedysville Historic District	d	39.4875	-77.6977
+Kensington Historic District	d	39.0251	-77.0753
+Leesburg Historic District	d	39.1152	-77.5662
+Leesburg Historic District	d	39.1159	-77.567
+Lehman's Mill Historic District	d	39.7118	-77.6759
+Leitersburg Historic District	d	39.6957	-77.6195
+Linwood Historic District	d	39.5611	-77.1408
+Llangollen	d	39.0273	-77.8922
+Long Marsh Run Rural Historic District	d	39.1579	-77.9079
+Lovettsville Historic District	d	39.2707	-77.6367
+Maidstone Manor Farm	d	39.5883	-77.9121
+Martinsburg, Mining, Manufacturing & Improvement Co. Historic District	d	39.4498	-77.975
+McConnellsburg Historic District	d	39.9332	-77.9985
+McKinstry's Mills Historic District	d	39.5348	-77.1699
+Mercersburg Academy	d	39.827	-77.8982
+Mercersburg Historic District	d	39.8241	-77.9024
+Mercersburg Historic District	d	39.8283	-77.9032
+Middletown Historic District	d	39.4457	-77.5439
+Middleway Historic District	d	39.3044	-77.9825
+Monterey Historic District	d	39.7375	-77.4706
+Montgomery County Courthouse Historic District	d	39.0836	-77.1524
+Morgan's Grove	d	39.4208	-77.8139
+Mount Airy Historic District	d	39.3773	-77.1541
+Murray Hill	d	39.1165	-77.5133
+NIST Historic District	d	39.1289	-77.2183
+New Mark Commons	d	39.0747	-77.1559
+New Market Historic District	d	39.3832	-77.2683
+New Windsor Historic District	d	39.5433	-77.1052
+Oak Hill Historic District	d	39.6559	-77.7105
+Oatlands Historic District	d	39.0415	-77.6252
+Old Welbourne Farm and Dulany Family Cemetery	d	39.0223	-77.4916
+Paeonian Springs Historic District	d	39.1493	-77.6199
+Paris Historic District	d	39.0057	-77.9526
+Philomont Historic District	d	39.0552	-77.7384
+Poolesville Historic District	d	39.148	-77.4156
+Potomac Mills	d	39.4297	-77.7805
+Potomac, Broadway Historic District	d	39.6502	-77.7157
+Purcellville Historic District	d	39.1355	-77.7142
+Rellim Farm	d	39.3822	-77.887
+Ripon Lodge	d	39.2238	-77.9081
+Rock Creek Woods Historic District	d	39.0463	-77.0793
+Rock Creek, White Run Union Hospital Complex	d	39.7907	-77.1993
+Rock Hill Farm	d	39.0502	-77.8309
+Rock Hill Farm	d	39.7538	-77.8685
+Rockland	d	39.4086	-77.8579
+Rockville Park Historic District	d	39.0849	-77.1401
+Roop's Mill	d	39.5926	-77.0326
+Rosemont Historic District	d	39.4582	-77.978
+Round Hill Historic District	d	39.1361	-77.7647
+Scrabble Historic District	d	39.4875	-77.8312
+Seneca Historic District	d	39.0945	-77.3446
+Sharpsburg Historic District	d	39.4581	-77.7484
+Shepherdstown Historic District	d	39.4337	-77.8061
+Shepherdstown Historic District	d	39.4316	-77.8063
+South Charles Town Historic District	d	39.2896	-77.8563
+South Prospect Street Historic District	d	39.6417	-77.7258
+South Water Street Historic District	d	39.455	-77.9606
+Spangler, Benner Farm	d	39.7454	-77.2247
+Spring Mills Historic District	d	39.5607	-77.9527
+St. John's Church at Creagerstown Historic District	d	39.5765	-77.3632
+St. Joseph's College and Mother Seton Shrine	d	39.6946	-77.3243
+Sunnyside Farm	d	39.3754	-77.9094
+Swan Pond Manor Historic District	d	39.4754	-77.873
+Taneytown Historic District	d	39.6605	-77.1763
+Taylorstown Historic District	d	39.2577	-77.5743
+Taylorstown Historic District	d	39.2581	-77.5743
+Taylor’s Meadow	d	39.3968	-77.7767
+Temple Hall	d	39.1799	-77.5303
+Third Addition to Rockville and Old St. Mary's Church and Cemetery	d	39.0825	-77.1452
+Turner's and Fox's Gaps Historic District	d	39.4863	-77.6131
+Tuscarora Creek Historic District	d	39.463	-77.9973
+Union Bridge Historic District	d	39.5683	-77.1772
+Union Mills Homestead Historic District	d	39.6719	-77.017
+Uniontown Historic District	d	39.596	-77.1168
+Unison Battlefield Historic District	d	39.0158	-77.8432
+Unison Historic District	d	39.0358	-77.7916
+Vestal's Gap Road and Lanesville Historic District	d	39.0182	-77.4048
+Washington Grove Historic District	d	39.1414	-77.1749
+Waynesboro Historic District	d	39.753	-77.5802
+West Martinsburg Historic District	d	39.4637	-77.9782
+West Montgomery Avenue Historic District	d	39.085	-77.1621
+Western Maryland College Historic District	d	39.5817	-77.0025
+William Grubb Farm	d	39.2414	-77.9028
+Williamsport Historic District	d	39.6005	-77.8204
+Willisville Historic District	d	39.006	-77.8319
+Wilson College	d	39.9517	-77.6542
+Woodbyrne	d	39.1836	-77.8716
+Abell, Kilbourn House	b	39.4467	-77.9788
+Abraham Jones House	b	39.4853	-77.2397
+Adam Stephen House	b	39.4545	-77.9605
+Adams County Courthouse	b	39.8295	-77.2322
+Alexander Hamilton House	b	39.7552	-77.5762
+Allstadt House and Ordinary	b	39.3155	-77.7727
+Altona	b	39.2905	-77.8822
+Amelung House and Glassworks	b	39.3013	-77.4039
+Amos, Goodin House	b	39.1502	-77.6981
+Andrew P. Frizzell House and Farm Complex	b	39.4592	-77.051
+Angle Farm	b	39.7649	-77.8525
+Annington	b	39.1693	-77.5013
+Antietam Farm	b	39.4168	-77.7251
+Antietam Hall	b	39.6367	-77.6815
+Antrim	b	39.6548	-77.1746
+Apollo Theatre	b	39.4582	-77.9623
+Appler, Englar House	b	39.5537	-77.1281
+Arcadia	b	39.3646	-77.4187
+Ashburn Presbyterian Church	b	39.0455	-77.4916
+Aspen Hall	b	39.4648	-77.9644
+Aspen Hill	b	39.3219	-77.862
+Avalon	b	39.5425	-77.0962
+Avondale	b	39.5594	-77.0299
+B & O Bridge	t	39.5042	-77.7133
+B & O Railroad Potomac River Crossing	s	39.3246	-77.7278
+Baker Farm	b	39.4987	-77.6948
+Baker Ropp House	b	39.5382	-77.9469
+Barleywood	b	39.3148	-77.9127
+Beall-Air	b	39.3153	-77.8119
+Beall-Dawson House	b	39.0843	-77.1551
+Bedinger Morgan Dandridge House	b	39.427	-77.8116
+Bell-Varner House	b	39.6678	-77.607
+Belmont	b	39.072	-77.4912
+Belvedere	b	39.2851	-77.845
+Bennies Hill Road Bridge	t	39.4095	-77.5698
+Benton	b	39.003	-77.7666
+Bernard Hough House	b	39.1858	-77.722
+Bethesda Meetinghouse	b	39.0098	-77.0981
+Bethesda Naval Hospital Tower	b	39.0019	-77.0944
+Beverley	b	39.251	-77.8926
+Bingham-Brewer House	b	39.0814	-77.1607
+Black Horse Tavern	b	39.8189	-77.2836
+Blakeley	b	39.2602	-77.9058
+Bloomfield	b	39.0122	-77.3595
+Bloomsbury	b	39.3069	-77.3697
+Borough Hall of the Borough of Waynesboro	b	39.7552	-77.5763
+Bowlus Mill House	b	39.4549	-77.5589
+Bowman House	b	39.5115	-77.6548
+Bridge between Guilford and Hamilton Townships	t	39.886	-77.713
+Bridge in Cumberland Township	t	39.7576	-77.2848
+Brightwood	b	39.6993	-77.679
+Brotherton Farm	b	39.9123	-77.6161
+Buckingham House and Industrial School Complex	b	39.3153	-77.4243
+Bullfrog Road Bridge	t	39.6957	-77.2401
+Carlheim	b	39.1228	-77.5572
+Carrollton Manor	b	39.3254	-77.4696
+Catoctin Creek Bridge	t	39.2322	-77.5916
+Catoctin Manor House	b	39.5778	-77.434
+Cedar Grove	b	39.5357	-77.835
+Cedar Lawn	b	39.2852	-77.9225
+Ceres Bethel AME Church	b	39.4019	-77.6375
+Chambersburg and Bedford Turnpike Road Company Toll House	b	39.9132	-77.8137
+Charles Washington Hall	b	39.2896	-77.8591
+Charles Washington House	b	39.2822	-77.8594
+Charles, II Downs House	b	39.5721	-77.8931
+Cherry Grove, HO-1	b	39.294	-77.0958
+Chiswell's Inheritance	b	39.1541	-77.424
+Christian Allemong House	b	39.2375	-77.9784
+Christopher Erb House	b	39.6651	-77.0847
+Church Hill Farm	b	39.8393	-77.8526
+Citizens National Bank	b	39.4569	-77.9644
+Clapham's Ferry	b	39.2238	-77.4637
+Clarke County Courthouse (Old)	b	39.1518	-77.9806
+Clarksburg School	b	39.2375	-77.2808
+Claymont Court	b	39.2672	-77.904
+Cleremont Farm	b	39.0481	-77.8637
+Clover Hill	b	39.2076	-77.0945
+Cockey-Jamison-Hendrickson House and Store	b	39.3264	-77.3489
+Col. John Work House	b	39.7968	-77.9407
+Cold Spring	b	39.3968	-77.8177
+Cold Spring Farm	b	39.9371	-77.9878
+Coldbrook Farm	b	39.9356	-77.642
+Colonial Theatre	b	39.6414	-77.7201
+Conewago Chapel	b	39.819	-77.0378
+Continental Clay Brick Plant	t	39.4333	-77.9582
+Cool Hollow Home	b	39.5689	-77.69
+Cool Spring Farm	b	39.2443	-77.9307
+Corker Hill	b	39.9748	-77.5806
+Cover's Tannery	b	39.5928	-77.2407
+Crednal	b	39.0079	-77.8124
+Crum Road Bridge	t	39.4797	-77.3273
+Cullen, Victor, Center, Old Administration Building	b	39.7113	-77.457
+Daniel Donnelly House	b	39.557	-77.8542
+Daniel Sheffer Farm	b	39.4776	-77.5964
+Darnall Place	b	39.1264	-77.3672
+Dawson Farm	b	39.0748	-77.1424
+Decatur Hedges House	b	39.5136	-77.9719
+Ditto Knolls	b	39.6066	-77.6616
+Dobbin House	b	39.8223	-77.2329
+Dorsey-Palmer House	b	39.6782	-77.6835
+Doub Farm	b	39.4951	-77.6978
+Douglass High School	b	39.1092	-77.555
+Dowden's Luck	b	39.16	-77.4157
+Dr. Joseph Vandeventer House	b	39.1324	-77.6204
+Dranesville Tavern	b	39.008	-77.3603
+Drummine Farm	b	39.4279	-77.2449
+Drury, Austin House	b	39.2008	-77.3388
+Duffields Depot	b	39.3647	-77.8253
+Ebenezer Baptist Churches	b	39.0585	-77.8109
+Edward Beale House	b	39.0498	-77.2251
+Edward Colston House	b	39.5907	-77.9206
+Edward Nichols House	b	39.1182	-77.573
+Elizabeth Kunkel House	b	39.4873	-77.9467
+Elliot-Bester House	b	39.6389	-77.7226
+Ellwood	b	39.1366	-77.5874
+Elmwood	b	39.3972	-77.8135
+Elmwood	b	39.586	-77.8013
+Elmwood-on-the-Opequon	b	39.3542	-77.9621
+Exeter	b	39.1166	-77.5401
+Fairfield	b	39.1849	-77.9353
+Fairfield Inn	b	39.7825	-77.3632
+Faraway Farm	b	39.5487	-77.9394
+Farm Content	b	39.5587	-77.0413
+Farmer's Delight	b	39.0256	-77.7529
+Fat Oxen	b	39.3336	-77.356
+Feagans' Mill Complex	b	39.2417	-77.921
+Federal Aviation Administration Records Center	b	39.4568	-77.9667
+Findlay Farm	b	39.8308	-77.8649
+Fisherman's Hall	b	39.2887	-77.8612
+Fourpoints Bridge	t	39.6715	-77.3009
+Franklin County Courthouse	b	39.9376	-77.6608
+Franklin County Jail	b	39.939	-77.6594
+Frederick Armory	b	39.4167	-77.4145
+Friendship Valley Farm	b	39.5471	-77.0007
+Frizzell McMurray Aldridge Farm	b	39.4719	-77.0532
+Fruit Hill	b	39.4482	-77.8243
+Fulton House	b	39.9325	-77.9985
+Gaithersburg B & O Railroad Station and Freight Shed	b	39.1411	-77.1989
+Gambrill House	b	39.3652	-77.3885
+Garden Hill	b	39.6137	-77.7122
+Gass House	b	39.9295	-77.6293
+Geeting Farm	b	39.4778	-77.698
+George Markell Farmstead	b	39.3661	-77.4148
+George W. F. Mulliss House	b	39.4307	-77.9875
+George Washington Hollida House	b	39.4843	-77.8337
+George Widrick House	b	39.3831	-77.4524
+Gettysburg Armory	b	39.8271	-77.2437
+Gibson, Todd House	b	39.2861	-77.8563
+Glebe of Shelburne Parish	b	39.0743	-77.6756
+Glenburnie	b	39.3909	-77.8447
+Glenview Farm	b	39.0877	-77.1279
+Good, Hartle Farm	b	39.6815	-77.6279
+Good, Reilly House	b	39.4585	-77.7484
+Goose Creek Meetinghouse Complex	b	39.1129	-77.6953
+Graceham Moravian Church And Parsonage	b	39.6168	-77.3785
+Great Conewago Presbyterian Church	b	39.8876	-77.1626
+Guilford	b	39.3958	-77.4149
+Hager House	b	39.6396	-77.7304
+Hagerstown Armory	b	39.6464	-77.7165
+Hagerstown Charity School	b	39.6408	-77.7178
+Halltown Colored Free School	b	39.3125	-77.8014
+Halltown Union Colored Sunday School	b	39.3096	-77.8027
+Hamilton Masonic Lodge	b	39.1338	-77.6648
+Handycraft Farmstead	b	39.7641	-77.5341
+Hanover Farm House	b	39.1778	-77.4022
+Harbaugh's Reformed Church	b	39.7214	-77.5335
+Hard Lodging	b	39.5655	-77.1647
+Harewood	b	39.3028	-77.9195
+Harmony Cemetery	s	39.5871	-77.8814
+Harris Farm	b	39.4992	-77.3494
+Hazelfield	b	39.3738	-77.8597
+Hedges, Lemen House	b	39.542	-77.9796
+Hedges-Robinson-Myers House	b	39.5577	-77.9738
+Heikes Covered Bridge	t	39.9782	-77.146
+Henry Brandenburg House	b	39.4827	-77.543
+Henry McCauley Farm	b	39.6145	-77.6619
+Henry Nelson House	b	39.4338	-77.2865
+Henry Shoemaker Farmhouse	b	39.4683	-77.5945
+Henry Smeltzer Farmstead	b	39.4364	-77.5546
+Hessian Barracks	b	39.4091	-77.4096
+Hibbs Bridge	t	39.0376	-77.7228
+Highland Lodge	b	39.42	-77.4753
+Hills, Dales, and the Vineyard	b	39.4835	-77.7067
+Hillside	b	39.2633	-77.8678
+Hitt's Mill and Houses	b	39.4857	-77.712
+Hobson's Choice	b	39.307	-77.0921
+Hoffman Farm	b	39.4988	-77.7222
+Home Farm	b	39.0772	-77.6078
+Hopewell	b	39.2679	-77.7931
+Hopewell	b	39.5316	-77.1699
+Horner House and Barn	b	39.7281	-77.2496
+Houser-Mahoney House	b	39.3622	-77.7673
+Houses At 16, 22 East Lee Street	b	39.6368	-77.7217
+Huckleberry Hall	b	39.6885	-77.5906
+Hughes-Cunningham House	b	39.5363	-77.9604
+Huntland	b	39.0119	-77.7734
+Ingram-Schipper Farm	b	39.563	-77.6603
+Irwinton Historic District	b	39.7929	-77.8491
+J. A. Belt Building	b	39.1423	-77.194
+Jacks Mountain Covered Bridge	t	39.7672	-77.3867
+Jacks-Manning Farm	b	39.2689	-77.8602
+Jacob Highbarger House	b	39.4575	-77.7517
+Jacob Koons Farm	b	39.6096	-77.1677
+Jacob M. Funk Farm	b	39.5804	-77.6329
+Jacob VanDoren House	b	39.427	-77.8899
+Jacob and Juliana Middlekauff House	b	39.8686	-77.4702
+James Finley House	b	39.999	-77.6384
+James K.P. Wolfe House	b	39.4302	-77.4102
+James Marshall House	b	39.4545	-77.8249
+James Mason House and Farm	b	39.577	-77.9556
+James Osbourn Farm	s	39.4169	-77.7856
+Janelia	b	39.0701	-77.4657
+Janney House	b	39.1347	-77.6651
+Jefferson County Alms House	b	39.3356	-77.9081
+Jeremiah Burns Farm	b	39.7672	-77.5273
+Joanna & Dennis D. H. Clemson Farm	b	39.5216	-77.1731
+John Brown House	b	39.939	-77.6592
+John C. Motter House	b	39.4275	-77.4102
+John Evans House	b	39.429	-77.9877
+John Eyler Farmstead	b	39.6782	-77.4169
+John Gunnell House	b	39.0154	-77.2893
+John VanMetre House	b	39.4162	-77.9366
+John's Burnt Mill Bridge	t	39.8325	-77.0795
+Johnson, Wolfe Farm	b	39.2473	-77.3501
+Joseph C. Hays House	b	39.4603	-77.7492
+Joseph Fiery House	b	39.7017	-77.8466
+Joseph J. Oller House	b	39.7575	-77.5811
+Josephine City School	b	39.141	-77.9796
+Kearfott-Bane House	b	39.4339	-77.9189
+Keedy House	b	39.5432	-77.6996
+Keefer, Brubaker Farm	b	39.6563	-77.2032
+Kefauver Place	b	39.4512	-77.6539
+Kemp Property	b	39.4411	-77.4405
+Ketoctin Baptist Church	b	39.1577	-77.7498
+Kitterman, Buckey Farm	b	39.5309	-77.2253
+Lane House	b	39.8289	-77.9043
+Lantz, Zeigler House	b	39.6894	-77.6375
+Layton House	b	39.2118	-77.1429
+LeGore Bridge	t	39.5807	-77.3135
+Lee-Longsworth House	b	39.3257	-77.7467
+Lewis Mill Complex	b	39.3722	-77.559
+Lick Run Plantation	b	39.5196	-77.9003
+Linden Grove	b	39.4007	-77.4334
+Linganore Farm	b	39.4061	-77.3615
+Loats Female Orphan Asylum of Frederick City	b	39.4152	-77.409
+Locke's Mill	t	39.102	-77.9723
+Locust Grove	b	39.1332	-77.7156
+Long Meadows	b	39.695	-77.6854
+Loudoun Agricultural and Mechanical Institute	b	39.0072	-77.6591
+Lower Marsh Creek Presbyterian Church	b	39.8117	-77.3329
+Loys Station Covered Bridge	t	39.6074	-77.352
+Lucas, Capt. William and Lucas, Robert, House	b	39.4018	-77.7739
+Lucketts School	b	39.2149	-77.534
+Ludwick Rudisel Tannery House	b	39.6576	-77.179
+Lutheran Theological Seminary-Old Dorm	b	39.8322	-77.2443
+Magnolia Plantation	b	39.3523	-77.689
+Maidstone-on-the-Potomac	b	39.601	-77.8385
+Main House	b	39.1423	-77.9655
+Mannheim	b	39.5554	-77.6307
+Mansfield	b	39.793	-77.8619
+Manufacturing Charles Town Mining and Improvement Company Building	b	39.2945	-77.8603
+Marlowe Consolidated School	b	39.589	-77.8595
+Marsh Mills	b	39.5402	-77.7623
+Martin's Mill Covered Bridge	t	39.765	-77.7757
+Mary B. Sharpe School	b	39.9455	-77.6508
+Maryland Heights, Spur Battery	s	39.3421	-77.7272
+Maryland Theatre	b	39.6414	-77.721
+Mason and Dixon West Line Milestone Markers 76 and 77	o	39.7198	-77.2207
+Masonic Temple	b	39.9357	-77.6594
+McConnell House	b	39.9329	-77.9994
+McCoy-Shoemaker Farm	b	39.7992	-77.822
+Meadow Brook Farm	b	39.5929	-77.0305
+Media Farm	b	39.3297	-77.842
+Memorial Fountain and Statue	o	39.9376	-77.6616
+Milimar	b	39.0676	-77.0183
+Miller Tavern and Farm	b	39.4233	-77.8823
+Millmont Farm	b	39.8049	-77.8734
+Mitchell-Shook House	b	39.7803	-77.7237
+Montrose Schoolhouse	b	39.0534	-77.1147
+Morrison Strode Tabler House and Farm	b	39.5129	-77.8762
+Morven Park	b	39.1419	-77.5698
+Moses Nadenbousch House	b	39.5351	-77.9914
+Mount Airy	b	39.4493	-77.7681
+Mount Zion Baptist Church	b	39.3888	-77.9234
+Mt. Nebo	b	39.0932	-77.4484
+Mt. Olive Methodist Episcopal Church	b	39.053	-77.6027
+Mt. Pleasant	b	39.5764	-77.1837
+Mt. Pleasant Iron Works House	b	39.965	-77.8992
+Myers House	b	39.5049	-77.9232
+Myrtle Hall Farm	b	39.0838	-77.8358
+Nallin Farm House	b	39.448	-77.414
+Nallin Farm Springhouse and Bank Barn	b	39.4473	-77.4147
+Nathan Dickerson Poole House	b	39.1121	-77.4655
+Nathan Haines Farm	b	39.2438	-77.9269
+Nathan Haines Farm	b	39.244	-77.9243
+Nathan VanMetre House	b	39.4859	-77.9874
+National Park Seminary Ballroom	b	39.0132	-77.0561
+New Opera House	b	39.2899	-77.8606
+Newcomer Mansion	b	39.4205	-77.9377
+Nicodemus Mill Complex	b	39.4763	-77.6729
+Norwood	b	39.1413	-77.9507
+Oakdale	b	39.2896	-77.0826
+Oakland	b	39.3494	-77.6052
+Oaks II	b	39.1974	-77.123
+Old Brown's Mill School	b	39.8308	-77.7019
+Old Chiswell Place	b	39.1511	-77.3889
+Old Forge Farm	b	39.6676	-77.6489
+Old Mill Road Bridge	t	39.602	-77.3384
+Old National Pike Milestones	o	39.3896	-77.2434
+Old Washington County Library	b	39.6424	-77.7237
+One-Million-Liter Test Sphere	t	39.4344	-77.4287
+Opequon Golf Club	b	39.4419	-77.9217
+Orndoff-Cross House	b	39.4359	-77.8607
+Overlook	b	39.5472	-77.9583
+Owen Tudor Hedges House	b	39.5397	-77.9454
+Packhorse Ford	s	39.4296	-77.7798
+Paradise Manor	b	39.6972	-77.7006
+Pearre-Metcalfe House	b	39.4831	-77.166
+Pennsylvania Hall, Gettysburg College	b	39.8351	-77.2343
+Pennterra	b	39.5664	-77.3443
+Peter Burr House	b	39.3596	-77.8567
+Peter Speck House	b	39.5475	-77.9825
+Peter of P. Grossnickel Farm	b	39.5576	-77.5273
+Philip and Uriah Arter Farm	b	39.6851	-77.0005
+Pipe Creek Friends Meetinghouse	b	39.5635	-77.17
+Piper House	b	39.4589	-77.7456
+Pleasant Grove School	b	39.7663	-77.1373
+Plumb Grove	b	39.6612	-77.9367
+Poffenberger Road Bridge	t	39.3817	-77.5713
+Point of Rocks Railroad Station	b	39.2734	-77.5332
+Polychrome Historic District	b	39.0183	-77.0154
+Pond Mill Bridge	t	39.9961	-77.0584
+Power Plant and Dam No. 4	b	39.4952	-77.8257
+Power Plant and Dam No. 5	b	39.6063	-77.9228
+Prato Rio	b	39.3472	-77.9365
+Price-Miller House	b	39.6433	-77.7236
+Priscilla Strode Turner House	b	39.5227	-77.8817
+Prospect Hall	b	39.3144	-77.4372
+Purcellville Train Station	b	39.1401	-77.7156
+R.C. Ropp House	b	39.5363	-77.9481
+Rauch House	b	39.4224	-77.968
+Red Run Lodge	b	39.7373	-77.5176
+Rees-Daniel Farm	b	39.3234	-77.9873
+Rich Bottom Farm	b	39.15	-77.7327
+Rich Mountain	b	39.4132	-77.5039
+Richwood Hall	b	39.2925	-77.9306
+Riley, Bolten House	b	39.044	-77.1216
+Rion Hall	b	39.3013	-77.8169
+Robert Clagett Farm	b	39.3514	-77.6848
+Robert Kennedy Memorial Presbyterian Church	b	39.7662	-77.8521
+Robert Llewellyn Wright House	b	39.0077	-77.1668
+Robert Worthington House	b	39.2964	-77.8894
+Robert and Phyllis Scott House	b	39.5871	-77.0611
+Roberts Inn	b	39.325	-77.0197
+Robinson, Tabb House	b	39.5142	-77.9865
+Rock Spring	b	39.3826	-77.8429
+Rock Spring Farm	b	39.1163	-77.5744
+Rockland	b	39.1654	-77.5346
+Rockland Farm	b	39.6568	-77.6885
+Rockland Farm	b	39.5758	-77.0469
+Rockledge	b	39.6889	-77.6122
+Rockville Railroad Station	b	39.0829	-77.1447
+Rocky Spring Presbyterian Church	b	39.9888	-77.6762
+Roddy Road Covered Bridge	t	39.6407	-77.3939
+Rohrer House	b	39.6575	-77.661
+Rokeby	b	39.072	-77.5953
+Rose Hill	b	39.5785	-77.8195
+Rose Hill Farm	b	39.3968	-77.8621
+Rose Hill Manor	b	39.4388	-77.4045
+Round About Hills	b	39.2734	-77.0307
+Routzahn, Miller Farmstead	b	39.4864	-77.5908
+Royer-Nicodemus House and Farm	b	39.744	-77.5611
+Rufus Wilson Complex	b	39.6563	-77.8514
+Rumsey Hall	b	39.4325	-77.8032
+Rush-Miller House	b	39.4542	-77.9022
+Saleaudo	b	39.2689	-77.4771
+Samuel Cunningham House	b	39.5292	-77.9792
+Samuel Hedges House	b	39.528	-77.9976
+Sandy Spring Friends Meetinghouse	b	39.1472	-77.0251
+Sauck's Covered Bridge	t	39.7977	-77.2761
+Scweigart Englar Rinehart Farm	b	39.5813	-77.0389
+Search Well	b	39.5202	-77.7135
+Seneca Quarry	s	39.0695	-77.3467
+Shafer's Mill	b	39.4112	-77.5646
+Sheads House	b	39.8342	-77.2428
+Shepherd's Mill	b	39.4334	-77.801
+Sleepy Hollow Farm	b	39.1195	-77.623
+Smithfield Farm	b	39.1731	-77.8992
+Smoketown School	b	39.459	-77.9053
+Snively Farm	b	39.4709	-77.6901
+Soldier's Rest	b	39.1571	-77.9701
+Sprechers Mill House	b	39.6177	-77.7939
+Spring Bank	b	39.4535	-77.3979
+Spring Grove	b	39.201	-77.9126
+Spring Grove Farm and Distillery	b	39.7594	-77.7585
+Spring Hill Farm	b	39.1561	-77.6486
+Springdale Mills	b	39.7348	-77.5485
+Springfield Farm	b	39.5968	-77.8154
+St. Euphemia's School and Sisters' House	b	39.7054	-77.3249
+St. George's Chapel	b	39.293	-77.893
+St. Mark's Episcopal Church, Lappans	b	39.551	-77.734
+St. Paul's Episcopal Church	b	39.2871	-77.529
+St. Peter's Roman Catholic Church	b	39.3247	-77.7311
+Stancioff House	b	39.3276	-77.3518
+Stevens Hall, Gettysburg College	b	39.8278	-77.2158
+Stone House Mansion	b	39.3981	-77.919
+Stonebraker and Harbaugh, Shafer Building	b	39.4438	-77.5473
+Stoner, Saum Farm	b	39.5354	-77.1656
+Stover-Winger Farm	b	39.779	-77.7196
+Strawberry Hill	b	39.5713	-77.3537
+Strayer, Couchman House	b	39.4423	-77.9033
+Strider Farm	b	39.3343	-77.7649
+Sunnyside Farm	b	39.1332	-77.6878
+Susanna Farm	b	39.1403	-77.3447
+Swan Pond	b	39.471	-77.8732
+Tackley Farm	b	39.3651	-77.8667
+Tammany	b	39.6109	-77.7953
+Terra Rubra	s	39.6256	-77.2487
+Teter Myers French House	b	39.5659	-77.9663
+The Bower	b	39.365	-77.9572
+The Hermitage	b	39.2481	-77.8415
+The Maples	b	39.6285	-77.6116
+The Ridge	b	39.1677	-77.1185
+The Tabernacle, Fireman's Field	b	39.1352	-77.7152
+The Willows	b	39.627	-77.6016
+Thomas Brothers Store	b	39.9304	-77.2483
+Thomas Maynard House	b	39.4286	-77.2815
+Thomas Vanmetre House	b	39.4412	-77.9071
+Thomas and Company Cannery	b	39.1432	-77.2005
+Tipahato	b	39.7048	-77.4859
+Townhouse Row	b	39.9388	-77.6618
+Trevanion	b	39.6247	-77.1167
+Trovinger Mill	b	39.6526	-77.6651
+U.S. Atomic Energy Commission	b	39.179	-77.2562
+Union Bridge Station	b	39.5707	-77.1773
+Union Chapel	b	39.2961	-77.0249
+Union Street School	b	39.1204	-77.5638
+Uniontown Academy	b	39.5924	-77.1823
+Utica Covered Bridge	t	39.5246	-77.3957
+Valentia	b	39.5954	-77.7114
+Valhalla	b	39.1313	-77.3975
+Van Metre Ford Stone Bridge	t	39.4451	-77.9275
+Van Swearingen-Shepherd House	b	39.4414	-77.8037
+Victor Cullen School Power House	b	39.7145	-77.4615
+Washington County Courthouse	b	39.6428	-77.7224
+Washington Monument	t	39.5003	-77.6239
+Watkins Ferry Toll House	b	39.5975	-77.8393
+Waverly	b	39.1062	-77.5678
+Waynesboro Armory	b	39.7662	-77.5787
+Weaver-Fox House	b	39.5934	-77.1143
+Weirick and Weller Waterwheel	t	39.2508	-77.8414
+Welbourne	b	39.0005	-77.8128
+Welty's Mill Bridge	t	39.7378	-77.5719
+Western Maryland Railway Station	b	39.6456	-77.7259
+Western Maryland Railway Steam Locomotive No. 202	t	39.6351	-77.7346
+White Bush	b	39.5691	-77.8718
+White House Farm	b	39.2516	-77.9454
+White House Inn	b	39.9034	-77.8539
+Wickliffe Church	b	39.166	-77.8916
+Widow Donaldson Place	b	39.9134	-77.8955
+Willard, George,House	b	39.3652	-77.5393
+William Chapline House	b	39.4583	-77.7494
+William Gunnell House	b	39.0043	-77.2846
+William Hagerman Farmstead	b	39.5115	-77.8165
+William Smith House	b	39.1586	-77.665
+William Virts House	b	39.1878	-77.6663
+William and Catherine Biggs Farm	b	39.1778	-77.2725
+Wilson School	b	39.6566	-77.8528
+Wilson's Bridge	t	39.6577	-77.8478
+Wilson's Inheritance	b	39.5719	-77.1593
+Wilson-Miller Farm	b	39.4407	-77.7655
+Winemiller Family Farm	b	39.6296	-77.2197
+Wirts House	b	39.8961	-77.1991
+Woburn Manor	b	39.5237	-77.8124
+Woodburn	b	39.0889	-77.6238
+Woodbury	b	39.358	-77.9077
+Woodend	b	39.0029	-77.0669
+Woodgrove	b	39.1518	-77.7692
+Woodland	b	39.8953	-77.8375
+Woodlawn	b	39.3393	-77.8851
+Woods Mill Farm	b	39.542	-77.3003
+Woodsboro and Frederick Turnpike Company Tollhouse	b	39.4675	-77.3621
+York Hill	b	39.3752	-77.8467
+Zion Baptist Church	b	39.3279	-77.7437
+Zion Reformed Church	b	39.9328	-77.663

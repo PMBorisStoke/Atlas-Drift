@@ -1,0 +1,20 @@
+Rabideau Civilian Conservation Corps (CCC) Camp	D	47.6399	-94.5489
+Battle Point (21CA12)	d	47.1644	-94.3093
+Lake Bemidji State Park CCC/NYA/Rustic Style Historic Resources	d	47.5348	-94.8281
+Beltrami County Courthouse	b	47.474	-94.895
+Bemidji Carnegie Library	b	47.4728	-94.8791
+Bunyan, Paul, and Babe the Blue Ox	o	47.4703	-94.8787
+Chase Hotel	b	47.1034	-94.5965
+Conservation Building	b	47.1013	-94.5782
+Consolidated School District No. 22	b	47.3665	-94.8226
+David Park House	b	47.4832	-94.8759
+Great Northern Depot	b	47.4677	-94.8824
+Great Northern Railway Company Bridge	t	47.2687	-94.6277
+Louis J. Moser House	b	47.0685	-94.901
+Minnesota and International Railway Trestle at Blackduck	t	47.7285	-94.5437
+Nymore Bridge	t	47.467	-94.8786
+Old Cut Foot Sioux Ranger Station	b	47.5158	-94.0322
+Saum Schools	b	47.9767	-94.676
+Supervisor's Office Headquarters	b	47.3793	-94.614
+Winnibigoshish Lake Dam	t	47.429	-94.0521
+Winnibigoshish Resort	b	47.3459	-94.2087

@@ -1,0 +1,65 @@
+Singing Tower, Bok Mountain Lake Sanctuary	T	27.9376	-81.5763
+Albert Carlton Estate	d	27.544	-81.8075
+Arcadia Historic District	d	27.2173	-81.8607
+Avon Park Historic District	d	27.5958	-81.5025
+Bartow Downtown Commercial District	d	27.8969	-81.8431
+Chalet Suzanne	d	27.9579	-81.5993
+Cypress Gardens	d	27.9928	-81.6941
+Downtown Wauchula Historic District	d	27.5473	-81.8144
+Fort Meade Historic District	d	27.7523	-81.8033
+Highlands Hammock State Park and Florida Botanical Gardens and Arboretum	d	27.4727	-81.5354
+Lake Wales Commercial Historic District	d	27.9026	-81.5876
+Lake Wales Historic Residental District	d	27.9045	-81.5847
+Mountain Lake Estates Historic District	d	27.9348	-81.5915
+North Avenue Historic District	d	27.9101	-81.591
+Northeast Bartow Residential District	d	27.8996	-81.8377
+Seaboard Air Line Depot, Old, Sebring	d	27.4965	-81.4344
+Sebring Downtown Historic District	d	27.4957	-81.4411
+South Bartow Residential District	d	27.893	-81.8419
+Archbold Biological Station at Red Hill	b	27.6688	-81.3533
+Atlantic Coast Line Railroad Depot	b	27.8983	-81.5847
+B. K. Bullard House	b	27.895	-81.5775
+Babson Park Woman's Club	b	27.8394	-81.5303
+Benjamin Franklin Holland House	b	27.8944	-81.8394
+C. L. Johnson House	b	27.9058	-81.5845
+Casa De Josefina	b	27.865	-81.5715
+Central Station	b	27.4973	-81.4398
+Christ Church	b	27.7523	-81.7963
+Church of the Holy Spirit	b	27.8941	-81.5648
+Dixie Walesbilt Hotel	b	27.9022	-81.5897
+Edward Hainz House	b	27.4949	-81.4421
+El Retiro	b	27.938	-81.5692
+Elizabeth Haines House	b	27.5114	-81.4597
+First Baptist Church	b	27.9007	-81.5834
+G. V. Tillman House	b	27.9054	-81.585
+H. Orvel Sebring House	b	27.4897	-81.4421
+Harder Hall	b	27.4697	-81.4679
+Highlands County Courthouse	b	27.4926	-81.4367
+Highway Park Cemetery	s	27.2723	-81.3489
+Homeland School	b	27.8188	-81.8285
+John J. Swearingen House	b	27.8982	-81.8359
+Johnson, Smith House	b	27.2362	-81.8577
+Kenilworth Lodge	b	27.4866	-81.4405
+Lake Wales City Hall	b	27.9009	-81.5877
+Lake of the Hills Community Club	b	27.9556	-81.5929
+Lawrence Brown House	b	27.8937	-81.834
+Mann Manor	b	27.896	-81.8407
+Micajah T. Singleton House	b	27.2213	-81.8689
+Mountain Lake Colony House	b	27.937	-81.5926
+Oak Hill Cemetery	s	27.8936	-81.8478
+Old Frostproof High School	b	27.7447	-81.5323
+Old Lake Placid A. C. L. Railroad Depot	b	27.2981	-81.368
+Old Pinecrest Hotel	b	27.5755	-81.4719
+Old Polk County Courthouse	b	27.8969	-81.8427
+Paul L. Vinson House	b	27.4968	-81.445
+Red Barn	b	27.0736	-81.1137
+Roosevelt School	b	27.9112	-81.5953
+Santa Rosa Hotel	b	27.5002	-81.4401
+Shell Hammock Landing	b	27.9894	-81.3831
+South Florida Military College	b	27.8856	-81.8426
+Spook Hill	s	27.9129	-81.5824
+Surveyor's Lake Schoolhouse	b	27.8258	-81.7074
+Thompson and Company Cigar Factory	b	27.8982	-81.8332
+W. Henry Lewis House	b	27.7574	-81.7972
+William Oswell Ralls House	b	27.2199	-81.8668
+Woman's Club of Ocoee	b	27.6671	-81.538

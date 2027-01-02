@@ -1,0 +1,15 @@
+Ponce De Leon Inlet Lightstation	B	29.0808	-80.9281
+Coronado Historic District	d	29.039	-80.9028
+Dunlawton Avenue Historic District	d	29.1424	-80.991
+New Smyrna Beach Historic District	d	29.0268	-80.9239
+Davis House Meyer Hasty Cottage	b	29.0825	-80.9339
+El Real Retiro	b	29.0346	-80.9279
+Grace Episcopal Church and Guild Hall	b	29.1433	-80.987
+Green Mound	s	29.1157	-80.9503
+New Smyrna Sugar Mill Ruins	t	29.0097	-80.9401
+Old Fort Park Archeological Site	s	29.0271	-80.9224
+Pacetti Hotel	b	29.0797	-80.9303
+Port Orange Florida East Coast Railway Freight Depot	b	29.1439	-80.993
+St. Rita's Colored Catholic Mission	b	29.0245	-80.933
+Turnbull Canal System	t	29.0155	-80.9423
+Woman's Club of New Smyrna	b	29.0224	-80.921

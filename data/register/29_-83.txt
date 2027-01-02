@@ -1,0 +1,96 @@
+Marjorie Kinnan Rawlings House and Farm Yard	B	29.4817	-82.16
+Call Street Historic District	d	29.9442	-82.1084
+Cannon Farm	d	29.8189	-82.8704
+City of Alachua Downtown Historic District	d	29.7904	-82.4943
+Dudley Farm	d	29.6604	-82.5454
+Dunnellon Boomtown Historic District	d	29.0522	-82.4639
+Fort White Public School Historic District	d	29.9258	-82.7123
+High Springs Historic District	d	29.8275	-82.5978
+Lake Lillian Neighborhood Historic District	d	29.0626	-82.0516
+McIntosh Historic District	d	29.4498	-82.2205
+Melrose Historic District	d	29.7138	-82.0515
+Micanopy Historic District	d	29.5069	-82.2833
+Newberry Historic District	d	29.6465	-82.6125
+Northeast Gainesville Residential District	d	29.6577	-82.3206
+O'Leno State Park	d	29.9008	-82.5977
+Ocala Historic Commercial District	d	29.1858	-82.1364
+Ocala Historic District	d	29.1843	-82.129
+Old Fessenden Academy Historic District	d	29.2808	-82.1921
+Pleasant Street Historic District	d	29.6569	-82.3288
+Silver Springs	d	29.215	-82.0507
+Southeast Gainesville Residential District	d	29.6499	-82.3183
+Tuscawilla Park Historic District	d	29.1898	-82.1324
+University of Florida Campus Historic District	d	29.6526	-82.3445
+Waldo Historic District	d	29.7917	-82.1707
+West Ocala Historic District	d	29.1887	-82.1465
+A. Quinn Jones House	b	29.6592	-82.335
+Anderson Hall	b	29.6515	-82.3419
+Armstrong House	b	29.4125	-82.1105
+Axline House	b	29.4835	-82.1592
+Baird Hardware Company Warehouse	b	29.6443	-82.3244
+Belleview School	b	29.0604	-82.0595
+Bethlehem Presbyterian Church	b	29.5286	-82.523
+Boulware Spring Waterworks	b	29.621	-82.3068
+Bryan Hall	b	29.6512	-82.3403
+Buckman Hall	b	29.6507	-82.345
+CITY OF HAWKINSVILLE (shipwreck)	s	29.6076	-82.9707
+Church of God by Faith	b	29.6447	-82.3283
+Citizens Bank	b	29.3876	-82.4472
+Citra Methodist Episcopal Church, South	b	29.4114	-82.1138
+Coca-Cola Bottling Plant	b	29.1967	-82.1363
+Cox Family Log House	b	29.5722	-82.3424
+Cox Furniture Store	b	29.6512	-82.3241
+Cox Furniture Warehouse	b	29.6459	-82.3255
+Dan Branch House	b	29.5994	-82.343
+Dixie Hotel, Hotel Kelley	b	29.6522	-82.3288
+E. C. Smith House	b	29.1924	-82.1297
+East Hall	b	29.1843	-82.1003
+Engineering Industries Building	b	29.6502	-82.3484
+Epworth Hall	b	29.6553	-82.3432
+Eugene Knotts House	b	29.0321	-82.6973
+Evinston Community Store and Post Office	b	29.4852	-82.2258
+Flint Hall	b	29.6519	-82.3436
+Floyd Hall	b	29.6501	-82.3438
+Hawthorne Cemetery	s	29.5981	-82.0731
+Hotel Thomas	b	29.6628	-82.3295
+Island Grove Masonic Lodge No. 125	b	29.4546	-82.0386
+Kanapaha	b	29.5946	-82.4351
+Lakeshore Towers	b	29.63	-82.3414
+Liberty Hill Schoolhouse	b	29.6762	-82.4232
+Library East	b	29.6509	-82.3418
+Maj. James B. Bailey House	b	29.6633	-82.3309
+Marion Hotel	b	29.1881	-82.137
+Mary Phifer McKenzie House	b	29.6516	-82.3192
+Masonic Temple	b	29.6535	-82.3248
+Matheson House	b	29.6511	-82.3202
+Melrose Woman's Club	b	29.7114	-82.0469
+Mount Zion A.M.E. Church	b	29.1814	-82.1367
+Neilson House	b	29.6498	-82.1849
+Newell Hall	b	29.6491	-82.3451
+Ocala Union Station	b	29.1923	-82.1355
+Old Bradford County Courthouse	b	29.9449	-82.1114
+Old Gainesville Depot	b	29.645	-82.323
+Old Mount Carmel Baptist Church	b	29.6555	-82.3286
+P. K. Yonge Laboratory School, Old	b	29.6469	-82.3379
+Peabody Hall	b	29.6501	-82.3419
+Proctor, Carlos and Marjorie Log House and Cottage	b	29.6598	-82.3554
+Robert W. Ferguson House	b	29.2836	-82.2867
+Rochelle School	b	29.593	-82.2233
+Rolfs Hall	b	29.6494	-82.3415
+Shady Grove Primitive Baptist Church	b	29.6465	-82.3297
+Sikes House	b	29.9223	-82.7133
+Star Garage	b	29.6508	-82.3233
+Stephens House	b	29.8364	-82.4959
+Tarpon Springs, Depot	b	29.952	-82.788
+The Hub	b	29.6497	-82.3453
+The Ritz Apartment	b	29.1872	-82.1178
+Thomas Hall	b	29.6511	-82.346
+U.S. Post Office	b	29.6494	-82.3239
+United States Post Office Federal Building and Court House	b	29.6506	-82.3214
+United States Post Office Federal Building and Court House	b	29.1889	-82.1391
+University Evangelical Lutheran Church Complex	b	29.6525	-82.3476
+Weil, Cassisi House	b	29.6236	-82.3297
+Winecoff House	b	29.5046	-82.2814
+Woman's Club of Starke	b	29.945	-82.1096
+Women's Gymnasium	b	29.6504	-82.3469
+Yulee-Mallory-Reid Dormitory Complex	b	29.6487	-82.3401

@@ -1,0 +1,106 @@
+Big Creek Ranger Station Historic District	d	48.6011	-114.168
+C.E. Conrad Memorial Cemetery	d	48.2053	-114.2854
+Camas Creek Cutoff Road	d	48.6211	-114.1317
+Courthouse Historic District	d	48.1919	-114.3116
+East Side Historic District	d	48.1963	-114.3041
+Kalispell Main Street Historic District	d	48.197	-114.3131
+Kintla Lake Ranger Station	d	48.9345	-114.3413
+Kishenehn Ranger Station Historic District	d	48.9605	-114.4212
+McCarthy, Pederson Farm Historic District	d	48.1627	-114.134
+Polebridge Ranger Station Historic District	d	48.7824	-114.2796
+Soldiers' Home Historic District	d	48.3575	-114.2112
+Stillwater Ranger Station Historic District	d	48.5424	-114.5684
+W. L. Adair General Mercantile Historic District	d	48.762	-114.2846
+West Side Historic District	d	48.1919	-114.3148
+A. J. Dean House	b	48.1961	-114.3042
+Alexander and Busey Houses	b	48.1958	-114.3227
+Anderson Style Shop	b	48.1961	-114.3131
+Ant Flat Ranger Station	b	48.724	-114.8773
+Anton Schoenberger Homestead	b	48.8095	-114.2926
+Apgar Fire Lookout	b	48.5182	-114.0205
+Bader, Jaquette and Westwang Houses and Rental Property	b	48.1967	-114.3214
+Beaman House	b	48.1952	-114.3189
+Billsborough House	b	48.2052	-114.307
+Billy Kruse Cabin	b	48.9441	-114.4528
+Bowman Lake Patrol Cabin	b	48.8279	-114.1928
+Bowman Lake Road	s	48.8274	-114.2033
+Boyd's Shop	b	48.1971	-114.317
+Brice Apartments	b	48.1965	-114.3115
+Bruyer Granary	b	48.2281	-114.3072
+Charles Boles House	b	48.1974	-114.3357
+Charles E. Conrad Mansion	b	48.197	-114.3032
+Charlie Schoenberger Homestead	b	48.8086	-114.324
+City Water Department	b	48.1956	-114.3112
+Continental Oil Company Filling Station	b	48.198	-114.3119
+Continental Oil Company Warehouse and Garage	b	48.2	-114.3156
+Cornelius Hedges Elementary School	b	48.1916	-114.3038
+Cornelius Ringleberg House	b	48.1877	-114.3147
+Edward Gay House	b	48.1947	-114.3206
+Equity Supply Company Elevator and Creamery	b	48.2	-114.3167
+Federal Building	b	48.1963	-114.3109
+Ferguson House	b	48.2053	-114.3181
+First Presbyterian Church of Whitefish	b	48.4093	-114.3364
+Fisher House	b	48.196	-114.3189
+Flathead River Bridge	t	48.3619	-114.184
+Flathead Wholesale Grocery	b	48.1991	-114.312
+Ford Schoolhouse	b	48.8781	-114.3777
+Fortin Ranch House	b	48.7091	-114.8627
+Gibson, Lebert House	b	48.2063	-114.3103
+Graham House	b	48.192	-114.3017
+Great Northern Railway Depot	b	48.1994	-114.3131
+Great Northern Railway Passenger and Freight Depot and Division Office	b	48.4135	-114.3355
+Gregg, Moses House	b	48.1962	-114.3229
+Harry C. Keith House	b	48.1945	-114.3048
+Heaven's Peak Fire Lookout	b	48.5182	-114.0205
+Heller Building	b	48.1972	-114.3136
+Hodgson House	b	48.1948	-114.326
+Hornet Lookout	b	48.8796	-114.5126
+Hotel Norden	b	48.1979	-114.3154
+Houtz House	b	48.1893	-114.3184
+Huckleberry Fire Outlook	b	48.6003	-114.1346
+J. K. Miller Homestead	b	48.8364	-114.33
+Johnnie Walsh Homestead	b	48.8081	-114.3083
+Johnnie Walsh's Guest Lodge	b	48.8038	-114.3181
+Johnson, Lee House	b	48.2056	-114.3192
+Kalispell Flour Mill	b	48.1975	-114.3222
+Kalispell Monumental Company	b	48.1987	-114.3119
+Kalispell, American Laundry	b	48.1975	-114.3115
+Kearney Rapids Bridge	t	48.0564	-114.0296
+Kerr House	b	48.1947	-114.3208
+Leibig House	b	48.2048	-114.31
+Lockridge Medical Clinic	b	48.4111	-114.3371
+Long House	b	48.2059	-114.3038
+Margaret McCarthy Homestead	b	48.8074	-114.3233
+McCarthy Homestead Cabin	b	48.8074	-114.3235
+McGee House	b	48.2044	-114.3144
+McMannamy House and Rental Properties	b	48.1872	-114.3176
+North Fork Road	t	48.9355	-114.3469
+Norwegian Evangelical Lutheran Church and Parsonage	b	48.1937	-114.3202
+Numa Ridge Fire Lookout	b	48.8837	-114.1796
+O'Neil Lumber Company Office	b	48.1942	-114.3124
+Polebridge to Numa Ridge Phoneline	s	48.8458	-114.2102
+Porter Ranch Barn	b	48.1116	-114.2104
+Quartz Lake Patrol Cabin	b	48.822	-114.1357
+Ray E. Taylor House	b	48.4026	-114.3393
+Reid, Kent House	b	48.1941	-114.3249
+Rogers House	b	48.205	-114.3089
+Roose, Eckelberry House	b	48.1961	-114.3178
+Russell School	b	48.2058	-114.3204
+Sauser, Mercord Building	b	48.195	-114.3127
+Scandinavian Methodist Church	b	48.1953	-114.3201
+Scott, Forhan House	b	48.1941	-114.3186
+Smith House	b	48.2056	-114.3102
+Snyder House	b	48.1917	-114.324
+St. Richard's Church	b	48.3736	-114.1865
+Swan River Bridge	t	48.0593	-114.0728
+Swan River Community Hall	b	48.095	-114.0288
+Thibodeau Electric Shop	b	48.1948	-114.3153
+Thierwechter House	b	48.1945	-114.3184
+Upper Kintla Lake Patrol Cabin	b	48.9773	-114.2473
+Upper Logging Lake Snowshoe Cabin	b	48.7767	-114.0236
+Vance Lodge	b	48.7782	-114.2913
+Waggener & Campbell Funeral Home	b	48.196	-114.3167
+Walker House	b	48.1873	-114.3114
+William Raftery Homestead	b	48.8095	-114.2926
+Woll House	b	48.189	-114.3162
+Wurtz Homestead	b	48.899	-114.3894

@@ -1,0 +1,29 @@
+Ernest Hemingway House	B	24.5511	-81.8008
+Fort Zachary Taylor	T	24.5479	-81.8101
+HA. 19 (Japanese Midget Submarine)	T	24.5401	-81.7901
+INGHAM (USCGC)	T	24.5516	-81.8077
+Key West Historic District	d	24.5629	-81.801
+Key West Historic District	d	24.555	-81.7954
+Overseas Highway and Railway Bridges	d	24.687	-81.3206
+Pigeon Key Historic District	d	24.7042	-81.155
+US Naval Station	d	24.5565	-81.8064
+African Cemetery at Higgs Beach	s	24.548	-81.7862
+American Shoal Light	t	24.525	-81.5193
+Bat Tower-Sugarloaf Key	s	24.6504	-81.5692
+Crane Point	b	24.7196	-81.0762
+Dr. Joseph Y. Porter House	b	24.5576	-81.8046
+Eduardo H. Gato House	b	24.5557	-81.7901
+George Adderley House	b	24.7202	-81.0749
+Little White House	b	24.5563	-81.8076
+Martello Gallery-Key West Art and Historical Museum	b	24.5524	-81.7548
+Old Post Office and Customshouse	b	24.5587	-81.8073
+Overseas Highway and Railway Bridges	t	24.7133	-81.1212
+Sand Key Lighthouse	t	24.4643	-81.8793
+Sloppy Joe's Bar	b	24.5585	-81.8062
+Sombrero Key Light	t	24.6292	-81.1108
+The Armory	b	24.561	-81.794
+Thompson Fish House, Turtle Cannery and Kraals	b	24.562	-81.8008
+U.S. Coast Guard Headquarters, Key West Station	b	24.559	-81.8073
+Veterans of Foreign Wars Walter R. Mickens Post 6021 and William Weech American Legion Post 168	b	24.5525	-81.8034
+WESTERN UNION (schooner)	t	24.5578	-81.808
+West Martello Tower	b	24.5472	-81.7859

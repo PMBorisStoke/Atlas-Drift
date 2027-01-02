@@ -1,0 +1,101 @@
+Fort Barrancas Historical District	D	30.353	-87.2977
+Pensacola Naval Air Station Historic District	D	30.3471	-87.2702
+Plaza Ferdinand VII	S	30.4092	-87.2139
+Alger, Sullivan Lumber Company Residential Historic District	d	30.9695	-87.2577
+Bagdad Village Historic District	d	30.6019	-87.0348
+Battles Wharf Historic District	d	30.4944	-87.9271
+Brodbeck, Zundel Historic District	d	30.4744	-87.919
+Fairhope Bayfront District	d	30.5256	-87.9089
+Fairhope Downtown Historic District	d	30.5233	-87.9035
+Foley Downtown Historic District	d	30.4072	-87.6838
+Foley Downtown Historic District	d	30.4077	-87.6837
+Jenkins Farm and House	d	30.6433	-87.8047
+Magnolia Springs Historic District	d	30.3999	-87.7722
+Malbis Plantation	d	30.6541	-87.8459
+Milton Historic District	d	30.6226	-87.0398
+Montrose Historic District	d	30.5695	-87.8996
+North Hill Preservation District	d	30.4214	-87.2193
+Pensacola Historic District	d	30.4119	-87.209
+Perdido Key Historic District	d	30.3261	-87.3263
+Point Clear Historic District	d	30.4808	-87.928
+White Avenue Historic District	d	30.5198	-87.9009
+Allen House	b	30.3027	-87.7368
+American Legion Post 199	b	30.5134	-87.919
+American National Bank Building	b	30.4095	-87.2145
+Axil Johnson House	b	30.5276	-87.8899
+Bank of Fairhope	b	30.523	-87.9034
+Barrancas National Cemetery	s	30.356	-87.2859
+Battery 234 Coincidence Range Finder/Battery Commander's Station Tower	t	30.3229	-87.2771
+Beckner House	b	30.521	-87.9047
+Boy Scout Building	b	30.4214	-87.1951
+Brunell House	b	30.4007	-87.7767
+Captain Adams House	b	30.5906	-87.9141
+Carl L. Bloxham Building	b	30.5233	-87.9041
+Charles William Jones House	b	30.4162	-87.2199
+Clara Barkley Dorr House	b	30.4092	-87.2106
+Crystal Ice Company Building	b	30.435	-87.2127
+Fidelis School	b	30.9351	-87.0226
+First American Road in Florida	s	30.3722	-87.1319
+First Baptist Church	b	30.8849	-87.7766
+First Christian Church	b	30.4215	-87.2093
+Fort George Site	s	30.4187	-87.2172
+Gaston Building	b	30.523	-87.9039
+George W. Cullum House	b	30.6054	-87.9109
+Golf, Gun & Country Club	b	30.5228	-87.8948
+Governor's Club	b	30.3962	-87.7761
+Hamner House	b	30.3188	-87.7076
+Henry Stuart House	b	30.5567	-87.894
+Hver, Knowles Planing Mill Chimney	t	30.4805	-87.1633
+James House	b	30.4323	-87.2134
+Jenkins Farm and House	b	30.6496	-87.8081
+John Edmunds Apartment House	b	30.4256	-87.1899
+Killcreas House	b	30.9073	-87.8565
+King, Hooton House	b	30.4203	-87.2085
+L & N Marine Terminal Building	b	30.4079	-87.2113
+Lavalle House	b	30.409	-87.2121
+Lebanon Chapel AME Church	b	30.5136	-87.8942
+Lewis Starke House	b	30.6075	-87.9109
+Louisville and Nashville Depot	b	30.6209	-87.0338
+Louisville and Nashville Passenger Station and Express Building	b	30.4174	-87.2101
+Manly-Strong House	b	30.5891	-87.9144
+Marzoni House	b	30.4202	-87.208
+McMillan House	b	30.598	-87.9116
+Methodist Episcopal Church, South	b	30.6018	-87.9086
+Moore Store	b	30.4013	-87.7708
+Motor Inn Number 2	b	30.4185	-87.2237
+Mount Zion Missionary Baptist Church	b	30.4201	-87.2246
+Mt. Pilgrim African Baptist Church	b	30.6198	-87.0407
+Naval Live Oaks Reservation	s	30.3701	-87.1403
+Nicholson House	b	30.2928	-87.7367
+Old Christ Church	b	30.4093	-87.2106
+Ollinger-Cobb House	b	30.6193	-87.0377
+Orrell House	b	30.3165	-87.7039
+P.K. Yonge House	b	30.4243	-87.1909
+Pensacola Hospital	b	30.4263	-87.2028
+Pensacola Lighthouse and Keeper's Quarters	s	30.3459	-87.3079
+People's Supply Company	b	30.5449	-87.7509
+Sacred Heart Catholic Church	b	30.4225	-87.2059
+Saenger Theatre	b	30.4106	-87.2147
+School of Organic Education	b	30.5219	-87.9016
+St. Joseph's Church Buildings	b	30.4092	-87.218
+St. Mark's Lutheran Church	b	30.4172	-87.5987
+St. Mary's Episcopal Church and Rectory	b	30.6214	-87.0361
+St. Michael's Creole Benevolent Association Hall	b	30.4105	-87.209
+St. Patrick's Catholic Church	b	30.6198	-87.7529
+St. Paul's Episcopal Church	b	30.4015	-87.7714
+State Bank Silverhill	b	30.5453	-87.7515
+Street House	b	30.4645	-87.8982
+Sunnyside Hotel	b	30.3998	-87.7766
+Svea Land Company Office	b	30.5449	-87.7537
+Swift Presbyterian Church	b	30.3755	-87.6278
+Swift-Coles House	b	30.3128	-87.7265
+The Texas	b	30.6009	-87.9102
+Thiesen Building	b	30.4091	-87.2105
+Twin Beach AME Church	b	30.5013	-87.9094
+US Customs House and Post Office	b	30.4095	-87.2151
+US Post Office	b	30.5233	-87.9043
+USS MASSACHUSETTS, BB-2 (shipwreck)	s	30.296	-87.3125
+United States Post Office and Court House	b	30.4128	-87.2153
+Walker House	b	30.5898	-87.9143
+Whittier Hall	b	30.5248	-87.8959
+Zurhorst House	b	30.519	-87.9064

@@ -1,0 +1,20 @@
+Fayette	d	45.7155	-86.6658
+Fayette	d	45.7219	-86.6602
+George Conrad Hutzler Farm	d	45.0234	-86.1276
+Plum island Life-Saving and Light Station	d	45.3077	-86.958
+South Manitou Island Lighthouse Complex and Life Saving Station Historical District	d	45.01	-86.0935
+Thordarson Estate Historic District	d	45.4112	-86.829
+GRAPE SHOT (schooner) Shipwreck	s	45.3141	-86.9514
+Hutzler's Barn	b	45.0377	-86.1146
+Manistique East Breakwater Light	t	45.9448	-86.2478
+Manistique Pumping Station	t	45.9631	-86.2519
+Minneapolis Shoal Light Station	t	45.5361	-86.9985
+Nahma and Northern Railway Locomotive #5	t	45.8408	-86.6643
+Peninsula Point Lighthouse	b	45.6681	-86.9669
+Pilot Island Light	b	45.2842	-86.9197
+Plum Island Range Rear Light	t	45.3078	-86.958
+Pottawatomie Lighthouse	b	45.4278	-86.8285
+Poverty Island Light Station	t	45.5286	-86.6626
+Rock Island Historic District	s	45.4083	-86.8218
+St. Martin Island Light Station	b	45.5038	-86.7582
+Water Tower	b	45.4122	-86.8065

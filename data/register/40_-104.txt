@@ -1,0 +1,26 @@
+Downtown Sterling Historic District	d	40.6264	-103.2088
+Sherman Street Historic Residential District	d	40.2519	-103.7913
+Akron Gymnasium	b	40.1618	-103.2176
+All Saints Church of Eben Ezer	b	40.2542	-103.6443
+Central Platoon School	b	40.258	-103.6227
+Conrad, Sr. Luft House	b	40.6247	-103.2346
+Farmers State Bank Building	b	40.2501	-103.801
+First United Presbyterian Church	b	40.6237	-103.2109
+Fort Morgan City Hall	b	40.2478	-103.8011
+Fort Morgan Power Plant Building	t	40.2654	-103.801
+Fort Morgan State Armory	b	40.2535	-103.7997
+German Evangelical Immanuel Congregational Church	b	40.2597	-103.6207
+I and M Building	b	40.6235	-103.2082
+Knearl School	b	40.2507	-103.6237
+Lincoln School	b	40.2587	-103.7998
+Logan County Courthouse	b	40.6235	-103.2093
+Morgan County Courthouse and Jail	b	40.2496	-103.8033
+Rainbow Arch Bridge	t	40.269	-103.8012
+Rankin Presbyterian Church	b	40.2583	-103.6236
+St. Anthony's Roman Catholic Church	b	40.6205	-103.2104
+Star Filling Station	b	40.608	-103.845
+Sterling Public Library	b	40.6231	-103.211
+Sterling Union Pacific Railroad Depot	b	40.6246	-103.2046
+US Post Office, Federal Building, and Federal Courthouse, Sterling Main	b	40.6247	-103.2079
+US Post Office, Fort Morgan Main	b	40.2492	-103.7999
+W. C. Harris House	b	40.619	-103.2111

@@ -1,0 +1,9 @@
+Park Lake Historic District	d	34.9418	-104.6783
+Alexander Grzelachowski House and Store	b	34.8304	-104.6241
+De Baca County Courthouse	b	34.4722	-104.2435
+Fort Sumner Cemetery Wall and Entry	t	34.4791	-104.2284
+Fort Sumner Community House	b	34.4785	-104.2451
+Fort Sumner Railroad Bridge	t	34.4851	-104.2591
+Guadalupe County Courthouse in Santa Rosa	b	34.9413	-104.687
+Jesus M. Casaus House	b	34.936	-104.6815
+Julius J. Moise House	b	34.9389	-104.6838

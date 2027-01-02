@@ -1,0 +1,168 @@
+Alexander Wade House	B	39.625	-79.9583
+Casselman's Bridge, National Road	O	39.6968	-79.1436
+Elkins Coal and Coke Company Historic District	D	39.5455	-79.8108
+Fallingwater	B	39.9039	-79.4699
+Isaac Meason House	B	39.9538	-79.6482
+Isaac Newton Hagan House	B	39.8697	-79.5218
+Searights Tollhouse, National Road	B	39.9473	-79.7941
+W. A. Young and Sons Foundry and Machine Shop	B	39.9493	-79.9985
+Brier Hill	d	39.98	-79.8293
+Brookside Historic District	d	39.3248	-79.539
+Camp Rhododendron	d	39.6385	-79.8152
+Chancery Hill Historic District	d	39.6234	-79.9612
+Downtown Morgantown Historic District	d	39.6281	-79.9578
+Downtown Rowlesburg Historic District	d	39.3477	-79.6706
+Fort Necessity National Battlefield	d	39.8226	-79.5922
+Greenmont Historic District	d	39.6263	-79.9506
+Greensboro Historic District	d	39.7917	-79.9121
+Kingwood Historic District	d	39.4707	-79.6881
+Laurel Hill RDA	d	39.9996	-79.2375
+Morgantown Green Book Historic District	d	39.6378	-79.9491
+Morgantown Wharf and Warehouse Historic District	d	39.6291	-79.9599
+Mountain Lake Park Historic District	d	39.3974	-79.38
+New Geneva Historic District	d	39.7869	-79.9123
+Oakland Historic District	d	39.4108	-79.4054
+Old Hemlock	d	39.6407	-79.6199
+Penn-Craft Historic District	d	39.9604	-79.912
+Shoaf Historic District	d	39.8433	-79.8076
+South Park Historic District	d	39.6237	-79.9521
+Stanton's Mill	d	39.6966	-79.1397
+Summit Hotel	d	39.8525	-79.6579
+Thomas Commercial Historic District	d	39.1634	-79.4924
+Tomlinson Inn and the Little Meadows	d	39.7017	-79.0855
+Uniontown Downtown Historic District	d	39.9016	-79.7253
+Uniontown Downtown Historic District	d	39.9039	-79.7251
+Virginia Furnace	d	39.5293	-79.6331
+Woodburn Circle	d	39.6359	-79.9595
+A.W. Gribble Farm	b	39.5993	-79.7678
+Abel Colley Tavern	b	39.9595	-79.8166
+Adam Clarke Nutt Mansion	b	39.9078	-79.7357
+Alexander V. Boughner House	b	39.7917	-79.9138
+Anderson Chapel	b	39.4595	-79.2313
+Andrew Rabb House	b	39.8709	-79.9072
+Baltimore and Ohio Railroad Station, Oakland	b	39.4098	-79.4128
+Barronvale Bridge	t	39.9528	-79.2704
+Beechdale Bridge	t	39.8817	-79.0344
+Bernard E. Wilmoth House	b	39.0292	-79.9384
+Bloomington Viaduct	t	39.4771	-79.0679
+Borderside	b	39.4787	-79.0722
+Brown Building	b	39.6297	-79.956
+Brown, Moore Blacksmith Shop	b	39.9731	-79.8984
+Buxton and Landstreet Company Store	b	39.1421	-79.5069
+Carmichaels Covered Bridge	t	39.8961	-79.959
+Chancery Hill Historic District	b	39.6248	-79.9587
+Citizens National Bank of Belington	b	39.0253	-79.9357
+Col. Thomas Brown House	b	39.4753	-79.8116
+Coopers Rock State Forest Superintendent's House and Garage	b	39.6606	-79.7811
+Cottrill Opera House	b	39.1505	-79.4977
+Creedmore	b	39.3999	-79.3827
+D. I. B. Anderson Farm	b	39.6599	-79.974
+Davis Coal and Coke Company Administrative Building	b	39.1441	-79.5059
+Deckers Creek Wall	t	39.6254	-79.9454
+Dering Building	b	39.6304	-79.9567
+Downer Tavern	b	39.8441	-79.6173
+Easton Roller Mill	b	39.6502	-79.9123
+Eighth Street Stone Retaining Walls	t	39.6437	-79.9622
+Elizabeth Moore Hall	b	39.635	-79.9552
+Fairfax Stone Site	s	39.1951	-79.4876
+Fayette, Springs Hotel	b	39.8406	-79.6099
+Ford House	b	39.6217	-79.9624
+Fourth Ward School	b	39.6403	-79.9487
+Fuller-Baker Log House	b	39.6965	-79.1726
+Gallatin School	b	39.8978	-79.722
+Garrett County Courthouse	b	39.4074	-79.4067
+Gaymont	b	39.3255	-79.5352
+Glamorgan	b	39.4299	-79.3246
+Glassworks, Core House	b	39.8001	-79.9131
+Glassworks, Gabler House	b	39.7999	-79.913
+Gormania Presbyterian Church	b	39.2944	-79.3458
+Greene Academy	b	39.8995	-79.9771
+Greensboro Public School	b	39.7935	-79.9122
+Hackney House	b	39.6275	-79.952
+Hagans Homestead	b	39.6657	-79.6227
+Hamilton Farm Petroglyphs	s	39.5634	-79.9431
+Harmony Grove Meeting House	b	39.6035	-79.9899
+Harner Homestead	b	39.624	-79.9204
+Henry Clay Furnace	t	39.6489	-79.8183
+Henry Glassaway Davis House	b	39.4821	-79.0494
+Herman August Meyer House	b	39.1298	-79.463
+High School, Arthurdale School Building	b	39.4943	-79.817
+Hopwood, Miller Tavern	b	39.877	-79.7128
+Hugh Laughlin House	b	39.9981	-79.841
+Indian Rocks Dining Hall	b	39.5104	-79.7652
+James Clark McGrew House	b	39.4723	-79.6861
+James Drane House	b	39.6295	-79.3127
+James Jones House	b	39.7937	-79.9112
+James Parreco House	b	39.794	-79.9131
+James S. Lakin House	b	39.4434	-79.5478
+John Minor Crawford House	b	39.8012	-79.9136
+John P. Conn House	b	39.9038	-79.7339
+John S. Douglas House	b	39.9047	-79.7228
+Johnson, Hatfield Tavern	b	39.9722	-79.8239
+Josiah Frost House	b	39.9551	-79.8056
+Judge Frank Cox House	b	39.6243	-79.9554
+Kaese Mill	b	39.6512	-79.298
+Kern's Fort	b	39.6253	-79.9495
+Kincaid and Arnett Feed and Flour Building	b	39.6253	-79.9638
+King's Bridge	t	39.9377	-79.2712
+Lower Humbert Bridge	t	39.8403	-79.323
+Marion Bridge	t	39.7394	-79.9051
+Men's Hall	b	39.6333	-79.9526
+Mercy Chapel at Mill Run	b	39.7113	-79.3613
+Metropolitan Theatre	b	39.6309	-79.9554
+Miller's Store	b	39.9859	-79.2407
+Monongalia County Courthouse	b	39.6297	-79.9569
+Monroe Tavern	b	39.8756	-79.7011
+Morris, Hair Tavern	b	39.8736	-79.6997
+National Bank of Davis	b	39.1287	-79.4649
+New Colonial Hotel	b	39.8171	-79.0248
+Noah Snyder Farm	b	39.11	-79.0987
+Oak Hill Estate	b	39.9163	-79.7405
+Oakland Hall	b	39.0073	-79.0032
+Oglebay Hall	b	39.6374	-79.9543
+Old Morgantown Post Office	b	39.6283	-79.9577
+Old Stone House	b	39.6304	-79.9569
+Pennington Cottage	b	39.4202	-79.3331
+Penrose Wolf Building	b	39.9139	-79.1575
+Peter Colley Tavern and Barn	b	39.9804	-79.8311
+Peters, Graham House	b	39.7927	-79.9129
+Petersburg Tollhouse	b	39.7464	-79.3347
+Purinton House	b	39.6348	-79.9553
+Ralphsynder Decagonal Barn	b	39.5534	-79.7628
+Reckart Mill	b	39.5532	-79.5281
+Red Horse Tavern	b	39.3263	-79.5316
+Red Horse Tavern	b	39.3269	-79.532
+Reppert, Gabler House	b	39.7996	-79.9135
+Richwood Avenue Wall	t	39.6296	-79.9473
+Rogers House	b	39.6315	-79.9524
+Rush House	b	39.8073	-79.5659
+Second National Bank of Meyersdale	b	39.8147	-79.0262
+Second Ward Negro Elementary School	b	39.6213	-79.9489
+Seneca Glass Company Building	b	39.6413	-79.9621
+Shaw Mansion	b	39.5421	-79.0078
+Springer Farm	b	39.9192	-79.7422
+St. George Academy	b	39.1636	-79.6989
+St. Mary's Orthodox Church	b	39.6342	-79.9619
+Stalnaker Hall	b	39.6356	-79.9529
+Stewart Hall	b	39.6344	-79.9543
+Terra Alta Bank	b	39.4448	-79.5459
+Terra Alta First United Methodist Church	b	39.447	-79.5479
+The Golden Rule	b	39.0236	-79.9368
+The Manor	b	39.0102	-79.1275
+Thomas Gaddis Homestead	b	39.8672	-79.7441
+Tucker County Bank Building	b	39.099	-79.6796
+Tucker County Courthouse and Jail	b	39.0969	-79.6806
+Tunnelton Railroad Depot	b	39.3937	-79.7456
+Valley Furnace	s	39.1962	-79.8673
+Vance Farmhouse	b	39.6399	-79.9366
+W. Bollman and Company Bridge	t	39.83	-79.0426
+Wable, Augustine Tavern	b	39.7344	-79.3191
+Waitman T. Willey House	b	39.625	-79.9593
+Wallace, Baily Tavern	b	39.9933	-79.8513
+Walters House	b	39.6321	-79.9533
+Waverly Street Bridge	t	39.4898	-79.0426
+Western Maryland Depot	b	39.0957	-79.6804
+Westfall Place	b	39.0171	-79.0006
+Wharton Furnace	s	39.8257	-79.638
+William Crawford House	b	39.8943	-79.9489
+Women's Christian Temperance Union Community Building	b	39.6312	-79.956

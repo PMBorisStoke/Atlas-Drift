@@ -1,0 +1,53 @@
+Empire Mine	d	39.2075	-121.0434
+Live Oak Historic Commercial District	d	39.275	-121.6617
+Marysville Historic Commercial District	d	39.1393	-121.589
+Mountain House Historic District	d	39.7059	-121.324
+Nevada City Downtown Historic District	d	39.2633	-121.0183
+South of Campus Neighborhood	d	39.7266	-121.8428
+A. H. Chapman House	b	39.725	-121.8419
+Aaron A. Sargent House	b	39.2634	-121.0216
+Bidwell Mansion	b	39.733	-121.8432
+Bok Kai Temple	b	39.1349	-121.588
+Bridgeport Covered Bridge	t	39.2838	-121.1952
+Cecil Ranch	b	39.0927	-121.9017
+Centerville Schoolhouse	b	39.788	-121.6557
+Gianella Bridge	t	39.751	-121.9973
+Grand Island Shrine	b	39.1156	-121.9372
+Grass Valley Public Library	b	39.2161	-121.0648
+Hart Building	b	39.1394	-121.5897
+Hazel Hotel	b	39.365	-121.6965
+Honey Run Covered Bridge	t	39.7287	-121.7035
+Inskip Hotel	b	39.9898	-121.5411
+Jose Manuel Ramirez House	b	39.1402	-121.587
+Magalia Community Church	b	39.8098	-121.5788
+Martin Luther Marsh House	b	39.2673	-121.01
+Mount St. Mary's Academy and Convent	b	39.2146	-121.0686
+National Exchange Hotel	b	39.2623	-121.018
+Nevada Brewery	b	39.2617	-121.0157
+Nevada City Firehouse No. 2	b	39.263	-121.0202
+Nevada City Free Public Library	b	39.2642	-121.0174
+Nevada Theatre	b	39.2629	-121.0202
+North Star House	b	39.1944	-121.0763
+Oregon Creek Covered Bridge	t	39.3966	-121.0822
+Oroville Carnegie Library	b	39.5126	-121.5589
+Oroville Chinese Temple	b	39.5135	-121.5619
+Oroville Commercial District (old)	b	39.5137	-121.5563
+Oroville Inn	b	39.4228	-121.5559
+Ott's Assay Office	b	39.2631	-121.0167
+Packard Library	b	39.1397	-121.5877
+Patrick Ranch House	b	39.6818	-121.8012
+Pence Hotel and Post Office	b	39.6558	-121.5835
+Silberstein Park Building	b	39.7278	-121.8393
+Sommer Allen Gage House	b	39.7266	-121.8414
+Southern Pacific Depot	b	39.7232	-121.846
+St. John's Episcopal Church	b	39.7288	-121.8415
+Stansbury House	b	39.7268	-121.8398
+State Theatre	b	39.5127	-121.5545
+US Post Office, Chico Midtown Station	b	39.7274	-121.8389
+US Post Office, Marysville Main	b	39.1391	-121.5867
+US Post Office, Oroville Main	b	39.5138	-121.557
+W. W. Durham House	b	39.6467	-121.7943
+Warren P. Miller House	b	39.1427	-121.5898
+West Butte Schoolhouse	b	39.1865	-121.8789
+Wheatland Masonic Temple	b	39.011	-121.4234
+Woodleaf Hotel	b	39.5177	-121.1916

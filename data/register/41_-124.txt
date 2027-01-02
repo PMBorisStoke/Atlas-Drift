@@ -1,0 +1,7 @@
+Gasquet Ranger Station Historic District	d	41.8451	-123.9654
+Lyons Ranches Historic District	d	41.1844	-123.9359
+Hoopa Valley Adobe	b	41.0473	-123.6786
+Osgood Ditch	t	41.9662	-123.6334
+Sawyers Bar Catholic Church	b	41.3007	-123.1373
+White's Gulch Arrastra	s	41.2814	-123.0764
+William Harlow Cabin	b	41.9998	-123.102

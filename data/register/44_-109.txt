@@ -1,0 +1,16 @@
+Heart Mountain Relocation Center	D	44.6715	-108.945
+Big Horn Academy Historic District	d	44.8824	-108.4685
+American Legion Hall	b	44.4906	-108.0541
+American Legion Hall, Post 32	b	44.4882	-108.0534
+Basin Republican-Rustler Printing Building	b	44.381	-108.0402
+Bridger Immigrant Road-Dry Creek Crossing	s	44.4594	-108.5296
+Carey Block	b	44.4913	-108.0566
+EJZ Bridge over Shoshone River	t	44.8383	-108.4347
+First National Bank of Meeteetse	b	44.1523	-108.8585
+M L Ranch	b	44.8304	-108.1584
+Ralston Community Clubhouse	b	44.7287	-108.8678
+Sage Creek Community Club	b	44.5122	-108.9853
+The Hyart Theater	b	44.838	-108.3881
+US Post Office, Basin Main	b	44.3814	-108.0394
+US Post Office, Greybull Main	b	44.4886	-108.0528
+US Post Office, Powell Main	b	44.7553	-108.758

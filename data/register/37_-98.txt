@@ -1,0 +1,168 @@
+Arkansas City Commercial Historic District	d	37.0613	-97.0395
+Ash-Grove Historic District on East Douglas Avenue	d	37.6865	-97.3105
+Bartlett Arboretum	d	37.3916	-97.2864
+Battin Apartments Historic District	d	37.6622	-97.277
+Bitting Historic District	d	37.7064	-97.3487
+Buildings at 800 West Douglas Block	d	37.6837	-97.3499
+Dawson Farmstead	d	37.8556	-97.3381
+East Douglas Avenue Historic District	d	37.6876	-97.331
+Farmer's and Banker's Historic District	d	37.688	-97.3369
+Garvey Center	d	37.6871	-97.3406
+Linwood Place Historic District	d	37.6566	-97.3144
+North Market Street Apartments Historic District	d	37.6989	-97.3373
+North Topeka Avenue Apartments Historic District	d	37.6959	-97.3342
+North Topeka Avenue-10th Street Historic District	d	37.7031	-97.3335
+Park Place, Fairview Historic District	d	37.7159	-97.3398
+Sedgwick Downtown Historic District	d	37.9176	-97.4248
+South Kansas Avenue Historic District	d	37.6837	-97.3158
+Topeka, Emporia Historic District	d	37.7079	-97.3337
+Wichita Historic Warehouse and Jobbers District	d	37.6878	-97.3266
+Wichita Veterans Administration Hospital	d	37.681	-97.2737
+Adeline Apartment Building	b	37.71	-97.3337
+Administration Building	b	37.6321	-97.2734
+Allen's Market	b	37.6859	-97.3024
+Arkansas Valley Lodge No. 21, Prince Hall Masons	b	37.6956	-97.3383
+B. H. Campbell House	b	37.7044	-97.3588
+Belmont Arches	t	37.6956	-97.2866
+Bitting Building	b	37.6863	-97.3371
+Bond, Sullivan House	b	37.7	-97.3439
+Bowers House	b	37.7006	-97.3365
+Broadview Hotel	b	37.688	-97.3427
+Broom Corn Warehouse	b	37.6836	-97.3311
+Brown Building	b	37.6859	-97.3357
+Bryant School	b	37.2387	-97.0014
+Bucher Bridge	t	37.4625	-97.0389
+C.M. Jackman House	b	37.688	-97.2918
+Caldwell Carnegie Library	b	37.0329	-97.6099
+Calvary Baptist Church	b	37.6946	-97.3412
+Carey House	b	37.6859	-97.3318
+Century II Performing Arts and Convention Center	b	37.6851	-97.341
+Chapman, Noble House	b	37.7074	-97.3419
+Chester I. Long House	b	37.6907	-97.2963
+College Hill Park Bathhouse	b	37.6823	-97.2939
+Comley House	b	37.7057	-97.3362
+Commodore Apartment Hotel	b	37.6951	-97.3357
+Corbin Education Center, Wichita State University	b	37.722	-97.2925
+Creed, Mills House	b	37.5233	-97.0185
+Cudahy Packing Plant	b	37.7253	-97.3336
+Darius Sales Munger House	b	37.6941	-97.3616
+Derby Public School-District 6	b	37.5448	-97.2629
+Douglass Township Community Building	b	37.5182	-97.0158
+Dunbar Theatre	b	37.701	-97.3221
+E.S. Cowie Electric Company Buildings	b	37.6842	-97.3341
+Eagle's Lodge #132	b	37.6867	-97.333
+Eastwood Plaza Apartments	b	37.6758	-97.2795
+Edward M. Kelly House	b	37.7138	-97.337
+Edwin Smith House	b	37.2651	-97.3997
+Elizabeth McLean House	b	37.7255	-97.3841
+Ellis, Singleton Building	b	37.6842	-97.3358
+Engine House No. 6	b	37.6696	-97.3354
+Fairmount Apartments	b	37.7158	-97.2966
+Fairmount Congregational Church	b	37.7154	-97.2971
+Fairmount Cottage	b	37.7142	-97.2965
+Fairview Apartments	b	37.7192	-97.3368
+Fourth National Bank Building	b	37.6881	-97.337
+Frank E. Blaser House	b	37.6875	-97.2845
+Frank J. and Harvey J. Ablah House	b	37.6868	-97.2759
+Fred D. Wilson House	b	37.6885	-97.2818
+Fresh Air Baby Camp	b	37.7041	-97.3525
+Gelbach House	b	37.7144	-97.3387
+Governor L.D. Lewelling House	b	37.7057	-97.3359
+Grace Methodist Episcopal Church	b	37.6749	-97.3338
+Grace Wilkie House	b	37.6844	-97.2849
+Grandview Terrace Apartments	b	37.715	-97.2988
+Grocery/Drugs/Dry Goods/Millinery	b	37.2727	-97.3991
+Guldner House	b	37.6835	-97.3648
+H.F. Smith House	b	37.2658	-97.4067
+Hayford Buildings	b	37.6896	-97.3362
+Henry J. Allen House	b	37.6898	-97.2924
+Henry's Department Store	b	37.6852	-97.3353
+Hillside Cottage	b	37.6831	-97.2937
+Holyoke Cottage	b	37.7139	-97.2976
+Hypatia House	b	37.707	-97.3359
+Innes Department Store	b	37.6853	-97.3362
+Interdale Apartments	b	37.6994	-97.3352
+International Harvester Building	b	37.6917	-97.3284
+J. Arch Butts Packard Building	b	37.6858	-97.3188
+J.E. Farmer House	b	37.7066	-97.3221
+John Mack Bridge	t	37.6447	-97.3357
+Johnson Drug Store Building	b	37.6953	-97.3088
+Judge T. B. Wall House	b	37.6966	-97.3315
+Kansas Gas & Electric Company Building	b	37.6814	-97.337
+Keep Klean Building	b	37.6899	-97.3284
+Kellog Elementary School	b	37.6816	-97.3236
+Knightley's Parking Garage	b	37.6834	-97.3357
+L. W. Clapp House	b	37.7167	-97.3397
+Lassen Hotel	b	37.6877	-97.3371
+Linwood Park Greenhouse and Maintenance Building	b	37.6621	-97.3165
+Louis Werner Barn	b	37.7134	-97.9719
+Luling's City Laundry	b	37.6866	-97.3157
+Mager Mortgage Company Building	b	37.4803	-97.5177
+Marjoy Apartments	b	37.6704	-97.3365
+Market Street Cottage	b	37.7062	-97.3592
+McCormick School	b	37.6736	-97.3567
+McCormick-Armstrong Press Building	b	37.6856	-97.3194
+Mentholatum Company Building	b	37.6865	-97.3214
+Minisa Bridge	t	37.708	-97.3461
+Mohr Barn	b	37.7243	-97.5143
+Monroe, Mahan House	b	37.6686	-97.3356
+Mullen Court Apartments	b	37.7059	-97.3344
+Newbern-Gore House	b	37.6806	-97.2913
+Nokomis and Navarre Apartment Buildings	b	37.6923	-97.3342
+North Riverside Park Comfort Station	b	37.7042	-97.3503
+Occidental Hotel	b	37.6882	-97.3376
+Old Arkansas City High School	b	37.0625	-97.0417
+Old Mission Mausoleum	b	37.7246	-97.2966
+Old Oxford Mill	b	37.2966	-97.1577
+Old Sedgwick County Courthouse	b	37.6939	-97.3372
+Old Wheeler-Kelly-Hagny Building	b	37.6855	-97.3368
+Orpheum Theater and Office Building	b	37.6882	-97.3354
+Oscar D. and Ida Barnes House	b	37.6991	-97.3359
+Penley House	b	37.6696	-97.2964
+Pilgrim Congregational Church	b	37.0626	-97.0428
+Polecat Creek Bridge	t	37.4898	-97.1095
+Powell House	b	37.6909	-97.2847
+Price Elementary School	b	37.7049	-97.2652
+Pryor House	b	37.6825	-97.2828
+R.D.W. Clapp House	b	37.6928	-97.2863
+Riverside Cottage	b	37.6995	-97.3537
+Riverview Apartments	b	37.6989	-97.3424
+Roberts House	b	37.6897	-97.2934
+Rock Island Depot	b	37.6768	-97.3292
+S. H. Kress Company Building	b	37.6864	-97.3359
+Salter House	b	37.2649	-97.7669
+Scottish Rite Temple	b	37.6884	-97.3344
+Sedgwick County Memorial Hall and Soldiers and Sailors Monument	b	37.6938	-97.3378
+Sim Park Golf Course Tee Shelters	t	37.7018	-97.3665
+Smyser House	b	37.6996	-97.3542
+Spring Creek Stone Arch Bridge	t	37.0994	-97.0845
+St. James Episcopal Church	b	37.687	-97.2931
+St. Mark Church	b	37.7378	-97.5668
+Stackman Court Apartments	b	37.708	-97.3529
+Stoner Apartment Building	b	37.6999	-97.3365
+Strother Field Tetrahedron Wind Indicator	o	37.1692	-97.0381
+Sunnyside School	b	37.6807	-97.3013
+Sutton Place	b	37.6848	-97.3365
+Towanda Masonic Lodge No. 30 A.F. and A.M.	b	37.7955	-97.0028
+US Post Office and Federal Building, Wichita	b	37.6917	-97.3386
+US Post Office, Caldwell	b	37.0329	-97.6088
+Union National Bank Building	b	37.6856	-97.3354
+University Hall, Friends University	b	37.678	-97.3663
+Vickers Petroleum Service Station	b	37.5654	-97.3519
+Victor Court Apartments	b	37.6875	-97.3168
+Virginia Apartment Building	b	37.6913	-97.3342
+W.O. Van Arsdale House	b	37.6904	-97.2881
+Wellington Carnegie Library	b	37.2675	-97.3992
+Western Union Building	b	37.6878	-97.3342
+Westside IOOF Lodge	b	37.6841	-97.3528
+Whitewater Falls Stock Farm	b	37.8314	-97.0397
+Wichita City Carnegie Library Building	b	37.6872	-97.3395
+Wichita City Hall	b	37.6848	-97.3378
+Wichita High School	b	37.6914	-97.3325
+Wichita Public Library-Main Branch	b	37.6846	-97.339
+Wichita Wholesale Grocery Company	b	37.6847	-97.3305
+William Sternberg House	b	37.7017	-97.3435
+Wilson, Boyle House	b	37.689	-97.2922
+Winders Historic District	b	37.6734	-97.3342
+Woodburn House	b	37.6955	-97.2569
+Woolf Brothers Clothing Company	b	37.6876	-97.3374

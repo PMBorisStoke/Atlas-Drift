@@ -1,0 +1,155 @@
+DONALD B (towboat)	T	38.7888	-83.9435
+John P. Parker House	B	38.7502	-83.849
+John Rankin House	B	38.7505	-83.8428
+Ulysses S. Grant Boyhood Home	B	38.8661	-83.902
+Armstrong Row	d	38.6497	-83.7687
+Boneyfiddle Commercial Disrict	d	38.7319	-83.0063
+Courthouse Square and Mechanics' Row Historic District	d	38.6473	-83.7662
+Downtown Morehead Historic District	d	38.1826	-83.4344
+East Mount Sterling Historic District	d	38.0626	-83.9401
+Flemingsburg Historic District	d	38.4227	-83.7335
+Georgetown Historic District	d	38.8659	-83.9041
+Maysville Downtown Historic District	d	38.6467	-83.7659
+Morehead State University	d	38.1872	-83.434
+Mount Sterling Commercial District	d	38.0585	-83.9421
+Northwest Residential District	d	38.0614	-83.9459
+Ohio & Erie Canal Southern Descent Historic District	d	38.7263	-83.0314
+Owingsville Commercial District and Courthouse Square	d	38.145	-83.7634
+Owingsville Commercial District and Courthouse Square	d	38.145	-83.7641
+Ripley Historic District	d	38.7486	-83.8464
+Sharpsburg Historic District	d	38.2018	-83.9274
+Sixth Street Historic District	d	38.7349	-83.0011
+Washington Historic District	d	38.6147	-83.8084
+Washington Historic District	d	38.6179	-83.8087
+West 2nd Street Historic District	d	38.6541	-83.7702
+West Fourth Street District	d	38.6463	-83.7672
+100 Mile House	b	38.6207	-83.1931
+49 West Second Street	b	38.6481	-83.7663
+Abraham Magowan House	b	38.4556	-83.6713
+All Saints Episcopal Church	b	38.733	-83.0003
+Bailey-Thompson House	b	38.8664	-83.9013
+Baker Vineyard and Wine Cellar	s	38.7654	-83.9936
+Baker Vinyard and Wine Cellar	b	38.7679	-83.9935
+Ben Johnson House	b	38.4657	-83.8219
+Ben Moran House	b	38.6738	-83.824
+Bondurant House	b	38.0843	-83.8973
+Bourbon Iron Works	t	38.1144	-83.7479
+Bracken Baptist Church	b	38.7064	-83.9188
+Brothers-O'Neil House	b	38.7729	-84.0
+Brushy Voting House No. 6	b	38.2318	-83.4987
+Buckeye Station	b	38.7063	-83.5419
+Burgett House And Barn	b	38.7781	-83.8954
+Cabin Creek Covered Bridge	s	38.6203	-83.621
+Chesapeake and Ohio Railroad Passenger and Baggage Depots	b	38.0562	-83.9419
+Church of the Ascension	b	38.0573	-83.9431
+Cockerill House	b	38.7946	-83.545
+Col. Thomas Deye Owings House	b	38.1444	-83.7648
+Confederate Monument in Owingsville	o	38.1424	-83.7593
+Confederate Monument of Mt. Sterling	o	38.0564	-83.9319
+Cox-Hord House	b	38.6448	-83.7616
+Cranston Voting House No. 12	b	38.2636	-83.4361
+Cunningham, Maier House	b	38.7347	-83.0027
+Dole-Darrell House	b	38.733	-83.0026
+Dr. A. C. Lewis House	b	38.9412	-83.6514
+Dr. Philip Buckner House And Barn	b	38.8609	-83.9048
+Eagle Creek Covered Bridge	t	38.7697	-83.7149
+Elden House	b	38.7332	-83.0019
+Eli Kinney House	b	38.7331	-83.0009
+Elizaville Presbyterian Church	b	38.419	-83.8241
+Enoch Smith House	b	38.0529	-83.9614
+Farmers Branch, State Bank of Ohio	b	38.7457	-83.8466
+Farmers Voting House No. 2	b	38.1454	-83.5453
+First Presbyterian Church	b	38.7322	-83.001
+First Presbyterian Church	b	38.4245	-83.736
+Franklin R. Sousley Birthplace	b	38.3657	-83.8425
+GAR Monument	o	38.6379	-83.7305
+George W. Barkley Farm	s	38.7779	-83.9662
+Georgetown Public School	b	38.8658	-83.9071
+Goddard Bridge	t	38.3623	-83.6156
+Gov. Thomas Kirker Homestead	b	38.7744	-83.5991
+Haldeman Voting House No. 8	b	38.2436	-83.3232
+Harshaville Covered Bridge	t	38.9079	-83.5444
+Hayes Voting House No. 16	b	38.2429	-83.3504
+Helena United Methodist Church	b	38.4934	-83.776
+Henry Martin Farm	b	38.7789	-83.8567
+Henry Perviance Peers House	b	38.6496	-83.7708
+Higginsport School	b	38.7909	-83.9683
+Hillsboro Covered Bridge	t	38.2548	-83.6531
+Hogtown Voting House No. 4	b	38.1807	-83.2743
+J.J. Nesbitt House	b	38.1459	-83.7679
+John Brett Richeson House	b	38.6497	-83.7707
+John Gregg Fee House	b	38.6923	-83.9936
+John P. Parker House	b	38.7501	-83.8492
+John T. Wilson Homestead	b	38.9635	-83.5328
+Johnson Creek Covered Bridge	t	38.4812	-83.9769
+Joseph Marsh House	b	38.7357	-83.003
+Judge William V. Peck House	b	38.7344	-83.003
+KEAS Tabernacle Christian Methodist Episcopal Church	b	38.0559	-83.9385
+Kirker Covered Bridge	t	38.7842	-83.6036
+Lee House	b	38.6491	-83.7664
+Lee's Creek Covered Bridge	t	38.7498	-83.8789
+Machpelah Cemetery	b	38.0608	-83.9316
+May's Lick Negro School	b	38.5181	-83.8385
+Mays Lick Consolidated School	b	38.5228	-83.8367
+Maysville-Aberdeen Bridge	t	38.6554	-83.7575
+Methodist Episcopal Church South	b	38.057	-83.9407
+Milton Mills	b	38.5745	-83.7345
+Miss Emma Hicks Bungalow	b	38.0573	-83.9513
+Monarch Milling Company	b	38.057	-83.941
+Morehead Chesapeake and Ohio Railway Freight Depot	b	38.1917	-83.4323
+Morehead Voting House No. 10	b	38.1809	-83.4392
+Morehead Voting House No. 7	b	38.1719	-83.4371
+Myrtle Hill	b	38.1226	-83.7841
+Newdigate-Reed House	b	38.6454	-83.7769
+Odd Fellows Hall	b	38.7341	-83.0003
+Ohio River Lock and Dam No. 31 Grounds and Buildings	b	38.6992	-83.043
+Old Library Building	b	38.6484	-83.7669
+Olive Hill C & O Depot	b	38.3	-83.1752
+Otway Covered Bridge	s	38.8627	-83.1899
+Philip Moore Stone House	b	38.7433	-83.0337
+Phillips' Folly	b	38.6477	-83.7675
+Pine Grove Voting House No. 5	b	38.2871	-83.4134
+Pisgah Christian Church	b	38.7826	-83.88
+Plank Voting House No. 15	b	38.3246	-83.3953
+Poague House	b	38.5249	-83.8178
+Pogue House	b	38.6619	-83.7798
+Point Au View	b	38.6471	-83.7768
+Portsmouth Foundry and Machine Works	b	38.7327	-83.0049
+Ralph Morgan Stone House	b	38.0358	-83.8288
+Red Oak Presbyterian Church	b	38.7955	-83.7955
+Richard Durrett House	b	38.6226	-83.8264
+Ringos Mill Covered Bridge	t	38.2685	-83.6103
+Rowan County Courthouse	b	38.1844	-83.4332
+Russell Theatre	b	38.6468	-83.7647
+Rust House	b	38.5401	-83.7527
+Saltpeter Cave	s	38.3766	-83.1238
+Scioto County Courthouse	b	38.7352	-83.0001
+Signal Hill	b	38.4492	-83.9544
+Spring House at Flat Fork	b	38.4969	-83.8284
+Springfield Presbyterian Church	b	38.149	-83.9035
+Springhouse in Mays Lick	b	38.5179	-83.841
+Sroufe House	b	38.7494	-83.865
+St. Mary's Roman Catholic Church	b	38.7343	-83.0022
+Steindam House	b	38.7363	-83.0008
+Stone Barn on Lee's Creek	b	38.5325	-83.8298
+Stone Cellar on Cabin Creek	b	38.6008	-83.5923
+Stone House on Bracken Creek	b	38.7538	-83.9652
+Stonehurst	b	38.7822	-83.856
+Stroube House	b	38.7554	-83.9852
+Sutton House	b	38.8136	-83.6983
+Tet Woods Building	b	38.7948	-83.5478
+The Cox Building	b	38.6484	-83.765
+The Ridge	b	38.6934	-83.6042
+Thomas W. Fleming House	b	38.4226	-83.7344
+Thompson Farm	b	38.8663	-83.9229
+Thompson-Bullock House	b	38.8664	-83.9229
+Tom Forman House	b	38.6083	-83.8163
+Treber Inn	b	38.8494	-83.4869
+Union Monument in Vanceburg	o	38.6002	-83.3163
+Valley Pike Covered Bridge	t	38.6742	-83.8722
+W. T. Fitzpatrick House	b	38.0553	-83.9397
+Washington Opera House	b	38.6486	-83.7672
+West Union Presbyterian Church	b	38.7936	-83.5438
+Wickerham Inn	b	38.9704	-83.3943
+William Chiles House	b	38.0546	-83.9496
+Woodlawn	b	38.5898	-83.766

@@ -1,0 +1,56 @@
+Columbus Commercial Historic District	d	41.4293	-97.359
+David City Park and Municipal Auditorium	d	41.248	-97.1242
+Dr. Carroll D. and Lorena R. North Evans House	d	41.4304	-97.3546
+Monroe Congregational Church and New Hope Cemetery	d	41.5412	-97.652
+Moses Merrill Baptist Camp	d	41.3704	-97.996
+Schuyler Downtown Historic District	d	41.4474	-97.0572
+St. Mary of the Assumption Catholic Church, School and Grottoes	d	41.084	-97.0229
+St. Michael's Catholic Church	d	41.6166	-97.5045
+Albert and Lina Stenger House	b	41.416	-97.3367
+Albion Carnegie Library	b	41.6891	-97.9993
+Baumert & Bogner	b	41.7247	-97.002
+Big Blue River Bridge	t	41.1009	-97.2914
+C. Segelke Building	b	41.4266	-97.3481
+Charles H. Morrill Homestead	b	41.1064	-97.5934
+Chauncey S. Taylor House	b	41.2565	-97.1424
+Citizens State Bank	b	41.7087	-97.3641
+Clarksville Township Carnegie Library	b	41.2167	-97.8381
+Clear Creek Bridge	t	41.3843	-97.3353
+Clem's Opera House	b	41.0282	-97.4024
+Colfax County Courthouse	b	41.4471	-97.0554
+Columbus Izaak Walton League Lodge	b	41.4076	-97.3694
+Evangelical United Brethren Church	b	41.3628	-97.9688
+First United Presbyterian Church	b	41.8273	-97.4541
+First Welch Calvinistic Methodist Church and Cemetery	b	41.5966	-97.6197
+Frederick L. and L. Frederick Gottschalk Houses	b	41.4332	-97.3526
+Fremont, Elkhorn and Missouri Valley Railroad Depot	b	41.0829	-97.0187
+Glur's Tavern	b	41.427	-97.356
+Gov. John Hopwood Mickey House	b	41.1697	-97.5478
+H. E. Snyder House	b	41.4323	-97.3592
+Heber Hord House	b	41.1162	-97.9887
+Humphrey City Hall	b	41.6909	-97.486
+John Janecek House	b	41.444	-97.0509
+Karl Stefan Memorial Airport Administration Building	b	41.9847	-97.43
+Lincoln Highway, Duncan West	t	41.392	-97.4875
+Lincoln Highway, Gardiner Station	t	41.361	-97.5586
+Merchant Park	t	41.4391	-97.0621
+Oak Ballroom	s	41.4374	-97.061
+Patterson Law Office	b	41.1143	-97.9996
+Platte County Courthouse	b	41.4306	-97.3598
+Polk County Courthouse	b	41.1802	-97.5471
+Riverside Park Dance Pavillion	b	41.0991	-97.9665
+Schuyler Carnegie Library	b	41.4468	-97.0577
+Schuyler City Hall	b	41.4471	-97.0583
+St. Leonard's Catholic Church	b	41.8258	-97.4532
+Stanton Carnegie Library	b	41.9511	-97.2248
+States Ballroom	b	41.0068	-97.0585
+Surprise Opera House	b	41.1028	-97.3108
+Thorpe's Opera House	b	41.2525	-97.1292
+U.S. Indian Industrial School	b	41.4509	-97.7211
+US Post Office, Albion	b	41.692	-98.0
+US Post Office, Schuyler	b	41.4471	-97.0589
+Victor E. Wilson House	b	41.1159	-97.5988
+W. S. Jeffery Farmstead	b	41.0002	-97.6913
+Walter and Ruby Behlen House	b	41.4408	-97.3522
+Z.C.B.J. Opera House	b	41.7241	-97.1228
+Zion Presbyterian Church	b	41.6846	-97.0595

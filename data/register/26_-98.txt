@@ -1,0 +1,8 @@
+Palo Alto Battlefield National Historic Site	S	26.0224	-97.4438
+Palmville	d	26.1415	-97.6209
+Baxter Building	b	26.1925	-97.6969
+Cortez Hotel	b	26.1626	-97.9908
+Old Lyford High School	b	26.4105	-97.7967
+Point Isabel Lighthouse	t	26.0778	-97.2087
+Rancho Toluca	b	26.0721	-97.9458
+Willacy County Courthouse	b	26.4824	-97.7876

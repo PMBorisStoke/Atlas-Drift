@@ -1,0 +1,55 @@
+Rafael Gonzalez House	B	34.4242	-119.696
+Santa Barbara County Courthouse	B	34.4246	-119.702
+Santa Barbara Mission	B	34.4376	-119.7139
+Steedman Estate	D	34.4355	-119.6364
+Anacapa Island Light Station	d	34.0159	-119.3622
+Berylwood	d	34.1587	-119.1967
+George Washington Faulkner House	d	34.326	-119.1059
+Henry T. Oxnard Historic District	d	34.2009	-119.1873
+Joseph and Lucy Foster Sexton House	d	34.436	-119.8161
+Mission San Buenaventura and Mission Compound Site	d	34.281	-119.2991
+Santa Barbara Presidio	d	34.4226	-119.6981
+Scarlett Ranch	d	34.2238	-119.2385
+Thacher School Historic District	d	34.4649	-119.1808
+Val Verde	d	34.4401	-119.6495
+Women's Improvement Club of Hueneme	d	34.1494	-119.1977
+Acacia Lodge	b	34.423	-119.6305
+Andalucia Building	b	34.4159	-119.6934
+Camarillo Ranch House	b	34.2182	-119.0181
+Charles M. Pratt House	b	34.462	-119.256
+Dudley House	b	34.2761	-119.2399
+Ebell Club of Santa Paula	b	34.3516	-119.0652
+El Paseo and Casa de la Guerra	b	34.4206	-119.6994
+Elizabeth Bard Memorial Hospital	b	34.2824	-119.2893
+Emmanuel Franz House	b	34.2813	-119.2949
+Faith Mission	b	34.416	-119.6952
+Feraud General Merchandise Store	b	34.2809	-119.3009
+First Baptist Church of Ventura	b	34.2792	-119.2854
+Glen Tavern Hotel	b	34.3549	-119.062
+Goleta Depot	b	34.4429	-119.8527
+Gottfried Maulhardt Farm	b	34.214	-119.1649
+Herschell, Allan, 3-Abreast Carousel	t	34.4151	-119.6857
+Hill-Carrillo Adobe	b	34.4224	-119.7019
+Isis Theater	b	34.4475	-119.2461
+Janssens-Orella-Birk Building	b	34.4125	-119.7028
+Los Banos del Mar	b	34.4078	-119.6936
+Madulce Guard Station and Site	b	34.7031	-119.5793
+Olivas Adobe	b	34.2445	-119.242
+Oxnard Public Library	b	34.1983	-119.1809
+Rattlesnake Canyon Bridge	t	34.4558	-119.695
+Saint Paul African Methodist Episcopal Church, Santa Barbara	b	34.4224	-119.6899
+San Buenaventura Mission Aqueduct	t	34.342	-119.2906
+Santa Barbara Club	b	34.4212	-119.705
+Santa Paula Hardware Company Block, Union Oil Company	b	34.3542	-119.0598
+Saticoy Southern Pacific Railroad Depot	b	34.2846	-119.1461
+Southern Pacific Train Depot	b	34.4137	-119.6927
+St. Thomas Aquinas Chapel	b	34.4479	-119.248
+St. Vincent Orphanage and School Building	b	34.4191	-119.704
+Stow House	b	34.4429	-119.8518
+Thomas Hope House	b	34.4346	-119.7716
+Thomas, Jr. Gould House	b	34.2797	-119.2502
+US Post Office, Santa Barbara Main	b	34.4228	-119.7002
+Ventura County Courthouse	b	34.2825	-119.2931
+Ventura Theatre	b	34.2806	-119.2914
+Virginia Hotel	b	34.4162	-119.6957
+Washington Elementary School	b	34.2784	-119.2757

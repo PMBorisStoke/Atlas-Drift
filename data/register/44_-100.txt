@@ -1,0 +1,7 @@
+Augustus and Augusta Gerhart House	b	44.5174	-99.442
+Duncan Church	b	44.1806	-99.0696
+Harrold School	b	44.5248	-99.7341
+Hyde County Courthouse	b	44.5164	-99.4396
+Hyde County Memorial Auditorium	b	44.5196	-99.4431
+Iron Nation's Gravesite	s	44.103	-99.7382
+Mentor Graham House	b	44.5125	-99.9898

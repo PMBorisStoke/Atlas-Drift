@@ -1,0 +1,75 @@
+Oliver H. Kelley Homestead	D	45.2613	-93.5356
+Carlos Avery Game Farm	d	45.2884	-93.1289
+David Hanaford Farmstead	d	45.2718	-93.847
+Graeser Roadside Parking Area	d	45.0368	-93.345
+Hagel Family Farm	d	45.166	-93.5741
+Ames-Florida House	b	45.0867	-93.7318
+Ann River Logging Company Farm	b	45.8556	-93.3331
+Anoka Post Office	b	45.1977	-93.3868
+Anoka-Champlin Mississippi River Bridge	t	45.1904	-93.3961
+Banfill Tavern	b	45.0901	-93.277
+C. E. Williams House	b	45.878	-93.2954
+Charles P. Noyes Cottage	b	45.0852	-93.0028
+Church of St. Michael, Catholic	b	45.2111	-93.665
+Church of Sts. Peter and Paul, Catholic	b	45.7366	-93.9452
+Coin School	b	45.8738	-93.3081
+Colonial Hall and Masonic Lodge No. 30	b	45.197	-93.3868
+Cota Round Barns	b	45.5792	-93.95
+Crescent Grange Hall No. 512	b	45.3832	-93.0997
+Cyrus B. Cobb House	b	45.0825	-93.0076
+Delano Village Hall	b	45.042	-93.7881
+District No. 1 School	b	45.5217	-93.444
+District No. 107 School	b	45.1233	-93.6253
+District No. 28 School	b	45.2268	-93.3984
+District No. 48 School	b	45.0647	-93.8252
+E. H. Hobe House-Solheim	b	45.1192	-93.0262
+Eagle Newspaper Office	b	45.0407	-93.7861
+Edward Erickson Farmstead	b	45.4423	-93.2385
+Elk River Water Tower	t	45.3079	-93.5666
+Elkhi Stadium	t	45.3047	-93.5756
+Ephraim C. Gile House	b	45.5658	-93.5852
+First National Bank of White Bear	b	45.085	-93.0086
+Foss House	s	45.0445	-93.2173
+Fredrika Bremer Intermediate School	b	45.0137	-93.2952
+Great Northern Depot	b	45.5691	-93.5881
+H. G. Leathers House	b	45.3861	-93.3588
+Hanover Bridge	t	45.1535	-93.6618
+Hawkins, Dr. E. P., Clinic, Hospital and House	b	45.0674	-93.9107
+Heman L. Ticknor House	b	45.1936	-93.388
+Hennepin County Library	b	45.0311	-93.3422
+Herbert M. Fox House	b	45.4179	-93.889
+Hollywood Theater	b	45.0191	-93.2368
+Isanti County Courthouse	b	45.5712	-93.2264
+J. Hill's James North Oaks Farm, Dairy Building	b	45.0925	-93.1086
+Jackson Hotel	b	45.1985	-93.3883
+Kanabec County Courthouse	b	45.8774	-93.2935
+Kline Sanatarium	b	45.1942	-93.3931
+Lawrence A. and Mary Fournier House	b	45.0189	-93.3113
+Linden Barn	b	45.5211	-93.1763
+Marysville Swedesburg Lutheran Church	b	45.1157	-93.9522
+Milaca Municipal Hall	b	45.7541	-93.6508
+Mille Lacs County Courthouse	b	45.7543	-93.6431
+Nicherson-Tarbox House, Shed and Barn	b	45.303	-93.7872
+North East Neighborhood House	b	45.0081	-93.2659
+Northrup. King & Company Complex	b	45.0042	-93.2504
+Northwest Company Post	b	45.8126	-93.04
+Ogilvie Watertower	t	45.8308	-93.4281
+Oscar Olson House	b	45.7261	-93.1683
+Osseo Water Tower	t	45.1205	-93.4029
+Porter Kelsey House	b	45.2407	-93.3769
+Ramsey County Poor Farm Barn	b	45.0002	-93.0243
+Riverside Hotel	b	45.3872	-93.3587
+Robert C. Dunn House	b	45.5659	-93.5844
+Rufus Rand Summer House and Carriage Barn	b	45.2978	-93.7852
+Shaw-Hammons House	b	45.1976	-93.3953
+Simon Weldele House	b	45.0436	-93.7894
+Sparre Barn	b	45.3346	-93.4692
+St. John's Lutheran Church	b	45.4997	-93.2874
+St. Olafs Norwegian Lutheran Church	b	45.0097	-93.2946
+Svenska Mission Kyrka i Sodre Maple Ridge	b	45.6661	-93.3281
+Swedish Evangelical Lutheran Church	b	45.2936	-93.2122
+Waverly Village Hall	b	45.0669	-93.9673
+West Riverside School	b	45.5834	-93.2457
+White Bear Lake Armory	b	45.0851	-93.0065
+Windego Park Auditorium/Open Air Theater	t	45.1972	-93.3931
+Woodbury House	b	45.1956	-93.3936

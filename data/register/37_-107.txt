@@ -1,0 +1,29 @@
+Denver & Rio Grande Railroad San Juan Extension	D	37.0134	-106.2247
+Ludlow Tent Colony Site	S	37.3275	-106.8402
+Bachelor-Commodore Mine Complex	d	37.8704	-106.9297
+Creede Branch, Denver and Rio Grande Railroad	d	37.777	-106.8625
+Denver & Rio Grande Railroad San Juan Extension	d	37.0737	-106.0076
+Monte Vista Downtown Historic District	d	37.5806	-106.148
+Our Lady of Guadalupe Church	d	37.0876	-106.0205
+St. Joseph’s Church	d	37.2824	-106.1116
+Wagon Wheel Gap Fluorspar Mine and Mill	d	37.7474	-106.8279
+Wagon Wheel Gap Hot Springs Resort	d	37.75	-106.8324
+Capilla de San Juan Bautista	b	37.8504	-106.2638
+Carnegie Library	b	37.5799	-106.1451
+Central School Auditorium and Gymnasium	b	37.5793	-106.1503
+Denver & Rio Grande Railroad South Fork Water Tank	t	37.6716	-106.6259
+El Monte Hotel	b	37.5807	-106.146
+Engine No. 463	t	37.0695	-106.0121
+First Methodist Episcopal Church	b	37.5788	-106.1483
+Keck Homestead	b	37.7004	-106.4352
+Monte Vista Library	b	37.5801	-106.1451
+Palace Hotel	b	37.0765	-106.0089
+S.P.M.D.T.U. Concilio Superior	b	37.0763	-106.009
+Sevenmile Bridge	t	37.7924	-106.9816
+Spruce Lodge	b	37.6727	-106.6239
+Sutherland Bridge	t	37.6765	-106.3273
+US Post Office and Federal Building, Monte Vista Main	b	37.5792	-106.1449
+Wagon Wheel Gap Railroad Station	b	37.7651	-106.8263
+Warshauer Mansion	b	37.0762	-106.0106
+Wheeler Bridge	t	37.658	-106.2894
+Zang’s Hotel and Annex	b	37.8535	-106.9269

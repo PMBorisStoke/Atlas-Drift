@@ -1,0 +1,206 @@
+Algoma Boulevard Historic District	d	44.0347	-88.5573
+Appleton City Park Historic District	d	44.2675	-88.4006
+Appleton Lock 4 Historic District	d	44.2601	-88.389
+Appleton Locks 1, 3 Historic District	d	44.2547	-88.4012
+Astor Historic District	d	44.5042	-88.0174
+Broadway, Dousman Historic District	d	44.5213	-88.0211
+Broadway, Walnut Historic District	d	44.5189	-88.0217
+Cedars Lock and Dam Historic District	d	44.2795	-88.3308
+College Avenue Historic District	d	44.2621	-88.4059
+Daviswood Ranch Homes Historic District	d	44.4546	-88.0478
+De Pere Lock and Dam Historic District	d	44.4494	-88.0632
+East Forest Avenue Historic District	d	44.1912	-88.4456
+Fox River Paper Company Historic District	d	44.2586	-88.405
+Green Bay Downtown Historic District	d	44.5142	-88.0141
+Haese Memorial Village Historic District	d	44.2077	-88.1422
+Irving Church Historic District	d	44.0239	-88.5474
+Kaukauna Locks Historic District	d	44.2833	-88.2592
+Larson Brothers Airport	d	44.2035	-88.6391
+Little Chute Locks and Canal Historic District	d	44.2757	-88.3106
+Little Kaukauna Lock and Dam Historic District	d	44.3784	-88.1231
+Main Avenue Historic District	d	44.4499	-88.0696
+Mansion Street WWII Defense Housing Historic District	d	44.4419	-88.0533
+Miramar Drive Residential Historic District	d	44.4808	-88.0288
+North Broadway Street Historic District	d	44.4544	-88.0603
+North Main Street Historic District	d	44.0205	-88.5379
+North Michigan Street, North Superior Street Historic District	d	44.455	-88.0569
+Oakland, Dousman Historic District	d	44.5204	-88.0249
+Omro Downtown Historic District	d	44.0395	-88.7452
+Oshkosh State Normal School Historic District	d	44.0294	-88.5517
+Paine Lumber Company Historic District	d	44.0339	-88.5631
+Randall Avenue Historic District	d	44.4583	-88.0546
+Rapide Croche Lock and Dam Historic District	d	44.3166	-88.1951
+Robinson Hill Historic District	d	44.4942	-88.0189
+Shawano Main Street Historic District	d	44.781	-88.6093
+South Broadway Historic District	d	44.4503	-88.0603
+Sunset Circle Residential Historic District	d	44.4662	-88.0502
+Upper Main Street Historic District	d	44.2013	-88.4476
+Washington Avenue Historic District	d	44.0184	-88.5222
+Washington Avenue Neoclassical Historic District	d	44.0179	-88.5353
+Washington Street Historic District	d	44.1952	-88.4545
+West Prospect Avenue Historic District	d	44.2597	-88.4098
+William H. Hatten Recreation Park	d	44.3856	-88.7566
+Wisconsin Avenue Historic District	d	44.1873	-88.4633
+Wisconsin State Reformatory	d	44.4709	-88.0371
+Abraham Briggs Bowen House	b	44.0102	-88.5248
+Agnes and Ruth Lenfestey Mark Lenfestey House	b	44.451	-88.0452
+Aid Association for Lutherans (AAL) Building	b	44.2621	-88.4083
+Albert C. and Ellen H. Neufeld House	b	44.4783	-88.0289
+Algoma Boulevard Methodist Church	b	44.0319	-88.5554
+Allouez Pump House	b	44.4696	-88.0195
+Allouez Water Department and Town Hall	b	44.4815	-88.0232
+Angeline Champeau Rioux House	b	44.5617	-88.0687
+Appleton Post-Crescent Building	b	44.2635	-88.409
+Appleton Wire Works	b	44.2685	-88.3976
+Appleton Woolen Mills	b	44.2567	-88.4025
+Augustin Grignon Hotel	b	44.0993	-88.6535
+Baird Law Office	b	44.4739	-88.0304
+Banta, George, Sr. and Ellen, House	b	44.1964	-88.444
+Barteau Bridge	t	44.4655	-88.5667
+Baumann Block	b	44.0077	-88.5423
+Brooklyn No. 4 Fire House	b	44.0123	-88.5387
+Brown County Courthouse	b	44.5127	-88.0145
+C. A. Lawton Company	b	44.4507	-88.061
+Calumet County Courthouse	b	44.0301	-88.1685
+Capt. Matthew J. Meade House	b	44.2829	-88.2632
+Carl Koch Block	b	44.1987	-88.4533
+Center Valley Grade School	b	44.4044	-88.4752
+Charles A. Grignon House	b	44.2855	-88.2559
+Charles R. Smith House	b	44.1905	-88.4451
+Charles W. Stribley House	b	44.2844	-88.277
+Chicago and Norhwestern Railroad Depot	b	44.1931	-88.4564
+Chicago and North Western Railway Passenger Depot	b	44.5213	-88.0183
+Chilton Post Office	b	44.029	-88.1614
+Christ Episcopal Church Complex	b	44.5161	-88.0116
+Citizens State Bank of Gillett	b	44.8906	-88.3053
+Clintonville High School	b	44.6201	-88.7638
+Clintonville Post Office	b	44.6232	-88.7597
+Cole Watch Tower	b	44.0476	-88.7817
+Cotton House	b	44.4739	-88.0304
+Daily Northwestern Building	b	44.0168	-88.5359
+Daniel E. Krause Stone Barn	b	44.7182	-88.1788
+De Pere Public Library	b	44.4497	-88.0703
+Dewitt Clinton Van Ostrand House	b	44.1847	-88.4648
+Eagle Paper and Flouring Mill	b	44.2806	-88.2652
+Edward D. & Vina Shattuck Beals House	b	44.1878	-88.4474
+Edward F. and Jean Kohl House	b	44.4558	-88.0504
+Edwin and Jennie Gutknecht House	b	44.4444	-88.0579
+Ellis Jennings House	b	44.1901	-88.4485
+Equitable Fraternal Union Building	b	44.1859	-88.4619
+Fargo's Furniture Store	b	44.2825	-88.2686
+First Methodist Church	b	44.0199	-88.537
+First Presbyterian Church	b	44.0205	-88.5387
+Fort Howard Hospital	b	44.4739	-88.0346
+Fort Howard Officers' Quarters	b	44.4739	-88.0346
+Fort Howard Ward Building	b	44.4739	-88.0346
+Fox Theatre	b	44.4616	-88.0158
+Franciscan Publishers Building	b	44.6729	-88.2395
+Frank B. Whiting House	b	44.1928	-88.4481
+Frank St. Andrews House	b	44.2758	-88.2707
+Frank Whiting Boathouse	b	44.1857	-88.5751
+Frank Winchester Hawks House	b	44.1825	-88.4539
+Franklyn C. Shattuck House	b	44.1807	-88.4507
+Fraternal Order of Eagles	b	44.0173	-88.5324
+Fraternal Reserve Association	b	44.0177	-88.5363
+Free Public Library of Kaukauna	b	44.2796	-88.2706
+Frontenac	b	44.018	-88.5394
+George O. Bergstrom House	b	44.1805	-88.4497
+George Peters House	b	44.4769	-88.4497
+Grand Loggery	b	44.1871	-88.4481
+Grassy Island Range Lights	t	44.5365	-88.0051
+Green Bay YMCA	b	44.5151	-88.0124
+Greenville State Bank	b	44.3068	-88.5369
+Gustav Augustin Block	b	44.2018	-88.4463
+Hans Gram House	b	44.1835	-88.4555
+Havilah Babcock House	b	44.1807	-88.4498
+Hazelwood	b	44.5008	-88.019
+Hearthstone	b	44.2544	-88.4151
+Henry House	b	44.631	-88.053
+Henry Paepke House	b	44.1837	-88.4585
+Henry Sherry House	b	44.1834	-88.4519
+Henry Spencer Smith House	b	44.1907	-88.4466
+Henry and Mary Heyrman House	b	44.4453	-88.0575
+Herman and Lillian Greiling House	b	44.4755	-88.0285
+Hiram Smith House	b	44.1862	-88.4689
+Holy Cross Church	b	44.2841	-88.269
+Hortonville Community Hall	b	44.3353	-88.6413
+Hotel Northland	b	44.5178	-88.0129
+Isabel and Orrin Johnson House	b	44.1905	-88.4442
+J. B. Courtney Woolen Mills	b	44.2597	-88.4028
+J. Leslie Sensenbrenner House	b	44.187	-88.445
+James Tompkins House	b	44.2575	-88.4137
+Jessie Jack Hooper House	b	44.0311	-88.5557
+Joel S. Fisk House	b	44.5189	-88.0268
+John Baeten Store	b	44.4487	-88.0571
+John Hart Whorton House	b	44.258	-88.409
+John R. Morgan House	b	44.0215	-88.5536
+Joseph Kronser Hotel and Saloon	b	44.309	-88.5493
+Judge J. C. Kerwin House	b	44.1905	-88.4496
+Julius J. Martens Company Building	b	44.2773	-88.2722
+Kellogg Public Library and Neville Public Museum	b	44.5123	-88.0138
+Kimberly Point Park Lighthouse	t	44.1875	-88.4418
+Klein Dairy Farmhouse	b	44.2711	-88.2781
+Kuehn Blacksmith Shop-Hardware Store	b	44.2776	-88.2709
+Laney School	b	44.6433	-88.2928
+Lincoln School	b	44.7788	-88.6079
+Lindauer and Rupert Block	b	44.2777	-88.2715
+Lutheran Indian Mission	b	44.8774	-88.7599
+Main Hall	b	44.4442	-88.0665
+Main Hall, Lawrence University	b	44.2608	-88.3996
+Mason Manor	b	44.5225	-88.0571
+Masonic Temple	b	44.2623	-88.4014
+Mathey Building	b	44.9512	-88.0478
+Mayer, Bankerob House	b	44.0148	-88.5269
+Menasha Dam	t	44.1995	-88.4467
+Merritt Black House	b	44.2837	-88.2779
+Milwaukee Road Passenger Depot	b	44.5105	-88.0189
+Mueller-Wright House	b	44.3263	-88.1619
+Neenah United States Post Office	b	44.1848	-88.4634
+Nichols, John T., and Margaret, House	b	44.469	-88.0354
+Nicolet Public School	b	44.2733	-88.2744
+Norman Brokaw House	b	44.2831	-88.2618
+North Main Street Bungalow Historic District	b	44.0372	-88.5373
+Omro High School, Annex and Webster Manual Training School	b	44.0354	-88.7454
+Omro Village Hall and Engine House	b	44.0391	-88.7437
+Orville Beach Memorial Manual Training School	b	44.0196	-88.5403
+Oshkosh Grand Opera House	b	44.0173	-88.5388
+Otto and Hilda Gretzinger House	b	44.4594	-88.0567
+Oviatt House	b	44.0271	-88.5519
+Paine Art Center and Arboretum	b	44.0353	-88.558
+Perry Lindsley House	b	44.1926	-88.4434
+Philip H. Kasper Cheese Factory	b	44.5177	-88.8905
+Read School	b	44.031	-88.5545
+Rev. Jens N. Jersild House	b	44.184	-88.4567
+Richard Guenther House	b	44.0181	-88.5217
+Riverside Cemetery	s	44.0467	-88.566
+Robert Lutz House	b	44.0046	-88.563
+S. H. Waterman House	b	44.0312	-88.556
+Schuetter, Henry House	b	44.2584	-88.4099
+Security Bank	b	44.0104	-88.543
+Shawano Post Office	b	44.7789	-88.6095
+South Greenville Grange No. 225	b	44.244	-88.5318
+St. Mary of the Angels Church and Monastery	b	44.5003	-88.0023
+St. Mary's Catholic Church	b	44.2741	-88.2762
+St. Mary’s Catholic Church Complex	b	44.0194	-88.5293
+St. Paul Evangelical Lutheran Church	b	44.2643	-88.404
+Steckart and Falck Double Block	b	44.4516	-88.0601
+Stockridge Indian Cemetery	s	44.0823	-88.3009
+Tank Cottage	b	44.5108	-88.0348
+Tayco Street Bridge	t	44.1982	-88.4525
+Temple Zion and School	b	44.2647	-88.4022
+Thern Farmstead	b	44.4041	-88.7323
+Thomas R. Wall Residence	b	44.0249	-88.5507
+Trinity Espicopal Church	b	44.0188	-88.5402
+US Post Office, Former	b	44.2789	-88.2703
+US Post Office, Menasha	b	44.2024	-88.4465
+Union House Hotel	b	44.4524	-88.0601
+Vining, Gorham, P., House	b	44.1851	-88.4992
+Waite Grass Carpet Company	b	44.0353	-88.534
+Washington School	b	44.2672	-88.4184
+Whitney School	b	44.5119	-88.0042
+William C. Wing House	b	44.181	-88.4457
+William E. Pollock Residence	b	44.0252	-88.5513
+William and Susanna Geenen House	b	44.2765	-88.3364
+Winnebago County Courthouse	b	44.0214	-88.5431
+Wisconsin National Life Insurance Building	b	44.0179	-88.5342
+Zion Lutheran Church	b	44.2699	-88.4054

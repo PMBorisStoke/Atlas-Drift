@@ -1,0 +1,30 @@
+Dease-Martineau House, Trading Post, and Oxcart Trail Segments	d	48.9342	-97.7377
+Grafton State School	d	48.4187	-97.4242
+St. Stanislaus Church Historic District	d	48.2951	-97.2531
+Crystal Bridge	t	48.597	-97.6725
+District No. 70, Hoff Rural School	b	48.369	-97.9902
+Drayton United Methodist Church	b	48.5633	-97.1772
+Edinburg WPA Auditorium	b	48.4967	-97.8638
+Elmwood	b	48.422	-97.4055
+Forest River State Bank	b	48.2138	-97.4687
+Gingras House and Trading Post	b	48.9368	-97.891
+Grace Episcopal Church	b	48.9659	-97.2462
+Gunlogson Farmstead Historic Site	b	48.774	-97.7384
+Icelandic Evangelical Lutheran Church	b	48.962	-97.2429
+Midway Bridge	t	48.1305	-97.5142
+Minto School	b	48.2932	-97.3739
+Nordre Trefoldegheds Menigheds	b	48.4656	-97.5582
+O'Connor House	b	48.6159	-97.4487
+Pembina County Courthouse	b	48.7912	-97.6255
+Pisek School	b	48.3103	-97.7062
+RSL-3	t	48.763	-97.9859
+St. Joseph's Chapel	b	48.3096	-97.1454
+State Bank of Edinburg	b	48.496	-97.8643
+Strand Theatre	b	48.4181	-97.4107
+Teien Central School	b	48.6017	-97.1063
+U.S. Inspection Station-Noyes, Minnesota	b	48.9943	-97.2037
+US Customs House and Post Office, Pembina	b	48.9665	-97.2444
+US Post Office, Grafton	b	48.4193	-97.412
+Vikur Lutheran Church at Mountain	b	48.6855	-97.8671
+Walla Theater	b	48.9243	-97.9164
+Walsh County Courthouse	b	48.4185	-97.4046

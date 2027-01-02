@@ -1,0 +1,7 @@
+Ballinger Carnegie Library	b	31.7399	-99.9502
+Camp Colorado Replica	b	31.8474	-99.4259
+Concho County Courthouse	b	31.5087	-99.9203
+Edwin and Hattie Day House	b	31.742	-99.9486
+McCulloch County Courthouse	b	31.1352	-99.3348
+Old McCulloch County Jail	b	31.1355	-99.336
+Van Pelt House	b	31.7387	-99.9526

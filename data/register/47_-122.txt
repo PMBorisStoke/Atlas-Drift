@@ -1,0 +1,41 @@
+Cabin Creek Historic District	d	47.2405	-121.2301
+Camp North Bend	d	47.4695	-121.7341
+North Bend Ranger Station	d	47.4896	-121.7734
+Seattle Municipal Light and Power Plant	d	47.4191	-121.7739
+Selleck Historic District	d	47.3759	-121.8681
+Skykomish Historic Commercial District	d	47.7099	-121.3606
+Snoqualmie Falls Hydroelectric Power Plant Historic District	d	47.5427	-121.8384
+Stevens Pass Historic District	d	47.7523	-121.0695
+Andrew and Bergette Hjertoos Farm	b	47.6431	-121.9175
+Baring Bridge	t	47.7655	-121.4798
+Bush House	b	47.821	-121.5556
+David and Martha Entwistles House	b	47.6476	-121.9099
+Evergreen Mountain Lookout	t	47.8364	-121.2639
+Falls City Masonic Hall	b	47.5666	-121.8905
+Great Northern Depot	b	47.7092	-121.3607
+Horatio and Laura Allen Farm	b	47.7524	-121.9522
+Horseshoe Bend Placer Claim	s	47.9282	-121.8076
+Independent Order of Odd Fellows (IOOF) Hall No. 148	b	47.6441	-121.9153
+John and Kate Dougherty Farmstead	b	47.7515	-121.9855
+Lake Keechelus Snowshed Bridge	t	47.3553	-121.366
+Lester Depot	b	47.2086	-121.4952
+Louis and Ellen Olson House	b	47.2054	-121.9929
+Maloney's General Store	b	47.7094	-121.3623
+McGrath Cafe and Hotel, The McGrath	b	47.4948	-121.786
+Messenger of Peace Chapel Car	t	47.5147	-121.8147
+Neighbor, Bennett House	b	47.524	-121.892
+Norman Bridge	t	47.516	-121.7694
+Preston Community Clubhouse	b	47.525	-121.9309
+Red Men Hall	b	47.8205	-121.553
+Salmon la Sac Guard Station	b	47.4018	-121.0954
+Si View Park	b	47.489	-121.7837
+Sidney Williams House	b	47.2076	-121.8328
+Snoqualmie Depot	b	47.5284	-121.8257
+Snoqualmie Falls	s	47.5426	-121.8386
+Snoqualmie Falls Cavity Generating Station	t	47.5406	-121.8366
+Snoqualmie School Campus	b	47.5287	-121.8283
+Stevens Pass Guard Station	b	47.7456	-121.0885
+Suntop Lookout	t	47.0411	-121.5947
+Trommald Building	b	47.2032	-121.9899
+Vincent School	b	47.6736	-121.9795
+William and Estella Adair Farm	b	47.6845	-121.9649

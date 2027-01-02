@@ -1,0 +1,14 @@
+Bluff Historic District	d	37.2879	-109.5507
+Kirk's Cabin Complex	d	37.9883	-109.7417
+Edge of Cedars Indian Ruin	s	37.6304	-109.4892
+Frederick Issac and Mary M. Jones House	b	37.87	-109.3405
+Hyland Hotel	b	37.8706	-109.3446
+Indian Creek State Park	s	37.9883	-109.5175
+James Bean Decker House	b	37.2849	-109.5579
+Jens Nielson House	b	37.2847	-109.5404
+John Albert Scorup House	b	37.2859	-109.55
+Joseph Frederick Adams House	b	37.2844	-109.55
+Lemuel H., Jr. Redd House	b	37.2851	-109.5551
+Natural Bridges National Monument Visitor Center	b	37.6094	-109.977
+St. Christopher's Episcopal Mission	b	37.285	-109.5143
+Swallow's Nest	b	37.6251	-109.4723

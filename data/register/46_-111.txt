@@ -1,0 +1,8 @@
+Brannin Ranch	d	46.1246	-110.1978
+Judith River Ranger Station	d	46.8476	-110.2907
+Byron R. Sherman House	b	46.5508	-110.9009
+Neihart School	b	46.9292	-110.7317
+Parberry Block East	b	46.5479	-110.9026
+Stockmen's Bank of Martinsdale	b	46.4587	-110.3151
+Union League of America Hall	b	46.5448	-110.903
+Wellman Block	b	46.5476	-110.9019

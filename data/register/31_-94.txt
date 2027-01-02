@@ -1,0 +1,52 @@
+Fort Jesup	S	31.6122	-93.4011
+Los Adaes	S	31.7083	-93.2942
+Natchitoches Historic District	D	31.7583	-93.0904
+Oakland Plantation, Tenant House	B	31.6659	-93.0038
+Prudhomme-Rouquier House	B	31.7607	-93.0737
+Downtown Leesville Historic District	d	31.1432	-93.2612
+Fisher Historic District	d	31.4942	-93.4656
+Hodges Gardens	d	31.3816	-93.4034
+Normal Hill Historic District	d	31.7511	-93.0926
+Northwestern State University Historic District	d	31.7504	-93.0952
+Southern Cotton Oil Mill	d	31.7487	-93.0877
+Benson H. Lyons House	b	31.1423	-93.2593
+Booker, Lewis House	b	31.1452	-93.2631
+Burr's Ferry Bridge	t	31.0645	-93.5174
+Burr's Ferry Bridge	t	31.0639	-93.5204
+Burr's Ferry Earthworks	t	31.0658	-93.5123
+Cane River Creole National Historical Park	s	31.6642	-93.002
+Caspiana Plantation Store	b	31.7704	-93.0967
+Cedar Bend Plantation	b	31.6822	-93.0112
+Cherokee Plantation	b	31.6898	-93.0337
+Church of St. Anne	b	31.7856	-93.2859
+City Hotel	b	31.7395	-93.3954
+Dr. William E. Reid House	b	31.142	-93.2675
+Edmond Ellison Smart House	b	31.142	-93.2593
+First United Methodist Church	b	31.1441	-93.2643
+Flora Commissary	b	31.6135	-93.1005
+G.R. Ferguson Sr. House	b	31.1461	-93.2656
+Guy House	b	31.9718	-93.6728
+Holly Grove Methodist Church	b	31.2289	-93.3573
+J. M. Miller and Brother Store	b	31.3025	-93.5359
+Joseph H. Kurth Jr. House	b	31.3367	-93.166
+Kansas City Southern Depot	b	31.136	-93.262
+Kansas City Southern Depot, Zwolle	b	31.6307	-93.6434
+Kansas City Southern Railway Depot	b	31.5658	-93.4844
+Keegan House	b	31.7552	-93.0842
+Keegan House	b	31.6933	-93.3038
+Kisatchie School	b	31.4156	-93.1754
+Maison De Marie Therese	b	31.6813	-93.0188
+McNeely Hotel	b	31.5682	-93.4842
+Narcisse Prudhomme Plantation	b	31.6697	-93.0111
+Oaklawn Plantation	b	31.67	-93.0118
+Oliphant House	b	31.4679	-93.7565
+President's Home, Northwestern State University	b	31.7516	-93.0936
+Robeline Methodist Church	b	31.6908	-93.3046
+Sabine High School	b	31.5712	-93.4736
+Stoker House	b	31.6238	-93.3855
+Stribling House	b	31.9757	-93.8469
+Texas and Pacific Railroad Depot	b	31.7617	-93.094
+Vernon Parish Courthouse	b	31.1423	-93.2609
+Wingate House	b	31.1409	-93.2674
+Women's Gymnasium, Northwestern State University	b	31.7525	-93.0947
+Wood Park	b	31.9791	-93.4453

@@ -1,0 +1,34 @@
+Donner Camp	S	39.3619	-120.182
+Summit Camp	S	39.3163	-120.3216
+Commercial Row, Brickelltown Historic District	d	39.3278	-120.1735
+Dutch Flat Historic District	d	39.2053	-120.8349
+Forest City	d	39.4908	-120.8532
+Malakoff Diggins-North Bloomfield Historic District	d	39.3721	-120.9101
+Outlet Gates and Gatekeeper's Cabin	d	39.1666	-120.1434
+Plumas-Eureka Mill, Jamison Mines District	d	39.7524	-120.7136
+Sugar Pine Point State Park	d	39.0524	-120.1137
+Summit Soda Springs	d	39.2469	-120.3258
+1872 California-Nevada State Boundary Marker	o	39.5245	-120.0018
+Boca Dam	t	39.3905	-120.0943
+Cal-Vada Lodge Hotel	b	39.2273	-120.0054
+Chapel of the Transfiguration	b	39.1537	-120.1464
+Colfax Freight Depot	b	39.101	-120.953
+Colfax Passenger Depot	b	39.0993	-120.9532
+Davis Mill	b	39.2903	-120.9893
+Durgan Bridge	t	39.5596	-120.8293
+Foote's Crossing Road	t	39.4307	-120.9182
+Hansen Bridge	t	39.5634	-120.8252
+Hospital Bridge	t	39.5698	-120.8227
+Jersey Bridge	t	39.5598	-120.8279
+Kruger House	b	39.3264	-120.1895
+Lake Tahoe Dam	t	39.167	-120.1449
+Laura Russ Westphal House	b	39.1278	-120.1611
+Michigan Bluff, Last Chance Trail	t	39.0851	-120.6701
+Sierra City School	b	39.5665	-120.6301
+Sierra County Sheriff's Gallows	t	39.5582	-120.8305
+Sierraville School	b	39.5845	-120.3691
+Stevens Trail	t	39.115	-120.9044
+Truckee Veterans Memorial Building	b	39.328	-120.1886
+Watson Log Cabin	b	39.1713	-120.14
+Webber Lake Hotel	b	39.4905	-120.455
+Withers Log House	b	39.2364	-120.0022

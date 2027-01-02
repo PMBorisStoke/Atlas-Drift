@@ -1,0 +1,161 @@
+Florida Southern College, Annie Pfeiffer Chapel	B	28.0312	-81.9484
+Beacon Hill, Alta Vista Residential District	d	28.0225	-81.96
+Biltmore, Cumberland Historic District	d	28.0424	-81.9429
+Davenport Historic District	d	28.1583	-81.6028
+Dixieland Historic District	d	28.0336	-81.9632
+Downtown Haines City Commercial District	d	28.1085	-81.6272
+Downtown Winter Haven Historic District	d	28.0223	-81.7307
+Downtown Winter Park Historic District	d	28.6083	-81.3516
+East Lake Morton Residential District	d	28.0399	-81.9504
+Eatonville Historic District	d	28.6187	-81.3821
+Estes, R.W. Celery Company Precooler Historic District	d	28.6718	-81.2089
+Eustis Commercial Historic District	d	28.8542	-81.6852
+Georgetown Historic District	d	28.8072	-81.2613
+Griffin Park Historic District	d	28.5334	-81.3863
+Holden, Parramore Historic District	d	28.5383	-81.3865
+Interlachen Avenue Historic District	d	28.5994	-81.3469
+Interlaken Historic Residential District	d	28.0558	-81.754
+John N. Huttig Estate	d	28.5541	-81.3858
+Kissimmee Historic District	d	28.2929	-81.4112
+Lake Adair, Lake Concord Historic District	d	28.5594	-81.388
+Lake Eola Heights Historic District	d	28.5503	-81.3719
+Lake Helen Historic District	d	28.9886	-81.2338
+Lake Hunter Terrace Historic District	d	28.0363	-81.9711
+Lake Ivanhoe Historic Residential District	d	28.5699	-81.3859
+Lake Lawsona Historic District	d	28.5425	-81.3644
+Laroe Family Homestead Historic District	d	28.8542	-81.6539
+Longwood Historic District	d	28.6997	-81.3485
+Mizell, Leu House Historic District	d	28.5677	-81.357
+Mount Dora Historic District	d	28.8032	-81.6402
+Munn Park Historic District	d	28.0442	-81.9551
+Nelson and Company Historic District	d	28.6697	-81.2076
+Orange City Historic District	d	28.9497	-81.2976
+Pope Avenue Historic District	d	28.0253	-81.7343
+Rosemere Historic District	d	28.5711	-81.3739
+Sanford Commercial District	d	28.8119	-81.2679
+Sanford Residential Historic District	d	28.8063	-81.2696
+South Lake Morton Historic District	d	28.0334	-81.9511
+Southern Cassadaga Spiritualist Camp Historic District	d	28.9651	-81.2373
+St. Cloud Downtown Historic District	d	28.2479	-81.2863
+Winter Garden Downtown Historic District	d	28.5661	-81.5856
+Winter Garden Historic Residential District	d	28.5675	-81.59
+Winter Haven Heights Historic Residential District	d	28.0249	-81.7234
+1890 Windermere School	b	28.4935	-81.535
+Albin Polasek House and Studio	b	28.5965	-81.3438
+All Saint's Episcopal Church	b	28.8697	-81.2693
+All Saints Episcopal Church	b	28.5948	-81.3483
+Ann Stevens House	b	28.9697	-81.233
+Annie Russell Theatre	b	28.5929	-81.3479
+Apopka Seaboard Air Line Railway Depot	b	28.67	-81.5107
+Atlantic Coast Line Station	b	28.5259	-81.3817
+Auburndale Citrus Growers Association Packing House	b	28.0635	-81.7911
+Auburndale City Hall	b	28.0654	-81.7891
+Baptist Terrace Apartments	b	28.541	-81.3718
+Blandford	b	28.7588	-81.6709
+Bradlee-McIntyre House	b	28.6642	-81.3676
+Browne, King House	b	28.6719	-81.2136
+Cal Palmer Memorial Building	b	28.4955	-81.535
+Campbell House	b	28.7479	-81.9009
+Carr Family Cabin	b	28.9989	-81.7099
+Carroll Building	b	28.6716	-81.5092
+Central Avenue School	b	28.0349	-81.973
+Church of the Good Shepherd	b	28.6206	-81.3681
+Clermont Woman's Club	b	28.552	-81.7661
+Cleveland Court School	b	28.0118	-81.9539
+Clifford House	b	28.8582	-81.6861
+Colonial Estate	b	28.3166	-81.4033
+Comstock-Harris House	b	28.6056	-81.3355
+Craney Spec Houses Historic District	b	28.0268	-81.7009
+DeBary Hall	b	28.8749	-81.2971
+Dickinson Memorial Library and Park	b	28.948	-81.2984
+Donnelly House	b	28.8008	-81.6447
+Dr. P. Phillips House	b	28.5359	-81.3759
+Edgar L. Ferran House	b	28.8526	-81.6824
+Edge House	b	28.5654	-81.8707
+Edward Hill Brewer House	b	28.6011	-81.3423
+Ephriam M. Baynard House	b	28.0674	-81.7892
+Ferran Park and the Alice McClelland Memorial Bandshell	s	28.8542	-81.6865
+First Church of Christ Scientist	b	28.5429	-81.3762
+First Methodist Church of Oviedo	b	28.6725	-81.2131
+First United Methodist Church	b	28.2897	-81.4065
+Gary, Morgan House	b	28.598	-81.3384
+Gould Hyde Norton House	b	28.8414	-81.6715
+Grand Army of the Republic Memorial Hall	b	28.2478	-81.2846
+Griffin Grammar School	b	28.0842	-81.995
+Harper House	b	28.5989	-81.6674
+Harry C. Duncan House	b	28.8013	-81.7226
+Henley Field Ball Park	b	28.057	-81.9563
+Hill Crest	b	28.851	-81.9095
+Holland Jenks House	b	28.1185	-81.794
+Holy Trinity Episcopal Church	b	28.8775	-81.9167
+Hopper Academy	b	28.8022	-81.2624
+Howey House	b	28.7231	-81.7749
+J.J. Bridges House	b	28.5333	-81.3769
+Jack Kerouac House	b	28.5664	-81.3914
+James Laughlin House	b	28.7403	-81.6008
+John F. Cox Grammar School	b	28.0565	-81.9535
+John H. Evans House	b	28.1004	-81.7316
+Knowles Memorial Chapel	b	28.5924	-81.348
+Lake County Courthouse	b	28.8019	-81.7309
+Lake Mary Chamber of Commerce Building	b	28.7583	-81.3223
+Lake Mirror Promenade	t	28.0444	-81.9513
+Lakeside Inn	b	28.7981	-81.6449
+Longwood Hotel	b	28.7004	-81.3474
+Louis P. Thursby House	b	28.9449	-81.3388
+Luther F. Tilden House	b	28.5584	-81.6103
+Maitland Art Center	b	28.6257	-81.3672
+Methodist Episcopal Church, South, at Umatilla	b	28.9277	-81.6712
+Mitchill, Tibbetts House	b	28.6781	-81.5109
+Monument of States	o	28.2917	-81.4046
+Moses J. Taylor House	b	28.8508	-81.672
+Mote, Morris House	b	28.8109	-81.8837
+Nils M. and Beverly Schweizer House	b	28.6416	-81.3855
+Oates Building	b	28.0418	-81.957
+Ocoee Christian Church	b	28.5689	-81.5443
+Okahumpka Rosenwald School	b	28.7502	-81.8951
+Old Central Grammar School	b	28.1035	-81.6244
+Old Dundee ACL Railroad Depot	b	28.0223	-81.6217
+Old Fernald, Laughton Memorial Hospital	b	28.8078	-81.2691
+Old Haines City National Guard Armory	b	28.1024	-81.6269
+Old Holy Redeemer Catholic Church	b	28.2962	-81.4065
+Old Lakeland High School	b	28.0489	-81.9583
+Old Mount Dora A. C. L. Railroad Station	b	28.7995	-81.646
+Old Orlando Railroad Depot	b	28.5398	-81.3804
+Orange City Colored School	b	28.939	-81.2966
+Orange City Town Hall	b	28.949	-81.2977
+Orlando Utilities Commission Administration Building	b	28.5386	-81.3786
+Osceola County Courthouse	b	28.2903	-81.4113
+Palm Cottage Gardens	b	28.534	-81.522
+Perry House	b	28.0174	-81.9521
+Polk Hotel	b	28.1069	-81.6241
+Polk Theatre and Office Building	b	28.0433	-81.9576
+Purdy Villa	b	28.8243	-81.6738
+Ritz Theater	b	28.8105	-81.2666
+Robert Bruce Barbour House	b	28.6047	-81.3506
+Rogers Building	b	28.5429	-81.3703
+Ryan & Company Lumber Yard	b	28.6719	-81.5073
+S. Howard Atha House	b	28.5733	-81.3945
+Sanford Grammar School	b	28.8058	-81.2705
+Seminole County Home	b	28.7433	-81.2991
+Seth French House	b	28.9527	-81.2963
+Siegmund and Marilyn Goldman House	b	28.6342	-81.3481
+St. Cloud Depot	b	28.2493	-81.2833
+St. James A. M. E. Church	b	28.8048	-81.2636
+St. Mark's Episcopal Church	b	28.1084	-81.6247
+Thomas Picton, Sr. Warlow House	b	28.5894	-81.3802
+Tinker Building	b	28.5412	-81.3795
+Tinker Field	s	28.541	-81.4042
+Veterans Memorial Library and Woman's Club of St. Cloud Auditorium	b	28.2484	-81.285
+Waite, Davis House	b	28.6777	-81.5111
+Well'sbuilt Hotel	b	28.5384	-81.3856
+Wheeler, Evans House	b	28.666	-81.2122
+William Alfred Suggs Veterans of Foreign Wars Post 5277	b	28.5541	-81.7695
+William H. Waterhouse House	b	28.6211	-81.3669
+William Kimbrough Pendleton House	b	28.8407	-81.6762
+Windermere Town Hall	b	28.4953	-81.5358
+Winter Park Country Club and Golf Course	s	28.6046	-81.3527
+Withers, Maguire House	b	28.5711	-81.5438
+Witherspoon Lodge No. 111 Free and Accepted Masons (F&AM)	b	28.8093	-81.6382
+Woman's Club of Eustis	b	28.8544	-81.681
+Woman's Club of Winter Haven	b	28.0251	-81.7349
+Woman's Club of Winter Park	b	28.5945	-81.349

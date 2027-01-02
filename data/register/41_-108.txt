@@ -1,0 +1,17 @@
+Downtown Rawlins Historic District	d	41.7882	-107.2391
+Downtown Rawlins Historic District	d	41.7889	-107.2396
+JO Ranch Rural Historic Landscape	d	41.3499	-107.6007
+Parco Historic District	d	41.7801	-107.1186
+Rawlins Residential Historic District	d	41.7917	-107.239
+Wyoming State Penitentiary District	d	41.7942	-107.2417
+Bridger's Pass	s	41.5507	-107.4352
+Divide Sheep Camp	b	41.115	-107.2892
+First State Bank of Baggs	b	41.0358	-107.6594
+France Memorial United Presbyterian Church	b	41.7879	-107.2379
+George Ferris Mansion	b	41.7915	-107.2433
+Grand Encampment Mining Region: Ferris-Haggarty Mine Site	s	41.1883	-107.0753
+Jack Creek Guard Station	b	41.273	-107.1094
+Jim Baker Cabin	b	41.0267	-107.4499
+Stockgrowers Bank	b	41.0345	-107.5361
+Stone Wall Ranch	b	41.0198	-107.4211
+Union Pacific Railroad Depot	b	41.7868	-107.2389

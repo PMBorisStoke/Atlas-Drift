@@ -1,0 +1,274 @@
+Deady and Villard Halls, University of Oregon	B	44.047	-123.077
+Villard Hall	B	44.0472	-123.0763
+Albany Downtown Commercial Historic District	d	44.6368	-123.1079
+Albany Monteith Historic District	d	44.6296	-123.1129
+Albany Municipal Airport	d	44.6408	-123.0598
+Avery, Helm Historic District	d	44.5606	-123.2662
+Charles C. Fitch Farmstead	d	44.0296	-123.282
+Coburg Historic District	d	44.1404	-123.0685
+College Hill West Historic District	d	44.5715	-123.2865
+Court Street, Chemeketa Street Historic District	d	44.9378	-123.0217
+Dallas Downtown Historic District	d	44.9213	-123.3166
+Dorris Ranch	d	44.0297	-123.0193
+East Skinner Butte Historic District	d	44.057	-123.0896
+Eugene Blair Boulevard Historic Commercial Area	d	44.0557	-123.1099
+Gaiety Hill, Bush's Pasture Park Historic District	d	44.9316	-123.0377
+Hackleman Historic District	d	44.6354	-123.0985
+Hull, Oakes Lumber Company	d	44.3604	-123.4119
+Independence Historic District	d	44.8512	-123.1922
+Monteith Historic District	d	44.6327	-123.111
+Odd Fellows Rural Cemetery	d	44.9219	-123.0494
+Oregon State Hospital Historic District	d	44.9408	-123.004
+Oregon State University Historic District	d	44.5644	-123.2753
+Salem Civic Center Historic District	d	44.9366	-123.0416
+Salem Downtown State Street, Commercial Street Historic District	d	44.9406	-123.0401
+Salem Substation, Bonneville Power Administration	d	44.9317	-123.0887
+Sarah Helmick State Park	d	44.7807	-123.2372
+Siletz Agency Site	d	44.7242	-123.9106
+Washburne Historic District	d	44.0508	-123.0189
+A. V. Peters House	b	44.042	-123.0967
+A.K. Wilson Building	b	44.9206	-123.317
+Abraham and Mary Wigle House	b	44.3013	-123.025
+Abraham and Phoebe Ball House	b	44.0453	-123.0973
+Adolph Block	b	44.9401	-123.0394
+Albany Custom Mill	b	44.638	-123.1075
+Albany Hebrew Cemetery	s	44.6427	-123.0673
+Alexander Daue House	b	44.9315	-123.0442
+Alfred Dawson House	b	44.6409	-123.1061
+Alpha Phi Sorority House	b	44.0479	-123.0822
+Alpha Tau Omega Fraternity House (Old)	b	44.047	-123.091
+Andrew T. Gilbert House	b	44.9453	-123.0409
+Asahel Bush House	b	44.9316	-123.0392
+Ax Billy Department Store	b	44.0488	-123.0924
+Baldwin Market	b	44.0515	-123.1046
+Benjamin F. Harding House	b	44.9308	-123.0411
+Benjamin Franklin Dorris House	b	44.0413	-123.082
+Benton County Courthouse	b	44.5656	-123.2619
+Benton County State Bank Building	b	44.5632	-123.2599
+Benton Hotel	b	44.5645	-123.2622
+Beulah Methodist Episcopal Church	b	44.8662	-123.4316
+Boon Brick Store	b	44.9484	-123.0332
+Boston Flour Mill	b	44.4612	-123.081
+Burford-Stanley House	b	44.8459	-123.2378
+Burggraf-Burt-Webster House	b	44.9286	-123.0293
+Burnap-Rickard House	b	44.5601	-123.2633
+Bush and Brey Block and Annex	b	44.9415	-123.0403
+Bush-Breyman Block	b	44.9411	-123.0404
+C. C. Stratton House	b	44.9357	-123.0212
+C. S. Williams House	b	44.0465	-123.0627
+Camp Arboretum Sign Shop	b	44.656	-123.2329
+Carl E. Nelson House	b	44.9473	-123.025
+Chambers, Fred E. House and Grounds	b	44.1037	-123.154
+Charles Gaylord House	b	44.5646	-123.2659
+Charles King House	b	44.58	-123.461
+Charles L. Schuster House	b	44.5717	-123.2827
+Charles and Ibby Whiteside House	b	44.5627	-123.2668
+Chase Gardens Residential Grouping	b	44.0591	-123.0528
+Chemeketa Lodge No. 1 Odd Fellows Buildings	b	44.9407	-123.0371
+Chi Psi Fraternity House	b	44.0486	-123.0823
+Children's Farm Home School	b	44.6094	-123.2163
+Chitwood Bridge	t	44.6521	-123.8174
+Christian, Patterson Rental Property	b	44.042	-123.0891
+Christopher Paulus Building	b	44.9415	-123.0387
+Clarence and Ethel Boyer House	b	44.0354	-123.0757
+Corvallis Hotel	b	44.5628	-123.2601
+Crystal Lake Cemetery	s	44.5477	-123.2544
+Cumberland Presbyterian Church	b	44.6357	-123.088
+Curtis Cross House	b	44.9252	-123.049
+Dads' Gates	o	44.0477	-123.0777
+Dallas Cinema	b	44.9218	-123.3158
+Dallas Tannery	b	44.9254	-123.3203
+Daniel B. Jarman House and Garden	b	44.9349	-123.04
+Daniel and Catherine Christian House	b	44.0463	-123.0902
+David McCully House	b	44.9277	-123.0502
+Deadwood Creek Bridge	t	44.1428	-123.72
+Dorris Apartments	b	44.0491	-123.0845
+Dr. George R. Farra House	b	44.5643	-123.2654
+Dr. Henry S. Pernot House	b	44.5631	-123.2641
+Dr. John E. and Mary D. Davidson House	b	44.8508	-123.1961
+Dr. Luke A. Port House	b	44.9293	-123.0329
+Dr. Norman L. Lee House	b	44.2197	-123.2038
+Dr. Ralph Lyman Bosworth House	b	44.5753	-123.2608
+Dr. William A. Cusick House	b	44.9253	-123.049
+Dr. and Mrs. Charles G. Robertson House and Garden	b	44.9261	-123.0494
+Edgar T. Pierce House	b	44.9252	-123.0472
+Edward W. St. Pierre House	b	44.9444	-123.0817
+Edwin and Anna Starr House	b	44.3689	-123.321
+Eleanor Sherman House	b	44.8493	-123.2265
+Elias Woodward House	b	44.5684	-123.2601
+Elmer Harlow House	b	44.0699	-123.1258
+Elsinore Theater	b	44.9389	-123.037
+Episcopal Church of the Good Samaritan	b	44.5644	-123.2663
+Eugene Hotel	b	44.0496	-123.0893
+Eugene Pioneer Cemetery	s	44.0417	-123.0764
+Farrar Building	b	44.9403	-123.039
+First Congregational Church	b	44.0454	-123.0854
+First Congregational Church	b	44.5645	-123.2665
+First Evangelical Church of Albany	b	44.6271	-123.1155
+First Methodist Episcopal Church of Salem	b	44.9389	-123.0352
+Fisher School Bridge	t	44.2922	-123.8411
+Flinn Block	b	44.6369	-123.107
+Foster-Simmons House	b	44.0457	-123.0864
+Frank L. and Ida H. Chambers House	b	44.0486	-123.1142
+Frederick S. Lamport House	b	44.917	-123.0409
+Gaiety Hollow	b	44.9327	-123.0399
+Gamma Phi Beta Sorority House	b	44.0486	-123.0817
+George A., Jr. Wells House	b	44.7797	-123.1525
+George Collins House	b	44.9385	-123.024
+George Earle Chamberlain House	b	44.6326	-123.1021
+George Hochstedler House	b	44.6338	-123.1018
+George Taylor House	b	44.5693	-123.262
+George W. Bethers House	b	44.5416	-123.3749
+Grants Pass Supervisor's Warehouse	b	44.8686	-123.3535
+Granville H. Baber House	b	44.6784	-123.023
+Graves-Fisher-Strong House	b	44.8495	-123.232
+Gus and Emma Stellmacher Farmstead	b	44.5245	-123.0944
+Hadley-Locke House	b	44.5717	-123.2645
+Hamilton Campbell House	b	44.7603	-123.0281
+Hannah and Eliza Gorman House	b	44.5701	-123.2589
+Harris Bridge	t	44.5797	-123.4603
+Harrisburg Odd Fellows Hall	b	44.2721	-123.1711
+Harrison Brunk House	b	44.9334	-123.1478
+Hayden Bridge	t	44.3832	-123.631
+Hayse Blacksmith Shop	b	44.0557	-123.1092
+Hector and Margaret Macpherson Barn	b	44.5115	-123.1934
+Helm-Hout House	b	44.5573	-123.2671
+Henry Fawk House	b	44.9252	-123.0473
+Howard A. Hall House	b	44.0464	-123.0626
+Independence National Bank	b	44.8509	-123.1847
+Independent School	b	44.4977	-123.3622
+Irish Bend Covered Bridge No. 14169	t	44.5684	-123.3025
+Isaac King House and Barn	b	44.6693	-123.4282
+J. A. Wheeler House	b	44.8514	-123.1885
+J. K. Gill Building	b	44.9401	-123.0396
+J. Leo Fairbanks House	b	44.5711	-123.2868
+J. R. Bryson House	b	44.5673	-123.2643
+Jack Taylor House	b	44.5578	-123.2668
+Jacob Conser House	b	44.7196	-123.0126
+James Mechlin Anderson House	b	44.7766	-123.0462
+James O. Wilson House	b	44.5621	-123.2645
+James S. and Jennie M. Cooper House	b	44.8494	-123.1872
+James W. Working Flats	b	44.053	-123.099
+Jason Lee House	b	44.9343	-123.0255
+Jefferson Methodist Church	b	44.7199	-123.0105
+Jerry Andrus House	b	44.6412	-123.0862
+Jesse H. Caton House	b	44.5698	-123.2595
+Jesse and Julia Harritt House	b	44.9669	-123.0581
+John Bexell House	b	44.5709	-123.2846
+John D. Boon House	b	44.9337	-123.0257
+John Fiechter House	b	44.4288	-123.3065
+John Ralston House	b	44.6329	-123.1028
+John W. Howell House	b	44.8497	-123.2343
+John and Douglas Minto Houses	b	44.9331	-123.0453
+Johnson Hall	b	44.0451	-123.0758
+Jones-Sherman House	b	44.9472	-123.0273
+Joseph and Priscilla Craven House	b	44.8487	-123.2262
+Julian Hotel	b	44.5638	-123.2596
+Kersey C. Eldridge House	b	44.851	-123.1932
+Lake Creek Bridge	t	44.1041	-123.6735
+Lane County Clerk's Building	b	44.0447	-123.1038
+Lane County Farmers' Union Cooperative Wholesalers' Association Building	b	44.0539	-123.0948
+Lee Mission Cemetery	s	44.9429	-123.0102
+Lew Williams Chevrolet Dealership	b	44.0441	-123.0623
+Lewis G. Kline Building	b	44.5633	-123.2604
+Lewis G. Kline House	b	44.5678	-123.2653
+Lewisburg Hall and Warehouse Company Building	b	44.6315	-123.2405
+Marion County Housing Committee Demonstration House	b	44.9281	-123.0447
+Marx, Schaefers House	b	44.0408	-123.0972
+Masonic Cemetery and Hope Abbey Mausoleum	s	44.0314	-123.0747
+Matthew C. Chambers Barn	b	44.6528	-123.0242
+McCracken Brothers Motor Freight Building	b	44.0558	-123.0983
+McDonald Theater Building	b	44.0485	-123.093
+McMorran and Washburne Department Store Building	b	44.0512	-123.0924
+Methodist Episcopal Church South	b	44.6359	-123.1023
+Methodist Mission Parsonage	b	44.9311	-123.026
+Mill Building, The Thomas Kay Woolen Mill	b	44.935	-123.0271
+Monroe State Bank Building	b	44.3141	-123.2973
+Monteith,Thomas and Walter,House	b	44.636	-123.1103
+Moses Parker House	b	44.6357	-123.0971
+Nelson and Margret Mathews House	b	44.1369	-123.0649
+North Fork of the Yachats Bridge	t	44.3097	-123.9696
+North Palestine Baptist Church	b	44.6728	-123.2151
+Old Beta Theta Pi Fraternity House	b	44.0468	-123.0867
+Old First National Bank Building	b	44.9397	-123.0392
+Old Garfield School	b	44.9434	-123.0309
+Old West Salem City Hall	b	44.9395	-123.0603
+Oregon Electric Railway Passenger Station	b	44.0545	-123.0922
+Oregon Power Company's Springfield Substation	b	44.0461	-123.0184
+Oregon Railway and Navigation Company Bridge	t	44.1124	-123.0468
+Oregon State Capitol	b	44.9396	-123.0309
+Oregon State Fair Stadium and Poultry Building Ensemble	b	44.9604	-123.0082
+Oregon State Forester's Office Building	b	44.931	-123.0075
+Pacific Cooperative Poultry Producers Egg-Taking Station	b	44.0532	-123.0947
+Pacific Spruce Saw Mill Tenant Houses	b	44.6251	-123.9383
+Palace Hotel	b	44.0547	-123.0931
+Parker School	b	44.7797	-123.2117
+Patterson, Stratton House	b	44.042	-123.0894
+Peter Rickard Farmstead	b	44.4479	-123.3554
+Petersen Apartments	b	44.046	-123.091
+Philomath College	b	44.5414	-123.3707
+Pi Beta Phi Sorority House	b	44.5717	-123.2846
+Pleasant Grove Presbyterian Church	b	44.9437	-123.0257
+Polk County Bank	b	44.8483	-123.2332
+Port-Manning House	b	44.881	-123.1311
+Porter-Brasfield House	b	44.4613	-123.1112
+Poultry Building and Incubator House	b	44.5616	-123.2682
+Psi Alpha Chapter, Chi Omega House	b	44.0436	-123.0819
+Quackenbush Hardware Store	b	44.0487	-123.0902
+R. P. Boise Building	b	44.941	-123.0415
+Reed Opera House and McCornack Block Addition	b	44.941	-123.0386
+Rice Apartments	b	44.0451	-123.098
+Richard S. Irwin Barn	b	44.3988	-123.3032
+Riley-Cutler House	b	44.7679	-123.4451
+Ritner Creek Bridge	t	44.7286	-123.4423
+Riverside Community Hall	b	44.5999	-123.1602
+Robert E. Campbell House	b	44.0538	-123.043
+S. A. Manning Building	b	44.9407	-123.0418
+Saint Patrick's Roman Catholic Church	b	44.8513	-123.1877
+Salem Southern Pacific Railroad Station	b	44.9324	-123.0283
+Samuel Adolph House	b	44.9327	-123.0101
+Schaefers Building	b	44.0485	-123.0924
+Shelton, McMurphey House and Grounds	b	44.0576	-123.0913
+Smeede Hotel	b	44.0515	-123.0923
+Smith, James Alexander, and Elmarion, Barn and Lame, Smith House	b	44.4049	-123.1196
+Smith-Ohmart House	b	44.9159	-123.0431
+Soap Creek School	b	44.66	-123.2797
+South First National Bank Block	b	44.9421	-123.0397
+Southern Pacific Passenger Depot	b	44.055	-123.0927
+Southern Pacific Railroad Passenger Station and Freight House	b	44.0445	-123.0167
+Springfield General Hospital	b	44.0516	-123.0143
+Springfield High School	b	44.0502	-123.0252
+Springfield Motors Buick Dealership	b	44.0472	-123.0166
+St. John's Episcopal Church	b	44.6207	-123.9356
+Starkey-McCully Block	b	44.9419	-123.0399
+State Library of Oregon	b	44.9399	-123.031
+Steven and Elizabeth Archibald Farmstead	b	44.5128	-123.0806
+Supreme Court and Library Building	b	44.9376	-123.0277
+T. A. Livesley House	b	44.9255	-123.0505
+The Big 'O'	o	44.0579	-123.0929
+Thompson, Roach Building	b	44.0452	-123.0844
+Triangle Lake Round Barn	b	44.1888	-123.563
+U. G. Shipley House and Garden	b	44.9241	-123.0469
+US Post Office	b	44.0539	-123.0938
+Union Street Railroad Bridge and Trestle	t	44.9471	-123.0421
+United Presbyterian Church and Rectory	b	44.6345	-123.1086
+United Presbyterian Church of Shedd	b	44.4604	-123.1099
+University of Oregon Library and Memorial Quadrangle	b	44.0433	-123.0776
+University of Oregon Museum of Art	b	44.0442	-123.0771
+Wallace and Glenn Potter House	b	44.0655	-123.1162
+Waller Hall, Willamette University	b	44.9372	-123.031
+Watson, Price Farmstead	b	44.6727	-123.4475
+Wayne Morse Farm	b	44.0232	-123.0996
+Whiteside Theatre	b	44.5637	-123.2622
+Wigle Cemtery	s	44.3046	-123.018
+Wildcat Creek Bridge	t	44.0036	-123.6538
+Wilder Apartments	b	44.0456	-123.0887
+Willakenzie Grange Hall	b	44.0819	-123.0631
+Willamette Community and Grange Hall	b	44.4551	-123.276
+Willamette Valley and Coast Railroad Depot, Corvallis	b	44.5615	-123.2675
+William Lincoln Wade House	b	44.9282	-123.0502
+Windsor W. Calkins House	b	44.0475	-123.0839
+Witten, T.M., and Emma, Drug Store, House	b	44.7174	-123.0121
+Women's Memorial Quadrangle Ensemble	b	44.0438	-123.0757
+Woodmen of the World Hall	b	44.051	-123.0971
+Woodrow Wilson Junior High School	b	44.0462	-123.1024

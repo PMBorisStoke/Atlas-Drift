@@ -1,0 +1,8 @@
+Comertown Historic District	d	48.8989	-104.2502
+Raymond Grain Elevators Historic District	d	48.8787	-104.578
+Aage and Kristine Larsen Homestead	b	48.6294	-104.1877
+Hale's Filling Station and Grocery	b	48.1429	-104.3576
+Outlook Depot	b	48.8857	-104.7775
+Rocky Valley Lutheran Church	b	48.8816	-104.3888
+Ruffatto School	b	48.128	-104.8861
+Thornwood School	b	48.6018	-104.7992

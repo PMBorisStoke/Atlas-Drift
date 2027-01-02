@@ -1,0 +1,7 @@
+Grindstone City Historic District	d	44.0554	-82.8965
+Huron City Historic District	d	44.0325	-82.8325
+Charles G. Learned House	b	44.0423	-82.9937
+Pointe Aux Barques Lighthouse	t	44.0236	-82.7556
+Port Austin Reef Light	t	44.082	-82.9823
+Smith, Culhane House	b	44.0431	-82.9947
+Winsor and Snover Bank Building	b	44.0445	-82.9938

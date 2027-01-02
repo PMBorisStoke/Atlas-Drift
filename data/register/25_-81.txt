@@ -1,0 +1,189 @@
+Casino, Vizcaya	B	25.7445	-80.2109
+Freedom Tower	B	25.7803	-80.1897
+Miami-Biltmore Hotel	B	25.7407	-80.278
+Mud Lake Canal	S	25.1743	-80.9383
+The Miami Circle at Brickell Point Site	S	25.7693	-80.1889
+Barry University Historic District	d	25.8611	-80.1967
+Bay Shore Historic District	d	25.8295	-80.1822
+Boca Chita Key Historic District	d	25.5243	-80.1747
+Charles Deering Estate	d	25.6262	-80.3071
+Collins Waterfront Architectural District	d	25.8098	-80.1204
+Coral Castle	d	25.5005	-80.4426
+Downtown Miami Historic District	d	25.7758	-80.1915
+Grove Park Historic District	d	25.7817	-80.2211
+Homestead Historic Downtown District	d	25.4729	-80.4776
+Jones Family Historic District	d	25.3903	-80.2428
+Lummus Park Historic District	d	25.7792	-80.2012
+MacFarlane Homestead Historic District	d	25.7283	-80.2586
+Nike Missile Site HM-69	d	25.3784	-80.6852
+Normandy Isles Historic District	d	25.858	-80.1298
+North Shore Historic District	d	25.8678	-80.1233
+Pan American Airways Historic District	d	25.8069	-80.2784
+Richmond Heights Pioneer Historic District	d	25.6307	-80.3739
+South River Drive Historic District	d	25.7726	-80.2015
+AFRICAN QUEEN	t	25.096	-80.4381
+Ace Theatre	b	25.7274	-80.2528
+Alfred I. DuPont Building	b	25.7743	-80.1905
+Arden "Doc" Thomas House	b	25.7042	-80.2843
+Atlantic Gas Station	b	25.7784	-80.2059
+Bacardi Complex	b	25.7974	-80.1894
+Baird House	b	25.9034	-80.256
+Barracks and Mess Building, US Coast Guard Air Station at Dinner Key	b	25.7323	-80.2349
+Beth Jacob Social Hall and Congregation	b	25.7726	-80.1341
+Brickell Mausoleum	b	25.7686	-80.1914
+Building at 10108 Northeast 1st Avenue	b	25.8679	-80.1957
+Building at 107 Northeast 96th Street	b	25.8638	-80.1953
+Building at 121 Northeast 100th Street	b	25.8671	-80.2012
+Building at 1291 Northeast 102nd Street	b	25.8689	-80.1792
+Building at 145 Northeast 95th Street	b	25.8626	-80.1943
+Building at 253 Northeast 99th Street	b	25.8663	-80.1923
+Building at 257 Northeast 91st Street	b	25.859	-80.1918
+Building at 262 Northeast 96th Street	b	25.8639	-80.1924
+Building at 273 Northeast 98th Street	b	25.8654	-80.1924
+Building at 276 Northeast 98th Street	b	25.8655	-80.192
+Building at 284 Northeast 96th Street	b	25.864	-80.192
+Building at 287 Northeast 96th Street	b	25.8641	-80.1916
+Building at 310 Northeast 99th Street	b	25.8665	-80.1912
+Building at 353 Northest 91st Street	b	25.859	-80.1904
+Building at 357 Northeast 92nd Street	b	25.8598	-80.1903
+Building at 361 Northeast 97th Street	b	25.8648	-80.1903
+Building at 384 Northeast 94th Street	b	25.8618	-80.1897
+Building at 389 Northeast 99th Street	b	25.8666	-80.1902
+Building at 431 Northeast 94th Street	b	25.8619	-80.1888
+Building at 477 Northeast 92nd Street	b	25.8598	-80.1879
+Building at 540 Northeast 96th Street	b	25.8639	-80.1864
+Building at 553 Northeast 101st Street	b	25.868	-80.1863
+Building at 561 Northeast 101st Street	b	25.868	-80.186
+Building at 577 Northeast 96th Street	b	25.8641	-80.186
+Cadillac Hotel	b	25.8138	-80.1226
+Cape Florida Lighthouse	t	25.6665	-80.1558
+Carl G. Adams House	b	25.8153	-80.2963
+Carysfort Lighthouse	t	25.2218	-80.2109
+Central Baptist Church	b	25.7755	-80.1917
+City National Bank Building	b	25.7752	-80.1914
+City of Miami Cemetery	s	25.7933	-80.1925
+Cla-Reina Hotel	b	25.7531	-80.2566
+Clune Building	b	25.8219	-80.281
+Coco Plum Woman's Club	b	25.7069	-80.28
+Coconut Grove Library	b	25.7268	-80.2404
+Coconut Grove Playhouse	b	25.7263	-80.2452
+Colony Theater	b	25.7913	-80.1326
+Congress Building	b	25.7756	-80.1899
+Coral Gables City Hall	b	25.749	-80.2634
+Coral Gables Congregational Church	b	25.7428	-80.2787
+Coral Gables Elementary School	b	25.7539	-80.2575
+Coral Gables House	b	25.7492	-80.2737
+Coral Gables Police and Fire Station	b	25.7504	-80.2606
+Coral Gables Woman's Club	b	25.7615	-80.2575
+Cravero House	b	25.9081	-80.2512
+Crouse House	b	25.9096	-80.2486
+D. A. Dorsey House	b	25.7829	-80.1986
+Dade County Courthouse	b	25.7746	-80.1951
+Douglas Entrance	b	25.764	-80.2556
+Dr. James M. Jackson Office	b	25.7613	-80.1902
+El Jardin	b	25.7207	-80.2478
+Entrance to Central Miami	t	25.7364	-80.2846
+Etheredge House	b	25.9079	-80.2524
+Fire Station No. 2	b	25.7885	-80.1945
+Fire Station No. 4	b	25.7645	-80.1931
+First Coconut Grove School	b	25.7225	-80.2484
+Fisher-Sapero House	b	25.8798	-80.1257
+Flori-Coral Apartments	b	25.7676	-80.2155
+Florida East Coast Railway Locomotive #153	t	25.6213	-80.4057
+Florida Pioneer Museum	b	25.4558	-80.4776
+Fontainebleau Hotel	b	25.8189	-80.1228
+Fowey Rocks Light	t	25.5918	-80.0964
+Fuchs Bakery	b	25.4691	-80.4781
+Fulford by the Sea Entrance	o	25.9345	-80.1544
+Gaylord House	b	25.8295	-80.1299
+Gesu Church	b	25.7758	-80.1918
+Giller Building	b	25.8134	-80.1354
+Glenn Curtiss House	b	25.8101	-80.2833
+Grand Concourse Apartments	b	25.8643	-80.1891
+Greater Bethel AME Church	b	25.782	-80.1988
+Griffiths House	b	25.8985	-80.2508
+HALF MOON (shipwreck)	s	25.7279	-80.1342
+Hahn Building	b	25.7758	-80.1921
+Haislip House	b	25.909	-80.249
+Halissee Hall	b	25.7886	-80.2146
+Hampton House Motel	b	25.8142	-80.2408
+Harry Hurt Building	b	25.9017	-80.251
+Helm Stores and Apartments	b	25.9055	-80.2478
+Helms House	b	25.9071	-80.2544
+Hervey Allen Study	b	25.6967	-80.2764
+Hialeah Park Race Track	s	25.8473	-80.2775
+Hialeah Seaboard Air Line Railway Station	b	25.8123	-80.2589
+Higgins Duplex	b	25.906	-80.2478
+Homestead Public School-Neva King Cooper School	b	25.475	-80.4799
+Homestead Town Hall	b	25.4695	-80.4773
+Huntington Building	b	25.7749	-80.1905
+Ingraham Building	b	25.7734	-80.19
+J. W. Warner House	b	25.7736	-80.2024
+John Pennekamp Coral Reef State Park and Reserve	s	25.2127	-80.2901
+Kentucky Home	b	25.7864	-80.1917
+King Trunk Factory and Showroom	b	25.8989	-80.2482
+Lily Lawrence Bow Library	b	25.4719	-80.4796
+Lincoln Memorial Park Cemetery	s	25.8173	-80.2451
+Lincoln Road Mall	s	25.7905	-80.1366
+Lindeman, Johnson House	b	25.4789	-80.4777
+Long House	b	25.9061	-80.2554
+Lua Curtiss House I	b	25.8174	-80.2878
+Lua Curtiss House II	b	25.8184	-80.2914
+Lyric Theater	b	25.7823	-80.1978
+Martina Apartments	b	25.7639	-80.1928
+Masjid al-Ansar	b	25.8237	-80.2079
+McMinn, Horne House	b	25.4821	-80.4773
+Meyer, Kiser Building	b	25.7753	-80.1911
+Miami Black Police Precinct and Courthouse	b	25.7843	-80.2028
+Miami City Hospital, Building No. 1	b	25.7919	-80.2122
+Miami Edison Senior High School	b	25.8316	-80.1997
+Miami Marine Stadium	t	25.7429	-80.1699
+Miami Senior High School	b	25.7713	-80.226
+Miami Women's Club	b	25.7921	-80.186
+Millard-McCarty House	b	25.8182	-80.295
+Monticello Hotel	b	25.8442	-80.1213
+Mount Zion Baptist Church	b	25.7728	-80.199
+Naval Air Station Richmond Headquarters Building	b	25.616	-80.3995
+North Beach Bandshell	t	25.8581	-80.1204
+Ocean Spray Hotel	b	25.8154	-80.1199
+Old Spanish Monastery	b	25.9296	-80.1546
+Old US Post Office and Courthouse	b	25.7756	-80.1922
+Olympia Theater and Office Building	b	25.774	-80.1905
+Opa-Locka Company Administration Building	b	25.9051	-80.2529
+Opa-Locka Railroad Station	b	25.9003	-80.2532
+Opa-locka Bank	b	25.9063	-80.8501
+Osceola Apartment Hotel	b	25.8192	-80.2853
+Palm Cottage	b	25.7708	-80.1923
+Pan American Seaplane Base and Terminal Building	b	25.729	-80.2349
+Plymouth Congregational Church	b	25.7223	-80.2381
+Ralph M. Munroe House	b	25.7248	-80.2421
+Ransom School "Pagoda"	b	25.7228	-80.2341
+Root Building	b	25.9045	-80.2535
+S & S Sandwich Shop	b	25.7929	-80.1907
+Sears, Roebuck and Company Department Store	b	25.7874	-80.1894
+Security Building	b	25.7756	-80.1918
+Seminole Cafe and Hotel	b	25.4709	-80.4765
+Shoreland Arcade	b	25.7749	-80.1913
+Silver Palm Schoolhouse	b	25.5512	-80.4451
+Southside School	b	25.7617	-80.1991
+St. John's Baptist Church	b	25.7874	-80.2001
+Sunshine State Arch	t	25.9264	-80.2212
+Taber Duplex	b	25.9061	-80.2476
+Thomas Faust House	b	25.4735	-80.4787
+Tinsman House	b	25.9097	-80.2497
+Tooker House	b	25.9067	-80.2531
+Trapp Homestead	b	25.734	-80.2379
+Trinity Episcopal Cathedral	b	25.7903	-80.1865
+US Coast Guard Air Station Hangar at Dinner Key	b	25.7313	-80.2341
+US Post Office and Courthouse	b	25.7776	-80.1924
+Vagabond Motel	b	25.8429	-80.1839
+Venetian Causeway	t	25.7896	-80.1889
+Venetian Pool	t	25.7464	-80.2739
+Villa Providence	b	25.9828	-80.1506
+Virginia Key Beach Park	s	25.7373	-80.155
+Vizcaya	s	25.7464	-80.211
+Walgreen Drug Store	b	25.775	-80.19
+Wheeler House	b	25.9071	-80.2502
+William Anderson General Merchandise Store	b	25.5505	-80.4457
+William Jennings Bryan House	b	25.7468	-80.2077
+Women's Club of Coconut Grove	b	25.7272	-80.2397

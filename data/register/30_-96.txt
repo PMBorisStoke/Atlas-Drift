@@ -1,0 +1,21 @@
+Sam Houston House	B	30.7153	-95.5531
+Anderson Historic District	d	30.4873	-95.9887
+Annie Laurie Evans Hall	b	30.0938	-95.9801
+Austin Hall	b	30.7174	-95.5503
+G.R. Woolfolk Social and Political Science Building	b	30.0951	-95.9787
+Hilliard Hall	b	30.0954	-95.9803
+John W. Thomason House	b	30.7228	-95.5485
+Josey Boy Scout Lodge and Keeper's Cabin	b	30.7092	-95.5518
+L.C. Anderson Hall	b	30.0941	-95.9803
+Montgomery County Hospital	b	30.3082	-95.4523
+Old Red Schoolhouse	b	30.9446	-95.3757
+Peter and Sophie Wunderlich Farm	b	30.0307	-95.5485
+Riverside Swinging Bridge	t	30.8575	-95.3963
+San Jacinto County Courthouse	b	30.5922	-95.1286
+San Jacinto County Jail	b	30.5767	-95.1267
+Shapira Hotel	b	30.9684	-95.9157
+State Highway 19 Bridge at Trinity River	t	30.8674	-95.3948
+State Highway 35 Bridge at the West Fork of the San Jacinto River	t	30.0267	-95.2581
+Veterninary Hospital	b	30.0935	-95.984
+W.R. Banks Library	b	30.0932	-95.9894
+Wunsche Bros. Saloon and Hotel	b	30.0792	-95.4176

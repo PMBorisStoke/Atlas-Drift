@@ -1,0 +1,33 @@
+CITY OF MILWAUKEE	T	44.6297	-86.2375
+Camp Tosebo	d	44.351	-86.2454
+Glen Haven Village Historic District	d	44.8967	-86.0371
+Manistee Central Business District	d	44.2491	-86.3248
+Orchard Beach State Park	d	44.2823	-86.3153
+Sandenburgh, Rogers Summer Resort Complex	d	44.3578	-86.2615
+Walther League Camp-Camp Arcadia	d	44.4962	-86.2405
+Watervale Historic District	d	44.5541	-86.2173
+Benzie County Courthouse	b	44.6276	-86.0962
+Big Sable Point Light Station	b	44.0576	-86.5144
+Empire School	b	44.8107	-86.059
+First Congregational Church	b	44.2447	-86.3235
+Frankfort Land Company House	b	44.6344	-86.238
+Frankfort North Breakwater Light	t	44.631	-86.2521
+Guardian Angels Church	b	44.2419	-86.3222
+Gwen Frostic Studio	b	44.6192	-86.1375
+John J. Makinen Bottle House	b	44.373	-86.0093
+Lake Michigan Beach House, Ludington State Park	b	44.0341	-86.508
+Manistee County Courthouse Fountain	o	44.3633	-86.2066
+Manistee Fire Station	b	44.2455	-86.3166
+Manistee Harbor, South Breakwater	t	44.2515	-86.35
+Manistee Iron Works Machine Shop	b	44.2505	-86.3166
+Manistee North Pier	t	44.2512	-86.345
+Mills Community House	b	44.619	-86.1014
+Navigation Structures at Frankfort Harbor	t	44.6306	-86.2479
+Our Saviour's Evangelical Lutheran Church	b	44.2436	-86.3208
+Point Betsie Light Station	b	44.6912	-86.2551
+Portage Point Inn Complex	b	44.3678	-86.2591
+Ramsdell Theatre	b	44.2455	-86.3231
+Simeon Babcock House	b	44.2445	-86.3258
+Sleeping Bear Inn	b	44.9042	-86.0273
+Sleeping Bear Point Life Saving Station	b	44.9085	-86.0336
+Udell Lookout Tower	t	44.2081	-86.0999

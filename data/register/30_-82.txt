@@ -1,0 +1,151 @@
+Norman Film Manufacturing Company	D	30.3343	-81.5935
+Avondale Historic District	d	30.304	-81.7043
+Downtown Jacksonville Historic District	d	30.3294	-81.655
+Durkee Gardens Historic District	d	30.3483	-81.6741
+Eastside Historic District	d	30.3362	-81.6424
+Edward Waters College Historic District	d	30.3448	-81.6847
+Fernandina Beach Historic District	d	30.6724	-81.4613
+Fernandina Beach Historic District	d	30.6714	-81.4619
+Fort Caroline National Memorial	d	30.3858	-81.4953
+Greyfield	d	30.7815	-81.4657
+High Point-Half Moon Bluff Historic District	d	30.9232	-81.4334
+Kingsland Commercial Historic District	d	30.7997	-81.6903
+Middleburg Historic District	d	30.0696	-81.8597
+Norman Film Studios	d	30.3345	-81.5936
+Old Ortega Historic District	d	30.2763	-81.7036
+River Road Historic District	d	30.1725	-81.6977
+Riverside Historic District	d	30.3133	-81.6933
+Springfield Historic District	d	30.3451	-81.6541
+St. Marys Historic District	d	30.7436	-81.5565
+Woodbine Historic District	d	30.9686	-81.7233
+310 West Church Street Apartments	b	30.3307	-81.6611
+Amelia Island Lighthouse	t	30.6734	-81.4424
+American Red Cross Volunteer Life Saving Corps Station	b	30.2888	-81.389
+Arthur Milam House	b	30.1739	-81.3594
+Atlantic Coast Line Railroad Locomotive No. 1504	t	30.3284	-81.6748
+Atlantic National Bank Annex	b	30.3281	-81.6597
+Bailey House	b	30.6695	-81.4602
+Bethel Baptist Institutional Church	b	30.3361	-81.6582
+Bishop Henry Y. Tookes Residence	b	30.3475	-81.6697
+Brewster Hospital	b	30.3313	-81.6687
+Camden County Courthouse	b	30.9683	-81.7208
+Carling Hotel	b	30.3285	-81.658
+Casa Marina Hotel	b	30.2948	-81.3905
+Centennial Hall, Edward Waters College	b	30.3451	-81.6844
+Church of the Immaculate Conception	b	30.3291	-81.655
+Clara White Mission, DU02071	b	30.3326	-81.6641
+Clark, Chalker House	b	30.0689	-81.8601
+Clifton Cemetery	s	30.322	-81.6092
+Cummer Gardens	s	30.3152	-81.6759
+Duck House	b	30.8475	-81.4306
+Duval County Armory	b	30.3324	-81.6517
+Dyal-Upchurch Building	b	30.326	-81.6572
+Edmin M. Stanton School	b	30.3324	-81.6631
+El Modelo Block	b	30.3275	-81.6645
+Elks Club Building	b	30.3283	-81.6587
+Epping Forest	b	30.2487	-81.6404
+Ervin's Rest	b	30.5751	-81.4442
+Evans Rendezvous	b	30.5744	-81.4469
+Evergreen Cemetery	s	30.3693	-81.6479
+Fairbanks House	b	30.6697	-81.4625
+Florida Baptist Building	b	30.3306	-81.66
+Florida Theater	b	30.3263	-81.6554
+Fort Clinch	b	30.7052	-81.4551
+Frosard W. Budington House	b	30.069	-81.8624
+George A. Chalker House	b	30.0678	-81.8602
+George Randolph, Jr. Frisbee House	b	30.0701	-81.861
+Groover, Stewart Drug Company Building	b	30.3261	-81.6355
+Haskell, Long House	b	30.0708	-81.858
+Henry C. Arpen House	b	30.1464	-81.6179
+Henry John Klutho House	b	30.3469	-81.6548
+Hippard House	b	30.5757	-81.447
+Holly Cottage	b	30.0662	-81.6908
+House at 3325 Via de la Reiva	b	30.2452	-81.6279
+House at 3335 Via de la Reina	b	30.2451	-81.6275
+House at 3500 Via de la Reina	b	30.2445	-81.6255
+House at 3609 Via de la Reina	b	30.2445	-81.6242
+House at 3685 Via de la Reina	b	30.2431	-81.6203
+House at 3703 Via de la Reina	b	30.2426	-81.6182
+House at 3764 Ponce de Leon Avenue	b	30.244	-81.6201
+House at 7144 Madrid Avenue	b	30.2483	-81.6313
+House at 7207 Ventura Avenue	b	30.2469	-81.6266
+House at 7217 Ventura Avenue	b	30.2464	-81.6266
+House at 7227 San Pedro	b	30.2449	-81.6324
+House at 7245 San Jose Boulevard	b	30.2461	-81.6299
+House at 7246 San Carlos	b	30.2453	-81.632
+House at 7246 St. Augustine Road	b	30.246	-81.626
+House at 7249 San Pedro	b	30.2448	-81.632
+House at 7288 San Jose Boulevard	b	30.2452	-81.6295
+House at 7306 St. Augustine Road	b	30.245	-81.6259
+House at 7317 San Jose Boulevard	b	30.2455	-81.6286
+House at 7330 Ventura Avenue	b	30.2452	-81.6276
+House at 7356 San Jose Boulevard	b	30.2447	-81.6283
+House at 7400 San Jose Boulevard	b	30.2442	-81.6287
+Hutchinson, Suddath Building	b	30.3256	-81.6539
+Jacksonville Jewish Center	b	30.3398	-81.6583
+Jacksonville Terminal Complex	b	30.3281	-81.6715
+John Denham Palmer House	b	30.6701	-81.4529
+John Houstoun McIntosh Sugarhouse	s	30.7932	-81.5785
+John S. Sammis House	b	30.3222	-81.6121
+Joseph Green House	b	30.1674	-81.7058
+Joseph H. Durkee Athletic Field	b	30.3484	-81.6748
+Kingsley Plantation	b	30.439	-81.4381
+Lane-Towers House	b	30.2915	-81.7044
+Lewis Mausoleum	b	30.3813	-81.6963
+Little Cumberland Island Lighthouse	t	30.976	-81.413
+Little Theatre	b	30.3033	-81.6527
+Lynch Building	b	30.3272	-81.6574
+Main Road	t	30.8491	-81.454
+Mandarin Store and Post Office	b	30.161	-81.6597
+Marabanong	b	30.3163	-81.6176
+Masonic Temple	b	30.3311	-81.6643
+Memorial Cemetery	s	30.3822	-81.696
+Merrick-Simmons House	b	30.6692	-81.4571
+Methodist Episcopal Church at Black Creek	b	30.0681	-81.8625
+Morocco Temple	b	30.3281	-81.6548
+Mount Olive Missionary Baptist Church	b	30.5785	-81.5188
+Mount Zion AME Church	b	30.3311	-81.6357
+Mt. Calvary Baptist Church	b	30.3247	-81.6759
+Napoleon Bonaparte Broward House	b	30.4027	-81.4325
+Nassau County Jail	b	30.6697	-81.4635
+Old Jacksonville Free Public Library	b	30.3276	-81.656
+Old St. Luke's Hospital	b	30.3262	-81.6468
+Orange Hall	b	30.7242	-81.5481
+Orange Park Elementary School	b	30.1725	-81.705
+Orange Park Negro Elementary School	b	30.1671	-81.704
+Original Town of Fernandina Historic Site	s	30.6896	-81.4547
+Palm Spring Cemetery	s	30.3651	-81.512
+Plaza Hotel	b	30.3261	-81.6366
+Red Bank Plantation	b	30.2841	-81.6524
+Ribault Inn Club	b	30.4274	-81.4231
+Riverside Baptist Church	b	30.3104	-81.6928
+San Jose Administration Building	b	30.244	-81.6262
+San Jose Country Club	b	30.242	-81.6244
+San Jose Estates Gatehouse	t	30.2549	-81.6422
+San Jose Hotel	b	30.2419	-81.6294
+Snyder Memorial Methodist Episcopal Church	b	30.3305	-81.6589
+South Jacksonville Grammar School	b	30.311	-81.6576
+St. Andrew's Episcopal Church	b	30.3258	-81.6435
+St. George Episcopal Church	b	30.4135	-81.4298
+St. James Building	b	30.3303	-81.6591
+St. John's Lighthouse	t	30.3935	-81.4261
+St. Johns Light	b	30.3861	-81.398
+St. Margaret's Episcopal Church and Cemetery	b	30.0674	-81.6965
+St. Matthews Methodist Episcopal Church	b	30.331	-81.6886
+Tabby House	b	30.6692	-81.4597
+The Garden Club of Jacksonville	b	30.3139	-81.6773
+Thomas V. Porter House	b	30.3314	-81.6608
+Timucuan Ecological and Historic Preserve	s	30.3707	-81.4864
+Title & Trust Company of Florida Building	b	30.3263	-81.6552
+Tolbert House	b	30.3455	-81.684
+Union Terminal Company Warehouse	b	30.3309	-81.6468
+Unitarian Universalist Church of Jacksonville	b	30.3282	-81.581
+Village Store	b	30.2723	-81.7047
+W.A. Knight Building	b	30.3284	-81.6594
+West 4th Street Church of God	b	30.3419	-81.6654
+William Clarke Estate	b	30.1665	-81.7164
+William Helffrich House	b	30.1757	-81.7057
+William Westcott House	b	30.1665	-81.7164
+Winterbourne	b	30.1658	-81.6954
+Yellow Bluff Fort	s	30.3997	-81.5559
+Young Men's Hebrew Association	b	30.3309	-81.6666

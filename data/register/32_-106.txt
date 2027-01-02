@@ -1,0 +1,21 @@
+La Luz Historic District	d	32.979	-105.9433
+Mayhill Administrative Site	d	32.9091	-105.4699
+Administration Building	b	32.9144	-105.9598
+Alamogordo Woman's Club	b	32.9035	-105.9567
+Auditorium and Recreation Building	b	32.9137	-105.959
+Bluewater Lookout Complex	t	32.7413	-105.4655
+Bridge A 249-Cloudcroft, New Mexico	t	32.9596	-105.7488
+CA Bar Ranch	b	32.8939	-105.2245
+Carrisa Lookout Complex	t	32.6762	-105.6196
+Central Receiving Building	b	32.9144	-105.9585
+Circle Cross Ranch Headquarters	b	32.6576	-105.7064
+D. H. Sutherland House	b	32.9807	-105.9436
+Infirmary Building	b	32.922	-105.9588
+Jackson House	b	32.899	-105.9404
+Juan Garcia House	b	32.9779	-105.9419
+La Luz Pottery Factory	b	32.9793	-105.9027
+Mexican Canyon Trestle	t	32.9636	-105.7474
+Queen Anne House	b	32.9787	-105.9467
+US Post Office, Alamogordo	b	32.9009	-105.9593
+Weed Lookout Tower	t	32.8065	-105.5598
+Wofford Lookout Complex	t	32.0946	-105.7038

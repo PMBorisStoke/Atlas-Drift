@@ -1,0 +1,18 @@
+Hargreaves Homestead Rural Historic District	d	40.5087	-102.2961
+Harms Farm	d	40.6464	-102.4806
+Millage Farm Rural Historic District	d	40.5554	-102.3062
+Oltjenbruns Farm	d	40.6632	-102.2098
+W. E. Heginbotham House	d	40.5807	-102.3031
+Boggs Lumber and Hardware Building	b	40.1133	-102.4889
+Cliff Theater	b	40.0773	-102.2218
+Evergreen Corner Rural Historic District	b	40.6492	-102.5075
+First National Bank of Haxtun	b	40.6416	-102.6287
+Gibello's Caves	s	40.958	-102.2628
+Lett Hotel	b	40.1241	-102.7254
+Phillips County Courthouse	b	40.584	-102.3015
+Powell and Blair Stone Ranch	b	40.8165	-102.9511
+Reimer, Smith Oil Station	b	40.5851	-102.3007
+Sedgwick County Courthouse	b	40.9883	-102.2648
+Shirley Hotel	b	40.6423	-102.6287
+Union Pacific Railroad Julesburg Depot	b	40.9856	-102.2637
+Venango Public School	b	40.7615	-102.04

@@ -1,0 +1,91 @@
+College Hill Historic District	d	46.7389	-117.1715
+Downtown Dayton Historic District	d	46.3208	-117.979
+Downtown Pomeroy Historic District	d	46.4744	-117.6004
+Gustave Heilsberg Farm	d	46.8065	-117.488
+Lewiston Historic District	d	46.4217	-117.029
+Lewiston Historic District	d	46.4222	-117.0299
+Moscow Downtown Historic District	d	46.7322	-117.0016
+Palouse Main Street Historic District	d	46.91	-117.0758
+South Side Historic District	d	46.3181	-117.9774
+Washington Street Historic District	d	46.3221	-117.9806
+A. H. Bishop House	b	46.3257	-117.9764
+Administration Building, University of Idaho	b	46.7257	-117.0109
+Agnes M. Tamblyn House	b	46.4027	-117.0104
+Albert W. Thompson Hall	b	46.7312	-117.1668
+Almon Asbury Lieuallen House	b	46.7335	-117.0045
+Andrew Nilsson House	b	46.3228	-117.9802
+Arthur Snow House	b	46.6929	-117.0109
+Breier Building	b	46.4169	-117.0187
+C. C. Van Arsdol House	b	46.4105	-117.0688
+Carnegie Library	b	46.4202	-117.0266
+Children's Home Finding and Aid Society of North Idaho	b	46.4017	-117.0063
+Clarkston Public Library	b	46.4106	-117.0452
+Clearwater River Camas Prairie Railroad Bridge	t	46.4257	-117.026
+Cloverland Garage	b	46.252	-117.2509
+Collins House and Granary	b	46.4739	-117.051
+Columbia County Courthouse	b	46.3211	-117.9788
+Cordova Theater	b	46.7324	-117.1827
+Davids' Building	b	46.7321	-117.0013
+Dayton Depot	b	46.3207	-117.9801
+Deesten Farmstead	s	46.6685	-117.0265
+Dexter House No. 1	b	46.3182	-117.9726
+Dexter House No. 2	b	46.3243	-117.9808
+Dr. Marcel Pietrzycki House	b	46.3209	-117.9763
+F Street Bridge	t	46.9099	-117.0696
+First Christian Church	b	46.4138	-117.0226
+Florence Ferguson House	b	46.887	-117.3641
+Frank Booth House	b	46.4027	-117.0091
+Frank Flintner House	b	46.3206	-117.9728
+Full Gospel Church	b	46.3413	-117.051
+Garfield County Courthouse	b	46.4749	-117.602
+Gaylord Thompson House	b	46.4027	-117.0054
+Grande Ronde River Bridge	t	46.0415	-117.2521
+Grover J. Israel House	b	46.3209	-117.9724
+Guernsey, Sturdevant Building	b	46.3199	-117.9802
+Henry C. Kettenbach House	b	46.4111	-117.0173
+Holy Trinity Episcopal Church	b	46.9139	-117.0779
+Hotel Moscow	b	46.7318	-117.0018
+Idaho Grocery Warehouse and Annex	b	46.4189	-117.0175
+Indian Timothy Memorial Bridge	t	46.4118	-117.2137
+Interior Grain Tramway	s	46.6617	-117.3781
+Interstate Telephone Co. - Pullman	b	46.7311	-117.1826
+J. A. Thronson House	b	46.3178	-117.9729
+JEAN (steamboat)	t	46.3699	-117.0579
+Jacob Weinhard House	b	46.3212	-117.9973
+James A. Perkins House	b	46.8874	-117.3676
+James Asposas House	b	46.4049	-117.0087
+John Brining House	b	46.3228	-117.9828
+Kappa Sigma Fraternity, Gamma Theta Chapter	b	46.7262	-117.0079
+Kenworthy Theatre	b	46.7309	-117.0013
+Lewis and Clark Trail-Travois Road	s	46.4644	-117.4742
+Lewiston City Hall	b	46.4223	-117.0298
+Lewiston Depot	b	46.4186	-117.0163
+Lewiston Methodist Church	b	46.4147	-117.0212
+Lewiston Vineyards Gates	t	46.4011	-117.0183
+Mancel Kelley House	b	46.31	-117.9623
+Manning-Rye Covered Bridge	t	46.9283	-117.4155
+McConnell-McGuire Building	b	46.7334	-117.0013
+Memorial Gymnasium	b	46.7264	-117.0137
+Mill House	b	46.3234	-117.9836
+Nave Apartments	b	46.414	-117.0218
+Northern Pacific Railway Depot - Pullman	b	46.7313	-117.1792
+Nu Art Theatre	b	46.7309	-117.0013
+Patrick J. and Lydia Hester House	b	46.4048	-117.0084
+Pullman High School	b	46.731	-117.1832
+Ridenbaugh Hall	b	46.7243	-117.0088
+Sigma Alpha Epsilon Fraternity House	b	46.7261	-117.0066
+Skattaboe Block	b	46.7314	-117.0018
+St. Boniface Church, Convent and Rectory	b	46.5401	-117.0917
+St. Stanislaus Catholic Church	b	46.4159	-117.0238
+Star Route and Palouse Street Brick Road	t	46.7327	-117.1854
+Stevens Hall	b	46.7316	-117.1662
+T. A. Leonard Barn	b	46.7044	-117.124
+U.S. Post Office, Pullman	b	46.7287	-117.1804
+US Post Office, Clarkston Main	b	46.411	-117.0452
+US Post Office, Colfax Main	b	46.8781	-117.3645
+United Presbyterian Church	b	46.7316	-117.1766
+University of Idaho Gymnasium and Armory	b	46.7263	-117.0121
+W. R. and Louisa E. Wyatt House	b	46.4017	-117.0098
+Whitman County Library	b	46.8807	-117.365
+William Swain House	b	46.7306	-117.1846
+William and Elizabeth McLaren House	b	46.4048	-117.0091

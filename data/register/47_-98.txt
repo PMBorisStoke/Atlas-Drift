@@ -1,0 +1,93 @@
+Baukol Historic District	d	47.5618	-97.0247
+Downtown Grand Forks Historic District	d	47.9265	-97.0328
+Grand Forks Near Southside Historic District	d	47.9205	-97.0264
+Grand Forks Riverside Neighborhood Historic District	d	47.9376	-97.0422
+Grandins' Mayville Farm District	d	47.5037	-97.3336
+Lucken Farm	d	47.5257	-97.3696
+Mayville Historic District	d	47.5041	-97.3229
+University of North Dakota Historic District	d	47.924	-97.0712
+Administration Building for the City of Grand Forks at the Grand Forks Airport	b	47.9277	-97.0904
+Amos and Lillie Plummer House	b	47.4032	-97.0664
+Andres O. Ness House	b	47.6373	-97.4627
+Avalon Theater	b	47.9052	-97.624
+B'nai Israel Synagogue and Montefiore Cemetery	b	47.9324	-97.0689
+Baldwin's Arcade	b	47.3225	-97.7212
+Beaver Creek Bridge	t	47.5876	-97.5581
+Ben Franklin Elementary School	b	47.9129	-97.0561
+Blome, R. S., Granitoid Pavement in Grand Forks	t	47.9243	-97.0333
+Blome, R. S., Granitoid Pavement in Grand Forks	t	47.9238	-97.0305
+Building at 201 S. 3rd St.	b	47.9235	-97.0272
+Building at 312 Kittson Ave.	b	47.9241	-97.0294
+Carl Ben Eielson House	b	47.6378	-97.4559
+Carlott Funseth Round Barn	b	47.7795	-97.5993
+Chester Fritz Auditorium	b	47.9216	-97.0786
+Col. William H. Robinson House	b	47.503	-97.3225
+Dakota Block	b	47.9239	-97.0302
+Delchar Theater	b	47.5003	-97.3271
+Dinnie Apartments	b	47.9185	-97.0262
+Dr. Henry Wheeler House	b	47.9201	-97.0262
+Edgar Building	b	47.924	-97.0297
+Ellingson Farm District	b	47.4611	-97.1254
+Finks and Gokey Block	b	47.9241	-97.0322
+First National Bank	b	47.5003	-97.3267
+First National Bank	b	47.9247	-97.0315
+First State Bank of Buxton	b	47.6027	-97.0978
+George B. Clifford House	b	47.9183	-97.027
+Goose River Bank	b	47.5001	-97.325
+Grand Forks City Hall	b	47.9257	-97.0345
+Grand Forks County Courthouse	b	47.9228	-97.0299
+Grand Forks County Fairgrounds WPA Structures	b	47.9359	-97.0617
+Grand Forks Herald	b	47.9257	-97.0331
+Grand Forks Mercantile Building 1898	b	47.9284	-97.0326
+Grand Forks Mercantile Co.	b	47.9267	-97.0327
+Grand Forks Near Southside Historic District	b	47.9112	-97.0296
+Grand Forks Woolen Mills	b	47.9273	-97.0343
+Great Northern Freight Warehouse and Depot	b	47.9208	-97.0378
+Great Northern Railway Depot	b	47.5	-97.3242
+Grinager Mercantile Building	b	47.5002	-97.3255
+Hamm Brewing Company Beer Depot	b	47.9301	-97.0246
+Hariman Sanatorium	b	47.9224	-97.0555
+Harriet and Thomas Beare House	b	47.9177	-97.027
+Hook and Ladder No. 1 and Hose Co. No. 2	b	47.9225	-97.0275
+Iddings Block	b	47.9255	-97.0314
+J. Nelson Kelly House	b	47.9195	-97.0248
+Joseph Bell DeRemer House	b	47.9158	-97.0286
+Larimore City Hall	b	47.9063	-97.6331
+Lewis and Clark Elementary School	b	47.9091	-97.0416
+Lura Building	b	47.4999	-97.3266
+Martin V. Linwell House	b	47.7323	-97.5684
+Masonic Temple	b	47.9218	-97.0288
+Mayville Public Library	b	47.501	-97.3262
+Metropolitan Opera House	b	47.9238	-97.0285
+North Dakota Mill and Elevator	b	47.9391	-97.0562
+Northern Pacific Depot and Freight House	b	47.9271	-97.0332
+Norway Bridge	t	47.4571	-97.1989
+Odd Fellows Block	b	47.9239	-97.03
+Oxford House	b	47.922	-97.0742
+Roller Office Supply	b	47.9254	-97.0311
+Skarsbo Apartments	b	47.9246	-97.0358
+Sorlie Memorial Bridge	t	47.9269	-97.0282
+South Junior High School	b	47.9092	-97.0324
+Speed Printing	b	47.923	-97.0268
+St. John's Block Commercial Exchange	b	47.9256	-97.0306
+St. Michael's Church	b	47.9268	-97.0395
+St. Michael's Hospital and Nurses' Residence	b	47.9324	-97.0398
+St. Michael's Parochial School	b	47.9271	-97.0392
+Steele County Courthouse	b	47.5145	-97.8383
+Stomner House	b	47.5018	-97.3231
+Stratford Building	b	47.9247	-97.0309
+Telephone Co. Building	b	47.9252	-97.0323
+The Kegs Drive-In	b	47.93	-97.0442
+Thomas D. Campbell House	b	47.8965	-97.0276
+Traill County Courthouse	b	47.4036	-97.0637
+U.S. Post Office and Courthouse	b	47.9255	-97.0328
+Union Block	b	47.4997	-97.327
+United Lutheran Church	b	47.9186	-97.0306
+Valley Junior High School	b	47.9246	-97.0552
+Viking Bridge	t	47.5173	-97.3894
+Viking Elementary School	b	47.898	-97.0382
+WPA Stone Structures in Memorial Park and Calvary Cemetery	o	47.9323	-97.0656
+Washington School	b	47.9264	-97.0389
+Wells, Denbrook Architects Office Building	b	47.9023	-97.0341
+Wilder Elementary School	b	47.9328	-97.0433
+Wright Block	b	47.9243	-97.0321

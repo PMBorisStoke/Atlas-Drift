@@ -1,0 +1,51 @@
+Belleville Historic District	d	38.5128	-89.9801
+Blair Historic District	d	38.5146	-89.9869
+Centralia Commercial Historic District	d	38.5296	-89.1343
+LeClaire Historic District	d	38.8027	-89.9499
+Lebanon Historic District	d	38.6035	-89.8142
+Red Bud Historic District	d	38.2116	-89.9936
+Scott Field Historic District	d	38.5411	-89.8635
+Sparta Historic District	d	38.1199	-89.7041
+St. Louis Street Historic District	d	38.8109	-89.9704
+Town of West Belleville Historic District	d	38.5158	-89.9953
+Benjamin Stephenson House	b	38.8071	-89.9527
+Berger, Kiel House	b	38.5	-89.808
+Berlemann House	b	38.8107	-89.9559
+Brooks Catsup Bottle Water Tower	t	38.6787	-89.9859
+Charter Oak Schoolhouse	b	38.0891	-89.7939
+Collinsville City Hall and Fire Station	b	38.6712	-89.9864
+Collinsville Masonic Temple Lodge #712 A.F. & A.M.	b	38.6724	-89.9892
+Collinsville Township High School	b	38.6828	-89.978
+Daniel Dove Collins House	b	38.6704	-89.9933
+Edwardsville Chapter House	b	38.814	-89.9617
+First Presbyterian Church	b	38.9621	-89.0937
+Frank Schlosser Complex	b	38.4347	-89.5517
+General Dean Suspension Bridge	t	38.6112	-89.3573
+George, Jr. Draser House	b	38.4902	-89.7999
+Glen Carbon Grade School	b	38.7488	-89.9787
+Glen Carbon Village Hall and Firehouse	b	38.7488	-89.9797
+Greenville Public Library	b	38.8918	-89.4159
+Gustave Koerner House	b	38.5134	-89.9779
+Hotel Belleville	b	38.513	-89.9839
+James C. Twiss House	b	38.6112	-89.6059
+John Carney House	b	38.7291	-89.878
+John Weir House	b	38.8166	-89.9619
+Little Brick House	b	38.9609	-89.099
+Louisville and Nashville Depot	b	38.3485	-89.3814
+Marine Chapter House	b	38.7799	-89.776
+Marissa Academy	b	38.2408	-89.7545
+Mermaid House Hotel	b	38.6037	-89.8066
+Miners Institute Building	b	38.6693	-89.9875
+Narodni Sin	b	38.8138	-89.9537
+Old Main, Almira College	b	38.894	-89.4053
+Original Springs Hotel and Bathhouse	b	38.4341	-89.5483
+Paradise Missionary Baptist Church	b	38.0831	-89.1816
+Perry County Jail	b	38.0806	-89.3834
+Rutter Store	b	38.3638	-89.7134
+Sentinel Building	b	38.5276	-89.1329
+Sesser Opera House	b	38.0919	-89.0507
+State Bank Building	b	38.67	-89.9866
+Tiedemann House	b	38.5936	-89.9131
+Turkey Hill Grange Hall	b	38.4779	-89.9396
+Vandalia Statehouse	b	38.9702	-89.1078
+William W. Jarvis House	b	38.7269	-89.8766

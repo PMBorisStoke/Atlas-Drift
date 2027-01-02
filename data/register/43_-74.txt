@@ -1,0 +1,285 @@
+Canfield Casino and Congress Park	D	43.0782	-73.785
+Casino-Congress Park-Circular Street Historic District	D	43.0776	-73.7849
+Fort Ticonderoga, North Demi-lune	T	43.8385	-73.4029
+Grant Cottage	B	43.2004	-73.7437
+Lemuel Haynes House	B	43.371	-73.2831
+Mount Independence	S	43.8277	-73.3832
+Owl's Nest	B	43.4442	-73.6546
+Petrified Sea Gardens	D	43.0831	-73.8441
+Saratoga Spa State Park District	D	43.0562	-73.7998
+Yaddo	D	43.0687	-73.7622
+Amherst Avenue Historic District	d	43.8441	-73.4255
+Benson Village	d	43.7101	-73.3103
+Brandon State School	d	43.8119	-73.1083
+Brandon Village Historic District	d	43.7987	-73.0896
+Broadway Historic District	d	43.0892	-73.782
+Broadway Historic District	d	43.0913	-73.7865
+Cambridge Historic District	d	43.0267	-73.3801
+Castleton Village Historic District	d	43.6112	-73.1775
+Champlain Canal	d	43.2476	-73.5258
+Chestertown Historic District	d	43.652	-73.8012
+Colonel Ephraim and Sarah Doolittle Farm	d	43.9393	-73.3026
+Crown Point Green Historic District	d	43.9522	-73.4333
+Dorset Village Historic District	d	43.2579	-73.1043
+Dorset Village Historic District	d	43.2523	-73.1089
+East Arlington Village Historic District	d	43.063	-73.1436
+East Poultney Historic District	d	43.5255	-73.2063
+East Side Historic District	d	43.0815	-73.7775
+Equinox House Historic District	d	43.1624	-73.0733
+Fair Haven Green Historic District	d	43.5935	-73.2651
+Fenn Farm	d	43.98	-73.1041
+Franklin Square Historic District	d	43.0832	-73.7896
+Fredella Avenue Historic District	d	43.309	-73.6392
+Hamlet of Warrensburgh Historic District	d	43.4941	-73.7816
+Hosford, Sherman Farm	d	43.5693	-73.222
+Hudson Falls Historic District	d	43.3027	-73.5859
+Ironville Historic District	d	43.9219	-73.5339
+John Hamilton Farmstead	d	43.9893	-73.2749
+Kent Neighborhood Historic District	d	43.2403	-73.0997
+Lake George Avenue Historic District	d	43.8458	-73.428
+Lake George Battlefield Park Historic District	d	43.417	-73.7048
+Main Street Historic District	d	43.5565	-73.4019
+Manchester Village Historic District	d	43.1617	-73.0715
+Marble Street Historic District	d	43.5981	-73.0438
+Middletown Springs Historic District	d	43.4852	-73.1185
+Miller, William, Chapel and Ascension Rock	d	43.5951	-73.3121
+Mountain View Stock Farm	d	43.7088	-73.2963
+Salem Historic District	d	43.1725	-73.3258
+Salisbury Fish Hatchery	d	43.925	-73.0972
+Shard Villa	d	43.9394	-73.1531
+Simeon Smith Mansion	d	43.6338	-73.3036
+Three Squares Historic District	d	43.3098	-73.633
+Tinmouth Historic District	d	43.449	-73.0515
+Union Avenue Historic District	d	43.0733	-73.766
+Village of Greenwich Historic District	d	43.0927	-73.5003
+Warrensburg Mills Historic District	d	43.4898	-73.7739
+West Side Historic District	d	43.0875	-73.7849
+Wiawaka Holiday House	d	43.4246	-73.6925
+William Miller Farm Historic District	d	43.5953	-73.3118
+Witherell Farm	d	43.8848	-73.3398
+18th Separate Company Armory	b	43.3101	-73.6235
+369th Regiment Armory	b	43.5192	-73.8884
+A. S. Rugge House	b	43.3123	-73.6392
+Addison B. Colvin House	b	43.3147	-73.6397
+Alexander McNish House	b	43.1677	-73.346
+Amos Lawrence House	b	43.1653	-73.0525
+Argent Apartments	b	43.3111	-73.6392
+Arlington Green Covered Bridge	t	43.1045	-73.2201
+Asa Stower House	b	43.348	-73.6199
+Asahel Kidder House	b	43.5741	-73.2635
+Ballston Spa National Bank	b	43.0022	-73.8519
+Bemis Eye Sanitarium Complex	b	43.3121	-73.6498
+Black Watch Library	b	43.8484	-73.4256
+Braintree School	b	43.3689	-73.2351
+Bridge 4	t	43.513	-73.2334
+Brookside	b	43.0021	-73.8556
+Brown's Tavern	b	43.3447	-73.4093
+Bullard Block	b	43.101	-73.5808
+Burton Hall	b	43.0109	-73.5507
+Caldwell Presbyterian Church	b	43.4248	-73.7153
+Castleton Medical College Building	b	43.6102	-73.1781
+Cedar Swamp Covered Bridge	t	43.9184	-73.174
+Central School	b	43.8446	-73.4232
+Chipman's Point	b	43.7998	-73.3751
+Clarendon House	b	43.5489	-73.0212
+Clark House	b	43.8485	-73.4417
+Clayton H. Delano House	b	43.8472	-73.4265
+Clementwood	b	43.6001	-73.0069
+Col. Sidney Berry House	b	43.2135	-73.585
+Colburn Bridge	t	43.707	-73.0209
+Community Building	b	43.8484	-73.438
+Cooley Covered Bridge	t	43.6902	-73.0287
+Cornwall General Store	b	43.963	-73.2091
+Cornwall Town Hall	b	43.9615	-73.214
+Crandall Marine Railway	t	43.8094	-73.448
+Cunningham House	b	43.3105	-73.6332
+David Rayfiel House	b	43.3012	-73.9429
+Dayton, Williams House	b	43.4339	-73.284
+DeRidder Homestead	b	43.0993	-73.5673
+Dean Covered Bridge	t	43.7788	-73.0971
+Delaware and Hudson Passenger Station	b	43.4219	-73.7094
+Depot Covered Bridge	t	43.7094	-73.0428
+District Six Schoolhouse	b	43.931	-73.2967
+Dr. Charles A. Foster House	b	43.3105	-73.6221
+Dr. James Ferguson Office	b	43.3104	-73.6263
+Dresden District School No. 2	b	43.6486	-73.4788
+Dutch Reformed Church of Gansevoort	b	43.1989	-73.6513
+Eagleville Covered Bridge	t	43.0833	-73.3136
+East Shoreham Covered Railroad Bridge	t	43.8592	-73.2555
+Easton Friends North Meetinghouse	b	43.057	-73.5341
+Elisha Straight House	b	43.3648	-73.3933
+Enoch Rosekrans House	b	43.3098	-73.6292
+Ephraim B. Potter House	b	43.3115	-73.6512
+Equinox House	b	43.1622	-73.0733
+F. W. Wait House	b	43.3166	-73.6307
+FORWARD shipwreck site (motor launch)	s	43.4604	-73.6707
+Farmer's National Bank and W.H. Hughes Slate Company Office	b	43.4078	-73.2606
+Ferris House	b	43.8405	-73.4225
+First Congregational Church	b	43.8042	-73.3003
+First Congregational Church of Cornwall Parsonage	b	43.9607	-73.2102
+First Presbyterian Church	b	43.3123	-73.6386
+Fitch House & Asa Fitch Martin Jr. Laboratory	b	43.1514	-73.3802
+Forestdale Iron Furnace	s	43.832	-73.0479
+Fort Edward D&H Train Station	b	43.2699	-73.5804
+Fort Miller Reformed Church Complex	b	43.1638	-73.5816
+Fort Vengeance Monument Site	s	43.7476	-73.0475
+Frazier Bridge	t	43.8503	-73.4219
+Gansevoort Mansion	b	43.1968	-73.6532
+Gates Homestead	b	43.5398	-73.6672
+George H. Parks House	b	43.314	-73.6398
+George West House	b	43.0666	-73.9268
+Gideon Putnam Burying Ground	s	43.0784	-73.7911
+Gilligan and Stevens Block	b	43.849	-73.4245
+Glens Falls Cemetery	s	43.3217	-73.6531
+Glens Falls Feeder Canal	t	43.3021	-73.615
+Glens Falls High School	b	43.3139	-73.6509
+Glens Falls Home for Aged Women	b	43.3143	-73.6204
+Gorham Covered Bridge	t	43.68	-73.0377
+Greenwich District School No. 11	b	43.1006	-73.4497
+H. G. Burleigh House	b	43.8459	-73.4236
+Hadley Mountain Fire Observation Station	t	43.374	-73.9504
+Hadley Parabolic Bridge	s	43.3139	-73.845
+Hague Baptist Church	b	43.7466	-73.5006
+Hammond Covered Bridge	t	43.7206	-73.0535
+Hancock House	b	43.8483	-73.4344
+Hand's Cove	b	43.8677	-73.3629
+Hartford Baptist Church and Cemetery	b	43.3648	-73.3925
+Hebron District School No. 16	b	43.2644	-73.286
+Hebron Valley Grange No. 1103	b	43.2306	-73.3757
+Heintzelman Library	b	43.6769	-73.7495
+Helen Wing House	b	43.3105	-73.6378
+Hildene	b	43.1412	-73.0763
+Hiram Charles Todd House	b	43.0825	-73.7894
+Hiram Congdon House	b	43.6994	-73.4306
+Hiram Krum House	b	43.31	-73.6246
+Home Farm	b	43.5422	-73.3282
+Hoopes House	b	43.3103	-73.6348
+House at 215 School Street	b	43.8926	-73.3148
+House at 216 Warren Street	b	43.3105	-73.6173
+Hyde House	b	43.3104	-73.6341
+Hyde's Hotel	b	43.7855	-73.2048
+Hydeville School	b	43.6053	-73.2297
+International Paper Administration Building and Time Office	b	43.2476	-73.8178
+James L. Dix House	b	43.3175	-73.6307
+Jenks Tavern	b	43.2724	-73.1259
+John E. Parry House	b	43.3106	-73.6356
+Jones Ordway House	b	43.3106	-73.6241
+Joseph J. Fredella House and Garage	b	43.3067	-73.643
+Joubert and White Building	b	43.3094	-73.6278
+Judge Joseph Potter House	b	43.5559	-73.399
+Justsuitsus	b	43.6427	-73.2053
+Kazon Building	b	43.5983	-73.0482
+L.C. Simonds Adirondack Cabin	b	43.6175	-73.4239
+Larrabee's Point Complex	b	43.8558	-73.3763
+Leicester Meeting House	b	43.8663	-73.1085
+Liberty Monument	o	43.8482	-73.4348
+MOHICAN II (steamboat)	t	43.4231	-73.7092
+Manley, Lefevre House	b	43.2273	-73.0864
+Marble Bridge	t	43.6611	-73.0335
+Marcella Sembrich Opera Museum	b	43.548	-73.661
+Marshall House	b	43.1112	-73.58
+Martin L. C. Wilmarth House	b	43.3183	-73.6568
+Maxwell Farm	b	43.1082	-73.3962
+Merrill MaGee House	b	43.4963	-73.7762
+Methodist Episcopal Church	b	43.4276	-73.9294
+Methodist Episcopal Church (Masonic Temple)	b	43.5176	-73.2355
+Middlebury Gorge Concrete Arch Bridge	t	43.9701	-73.0858
+Mixter Blacksmith Shop	b	43.4908	-73.7664
+Mohican Point	b	43.5509	-73.6564
+Moss Street Cemetery	s	43.3226	-73.5731
+Mountainside Free Library	b	43.4449	-73.656
+NYS Armory	b	43.8452	-73.4244
+Nathan Allen House	b	43.3625	-73.1849
+North Creek Railroad Station Complex	b	43.7029	-73.9894
+Old Fort House	b	43.2612	-73.5805
+Old Saratoga Reformed Church	b	43.0984	-73.5843
+Old Stone Blacksmith Shop	b	43.9774	-73.2053
+Old Warren County Courthouse Complex	b	43.4257	-73.7116
+Paris and Anna Fletcher House	b	43.9854	-73.313
+Parks, Bentley House	b	43.3	-73.6237
+Pawlet Town Hall	b	43.3458	-73.1793
+Peyser and Morrison Shirt Company Building	b	43.3102	-73.63
+Pittsford Village Farm House	b	43.7078	-73.0286
+Poultney Central School	b	43.5179	-73.2345
+Pure Oil Gas Station	b	43.0793	-73.7821
+Queensbury Quaker Burying Ground	s	43.3319	-73.6534
+Revolutionary War Cemetery	s	43.1672	-73.3292
+Rexleigh Covered Bridge	t	43.1365	-73.3551
+Ripton Community House	b	43.9751	-73.0368
+Riverside Train Station	b	43.6611	-73.8989
+Royal C. Peabody Estate	b	43.451	-73.694
+Russell M. Little House	b	43.3108	-73.6284
+Sagamore Hotel Complex	b	43.5787	-73.6588
+Salisbury Congregational Church	b	43.8971	-73.1022
+Salisbury Town Hall	b	43.8963	-73.1017
+Salisbury Village Blacksmith Shop	b	43.8965	-73.1012
+Samson Fried Estate	b	43.8761	-73.715
+Sanderson Covered Bridge	t	43.7896	-73.112
+Sanford House	b	43.3519	-73.6203
+Saratoga Gas, Electric Light and Power Company Complex	b	43.0903	-73.7751
+School House and Town Hall	b	43.8663	-73.1086
+Sheldon Store	b	43.2585	-73.2244
+Sherman House	b	43.3123	-73.6506
+Shoreham Congregational Church	b	43.893	-73.3039
+Shushan Covered Bridge	t	43.0911	-73.3454
+Silas B. Moore Gristmill	b	43.8481	-73.4275
+Silver Bay Association Complex	b	43.6951	-73.5049
+Simeon Smith House	b	43.6365	-73.2994
+Smith Flats	b	43.3126	-73.6466
+Society of Friends Hall	b	43.3162	-73.6315
+South Granville Congregational Church and Parsonage	b	43.3722	-73.287
+St. James Episcopal Church	b	43.2672	-73.5846
+St. James Episcopal Church	b	43.4273	-73.7136
+St. Mary's Academy	b	43.3099	-73.6299
+St. Stanislaus Kostka School and Convent House	b	43.5983	-73.0518
+St. Stephen's Episcopal Church	b	43.0968	-73.5834
+Stagecoach Inn	b	43.8659	-73.1071
+Stephen L. Goodman House	b	43.3075	-73.6333
+Stephen T. Birdsall House	b	43.3174	-73.6313
+Stoops Hotel	b	43.1134	-73.423
+Sudbury Congregational Church	b	43.7995	-73.2038
+Sudbury School No. 3	b	43.7964	-73.2058
+Susan B. Anthony Childhood House	b	43.1105	-73.4227
+Talichito	b	43.8375	-73.742
+The Drinkhall	b	43.0851	-73.7955
+The Fourth Church of Christ, Scientist	b	43.5571	-73.891
+The Old Stone House Library	b	43.4142	-73.4874
+The PAD Factory	b	43.8481	-73.4271
+The Queensbury Hotel	b	43.3122	-73.6442
+Thomas Burnham House	b	43.3181	-73.643
+Thomas H. Palmer House	b	43.7006	-73.0095
+Thomas McLean House	b	43.1132	-73.4217
+Thomas Stilwell House	b	43.3116	-73.6407
+Thomson District No. 10 School	b	43.1221	-73.5769
+Ticonderoga High School	b	43.8421	-73.4275
+Ticonderoga National Bank	b	43.8475	-73.4233
+Ticonderoga Pulp and Paper Company Office	b	43.8487	-73.4211
+Town, Hollister Farm	b	43.4424	-73.3474
+US Post Office, Ballston Spa	b	43.0023	-73.8491
+US Post Office, Granville	b	43.4344	-73.2591
+US Post Office, Hudson Falls	b	43.2998	-73.5853
+US Post Office, Lake George	b	43.4238	-73.7132
+US Post Office, Saratoga Springs	b	43.0835	-73.7851
+US Post Office, Whitehall	b	43.5535	-73.404
+US Post Office-Ticonderoga	b	43.8476	-73.4235
+Union Mill Complex	b	43.0093	-73.8505
+United Methodist Church	b	43.0879	-73.7828
+Verbeck House	b	43.0003	-73.8493
+Victory Mills	b	43.0918	-73.5922
+W.T. Cowles House	b	43.3176	-73.6443
+Wait Block	b	43.1768	-73.0562
+Watkins House/Roman Catholic Rectory	b	43.074	-73.1538
+Waybury Inn	b	43.9719	-73.0927
+Wells Village School	b	43.4181	-73.2065
+West Haven Baptist Church	b	43.6505	-73.3475
+West Rutland Town Hall	b	43.595	-73.0485
+Whitehall Armory	b	43.5497	-73.3963
+Whitehall Fire Station	b	43.5543	-73.4026
+Wilcox-Cutts House	b	43.7862	-73.3058
+William McEchron House	b	43.3109	-73.631
+Wilson House	b	43.2395	-73.0087
+Wing-Northup House	b	43.271	-73.587
+Woodward Hall	b	43.3685	-73.7927
+Yester House	b	43.178	-73.0781
+Zera Hard House	b	43.1303	-73.0817
+Zopher Delong House	b	43.3112	-73.6362

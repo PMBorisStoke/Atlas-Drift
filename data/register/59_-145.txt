@@ -1,0 +1,2 @@
+Bering Expedition Landing Site	S	59.8939	-144.4876
+Cape St. Elias Lighthouse	t	59.8069	-144.6132

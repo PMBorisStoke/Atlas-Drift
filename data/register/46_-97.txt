@@ -1,0 +1,85 @@
+Frederick A. and Sophia Bagg Bonanza Farm	D	46.2532	-96.866
+Buffalo River State Park WPA/Rustic Style Historic Resources	d	46.8646	-96.4691
+Downtown Fargo District	d	46.8787	-96.791
+Fargo Oak Grove Residential Historic District	d	46.8839	-96.7748
+Fargo South Residential District	d	46.8633	-96.7925
+Fergus Falls State Hospital	d	46.3011	-96.0825
+M.E. Beebe Historic District	d	46.8797	-96.7917
+North Dakota State University District	d	46.893	-96.8004
+North Side Fargo Builder's Residential Historic District	d	46.8934	-96.7828
+North Side Fargo High Style Residential Historic District	d	46.8895	-96.7867
+Adams, Fairview Bonanza Farm	b	46.2248	-96.8181
+Barnard Mortuary	b	46.284	-96.0783
+Barnesville City Hall and Jail	b	46.6633	-96.4204
+Barrington Apartments	b	46.8719	-96.7978
+Bernard Bernhardson House	b	46.693	-96.7851
+Black Building	b	46.8784	-96.7878
+Burnham Building	b	46.8738	-96.773
+C. C. Clement House	b	46.2883	-96.0633
+C. J. Wright House	b	46.2879	-96.0615
+Cass County Courthouse	b	46.872	-96.7935
+Comstock Public School	b	46.6608	-96.7508
+David N. Peet Farmstead	b	46.6173	-96.6456
+DeLendrecie's Department Store	b	46.8742	-96.7892
+Dibley House	b	46.8665	-96.784
+District No. 3 School	b	46.7393	-96.2173
+District No. 44 School	b	46.0004	-96.4931
+Elizabeth Village Hall and Jail	b	46.3797	-96.131
+Fairmont Creamery Company	b	46.8768	-96.7668
+Fargo City Detention Hospital	b	46.8892	-96.7773
+Fargo Theatre Building	b	46.8793	-96.7881
+Fargo-Moorhead YMCA Sign	o	46.8731	-96.7861
+Federal Building and U.S. Post Office	b	46.8787	-96.7901
+Federal Courthouse and Post Office	b	46.8735	-96.7711
+Femco Farm No. 2	b	46.4574	-96.6597
+Fergus Falls City Hall	b	46.2817	-96.0752
+Fergus Falls State Hospital Complex	b	46.299	-96.079
+First Presbyterian Church	b	46.8777	-96.7908
+Floyd Block Knerr Block McHench Building and Webster and Cole Building	b	46.8738	-96.7911
+Fort Abercrombie	s	46.4448	-96.7185
+Frederick Martin Hotel	b	46.8749	-96.7736
+George and Beth Anderson House	b	46.8584	-96.7822
+Grand Lodge of North Dakota, Ancient Order of United Workmen	b	46.8777	-96.7901
+Grong Lutheran Church	b	46.7433	-96.2378
+Hannah C. and Peter E. Thompson House	b	46.6563	-96.4183
+Hotel Kaddatz	b	46.2832	-96.0751
+J. A. Johnson Blacksmith Shop	b	46.475	-96.2832
+James Holes House	b	46.8914	-96.7864
+John Bergquist House	b	46.8868	-96.769
+John Olness House	b	46.992	-96.7527
+John W. Mason House	b	46.2782	-96.076
+Leach Public Library	b	46.2648	-96.6065
+Lew A. Huntoon House	b	46.8668	-96.7684
+Lewis House	b	46.8713	-96.7964
+Main Building, Concordia College	b	46.8654	-96.769
+Masonic Block	b	46.8651	-96.7918
+Moorhead Storage and Transfer Company Warehouse	b	46.8754	-96.7642
+Northern Pacific Depot	b	46.2797	-96.0718
+Northern Pacific Railway Depot	b	46.8747	-96.7895
+O. A. E. Blyberg House	b	46.5643	-96.0847
+Otter Tail County Courthouse	b	46.2797	-96.075
+Park Elementary School	b	46.868	-96.7754
+Park Region Luther College	b	46.2779	-96.086
+Patterson-Hernandez House	b	46.6633	-96.4256
+Pence Automobile Company Warehouse	b	46.8762	-96.7828
+People's Union Church	b	46.6666	-96.0672
+Powers Hotel	b	46.8799	-96.7882
+Randolph M. Probstfield House	b	46.9221	-96.7527
+Red River Milling Company	b	46.2819	-96.0789
+Red River Valley University	b	46.2741	-96.6081
+Research Plot 2	s	46.8943	-96.8089
+Research Plot 30	s	46.8943	-96.8112
+Richland County Courthouse	b	46.2674	-96.6067
+River Inn	b	46.2826	-96.0742
+Solomon Gilman Comstock House	b	46.8695	-96.7682
+South Wild Rice Church	b	46.3836	-96.7366
+St. John the Divine Episcopal Church	b	46.8727	-96.7675
+Stiklestad United Lutheran Church	b	46.1775	-96.4101
+US Post Office, Wahpeton	b	46.2641	-96.6088
+Union Storage & Transfer Cold Storage Warehouse and Armour Creamery Building	b	46.8765	-96.7957
+United States Post Office and Courthouse	b	46.2843	-96.0724
+Wahpeton Hospital	b	46.2641	-96.6109
+Wilkin County Courthouse	b	46.2603	-96.5873
+Wolverton Public School	b	46.5653	-96.7355
+Woodrow Wilson School	b	46.8809	-96.7976
+Wulf C. Krabbenhoft Farmstead	b	46.7903	-96.6261

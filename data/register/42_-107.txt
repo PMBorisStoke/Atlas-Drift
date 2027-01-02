@@ -1,0 +1,29 @@
+Casper Army Air Base	d	42.8997	-106.4548
+Casper Downtown Historic District	d	42.8504	-106.3242
+Fort Caspar	d	42.8369	-106.3706
+Fort Caspar	d	42.8359	-106.3709
+South Wolcott Street Historic District	d	42.8419	-106.3216
+Bishop House	b	42.4884	-106.3079
+Casper Federal Building	b	42.8497	-106.3234
+Casper Fire Department Station No. 1	b	42.8477	-106.3269
+Casper Motor Company, Natrona Motor Company	b	42.8486	-106.3272
+Church of Saint Anthony	b	42.8437	-106.3254
+Consolidated Royalty Building	b	42.8492	-106.3248
+DUX Bessemer Bend Bridge	t	42.7716	-106.5311
+Dean Morgan Junior High School	b	42.8358	-106.3297
+Elks Lodge No. 1353	b	42.8437	-106.3247
+Grant Street Grocery and Market	b	42.842	-106.3188
+Masonic Temple	b	42.8502	-106.3248
+Midwest Oil Company Hotel	b	42.8448	-106.3241
+Natrona County High School	b	42.8436	-106.329
+North Casper Clubhouse	b	42.862	-106.3123
+Odd Fellows Building	b	42.8513	-106.3248
+Ohio Oil Company Building	b	42.8509	-106.3235
+Ormsby Home	b	42.845	-106.3256
+Pathfinder Dam	t	42.468	-106.8539
+Rialto Theater	b	42.8486	-106.3196
+Roosevelt School	b	42.8663	-106.3243
+Stone Ranch Stage Station	b	42.9622	-106.6494
+Townsend Hotel	b	42.8488	-106.3249
+Tribune Building	b	42.8488	-106.3234
+Turner, Cottman Building	b	42.8489	-106.326

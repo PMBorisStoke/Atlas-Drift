@@ -1,0 +1,102 @@
+Marais des Cygnes Massacre Site	S	38.2816	-94.6209
+Solomon Young Farm, Truman, Harry S., Farm	D	38.9023	-94.5313
+White Haven; Ulysses S. Grant National Historic Site	B	38.5726	-94.4833
+Appleton City Downtown Commercial District	d	38.1899	-94.0286
+Bailey Family Farm Historic District	d	38.8961	-94.3419
+Bayles Addition Historic District	d	38.9116	-94.3835
+Blackfeather Farm	d	38.7987	-94.6825
+Downtown Gardner Historic District	d	38.811	-94.9251
+Ensor Farm	d	38.7974	-94.8102
+Four Gates Farm	d	38.9984	-94.4293
+Grandview Residential Historic District	d	38.89	-94.5337
+Harrisonville Courthouse Square Historic District	d	38.6546	-94.349
+Howard Neighborhood Historic District	d	38.9087	-94.373
+Lee's Summit Downtown Historic District	d	38.914	-94.3774
+Martin Farm	d	38.6798	-94.9565
+Morningside Acres Historic Ranch House District	d	38.9114	-94.3657
+Northeast Douglas Street Residential Historic District	d	38.9228	-94.3809
+Northeast Forest Avenue and Northeast Green Street Residential Historic District	d	38.922	-94.3783
+Northeast Green and 1st Streets Residential Historic District	d	38.9218	-94.378
+Oakwood Country Club	d	38.9458	-94.5526
+Pleasant Hill Downtown Historic District	d	38.7883	-94.2738
+Prairie View Stock Farm	d	38.0383	-94.4794
+President Gardens Apartments Historic District	d	38.9783	-94.5745
+Southeast Green Street Historic Cottage District	d	38.9139	-94.3741
+Southeast Third Street Residential Historic District	d	38.9156	-94.3709
+Southeast Third Street and Southeast Corder Avenue Ranch House Historic District	d	38.9129	-94.3658
+Southwest Market Street Historic District	d	38.911	-94.378
+Southwest Third and Southwest Madison Historic District	d	38.9133	-94.3803
+St. John’s High School and Seminary	d	38.9957	-94.5628
+Unity School of Christianity Historic District	d	38.9472	-94.4059
+Watkins Family Farm Historic District	d	38.7762	-94.4637
+85th and Manchester "Three Trails" Trail Segment	s	38.9724	-94.4985
+Albert Ott House	b	38.8779	-94.8159
+Alexander Majors House	b	38.9792	-94.608
+Archbishop O’Hara High School	b	38.9598	-94.4923
+Asylum Bridge	t	38.505	-94.9537
+Bates County Courthouse	b	38.2577	-94.3554
+Battle of Mine Creek Site	s	38.1361	-94.7246
+Blenheim School	b	38.9986	-94.5584
+Campbell Dome House	b	38.9806	-94.672
+Cave Spring	s	38.9935	-94.4855
+Congregational Church	b	38.5023	-94.9512
+Creamery Bridge	s	38.503	-94.9552
+First Presbyterian Church of Paola	b	38.5726	-94.8759
+Fowler and Baehr Buildings	b	38.5714	-94.8796
+Franklin R. Lanter House	b	38.8821	-94.8273
+Fulton High School and Grade School	b	38.0099	-94.7211
+George L. Morrow Barn	b	38.7692	-94.8537
+Harmon Park Swale	t	38.9889	-94.6332
+Herman B. Foster House	b	38.8133	-94.9312
+Herman J. and Ella B. Voigts House	b	38.9418	-94.6193
+Hudson City School	b	38.2033	-94.0904
+I. O. Pickering House	b	38.8837	-94.8248
+J. B. Mahaffie House	b	38.8922	-94.8014
+Jackson Hotel	b	38.5728	-94.88
+Jake's Branch of Middle Creek Bridge	t	38.5198	-94.716
+John Brown Cabin	b	38.4989	-94.9597
+Landers Creek Bridge	t	38.2806	-94.9918
+Lanesfield School	b	38.7895	-94.9928
+Lee's Summit Christian Church Building	b	38.913	-94.3751
+Lee's Summit Post Office	b	38.9117	-94.3799
+Linn County Courthouse	b	38.1421	-94.8105
+Lone Elm Campground Swale	s	38.823	-94.8281
+Longview Farm	b	38.9072	-94.4482
+Louis & Rachel Hammer Barn	b	38.87	-94.9798
+Martin Van Buren Parker House	b	38.8829	-94.8303
+Miami County Courthouse	b	38.571	-94.8785
+Miami County Mercantile Company	b	38.5712	-94.8779
+Mine Creek Bridge	s	38.1413	-94.6954
+Mt. Pleasant Four Corners Burying Grounds	s	38.8314	-94.9732
+New Lancaster General Store	b	38.4641	-94.7343
+New Lancaster Grange Hall, No. 223	b	38.4618	-94.7319
+New Santa Fe "Three Trails" Trail Swales	s	38.9093	-94.6056
+O'Bannon Homestead	b	38.5733	-94.1572
+Olathe Cemetery	s	38.8956	-94.8178
+Old Linn County Jail	b	38.1429	-94.8105
+Overland Theater	b	38.9861	-94.6695
+Palace Hotel	b	38.2587	-94.332
+Papinville Marais des Cygnes River Bridge	t	38.0683	-94.2319
+Paseo YMCA	b	38.1884	-94.5445
+Pleasant View School	b	38.6709	-94.0063
+Pottawatomie Creek Bridge	s	38.4853	-94.9507
+Prescott Rural High School	b	38.0646	-94.7001
+Prescott School	b	38.0653	-94.6987
+R. A. Long House	b	38.5734	-94.5306
+Redel Historic District	b	38.8326	-94.6311
+Robert A. Brown House	b	38.6842	-94.3875
+Saint Paul's Episcopal Church	b	38.9108	-94.3727
+Santa Fe Trail, Minor Park, Kansas City, Trail Segments	s	38.9239	-94.5753
+Sherwood Manufacturing Company Building	b	38.9144	-94.3754
+Soldiers' Monument	o	38.4982	-94.9564
+Southeast Grand Avenue and Fifth Street Residential Historic District	b	38.9136	-94.3718
+St. Ludger Catholic Church	b	38.2904	-94.0205
+St. Peter's Episcopal Church	b	38.6589	-94.3502
+Stumbaugh Post No. 180 GAR Hall	b	38.5034	-94.2999
+Todd M. Sr. George House	b	38.9159	-94.3716
+Ursuline Academy - Auditorium	b	38.5698	-94.8679
+WPA Beach House at Gardner Lake	b	38.8486	-94.929
+Waldo Water Tower	t	38.9902	-94.5821
+West Elementary School	b	38.4961	-94.9587
+William Mills House	b	38.5163	-94.9428
+William Thomas Turner Barn	b	38.7697	-94.908

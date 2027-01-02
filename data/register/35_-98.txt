@@ -1,0 +1,253 @@
+Bizzell Library, University of Oklahoma	B	35.2075	-97.446
+Guthrie Historic District	D	35.8776	-97.4228
+1210-1212-1214 North Hudson Historic District	d	35.4807	-97.5187
+Automobile Alley Historic District	d	35.477	-97.5149
+Capitol Hill Commercial Historic District	d	35.4396	-97.5173
+Capitol-Lincoln Terrace Historic District	d	35.4889	-97.5004
+Carey Place Historic District	d	35.4891	-97.5414
+Carverdale Historic District	d	35.4801	-97.4701
+Charles G. Jones Farmstead	d	35.5813	-97.3101
+Chickasha Downtown Historic District	d	35.0512	-97.9371
+Crown Heights Historic District	d	35.5121	-97.5246
+Downtown Norman Historic District	d	35.2227	-97.4408
+Edgemere Park Historic District	d	35.5042	-97.5191
+Edwards Heights Historic District	d	35.4888	-97.4638
+Edwards Historic District	d	35.4835	-97.4669
+Film Exchange Historic District	d	35.4665	-97.5242
+First Christian Church Historic District	d	35.5103	-97.5181
+Gatewood East Historic District	d	35.4893	-97.5361
+Gatewood West Historic District	d	35.4904	-97.5429
+Heritage Hills East Historic District	d	35.4898	-97.5144
+Heritage Hills Historic and Architectural District	d	35.4873	-97.5209
+Jefferson Park Historic District	d	35.4976	-97.5184
+Knippelmeir Farmstead	d	35.3356	-97.9946
+Langston University Cottage Row Historic District	d	35.9435	-97.2633
+Lincoln Plaza Historic District	d	35.5169	-97.5057
+Lincoln Terrace East Historic District	d	35.4886	-97.4987
+Maney Historic District	d	35.4806	-97.5253
+Miller's Boulevard Historic District	d	35.4832	-97.562
+National Foundation (Life) Center	d	35.5308	-97.5821
+Norman City Park New Deal Resources	d	35.2229	-97.4374
+Norman Historic District	d	35.2218	-97.4415
+Oklahoma Center for Continuing Education Historic District	d	35.2004	-97.4457
+Oklahoma College for Women Historic District	d	35.0318	-97.9551
+Paseo Neighborhood Historic District	d	35.5013	-97.5258
+Perkins Downtown Historic District	d	35.9736	-97.0339
+Pioneer Telephone Company Warehouse and Garage	d	35.4742	-97.5118
+Putnam Heights Historic Preservation District	d	35.5086	-97.5382
+Shepherd Historic District	d	35.4991	-97.5522
+Sidney and Mary Lyons House and Commercial Historic District	d	35.4704	-97.5072
+Southridge Addition Historic District	d	35.2107	-97.434
+Spanish Village Historic District	d	35.5001	-97.5225
+Stockyards City Historic District	d	35.4535	-97.5566
+Villa Teresa Historic District	d	35.4814	-97.5238
+Will Rodgers Park Gardens and Arboretum	d	35.5087	-97.5794
+"Ringing the Wild Horse" Site	s	35.602	-97.3339
+American Legion Hut	b	35.6501	-97.48
+Arcadia Round Barn	b	35.6622	-97.3258
+Arcadia Route 66 Roadbed	t	35.663	-97.2971
+Avant's Cities Service Station	b	35.5315	-97.955
+Avery Building	b	35.4657	-97.5112
+Baptist Building	b	35.4798	-97.5165
+Benedictine Heights Hospital	b	35.8814	-97.4491
+Beta Theta Pi Fraternity House, The University of Oklahoma	b	35.2072	-97.4504
+Bourne Dairy	b	35.53	-97.4774
+Braniff Building	b	35.4708	-97.5162
+Brockway Community Center	b	35.4836	-97.491
+Burrus Mills Elevator C	t	35.8635	-97.9284
+Cain's Coffee Building	b	35.4816	-97.5122
+Calvary Baptist Church	b	35.4699	-97.5087
+Canadian County Jail	b	35.5353	-97.9556
+Capitol Hill General Hospital	b	35.4414	-97.5178
+Captain Creek Bridge	t	35.6932	-97.0714
+Carnegie Library	b	35.88	-97.4184
+Carnegie Library	b	35.5316	-97.9518
+Cartmill Farm House	b	35.6926	-97.6213
+Casa Blanca	b	35.2113	-97.4415
+Central High School	b	35.4756	-97.5167
+Citizens State Bank	b	35.654	-97.4812
+Citizens State Bank	b	35.4946	-97.5311
+Cleveland County Courthouse	b	35.2198	-97.4306
+Clyde's Supermarket and T.G.&Y.	b	35.4787	-97.5207
+Co-Operative Publishing Company Building	b	35.8775	-97.4259
+Colcord Building	b	35.4667	-97.5169
+Cotton-Exchange Building	b	35.4697	-97.5177
+Courthouse Post Office and Federal Office Building	b	35.4712	-97.5173
+Czech Hall	b	35.4686	-97.7429
+Czech Hall of Oklahoma City-Lodge Laska	b	35.4592	-97.522
+Donald Pollock House	b	35.5352	-97.5539
+Douglas DC-3 Airplane, N34	t	35.3973	-97.6148
+Douglass High School, Old,	b	35.4754	-97.4941
+Dow Grain Company Elevator	t	35.726	-97.9732
+Dr. W.H. Slaughter House	b	35.5229	-97.4565
+Dr. William L. and Susie Price Haywood Estate	b	35.5438	-97.4235
+Dunbar Elementary School	b	35.4747	-97.4863
+Edmond Armory	b	35.6501	-97.4785
+Edmond Ice Company	b	35.6538	-97.4844
+Edward Richardson Building	b	35.6625	-97.3254
+El Reno High School	b	35.53	-97.9543
+El Reno Hotel	b	35.5311	-97.955
+El Reno Municipal Swimming Pool Bath House	b	35.5256	-97.965
+Electric Transformer House	b	35.4939	-97.5286
+Elks Lodge Building	b	35.4711	-97.5197
+Elks Victory Lodge, Ruby's Grill Building	b	35.4695	-97.5065
+Engels' Dry Goods Store	b	35.6616	-97.1956
+Excelsior Library	b	35.8751	-97.4279
+Fairchild Winery	b	35.5545	-97.4864
+Farmers Public Market	b	35.4628	-97.5333
+Federal Building and United States Court House	b	35.2818	-97.3093
+Fidelity National Building	b	35.4709	-97.518
+First Christian Church	b	35.4787	-97.5268
+First Church of Christ, Scientist	b	35.4853	-97.5194
+First National Bank and Trust Company Building	b	35.4684	-97.5164
+First Unitarian Church of Oklahoma City	b	35.4818	-97.5231
+Frank and Merle Buttram House and Grounds	b	35.5572	-97.5332
+Gower Cemetery	s	35.6814	-97.3606
+Grady County Courthouse	b	35.0526	-97.9356
+Griffin House	b	35.0502	-97.9507
+Guthrie Armory	b	35.8837	-97.4169
+H.E. Ledbetter House	b	35.2075	-97.4513
+Harbour-Longmire Building	b	35.4676	-97.5203
+Harding Junior High School	b	35.509	-97.526
+Harmony School	b	35.4953	-97.484
+Harn House	b	35.4864	-97.507
+Haywood Building	b	35.4698	-97.5071
+Heierding Building	b	35.4726	-97.5111
+Henry Lassen House	b	35.5286	-97.9487
+Hightower Building	b	35.4698	-97.5201
+Hopewell Baptist Church	b	35.6532	-97.6205
+Hotel Love	b	35.0122	-97.3616
+India Temple Shrine Building	b	35.4738	-97.5164
+Iroquois Apartments	b	35.4821	-97.5274
+J. I. Case Plow Works Building	b	35.4651	-97.5117
+Jackson Conoco Service Station	b	35.5314	-97.9546
+Jewel Theater	b	35.4733	-97.4975
+John Sinopoulo House	b	35.5118	-97.4935
+Jurhee Apartments	b	35.482	-97.5269
+Kaiser's Ice Cream Parlour	b	35.4787	-97.5213
+Kelley Club	b	35.4926	-97.4942
+Kiel, Dover Farmers Elevator	t	35.979	-97.9133
+Kingfisher Armory	b	35.8633	-97.9309
+Kingfisher College Site	s	35.8678	-97.9088
+Kingfisher Memorial Hall	b	35.8619	-97.9339
+Kingfisher Post Office	b	35.8643	-97.9332
+Kingman-More Building	b	35.4651	-97.5103
+Kivlehen House	b	35.6594	-97.4774
+Lake Overholser Bridge	t	35.5142	-97.6307
+Lake Overholser Dam	t	35.486	-97.6654
+Langston Jail	b	35.9434	-97.2506
+Lincoln Park Bathhouse	b	35.519	-97.4708
+Littlepage Building	b	35.4694	-97.5077
+Logan Apartments	b	35.2109	-97.4512
+Logan County Courthouse	b	35.8767	-97.4223
+Magnolia Petroleum Building	b	35.4749	-97.514
+Main Public Library	b	35.473	-97.5165
+Mardock Mission	b	35.2108	-97.1589
+McClain County Courthouse	b	35.0133	-97.3614
+McClean House	b	35.4971	-97.508
+Medical Arts Building	b	35.4685	-97.5149
+Meloy House	b	35.3815	-97.7256
+Melvin B. Tolson House	b	35.9449	-97.2554
+Melvin F. Luster House	b	35.4705	-97.5072
+Mennoville Mennonite Church	b	35.639	-97.9596
+Merchants Transfer and Storage	b	35.4657	-97.511
+Mesta Park	b	35.4906	-97.5214
+Mid-Continent Life Building	b	35.4833	-97.5261
+Mideke Supply Building	b	35.4673	-97.5102
+Milk Bottle Grocery	b	35.4943	-97.5323
+Miller-Jackson Building	b	35.4657	-97.5097
+Minco Armory	b	35.3155	-97.9463
+Moore Public School Building	b	35.3398	-97.487
+Moore-Lindsay House	b	35.2255	-97.4446
+Morris House	b	35.9438	-97.2552
+Mulvey Mercantile	b	35.5037	-97.7438
+Municipal Auditorium	b	35.469	-97.5235
+Mutual Savings and Loan Association Building	b	35.4935	-97.5228
+New Hope Baptist Church	b	35.0389	-97.9313
+Norman Public Library	b	35.2191	-97.44
+Norton, Johnson Buick Company	b	35.4828	-97.5151
+Oklahoma City Discovery Well	s	35.4082	-97.4615
+Oklahoma City Ford Motor Company Assembly Plant	b	35.4674	-97.5281
+Oklahoma City Municipal Building	b	35.4689	-97.5206
+Oklahoma City National Memorial	s	35.4733	-97.5175
+Oklahoma City Schools Administration Building	b	35.4709	-97.5085
+Oklahoma County Courthouse	b	35.4689	-97.5208
+Oklahoma County Home for Girls	b	35.5359	-97.529
+Oklahoma Gas and Electric Company Building	b	35.4709	-97.5196
+Oklahoma Hardware Building	b	35.4657	-97.5108
+Oklahoma Historical Society Building	b	35.4901	-97.5021
+Oklahoma National Guard Armory	b	35.4926	-97.5092
+Oklahoma Publishing Company Building	b	35.472	-97.5142
+Oklahoma State Capitol	b	35.4923	-97.5034
+Old North Tower, Central State College	b	35.6559	-97.4739
+Oscar B. Jacobson House	b	35.2109	-97.4497
+Osler Building	b	35.4821	-97.5212
+Overholser House	b	35.4852	-97.5193
+Ozark Trails, Indian Meridian Obelisk	o	35.9421	-97.2471
+Pachyderm Building for the Lincoln Park Zoo	b	35.5223	-97.4725
+Park Etude	b	35.1969	-97.4562
+Patricio Gimeno House	b	35.2056	-97.4481
+Pilgrim Congregational Church	b	35.4829	-97.527
+Pioneer Building	b	35.4711	-97.5145
+Plaza Court	b	35.4796	-97.5213
+Pocasset Gymnasium	b	35.192	-97.955
+Prairie House	b	35.2248	-97.3711
+President's House, University of Oklahoma	b	35.2114	-97.4298
+Red Cross Canteen	b	35.5309	-97.9587
+Richardson Building	b	35.3864	-97.9343
+Rock House	b	35.4926	-97.1763
+Rock Island Depot	b	35.531	-97.9589
+Rock Island Depot	b	35.0519	-97.9323
+Rock Island Plow Building	b	35.4646	-97.5108
+Santa Fe Depot	b	35.2199	-97.4428
+Santa Fe Depot	b	35.4653	-97.5128
+Scottish Rite Temple	b	35.8783	-97.4139
+Seaba's Filling Station	b	35.6865	-97.0001
+Seay Mansion	b	35.8542	-97.9359
+Sherman Machine and Iron Works Building	b	35.4675	-97.5109
+Sieber Grocery and Apartment Hotel	b	35.4836	-97.5164
+Silver City Cemetery	s	35.3283	-97.8174
+Skirvin Hotel	b	35.4691	-97.514
+Smith and Kernke Funeral Directors	b	35.4936	-97.5349
+Sooner Theater Building	b	35.2213	-97.4431
+Southern Hotel	b	35.5307	-97.9578
+Spann House	b	35.2023	-97.3411
+St. Ann’s Home for the Aged	b	35.4899	-97.5868
+St. John's Evangelical Lutheran Church	b	35.7248	-97.9786
+St. Joseph Convent and Academy	b	35.871	-97.4607
+St. Joseph's Cathedral	b	35.4723	-97.5183
+St. Paul's Cathedral	b	35.4754	-97.5158
+Stanford Furniture Co. Building	b	35.4667	-97.5117
+State Highway Department Testing Laboratory	b	35.4929	-97.5076
+Stonegate Elementary School	b	35.5842	-97.5603
+Sunshine Cleaners	b	35.4686	-97.5291
+Taft Junior High School	b	35.4939	-97.5666
+The "Y" Chapel of Song	b	35.6554	-97.4734
+The Mayfair	b	35.4837	-97.5154
+Threatt Filling Station	b	35.6664	-97.1415
+Tiffany House	b	35.5261	-97.5684
+Town House Hotel	b	35.4734	-97.524
+Tradesman's National Bank Building	b	35.4679	-97.5148
+Trinity United Presbyterian Church	b	35.4935	-97.4705
+Tuton's Drugstore	b	35.6632	-97.3254
+US Highway 77 Bridge at Canadian River	t	35.0151	-97.3443
+US Post Office and Federal Courthouse	b	35.0521	-97.937
+Union Depot	b	35.4574	-97.5186
+Union School District 19 1/2	b	35.3181	-97.1953
+United States Post Office Purcell	b	35.0121	-97.3623
+United States Post Office, Norman	b	35.2228	-97.4423
+University of Oklahoma Armory	b	35.2069	-97.4438
+Verden Separate School	b	35.0443	-97.929
+W. T. Hales House	b	35.4858	-97.5194
+Walcourt Building	b	35.4828	-97.5091
+Walter J. and Frances W. Edwards House	b	35.4858	-97.4658
+Warwick School	b	35.6858	-97.0051
+Weather Service Building	b	35.4901	-97.5317
+Wells Fargo and Company Livery Stable	b	35.4646	-97.5098
+Wesley Hospital	b	35.483	-97.5183
+West Point Christian Church	b	35.4494	-97.7949
+White Cloud Lodge	b	35.9527	-97.0483
+Whittier School	b	35.4783	-97.5438
+William I. and Magdalen M. Goff House	b	35.5294	-97.9562
+William L. Bradford Building	b	35.4668	-97.511
+Yukon Public Library	b	35.5066	-97.751

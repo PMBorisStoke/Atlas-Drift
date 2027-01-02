@@ -1,0 +1,31 @@
+Alton Club	d	37.3255	-91.4357
+Buttin Rock School	d	37.1451	-91.1703
+Chilton-Williams Farm Complex	d	37.1842	-91.1894
+Dillard Mill Historic District	d	37.7199	-91.2089
+Houston Ranger Station Historic District	d	37.3214	-91.9563
+Lower Parker School	d	37.4395	-91.6235
+Maramec Iron Works District	d	37.9565	-91.54
+Nichols Farm District	d	37.4422	-91.6204
+Nova Scotia Ironworks Historic District	d	37.5204	-91.3285
+Rolla Ranger Station Historic District	d	37.9445	-91.7897
+Walter Klepzig Mill and Farm	d	37.126	-91.2004
+Winona Ranger Station Historic District	d	37.0142	-91.321
+Alley Spring Roller Mill	b	37.1542	-91.442
+Big Bend Rural School	b	37.9964	-91.3756
+Community Theater	b	37.9145	-91.9015
+Dam and Spillway in the Hatchery Area at Montauk State Park	t	37.4554	-91.6848
+Dent County Courthouse	b	37.6456	-91.5356
+Headquarters, Rolla Division of the Bureau of Mines	b	37.9542	-91.7765
+Houston High School	b	37.3288	-91.96
+Montauk State Park Open Shelter	b	37.4504	-91.6878
+National Bank of Rolla Building	b	37.9497	-91.7712
+Old Mill at Montauk State Park	b	37.4507	-91.6835
+Osterhout Mound Park	s	37.7075	-91.3918
+Ozark Iron Furnace Stack	t	37.9158	-91.9309
+Phelps County Courthouse	b	37.9459	-91.7731
+Phelps County Jail	b	37.9459	-91.7744
+Reed Log House	b	37.153	-91.1689
+Rhinehart Ranch	b	37.2508	-91.4462
+Snelson, Brinker House	s	37.9489	-91.5014
+St. James Chapel	b	37.9939	-91.6138
+W. A. Young House	b	37.6173	-91.4572

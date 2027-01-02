@@ -1,0 +1,44 @@
+Boca Grande Lighthouse	d	26.7418	-82.2633
+Captiva School and Chapel-by-the-Sea Historic District	d	26.5224	-82.1923
+Downtown Boca Grande Historic District	d	26.7503	-82.2617
+Gasparilla Inn Historic District	d	26.7522	-82.2608
+Hermitage, Whitney Historic District	d	26.9615	-82.3839
+Manasota Beach Club Historic District	d	26.9884	-82.4011
+Punta Gorda Residential District	d	26.9324	-82.0531
+Tween Waters Inn Historic District	d	26.5094	-82.1894
+A. C. Freeman House	b	26.9386	-82.0408
+Boca Grande Community Center	b	26.7471	-82.2614
+Boca Grande Quarantine Station	b	26.7197	-82.2615
+Charlotte Harbor and Northern Railway Depot	b	26.7411	-82.2616
+Charlotte High School	b	26.927	-82.0389
+Clarence L. Babcock House	b	26.949	-82.0247
+El Jobean Hotel	b	26.9643	-82.2127
+El Jobean Post Office and General Store	b	26.9645	-82.2117
+First Baptist Church of Boca Grande	b	26.7492	-82.263
+Fish Cabin at White Rock Shoals	b	26.5452	-82.1218
+H. W. Smith Building	b	26.9362	-82.049
+Halstead and Emily Lindsley House	b	26.7602	-82.2648
+Hendrickson Fish Cabin at Captiva Rocks	b	26.6287	-82.1913
+Ice House at Captiva Rocks	b	26.6267	-82.1852
+Ice House at Point Blanco	b	26.6754	-82.2252
+Icing Station at Bull Bay	b	26.7727	-82.2048
+Journey's End	b	26.7627	-82.2656
+Larsen Fish Cabin at Captiva Rocks	b	26.6298	-82.1911
+Lemon Bay Woman's Club	b	26.9635	-82.3578
+Leneer Fish Cabin at Captiva Rocks	b	26.6275	-82.19
+Mott Willis Store	b	26.9584	-82.075
+Norton Fish Cabin at Captiva Rocks	b	26.6301	-82.192
+Old First National Bank of Punta Gorda	b	26.9353	-82.0504
+Pine, Aire Lodge	b	26.6611	-82.1539
+Punta Gorda Atlantic Coast Line Depot	b	26.9293	-82.046
+Punta Gorda Fish Company Cabin	b	26.6285	-82.1904
+Punta Gorda Fish Company Ice House	b	26.5992	-82.2135
+Punta Gorda Ice Plant	b	26.9328	-82.047
+Punta Gorda Woman's Club	b	26.9352	-82.0521
+Sanibel Colored School	b	26.4396	-82.0644
+Sanibel Lighthouse and Keeper's Quarters	b	26.453	-82.0141
+Villa Bianca	b	26.9505	-82.0232
+West Coast Fish Company Residential Cabin at Bull Bay	b	26.7761	-82.2038
+Whidden Fish Cabin at Captiva Rocks	b	26.6268	-82.1897
+Whidden's Marina	b	26.746	-82.257
+Willis Fish Cabin at Bull Bay	b	26.7748	-82.2079

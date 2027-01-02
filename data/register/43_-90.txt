@@ -1,0 +1,311 @@
+Aldo Leopold Shack	B	43.5639	-89.6612
+Bear & Deer House	B	43.4667	-89.7409
+Farmers and Merchants Union Bank	B	43.3385	-89.0066
+First Unitarian Society Meetinghouse	B	43.0761	-89.4346
+Fountain Lake Farm	S	43.6907	-89.3882
+Harold C. Bradley House	B	43.0688	-89.4211
+Herbert and Katherine Jacobs First House	B	43.0586	-89.4433
+Herbert and Katherine Jacobs Second House	B	43.0738	-89.535
+North Hall, University of Wisconsin	B	43.0757	-89.4031
+Robert M. LaFollette House	B	43.1145	-89.3729
+University of Wisconsin Armory and Gymnasium	B	43.0763	-89.3982
+University of Wisconsin Dairy Barn	B	43.0746	-89.4184
+University of Wisconsin Science Hall	B	43.0758	-89.401
+Van Hise Rock	S	43.4894	-89.9154
+Wisconsin State Capitol	B	43.0751	-89.3847
+Bascom Hill Historic District	d	43.0758	-89.4024
+Bonnie Oaks Historic District	d	43.6518	-89.5614
+Church Hill Historic District	d	43.5425	-89.4614
+College Hills Historic District	d	43.0802	-89.4398
+Columbus Downtown Historic District	d	43.3388	-89.0149
+Coolidge Street-Myrtle Street Historic District	d	43.108	-89.3502
+Devil's Lake State Park	d	43.421	-89.7291
+Dix Street-Warner Street Historic District	d	43.3371	-89.0292
+Downtown Baraboo Historic District	d	43.4694	-89.7421
+Durward's Glen	d	43.437	-89.5943
+East Dayton Street Historic District	d	43.0809	-89.3788
+East End Historic District	d	43.0961	-89.504
+East Wilson Street Historic District	d	43.077	-89.376
+Fourth Lake Ridge Historic District	d	43.0849	-89.3787
+Frank W. Hoyt Park	d	43.0657	-89.4425
+Grove Street Historic District	d	43.0164	-89.8996
+Henry Mall Historic District	d	43.0752	-89.4115
+Honey Creek Swiss Rural Historic District	d	43.3061	-89.8444
+Hyde Chapel	d	43.0713	-89.9656
+Jenifer, Spaight Historic District	d	43.0785	-89.3689
+Langdon Street Historic District	d	43.0774	-89.3931
+Lodi Downtown Historic District	d	43.3132	-89.5255
+Lodi Street-Prairie Street Historic District	d	43.3133	-89.5285
+Main Street Historic District	d	43.0067	-89.7389
+Mansion Hill Historic District	d	43.0778	-89.3884
+Marquette Bungalows Historic District	d	43.0852	-89.3569
+Mazomanie Downtown Historic District	d	43.1761	-89.7937
+McFarland House	d	43.0133	-89.2889
+Montello Commercial Historic District	d	43.7925	-89.3273
+Nakoma Historic District	d	43.0438	-89.442
+Orton Park Historic District	d	43.0796	-89.3627
+Our Lady of Loretto Roman Catholic Church and Cemetery	d	43.3509	-89.9048
+Portage Industrial Waterfront Historic District	d	43.5388	-89.4569
+Portage Retail Historic District	d	43.5399	-89.4597
+Portage Street Historic District	d	43.3147	-89.5249
+Prairie Street Historic District	d	43.3399	-89.0238
+Princeton Downtown Historic District	d	43.8501	-89.1312
+Sherman Avenue Historic District	d	43.0905	-89.3741
+Shorewood Historic District	d	43.082	-89.4469
+Simeon Mills Historic District	d	43.0749	-89.3808
+Society Hill Historic District	d	43.5433	-89.4679
+South Dickason Boulevard Residential Historic District	d	43.3374	-89.0175
+Sun Prairie Downtown Historic District	d	43.1814	-89.2131
+Sunset Hills Historic District	d	43.0638	-89.4421
+Sylvan Avenue - Ridge Road Historic District	d	43.0646	-89.4373
+University Heights Historic District	d	43.0716	-89.4166
+University Hill Farms Historic District	d	43.0658	-89.4651
+West Lawn Heights Historic District	d	43.0663	-89.4235
+Wingra Park Historic District	d	43.0633	-89.4138
+Wisconsin Memorial Hospital Historic District	d	43.1314	-89.405
+A.G. Tuttle Estate	b	43.4834	-89.7331
+Adam Dunlap Farmstead	b	43.2077	-89.7314
+Adam and Mary Smith House	b	43.1632	-89.2649
+Adams County Courthouse	b	43.9708	-89.8153
+Adolph H. Kayser House	b	43.0842	-89.379
+Adolphus and Sarah Ingalsbe House	b	43.335	-89.0194
+Agricultural Chemistry Building	b	43.0738	-89.4107
+Agricultural Dean's House	b	43.0769	-89.4129
+Agricultural Engineering Building	b	43.0747	-89.4105
+Agricultural Heating station	b	43.0763	-89.4117
+Agriculture Hall	b	43.0757	-89.4081
+Al Ringling Theatre	b	43.4711	-89.7437
+Albert M. and Alice Bellack House	b	43.3424	-89.0202
+Albrecht C. Ringling House	b	43.4736	-89.7448
+American Exchange Bank	b	43.0758	-89.3831
+American Tobacco Company Warehouses Complex	b	43.0658	-89.3918
+Angie Williams Cox Library	b	43.5373	-89.3004
+Aslak Lie Cabin	b	43.0205	-89.6681
+August Cornelius Larson House	b	43.0637	-89.4148
+August W. Derleth House	b	43.2668	-89.7383
+Badger State Shoe Company	b	43.0812	-89.3785
+Baraboo Chicago & North Western Depot and Division Offices	b	43.4631	-89.7417
+Baraboo Public Library	b	43.4712	-89.7457
+Bascom B. Clarke House	b	43.0819	-89.3629
+Baskerville Apartment Building	b	43.0713	-89.3849
+Bellevue Apartment Building	b	43.0729	-89.3802
+Bellmont Hotel	b	43.5369	-89.3002
+Belmont Hotel	b	43.0764	-89.3836
+Bernard-Hoover Boathouse	b	43.082	-89.3821
+Biederstaedt Grocery	b	43.0791	-89.3697
+Bowman House	b	43.6274	-89.7673
+Breese Stevens Municipal Athletic Field	t	43.0834	-89.3731
+Brittingham Park Boathouse	b	43.0653	-89.3885
+Cambridge Public School and High School	b	43.0017	-89.0151
+Camp Randall	s	43.0697	-89.4096
+Cardinal Hotel	b	43.0756	-89.377
+Carrie Pierce House	b	43.0786	-89.3876
+Cassidy Farmhouse	b	43.024	-89.8899
+Charles Ringling House	b	43.4753	-89.7403
+Charles Samuel Richter House	b	43.7935	-89.3304
+Chase Grain Elevator	b	43.1787	-89.2141
+Christian Dick Block	b	43.0744	-89.3805
+City Market	b	43.0811	-89.3781
+Clara F. Bacon House	b	43.3116	-89.5243
+Columbus City Hall	b	43.3375	-89.0158
+Columbus Fireman's Park Complex	b	43.33	-89.0236
+Columbus Post Office	b	43.3379	-89.0164
+Columbus Public Library	b	43.3388	-89.0163
+Curtis-Kittleson House	b	43.0808	-89.3644
+Daniel and Caltherine Ketchum Cobblestone House	b	43.7481	-89.1397
+Daniel and Nellie Byrns House	b	43.3117	-89.5283
+Dowling Apartment Building	b	43.068	-89.3873
+Dr. Charles G. Crosse House	b	43.1831	-89.2151
+Dr. Charles and Judith Heidelberger House	b	43.063	-89.4451
+Dr. Newman C. Rowley House	b	43.0954	-89.5092
+Drohman Cabin	b	43.0337	-89.2598
+Dunroven House	b	43.2844	-89.4732
+E. Clarke and Julia Arnold House	b	43.3364	-89.0295
+Edward C. Elliott House	b	43.0709	-89.4187
+Edwards-Larson House	b	43.0122	-89.2896
+Eric and Jerome Skindrud Farm	s	43.0227	-89.6898
+Ernest Eggiman House	b	43.057	-89.3978
+Eugene A. Gilmore House	b	43.0708	-89.4185
+F. A. Chadbourn House	b	43.341	-89.0233
+Fess Hotel	b	43.0744	-89.3802
+Fire Station No. 4	b	43.0708	-89.4087
+First Church of Christ Scientist	b	43.0774	-89.3871
+First Lutheran Church	b	43.0753	-89.5366
+Forest Products Laboratory	b	43.0745	-89.4281
+Fort Winnebago Surgeon's Quarters	b	43.5541	-89.4329
+Frances Kurth Sharrow House	b	43.3324	-89.0213
+Frank T. and Polly Lewis House	b	43.319	-89.5296
+Fred and Lucia Farnham House	b	43.3415	-89.0201
+Freda Meyers Nishan Memorial Chapel	b	43.5424	-89.9998
+Frederick Schumann Farmstead	b	43.1944	-89.6304
+Freedom Mine	s	43.4305	-89.8976
+Freethinkers` Hall	b	43.2762	-89.7246
+Frey School	b	43.2493	-89.6698
+Friederich Kohlmann House	b	43.1862	-89.6396
+Fuhremann Canning Company Factory	b	43.1807	-89.2111
+Garver's Supply Company Factory and Office	b	43.0945	-89.3344
+Gay Building	b	43.0742	-89.3862
+George A. Lougee House	b	43.08	-89.3638
+George Griswold House	b	43.3387	-89.0167
+Goeres Park	s	43.3179	-89.5044
+Gonstead Clinic of Chiropractic	b	43.0091	-89.7202
+Gov. James T. Lewis House	b	43.3423	-89.0215
+Grace Episcopal Church	b	43.0739	-89.3857
+Grimm Book Bindery	b	43.0738	-89.3953
+Gunning, Purves Building	b	43.9717	-89.8165
+Gust Brothers' Store	b	43.4711	-89.7425
+H. H. Bennett Studio	b	43.6281	-89.7745
+Halle Steensland House	b	43.0765	-89.3884
+Hammond Farmstead	b	43.0592	-89.2103
+Harris House	b	43.0158	-89.8984
+Harrisburg School	b	43.2545	-89.9394
+Heiney's Meat Market	b	43.1378	-89.7478
+Henry L. and Sarah Dahle House	b	43.0044	-89.7353
+Henry Merrell House	b	43.5428	-89.4536
+Herbert A. Jacobs House	b	43.0586	-89.4415
+Herbert Jacobs Second House	b	43.0739	-89.5348
+Herman B. and Anne Marie Dahle House	b	43.0108	-89.7388
+Hiram Smith Hall and Annex	b	43.0759	-89.4118
+Hoff Department Store	b	43.0084	-89.7379
+Holsten Family Farmstead	b	43.29	-89.0685
+Holy Name Seminary	b	43.0511	-89.5225
+Horticulture and Agricultural Physics and Soil Science Building	b	43.0764	-89.4106
+Hotel Loraine	b	43.0732	-89.3857
+Hutchinson Memorial Library	b	43.5398	-89.0064
+Hyer's Hotel	b	43.0788	-89.3692
+Ihm House	b	43.0165	-89.8957
+Island Woolen Company Office Building	b	43.4696	-89.7567
+Italian Workmen's Club	b	43.0679	-89.4019
+Jackman Building	b	43.0727	-89.384
+Jacob Van Orden House	b	43.471	-89.7519
+Jacob Weber House	b	43.6288	-89.7742
+James B. Bowen House	b	43.064	-89.4045
+Job Mills Block	b	43.3138	-89.5263
+Joel M. Pruyn Block	b	43.3134	-89.5267
+John A. and Maggie Jones House	b	43.34	-89.0128
+John A. and Martha Robertson House	b	43.3181	-89.5334
+John George Ott House	b	43.0775	-89.3712
+John H. Kurth and Company Office Building	b	43.3334	-89.0205
+John J. Suhr House	b	43.0773	-89.391
+John Mann House	b	43.0094	-89.4789
+John R. Commons House	b	43.0824	-89.4791
+John and Margarethe Kemp Cabin	b	43.2305	-89.7261
+Joseph J. Stoner House	b	43.0697	-89.3847
+Judge Arthur B. Braley House	b	43.0759	-89.3915
+Judson C. Cutter House	b	43.0807	-89.3663
+Kehl Winery	b	43.2888	-89.7075
+Kilbourn Public Library	b	43.6281	-89.7709
+King Street Arcade	b	43.0725	-89.3807
+Kittleson House	b	43.0164	-89.8975
+Klueter and Company Wholesale Grocery Warehouse	b	43.0802	-89.3728
+Kohl's Food Store	b	43.075	-89.3266
+Lachmund Family House	b	43.2727	-89.7212
+Lake View Sanatorium	b	43.1389	-89.3754
+Lamb Building	b	43.0739	-89.3994
+Lathrop Hall	b	43.0736	-89.4027
+Lincoln School	b	43.0831	-89.3803
+Little Norway	b	43.0265	-89.7927
+Lodi School Hillside Improvement Site	s	43.3109	-89.5261
+Longfellow School	b	43.0646	-89.4025
+Louis Hirsig House	b	43.0873	-89.3758
+Luther Memorial Church	b	43.071	-89.4032
+Machinery Row	b	43.0759	-89.3747
+Madison Brass Works	b	43.0939	-89.3438
+Madison Candy Company	b	43.078	-89.3721
+Madison Gas and Electric Company Powerhouse	b	43.0786	-89.3749
+Madison Masonic Temple	b	43.0776	-89.3868
+Madison Saddlery Company	b	43.0749	-89.3777
+Madison Vocational School	b	43.0741	-89.3871
+Madison Waterworks	b	43.0802	-89.3832
+Man Mound	s	43.4886	-89.671
+Manchester Street Bridge	t	43.4704	-89.756
+Maple Bluff Boy Scout Cabin	b	43.1096	-89.3642
+Marquette County Courthouse and Marquette County Sheriff's Office and Jail	b	43.7934	-89.33
+Marshall Memorial Hall	b	43.589	-89.7936
+Mazomanie Town Hall	b	43.1761	-89.7927
+McCormick-International Harvester Company Branch House	b	43.0776	-89.3735
+McCoy Farmhouse	b	43.0142	-89.397
+Merrimac Ferry	s	43.3681	-89.624
+Methodist Episcopal Church	b	43.7452	-89.1421
+Middleton Depot, Chicago, Milwaukee, and St. Paul Railroad	b	43.0949	-89.5111
+Miller House	b	43.081	-89.379
+Mount Horeb Public School	b	43.004	-89.7248
+Mt. Horeb Opera Block	b	43.0083	-89.7387
+Nashold 20-sided Barn	b	43.429	-89.0876
+Nathaniel W. Dean House	b	43.0683	-89.3257
+Nicholas Haight Farmstead	b	43.0025	-89.3787
+Old Executive Mansion	b	43.0797	-89.3868
+Old Indian Agency House	b	43.5591	-89.4373
+Old Indian Agency House	b	43.559	-89.4371
+Old Spring Tavern	b	43.0506	-89.4385
+Old Synagogue	b	43.0731	-89.3866
+Old U.S. Forest Products Laboratory	b	43.073	-89.4112
+Orpheum Theater	b	43.075	-89.3888
+Orton Park	s	43.0811	-89.3629
+Otto Sr. and Lisette Hahn House	b	43.2738	-89.7207
+Outlet Mound	s	43.0517	-89.3348
+Pardeeville Presbyterian Church	b	43.5353	-89.3024
+Philip H. and Margaret Gray House	b	43.081	-89.4863
+Plough Inn	b	43.0534	-89.4349
+Point of Rocks	s	43.433	-89.7756
+Portage Canal	t	43.5511	-89.444
+Quisling Towers Apartments	b	43.0781	-89.3883
+Ray S. and Theo P. Owen House	b	43.0546	-89.3376
+Reinhard and Amelia Schendel House	b	43.3394	-89.0135
+Richard T. Ely House	b	43.0716	-89.4163
+Richard W. and Margaret Mills House	b	43.3142	-89.5326
+Robert M. Bashford House	b	43.0789	-89.3871
+Robert M. Lamp House	b	43.0769	-89.3823
+Roberts House	b	43.0177	-89.8964
+Roethlisberger House	b	43.0147	-89.8985
+Ruhland, Charles and Anna	b	43.4654	-89.7418
+Salem Evangelical Church	b	43.2997	-89.8418
+Sauk City Fire Station	b	43.2706	-89.7232
+Sauk City High School	b	43.273	-89.7259
+Sauk County Courthouse	b	43.4703	-89.7433
+Schroeder-Bohrod House	b	43.0675	-89.3429
+Seth Peterson Cottage	b	43.563	-89.8251
+Seven Gables	b	43.4732	-89.7399
+Simeon Mills House	b	43.0929	-89.3442
+Simonds 10-Sided Barn	b	43.4752	-89.695
+St. John's Evangelical Lutheran Church	b	43.9199	-89.313
+St. Patrick's Roman Catholic Church	b	43.0768	-89.3791
+St. Peter's Roman Catholic Church	b	43.1398	-89.5411
+State Historical Society of Wisconsin	b	43.0753	-89.3998
+State Office Building	b	43.0719	-89.3817
+Steam Locomotive #1385	t	43.4587	-89.8749
+Steinle Turret Machine Company	b	43.0968	-89.3438
+Stock Pavilion	b	43.0748	-89.4152
+Sun Prairie Water Tower	t	43.1874	-89.2109
+Tenney Building	b	43.0729	-89.3817
+Tenney Park, Yahara River Parkway	s	43.091	-89.3651
+Thomas Stone Barn	b	43.008	-89.9232
+Thompson House Hotel	b	43.4674	-89.7401
+Thompson's Block	b	43.0749	-89.3811
+Thorstrand	b	43.0912	-89.4824
+Timothy C. and Katherine McCarthy House	b	43.0781	-89.3699
+Tompkins, Brindler Mound Group	s	43.0549	-89.3244
+Tripp Memorial Library and Hall	b	43.2914	-89.7216
+United States Post Office and Federal Courthouse	b	43.0732	-89.3812
+University Presbyterian Church and Student Center	b	43.0746	-89.3987
+University of Wisconsin Field House	b	43.0687	-89.4126
+University of Wisconsin Memorial Union	b	43.0741	-89.3996
+Vaughn's Hall and Blacksmith Shop	b	43.7918	-89.3296
+Wakeley, Giles Commercial Building	b	43.0766	-89.3833
+Walworth D. Porter Duplex Residence	b	43.4741	-89.7396
+Washburn Observatory and Observatory Director's Residence	b	43.0761	-89.4089
+Waubesa School	b	43.026	-89.2774
+Waunakee Railroad Depot	b	43.1916	-89.4544
+Wawbeek-Horace A.J. Upham House	b	43.6379	-89.7594
+West Madison Depot, Chicago, Milwaukee, and St. Paul Railway	b	43.0681	-89.3947
+Wiedenbeck, Dobelin Warehouse	b	43.0686	-89.3945
+Willard and Fern Tompkins House	b	43.0582	-89.337
+William Clark House	b	43.4635	-89.741
+William Collins House	b	43.0827	-89.3806
+William Ellery Leonard House	b	43.0613	-89.4171
+William Henry Brisbane House	b	43.1534	-89.9092
+William T. Leitch House	b	43.0839	-89.3792
+Wisconsin Heights Battlefield	s	43.2454	-89.7179
+Wisconsin Wagon Company Factory	b	43.0774	-89.3766
+Zion Evangelical Lutheran Church and Parsonage	b	43.3406	-89.0153
+Zona Gale House	b	43.5382	-89.4677

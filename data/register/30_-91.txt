@@ -1,0 +1,146 @@
+Evergreen Plantation	B	30.0219	-90.6457
+Oak Alley Plantation	B	30.005	-90.7768
+San Francisco Plantation House	B	30.0494	-90.6056
+Abita Springs Historic District	d	30.4776	-90.0359
+Bogue Falaya Park	d	30.471	-90.0945
+Denham Springs Commercial Historic District	d	30.4856	-90.9565
+Division of St. John Historic District	d	30.4772	-90.0942
+Downtown Amite Historic District	d	30.727	-90.5092
+Fontainebleau State Park	d	30.3408	-90.0336
+Garyville Historic District	d	30.058	-90.6192
+Hammond Historic District	d	30.5081	-90.4627
+Hammond Historic District	d	30.5057	-90.4611
+Houma Historic District	d	30.498	-90.701
+Independence Historic District	d	30.6361	-90.5007
+Laura Plantation	d	30.0069	-90.7239
+Oak Alley Plantation	d	30.0048	-90.7765
+Ponchatoula Commercial Historic District	d	30.44	-90.44
+Ponchatoula Commercial Historic District	d	30.4394	-90.442
+Pontchartrain Park Historic District	d	30.0227	-90.0425
+St. Michael's Church Historic District	d	30.0118	-90.8253
+St. Scholastica Priory and Cemetery	d	30.5292	-90.0643
+Zemurray Gardens Lodge Complex	d	30.6156	-90.3312
+312-320 Mississippi Street	b	30.1039	-90.9882
+4770 Music Street	b	30.0058	-90.0503
+Abita Springs Pavilion	b	30.4803	-90.0404
+Adam Lobell House	b	30.2943	-90.7958
+Arcola Presbyterian Church	b	30.7764	-90.518
+Ashland	b	30.1768	-90.9988
+Audubon Plantation House	b	30.3511	-90.9531
+Avondale Plantation Home	b	30.8632	-90.9882
+Bacas House	b	30.0239	-90.627
+Bay Tree	b	30.0034	-90.7808
+Bertus, Ducatel House	b	30.3511	-90.0647
+Blythewood	b	30.7311	-90.4988
+Bocage	b	30.1237	-90.9553
+Brown Hotel and Cafe	b	30.4849	-90.956
+Brumfield Homestead	b	30.9061	-90.1072
+Caire, E.J., & Co. Stores	b	30.046	-90.5601
+Camp Moore	s	30.887	-90.5039
+Carter House	b	30.4756	-90.4926
+Carter Plantation	b	30.4141	-90.5774
+Castleberry Boarding House	b	30.3324	-90.8501
+Cate House	b	30.5041	-90.464
+Charles Adolph, Sr. Kent House	b	30.9395	-90.5166
+Chauvin House	b	30.0876	-90.9056
+Christ Episcopal Church	b	30.4725	-90.0851
+Claiborne Cottage Hotel	b	30.4736	-90.0882
+Clear Creek AME Church	b	30.9367	-90.8768
+Colonial Sugars Company, Power House	b	30.0501	-90.6827
+Decareaux House	b	30.2984	-90.799
+Dendinger House	b	30.4103	-90.1607
+Denham Springs City Hall	b	30.4854	-90.9568
+Deslattes House	b	30.294	-90.7941
+Dew Drop Social and Benevolent Hall	b	30.3557	-90.0622
+Dixon House	b	30.3199	-90.9716
+Dugas House	b	30.0363	-90.6027
+Emilie Plantation House	b	30.0461	-90.6095
+Episcopal Church of the Incarnation	b	30.7302	-90.5066
+Epney	b	30.7103	-90.3212
+Felicite Plantation	b	30.0063	-90.7654
+First Christian Church	b	30.5059	-90.4584
+Flagstaff	b	30.3518	-90.0655
+Folsom Branch Library	b	30.6293	-90.1867
+Fort St. John	s	30.0225	-90.0833
+Fourth Church of Christ, Scientist	b	30.0017	-90.1144
+Franklinton High School	b	30.8497	-90.1582
+Frederick House	b	30.4709	-90.0968
+G.W. Nesom House	b	30.577	-90.4841
+Godchaux, Reserve Plantation House	b	30.0556	-90.5638
+Grace Memorial Episcopal Church	b	30.516	-90.4626
+Graugnard House	b	30.0551	-90.5893
+Greater St. James AME Church	b	30.5099	-90.4592
+Greenlaw House	b	30.8502	-90.1574
+Greenlawn	b	30.7248	-90.5065
+Greensburg Land Office	b	30.8292	-90.6671
+Griffin's Bakery	b	30.3562	-90.0676
+Guitreau House	b	30.3217	-90.8102
+Hammond High School	b	30.5047	-90.4556
+Hammond High School Gymnasium	b	30.502	-90.4637
+Haydel, Jones House	b	30.0446	-90.5542
+Helvetia Dependency	b	30.1175	-90.9622
+Hermitage	b	30.1161	-90.9628
+Holiday Inn Highrise East	b	30.01	-90.0141
+Holly Grove	b	30.9286	-90.9496
+Hope Plantation House	b	30.0405	-90.6177
+Hungarian Settlement School	b	30.4695	-90.5786
+Husser School-Husser Community Center	b	30.6722	-90.3303
+Jay House	b	30.4081	-90.1429
+Johnson House	b	30.358	-90.0676
+Judge Felix Poche' Plantation House	b	30.0124	-90.8269
+Knight Cabin	b	30.8551	-90.1666
+Kraemer House	b	30.2982	-90.9622
+Landry Tomb	t	30.0995	-90.986
+Lemann Store	b	30.1062	-90.9874
+Little Texas	b	30.0226	-90.7199
+Longbranch Annex	b	30.4819	-90.0424
+Ltd. Lutcher & Moore Cypress Lumber Co. Headquarters Building	b	30.0406	-90.6977
+Lutcher United Methodist Church	b	30.043	-90.6998
+Luther V. and Josie N. Settoon House	b	30.4287	-90.5465
+Macedonia Baptist Church	b	30.5921	-90.6524
+Madisonville Bank	b	30.4078	-90.1593
+Madisonville Boarding House	b	30.4047	-90.1569
+Madisonville Town Hall	b	30.4096	-90.1588
+McCaleb House	b	30.4031	-90.1572
+McGehee Hall, Southeastern Louisiana State University	b	30.5116	-90.4674
+McGehee House	b	30.4951	-90.4554
+Miller Memorial Library	b	30.5025	-90.4647
+Millet House	b	30.0448	-90.6855
+Mollere House	b	30.4427	-90.3347
+Montegut Plantation House	b	30.0586	-90.4814
+Moore House	b	30.3511	-90.0644
+Morel-Nott House	b	30.3588	-90.0792
+Mount's Villa	b	30.4349	-90.4872
+Nehemiah Magee House	b	30.9433	-90.3313
+New Orleans Federal Savings and Loan Building	b	30.0066	-90.0315
+Nichols House	b	30.4405	-90.4735
+OLIVE JEANETTE	t	30.0419	-90.6965
+Oaks Hotel	b	30.5144	-90.4621
+Old Livingston Parish Courthouse	b	30.4285	-90.5461
+Old St. Helena Parish Jail	b	30.8292	-90.6671
+Our Lady of Grace Church	b	30.0733	-90.5564
+Randal House	b	30.5116	-90.46
+Rankin House	b	30.3351	-90.0038
+Reed Farmstead Log Dependencies	b	30.6824	-90.3274
+Robert H. Babington House	b	30.8488	-90.1576
+Robert Penn Warren House	b	30.3083	-90.9737
+Saint Joseph Abbey Church	b	30.5267	-90.1115
+Saint Joseph Abbey Refectory	b	30.5277	-90.1131
+Sardy House	b	30.4037	-90.1569
+Sorapuru House	b	30.0467	-90.4981
+St. Joseph Plantation House	b	30.006	-90.7723
+St. Margaret Catholic Church	b	30.4736	-90.5804
+Stevenson House	b	30.5029	-90.464
+Sunnybrook	b	30.5185	-90.0476
+Sylvest House	b	30.8553	-90.1663
+Tchefuncte River Range Rear Light	t	30.3792	-90.1697
+The Houmas	b	30.1399	-90.934
+Thomas M. Babington House	b	30.8462	-90.1578
+Varnado, D.A. and Son Store	b	30.8442	-90.1543
+Walker High School	b	30.4895	-90.8633
+Warren House	b	30.9508	-90.1777
+Wascom House	b	30.5116	-90.4599
+Whitney Plantation	b	30.0396	-90.6498
+William Lee and Eudora Courtney Bazoon Farmstead	b	30.8556	-90.8022
+Woodland Plantation	b	30.061	-90.4824
+Zemurray Gardens Lodge Complex	b	30.625	-90.3315

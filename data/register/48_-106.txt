@@ -1,0 +1,5 @@
+Daniels County Courthouse	b	48.7908	-105.4206
+Fort Peck Agency	s	48.115	-105.1943
+LaPierre Barn	b	48.8449	-105.4789
+Lewis and Clark Bridge	t	48.0671	-105.5354
+Mansfield A. Daniels House	b	48.7731	-105.4647

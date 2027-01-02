@@ -1,0 +1,14 @@
+Senator George William Norris House	B	40.2041	-100.626
+Bartley Sales Barn	b	40.2507	-100.3064
+Cambridge State Aid Bridge	t	40.2736	-100.1659
+Carnegie Public Library	b	40.9298	-100.1606
+Ernest A. Calling House	b	40.9332	-100.1604
+H. P. Stutton House	b	40.203	-100.6261
+Keystone Hotel	b	40.2058	-100.6323
+McCook Public-Carnegie Library	b	40.2015	-100.6256
+McCook YMCA	b	40.2016	-100.6262
+Midway Stage Station	b	40.8854	-100.148
+Red Willow County Courthouse	b	40.202	-100.6261
+Second, Generation Norden Bombsight Vault	t	40.3081	-100.7039
+St. Paul's Methodist Protestant Church	b	40.1145	-100.8157
+W.H. Faling House	b	40.2824	-100.1691

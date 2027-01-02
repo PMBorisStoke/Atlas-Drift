@@ -1,0 +1,95 @@
+Lincoln Home National Historic Site	D	39.7973	-89.6448
+Lincoln Tomb	T	39.8234	-89.6575
+Old State Capitol	B	39.8011	-89.6486
+Susan Lawrence Dana House	B	39.7942	-89.6514
+Vachel Lindsay House	B	39.7959	-89.6498
+Carlinville Historic District	d	39.2806	-89.869
+Central Springfield Historic District	d	39.799	-89.6482
+Central Springfield Historic District	d	39.8007	-89.6492
+Central Springfield Historic District	d	39.4775	-89.3883
+Illinois State Fairgrounds	d	39.8376	-89.6416
+Kitchell Park	d	39.3872	-89.0801
+Lincoln's New Salem Village	d	39.9815	-89.8422
+Manske, Niemann Farm	d	39.1394	-89.6869
+Oak Ridge Cemetery	d	39.8242	-89.6577
+Taylorville Courthouse Square Historic District	d	39.5488	-89.2952
+Washington Park	d	39.7899	-89.6754
+Abraham Lincoln Memorial Garden	s	39.7046	-89.5989
+Alvin S. Keys House	b	39.7822	-89.6842
+Ariston Cafe	b	39.1773	-89.6681
+Bell Miller Apartments	b	39.7927	-89.6539
+Belvidere Cafe, Motel and Gas Station	b	39.1711	-89.6675
+Bolivia Road Bridge	t	39.7693	-89.3457
+Bressmer-Baker House	b	39.7919	-89.6484
+Brewer Freeman Sawyer House	b	39.1563	-89.4939
+Brown Shoe Company Factory	b	39.174	-89.6546
+Brunk Farmstead	b	39.6976	-89.5867
+Caldwell Farmstead	b	39.7026	-89.7058
+Camp Butler National Cemetery	s	39.8334	-89.5553
+Camp Lincoln Commissary Building	b	39.8208	-89.6689
+Carlinville Chapter House	b	39.2978	-89.8757
+Christ Episcopal Church	b	39.7973	-89.6476
+Clarkson W. Freeman House	b	39.7993	-89.6638
+Clayville Tavern	b	39.8736	-89.8973
+Col. Matthew Rogers Building	b	39.9601	-89.724
+Cong. James M. Graham House	b	39.7979	-89.6468
+Cornelius Flagg Farmstead	b	39.8898	-89.6162
+Dr. Charles Compton House	b	39.7865	-89.6804
+Edwards Place	b	39.8095	-89.6503
+Elijah Iles House	b	39.781	-89.6503
+Executive Mansion	b	39.7967	-89.6501
+Fisher Building, Latham Block	b	39.7995	-89.6477
+Fred Gottschalk Grocery Store	b	39.7965	-89.6579
+George Blackman House	b	39.1531	-89.4937
+George M. Brinkerhoff House	b	39.8213	-89.6486
+Gov. Richard Yates House	b	39.7992	-89.6727
+Great Western Railroad Depot	b	39.7994	-89.6425
+H. P. Boult House	b	39.7884	-89.6538
+Hayward-Hill House	b	39.1564	-89.4835
+Heimberger House	b	39.7902	-89.6655
+Hickox Apartments	b	39.7953	-89.6513
+Howard K. Weber House	b	39.7918	-89.6467
+Hugh M. Garvey House	b	39.7839	-89.6874
+Illinois Department of Mines and Minerals-Springfield Mine Rescue Station	b	39.7748	-89.6482
+Illinois Route 4, North of Auburn	t	39.6175	-89.7477
+Illinois State Bank Building	b	39.52	-89.0609
+Illinois State Capitol	b	39.7987	-89.6548
+Jennings Ford Automobile Dealership	b	39.7993	-89.6511
+John C. Anderson House	b	39.2914	-89.8867
+John F. Bretz House and Warehouse	b	39.8141	-89.6496
+John L. Lewis House	b	39.794	-89.673
+Joseph Miller House	b	39.7494	-89.4526
+Joseph Ross House	b	39.728	-89.4346
+Lazy A Motel	b	39.8393	-89.6332
+Lewis H. Thomas House	b	39.5086	-89.6437
+Lincoln Colored Home	b	39.7976	-89.6398
+Litchfield Elks Lodge No. 654	b	39.178	-89.654
+Litchfield Public Library	b	39.1778	-89.6549
+Louis Jehle House	b	39.3842	-89.0757
+Maid-Rite Sandwich Shop	b	39.8027	-89.6583
+Montgomery County Courthouse	b	39.1613	-89.4934
+Power Farmstead	b	39.9448	-89.6631
+Price, Prather House	b	39.9547	-89.5464
+Price/Wheeler House	b	39.7954	-89.6462
+Rippon, Kinsella House	b	39.817	-89.6519
+Robert Buckles Barn	b	39.9856	-89.2737
+Route 66 South of Lake Springfield	t	39.6725	-89.6233
+Route 66 by Carpenter Park	t	39.8727	-89.6144
+Route 66, Girard to Nilwood	t	39.4154	-89.788
+Route 66, Litchfield to Mount Olive	t	39.1385	-89.6885
+Samuel Moody Grubbs House	b	39.1778	-89.6528
+Shriver Farmstead	b	39.5121	-89.7807
+Soulsby Service Station	b	39.0732	-89.7356
+St. Nicholas Hotel	b	39.8027	-89.6503
+Strawbridge-Shepherd House	b	39.7225	-89.6167
+Sugar Creek Covered Bridge	t	39.6404	-89.6621
+Taft Farmstead	b	39.7525	-89.5595
+Taylor Apartments	b	39.7893	-89.6561
+Taylorville Chautauqua Auditorium	b	39.5397	-89.2959
+The Town House	b	39.7964	-89.6465
+Tiger, Anderson House	b	39.8443	-89.7087
+Trobaugh, Good House	b	39.7965	-89.0109
+US ARMY Aircraft P-51D-25NA 44-73287	t	39.841	-89.676
+Union Miners Cemetery	s	39.0812	-89.7315
+Union Station	b	39.8037	-89.6483
+Virgil Hickox House	b	39.7981	-89.6488

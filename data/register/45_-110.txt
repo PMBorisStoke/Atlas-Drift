@@ -1,0 +1,42 @@
+4K Ranch	d	45.3805	-109.6945
+Camp Senia Historic District	d	45.1709	-109.4768
+Camp Senia Historic District	d	45.172	-109.4766
+Hi Bug Historic District	d	45.1929	-109.2503
+John Otto Spannring Family Farm	d	45.8148	-109.8424
+Kero Farmstead Historic District	d	45.2935	-109.2192
+Meyers Creek Work Center	d	45.4899	-109.918
+Red Lodge Brewing Company, Red Lodge Canning Company	d	45.1962	-109.2453
+Red Lodge Commercial Historic District	d	45.1879	-109.2473
+Red Lodge Commercial Historic District	d	45.1941	-109.2462
+Red Lodge Commercial Historic District	d	45.1926	-109.2473
+Rock Creek Ranger Station Historic District	d	45.1568	-109.3023
+Smith Mine Historic District	d	45.1605	-109.1907
+Yellowstone Bighorn Research Association Camp	d	45.1221	-109.2716
+Atlas Block	b	45.637	-109.2528
+Bearcreek Bank	b	45.161	-109.159
+Bearcreek Cemetery	s	45.1579	-109.1391
+Big Timber Town Hall	b	45.8339	-109.9538
+Calvary Episcopal Church	b	45.1876	-109.2495
+Carnegie Public Library	b	45.8324	-109.9526
+Charles and Gladys Pelton House	b	45.4079	-109.5245
+Cooke City Store	b	45.0194	-109.9346
+Dean School	b	45.4043	-109.69
+Grand Hotel	b	45.8344	-109.9545
+Halfway House	b	45.5688	-109.3332
+Henry Gebo House	b	45.3027	-109.1548
+Kent Dairy Round Barn	b	45.2193	-109.2423
+Kose Hall	b	45.1427	-109.0081
+Michael Jacobs House	b	45.6399	-109.2598
+Montana, Wyoming and Southern Railroad Depot	b	45.1431	-109.0104
+Mountain View Cemetery	s	45.6419	-109.2736
+Oliver H. Hovda House	b	45.5219	-109.4404
+Red Lodge Communal Mausoleum	b	45.1965	-109.2624
+Regis Grocery	b	45.1818	-109.25
+Sandstone and Cobblestone Schools	b	45.5102	-109.4466
+St. Mark's Episcopal Church	b	45.8314	-109.954
+Stillwater County Courthouse	b	45.6409	-109.2535
+Torgrimson Place	b	45.3942	-109.5484
+W. H. Norton House	b	45.6409	-109.2538
+Waborn (Wabe) and Sarah E. Harrison Ranch House	b	45.7877	-109.7832
+Warila Boarding House and Sauna	b	45.1876	-109.2446
+Yodeler Motel	b	45.1825	-109.2477

@@ -1,0 +1,5 @@
+Sweetwater Commercial Historic District	d	32.4643	-100.4108
+First National Bank Building	b	32.4713	-100.4088
+I.M. and Margaret Newman House	b	32.4747	-100.4029
+R. A. Ragland Building	b	32.4714	-100.4085
+Scott-Majors House	b	32.3909	-100.8648

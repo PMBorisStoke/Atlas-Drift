@@ -1,0 +1,114 @@
+James K. Polk House	B	35.615	-87.0373
+Rattle and Snap	B	35.5625	-87.155
+Ashwood Rural Historic District	d	35.5771	-87.1387
+Bon Aqua Springs Historic District	d	35.9467	-87.3178
+Columbia Arsenal	d	35.6156	-87.0589
+Columbia Commercial Historic District	d	35.6142	-87.035
+Columbia West End Historic District	d	35.6164	-87.0492
+Craig Family Farm	d	35.6867	-87.9012
+Hallehurst	d	35.2542	-87.0898
+Hurricane Mills Rural Historic District	d	35.9662	-87.786
+Lawrenceburg Commercial Historic District	d	35.2417	-87.3346
+Lawrenceburg No. 2 Hydroelectric Station	d	35.2154	-87.363
+Lynnville Historic District	d	35.3775	-87.0058
+Maplewood Cemetery	d	35.1945	-87.0288
+Milky Way Farm	d	35.313	-87.039
+Mount Pleasant Commercial Historic District	d	35.5313	-87.9014
+North Main Street Historic District	d	35.5405	-87.2039
+Pleasant Historic District	d	35.5357	-87.2138
+Primm Springs Historic District	d	35.8234	-87.2502
+Pulaski Courthouse Square Historic District	d	35.2004	-87.0312
+Sam Davis Avenue Historic District	d	35.1981	-87.0267
+South Pulaski Historic District	d	35.1954	-87.0343
+Water Street Historic District	d	35.3877	-87.9926
+Webster Farm	d	35.6229	-87.2215
+West Sixth Street and Mayes Place Historic District	d	35.6172	-87.038
+Ambrose Blackburn Farmstead	b	35.5662	-87.3986
+Amis Prewitt Finney House	b	35.4622	-87.0007
+Andrew Scott House	b	35.466	-87.0419
+Austin Hewitt Home	b	35.2013	-87.0272
+Bank of Loretto	b	35.0775	-87.4402
+Beasley, Parham House	b	35.8386	-87.1134
+Beechlawn Advance and Retreat	b	35.5691	-87.0422
+Blythewood	b	35.6048	-87.0526
+Bodenham (Colored) School	b	35.2513	-87.1734
+Bodenham Mill	b	35.2352	-87.1557
+Breckenridge Hatter's Shop	b	35.5353	-87.2065
+Bridgeforth High School	b	35.2127	-87.0264
+Brown-Daly-Horne House	b	35.1996	-87.0336
+C.C. Card Auto Company Building	b	35.1588	-87.8745
+Campbell Chapel African Methodist Episcopal Church	b	35.225	-87.0375
+Church House	b	35.6155	-87.0387
+Church of the Messiah	b	35.1999	-87.0332
+Clifton Place	b	35.5784	-87.1152
+Clifton Place	b	35.2681	-87.0734
+Collinwood Railroad Station	b	35.1736	-87.7393
+Columbia Central High School	b	35.6137	-87.0413
+Columbia Hydroelectric Station	t	35.6155	-87.0148
+Copeland Whitfield House	b	35.1726	-87.0164
+Crockett Theater	b	35.242	-87.3346
+Dr. Benjamin Franklin Smith House	b	35.3784	-87.0317
+Dr. Richard Calvin Bromley House	b	35.7813	-87.8294
+Dr. Samuel Mayes House	b	35.6003	-87.1808
+Elisha White House	b	35.3757	-87.0359
+Elm Springs	b	35.5848	-87.0305
+Evans Chapel United Methodist Church	b	35.3537	-87.9552
+Fairmont	b	35.5863	-87.0254
+Farmers and Merchants Bank	b	35.3198	-87.3053
+First Presbyterian Church of Clifton	b	35.3847	-87.9942
+First Presbyterian Church of Pulaski	b	35.1981	-87.033
+First United Methodist Church of Columbia	b	35.6153	-87.0363
+Garrett House	b	35.2416	-87.3359
+George W. Tillery House	b	35.2361	-87.043
+George Webster House	b	35.6341	-87.2126
+Hamilton Place	b	35.5716	-87.153
+Hohenwald Railroad Depot	b	35.5474	-87.5499
+Hufstedler Gravehouse	t	35.5662	-87.8243
+Hughes House	b	35.386	-87.9972
+James Buchanan Walker House	b	35.779	-87.4702
+James Dickson House	b	35.689	-87.9603
+John Gordon House	b	35.7199	-87.2607
+Jonathan Amis House	b	35.4909	-87.0453
+Lawrence County Jail	b	35.2412	-87.3375
+Lawrenceburg No. 1 Hydroelectric Station	t	35.2287	-87.358
+Lewis County Courthouse	b	35.5515	-87.5527
+Lucius Frierson House	b	35.6158	-87.0404
+Mayes-Hutton House	b	35.617	-87.0381
+Mercer Hall	b	35.6098	-87.0462
+Merritt H. Booker House	b	35.4709	-87.009
+Netherland Tait House	b	35.4647	-87.4706
+Newton White House	b	35.2323	-87.0191
+Old Natchez Trace	t	35.0643	-87.8056
+Olivet United Methodist Church, Parsonage and School	b	35.2945	-87.0261
+Original Church of God	b	35.2095	-87.0281
+Patrick Maguire House	b	35.6262	-87.0411
+Perry County Courthouse	b	35.617	-87.8383
+Pillow Place	b	35.5716	-87.0812
+Pillow, Bethel House	b	35.5686	-87.1159
+Pine Hill	b	35.5864	-87.1276
+Polk Sisters' House	b	35.615	-87.0378
+Pulaski Courthouse Square Historic District	b	35.1999	-87.029
+Rally Hill	b	35.6134	-87.039
+Reveille	b	35.2003	-87.0345
+Sacred Heart of Jesus Church	b	35.0769	-87.4434
+Sacred Heart of Jesus Church	b	35.2463	-87.3354
+Skipwith Hall	b	35.6416	-87.1431
+Sparkman, Skelley Farm	b	35.8538	-87.0379
+St. John's Episcopal Church	b	35.5742	-87.1389
+St. Joseph Church	b	35.0332	-87.5031
+St. Mary's Cemetery	s	35.0315	-87.4149
+St. Peter's Episcopal Church	b	35.6146	-87.0384
+State Bank of Tennessee	b	35.6149	-87.0358
+Sycamore Landing	b	35.9361	-87.9157
+The Athenaeum	b	35.6142	-87.0414
+Triangle School	b	35.9414	-87.1494
+Union Station	b	35.6082	-87.0373
+United States Post Office and Court House	b	35.6139	-87.0352
+Vine Hill	b	35.6468	-87.2134
+Walnut Grove	b	35.5403	-87.203
+Wayne County Courthouse	b	35.3198	-87.7627
+Waynesboro Cumberland Presbyterian Church	b	35.3212	-87.7634
+Wilkerson Place	b	35.299	-87.0808
+Wilkinson-Martin House	b	35.211	-87.0274
+William Watkins House	b	35.5649	-87.1942
+Zion Presbyterian Church	b	35.5963	-87.1474

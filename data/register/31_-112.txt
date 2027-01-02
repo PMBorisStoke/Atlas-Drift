@@ -1,0 +1,9 @@
+Tumacacori Museum	B	31.5678	-111.0511
+Ruby	d	31.4908	-111.2373
+Tumacacori National Monument	d	31.5692	-111.0506
+Arivaca Schoolhouse	b	31.5788	-111.3307
+Atascosa Lookout House	b	31.4259	-111.1469
+Old Tubac Schoolhouse	b	31.612	-111.0468
+Rojas House	b	31.6128	-111.0457
+Tubac Presidio	s	31.6119	-111.0455
+U.S. Inspection Station, Sasabe, Arizona	b	31.4832	-111.5442

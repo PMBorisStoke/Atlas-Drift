@@ -1,0 +1,6 @@
+Douglas Crossing Bridge	t	37.7953	-102.2559
+Santa Fe Trail, Cimarron National Grassland Segment 2	s	37.1176	-102.0044
+Santa Fe Trail-Cimarron National Grassland Segment 1	s	37.1103	-102.0321
+Springfield Schoolhouse	b	37.3469	-102.6229
+Stonington First Methodist, Episcopal Church	b	37.2946	-102.1885
+Two Buttes Gymnasium	b	37.5602	-102.3991

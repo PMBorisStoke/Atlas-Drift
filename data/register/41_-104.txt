@@ -1,0 +1,31 @@
+Robidoux Pass	S	41.8087	-103.8419
+Daniel and Sarah Herboldsheimer Ranch	d	41.2788	-103.2242
+Morrill County Courthouse	d	41.6678	-103.0999
+Camp Clarke Bridge Site	s	41.6912	-103.1786
+Chimney Rock National Historic Site	s	41.703	-103.3467
+Courthouse and Jail House Rocks	s	41.6031	-103.1155
+Deadwood Draw	s	41.1608	-103.0081
+Fontenelle Apartment House	b	41.8611	-103.6574
+Fraternal Hall	b	41.2368	-103.6633
+Gering Courier Building	b	41.8231	-103.6601
+Gridley, Howe, Faden, Atkins Farmstead	b	41.2467	-103.6639
+Interstate Canal Bridge	t	41.9972	-103.6389
+Kimball County Courthouse	b	41.2352	-103.6619
+Knorr, Holden Continuous Corn Plot	s	41.9496	-103.7078
+Lincoln Hotel	b	41.8611	-103.6624
+M. B. Quivey House	b	41.9424	-103.8139
+Maginnis Irrigation Aqueduct	t	41.2291	-103.7782
+Marquis Opera House	b	41.8624	-103.6625
+Midwest Theater	b	41.8636	-103.6627
+Saddle Club	b	41.8576	-103.6934
+Sandford Hall	b	41.9402	-103.8219
+Schuetz Log Cabin	b	41.501	-103.0885
+Scotts Bluff County Courthouse	b	41.8263	-103.6609
+Scottsbluff Carnegie Library	b	41.8642	-103.6612
+Severin Sorensen House	b	41.8321	-103.6706
+Sioux Ordnance Depot Fire & Guard Headquarters	b	41.2146	-103.1043
+Tri-State Land Company Headquarters Building	b	41.8596	-103.6632
+US Post Office, Scottsbluff	b	41.8621	-103.6603
+Water Holes Ranch	s	41.3069	-103.1146
+Western Public Service Building	b	41.864	-103.6624
+Wheat Growers Hotel	b	41.2382	-103.6604

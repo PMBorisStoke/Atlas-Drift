@@ -1,0 +1,9 @@
+Tybee Island Back River Historic District	d	31.9929	-80.853
+Tybee Island Strand Cottages Historic District	d	31.9967	-80.8469
+Bordley Cottage-Beach View House	b	31.9909	-80.8502
+Curry-Miller-Byrd Cottage	b	31.9918	-80.8488
+Edgar A. Weil House	b	31.9971	-80.8539
+J. Herbert and Julia Johnson Raised Tybee Cottage	b	31.9963	-80.8496
+James and Odessa, Jr. Rourke Raised Tybee Cottage	b	31.997	-80.8526
+Sea View Apartments	b	31.9909	-80.8514
+The Carbo House	b	31.992	-80.8479

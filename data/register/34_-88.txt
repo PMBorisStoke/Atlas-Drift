@@ -1,0 +1,89 @@
+Ivy Green	B	34.74	-87.7069
+Wilson Dam	T	34.8025	-87.6271
+Cherry Street Historic District	d	34.8094	-87.674
+Colbert County Courthouse Square Historic District	d	34.7338	-87.7035
+College Place Historic District	d	34.8127	-87.6805
+College Place Historic District	d	34.8135	-87.6802
+Courtland Historic District	d	34.6682	-87.3087
+Courtland Historic District	d	34.6674	-87.3076
+Downtown Florence Historic District	d	34.8001	-87.6753
+Downtown Florence Historic District	d	34.8018	-87.6751
+Joseph Wheeler Plantation	d	34.6518	-87.2555
+Locust Street Historic District	d	34.802	-87.6816
+McFarland Heights	d	34.7914	-87.684
+Moulton Courthouse Square Historic District	d	34.4811	-87.2917
+Nitrate Village No. 1 Historic District	d	34.7429	-87.7207
+Overton Farm	d	34.3848	-87.9584
+Pearce's Mill	d	34.1227	-87.8382
+Russellville Commercial Historic District	d	34.5067	-87.7295
+Sannoner Historic District	d	34.805	-87.6794
+Seminary, O'Neal Historic District	d	34.8056	-87.6774
+Sheffield Downtown Commercial Historic District	d	34.7615	-87.7
+Sheffield Residential Historic District	d	34.7685	-87.7011
+Tuscumbia Historic District	d	34.733	-87.7021
+Walnut Street Historic District	d	34.8071	-87.6736
+Walnut Street Historic District	d	34.8064	-87.6744
+Walnut Street Historic District	d	34.8082	-87.6746
+Wheeler Hydroelectric Project	d	34.8059	-87.3891
+Wilson Park Houses	d	34.8041	-87.6752
+Wood Avenue Historic District	d	34.812	-87.6744
+Wood Avenue Historic District	d	34.8088	-87.6775
+Wood Avenue Historic District	d	34.8121	-87.6764
+Alabama Iron Works	s	34.4669	-87.7783
+Belmont	b	34.662	-87.6672
+Blackburn House	b	34.7923	-87.0545
+Boxwood Plantation Slave Quarter	b	34.6358	-87.1137
+Bride's Hill	b	34.6718	-87.245
+Chambers, Robinson House	b	34.7667	-87.6972
+Clyde Carter House	b	34.791	-87.527
+Coffee High School	b	34.808	-87.6757
+Courtview	b	34.8059	-87.6795
+Crane Hill Masonic Lodge	b	34.097	-87.0438
+Dr. Robert Price Irwin House	b	34.4785	-87.2911
+Dr. William E. Murphey House	b	34.6464	-87.1018
+E. H. Darby Lustron House	b	34.7894	-87.6883
+E.L. Newman Lustron House	b	34.7705	-87.6804
+Easterwood House	b	34.7552	-87.9635
+Ernest Baxter Fite House	b	34.1337	-87.9909
+Feldman's Department Store	b	34.2263	-87.6251
+Felix Grundy Norman House	b	34.7355	-87.7038
+Florence Wagon Works Site	s	34.8024	-87.6425
+Florence, Alabama Music Enterprises (FAME) Recording Studios	b	34.745	-87.6668
+Forest Home	b	34.6119	-87.0666
+Forks of Cypress	s	34.8456	-87.7256
+Forks of Cypress Cemetery	s	34.8482	-87.722
+George Coulter House	b	34.796	-87.6754
+Goode-Hall House	b	34.7256	-87.3903
+Gov. Robert Patton House	b	34.8243	-87.6429
+Houston Jail	b	34.1414	-87.2577
+Ice House	b	34.4812	-87.2898
+James Martin House	b	34.8158	-87.7033
+John Daniel Rather House	b	34.7306	-87.6989
+John Johnson House	b	34.7682	-87.4549
+John McMahon House	b	34.6686	-87.3059
+John and Archibald Christian House	b	34.7181	-87.7038
+Johnson's Woods	b	34.7406	-87.6932
+Karsner-Carroll House	b	34.8017	-87.6764
+Larimore House	b	34.8468	-87.66
+Maud Lindsay Free Kindergarten	b	34.8071	-87.6497
+Memphis & Charleston Railroad Bridge	t	34.7818	-87.6684
+Muscle Shoals Sound Studio	b	34.7679	-87.6739
+Old Brick Presbyterian Church	b	34.7708	-87.5243
+Old Natchez Trace (310-2A)	t	34.9252	-87.844
+Peter F., Sr. Armistead House	b	34.8411	-87.7397
+Preuit Oaks	b	34.6776	-87.5101
+Rogers Department Store	b	34.8007	-87.6764
+Rosenbaum House	b	34.793	-87.6804
+Shady Grove Methodist Church and Cemetery	b	34.1415	-87.0355
+Southall Drugs	b	34.8012	-87.6767
+St. John's Episcopal Church	b	34.7345	-87.7021
+The Oaks	b	34.6721	-87.5909
+Thomas Holland House	b	34.5978	-87.2039
+Tuscumbia Landing Site	s	34.7491	-87.7255
+WZZA Radio Station	b	34.7082	-87.6934
+Water Tower	t	34.8248	-87.6909
+Wesleyan Hall	b	34.809	-87.6798
+William Bowen Lustron House	b	34.7924	-87.6915
+William Koger House	b	34.82	-87.8729
+William Winston House	b	34.7383	-87.7011
+Winston County Courthouse	b	34.1468	-87.4021

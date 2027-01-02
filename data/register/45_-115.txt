@@ -1,0 +1,12 @@
+Cabin Creek Ranch	d	45.139	-114.9338
+Cold Meadows Guard Station	d	45.286	-114.9421
+Deep Creek Ranger Station	d	45.7051	-114.7183
+Leesburg	d	45.2263	-114.1121
+West Fork Ranger Station	d	45.8159	-114.2575
+Alta Ranger Station	b	45.6189	-114.2995
+Blacky Foster House	b	45.4859	-114.9756
+Boulder Point Lookout	b	45.8378	-114.289
+Butts Point Creek Fire Lookout	b	45.3616	-114.7374
+Gardiner Peak Lookout	b	45.9699	-114.7666
+Medicine Point Lookout	b	45.8069	-114.1102
+Salmon Mountain Lookout	b	45.6169	-114.8368

@@ -1,0 +1,9 @@
+Fort Apache Historic District	D	33.7892	-109.9875
+Clifton Townsite Historic District	d	33.0562	-109.2982
+North Central Avenue Streetscape Historic District	d	33.3275	-109.5748
+Alpine Elementary School	b	33.8475	-109.1416
+Bear Mountain Lookout Complex	t	33.5333	-109.1446
+Clifton Casa Grande Building	b	33.057	-109.2984
+Dell Potter Ranch House	b	33.0826	-109.3038
+PS Knoll Lookout Complex	t	33.7546	-109.3984
+Park Avenue Bridge	t	33.0562	-109.2992

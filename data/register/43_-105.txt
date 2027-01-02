@@ -1,0 +1,9 @@
+Charles and Ollie Lampert Ranch	d	43.6257	-104.0139
+Edna and Ernest Young Ranch	d	43.4866	-104.0447
+Newcastle Commercial District	d	43.8562	-104.2024
+Cambria Casino	b	43.9555	-104.1932
+DSD Bridge over Cheyenne River	t	43.4212	-104.1319
+Jenney Stockade Site	s	43.8103	-104.1134
+US Post Office, Newcastle Main	b	43.8551	-104.2027
+Weston County Courthouse	b	43.8578	-104.203
+Wyoming Army National Guard Cavalry Stable	b	43.8492	-104.1931

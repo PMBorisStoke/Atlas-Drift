@@ -1,0 +1,87 @@
+Albert Lea Commercial Historic District	d	43.6503	-93.3683
+Albert Lea Commercial Historic District	d	43.6484	-93.369
+Blooming Prairie Commercial Historic District	d	43.8649	-93.0511
+East Park Historic District	d	43.155	-93.1846
+Elmwood-St. Joseph Municipal Cemetery Historic District	d	43.1401	-93.2051
+Forest Park Historic District	d	43.1534	-93.2159
+Main Street Commercial Buildings	d	43.929	-93.9554
+Mason City Downtown Historic District	d	43.1572	-93.201
+Northwood Central Avenue Historic District	d	43.4461	-93.2229
+Parker's Woods Park Historic District	d	43.154	-93.2129
+Pilot Knob State Park, Trail Area (Area 6a, 6c)	d	43.2485	-93.5574
+Pilot Knob State Park: Portals in Area 5b	d	43.2554	-93.5463
+Rock Crest-Rock Glen Historic District	d	43.1506	-93.1925
+A. J. Andrus Duplex	b	43.1516	-93.2003
+Albert Lea City Hall	b	43.6504	-93.3691
+Amaziah and Cornelia (Wait) Cannon House	b	43.1693	-93.2603
+C. F. Franke House	b	43.1511	-93.2072
+C. P. Shipley House	b	43.1546	-93.2156
+Charles J. Thompson House	b	43.2662	-93.6385
+Charles Seney House	b	43.1579	-93.2152
+Chicago, Milwaukee, St. Paul and Pacific Depot and Lunchroom	b	43.7463	-93.7241
+Chicago, Milwaukee, St. Paul and Pacific Railroad Depot	b	43.6402	-93.3688
+Chicago, Milwaukee, and St. Paul Railroad-Grafton Station	b	43.3259	-93.0705
+Chris Rye House	b	43.1521	-93.2017
+City National Bank Building	b	43.1515	-93.2014
+Clarks Grove Cooperative Creamery	b	43.7635	-93.3287
+Clear Lake Lake Wall	t	43.1352	-93.3842
+Curtis Yelland House	b	43.1485	-93.2063
+District No. 40 School	b	43.7461	-93.8272
+Dr. Albert C. Wedge House	b	43.6517	-93.3697
+Dr. G. C. Stockman House	b	43.1509	-93.2082
+Duncan Rule House	b	43.1498	-93.1956
+E. R. Gibson House	b	43.1555	-93.2156
+East Park Band Shell	t	43.1558	-93.1839
+Elks-Rogers Hotel	b	43.1356	-93.3819
+F. M. Norris House	b	43.1556	-93.2115
+First Church of Christ Scientist	b	43.155	-93.0714
+First Methodist Episcopal Church	b	43.3518	-93.2114
+First National Bank of Mason City	b	43.1612	-93.2002
+George E. Stubbins House	b	43.0946	-93.8033
+George Romey House	b	43.1511	-93.2057
+H. A. Paine House	b	43.6514	-93.3756
+Hancock County Courthouse	b	43.0963	-93.6012
+Hawkeye Street Underpass	t	43.14	-93.0057
+Hotel Lester, Lester Cafe	b	43.1539	-93.2086
+Jewell Apartments	b	43.1528	-93.2199
+John L. Etzel House	b	43.1374	-93.3831
+Keerl, Decker House	b	43.15	-93.1984
+Lippert House	b	43.1532	-93.2199
+Lodge Zare Zapadu No. 44	b	43.6082	-93.1695
+Lucas Troendle House	b	43.9279	-93.9555
+MBA (Modern Brotherhood of America) Building	b	43.1515	-93.1992
+Mapleton Public Library	b	43.9307	-93.9577
+Mason City Engine House No. 2	b	43.1319	-93.2017
+Mason City Public Library	b	43.152	-93.0504
+Mason City YMCA	b	43.1523	-93.1975
+Mier Wolf House	b	43.1595	-93.2163
+Muret N. Leland House	b	43.7436	-93.7297
+Nels Severson Barn	b	43.4225	-93.0112
+Old Worth County Courthouse	b	43.4439	-93.2187
+Park Inn Hotel	b	43.1516	-93.2016
+Parker's Opera House	b	43.1529	-93.2007
+Peter Kremer House	b	43.8424	-93.8327
+Pilot Knob State Park, Amphitheater (Area 4)	t	43.2534	-93.5443
+Pilot Knob State Park, Observation Tower (Area 2)	b	43.2526	-93.5528
+Pilot Knob State Park, Picnic Shelter (Area 3)	b	43.2484	-93.5671
+Pilot Knob State Park, Portals (Area 5a)	t	43.2549	-93.5674
+Rhodes Mill	b	43.2638	-93.4213
+Rock Crest-Rock Glen Historic District	b	43.1507	-93.1924
+Rock Falls Bridge	t	43.2066	-93.0846
+Rogers-Knutson House	b	43.1385	-93.3853
+Round Barn, Norway Township	b	43.4893	-93.5978
+St. John Baptist Church	b	43.132	-93.2119
+State Street Bridge	t	43.1519	-93.1916
+Stewart Avenue Bridge	t	43.1567	-93.1905
+Strangers Refuge Lodge Number 74, IOOF	b	43.893	-93.4936
+Surf Ballroom	b	43.1418	-93.3899
+Tessa Youngblood House	b	43.1513	-93.2256
+The Avery Theater	b	43.1025	-93.6019
+The Kirk	b	43.1536	-93.2019
+Vista Lutheran Church	b	43.9572	-93.4659
+Wagner-Mozart Music Hall	b	43.1525	-93.1991
+Walters Jail	b	43.6052	-93.6724
+William C. & Margaret Egloff House	b	43.1523	-93.1957
+Winnebago County Courthouse	b	43.2629	-93.6389
+Winnebago River Bridge	t	43.1929	-93.2104
+Worth County Courthouse	b	43.4445	-93.2177

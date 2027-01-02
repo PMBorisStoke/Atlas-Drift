@@ -1,0 +1,10 @@
+Childress Commercial and Civic Historic District	d	34.4284	-100.2052
+Cottle County Courthouse Historic District	d	34.0144	-100.3014
+Clarendon Motor Company Building	b	34.9379	-100.8894
+Donley County Courthouse and Jail	b	34.9374	-100.8905
+Hall County Courthouse	b	34.7266	-100.5368
+Hotel Turkey	b	34.3941	-100.8978
+Martin, Lowe House	b	34.9371	-100.8945
+State Highway 203 (Old TX 52) Bridge at Salt Fork of the Red River	t	34.8876	-100.0522
+Traweek House	b	34.0114	-100.8251
+US 83 Bridge at the Salt Fork of the Red River	t	34.9577	-100.2213

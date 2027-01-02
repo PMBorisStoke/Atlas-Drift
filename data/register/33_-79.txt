@@ -1,0 +1,18 @@
+Atlantic Beach Historic District	d	33.804	-78.7186
+Fort Caswell Historic District	d	33.8918	-78.0174
+Myrtle Beach Downtown Historic District	d	33.6936	-78.8845
+Myrtle Heights, Oak Park Historic District	d	33.7159	-78.8527
+Southport Historic District	d	33.9154	-78.0183
+Bald Head Island Lighthouse	b	33.8735	-78.0006
+Brunswick County Courthouse	b	33.9191	-78.0178
+Fort Johnston	s	33.9181	-78.0175
+John N. Smith Cemetery	s	33.9258	-78.0186
+Myrtle Beach Atlantic Coast Line Railroad Station	b	33.6948	-78.8852
+Oak Island Life Saving Station	b	33.8917	-78.0332
+Oak Island Lighthouse	t	33.8928	-78.0349
+Ocean Forest Country Club	b	33.7338	-78.8426
+Pleasant Inn	b	33.6879	-78.894
+Sun Fun Motel	b	33.7034	-78.869
+T. B. McCLINTIC	t	33.9148	-78.3755
+Tawana Motel	b	33.7441	-78.817
+Waikiki Village Motel	b	33.6741	-78.9014

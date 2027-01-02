@@ -1,0 +1,359 @@
+Delanson Historic District	D	42.7433	-74.1877
+Erie Canal	D	42.9461	-74.2662
+Fort Johnson	B	42.9574	-74.2404
+Fort Klock	B	42.9858	-74.6493
+Hyde Hall	B	42.7938	-74.8717
+John Woodchuck Lodge (Burroughs Home)	B	42.2946	-74.5849
+Old Blenheim Bridge	T	42.4726	-74.4409
+Al Held House and Studio	d	42.0174	-74.2661
+Altamont Historic District	d	42.702	-74.03
+Andes Historic District	d	42.1909	-74.7822
+Bovina Center Historic District	d	42.2599	-74.7884
+Breakabeen Historic District	d	42.5247	-74.3839
+Burns Family Farm	d	42.3007	-74.6808
+Bute-Warner-Truax Farm	d	42.5731	-74.6566
+Byrdcliffe Historic District	d	42.0544	-74.1381
+Canajoharie Historic District	d	42.8985	-74.5707
+Cherry Valley Village Historic District	d	42.7982	-74.7501
+Christman Bird and Wildlife Sanctuary	d	42.7417	-74.124
+Church Street Historic District	d	42.8567	-74.9832
+Churchill Park Historic District	d	42.4152	-74.6253
+Cobleskill Historic District	d	42.6807	-74.4845
+Conkling-Boardman-Eldridge Farm	d	42.5262	-74.1246
+Cooperstown Historic District	d	42.7047	-74.9251
+Delaware County Courthouse Square District	d	42.2784	-74.9166
+Dunix	d	42.3464	-74.1423
+East Main Street Historic District	d	42.8517	-74.9743
+Eatons Corners Historic District	d	42.806	-74.2468
+Elka Park Historic District	d	42.1571	-74.1635
+First Old School Baptist Church of Roxbury and Vega Cemetery	d	42.2497	-74.5357
+Fly Creek Historic District	d	42.7237	-74.9749
+Fort Plain Historic District	d	42.9668	-74.6261
+Fultonville Historic District	d	42.9455	-74.3692
+Glen Historic District	d	42.8951	-74.3415
+Glimmerglass Historic District	d	42.7631	-74.8992
+Holy Trinity Monastery	d	42.9291	-74.9391
+Hubbell Family Farm and Kelly's Corners Cemetery	d	42.1919	-74.595
+Jefferson Historic District	d	42.4797	-74.6138
+John Smith Farm	d	42.9376	-74.7296
+Lansing Manor House	d	42.4528	-74.4635
+Lindesay Patent Rural Historic District	d	42.8242	-74.7526
+Main Street Historic District	d	42.2899	-74.5619
+Mariaville Historic District	d	42.8284	-74.1351
+Mathewson, Bice Farmhouse and Mathewson Family Cemetery	d	42.6966	-74.9816
+McNaught Family Farm	d	42.3026	-74.7415
+Middlefield Hamlet Historic District	d	42.6876	-74.8408
+National Youth Administration Woodstock Resident Work Center	d	42.0404	-74.0937
+Nelliston Historic District	d	42.9339	-74.6157
+New Kingston Historic District	d	42.2149	-74.6816
+North Blenheim Historic District	d	42.4708	-74.4522
+Oak Hill Historic District	d	42.4093	-74.1534
+Old Courthouse Complex	d	42.9537	-74.3758
+Onteora Park Historic District	d	42.2143	-74.1497
+Pakatakan Artists Colony Historic District	d	42.1432	-74.6242
+Palatine Bridge Historic District	d	42.9126	-74.5766
+Pine Hill Historic District	d	42.1353	-74.4821
+Quaker Street Historic District	d	42.7342	-74.1865
+Rensselaerville Historic District	d	42.5169	-74.1362
+Roseboom Historic District	d	42.7399	-74.77
+Roxbury Historic District	d	42.2901	-74.5637
+Schoharie Valley Railroad Complex	d	42.6705	-74.3107
+Schoharie Village Historic District	d	42.6726	-74.3072
+Sharon Springs Historic District	d	42.7944	-74.6152
+Sherwood Family Estate	d	42.2646	-74.9336
+Smith-Voorhees-Covenhoven House	d	42.8859	-74.3415
+South Worcester Historic District	d	42.5173	-74.7554
+St. Paul's Lutheran Church Historic District	d	42.6624	-74.3088
+Stevens Hill Farm	d	42.4153	-74.0157
+Tannersville Main Street Historic District	d	42.1978	-74.1348
+Terpenning, Johnson House and Cemetery	d	42.6303	-74.6072
+Thomson Family Farm	d	42.2681	-74.6247
+Twilight Park Historic District	d	42.1878	-74.0883
+Ulster and Delaware Railroad Depot and Mill Complex	d	42.2846	-74.5694
+Vosburg Turning Mill Complex	d	42.0704	-74.2316
+West Main Street, West James Street Historic District	d	42.8542	-74.9884
+Worcester Historic District	d	42.5921	-74.7494
+A. T. House	b	42.4113	-74.1536
+A.D. (Boss) Jones House	b	42.7735	-74.214
+Aaron Haines Family Cemetery	s	42.1961	-74.0945
+Abraham Sternberg House	b	42.7032	-74.3052
+Abrahams Farmhouse	b	42.8084	-74.1899
+Adam Hilton House	b	42.6919	-74.0382
+Alexander Liddle Farmhouse	b	42.7791	-74.2075
+All Souls Church	b	42.2249	-74.1342
+Allan Teator Road Stone Arch Bridge	t	42.4075	-74.2197
+American Hotel	b	42.7936	-74.6171
+Ames Academy Building	b	42.8371	-74.5997
+Amsterdam (46th Separate Company) Armory	b	42.9328	-74.1992
+Amsterdam City Hall	b	42.9393	-74.262
+Amsterdam Free Library	b	42.9376	-74.1909
+Aumic House	b	42.6879	-74.0341
+Avery Farmhouse	b	42.771	-74.2336
+Balsam Lake Mountain Fire Observation Station	t	42.0698	-74.574
+Bates Christian Church	b	42.4459	-74.2751
+Bates, Englehardt Mansion	b	42.9998	-74.6767
+Beaverkill Valley Inn	b	42.0245	-74.7503
+Becker Farmhouse	b	42.7524	-74.2613
+Becker Stone House	b	42.6727	-74.2517
+Becker-Westfall House	b	42.6758	-74.2531
+Bellinger, Dutton House	b	42.6041	-74.3364
+Benjamin D. North House	b	42.7037	-74.8348
+Benjamin Walworth Arnold House and Carriage House	b	42.6628	-74.2565
+Blatchley House	b	42.9057	-74.9328
+Bloomville Methodist Epicopal Church	b	42.3331	-74.8095
+Bragdon, Lipe House	b	42.9041	-74.5741
+Bramanville Mill	b	42.6882	-74.4057
+Brand Hollow Road Stone Arch Bridge	t	42.4054	-74.2391
+Bunn, Tillapaugh Feed Mill	b	42.633	-74.5636
+Camp Wapanachki	b	42.0493	-74.2713
+Case, James H., III and Laura Rockefeller Case, House	b	42.9013	-74.8257
+Caspar Getman Farmstead	b	42.9527	-74.5121
+Centre Presbyterian Church	b	42.3067	-74.252
+Chadwick Farmhouse	b	42.7383	-74.1708
+Chalmers Knitting Mills	b	42.9374	-74.196
+Chapin Memorial Church	b	42.7068	-74.9763
+Chapman Farmhouse	b	42.8132	-74.2205
+Charles Pierce House	b	42.4114	-74.1529
+Christ Church	b	42.4169	-74.0218
+Christ Episcopal Church	b	42.7687	-74.1544
+Christian Church	b	42.2991	-74.8787
+Christian Hess House and Shoemaker's Shop	b	42.6446	-74.3197
+Church of St. John the Evangelist	b	42.1824	-74.1476
+Church of the Good Shepherd	b	42.8825	-74.9629
+Church of the Holy Transfiguration of Christ-on-the-Mount	b	42.0617	-74.1213
+Col. Peter Vroman House	b	42.6799	-74.3018
+Congregation Bnai Israel Synagogue	b	42.1554	-74.5327
+Cooperstown Historic District	b	42.7138	-74.9288
+Coppola House	b	42.6912	-74.0417
+Cornwallville Cemetery	s	42.367	-74.1572
+County Farm	b	42.9003	-74.4923
+Coykendall Lodge	b	42.0566	-74.6745
+Danascara Place	b	42.9396	-74.3183
+Daniel Webster Jenkins House	b	42.7101	-74.3391
+Delaware and Hudson Railroad Passenger Station	b	42.7009	-74.0327
+Delaware and Northern Railroad Station	b	42.1872	-74.7888
+Dellemont-Wemple Farm	b	42.7719	-74.0086
+District 10 School	b	42.1222	-74.6753
+District School No. 14	b	42.135	-74.4793
+Downsville Covered Bridge	t	42.0762	-74.9908
+Dr. Christopher S. Best House and Office	b	42.5964	-74.3326
+Duane Mansion	b	42.7546	-74.1269
+Duanesburg-Florida Baptist Church	b	42.8088	-74.2157
+East Springfield Union School	b	42.8304	-74.8122
+Elijah Strong House	b	42.3039	-74.3414
+Elm Street Stone Arch Bridge	t	42.1334	-74.4797
+Enlarged Double Lock No. 33 Old Erie Canal	t	42.9907	-74.6669
+Erskine L. Seeley House	b	42.4098	-74.613
+Evangelical Lutheran Church	b	42.6444	-74.9647
+Ferguson Farm Complex	b	42.7604	-74.115
+Fine Arts and Flower Building Altamont Fairground	b	42.6983	-74.0289
+First Baptist Church	b	42.8487	-74.3448
+First Presbyterian Church	b	42.2746	-74.9221
+First Presbyterian Church of Jefferson	b	42.4826	-74.6131
+First Presbyterian Church of Margaretville	b	42.1495	-74.6517
+Fitches Covered Bridge	t	42.2983	-74.8794
+Fly Creek Grange No. 844	b	42.7169	-74.9834
+Fly Creek Methodist Church	b	42.7193	-74.9828
+Ford's Store	b	42.4099	-74.1527
+Forks in the Road Schoolhouse	b	42.4119	-74.5628
+Frank D. Layman Memorial	o	42.1901	-74.0648
+Frederick Crouse House	b	42.6803	-74.02
+Frey House	b	42.9119	-74.5839
+Gaige Homestead	b	42.7489	-74.1513
+Galli, Curci Theatre	b	42.1489	-74.6484
+Galli, Curci, Amelita, Estate	b	42.1461	-74.5288
+Gallupville Evangelical Lutheran Church	b	42.6633	-74.234
+Gallupville House	b	42.6629	-74.2323
+Gallupville Methodist Church	b	42.6625	-74.2339
+Gardner House	b	42.6721	-74.0006
+George Lasher House	b	42.837	-74.1527
+George W. Bellows House	b	42.0461	-74.121
+George, Jr. Westinghouse Birthplace and Boyhood Home	b	42.7091	-74.3318
+Gifford Grange Hall	b	42.7399	-74.0145
+Gilbert Farmhouse	b	42.7417	-74.2433
+Glenville District No. 5 Schoolhouse	b	42.9399	-74.079
+Grant Mills Covered Bridge	t	42.0801	-74.6287
+Gray, Jewett House	b	42.9336	-74.1997
+Green Hill Cemetery	s	42.9384	-74.1847
+Greene Mansion	b	42.9401	-74.1904
+Greenville Presbyterian Church Complex	b	42.4161	-74.0225
+Guy Park	b	42.9471	-74.2096
+Guy Park Avenue School	b	42.9498	-74.2082
+Halcott Grange No. 881	b	42.191	-74.4858
+Halladay Farmhouse	b	42.7672	-74.2126
+Hamden Covered Bridge	t	42.1956	-74.9883
+Harry Fischel House	b	42.2112	-74.2151
+Hathaway	b	42.2153	-74.1223
+Hawes Homestead	b	42.7941	-74.2091
+Hayes House	b	42.6992	-74.0306
+Henry T. Botsford House	b	42.4068	-74.0241
+Hervey Street Road Stone Arch Bridge	t	42.3451	-74.1266
+Hiram Griggs House	b	42.642	-74.0358
+Hobart Masonic Hall	b	42.373	-74.6667
+House at 461 Spruce Lake Road	b	42.5853	-74.5941
+Howard Homestead	b	42.778	-74.2268
+Hunter Mountain Fire Tower	t	42.1859	-74.2485
+Hunter Synagogue	b	42.2107	-74.2155
+Hurricana Stock Farm	b	42.9606	-74.1817
+Hyde Hall Covered Bridge	t	42.7903	-74.8634
+IOOF Hall	b	42.2121	-74.2171
+Isaac Hardenbergh House	b	42.3383	-74.454
+Jackson, Aitken Farm	b	42.1589	-74.8683
+Jacob Crouse Inn	b	42.7051	-74.019
+Jacob Nellis Farmhouse	b	42.934	-74.6073
+Jacob T. Miers House	b	42.6619	-74.3177
+Jenkins House	b	42.7461	-74.1882
+Jenkins Octagon House	b	42.7602	-74.1839
+Jewett Presbyterian Church Complex	b	42.27	-74.3037
+Johannes Jr. Lawyer House	b	42.6564	-74.3145
+John Lehman House	b	42.7973	-74.5825
+John and Henry Crouse Farm Complex	b	42.6763	-74.0167
+John and Martinus Laraway Inn	b	42.3206	-74.4349
+Jordanville Public Library	b	42.9155	-74.9472
+Joseph Braman House	b	42.8086	-74.2189
+Joseph Green Farmhouse	b	42.8291	-74.1777
+Joseph Wing Farm Complex	b	42.7307	-74.2852
+Judge Gideon Frisbee House	b	42.2994	-74.8909
+Judge Jonathan Hasbrouck House	b	42.0433	-74.1131
+Kelly Round Barn	b	42.2005	-74.5964
+Knower House	b	42.7048	-74.0198
+Knox District School No. 5	b	42.6605	-74.0449
+L.E. Cleveland House	b	42.4105	-74.1522
+Ladd Farmhouse	b	42.7896	-74.2254
+Lainhart Farm Complex and Dutch Barn	b	42.7243	-74.0321
+Lasell Hall	b	42.6626	-74.3121
+Lasher-Davis House	b	42.9359	-74.6148
+Lemuel F. Vibber House	b	42.8418	-74.9735
+Lexington House	b	42.2399	-74.3663
+Livingstonville Community Church	b	42.4901	-74.2678
+Mabee House	b	42.8657	-74.0319
+MacDonald Farm	b	42.355	-74.8607
+Macomber Stone House	b	42.7224	-74.2131
+Margaret Reaney Memorial Library	b	42.9989	-74.6763
+Marshall D. Bice House	b	42.6613	-74.3161
+Maverick Concert Hall	b	42.0145	-74.1179
+Max and Johanna Fleischmann House	b	42.1534	-74.5478
+Maxbilt Theatre	b	42.1564	-74.5911
+McArthur-Martin Hexadecagon Barn	b	42.3716	-74.7804
+McNiven Farm Complex	b	42.7056	-74.0023
+Methodist Episcopal Church of Windham Centre	b	42.3103	-74.2489
+Middlefield District No. 1 School	b	42.6899	-74.8289
+Mill Street Stone Arch Bridge	t	42.1337	-74.4828
+Moore Road Stone Arch Bridge	t	42.3628	-74.1776
+Morss Homestead/Federal City Homestead	b	42.3099	-74.3953
+Morton Memorial Library	b	42.1342	-74.4792
+Mountain Athletic Club Grounds	s	42.1559	-74.5349
+Mrs. Osburn House	b	42.412	-74.1541
+Murray Hill	b	42.2774	-74.9059
+Nellis Tavern	b	42.9936	-74.6588
+Nelliston School	b	42.9357	-74.6133
+New Kingston Presbyterian Church	b	42.2134	-74.6821
+New Scotland Avenue (Troop B) Armory	b	42.6553	-74.1473
+North Harpersfield Churches	b	42.4733	-74.6899
+North Mansion and Tenant House	b	42.7537	-74.1141
+North Settlement Methodist Church	b	42.3378	-74.2956
+Oak Hill Methodist Episcopal Church	b	42.4125	-74.1546
+Old Episcopal Manse	b	42.3142	-74.4326
+Old Lutheran Parsonage	b	42.6616	-74.3082
+Old Platte Clove Post Office	b	42.1341	-74.0879
+Old School Baptist Church of Halcottsville	b	42.207	-74.6009
+Old Stone Fort	b	42.6774	-74.3018
+Opus 40	t	42.051	-74.0321
+Otsego County Courthouse	b	42.7009	-74.9296
+Palatine Bridge Freight House	b	42.9102	-74.5659
+Palatine Church	b	42.9689	-74.6284
+Parker 13-Sided Barn	b	42.481	-74.6044
+Pawling Hall	b	42.9775	-74.1516
+Peter A. Hilton House	b	42.7422	-74.5891
+Peter Ehle House	b	42.9234	-74.6009
+Phoenicia Railroad Station	b	42.0804	-74.3083
+Potter Hollow District No. 19 School	b	42.4255	-74.2263
+Pratt Rock Park	s	42.3124	-74.4113
+Prattsville Commercial Building	b	42.3169	-74.4347
+Prattsville Reformed Dutch Church	b	42.3169	-74.4353
+Prevost Manor House	b	42.4147	-74.0496
+Reformed Dutch Church of Stone Arabia	b	42.9425	-74.5561
+Reformed Presbyterian Church Parsonage	b	42.7711	-74.1567
+Richmondville United Methodist Church	b	42.6347	-74.5651
+Robert Liddle Farmhouse	b	42.7771	-74.1203
+Rowena Memorial School	b	42.1752	-74.0197
+Saint Stanislaus Roman Catholic Church Complex	b	42.9487	-74.182
+Samuel Sweet Canal Store	b	42.9344	-74.1978
+Samuel and Johanna Jones Farm	b	42.9642	-74.1061
+Schoharie County Courthouse Complex	b	42.664	-74.3115
+Second Old School Baptist Church of Roxbury	b	42.2649	-74.5948
+Shady Glen Road Stone Arch Bridge	t	42.3799	-74.145
+Sheldon Farmhouse	b	42.7246	-74.2548
+Shute Octagon House	b	42.7753	-74.2186
+Sidney White House	b	42.4697	-74.199
+Skene Memorial Library	b	42.1553	-74.5289
+South Gilboa Railroad Station	b	42.41	-74.558
+Springfield Center Elementary School	b	42.8325	-74.8737
+St. Francis DeSales Church	b	42.239	-74.361
+St. John's Church Complex	b	42.2792	-74.9162
+St. John's Lutheran Church	b	42.7433	-74.5853
+St. Mark's Evangelical Lutheran Church	b	42.599	-74.3348
+St. Mary's Episcopal Church Complex	b	42.8283	-74.8767
+St. Mary's of the Mountain Church	b	42.2041	-74.1998
+St. Paul's Lutheran Church	b	42.4082	-74.1511
+St. Peter's Episcopal Church Complex	b	42.3703	-74.6695
+Sternbergh House	b	42.7013	-74.0569
+Stewart House and Howard, Stewart Family Cemetery	b	42.4469	-74.5817
+Sunnyside	b	42.8521	-74.9778
+Sunset Hill	b	42.8584	-74.9787
+Susquehannah Turnpike	s	42.3455	-74.0889
+Swart House and Tavern	b	42.8863	-74.05
+Temple of Israel	b	42.9394	-74.1943
+The Alpine	b	42.1961	-74.105
+The Colyer House	b	42.6955	-74.297
+The Parsonage	b	42.4125	-74.1554
+The Tepee	b	42.8098	-74.6842
+Thomas Liddle Farm Complex	b	42.7982	-74.2384
+Torry, Chittendon Farmhouse	b	42.4018	-74.1877
+Trinity Episcopal Church	b	42.2983	-74.2978
+Trinity Lutheran Church and Cemetery	b	42.9414	-74.5612
+Tripp House and Store Complex	b	42.4123	-74.155
+Tunnicliff-Jordan House	b	42.8561	-74.9916
+Twentieth Century Steam Riding Gallery No. 409	o	42.5469	-74.8264
+US Post Office, Amsterdam	b	42.9372	-74.1914
+US Post Office, Canajoharie	b	42.9066	-74.561
+US Post Office, Cooperstown	b	42.7004	-74.9229
+US Post Office, Delhi	b	42.2779	-74.9181
+US Post Office, Fort Plain	b	42.9317	-74.6226
+US Post Office, Middleburgh	b	42.5979	-74.3336
+US Post Office, Richfield Springs	b	42.8531	-74.9848
+US Post Office, St. Johnsville	b	42.9988	-74.678
+Ulster House Hotel	b	42.1335	-74.4811
+Ulster and Delaware Railroad Station	b	42.1959	-74.091
+Union Chapel	b	42.3531	-74.2449
+Union Free School	b	42.083	-74.9977
+United Presbyterian Church of Davenport	b	42.4703	-74.8478
+Upper Middleburgh Cemetery	s	42.5903	-74.3184
+Van Alstyne House	b	42.9034	-74.5723
+Van Benschoten House and Guest House	b	42.1673	-74.6684
+Van Wie Farmstead	b	42.9028	-74.5253
+Vanderpool Farm Complex	b	42.731	-74.0361
+Veeder Farmhouse #1	b	42.7424	-74.0243
+Veeder Farmhouse #2	b	42.7424	-74.0271
+Vrooman Avenue School	b	42.9357	-74.1745
+W.F. DeWitt Hotel	b	42.4097	-74.1526
+Walrath-Van Horne House	b	42.9414	-74.6184
+Walter Butler Homestead	b	42.962	-74.3542
+Walter Coulter Homestead Farm	b	42.2429	-74.7352
+Walter Stratton House	b	42.2559	-74.6163
+Warren Ferris House	b	42.8274	-74.8816
+Waterman-Gramps House	b	42.9369	-74.6121
+Webster Wagner House	b	42.9108	-74.5691
+Weldon House	b	42.3653	-74.081
+West Charlton United Presbyterian Church	b	42.9728	-74.0301
+West Fulton Methodist Church	b	42.5657	-74.4613
+West Hill School	b	42.9048	-74.5733
+West Kortright Presbyterian Church	b	42.4022	-74.8518
+West Settlement Methodist Church	b	42.3326	-74.3699
+William R. Wing Farm Complex	b	42.7652	-74.2364
+Windfall Dutch Barn	b	42.859	-74.7441
+Women's Community Club of South Valley	b	42.706	-74.7106
+Woodstock Artists Association	b	42.0408	-74.1193
+Woodward Road Stone Arch Bridge	t	42.3714	-74.0962
+Zadock Pratt House	b	42.3144	-74.432
+Zoller-Frasier Round Barn	b	42.9725	-74.7758

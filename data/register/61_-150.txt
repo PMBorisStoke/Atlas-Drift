@@ -1,0 +1,51 @@
+Anchorage Cemetery	d	61.2157	-149.877
+Bailey Colony Farm	d	61.6159	-149.1195
+Block 13 Army Housing Association Historic District	d	61.2121	-149.8812
+Fort Richardson National Cemetery	d	61.2762	-149.6605
+Government Hill Federal Housing Historic District	d	61.2273	-149.8847
+Matanuska Colony Community Center	d	61.6015	-149.111
+Patten Colony Farm	d	61.58	-149.1413
+Site Summit	d	61.2547	-149.5346
+A. E. C. Cottage No. 23	b	61.22	-149.8949
+Alaska Engineering Commission Cottage No. 25	b	61.2202	-149.8953
+Anchorage City Hall	b	61.2182	-149.8931
+Anchorage Depot	b	61.2215	-149.8903
+Anchorage Hotel Annex	b	61.2186	-149.8921
+Berry House	b	61.6452	-149.148
+Blanche and Oscar Tryck House	b	61.5814	-149.444
+Campbell House	b	61.5727	-149.1289
+Campus Center	b	61.1909	-149.804
+Civil Works Residential Dwellings	b	61.2276	-149.8889
+Cunningham-Hall Pt-6,Nc-692W	o	61.5795	-149.1325
+Eklutna Power Plant	b	61.4562	-149.3371
+Federal Building-U.S. Courthouse	b	61.2188	-149.895
+Fourth Avenue Theatre (AHRS Site No. ANC-284)	b	61.2185	-149.8955
+Greater Friendship Baptist Church	b	61.2099	-149.8664
+Herried House	b	61.6369	-149.1707
+High Ridge	b	61.5786	-149.1738
+Hyland Hotel	b	61.6003	-149.1057
+Independence Mines	s	61.7959	-149.2878
+KENI Radio Building	b	61.2054	-149.9253
+Kimball's Store	b	61.22	-149.8877
+Knik Site	b	61.4573	-149.7301
+Kulis Hangar 1, Building 3	b	61.1654	-149.9725
+Leopold David House	b	61.2206	-149.8939
+Loussac, Sogn Building	b	61.2229	-149.8706
+McKinley Tower Apartments	b	61.2171	-149.8821
+Mike Alex Cabin	b	61.4615	-149.3604
+Old St. Nicholas Russian Orthodox Church	b	61.4609	-149.3614
+Oscar Anderson House	b	61.2186	-149.906
+Oscar Gill House	b	61.2124	-149.9088
+Palmer Depot	b	61.6063	-149.1117
+Pioneer School House	b	61.2197	-149.8755
+Potter Section House	b	61.0519	-149.7969
+Puhl House	b	61.6106	-149.1363
+Raymond Rebarchek Colony Farm	b	61.5771	-149.1297
+Spring Creek Lodge	b	61.391	-149.4669
+Teeland's Country Store	b	61.5811	-149.4407
+United Protestant Church	b	61.5925	-149.1101
+Wasilla Community Hall	b	61.5753	-149.4383
+Wasilla Depot	b	61.5806	-149.442
+Wasilla Elementary School	b	61.5819	-149.44
+Wendler Building	b	61.2236	-149.8742
+Whitney Section House	b	61.5779	-149.5443

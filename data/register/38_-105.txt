@@ -1,0 +1,151 @@
+Minnequa Steel Works Office Building and Dispensary, Colorado Fuel and Iron Company	B	38.238	-104.6128
+Boulder Crescent Place Historic District	d	38.8394	-104.8255
+Butler House	d	38.0125	-104.4553
+Carlton House	d	38.9664	-104.851
+Colorado Springs Airport	d	38.8229	-104.7017
+Colorado Springs and Cripple Creek District Railway, Corley Mountain Highway	d	38.7491	-104.9366
+Drennan School	d	38.7522	-104.4493
+El Pomar Estate	d	38.7886	-104.858
+Glen Eyrie	d	38.8906	-104.8826
+John Wolfe House	d	38.7999	-104.8433
+Keithley Log Cabin Development District	d	38.8545	-104.8988
+Manitou Springs Historic District	d	38.8591	-104.9189
+Monument Valley Park	d	38.8543	-104.8299
+North Cheyenne Canon Park	d	38.7939	-104.8823
+North End Historic District	d	38.8589	-104.8236
+North Weber Street-Wahsatch Avenue Historic Residential District	d	38.8494	-104.8185
+Old Colorado City Historic Commercial District	d	38.8474	-104.8632
+Old North End Historic District	d	38.8601	-104.826
+Pitkin Place Historic District	d	38.259	-104.6284
+Pueblo City Park Zoo	d	38.262	-104.6562
+Shrine of the Sun	d	38.7723	-104.8626
+Union Avenue Historic Commercial District	d	38.2648	-104.6135
+Alamo Hotel	b	38.8313	-104.8239
+Asbury White House	b	38.2772	-104.6123
+Atchison, Topeka and Santa Fe Passenger Depot	b	38.8328	-104.8142
+Barker House	b	38.8578	-104.9171
+Barndollar, Gann House	b	38.285	-104.6101
+Baxter House	b	38.2809	-104.6116
+Beaumont, Allen, J., House	b	38.2809	-104.6131
+Bemis Hall	b	38.8483	-104.8266
+Boone Santa Fe Railroad Depot	b	38.2486	-104.257
+Bowen Mansion	b	38.2783	-104.6101
+Briarhurst	b	38.8539	-104.904
+Bridge over Fountain Creek	t	38.8699	-104.9256
+Burgess House	b	38.8446	-104.8216
+Central High School	b	38.253	-104.6208
+Central Junior High School-Keating Junior High School	b	38.2531	-104.626
+Chadbourn Spanish Gospel Mission	b	38.8284	-104.8316
+Chambers Ranch	b	38.8728	-104.8733
+Charles H. Stickney House	b	38.2544	-104.6273
+City Hall of Colorado City	b	38.8521	-104.8689
+City Park Carousel	t	38.2623	-104.6552
+Claremont	b	38.7906	-104.8405
+Cliff House	b	38.8598	-104.9173
+Colorado Building	b	38.2707	-104.6089
+Colorado Springs City Auditorium	b	38.8349	-104.8202
+Colorado Springs City Hall	b	38.8354	-104.8211
+Colorado Springs Day Nursery	b	38.8246	-104.8236
+Colorado Springs Fine Arts Center	b	38.8459	-104.826
+Colorado Springs Public Library, Carnegie Building	b	38.8356	-104.8262
+Colorado State Hospital Superintendent's House	b	38.2804	-104.6244
+Coronado Lodge	b	38.2302	-104.6243
+Cottonwood Creek Bridge	t	38.9286	-104.8103
+Crystal Valley Cemetery	s	38.852	-104.9039
+Cutler Hall	b	38.848	-104.8256
+DeGraff Building	b	38.836	-104.824
+Dodge, Hamlin House	b	38.8501	-104.8269
+Doyle Settlement	s	38.0589	-104.4161
+Dr. Alexander T. King House and Carriage House	b	38.2592	-104.6249
+Dr. Isaac E. and Katherine C. Moore House	b	38.844	-104.8327
+Dr. John A. Black House Complex	b	38.2567	-104.6253
+Eastholme	b	38.8975	-104.9694
+Edgeplain	b	38.8496	-104.8213
+Edison School	b	38.2467	-104.6021
+Eighth Street Baptist Church	b	38.2741	-104.6149
+El Paso County Courthouse	b	38.83	-104.8228
+El Pueblo	s	38.2675	-104.6102
+Emmanuel Presbyterian Church	b	38.8458	-104.8322
+Evergreen Cemetery	s	38.8166	-104.7959
+First Congregational Church	b	38.2603	-104.633
+First Congregational Church	b	38.8565	-104.9136
+First Congregational Church	b	38.8412	-104.8234
+First Methodist Episcopal Church	b	38.2553	-104.6237
+First Methodist Episcopal Church	b	38.2768	-104.6109
+Fitch Terrace	b	38.2774	-104.6122
+Fort Collins Municipal Railway No. 22	t	38.8668	-104.8318
+Frank Pryor House	b	38.2796	-104.6133
+Frederick H. Cossitt Memorial Hall	b	38.8475	-104.8265
+Galligan House	b	38.2554	-104.6266
+Gast Mansion	b	38.2838	-104.6136
+Giddings Building	b	38.8355	-104.8346
+Glen Eyrie	b	38.8917	-104.8854
+Goodnight Barn	b	38.2573	-104.6912
+Grace and St. Stephen's Episcopal Church	b	38.8434	-104.8224
+Gwynne, Love House	b	38.845	-104.8254
+Hagerman Mansion	b	38.8434	-104.8261
+Hazelhurst	b	38.2508	-104.6303
+Henkel-Duke Mercantile Company Warehouse	b	38.2696	-104.6091
+Howard & Ruth Dutzi House	b	38.8944	-104.7818
+Huerfano Bridge	t	38.2256	-104.2613
+Ida M. Rice House	b	38.8506	-104.8249
+J. L. Streit House	b	38.2887	-104.6122
+James N. Carlile House	b	38.2698	-104.6292
+Johnson Lindley Vanderhoof House	b	38.8502	-104.825
+Judson Moss Bemis House	b	38.8412	-104.825
+Lennox House	b	38.848	-104.82
+Little Fountain Creek Bridge	t	38.6767	-104.8492
+Manitou Bathhouse	b	38.8591	-104.9178
+Manitou Springs Bridges (2)	t	38.8584	-104.9165
+Martin Walter House	b	38.2616	-104.6243
+Maytag Aircraft Building	b	38.8242	-104.8254
+McAllister House	b	38.8393	-104.8245
+McClelland Orphanage	b	38.2562	-104.6172
+McGregor Hall	b	38.8488	-104.8272
+Mechanics Building/Masonic Building	b	38.2692	-104.6088
+Midland Terminal Railroad Roundhouse	b	38.84	-104.8595
+Miramont	b	38.8591	-104.9224
+Montgomery Hall, Colorado College	b	38.8488	-104.8263
+Montgomery Ward Building	b	38.2695	-104.6088
+Nathaniel W. Duke House	b	38.2801	-104.6179
+Navajo Hogan	b	38.8723	-104.8193
+Old Livery Stable	b	38.6824	-104.7029
+Orman-Adams House	b	38.2548	-104.6282
+Palmer Hall	b	38.8488	-104.8225
+Pauline Chapel	b	38.7919	-104.8545
+People's Methodist Episcopal Church	b	38.8405	-104.8152
+Pioneer Cabin	b	38.9903	-104.8567
+Plaza Hotel	b	38.8461	-104.823
+Pueblo Christopher Columbus Monument	o	38.2594	-104.6207
+Pueblo County Courthouse	b	38.2767	-104.6093
+Pueblo Federal Building	b	38.2712	-104.6089
+Quaker Flour Mill	b	38.2625	-104.6095
+R. T. Frazier House	b	38.2884	-104.6152
+Rio Grande Engine No. 168	t	38.8342	-104.8279
+Rood Candy Company Building	b	38.2732	-104.6124
+Roselawn Cemetery	s	38.2399	-104.5757
+Rosemount	b	38.2803	-104.6127
+Sacred Heart Church	b	38.2766	-104.6123
+Sacred Heart Orphanage	b	38.2409	-104.639
+Santa Fe Avenue Bridge	t	38.2541	-104.6068
+Second Midland School	b	38.8412	-104.8671
+Shove Memorial Chapel	b	38.8479	-104.8217
+St. Charles Bridge	t	38.2009	-104.5467
+St. Charles River Bridge	t	38.2456	-104.4892
+St. John's Greek Orthodox Church	b	38.2495	-104.6171
+St. Mary's Catholic Church	b	38.8363	-104.8268
+Star Journal Model Home	b	38.2986	-104.6262
+Stockbridge House	b	38.8499	-104.8675
+Temple Emanuel	b	38.2798	-104.612
+Ticknor Hall	b	38.8486	-104.8256
+Tooke, Nuckolls House	b	38.2694	-104.6297
+Tutt Building	b	38.2685	-104.6087
+US Post Office and Federal Courthouse, Colorado Springs Main	b	38.8334	-104.8213
+US Post Office, Manitou Springs Main	b	38.8601	-104.918
+Union Depot	b	38.2627	-104.6169
+Vail Hotel	b	38.2664	-104.6223
+Van Briggle Pottery Company	b	38.8507	-104.8293
+Ward Rice House	b	38.2843	-104.6121
+Wheeler Bank	b	38.857	-104.9155
+Y.W.C.A.	b	38.8356	-104.822
+Young Women's Christian Association	b	38.2744	-104.6073

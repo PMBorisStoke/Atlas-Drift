@@ -1,0 +1,19 @@
+Ashland Grade School	b	37.1915	-99.7683
+Chief Theater	b	37.2721	-99.3279
+Comache County Courthouse	b	37.2684	-99.3259
+Fort Dodge – Junior Officers’ Quarters	b	37.7321	-99.9357
+Fromme-Birney Round Barn	b	37.5267	-99.5088
+Gano Grain Elevator and Scale House	t	37.9016	-99.4965
+Girl Scout Little House	b	37.1908	-99.7717
+Greensburg Well	t	37.6057	-99.2939
+Hodson Hotel	b	37.189	-99.7655
+Immaculate Heart of Mary Catholic Church	b	37.785	-99.6415
+Kinsley Civil War Monument	o	37.9365	-99.4483
+Nora E. Larabee Memorial Library	b	37.9597	-99.8827
+Palace Theater	b	37.9248	-99.4107
+Protection High School	b	37.2001	-99.4816
+S.D. Robinett Building	b	37.6052	-99.2924
+Santa Fe Trail, Ford County Segment 2	s	37.6592	-99.6931
+St. Mary's Catholic Church	b	37.9852	-99.6423
+Stein House	b	37.1787	-99.7641
+Stockgrowers State Bank	b	37.1886	-99.7699

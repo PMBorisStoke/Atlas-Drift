@@ -1,0 +1,23 @@
+Mendocino Woodlands Recreational Demonstration Area	D	39.3306	-123.6988
+Mendocino and Headlands Historic District	d	39.3091	-123.809
+Point Cabrillo Light Station	d	39.3483	-123.8247
+Albion River Bridge	t	39.2251	-123.7694
+Charles Hofman House	b	39.1483	-123.2083
+Con Creek School	b	39.0297	-123.3864
+Dr. Raymond Babcock House	b	39.4124	-123.3532
+FROLIC (brig)	s	39.3549	-123.8219
+Held, Poage House	b	39.1485	-123.2123
+Jerome B. Ford House	b	39.3047	-123.8
+Larsen Family House	b	39.4134	-123.3535
+Lovejoy Homestead	s	39.7476	-123.6346
+Navarro	b	39.1945	-123.7561
+Olinsky Building	b	39.4457	-123.8063
+Palace Hotel	b	39.1509	-123.2084
+Round Valley Flour Mills	b	39.7929	-123.2502
+Seabiscuit's Stud Barn	b	39.3203	-123.3083
+Spotswood House	b	39.3188	-123.1136
+Sun House	b	39.1475	-123.2055
+Ukiah Main Post Office	b	39.1523	-123.2112
+Weller House	b	39.4475	-123.8042
+Willits Carnegie Library	b	39.4119	-123.3537
+Willits Depot	b	39.4124	-123.3508

@@ -1,0 +1,3 @@
+Calexico Carnegie Library	b	32.6696	-115.4934
+US Inspection Station, Calexico	b	32.6471	-115.4913
+US Post Office, El Centro Main	b	32.7908	-115.5548

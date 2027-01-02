@@ -1,0 +1,58 @@
+Blue Hawk Peak Ranch	d	36.3284	-96.8153
+Chapman, Barnard Ranch Headquarters	d	36.8468	-96.4227
+Daniel Webster High School Historic District	d	36.1071	-96.0145
+Drumright Gasoline Plant No. 2	d	36.0094	-96.5826
+Hopkins Sandstone House and Farmstead	d	36.0419	-96.8619
+J.P. Tipton Farmstead	d	36.8838	-96.9858
+Owen Park Historic District	d	36.159	-96.0089
+Pawhuska Downtown Historic District	d	36.6651	-96.3399
+Pawnee Agency and Boarding School Historic District	d	36.3371	-96.791
+Pawnee Municipal Swimming Pool and Bathhouse	d	36.3559	-96.8057
+Robert J. LaFortune Tower	d	36.1363	-96.006
+Woolaroc Ranch Historic District	d	36.6587	-96.1025
+66 Motel	b	36.1105	-96.0129
+Arkansas Valley National Bank	b	36.3388	-96.8035
+Bank of Bigheart	b	36.562	-96.1617
+Bank of Burbank	b	36.6981	-96.7266
+Bank of Hominy	b	36.4153	-96.3942
+Barnsdall Main Street Well Site	s	36.5618	-96.166
+Blackburn Methodist Church	b	36.3719	-96.5948
+Blacksmith's House	b	36.6634	-96.3424
+Blue Hawk Peak Ranch	b	36.327	-96.8143
+Chief Ne-Kah-Wah-She-Tun-Kah Grave and Statue	s	36.5646	-96.7105
+Cities Service Station #8	b	36.1399	-96.0075
+City Hall	b	36.6631	-96.3411
+Corliss Steam Engine	t	36.3466	-96.7945
+Eleventh Street Arkansas River Bridge	t	36.1442	-96.0031
+Fire Station No. 13	b	36.1477	-96.0371
+First National Bank and Masonic Lodge	b	36.571	-96.7047
+First State Bank of Maramec	b	36.2422	-96.6817
+Fort Arbuckle Site	s	36.1543	-96.225
+Fred Drummond House	b	36.418	-96.3944
+Hewgley Terrace	b	36.1484	-96.0014
+Hominy Armory	b	36.417	-96.3956
+Hominy Osage Round House	b	36.4114	-96.3856
+Hominy School	b	36.414	-96.3908
+Immaculate Conception Church	b	36.1693	-96.002
+Irvings Castle	s	36.0629	-96.8929
+Jim Thorpe House	b	36.1137	-96.8109
+Kaw City Depot	b	36.7647	-96.8584
+Kaw Indian Agency	b	36.7959	-96.8594
+Lincoln Colored School	b	36.576	-96.7023
+Markham School and Teacherage	b	36.0609	-96.6072
+Marland Filling Station	b	36.4153	-96.3923
+Meacham Building	b	36.0868	-96.5856
+Morrison Suspension Bridge	t	36.3084	-96.9518
+Mullendore Mansion	b	36.3182	-96.4614
+Osage Agency	b	36.6659	-96.3403
+Osage Bank of Fairfax	b	36.5705	-96.7038
+Osage County Courthouse	b	36.6646	-96.3414
+Page Memorial Library	b	36.1399	-96.11
+Pawhuska Armory	b	36.6657	-96.3282
+Pawnee Armory	b	36.3325	-96.7952
+Pawnee County Courthouse	b	36.3386	-96.8029
+Pawnee Indian Agency	b	36.3378	-96.79
+Ralston Opera House	b	36.5042	-96.7319
+Sally Ann Apartments	b	36.1436	-96.0004
+Sand Springs Power Plant	b	36.134	-96.1093
+Wolverine Oil Company Drayage Barn	b	36.5434	-96.072

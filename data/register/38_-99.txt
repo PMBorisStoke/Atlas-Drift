@@ -1,0 +1,52 @@
+Ellsworth Downtown Historic District	d	38.73	-98.2302
+Great Bend Central Business District	d	38.3653	-98.7651
+Wilson Downtown Historic District #1, Main St.	d	38.8267	-98.4729
+Wilson Downtown Historic District #3, Southside	d	38.8265	-98.4745
+A.S. Allen Buildings	b	38.3656	-98.7651
+Abel House	b	38.3775	-98.7728
+Arthur Larkin House	b	38.7222	-98.2372
+Banks, Waudby Building	b	38.8925	-98.8595
+Beaver Creek Native Stone Bridge	t	38.6949	-98.6827
+Bridge #218, Off System Bridge	t	38.6814	-98.6663
+Bridge No. 222, Off System Bridge	t	38.6669	-98.6592
+Bridge No. 640 Federal Aid Highway System Bridge	t	38.6675	-98.6641
+Bullfoot Creek Bridge	t	38.9736	-98.2613
+Cooper Hall	b	38.2217	-98.2077
+Crest Theater	b	38.3663	-98.7644
+Dorrance State Bank	b	38.8459	-98.589
+Dream Theater	b	38.8917	-98.8596
+Felcman, Frank & Anna Homestead	b	38.8952	-98.395
+First National Bank, Waudby Building	b	38.8922	-98.8598
+Fort Harker Guardhouse	b	38.7103	-98.161
+Fort Harker Officers' Quarters	b	38.7101	-98.159
+Great Bend Army Air Field Hanger	b	38.3472	-98.8533
+High Rise Apartments	b	38.3625	-98.7641
+Hoisington High School	b	38.5221	-98.7765
+Holyrood Santa Fe Depot	b	38.5879	-98.4221
+Insurance Building	b	38.729	-98.2309
+Ira E Lloyd Stock Farm	b	38.7355	-98.2116
+Mann House	b	38.8844	-98.852
+Manweiler, Maupin Chevrolet	b	38.511	-98.778
+Midland Hotel	b	38.8274	-98.4735
+Nagel House	b	38.3659	-98.7953
+Nicholas Gernon House	b	38.8934	-98.8588
+Norden Bombsight Storage Vaults	t	38.3465	-98.8529
+Pawnee Rock	s	38.2721	-98.9818
+Perry Hodgden House	b	38.7283	-98.2328
+Reiff Building	b	38.8457	-98.5893
+Rice County Courthouse	b	38.3472	-98.2039
+Rice County Jail and Sheriff’s Residence	b	38.3475	-98.2022
+Russell County Jail and Sheriff's Residence	b	38.8891	-98.8583
+Santa Fe Trail, Rice County Trail Segments	s	38.3597	-98.4228
+Santa Fe Trail-Rice County Segment 1	s	38.3597	-98.4285
+Shay Building	b	38.2083	-98.2065
+Spring Creek Tributary Bridge	t	38.909	-98.2442
+Sterling Free Public Carnegie Library	b	38.2106	-98.2068
+US Post Office, Hoisington	b	38.5145	-98.7764
+US Post Office, Russell	b	38.8916	-98.8606
+Walnut Creek Bridge	t	38.4317	-98.8947
+Weinhold House	b	38.8291	-98.4661
+William R. Gray Photography Studio and Residence	b	38.0003	-98.7619
+Woelk House	b	38.8839	-98.8523
+Wolf Hotel	b	38.3537	-98.581
+Wolf Park Band Shell	b	38.3563	-98.5807

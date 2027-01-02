@@ -1,0 +1,10 @@
+Durazno Plantation	d	28.9571	-95.4489
+Matagorda Cemetery	d	28.7031	-95.9558
+South Side Residential Historic District	d	28.9796	-95.9664
+Bay City Post Office	b	28.9848	-95.9703
+Bay City USO Building	b	28.9849	-95.9624
+Christ Episcopal Church	b	28.6942	-95.9676
+Hensley, Gusman House	b	28.9837	-95.9646
+John McCroskey Cabin	b	28.9396	-95.6152
+Judge William Shields Holman House	b	28.9807	-95.9641
+Matagorda County Monument	o	28.9829	-95.9696

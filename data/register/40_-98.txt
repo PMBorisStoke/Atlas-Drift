@@ -1,0 +1,55 @@
+Fairbury Commercial Historic District	d	40.1364	-97.1801
+Fairmont Army Airfield	d	40.5922	-97.5728
+Seward County Courthouse	d	40.9078	-97.0985
+Seward County Courthouse Square Historic District	d	40.9077	-97.0989
+St. Johannes Danske Lutherske Kirke	d	40.9999	-97.9395
+Steele City Historic District	d	40.0378	-97.0229
+Belle Prairie Township Hall & Strang Town Hall, Jail	b	40.414	-97.5873
+Big Blue River Bridge	t	40.6963	-97.7292
+Bradshaw Town Hall	b	40.8835	-97.7471
+Cesko-narodni sin, Milligan Auditorium	b	40.5021	-97.3919
+Deering Bridge	t	40.6405	-97.8246
+Dempster, Sloan House	b	40.5337	-97.5972
+Deutsche Evangelisch Lutherische Zion Kirche	b	40.9663	-97.2296
+District No. 1 School of Jefferson County	b	40.0402	-97.0197
+District No. 10 School	b	40.2201	-97.3498
+Ella Eager House	b	40.7792	-97.279
+Fairbury Jr/Sr High School and Gymnasium-Auditorium	b	40.1388	-97.1717
+Fairbury Public-Carnegie Library	b	40.1385	-97.1781
+Fairbury Rock Island Depot and Freight House	b	40.1327	-97.1726
+Fairmont Creamery Company Building	b	40.6351	-97.585
+Fillmore County Courthouse	b	40.5251	-97.6028
+First Congregational Church	b	40.5273	-97.6024
+George W. Smith House	b	40.5292	-97.5979
+Grafton High School	b	40.6336	-97.714
+Harry T. Jones House	b	40.9086	-97.0915
+IOOF Opera House	b	40.8794	-97.8862
+IOOF Temple Building	b	40.1372	-97.18
+Isaac Newton Clark House	b	40.61	-97.8645
+J. M. Burk House	b	40.5293	-97.5986
+Jefferson County Courthouse	b	40.1356	-97.1806
+John C. Kesterson House	b	40.1354	-97.1739
+John and Philomena Sand Zimmerer House	b	40.91	-97.0986
+John, Jr. Cattle House	b	40.9158	-97.1036
+Lincoln Telephone & Telegraph Exchange Building in Fairmount	b	40.6348	-97.5856
+Maple Grove Sales Pavilion and Farrowing Barn	b	40.3805	-97.3802
+Marion and Ruth Ann Dole House	b	40.2575	-97.4536
+Ohiowa Public School	b	40.4108	-97.4536
+Rad Saline Center cis. 389 Z. C. B. J.	b	40.5248	-97.1783
+Richard E. Dill House	b	40.248	-97.3887
+Richard R. Kiddle House	b	40.6476	-97.2828
+Saline County Bank	b	40.3937	-97.1976
+Site No. JF00-072	s	40.002	-97.3693
+Stewart Bridge	t	40.3505	-97.8774
+Stockholm Swedish Lutheran Church and Cemetery	b	40.41	-97.7783
+Strang School District No. 36	b	40.412	-97.5873
+The Auditorium	b	40.5267	-97.6031
+US Post Office, Geneva	b	40.5272	-97.6031
+US Post Office, Hebron	b	40.1676	-97.5891
+Warner's Filling Station and House	b	40.5252	-97.6051
+Warren's Opera House	b	40.6535	-97.2872
+Woral C. Smith Lime Kiln and Limestone House	b	40.1972	-97.2227
+York Auditorium	b	40.8673	-97.59
+York Public Library	b	40.8678	-97.5902
+York Subway	t	40.8742	-97.5931
+Z.C.B.J. Rad Tabor No. 74	b	40.5823	-97.1226

@@ -1,0 +1,408 @@
+Bastrop State Park	D	30.1144	-97.2709
+Governor's Mansion	B	30.273	-97.7431
+Texas State Capitol	B	30.2752	-97.7401
+Anderson Stadium	d	30.2701	-97.7102
+Bartlett Commercial Historic District	d	30.7953	-97.4273
+Belford Historic District	d	30.6306	-97.6779
+Bremond Block Historic District	d	30.2706	-97.7468
+Camp Mabry Historic District	d	30.3178	-97.7607
+City Cemetery	d	30.2773	-97.7261
+Clarksville Historic District	d	30.2816	-97.763
+Congress Avenue Historic District	d	30.269	-97.7427
+Deep Eddy Bathing Beach	d	30.277	-97.7734
+Delwood Duplex Historic District	d	30.295	-97.7143
+Downtown Buda Historic District	d	30.0815	-97.843
+East Main Street Historic District	d	30.4421	-97.6201
+Edward H. Rogers Homestead	d	30.3982	-97.7291
+Elgin Commercial Historic District	d	30.3491	-97.3711
+Fiesta Gardens	d	30.2491	-97.7257
+Hancock Golf Course	d	30.2981	-97.7247
+Huston-Tillotson College	d	30.2651	-97.7224
+Hutto Commercial Historic District	d	30.5454	-97.5478
+Hyde Park Historic District	d	30.3086	-97.7307
+Isham Jones Good Homestead	d	30.1597	-97.3369
+Laguna Gloria	d	30.3114	-97.7744
+Lions Municipal Golf Course	d	30.2907	-97.7781
+Little Campus	d	30.2785	-97.7317
+M.G. Michaelis Ranch	d	30.0613	-97.9252
+McKinney Homestead	d	30.1893	-97.7205
+Moore's Crossing Historic District	d	30.1681	-97.6625
+Oakwood Cemetery Annex	d	30.2775	-97.7237
+Old West Austin Historic District	d	30.3075	-97.7575
+Old West Austin Historic District	d	30.2983	-97.7522
+Olive Street Historic District	d	30.6328	-97.667
+Parque Zaragoza	d	30.262	-97.7111
+Perry Estate, St. Mary's Academy	d	30.3015	-97.7241
+Rainey Street Historic District	d	30.2597	-97.7387
+Rosewood Courts Historic District	d	30.2687	-97.7183
+Round Rock Commercial Historic District	d	30.5088	-97.6778
+Santa Rita Courts	d	30.2581	-97.7169
+Shadow Lawn Historic District	d	30.3002	-97.7304
+Sixth Street Historic District	d	30.2678	-97.741
+Smithville Commercial Historic District	d	30.0081	-97.1603
+Smithville Residential Historic District	d	30.0106	-97.1558
+Swedish Hill Historic District	d	30.2747	-97.7293
+Taylor Downtown Historic District	d	30.5725	-97.4111
+Travis Heights-Fairview Park Historic District	d	30.246	-97.747
+University Avenue-Elm Street Historic District	d	30.6291	-97.672
+West Downtown Austin Historic District	d	30.2747	-97.7478
+West Line Historic District	d	30.2796	-97.7604
+Williamson County Courthouse Historic District	d	30.6367	-97.6763
+Williamson County Courthouse Historical District	d	30.637	-97.6775
+Willow-Spence Streets Historic District	d	30.2595	-97.7348
+Wilshire Historic District	d	30.2994	-97.7138
+Zilker Park Historic District	d	30.2659	-97.7762
+1918 State Office Building and 1933 State Highway Building	b	30.2722	-97.7403
+A. A. Erhard House	b	30.1117	-97.3176
+A. J. Jernigan House	b	30.2738	-97.7578
+A. W. Hawnen House	b	30.6319	-97.6668
+A. W. Sillure House	b	30.6309	-97.6735
+Abraham Wiley Hill House	b	30.0483	-97.3086
+Administration Building	b	30.2653	-97.7226
+Adolph A. Erhard House	b	30.1128	-97.3175
+Alf Griesenbeck House	b	30.1139	-97.3152
+Alf Jung House	b	30.1053	-97.3175
+Alice H. Robbins House	b	30.309	-97.7327
+Allen-Bell House	b	30.1152	-97.3219
+Anderson House and Store	b	30.9462	-97.5368
+Armstrong-Adams House	b	30.9468	-97.5374
+Arnold Bakery	b	30.2696	-97.7297
+Arnold, Torbet House	b	30.6353	-97.6701
+Arthur N. and Jane Y. McCallum House	b	30.2991	-97.7414
+Atkinson House	b	30.6357	-97.6705
+August Baron House	b	30.1179	-97.3176
+August Elzner House	b	30.1178	-97.3201
+Austin Central Fire Station #1	b	30.2659	-97.7393
+Austin Central Library	b	30.2713	-97.746
+Austin Daily Tribune Building	b	30.2741	-97.7434
+Austin Fire Drill Tower	b	30.2636	-97.746
+Austin Public Library	b	30.2716	-97.7459
+Austin US Courthouse	b	30.2705	-97.7437
+Aynesworth-Wright House	b	30.4181	-97.7458
+Bailetti House	b	30.2692	-97.7297
+Baker School	b	30.3041	-97.7357
+Barbee-Berry Mercantile Building	b	30.9432	-97.5369
+Bartholomew Manlove House	b	30.1189	-97.3226
+Barton House	b	30.9477	-97.5355
+Bastrop Commercial District	b	30.1126	-97.32
+Bastrop County Courthouse and Jail Complex	b	30.113	-97.3157
+Battle Hall	b	30.2856	-97.7405
+Bertram Building	b	30.2808	-97.7427
+Beverly and Lula Kerr House	b	30.1094	-97.3125
+Bluebonnet Tourist Camp	b	30.3102	-97.7331
+Boardman-Webb-Bugg House	b	30.2726	-97.7477
+Bowlen House	b	30.6315	-97.6793
+Briggs State Bank	b	30.8885	-97.9248
+Brizendine House	b	30.2739	-97.7465
+Brooks-Wilbarger House	b	30.1148	-97.32
+Brown Building	b	30.2701	-97.7463
+Bryson Stage Coach Stop	b	30.6781	-97.9438
+Bunton Branch Bridge	t	30.0424	-97.8424
+Burcham House	b	30.6318	-97.6722
+C. E. Johnson House	b	30.266	-97.7313
+Cambridge Tower	b	30.2807	-97.7405
+Campbell and Greenlief Fisk Taylor House	b	30.1107	-97.315
+Capt. Nelson Merrell House	b	30.5174	-97.6616
+Capt. Robert Halley House	b	30.9529	-97.5347
+Carrington-Covert House	b	30.278	-97.7404
+Casey House	b	30.6411	-97.6704
+Casino Hall	b	30.1129	-97.3123
+Caswell House	b	30.6359	-97.6755
+Central Christian Church	b	30.2746	-97.7444
+Chapel for the Children	b	30.3067	-97.7601
+Chapman House	b	30.2737	-97.731
+Charles B. Moreland House	b	30.2612	-97.7313
+Charles P. Ledbetter House	b	30.3034	-97.7345
+Charles W. Barnes House	b	30.2723	-97.7286
+Chesser, Morgan House	b	30.6306	-97.6658
+Chester and Lorine Nagel House	b	30.3043	-97.7511
+Clement’s Market-The Sport Bar	b	30.2646	-97.7303
+Col. Elijah Sterling Clack Robertson Plantation	b	30.9438	-97.5429
+Colorado River Bridge at Bastrop	s	30.1052	-97.3229
+Commercial Building at 4113 Guadalupe Street	b	30.3068	-97.7355
+Community Center	b	30.2726	-97.7255
+Connelly, Yerwood House	b	30.2721	-97.7282
+Cox Springs School	b	30.4549	-97.9518
+Cox, Craddock House	b	30.2925	-97.7296
+Cranfill Apartments	b	30.287	-97.7516
+Crocheron-McDowall House	b	30.1161	-97.3226
+D. D. Fowler House	b	30.6294	-97.6727
+D. K. and Inez Wilcox House	b	30.6326	-97.6668
+Daniel H. and William T. Caswell Houses	b	30.2794	-97.7477
+Davis House	b	30.945	-97.5367
+Dawson House	b	30.1107	-97.3162
+DeCrow Paige Weir House	b	30.6235	-97.6917
+Della Phillips House	b	30.2808	-97.7166
+Delta Kappa Gamma Society International Headquarters Building	b	30.2773	-97.7451
+Dr. C. A. Grimes House	b	30.1127	-97.3139
+Dr. James L. Dickey House	b	30.5722	-97.4051
+Dr. Robert Hyer House	b	30.6354	-97.6734
+Driskill Hotel	b	30.2679	-97.7416
+E. C. Erhard House	b	30.1161	-97.3176
+E. M. Daughtrey House	b	30.6331	-97.6634
+E. M. Harris House	b	30.6372	-97.6736
+Ed Bastain-Haralson House	b	30.1107	-97.3162
+Edgar H. Jr. Perry House	b	30.3019	-97.723
+Elbert S. Orgain House	b	30.1183	-97.3202
+Elisabet Ney Studio and Museum	b	30.3066	-97.7262
+Elzner House	b	30.1085	-97.32
+Emelia Hasler House	b	30.1095	-97.3162
+Erhard House	b	30.1168	-97.3176
+Erna Griesenbeck House	b	30.1095	-97.3174
+Eugene Harlson House	b	30.1085	-97.3162
+Evans Industrial Building	b	30.2637	-97.7117
+F. T. and Belle Ramsey House	b	30.3097	-97.7317
+Fannie Moss Miller House	b	30.2747	-97.749
+Farm House	b	30.1026	-97.3177
+Federal Office Building	b	30.2693	-97.7391
+First Methodist Church	b	30.6329	-97.6734
+Fischer House	b	30.2747	-97.7492
+Flanagan Hildreth Heierman House	b	30.3014	-97.7301
+Floyd McGown House	b	30.2577	-97.733
+Fowler House	b	30.9574	-97.5332
+Fowler House	b	30.1148	-97.3226
+Fowler-Jenkins House	b	30.1138	-97.3177
+Frank M. and Annie G. Covert House	b	30.3021	-97.7303
+Frank and Mellie Love House	b	30.6309	-97.6726
+French Legation	b	30.267	-97.732
+Genaro P. and Carolina Briones House	b	30.2655	-97.7295
+George A. Peterson House	b	30.2667	-97.7304
+George Irvine House	b	30.6336	-97.6734
+George W. Davis House	b	30.1107	-97.3161
+George W. Sampson House	b	30.2738	-97.7479
+George Washington Baines House	b	30.9421	-97.5327
+George Washington Carver Library	b	30.2718	-97.7247
+George Washington Jones House	b	30.1022	-97.3114
+Georgetown Light and Water Works	b	30.6362	-97.6805
+Gethsemane Lutheran Church	b	30.3474	-97.7056
+Gethsemane Lutheran Church	b	30.2778	-97.7395
+Gethsemane Lutheran Church and Luther Hall	b	30.2797	-97.7402
+Gilfillan House	b	30.2713	-97.7479
+Goldie Horton-Porter House	b	30.2895	-97.7565
+Goodall Wooten House	b	30.2828	-97.7458
+Goodman Building	b	30.2746	-97.7428
+Gov. Joseph Sayers House	b	30.1179	-97.3226
+Granger House and the Perch	b	30.2827	-97.7474
+Green Pastures	b	30.2452	-97.7629
+Griesenbeck House	b	30.1085	-97.3174
+H. B. Combs House	b	30.1128	-97.3213
+H. P. Luckett House	b	30.1148	-97.3213
+Haehnel Building	b	30.2692	-97.7291
+Hall-Sayers-Perkins House	b	30.1137	-97.3212
+Harper, Chesser House	b	30.6319	-97.6716
+Harriet and Charlie McNeil House	b	30.119	-97.3176
+Haynes-DeLashwah House	b	30.2682	-97.726
+Hendrickson, Caskey House	b	30.9451	-97.5314
+Henry Hirshfeld House and Cottage	b	30.2715	-97.7444
+Hofheintz-Reissig Store	b	30.2639	-97.7378
+Hopewell School	b	30.0986	-97.4615
+House at 1002 Pine	b	30.1095	-97.3162
+House at 1002 Walnut	b	30.1085	-97.3162
+House at 1105 Hill	b	30.1117	-97.315
+House at 1108 Hill	b	30.1118	-97.3151
+House at 1170 San Bernard Street	b	30.2703	-97.7262
+House at 1301 Hill	b	30.1138	-97.315
+House at 1308 Fayette	b	30.1143	-97.3133
+House at 1316 Farm	b	30.1129	-97.3123
+House at 1400 Canterbury Street	b	30.2577	-97.7309
+House at 214 W. University	b	30.6329	-97.6784
+House at 311 Pecan	b	30.1039	-97.3172
+House at 604 Elm	b	30.1189	-97.3214
+House at 801 West	b	30.6362	-97.6813
+House at 806 Jefferson	b	30.1085	-97.3163
+House at 907 Pine	b	30.6359	-97.6696
+Houses at 703 and 704 Austin	b	30.1073	-97.3195
+Hubbard-Trigg House	b	30.1161	-97.3177
+Hyde Park Presbyterian Church	b	30.304	-97.7347
+Imhoff House	b	30.641	-97.6783
+Inn at Brushy Creek	b	30.5155	-97.6897
+International & Great Northern Railroad Passenger Depot	b	30.6564	-97.0014
+Iron Bridge	t	30.1314	-97.321
+J. C. Buchanan House	b	30.1107	-97.3176
+J. Frank Dobie House	b	30.2895	-97.7326
+J. H. Pearcy House	b	30.1169	-97.3177
+J. H. Reedy House	b	30.633	-97.6682
+J. J. Johnson Farm	b	30.5832	-97.6718
+J. P. Schneider Store	b	30.266	-97.7477
+J. T. Crysup House	b	30.1169	-97.3201
+J. W. Pledger House	b	30.1179	-97.3227
+James F. and Susie R. Parker House	b	30.3028	-97.7334
+James M. & Leana B. Walsh House	b	30.298	-97.7825
+Jenkins House	b	30.1188	-97.3203
+Jenkins House	b	30.1085	-97.3174
+Jennie Brooks House	b	30.1084	-97.3161
+Jesse and Sara Cooper House	b	30.6423	-97.647
+Joe Jung House	b	30.1096	-97.3175
+John Cornelsum House	b	30.1073	-97.3196
+John Hancock House	b	30.2753	-97.7428
+John J. Dimmitt House	b	30.6348	-97.6868
+John Leavell House	b	30.6366	-97.6715
+John W. Maddox House	b	30.2613	-97.7319
+Joseph O. Polhemus House	b	30.2617	-97.7344
+Judge R. Batts House	b	30.1064	-97.3174
+Judge Robert Lynn Batts House	b	30.2806	-97.7535
+Jung Storage Building	b	30.1063	-97.3186
+Kappa Kappa Gamma House	b	30.2846	-97.7396
+Keith House	b	30.2912	-97.7571
+Kerr Community Center	b	30.1085	-97.3125
+Kleinert House	b	30.1189	-97.3151
+Kohler-McPhaul House	b	30.1212	-97.3177
+Kurt and Meta Schemedes House	b	30.2742	-97.7544
+L. W. Olive House	b	30.1158	-97.32
+Lamar Boulevard Bridge	t	30.2655	-97.7564
+Lane, Riley House	b	30.6321	-97.6722
+Levi Tenney House	b	30.9471	-97.5359
+Lexington Apartments and Motor Inns	b	30.2876	-97.7025
+Limerick, Frazier House	b	30.2752	-97.731
+Littlefield House	b	30.2789	-97.7436
+Louis and Mathilde Reuter House	b	30.2414	-97.7446
+Lower Elgin Road Bridge at Wilbarger Creek	t	30.2226	-97.4094
+Lung House	b	30.2582	-97.7293
+M. B. and Annie Lockett House	b	30.6335	-97.669
+M. S. Hewitt House	b	30.6338	-97.6736
+MKT Depot	b	30.1111	-97.3127
+Maj. A. J. Rose House	b	30.9404	-97.5294
+Marcellus McNeil House	b	30.1206	-97.3227
+Marcuse Smith Lowry House	b	30.3036	-97.7336
+Martin C. Amos House	b	30.6317	-97.6672
+Mary Christian Burleson House	b	30.3594	-97.3684
+Mary Duval House	b	30.116	-97.3177
+Mather-Kirkland House	b	30.2521	-97.7438
+Mayfield, Gutsch Estate	s	30.3135	-97.7706
+McFadin House	b	30.6386	-97.4262
+McFarland House	b	30.2962	-97.7229
+McKnight, Ebb House	b	30.6264	-97.6817
+McMurray House	b	30.637	-97.6753
+Michael Paggi House	b	30.2521	-97.7438
+Miller, Ellyson House	b	30.6359	-97.6746
+Millett Opera House	b	30.2708	-97.7407
+Minnie Wilkes House	b	30.1117	-97.315
+Missouri, Kansas and Texas Land Co. House	b	30.3036	-97.7343
+Montopolis Bridge	t	30.2454	-97.6913
+Moonlight Towers	t	30.2717	-97.7451
+Moore, Hancock Farmstead	b	30.3219	-97.7415
+Moses Harrell House	b	30.6347	-97.6757
+Mrs. William R. Reding House	b	30.1095	-97.3175
+Neill-Cochran House	b	30.2875	-97.7483
+Newton House	b	30.2673	-97.7301
+Norton, Orgain House	b	30.947	-97.5366
+Norwood Building	b	30.2734	-97.7452
+Old Bakery	b	30.2724	-97.7411
+Old Bastrop Co. Pavilion	b	30.1211	-97.3131
+Old Georgetown High School	b	30.6339	-97.6724
+Old Land Office Building	b	30.2724	-97.7395
+Oliphant, Walker House	b	30.303	-97.7347
+Oliver P. Jones House	b	30.1107	-97.3175
+Onion Creek Crossing at McKinney Falls	s	30.1865	-97.7233
+Onion Creek Post Office and Stagecoach House	b	30.0904	-97.837
+P. A. Fry House	b	30.1062	-97.3106
+Page, Gilbert House	b	30.3019	-97.7299
+Paramount Theatre	b	30.2692	-97.7418
+Paul D. Page House	b	30.1187	-97.3177
+Pegues House	b	30.633	-97.6686
+Peter and Clotilde Shipe Mansbendel House	b	30.3014	-97.7322
+Phieffer House	b	30.1192	-97.3203
+Phillip W. Jobe House	b	30.2669	-97.7285
+Ploeger-Kerr-White House	b	30.1091	-97.3115
+Powell C. Maynard House	b	30.1152	-97.3177
+Preslar, Hewitt Building	b	30.5704	-97.4101
+Prince Elzner House	b	30.1141	-97.3175
+R. H. and Martha Price House	b	30.635	-97.6755
+R. J. Brieger House	b	30.1161	-97.3152
+R. J. Griesenbeck House	b	30.1105	-97.3162
+Rabensburg House	b	30.1074	-97.3174
+Railroad Produce Depot	b	30.6387	-97.6792
+Rather House	b	30.2931	-97.7326
+Raymond-Morley House	b	30.2719	-97.7556
+Rev. Henry M. and Jennie Sears House	b	30.3027	-97.7347
+Richard Starcke House	b	30.1073	-97.3195
+Richard Starcke House	b	30.1074	-97.3188
+Richmond Kelley Smoot House	b	30.2744	-97.7596
+Robert H. and Edith Ethel McCauley House	b	30.3101	-97.7319
+Robert Irvin House	b	30.268	-97.7305
+Robert and Lula Stone House	b	30.6339	-97.6734
+Roberts Clinic	b	30.2708	-97.7264
+Robinson-Macken House	b	30.2803	-97.7491
+Rogers, Bell House	b	30.2667	-97.7312
+Round Rock Post Office and William M. Owen House	b	30.5154	-97.6903
+Rouser House	b	30.6381	-97.6753
+Roy, Hardin House	b	30.2496	-97.7651
+Royal Arch Masonic Lodge	b	30.2713	-97.7454
+Rufus A. Green House	b	30.1158	-97.3213
+S. A. Easley House	b	30.6326	-97.6672
+S. L. Brannon House	b	30.1137	-97.32
+Saint John's Methodist Church	b	30.6336	-97.6747
+Salado United Methodist Chruch	b	30.9474	-97.5381
+Sansom, Schmalenbeck House	b	30.6359	-97.6759
+Sarah Jane Orgain House	b	30.1168	-97.3213
+Saxon Motor Car Store	b	30.6383	-97.6744
+Scholz Garten	b	30.2777	-97.7364
+Scottish Rite Dormitory	b	30.2924	-97.7394
+Seaholm Power Plant	b	30.2671	-97.7534
+Sheeks-Robertson House	b	30.2764	-97.7622
+Shotgun at 1206 Canterbury Street	b	30.2582	-97.722
+Shotguns at 1203, 1205 Bob Harrison	b	30.2739	-97.7274
+Simms House	b	30.243	-97.7442
+Simpson Memorial Methodist Church	b	30.2732	-97.7217
+Smith-Clark and Smith-Bickler Houses	b	30.2775	-97.7448
+Southgate-Lewis House	b	30.273	-97.7234
+Southwestern Telegraph and Telephone Building	b	30.2666	-97.7437
+Southwestern University Administration Building and Mood Hall	b	30.6336	-97.6673
+St. David's Episcopal Church	b	30.2686	-97.7394
+St. Edward's University Main Building and Holy Cross Dormitory	b	30.2296	-97.7549
+St. Martin’s Evangelical Lutheran Church	b	30.2789	-97.7454
+St. Mary's Cathedral	b	30.2711	-97.7401
+Stagecoach Inn	b	30.9422	-97.5377
+State Cemetery of Texas	s	30.2653	-97.7264
+State Lunatic Asylum	b	30.3076	-97.7369
+Stavely-Kunz-Johnson House	b	30.2584	-97.7301
+Suburban Alcoholic Foundation Clubhouse	b	30.333	-97.7498
+T. A. Hasler House	b	30.1117	-97.3175
+Taylor High School Campus	b	30.5741	-97.414
+Taylor National Bank	b	30.5687	-97.4095
+Taylor, Cooper House	b	30.6394	-97.6767
+Teachers State Association of Texas Building	b	30.269	-97.7433
+Texas Federation of Women's Clubs Headquarters	b	30.288	-97.748
+Third Street Railroad Trestle	t	30.2671	-97.7504
+Thomas Cranfill House	b	30.2871	-97.752
+Tinnen House	b	30.6317	-97.6772
+Town Lake Gazebo	t	30.2624	-97.7487
+Tucker Apartment House	b	30.2747	-97.7463
+Twelve Oaks	b	30.9459	-97.5323
+Tyler House	b	30.9455	-97.5376
+U.S. Post Office and Federal Building	b	30.2688	-97.7437
+University Baptist Church	b	30.2849	-97.7422
+University Junior High School	b	30.2859	-97.7386
+Vickrey House	b	30.9512	-97.5366
+Victory Grill	b	30.2691	-97.7285
+W. C. and Kate Vaden House	b	30.6335	-97.6701
+W. E. Maynard House	b	30.114	-97.3152
+W. F. Schaeffer House	b	30.1064	-97.3175
+W. K. and Kate Makemson House	b	30.6347	-97.6732
+W. T. and Clotilde V. Williams House	b	30.301	-97.7324
+Wahrenberger House	b	30.2768	-97.742
+Walter Schulze House and Industrial Structure	b	30.2665	-97.7245
+Waugh House	b	30.1189	-97.3201
+Wesley Chapel A.M.E Church	b	30.6401	-97.6817
+Wesley United Methodist Church	b	30.2699	-97.7262
+West Fifth Street Bridge at Shoal Creek	t	30.2696	-97.7524
+West Sixth Street Bridge at Shoal Creek	t	30.2705	-97.7513
+Westgate Tower	b	30.2759	-97.7432
+Westhill	b	30.2814	-97.7461
+White House	b	30.1138	-97.32
+White-Aiken House	b	30.9601	-97.5331
+Wilcox, Graves House	b	30.6322	-97.6668
+Wilke House	b	30.1085	-97.3174
+Will and Mary Leake House	b	30.6376	-97.6742
+William Braxton Barr House	b	30.3517	-97.6475
+William Sidney Porter House	b	30.2657	-97.7391
+Willie Wells House	b	30.2472	-97.7528
+Willis Miley House	b	30.1129	-97.3123
+Woodlawn	b	30.2867	-97.7581
+Woodson and Margaret Patrick House	b	30.6394	-97.6754
+Wooldridge Park	t	30.2725	-97.7455
+Worrell, Ettlinger House	b	30.294	-97.7315
+Wroe, Bustin House	b	30.2747	-97.756
+Zachary T. and Sallie Lee Scott Sr. House	b	30.3023	-97.7773
+Zidell House	b	30.5786	-97.4321
+Ziller House	b	30.2777	-97.7545

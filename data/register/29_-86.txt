@@ -1,0 +1,7 @@
+Fort Gadsden Historic Memorial	S	29.9416	-85.0124
+Cape San Blas Lighthouse at Port St. Joe	b	29.8129	-85.3067
+Cape St. George Light	t	29.5869	-85.047
+Centennial Building	b	29.7935	-85.2953
+Port Theatre	b	29.8136	-85.3035
+St. Joseph Catholic Mission Church	b	29.8086	-85.3015
+Vamar Shipwreck Site	s	29.8983	-85.463

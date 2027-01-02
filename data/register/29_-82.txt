@@ -1,0 +1,155 @@
+Cathedral of St. Augustine	B	29.8931	-81.3122
+Gonzalez-Alvarez House	B	29.8882	-81.3099
+Hotel Ponce De Leon	B	29.8928	-81.3148
+Llambias House	B	29.8877	-81.3107
+Mary McLeod Bethune Home	B	29.2126	-81.0319
+St. Augustine Town Plan Historic District	D	29.8936	-81.3124
+Abbott Tract Historic District	d	29.902	-81.3136
+Bethune, Cookman College Historic District	d	29.2123	-81.0317
+Castillo de San Marcos National Monument	d	29.8984	-81.3129
+City Island	d	29.21	-81.016
+Crescent City Historic District	d	29.4318	-81.5091
+Daytona Beach Bandshell and Oceanfront Park Complex	d	29.2283	-81.0078
+Daytona Beach Surfside Historic District	d	29.2256	-81.0087
+Downtown DeLand Historic District	d	29.0283	-81.3052
+El Pino Parque Historic District	d	29.2516	-81.0282
+Fort Matanzas National Monument	d	29.7142	-81.237
+Fountain of Youth Archeological Park	d	29.9067	-81.314
+Fullerwood Park Residential Historic District	d	29.9175	-81.3191
+Gamble Place Historic District	d	29.0897	-81.0454
+Gold Head Branch State Park	d	29.8377	-81.9529
+Green Cove Springs Historic District	d	29.995	-81.6797
+Kerr City Historic District	d	29.3747	-81.7773
+Marine Studios	d	29.6687	-81.2125
+Memorial Home Community Historic District	d	29.983	-81.8081
+Model Land Company Historic District	d	29.8952	-81.3173
+Nelmar Terrace Historic District	d	29.9116	-81.3188
+North City Historic District	d	29.9022	-81.318
+Palatka North Historic District	d	29.6505	-81.6303
+Palatka Ravine Gardens Historic District	d	29.6345	-81.6468
+Palatka South Historic District	d	29.6456	-81.6349
+Palatka Water Works	d	29.6346	-81.642
+Seabreeze Historic District	d	29.2365	-81.0319
+South Beach Street Historic District	d	29.2067	-81.0174
+South Peninsula Historic District	d	29.2129	-81.0074
+Southwest Daytona Beach Black Heritage District	d	29.2039	-81.0239
+St. Augustine Alligator Farm Historic District	d	29.8817	-81.2881
+St. Augustine Beach Hotel and Beachfront	d	29.9227	-81.3246
+St. Augustine National Cemetery	d	29.8861	-81.3097
+Stetson University Campus Historic District	d	29.0358	-81.3039
+Strawn Historic Agricultural District	d	29.1158	-81.3486
+Strawn Historic Citrus Packing House District	d	29.1385	-81.3596
+Strawn Historic Sawmill District	d	29.1394	-81.3602
+Washington Oaks Historic District	d	29.6317	-81.2076
+West DeLand Residential District	d	29.034	-81.3112
+Alcazar Hotel	b	29.8919	-81.314
+Alexander Haynes House	b	29.026	-81.3048
+Alfred Ayer House	b	29.0394	-81.9499
+Amos Kling House	b	29.2096	-81.0214
+Anderson-Price Memorial Library Building	b	29.2868	-81.0563
+Avero House	b	29.9791	-81.3131
+Barberville Central High School	b	29.1836	-81.4228
+Bartholomew J. Donnelly House	b	29.2381	-81.0192
+Bethel African Methodist Episcopal Church	b	29.6482	-81.6364
+Bostwick School	b	29.7712	-81.6337
+Bridge of Lions	t	29.8927	-81.3072
+Bronson-Mulholland House	b	29.6503	-81.6281
+Bunnell City Hall	b	29.4657	-81.2556
+Bunnell Water Tower	t	29.475	-81.2478
+Casements Annex	b	29.2856	-81.0455
+Central Academy	b	29.6555	-81.6404
+Cherokee Grove	b	29.6587	-81.2372
+Chief Master at Arms House	b	29.0583	-81.2881
+City Island Ball Park	s	29.2096	-81.0163
+City of St. Augustine Miniature Golf Course	s	29.892	-81.3106
+Clay County Courthouse	b	29.9914	-81.6848
+Constitution Obelisk	b	29.8924	-81.3126
+Cummings House	b	29.5403	-81.7745
+Cypress Street Elementary School	b	29.213	-81.0399
+DeLand Hall	b	29.0354	-81.3032
+DeLeon Springs Colored School	b	29.1145	-81.3474
+Delos A. Blodgett House	b	29.2048	-81.0199
+Dix House	b	29.2906	-81.0574
+Dixie Highway, Hastings, Espanola and Bunnell Road	t	29.5967	-81.3528
+Dunlawton Plantation, Sugar Mill Ruins	s	29.1416	-81.0069
+Eastwood Terrace Hotel	b	29.0278	-81.2953
+Espanola Schoolhouse	b	29.5053	-81.3092
+Excelsior School	b	29.8859	-81.3141
+Father Francisco Lopez Statue	o	29.906	-81.3145
+First Congregational Church of Interlachen	b	29.624	-81.8894
+Fort Matanzas NM Headquarters and Visitor Center	b	29.7184	-81.2329
+Gen. Robert Bullock House	b	29.0352	-81.9539
+Grace United Methodist Church	b	29.8771	-81.3148
+Hastings High School	b	29.7113	-81.5047
+Henry S. O'Brien Estate	b	29.8247	-81.3021
+Holly Hill Municipal Building	b	29.2454	-81.04
+Horace Walker House	b	29.9036	-81.3203
+Howard Thurman House	b	29.1986	-81.0218
+Hubbard House	b	29.4343	-81.5058
+Interlachen Academy	b	29.629	-81.8862
+Interlachen Hall	b	29.6235	-81.8921
+James Riley Josselyn House	b	29.0224	-81.9081
+James W. Townsend House	b	29.5073	-81.9441
+James W. Wright Building	b	29.0244	-81.3072
+John B. Stetson House	b	29.0235	-81.3233
+Kilkoff House	b	29.0287	-81.3255
+Lake Weir Yacht Club	b	29.0211	-81.9136
+Larimer Memorial Library	b	29.6478	-81.6304
+Lincoln Lane School	b	29.6299	-81.8841
+Lindsley House	b	29.892	-81.3131
+Lippincott Mansion	b	29.281	-81.0539
+Lodge and Hut	b	29.697	-81.2233
+Mala Compra Plantation Archeological Site	s	29.6153	-81.2037
+Markland	b	29.8921	-81.3169
+Menendez Encampment Site	s	29.9066	-81.314
+Merchants Bank Building	b	29.2087	-81.0078
+Morgan, Townsend House	b	29.35	-81.7341
+Moultrie Church	b	29.8152	-81.3361
+Nocoroco	s	29.353	-81.0879
+O'Reilly House	b	29.8904	-81.3112
+Old A.C.L. Union Depot	b	29.6496	-81.6404
+Old Bunnell State Bank Building	b	29.4649	-81.2588
+Old DeLand Memorial Hospital	b	29.0438	-81.3174
+Old St. Johns County Jail	b	29.9081	-81.3186
+Olds Hall	b	29.2053	-81.0202
+Orange Springs Methodist Episcopal Church and Cemetery	b	29.5026	-81.9452
+Ormond Fire House	b	29.345	-81.0428
+Ormond Yacht Club	b	29.2879	-81.0556
+Record Building	b	29.8892	-81.313
+Rodriguez-Avero-Sanchez House	b	29.8963	-81.3134
+Rogers House	b	29.2195	-81.0136
+Rowallan	b	29.2935	-81.0494
+S. Cornelia Young Memorial Library	b	29.2197	-81.0096
+S.H. Kress and Co. Building	b	29.2109	-81.0192
+Sanchez Homestead	b	29.738	-81.4784
+Sanchez Powder House Site	s	29.8816	-81.3078
+Seybold Baking Company Factory	b	29.2029	-81.0317
+Solla, Carcaba Cigar Factory	b	29.891	-81.3188
+South Ridgewood Elementary School	b	29.1982	-81.0156
+Spanish Coquina Quarries	s	29.8731	-81.2774
+St. Augustine Civic Center	b	29.8987	-81.3145
+St. Augustine Lighthouse and Keeper's Quarters	t	29.8857	-81.2886
+St. Augustine Public Burying Ground	s	29.8983	-81.3142
+St. Augustine Water Works	b	29.9121	-81.3208
+St. Marks Episcopal Church	b	29.6489	-81.6293
+St. Mary Catholic Church	b	29.407	-81.1934
+St. Mary's Church	b	29.9976	-81.6778
+Stanbury Cottage	b	29.8908	-81.3125
+Stockton, Lindquist House	b	29.0135	-81.2994
+T. W. Randall House	b	29.2331	-81.9609
+Talahloka	b	29.2908	-81.048
+Tarragona Tower	t	29.2004	-81.0467
+Tenney House and Groveland Hotel	b	29.7469	-81.5471
+The Abbey	b	29.2051	-81.0169
+The Casements	b	29.2894	-81.0457
+The Hammocks	b	29.2978	-81.0515
+The Porches	b	29.2812	-81.0537
+Thomas R. Ayer House	b	29.036	-81.956
+Three Chimneys Archaeological Site	s	29.2792	-81.0753
+Tourist Church	b	29.2333	-81.0142
+US Post Office	b	29.2144	-81.021
+Villa Zorayda	b	29.8912	-81.3146
+Vocational Agriculture Building	b	29.4725	-81.2556
+White Hall	b	29.2123	-81.0324
+Xavier Lopez House	b	29.8916	-81.316
+Ximenez-Fatio House	b	29.891	-81.3116

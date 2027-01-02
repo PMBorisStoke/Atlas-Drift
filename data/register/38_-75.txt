@@ -1,0 +1,17 @@
+Franklin Street School	B	38.9392	-74.9188
+Battery 223	b	38.9335	-74.9552
+Beth-Juda Hebrew Temple of Worship and Morris and Rebecca Green Annex	b	38.9875	-74.817
+Cape May Lighthouse	t	38.9329	-74.9604
+Caribbean Motel	b	38.9792	-74.8252
+Cold Spring Grange Hall	b	38.9776	-74.913
+Cold Spring Presbyterian Church	b	38.9766	-74.916
+Fire Control Tower No. 23	b	38.9434	-74.967
+George Hildreth House	b	38.9785	-74.9119
+J. Thompson Baker House	b	38.9902	-74.8097
+Jonathan Pyne House	b	38.9386	-74.9592
+Marine National Bank	b	38.9901	-74.8126
+Octagonal Poultry House	b	38.9796	-74.9122
+Owen Coachman House	b	38.9622	-74.9291
+Rio Grande Station	b	38.9753	-74.9109
+Saint Peter's-By-The-Sea Episcopal Church	b	38.9342	-74.9664
+Whilldin, Miller House	b	38.9346	-74.9309

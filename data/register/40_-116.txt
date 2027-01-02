@@ -1,0 +1,4 @@
+Fort Ruby	B	40.0677	-115.5296
+Elko County Courthouse	b	40.8334	-115.7627
+Ruby Valley Pony Express Station	b	40.8423	-115.7521
+US Post Office, Elko Main	b	40.8298	-115.7638

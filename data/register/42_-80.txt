@@ -1,0 +1,58 @@
+Chautauqua Institution Historic District	D	42.2081	-79.4668
+Lewis Miller Cottage, Chautauqua Institution	B	42.2104	-79.465
+East Main Street Historic District	d	42.3265	-79.5696
+Forest Heights Historic District	d	42.0916	-79.2391
+Fredonia Commons Historic District	d	42.4404	-79.332
+French Portage Road Historic District	d	42.3212	-79.5753
+Jamestown Downtown Historic District	d	42.0964	-79.2375
+Lakeview Avenue Historic District	d	42.1109	-79.2371
+Lily Dale Assembly Historic District	d	42.3529	-79.3186
+Midway Park	d	42.2043	-79.4203
+North East Historic District	d	42.2167	-79.8367
+Point Chautauqua Historic District	d	42.2382	-79.4602
+Almerion C. & Barbara Moseman Orton Farm	b	42.0811	-79.8905
+Atwater-Stone House	b	42.3189	-79.5792
+Barcelona Lighthouse and Keeper's Cottage	b	42.3411	-79.5948
+Brocton Arch	t	42.3887	-79.441
+Busti Mill	b	42.0339	-79.2809
+Clymer District School No. 5	b	42.0547	-79.5823
+Dr. John Lord House	b	42.043	-79.2802
+Dunkirk Light	b	42.4939	-79.3538
+Empire Worsted Mills	b	42.0937	-79.2317
+Erie Railroad Station	b	42.0945	-79.2446
+Euclid Avenue School	b	42.1085	-79.2397
+Fay-Usborne Mill	b	42.3272	-79.577
+First Church of Evans Complex	b	42.6835	-79.0132
+First Presbyterian Church, Jamestown, New York	b	42.0988	-79.2387
+Frank A. Hall House	b	42.3254	-79.5779
+Gerald Mack House	b	42.3252	-79.5809
+Gov. Reuben Fenton Mansion	b	42.0914	-79.2386
+Harriet Campbell-Taylor House	b	42.3146	-79.574
+Henry Dwight Thompson House	b	42.3168	-79.5691
+Hornby School	b	42.1163	-79.863
+Jamestown Armory	b	42.093	-79.2547
+L. Bliss House	b	42.3192	-79.5817
+Lake Shore & Michigan Southern Freight Depot	b	42.3312	-79.576
+Lake Shore & Michigan Southern Railroad Station	b	42.3282	-79.582
+Lakewood Village Hall	b	42.1036	-79.3283
+Leon Grange No. 795	b	42.296	-79.0164
+Leon United Methodist Church	b	42.2933	-79.0172
+Levi J. and Frances A. Pierce House	b	42.4702	-79.1729
+McMahan Homestead	b	42.3124	-79.591
+Nixon Homestead	b	42.3177	-79.5846
+Partridge, Sheldon House	b	42.0892	-79.2374
+Pennsylvania Railroad Station	b	42.2452	-79.495
+Pioneer Cemetery	s	42.6551	-79.0352
+Point Gratiot Lighthouse Complex	b	42.4938	-79.3539
+Reuben Gridley Wright Farm Complex	b	42.3347	-79.5641
+Rorig Bridge	t	42.3161	-79.5787
+Rueben Wright House	b	42.3314	-79.5603
+School No. 7	b	42.4962	-79.3165
+Short's Hotel	b	42.2056	-79.8357
+The Wellman Building	b	42.0978	-79.2426
+US Post Office, Angola	b	42.6398	-79.028
+US Post Office, Dunkirk	b	42.4817	-79.3333
+US Post Office, Fredonia	b	42.4412	-79.3323
+Ward House	b	42.3175	-79.584
+Welch Factory Building No. 1	b	42.3265	-79.5817
+York-Skinner House	b	42.3225	-79.5743

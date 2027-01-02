@@ -1,0 +1,30 @@
+Launch Complex 33	S	32.4012	-106.3784
+Mesilla Plaza	D	32.2737	-106.805
+Alameda-Depot Historic District	d	32.3143	-106.7837
+Dona Ana Village Historic District	d	32.3889	-106.8163
+La Mesilla Historic District	d	32.2792	-106.794
+Mesilla Park Historic District	d	32.2767	-106.7691
+Mesquite Street Original Townsite Historic District	d	32.3095	-106.7744
+Tortugas Pueblo Fiesta of Our Lady of Guadalupe	d	32.2696	-106.7534
+White Sands National Monument Historic District	d	32.78	-106.1722
+Air Science	b	32.2834	-106.7558
+Barela-Reynolds House	b	32.2743	-106.7958
+Chope's Town Cafe and Bar	b	32.0795	-106.4222
+Fort Selden	s	32.4959	-106.9256
+Foster Hall	b	32.2814	-106.7532
+Frank and Amelia Jones House	b	32.1448	-106.7164
+Goddard Hall	b	32.2814	-106.7542
+Green Bridge	t	32.3004	-106.7211
+Hadley, Ludwick House	b	32.2832	-106.7622
+L.B. Bentley General Merchandise	b	32.428	-106.5993
+Mesilla Park Elementary School	b	32.2747	-106.7704
+Nestor Armijo House	b	32.3056	-106.777
+Orogrande School	b	32.3809	-106.0936
+Our Lady of Purification Catholic Church	b	32.3872	-106.817
+Paul Laurence Dunbar Elementary School	b	32.1182	-106.6627
+Phillips Chapel CME Church	b	32.3152	-106.7743
+Rio Grande Bridge at Radium Springs	t	32.486	-106.9249
+Rio Grande Theatre	b	32.3107	-106.7788
+San Jose Church	b	32.1232	-106.7051
+Thomas Branigan Memorial Library	b	32.3146	-106.7805
+University President's House	b	32.2841	-106.7551

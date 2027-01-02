@@ -1,0 +1,4 @@
+Dos Lomitas Ranch	d	31.8583	-112.741
+Gachado Well and Line Camp	b	31.8716	-112.7862
+Milton Mine	s	31.9689	-112.8897
+Victoria Mine	s	31.9295	-112.837

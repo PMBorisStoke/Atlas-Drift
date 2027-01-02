@@ -1,0 +1,47 @@
+Boiling Nuclear Superheater (BONUS) Reactor Facility	d	18.367	-67.2682
+Hostos-Ramirez de Arellano School District	d	18.2825	-67.1417
+San German Historic District	d	18.0824	-67.043
+Alcantarilla Pluvial sobre la Quebrada Manzanares	t	18.0814	-67.0413
+Asilo De Pobres	b	18.1987	-67.1398
+Cardona Residence	b	18.4304	-67.1459
+Casa Consistorial De Mayaguez	b	18.2037	-67.1392
+Casa Marquez	b	18.1383	-67.1287
+Casa Vidal	b	18.0846	-67.1476
+Casa de Piedra	b	18.4234	-67.1462
+Casa de los Ponce de Leon	s	18.046	-67.0837
+Cementerio Municipal de Mayaguez	s	18.1673	-67.1245
+Church San Carlos Borromeo of Aguadilla	b	18.4323	-67.1531
+Church San German Auxerre of San German	b	18.0851	-67.0442
+Convento de Porta Coeli	b	18.0851	-67.0439
+District Courthouse	b	18.4273	-67.1462
+Duran Esmoris Residencia	b	18.2046	-67.1457
+Edificio Jose de Diego	b	18.2137	-67.137
+El Parterre, Ojo De Agua	s	18.4332	-67.1459
+Faro de la Isla de la Mona	t	18.089	-67.8462
+Faro di Punta Borinquen	t	18.5009	-67.1348
+Faro di Punta Higuero	t	18.3643	-67.2703
+Fuerte de la Conception	b	18.4387	-67.1501
+Gomez Residencia	b	18.2026	-67.1435
+Hacienda Enriqueta	b	18.3979	-67.1251
+Hacienda Iruena Manor House	b	18.4531	-67.0614
+Jaime Acosta y Fores Residence	b	18.086	-67.0398
+James L.M. Curry Graded School	b	18.0861	-67.1463
+La Case Solariega de Jose De Diego	b	18.2026	-67.1359
+Logia Adelphia	b	18.2029	-67.1381
+Luis Munoz Rivera School	b	18.0467	-67.0587
+Nazario Rivera Residencia	b	18.2009	-67.1409
+Old Urban Cemetery	s	18.4418	-67.1506
+Oliver Hazard Perry Graded School	b	18.0501	-67.0598
+Plaza Publica	s	18.2037	-67.1387
+Puente de Anasco	t	18.3162	-67.1396
+Puente de Coloso	s	18.3946	-67.1532
+Ramirez Fuentes Residencia	b	18.2043	-67.1364
+Residence Lopez	b	18.4272	-67.1537
+Residencia Heygler	b	18.1998	-67.1355
+Residencia Ramirez De Arellano en Guanajibo	b	18.1727	-67.1768
+Santuario de la Monserate de Hormigueros and Casa de Peregrinos	b	18.1437	-67.127
+Silva Bridge	t	18.1393	-67.1457
+Teatro Yaguez	b	18.2037	-67.1409
+Torrens Bridge	t	18.127	-67.1231
+US Custom House	b	18.2066	-67.1514
+US Post Office and Courthouse	b	18.2021	-67.1434

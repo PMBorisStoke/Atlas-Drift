@@ -1,0 +1,197 @@
+Milton House	B	42.7764	-88.9364
+Ten Chimneys	B	42.9667	-88.376
+Barrington Historic District	d	42.1518	-88.1375
+Belvidere North State Street Historic District	d	42.2603	-88.8437
+Belvidere South State Street Historic District	d	42.2569	-88.8395
+Burlington Downtown Historic District	d	42.6807	-88.2775
+Caples' Park Historic District	d	42.9985	-88.224
+Colby-Petersen Farm	d	42.3625	-88.2784
+Delavan Downtown Commercial Historic District	d	42.633	-88.645
+Delavan Water Tower Park Historic District	d	42.6333	-88.6479
+Downtown Darien Historic District	d	42.6011	-88.6954
+Dundee Township Historic District	d	42.1039	-88.2845
+Elgin Downtown Commercial District	d	42.0367	-88.2832
+Elgin Historic District	d	42.0376	-88.2758
+Genesee Woolen Mill Site	d	42.9617	-88.3671
+Grace and Pearl Historic District	d	42.5019	-88.7261
+Kane Street Historic District	d	42.6744	-88.2774
+Main Street Historic District	d	42.8341	-88.7375
+Main Street Historic District	d	42.5918	-88.4348
+Main Street Historic District	d	42.9283	-88.8375
+Maple Park Historic District	d	42.5962	-88.4405
+Merchant Row Historic District	d	42.7789	-88.9638
+Merchants Avenue Historic District	d	42.9246	-88.8352
+Millburn Historic District	d	42.4265	-88.0004
+Milton College Historic District	d	42.7742	-88.9423
+Parkview Historic District	d	42.7722	-88.9393
+Pearl and Grand Avenue Historic District	d	42.8659	-88.3315
+Root River Parkway	d	42.9402	-88.0335
+Saylesville Historic District	d	42.9488	-88.3213
+Southern Wisconsin Home Historic District	d	42.6944	-88.0807
+Spring, Douglas Historic District	d	42.0532	-88.2849
+Woodstock Square Historic District	d	42.3153	-88.4476
+A. E. Taylor House	b	42.5571	-88.8642
+A. H. Allyn House	b	42.6333	-88.6417
+A.P. Johnson House	b	42.5905	-88.6162
+Abram Allen House	b	42.7791	-88.9486
+Ahira R. Hinkley House	b	42.9011	-88.4524
+Albert and Mary Shekey House	b	42.8756	-88.9059
+Anson Warner Farmstead	b	42.8284	-88.7766
+Arthur R. Hoard House	b	42.9246	-88.8355
+Ashelford Hall	b	42.0334	-88.936
+Barney House	b	42.9783	-88.2763
+Belvidere High School	b	42.2549	-88.8409
+Black Point	b	42.5581	-88.5108
+Bonnie Brae	b	42.5724	-88.4827
+Buena Vista House	b	42.7854	-88.4046
+Burlington Cemetery Chapel	b	42.6899	-88.2597
+Burlington Community Swimming Pools and Bathhouse	b	42.682	-88.2861
+Carl and Clara Bucholtz Farmstead	b	42.7698	-88.3232
+Carl and Therese Schauwitzer House	b	42.8911	-88.1356
+Catlow Theatre	b	42.1544	-88.1366
+Charles H. Hibbard House	b	42.2484	-88.6126
+Charles H. Patten House	b	42.1125	-88.0411
+Chicago & North Western Railway Stone Arch Bridge	t	42.4158	-88.9976
+Christian Geister House	b	42.1654	-88.2941
+Citizens Bank	b	42.5534	-88.863
+Clinton Village Hall	b	42.5551	-88.8618
+Clinton Water Tower	t	42.561	-88.8634
+Col. Gustavius A. Palmer House	b	42.2488	-88.2961
+Count's House	b	42.3435	-88.2715
+Country Tea Room	b	42.0407	-88.2591
+Courier Building	b	42.7787	-88.9628
+Crosby Block	b	42.5533	-88.863
+David Hall House	b	42.4248	-88.1295
+David W. and Jane Curtis House	b	42.9321	-88.834
+Davidson Hall	b	42.5484	-88.5255
+De Jean House	b	42.7816	-88.9594
+Delavan Post Office	b	42.6333	-88.6441
+Delavan's Vitrified Brick Street	t	42.633	-88.6486
+Douglass, Stevenson House	b	42.5491	-88.5809
+East Wing (Old Main)	b	42.8362	-88.7434
+Edward Elderkin House	b	42.6682	-88.5527
+Elam Beardsley Farmhouse	b	42.7912	-88.2626
+Elgin Academy	b	42.0413	-88.2779
+Elgin National Watch Company Observatory	b	42.0301	-88.2734
+Elgin Tower Building	b	42.0394	-88.2844
+Eli May House	b	42.9268	-88.8313
+Elkhorn Band Shell	t	42.6678	-88.5564
+Elkhorn Municipal Building	b	42.6713	-88.5443
+Elkhorn Post Office	b	42.6722	-88.5418
+Enterprise Building	b	42.8779	-88.585
+Erastus Dean Farmstead	b	42.6556	-88.8805
+Ezra and Elizabeth Goodrich House	b	42.7755	-88.9365
+Fire Barn 5	b	42.0255	-88.2695
+First Universalist Church	b	42.0362	-88.2802
+Fort Atkinson Club	b	42.9275	-88.8344
+Fort Atkinson Water Tower	t	42.9259	-88.833
+Franklyn Hazelo House	b	42.7337	-88.2897
+Fred B. Jones Estate	b	42.5931	-88.611
+Freewill Baptist Church	b	42.9444	-88.1604
+Genesee Town Hall	b	42.9668	-88.373
+George Clayson House	b	42.1108	-88.0383
+George E. Van Hagen House	b	42.1559	-88.181
+George Stickney House	b	42.3008	-88.3525
+George W. Borg Corporation	b	42.6314	-88.6367
+Gifford House	b	42.781	-88.96
+Gifford-Davidson House	b	42.0341	-88.2775
+Goodrich Blacksmith Shop	b	42.7762	-88.9362
+Goodrich-Buten House	b	42.7773	-88.9395
+Gredler-Gramins House	b	42.9888	-88.1632
+Grigsby Estate	b	42.1728	-88.1799
+Halverson Log Cabin	b	42.8371	-88.7441
+Haseltine Cobblestone House	b	42.8939	-88.2095
+Haven-Crandall House	b	42.773	-88.9362
+Heart Prairie Lutheran Church	b	42.7565	-88.702
+Heart Prairie Norwegian Methodist Episcopal Church	b	42.7497	-88.6765
+Hebron Town Hall	b	42.9254	-88.6886
+Helmut Ajango House	b	42.9178	-88.8303
+Hoard's Dairyman Farm	b	42.9471	-88.8391
+Homer B. DeLong House	b	42.5581	-88.8643
+Horace Loomis House	b	42.7561	-88.4069
+Horticultural Hall	b	42.5941	-88.4355
+Israel Stowell Temperance House	b	42.6332	-88.6489
+J. C. Booth House	b	42.9394	-88.3391
+J. L. Pangborn House	b	42.5557	-88.863
+James Jesse Strang House	b	42.6835	-88.3089
+Jeremiah Curtin House	b	42.9446	-88.0221
+John Alexander Wheat Warehouse	b	42.7746	-88.9364
+John P. and Mary Runkel House	b	42.5796	-88.214
+John Smith House	b	42.5568	-88.8678
+John and Florence Melster House	b	42.9978	-88.2239
+John and Margaret Bell House	b	42.6989	-88.329
+John and Margaret Owen House	b	42.7791	-88.9624
+John, Jr. Robertson House	b	42.1539	-88.1381
+Jones Dairy Farm	b	42.9233	-88.8462
+Joseph P. Webster House	b	42.6683	-88.5425
+Knapp-Calkins Farmstead	b	42.878	-88.6068
+LaPrairie Grange Hall No. 79	b	42.6269	-88.9534
+Lampert, Wildflower House	b	42.2624	-88.8413
+Larkin Home for Children	b	42.0363	-88.3088
+Library Hall	b	42.1102	-88.2879
+Loewe-Weis-Wilson Farm	b	42.8795	-88.5807
+Lorine Niedecker Cottage	b	42.8981	-88.8953
+Louis Fredrick House	b	42.1556	-88.1842
+Lucein Boneparte Covell House	b	42.4763	-88.3118
+Masonic Temple	b	42.7792	-88.9628
+Memorial Hall	b	42.4756	-88.306
+Memorial Washington Reformed Presbyterian Church	b	42.0643	-88.3912
+Metropolitan Block	b	42.5916	-88.4351
+Meyerhofer Cobblestone House	b	42.5823	-88.3893
+Mineola Hotel	b	42.4032	-88.1759
+Monroe McKenzie House	b	42.8774	-88.5863
+Murray-George House	b	42.5093	-88.9383
+Muskego State Graded School	b	42.9079	-88.1328
+Newhall Avenue Pump House and Reservoir	b	42.9995	-88.2359
+North Grove School	b	42.0221	-88.7048
+Norwegian Buildings at Heg Park	b	42.8048	-88.1722
+Oak Hill Cemetery	s	42.6075	-88.4411
+Octagon House	b	42.154	-88.139
+Old McHenry County Courthouse	b	42.3149	-88.4483
+Ora Pelton House	b	42.0303	-88.2837
+Orson Rogers House	b	42.2364	-88.5808
+Owen and Margaret Oliver House	b	42.972	-88.374
+Palmyra Boy Scout Cabin	b	42.8772	-88.588
+Paul Schweikher House and Studio	b	42.0142	-88.0435
+Peter McEwan Warehouse	b	42.7727	-88.9388
+Pettit Memorial Chapel	b	42.2694	-88.8474
+Redwood Cottage	b	42.5878	-88.4323
+Reformed Presbyterian Church of Vernon	b	42.9153	-88.2186
+Reynolds and Lois Greenman House	b	42.781	-88.9619
+Reynolds-Weed House	b	42.6724	-88.5464
+Richardson-Brinkman Cobblestone House	b	42.5574	-88.8662
+Robert and Elizabeth Muirhead House	b	42.0371	-88.4517
+Rockford Woman’s Club	b	42.2747	-89.0
+Samuel S. Jones Cobblestone House	b	42.5658	-88.8175
+Seventh Day Baptist Church	b	42.7753	-88.9375
+Sewall Andrews House	b	42.8616	-88.3326
+Sheboygan Light, Power and Railway Company Car #26	t	42.7879	-88.4094
+Shopiere Congregational Church	b	42.5705	-88.938
+Smith and Meadows Store Buildings	b	42.7858	-88.4056
+St. Mary's Catholic Church Complex	b	42.9997	-88.2205
+St. Mary's Church of Gilberts	b	42.1063	-88.375
+Stark-Clint House	b	42.5845	-88.9256
+Sunderlage Farm Smokehouse	b	42.0513	-88.1235
+T. C. Smith House	b	42.5921	-88.437
+Ten Chimneys	b	42.9661	-88.3772
+Terwilliger House	b	42.3062	-88.3534
+The Richard E. and Charlotte Henrich House	b	42.1459	-88.184
+The Riviera	b	42.5899	-88.4365
+Trimborn Farm	b	42.9443	-88.0241
+Turtleville Iron Bridge	t	42.5657	-88.9646
+United States Post Office, Belvidere	b	42.2579	-88.841
+United Unitarian and Universalist Church	b	42.8619	-88.3321
+W. Ben Hunt Cabin	b	42.9376	-88.0593
+Wandawega Inn	b	42.7458	-88.571
+Ward District No. 3 Schoolhouse	b	42.8577	-88.4947
+Weston's Antique Apple Orchard	s	42.9441	-88.1628
+Whitewater Hotel	b	42.8343	-88.733
+Whitewater Passenger Depot	b	42.8315	-88.7354
+Whitewater Post Office	b	42.8331	-88.7331
+Whitman-Belden House	b	42.742	-88.2271
+William H. and Edith Gray Farmstead	b	42.7708	-88.9462
+William Johnston Lime Kiln	t	42.966	-88.3214
+Woodstock Opera House	b	42.3311	-88.4479
+Wyman-Rye Farmstead	b	42.5912	-88.8718
+Yorkville #4 School	b	42.7416	-88.0268
+Younglands	b	42.5824	-88.4337

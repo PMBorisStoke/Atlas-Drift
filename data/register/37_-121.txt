@@ -1,0 +1,57 @@
+Knight's Ferry Bridge	T	37.8198	-120.6638
+Coulterville Main Street Historic District	d	37.7106	-120.1984
+Knights Ferry	d	37.8203	-120.6651
+Sierra Railway Shops Historic District	d	37.9502	-120.4172
+Bald Eagle Ranch House	b	37.7206	-120.9885
+Bank of Italy, Merced	b	37.3017	-120.4837
+Bank of Los Banos Building	b	37.061	-120.8477
+Big Gap Flume	s	37.822	-120.0606
+Bloss Mansion	b	37.3474	-120.6063
+Buhach Grammar School	b	37.3243	-120.5786
+Cady House	b	37.9856	-120.3853
+Church of St. Joseph	b	37.0593	-120.8509
+City Hotel	b	37.9836	-120.3819
+Copperopolis Armory	b	37.976	-120.6354
+Copperopolis Congregational Church	b	37.9797	-120.6387
+Daniel Whitmore House	b	37.591	-120.952
+Dr. Robert and Mary Walton House	b	37.7486	-120.9943
+Emporium	b	37.9527	-120.4237
+First National Bank of Oakdale Building	b	37.7669	-120.8477
+Gamble Building and Miner's Bean Kettle	b	37.8236	-120.258
+Gold Dredge	t	37.6333	-120.4774
+Groveland Hotel	b	37.8393	-120.2294
+Honigsberger Store	b	37.9761	-120.6363
+Hornitos Masonic Hall No. 98	b	37.5014	-120.2383
+Hotel Charlotte	b	37.8392	-120.2303
+Kaehler-Rector House	b	37.3087	-120.4776
+Kingen Hotel	b	37.6635	-120.4612
+Leggett House	b	37.3052	-120.4788
+Louie's Place	b	37.6634	-120.4631
+Maj. George Beecher Cook House	b	37.3046	-120.4794
+McHenry Mansion	b	37.6436	-120.9945
+Merced County Courthouse	b	37.3065	-120.4846
+Merced County High School	b	37.3067	-120.4828
+Merced Theatre	b	37.3004	-120.4805
+Odd Fellows Hall	b	37.6634	-120.4624
+Old Adobe Barn	b	37.6638	-120.4604
+Old La Grange Schoolhouse	b	37.6621	-120.4608
+Reed's Store	b	37.9761	-120.6357
+Riverbank Branch Library	b	37.7364	-120.9357
+Shell Gas Station	b	37.6638	-120.4625
+Sierra Railway Locomotive No. 3	t	37.9503	-120.4171
+Sonora Youth Center	b	37.9757	-120.3777
+St. Louis Catholic Church	b	37.6627	-120.4618
+Stage Stop	b	37.6635	-120.4606
+Strand Theater	b	37.3026	-120.486
+Sugg House	b	37.9837	-120.3814
+Thomas H. Leggett House	b	37.3045	-120.4794
+Tioga Hotel	b	37.3021	-120.4867
+Tuolumne County Courthouse	s	37.9855	-120.3839
+Tuolumne County Courthouse	b	37.9855	-120.3841
+Tuolumne County Jail	b	37.9837	-120.3855
+Turlock Carnegie Library	b	37.4952	-120.8501
+Turlock High School Auditorium and Gymnasium	b	37.4982	-120.8322
+U.S. Post Office	b	37.6409	-120.9976
+U.S. Post Office	b	37.3022	-120.4815
+Walter B. Wood House	b	37.6407	-120.9965
+Watts & Tannahill Company Store	b	37.8391	-120.2296

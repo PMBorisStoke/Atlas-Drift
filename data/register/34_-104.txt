@@ -1,0 +1,17 @@
+1908 Clovis City Hall and Fire Station	b	34.4011	-103.201
+Administration Building	b	34.179	-103.3485
+Bank of Portales	b	34.188	-103.3372
+Clovis Baptist Hospital	b	34.4033	-103.1962
+Clovis Central Fire Station	b	34.4016	-103.207
+Curry County Courthouse	b	34.4052	-103.2058
+First Methodist Church of Clovis	b	34.4044	-103.2058
+Hillcrest Park Archway	t	34.4097	-103.1882
+Hotel Clovis	b	34.4	-103.2151
+Lincoln Jackson School	b	34.4001	-103.226
+Lyceum Theater	b	34.4023	-103.205
+Old Clovis Post Office	b	34.4027	-103.2168
+Parmer County Courthouse	b	34.3848	-103.0396
+Roosevelt County Courthouse	b	34.1859	-103.3372
+Santa Fe Passenger Depot, Clovis	b	34.3978	-103.2078
+State Theater	b	34.4051	-103.2061
+US Post Office, Portales Main	b	34.1862	-103.338

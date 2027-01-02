@@ -1,0 +1,16 @@
+Fort Washakie Historic District	d	43.0066	-108.8832
+535 Broadway	b	43.6462	-108.2109
+Alex Halone House	b	43.6418	-108.2041
+BMU Bridge over Wind River	t	43.1433	-108.7087
+CQA Four Mile Bridge	t	43.6035	-108.1972
+Callaghan Apartments	b	43.6508	-108.1991
+Delfelder Schoolhouse	b	43.0837	-108.3608
+EFP Bridge over Owl Creek	t	43.691	-108.3935
+ELY Wind River Diversion Dam Bridge	t	43.2249	-108.9552
+Faith Hall	b	43.025	-108.7721
+King, C. H., Company, and First National Bank of Shoshoni	b	43.2351	-108.1076
+Kirby Jail and Town Hall	b	43.807	-108.1821
+Malta Lodge No. 17 AF&AM	b	43.6471	-108.211
+Riverton Railroad Depot	b	43.0244	-108.3906
+US Post Office, Thermopolis Main	b	43.6474	-108.2099
+Woodruff Cabin Site	s	43.7144	-108.6723

@@ -1,0 +1,7 @@
+Castolon Historic District	d	29.1325	-103.5112
+Homer Wilson Ranch	d	29.2155	-103.3678
+Mariscal Mine	d	29.1073	-103.1271
+Panther Junction Mission 66 Historic District	d	29.3224	-103.2092
+Rancho Estelle	d	29.1553	-103.5783
+Terlingua Historic District	d	29.3219	-103.6179
+Luna Jacal	b	29.2155	-103.5349

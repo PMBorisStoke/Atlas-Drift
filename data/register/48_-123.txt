@@ -1,0 +1,170 @@
+Fort Worden Building 305 (Historic Quartermasters Office & Storehouse)	B	48.1378	-122.7658
+Rose Theatre	B	48.1163	-122.7638
+W. T. PRESTON (snagboat)	T	48.5162	-122.6091
+Broadway Park Historic District	d	48.7684	-122.4768
+Burrows Island Light Station	d	48.4778	-122.7134
+Cama Beach Resort	d	48.1435	-122.5122
+Central Whidbey Island Historic District	d	48.2194	-122.6814
+Cissna Cottages Historic District	d	48.7617	-122.4845
+Deception Pass State Park-Cranberry Lake Bathing and Picnic Area Historic District	d	48.3934	-122.6497
+Deception Pass State Park-Cranberry Lake Caretaker's Area Historic District	d	48.3967	-122.6464
+Deception Pass State Park-North Beach Picnic Area Historic District	d	48.4032	-122.6488
+Deception Pass State Park-Rosario and Bowman Bathing, Picnic, and Caretaker's Areas Historic District	d	48.4174	-122.6594
+Downtown Bellingham Historic District	d	48.7508	-122.4787
+Eldridge Avenue Historic District	d	48.7627	-122.4996
+Fairhaven Historic District	d	48.7206	-122.5032
+Fort Flagler	d	48.0985	-122.6842
+Hovander Homestead	d	48.8302	-122.5925
+Irondale Historic District	d	48.0427	-122.7675
+La Conner Historic District	d	48.3906	-122.4968
+Moran State Park	d	48.673	-122.8359
+Naval Auxiliary Air Station, Arlington	d	48.1659	-122.1593
+Naval Auxiliary Air Station, Arlington	d	48.1648	-122.1588
+Northern State Hospital	d	48.5337	-122.2044
+Sehome Hill Historic District	d	48.7429	-122.4758
+South Hill Historic District	d	48.734	-122.4962
+Tharald Homestead	d	48.5619	-122.9688
+Woodstock Farm	d	48.6985	-122.4984
+York Historic District	d	48.7518	-122.4701
+Aftermath Clubhouse	b	48.7576	-122.4912
+Alderbrook Farmhouse	b	48.6553	-122.7642
+Alfred L. Black House	b	48.7352	-122.4952
+Anacortes Public Library	b	48.5153	-122.6177
+Andrew Stegerwald House	b	48.1279	-122.7666
+B. P. O. E. Building	b	48.7513	-122.4766
+Barlow Building	b	48.7522	-122.4818
+Bellingham City Hall	b	48.7553	-122.4788
+Bellingham Herald Building	b	48.7493	-122.4806
+Bellingham National Bank Building	b	48.7498	-122.4786
+Benjamin Loers House	b	48.284	-122.6683
+Benjamin S. Pettygrove House	b	48.1221	-122.7731
+Berthusen Barn and Privy	b	48.9619	-122.5082
+Bethsaida Swedish Evangelical Lutheran Church Parsonage	b	48.3912	-122.4435
+Birdsey D. Minkler House	b	48.525	-122.0596
+Burlington Carnegie Library	b	48.4756	-122.3231
+COASTER II	t	48.0022	-122.2216
+California Fruit Store	b	48.5202	-122.6115
+Capt. Enoch S. Fowler House	b	48.1137	-122.761
+Capt. Peter Shibles House	b	48.0344	-122.7683
+Causland Park	t	48.5163	-122.6165
+Center School	b	48.4675	-122.9033
+Chimacum Post Office	b	48.0106	-122.7682
+City Hall	b	48.116	-122.7534
+Coleman-Furlong House	b	48.1247	-122.7909
+Colonel Granville & Henrietta Haller House	b	48.2206	-122.6859
+Colonel Henry Landes House	b	48.1161	-122.7605
+Crow Valley School	b	48.6675	-122.9464
+D. O. Pearson House	b	48.2416	-122.3709
+Daylight Building	b	48.7495	-122.48
+Deception Pass	t	48.4086	-122.645
+Deception Pass State Park-Cornet Bay Fire Circle	t	48.3955	-122.6383
+Deception Pass State Park-Cornet Bay Incinerator	t	48.3941	-122.6458
+Doe Bay General Store and Post Office	b	48.6413	-122.7806
+Dr. William H. and Frances C. Axtell House	b	48.7454	-122.465
+Eldridge Homesite and Mansion	b	48.7626	-122.5092
+Emmanuel Episcopal Church	b	48.6943	-122.9075
+F. C. Harper House	b	48.1261	-122.7626
+F/V WESTERN FLYER (purse seiner)	t	48.1065	-122.781
+Fairhaven Library	b	48.7214	-122.5027
+Ferdinand Schlager House	b	48.1219	-122.7706
+Flatiron Building	b	48.7518	-122.4809
+Francis Wilcox James House	b	48.1134	-122.7613
+Frank Bartlett House	b	48.1148	-122.7588
+Fraternal Order of Eagles Hall-Anacortes	b	48.5164	-122.6113
+Gagen-Sherlock House	b	48.1297	-122.7695
+Galster House	b	48.0336	-122.7528
+Gamwell House	b	48.7237	-122.4968
+George H. Bacon House	b	48.7589	-122.4966
+Great Northern Depot	b	48.5169	-122.609
+Great Northern Passenger Station	b	48.7538	-122.4866
+Grimm House	b	48.0156	-122.0636
+H. S. Petersen House	b	48.136	-122.7817
+Hattie Williams House	b	48.0352	-122.7762
+Henry Bash House	b	48.1211	-122.7706
+Hoogdal School	b	48.5583	-122.2585
+Horace Tucker House	b	48.1173	-122.7568
+Hotel Laube	b	48.7477	-122.4776
+House at 1723 Holcomb Street	b	48.1126	-122.7866
+House at 30 Tremont Street	b	48.126	-122.7602
+House at 503 Fir Street	b	48.1195	-122.7962
+Immanuel School of Industries, Department of Public Welfare	b	48.7573	-122.4898
+Indian Shaker Church	b	48.042	-122.2322
+Irondale Jail	b	48.0447	-122.769
+J. J. Donovan House	b	48.7462	-122.4765
+J. N. Laubach House	b	48.1205	-122.7694
+J. W. Griffiths House	b	48.1258	-122.7618
+James C. Saunders House	b	48.1034	-122.7877
+James F. Wardner House	b	48.7222	-122.4981
+Jefferson County Courthouse	b	48.112	-122.7677
+Joel Edwards House	b	48.1177	-122.7873
+John Trumbull House	b	48.1069	-122.7888
+Johnson House	b	48.0492	-122.6894
+Judge Ralston House	b	48.124	-122.7618
+Kristoferson Dairy	b	48.2239	-122.481
+LA MERCED	t	48.5114	-122.6472
+Lake-Little House	b	48.1117	-122.7909
+Larrabee House	b	48.7118	-122.5085
+Leader Building	b	48.1151	-122.7555
+Leopold Hotel	b	48.749	-122.48
+Lincoln School	b	48.1186	-122.7695
+Lincoln Theater and Commercial Block	b	48.4177	-122.3384
+Little Red Schoolhouse	b	48.5725	-122.9633
+Lottie Roth Block	b	48.7558	-122.4884
+Lynden Department Store	b	48.943	-122.4529
+MV PLOVER (ferry)	o	48.9935	-122.7599
+Manresa Hall	b	48.1045	-122.7902
+Marine Supply and Hardware Complex	b	48.5204	-122.613
+Marysville Opera House	b	48.051	-122.1807
+Methodist Epscopal Church of Port Hadlock	b	48.034	-122.7704
+Middle Fork Nooksack River Bridge	t	48.7845	-122.1123
+Milo P. Ward House	b	48.1258	-122.761
+Montague and McHugh Building	b	48.2117	-122.4836
+Morse Hardware Company Building	b	48.7477	-122.4825
+Mount Baker Theatre	b	48.7519	-122.4779
+Nelson House	b	48.0347	-122.6941
+North Coast Casket Company Building	b	48.0027	-122.2162
+O. L. and Josephine Morgan House	b	48.1174	-122.768
+Oakland Block	b	48.7535	-122.483
+Old German Consulate	b	48.1109	-122.7675
+Old Main, Western Washington State College	b	48.7379	-122.4842
+Olympic Club	b	48.041	-122.4092
+Orcas Hotel	b	48.5981	-122.9449
+Orchard Terrace Apartments	b	48.7438	-122.4826
+Patos Island Light Station	t	48.7889	-122.9711
+Peace Arch	o	48.9996	-122.7541
+Pearson House	b	48.1191	-122.7919
+Pickett House	b	48.7562	-122.4857
+Point Wilson Lighthouse	t	48.144	-122.7552
+Port Stanley School	b	48.5254	-122.8778
+Port Townsend Carnegie Library	b	48.1166	-122.7635
+President Hotel	b	48.4204	-122.3392
+Robert I. Morse House	b	48.7445	-122.4784
+Rosario	b	48.6471	-122.8743
+Rothschild House	b	48.1159	-122.7577
+Saint's Rest, Tukey's Pioneer Cabin and Homestead House	b	48.0531	-122.8439
+Sanitary Meat Market	b	48.7475	-122.4828
+Schooner SUVA	t	48.2227	-122.6873
+Semar Block	b	48.5185	-122.6104
+Senator William Bishop House and Office	b	48.0106	-122.7693
+Skagit City School	b	48.3698	-122.3678
+Smith Island Light Station	s	48.3184	-122.8448
+St. Anne's Roman Catholic Church	b	48.0618	-122.2773
+St. Paul's Episcopal Church	b	48.1154	-122.7591
+Stanwood IOOF Public Hall	b	48.2428	-122.3709
+Starrett House	b	48.1179	-122.7582
+T.G. Richards and Company Store	b	48.7547	-122.4866
+Thomas Fitzgerald House	b	48.1304	-122.765
+Tollef Sole House	b	48.0485	-122.6926
+Trafton School	b	48.2384	-122.0612
+Tulalip Indian Agency Office	b	48.0654	-122.2856
+U.S. Post Office and Courthouse	b	48.7511	-122.4778
+US Post Office, Lyden Main	b	48.9425	-122.4549
+US Post Office, Sedro Woolley Main	b	48.5043	-122.2396
+US Quarantine Station Surgeon's Residence	b	48.0941	-122.9207
+Utsalady Ladies Aid Building	b	48.252	-122.4783
+Victor A. Roeder House	b	48.7654	-122.4794
+Washington Grocery Company Warehouse	b	48.7483	-122.4938
+Weyerhaeuser Timber Company Office Building	b	48.0013	-122.222
+Whatcom Museum of History and Art	b	48.7526	-122.4813
+Wilson Hotel	b	48.5175	-122.6142
+Young Women's Christian Association	b	48.7454	-122.4792

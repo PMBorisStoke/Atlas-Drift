@@ -1,0 +1,41 @@
+Abo	S	34.4431	-106.3751
+Quarai	D	34.5962	-106.2948
+Gran Quivera Historic District	d	34.2583	-106.0937
+Salinas Pueblo Missions National Monument	d	34.2598	-106.0909
+A. B. Baca House	b	34.0587	-106.8944
+Anthony Cortesy House	b	34.0554	-106.8966
+Atchison, Topeka, and Santa Fe Railroad Depot	b	34.7951	-106.7387
+August Holver Hilton House	b	34.0515	-106.8937
+Belen City Hall	b	34.6605	-106.7731
+Belen Harvey House	b	34.66	-106.7678
+Belen Hotel	b	34.66	-106.7696
+Biavaschi Saloon-Capitol Bar	b	34.057	-106.8925
+Brown Hall	b	34.0664	-106.9052
+Bursum House	b	34.0557	-106.8967
+Captain Michael Cooney House	b	34.0553	-106.8949
+Dr. William Frederick Wittwer House	b	34.808	-106.7364
+El Cerro Tome Site	s	34.7566	-106.7064
+Felipe Chaves House	b	34.6622	-106.7777
+Fitch Hall	b	34.0652	-106.9047
+Garcia Opera House	b	34.0584	-106.8917
+House at 303 Eaton Avenue	b	34.0556	-106.8977
+House at 405 Park Street	b	34.0547	-106.894
+Illinois Brewery	b	34.0629	-106.8909
+James Gurden Fitch House	b	34.0553	-106.8951
+James Lawrence and Juliana Gutierrez y Chavez Hubbell House	b	34.9907	-106.6963
+Juan Nepomuceno Garcia House	b	34.0583	-106.8928
+Miguel E. Baca House	b	34.7119	-106.7308
+Moriarty Eclipse Windmill	t	34.9969	-106.0827
+Mountainair Municipal Auditorium	b	34.5212	-106.2435
+Nestor P. Eaton House	b	34.0553	-106.8953
+Otero's 66 Service	b	34.807	-106.7352
+Rancho Bonito	b	34.5064	-106.2397
+Rufina Vigil House	b	34.0545	-106.8941
+Sagrada Familia de Lemitar Church, Los Dulces Nombres	b	34.1603	-106.9085
+San Miguel Church	b	34.0604	-106.8938
+Shaffer Hotel	b	34.519	-106.2426
+St. Augustine's Church	b	34.9092	-106.6933
+Tome Jail	b	34.7405	-106.7309
+Tranquilino Luna House	b	34.8074	-106.736
+Val Verde Hotel	b	34.0579	-106.89
+Willard Mercantile Company	b	34.5206	-106.2403

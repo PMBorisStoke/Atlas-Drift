@@ -1,0 +1,740 @@
+Brigham Young Complex	B	40.7699	-111.8888
+Emigration Canyon	S	40.7515	-111.8196
+Fort Douglas	D	40.7651	-111.8338
+Old City Hall	B	40.7755	-111.8876
+Reed O. Smoot House	B	40.2327	-111.6555
+Temple Square	D	40.7707	-111.8928
+American Fork Historic District	d	40.3754	-111.8001
+Avenues Historic District	d	40.7744	-111.8755
+Boulevard Gardens Historic District	d	40.7314	-111.8928
+Bountiful Historic District	d	40.8902	-111.8804
+Brigham Young Academy	d	40.241	-111.6575
+Capitol Hill Historic District	d	40.7783	-111.8927
+Central City Historic District	d	40.7611	-111.8746
+Central City Historic District	d	40.7655	-111.8671
+Christeele Acres Historic District	d	40.2796	-111.6854
+City Creek Canyon Historic District	d	40.7824	-111.8826
+Clark Lane Historic District	d	40.9806	-111.8947
+Evergreen Avenue Historic District	d	40.6984	-111.8218
+Exchange Place Historic District	d	40.7611	-111.8899
+Forest Dale Historic District	d	40.7213	-111.8682
+Gilmer Park Historic District	d	40.747	-111.8572
+Granite Hydroelectric Power Plant Historic District	d	40.6191	-111.7821
+Highland Park Historic District	d	40.7161	-111.8538
+Kimball Stage Stop	d	40.7241	-111.5141
+Lehi Main Street Historic District	d	40.3882	-111.8505
+Liberty Wells Historic District	d	40.7475	-111.8832
+Mountair Acres Subdivision Historic District	d	40.7038	-111.8496
+Mountair Canyon Historic District	d	40.7339	-111.7253
+Murray Downtown Historic District	d	40.6683	-111.8892
+Murray Downtown Residential Historic District	d	40.6639	-111.8832
+Murray Hillside Historic District	d	40.6539	-111.8815
+Parade of Homes Lakewood Site Historic District	d	40.652	-111.845
+Park City Main Street Historic District	d	40.645	-111.4965
+Payson Historic District	d	40.0439	-111.7358
+Pleasant Grove Historic District	d	40.3626	-111.7395
+Provo Downtown Historic District	d	40.2337	-111.6608
+Provo East Central Historic District	d	40.2351	-111.6534
+Riverton Historic District	d	40.5277	-111.9393
+Salt Lake City East Side Historic District	d	40.7559	-111.8619
+Salt Lake Country Club and Golf Course	d	40.7172	-111.8631
+Salt Lake Northwest Historic District	d	40.7798	-111.9188
+Sandy Historic District	d	40.5942	-111.8845
+Silver King Coalition Mine Historic District	d	40.6319	-111.5128
+Snake Creek Hydroelectric Power Plant Historic District	d	40.5568	-111.5234
+South Temple Historic District	d	40.7695	-111.8741
+Springville Historic District	d	40.172	-111.6137
+Stairs Station Hydroelectric Power Plant Historic District	d	40.6248	-111.746
+Tenth Ward Square	d	40.7603	-111.8689
+Thompson Family Farmstead	d	40.0954	-111.6459
+Timpanogos Cave Historic District	d	40.4408	-111.7136
+University Neighborhood Historic District	d	40.7739	-111.8571
+University of Utah Circle	d	40.7654	-111.851
+Upper American Fork Hydroelectric Power Plant Historic District	d	40.4378	-111.7236
+Warehouse District	d	40.7631	-111.9036
+Warehouse District	d	40.7596	-111.9026
+Wells Historic District	d	40.7324	-111.8781
+West Bountiful Historic District	d	40.8987	-111.9021
+Westmoreland Place Historic District	d	40.7407	-111.8471
+Westwood Village Historic District	d	40.6908	-111.9452
+Yalecrest Historic District	d	40.7479	-111.8435
+19th Ward Meetinghouse and Relief Society Hall	b	40.7802	-111.8959
+Abba R. Holman Block	b	40.5926	-111.8858
+Abram Hatch House	b	40.5077	-111.4125
+Albert Fisher Mansion and Carriage House	b	40.7654	-111.9259
+Albert H. Kelly House	b	40.76	-111.8976
+Albert and Celestine Mabey House	b	40.5678	-111.9295
+Alexander Mitchell House	b	40.7342	-111.8628
+Alexander and Nellie P. Cordner House	b	40.2894	-111.6858
+Alfred C. and Annie L. Olsen Anderson House	b	40.5907	-111.8889
+Alfred Lindorff House	b	40.6401	-111.4966
+Alfred W. McCune Mansion	b	40.774	-111.8907
+Alfred William Harper House	b	40.3445	-111.7178
+Alfred and Hennie Huetter House	b	40.3858	-111.531
+Allsop, Jensen House	b	40.591	-111.879
+Almon A. Covey House	b	40.7675	-111.8565
+Alpine City Hall	b	40.4533	-111.7773
+Alpine LDS Church Meetinghouse	b	40.4538	-111.7776
+Altadena Apartments	b	40.7623	-111.8827
+Alvin and Annie Green House	b	40.5986	-111.8018
+Alvin and Grace Washburn House	b	40.3113	-111.6989
+Amanda Conk Best House	b	40.6927	-111.8602
+Amanda Knight Hall	b	40.2441	-111.6578
+American Fork Cemetery Rock Wall	t	40.3896	-111.7968
+American Fork City Hall	b	40.3731	-111.798
+American Fork Presbyterian Church	b	40.3779	-111.7963
+American Fork Second Ward Meetinghouse	b	40.3754	-111.8023
+American Fork Third Ward Meetinghouse	b	40.3834	-111.8033
+Ami and Amanda Oakley House	b	40.1726	-111.6062
+Amos and Ida Jensen House	b	40.5919	-111.8793
+Anne P. Marriott House	b	40.5977	-111.6503
+Annie Birch House	b	40.8868	-111.3997
+Archibald R. and Violet Clark Gardner House	b	40.5965	-111.8885
+Armista Apartments	b	40.7676	-111.8681
+Arthur and Ellen Cushing House	b	40.5965	-111.8867
+Asahel Hart Woodruff House	b	40.7339	-111.877
+Ashby Apartments	b	40.767	-111.8811
+Ashton, Driggs House	b	40.3616	-111.7377
+Attewall, Jr. Wootton House	b	40.5124	-111.4559
+August M. and Mabel Jensen Nelson House	b	40.5919	-111.8783
+Austin-Wherritt House	b	40.5078	-111.4077
+B'nai Israel Temple	b	40.7633	-111.879
+Bank of American Fork	b	40.3768	-111.7984
+Barnard J. Stewart Ranch House	b	40.5667	-111.1332
+Barrett-Homer-Larsen Farmstead	b	40.1754	-111.4221
+Bateman Agriculture and Development Company	b	40.5918	-111.8842
+Beall, Burtch W., Jr., and Susan, House	b	40.6696	-111.8592
+Beckstead-Butterfield House	b	40.5144	-111.939
+Beebe, Angus, George and Martha Ansil, House	b	40.2321	-111.6668
+Beehive House	b	40.7688	-111.8861
+Beers House, Hotel	b	40.3649	-111.7385
+Belvedere Apartments	b	40.7703	-111.8885
+Benedictus Carling House	b	40.6445	-111.4885
+Benjamin and Jane Cook Farrer House	b	40.5913	-111.8764
+Benjamin and Olivia Meek House	b	40.5192	-111.8651
+Benworth, Chapman Apartments and Chapman Cottages	b	40.7641	-111.8794
+Bertolini Block	b	40.7645	-111.8954
+Best-Cannon House	b	40.7448	-111.8597
+Bigelow Apartments	b	40.7638	-111.8794
+Bogan Boarding House	b	40.6412	-111.4945
+Booth, Parsons House	b	40.7293	-111.8657
+Bountiful Tabernacle	b	40.889	-111.8793
+Boyden Block	b	40.9181	-111.3995
+Brady, Brady House	b	40.5989	-111.8624
+Brinton-Dahl House	b	40.6578	-111.847
+Broadway Hotel	b	40.763	-111.8976
+Building at 561 W. 200 South	b	40.7648	-111.9074
+Building at Rear, 537 W. 200 South	b	40.7645	-111.9067
+Burgener, Boss Farmstead	b	40.5143	-111.4762
+Burns-Wood House	b	40.9823	-111.8826
+Burt Kimball House	b	40.6476	-111.4994
+Butler School Teachers Dormitory	b	40.6237	-111.8165
+Butler, Wallin House	b	40.6746	-111.8612
+Byron Cummings House	b	40.7333	-111.8643
+Byron T. Mitchell House	b	40.6108	-111.2806
+Caffrey and Davis Furniture Company, Senior Hotel	b	40.1632	-111.6111
+Camp Williams Hostess House/Officers' Club	b	40.4342	-111.922
+Capitol Hill Historic District	b	40.7818	-111.899
+Carl G. Johnson House	b	40.6412	-111.4937
+Carl M. Neuhausen House	b	40.7677	-111.855
+Cathedral of the Madeleine	b	40.7699	-111.8819
+Cavanaugh, James House	b	40.6448	-111.4977
+Cecil I. and Mildred H. Dimick House	b	40.3118	-111.71
+Centennial Home	b	40.7753	-111.8525
+Central Warehouse	b	40.7651	-111.9064
+Chapman Branch Library	b	40.7565	-111.9167
+Charles B. Stewart Ranch House	b	40.5799	-111.1262
+Charles Baldwin House	b	40.7645	-111.8565
+Charles Barnes House	b	40.6438	-111.4936
+Charles C. Whitehead House	b	40.6483	-111.5001
+Charles E. Davies House	b	40.2379	-111.6653
+Charles H. Weeks House	b	40.7345	-111.8641
+Charles M. and Fannie M. Allsop Anderson House	b	40.59	-111.8795
+Charles Meadowcroft House	b	40.6485	-111.5008
+Charles Peterson House	b	40.5915	-111.8877
+Charles T.H. Goode House	b	40.3759	-111.7688
+Christen Larsen House	b	40.3746	-111.7325
+Christian and Sarah Knudsen House	b	40.3871	-111.846
+Christopher F., Jr. Dixon House	b	40.0461	-111.7319
+Clark-Taylor House	b	40.238	-111.6671
+Clifford R. Pearsall House	b	40.7342	-111.8635
+Clift Building	b	40.763	-111.8916
+Clinger, Booth House	b	40.2886	-111.6958
+Cluff Apartments	b	40.7648	-111.8542
+Congregation Montefiore	b	40.7613	-111.8822
+Congregation Sharey Tzedek Synagogue	b	40.7509	-111.885
+Continental Bank Building	b	40.7647	-111.8916
+Converse Hall	b	40.7319	-111.8546
+Cordner, Calder House	b	40.2914	-111.6736
+Cornell Apartments	b	40.7669	-111.8697
+Corona Apartments	b	40.7618	-111.8848
+Cramer House	b	40.7639	-111.8885
+Crandall Houses	b	40.1692	-111.6086
+Crescent Elementary School	b	40.5513	-111.8915
+Crossgrove House	b	40.5207	-111.8492
+Crown Cleaning and Dyeing Company Building	b	40.7277	-111.8595
+Daft Block	b	40.7664	-111.8914
+Dallin House	b	40.1625	-111.6037
+David B. Brinton House	b	40.6661	-111.8348
+David F. and Elizabeth Condon House	b	40.6526	-111.5031
+David Fisher House	b	40.5021	-111.4113
+David H. Jones House	b	40.1079	-111.6491
+David Keith Mansion and Carriage House	b	40.7696	-111.8757
+David McDonald House	b	40.6694	-111.8397
+David and Drusilla Baxter House	b	40.3268	-111.7011
+David and Hattie S. Rasmuson Johnson House	b	40.5942	-111.8871
+Davis Deaconess Home	b	40.7614	-111.8797
+Davis, Joshua House	b	40.2626	-111.695
+Deal, Mendenhall Hall	b	40.17	-111.6075
+Delbert and Ora Chipman House	b	40.3735	-111.79
+Denver and Rio Grande Railroad Station	b	40.7629	-111.9048
+Devereaux House	b	40.7701	-111.9013
+Dowding, Rasmussen House	b	40.5929	-111.8897
+Dr. David and Juanita Lewis House	b	40.729	-111.851
+Dr. Elmo and Rhea Eddington House	b	40.3962	-111.8468
+Dr. Samuel H. Allen House and Carriage House	b	40.2366	-111.6561
+Dr. William Bardsley House	b	40.644	-111.4971
+Draper Park School	b	40.5247	-111.8654
+Draper Poultrymen and Egg Producers' Plant	b	40.5257	-111.8624
+Draper, Steadman House	b	40.5053	-111.9391
+Duncan, John, Harriet, and Eliza Jennett, House	b	40.922	-111.8733
+Dunn-Binnall House & Farmstead	b	40.3839	-111.7927
+Durkin Boarding House	b	40.6409	-111.4939
+Dyre & Maria Amundsen House	b	40.6332	-111.8815
+Eagles Building	b	40.7604	-111.8944
+Ebenezer Beesley House	b	40.7763	-111.8937
+Echo Church and School	b	40.9784	-111.441
+Echo Post Office	b	40.9801	-111.4444
+Echo School	b	40.9783	-111.4498
+Ecker Hill Ski Jump	t	40.7439	-111.5775
+Edward Pugh House	b	40.6745	-111.8543
+Edward Wadley House	b	40.3903	-111.7404
+Edward and Harriet Rosenbaum House	b	40.654	-111.8646
+Edward and Irene Hobbs House	b	40.6602	-111.8775
+Edward “Bob” and Mertilla Bullock House	b	40.2547	-111.6392
+Elias and Lucy Van Fleet House	b	40.9856	-111.8857
+Elias and Mary Ann Van Fleet House	b	40.989	-111.8856
+Eliza Gray Rumel House	b	40.7613	-111.8772
+Elizabeth M. Jones House	b	40.6437	-111.4939
+Ellsworth J. Beggs House	b	40.6486	-111.4994
+Emanuel Kahn House	b	40.7691	-111.8715
+Emma Olive Dobbs House	b	40.5919	-111.8743
+Enniss Auto Service Station	b	40.5395	-111.871
+Ephraim D. and William D. Sutton House	b	40.6464	-111.4998
+Ernest Lynn Kimball House	b	40.6473	-111.5016
+Ernest and Sadie Cushing House	b	40.5953	-111.9339
+Ernie and Irmgard Bourne House	b	40.6791	-111.7969
+Eugene Streeter House	b	40.6429	-111.4933
+Farmington Tithing Office	b	40.9914	-111.8872
+Felt Electric	b	40.7653	-111.8897
+Fifth Ward Meetinghouse	b	40.7804	-111.9076
+Firestation No. 8	b	40.7635	-111.8543
+First Church of Christ Scientist	b	40.7625	-111.8809
+First Methodist Episcopal Church	b	40.7734	-111.9089
+First National Bank	b	40.7655	-111.8908
+First Security Bank Building	b	40.7599	-111.8905
+Fish, Baughman House	b	40.6792	-111.7976
+Fitzgerald House	b	40.654	-111.8646
+Ford Motor Company Service Building	b	40.763	-111.9031
+Ford, Rigby House	b	40.9409	-111.8806
+Fortunato Anselmo House	b	40.7654	-111.8657
+Francis Armstrong House	b	40.7675	-111.8718
+Frank Hansen House	b	40.6492	-111.5009
+Frank M. Orem House	b	40.7632	-111.8575
+Frank M. and Susan E. Ulmer House	b	40.7378	-111.8542
+Franklin and Amelia Walton House	b	40.9147	-111.8813
+Frederick A. E. Meyer House	b	40.7653	-111.8644
+Frederick C. and Anna Anderson House	b	40.5938	-111.8857
+Frederick and Della Dunn House	b	40.169	-111.6111
+Fugal Blacksmith Shop	b	40.3707	-111.7325
+Fugal Dugout House	b	40.3704	-111.7328
+Gardner Mill	b	40.6092	-111.9232
+Garn Barnard Barber House	b	40.9316	-111.8792
+Garside-McMullin House	b	40.5604	-111.9303
+General Engineering Company Building	b	40.7636	-111.8962
+Genevieve & Alexander Curtis House	b	40.7293	-111.8593
+George Albert Smith House	b	40.7456	-111.8537
+George Arbuckle House	b	40.7338	-111.8698
+George Blackley House	b	40.5104	-111.4061
+George J. Barry House	b	40.642	-111.494
+George M. Brown House	b	40.2348	-111.6535
+George M. Cannon House	b	40.7194	-111.8704
+George Murray House	b	40.639	-111.4931
+George Quincy Knowlton House	b	40.9915	-111.885
+George and Ellen Furgis House	b	40.7497	-111.8199
+George and Lida Walker House	b	40.6491	-111.8216
+George and Temperance Adams House	b	40.2902	-111.7003
+George, Jr. Bonner House	b	40.5119	-111.4705
+George, Jr. Taylor House	b	40.2349	-111.6659
+George, Sr. Bonner House	b	40.5123	-111.4699
+Gibbs-Thomas House	b	40.7727	-111.8942
+Glen M. and Roxie Walbeck House	b	40.5177	-111.8489
+Glenwood Cemetery	s	40.6545	-111.5119
+Granite LDS Ward Chapel, Avard Fairbanks Studio	b	40.5735	-111.8051
+Granite Paper Mill	b	40.6269	-111.7999
+Grant Steam Locomotive No. 223	t	40.7433	-111.8748
+Greenwald Furniture Company Building	b	40.7625	-111.8922
+Hannah Maria Libby Smith House	b	40.2339	-111.6527
+Hannah Nash Dowding House	b	40.5911	-111.8899
+Hannah Wells House	b	40.6498	-111.5022
+Harlan and Marie Nelson House	b	40.7377	-111.8105
+Harold B. and Fern Lee House	b	40.7429	-111.9173
+Harold W. and Evelyn Burton House	b	40.6529	-111.8293
+Harper J. Dininny House	b	40.7345	-111.8643
+Harrington Elementary School	b	40.3777	-111.7979
+Harris Apartments	b	40.7509	-111.877
+Harris, Tingey House	b	40.9174	-111.8751
+Harry B. Merrihew Drugstore	b	40.3879	-111.8536
+Harry W. Haumann House	b	40.6478	-111.502
+Harvey H. Cluff House	b	40.2361	-111.6565
+Hawarden	b	40.6761	-111.8495
+Heber Second Ward Meetinghouse	b	40.5073	-111.415
+Heber and Matilda Crook House and Lake Creek Schoolhouse	b	40.5	-111.327
+Hector C. Haight House	b	40.9841	-111.8872
+Henderson Block	b	40.7645	-111.9022
+Henry & Elizabeth Parker Chipman House	b	40.3827	-111.7767
+Henry A. and Tile S. Cohn House	b	40.7293	-111.8512
+Henry Dinwoody House	b	40.7677	-111.8792
+Henry J. Wheeler Farm	b	40.6349	-111.8631
+Henry Luce House	b	40.7336	-111.8647
+Henry M. Hinsdill House	b	40.646	-111.4995
+Henry T. and Rebecca Reynolds House	b	40.1645	-111.6155
+Henry and Leatha Chaffin House	b	40.9835	-111.8857
+Herald Building	b	40.7655	-111.8908
+Hines Mansion	b	40.234	-111.665
+Hintze-Anders House	b	40.6799	-111.8243
+Hollywood Apartments	b	40.7669	-111.8847
+Holy Trinity Greek Orthodox Church	b	40.7634	-111.8992
+Hotel Utah	b	40.7696	-111.8906
+Hotel Victor	b	40.7645	-111.8958
+House at 101 Prospect Street	b	40.6381	-111.4935
+House at 1101 Norfolk Avenue	b	40.6405	-111.5028
+House at 343 Park Avenue	b	40.6425	-111.496
+House at 463 Park Ave.	b	40.6426	-111.4965
+House at 555 Deer Valley Road	b	40.6455	-111.4909
+House at 577 Deer Valley Road	b	40.6456	-111.4905
+House at 62 Daly Avenue	b	40.639	-111.4948
+House at 622 Rossie Hill Drive	b	40.6446	-111.489
+Howard and Marian Bennion House	b	40.7504	-111.8304
+Hyrum T. Covey House	b	40.7675	-111.8561
+Hyrum and Mary A. Terry Peterson Mickelson House	b	40.5906	-111.8865
+Hyrum and Selma Erickson Jacobson House	b	40.5899	-111.884
+IOOF Relief Home	b	40.6407	-111.4954
+Immanuel Baptist Church	b	40.7676	-111.8841
+Independent Order of Odd Fellows Hall	b	40.7614	-111.8924
+Ira W. Gardner House	b	40.0547	-111.673
+Irinda Watson House	b	40.6459	-111.4975
+Iris Theater, Apartments and Commercial Building	b	40.6661	-111.8878
+Irving Junior High School	b	40.7261	-111.8576
+Isaac C. and Dorothy S. Clark House	b	40.7681	-111.8498
+Isaac Chase Mill	b	40.7433	-111.8744
+Ivanhoe Apartments	b	40.7631	-111.8788
+J. A. Fritsch Block	b	40.7646	-111.886
+J. G. McDonald Chocolate Company Building	b	40.7626	-111.8965
+J. Leo Fairbanks House	b	40.7355	-111.856
+J. R. Allen House	b	40.5122	-111.8622
+Jack M. Murdock House	b	40.6446	-111.4887
+Jacob F. Richardson House	b	40.641	-111.4953
+Jacob Hanmer White House	b	40.3627	-111.7281
+James A. and Janet Muir House	b	40.5812	-111.812
+James B. and Ellen May Cushing Jensen House	b	40.5965	-111.8869
+James Cassidy House	b	40.6393	-111.495
+James D. Wilcox House	b	40.9823	-111.8856
+James Green House	b	40.8916	-111.8781
+James H. and Rhoda H. Gardner House	b	40.394	-111.8472
+James P. and Lydia Strang House	b	40.1729	-111.605
+James R. and Mary E. Sullivan House	b	40.6402	-111.494
+James William Clyde House	b	40.5033	-111.4139
+James and Emily Herbert House	b	40.2238	-111.4831
+James and Hannah Atkinson House	b	40.8747	-111.912
+James and Jane Eldredge House	b	40.8945	-111.8937
+James and Maria Long Cushing House	b	40.596	-111.889
+James and Susan R. Langton House	b	40.7669	-111.8727
+Japanese Church of Christ	b	40.7674	-111.8991
+Jensen, Clark House	b	40.5929	-111.8902
+Jensen, Jensen House	b	40.5967	-111.8895
+Jeremiah Beattie House	b	40.7655	-111.8711
+Jesse Knight House	b	40.2339	-111.6552
+Jesse Morgan House	b	40.6492	-111.5015
+Jesse Wells and Miriam Smith House	b	40.9839	-111.8856
+John A. Anderson House	b	40.5913	-111.8769
+John A. and Annie C. Olsen Johnson House	b	40.5965	-111.8897
+John Alma Adams House	b	40.3615	-111.7269
+John B. Kelly House	b	40.7599	-111.8976
+John Boyden House	b	40.9147	-111.3989
+John C. Weeter House	b	40.6474	-111.5007
+John C. and Mary Landenberger House	b	40.7696	-111.8641
+John Crook House	b	40.5119	-111.4167
+John Diem House	b	40.6429	-111.4964
+John Dixon House	b	40.0458	-111.732
+John Doyle House	b	40.6423	-111.4939
+John E. Booth House	b	40.2401	-111.6596
+John F. Cunningham House	b	40.6458	-111.4974
+John H. and Agnes Buehler House	b	40.5233	-111.4621
+John H. and Margaretta Rogers House	b	40.6437	-111.4969
+John Hafen House	b	40.154	-111.61
+John Huber House and Creamery	b	40.542	-111.4988
+John M. Whitaker House	b	40.7299	-111.8627
+John Murdoch House	b	40.5111	-111.4208
+John P. Cahoon House	b	40.6656	-111.8902
+John Platts House	b	40.7777	-111.8949
+John R. Twelves House	b	40.2354	-111.6535
+John S. and Izola Lewis House	b	40.2844	-111.6873
+John Shields House	b	40.6432	-111.4962
+John T. and Henry T., Jr. Reynolds House	b	40.1641	-111.6086
+John Thomas and Myrtle Bodell Ostler House	b	40.5919	-111.876
+John W. Buck House	b	40.6502	-111.5019
+John W. Judd House	b	40.7342	-111.8646
+John William Farrer House	b	40.5963	-111.8893
+John Y. and Emerette C. Smith House	b	40.394	-111.8472
+John and Elizabeth Brown Oldham House	b	40.592	-111.8764
+John and Jennette Gerrard House	b	40.6645	-111.9332
+John and Margaret Price House	b	40.7427	-111.8135
+John and Margaret Watkins House	b	40.5107	-111.4731
+John and Mary Mattson House	b	40.5932	-111.883
+Johnson, Hansen House	b	40.2285	-111.6479
+Johnson, Kearns Hotel	b	40.1644	-111.6117
+Jonathan C. and Eliza K. Royle House	b	40.7675	-111.8732
+Jordan School District Administration Building	b	40.5813	-111.8904
+Joseph D. Harris House	b	40.6489	-111.5006
+Joseph Durkin House	b	40.6394	-111.4935
+Joseph E. and Mina W. Mickelsen House	b	40.5248	-111.8635
+Joseph F. and Isabelle Jensen House	b	40.5919	-111.8798
+Joseph H. Frisby House	b	40.2366	-111.6669
+Joseph J. Jenkins House	b	40.6387	-111.4934
+Joseph M. and Celestia Smith House	b	40.5253	-111.8468
+Joseph N. and Algie Ford House	b	40.9366	-111.8784
+Joseph Olpin House	b	40.3578	-111.7289
+Joseph S. Murdock House	b	40.5117	-111.4113
+Joseph S. Willis House	b	40.65	-111.5008
+Joseph and Margaret Wilkinson House	b	40.1748	-111.4262
+Joseph and Marie N. McRae House	b	40.7582	-111.8779
+Judge Building	b	40.7626	-111.8909
+Karrick Block	b	40.7637	-111.8914
+Kearns Building	b	40.766	-111.8916
+Kearns-St. Ann's Orphanage	b	40.7249	-111.8788
+Keith-O'Brien Building	b	40.7635	-111.8916
+Keyser, Cullen House	b	40.7588	-111.8642
+Kilbourn, Leak House	b	40.9193	-111.876
+Knight Block	b	40.234	-111.6582
+Knight, Finch House	b	40.2931	-111.6936
+Knight-Allen House	b	40.2334	-111.6517
+Knight-Mangum House	b	40.2339	-111.6518
+LDS Park City Meetinghouse	b	40.6429	-111.4962
+LaPage H. Raddon House	b	40.6471	-111.4997
+Ladies Literary Club Clubhouse	b	40.7693	-111.8669
+Lagoon Carousel	t	40.9867	-111.8947
+Lagoon Flying Scooter	t	40.989	-111.8941
+Lagoon Roller Coaster	t	40.9866	-111.895
+Lakeview Tithing Office	b	40.2557	-111.7104
+Lars and Agnes Jensen House	b	40.2986	-111.7157
+Lars and Christina Olsen House	b	40.2893	-111.6812
+Lauritz H. and Emma Smith House	b	40.5255	-111.8475
+Lauritz Smith House	b	40.5246	-111.8514
+Lefler, Woodman Building	b	40.75	-111.8661
+Lehi City Hall	b	40.3886	-111.8496
+Lehi North Branch Meetinghouse	b	40.3927	-111.8561
+Lehi Roller Mills	b	40.3891	-111.8365
+Lehi Ward Tithing Barn, Centennial Hall	b	40.3957	-111.8458
+Leonard–Taylor House	b	40.9884	-111.8856
+Leroy and Alice Cheney House	b	40.925	-111.8786
+Lester F. and Margaret Stewart Hewlett Ranch House	b	40.5791	-111.1269
+Levi and Ellen O'Neil Hancock House	b	40.5133	-111.4655
+Levins D. Gray House	b	40.6435	-111.4933
+Lewis A. Ramsey House	b	40.7664	-111.8631
+Lewis S. Hills House	b	40.7675	-111.8787
+Lewis S. Hills House	b	40.7666	-111.8972
+Lewis Terrace	b	40.2427	-111.657
+Lincoln Arms Apartments	b	40.7668	-111.8837
+Little Bell Mine Site	s	40.6108	-111.5086
+Little Cottonwood Canyon Climbing Area	s	40.5742	-111.7729
+Little Dell Station	b	40.7778	-111.6867
+Lollin Block	b	40.764	-111.8916
+Lorenzo and Emma Price House and Barn	b	40.7418	-111.8564
+Los Gables Apartments	b	40.766	-111.882
+Louis E. and Florence Jensen Van Dam House	b	40.5919	-111.8795
+Loveless House	b	40.2828	-111.6833
+Lowell and Emily Parrish House	b	40.7853	-111.8718
+Mabry-Van Pelt House	b	40.7333	-111.8637
+Maeser School	b	40.2311	-111.6498
+Malcolm and Elizabeth Keyser House	b	40.7822	-111.8778
+Marsac Elementary School	b	40.6442	-111.4946
+Mary Ellen Parmley House	b	40.5912	-111.8951
+Mary Smith House	b	40.5232	-111.8477
+Matthew Urie House	b	40.6406	-111.4951
+Matthew and Johanna Rowan House	b	40.6332	-111.8969
+McAllister,James G., House	b	40.7625	-111.8556
+McBride, Sims Garage	b	40.3083	-111.6997
+McCornick Building	b	40.7674	-111.8914
+McIntyre Building	b	40.7677	-111.8913
+McIntyre House	b	40.7775	-111.8809
+McPolin Farmstead	b	40.6771	-111.5273
+Melvin Harley Randall House	b	40.9128	-111.8728
+Mexican Branch LDS Meetinghouse	b	40.7523	-111.8979
+Michael Jensen House	b	40.5917	-111.8764
+Midvale City Hall	b	40.6103	-111.9099
+Midway Social Hall	b	40.5126	-111.471
+Midway Town Hall	b	40.5124	-111.4808
+Mike Frkovich House	b	40.6376	-111.4956
+Milan and Margaret Packard House	b	40.1655	-111.6126
+Millard F. Malin House	b	40.764	-111.8794
+Mills, Hancock House	b	40.9183	-111.8819
+Milton and Minerva Thomas House	b	40.6435	-111.4966
+Mont and Harriet Johnson House	b	40.1727	-111.6077
+Morrison, Merrill Lumber Company Office and Warehouse	b	40.7739	-111.9028
+Morton A. Cheesman House	b	40.6487	-111.8228
+Mountain Dell Dam	t	40.7518	-111.7212
+Mountain States Telephone and Telegraph Co. Garage	b	40.7274	-111.8607
+Moyle House and Indian Tower	b	40.4644	-111.7669
+Murray City Diesel Power Plant	b	40.6671	-111.8951
+Murray LDS Second Ward Meetinghouse	b	40.662	-111.8994
+Murray Theater	b	40.6644	-111.7695
+Nathan T. and Anna Porter House	b	40.9153	-111.8828
+Nathan and Rebecca Cherry and Eliza Ford Porter Farmstead	b	40.9133	-111.8854
+Nathaniel Baldwin House	b	40.6964	-111.8229
+Nathaniel J. Williams House	b	40.6479	-111.5013
+Neils Peter Larsen House	b	40.3762	-111.739
+Nels A. Nelson House	b	40.5904	-111.8869
+Nels G. Hall House	b	40.7717	-111.8498
+Nelson Wheeler Whipple House	b	40.753	-111.9002
+Nelson-Beesley House	b	40.7821	-111.8735
+Nephi J. Hansen House	b	40.7308	-111.8508
+Nephi and Annie Kindred House	b	40.1669	-111.6135
+New York Hotel	b	40.7617	-111.8926
+Nicholas Rowe House	b	40.6404	-111.494
+Niels and Mary Ann Fitzgerald Thompson House	b	40.5919	-111.8774
+Nielsen-Sanderson House	b	40.5197	-111.8652
+O'Mahony Dining Car No. 1107	b	40.7161	-111.3
+Oakwood	b	40.6963	-111.8166
+Old Clock at Zion's First National Bank	o	40.767	-111.8916
+Old Pioneer Fort Site	s	40.7621	-111.9015
+Olmsted Station Powerhouse	b	40.3157	-111.6545
+Oquirrh School	b	40.7618	-111.8801
+Oregon Shortline Railroad Company Building	b	40.764	-111.8948
+Orlando H. and Emma H. Hardcastle House	b	40.5925	-111.889
+Orpheum Theatre	b	40.7653	-111.8931
+Orton, Malstrom House	b	40.5819	-111.8715
+Oscar F. Lyons House	b	40.7235	-111.3401
+Osmyn and Emily Deuel House	b	40.9147	-111.8759
+Otis L. Brown House	b	40.6464	-111.4991
+Ottinger Hall	b	40.7754	-111.886
+Pacific Northwest Pipeline Building	b	40.7654	-111.8826
+Palace Apartments	b	40.766	-111.8822
+Park City Community Church	b	40.643	-111.4958
+Park City High School	b	40.6507	-111.5032
+Park City High School Mechanical Arts Building	b	40.6504	-111.5032
+Park City Miner's Hospital	b	40.6532	-111.5068
+Park Hotel	b	40.7631	-111.9036
+Patrick B. Watson House	b	40.6485	-111.5013
+Patrick L. and Rose O. Ward House	b	40.1597	-111.6103
+Payson Presbyterian Church	b	40.0352	-111.7324
+Peery Hotel	b	40.763	-111.8942
+People's Co-op Building	b	40.3973	-111.847
+Perry and Agnes Fitzgerald House and Cabin	b	40.5256	-111.8582
+Perry and Agnes Wadsworth Fitzgerald House	b	40.5249	-111.8569
+Peteetneet School	b	40.0434	-111.724
+Peter Axel Johnson House	b	40.3751	-111.7399
+Peter Clark House	b	40.6505	-111.5019
+Peter Farthelos House	b	40.6509	-111.5017
+Peter Pan Apartments	b	40.7632	-111.8785
+Peter Wentz House	b	40.2412	-111.6591
+Peter and Ingrid C. Larson Pierson House	b	40.594	-111.8895
+Piccardy Apartments	b	40.7664	-111.8823
+Pleasant Grove School	b	40.3631	-111.738
+Pleasant Grove Tithing Office	b	40.3638	-111.7351
+Pleasant Grove Town Hall	b	40.3621	-111.7382
+Provo Canyon Guard Quarters	t	40.3397	-111.612
+Provo Community Congregational Church	b	40.141	-111.3933
+Provo Tabernacle	b	40.2326	-111.659
+Provo Third Ward Chapel and Amusement Hall	b	40.2355	-111.6676
+Provo West Co-op	b	40.2341	-111.6664
+Rawsel and Jane Bradford House	b	40.6654	-111.8751
+Ray F. and Ethel Smith House	b	40.6405	-111.843
+Recreation Center for the Utah State Hospital	t	40.2335	-111.6312
+Reese Williams House	b	40.6433	-111.4965
+Reid Beck House	b	40.5248	-111.8676
+Rich, Steeper House	b	40.9128	-111.879
+Richard Barrett House	b	40.639	-111.4939
+Richard Vaughen Morris House	b	40.7762	-111.8953
+Richards House	b	40.9867	-111.8847
+Richardson, Bower Building	b	40.7255	-111.8621
+Riley H. and Sarah Ann Russell Graves House	b	40.5955	-111.8829
+Riverton Elementary School	b	40.5183	-111.9402
+Robert Jr. Gardner House	b	40.6933	-111.8491
+Robert and Mary Ann Singleton House	b	40.2232	-111.4641
+Roberta Sugden House	b	40.6907	-111.84
+Roberts, B.H., Louisa Smith and Cecilia Dibble, House	b	40.9141	-111.8732
+Roe A. and Louise R. Deal House	b	40.1644	-111.6101
+Ron's Phillips 66 Service Station	b	40.9201	-111.8787
+Ross Hame	b	40.6663	-111.8211
+Roswell Darius, Sr. Bird House	b	40.1294	-111.5786
+Rowland Hall-St. Mark's School	b	40.7713	-111.8828
+Roy H. and Florence B. Gappmayer House	b	40.2753	-111.6931
+S.J. Mickelsen Hardware Store and Lumber Yard	b	40.5228	-111.8649
+Salt Lake City 15th Ward LDS Meetinghouse	b	40.7671	-111.9175
+Salt Lake City Public Library	b	40.7685	-111.8878
+Salt Lake City and County Building	b	40.7596	-111.8867
+Salt Lake County Library	b	40.6101	-111.9085
+Salt Lake Engineering Works, Bogue Supply Company Building	b	40.7603	-111.9135
+Salt Lake Hardware Company Warehouse	b	40.7719	-111.9032
+Salt Lake Stamp Company Building	b	40.7625	-111.8923
+Salt Lake Stock and Mining Exchange Building	b	40.7615	-111.8898
+Salt Lake Union Pacific Railroad Station	b	40.7694	-111.9032
+Sampson Apartments	b	40.7625	-111.8829
+Samuel D. Walker House	b	40.6504	-111.5019
+Samuel Douglass House	b	40.0458	-111.7325
+Samuel Green House	b	40.3612	-111.736
+Samuel Holman House	b	40.6416	-111.4972
+Samuel I. and Olena J. Goodwin House	b	40.3927	-111.8504
+Samuel L. Raddon House	b	40.6421	-111.4958
+Samuel P. Hoyt House	b	40.8715	-111.3851
+Samuel W. Stewart Ranch House	b	40.5572	-111.1355
+Samuel and Geneva Holt Farmstead	b	40.5638	-111.9269
+Sandy City Bank	b	40.5925	-111.8827
+Sandy Co-Op Block	b	40.5924	-111.8855
+Sandy LDS Stake Recreational Hall	b	40.5921	-111.8816
+Sandy Second Ward Chapel	b	40.5946	-111.8791
+Sandy Tithing Office	b	40.5907	-111.8821
+Santa Anna Casto House	b	40.6596	-111.8148
+Sarah Daft Home for the Aged	b	40.7532	-111.8774
+Schneitter Hotel	b	40.5226	-111.4849
+Seventh-day Adventist Meetinghouse and School	b	40.7298	-111.8685
+Silver Brothers' Iron Works Office and Warehouse	b	40.7544	-111.9063
+Silver Row	b	40.235	-111.6697
+Simon Bamberger House	b	40.7674	-111.8728
+Simon P. Sr. Eggertsen House	b	40.2286	-111.6676
+Smith Apartments	b	40.7641	-111.88
+Smith Holland Brown House	b	40.9169	-111.876
+Smith, Larsen House	b	40.9164	-111.875
+Smith-Bailey Drug Company Building	b	40.7645	-111.8965
+Smoot Dairy Farmhouse	b	40.9419	-111.8805
+Spanish Fork High School Gymnasium	b	40.1055	-111.6552
+Spencer Homestead Site	s	40.5566	-111.8173
+Sprague Branch of the Salt Lake City Public Library	b	40.725	-111.8592
+Springville Carnegie Library	b	40.1641	-111.6108
+Springville High School Art Gallery	b	40.1606	-111.6084
+Springville High School Mechanical Arts Building	b	40.1603	-111.6068
+Springville Presbyterian Church	b	40.163	-111.6067
+St. John's Swedish Lutheran Church	b	40.6414	-111.4956
+St. Luke's Episcopal Church	b	40.6443	-111.4972
+St. Mark's Episcopal Cathedral	b	40.7677	-111.8841
+St. Mary Of The Assumption Church and School	b	40.6399	-111.4947
+Startup Candy Factory	b	40.2261	-111.6605
+Stayner, Steed House	b	40.9792	-111.8851
+Steiner American Building	b	40.7698	-111.8766
+Stewart Ranch Foreman's House	b	40.5578	-111.1359
+Stewart, Hills House	b	40.2609	-111.6885
+Stewart-Hewlett Ranch Dairy Barn	b	40.5562	-111.1362
+Stratford Hotel	b	40.7652	-111.8858
+Sugar House LDS Ward Building	b	40.7277	-111.8574
+Sugar House Monument	o	40.7255	-111.8602
+Summit County Courthouse	b	40.918	-111.3989
+Superintendent's Residence at the Utah State Hospital	b	40.2338	-111.6398
+Sweet Candy Company Building	b	40.7644	-111.8974
+Symphony Hall	b	40.7685	-111.8953
+T.R. Kelly House	b	40.1642	-111.6136
+Tampico Restaurant	b	40.7652	-111.8897
+Taylor, John W., Janet (Nettie), and May Rich, House	b	40.9887	-111.898
+Taylorsville LDS Ward Meetinghouse	b	40.6638	-111.9274
+Technical High School	b	40.7748	-111.9024
+Terry Carter Call House	b	40.2824	-111.676
+The Nettie Gregory Center	b	40.7696	-111.9126
+Third Presbyterian Church Parsonage	b	40.7322	-111.8605
+Thomas & Margaret Taylor House	b	40.6516	-111.8748
+Thomas A. Richins House	b	40.3683	-111.7305
+Thomas Austin House	b	40.3941	-111.8429
+Thomas Kearns Mansion and Carriage House	b	40.7698	-111.8739
+Thomas L. Allen House	b	40.9188	-111.3994
+Thomas R. Cutler Mansion	b	40.3957	-111.8458
+Thomas Tingey House	b	40.9174	-111.8738
+Thomas Yardley House	b	40.7345	-111.8634
+Thomas and Beda Anderberg House	b	40.5977	-111.8909
+Thomas and Caroline Harris House	b	40.9149	-111.8759
+Thomas and Eliza Jane Singleton House	b	40.2231	-111.4636
+Thomas and Elizabeth Coddington House	b	40.225	-111.4725
+Thomas and Elizabeth Mills Whitaker House	b	40.9188	-111.8794
+Thomas and Jane Beech House	b	40.9147	-111.3988
+Thomas and Margaret Brandon House	b	40.9184	-111.8768
+Thomas and Mary Hepworth House	b	40.7734	-111.9118
+Thomas and Mary Webb House	b	40.3923	-111.8457
+Thurber School	b	40.1094	-111.6554
+Thurston, Chase Cabin	b	40.9286	-111.8799
+Timpanogos Cooperative Marketing Association Building	b	40.2903	-111.6951
+Tracy Loan and Trust Company Building	b	40.7658	-111.8907
+Tribune Building	b	40.7658	-111.8908
+Trinity A.M.E. Church	b	40.7565	-111.8844
+Twenty-Ninth Ward LDS Meetinghouse	b	40.7785	-111.923
+U. S. Post Office	b	40.235	-111.6605
+US Post Office, Springville Main	b	40.1622	-111.6106
+US Post Office, Sugar House	b	40.7242	-111.8592
+Union Pacific Park City Branch Railroad Grade	t	40.8189	-111.4396
+Utah Commercial and Savings Bank Building	b	40.767	-111.8906
+Utah Southern Railroad Depot	b	40.3975	-111.8459
+Utah State Fair Grounds	b	40.7799	-111.9411
+Utah State Liquor Agency #22	b	40.7281	-111.8595
+Utah State Penitentiary Chapel by the Wayside	b	40.49	-111.9015
+Utah State Training School Amphitheater and Wall	t	40.3941	-111.776
+VanFleet Hotel	b	40.9799	-111.8856
+Verner O. Hewlett Ranch House	b	40.5544	-111.1642
+Veterans Administration Hospital	b	40.7843	-111.8785
+Veterans Memorial Building	b	40.3779	-111.799
+W.P. Fuller Paint Company Office and Warehouse	b	40.7611	-111.9031
+Walker Bank Building	b	40.7651	-111.8908
+Walter C. Lyne House	b	40.7696	-111.8585
+Walter and Ann Wilcocks House	b	40.6428	-111.4963
+Warenski, Duvall Comerical Building and Apartments	b	40.6659	-111.8873
+Warren B. Smith House	b	40.3768	-111.7827
+Wasatch Mountain Club Lodge	b	40.5959	-111.5843
+Wasatch Saloon	b	40.5093	-111.4138
+Wasatch Springs Plunge	b	40.7891	-111.8999
+Wasatch Stake Tabernacle and Heber Amusement Hall	b	40.5088	-111.4146
+Wasatch Wave Publishing Company Building	b	40.5073	-111.4129
+Washington School	b	40.6445	-111.4976
+Watkins-Coleman House	b	40.5125	-111.4719
+Welch-Sherman House	b	40.6386	-111.4934
+Wesley and Frances Walton House	b	40.6567	-111.8581
+West Jordan Ward Meetinghouse	b	40.6078	-111.925
+Western General Agency Building	b	40.7691	-111.8686
+Western Macaroni Manufacturing Company Factory	b	40.7637	-111.9065
+Westminster College President's House	b	40.7329	-111.8533
+White, Ethelbert and Stewart, William M., Ranch House	b	40.5579	-111.1354
+Wilford Woodruff Farm House	b	40.7345	-111.877
+Wilkinson-Hawkinson House	b	40.6399	-111.4961
+William A. Nelden House	b	40.767	-111.8571
+William Austin House	b	40.6421	-111.4931
+William Bonner House	b	40.5118	-111.4698
+William Campbell House	b	40.6404	-111.4959
+William Capener House	b	40.9199	-111.872
+William Christopherson House	b	40.5908	-111.8802
+William Coleman House	b	40.5157	-111.4718
+William Culmer House	b	40.7704	-111.8795
+William D. Alexander House	b	40.2307	-111.6598
+William D. Kuhre House	b	40.5954	-111.8861
+William D. Roberts House	b	40.2366	-111.6669
+William F. Beer Estate	b	40.7733	-111.8819
+William Friend Young House	b	40.369	-111.729
+William H. Harris House	b	40.6394	-111.4945
+William H. Ray House	b	40.2281	-111.6582
+William H. and Helen Miller House	b	40.9829	-111.8857
+William H. and Sarah D. Meneray House	b	40.1645	-111.6144
+William Hawk Cabin	t	40.7816	-111.8988
+William Henry and Mary Streeper House	b	40.9295	-111.8814
+William J. and Lizzie Cullimore House	b	40.3278	-111.7054
+William James and Edna Cordner House	b	40.2891	-111.6918
+William McLachlan Farmhouse	b	40.6731	-111.9668
+William Tretheway House	b	40.6424	-111.4968
+William Tyler and Amorilla Gammet Vincent House	b	40.5958	-111.8871
+William W. and Christene Wilson House	b	40.5958	-111.8885
+William and Ann Bringhurst House	b	40.1623	-111.6143
+William and Annie Livingston House	b	40.6642	-111.8194
+William and Martha Myrick House	b	40.6696	-111.281
+Wilson House and Farmstead	b	40.5179	-111.4713
+Wilson I. Snyder House	b	40.6493	-111.5011
+Wilson-Shields House	b	40.6404	-111.495
+Wood-Harrison House	b	40.1621	-111.6164
+Woodruff Villa	b	40.7342	-111.877
+Woodruff-Riter House	b	40.7741	-111.8887
+Y. Martin and Hannah Nelson Anderson House	b	40.5911	-111.8871
+Yard, Groesbeck House	b	40.1642	-111.6129
+Z.C.M.I. Cast Iron Front	b	40.7687	-111.8907
+ZCMI General Warehouse	b	40.7643	-111.906

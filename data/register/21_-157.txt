@@ -1,0 +1,3 @@
+Hokukano-Ualapue Complex	D	21.0639	-156.8365
+Kalaupapa National Historical Park	D	21.1651	-156.9499
+U.S. Coast Guard Molokai Light	t	21.2091	-156.9697

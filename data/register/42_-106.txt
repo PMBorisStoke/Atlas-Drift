@@ -1,0 +1,19 @@
+Braehead Ranch	d	42.6671	-105.6603
+Huxtable Ranch Headquarters District	d	42.6718	-105.8105
+La Prele Work Center	d	42.4603	-105.8348
+North Douglas Historic District	d	42.7631	-105.3829
+South Douglas Residential Historic District	d	42.7559	-105.3828
+Christ Episcopal Church and Rectory	b	42.7598	-105.3823
+College Inn Bar	b	42.76	-105.3838
+Commerce Block	b	42.8612	-105.8719
+Douglas City Hall	b	42.7582	-105.3845
+EWZ Bridge over East Channel of Laramie River	t	42.0447	-105.148
+Fort Fetterman	s	42.844	-105.4868
+Fremont, Elkhorn & Missouri Valley Railroad Passenger Depot	b	42.7594	-105.4002
+Hotel Higgins	b	42.8612	-105.8736
+Hotel LaBonte	b	42.7631	-105.3856
+Jenne Block	b	42.7592	-105.3837
+Morton Mansion	b	42.7593	-105.3814
+Officer's Club, Douglas Prisoner of War	b	42.7567	-105.406
+Old Douglas Armory	b	42.759	-105.3893
+US Post Office, Douglas Main	b	42.7606	-105.3837

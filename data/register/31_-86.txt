@@ -1,0 +1,55 @@
+Henry D. Clayton House	B	31.8665	-85.4509
+Ashford Commercial District	d	31.1838	-85.2363
+Fort Gaines Historic District	d	31.6094	-85.0498
+Headland Commercial Historic District	d	31.3522	-85.3419
+Lore Historic District	d	31.898	-85.1428
+Lore, Seth and Irwinton Historic District	d	31.8939	-85.1451
+Main Street Commercial District	d	31.2241	-85.3921
+Slocomb Commercial District	d	31.1068	-85.5937
+Alabama Midland Railway Depot	b	31.1829	-85.2374
+Atlantic Coastline Railroad Passenger Depot	b	31.2308	-85.3915
+Bank of Columbia	b	31.2925	-85.1114
+Boll Weevil Monument	o	31.3146	-85.8538
+Bray-Barron House	b	31.8974	-85.1444
+Cato House	b	31.892	-85.1559
+Clay County Courthouse	b	31.6053	-85.0496
+Claybank Log Church	b	31.4469	-85.6613
+Coheelee Creek Covered Bridge	t	31.3071	-85.0777
+College Street Historic District	b	31.8101	-85.9756
+Dill House	b	31.6064	-85.0484
+Dothan Municipal Light and Water Plant	b	31.2247	-85.3887
+Dothan Opera House	b	31.2241	-85.3913
+Drewry-Mitchell-Moorer House	b	31.8996	-85.1444
+Dupree School	b	31.1284	-85.2339
+Federal Building and U.S. Courthouse	b	31.2254	-85.3926
+Fendall Hall	b	31.8918	-85.4249
+Fort Gaines Cemetery Site	s	31.6022	-85.0522
+Gov. Chauncy Sparks House	b	31.8946	-85.1458
+Grace Episcopal Church	b	31.8774	-85.4498
+Howell School	b	31.2286	-85.3884
+J. D. Holman House	b	31.46	-85.6372
+Kendall Manor	b	31.8932	-85.1522
+Kennedy House	b	31.5673	-85.2508
+Kiels-McNab House	b	31.888	-85.1545
+McNab Bank Building	b	31.8928	-85.1435
+Miller-Martin Town House	b	31.875	-85.4519
+Moody Hospital	b	31.2272	-85.3975
+Oates House	b	31.567	-85.2506
+Oates-Reynolds Memorial Building	b	31.331	-85.5961
+Purcell-Killingsworth House	b	31.2971	-85.1111
+Quitman County Courthouse and Old Jail	b	31.8859	-85.1091
+Quitman County Jail	b	31.8858	-85.1096
+Rawls Hotel	b	31.3046	-85.8542
+Roberts Petty Beatty House	b	31.8788	-85.4494
+Samuel Lawson Dowling House	b	31.4572	-85.6415
+Seaboard Coast Line Railroad Depot	b	31.3537	-85.3424
+Seaboard Coastline Depot	b	31.3132	-85.8541
+Sheppard Cottage	b	31.8913	-85.1388
+Shorter Mansion	b	31.8962	-85.1461
+The Tavern	b	31.8918	-85.1416
+Toney-Standley House	b	31.7153	-85.089
+Troy High School	b	31.8084	-85.9652
+Troy Masonic Temple	b	31.8089	-85.9724
+Water Works Standpipe	t	31.2303	-85.3918
+Wellborn	b	31.8937	-85.1397
+Woodlane Plantation	b	31.8503	-85.1737

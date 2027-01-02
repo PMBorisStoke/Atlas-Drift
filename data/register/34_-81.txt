@@ -1,0 +1,137 @@
+Bethesda Presbyterian Church	B	34.2463	-80.6052
+Camden Battlefield	S	34.3536	-80.6076
+Coker Experimental Farms	S	34.3643	-80.0593
+Lancaster County Courthouse	B	34.7193	-80.774
+Lancaster County Jail	B	34.7193	-80.7717
+Mulberry Plantation (Chesnut House)	B	34.2067	-80.5917
+Billy Horne Farm	d	34.9412	-80.2549
+Bishopville Commercial Historic District	d	34.2193	-80.2465
+Boykin Mill Complex	d	34.1307	-80.571
+Buford's Massacre Site	d	34.7408	-80.6262
+Carter Hill	d	34.1366	-80.5481
+Chambers, Morgan Farm	d	34.8736	-80.2972
+East Home Avenue Historic District	d	34.38	-80.0692
+East Richland Street, East Church Street Historic District	d	34.5514	-80.5789
+Great Falls Downtown Historic District	d	34.5679	-80.8899
+Historic Camden Revolutionary War Restoration	d	34.233	-80.6111
+Kendall Mill Historic District	d	34.2619	-80.5911
+Lancaster Cotton Oil Company	d	34.7142	-80.7668
+Lancaster Downtown Historic District	d	34.7182	-80.7697
+Lawton Park and Pavilion	d	34.382	-80.0798
+Liberty Hill Historic District	d	34.4735	-80.8048
+Lydia Plantation	d	34.2906	-80.1037
+Matson Street Historic District	d	34.5487	-80.5852
+Monroe Downtown Historic District	d	34.9825	-80.5499
+Monroe Residential Historic District	d	34.9806	-80.5497
+Plane Hill	d	34.1818	-80.5269
+Pleasant Grove Camp Meeting Ground	d	34.9571	-80.6853
+Ridgeway Historic District	d	34.3081	-80.9606
+South Main Historic District	d	34.2149	-80.2532
+Thomas E. Hart House, and Kalmia Gardens	d	34.3675	-80.1153
+Wadesboro Downtown Historic District	d	34.9664	-80.0767
+Waxhaw Historic District	d	34.925	-80.7444
+Waxhaw, Weddington Roads Historic District	d	34.9834	-80.5715
+West College Avenue Historic District	d	34.3737	-80.0779
+West Main Street Historic District	d	34.7364	-80.0925
+A. M. McNair House	b	34.3755	-80.0762
+Adam Ivy House	b	34.8904	-80.8602
+Arcade Hotel	b	34.3752	-80.0741
+Ashwood School Gymnasium and Auditorium	b	34.1078	-80.3167
+Barrett, Faulkner House	b	34.9051	-80.3069
+Battle of Hanging Rock Historic Site	s	34.5605	-80.6633
+Benjamin McCoy House	b	34.3277	-80.4329
+Blink Bonnie	b	34.3377	-80.8204
+Boggan-Hammond House and Alexander Little Wing	b	34.9652	-80.0806
+C. K. Dunlap House	b	34.3758	-80.108
+Camp Welfare	b	34.4903	-80.9511
+Catawba Rosenwald School	b	34.8333	-80.9337
+Century House	b	34.3038	-80.9581
+Clinton AME Zion Church	b	34.5494	-80.5869
+Cool Springs	b	34.2942	-80.6101
+Craig House	b	34.7578	-80.7668
+Cureton House	b	34.8083	-80.8502
+Davidson Hall, Coker College	b	34.3775	-80.0679
+Dennis High School	b	34.2242	-80.2484
+Doby Massey Nisbet House	b	34.881	-80.8628
+Dovillers-Manning-Magoffin House	b	34.0095	-80.9773
+Dr. Thomas E. Lucas House	b	34.738	-80.0944
+Dr. William Columbus Cauthen House	b	34.5554	-80.6414
+East Main Street Historic District	b	34.7362	-80.0823
+Ellen Dean Hotel	b	34.721	-80.7698
+Ellerbe's Mill	b	34.0709	-80.531
+George P. Hoffman House	b	34.215	-80.9717
+George R. Price House	b	34.0151	-80.9981
+Great Falls Depot	b	34.5621	-80.893
+Hartsville Armory	b	34.3692	-80.0847
+Hartsville Community Center, Hartsville Community Market	b	34.3756	-80.0742
+Hartsville Passenger Station	b	34.3736	-80.0736
+Hartsville Post Office	b	34.376	-80.0744
+Heath Springs Depot	b	34.5944	-80.6748
+Hunter House	b	34.3244	-80.9345
+J. B. Gilbert House	b	34.3801	-80.0737
+J. Davis Powell House	b	34.0072	-80.9997
+J. L. Coker Company Building	b	34.3743	-80.0725
+Jacob Kelley House	b	34.3498	-80.1456
+James Carnes House	b	34.2165	-80.2518
+James L., III Coker House	b	34.3717	-80.0886
+John C. Sikes House	b	34.9743	-80.5234
+John L. Hart House	b	34.3769	-80.0736
+Kershaw Depot	b	34.5472	-80.5826
+Lancaster Presbyterian Church	b	34.7173	-80.7733
+Landsford Canal	t	34.7868	-80.8828
+Landsford Plantation House	b	34.7847	-80.9118
+Lee County Courthouse	b	34.2171	-80.2493
+Lenoir Store	b	34.0216	-80.5679
+Leroy Springs House	b	34.7182	-80.7602
+Lynchburg Presbyterian Church	b	34.0557	-80.0658
+Magnolia Cemetery	s	34.3659	-80.0909
+Magnolia Hall	b	34.057	-80.5711
+McIlwain Perry McDow House	b	34.6601	-80.7718
+Memorial Hall	b	34.3786	-80.0668
+Midfield Plantation	b	34.1279	-80.5576
+Monroe City Hall	b	34.9834	-80.5495
+Monroe Wilson House	b	34.3084	-80.9649
+Mount Carmel A.M.E. Zion Campground	b	34.5966	-80.7791
+Mount Hope	b	34.2996	-80.9882
+Mt. Zion Presbyterian Church	b	34.1007	-80.2282
+Nation Ford Fish Weir	t	34.9674	-80.96
+North Carolina-South Carolina Cornerstone	o	34.8197	-80.7973
+Orange Grove	b	34.0458	-80.4365
+Paul H. Rogers House	b	34.3716	-80.0893
+Piedmont Buggy Factory	b	34.989	-80.546
+Raymond Price House	b	34.0155	-80.9975
+Rembert Church	b	34.0979	-80.3515
+Republic Theater	b	34.5675	-80.8897
+Robert Barnwell Allison House	b	34.7174	-80.7617
+Robert Mills Courthouse	b	34.2595	-80.6031
+Robert R. Coker House	b	34.3668	-80.105
+Ruff's Chapel	b	34.3043	-80.9576
+Russell, Heath House	b	34.5399	-80.7402
+S. Pressly Coker House	b	34.3712	-80.0808
+Seaboard Air Line Railway Depot	b	34.2479	-80.6255
+Seaboard Air Line Railway Depot in McBee	b	34.4694	-80.2574
+Seaboard Air Line Railway Depot in Patrick	b	34.5767	-80.0426
+Spencer House	b	34.2278	-80.2382
+Spratt Cemetery	s	34.9996	-80.9525
+St. Philip's Episcopal Church, Bradford Springs	b	34.1038	-80.4254
+St. Stephen's Episcopal Church	b	34.3117	-80.9563
+Tall Oaks	b	34.2264	-80.2603
+Tanglewood Plantation	b	34.0323	-80.0206
+The Manor	b	34.2233	-80.2418
+Thomas English House	b	34.1715	-80.5403
+Thomas Fraser House	b	34.2099	-80.2627
+Thomas Walker Huey House	b	34.8151	-80.7166
+US Post Office	b	34.9771	-80.0764
+US Post Office, Monroe	b	34.9838	-80.5507
+Unity Baptist Church	b	34.547	-80.5804
+Valencia	b	34.3281	-80.9831
+W. E. Cannon House and Store	b	34.3721	-80.0882
+Wade Hampton Hicks House	b	34.374	-80.0794
+Wade, Beckham House	b	34.6596	-80.8312
+Waxhaw Presbyterian Church Cemetery	t	34.789	-80.8476
+Westview Cemetery	s	34.9707	-80.0851
+Whitfield Hotel	b	34.548	-80.5815
+William Apollos James House	b	34.22	-80.2379
+William Harrison Sapp House	b	34.7981	-80.6334
+William Rogers House	b	34.2224	-80.2543
+Zachariah Cantey House	b	34.1696	-80.5487

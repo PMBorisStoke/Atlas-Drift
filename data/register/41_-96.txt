@@ -1,0 +1,315 @@
+Grenville M. Dodge House	B	41.2547	-95.8474
+Rev. George B. Hitchcock House	B	41.3031	-95.1035
+USS HAZARD (AM-240) National Historic Landmark	T	41.2763	-95.9016
+100 Block of West Broadway Historic District	d	41.2632	-95.8449
+Clifton Hill Commercial Historic District	d	41.2789	-95.9804
+Country Club Historic District	d	41.2809	-95.9964
+Drake Court Apartments and the Dartmore Apartments Historic District	d	41.2533	-95.9439
+Drake Court Historic District	d	41.2532	-95.9448
+Dundee-Happy Hollow Historic District	d	41.2638	-95.9966
+Florence Commercial Historic District	d	41.3384	-95.961
+Fort Crook Historic District	d	41.1237	-95.9236
+Fort Omaha Historic District	d	41.3089	-95.9595
+Gold Coast Historic District	d	41.262	-95.9687
+Harlan Courthouse Square Commercial District	d	41.6584	-95.3184
+Haymarket Commercial Historic District	d	41.2572	-95.8536
+Howard Street Apartment District	d	41.2559	-95.9458
+Jones Creek Watershed Historic District	d	41.8882	-95.9295
+Kimballton Commercial District	d	41.629	-95.0726
+Kimballton West 2nd, West 3rd Street Residential District	d	41.6288	-95.076
+Leavenworth Park Commercial Historic District	d	41.2524	-95.962
+Lincoln, Fairview Historic District	d	41.2699	-95.8498
+Little Bohemia	d	41.2447	-95.9339
+Manning Commercial Historic District	d	41.9082	-95.0654
+Minne Lusa Residential Historic District	d	41.321	-95.9527
+Nebraska School for the Deaf	d	41.2878	-95.9786
+Nicholas Street Historic District	d	41.2701	-95.9331
+North 24th and Lake Streets Historic District	d	41.2811	-95.9477
+Old Market Historic District	d	41.2563	-95.9313
+Omaha Auto Row Historic District	d	41.2576	-95.951
+Omaha Park and Boulevard System	d	41.268	-95.9521
+Omaha Quartermaster Depot Historic District	d	41.2444	-95.9436
+Omaha Rail and Commerce Historic District	d	41.253	-95.9317
+Orchard Hill Commercial Historic District	d	41.2722	-95.9732
+Park Avenue Apartment District	d	41.2528	-95.9563
+Park/Glen Avenues Historic District	d	41.2605	-95.8448
+Plattsmouth Main Street Historic District	d	41.0116	-95.8851
+Pleasant View Stock Farm Historic District	d	41.788	-95.2666
+Poplar Rural District	d	41.6812	-95.107
+Red Oak Downtown Historic District	d	41.009	-95.2299
+Saint Boniface Catholic Church District	d	41.7216	-95.3962
+South 8th Street Historic District	d	41.2589	-95.8765
+South Omaha Main Street Historic District	d	41.2094	-95.9482
+South Omaha Main Street Historic District	d	41.2097	-95.9471
+Vinton Street Commercial Historic District	d	41.2335	-95.9392
+William A. Leet and Frederick Hassler Farmstead District	d	41.9053	-95.0501
+William and Amanda J. Ellis Farmstead Historic District	d	41.1407	-95.2137
+Willow, Bluff, 3rd Street Historic District	d	41.2572	-95.8477
+Woodbine Lincoln Highway and Brick Street Historic District	d	41.7364	-95.7023
+10th and Pierce Car Barn	b	41.2484	-95.9299
+Alfred Hebard House	b	41.0108	-95.2229
+Allas Apartments	b	41.2856	-95.9379
+American Legion Memorial Building	b	41.4088	-95.014
+Anheuser-Busch Beer Depot	b	41.2532	-95.9328
+Anton Hospe Music Warehouse	b	41.2593	-95.9171
+Apartments at 2514 North 16th Street	b	41.2824	-95.9377
+Aquila Court Building	b	41.2554	-95.9382
+Astro Theater	b	41.2573	-95.9427
+Atlantic High School	b	41.3996	-95.0071
+August Beresheim House	b	41.2545	-95.8481
+Bank of Florence	b	41.3375	-95.9608
+Barker Building	b	41.257	-95.936
+Beebe and Runyan Furniture Showroom and Warehouse	b	41.2592	-95.9277
+Bellevue College Dormitories	b	41.1405	-95.8988
+Bemis Omaha Bag Company Building	b	41.2536	-95.9313
+Bennett Building	b	41.2607	-95.8495
+Bethany Danish Evangelical Lutheran Church	b	41.6523	-95.0533
+Blacksmith Shop	b	41.1198	-95.9236
+Blackstone Hotel	b	41.2574	-95.9666
+Boldt Bennedsen and Hansen Building	b	41.6286	-95.0726
+Bradford-Pettis House	b	41.2571	-95.9707
+Brandeis-Millard House	b	41.2562	-95.97
+Broadview Hotel	b	41.2786	-95.9412
+Broomfield Rowhouse	b	41.2817	-95.9488
+Buck Grove Bridge	t	41.9138	-95.3805
+Burlington Headquarters Building	b	41.2577	-95.9296
+Burlington Station	b	41.2499	-95.9286
+Capitol Garage	b	41.2629	-95.9417
+Capt. John O'Rourke House	b	41.015	-95.8863
+Carstens Farmstead	b	41.4828	-95.4572
+Cass County Court House	b	41.4032	-95.0147
+Cass County Courthouse	b	41.0117	-95.8834
+Center School	b	41.2416	-95.9309
+Charles D. McLaughlin House	b	41.2555	-95.9687
+Charles F. and and Ruth Chase House	b	41.4023	-95.0153
+Charles Henry and Charlotte Norton House	b	41.4798	-95.3367
+Chautauqua Park	b	41.017	-95.221
+Chevra B'nai Yisroel Synagogue	b	41.2646	-95.8528
+Chicago, Burlington Northern and Quincy Depot	b	41.0023	-95.2311
+Chicago, Rock Island & Pacific Railroad Depot	b	41.41	-95.0131
+Chicago, Rock Island & Pacific Railroad Passenger Depot	b	41.2471	-95.8525
+Chicago, Rock Island and Pacific Railroad Stone Arch Viaduct	t	41.524	-95.4367
+Chiodo Apartments	b	41.2518	-95.9498
+Chris Larsen House	b	41.5925	-95.0598
+Chris Poldberg Farmstead	b	41.6245	-95.1321
+Christian Specht Building	b	41.2588	-95.931
+City National Bank Building and Creighton Orpheum Theater	b	41.2564	-95.9365
+Columbian School	b	41.2534	-95.9698
+Council Bluffs Federal Building and Post Office	b	41.2609	-95.8526
+Council Bluffs Free Public Library	b	41.258	-95.8513
+Council Bluffs Telephone Exchange	b	41.2616	-95.8507
+Danish Brotherhood in America National Headquarters Building	b	41.2571	-95.9686
+Disbrow, M.A., and Company Buildings	b	41.2695	-95.9324
+Douglas County Courthouse	b	41.2569	-95.9391
+Dow House	b	41.925	-95.4975
+Dr. Samuel D. Mercer House	b	41.2682	-95.9726
+Druid Hall	b	41.2998	-95.9478
+Drummond Motor Company	b	41.258	-95.9505
+Eckle Round Barn	b	41.5055	-95.4939
+Edgar Zabriskie House	b	41.2703	-95.9659
+Edmund B. Osborne House	b	41.0134	-95.2205
+Eggerss, O'Flyng Building	b	41.2522	-95.9355
+Farm Credit Building	b	41.2603	-95.9418
+Farnam Building	b	41.2576	-95.9376
+Federal Office Building	b	41.2614	-95.9364
+Field Club Historic District	b	41.2452	-95.9635
+Firestone Tire and Rubber Building	b	41.258	-95.9503
+First National Bank Building	b	41.2574	-95.9375
+First National Center	b	41.26	-95.9376
+First Unitarian Church of Omaha	b	41.257	-95.9581
+Flatiron Hotel	b	41.2554	-95.9395
+Floral Hall	b	41.6647	-95.3136
+Fontanelle Bank	b	41.1367	-95.8911
+Ford Hospital	b	41.2591	-95.9481
+Francis A. and Rose M. Turner House	b	41.5018	-95.3354
+Franklin School	b	41.2165	-95.9729
+G.C. Moses Block	b	41.2467	-95.9336
+Gallagher Building	b	41.2412	-95.9334
+Garneau-Kilpatrick House	b	41.2627	-95.9588
+Gen. George Crook House	b	41.3105	-95.9603
+George A. Joslyn Mansion	b	41.2617	-95.9717
+George E. Dovey House	b	41.0151	-95.8835
+George H. Kelly House	b	41.2862	-95.9421
+George Rewerts House	b	41.8293	-95.3428
+Georgia Row House	b	41.2494	-95.9545
+German Bank Building of Walnut, Iowa	b	41.4775	-95.2224
+Gottfried Gustav Pitz Barn	b	41.004	-95.8754
+Gottlieb Storz House	b	41.258	-95.968
+Graceland Cemetery Chapel	b	41.4922	-95.3378
+Griswold National Bank	b	41.2346	-95.143
+Hans J. Jorgensen Barn	b	41.632	-95.0739
+Hans M. Koch House	b	41.6199	-95.0737
+Hanscom Apartments	b	41.2498	-95.9555
+Harrison County Courthouse	b	41.6435	-95.79
+Havens-Page House	b	41.2558	-95.9645
+Henry B. Neef House	b	41.3266	-95.9563
+Hill Hotel	b	41.2552	-95.9369
+Holy Family Church	b	41.2686	-95.9392
+Holy Sepulchre Cemetery	s	41.254	-95.9874
+Hope Lutheran Church	b	41.284	-95.9562
+Hotel Chieftain	b	41.2569	-95.8504
+Hotel Whitney	b	41.4088	-95.013
+Hughes, Irons Motor Company	b	41.8184	-95.8453
+Hupmobile Building	b	41.2573	-95.9493
+I.O.O.F. Hall	b	41.8508	-95.8421
+Immaculate Conception Church and School	b	41.2337	-95.9479
+Immanuel Danish Evangelical Lutheran Church	b	41.6296	-95.0747
+Immanuel Deaconess Institute Nurses' Home and School for Nursing	b	41.3021	-95.9657
+Ingemann Danish Evangelical Lutheran Church and Cemetery	b	41.9382	-95.9265
+Irwin Consolidated School	b	41.7947	-95.2062
+J. L. Brandeis and Sons Store Building	b	41.2628	-95.9441
+J.A. Gross Commercial Building	b	41.2814	-95.9857
+Jean and Inez Bregant House	b	41.2581	-95.8499
+Jens Otto Christiansen House	b	41.5938	-95.0606
+Jens T. Larsen House	b	41.6273	-95.0731
+Jewell Building	b	41.2795	-95.9467
+Job A. and Rebecca E. McWaid House	b	41.4068	-95.0015
+Joel N. Cornish House	b	41.2454	-95.9294
+John J. and Agnes Shea House	b	41.2582	-95.8556
+John R., Jr. Wheeler House	b	41.8509	-95.6095
+Keeline Building	b	41.2564	-95.938
+Kennedy Building	b	41.2543	-95.9368
+Kirschbraun and Sons Creamery, Inc.	b	41.2594	-95.9168
+Klondike Hotel	b	41.8907	-95.2345
+Leone, Florentine, and Carpathia Apartment Buildings	b	41.2512	-95.9476
+Livestock Exchange Building	b	41.2099	-95.9559
+Lizzie Robinson House	b	41.2846	-95.9551
+Lysander Tulleys House	b	41.2604	-95.8442
+M.F. Shafer and Co. Building	b	41.2659	-95.9382
+Malcolm X House Site	s	41.2906	-95.9639
+Mann School No. 2	b	41.9299	-95.9534
+Manning Milwaukee Railroad Trestle	t	41.9144	-95.0698
+Manning Water Tower	t	41.9089	-95.0632
+Martin Hughes House	b	41.2531	-95.8484
+Mary Rogers Kimball House	b	41.2465	-95.9454
+Mason School	b	41.2497	-95.9479
+Masonic Temple of Walnut	b	41.2838	-95.1324
+McCormick Harvesting Machine Company Building	b	41.2541	-95.8531
+McLaughlin-Waugh-Dovey House	b	41.0136	-95.8848
+Memmen Apartments	b	41.2795	-95.941
+Meyer and Raapke	b	41.2581	-95.9352
+Montgomery County Courthouse	b	41.0093	-95.231
+Montgomery County Jail	b	41.0087	-95.2322
+Morgan-Fricke House	b	41.0172	-95.886
+Moyer Row Houses	b	41.256	-95.9509
+Murphy, Thos. D. Co. Factory And Power Plant	b	41.0052	-95.2303
+Nash Block	b	41.2578	-95.9282
+National Indemnity Company Headquarters	b	41.2569	-95.9575
+Nebraska Buick Auto Company	b	41.2555	-95.9408
+Nishnabotna Ferry House	b	41.3083	-95.0941
+Nishnabotna River Bridge	t	41.0891	-95.4805
+Nishnabotna River Bridge	t	41.9357	-95.2191
+Nishnabotna River Bridge	t	41.8668	-95.2669
+Nodaway River Bridge	t	41.1478	-95.0423
+Normandie Apartments	b	41.2486	-95.9561
+North Presbyterian Church	b	41.2873	-95.9465
+Northern Natural Gas Building	b	41.2595	-95.9465
+Northwestern Bell Telephone Company Regional Headquarters	b	41.2594	-95.9417
+Notre Dame Academy and Convent	b	41.3345	-95.9686
+O. P. Wickham House	b	41.2553	-95.8551
+Old Harrison County Courthouse	b	41.694	-95.872
+Old Log Cabin	b	41.1408	-95.8917
+Old People's Home	b	41.29	-95.9825
+Omaha Bolt, Nut and Screw Building	b	41.2537	-95.934
+Omaha Fire Department No. 5	b	41.2121	-95.9489
+Omaha Ford Motor Company Assembly Plant	b	41.2683	-95.9367
+Omaha High School	b	41.2611	-95.9438
+Omaha National Bank Building	b	41.2578	-95.9381
+Omaha Power Plant Building	b	41.2523	-95.9217
+Omaha Public Library	b	41.2563	-95.9407
+On Leong Tong House	b	41.264	-95.9366
+Packer's National Bank Building	b	41.2085	-95.9467
+Park School	b	41.246	-95.9549
+Paul Gering House	b	41.015	-95.8859
+Peerless Motor Company	b	41.2568	-95.9492
+Peter E. Ruffner House	b	41.0156	-95.8884
+Pioneer Implement Company	b	41.2544	-95.8521
+Plattsmouth Bridge	t	41.0005	-95.8664
+Plattsmouth High School	b	41.0115	-95.8894
+Pony Creek Park	s	41.0716	-95.7874
+Poppleton Block	b	41.2573	-95.9294
+Porter-Thomsen House	b	41.269	-95.9647
+Pottawattamie County Jail	b	41.2764	-95.8445
+Pottawattamie County Sub Courthouse	b	41.4781	-95.3389
+Prague Hotel	b	41.2454	-95.9335
+Presbyterian Church	b	41.1394	-95.8939
+Red Oak Firehouse and City Jail	b	41.008	-95.2288
+Red Oak High School	b	41.0108	-95.2286
+Red Oak Public Library	b	41.0921	-95.2476
+Redick Tower	b	41.2569	-95.9361
+Reverend Little's Young Ladies Seminary	b	41.2561	-95.8525
+Rose Realty, Securities Building	b	41.2574	-95.937
+Rosewater School	b	41.2236	-95.9339
+Round Barn, Pilot Grove Township	b	41.1059	-95.0807
+Ruth Anne Dodge Memorial	o	41.2673	-95.8479
+S. F. Martin House	b	41.4064	-95.0027
+Sacred Heart Catholic Church Complex	b	41.2862	-95.9458
+Saddle Creek Underpass	t	41.2597	-95.9804
+Saint Joseph Parish Complex	b	41.2417	-95.9377
+Sandwich-Marseilles Manufacturing Building	b	41.2499	-95.852
+Sanford Hotel	b	41.2575	-95.9418
+Saunders School	b	41.2635	-95.9748
+Scott-Omaha Tent and Awning Company	b	41.2552	-95.9361
+Scottish Rite Cathedral	b	41.2583	-95.9428
+Selby Apartments	b	41.2514	-95.9681
+Selma Terrace	b	41.2532	-95.9562
+Shelby Consolidated School	b	41.5171	-95.4584
+Shelby County Courthouse	b	41.6563	-95.3193
+Shepard and Emma Farnsworth House	b	41.2588	-95.8557
+Siebels' Department Store, Boyer Valley Bank	b	41.7392	-95.7027
+Simon Brothers Company	b	41.2597	-95.9301
+South Jordan Cemetery	s	41.9796	-95.886
+St. Cecilia's Cathedral	b	41.2665	-95.972
+St. John's A.M.E. Church	b	41.2808	-95.9453
+St. Martin of Tours Episcopal Church	b	41.2149	-95.9466
+St. Matthias' Episcopal Church	b	41.2449	-95.9291
+St. Paul's Episcopal Church	b	41.6545	-95.3181
+St. Peter's Church and Rectory	b	41.2604	-95.8474
+St. Philomena's Cathedral and Rectory	b	41.2458	-95.929
+St. Richard's Catholic School and Rectory	b	41.3093	-95.979
+Stabrie Grocery	b	41.264	-95.934
+Standard Oil Building	b	41.2553	-95.9403
+State Savings Bank	b	41.2608	-95.8508
+State Savings Bank	b	41.6438	-95.7873
+Steiner Rowhouse No. 1	b	41.2531	-95.9409
+Steiner Rowhouse No. 2	b	41.2533	-95.9411
+Stephenson and Williams Livery	b	41.2707	-95.9415
+Strehlow Terrace	b	41.2782	-95.9387
+Swartz Printing Company Building	b	41.2528	-95.9363
+Swoboda Bakery	b	41.2458	-95.9357
+Terrace Court	b	41.251	-95.9563
+The Anderson Building	b	41.2529	-95.9466
+The Berkeley Apartments	b	41.2531	-95.9415
+The Logan	b	41.2598	-95.94
+The Margaret	b	41.278	-95.937
+The Melrose	b	41.2655	-95.9623
+The Nottingham Apartments	b	41.269	-95.9621
+The Omaha Star	b	41.2798	-95.9473
+The Ottawa Block	b	41.2593	-95.9474
+The Polish Home	b	41.2119	-95.9481
+The Sherman	b	41.2819	-95.9372
+Thomas E. Cavin House	b	41.2601	-95.8445
+Thomas Jefferis House	b	41.2559	-95.8521
+Traver Brothers Row Houses	b	41.2535	-95.9495
+Trinity Cathedral	b	41.2602	-95.9394
+Turner Court Apartments	b	41.26	-95.9582
+Twin Towers	b	41.2587	-95.9569
+U.S.S. HAZARD and U.S.S. MARLIN	t	41.2763	-95.9016
+Undine Apartments	b	41.2559	-95.9512
+Union Passenger Terminal	b	41.2514	-95.9281
+Union State Bank Building	b	41.2578	-95.9413
+Velosco V. Leonard House	b	41.0141	-95.8859
+Vinton School	b	41.2287	-95.9445
+Weber Mill	b	41.3438	-95.9617
+Webster Telephone Exchange Building	b	41.2813	-95.9457
+West Lawn Mausoleum	b	41.2364	-95.9993
+Wickham, De Vol House	b	41.2583	-95.8486
+William E. Gordon House	b	41.1538	-95.8995
+William Hamilton House	b	41.1392	-95.8881
+William Haner Polygonal Barn	b	41.8205	-95.8239
+Wohlner's Neighborhood Grocery	b	41.2524	-95.9955
+Woodbine Normal and Grade School	b	41.7375	-95.7069
+Woodbine Public Library	b	41.737	-95.7035
+Woodbine Savings Bank	b	41.7382	-95.7023
+Y.M.C.A. Building	b	41.2604	-95.8538
+Z. T. Dunham Pioneer Stock Farm	b	41.8675	-95.6195

@@ -1,0 +1,112 @@
+Knapp-Wilson House	B	42.03	-93.6424
+Ames Main Street Historic District	d	42.0254	-93.613
+Bandshell Park Historic District	d	42.0264	-93.6093
+Beeds Lake State Park, Civilian Conservation Corps Area	d	42.7717	-93.2378
+Briggs Terrace	d	42.0184	-93.4386
+Eldora Downtown Historic District	d	42.3642	-93.0986
+Elkader Downtown Historic District	d	42.0217	-93.4521
+Hampton Double Square Historic District	d	42.7424	-93.2079
+Hardin County Home Historic District	d	42.4035	-93.1492
+Mills Tower Historic District	d	42.5228	-93.2484
+Old Town Historic District	d	42.0296	-93.6226
+Renwick Generating Plant	d	42.8285	-93.9784
+St. John's Danish Evangelical Lutheran Church Historic District	d	42.719	-93.3397
+State Center Commercial Historic District	d	42.0164	-93.1637
+Washington Avenue Commercial Historic District	d	42.5216	-93.2645
+Agriculture Hall	b	42.0279	-93.6458
+Albright Bridge	t	42.4055	-93.8103
+Alden Bridge	t	42.521	-93.3757
+Alden Public Library	b	42.5185	-93.3672
+Alonzo J. and Flora Barkley House	b	42.0589	-93.881
+Alumni Hall	b	42.0251	-93.6491
+Ames High School	b	42.0264	-93.6173
+August and Josephine Riemenschneider Farmstead	b	42.019	-93.1588
+Boone Bridge 2	t	42.063	-93.9704
+Boone County Courthouse	b	42.0589	-93.9062
+Boone River Bridge	t	42.8572	-93.9464
+Boone Viaduct	t	42.0594	-93.9693
+Budd, Prof, J.L., Sarah M., and Etta Budd, House	b	42.0212	-93.6138
+Burlington, Cedar Rapids and Northern Railroad Passenger Station	b	42.7299	-93.7334
+Carnegie-Ellsworth Public Library	b	42.488	-93.3153
+Cedar Rapids & Northern Passenger Depot Burlington Dows	b	42.6578	-93.4999
+Champlin Memorial Masonic Temple	b	42.0622	-93.8795
+Christian Petersen Courtyard Sculptures, and Dairy Industry Building	b	42.0269	-93.6431
+Civilian Conservation Corps, Prisoner of War Recreation Hall	b	42.3639	-93.0878
+Colonials Club House	b	42.0257	-93.6513
+Cornelia Lake Bridge	t	42.792	-93.6942
+Cranford Apartment Building	b	42.0226	-93.6489
+Delta Upsilon Chapter House	b	42.0206	-93.645
+Des Moines Township #7	b	42.0859	-93.8354
+Dr. O. B. Harriman House	b	42.7418	-93.2207
+Eagle Grove Public Library	b	42.6641	-93.9068
+Edgewood School of Domestic Arts	b	42.5224	-93.268
+Edwards-Swayze House	b	42.0202	-93.4483
+Eldora Public Library	b	42.3173	-93.11
+Ellsworth, Jones Building	b	42.5192	-93.2635
+Engineering Hall	b	42.0257	-93.6509
+Ericson Public Library	b	42.0629	-93.8853
+Estes Park Band Shell	b	42.5207	-93.2648
+Fillmore Block	b	42.6563	-93.4999
+First Congregational Church	b	42.3613	-93.0981
+First National Bank	b	42.5193	-93.2643
+First National Bank	b	42.0636	-93.8799
+Franklin County Courthouse	b	42.7413	-93.2091
+Franklin County G. A. R. Soldiers' Memorial Hall	b	42.7413	-93.207
+Franklin County Sheriff's Residence and Jail	b	42.742	-93.2065
+Gilmour B. and Edith Craig MacDonald House	b	42.0164	-93.6446
+Glenn and Nell Kurtz Lustron Home and Garage	b	42.5194	-93.2832
+Grand Auditorium and Hotel Block	b	42.1868	-93.597
+H. E. Boehmler House	b	42.7406	-93.2052
+Hardin County Courthouse	b	42.3587	-93.0961
+Henry T. and Emilie (Wiese) Henryson House	b	42.1877	-93.6035
+Herman Wood Round Barn	b	42.5577	-93.2506
+Herschel, Spillman Two-Row Portable Menagerie Carousel	t	42.1881	-93.5876
+Home Oil Service Station	b	42.0137	-93.1616
+Honey Creek Friends' Meetinghouse	b	42.2505	-93.1875
+Illinois Central Combination Depot, Ackley	b	42.5551	-93.0645
+Iowa Beta Chapter of Sigma Phi Epsilon	b	42.0224	-93.6415
+Iowa Falls Bridge	t	42.5182	-93.263
+Iowa Falls Union Depot	b	42.5212	-93.2563
+J. H. Riekenberg House	b	42.059	-93.8788
+John H. Herman House	b	42.0495	-93.8802
+Keigley Branch Bridge	t	42.1369	-93.601
+Kendall Young Public Library	b	42.4584	-93.837
+Leander Reeve House	b	42.6766	-93.1637
+Lincoln Township Mausoleum	b	42.1646	-93.2957
+Louis F. and Emma M. (Edler) Wohlert House-Emma Wohlert Maternity Home	b	42.0209	-93.1613
+Marston Water Tower	t	42.027	-93.6512
+Masonic Temple	b	42.0259	-93.6123
+Maysville Schoolhouse	b	42.6668	-93.2034
+McClanahan Block	b	42.5192	-93.2649
+Metropolitan Opera House	b	42.5152	-93.2692
+Minerva Creek Bridge	t	42.1391	-93.1561
+Morrill Hall	b	42.0273	-93.6479
+Municipal Building	b	42.0262	-93.6134
+New Providence Building Association Stores	b	42.2814	-93.1719
+New Providence School Gymnasium	b	42.2851	-93.1727
+Perrigo-Holmes House	b	42.0624	-93.8845
+Pleasant Grove Community Church and Cemetery	b	42.1082	-93.5619
+Princess, Sweet Shop	b	42.5193	-93.2646
+Quasdorf Blacksmith and Wagon Shop	b	42.657	-93.4994
+Reeve Electric Association Plant	b	42.6871	-93.2331
+River Street Bridge	t	42.5197	-93.2683
+Roosevelt School	b	42.0324	-93.6239
+Schultz Brothers Drug Store	b	42.4886	-93.5441
+Sentinel Block	b	42.5199	-93.2656
+Sigma Sigma-Delta Chi Fraternity House	b	42.0192	-93.6518
+Slayton Farms, Round Barn	b	42.5144	-93.2909
+Squaw Creek Bridge 2	t	42.1957	-93.7756
+St. Matthew's by the Bridge Episcopal Church	b	42.5183	-93.2632
+State Bank of Stratford	b	42.2706	-93.9173
+Steamboat Rock Consolidated Schools Building	b	42.4084	-93.0647
+Stoll Building Works	b	42.0668	-93.8811
+Tremaine Bridge	t	42.3866	-93.8088
+US Post Office, Iowa Falls	b	42.5208	-93.2657
+Union Cemetery Gardener's Cottage	b	42.5278	-93.2703
+W. R. C. Hall	b	42.5197	-93.2661
+Washington Avenue Bridge	t	42.5197	-93.2712
+Watson's Grocery	b	42.0162	-93.164
+Webster City Post Office	b	42.4684	-93.8195
+William J. and Hattie J. Zitterell House	b	42.4677	-93.8247
+William Oakland Round Barn	b	42.4864	-93.6334
+Wright County Courthouse	b	42.7322	-93.7322

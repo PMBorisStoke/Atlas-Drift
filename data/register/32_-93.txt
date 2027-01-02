@@ -1,0 +1,103 @@
+Arcadia Colored High School Historic District	d	32.5614	-92.9346
+Downtown Columbia Historic District	d	32.1063	-92.0749
+Downtown Monroe Historic District	d	32.5012	-92.1158
+Downtown Ruston Historic District	d	32.5286	-92.6389
+Monroe Residential Historic District	d	32.5205	-92.1261
+West Monroe Historic District	d	32.5018	-92.1246
+Alabama Methodist Church	b	32.8598	-92.7255
+Alberry Wasson Homeplace	b	32.8945	-92.8414
+Allen-Barringer House	b	32.4259	-92.1942
+Arizona Methodist Church	b	32.7882	-92.9574
+Autrey House	b	32.7009	-92.6754
+Bernice Civic Clubhouse	b	32.8214	-92.6517
+Blanks House	b	32.1039	-92.0739
+Bogard Hall, Louisiana Tech University	b	32.5264	-92.6456
+Bosco Plantation House	b	32.2856	-92.0946
+Boscobel Cottage	b	32.2899	-92.0927
+Breston Plantation House	b	32.1949	-92.1151
+Briarwood: The Caroline Dormon Nature Preserve, Log House	b	32.132	-92.9852
+Brister School House	b	32.0004	-92.4596
+Brooklyn Church and Cemetery	b	32.2567	-92.378
+Bynum House	b	32.5023	-92.1119
+Calhoun Farmhouse	b	32.5831	-92.57
+Charles P. Adams House	b	32.5184	-92.7133
+Daniel Stein House	b	32.7755	-92.4081
+Dixie Theatre	b	32.5297	-92.6381
+Edgewood	b	32.7869	-92.4251
+Federal Building	b	32.5297	-92.6384
+Fellowship Rosenwald School Teacher's Home	b	32.9657	-92.7571
+First Presbyterian Church	b	32.5297	-92.637
+First United Methodist Church	b	32.1046	-92.0773
+First United Methodist Church	b	32.4995	-92.1245
+Fiske Theatre	b	32.8629	-92.3878
+Foster Johnson Center	b	32.5244	-92.7137
+Fred B. Dubach House	b	32.6957	-92.655
+Friendship CME Church	b	32.856	-92.8768
+G. B. Cooley House	b	32.4926	-92.1139
+Garland House	b	32.8177	-92.6577
+Gem Theater	b	32.6988	-92.6559
+Gov. Luther Hall House	b	32.49	-92.11
+Graves Homeplace	b	32.1352	-92.0668
+Grayson House	b	32.5141	-92.0973
+Harvey House	b	32.5027	-92.1117
+Hickory Springs Methodist Episcopal Church	b	32.1765	-92.3176
+Hopkins House	b	32.903	-92.2405
+Howard Auditorium, Louisiana Tech University	b	32.5264	-92.6471
+Hunt, John S., and Martha McGill Stewart, House	b	32.2729	-92.7251
+Isaiah Garrett Law Office	b	32.4968	-92.116
+J. S. Block Building	b	32.4998	-92.1171
+J. W. Heard House	b	32.8183	-92.6579
+Keeny Hall, Louisiana Tech University	b	32.5273	-92.6466
+Key, Mize House	b	32.5189	-92.136
+Kidd-Davis House	b	32.5333	-92.6381
+Killgore House	b	32.7958	-92.872
+Lamkin Bright Easterling House	b	32.495	-92.1124
+Lewis House	b	32.5299	-92.6355
+Lindsey Bonded Warehouses	b	32.8247	-92.6551
+Logtown Plantation	b	32.3355	-92.0902
+Lower Pargoud	b	32.4819	-92.112
+Martin House	b	32.1259	-92.067
+Masur House	b	32.5095	-92.1226
+McClendon House	b	32.4983	-92.1243
+Meadows House	b	32.5329	-92.6362
+Miller, Roy Building	b	32.5071	-92.1091
+Milner Motors	b	32.5031	-92.1189
+Mineral Springs Christian Methodist Episcopal Church	b	32.4586	-92.359
+Monk House	b	32.8892	-92.9654
+Mt. Sinai Rosenwald School	b	32.8759	-92.8196
+Mulberry Grove	b	32.4916	-92.1129
+Neville High School	b	32.5222	-92.126
+Ouachita Coca-Cola Bottling Company, Inc., Ouachita Candy Company, Inc.	b	32.505	-92.1198
+Ouachita Parish High School	b	32.4883	-92.1157
+Palace Theatre	b	32.2407	-92.7143
+Prescott Memorial Library, Louisiana Tech University	b	32.5281	-92.6464
+Price's Beauty Shop	b	32.5119	-92.0977
+R. T. Moore House	b	32.8446	-92.6812
+Rawls Cabin	b	32.3479	-92.1695
+Reese Agriculture Building, Louisiana Tech University	b	32.5178	-92.6552
+Robinson Business College	b	32.472	-92.109
+Robinson Hall, Louisiana Tech University	b	32.5279	-92.65
+Roland M. Filhiol House	b	32.4964	-92.1128
+Ruston Central Fire Station	b	32.5291	-92.6366
+Ruston High School	b	32.5351	-92.6496
+Ruston P. O. W. Camp Buildings	b	32.5335	-92.7419
+Ruston Power and Light Plant	b	32.5289	-92.6348
+Ruston State Bank	b	32.5292	-92.6392
+Ruston USO	b	32.5301	-92.6389
+Shepis Building	b	32.1064	-92.0717
+Sikes High School	b	32.0798	-92.4896
+Simms-Ellis House	b	32.4142	-92.6418
+Slagle House	b	32.4901	-92.1132
+Synope Plantation House	b	32.1936	-92.1128
+T. L. James House	b	32.5319	-92.6376
+Terral, Dr.,Clinic	b	32.7743	-92.4046
+The Hill	b	32.5444	-92.9252
+The Oasis	b	32.0261	-92.1397
+Toliver Dining Hall, Louisiana Tech University	b	32.5265	-92.649
+Townsend House	b	32.5319	-92.636
+Tulip Methodist Church	b	32.6822	-92.9835
+Vicksburg, Shreveport, and Pacific Railroad Depot	b	32.5483	-92.9214
+Walnut Creek Baptist Church	b	32.5534	-92.8073
+Whitehall Plantation House	b	32.4307	-92.1141
+Wilder House	b	32.307	-92.4409
+Wossman House	b	32.491	-92.1114

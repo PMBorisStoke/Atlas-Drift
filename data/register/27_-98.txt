@@ -1,0 +1,30 @@
+King Ranch	D	27.5222	-97.9093
+USS Lexington	T	27.8155	-97.3891
+Aransas Pass Light Station	d	27.8639	-97.0566
+Kingsville Downtown Historic District	d	27.5165	-97.8645
+Taft Public Housing Development (North)	d	27.974	-97.3998
+Taft Public Housing Development (South)	d	27.9747	-97.4
+600 Building	b	27.7965	-97.3966
+Britton-Evans House	b	27.7935	-97.3967
+Broadway Bluff Improvement	t	27.7969	-97.3961
+Dunn Ranch, Novillo Line Camp	s	27.4643	-97.2859
+Galvan Ballroom	b	27.7873	-97.4091
+Henrietta M. King High School	b	27.511	-97.8668
+James McGloin Homestead	b	27.9731	-97.7917
+James McGloin Homestead	b	27.9717	-97.793
+John B. Ragland Mercantile Company Building	b	27.5164	-97.8661
+Kleberg County Courthouse	b	27.3119	-97.5139
+Nance, Jones House	b	27.5108	-97.8643
+Nueces County Courthouse	b	27.8019	-97.3962
+Old Bayview Cemetery	s	27.8012	-97.3994
+Old St. Anthony's Catholic Church	b	27.7829	-97.5948
+Richard King House	b	27.788	-97.397
+Ritz Theatre	b	27.7984	-97.3944
+S. Julius Lichtenstein House	b	27.8033	-97.3962
+San Patricio de Hibernia Monument	o	27.9518	-97.7729
+Sherman Building	b	27.7985	-97.3943
+Sidbury,Charlotte,House	b	27.8067	-97.3956
+Simon Gugenheim House	b	27.8066	-97.3954
+Sons of San Patricio Monument	o	27.96	-97.7619
+Tarpon Inn	b	27.8376	-97.0599
+Wynn Seale Junior High School	b	27.7714	-97.4035

@@ -1,0 +1,21 @@
+Schunk Lodge	d	44.3619	-107.2416
+Spear-O-Wigwam Ranch	d	44.5521	-107.2106
+Worland Ranch	d	44.0168	-107.9812
+Connor Battlefield	s	44.9054	-107.1626
+Dayton Community Hall	b	44.8762	-107.2552
+Dayton Mercantile	b	44.8756	-107.2631
+ECR Kooi Bridge	t	44.9093	-107.0876
+ECS Bridge over Big Goose Creek	t	44.7431	-107.1298
+EJE Bridge over Shell Creek	t	44.5347	-107.8023
+EJP County Line Bridge	t	44.1664	-107.6843
+Emerson Parks House	b	44.0337	-107.4439
+First Congregational Church	b	44.7934	-107.0921
+James T. Saban Lookout	t	44.1493	-107.2024
+Lower Shell School House	b	44.521	-107.935
+Quarter Circle A Ranch	b	44.6421	-107.0171
+Rairden Bridge	t	44.1945	-107.9152
+Shell Community Hall	b	44.5356	-107.7784
+Susan Wissler House	b	44.8742	-107.2627
+Ten Sleep Mercantile	b	44.0353	-107.451
+West Side School	b	44.0165	-107.9655
+Worland House	b	44.0144	-107.9623

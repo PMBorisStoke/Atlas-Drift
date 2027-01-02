@@ -1,0 +1,33 @@
+Brugjeld, Peterson Family Farmstead District	d	43.3048	-94.7009
+Jackson Commercial Historic District	d	43.6219	-94.9878
+Sherburn Commercial Historic District	d	43.6534	-94.7273
+Alfred R. Voss Farmstead	b	43.956	-94.6137
+Algona Junior and Senior High School Building and High School Building Annex	b	43.0676	-94.2343
+Andrew C. Dunn House	b	43.7658	-94.1662
+Church of the Good Shepherd, Episcopal	b	43.6366	-94.1004
+Des Moines River Bridge	t	43.345	-94.4428
+Dodd Ford Bridge	t	43.8764	-94.1878
+Ellsworth Ranch Bridge	t	43.4599	-94.5805
+Emmetsburg Public Library	b	43.0887	-94.6982
+Fairmont Opera House	b	43.6518	-94.4621
+Faribault County Courthouse	b	43.6423	-94.1032
+First Church of Christ Scientist	b	43.6519	-94.4596
+First National Bank	b	43.7673	-94.166
+G.A.R. Memorial Hall	b	43.0699	-94.2371
+George Wohlheter House	b	43.6465	-94.4695
+Grand Opera House	b	43.9809	-94.6303
+Isaac Bargen House	b	43.935	-94.9246
+Jackson County Courthouse	b	43.6213	-94.9902
+James B. Wakefield House	b	43.6388	-94.0978
+Land and Loan Office Building	b	43.0689	-94.2357
+Logan Center School No.5	b	43.0395	-94.9733
+Martin County Courthouse	b	43.6531	-94.4651
+Memorial Library	b	43.6382	-94.0985
+Ormsby-Kelly House	b	43.1127	-94.6841
+Orville P. and Sarah Chubb House	b	43.6535	-94.4659
+Sherburn Community Building	b	43.6541	-94.7272
+Sterling Congregational Church	b	43.8987	-94.0572
+Thomsen Round Barn	b	43.3461	-94.4981
+United States Post Office, Fairmont	b	43.6523	-94.4621
+Watonwan County Courthouse	b	43.9812	-94.6258
+William C. and Hertha Dau House	b	43.066	-94.2365

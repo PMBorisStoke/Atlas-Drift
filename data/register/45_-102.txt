@@ -1,0 +1,4 @@
+Drees Brothers General Mechandise	b	45.4299	-101.0736
+Holy Spirit Chapel	b	45.627	-101.2927
+Laurens Polygonal Hog House	b	45.0285	-101.1556
+Ziebach County Courthouse	b	45.0471	-101.602

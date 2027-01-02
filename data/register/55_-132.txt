@@ -1,0 +1,19 @@
+Creek Street Historic District	d	55.3425	-131.6423
+Downtown Ketchikan Historic District	d	55.3422	-131.6457
+Guard Island Lighthouse	d	55.4461	-131.8807
+Saxman Totem Park	d	55.3193	-131.5963
+Stedman, Thomas Historic District	d	55.3404	-131.6397
+Alaska Totems	s	55.3426	-131.6334
+Burkhart-Dibrell House	b	55.3436	-131.6479
+Chief Kashakes House	b	55.3186	-131.5973
+Clover Pass School	b	55.4723	-131.7923
+Father William Duncan House	b	55.1257	-131.5931
+First Lutheran Church	b	55.3452	-131.6578
+Gilmore Building	b	55.3423	-131.6478
+Ketchikan Federal Building	b	55.3414	-131.6419
+Ketchikan Ranger House	b	55.3465	-131.6593
+Mary Island Light Station	b	55.099	-131.183
+The Star	b	55.3427	-131.6408
+Totem Bight State Historic Site	b	55.4226	-131.7729
+Walker-Broderick House	b	55.3445	-131.6468
+Ziegler House	b	55.3445	-131.6453

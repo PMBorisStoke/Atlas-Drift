@@ -1,0 +1,10 @@
+Commissioner's Office	b	14.1673	145.1628
+House of Taga	s	14.9646	145.6197
+Japanese Coastal Defense Gun	t	14.1203	145.1664
+Japanese Hospital	b	14.1349	145.1363
+Japanese Structure	b	14.9712	145.6206
+Nanyo Kohatsu Kabushiki Kaisha Administration Building	b	14.9724	145.6191
+Nanyo Kohatsu Kabushiki Kaisha Ice Storage Building	b	14.9678	145.6233
+Nanyo Kohatsu Kabushiki Kaisha Laboratory	b	14.9724	145.6187
+Nanyo Kohatsu Kabushiki Kaisha Sugar Mill	b	14.1358	145.1375
+Rectory	b	14.1664	145.1668

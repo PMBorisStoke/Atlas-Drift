@@ -1,0 +1,558 @@
+Berkeley	B	37.3158	-77.1786
+City Hall	B	37.5396	-77.4328
+Edmund Ruffin Plantation	D	37.6663	-77.22
+Egyptian Building	B	37.5392	-77.4295
+Ellen Glasgow House	B	37.5428	-77.4449
+Elsing Green	B	37.6052	-77.0448
+Exchange Building	B	37.2321	-77.4054
+Five Forks Battlefield	S	37.1419	-77.6108
+Governor's Mansion	B	37.5388	-77.4322
+Hanover County Courthouse	B	37.7632	-77.3672
+Jackson Ward Historic District	D	37.5483	-77.4394
+James Monroe Tomb	T	37.5338	-77.4565
+John Marshall House	B	37.542	-77.4332
+John Tyler House	B	37.3342	-77.0194
+Main Street Station and Trainshed	B	37.5348	-77.4289
+Monument Avenue Historic District	D	37.5587	-77.4681
+Monumental Church	B	37.5389	-77.4299
+Petersburg Breakthrough Battlefield	D	37.1797	-77.4674
+Scotchtown	D	37.8437	-77.5856
+Shirley	B	37.3416	-77.2583
+St. John's Episcopal Church	B	37.5314	-77.4197
+St. Peter's Church	B	37.5404	-77.0564
+Tredegar Iron Works	D	37.5357	-77.4454
+Tuckahoe	B	37.5732	-77.6515
+Valentine Museum	B	37.5413	-77.4311
+Virginia Randolph Cottage	B	37.6611	-77.4817
+Virginia State Capitol	D	37.5387	-77.4332
+Westover	D	37.3234	-77.1571
+White House of the Confederacy	B	37.5406	-77.4297
+200 Block West Franklin Street Historic District	d	37.5453	-77.446
+2900 Block Grove Avenue Historic District	d	37.5558	-77.4763
+American Tobacco Company, South Richmond Complex Historic District	d	37.5102	-77.4491
+Ashland Historic District	d	37.7595	-77.4818
+Atlantic Coast Line Railroad Commercial and Industrial Historic District	d	37.2271	-77.4073
+Battery Court Historic District	d	37.5686	-77.4406
+Beach Station	d	37.3558	-77.5946
+Belle Isle	d	37.5297	-77.4523
+Bellona Arsenal	d	37.555	-77.6178
+Ben Dover	d	37.6087	-77.7408
+Berkleytown Historic District	d	37.7687	-77.4746
+Blackwell Historic District	d	37.516	-77.4447
+Blair Tobacco Storage Warehouse Complex Historic District	d	37.5104	-77.4558
+Block 0-100 East Franklin Street Historic District	d	37.5433	-77.4434
+Bon Air Historic District	d	37.5273	-77.5569
+Boulevard Historic District	d	37.5573	-77.474
+Broad Street Commercial Historic District	d	37.5501	-77.4493
+Broad Street Commercial Historic District	d	37.5473	-77.4396
+Broad Street Commercial Historic District	d	37.5466	-77.4435
+Brookland Park Historic District	d	37.5724	-77.433
+Brown Grove Rural Historic District	d	37.7183	-77.4409
+Bruington Rural Historic District	d	37.7774	-77.0142
+Byrd Park Court Historic District	d	37.5437	-77.4709
+Carillon Neighborhood Historic District	d	37.5405	-77.4876
+Carver Industrial Historic District	d	37.5554	-77.4531
+Carver Residential Historic District	d	37.5534	-77.4496
+Carver Residential Historic District	d	37.5543	-77.4499
+Centre Hill Historic District	d	37.23	-77.3996
+Chericoke	d	37.6359	-77.1127
+Chesterfield Highlands Historic District	d	37.2483	-77.4074
+Chestnut Hill, Plateau Historic District	d	37.5644	-77.4207
+Church Hill North Historic District	d	37.5371	-77.4094
+Church Hill North Historic District	d	37.5337	-77.4142
+City Point Historic District	d	37.3153	-77.2757
+Commerce Street Industrial Historic District	d	37.2258	-77.4204
+Commonwealth Club Historic District	d	37.5464	-77.4476
+Dale's Pale Archeological District	d	37.3541	-77.3007
+Downtown Hopewell Historic District	d	37.3064	-77.2868
+Downtown Hopewell Historic District	d	37.304	-77.2837
+Downtown Hopewell Historic District_	d	37.3032	-77.2857
+Ellington	d	37.884	-77.4671
+Fairmont Historic District	d	37.5432	-77.4137
+Fan Area Historic District	d	37.5486	-77.4679
+Fan Area Historic District	d	37.5532	-77.4614
+Farmer's Rest	d	37.4079	-77.3429
+Fifth and Main Downtown Historic District	d	37.5431	-77.4406
+Fifth and Main Downtown Historic District	d	37.5427	-77.4394
+Fine Creek Mills Historic District	d	37.6007	-77.8179
+Folly Castle Historic District	d	37.2268	-77.4097
+Folly Castle Historic District	d	37.2267	-77.4147
+Folly Castle Historic District	d	37.2264	-77.411
+Forest Hill Historic District	d	37.5223	-77.4798
+Forest Hill Park	d	37.5203	-77.4722
+Fuqua Farm	d	37.3871	-77.6808
+Fuqua Farm	d	37.3871	-77.6799
+Ginter Park Historic District	d	37.5819	-77.4454
+Ginter Park Terrace Historic District	d	37.5738	-77.4405
+Goochland County Court Square	d	37.683	-77.8845
+Grace Street Commercial Historic District	d	37.5448	-77.4398
+Grace Street Commercial Historic District	d	37.5429	-77.4396
+Halifax Triangle and Downtown Commercial Historic District	d	37.2252	-77.4038
+Hanover County Courthouse Historic District	d	37.7626	-77.3669
+Hanover Wayside	d	37.7023	-77.3839
+Hebrew Cemetery	d	37.5519	-77.4297
+Hermitage Road Historic District	d	37.5905	-77.464
+Hermitage Road Warehouse Historic District	d	37.5682	-77.4581
+Highland Park Plaza Historic District	d	37.5764	-77.4164
+Highland Springs Historic District	d	37.5461	-77.3244
+Holly Springs Apartments	d	37.5026	-77.4617
+Hollywood Cemetery	d	37.5375	-77.4591
+Hopewell High School Complex	d	37.3017	-77.2974
+Jackson Ward Historic District	d	37.5487	-77.4411
+Jackson Ward Historic District	d	37.5464	-77.4401
+James River and Kanawha Canal Historic District	d	37.5506	-77.5189
+Joseph Bryan Park	d	37.5946	-77.4747
+Laburnum Park Historic District	d	37.582	-77.4553
+Laurel Industrial School Historic District	d	37.6433	-77.51
+Lee Memorial Park	d	37.2014	-77.4069
+Maggie L. Walker National Historic Site (NHS)	d	37.5478	-77.4375
+Main Street Banking Historic District	d	37.5385	-77.436
+Manchester Industrial Historic District	d	37.5278	-77.4366
+Manchester Industrial Historic District	d	37.5323	-77.4331
+Manchester Industrial Historic District	d	37.5261	-77.4385
+Manchester Residential and Commercial Historic District	d	37.5226	-77.4477
+Manchester Residential and Commercial Historic District	d	37.5236	-77.4485
+Manchester Trucking and Commercial Historic District	d	37.5151	-77.4334
+Milburne	d	37.5544	-77.5107
+Model Tobacco Factory	d	37.505	-77.4487
+Monroe Park Historic District	d	37.5476	-77.4506
+Monroe Ward	d	37.5424	-77.4445
+Montpelier Historic District	d	37.8208	-77.6851
+Monument Avenue Historic District	d	37.567	-77.4792
+Newtown Historic District	d	37.9132	-77.1302
+North Battersea, Pride's Field Historic District	d	37.2308	-77.4204
+North Thompson Street Historic District	d	37.5679	-77.479
+Oakwood, Chimborazo Historic District	d	37.5351	-77.4005
+Oregon Hill Historic District	d	37.5414	-77.4522
+Petersburg Breakthrough Battlefield Historic District at Pamplin Historical Park	d	37.1858	-77.472
+Petersburg Courthouse Historic District	d	37.2296	-77.4053
+Petersburg National Battlefield	d	37.2308	-77.3657
+Petersburg Old Town Historic District	d	37.2327	-77.4077
+Petersburg Old Town Historic District	d	37.2319	-77.3985
+Petersburg Old Town Historic District	d	37.2337	-77.4007
+Philip Morris Blended Leaf Complex Historic District	d	37.513	-77.45
+Pocahontas Island Historic District	d	37.2394	-77.3996
+Pocahontas State Park Historic District	d	37.3794	-77.5769
+Poplar Lawn Historic District	d	37.2234	-77.3996
+Poplar Lawn Historic District	d	37.2238	-77.4008
+Powhatan Courthouse Historic District	d	37.5422	-77.9192
+Prince Georges County Courthouse Historic District	d	37.2222	-77.2871
+Sandston Historic District	d	37.5232	-77.3142
+Scott's Addition Historic District	d	37.5696	-77.4718
+Shockoe Hill Burying Ground Historic District	d	37.5516	-77.4313
+Shockoe Slip Historic District	d	37.5347	-77.4333
+Shockoe Slip Historic District	d	37.5359	-77.4361
+Shockoe Slip Historic District	d	37.5354	-77.4333
+Shockoe Slip Historic District	d	37.5359	-77.431
+Shockoe Valley and Tobacco Row Historic District	d	37.5332	-77.4245
+Shuttlewood	d	37.5488	-77.0334
+South Market Street Historic District	d	37.2253	-77.4063
+Springhill Historic District	d	37.5262	-77.4545
+St. Catherine's School	d	37.5715	-77.5215
+St. John's Church Historic District	d	37.5303	-77.4189
+St. John's Church Historic District	d	37.5319	-77.4179
+The Meadow Historic District	d	37.8522	-77.42
+Three Chopt Road Historic District	d	37.5782	-77.5269
+Town of Barton Heights Historic District	d	37.5616	-77.4327
+Town of Bermuda Hundred Historic District	d	37.343	-77.2732
+Two Hundred Block West Franklin Street Historic District	d	37.5453	-77.446
+Union Hill Historic District	d	37.5376	-77.4195
+Violet Bank Historic District	d	37.2432	-77.4041
+Virginia Industrial Home School for Colored Girls	d	37.7101	-77.3611
+Walnut Hill Historic District	d	37.2079	-77.3943
+Warminster Rural Historic District	d	37.6838	-77.5541
+Waverly Downtown Historic District	d	37.0388	-77.0956
+West Broad Street Commercial Historic District	d	37.5537	-77.4554
+West Broad Street Industrial and Commercial Historic District	d	37.5602	-77.4608
+West Franklin Street Historic District	d	37.5501	-77.4539
+West Franklin Street Historic District	d	37.5508	-77.4525
+West of Boulevard Historic District	d	37.5616	-77.4797
+Wicker Apartments	d	37.5913	-77.449
+William Byrd Park	d	37.326	-77.287
+Woodland Cemetery	d	37.5628	-77.4132
+Woodland Heights Historic District	d	37.5221	-77.4633
+Zoar	d	37.7939	-77.1114
+Aberdeen	b	37.2277	-77.1445
+Agecroft	b	37.5531	-77.5058
+Anderson-Foster House	b	37.801	-77.8183
+Anna P. Bolling Junior High School	b	37.2238	-77.4015
+Appomattox Iron Works	b	37.233	-77.4059
+Appomattox Manor	b	37.3169	-77.277
+Armitage Manufacturing Company	b	37.5267	-77.4154
+Ashland UDC Jefferson Davis Highway Marker	o	37.6917	-77.4627
+Atlantic Motor Company (127-6163)	b	37.5587	-77.4597
+Azurest South	b	37.2401	-77.4188
+Baker Public School	b	37.5517	-77.4381
+Barret House	b	37.5397	-77.4404
+Barrett, Chumney House	b	37.2289	-77.8448
+Barton Heights Cemeteries	s	37.5584	-77.4326
+Battersea	b	37.225	-77.429
+Baughan Gordon Warren House	b	37.5727	-77.5263
+Beacon Theatre	b	37.3047	-77.2872
+Bear Garden	b	37.7981	-77.2905
+Beaumont	b	37.6679	-77.9125
+Beaverdam Depot	b	37.9411	-77.6537
+Belgian Building	b	37.5623	-77.45
+Bell Tower	b	37.5391	-77.4349
+Belle Air	b	37.3481	-77.0621
+Bellwood	b	37.4148	-77.4373
+Belmead	b	37.6274	-77.983
+Belnemus	b	37.5678	-77.9968
+Benjamin Watkins Leigh House	b	37.5421	-77.4309
+Beth Elon	b	37.5451	-77.3739
+Bethel Baptist Church	b	37.5123	-77.711
+Bewdley	b	37.7533	-77.0648
+Blandford Cemetery	s	37.2272	-77.3807
+Blandford Church	b	37.2261	-77.3875
+Bloomington	b	37.9776	-77.9921
+Blues Armory	b	37.5433	-77.4355
+Bolling Hall	b	37.6814	-77.9591
+Bolling Haxall House	b	37.5424	-77.4411
+Branch Building	b	37.5374	-77.4353
+Branch House	b	37.5583	-77.4684
+Bridge at Falling Creek	t	37.4396	-77.4392
+Brightly	b	37.6778	-77.8829
+Broad Street Station	b	37.5614	-77.4656
+Brook Road Marker, Jefferson Davis Highway	t	37.6171	-77.3439
+Burlington	b	37.2225	-77.4714
+Burnt Quarter	b	37.1443	-77.6332
+Butterwood Methodist Church and Butterwood Cemetery	b	37.0726	-77.8611
+Byrd Presbyterian Church	b	37.714	-77.9396
+Byrd Theatre	b	37.5526	-77.4777
+Byrne Street USO Club	b	37.2199	-77.4044
+Cary Street Park and Shop Center	b	37.5538	-77.4816
+Castlewood	b	37.3751	-77.5027
+Cathedral of the Sacred Heart	b	37.5476	-77.4522
+Cedar Grove	b	37.4858	-77.1159
+Cedar Lane	b	37.5307	-77.0444
+Cedar Ridge	b	37.1114	-77.1126
+Centenary Church	b	37.5423	-77.4389
+Central National Bank	b	37.5438	-77.4398
+Centre Hill	b	37.2307	-77.4013
+Chamberlayne Gardens	b	37.5975	-77.4489
+Charles City County Courthouse	b	37.3416	-77.0723
+Charlotte Williams Memorial Hospital	b	37.5388	-77.4312
+Chatsworth School	b	37.4823	-77.3924
+Cherry Grove	b	37.7333	-77.2105
+Chester Plantation	b	37.141	-77.2548
+Chester Presbyterian Church	b	37.3593	-77.4311
+Chesterfield County Courthouse and Courthouse Square	b	37.3766	-77.5069
+Christ and Grace Episcopal Church	b	37.2119	-77.3964
+Church Quarter	b	37.8479	-77.5238
+Church of the Sacred Heart	b	37.5226	-77.449
+Church of the Sacred Heart Parish	b	37.1888	-77.324
+City Market	b	37.2335	-77.4048
+City Point National Cemetery	s	37.3055	-77.2974
+Clarke, Palmore House	b	37.5082	-77.4063
+Clovelly	b	37.5464	-77.4978
+Clover Lea	b	37.6437	-77.1853
+Cohen House	b	37.2269	-77.4017
+Cold Harbor National Cemetery	s	37.6436	-77.2817
+Coliseum, The,, Duplex Envelope Company Building	b	37.5533	-77.4448
+Columbia	b	37.5535	-77.4567
+Confederate Memorial Chapel	b	37.5559	-77.4755
+Cool Well	b	37.6268	-77.376
+Crenshaw House	b	37.5498	-77.4537
+Criss Cross	b	37.5039	-77.0286
+Crozet House	b	37.5428	-77.4432
+Crump's Mill and Millpond	b	37.5386	-77.0897
+Cuckoo	b	37.9527	-77.8959
+Cuckoo Elementary School	b	37.9465	-77.891
+Curles Neck Farm	b	37.3892	-77.292
+Dabbs House	b	37.5436	-77.3829
+Decatur O. Davis House	b	37.542	-77.4314
+Deep Run Hunt Club Rosedale Lodge	b	37.5856	-77.4691
+Department of Public Utilities Howard (Overbrook) Road Facility	b	37.5647	-77.4533
+Dewberry	b	37.8977	-77.5899
+Dinwiddie County Courthouse	b	37.077	-77.5869
+Dinwiddie County Pullman Car	t	37.4833	-77.736
+Dogham, Doggams	b	37.3632	-77.237
+Donnan-Asher Iron-Front Building	b	37.5363	-77.4335
+Dover Slave Quarter Complex	b	37.6311	-77.7746
+Druin-Horner House	b	37.5859	-77.6152
+Duke House	b	37.9475	-77.7773
+Dykeland	b	37.406	-77.9084
+E.M. Todd Company	b	37.5624	-77.4607
+Edgewood	b	37.3305	-77.1863
+Egglestetton	b	37.3983	-77.9853
+Ellerslie	b	37.2716	-77.4055
+Elmington	b	37.6086	-77.929
+Emek Sholom Holocaust Memorial Cemetery	o	37.5911	-77.4373
+Emmanuel Church at Brook Hill	b	37.6062	-77.4586
+Emmanuel Episcopal Church	b	37.5602	-77.9544
+Emmaus Baptist Church	b	37.4991	-77.0923
+English Village	b	37.5588	-77.4838
+Eppington	b	37.3059	-77.7128
+Evelynton	b	37.331	-77.1539
+Evergreen	b	37.2907	-77.2407
+Fairmount School	b	37.5454	-77.4127
+Falling Creek UDC Jefferson Davis Highway Marker	o	37.439	-77.4391
+Farmers' Bank	b	37.2328	-77.4039
+Farmington	b	37.7839	-77.0359
+Fighting Creek Plantation	b	37.5203	-77.9131
+First African Baptist Church	b	37.5386	-77.4293
+First Baptist Church	b	37.5397	-77.4312
+First Battalion Virginia Volunteers Armory	b	37.5501	-77.4414
+First National Bank Building	b	37.5382	-77.4366
+First Union School	b	37.6536	-77.7908
+Flood Marker of 1771	t	37.3953	-77.2681
+Fork Church	b	37.854	-77.5315
+Fort Harrison National Cemetery	s	37.4285	-77.3665
+Foster's Castle	b	37.5907	-77.08
+Fourth Baptist Church	b	37.536	-77.4097
+Fraternal Order of Eagles Building	b	37.5472	-77.4385
+General Outdoor Advertising Company Richmond Branch	b	37.5061	-77.4476
+George Washington Building	b	37.5397	-77.4332
+Glebe of Westover Parish	b	37.3628	-77.0547
+Glendale National Cemetery	s	37.4359	-77.2344
+Grace Hospital	b	37.5488	-77.4464
+Grays, Elliott, Marker, Jefferson Davis Highway	o	37.5052	-77.4465
+Green Falls	b	37.9601	-77.308
+Green's Farm (Huntley)	b	37.6194	-77.5299
+Greenway	b	37.3419	-77.0912
+Hallsboro Store	b	37.4909	-77.7261
+Hallsborough Tavern	b	37.5087	-77.7109
+Hampstead	b	37.6007	-77.1231
+Hancock-Wirt-Caskie House	b	37.5406	-77.44
+Hardens	b	37.3725	-77.236
+Harris, Poindexter House and Store	b	37.9901	-77.8188
+Hasker and Marcuse Factory	b	37.5382	-77.4141
+Henrico Theatre	b	37.5459	-77.326
+Henry Coalter Cabell House	b	37.54	-77.4432
+Henry Mansfield Cannon Memorial Chapel	b	37.5765	-77.5387
+Hickory Hill	b	37.7765	-77.4155
+Hickory Hill School	b	37.4799	-77.4613
+Hickory Hill Slave and African American Cemetery	s	37.7778	-77.4184
+Higgins Doctors Office Building	b	37.5585	-77.4873
+High-Rise for the Elderly	b	37.5532	-77.434
+Highland Park Public School	b	37.5697	-77.4188
+Holly Hill	b	37.7932	-77.0819
+Holly Lawn	b	37.5893	-77.4634
+Home For Confederate Women	b	37.5572	-77.4758
+Hopewell Municipal Building	b	37.3038	-77.2877
+Horn Quarter	b	37.7762	-77.313
+Huguenot Memorial Chapel and Monument	b	37.565	-77.7088
+Hunt-Sitterding House	b	37.547	-77.4531
+Huntley Hall	b	37.5613	-77.4517
+Immanuel Episcopal Church	b	37.6431	-77.2162
+Jackson Blacksmith Shop	b	37.745	-77.9046
+James River Steam Brewery Cellars	b	37.5184	-77.4158
+Jarratt House	b	37.2376	-77.3991
+Jefferson Hotel	b	37.5444	-77.4452
+Jericho School	b	37.9291	-77.5119
+Jerman House	b	37.5648	-77.5268
+John B. Cary School	b	37.5471	-77.4693
+John Rolfe Apartments	b	37.5684	-77.5196
+John Whitworth House	b	37.5526	-77.4677
+Joseph P. Winston House	b	37.544	-77.4419
+Kent Road Village	b	37.5664	-77.4844
+Kent-Valentine House	b	37.5439	-77.4426
+Kenwyn	b	37.5664	-77.5144
+Keswick	b	37.5623	-77.6665
+King William County Courthouse	b	37.6881	-77.013
+King William Training School	b	37.6974	-77.036
+Kingsland	b	37.4041	-77.413
+Kittiewan	b	37.3037	-77.0466
+Laurel Meadow	b	37.6336	-77.3373
+Laurel Meadow	b	37.4875	-77.5068
+Lee Medical Building	b	37.5538	-77.4608
+Leigh Street Baptist Church	b	37.5338	-77.4164
+Linden Row	b	37.5434	-77.4421
+Little River UDC Jefferson Davis Highway Marker	o	37.8304	-77.4699
+Lock-Keeper's House	t	37.6914	-77.9087
+Loews Theatre	b	37.5409	-77.4377
+Lott Cary Birth Site	b	37.3843	-77.0811
+Macmurdo House	b	37.7538	-77.4825
+Maggie L. Walker High School	b	37.559	-77.4567
+Magnolia Grange	b	37.3752	-77.5071
+Malvern Hill	b	37.3996	-77.2429
+Manchester Courthouse	b	37.5213	-77.4408
+Mangohick Church	b	37.8084	-77.2725
+Mankin Mansion	b	37.5364	-77.3469
+Mansfield	b	37.2211	-77.4893
+Marl Hill	b	37.5412	-77.0389
+Marriott School	b	37.8098	-77.0537
+Martin's Brandon Church	b	37.215	-77.0749
+Mason's Hall	b	37.5333	-77.4264
+Masonic Temple	b	37.5462	-77.4434
+Maury Street Marker, Jefferson Davis Highway	o	37.5127	-77.4483
+Mayfield Cottage	b	37.214	-77.4475
+Maymont	b	37.5358	-77.4793
+McIlwaine House	b	37.2333	-77.4039
+Meadow Farm	b	37.6767	-77.5177
+Merchant's Hope Church	b	37.266	-77.2028
+Miles B. Carpenter House	b	37.0378	-77.1054
+Montpelier	b	37.1722	-77.0521
+Montrose	b	37.0087	-77.7772
+Moore's Auto Body and Paint Shop	b	37.5477	-77.4458
+Morson's Row	b	37.5383	-77.4315
+Moss Side	b	37.5198	-77.0547
+Mount Bernard Complex	b	37.6565	-77.8606
+Mount Columbia	b	37.7149	-77.1872
+Mount Gideon	b	37.803	-77.3685
+Mount Stirling	b	37.4259	-77.0373
+Nance, Major House and Store	b	37.3448	-77.0727
+Nathaniel Bacon School	b	37.5306	-77.4046
+Nathaniel Friend House	b	37.2328	-77.4036
+National Theater	b	37.542	-77.4354
+New Pump-House	b	37.5358	-77.4851
+Ninth Street Office Building	b	37.5427	-77.4344
+North Bend	b	37.3119	-77.0555
+North Court	b	37.5779	-77.5421
+Northbank	b	37.7685	-77.0713
+Norwood	b	37.5852	-77.7441
+Oak Forest	b	37.6755	-77.3518
+Oak Grove	b	37.6137	-77.7038
+Oak Hill	b	37.237	-77.4091
+Oakland	b	37.8761	-77.6649
+Oakley Hill	b	37.5965	-77.3403
+Old Stone House	b	37.5322	-77.4261
+Olive Hill	b	37.2267	-77.4972
+Oliver Chilled Plow Works Branch House	b	37.5416	-77.4246
+Olivet Presbyterian Church	b	37.4802	-77.0635
+Pace-King House	b	37.5344	-77.4246
+Parrish Hill Rosenwald School	b	37.3356	-77.0515
+Paxton	b	37.4634	-77.8596
+Peabody Building of the Peabody, Williams School	b	37.2231	-77.4067
+People's Memorial Cemetery	s	37.2251	-77.3889
+Petersburg City Hall	b	37.2298	-77.4051
+Petersburg Courthouse	b	37.2306	-77.4031
+Petersburg Gas Company	b	37.2318	-77.397
+Petersburg Trailways Bus Station	b	37.2279	-77.4015
+Pine Camp Tuberculosis Hospital	b	37.5997	-77.4448
+Pine Slash	b	37.6555	-77.3261
+Planters National Bank	b	37.5367	-77.4335
+Pleasant View	b	37.5117	-77.6214
+Point of Rocks	b	37.3222	-77.3377
+Powell's Tavern	b	37.5827	-77.6601
+Proctor Creek, Jefferson David Highway Marker	o	37.3987	-77.4305
+Providence Plantation and Farm	b	37.9154	-77.1761
+Providence Presbyterian Church	b	37.7856	-77.9054
+Provost	b	37.6022	-77.9831
+Purnell Fleetwood House	b	37.0366	-77.0915
+Putney Houses	b	37.5409	-77.4311
+Randolph School	b	37.5438	-77.4603
+Randolph-Macon College Buildings	b	37.7607	-77.4794
+Red Lane Tavern	b	37.5297	-77.8578
+Redesdale	b	37.5667	-77.5628
+Reveille	b	37.5615	-77.4953
+Reynolds Metals Company International Headquarters	b	37.6023	-77.5212
+Rice House	b	37.5558	-77.5173
+Richmond Academy of Medicine	b	37.541	-77.4296
+Richmond Locomotive and Machine Works	b	37.5673	-77.4663
+Richmond National Cemetery	s	37.5145	-77.3927
+Richmond and Chesapeake Bay Railway Car Barn	b	37.5603	-77.4465
+Robert E. Lee Monument	o	37.5558	-77.4598
+Robert Fulton School	b	37.5173	-77.4045
+Robinson House	b	37.5591	-77.4742
+Rochambeau Farm	b	37.6346	-77.7203
+Rock Castle	b	37.6353	-77.9877
+Rockfalls	b	37.5501	-77.5254
+Rocky Branch School	b	37.1897	-77.5735
+Rocky Mills	b	37.5658	-77.5537
+Rogers' Store	b	37.0956	-77.0039
+Rosemont	b	37.6051	-77.9799
+Roseville Plantation	b	37.8515	-77.2576
+Rural Plains	b	37.6581	-77.3467
+Ryland Hall	b	37.5795	-77.5369
+Saint Paul's Church	b	37.2288	-77.4057
+Schwartz Tavern	b	37.0818	-77.9958
+Scott House	b	37.5504	-77.4512
+Second Presbyterian Church	b	37.5405	-77.4394
+Second Presbyterian Church	b	37.2268	-77.4102
+Selwyn	b	37.583	-77.321
+Seven Pines National Cemetery	s	37.5206	-77.3017
+Seven Springs	b	37.7474	-77.2275
+Shady Grove School	b	37.762	-77.8764
+Sharon Indian School	b	37.7345	-77.1139
+Sharp's Oakland	b	37.8995	-77.5132
+Shockoe Hill Cemetery	s	37.552	-77.4321
+Sixth Mount Zion Baptist Church	b	37.5506	-77.4382
+Slash Church	b	37.7192	-77.4151
+Snow Hill	b	37.0891	-77.0493
+South Chappell Street Car Barn	b	37.2303	-77.4336
+South Garden	b	37.4591	-77.1025
+Southern Stove Works	b	37.5616	-77.4592
+Southern Stove Works, Manchester	b	37.5179	-77.4322
+Spring Green	b	37.6303	-77.1723
+Springdale	b	37.6899	-77.7897
+Springfield	b	37.8664	-77.6132
+Springfield School	b	37.5344	-77.4152
+St. Alban's Hall	b	37.5421	-77.4425
+St. Andrew's Church	b	37.543	-77.4529
+St. Christopher's School	b	37.5805	-77.5208
+St. John's Church	b	37.3996	-77.9702
+St. John's United Holy Church of America. Inc.	b	37.5406	-77.4058
+St. Luke Building	b	37.5512	-77.4371
+St. Luke's Episcopal Church	b	37.5944	-77.8005
+St. Paul's Church	b	37.5399	-77.435
+St. Paul's Episcopal Church	b	37.766	-77.3515
+St. Peter's Church	b	37.5407	-77.4352
+St. Sophia Home of the Little Sisters of the Poor	b	37.5474	-77.4585
+Steamer Company Number 5	b	37.5477	-77.4429
+Stearns Iron-Front Building	b	37.5374	-77.4353
+Stewart, Hinton House	b	37.2313	-77.4113
+Stewart-Lee House	b	37.5399	-77.4369
+Stonewall Jackson School	b	37.5478	-77.4604
+Stony Creek Plantation	b	37.0928	-77.6587
+Strawberry Hill	b	37.2287	-77.4081
+Sublett's Tavern	b	37.5906	-77.7559
+Sutherland House	b	37.2175	-77.4054
+Swift Creek Mill	b	37.2834	-77.4114
+Sycamore Tavern	b	37.8228	-77.6873
+Tabb Street Prebyterian Church	b	37.2306	-77.4054
+Tanglewood, 037-5010	b	37.6524	-77.846
+Taylor Farm	b	37.4723	-77.4698
+Taylor-Mayo House	b	37.5451	-77.445
+The Almshouse	b	37.5532	-77.4302
+The Grove	b	37.8089	-77.3657
+The Markel Building	b	37.5842	-77.4999
+The Tavern at Old Church	b	37.6457	-77.2197
+The Virginia	b	37.5404	-77.4395
+Third Street Bethel A.M.E. Church	b	37.5478	-77.4362
+Thomas Jefferson High School	b	37.5724	-77.4859
+Thomas Wallace House	b	37.224	-77.4058
+Totomoi	b	37.6725	-77.3687
+Tower Building	b	37.5658	-77.4756
+Tree Hill	b	37.4983	-77.4151
+Trinity Church	b	37.901	-77.6434
+Trinity Methodist Church	b	37.5346	-77.4229
+Tuckahoe Apartments	b	37.5684	-77.5236
+U.S. Post Office and Customhouse	b	37.5378	-77.4347
+Union Seminary	b	37.5791	-77.4484
+United Daughters of the Confederacy Memorial Building	b	37.5573	-77.4738
+Upper Shirley	b	37.3474	-77.2562
+Upper Weyanoke	b	37.3001	-77.0725
+Vawter Hall and Old President's House	b	37.2346	-77.4179
+Violet Bank	b	37.2418	-77.405
+Virginia Commission for the Blind	b	37.5517	-77.4799
+Virginia Department of Highways Building	b	37.5383	-77.4305
+Virginia House	b	37.5534	-77.5031
+Virginia Mutual Building	b	37.5383	-77.4367
+Virginia State Library	b	37.5393	-77.4319
+Virginia State Library, Oliver Hill Building	b	37.538	-77.4263
+Virginia Trunk & Bag Company	b	37.224	-77.4108
+Virginia War Memorial Carillon	b	37.5411	-77.4837
+Virginia Washington Monument	o	37.5393	-77.4342
+Wales	b	37.1916	-77.5091
+Walkerton	b	37.665	-77.4937
+Washington Street Methodist Church	b	37.2277	-77.4026
+Weisiger, Carroll House	b	37.5165	-77.4552
+Westbourne	b	37.5738	-77.5072
+Weston Manor	b	37.3089	-77.3041
+Westover Church	b	37.3332	-77.1591
+Wigwam	b	37.4844	-77.9934
+William Beers House	b	37.5387	-77.4297
+William Byrd Hotel	b	37.5603	-77.4666
+William H. Grant House	b	37.5418	-77.4307
+William McKenney House	b	37.2249	-77.4112
+William R. McKenney Library	b	37.2253	-77.4021
+Williamsville	b	37.6968	-77.3073
+Wilton	b	37.5627	-77.5204
+Winterham	b	37.3794	-77.976
+Woodburn	b	37.3563	-77.1102
+Woodlawn	b	37.6849	-77.7364
+Woodside	b	37.5747	-77.621
+Woodward House	b	37.5247	-77.4166
+Wyoming	b	37.7233	-77.2862
+Young Women's Christian Association	b	37.5408	-77.44

@@ -1,0 +1,11 @@
+Ajo Townsite Historic District	d	32.3728	-112.8647
+Bates Well Ranch	d	32.1689	-112.9508
+Bull Pasture	s	32.0147	-112.6951
+Curley School	b	32.3713	-112.866
+George C. Craig House	b	32.2977	-112.9431
+George W. Ferguson House	b	32.2977	-112.9431
+Gila Bend Overpass	t	32.9495	-112.6968
+Growler Mine Area	s	32.1695	-112.9672
+I'itoi Mo'o, Montezuma's Head and 'Oks Daha, Old Woman Sitting	s	32.1185	-112.7071
+John and Isabella Greenway House	b	32.3665	-112.8698
+Stout's Hotel	b	32.9471	-112.7159

@@ -1,0 +1,147 @@
+Boston Avenue Methodist Episcopal Church	B	36.1439	-95.9848
+Price Tower	B	36.7476	-95.9764
+100 Block North Greenwood Avenue	d	36.1601	-95.9862
+Bartlesville Downtown Historic District	d	36.7511	-95.976
+Blue Dome Historic District	d	36.157	-95.9856
+Brady Heights Historic District	d	36.1674	-95.9989
+Brady Historic District	d	36.161	-95.9924
+Buena Vista Park Historic District	d	36.135	-95.9903
+Carlton Place Historic District	d	36.1419	-95.9909
+Downtown Claremore Historic District	d	36.3119	-95.614
+Ed Galloway's Totem Pole Park	d	36.4374	-95.4485
+Garden Park Historic District	d	36.0776	-95.9614
+Gillette Historic District	d	36.1396	-95.9603
+Greenwood Historic District	d	36.1615	-95.9873
+KATY Railroad Historic District	d	36.1623	-95.9954
+Maple Ridge Historic Residential District	d	36.1349	-95.9811
+Moore Ranch	d	36.7705	-95.7468
+North Cheyenne Avenue Historic District	d	36.1579	-95.9955
+Oil Capital Historic District	d	36.1527	-95.9912
+Pensacola Dam	d	36.4728	-95.0321
+Ranch Acres Historic District	d	36.1099	-95.9436
+Riverside Historic Residential District	d	36.1284	-95.9848
+Riverview Historic District	d	36.1419	-95.9933
+Stonebraker Heights Historic District	d	36.1394	-95.9916
+Swan Lake Historic District	d	36.1384	-95.9707
+Tracy Park Historic District	d	36.1465	-95.978
+Tulsa Boys' Home Historic District	d	36.1508	-95.9727
+Tulsa Civic Center Historic District	d	36.1516	-95.9959
+White City Historic District	d	36.1534	-95.9175
+Whittier Square Historic District	d	36.161	-95.9822
+Woodward Park and Gardens Historic District	d	36.1315	-95.9732
+Yorktown Historic District	d	36.1384	-95.9629
+Ambassador Hotel	b	36.1429	-95.9876
+Atlas Life Building	b	36.1542	-95.9892
+Attucks School	b	36.6325	-95.1513
+B. W. McLean House and Office	b	36.0239	-95.9682
+Belmont Apartments	b	36.1431	-95.9926
+Blue Cross Blue Shield of Oklahoma Building	b	36.1442	-95.9881
+Boulder-on-the-Park	b	36.1339	-95.9891
+Bridgeport Hill Service Station	b	36.055	-95.7914
+Broken Arrow Elementary, Junior High School	b	36.055	-95.7914
+C.A. Comer House	b	36.8056	-95.9331
+Cabin Creek Battlefield	s	36.4853	-95.1216
+Cain's Dancing Academy	b	36.1609	-95.9934
+Carl K. Dresser House	b	36.1366	-95.9917
+Carselowey House	b	36.6483	-95.1582
+Casa Loma Hotel	b	36.1494	-95.9524
+Cemetery Patent 110	s	36.7625	-95.6651
+Charles and Bertha Blevins House	b	36.182	-95.9779
+Cheairs Furniture Company Building	b	36.1532	-95.9819
+Chelsea Motel	b	36.5375	-95.4262
+Circle Theater	b	36.1594	-95.9583
+City Veterinary Hospital	b	36.1118	-95.9759
+Claremore Auto Dealership	b	36.3129	-95.6175
+Clinton-Hardy House	b	36.1429	-95.9962
+Convention Hall	b	36.1581	-95.9954
+Cosden Building	b	36.1528	-95.9891
+Craig County Courthouse	b	36.6374	-95.1581
+Creek Council Tree Site	s	36.1372	-95.9903
+Dawson School	b	36.1839	-95.909
+Dewey Hotel	b	36.7993	-95.9378
+Diamond Point Dependent District No. 44 School	b	36.6632	-95.7202
+Downtown Tulsa YMCA	b	36.1497	-95.993
+Eastern University Preparatory School	b	36.3201	-95.6354
+Elizabeth Manor	b	36.1354	-95.9893
+Farmers and Merchants Bank	b	36.1781	-95.346
+First Methodist-Episcopal Church, South	b	36.6382	-95.1582
+First United Methodist Church	b	36.7582	-95.9775
+Foster B. Parriott House	b	36.1203	-95.96
+Fox Hotel	b	36.3687	-95.9999
+Foyil Filling Station	b	36.4343	-95.5197
+Frank and Jane Phillips House	b	36.7421	-95.9756
+Gillette-Tyrell Building	b	36.1514	-95.9911
+Hanes Home	b	36.3345	-95.6518
+Harwelden	b	36.1319	-95.9879
+Haskell State School of Agriculture	b	36.0536	-95.7805
+Hogue House	b	36.5312	-95.4345
+Holland Hall Upper School	b	36.0422	-95.9162
+Hooper Brothers Coffee Company Building	b	36.1592	-95.9822
+Hotel Vinita	b	36.6367	-95.1559
+House at 1554 SW Rogers	b	36.74	-95.9904
+I.W.W. Beck Building	b	36.4473	-95.709
+James Alexander Veasey House	b	36.137	-95.9899
+James H. McBirney House	b	36.1417	-95.998
+LaQuinta	b	36.7177	-95.9587
+Lewis Ross/Cherokee Orphan Asylum Springhouse	b	36.2916	-95.1499
+Little Cabin Creek Bridge	t	36.9569	-95.6423
+Maurice Meyer Barracks	b	36.3192	-95.6354
+Mayo Building	b	36.1526	-95.9908
+Mayo Hotel	b	36.151	-95.9923
+Mayo Motor Inn	b	36.1511	-95.9932
+McDougal Filling Station	b	36.6273	-95.0897
+McFarlin Building	b	36.1518	-95.9899
+McGregor House	b	36.1423	-95.9742
+Mendenhall's Bath House	b	36.3109	-95.6007
+Mincks-Adams Hotel	b	36.1531	-95.9877
+Moore Manor	b	36.1369	-95.9909
+Morrow Home Place	b	36.3382	-95.8269
+Mount Zion Baptist Church	b	36.1645	-95.9903
+Nellie Johnstone No. 1	t	36.7565	-95.9722
+Nowata County Courthouse	b	36.7027	-95.6379
+Oklahoma Natural Gas Company Building	b	36.1501	-95.9887
+Old Washington County Courthouse	b	36.7505	-95.9716
+Oologah Bank	b	36.4469	-95.7101
+Oologah Pump	s	36.4469	-95.71
+Opossum Creek Bridge	t	36.9569	-95.6423
+Petroleum Building	b	36.1512	-95.9916
+Philcade Building	b	36.1509	-95.9909
+Phillips 66 Station #473	b	36.1597	-95.9596
+Philtower	b	36.1522	-95.9887
+Pierce Block	b	36.1551	-95.9873
+Pioneer Plaza	b	36.1669	-95.9907
+Pryor Creek Bridge	t	36.5384	-95.4153
+Public Service of Oklahoma Building	b	36.1502	-95.9897
+Randall Tire Company	b	36.6419	-95.1523
+Rectory Holy Family Cathedral and School	b	36.1476	-95.99
+Riverside Studio	b	36.1123	-95.9968
+Robert Lawton Jones House	b	36.0947	-95.9634
+Robert M. McFarlin House	b	36.1391	-95.9908
+Saline District Courthouse	b	36.2079	-95.0104
+Sinclair Service Station	b	36.1482	-95.9378
+Sixth Street Commercial/Residential Historic District	b	36.1542	-95.9758
+Sophian Plaza	b	36.1423	-95.9955
+Southwestern Bell Main Dial Building	b	36.153	-95.9876
+Spraker Service Station	b	36.6352	-95.1564
+St. John Vianney Training School for Girls	b	36.018	-95.9372
+Territorial Commercial District	b	36.1868	-95.3449
+The Belvidere	b	36.3111	-95.6104
+The Church Studio	b	36.1565	-95.9697
+Tribune Building	b	36.1575	-95.992
+Tulsa Fire Alarm Building	b	36.15	-95.979
+Tulsa Monument Company	b	36.1479	-95.9658
+Tulsa Municipal Building	b	36.1529	-95.9886
+Union Mission Site	s	36.1262	-95.2861
+United States Post Office Nowata	b	36.7007	-95.6395
+United States Post Office and Courthouse	b	36.1534	-95.9928
+Verdigris Club Lodge	b	36.212	-95.6291
+Vernon A.M.E. Church	b	36.1616	-95.9863
+Vickery Phillips 66 Station	b	36.1518	-95.9848
+Waite Phillips Mansion	b	36.1232	-95.9701
+Washington County Memorial Hospital	b	36.751	-95.9724
+Westhope	b	36.1098	-95.9542
+Will Rogers Birthplace	b	36.4695	-95.6575
+Will Rogers High School	b	36.1536	-95.9332
+Will Rogers Hotel	b	36.3127	-95.6156
+Will Rogers Memorial Library	b	36.3115	-95.6113
+William G. Skelly House	b	36.1332	-95.9802

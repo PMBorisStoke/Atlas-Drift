@@ -1,0 +1,41 @@
+Atmore Commercial Historic District	d	31.0245	-87.4937
+Brewton Historic Commercial District	d	31.1042	-87.0712
+Dellet Plantation	d	31.5659	-87.5456
+Grove Hill Courthouse Square Historic District	d	31.7094	-87.7769
+Jackson Historic District	d	31.5132	-87.8953
+Monroeville Downtown Historic District	d	31.5282	-87.3257
+Oak Hill Historic District	d	31.923	-87.0805
+Thomasville Historic District	d	31.9166	-87.7363
+Vanity Fair Park	d	31.5148	-87.3432
+Whatley Historic District	d	31.6508	-87.706
+Wilcox County Courthouse Historic District	d	31.9914	-87.2893
+Airmount Grave Shelter	t	31.969	-87.6692
+Alston-Cobb House	b	31.7093	-87.7928
+Bush House	b	31.7159	-87.7754
+Clarke Mills	b	31.5093	-87.8971
+Cobb House	b	31.708	-87.8018
+Commercial Hotel, Hart Hotel	b	31.0019	-87.2592
+Dickinson House	b	31.71	-87.7726
+Doit W. McClellan Lustron House	b	31.5166	-87.8959
+Dry Forks Plantation	b	31.9004	-87.36
+Fort Sinquefield	s	31.6613	-87.7061
+Gainestown Methodist Church and Cemetery	b	31.4422	-87.6945
+Gainestown Schoolhouse	b	31.4529	-87.6925
+Isaac Nettles Gravestones	o	31.3466	-87.8679
+J.P. McKee Lustron House	b	31.5169	-87.8952
+Jesse Pickens Pugh Farmstead	b	31.7074	-87.8319
+John A. Coate House	b	31.7048	-87.7747
+Latham United Methodist Church	b	31.0984	-87.8308
+Lee Family Home	b	31.5233	-87.3317
+Liberty Hall	b	31.9729	-87.3363
+Montgomery Hill Baptist Church	b	31.163	-87.7866
+Nelson House	b	31.0861	-87.8316
+New Hope Baptist Church	b	31.7284	-87.2607
+Old Monroe County Courthouse	b	31.5279	-87.3333
+Robbins Hotel	b	31.7359	-87.2095
+Stephen Beech Cleveland House	b	31.6101	-87.6878
+Stockton Methodist Church	b	31.0159	-87.853
+Tait, Ervin House	b	31.9729	-87.3769
+Wilcox Female Institute	b	31.9946	-87.2947
+Wilson-Finlay House	b	31.4536	-87.6913
+Woodlands	b	31.5842	-87.5733

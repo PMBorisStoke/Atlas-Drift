@@ -1,0 +1,17 @@
+Opana Radar Site	S	21.686	-158.0095
+Puu o Mahuka Heiau	T	21.6416	-158.0587
+Wheeler Field	D	21.4827	-158.0407
+Ewa Plain Battlefield	d	21.3266	-158.0438
+Schofield Barracks Historic District	d	21.4955	-158.0556
+Barbers Point Light	t	21.2998	-158.097
+James D. Dole Homestead	b	21.5105	-158.0071
+Kawailoa Ryusenji Temple	b	21.6072	-158.0811
+Kukaniloko Birth Site	s	21.5062	-158.0365
+Kukaniloko Birth Site	s	21.5046	-158.0367
+Marigold Building	b	21.3869	-158.0076
+Oahu Railway and Land Company Right-of-Way	t	21.3507	-158.0251
+Schofield Barracks Stockade	b	21.4836	-158.0526
+Waialua Agricultural Company Engine No. 6	t	21.4253	-158.1367
+Waialua Fire Station	b	21.5844	-158.1091
+Waialua School	b	21.5829	-158.1109
+Wakamiya Inari Shrine	b	21.3883	-158.0132

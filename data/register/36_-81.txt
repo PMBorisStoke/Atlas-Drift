@@ -1,0 +1,234 @@
+Bethabara Historic District	D	36.1553	-80.2986
+Bethania Historic District	D	36.1814	-80.3369
+Reynolds Homestead	B	36.6436	-80.1488
+Salem Tavern	B	36.0855	-80.2418
+Single Brothers' House	B	36.0872	-80.2421
+Single Sisters' House	B	36.0887	-80.2419
+Andrew and Sarah Fulton Farm	d	36.861	-80.9034
+Ardmore Historic District	d	36.0848	-80.2755
+Barnard Farm	d	36.6332	-80.4523
+Bethania Historic District	d	36.1867	-80.3381
+Centerville Historic District	d	36.0759	-80.2367
+Clayton Family Farm	d	36.2016	-80.2714
+Country Club Estates Historic District	d	36.5254	-80.609
+Danbury Historic District	d	36.4088	-80.2059
+Downtown North Historic District	d	36.1023	-80.2452
+Downtown Winston-Salem Historic District	d	36.0988	-80.2492
+Evergreen Farm	d	36.04	-80.3521
+Fairy Stone State Park Historic District	d	36.7883	-80.091
+Farmington Historic District	d	36.0139	-80.533
+Ferrum College Historic District	d	36.9263	-80.0207
+Floyd Historic District	d	36.9127	-80.3193
+Foster Falls Historic District	d	36.8849	-80.8557
+Galax Commercial Historic District	d	36.6626	-80.9247
+Galax Commericial Historic District	d	36.6618	-80.9244
+Gwyn Avenue, Bridge Street Historic District	d	36.2509	-80.8502
+Hanging Rock State Park Bathhouse	d	36.3911	-80.2693
+Hillsville Historic District	d	36.7655	-80.7366
+Holloway Street Historic District	d	36.0132	-80.0018
+Holly Avenue Historic District	d	36.095	-80.2533
+John Henry Kapp Farm	d	36.1836	-80.3586
+King Historic District	d	36.2813	-80.3601
+Lebanon Hill Historic District	d	36.5118	-80.6095
+Mount Airy Historic District	d	36.5015	-80.6068
+Mount Airy Historic District	d	36.5009	-80.6101
+North Carolina Granite Corporation Quarry Complex	d	36.5093	-80.587
+North Cherry Street Historic District	d	36.112	-80.2553
+North Cherry Street Historic District	d	36.1137	-80.2542
+North Cherry Street Historic District	d	36.121	-80.0738
+Oak Crest Historic District	d	36.1397	-80.2877
+Pilot Mountain Downtown Historic District	d	36.3853	-80.4676
+Reynolda Historic District	d	36.1278	-80.2814
+Reynoldstown Historic District	d	36.1075	-80.2228
+Rockford Historic District	d	36.2701	-80.6516
+Samuel B. Stauber Farm	d	36.1997	-80.3488
+Snake Creek Farm Historic District	d	36.7147	-80.6476
+South Main Street Historic District	d	36.1169	-80.077
+Stuart Downtown Historic District	d	36.6372	-80.2682
+Stuart Uptown Historic District	d	36.6416	-80.2699
+Sunnyside, Central Terrace Historic District	d	36.0706	-80.2339
+Taylor Park Historic District	d	36.5161	-80.6096
+Washington Park Historc District	d	36.0746	-80.2424
+Waughtown, Belview Historic District	d	36.0683	-80.2088
+West End Historic District	d	36.0987	-80.2587
+West Fork Furnace	d	36.8341	-80.3747
+West Salem Historic District	d	36.0882	-80.251
+Woodlawn School	d	36.7268	-80.8177
+A. Robinson Building	b	36.103	-80.241
+A.G. Pless Jr. House	b	36.6832	-80.9013
+Abbott's Creek Primitive Baptist Church Cemetery	s	36.0056	-80.0833
+Agnew Hunter Bahnson House	b	36.0985	-80.253
+Alexander S. and Mary R. Hanes House	b	36.1055	-80.2673
+Arista Cotton Mill Complex	b	36.0902	-80.246
+Atkins High School (former)	b	36.1117	-80.2215
+Aurora	b	36.6011	-80.0529
+Bank of Pilot Mountain, (Former)	b	36.3849	-80.4668
+Ben and Barbara Graves House	b	36.5182	-80.6099
+Bernard Franklin House	b	36.4568	-80.8201
+Bethabara Moravian Church	b	36.1535	-80.3001
+Bluemont Presbyterian Church and Cemetery	b	36.658	-80.5735
+Brickenstein, Leinbach House	b	36.0903	-80.2442
+Buffalo Mountain Presbyterian Church and Cemetery	b	36.7776	-80.5172
+Bunyan S. and Edith W. Womble House	b	36.0993	-80.2771
+C. C. Cundiff House	b	36.2838	-80.5866
+Carroll County Courthouse	b	36.7663	-80.7365
+Carter Hydraulic Rams	t	36.7677	-80.7319
+Cedar Point	b	36.2436	-80.8573
+Chatham Manufacturing Company, Western Electric Company	b	36.104	-80.2543
+Christ Episcopal Church	b	36.2997	-80.1393
+Christian Thomas Shultz House	b	36.142	-80.344
+Cicero Francis Lowe House	b	36.0736	-80.2424
+Claymont Hill	b	36.2115	-80.9378
+Coan-Gray House	b	36.1185	-80.2816
+Cockram Mill	b	36.7376	-80.3802
+Col. Isaac Beeson House	b	36.0749	-80.022
+Col. Jacob Lott Ludlow House	b	36.0982	-80.2571
+Conrad, Starbuck House	b	36.0934	-80.2469
+Craver Apartment Building	b	36.103	-80.2422
+Daltonia	b	36.0012	-80.7498
+Davis Brothers Store	b	36.2169	-80.5074
+Dinwiddie Presbyterian Church and Cemetery	b	36.863	-80.7168
+Dr. Beverly Jones House	b	36.1936	-80.3364
+Dr. Virgil Cox House	b	36.6621	-80.9301
+Durrett, Jarratt House	b	36.1189	-80.4995
+Edgar Harvey Hennis House	b	36.5121	-80.6078
+Elizabeth and Bowman Gray Jr. House	b	36.1064	-80.3775
+Elkin Creek Mill	b	36.278	-80.8744
+Endsley-Morgan House	b	36.1233	-80.0139
+First Baptist Church	b	36.1203	-80.0723
+Floyd Presbyterian Church	b	36.9112	-80.318
+Flynt House	b	36.2165	-80.2868
+Former Elkin Hospital	b	36.2444	-80.8492
+Forsyth County Courthouse	b	36.1003	-80.2442
+Fort Chiswell Mansion	b	36.9457	-80.9378
+Fries Boarding Houses	b	36.7171	-80.9785
+George Black House and Brickyard	b	36.1134	-80.2096
+George W. Wall House	b	36.0099	-80.1418
+Germanton Methodist Church and Cemetery	b	36.261	-80.2331
+Gilmer Building	b	36.0975	-80.2397
+Glenanna	b	36.9119	-80.3207
+Glenwood	b	36.1531	-80.4668
+Goblintown Mill	b	36.794	-80.1596
+Goler Memorial African Methodist Episcopal Zion Church	b	36.1024	-80.2415
+Goler Metropolitan AME Zion Church	b	36.0996	-80.2271
+Gordon C. Felts House	b	36.665	-80.9282
+Graham's Forge Mill	b	36.9423	-80.8859
+Grassdale Farm	b	36.6167	-80.0098
+Graylyn	b	36.1178	-80.2825
+H. D. Poindexter Houses	b	36.1009	-80.2528
+Hanes Hosiery Mill-Ivy Avenue Plant	b	36.112	-80.238
+Harmon-Reid Mill	b	36.1205	-80.0695
+Hauser Farm	b	36.2669	-80.4853
+Haystack Farm	b	36.4592	-80.749
+Hoots Milling Company Roller Mill	b	36.1037	-80.2589
+Hugh Chatham Memorial Hospital, (former)	b	36.2548	-80.8456
+Hylehurst	b	36.0924	-80.2464
+Indera Mills	b	36.0897	-80.247
+Isaac Harrison McKaughan House	b	36.1137	-80.0776
+J. J. Jones High School	b	36.531	-80.6035
+J. S. Hill House	b	36.0901	-80.2278
+J.E.B. Stuart Birthplace	s	36.5644	-80.5541
+Jack's Creek Covered Bridge	t	36.7643	-80.2733
+James B. and Diana M. Dyer HOuse	b	36.1153	-80.2735
+James Mitchell Rogers House	b	36.094	-80.247
+Jesse Benbow House II	b	36.1643	-80.0017
+Jessup's Mill	b	36.5257	-80.3713
+John D. Bassett High School	b	36.6167	-80.0136
+John Jacob Schaub House	b	36.1686	-80.3802
+John Wesley Snyder House	b	36.0252	-80.274
+Joseph Franklin Bland House	b	36.1058	-80.2702
+Kernersville Depot	b	36.1221	-80.0707
+Korner's Folly	b	36.1146	-80.0648
+Leak, Chaffin-Browder House	b	36.2759	-80.2204
+Little Valley School	b	36.689	-80.4781
+Lloyd Presbyterian Church	b	36.1037	-80.2422
+Maj. David Graham House	b	36.9158	-80.8715
+Marion House and Marion Brothers Store	b	36.2874	-80.5637
+Mars Hill Baptist Church	b	36.0996	-80.2292
+Matthew Moore House	b	36.4351	-80.292
+Mayberry Presbyterian Church	b	36.7126	-80.4377
+McGavock Family Cemetery	s	36.9476	-80.9248
+Memorial Industrial School	b	36.2282	-80.2294
+Mendenhall, Abigail, Ann, and Elihu, House	b	36.0369	-80.0174
+Middleton House	b	36.1175	-80.292
+Moratock Iron Furnace	t	36.4076	-80.1996
+Morse and Wade Building	b	36.2164	-80.5072
+Nissen Building	b	36.0976	-80.2477
+Nissen Building	b	36.0921	-80.2536
+O'Hanlon Building	b	36.0985	-80.2453
+Oak Grove School	b	36.1723	-80.3208
+Oakdale	b	36.9722	-80.1428
+Old German Baptist Brethern Church	b	36.011	-80.3419
+Old Grayson County Courthouse and Clerk's Office	b	36.6548	-80.9604
+Old Richmond Schoolhouse and Gymnasium	b	36.205	-80.3903
+Old Turner Place	b	36.8337	-80.4457
+P.H. Hanes Knitting Company	b	36.1019	-80.2439
+Paisley J. W., House	b	36.0901	-80.2269
+Patrick County Courthouse	b	36.6416	-80.27
+Pepper Building	b	36.0962	-80.2453
+Perciphull Campbell House	b	36.0422	-80.8425
+Philip and Johanna Hoehns (Hanes) House	b	36.0031	-80.3839
+Phlegar Farm	b	36.925	-80.3049
+Pilot Hosiery Mill	b	36.3834	-80.4643
+Pine Hall	b	36.3286	-80.0404
+Point Pleasant School	b	36.7279	-80.5567
+R. J. Reynolds Tobacco Company Buildings 82 and 83	b	36.1228	-80.2347
+R. W. George Mill	b	36.4927	-80.3922
+Renfro Mill	b	36.5014	-80.6098
+Reynolds Building	b	36.0987	-80.2382
+Reynolds, R.J., Tobacco Company Buildings 2-1 and 2-2	b	36.134	-80.2482
+Richard J. Reynolds High School and Richard J. Reynolds Memorial Auditorium	b	36.1026	-80.2637
+Richmond Hill Law School	b	36.2687	-80.6012
+Ridge Westfield Elementary School	b	36.5105	-80.5065
+Roberson Mill	b	36.862	-80.3201
+Robert M. Hanes House	b	36.0985	-80.2766
+Roberts, Justice House	b	36.1205	-80.0728
+Rock House	b	36.4132	-80.9625
+Rock House	b	36.4048	-80.3619
+Rosenwald-Felts School	b	36.669	-80.9108
+Rural Hall Depot	b	36.2436	-80.2973
+S. G. Atkins House	b	36.0924	-80.2289
+S.J. Nissen Building	b	36.098	-80.2403
+Salem Town Hall	b	36.0919	-80.2435
+Samuel Josiah Atkinson House	b	36.2972	-80.5615
+Sanders Farm	b	36.8789	-80.8672
+Second Yadkin County Jail	b	36.1359	-80.6564
+Shamrock Mills	b	36.0959	-80.2484
+Shell Service Station	b	36.0678	-80.214
+Shot Tower	t	36.8702	-80.8703
+Sidna Allen House	b	36.6947	-80.6948
+Slate Mountain Presbyterian Church and Cemetery	b	36.7784	-80.3918
+Sosnik-Morris-Early Commercial Block	b	36.0921	-80.2536
+South Trade Street Houses	b	36.0892	-80.2454
+Spencer, Penn School	b	36.6167	-80.0136
+Spruce Street YMCA	b	36.0973	-80.2485
+St. Paul’s Episcopal Church	b	36.0993	-80.2577
+St. Philip's Episcopal Church	b	36.2597	-80.236
+St. Philip's Moravian Church	b	36.0845	-80.2405
+Stokes County Courthouse	b	36.4096	-80.2059
+Stuart Motor Company	b	36.1198	-80.0726
+Surry County Courthouse	b	36.3961	-80.7233
+Thomas A. Crews House	b	36.175	-80.1513
+Thurmond and Lucy Chatham House	b	36.0976	-80.2772
+Trinity Episcopal Church	b	36.5032	-80.6064
+Union Station	b	36.0933	-80.2282
+W. F. Carter House	b	36.4968	-80.6045
+W. F. Smith and Sons Leaf House and Brown Brothers Company Building	b	36.0996	-80.2408
+W.C. Brown Apartment Building	b	36.1026	-80.2408
+Wachovia Building	b	36.0983	-80.2433
+Waller House	b	36.2048	-80.4169
+Walnut Cove Colored School	b	36.3034	-80.1439
+Washovia Bank and Trust Company Building	b	36.0973	-80.2439
+Welch-Nicholson House and Mill Site	b	36.0493	-80.7702
+White House	b	36.0842	-80.5282
+William Alfred Moore House	b	36.5019	-80.6057
+William Allen Blair House	b	36.0921	-80.2465
+William Carter House	b	36.5402	-80.668
+William Henry and Sarah Hauser Speas House	b	36.1608	-80.4252
+William T. Vogler Cottage	b	36.4026	-80.9679
+Willis Presbyterian Church and Cemetery	b	36.8562	-80.4842
+Win-Mock Farm Dairy	b	36.0129	-80.4225
+Winston Lake Golf Course	s	36.1214	-80.1987
+Winston-Salem City Hall	b	36.0951	-80.2431
+Winston-Salem Southbound Railway Freight Warehouse and Office	b	36.0919	-80.2441
+Zevely House	b	36.0971	-80.2571

@@ -1,0 +1,122 @@
+Borough House Plantation	B	33.9547	-80.5355
+Holy Cross Episcopal Church	B	33.9533	-80.5321
+Millford Plantation	B	33.7485	-80.5383
+Woodlands	B	33.2705	-80.9504
+Amelia Street Historic District	d	33.4948	-80.8599
+Cattle Creek Campground	d	33.3224	-80.752
+Culclasure-Geiger Farmstead	d	33.7492	-80.8839
+East Russell Street Area Historic District	d	33.4939	-80.8506
+Ellis Avenue Historic District	d	33.4985	-80.8628
+Goodwill Plantation	d	33.9594	-80.653
+Heriot, Moise House	d	33.9606	-80.3086
+Holly Hill Downtown Historic District	d	33.3216	-80.4117
+Indian Fields Methodist Campground	d	33.2229	-80.5459
+Manning Commercial Historic District	d	33.6961	-80.2099
+Mayesville Historic District	d	33.9879	-80.2109
+McCoy Farmstead	d	33.3186	-80.4425
+Orangeburg Downtown Historic District	d	33.4907	-80.8632
+Pineville Historic District	d	33.4263	-80.0274
+Pinopolis Historic District North	d	33.2317	-80.0344
+Pinopolis Historic District South	d	33.2317	-80.0344
+Poinsett State Park Historic District	d	33.8071	-80.5372
+Rip Raps Plantation	d	33.901	-80.1495
+Ruffin High and Elementary School	d	33.0121	-80.8061
+St. Paul Camp Ground	d	33.205	-80.4825
+Stateburg Historic District	d	33.9746	-80.51
+Summerville Historic District	d	33.0171	-80.1851
+Sumter Historic District	d	33.9211	-80.3421
+Treadwell Street Historic District	d	33.4964	-80.8582
+Veterans Hospital	d	33.9793	-80.9631
+Whitman Street Area Historic District	d	33.4917	-80.8576
+Alderman's 20 Stores in One	b	33.6874	-80.2105
+All Star Bowling Lane	b	33.4925	-80.8594
+Appleby's Methodist Church	b	33.1374	-80.6507
+Barber House	b	33.8943	-80.8768
+Calhoun County Courthouse	b	33.6632	-80.7793
+Calhoun County Library	b	33.667	-80.7744
+Carnegie Public Library	b	33.9208	-80.3462
+Carroll Place	b	33.1277	-80.6354
+Charles T. Mason House	b	33.931	-80.3588
+Cherokee Path, Sterling Land Grant	s	33.6367	-80.7076
+Clarendon County Health Center and Office Building	b	33.6943	-80.2088
+Claudius Scott Cottage	b	33.9172	-80.7018
+Col. J. A. Banks House	b	33.6626	-80.7781
+Col. Olin M. Dantzler House	b	33.6616	-80.7717
+Cypress Methodist Camp Ground	b	33.1037	-80.2737
+Dantzler Plantation	b	33.4175	-80.5045
+David Houser House	b	33.6771	-80.8354
+Davis House	b	33.6533	-80.2252
+Dining Hall	b	33.498	-80.8545
+Dixie Library Building	b	33.4926	-80.8682
+Donald Bruce House	b	33.4768	-80.8145
+Dukes Gymnasium	b	33.4974	-80.8503
+Elizabeth White House	b	33.9282	-80.3407
+Enterprise Cotton Mills Building	b	33.4868	-80.8534
+Eutaw Springs Battleground Park	s	33.4085	-80.299
+F. H. W. Briggman House	b	33.4903	-80.8656
+Farmers and Merchants Bank Building	b	33.8778	-80.694
+Gippy Plantation	b	33.1721	-80.0059
+Good Hope Baptist Church	b	33.9398	-80.7111
+Goodwill Parochial School	b	33.9122	-80.1492
+Grovewood	b	33.9069	-80.8024
+Haigler House	b	33.5638	-80.6809
+Henry Lee Scarborough House	b	33.9286	-80.3405
+Hodge Hall	b	33.4978	-80.8516
+Hopkins Graded School	b	33.9105	-80.8743
+Hopkins Presbyterian Church	b	33.9101	-80.8738
+Hotel Eutaw	b	33.4915	-80.8605
+J. A. Byrd Mercantile Store	b	33.8778	-80.6941
+J. Clinton Brogdon House	b	33.8096	-80.2643
+James Building	b	33.6081	-80.3505
+John J. Kaminer House	b	33.8455	-80.7609
+Kensington Plantation House	b	33.8704	-80.652
+Lawson's Pond Plantation	b	33.3704	-80.2226
+Lincoln High School	b	33.9186	-80.3476
+Loch Dhu	b	33.3913	-80.2134
+Lowman Hall, South Carolina State College	b	33.4955	-80.8538
+Maj. John Hammond Fordham House	b	33.4996	-80.8555
+Manning Library	b	33.6999	-80.2104
+Maude Callen Clinic	b	33.4397	-80.0608
+Midway Plantation	b	33.6754	-80.694
+Millwood	s	33.9889	-80.9638
+Mt. Pisgah Baptist Church	b	33.493	-80.8651
+Numertia Plantation	b	33.3838	-80.2805
+O'Donnell House	b	33.9197	-80.3392
+Oakland Plantation	b	33.6868	-80.6665
+Oakwood	b	33.8356	-80.6885
+Orangeburg City Cemetery	s	33.4908	-80.867
+Orangeburg County Fair Main Exhibit Building	b	33.4804	-80.8527
+Orangeburg County Jail	b	33.4882	-80.8598
+Pinewood Depot	b	33.7405	-80.4628
+Pleasant Grove School	b	33.7616	-80.155
+Providence Methodist Church	b	33.3946	-80.5401
+Puritan Farm	b	33.6635	-80.8154
+Richland Presbyterian Church	b	33.8441	-80.7006
+Saint Thomas' Protestant Episcopal Church	b	33.9036	-80.6769
+Salem Black River Presbyterian Church	b	33.9327	-80.1606
+Santee Canal	t	33.3792	-80.0791
+Scott’s Branch High School	b	33.6112	-80.3585
+Senn's Grist Mill, Blacksmith Shop, Orange Crush Bottling Plant	b	33.6092	-80.3513
+Siloam School	b	33.9379	-80.8256
+Singleton's Graveyard	s	33.8314	-80.5539
+Southern Railway Passenger Depot	b	33.2513	-80.8157
+St. George Rosenwald School	b	33.1871	-80.5828
+St. Julien Plantation	b	33.4111	-80.3514
+St. Mark's Church	b	33.7474	-80.5109
+St. Phillip School	b	33.8492	-80.6516
+Summerton High School	b	33.6068	-80.3429
+Sumter County Courthouse	b	33.9245	-80.3412
+Sumter Town Hall, Opera House	b	33.921	-80.3414
+Temple Sinai	b	33.9218	-80.3466
+Tingley Memorial Hall, Claflin College	b	33.4982	-80.8537
+Tom Williams House	b	33.0379	-80.8537
+Trinity Lutheran Church	b	33.5332	-80.5717
+Trinity Methodist Episcopal Church	b	33.4956	-80.8565
+Ulmer-Summers House	b	33.5624	-80.7151
+White House United Methodist Church	b	33.4596	-80.7184
+Wilkinson Hall	b	33.497	-80.8527
+William Baker House	b	33.8306	-80.9959
+William P. Stroman House	b	33.5036	-80.8592
+William Robertson House	b	33.2314	-80.0371
+Williams Chapel A.M.E. Church	b	33.4863	-80.8601
+Woodlands	b	33.9754	-80.9694

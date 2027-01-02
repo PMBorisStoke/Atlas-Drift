@@ -1,0 +1,42 @@
+Fort Walla Walla Historic District	d	46.0536	-118.3579
+McGregor Ranch	d	46.7147	-118.0746
+Waitsburg Historic District	d	46.2723	-118.1533
+Walla Walla Downtown Historic District	d	46.0676	-118.3369
+Bachtold Building-Interurban Depot	b	46.0649	-118.3446
+Bank of Starbuck	b	46.5196	-118.1275
+Bassett Hardware Co. Store	b	46.7504	-118.3159
+Canyon Grain Bin and Chutes	t	46.6293	-118.0523
+Dacres Hotel	b	46.0654	-118.3419
+Dixie High School	b	46.1418	-118.1496
+Electric Light Works Building	b	46.0676	-118.3471
+George Ludwigs House	b	46.0637	-118.333
+Green Park School	b	46.0742	-118.3232
+John F. Boyer House	b	46.0622	-118.3701
+Johnson Bridge	t	46.1226	-118.6501
+Kirkman House	b	46.0701	-118.3407
+Liberty Theater	b	46.0675	-118.3372
+Marcus Whitman Hotel	b	46.0694	-118.3412
+Max Baumeister Building	b	46.0663	-118.3401
+Memorial Building, Whitman College	b	46.0709	-118.3294
+Miles C. Moore House	b	46.0561	-118.3189
+Norman Francis Butler House	b	46.071	-118.3393
+Northern Pacific Railway Passenger Depot	b	46.0707	-118.3426
+Osterman House	b	46.0656	-118.3264
+Preston Hall	b	46.2662	-118.1544
+Saturno-Breen Truck Garden	b	46.051	-118.3795
+Seivers Brothers Ranchhouse and Barn	b	46.9123	-118.5085
+Small-Elliott House	b	46.0673	-118.3316
+Snake River Bridge	t	46.5911	-118.2255
+Spokane, Portland and Seattle Railway Company Bridge 291.4-O.W.R.&N. Crossing-Washtucna	t	46.7524	-118.3003
+Spokane, Portland and Seattle Railway Company-Box Canyon Viaduct	t	46.551	-118.5567
+Spokane, Portland and Seattle Railway Company-Cow Creek Viaduct	t	46.8422	-118.143
+Strap Iron Corral	t	46.8448	-118.1375
+US Post Office, Walla Walla Main	b	46.0682	-118.3399
+Waitsburg High School	b	46.2668	-118.1525
+Walla Walla Public Library	b	46.0673	-118.3299
+Walla Walla Valley Traction Company Car Barn	b	46.0678	-118.3577
+Washington School	b	46.0681	-118.3516
+Whitehouse, Crawford Planing Mill	b	46.0685	-118.3511
+Whitman Mission National Historic Site	s	46.0413	-118.4608
+William Perry Bruce House	b	46.2685	-118.1552
+YMCA Building-Walla Walla	b	46.068	-118.3356

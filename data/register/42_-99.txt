@@ -1,0 +1,33 @@
+Downtown Neligh Historic District	d	42.1286	-98.03
+Neligh Mill	d	42.1269	-98.0324
+Ponca Tribal Self-Help Community Building Historic District	d	42.7141	-98.0869
+Rouse Ranch	d	42.6961	-98.5935
+Antelope County Courthouse	b	42.13	-98.0293
+Brantly Sturdevant House	b	42.5294	-98.9783
+Elkhorn River Bridge	t	42.1599	-98.1261
+Gates College Gymnasium	b	42.1304	-98.0282
+Golden Hotel	b	42.458	-98.6473
+Gross State Aid Bridge	t	42.6545	-98.0433
+Holt County Courthouse	b	42.4594	-98.6472
+Holy Fellowship Episcopal Church	b	42.923	-98.3865
+Kester Planing Mill	b	42.1285	-98.0328
+Marty Mission School Gymnasium and St. Therese Hall	b	42.9935	-98.426
+Maybury, McPherson House	b	42.1288	-98.0241
+Neligh Carnegie Library	b	42.1304	-98.0302
+Neligh Mill	b	42.1264	-98.0308
+Neligh Mill Bridge	t	42.1257	-98.0312
+Neligh Mill Elevators	b	42.1264	-98.0305
+O'Neill Carnegie Library	b	42.4573	-98.6444
+Old Nebraska State Bank Building	b	42.4573	-98.6474
+Perkins Congregational Church	b	42.8648	-98.011
+SS Peter & Paul Catholic School	b	42.9149	-98.8525
+South Dakota Dept. of Transportation Bridge No. 05-028-200	t	42.8801	-98.1137
+South Dakota Dept. of Transportation Bridge No. 05-032-170	t	42.9235	-98.1064
+St. Patrick’s Catholic Church	b	42.4603	-98.6481
+St. Peter's Episcopal Church	b	42.1294	-98.0282
+The Commercial Hotel	b	42.5999	-98.0333
+US Post Office, O'Neill	b	42.4592	-98.648
+Verdigris Creek Bridge	t	42.3587	-98.1068
+W.J. Biglin House	b	42.4578	-98.6478
+William Metzgers New Emporium	b	42.9938	-98.1103
+Z.C.B.J. Opera House	b	42.5969	-98.0335

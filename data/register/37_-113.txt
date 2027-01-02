@@ -1,0 +1,67 @@
+Bryce Canyon Lodge and Deluxe Cabins	D	37.6261	-112.1679
+Bryce Canyon Lodge Historic District	d	37.6268	-112.168
+Bryce Canyon National Park Scenic Trails Historic District	d	37.6308	-112.1562
+Oak Creek Historic District	d	37.2112	-112.9874
+Panguitch Historic District	d	37.8257	-112.4362
+Pine Creek Residential Historic District	d	37.2163	-112.9764
+Zion Lodge Historic District	d	37.2508	-112.9553
+Zion Lodge, Birch Creek Historic District	d	37.2304	-112.9538
+Angels Landing Trail, West Rim Trail	t	37.2703	-112.9505
+Bowman-Chamberlain House	b	37.0463	-112.5276
+Bryce Canyon Airport	b	37.7011	-112.1548
+Bryce Inn	b	37.6356	-112.1649
+Cable Creek Bridge	t	37.2704	-112.9395
+Cable Mountain Draw Works	t	37.2657	-112.9337
+Canyon Overlook Trail	t	37.2136	-112.949
+Caretaker's Cabin	b	37.6151	-112.8374
+Crawford Irrigation Canal	t	37.2111	-112.9932
+East Entrance Checking Station	b	37.2337	-112.869
+East Entrance Residence	b	37.2337	-112.8788
+East Entrance Sign	o	37.2353	-112.8693
+East Rim Trail	t	37.2784	-112.93
+Emerald Pools Trail	t	37.2493	-112.9553
+Ensign-Smith House	b	37.8866	-112.7747
+Flanigan Ditch	t	37.2148	-112.9753
+Floor of the Valley Road	t	37.2666	-112.9494
+Gateway to the Narrows Trail	t	37.2966	-112.9457
+Grotto Camping Ground North Comfort Station	b	37.2593	-112.9433
+Grotto Camping Ground South Comfort Station	b	37.2587	-112.9417
+Grotto Trail	t	37.2504	-112.958
+Henderson, William Jasper, Jr., and Elizabeth, House	b	37.5744	-112.063
+Hidden Canyon Trail	t	37.2668	-112.9314
+Horse Barn	b	37.6262	-112.1822
+Jesse N. Smith House	b	37.84	-112.8284
+Kanab (Union Pacific) Lodge	b	37.0466	-112.5333
+Kanab Hotel and Cafe	b	37.0478	-112.529
+Kanab Library	b	37.0487	-112.5217
+Kanab Post Office	b	37.0485	-112.5284
+Loop C Comfort Station	b	37.6361	-112.1659
+Loop D Comfort Station	b	37.6348	-112.167
+Maynard Dixon and Edith Hamlin House and Studio	b	37.2536	-112.661
+Meeks, Green Farmstead	b	37.8426	-112.8364
+Mt. Carmel School and Church	b	37.2466	-112.6662
+Museum, Grotto Residence	b	37.2578	-112.9516
+National Park Service Housing, Old, Historic District	b	37.6307	-112.169
+Oak Creek Irrigation Canal	t	37.2024	-112.9918
+Old Administration Building	b	37.6315	-112.1651
+Panguitch Carnegie Library	b	37.823	-112.4344
+Panguith Social Hall	b	37.8225	-112.4335
+Parowan Meetinghouse	b	37.8412	-112.8288
+Parry Lodge	b	37.0483	-112.5268
+Pine Creek Irrigation Canal	t	37.2017	-112.9785
+Rainbow Point Comfort Station and Overlook Shelter	b	37.4753	-112.2399
+Rider, Pugh House	b	37.0468	-112.529
+Riggs Spring Fire Trail	t	37.4657	-112.2373
+South Campground Amphitheater	t	37.2034	-112.9826
+South Campground Comfort Station	b	37.204	-112.9734
+South Entrance Sign	o	37.2012	-112.9902
+Springdale Town Jail	b	37.1897	-112.9998
+Stewart, Woolley House	b	37.0501	-112.5311
+Under-the-Rim Trail	t	37.5753	-112.2063
+Utah Parks Company Service Station	b	37.6292	-112.1671
+Visitor Center	b	37.6192	-112.8375
+William Derby, Jr. Johnson House	b	37.0468	-112.529
+William T. and Mary Isabell R. Owens Jr. House	b	37.8239	-112.4342
+William and Julia Lyman House	b	37.8394	-112.8273
+Zion Nature Center, Zion Inn	b	37.2058	-112.9743
+Zion-Mount Carmel Highway	t	37.2242	-112.9269

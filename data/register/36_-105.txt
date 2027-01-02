@@ -1,0 +1,30 @@
+Raton Pass	S	36.9883	-104.4889
+Wagon Mound	S	36.0181	-104.7097
+Cimmaron Historic District	d	36.5052	-104.9208
+Original Townsite Historic District	d	36.9001	-104.4415
+Point of Rocks Historic District	d	36.4239	-104.1562
+Raton Downtown Historic District	d	36.9014	-104.4395
+Raton Downtown Historic District	d	36.9002	-104.4398
+Raton Pass Scenic Highway	d	36.9051	-104.4595
+Villa Philmonte Historic District	d	36.4592	-104.9494
+Casa del Gavilan	b	36.4367	-104.9763
+Catskill Charcoal Ovens	t	36.9352	-104.7771
+Cimarron Mercantile	b	36.504	-104.9209
+Colfax County Courthouse	b	36.9042	-104.441
+Colfax County Courthouse in Springer	b	36.4982	-104.5913
+Columbian School	b	36.9101	-104.4374
+Dawson Cemetery	s	36.6556	-104.7676
+Dorsey Mansion	b	36.4867	-104.1916
+El Raton Theater	b	36.9042	-104.4398
+El Vado de las Piedras and the Santa Fe Trail, Colfax County Trail Segments	s	36.3028	-104.4887
+Immanuel Lutheran Church	b	36.3601	-104.5919
+Kearny School	b	36.895	-104.4428
+Longfellow School	b	36.8982	-104.435
+Maxwell, Abreu and North (Martinez) Houses	b	36.3677	-104.9309
+Mills House	b	36.3573	-104.5922
+Ocate Creek Crossing and the Santa Fe Trail, Mora County Trail Segments	s	36.1513	-104.9015
+R. H. Cowan Livery Stable	b	36.3595	-104.5953
+Raton Armory	b	36.8926	-104.4431
+Raton Junior, Senior High School	b	36.8976	-104.4426
+Santa Clara Hotel	b	36.0083	-104.7067
+St. John's Methodist Episcopal Church	b	36.9145	-104.2055

@@ -1,0 +1,3 @@
+Point of Rocks Stage Station	s	41.675	-108.7923
+Red Rock	s	41.4296	-108.0021
+South Superior Union Hall	b	41.7625	-108.9683

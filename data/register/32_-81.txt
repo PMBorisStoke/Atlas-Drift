@@ -1,0 +1,138 @@
+Beaufort Arsenal	B	32.4361	-80.6639
+Brick Church	B	32.3885	-80.5775
+Brick House Ruin	T	32.6017	-80.3252
+Drayton Hall	B	32.8705	-80.0721
+Grave Creek Mound	T	32.8725	-80.0741
+Marshlands	B	32.4333	-80.6654
+Middleton Place	D	32.9078	-80.1378
+Robert Smalls House	B	32.4355	-80.6682
+St. James' Church, Goose Creek	B	32.9755	-80.0294
+Stono River Slave Rebellion Site	S	32.7874	-80.1454
+Ashley River Historic District	d	32.9218	-80.1306
+Bluffton Historic District	d	32.2332	-80.8636
+Daufuskie Island Historic District	d	32.1212	-80.8616
+Fort Pulaski National Monument	d	32.0297	-80.9008
+Fort Screven Historic District	d	32.0235	-80.8497
+Frogmore Plantation Complex	d	32.3591	-80.561
+Hickory Valley Historic District	d	32.9084	-80.6628
+Magnolia Plantation and Gardens	d	32.8793	-80.0828
+McLeod Farmstead	d	32.5286	-80.7654
+Orange Grove Plantation	d	32.3705	-80.6038
+Parris Island Drydock and Commanding Generals House	d	32.3503	-80.6714
+Pine Island Plantation Complex	d	32.4421	-80.5081
+Rockville Historic District	d	32.6008	-80.1944
+Towles Farmstead	d	32.7208	-80.1856
+Walterboro Historic District	d	32.9034	-80.6474
+Alexander Bache U.S. Coast Survey Line	t	32.5393	-80.2593
+Arnoldus Vander Horst House	b	32.6168	-80.0732
+Ashley River Road	t	32.9106	-80.1488
+Bailey's Store	b	32.5599	-80.2795
+Barnwell House	b	32.6984	-80.4059
+Barnwell-Gough House	b	32.4371	-80.6723
+Battery Wilkes	t	32.7939	-80.0653
+Beaufort National Cemetery	s	32.4323	-80.6804
+Bleak Hall Plantation Outbuildings	b	32.5531	-80.2345
+Brooklands Plantation	b	32.5706	-80.3555
+Callawassie Sugar Works	s	32.3354	-80.8582
+Campbell Chapel AME Church	b	32.2358	-80.8606
+Cassina Point	b	32.5915	-80.2506
+Cherry Hill School	b	32.2349	-80.6916
+Church of the Cross	b	32.2313	-80.8642
+Church of the Holy Trinity	b	32.4703	-80.965
+Coffin Point Plantation	b	32.4337	-80.4762
+Coffin Point Plantation Caretaker's House	b	32.4359	-80.4731
+Colleton County Courthouse	b	32.9035	-80.659
+Crawford's Plantation House	b	32.5377	-80.3043
+Dr. York Bailey House	b	32.398	-80.5741
+Dutton, Waller Raised Tybee Cottage	b	32.5166	-80.8529
+Eddings Point Community Praise House	b	32.4435	-80.5437
+Edisto Island Baptist Church	b	32.5728	-80.2842
+Edisto Island Presbyterian Church	b	32.5791	-80.2968
+Edmund and Mildred Abrahams Raised Tybee Cottage	b	32.0035	-80.8434
+Emanuel Alston House	b	32.4034	-80.5588
+F.W. Scheper Store	b	32.3749	-80.6925
+Fenwick Hall	b	32.7507	-80.0387
+Fort Fremont Battery	t	32.3056	-80.6431
+Fort Fremont Hospital	b	32.3083	-80.6436
+Fort Howell	t	32.2332	-80.6948
+Fort Mitchel	t	32.2431	-80.7443
+Fripp, Edgar, Mausoleum, St. Helena Island Parish Church	t	32.3751	-80.5759
+Frogmore	b	32.588	-80.3558
+Gillisonville Baptist Church	b	32.6074	-80.9976
+Grove Plantation	b	32.6622	-80.393
+Hebron Presbyterian Church	b	32.6339	-80.1491
+Hotel Albert Commercial Block	b	32.9053	-80.6628
+Hunting Island State Park Lighthouse	t	32.3758	-80.4377
+Hutchinson House	b	32.5705	-80.2572
+Isaac Fripp House Ruins	s	32.3439	-80.64
+Jasper County Courthouse	b	32.4843	-80.9855
+John A. Cuthbert House	b	32.4327	-80.6753
+John Mark Verdier House	b	32.4308	-80.6708
+John Seabrook Plantation Bridge	t	32.6273	-80.2101
+John's Island Presbyterian Church	b	32.6869	-80.082
+King Cemetery	s	32.7696	-80.3806
+Knights of Wise Men Lodge	b	32.3954	-80.566
+Lady's Island Bridge	t	32.4255	-80.6685
+Lawton-Seabrook Cemetery	s	32.5891	-80.2963
+Little Barnwell Island	t	32.5018	-80.7901
+Mary Jenkins Community Praise House	b	32.4301	-80.5603
+Means-Gage House	b	32.4328	-80.6758
+Middleton's Plantation	b	32.5571	-80.3298
+Morgan, Ille Cottage	b	32.005	-80.8458
+Moving Star Hall	b	32.6822	-80.0256
+Mulherin, Righton Raised Tybee Cottage	b	32.0028	-80.8446
+Oak Island	b	32.5944	-80.2511
+Old Brass	b	32.6853	-80.8068
+Old Colleton County Jail	b	32.9071	-80.6554
+Old Dorchester	s	32.9514	-80.1702
+Old House Plantation	b	32.5806	-80.2602
+Old House Plantation and Commissary	b	32.5806	-80.2602
+Old White Meeting House Ruins and Cemetery	s	32.9659	-80.1945
+Otranto Plantation	b	32.968	-80.0396
+Peter's Point Plantation	b	32.5384	-80.344
+Pon Pon Chapel	s	32.8085	-80.4923
+Port Royal School	b	32.3795	-80.6922
+Presbyterian Manse	b	32.568	-80.3093
+Prospect Hill	b	32.5797	-80.3834
+Ravenwood Plantation	s	32.8299	-80.576
+Rear Lighthouse of Hilton Head Range Light Station	t	32.1645	-80.7398
+Riverside Plantation Tabby Ruins	s	32.3159	-80.6437
+Robert Simmons House	b	32.3916	-80.6039
+Rose Hill Plantation House	b	32.2956	-80.8755
+Sams Plantation Complex Tabby Ruins	s	32.4324	-80.5834
+Savannah Beach Town Hall and Auditorium	b	32.0087	-80.8429
+Seacoast Packing Company	b	32.4233	-80.6929
+Seaside Plantation	b	32.3508	-80.5702
+Seaside Plantation House	b	32.5208	-80.2896
+Seaside School	b	32.5477	-80.2816
+Sheldon Church Ruins	s	32.6177	-80.7084
+Sinclair Service Station	b	32.4804	-80.9802
+St. Andrews Episcopal Church	b	32.8389	-80.0494
+St. Helena Parish Chapel of Ease Ruins	s	32.3754	-80.5765
+St. James the Greater Catholic Mission	b	32.7769	-80.6619
+St. Luke's Church	b	32.2735	-80.9499
+St. Luke's Parish Zion Chapel of Ease Cemetery	s	32.2017	-80.6998
+Stoney Creek Independent Presbyterian Chapel of Prince William Parish	b	32.6921	-80.9147
+Stoney, Baynard Plantation	s	32.1292	-80.8145
+Summit Plantation House	b	32.6937	-80.2859
+Sunnyside	b	32.566	-80.2972
+Sunnyside Plantation Foreman's House	b	32.5643	-80.2982
+Tabby Manse	b	32.4328	-80.6762
+The Anchorage	b	32.4323	-80.6741
+The Corner Packing Shed	b	32.3976	-80.576
+The Corner Store and Office	b	32.3969	-80.5784
+The Green	s	32.3964	-80.5767
+The Oaks	b	32.3893	-80.6198
+The Progressive Club	b	32.6766	-80.0419
+Tombee Plantation	b	32.309	-80.6241
+Trinity Episcopal Church	b	32.5696	-80.2833
+Union Church of Port Royal	b	32.377	-80.6932
+Unnamed Battery	t	32.8022	-80.0538
+Walterboro Historic District	b	32.9002	-80.6529
+Walterboro Library Society Building	b	32.9035	-80.6521
+Wescott Road	t	32.5636	-80.2811
+Wilkinson, Boineau House	b	32.7196	-80.3489
+William Barnwell House	b	32.4353	-80.6722
+William Seabrook House	b	32.6031	-80.2806
+Willtown Bluff	s	32.682	-80.4224
+Windsor Plantation	b	32.5996	-80.3447

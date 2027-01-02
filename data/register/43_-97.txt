@@ -1,0 +1,187 @@
+All Saints Historic District	d	43.5368	-96.7241
+Blue Mounds State Park WPA/Rustic Style Historic Resources	d	43.7207	-96.1903
+Burlington, Cedar Rapids, and Northern Railroad-Rock Rapids Station, Railroad Track and Bridge	d	43.4335	-96.1667
+Cathedral Historic District	d	43.5506	-96.7348
+Dell Rapids Residential Historic District	d	43.8253	-96.705
+Hayes Historic District	d	43.5349	-96.7292
+Mathias Schmid Farm	d	43.143	-96.7259
+McKennan Park Historic District	d	43.5325	-96.721
+McKennan Park Historic Increase	d	43.5329	-96.7236
+Old Courthouse and Warehouse District	d	43.5526	-96.7277
+Old Courthouse and Warehouse Historic District	d	43.552	-96.7277
+Sherman Historic District	d	43.5352	-96.7289
+Slip Up Creek Homestead	d	43.7115	-96.6531
+Split Rock Creek Park Historic District	d	43.7212	-96.5018
+Terrace Park and Japanese Gardens	d	43.5551	-96.7415
+Thompson Farmstead	d	43.7859	-96.7403
+Willow Grove Farm	d	43.6938	-96.7255
+All Saints School Main Building	b	43.5372	-96.7281
+Andrew Kuehn Warehouse	b	43.5514	-96.7273
+Andrew O. Huseboe House	b	43.5455	-96.7375
+Anthon W. Elster House	b	43.3663	-96.6887
+Augustana College Historic Buildings	b	43.5261	-96.7371
+Austin, Olson Farm	b	43.7628	-96.9122
+Bauman Hall	b	43.8496	-96.3988
+Berdahl-Rolvaag House	b	43.5206	-96.7395
+Berg and Estensen Store	b	43.7581	-96.4762
+Bridge No. 1482	t	43.6293	-96.2104
+Bridge No. L-2162	t	43.7794	-96.432
+Bridge No. L-2315	t	43.5559	-96.1528
+Bridge No. L-2316	t	43.5586	-96.1528
+Bridge No. L-4646	t	43.6153	-96.3598
+Bridge at Iverson Crossing	t	43.529	-96.6008
+Brooklyn School District #42	b	43.1095	-96.8451
+Brooks Brothers Home	b	43.536	-96.7296
+Building at 330 South 1st Avenue	b	43.5438	-96.725
+Building at 529 North Main	b	43.7178	-96.5035
+Byrnes House	b	43.3071	-96.592
+C.B. Kennedy Mansion	b	43.3082	-96.5896
+Canton Asylum for American Indians Cemetery	s	43.306	-96.5516
+Canton Carnegie Library	b	43.3016	-96.5905
+Canton Lutheran Church	b	43.3038	-96.5919
+Carnegie Free Public Library	b	43.8251	-96.7103
+Carnegie Public Library	b	43.8251	-96.7103
+Carpenter Hotel	b	43.5452	-96.7271
+Central Fire Station	b	43.547	-96.7311
+Charles A. Thomas House	b	43.5408	-96.729
+Charles B. Reynolds Round Barn	b	43.3028	-96.1561
+Cherry Rock Park Bridge	t	43.5377	-96.7051
+Chicago and Northwestern Railroad Depot	b	43.0805	-96.7701
+Daniel Lund House	b	43.5352	-96.7333
+Dell Rapids Amphitheater	t	43.8208	-96.7035
+Dell Rapids Bridge	t	43.82	-96.71
+Dell Rapids Warming House	b	43.8211	-96.7085
+Dell Rapids Water Tower	t	43.8297	-96.7093
+Dickens Round Barn	b	43.3471	-96.7401
+Dr. Andrew Anderson House	b	43.3037	-96.5857
+Dr. Cyrus L. and Edna J. Wendt House	b	43.3056	-96.5911
+Dr. Fredrich A. Randolph Block	b	43.5531	-96.7333
+Dr. Steven's House	b	43.533	-96.7578
+E. J. and Alice Daniels House	b	43.5094	-96.7491
+East Site Fire Station and Branch Library	b	43.5501	-96.7197
+Edward Coughran House	b	43.5344	-96.7256
+Egan Park	s	43.9995	-96.6387
+Eighth Street Bridge	t	43.5486	-96.7256
+Farley, Loetscher Company Building	b	43.5482	-96.7182
+Farley-Loetscher Company Building I	b	43.5487	-96.731
+Federal Building and U.S. Courthouse	b	43.5433	-96.7262
+First Congregational Church	b	43.5444	-96.7303
+First Methodist Church	b	43.4293	-96.1721
+First National Bank of Beaver Creek	b	43.6139	-96.3634
+First National Bank of Garretson	b	43.7182	-96.5033
+First Scandinavian Baptist Church	b	43.8709	-96.645
+Frank and Sarah Drake Claim House	b	43.908	-96.8885
+Frederick and Maryanna Manfred House	b	43.69	-96.1956
+Gale Buildings	b	43.3007	-96.5931
+Gerber Hospital and Garage	b	43.85	-96.3959
+Gina Smith Campbell Bathhouse	b	43.8199	-96.7021
+Glidden, Martin Hall	b	43.5327	-96.739
+Governor William J. Bulow House	b	43.0812	-96.7766
+Grand Lodge and Library of the Ancient Free and Accepted Masons	b	43.5427	-96.7287
+Grand Opera House	b	43.8235	-96.7108
+Grand Valley Schoolhouse, District No. 12	b	43.2576	-96.6379
+Grant J. Reynolds House	b	43.5362	-96.7468
+Hans J. Hilmoe Barn	b	43.7718	-96.7777
+Hansen, Hagedorn Barn	b	43.4492	-96.8162
+Harney Hospital	b	43.3531	-96.8918
+Harrison DeLong House	b	43.5408	-96.7285
+Holy Trinity Church, Episcopal	b	43.6557	-96.2115
+Hudson Boy Scout Cabin	b	43.132	-96.455
+Hyden House	b	43.0227	-96.6279
+Ihlen Mercantile Company	b	43.9084	-96.3685
+Illinois Central Passenger Depot	b	43.5494	-96.7237
+J. W. Gerber House	b	43.6557	-96.2115
+J. W. Reedy House	b	43.0838	-96.7728
+J.W. Taylor House	b	43.3028	-96.5913
+Jacob Nuffer Farmstead	b	43.5592	-96.3151
+James S. Thomson House	b	43.12	-96.9651
+Jasper School Building	b	43.8502	-96.3936
+Jasper Stone Company and Quarry	s	43.8463	-96.3928
+John August Larson Home	b	43.0813	-96.7823
+John Isakson House	b	43.3031	-96.5996
+John M. Poorbaugh Block	b	43.85	-96.397
+John Mundt Building	b	43.6221	-96.9459
+John Rowe House	b	43.8514	-96.4079
+John W. Tuthill Lumber Company	b	43.5502	-96.7237
+Jorden Hall	b	43.5321	-96.739
+Josephine Martin Glidden Memorial Chapel	b	43.5437	-96.6998
+Kenneth School	b	43.7543	-96.0744
+Klondike Bridge	t	43.3877	-96.522
+L & A Baking Company	b	43.5581	-96.7279
+L. D. Miller Funeral Home	b	43.5424	-96.7287
+LaSalle Apartments	b	43.5438	-96.7362
+Laura M Welch House	b	43.5349	-96.7502
+Little Village Farm Sale Barn	b	43.9066	-96.6886
+Luverne Carnegie Library	b	43.6553	-96.2096
+Lyon County Courthouse	b	43.43	-96.1676
+Magnus O. Bergstrom House	b	43.2952	-96.6027
+Maplewood Chapel	b	43.6542	-96.2315
+Margaret Burger Apartment House	b	43.5406	-96.7287
+Marion E. Bowen House	b	43.5473	-96.7381
+Melan Bridge	t	43.4302	-96.1555
+New Elmspring Colony	b	43.4697	-96.5939
+Norway Center Store	b	43.127	-96.6293
+Odd Fellows Home of Dell Rapids	b	43.8311	-96.7186
+Old Main, Augustana Academy	b	43.3037	-96.5783
+Old Minnehaha County Courthouse	b	43.5517	-96.7289
+Old Yankton Bridge	t	43.5015	-96.7511
+Ole E. Fauske House	b	43.6161	-96.5723
+Omaha Depot	b	43.6517	-96.209
+Orlan A. Hayward House	b	43.5409	-96.7454
+Orpheum Theatre	b	43.5508	-96.7272
+Palace Theater	b	43.6541	-96.2095
+Palisades Bridge	t	43.689	-96.5184
+Parmley, Pankow House	b	43.5407	-96.7285
+Peder and Helga Tuntland Farmstead	b	43.1639	-96.6637
+Penmarch Place	b	43.4986	-96.7126
+Pettigrew, R. F., and Tate, S. L., Building	b	43.5503	-96.7278
+Phillips Block	b	43.5508	-96.7288
+Pierce J. Kniss House	b	43.6557	-96.2115
+Pipestone County Courthouse	b	43.9972	-96.3183
+Pipestone Public Library	b	43.9983	-96.3173
+Plumbing Supply Company	b	43.5508	-96.7237
+Presentation Children's Home	b	43.5397	-96.7515
+Queen Bee Mill	s	43.5568	-96.7223
+R. B. Hinkly House	b	43.6562	-96.2096
+R. D. and Mary Springer House	b	43.5359	-96.7272
+Renner Ball Park	s	43.6469	-96.7274
+Renner Lutheran Sanctuary	b	43.6455	-96.7164
+Rock County Courthouse and Jail	b	43.6568	-96.2071
+Rock Island Depot	b	43.5459	-96.725
+Rudolph, Parke House	b	43.3047	-96.5887
+Security Bank Building	b	43.5472	-96.7287
+Shafer Round Barn	b	43.5419	-96.6498
+Shriver-Johnson Building	b	43.5448	-96.7265
+Siemer Silo and Barn	b	43.5779	-96.0125
+Sioux County Courthouse	b	43.0044	-96.0587
+Sioux Falls Light and Power Hydro Electric Plant	b	43.5571	-96.7211
+Sioux Falls National Bank Building	b	43.5474	-96.7266
+Skartvedt House	b	43.3036	-96.5905
+South Dakota Department of Transportation Bridge No. 14-090-042	t	43.023	-96.9826
+South Dakota Department of Transportation Bridge No. 50-122-155	t	43.6236	-96.886
+South Dakota Department of Transportation Bridge No. 50-193-086	t	43.72	-96.7485
+South Dakota Department of Transportation Bridge No. 63-160-056	t	43.4203	-96.959
+South Dakota Department of Transportation Bridge No. 63-210-282	t	43.0967	-96.9813
+South Dakota Dept of Trans. Bridge No. 42-200-125	t	43.3239	-96.5286
+South Dakota Dept. of Trans. Br. No. 51-124-136	t	43.9982	-96.6389
+South Dakota Dept. of Trans. Bridge No. 50-196-104	t	43.696	-96.7379
+South Dakota School for the Deaf	b	43.5476	-96.7031
+South Dakota State Penitentiary Historic Buildings	b	43.5677	-96.7252
+South Side Fire Station No. 3	b	43.5332	-96.7311
+Split Rock Bridge	t	43.8926	-96.367
+Split Rock Park Bridge	t	43.7222	-96.5008
+St. Peter's Lutheran Church	b	43.8262	-96.7107
+Stadum-Green House	b	43.5262	-96.7233
+State Theatre	b	43.5478	-96.7291
+Stock Yards State Bank and Tri-State Wholesale Grocery Co.	b	43.5487	-96.7202
+Stordahl Building	b	43.8494	-96.3979
+Summit Avenue Viaduct	t	43.541	-96.7359
+Tenus Isaac Gunderson House	b	43.1198	-96.9642
+Texaco Super Service Station	b	43.5436	-96.7249
+The Gloria House	b	43.5341	-96.7285
+Ulrickson Barn	b	43.1363	-96.6223
+Valley Springs Rest Stop Tipi	o	43.6104	-96.4604
+Washington High School	b	43.544	-96.729
+William G. Milne House	b	43.8285	-96.7088
+William Higinbotham House	b	43.1168	-96.9588
+Williams Piano Company House	b	43.5359	-96.7352

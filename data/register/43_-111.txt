@@ -1,0 +1,58 @@
+Murie Ranch Historic District	D	43.6525	-110.7281
+4 Lazy F Dude Ranch	d	43.6678	-110.7082
+AMK Ranch	d	43.9391	-110.6429
+Andy Chambers Ranch Historic District	d	43.6582	-110.6624
+Bar B C Dude Ranch	d	43.6956	-110.6955
+Craig Cabin	d	43.2405	-110.2702
+Cunningham Cabin	d	43.7792	-110.5589
+Darwin Ranch	d	43.4176	-110.1636
+Geraldine Homestead Lucas Fabian Place Historic District	d	43.7217	-110.7353
+Hardeman Barns	d	43.4969	-110.871
+Highlands Historic District	d	43.7088	-110.7298
+Hunter Hereford Ranch Historic District	d	43.6736	-110.6099
+Jenny Lake Ranger Station Historic District	d	43.7538	-110.7225
+Kimmel Kabins	d	43.744	-110.7278
+Menor's Ferry	d	43.6583	-110.7088
+Mormon Row Historic District	d	43.6601	-110.6523
+Old Administrative Area Historic District	d	43.6864	-110.7368
+Rosencrans Cabin Historic District	d	43.8334	-110.3468
+Snake River Ranch	d	43.5628	-110.8001
+White Grass Dude Ranch	d	43.6578	-110.7738
+White Grass Ranger Station Historic District	d	43.6556	-110.7809
+Wilson Commercial Historic District	d	43.4996	-110.8752
+Alpenhof Lodge	b	43.5879	-110.8272
+Bridge over Snake River-Structure DEY	t	43.3718	-110.7391
+Brooks Lake Lodge	b	43.7469	-110.0076
+Cascade Canyon Barn	b	43.768	-110.8234
+Chapel of the Transfiguration	b	43.6602	-110.7152
+Church of St. Hubert the Hunter and Library	b	43.2015	-110.4067
+Coe Cabin	b	43.4787	-110.7608
+Death Canyon Barn	b	43.6645	-110.8299
+Double Diamond Dude Ranch Dining Hall	b	43.702	-110.7356
+Ellen G. Walker Shop	b	43.4788	-110.7608
+Flat Creek Ranch	b	43.5279	-110.5436
+Gap Puche Cabin	b	43.6089	-110.4549
+George Washington Memorial Park	s	43.4819	-110.7624
+Grace and Robert Miller Ranch	b	43.4894	-110.7375
+Henry and Estella Weston House	b	43.4798	-110.7595
+Huff Memorial Library	b	43.4781	-110.7609
+Jackson Hole American Legion Post No. 43	b	43.4817	-110.7619
+Jackson Lake Ranger Station	b	43.8715	-110.5714
+Jenny Lake Boat Concession Facilities	b	43.7511	-110.726
+Jenny Lake CCC Camp NP-4	b	43.7494	-110.7253
+John Clymer Residence	b	43.5858	-110.8333
+Leigh Lake Ranger Patrol Cabin	b	43.8266	-110.7386
+Manges Cabin	b	43.6984	-110.7339
+Miller Cabin	b	43.4889	-110.7376
+Moose Entrance Kiosk	b	43.6582	-110.7199
+Moran Bay Patrol Cabin	b	43.6645	-110.8299
+Murie Residence	b	43.6499	-110.7277
+Ramshorn Dude Ranch Lodge	b	43.6698	-110.5968
+Snake River Land Company Residence and Office	b	43.8423	-110.5131
+St. John's Episcopal Church and Rectory	b	43.4817	-110.7646
+String Lake Comfort Station	b	43.7886	-110.7306
+The Brinkerhoff	b	43.8509	-110.5939
+Triangle X Barn	b	43.7648	-110.5677
+Upper Granite Canyon Patrol Cabin	b	43.6136	-110.8979
+Van Vleck House and Barn	b	43.4804	-110.7601
+Wort Hotel	b	43.48	-110.7634

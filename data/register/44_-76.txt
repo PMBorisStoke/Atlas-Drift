@@ -1,0 +1,87 @@
+St. Lawrence County Government Complex	d	44.5989	-75.169
+St. Lawrence University-Old Campus Historic District	d	44.5911	-75.1629
+Village Park Historic District	d	44.5983	-75.1661
+Village Park Historic District	d	44.5955	-75.1691
+Village of Antwerp Historic District	d	44.1996	-75.6081
+Waddington Historic District	d	44.8637	-75.2034
+53 Main Street, Village Park Historic District	b	44.5958	-75.1708
+A. Newton Farm	b	44.2637	-75.9787
+Acker and Evans Law Office	b	44.6973	-75.4921
+Arthur Walrath House	b	44.0033	-75.9815
+Brick Chapel Church and Cemetery	b	44.5601	-75.1157
+Brownville Hotel	b	44.0029	-75.9835
+Buck's Bridge United Methodist Church	b	44.7026	-75.1604
+Buttermilk Flat Schoolhouse No. 22	b	44.173	-75.9488
+Byron J. Strough House	b	44.1947	-75.969
+Carter Street Schoolhouse No. 21	b	44.1197	-75.9529
+Central Garage	b	44.1948	-75.9662
+Charles Ford House	b	44.1935	-75.971
+Chase Mills Inn	b	44.8488	-75.0809
+Church of Saint Lawrence	b	44.3365	-75.9211
+Clare Town Hall	b	44.435	-75.0554
+Congregational Church	b	44.5925	-75.3183
+Cornwall Brothers' Store	b	44.3381	-75.9195
+Crossover Island Light Station	t	44.499	-75.778
+Densmore Methodist Church of the Thousand Islands	b	44.322	-75.9537
+Dr. Abner Benton House	b	44.2888	-75.6262
+Edwards Town Hall	b	44.3249	-75.2516
+Elijah Horr House	b	44.1135	-75.9742
+Fine Town Hall	b	44.2476	-75.1389
+First Baptist Church of Ogdensburg Complex	b	44.6939	-75.4901
+First Congregational Church of Madrid	b	44.7526	-75.1309
+First Presbyterian Church Complex	b	44.3348	-75.4683
+First Presbyterian Church of Dailey Ridge	b	44.7466	-75.0631
+French Family Farm	b	44.6385	-75.0714
+Gen. Jacob Brown Mansion	b	44.0054	-75.9831
+George C. Boldt Yacht House	b	44.3465	-75.9267
+Halfway House	b	44.6579	-75.3313
+Harrison Grist Mill	b	44.6641	-75.1959
+Hepburn Library of Lisbon	b	44.7251	-75.3207
+Herring-Cole Hall, St. Lawrence University	b	44.5924	-75.1639
+Holland Library	b	44.3365	-75.9179
+Ingleside	b	44.3327	-75.9274
+Irwin Brothers Store	b	44.1128	-75.9759
+Jacob Ford House	b	44.5859	-75.6521
+John N. Rottiers Farm	b	44.1649	-75.9743
+Judge John Fine House	b	44.6961	-75.4911
+La Farge Land Office	b	44.1932	-75.967
+La Farge Retainer Houses	b	44.1912	-75.9674
+La Fargeville United Methodist Church	b	44.1909	-75.9685
+Land Office	b	44.5889	-75.6504
+LeRay Hotel	b	44.0879	-75.8073
+LeRay Mansion	b	44.0503	-75.7631
+Lisbon Railroad Depot	b	44.7274	-75.3188
+Lisbon Town Hall	b	44.7289	-75.3207
+Longue Vue Island	b	44.3038	-75.94
+Methodist Episcopal Church	b	44.262	-75.9761
+Methodist Episcopal Church of East DeKalb	b	44.483	-75.3012
+Morristown Schoolhouse	b	44.585	-75.6462
+New York State Armory	b	44.6906	-75.493
+Ogdensburg Armory	b	44.6993	-75.4895
+Ogdensburg Harbor Lighthouse	b	44.6979	-75.5035
+Oswegatchie Pumping Station	b	44.6915	-75.492
+Paschal Miller House	b	44.5879	-75.649
+Pickens Hall	b	44.6196	-75.4056
+Pierrepont Town Buildings	b	44.5417	-75.0106
+Remington Art Museum	b	44.6997	-75.4932
+Richardson Hall, St. Lawrence University	b	44.5921	-75.163
+Russell Town Hall	b	44.4295	-75.1503
+Samuel Stocking House	b	44.5883	-75.6478
+Snell-Gillett House	b	44.2168	-75.7895
+St. Paul's Church	b	44.0051	-75.9811
+St. Paul's Episcopal	b	44.1906	-75.9677
+Stone Mills Union Church	b	44.1146	-75.9739
+Stone Windmill	b	44.59	-75.6468
+Thousand Island Grange Hall	b	44.2611	-75.9719
+Tracy Farm	b	44.1526	-75.9985
+Trinity Episcopal Chapel	b	44.6622	-75.2005
+U.S. Customshouse	b	44.6973	-75.4975
+U.S. Post Office	b	44.6146	-75.4907
+US Post Office, Canton	b	44.5954	-75.1692
+US Post Office, Gouverneur	b	44.335	-75.4658
+United Methodist Church	b	44.5861	-75.6459
+United Presbyterian Church	b	44.7298	-75.3212
+Vogt House	b	44.0022	-75.9808
+William Archer House	b	44.0031	-75.9818
+Wright's Stone Store	b	44.5889	-75.6509
+Young Memorial Church	b	44.5337	-75.6629

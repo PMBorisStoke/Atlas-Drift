@@ -1,0 +1,33 @@
+Alvin Young Barn and Cabin Historic District	d	45.2152	-107.0063
+Commercial District	d	45.7307	-107.6078
+Fort C. F. Smith Historic District	d	45.3033	-107.9174
+Little Bighorn Battlefield National Monument	d	45.524	-107.3791
+Residential District	d	45.7325	-107.6087
+Baldwin House	b	45.3172	-107.3673
+Bighorn Ditch Headgate	t	45.3155	-107.9515
+Cammock's Hotel	b	45.3159	-107.3642
+Camp Four	b	45.4142	-107.8958
+Charles S. Eder House	b	45.7313	-107.6125
+Chivers Memorial Church	b	45.3142	-107.3618
+Dominic Stevens House	b	45.3137	-107.3683
+First Baptist Church	b	45.7341	-107.608
+Francis Kopriva House	b	45.7328	-107.6121
+George Pease's Second Store	b	45.3158	-107.3642
+Haverfield Hospital	b	45.731	-107.6148
+J. J. Ping House	b	45.7345	-107.608
+J. M. Trytten House	b	45.3139	-107.3687
+J. S. Tupper House	b	45.7306	-107.7392
+J. W. Drew Grain Elevator	t	45.3171	-107.3642
+James J. Sullivan House	b	45.731	-107.6096
+Jay Sharp's Store	b	45.3147	-107.3653
+John Boyum House	b	45.7347	-107.6103
+John Ryan's House	b	45.3142	-107.3646
+Lodge Grass City Jail	b	45.317	-107.3652
+Lodge Grass Merchandise Company Store	b	45.3154	-107.3655
+Reno Apartments	b	45.7357	-107.6201
+Simmonsen's House	b	45.3137	-107.3687
+St. Joseph Catholic Church	b	45.7359	-107.6078
+St. Xavier Mission Church and Rectory	b	45.4635	-107.7277
+Sullivan Rooming House	b	45.7347	-107.6101
+Thomas H. Burke House	b	45.7344	-107.6107
+William Ebeling House	b	45.7355	-107.6092

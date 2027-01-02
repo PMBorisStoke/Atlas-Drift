@@ -1,0 +1,53 @@
+Poverty Point National Monument	S	32.6355	-91.4043
+Downtown Delhi Historic District	d	32.4573	-91.4936
+Jackson Street Historic District	d	32.1664	-91.7137
+Lake Providence Historic District	d	32.8049	-91.17
+Lake Providence Residential Street Historic District	d	32.8071	-91.1767
+Shirley Field	d	32.4167	-91.1493
+Winnsboro Commercial Historic District	d	32.1638	-91.7195
+Arlington Plantation	b	32.8149	-91.1763
+Bastrop High School	b	32.7717	-91.9139
+Bear Lake Club, Ltd. Clubhouse	b	32.4674	-91.2674
+Bloom's Arcade	b	32.4093	-91.1916
+Buckmeadow Plantation House	b	32.8539	-91.2388
+Byerley House	b	32.8063	-91.1752
+Cedars Plantation	b	32.6157	-91.8128
+Christ Episcopal Church	b	32.777	-91.9174
+Crescent Plantation	b	32.3687	-91.1645
+Delhi Municipal Baseball Park	s	32.4554	-91.4968
+Excelsior	b	32.6245	-91.7737
+First National Bank	b	32.8047	-91.1709
+Fischer House	b	32.8095	-91.1861
+Grand Gulf Military State Park	s	32.0143	-91.0491
+Hermione	b	32.4097	-91.185
+Jackson House	b	32.1662	-91.7139
+Kell House	b	32.411	-91.1834
+Linwood Plantation Manager's House	b	32.0284	-91.1766
+Madison Parish Courthouse	b	32.408	-91.1876
+Mer Rouge High School	b	32.7721	-91.7958
+Miles, Hanna House	b	32.4587	-91.4933
+Montrose Plantation House	b	32.3236	-91.1397
+Morehouse Parish Courthouse	b	32.7777	-91.9138
+Nelson House	b	32.8018	-91.1754
+Nonnie Roark Rhymes Memorial Library	b	32.4753	-91.7572
+Oak Grove Community House	b	32.865	-91.3849
+Old Courthouse Square	b	32.8034	-91.1734
+Poplar Chapel AME Church	b	32.3987	-91.8339
+Rayville High School	b	32.4761	-91.757
+Rose Theatre	b	32.7781	-91.9142
+Routhwood Elementary School	b	32.0713	-91.2395
+Sacred Heart Roman Catholic Church	b	32.0334	-91.0533
+Scottland Plantation House	b	32.4025	-91.1957
+Snyder House	b	32.7795	-91.8958
+St. David's Episcopal Church	b	32.4744	-91.7583
+St. Louis Plantation	b	32.0785	-91.1782
+Tallulah Book Club Building	b	32.4057	-91.1872
+Tallulah Coca-Cola Bottling Plant	b	32.409	-91.1848
+Tallulah High School	b	32.4059	-91.1925
+Tallulah Men's Club Building	b	32.408	-91.1867
+Tallulah Post Office	b	32.409	-91.1853
+Trio Plantation House	b	32.5334	-91.7187
+Unita Blackwell House	b	32.9005	-91.0519
+Vickers House	b	32.3577	-91.8603
+Walnut Grove	b	32.757	-91.7866
+Winter Quarters	b	32.0186	-91.1598

@@ -1,0 +1,10 @@
+C. B. Power Bungalow	b	47.0471	-112.065
+Dearborn River High Bridge	t	47.2812	-112.3912
+F.M. Mack General Store	b	47.4923	-112.3925
+Gilman State Bank	b	47.5096	-112.3604
+Missouri River Bridge	t	47.019	-112.012
+Quinn's Garage	b	47.4925	-112.3922
+Silver King Ranch	b	47.0744	-112.5604
+Stearns Hall	b	47.2079	-112.2768
+Teton County Courthouse	b	47.8107	-112.1822
+Wolf Creek Hotel	b	47.0062	-112.07

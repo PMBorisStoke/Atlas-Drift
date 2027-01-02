@@ -1,0 +1,186 @@
+Boulder County Courthouse	B	40.0189	-105.2781
+Rocky Mountain National Park Administration Building	B	40.3662	-105.5609
+Arrowhead Lodge	d	40.7036	-105.6364
+Baldpate Inn	d	40.3085	-105.5352
+Beatrice Willard Alpine Tundra Research Plots	d	40.3953	-105.7116
+Bingham Homestead Rural Historic Landscape	d	40.6226	-105.1665
+Buckhorn Ranger Station Historic District	d	40.5816	-105.4682
+Cascade Cottages	d	40.4017	-105.6002
+Colorado State Forest Building Complex	d	40.5021	-105.9653
+Columbia Cemetery	d	40.0085	-105.2836
+Denver, Boulder and Western Railway Historic District	d	40.0211	-105.5053
+Downtown Boulder Historic District	d	40.019	-105.2784
+Downtown Longmont Historic District	d	40.1654	-105.1016
+Downtown Loveland Historic District	d	40.3948	-105.0756
+East Side Historic District	d	40.1685	-105.0992
+Elkhorn Lodge	d	40.3774	-105.5343
+Fall River Entrance Historic District	d	40.4072	-105.5936
+Fall River Pass Historic District	d	40.4413	-105.7503
+Gold Hill Historic District	d	40.0622	-105.4079
+Grand Lake Lodge	d	40.2578	-105.8264
+Hewes, Kirkwood Inn	d	40.2718	-105.5542
+Hollemon-Smith Homestead and Ranch	d	40.6543	-105.3759
+Holzwarth Historic District	d	40.3709	-105.8573
+Hoverhome and Hover Farmstead	d	40.1819	-105.1318
+Laurel School Historic District	d	40.5795	-105.0734
+Lyons Sandstone Buildings	d	40.2235	-105.2665
+MacGregor Ranch	d	40.3953	-105.537
+McGraw Ranch	d	40.4317	-105.5017
+Moraine Park Museum and Amphitheater	d	40.3588	-105.5845
+Mount St. Gertrude Academy	d	40.0037	-105.2815
+Norlin Quadrangle Historic District	d	40.0092	-105.2735
+Old Town Fort Collins	d	40.5899	-105.0751
+Peep O Day Park	d	40.4122	-105.1564
+Preston Farm	d	40.5219	-105.0212
+Provost Homestead, Herring Farm Rural Historic Landscape	d	40.6208	-105.1443
+Redfeather Ranger Station	d	40.7934	-105.5718
+Rocky Mountain National Park Utility Area Historic District	d	40.3647	-105.5615
+Salt Lake and Pacific Railroad Greeley Stout Branch	d	40.6245	-105.1521
+Shannon Farm	d	40.0108	-105.1314
+Soloman Batterson Ranch (Rural Historic Landscape)	d	40.739	-105.406
+Stanley Hotel District	d	40.3837	-105.5194
+West Side Historic District	d	40.1662	-105.1088
+William Allen White Cabins	d	40.3561	-105.5825
+A.S. Benson House	b	40.3967	-105.0827
+Agnes Vaille Shelter	b	40.2606	-105.6209
+Ammons Hall	b	40.5777	-105.0817
+Armstrong Hotel	b	40.5844	-105.0773
+Arnett-Fullen House	b	40.0163	-105.2867
+Avery House	b	40.5872	-105.0818
+Baker House	b	40.5816	-105.0738
+Bear Lake Comfort Station	b	40.3123	-105.6457
+Big Thompson River Bridge III	t	40.415	-105.1954
+Big Thompson River Bridge IV	t	40.4186	-105.1803
+Bimson Blacksmith Shop	b	40.3057	-105.076
+Botanical and Horticultural Laboratory	b	40.5778	-105.0782
+Boulder Creek Bridge	t	40.0145	-105.3207
+Boulder Valley Grange No. 131	b	40.0371	-105.1305
+Buckeye School	b	40.8265	-105.0933
+Bunce School	b	40.1732	-105.4688
+Carnegie Library	b	40.0198	-105.2815
+Chasteen's Grove	b	40.4255	-105.205
+Church of the Brethren	b	40.1893	-105.1692
+Clatworthy Place	b	40.3725	-105.5219
+Colorado and Southern Railway Depot	b	40.3961	-105.076
+Crags Lodge	b	40.37	-105.5241
+David Hull Holmes House	b	40.0005	-105.2783
+Dickens Opera House	b	40.1643	-105.1022
+Dunraven Cottage-Camp Dunraven	b	40.3635	-105.4929
+Dutchtown	s	40.4378	-105.8826
+E.A. Schlichter House	b	40.5705	-105.0765
+East Inlet Trail	t	40.2193	-105.7653
+East Longs Peak Trail, Longs Peak Trail, Keyhole Route, Shelf Trail	t	40.2666	-105.596
+Edgemont	b	40.3504	-105.5396
+Empson Cannery	b	40.1633	-105.0934
+Enos Mills Homestead Cabin	b	40.2817	-105.5405
+Ernest Waycott House	b	40.5868	-105.1042
+Fall River Pass Ranger Station	b	40.4409	-105.7542
+Fall River Pump House and Catchment Basin	b	40.4374	-105.7476
+Fall River Road	t	40.4299	-105.7119
+Fawn Hollow Store	b	40.4173	-105.1932
+Fern Lake Trail	t	40.3476	-105.6542
+First Baptist Church of Boulder	b	40.0203	-105.2798
+First Congregational Church of Lyons	b	40.2257	-105.2702
+First National Bank Building	b	40.7043	-105.0061
+First United Presbyterian Church	b	40.3952	-105.0716
+Flattop Mountain Trail	t	40.3144	-105.6597
+Fort Collins Armory	b	40.5872	-105.0731
+Fort Collins Municipal Railway Birnery Safety Streetcar No. 21	t	40.5868	-105.1095
+Fort Collins Post Office	b	40.5852	-105.0775
+Gem Lake Trail	t	40.4069	-105.5068
+Glacier Basin Campground Ranger Station	b	40.3299	-105.595
+Grand River Ditch	t	40.4269	-105.8582
+Graves Camp Rural Historic District	s	40.9823	-105.0082
+Great Western Sugar Company Effluent Flume and Bridge	t	40.5781	-105.0452
+Greenwood Lodge	b	40.216	-105.8895
+Gustav and Annie Swanson Farm	b	40.3674	-105.073
+Hannah Barker House	b	40.0127	-105.2846
+Harmony Mill	b	40.5884	-105.0708
+Henry K. and Mary E. Shaffer House	b	40.406	-105.0788
+Highland School	b	40.0133	-105.2841
+Hotel Boulderado	b	40.0191	-105.2791
+Jacob and Elizabeth Flowers House	b	40.6299	-105.1725
+Jamestown Mercantile Building	b	40.1159	-105.389
+Jamestown Town Hall	b	40.116	-105.388
+Jay H. Bouton House	b	40.5876	-105.0849
+Kauffman House	b	40.2507	-105.8184
+Kelley House	b	40.4077	-105.0775
+Kissock Block Building	b	40.5867	-105.0763
+Lake Agnes Cabin	b	40.4899	-105.9029
+Lake Haiyaha Trail	t	40.309	-105.6534
+Leiffer House	b	40.2761	-105.5457
+Lincoln School	b	40.0507	-105.05
+Little Buckaroo Ranch Barn	b	40.3287	-105.8592
+Little Church in the Pines	b	40.0534	-105.3763
+Longhurst Lodge	b	40.1966	-105.5296
+Longmont Carnegie Library	b	40.1657	-105.1007
+Longmont College	b	40.1686	-105.0723
+Longmont Fire Department	b	40.1657	-105.1034
+Longmont Power Plant	b	40.2336	-105.2945
+Lost Lake Trail	t	40.5029	-105.5665
+Loveland State Amory	b	40.3911	-105.0735
+Lulu City Site	s	40.443	-105.8485
+Lyons Railroad Depot	b	40.224	-105.2711
+Martha Weiser House	b	40.0552	-105.1688
+Maude Stanfield Harter Borland House	b	40.3977	-105.0716
+McHugh-Andrews House	b	40.5854	-105.0751
+McKenzie Well	s	40.0433	-105.2413
+Milner Pass Road Camp Mess Hall and House	b	40.4173	-105.8165
+Milner, Schwarz House	b	40.3877	-105.0817
+Modoc Mill	b	40.0806	-105.5114
+Montezuma Fuller House	b	40.5828	-105.0803
+Moraine Lodge	b	40.3585	-105.5835
+Mosman House	b	40.5856	-105.0731
+Mountainside Lodge	b	40.3347	-105.5895
+North Inlet Trail	t	40.2786	-105.7306
+North St. Vrain Creek Bridge	t	40.2227	-105.2718
+Northern Colorado Power Company Substation	b	40.0112	-105.2771
+Opera House Block/Central Block Building	b	40.5875	-105.0775
+Park Theatre	b	40.3764	-105.5233
+Patterson House	b	40.5881	-105.0901
+Peter Anderson House	b	40.584	-105.0803
+Pleasant Valley School	b	40.6474	-105.1859
+Plummer School	b	40.5963	-105.03
+R. G. Maxwell House	b	40.5957	-105.1406
+Rialto Theater	b	40.3952	-105.0738
+Salina School	b	40.0543	-105.3776
+Sandbeach Lake Trail	t	40.2195	-105.5661
+Sandstone Ranch	b	40.1534	-105.0365
+Shadow Mountain Lookout	b	40.2306	-105.8149
+Shadow Mountain Trail	t	40.2277	-105.8258
+Smith, Eslick Cottage Court	b	40.2496	-105.8231
+Snogo Snow Plow	t	40.364	-105.5599
+Spruce Hall	b	40.5772	-105.0783
+Squires-Tourtellot House	b	40.0187	-105.2825
+St. Stephen's Episcopal Church, 1881	b	40.1674	-105.1021
+Stanley Hotel	b	40.3835	-105.5177
+Swedish Evangelical Lutheran Church of Ryssby	b	40.1397	-105.2061
+T. H. Robertson House	b	40.5875	-105.0836
+T. M. Callahan House	b	40.1641	-105.1046
+The Scott Apartments and Garage	b	40.5752	-105.0766
+Thunder Lake Patrol Cabin	b	40.2222	-105.6449
+Thunder Lake Trail, Bluebird Lake Trail	t	40.2148	-105.6122
+Timber Creek Campground Comfort Station No. 245	b	40.3805	-105.8519
+Timber Creek Campground Comfort Station No. 246	b	40.3803	-105.8506
+Timber Creek Campground Comfort Station No. 247	b	40.3784	-105.852
+Timberline Cabin	b	40.4416	-105.7441
+Tonahutu Creek Trail	t	40.3106	-105.7665
+Tower of Compassion	b	40.1445	-105.1082
+Trail Ridge Road	t	40.3922	-105.7472
+Truscott Junior High School	b	40.3982	-105.0786
+Twin Sisters Lookout	b	40.2892	-105.518
+US Post Office, Boulder Main	b	40.0282	-105.2757
+United Church of Christ of Highlandlake	b	40.2487	-105.0143
+Vincent-Hatchette Cabin	b	40.3505	-105.5888
+Virginia Dale Stage Station	b	40.9736	-105.3654
+Wall Street Assay Office	b	40.0387	-105.6267
+Ward Congregational Church	b	40.0729	-105.5087
+Ward School	b	40.0717	-105.5083
+Wild Basin House	b	40.208	-105.5662
+Wild Basin Ranger Station and House	b	40.2089	-105.5659
+William H. McCreery House	b	40.3992	-105.0701
+Willow Park Patrol Cabin	b	40.4331	-105.7341
+Willow Park Stable	b	40.4335	-105.7336
+Wind Ridge	b	40.3948	-105.5106
+Woodward-Baird House	b	40.0175	-105.2717
+Ypsilon Lake Trail	t	40.4326	-105.6531

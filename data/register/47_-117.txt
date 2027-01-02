@@ -1,0 +1,59 @@
+Cataldo Mission	B	47.5494	-116.3576
+Coeur d'Alene Garden District Historic District	d	47.6776	-116.7749
+Fort Sherman Buildings	d	47.6779	-116.7971
+Harrison Commercial Historic District	d	47.4541	-116.786
+Lake Pend Oreille Lime and Cement Industry Historic District	d	47.9715	-116.4588
+Magee Ranger Station	d	47.8428	-116.2451
+Sherman Park Addition	d	47.6754	-116.7931
+Spirit Lake Historic District	d	47.9657	-116.8697
+Bayview School II	b	47.9837	-116.5638
+Bellgrove School II	b	47.5313	-116.916
+Benewah County Courthouse	b	47.3151	-116.5669
+Boyd and Alta Hamilton House	b	47.6783	-116.7866
+Cave Lake School	b	47.4222	-116.6099
+Cedar Mountain School	b	47.9259	-116.6361
+Chatcolet CCC Picnic and Camping Area	b	47.3763	-116.7625
+Clark House	b	47.7561	-116.7262
+Coeur d'Alene City Hall	b	47.6733	-116.7796
+Coeur d'Alene Federal Building	b	47.6746	-116.7814
+Coeur d'Alene Masonic Temple	b	47.6741	-116.7789
+Coeur d'Alene Mission of the Sacred Heart	b	47.1459	-116.9146
+Cougar Gulch School III	b	47.6365	-116.9222
+Crane, Silas W., and Elizabeth, House	b	47.4522	-116.7856
+East Hayden Lake School II	b	47.7862	-116.6766
+Edward and Ida Soncarty Barn	b	47.0288	-116.8869
+First United Methodist Church	b	47.6763	-116.7735
+Harvey M. Davey House	b	47.6769	-116.7817
+Indian Springs School II	b	47.4222	-116.6099
+Inland Empire Electric Railway Substation	b	47.6751	-116.7879
+Jacob and Cristina Thunborg House	b	47.7808	-116.684
+John A. Finch Caretaker's House	b	47.7581	-116.7575
+John P. and Stella Gray House	b	47.6692	-116.7681
+Kellogg Boy Scout Cabin	b	47.5367	-116.1283
+Kootenai County Courthouse	b	47.6772	-116.7865
+Kootenai County Jail	b	47.8111	-116.8944
+Kootenai Inn	b	47.317	-116.569
+Lane School II	b	47.5069	-116.5358
+McGuires School	b	47.6365	-116.9222
+Miner's Hat	b	47.5363	-116.1134
+Mooney-Dahlberg Farmstead	b	47.6917	-116.8507
+Mountain Home Grange Hall	b	47.007	-116.9389
+Mullan Road	s	47.5539	-116.6034
+Pine Creek Baptist Church	b	47.5391	-116.237
+Plummer Point CCC Picnic and Hiking Area	b	47.3637	-116.7783
+Post Falls Community United Presbyterian Church	b	47.7112	-116.9453
+Prairie School II	b	47.7438	-116.8588
+Rathdrum State Bank	b	47.8113	-116.8971
+Rocky Point CCC Properties	b	47.3545	-116.7495
+Roosevelt School	b	47.6769	-116.7845
+Rose Lake School II	b	47.5389	-116.4735
+Samuel and Ann Young House	b	47.7107	-116.9466
+Spokane Valley Land and Water Company Canal	t	47.709	-116.9682
+St. Maries 1910 Fire Memorial	s	47.3157	-116.5871
+St. Maries Masonic Temple No. 63	b	47.317	-116.5686
+St. Stanislaus Kostka Mission	b	47.8104	-116.8945
+St. Thomas Catholic Church	b	47.676	-116.7732
+Treaty Rock	s	47.7136	-116.9518
+US Post Office, Kellogg Main	b	47.5346	-116.1218
+Upper Twin Lakes School	b	47.8944	-116.9113
+Washington Water Power Bridges	t	47.7112	-116.9561

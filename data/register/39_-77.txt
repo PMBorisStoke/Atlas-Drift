@@ -1,0 +1,773 @@
+BALTIMORE (tug)	T	39.2746	-76.6008
+Baltimore and Ohio Transportation Museum and Mount Clare Station	B	39.2849	-76.6321
+Bollman Suspension and Trussed Bridge	T	39.1349	-76.8251
+CHESAPEAKE (lightship)	T	39.2857	-76.6088
+Carrollton Viaduct	T	39.2754	-76.655
+Chestertown Historic District	D	39.2088	-76.0633
+College of Medicine of Maryland	B	39.2878	-76.6231
+Doughoregan Manor	B	39.2671	-76.8926
+Edgar Allan Poe House	B	39.2916	-76.633
+Ellicott City Station	B	39.2674	-76.795
+Elmer V. McCollum House	B	39.3134	-76.6844
+First Unitarian Church	B	39.2954	-76.6157
+Flag House	B	39.2875	-76.6034
+Greenbelt Historic District	D	39.0049	-76.89
+H. L. Mencken House	B	39.2876	-76.6419
+Henry August Rowland House	B	39.3006	-76.6171
+Homewood	B	39.3298	-76.619
+Ira Remsen House	B	39.2977	-76.6193
+Montpelier	B	39.0647	-76.8439
+Mount Clare	B	39.2795	-76.6403
+Mount Royal Station	T	39.3053	-76.6199
+Nuclear Ship Savannah	T	39.2585	-76.5554
+Old Roman Catholic Cathedral	B	39.2945	-76.6163
+Peabody Library	B	39.298	-76.616
+Peale's Baltimore Museum	B	39.2918	-76.6099
+Robert Fulton Birthplace	B	39.8054	-76.1593
+Sheppard and Enoch Pratt Hospital and Gatehouse	B	39.3912	-76.6194
+Shot Tower	T	39.2907	-76.6055
+Sion Hill	B	39.5636	-76.127
+Spacecraft Magnetic Test Facility	T	39.0068	-76.8251
+St. Mary's Seminary Chapel	B	39.2962	-76.6234
+Thomas Viaduct, Baltimore & Ohio Railroad	T	39.222	-76.7132
+U.S.S. CONSTELLATION	T	39.285	-76.6118
+USCGC TANEY (WHEC-37)	T	39.2858	-76.6063
+USS TORSK (submarine)	T	39.2848	-76.6088
+Whitakker Chambers Farm	D	39.6605	-76.9764
+Whitehall	B	39.0042	-76.4269
+William H. Welch House	B	39.3009	-76.6141
+Andrews Bridge Historic District	d	39.8715	-76.0053
+Anneslie Historic District	d	39.3785	-76.6008
+Arcadia, Beverly Hills Historic District	d	39.3385	-76.568
+Auchentoroly Terrace Historic District	d	39.3175	-76.6487
+Baltimore East/South Clifton Park Historic District	d	39.3104	-76.5868
+Baltimore National Cemetery	d	39.2764	-76.7073
+Baltimore, Washington Parkway	d	39.0473	-76.8377
+Barclay-East Baltimore-Midway Historic District	d	39.315	-76.6064
+Bare Hills Historic District	d	39.3842	-76.6489
+Barre Circle Historic District	d	39.286	-76.6287
+Bel Air Courthouse Historic District	d	39.5359	-76.3493
+Bellona-Gittings Historic District	d	39.3797	-76.6144
+Berea-Biddle Street Historic District	d	39.3062	-76.5769
+Berkley Crossroads Historic District	d	39.6643	-76.2053
+Betterton Historic District	d	39.369	-76.0626
+Bolton Hill Historic District	d	39.3078	-76.6258
+Brewers Hill Historic District	d	39.2845	-76.5643
+Brick Hill	d	39.3304	-76.6437
+Buildings at 1601-1830 St. Paul Street and 12-20 E. Lafayette Street	d	39.3097	-76.6148
+Business and Government Historic District	d	39.2905	-76.6115
+Butchers Hill Historic District	d	39.2922	-76.5869
+Canton Historic District	d	39.2815	-76.575
+Cathedral Hill Historic District	d	39.2942	-76.6164
+Caves Valley Historic District	d	39.4459	-76.7434
+Cedarcroft Historic District	d	39.3718	-76.6149
+Central Catonsville and Summit Park Historic District	d	39.2676	-76.736
+Centreville Historic District	d	39.0469	-76.0683
+Charles Village-Abell Historic District	d	39.3253	-76.6159
+Chestertown Historic District	d	39.2121	-76.0684
+Chinatown Historic District	d	39.294	-76.6184
+Christian and Emma Herr Farm	d	39.9719	-76.2362
+Clifton Park	d	39.3213	-76.5842
+Coldstream Homestead Montebello Historic District	d	39.1953	-76.3533
+Corbett Historic District	d	39.5695	-76.6168
+Coulsontown Cottages Historic District	d	39.725	-76.3426
+Cylburn House and Park District	d	39.3534	-76.652
+Daniels Mill	d	39.3177	-76.8136
+Darlington Historic District	d	39.6406	-76.2025
+Day Village Historic District	d	39.2394	-76.5011
+Delta Historic District	d	39.7257	-76.3284
+Dickeyville Historic District	d	39.3179	-76.7054
+Dumbarton Historic District	d	39.3782	-76.711
+Dundalk Historic District	d	39.2607	-76.5224
+East Berlin Historic District	d	39.9386	-76.9824
+East Monument Historic District	d	39.2986	-76.5773
+East York Historic District	d	39.9747	-76.6887
+Edmondson Avenue Historic District	d	39.3017	-76.6561
+Ednor Gardens Historic District	d	39.3367	-76.6002
+Ellicott's Mills Historic District	d	39.2688	-76.7924
+Eutaw-Madison Apartment House Historic District	d	39.3155	-76.6381
+Fairmount Historic District	d	39.9677	-76.7326
+Federal Hill Historic District	d	39.2795	-76.6084
+Federal Hill South Historic District	d	39.2747	-76.6108
+Fells Point Historic District	d	39.2841	-76.5914
+Finney Houses Historic District	d	39.5731	-76.2398
+Fort McHenry National Monument and Historic Shrine	d	39.2644	-76.5803
+Franklin Square Historic District	d	39.292	-76.642
+Franklintown Historic District	d	39.3053	-76.7099
+Gay Street Historic District	d	39.2935	-76.607
+Glen Rock Historic District	d	39.7947	-76.7318
+Glyndon Historic District	d	39.4775	-76.811
+Goucher College	d	39.4084	-76.5926
+Granite Historic District	d	39.3445	-76.8459
+Greater Homeland Historic District	d	39.3614	-76.6216
+Green Mount Cemetery	d	39.3093	-76.6058
+Green Spring Valley Historic District	d	39.4204	-76.714
+Guilford Historic District	d	39.3422	-76.6185
+Hampden Historic District	d	39.3346	-76.6344
+Hampton National Historic Site	d	39.4188	-76.5871
+Hanover Historic District	d	39.8068	-76.9812
+Harford Furnace Historic District	d	39.4939	-76.26
+Havre de Grace Historic District	d	39.548	-76.0912
+Heighe House	d	39.5506	-76.3372
+Hochschild, Kohn Belvedere and Hess Shoes	d	39.3661	-76.6094
+Hollins-Roundhouse Historic District	d	39.2877	-76.6323
+Hopewell Historic District	d	39.7809	-76.0175
+Hyson Schools Historic District	d	39.799	-76.5849
+Jeremiah Brown House and Mill Site	d	39.7039	-76.0031
+Jerusalem Mill Village	d	39.4619	-76.3893
+Kirks Mills Historic District	d	39.7546	-76.11
+Lake Roland Historic District	d	39.3898	-76.6467
+Lake, Evesham Historic District	d	39.3688	-76.6126
+Lauraville Historic District	d	39.3477	-76.5721
+Lauretum	d	39.2196	-76.0853
+Lawyers Hill Historic District	d	39.2221	-76.7356
+Lime Kiln Bottom	d	39.4181	-76.5442
+Lineboro Historic District	d	39.7182	-76.846
+Linthicum Heights Historic District	d	39.2067	-76.6541
+Little Montgomery Street Historic District	d	39.2802	-76.6164
+Locust Point Historic District	d	39.2718	-76.5942
+Loft Historic District North	d	39.2884	-76.6216
+Loft Historic District South	d	39.2864	-76.6228
+Long Green Valley Historic District	d	39.4767	-76.4858
+Lutherville Historic District	d	39.4249	-76.6373
+Market Center	d	39.2929	-76.6207
+Mayfield Historic District	d	39.3312	-76.5798
+McCalls Ferry Farm	d	39.8271	-76.3563
+McDonogh Place Historic District	d	39.3026	-76.594
+Medical Hall Historic District	d	39.5745	-76.2712
+Midtown Edmondson Historic District	d	39.2976	-76.6511
+Mill Green Historic District	d	39.665	-76.3253
+Morgan Park Historic District	d	39.3478	-76.5786
+Mount Auburn Cemetery	d	39.2597	-76.6401
+Mount Washington Mill Historic District	d	39.3683	-76.6504
+Muddy Creek Forks Historic District	d	39.8085	-76.475
+My Lady's Manor	d	39.5951	-76.5799
+Naval Ordnance Laboratory	d	39.0375	-76.9733
+North Central Historic District	d	39.3107	-76.611
+Northwest York Historic District	d	39.9629	-76.7453
+Northwood Historic District	d	39.3419	-76.5961
+Oakenshawe Historic District	d	39.3328	-76.613
+Oella Historic District	d	39.2833	-76.7842
+Old Catonsville Historic District	d	39.273	-76.7433
+Old East Baltimore Historic District	d	39.3068	-76.6052
+Old Goucher College Historic District	d	39.3152	-76.6153
+Old West Baltimore Historic District	d	39.3056	-76.6366
+Park Circle Historic District	d	39.3327	-76.6608
+Park Heights Historic District	d	39.3474	-76.6699
+Pascault Row	d	39.2912	-76.6261
+Patterson Park, Highlandtown Historic District	d	39.2922	-76.5726
+Perry Point Mansion House and Mill	d	39.5501	-76.0711
+Pierceville Run Agricultural Historic District	d	39.7677	-76.7739
+Pigtown Historic District	d	39.2832	-76.6322
+Poole and Hunt Company Buildings	d	39.3317	-76.6452
+Port Deposit	d	39.6113	-76.1207
+Radnor, Winston Historic District	d	39.3518	-76.6117
+Railroad Borough Historic District	d	39.7605	-76.6977
+Red Lion Borough Historic District	d	39.8982	-76.6093
+Reisterstown Historic District	d	39.4675	-76.8233
+Remington Historic District	d	39.3212	-76.623
+Reservoir Hill Historic District	d	39.3164	-76.633
+Ridgely's Delight Historic District	d	39.2862	-76.6246
+Riverside Historic District	d	39.274	-76.6124
+Rockland Historic District	d	39.4015	-76.6681
+Rodgers Forge Historic District	d	39.3816	-76.6151
+Roland Park Historic District	d	39.3514	-76.6366
+Savage Mill Historic District	d	39.1374	-76.8275
+Seton Hill Historic District	d	39.2969	-76.6229
+Shrewsbury Historic District	d	39.7683	-76.6803
+Silver Houses Historic District	d	39.6076	-76.1967
+South Central Avenue Historic District	d	39.2875	-76.5988
+Southern Terminal, Susquehanna and Tidewater Canal	d	39.5571	-76.094
+Spring Grove Borough Historic District	d	39.874	-76.8653
+Springdale Historic District	d	39.9499	-76.7175
+St. Charles College Historic District	d	39.2694	-76.7167
+St. Charles College Historic District	d	39.2691	-76.7006
+Still Pond Historic District	d	39.3218	-76.0483
+Stone Hill Historic District	d	39.3236	-76.6291
+Stoneleigh Historic District	d	39.3806	-76.6048
+Strasburg Historic District	d	39.9816	-76.1853
+Sudbrook Park	d	39.3668	-76.7308
+Sydenham Hospital for Communicable Diseases	d	39.338	-76.5801
+Sykesville Historic District	d	39.369	-76.9685
+Thornton	d	39.2748	-76.0185
+Tome School for Boys Historic District	d	39.6036	-76.1065
+Tuscany, Canterbury Historic District	d	39.3388	-76.6225
+U.S. Coast Guard Yard Curtis Bay	d	39.2005	-76.5674
+Union Square-Hollins Market Historic District	d	39.2873	-76.6384
+Upper Fells Point Historic District	d	39.289	-76.5892
+Warfield Complex, Hubner, and T Buildings	d	39.3752	-76.9612
+Waverly Main Street Historic District	d	39.3292	-76.6087
+West Nottingham Academy Historic District	d	39.6676	-76.0787
+Western Run-Belfast Road Historic District	d	39.5395	-76.6984
+Westminster Historic District	d	39.5781	-76.996
+Westminster Presbyterian Church and Cemetery	d	39.29	-76.6236
+Whitaker's Mill Historic District	d	39.498	-76.3543
+Whiteford, Cardiff Historic District	d	39.717	-76.3378
+Windsor Hills Historic District	d	39.317	-76.6861
+Winters Lane Historic District	d	39.2798	-76.7409
+Woodberry Historic District	d	39.3354	-76.6477
+Woodwardville	d	39.0528	-76.7352
+Worthington Valley Historic District	d	39.5111	-76.7481
+York Historic District	d	39.9614	-76.7152
+York Historic District	d	39.9583	-76.7248
+Abington Farm	b	39.0395	-76.6493
+Abraham Hall	b	39.0613	-76.873
+Aigburth Vale	b	39.3917	-76.5981
+Airy Hill	b	39.1934	-76.0938
+Alex Brown Building	b	39.2897	-76.6122
+Ambassador Theater	b	39.3314	-76.6949
+American Brewery	b	39.3096	-76.5847
+American Ice Company	b	39.2959	-76.6514
+American Ice Company Baltimore Plant No. 2	b	39.3155	-76.6215
+Ammendale Normal Institute	b	39.0529	-76.9021
+Arch Social Club	b	39.3097	-76.6427
+Ashley and Bailey Company Silk Mill	b	39.9521	-76.7505
+Auburn House	b	39.3862	-76.6133
+Avondale Mill	b	39.1072	-76.8457
+BANCROFT (motor vessel)	t	39.2816	-76.5914
+BERNICE J. (skipjack)	t	39.2068	-76.063
+Bachelor's Hope	b	39.0337	-76.1046
+Bagby Furniture Company Building	b	39.2849	-76.5997
+Ballestone Mansion	b	39.2523	-76.4172
+Baltimore American Indian Center and Heritage Museum	b	39.29	-76.5934
+Baltimore City College	b	39.2963	-76.6232
+Baltimore City College	b	39.324	-76.5966
+Baltimore City Hall	b	39.2909	-76.6105
+Baltimore City Municipal Office Building	b	39.2918	-76.6105
+Baltimore City Passenger Railway Power House and Car Barn	b	39.3092	-76.6161
+Baltimore College of Dental Surgery	b	39.2948	-76.6208
+Baltimore County Courthouse	b	39.3998	-76.6064
+Baltimore County Jail	b	39.3976	-76.608
+Baltimore County School No. 7	b	39.4955	-76.6419
+Baltimore Equitable Society	b	39.2913	-76.6207
+Baltimore Federal Savings & Loan Association	b	39.29	-76.6142
+Baltimore Gas and Electric Company Building	b	39.2932	-76.6169
+Baltimore General Dispensary	b	39.2907	-76.6226
+Baltimore Grand	b	39.2901	-76.6212
+Baltimore Hebrew Congregation Synagogue	b	39.3081	-76.6328
+Baltimore Light Station	t	39.0593	-76.3987
+Baltimore and Ohio Locust Point Grain Terminal Elevator	t	39.272	-76.5884
+Bankard-Gunther Mansion	b	39.2922	-76.5868
+Bare Hills House	b	39.3819	-76.6555
+Barnett Bobb House	b	39.962	-76.7314
+Battle Monument	o	39.2906	-76.6123
+Baumgardner's Mill Covered Bridge	t	39.9306	-76.2952
+Bel Air Armory	b	39.5376	-76.35
+Belvedere Hotel	b	39.3024	-76.6157
+Belvoir	b	39.0236	-76.5823
+Bennett, Kelly Farm	b	39.4143	-76.8959
+Benson Building	b	39.2954	-76.615
+Benson-Hammond House	b	39.1898	-76.6544
+Berkley School	b	39.6582	-76.2056
+Best Endeavor	b	39.5035	-76.2649
+Billmeyer House	b	39.9642	-76.7228
+Bohemian National Cemetery	s	39.3078	-76.5534
+Bon Air	b	39.5085	-76.4161
+Bowie Railroad Buildings	b	39.0075	-76.7792
+Brampton	b	39.212	-76.0952
+Branton Manor	b	39.3952	-76.8949
+Brewers Exchange	b	39.2906	-76.6179
+Brick House on the Pike	b	39.2793	-76.8435
+Bridge 182+42, Northern Central Railway	t	39.7776	-76.7234
+Bridge 5+92, Northern Central Railway	t	39.8542	-76.7713
+Bridge 634, Northern Central Railway	t	39.7732	-76.7203
+Brooklandville House	b	39.4113	-76.6672
+Brooklandwood	b	39.4311	-76.6769
+Broom's Bloom	b	39.5132	-76.2828
+Brown's Arcade	b	39.2934	-76.6152
+Building at 239 North Gay Street	b	39.294	-76.607
+Building at 409 West Baltimore Street	b	39.2893	-76.6214
+Building at 419 West Baltimore Street	b	39.2892	-76.622
+Building at 423 West Baltimore Street	b	39.2892	-76.6218
+Buildings at 10, 12, 14, and 16 East Chase Street	b	39.303	-76.6152
+Bunker Hill	b	39.0573	-76.628
+Burgholtshouse	b	39.966	-76.5146
+Burleigh	b	39.2633	-76.8752
+Canton House	b	39.2889	-76.6105
+Capt. John H. Ozmon Store	b	39.0536	-76.0742
+Captain's Houses	b	39.052	-76.0752
+Carroll County Almshouse and Farm	b	39.5589	-76.9954
+Carroll Mansion	b	39.2886	-76.6045
+Carrollton Hall	b	39.2562	-76.9396
+Carvill Hall	b	39.2595	-76.2014
+Cecil Apartments	b	39.3031	-76.6244
+Cedar Grove	b	39.3455	-76.6291
+Centreville Armory	b	39.0418	-76.0678
+Chamber of Commerce Building	b	39.2891	-76.6096
+Charlcote House	b	39.3438	-76.6187
+Chester Hall	b	39.2056	-76.045
+Chestertown Armory	b	39.2031	-76.0671
+Chestertown Railroad Station	b	39.208	-76.0684
+Chestnut Hill	b	39.9395	-76.6167
+Chestnut Ridge	b	39.5595	-76.181
+Childs Residence	b	39.0566	-76.6485
+Chizuk Amuno Synagogue	b	39.2901	-76.6009
+Choate House	b	39.3764	-76.814
+Christ Church Guilford	b	39.1846	-76.8278
+Christ Church, Graveyard and Sexton's House	b	39.2907	-76.0919
+Christian Royer House	b	39.6257	-76.9655
+Church of the Holy Trinity	b	39.5609	-76.2465
+Churchville Presbyterian Church	b	39.5594	-76.2524
+Citizens State Bank	b	39.0892	-76.706
+Clark's Conveniency	b	39.1414	-76.121
+Clifton	b	39.1387	-76.9935
+Clifton Park Valve House	t	39.3194	-76.5867
+Clifton School	b	39.3218	-76.5957
+Coca-Cola Baltimore Branch Factory	b	39.2686	-76.5976
+Coca-Cola Bottling Company of Baltimore Building	b	39.321	-76.5999
+Col. John Streett House	b	39.6577	-76.434
+Cold Saturday	b	39.4848	-76.9062
+Colemanville Covered Bridge	t	39.8987	-76.3419
+Colora Meetinghouse	b	39.6757	-76.0985
+Combination Baggage and Mail Car No. 5403	t	39.9824	-76.1608
+Commercial Credit Company Building	b	39.2926	-76.6141
+Commodore Joshua Barney House	b	39.1549	-76.8312
+Congressman Parren J. Mitchell House	b	39.3074	-76.6319
+Consolidation Freight Locomotive No. 1187	t	39.9824	-76.1608
+Consolidation Freight Locomotive No. 2846	t	39.9824	-76.1608
+Consolidation Freight Locomotive No. 7688	t	39.9824	-76.1608
+Consumers Cigar Box Company	b	39.8967	-76.6054
+Content	b	39.0424	-76.0215
+Continental Trust Company Building	b	39.2897	-76.612
+Cookes House	b	39.9549	-76.6679
+Craighill Channel Lower Range Front Light Station	t	39.1886	-76.3938
+Cross Roads Church	b	39.0595	-76.6282
+Cumberland Valley Car	t	39.9824	-76.1608
+Cummins Memorial Church	b	39.2981	-76.6377
+Curtis, Shipley Farmstead	b	39.2149	-76.8005
+Cut-Off Channel Range Front Light Station	t	39.1971	-76.4484
+Cut-off Channel Range Rear Light Station	t	39.2162	-76.4628
+D. H. Springhouse	b	39.6214	-76.3099
+DDI Electric Locomotive No. 36	t	39.9824	-76.1608
+David Bachrach House	b	39.3142	-76.6358
+Davidge Hall, University of Maryland	b	39.2879	-76.6232
+Deer Creek Bridge, Stewartstown Railroad	t	39.7584	-76.6482
+Deer Creek Friends Meetinghouse	b	39.6462	-76.205
+Delta Trestle Bridge, Maryland and Pennsylvania Railroad	t	39.729	-76.3299
+Denton House	b	39.2082	-76.0627
+Diamond Silk Mill	b	39.9766	-76.6996
+Dibb House	b	39.5491	-76.3027
+Don S. S. Goodloe House	b	39.0178	-76.7673
+Dorguth Memorial United Methodist Church	b	39.2823	-76.6285
+Dorsey Hall	b	39.2455	-76.8345
+Douglass Place	b	39.285	-76.5961
+Dritt Mansion	b	39.9777	-76.4963
+Eagle's Nest	b	39.4712	-76.575
+Eastern Female High School	b	39.2946	-76.6012
+Eastern High School	b	39.328	-76.6024
+Edward W. Haviland House	b	39.6063	-76.1013
+Eichelberger High School	b	39.8059	-76.9861
+Electric Locomotive No. 4859	s	39.9821	-76.1616
+Elkridge Furnace Complex	b	39.213	-76.7031
+Ellicott City Jail	b	39.2709	-76.799
+Elmonte	b	39.3086	-76.8231
+Emerson Bromo-Seltzer Tower	b	39.2879	-76.6204
+Engine House No. 6	b	39.2955	-76.6053
+Engine House No. 8	b	39.2934	-76.6355
+Enniscorthy	b	39.2788	-76.9032
+Epiphany Chapel and Church House	b	39.087	-76.7086
+Equitable Gas Works	b	39.2769	-76.6318
+Erlanger Buildings	b	39.2861	-76.6225
+Evergreen House	b	39.3486	-76.6205
+Evergreen on the Falls	b	39.3271	-76.6348
+Fair Meadows	b	39.4997	-76.2661
+Fairlee Manor Camp House	b	39.2426	-76.203
+Farmers Market	b	39.9594	-76.7365
+Faust Brothers Building	b	39.2893	-76.6198
+Federal Office Building	b	39.288	-76.6169
+Federal Reserve Bank of Richmond, Baltimore Branch	b	39.2913	-76.6129
+Female Seminary	b	39.0442	-76.0664
+Fifth Regiment Armory	b	39.3034	-76.6216
+First Avenue School	b	39.1651	-76.6272
+First Church of Christ, Scientist	b	39.3351	-76.6208
+First Presbyterian Church and Manse	b	39.2989	-76.6186
+Fissel's School	b	39.7681	-76.7331
+Flat Car No. 473567	t	39.9824	-76.1608
+Forest View	b	39.3209	-76.8964
+Forry House	b	39.9628	-76.7357
+Fort Carroll	t	39.216	-76.5155
+Fort Garrison	b	39.3989	-76.7075
+Franklin Street Presbyterian Church and Parsonage	b	39.2955	-76.617
+Frederick Douglass High School	b	39.3078	-76.6415
+Freetown Rosenwald School	b	39.1409	-76.577
+Freight Locomotive No. 5741	t	39.9824	-76.1608
+Friends Burial Ground	s	39.3201	-76.5948
+Gallagher Mansion and Outbuilding	b	39.3514	-76.6106
+Gandy Belting Company Building	b	39.2866	-76.6271
+Garrett Building	b	39.2891	-76.6107
+Gen. Horatio Gates House, and Golden Plough Tavern	b	39.9621	-76.7294
+George Harper Store	b	39.3272	-76.0443
+George Knipp & Brother Building	b	39.2911	-76.6192
+George Nace (Neas) House	b	39.801	-76.9859
+Gladden Farm	b	39.6418	-76.4057
+Glencoe	b	39.5513	-76.6347
+Glenelg Manor	b	39.2527	-76.9607
+Glenn L. Martin Company Plant No. 2	b	39.3378	-76.4146
+Gobbler Hill	b	39.2554	-76.1446
+Godlington Manor	b	39.1789	-76.0577
+Gompers School	b	39.3121	-76.5945
+Grace, Hampden Methodist Episcopal Church	b	39.3309	-76.6363
+Graham-Crocker House	b	39.5368	-76.35
+Graighill Channel Lower Range Rear Light Station	t	39.229	-76.3944
+Granite Park	b	39.164	-76.8504
+Grassland	b	39.1188	-76.7783
+Gray Gables	b	39.654	-76.2202
+Graystone Lodge	b	39.5124	-76.373
+Grey Rock Mansion	b	39.3941	-76.7373
+Griffith House	b	39.4886	-76.1945
+Guilford Quarry Pratt Through Truss Bridge	t	39.1656	-76.8409
+Guinston United Presbyterian Church	b	39.8345	-76.4913
+Gunpowder Meetinghouse	b	39.4036	-76.3078
+Gunther Brewing Company	b	39.2795	-76.5642
+Halethorpe Colored School	b	39.2392	-76.6807
+Half-Way House	b	39.6235	-76.6584
+Half-Way House	b	39.623	-76.6596
+Hampstead School	b	39.6078	-76.8495
+Hancock's Resolution	b	39.1353	-76.4471
+Hanover Junction Railroad Station	b	39.8437	-76.7768
+Hans Herr House	b	39.9809	-76.2619
+Hans Schuler Studio and Residence	b	39.3099	-76.604
+Harford National Bank	b	39.5354	-76.3495
+Harundale Presbyterian Church	b	39.1526	-76.6126
+Havre de Grace Lighthouse	t	39.5407	-76.085
+Hays House	b	39.5326	-76.3474
+Hays-Heighe House	b	39.5605	-76.283
+Hebrew Orphan Asylum	b	39.2968	-76.6623
+Hebron	b	39.3232	-76.0397
+Heiser, Rosenfeld, and Strauss Buildings	b	39.2878	-76.6223
+Hendler Creamery	b	39.2913	-76.6019
+Hidden Valley Farm	b	39.5268	-76.4994
+Highfield House	b	39.3383	-76.6186
+Hill House	b	39.6537	-76.6526
+Hilton	b	39.2526	-76.7332
+Hinchingham	b	39.1956	-76.2489
+Hippodrome Theatre	b	39.2899	-76.6212
+Hirsch Residence	b	39.5399	-76.0941
+Holy Cross Roman Catholic Church	b	39.2762	-76.6109
+Home of the Friendless	b	39.3023	-76.6287
+Hopeful Unity	b	39.2932	-76.0738
+Hotel Kernan	b	39.2952	-76.6206
+House at 9 North Front Street	b	39.2908	-76.6051
+Howard Lodge	b	39.3395	-76.9398
+Howard Park P.S. 218	b	39.3316	-76.6979
+Howard Street Tunnel	t	39.3048	-76.6205
+Howard Tunnel, Northern Central Railway	t	39.8911	-76.7502
+Hugh and Elizabeth Ross Whiteford House	b	39.7308	-76.3236
+Hull Memorial Christian Church	b	39.2448	-76.663
+Hutzler Brothers Palace Building	b	39.2924	-76.6082
+ISLAND IMAGE (log canoe)	t	39.1699	-76.0624
+Iglehart	b	39.0103	-76.568
+Indian Steps Cabin	b	39.8634	-76.3755
+Industrial Building	b	39.3047	-76.6083
+Isaac Hoffman House	b	39.5883	-76.8887
+Ivory Mills	b	39.6748	-76.5371
+Jackson Collins House	b	39.0425	-76.0662
+Jacob F. Shaffer Farm	b	39.7007	-76.8333
+James B. Baker House	b	39.5126	-76.1734
+James E. Hooper House	b	39.3156	-76.6153
+James Lawrence Kernan Hospital	b	39.314	-76.7089
+Jericho Covered Bridge	t	39.4596	-76.3874
+Jericho Farm	b	39.4564	-76.3877
+John Abbott House	b	39.8872	-76.9816
+John Douglass House	b	39.8654	-76.0081
+John Orendorff Farm	b	39.6184	-76.9875
+Johns Hopkins Hospital Complex	b	39.2974	-76.5934
+Johnston Building	b	39.2881	-76.6195
+Joshua Lowe House	b	39.7151	-76.1577
+Joshua's Meadows	b	39.5217	-76.3648
+Keating House	b	39.0432	-76.0682
+Kennersley	b	39.1464	-76.0323
+Krug Iron Works	b	39.2928	-76.6219
+L. Frank & Son Building	b	39.2892	-76.6214
+L. and Bro. Grief Inc. Manufactory	b	39.3014	-76.5822
+Ladew Topiary Gardens and House	t	39.5818	-76.5119
+Lake Drive Apartments	b	39.3526	-76.6361
+Laurel High School	b	39.107	-76.8553
+Laurel Railroad Station	b	39.1023	-76.8406
+Laurel-Rex Fire Company House	b	39.9619	-76.7249
+Leadenhall Street Baptist Church	b	39.2773	-76.6172
+Lexon	b	39.0547	-76.0876
+Liberty Dundalk Cornwall Gardens	b	39.2607	-76.5163
+Lillie Carroll Jackson House	b	39.1815	-76.3738
+Lime Valley Covered Bridge	t	39.9607	-76.2346
+Linnwood	b	39.3075	-76.8062
+Lion Brothers Company Building	b	39.2895	-76.6313
+Liriodendron	b	39.5344	-76.3609
+Little Falls Meetinghouse	b	39.5093	-76.406
+Lloyd Street Synagogue	b	39.2905	-76.6012
+Locomotive No. 6755	t	39.9824	-76.1608
+Lombard Street Bridge	t	39.3168	-76.7
+Londontown Manufacturing Company, Inc.	b	39.3315	-76.6425
+Long Island Farm	b	39.4179	-76.5426
+Lord Baltimore Hotel	b	39.2718	-76.6152
+Lorraine Park Cemetery Gate Lodge	b	39.3132	-76.7179
+Loudon Park National Cemetery	s	39.2803	-76.675
+Louisa May Alcott School	b	39.333	-76.6632
+Lovely Lane Methodist Church	b	39.3146	-76.6155
+Lyric Theatre	b	39.3058	-76.6188
+MARTHA LEWIS (skipjack)	t	39.5396	-76.0884
+MYSTERY (log canoe)	t	39.2083	-76.0374
+MacAlpine	b	39.2737	-76.8295
+Madison Avenue Methodist Episcopal Church	b	39.304	-76.6276
+Marley Neck Rosenwald School	b	39.1642	-76.5645
+Maryland House	b	39.3256	-76.645
+Maryland White Lead Works	b	39.275	-76.5892
+Maryland and Pennsylvania Railroad Falls Road Roundhouse	b	39.3138	-76.6236
+McComas Institute	b	39.4674	-76.3579
+McKim's School	b	39.2912	-76.601
+Mercantile Deposit and Trust	b	39.2889	-76.6172
+Mercantile Trust and Deposit Company	b	39.2892	-76.6121
+Merchants Cigar Box Company	b	39.9018	-76.6374
+Mettam Memorial Baptist Church	b	39.3781	-76.7192
+Middle, East and West Halls	b	39.2174	-76.0678
+Mikado Freight Locomotive No. 520	t	39.9824	-76.1608
+Miller, H.F. Miller & Son Tin Box and Can Manufacturing Plant	b	39.3196	-76.6196
+Montgomery Ward Warehouse and Retail Store	b	39.2767	-76.6447
+Montrose	b	39.2012	-76.9773
+Montrose Mansion and Chapel	b	39.4979	-76.8521
+Morgan State University Memorial Chapel	b	39.3429	-76.5861
+Moses Brown House	b	39.3883	-76.9265
+Mother Seton House	b	39.2956	-76.6227
+Mount Adams	b	39.5085	-76.28
+Mount Vernon Mill No. 1	b	39.3233	-76.6308
+Mount Vernon Place United Methodist Church and Asbury House	b	39.2981	-76.6151
+Mount Washington Mill	b	39.3685	-76.6495
+Mount de Sales Academy	b	39.2855	-76.7209
+Mt. Gilboa Chapel	b	39.2742	-76.779
+Mt. Tabor Good Samaritan Lodge #59	b	39.0095	-76.63
+Mt. Tabor Methodist Episcopal Church	b	39.0072	-76.6303
+Muddy Creek Bridge, Maryland and Pennsylvania Railroad	t	39.7603	-76.3511
+NOBSKA (steamship)	t	39.2854	-76.6097
+Nathan and Susannah Harris House	b	39.696	-76.081
+National Brewing Company	b	39.2809	-76.5645
+National Enameling and Stamping Company	b	39.2678	-76.6103
+Neff's Mill Covered Bridge	t	39.9788	-76.2256
+New Freedom Railroad Station, Northern Central Railway	b	39.74	-76.7008
+Norris-Stirling House	b	39.491	-76.3586
+Northern District Police Station	b	39.3285	-76.6272
+Null House	b	39.2961	-76.6059
+Oak Street Garage	b	39.3214	-76.6201
+Oakland Mills Blacksmith House and Shop	b	39.2213	-76.8474
+Octorara Farm	b	39.6723	-76.1504
+Odd Fellows Hall	b	39.2933	-76.617
+Odd Fellows Lodge	b	39.5371	-76.3485
+Odenton Masonic Lodge No. 209	b	39.0839	-76.7003
+Old Catonsville High School	b	39.2729	-76.7358
+Old Goucher College Buildings	b	39.3162	-76.6174
+Old Hamilton Library	b	39.3537	-76.5606
+Old Pine Street Station	b	39.2917	-76.6275
+Old Salem Church and Cemetery	b	39.2847	-76.7311
+Old Town Friends' Meetinghouse	b	39.292	-76.6008
+Old Town Savings Bank	b	39.2945	-76.6063
+Olney	b	39.4788	-76.3693
+One Charles Center	b	39.2958	-76.6223
+Orchard Street United Methodist Church	b	39.2977	-76.624
+Otterbein Church	b	39.2846	-76.617
+Owings Upper Mill	b	39.3497	-76.7804
+Paca Street Firehouse	b	39.291	-76.6119
+Parker Metal Decoration Company Plant	b	39.2753	-76.6213
+Parkton Hotel	b	39.6416	-76.6592
+Passenger Coach No. 3556	t	39.9824	-76.1608
+Passenger Day Coach No. 8177	t	39.9824	-76.1608
+Passenger Locomotive No. 1223	t	39.9824	-76.1608
+Passenger Locomotive No. 1737	t	39.9824	-76.1608
+Passenger Locomotive No. 460	t	39.9824	-76.1608
+Passenger Locomotive No. 7002	t	39.9824	-76.1608
+Passenger and Baggage Car No. 4639	t	39.9824	-76.1608
+Patterson Viaduct Ruins	t	39.2502	-76.7637
+Paul Laurence Dunbar School Complex	b	39.2967	-76.5984
+Paw Paw Building	b	39.6078	-76.1183
+Payne's Folly	b	39.7256	-76.5015
+Pennsylvania Station	b	39.3082	-76.6163
+Perkins Square Gazebo	t	39.2957	-76.629
+Perry Hall	b	39.4288	-76.4588
+Pettit's Ford	b	39.9997	-76.9315
+Pikesville Armory	b	39.3694	-76.7209
+Pine Grove Covered Bridge	t	39.7936	-76.0445
+Piney Grove	b	39.1806	-76.0688
+Plinlimmon Farm	b	39.3932	-76.7996
+Polish Home Hall	b	39.225	-76.5895
+Pooles Island Lighthouse	t	39.2905	-76.2664
+Poplar Hill	b	39.4962	-76.171
+Poppleton Fire Station	b	39.289	-76.6287
+Pratt Street Power Plant	b	39.2863	-76.6072
+Presbury Meetinghouse	b	39.3876	-76.3062
+President Street Station	b	39.284	-76.6024
+Priest Neal's Mass House and Mill Site	b	39.5992	-76.2596
+Proctor House	b	39.54	-76.3514
+Proctor and Gamble Baltimore Plant	b	39.2754	-76.5914
+Prospect Hill	b	39.4805	-76.5123
+Public School No. 109	b	39.3004	-76.5938
+Public School No. 111	b	39.301	-76.6378
+Public School No. 25	b	39.285	-76.595
+Public School No. 37	b	39.3045	-76.5852
+Public School No. 99	b	39.3128	-76.5899
+Queenstown Rosenwald School	b	39.1464	-76.6518
+Radcliffe Mill	b	39.2194	-76.08
+Ravenshurst	b	39.4801	-76.5302
+Readbourne	b	39.1273	-76.0902
+Reardon Nelson Kennard House	b	39.4643	-76.2788
+Reed's Creek Farm	b	39.0547	-76.1556
+Reward-Tilden's Farm	b	39.1536	-76.1436
+Richland Farm	b	39.2446	-76.9456
+Ridge Road Bridge, Stewartstown Railroad	t	39.7598	-76.6256
+Rieman Block	b	39.2913	-76.6249
+Rigbie House	b	39.6607	-76.2033
+Rising Sun Inn	b	39.0484	-76.6145
+Riviera Apartments	b	39.3186	-76.6361
+Robert W. Coleman School	b	39.3195	-76.6533
+Robinson House	b	39.0895	-76.5486
+Rock Run Mill	b	39.6223	-76.2254
+Rockdale	b	39.5344	-76.4052
+Rockland	b	39.4036	-76.6707
+Rodgers Tavern	b	39.5572	-76.0781
+Rombro Building	b	39.2885	-76.6196
+Rose Hill	b	39.2483	-76.063
+Rowhouses at 303-327 East North Avenue	b	39.3111	-76.6117
+Ruscombe	b	39.3499	-76.6579
+S. B. Brodbeck Housing	b	39.7705	-76.8271
+SILVER HEEL (log canoe)	t	39.1294	-76.097
+SS JOHN W. BROWN (Liberty Ship)	t	39.2699	-76.5716
+Salem School	b	39.1177	-76.0181
+Samester Parkway Apartments	b	39.3663	-76.7061
+Samuel Stoner Homestead	b	39.9238	-76.7631
+Sandy Point Farmhouse	b	39.0144	-76.3991
+Sandy Point Shoal Light Station	t	39.016	-76.3847
+Sanitary Laundry Company Building	b	39.291	-76.6225
+Savage Mill	b	39.1354	-76.8267
+School No. 27 (Commodore John Rodgers Elementary School)	b	39.2937	-76.5881
+Schwartze Mansion	b	39.2829	-76.6858
+Scott Creek Bridge, North, Maryland and Pennsylvania Railroad	t	39.7461	-76.3411
+Sellers Mansion	b	39.2982	-76.6357
+Senator Theatre	b	39.3638	-76.6105
+Seven-Foot Knoll Lighthouse	t	39.284	-76.6056
+Shaarei Tfiloh Synagogue	b	39.3197	-76.6508
+Sharp Street Memorial United Methodist Church and Community House	b	39.301	-76.6285
+Shepherd's Delight	b	39.3003	-76.0396
+Shrewsbury Railroad Station, Stewartstown Railroad	b	39.7572	-76.6777
+Sila Residence	b	39.3903	-76.6578
+Slagle, Byers House (CARR-821)	b	39.6214	-76.9971
+Slate Ridge School	b	39.7126	-76.3398
+Snow Hill	b	39.0756	-76.8428
+Solomon Arter House	b	39.6866	-76.9907
+Sonneborn Building	b	39.2866	-76.6223
+Sophia's Dairy	b	39.4736	-76.2338
+South Road Bridge, Northern Central Railway	t	39.8207	-76.7605
+Southern District Police Station	b	39.2751	-76.6128
+Springfield Presbyterian Church	b	39.3742	-76.9731
+St. Alphonsus' Church, Rectory, Convent and Halle	b	39.2934	-76.6062
+St. Elizabeth of Hungary	b	39.2925	-76.5789
+St. George's Parish Vestry House	b	39.4746	-76.2039
+St. Ignatius Church	b	39.5738	-76.3549
+St. James Church	b	39.5615	-76.5695
+St. James the Less Roman Catholic Church	b	39.3013	-76.602
+St. John the Evangelist Roman Catholic Church	b	39.3094	-76.6048
+St. John's Church	b	39.3944	-76.6459
+St. John's Church, Western Run Parish	b	39.5026	-76.7809
+St. John's Protestant Episcopal Church	b	39.3254	-76.6086
+St. Leo's Church	b	39.2875	-76.6005
+St. Luke's Church	b	39.2916	-76.6378
+St. Mary's Church	b	39.488	-76.3175
+St. Mary's Episcopal Church/Woodlawn	b	39.3132	-76.7209
+St. Michael's Church	b	39.4513	-76.8187
+St. Michael's Church Complex	b	39.2906	-76.5908
+St. Paul's Cemetery	s	39.2876	-76.6276
+St. Paul's Chapel	b	39.0256	-76.6
+St. Paul's Church	b	39.1868	-76.1793
+St. Paul's Church Rectory	b	39.2928	-76.6154
+St. Paul's Protestant Episcopal Church	b	39.2921	-76.6146
+St. Peter the Apostle Church and Buildings	b	39.2881	-76.6318
+St. Thomas Church	b	39.4221	-76.7617
+St. Vincent De Paul Roman Catholic Church	b	39.2914	-76.6063
+Standard Oil Building	b	39.2954	-76.6134
+Steel Hopper Car No. 33164	t	39.9824	-76.1608
+Steel Passenger Coach No. 1650	t	39.9824	-76.1608
+Steel Passenger Coach No. 1651	t	39.9824	-76.1608
+Stevens School	b	39.9586	-76.744
+Stewart's Department Store	b	39.292	-76.6192
+Stewartstown Engine House, Stewartstown Railroad	b	39.7546	-76.5961
+Stewartstown Railroad Station	b	39.7543	-76.595
+Stieff Silver Company Factory	b	39.319	-76.628
+Stone Arch Road Bridge, Stewartstown Railroad	t	39.7504	-76.687
+Stone Hall	b	39.5101	-76.6988
+Strickler Family Farmhouse	b	39.9879	-76.659
+Summit	b	39.2685	-76.7429
+Sumner, Charles, Post #25, Grand Army of the Republic	b	39.209	-76.0664
+Sunnyfields	b	39.209	-76.633
+Swansbury	b	39.5225	-76.1529
+Swigart's Mill	b	39.9347	-76.9716
+Swiss Steam Laundry Building	b	39.2904	-76.6243
+Switcher No. 1670	t	39.9824	-76.1608
+Switcher No. 94	t	39.9824	-76.1608
+Sykesville Bypass Bridge	t	39.3622	-76.9644
+Taylor's Chapel	b	39.3628	-76.5774
+Taylor-Manning-Leppo House	b	39.5432	-76.9041
+Temora	b	39.2542	-76.8245
+Terminal Warehouse	b	39.2935	-76.6108
+The Cloisters	b	39.4115	-76.6714
+The Lawn	b	39.2215	-76.7192
+The Maryland Club	b	39.3007	-76.6153
+The Meadows	b	39.4016	-76.7975
+The Nook	b	39.9456	-76.7239
+The Vineyard	b	39.5681	-76.3424
+The Wilderness	b	39.2579	-76.7672
+Thomas Richards House	b	39.6928	-76.111
+Thomas Run Church	b	39.5922	-76.2926
+Tivoli	b	39.3535	-76.5922
+Todd Farmhouse	b	39.2136	-76.4379
+Towson Academy	b	39.3993	-76.6052
+Trinity Church	b	39.1801	-76.7701
+Troy	b	39.196	-76.7612
+Trumpington	b	39.0646	-76.227
+Tudor Hall	b	39.555	-76.3023
+Turkey Hill	b	39.206	-76.6544
+Turkey Point Light Station	t	39.4499	-76.0087
+Turner, White Casket Co. Building	b	39.2874	-76.6222
+Twin Oaks	b	39.2103	-76.6524
+Tyrconnell	b	39.3814	-76.6349
+U.S. Custom House	b	39.2884	-76.6091
+U.S. Post Office and Courthouse	b	39.2921	-76.519
+US Post Office, Hanover	b	39.8022	-76.9819
+Union Baptist Church	b	39.3017	-76.6279
+United Cigar Manufacturing Company	b	39.9627	-76.7382
+United States Parcel Post Station	b	39.3067	-76.6138
+Upland	b	39.3648	-76.6432
+Upton	b	39.298	-76.6319
+Valley Road Bridge, Stewartstown Railroad	t	39.7553	-76.6094
+Villa Anneslie	b	39.3762	-76.6052
+Wallace-Cross Mill	b	39.7994	-76.5405
+Walters Bath No. 2	b	39.2831	-76.6313
+Waverley	b	39.3019	-76.8983
+Webster's Forest	b	39.5423	-76.2638
+Weiskittel-Roehle Burial Vault	t	39.2792	-76.6795
+Wesley Chapel Methodist Episcopal Church	b	39.4074	-76.9623
+West Nottingham Meetinghouse	b	39.6867	-76.0791
+West Nottingham Presbyterian Church Complex	b	39.6721	-76.0761
+West Side Sanitarium	b	39.954	-76.7563
+Wester Ogle	b	39.3923	-76.7497
+White Chimneys	b	39.9954	-76.0397
+White Hall	b	39.2587	-76.8365
+White House Farm	b	39.2835	-76.0194
+White Rock Forge Covered Bridge	t	39.8247	-76.0899
+Widehall	b	39.2076	-76.0636
+Wildfell	b	39.6513	-76.2194
+Wilkens-Robins Building	b	39.2866	-76.6197
+Willis House	b	39.9726	-76.7374
+Winsted	b	39.5601	-76.1814
+Woman's Industrial Exchange	b	39.2933	-76.6149
+Wooden Baggage Express No. 6	t	39.9824	-76.1608
+Wooden Express Baggage No. 6076	t	39.9824	-76.1608
+Wooden Hopper Gondola No. 1818	t	39.9824	-76.1608
+Woodlands	b	39.571	-76.0573
+Woodlawn	b	39.2349	-76.8256
+Woodside	b	39.4801	-76.3217
+Woodview	b	39.4969	-76.3492
+York Armory	b	39.9686	-76.7303
+York Casket Company	b	39.9581	-76.7474
+York Central Market	b	39.9629	-76.7294
+York Dispatch Newspaper Offices	b	39.9734	-76.7278
+York Iron Company Mine	s	39.8426	-76.8108
+York Meetinghouse	b	39.9618	-76.7357
+Young Men's and Young Women's Hebrew Association Building	b	39.2972	-76.6204
+Zion Lutheran Church	b	39.2936	-76.6094
+Zion Stone Church	b	39.9031	-76.7185

@@ -1,0 +1,25 @@
+Point of Rocks Historic Transportaion Corridor	d	47.0112	-114.5482
+Swanson Homestead	d	47.0467	-114.7817
+Alberton School	b	47.0046	-114.4815
+Bestwick's Market	b	47.0037	-114.4777
+Big Arm School	b	47.7967	-114.2957
+Brinks House	b	47.004	-114.4793
+Chadwick House	b	47.0041	-114.48
+Dayton State Bank	b	47.8642	-114.2754
+Don E. Olsson House and Garage	b	47.5267	-114.1044
+Evaro School	b	47.034	-114.0907
+Fort Connah Site	b	47.4056	-114.0882
+Guy Ressler Homestead House	b	47.2191	-114.6261
+Methodist Church of Alberton	b	47.0026	-114.4749
+Natural Pier Bridge	t	47.0138	-114.5072
+Paradise School	b	47.3872	-114.7962
+Polson Feed Mill	b	47.6911	-114.1631
+Railroad Depot	b	47.0027	-114.476
+Saint John the Baptist Catholic Church	b	47.013	-114.2288
+St. Ignatius Mission	b	47.3149	-114.1029
+St. Joseph's Catholic Church	b	47.3852	-114.1975
+Stark School	b	47.1187	-114.492
+Symes Hotel	b	47.6103	-114.6719
+Thorn House	b	47.0051	-114.4825
+U.S. Forest Service Remount Depot	b	47.0658	-114.3984
+Wilson House	b	47.0017	-114.4715

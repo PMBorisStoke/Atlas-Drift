@@ -1,0 +1,46 @@
+Gardiner Historic District	d	43.7319	-124.1105
+Jessie M. Honeyman Memorial State Park Historic District	d	43.9312	-124.1059
+Marshfield I.O.O.F. Cemetery	d	43.3619	-124.2211
+A. H. and Company Black Building	b	43.0652	-124.141
+A. J. Sherwood House	b	43.1733	-124.1862
+Breuer Building	b	43.1208	-124.4183
+Cape Arago Lighthouse	b	43.341	-124.3749
+Captain Bror W. Olsson House	b	43.3631	-124.2223
+Chandler Hotel and Annex	b	43.3678	-124.2139
+Coos Bay Bridge NO. 01823	t	43.4265	-124.2223
+Coos Bay Carnegie Library	b	43.3692	-124.2172
+Coos Bay National Bank Building	b	43.3677	-124.2143
+Coquille City Hall	b	43.1757	-124.1882
+Coquille River Life Boat Station	b	43.1206	-124.4178
+Coquille River Light	b	43.1206	-124.4178
+Edwin E. Benedict House	b	43.9755	-124.0672
+Egyptian Theatre	b	43.3668	-124.2134
+First National Bank of Bandon	b	43.1189	-124.4145
+Hjalte Nerdrum House	b	43.3589	-124.2177
+Hotel North Bend	b	43.4069	-124.2245
+Hub Department Store Building	b	43.3678	-124.2134
+J. S. Coke Building	b	43.3682	-124.214
+John E. and Christina Paulson House	b	43.1745	-124.1844
+Judge Lintner Harlocker House	b	43.1734	-124.1855
+Koski Building	b	43.3682	-124.2132
+Kyle, William, and Sons, Building	b	43.9665	-124.1066
+Leo J. Cary House	b	43.1749	-124.1828
+Liberty Theatre	b	43.4051	-124.2244
+Maj. Morton Tower House	b	43.3942	-124.2755
+Marshfield City Hall	b	43.3678	-124.2157
+Marshfield Elks Temple	b	43.3674	-124.2138
+Marshfield Hotel	b	43.3693	-124.2134
+Marshfield Sun Printing Plant	b	43.3739	-124.2124
+Mingus Park Community Building	b	43.3733	-124.2276
+Myrtle Arms Apartment Building	b	43.3679	-124.2182
+Nasburg, Lockhart House	b	43.372	-124.215
+Nerdrum, Conrad House	b	43.3585	-124.2181
+Reorganized Church of Latter Day Saints	b	43.0643	-124.1398
+Seelig, Byler House	b	43.3815	-124.2273
+Siuslaw River Bridge No. 01821	t	43.9644	-124.1087
+St. James Episcopal Church	b	43.177	-124.1866
+Tower-Flanagan House	b	43.3929	-124.2764
+Tribal Hall of the Confederated Tribes of Coos, Lower Umpqua and Siuslaw Indians	b	43.3887	-124.266
+US Coast Guard Station, Umpqua River, Administration and Equipment Buildings	b	43.6637	-124.1981
+Umpaqua River Light House	t	43.6622	-124.198
+Umpqua River Bridge No. 01822	t	43.7096	-124.1009

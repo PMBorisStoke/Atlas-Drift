@@ -1,0 +1,325 @@
+Blandwood	B	36.0695	-79.7938
+F. W. Woolworth Company Building	B	36.0718	-79.7907
+Nash-Hooper House	B	36.0676	-79.1006
+Pittsylvania County Courthouse	B	36.8265	-79.3982
+Union Tavern	B	36.5387	-79.2062
+Bellemont Mill Village Historic District	d	36.0263	-79.4422
+Beverly Hills Historic District	d	36.0992	-79.4257
+Bloomsburg (Watkins House)	d	36.6364	-79.0232
+Boone Road Historic District	d	36.4975	-79.7612
+Brandon-on-the-Dan	d	36.5802	-79.1445
+Cedar Grove Rural Crossroads Historic District	d	36.1708	-79.1705
+Central Leaksville Historic District	d	36.4928	-79.7678
+Charles F. and Howard Cates Farm	d	36.1143	-79.2786
+Chatham Historic District	d	36.8262	-79.3971
+Chinqua, Penn Plantation	d	36.3851	-79.7003
+College Hill Historic District	d	36.0701	-79.8026
+Copland Fabrics	d	36.1226	-79.4044
+Danville Historic District	d	36.5827	-79.3995
+Danville Historic District	d	36.585	-79.4002
+Danville Tobacco Warehouse and Residential District	d	36.5847	-79.387
+Danville Tobacco Warehouse and Residential Historic District	d	36.5883	-79.3897
+Downtown Burlington Historic District	d	36.093	-79.438
+Downtown Danville Historic District	d	36.5879	-79.3939
+East Church Street, Starling Avenue Historic District	d	36.6875	-79.8659
+East Davis Street Historic District	d	36.089	-79.4312
+Elon College Historic District	d	36.1021	-79.5045
+Faucett Mill and House	d	36.1021	-79.1405
+Fayette Street Historic District	d	36.6932	-79.8819
+Fieldale Historic District	d	36.7024	-79.9399
+Fisher Park Historic District	d	36.0841	-79.7907
+Foust-Carpenter and Dean Dick Farms	d	36.0293	-79.6262
+Glencoe Mill Village Historic District	d	36.1419	-79.4285
+Glenwood	d	36.6552	-79.0022
+Graham Historic District	d	36.0693	-79.403
+Granite-Cora-Holt Mills Historic District	d	36.0902	-79.3655
+Greensboro Senior High School	d	36.0851	-79.8162
+Gretna Commercial Historic District	d	36.9537	-79.3615
+Guilford College	d	36.0947	-79.8811
+Guilford College Historic District	d	36.0982	-79.8736
+Hargrave Military Academy	d	36.8348	-79.4022
+Henderson Scott Farm Historic District	d	36.0411	-79.3307
+Hillsborough Historic District	d	36.0758	-79.0932
+Holden, Roberts Farm	d	36.1109	-79.0354
+Hoskins House Historic District	d	36.1386	-79.8524
+Irving Park Historic District	d	36.0978	-79.7992
+Jacob Jackson Farm	d	36.0946	-79.06
+Kellenberger Estate	d	36.0551	-79.6719
+Lakeside Mills Historic District	d	36.1053	-79.4385
+Leaksville Commercial Historic District	d	36.4904	-79.7639
+Mayodan Downtown Historic District	d	36.418	-79.9674
+Mebane Commercial Historic District	d	36.0972	-79.2682
+Mechanicsville Historic District	d	36.589	-79.3979
+Milton Historic District	d	36.5385	-79.2054
+Montrose	d	36.079	-79.1429
+North Danville Historic District	d	36.5985	-79.3839
+North Main Street Historic District	d	36.0761	-79.4002
+Oak Ridge	d	36.5807	-79.5513
+Oak Ridge Military Academy Historic District	d	36.1764	-79.9861
+Old South Mebane Historic District	d	36.0853	-79.2834
+Old South Mebane Historic District	d	36.0915	-79.2703
+Oneida Cotton Mills and Scott, Mebane Manufacturing Company Complex	d	36.0693	-79.4078
+P. Lorillard Tobacco Company Warehouse Complex	d	36.5747	-79.3847
+Pleasant Grove	d	36.7239	-79.0489
+Reidsville Historic District	d	36.3581	-79.6655
+Richardson Houses Historic District	d	36.3428	-79.6819
+Rigsbee's Rock House	d	36.0595	-79.0666
+Rocky Mount Historic District	d	36.9936	-79.8863
+Rocky Mount Historic District	d	36.9979	-79.8881
+Schoolfield Historic District	d	36.571	-79.4314
+South Benbow Road Historic District	d	36.0544	-79.7736
+South Broad, East Fifth Streets Historic District	d	36.0895	-79.4404
+Spray Industrial Historic District	d	36.5115	-79.7557
+Summerfield Historic District	d	36.2074	-79.9055
+Summit Avenue Historic District	d	36.0825	-79.7821
+Sunset Hills Historic District	d	36.0742	-79.8226
+The Highlands	d	36.7383	-79.9488
+Warren House and Warren's Store	d	36.2491	-79.1898
+Washington Mills, Mayodan Plant	d	36.4093	-79.9656
+West Davis Street-Fountain Place Historic District	d	36.0963	-79.4458
+White Oak New Town Historic District	d	36.107	-79.7793
+Whitsett Historic District	d	36.0695	-79.5635
+Yanceyville Historic District	d	36.4059	-79.3392
+442 Gorrell St, Magnolia House	b	36.0622	-79.7856
+Academy Street Historic District	b	36.3875	-79.9605
+Alamance Battleground State Historic Site	s	36.0079	-79.5194
+Alamance County Courthouse,	b	36.0693	-79.4003
+Alamance Hotel	b	36.0932	-79.4397
+Alamance Mill Village Historic District	b	36.0421	-79.4872
+Alfred Moore Scales Law Office	b	36.3892	-79.9546
+Allen House	b	36.0093	-79.5209
+Altamahaw Mill Office	b	36.184	-79.5071
+Atlantic Bank and Trust Company Building	b	36.0934	-79.4373
+Aurora Cotton Mills Finishing Plant-Baker-Cammack Hosiery Mills Plant	b	36.0868	-79.4294
+Ayr Mount	b	36.0772	-79.0914
+Beaver Creek Plantation	b	36.7199	-79.8805
+Belleview	b	36.6072	-79.8883
+Bellevue Manufacturing Company	b	36.0731	-79.1111
+Berry Hill	b	36.5458	-79.6193
+Bill's Diner	b	36.825	-79.3985
+Blue Bell Company Plant	b	36.0652	-79.7918
+Bowling Eldridge House	b	36.6981	-79.1287
+Brandon Plantation	b	36.5808	-79.1203
+Brooklyn Store and Post Office	b	36.6771	-79.151
+Brooklyn Tobacco Factory	b	36.6795	-79.1449
+Brooks, Brown House	b	36.921	-79.7086
+Brown-Graves House and Brown's Store	b	36.36	-79.4512
+Buffalo Presbyterian Church and Cemetery	b	36.1094	-79.78
+Bullard-Ray House	b	36.4904	-79.7639
+Bumpas-Troy House	b	36.0724	-79.8031
+Burleigh	b	36.4861	-79.1199
+Burnett's Diner	b	36.8257	-79.3982
+Burwell School	b	36.0794	-79.0998
+Burwell, Holland House	b	36.9778	-79.7426
+Capt. John S. Pope Farm	b	36.1989	-79.1669
+Carlbrook	b	36.7336	-79.1394
+Carolina Cadillac Company Building	b	36.0701	-79.7865
+Carrie M. Stone Cottage	b	36.0688	-79.6237
+Carter's Tavern	b	36.6752	-79.1342
+Cascade Plantation	b	36.5228	-79.6579
+Caswell County Courthouse	b	36.4054	-79.3358
+Caswell County Training School	b	36.3998	-79.3332
+Cedar Grove School	b	36.1792	-79.1367
+Cedarbrook Elementary School	b	36.5596	-79.4653
+Central Fire Station	b	36.076	-79.791
+Charles Benbow House	b	36.1657	-79.9938
+Charles D. McIver School, Former	b	36.0633	-79.801
+Charles H. Ireland House	b	36.074	-79.7973
+Charles T. Holt House	b	36.0866	-79.3689
+Chatham Southern Railway Depot	b	36.8208	-79.4024
+Clerk's Office	b	36.8268	-79.4001
+Commandant's House	b	36.0718	-79.1231
+Cross Roads Presbyterian Church and Cemetery and Stainback Store	b	36.1702	-79.2863
+Dan River Mill No. 8	b	36.5916	-79.3949
+Dan's Hill	b	36.5893	-79.4799
+Daniel P. Foust House	b	36.0784	-79.5799
+Danville Municipal Building	b	36.5862	-79.3918
+Danville National Cemetery	s	36.5862	-79.3891
+Danville Public Library	b	36.5809	-79.4001
+Danville Southern Railway Passenger Depot	b	36.5838	-79.3837
+David Faucette House	b	36.1225	-79.1552
+Deep River Friends Meeting House and Cemetery	b	36.0319	-79.965
+Dempsey-Reynolds-Taylor House	b	36.4914	-79.7655
+Dewberry Hill	b	36.5966	-79.0476
+Dixon-Leftwich-Murphy House	b	36.0797	-79.7867
+Doctors Building	b	36.5817	-79.4014
+Dr. Arch Jordan House	b	36.186	-79.0188
+Dr. David P. Weir House	b	36.0746	-79.7964
+Dr. Franklin King House, Idlewild	b	36.4906	-79.7609
+Dr. Joseph A. McLean House	b	36.0709	-79.6314
+Dr. Richard Thornton House	b	36.9782	-79.0339
+Dry Bridge School	b	36.692	-79.8488
+Durham Hosiery Mill No. 15	b	36.0974	-79.2731
+Eagle Lodge	b	36.0755	-79.0994
+East White Oak School, Former	b	36.1011	-79.7601
+Edgewood	b	36.7408	-79.9509
+Edward J. Forney House	b	36.0656	-79.8131
+Edward and Frances S. Loewenstein House	b	36.1039	-79.7939
+Efird Building	b	36.093	-79.4376
+Eltham Manor	b	36.7339	-79.9673
+Eno Cotton Mill	b	36.0694	-79.1133
+Ethel F. Black Hall	b	36.0682	-79.7797
+Finney, Lee House	b	36.8356	-79.7985
+First Baptist Church	b	36.4953	-79.7636
+First Baptist Church	b	36.0903	-79.4343
+First Baptist Church	b	36.3574	-79.6642
+First Christian Church of Burlington	b	36.0949	-79.4395
+Fisher Park Historic District	b	36.0792	-79.787
+Francis Marion Smith House	b	36.1044	-79.5409
+Galloway,John Marion, House	b	36.0866	-79.7896
+Garland-Buford House	b	36.4501	-79.1557
+Gibsonville School	b	36.1074	-79.5441
+Gilbert's Restaurant	b	36.8358	-79.3933
+Glencoe School	b	36.1465	-79.4236
+Gosney Store	b	36.68	-79.3202
+Gov. David S. Reid House	b	36.3603	-79.6629
+Granite Mill	b	36.091	-79.3673
+Graves House	b	36.4041	-79.3319
+Green Hill Cemetery Gatekeeper's House	b	36.0797	-79.795
+Greensboro Historical Museum	b	36.0756	-79.7879
+Greer House	b	36.9949	-79.8856
+Griers Presbyterian Church and Cemetery	b	36.3473	-79.2192
+Griffis-Patton House	b	36.118	-79.3174
+Guilford County Courthouse	b	36.0722	-79.7926
+Guilford Mill	b	36.1606	-79.978
+Harden Thomas Martin House	b	36.0746	-79.8022
+Hawfields Presbyterian Church	b	36.0581	-79.306
+Hazel-Nash House	b	36.0791	-79.1009
+Heartsease	b	36.079	-79.1018
+Henry-Vernon House	b	36.3005	-79.1033
+High Rock Farm	b	36.2601	-79.5664
+Hillsdale Brick Store	b	36.2007	-79.8472
+Hillside	b	36.0757	-79.7925
+Holly Gate	b	36.0718	-79.5636
+Holt-Frost House	b	36.0999	-79.4383
+Horner Houses	b	36.0999	-79.4363
+Hotel Danville	b	36.5871	-79.3946
+House on Wagstaff Farm	b	36.463	-79.0799
+Hylton Hall	b	36.5677	-79.4262
+I.M. Allen House	b	36.588	-79.4024
+Ingleside	b	36.5966	-79.8564
+James Benson Dudley Senior High School and Gymnasium	b	36.0598	-79.7647
+James H. and Anne B. Willis House	b	36.0935	-79.8036
+James Malone House	b	36.394	-79.1575
+Jefferson Standard Building	b	36.073	-79.7921
+Jennings, Baker House	b	36.3554	-79.6782
+John Johnston House	b	36.4358	-79.2827
+John Redd Smith Elementary School	b	36.7185	-79.9104
+John Waddey Carter House	b	36.6885	-79.8657
+John and Nancy Yeatts House	b	36.8945	-79.4275
+Johnston Hall	b	36.1003	-79.5001
+Judson Mock Voehringer Company Hosiery Mill	b	36.0622	-79.8354
+Julius I. Foust Building	b	36.0672	-79.8078
+Kernodle, Pickett House	b	36.0219	-79.4616
+Kerr Scott Farm	b	36.0617	-79.3488
+Kerr, Patton House	b	36.027	-79.313
+Kimrey, Haworth House	b	36.089	-79.8785
+L. Banks Holt House	b	36.0191	-79.4914
+L. Richardson Memorial Hospital, Former	b	36.0679	-79.7704
+Langhorne House	b	36.5801	-79.4032
+Latham-Baker House	b	36.0823	-79.7914
+Leaksville, Spray Institute	b	36.4931	-79.7592
+Little Cherrystone	b	36.8244	-79.3525
+Little Post Office	b	36.685	-79.8655
+Longwood	b	36.5279	-79.219
+Low House	b	36.05	-79.5701
+Lyndon Street Townhouses	b	36.0713	-79.7851
+Main Street Methodist Episcopal Church South	b	36.5755	-79.3968
+Marshall Field and Company Clubhouse	b	36.6914	-79.932
+Martinsville Novelty Corporation Factory	b	36.6771	-79.8615
+May Hosiery Mills Knitting Mill	b	36.0915	-79.4404
+McCauley, Watson House	b	36.1898	-79.3965
+McCray School	b	36.1804	-79.3797
+Melrose/Williamson House	b	36.4294	-79.2973
+Menagerie Carousel	t	36.0844	-79.4533
+Michael Sherwood House	b	36.0741	-79.7951
+Milton State Bank	b	36.5387	-79.2046
+Minneola Manufacturing Company Cloth Warehouse	b	36.1044	-79.5417
+Minneola Manufacturing Company Mill	b	36.105	-79.5443
+Moore House	b	36.3691	-79.429
+Moore-Holt-White House	b	36.0887	-79.4347
+Moorefields	b	36.0521	-79.145
+Mountain View	b	36.7845	-79.4034
+Mt. Sinai Baptist Church	b	36.4941	-79.7683
+Murphey School	b	36.0291	-79.0147
+Nash Law Office	b	36.0743	-79.1012
+Nicholas and Lucretia Thompson House	b	36.3943	-79.1505
+North Washington Avenue Workers' House	b	36.3653	-79.6711
+Occoneechee Speedway	s	36.0746	-79.0819
+Old Orange County Courthouse	b	36.093	-79.0986
+Paisley-Rice Log House	b	36.1263	-79.2549
+Penn House	b	36.3575	-79.669
+Penn-Wyatt House	b	36.5827	-79.3998
+Phillip Craft House	b	36.9034	-79.4596
+Pilot Life Insurance Company Home Office	b	36.0212	-79.8853
+Polly Fogleman House	b	36.0078	-79.538
+Pomona High School, Former	b	36.0631	-79.8299
+Poteat House	b	36.4213	-79.3071
+Pratt Cabe Harris House	b	36.0586	-79.0079
+Proximity Print Works	b	36.1007	-79.7718
+R.L. Stone House	b	36.7576	-79.9844
+Red House Presbyterian Church	b	36.4875	-79.1625
+Redfield	b	36.7016	-79.0779
+Reidsville High School, Former	b	36.3629	-79.6702
+Reuben Wallace McCollum House	b	36.3145	-79.6701
+Revolution Cotton Mills	b	36.0999	-79.7782
+Ridge Road School	b	36.1283	-79.1196
+Riverside	b	36.6618	-79.0739
+Rock Run School	b	36.7183	-79.98
+Rose Hill	b	36.3725	-79.4315
+Ruffin-Roulhac House	b	36.0819	-79.0991
+Sans Souci	b	36.0826	-79.0962
+Schley Grange Hall	b	36.1537	-79.0629
+Schoolfield School Complex	b	36.5676	-79.4239
+Schoolfield Welfare Building	b	36.5692	-79.424
+Scuffle Hill	b	36.6895	-79.866
+Shaw-Cude House	b	36.1241	-79.9835
+Sidney Cotton Mill	b	36.0814	-79.4073
+Sigmund Sternberger House	b	36.0813	-79.7787
+Simeon Wagoner House	b	36.1254	-79.5584
+Snow Creek Anglican Church	b	36.9184	-79.662
+Southern Railway Passenger Station	b	36.0939	-79.4364
+St. Athanasius Episcopal Church and Parish House and the Church of the Holy Comforter	b	36.0917	-79.434
+St. Luke's Episcopal Church	b	36.5171	-79.7605
+St. Matthew's Episcopal Church and Churchyard	b	36.0764	-79.095
+Stagg House	b	36.0983	-79.4441
+Stagville	b	36.1171	-79.8375
+Stoneleigh	b	36.7348	-79.9454
+Summerfield School Gymnasium and Community Center	b	36.2004	-79.9052
+Sunny Side	b	36.0205	-79.4823
+The Boxwoods	b	36.3824	-79.9627
+The Farm	b	36.9889	-79.892
+Thomas Claiborne Creasy House	b	36.9519	-79.3618
+Thomas Guy House	b	36.01	-79.268
+Thomas Scott House	b	36.169	-79.7911
+US Post Office	b	36.092	-79.4402
+Union Cemetery	s	36.0589	-79.7911
+United States Post Office and Court House	b	36.0731	-79.7935
+Vanstory Hall	b	36.0747	-79.7775
+Virginia Home	b	36.7055	-79.9399
+Wadsworth Congregational Church	b	36.047	-79.5977
+Wafco Mills	b	36.0689	-79.7987
+Washington Iron Furnace	t	36.9871	-79.8916
+Waverly Plantation	b	36.5355	-79.0809
+Wemple-Shelton House	b	36.406	-79.3846
+Wentworth Methodist Episcopal Church and Cemetery	b	36.401	-79.7776
+West Market Street Methodist Episcopal Church, South	b	36.0737	-79.7931
+Western Electric Company-Tarheel Army Missile Plant	b	36.0975	-79.4081
+White Furniture Company	b	36.0961	-79.2664
+Wilbur and Martha Carter House	b	36.0986	-79.8088
+Wildwood	b	36.4558	-79.1961
+William Cook House	b	36.0331	-79.284
+William Fields House	b	36.0651	-79.789
+William Henry and Sarah Holderness House	b	36.3933	-79.3882
+William Rankin and Elizabeth Wharton Smith House	b	36.0791	-79.5806
+Williamson Farm	b	36.5573	-79.1381
+Windsor Cotton Mills Office	b	36.0895	-79.4294
+Winslow Hospital	b	36.5692	-79.3996
+Woodlawn School	b	36.1109	-79.2951
+Woods-Meade House	b	36.9966	-79.8879
+Woodside	b	36.5257	-79.1836
+Woolworth Building	b	36.0699	-79.7899
+World War Memorial Stadium	b	36.0798	-79.7773
+Wright Tavern	b	36.3985	-79.77
+Wright's Automatic Machinery Company	b	36.0112	-79.9932
+Yates Tavern	b	36.9356	-79.3678

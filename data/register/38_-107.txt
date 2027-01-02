@@ -1,0 +1,47 @@
+Alpine Tunnel Historic District	d	38.6308	-106.4025
+Behrman Ranch	d	38.8791	-106.16
+Comanche Drive-In	d	38.8226	-106.1834
+Head Lettuce Day-Collegiate Peaks Stampede Rodeo Grounds	d	38.8231	-106.1533
+Hutchinson Ranch	d	38.521	-106.0411
+McFadden Brothers Ranch East Headquarters	d	38.9565	-106.203
+Nachtrieb-Kelly Ranch	d	38.7977	-106.138
+Rock Ledge Ranch-Franzel Ranch	d	38.8222	-106.1987
+Saguache Downtown Historic District	d	38.0871	-106.1378
+Smith-Friskey Ranch	d	38.793	-106.1991
+St. Elmo Historic District	d	38.7052	-106.3461
+Town of Crested Butte	d	38.8705	-106.981
+Town of Crested Butte	d	38.8695	-106.9861
+Vicksburg Mining Camp	d	38.9989	-106.3772
+Bridge over Arkansas River	t	38.8135	-106.104
+Brown's Canyon Bridge	t	38.6146	-106.0618
+Buena Vista Ranger Station	b	38.8431	-106.1289
+Chaffee County Courthouse and Jail Buildings	b	38.8437	-106.1275
+Chaffee County Poor Farm	b	38.5522	-106.0331
+Cleora Cemetery	s	38.5097	-106.9686
+Crested Butte Denver and Rio Grande Railroad Depot	b	38.8697	-106.9787
+Edgerton House	b	38.5426	-106.9333
+Fisher-Zugelder House and Smith Cottage	b	38.55	-106.9287
+Gas Creek School	b	38.7228	-106.0869
+Grace Episcopal Church	b	38.8409	-106.1332
+Gunnison River Bridge I	t	38.5329	-106.9523
+Gunnison River Bridge II	t	38.534	-106.9491
+Hutchinson Ranch	b	38.5156	-106.0431
+J. M. Bonney House	b	38.8441	-106.1374
+Jacobs Building	b	38.8433	-106.1287
+Kelley, McDonald House	b	38.84	-106.1374
+Littlejohn Mine Complex	b	38.9545	-106.3145
+Maxwell Park School	b	38.7962	-106.1472
+Maysville School	b	38.5395	-106.1905
+McFadden Barn	b	38.9629	-106.2168
+Morley Bridge	t	38.6751	-106.3648
+Ohio-Colorado Smelting and Refining Company Smokestack	t	38.552	-106.0242
+Pedro, Botz House	b	38.548	-106.0149
+Poncha Springs Schoolhouse	b	38.5148	-106.0719
+Saguache School and Jail Buildings	b	38.0877	-106.1444
+Sargents Water Tank, Denver and Rio Grande Railroad, Western Line	t	38.4045	-106.4159
+St. Paul African Methodist Episcopal (AME) Church	b	38.2463	-106.6182
+Valley View School	b	38.5358	-106.043
+Vienna Bakery, Johnson Restaurant	b	38.5449	-106.9267
+Webster Building	b	38.5459	-106.9272
+William and Anna Fay House	b	38.8418	-106.1285
+Winfield Mining Camp	s	38.9859	-106.4417

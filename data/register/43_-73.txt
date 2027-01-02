@@ -1,0 +1,366 @@
+Brown Bridge	T	43.5663	-72.9189
+Calvin Coolidge Homestead District	D	43.5369	-72.7238
+George Perkins Marsh Boyhood Home	B	43.6312	-72.5193
+Justin Smith Morrill Homestead	B	43.8637	-72.375
+Robbins and Lawrence Armory and Machine Shop	B	43.4751	-72.3896
+Robert Frost Farm	B	43.9666	-72.9968
+Rockingham Meetinghouse	B	43.188	-72.486
+Saint-Gaudens National Historic Site	D	43.5014	-72.3701
+Salmon P. Chase Birthplace	B	43.4551	-72.3866
+Stellafane Observatory	B	43.2779	-72.5193
+The Epic of American Civilization Murals	O	43.7052	-72.2887
+Advent Camp Meeting Grounds Historic District	d	43.6623	-72.3114
+Aloha Camp	d	43.9319	-72.1579
+Aloha Hive Camp	d	43.9063	-72.2236
+Asa May House	d	43.9265	-72.2083
+Ascutney Mill Dam Historic District	d	43.4793	-72.3956
+Bellows Falls Downtown Historic District	d	43.1351	-72.4456
+Bellows Falls Neighborhood Historic District	d	43.131	-72.4471
+Bellows Falls Neighborhood Historic District	d	43.1322	-72.4476
+Bethel Village Historic District	d	43.828	-72.631
+Billings Marsh Rockefeller National Historical Park	d	43.6335	-72.5205
+Bradford Village Historic District	d	43.9997	-72.1257
+Brigham Hill Historic District	d	43.7353	-72.3221
+Brook Farm	d	43.442	-72.6556
+Camp Billings	d	43.8907	-72.2326
+Camp Wyoda	d	43.8926	-72.2306
+Canaan Street Historic District	d	43.6676	-72.0398
+Central Business District	d	43.372	-72.3366
+Charlestown Main Street Historic District	d	43.2367	-72.4236
+Chester Village Historic District	d	43.2663	-72.602
+Christian Street Rural Historic District	d	43.6873	-72.3128
+Colburn Park Historic District	d	43.6425	-72.2514
+Coolidge State Park	d	43.5532	-72.6986
+Danby Village Historic District	d	43.3479	-72.9956
+Demers Avenue Historic District	d	43.6601	-72.313
+Depot Square Historic District	d	43.9235	-72.666
+Enfield Village Historic District	d	43.6415	-72.1278
+Fletcher, Fullerton Farm	d	43.5698	-72.5594
+Follett Stone Arch Bridge Historic District	d	43.048	-72.6991
+Gen. Lewis R. Morris House	d	43.2905	-72.4102
+George-Pine-Henry Street Historic District	d	43.1333	-72.4492
+Gifford Woods State Park	d	43.6754	-72.8118
+Gilbert's Hill	d	43.6496	-72.5391
+Goodrich Four Corners Historic District	d	43.7561	-72.278
+Grafton Village Historic District	d	43.1743	-72.6058
+Hartford Village Historic District	d	43.6627	-72.3382
+Hay Estate	d	43.351	-72.0455
+Houghtonville Historic District	d	43.2	-72.6491
+Isaac M. Raymond Farm	d	43.6611	-72.5677
+Jericho Rural Historic District	d	43.7069	-72.3771
+Jones Circle Historic District	d	43.714	-72.3101
+Kingsley Grist Mill Historic District	d	43.5241	-72.94
+Lanakila Camp	d	43.9408	-72.1503
+Lower Village District	d	43.3751	-72.3435
+Ludlow Village Historic District	d	43.3983	-72.6987
+Lyme Center Historic District	d	43.7997	-72.1259
+Lyme Common Historic District	d	43.8119	-72.1563
+Mari-Castle	d	43.9179	-72.6683
+Marsh-Billings-Rockefeller National Historical Park	d	43.6329	-72.5377
+Mechanicsville Historic District	d	43.1733	-72.5982
+Middletown Rural Historic District	d	43.1895	-72.6273
+Mission of the Church of Our Savior	d	43.6198	-72.7563
+Monadnock Mills	d	43.3737	-72.3383
+Moore and Thompson Paper Mill Complex	d	43.1338	-72.4419
+North Charlestown Historic District	d	43.31	-72.387
+Norwich Mid-Century Modern Historic District	d	43.7127	-72.3184
+Norwich Village Historic District	d	43.7164	-72.3101
+Orford Street Historic District	d	43.9061	-72.1278
+Parker Hill Rural Historic District	d	43.2296	-72.4795
+Plymouth Historic District	d	43.5449	-72.7111
+Quechee Historic Mill District	d	43.6511	-72.4221
+Randolph Center Historic District	d	43.9393	-72.6112
+Rockingham Village Historic District	d	43.1879	-72.4893
+Rural Otter Creek Valley Historic District	d	43.4529	-72.9858
+Saddlebow Farm	d	43.617	-72.6227
+Saint-Gaudens National Historic Site Historic District	d	43.4997	-72.3749
+Saxtons River Village Historic District	d	43.14	-72.5081
+South Londonderry Village Historic District	d	43.1895	-72.8134
+South Royalton Historic District	d	43.8222	-72.5207
+South Windham Village Historic District	d	43.1288	-72.7125
+South Woodstock Village Historic District	d	43.5642	-72.5323
+Southview Housing Historic District	d	43.2859	-72.4749
+Springfield Downtown Historic District	d	43.302	-72.4849
+Springfield Downtown Historic District	d	43.2976	-72.4836
+Stockbridge Common Historic District	d	43.787	-72.7548
+Stone Village Historic District	d	43.2741	-72.5925
+Strafford Village Historic District	d	43.8659	-72.3771
+Stratton Mountain Lookout Tower	d	43.086	-72.9247
+Taftsville Historic District	d	43.6313	-72.4731
+Terraces Historic District	d	43.6517	-72.3238
+The King Farm	d	43.624	-72.5431
+Theron Boyd Homestead	d	43.6316	-72.4635
+Thetford Center Historic District	d	43.8306	-72.2517
+Thetford Hill Historic District	d	43.8176	-72.2291
+Thetford Hill State Park	d	43.8128	-72.2386
+Townshend State Park	d	43.0374	-72.7105
+Tunbridge Village Historic District	d	43.8887	-72.4939
+Vermont Academy Campus Historic District	d	43.143	-72.509
+Wallingford Main Street Historic District	d	43.472	-72.977
+Washington Common Historic District	d	43.1762	-72.096
+Weathersfield Center Historic District	d	43.3795	-72.4675
+West Hartford Village Historic District	d	43.7185	-72.4151
+West Townshend Village Historic District	d	43.083	-72.7096
+Westminster Terrace Historic District	d	43.1262	-72.4451
+Westminster Village Historic District	d	43.0693	-72.4614
+Weston Village Historic District	d	43.2918	-72.7952
+White River Junction Historic District	d	43.6471	-72.3198
+White River Junction Historic District	d	43.6487	-72.3189
+Wilder Village Historic District	d	43.6757	-72.3084
+Wilgus State Park	d	43.3916	-72.4105
+Williams Street Extension Historic District	d	43.1319	-72.4505
+Windham Village Historic District	d	43.178	-72.7269
+Windsor Village Historic District	d	43.4817	-72.387
+Windsor Village Historic District	d	43.4859	-72.392
+Windsor Village Historic District	d	43.4808	-72.3887
+Woodstock Village Historic District	d	43.6275	-72.514
+Aaron Jr. and Susan Parker Farm	b	43.4174	-72.6105
+Abbott Memorial Library	b	43.6651	-72.5392
+Acworth Congregational Church	b	43.2191	-72.2934
+Acworth Silsby Library	b	43.2184	-72.2919
+Adams Gristmill Warehouse	b	43.1322	-72.4545
+Aiken Stand Complex	b	43.7326	-72.5902
+Anthony Scoville House	b	43.474	-72.8339
+Arthur Perkins House	b	43.5916	-72.9685
+Ascutney State Park	s	43.4401	-72.4343
+Atherton Farmstead	b	43.415	-72.5455
+Augustus and Laura Blaisdell House	b	43.2673	-72.5901
+Backside Inn	b	43.3131	-72.1137
+Bartonsville Covered Bridge	t	43.2243	-72.5363
+Beaver Meadow School	b	43.7645	-72.3715
+Beaver Meadow Union Chapel	b	43.7645	-72.3736
+Bellows Falls Co-operative Creamery Complex	b	43.1322	-72.4423
+Bellows Falls Times Building	b	43.1317	-72.4489
+Best's Covered Bridge	t	43.4554	-72.5157
+Bethel Town Hall	b	43.8325	-72.6336
+Black River Academy	b	43.3965	-72.6954
+Blow-Me-Down Covered Bridge	t	43.5173	-72.3739
+Blow-Me-Down Grange	b	43.5338	-72.3561
+Bowers Covered Bridge	t	43.4618	-72.4909
+Braintree Hill Meetinghouse and Cemetery	b	43.9693	-72.6881
+Braley Covered Bridge	t	43.9284	-72.5567
+Bridge 15	t	43.7821	-72.4596
+Bridge 22	t	43.9882	-72.1302
+Bridgewater Corners Bridge	t	43.5868	-72.6566
+Bridgewater Village School	b	43.5882	-72.6244
+Bridgewater Woolen Mill	b	43.5872	-72.6205
+Brookline Baptist Church	b	43.0149	-72.6074
+Brown Covered Bridge	t	43.5663	-72.919
+Burford House	b	43.3	-72.148
+Butterfield House	b	43.1735	-72.6065
+Canaaan Meetinghouse	b	43.6646	-72.0431
+Capt. John Gunnison House	b	43.2961	-72.1277
+Cavendish Universalist Church	b	43.3848	-72.6057
+Center Meetinghouse	b	43.3213	-72.0351
+Centre Village Meeting House	b	43.5921	-72.1188
+Chaffee House	b	43.6074	-72.9738
+Chaffee, Moloney Houses	b	43.6075	-72.9918
+Chandler Music Hall and Bethany Parish House	b	43.9257	-72.6655
+Charles Marsh Law Office	b	43.6268	-72.5058
+Charlestown Town Hall	b	43.2354	-72.4029
+Cilley Covered Bridge	t	43.8832	-72.5044
+Claremont City Hall	b	43.3725	-72.3369
+Claremont Warehouse No. 34	b	43.3758	-72.3444
+Clarendon Congregational Church	b	43.5185	-72.9707
+Cold River Bridge	t	43.5701	-72.966
+Cold River Bridge	t	43.1704	-72.3456
+Congregational Church of Chelsea	b	43.9888	-72.4463
+Congregational Church of Ludlow	b	43.3972	-72.6967
+Cornish, Windsor Covered Bridge	t	43.474	-72.3831
+Cote House	b	43.2957	-72.1172
+Covit House	b	43.2957	-72.1142
+Crowley Cheese Factory	b	43.4239	-72.7864
+Damon Hall	b	43.5414	-72.3997
+Daniel Gay House	b	43.7882	-72.6977
+David Dexter House	b	43.377	-72.3373
+David Sumner House	b	43.5402	-72.3985
+Dewey House	b	43.6416	-72.4049
+Dexter Richards & Sons Woolen Mill	b	43.366	-72.1638
+Dingleton Hill Covered Bridge	t	43.4642	-72.3687
+Drewsville Mansion	b	43.1269	-72.3924
+Durham House	b	43.2757	-72.1336
+Eagle Block	b	43.3636	-72.1721
+East Clarendon Railroad Station	b	43.5262	-72.9328
+Ely Boston & Maine Railroad Depot	b	43.8735	-72.1774
+Enfield Center Town House	b	43.591	-72.1105
+English Church	b	43.3832	-72.3713
+Eureka Schoolhouse	b	43.2703	-72.4517
+Ezekiel Emerson Farm	b	43.8568	-72.8215
+Fairlee Railroad Depot	b	43.9065	-72.1441
+Fairlee Town Hall	b	43.9084	-72.1423
+Farwell School	b	43.3096	-72.388
+Fire District No. 2 Firehouse	b	43.2701	-72.5892
+First Baptist Church of Cornish	b	43.4985	-72.2794
+First Congregational Church and Meetinghouse	b	43.0471	-72.6689
+First Universalist Chapel	b	43.2276	-72.1783
+Fletcher Memorial Library	b	43.3967	-72.6945
+Flint Covered Bridge	t	43.949	-72.4581
+Foundry Bridge	t	43.9145	-72.4766
+Fowler-Steele House	b	43.4901	-72.3856
+Fox Stand	b	43.8234	-72.5646
+Fox, Cook Farm	b	43.4565	-72.9907
+Garber House	b	43.2788	-72.1318
+Gas Station at Bridge and Island Streets	b	43.1318	-72.4485
+Gate of the Hills	b	43.8209	-72.6302
+Gen. Robinson Hall House	b	43.4297	-72.9895
+Giffin House	b	43.299	-72.1475
+Gifford Covered Bridge	t	43.9167	-72.5565
+Gilead Brook Bridge	t	43.8736	-72.6473
+Gilsum Stone Arch Bridge	t	43.0389	-72.27
+Glimmerstone	b	43.3829	-72.613
+Gould's Mill Bridge	t	43.2728	-72.454
+Grafton Congregational Church and Chapel	b	43.1735	-72.6111
+Grafton Distric Schoolhouse No. 2	b	43.1738	-72.6063
+Grafton Post Office	b	43.1739	-72.6065
+Great Hollow Road Stone Arch Bridge	t	43.687	-72.2328
+Great Stone Dwellinghouse	b	43.6223	-72.1654
+Green Mountain Cottage	b	43.4149	-72.8186
+Greenwood House	b	43.2579	-72.5867
+H. H. Baxter Memorial Library	b	43.6123	-72.9809
+Hager Farm	b	43.4363	-72.9902
+Hale-Brodne House	b	43.9914	-72.4459
+Hall Covered Bridge	t	43.1368	-72.4873
+Hanover Town Library	b	43.6948	-72.2178
+Harrington House	b	43.8214	-72.6317
+Hartford Library	b	43.6615	-72.3425
+Hartness House	b	43.3052	-72.476
+Hayward and Kibby Mill	b	43.8914	-72.4916
+Hewitt House	b	43.6361	-72.1427
+Historic Crown Point Road	s	43.3935	-72.5015
+Homer Waldo Farm	b	43.4649	-72.9821
+Howard Hardware Storehouse	b	43.1321	-72.4423
+Howe Covered Bridge	t	43.8649	-72.4989
+Hulett Farm	b	43.4338	-72.9905
+Hutchinson House	b	43.122	-72.3281
+Immaculate Heart of Mary School	b	43.6091	-72.9754
+Indian Stones	o	43.4465	-72.5347
+Iron Bridge at Howard Hill Road	t	43.4045	-72.5752
+Isaac Reed House	b	43.3642	-72.1722
+Janicke House	b	43.2964	-72.1149
+Jedediah II Strong House	b	43.6456	-72.4
+Jeffrey House	b	43.2705	-72.5979
+John Wilder House	b	43.2922	-72.7949
+Jones Hall	b	43.1166	-72.1993
+Joseph Fessenden House	b	43.8152	-72.5468
+Joseph and Daniel Marsh House	b	43.6487	-72.3969
+Juniper Hill Farm, Maxwell Evarts House	b	43.4926	-72.3961
+Kemp Jewett Marlens House	b	43.1573	-72.2929
+Kendron Brook Bridge	t	43.5815	-72.5148
+Kenyon Bridge	t	43.4669	-72.3503
+Kidder Covered Bridge	t	43.1691	-72.6053
+Kimball Public Library	b	43.9254	-72.6656
+Kingsbury Covered Bridge	t	43.8813	-72.5817
+Kingsley Covered Bridge	t	43.5236	-72.9412
+Knights-Morey House	b	43.3243	-72.1225
+Langdon Meeting House	b	43.1651	-72.3799
+Larkin Covered Bridge	t	43.9228	-72.4652
+Laurel Glen Mausoleum, Laurel Hall	b	43.4849	-72.8798
+Lear House	b	43.3308	-72.1043
+Lempster Meetinghouse	b	43.2391	-72.21
+Lincoln Covered Bridge	t	43.6007	-72.569
+Linden Terrace	b	43.617	-72.9847
+Little Red School House 1835 District No. 7	b	43.3358	-72.1679
+Lockwood-Boynton House	b	43.3332	-72.5261
+Locust Creek House Complex	b	43.8089	-72.6505
+Londonderry Town House	b	43.1948	-72.8144
+Longfellow School	b	43.6088	-72.9778
+Louis St. Gaudens House and Studio	b	43.5003	-72.347
+Luce Farm	b	43.8021	-72.7299
+Ludlow Graded School	b	43.3969	-72.6974
+Lyme-East Thetford Bridge	t	43.8119	-72.1835
+Maple Hill Farm	b	43.7367	-72.3019
+Martin's Mill Covered Bridge	t	43.5323	-72.3959
+McKenstry Manor	b	43.8676	-72.6553
+Meeting House Farm	b	43.7311	-72.3069
+Meriden Bridge	t	43.5536	-72.2661
+Meriden Town Hall	b	43.5482	-72.2609
+Mill Covered Bridge	t	43.8914	-72.4916
+Milldean and Alexander, Davis House	b	43.1722	-72.6074
+Miss Bellows Falls Diner	b	43.135	-72.4471
+Mothers' and Daughters' Club House	b	43.5362	-72.3548
+Moxley Covered Bridge	t	43.957	-72.4633
+NAMCO Block	b	43.4756	-72.3892
+Nettleton House	b	43.3642	-72.1715
+Oak Hill Cemetery Chapel	b	43.1256	-72.4524
+Old Brick Church	b	43.1224	-72.5782
+Old Christ Church	b	43.875	-72.647
+Old Constitution House	b	43.4842	-72.3856
+Old South Church	b	43.4779	-72.3877
+Ottauquechee River Bridge	t	43.6025	-72.3543
+Owen Moon Farm	b	43.555	-72.5327
+Paramount Theater	b	43.6035	-72.9797
+Park Farm	b	43.193	-72.6525
+Park Street School	b	43.2991	-72.4853
+Peabody Library	b	43.8853	-72.2606
+Peck, Porter House	b	43.0781	-72.4266
+Pier Bridge	t	43.3621	-72.2414
+Piermont Bridge	t	43.978	-72.1121
+Pike House	b	43.3004	-72.1474
+Plainfield Town Hall	b	43.5356	-72.3541
+Pollard Block	b	43.3826	-72.6381
+Post Mills Church	b	43.8875	-72.2518
+Prentiss Bridge	t	43.1532	-72.3935
+Proctor-Clement House	b	43.6267	-72.9859
+Progressive Market	b	43.6464	-72.3187
+Protectworth Tavern	b	43.5104	-72.0336
+Purnell House	b	43.3087	-72.1586
+Quechee Gorge Bridge	t	43.6378	-72.4085
+Reading Town Hall	b	43.4557	-72.5372
+Rev. George Daman House	b	43.6091	-72.5619
+Richards Free Library	b	43.3668	-72.1757
+Robertson Paper Company Complex	b	43.1323	-72.4489
+Root School	b	43.7562	-72.2771
+Round Schoolhouse	b	43.0214	-72.6043
+Royalton Mill Complex	b	43.8319	-72.5152
+Ruth Stone House	b	43.8535	-72.9989
+Sawyer, Medlicott House	b	43.9779	-72.1053
+Scott Covered Bridge	t	43.0483	-72.6968
+Scranton House	b	43.3122	-72.1293
+Seavey House	b	43.2983	-72.1469
+Shedd, Porter Memorial Library	b	43.1491	-72.3616
+Simons' Inn	b	43.258	-72.7164
+Simpsonville Stone Arch Bridge	t	43.0704	-72.6549
+South Congregational Church	b	43.3613	-72.1702
+South Reading Schoolhouse	b	43.4761	-72.5942
+South Tunbridge Methodist Episcopal Church	b	43.8568	-72.5016
+Spaulding Bridge	t	43.3825	-72.6082
+Spencer Hollow School	b	43.3008	-72.4312
+Spring Hill Farm	b	43.6261	-72.2248
+Springfield Town Hall and Howard Memorial Methodist Church	b	43.4955	-72.0482
+St. Pauls's Episcopal Church	b	43.8154	-72.5461
+St. Peter's Church and Mount St. Joseph Convent Complex	b	43.6024	-72.9857
+Stelljes House	b	43.2607	-72.1166
+Stephen Rowe Bradley House	b	43.0796	-72.4297
+Stockbridge Four Corners Bridge	t	43.7823	-72.758
+Stone Arch Underpass	t	43.6344	-72.3054
+Sullivan County Courthouse	b	43.3647	-72.1722
+Taftsville Covered Bridge	t	43.6398	-72.4675
+The Samuel Morey Memorial Bridge	t	43.907	-72.1392
+Thetford Center Covered Bridge	t	43.8319	-72.2528
+Town Hall and Courthouse	b	43.3643	-72.1722
+Trinity Church	b	43.467	-72.3846
+Twing Buckman House	b	43.4708	-72.3902
+Union Village Covered Bridge	t	43.7888	-72.2541
+Unity Town Hall	b	43.3034	-72.2613
+Upper Falls Covered Bridge	t	43.3987	-72.522
+Wales N. Johnson House	b	43.6124	-72.5494
+Walpole Academy	b	43.0789	-72.4252
+Walter and Sylvia Stockmayer House	b	43.7276	-72.3054
+Watkins School	b	43.6093	-72.995
+Welcome Acres	b	43.3045	-72.1534
+West Fairlee Center Church	b	43.943	-72.2249
+West Hartford Bridge	t	43.7122	-72.4177
+West Townshend Stone Arch Bridge	t	43.0846	-72.7096
+West Woodstock Bridge	t	43.6144	-72.5429
+Wheelock House	b	43.0336	-72.663
+Willard Covered Bridge	t	43.5938	-72.3497
+William A. Hall House	b	43.13	-72.4452
+William Rossiter House	b	43.3724	-72.3443
+Williams River Route 5 Bridge	t	43.1826	-72.4596
+Williamson House	b	43.3336	-72.1142
+Windsor House	b	43.4823	-72.3858
+Windswept Acres-Powers House	b	43.2585	-72.1183
+Woodstock Warren Through Truss Bridge	t	43.6005	-72.5889
+Worrall Covered Bridge	t	43.2117	-72.5353
+Wright's Bridge	t	43.3592	-72.2591
+Zachariah Spaulding Farm	b	43.3816	-72.6912

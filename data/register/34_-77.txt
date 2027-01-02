@@ -1,0 +1,15 @@
+Beaufort Historic District	d	34.715	-76.6712
+Cape Lookout Coast Guard Station	d	34.6034	-76.5379
+Cape Lookout Village Historic District	d	34.6154	-76.5318
+Morehead City Historic District	d	34.7229	-76.7131
+Cape Lookout Light Station	t	34.6236	-76.5249
+Carteret County Home	b	34.7285	-76.649
+Clubfoot and Harlow Canal	t	34.8421	-76.7515
+Earle W. Webb, Jr. Memorial Civic Center and Library	b	34.7207	-76.714
+Fort Macon	b	34.696	-76.6787
+Gibbs House	b	34.7193	-76.6549
+HMT BEDFORDSHIRE (shipwreck and remains)	s	34.3145	-76.4532
+Jacob Henry House	b	34.718	-76.6674
+Morehead City Municipal Building	b	34.7204	-76.7129
+Old Burying Ground	s	34.7188	-76.6637
+U-352 (submarine) shipwreck and remains	s	34.2275	-76.5622

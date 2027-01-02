@@ -1,0 +1,68 @@
+Ava Ranger Station Historic District	d	36.9375	-92.6616
+Calico Rock Historic District	d	36.117	-92.1427
+Horace Mann School Historic District	d	36.2053	-92.284
+Mountain Home Commercial Historic District	d	36.3373	-92.3849
+Mountain Village 1890	d	36.3799	-92.5854
+Rush Historic District	d	36.1295	-92.556
+Sugarloaf Fire Tower Historic District	d	36.084	-92.1634
+A. C. Jeffery Farmstead	b	36.0094	-92.0958
+Aggie Hall	b	36.1417	-92.7811
+Aggie Workshop	b	36.1423	-92.7811
+Baxter County Courthouse	b	36.3353	-92.3849
+Benjamin Franklin Henley House	b	36.0377	-92.7859
+Big Flat School Gymnasium	b	36.0029	-92.4048
+Big Spring	t	36.3503	-92.5914
+Boswell School	b	36.0404	-92.0553
+Buffalo River State Park	b	36.0792	-92.5696
+Buford School Building	b	36.2486	-92.4274
+Calico Rock Historic District	b	36.117	-92.1426
+Calico Rock Home Economics Building	b	36.117	-92.1341
+Calico Rock Methodist Episcopal Church	b	36.1212	-92.1434
+Carter, Jones House	b	36.2269	-92.6834
+Casey House	b	36.3239	-92.3824
+Cold Springs School	b	36.0814	-92.4672
+Cold Water School	b	36.1424	-92.2663
+Cotter Bridge	t	36.2677	-92.5473
+Cotter Tunnel	t	36.2781	-92.5483
+Cotter Water Tower	t	36.2762	-92.5295
+County Line School and Lodge	b	36.4871	-92.1502
+Cowdrey House	b	36.2242	-92.68
+Crooked Creek Bridge	t	36.2484	-92.8439
+Davis House	b	36.2099	-92.2862
+Domino Shed	t	36.0054	-92.4045
+Elliott and Anna Barham House	b	36.2839	-92.9163
+Eros School Building	b	36.1828	-92.85
+Estes, Williams American Legion Hut #61	b	36.2261	-92.6804
+Everton School	b	36.1533	-92.907
+Fairview School Building	b	36.334	-92.6057
+Flippin City Jail	b	36.2768	-92.5991
+Galatia Church	b	36.1913	-92.2423
+Henley Hotel	b	36.0321	-92.8034
+Hirst, Mathew Hall	b	36.1419	-92.7815
+Hodgson-Aid Mill	b	36.7091	-92.2662
+J.C. Berry's Dry Goods Store	b	36.2249	-92.6816
+Jacob Wolf House	b	36.2104	-92.2866
+Jeffery Cemetery	s	36.0192	-92.0879
+John Conkin and Clara Layton Harlin House	b	36.6056	-92.4301
+Layton Building	b	36.2255	-92.6827
+Marion County Courthouse	b	36.2258	-92.6822
+Mount Olive Cumberland Presbyterian Church	b	36.0008	-92.095
+Mountain Home Cemetery, Historic Section	s	36.3288	-92.3845
+Old Cotter High School Gymnasium	b	36.2706	-92.5359
+Pea Ridge School Building	b	36.0947	-92.7569
+Pyatt School Building	b	36.2439	-92.8452
+Pyatt Tunnel	t	36.242	-92.8215
+Rollins Hospital	b	36.2829	-92.4947
+Shiras Case Dearmore House	b	36.337	-92.3815
+Sid Hutcheson Building	b	36.208	-92.2865
+St. Joe Missouri and North Arkansas Railroad Depot	b	36.0298	-92.8026
+Sylvester Smith Farmstead	b	36.0419	-92.0444
+Thomas Lynch House	b	36.0052	-92.5978
+US 62 Bridge over Crooked Creek	t	36.246	-92.8347
+Valley Springs School	b	36.1579	-92.9936
+Vest Cemetery	b	36.0456	-92.0531
+WPA Privy	b	36.2536	-92.8414
+William Jasper Johnson House	b	36.3849	-92.5779
+Wolf Cemetery	s	36.1652	-92.2571
+Yellville West Overpass	t	36.2531	-92.7175
+Zinc Swinging Bridge, BO0162	t	36.2849	-92.9156

@@ -1,0 +1,9 @@
+Big Hidatsa Village Site	S	47.3525	-101.3837
+Cross Ranch Archeological District	d	47.2114	-101.0227
+Beulah School	b	47.265	-101.7804
+Fort Clark Archeological District	s	47.253	-101.2755
+Freborg Homestead	b	47.445	-101.2347
+Fred Krause House	b	47.2941	-101.629
+Knife River Bridge near Stanton	t	47.3268	-101.469
+St. Paul's Lutheran Church	b	47.4313	-101.4989
+Wabek Consolidated School	b	47.9668	-101.958

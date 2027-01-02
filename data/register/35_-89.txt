@@ -1,0 +1,81 @@
+Shiloh Indian Mounds Site	D	35.1431	-88.3242
+Bills-McNeal Historic District	d	35.2537	-88.9915
+Bolivar Court Square Historic District	d	35.2563	-88.9874
+Chevy Chase House and First Presbyterian Church Complex	d	35.6414	-88.8308
+East Main Street Historic District	d	35.6142	-88.8102
+Lane College Historic District	d	35.6282	-88.8073
+North Main Street Historic District	d	35.261	-88.9883
+Northwood Avenue Historic District	d	35.6312	-88.8159
+Pickwick Landing Hydroelectric Project	d	35.0686	-88.2565
+Savannah Historic District	d	35.2278	-88.2504
+Savannah Historic District	d	35.2291	-88.2494
+Shiloh National Military Park	d	35.1456	-88.3494
+Trenton Historic District	d	35.9763	-88.9421
+Western State Hospital Historic District	d	35.277	-88.9923
+Anderson Presbyterian Church	b	35.5617	-88.8729
+Arch Bridge	t	35.2771	-88.0218
+Bemis Auditorium	b	35.5747	-88.827
+Bethel Springs Presbyterian Church	b	35.2326	-88.6071
+Big Hill Pond Fortification	s	35.0371	-88.7353
+Bonds House	b	35.8203	-88.9105
+Booker T. Motel	b	35.8203	-88.9222
+Borden Powdered Milk Plant	b	35.1358	-88.5558
+Browning House	b	35.9242	-88.7196
+Capt. H. P. Farrar House	b	35.6191	-88.8219
+Chattanooga & St. Louis Passenger Depot Nashville Jackson	b	35.6056	-88.8132
+Cherry Mansion	b	35.2256	-88.2568
+Chester County Courthouse	b	35.4401	-88.6409
+Chester County Training School/Vincent High School	b	35.4482	-88.6292
+Col. Robert Z. Taylor House	b	35.968	-88.942
+Community Building	b	35.9262	-88.4579
+Davis Bridge Battlefield	s	35.0325	-88.7982
+Deberry-Hurt House	b	35.612	-88.7467
+Dodson House	b	35.8206	-88.9131
+Doe Creek School	b	35.4719	-88.2481
+Dr. Beauregard Martin Brooks House	b	35.4393	-88.0893
+Falls Mill	b	35.0924	-88.4556
+First Methodist Episcopal Church, South	b	35.823	-88.9185
+Gibson County Courthouse	b	35.9809	-88.9415
+Gibson County Training School	b	35.9157	-88.7682
+Greyhound Bus Station	b	35.6145	-88.8161
+Hamlett-Smith House	b	35.4888	-88.5214
+Hatchie River Ferry	t	35.2241	-88.9168
+Hollywood Cemetery	s	35.6241	-88.8341
+Illinois Central Railroad Division Office	b	35.6121	-88.8225
+Jackson Free Library	b	35.6161	-88.817
+James Graham House	b	35.1609	-88.2171
+John P. Rains Hotel	b	35.6492	-88.1267
+Julius Freed House	b	35.9804	-88.9385
+Kimsey Junior College	b	35.0715	-88.3323
+Lane College Historic District	b	35.6273	-88.8039
+Leach Fire Lookout Tower	b	35.9131	-88.4804
+Madison County Courthouse	b	35.6137	-88.8196
+Meady White House	b	35.3776	-88.2086
+Medina City Hall	b	35.8047	-88.7767
+Montgomery High School	b	35.6506	-88.3995
+Mount Pisgah Missionary Baptist Church and Cemetery	b	35.761	-88.3333
+Mt. Olivet Cemetery	s	35.6367	-88.8106
+Murphy Hotel	b	35.6062	-88.8142
+National Teacher's Normal and Business College Administration Building	b	35.442	-88.6392
+New Southern Hotel	b	35.6141	-88.8185
+Oakland Cemetery	s	35.9711	-88.9459
+Oakslea Place	b	35.633	-88.8182
+Parker's Crossroads Battlefield	s	35.7954	-88.3977
+Peabody High School	b	35.9695	-88.942
+Pocahontas School	b	35.0478	-88.8049
+Riverside Cemetery	s	35.611	-88.8254
+Ross-Sewell House	b	35.6283	-88.8191
+Savannah Historic District	b	35.2254	-88.2513
+Senter-Rooks House	b	35.821	-88.9061
+Sitka School	b	35.8635	-88.7603
+Southern Engine and Boiler Works	b	35.6181	-88.8128
+St. Luke Episcopal Church	b	35.6136	-88.817
+Temple B'Nai Israel	b	35.6274	-88.8244
+The Cedars	b	35.6328	-88.7503
+Thompsie Edwards House	b	35.6481	-88.3918
+U.S. Post Office and Court House	b	35.6138	-88.8196
+US Post Office	b	35.9174	-88.7643
+US Post Office	b	35.982	-88.9417
+United Sons and Daughters of Charity Lodge Hall	b	35.2561	-88.9846
+William Kirby Walsh House	b	35.6197	-88.8153
+William, Jr. Holland House	b	35.6348	-88.8208

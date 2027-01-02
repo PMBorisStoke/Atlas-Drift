@@ -1,0 +1,12 @@
+La Purisima Mission	B	34.6779	-120.4251
+Los Alamos Ranch House	B	34.7554	-120.3372
+Mission Santa Ines, Church	B	34.5947	-120.1311
+Space Launch Complex 10	T	34.766	-120.625
+Mission La Purísima at ’Amuwu District	d	34.6842	-120.4233
+Point Conception Light Station	d	34.4512	-120.4697
+Ballard Adobes	b	34.6539	-120.1178
+Lompoc Public Library	b	34.637	-120.4576
+Lompoc Veterans Memorial Building	s	34.6321	-120.4579
+Minerva Club of Santa Maria	b	34.9474	-120.4369
+Mission de la Purisima Concepcion de Maria Santisima Site	s	34.6328	-120.4571
+Royal Theater	b	34.9692	-120.5735

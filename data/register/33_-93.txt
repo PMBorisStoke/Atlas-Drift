@@ -1,0 +1,145 @@
+Fort Lookout	S	33.6002	-92.8347
+Fort Southerland	S	33.574	-92.8178
+Marks' Mills Battlefield Park	S	33.7869	-92.2546
+Brazeale Homestead	d	33.8558	-92.7662
+Camden Commercial Historic District	d	33.5858	-92.8302
+Charlotte Street Historic District	d	33.8174	-92.408
+Clifton and Greening Street Historic District	d	33.5894	-92.8393
+Clifton and Greening Street Historic District	d	33.5862	-92.8347
+Clifton and Greening Streets Historic District	d	33.5872	-92.837
+Clifton and Greening Streets Historic District	d	33.5879	-92.8349
+El Dorado Commercial Historic District	d	33.2133	-92.6628
+Fordyce Commercial Historic District	d	33.8132	-92.4123
+Henley-Riley Historic District	d	33.238	-92.6558
+Mahony Historic District	d	33.2206	-92.6562
+Murphy, Hill Historic District	d	33.221	-92.661
+New Edinburg Commercial Historic District	d	33.7589	-92.2402
+Ouachita County Training School	d	33.7337	-92.604
+Smackover Historic Commercial District	d	33.3655	-92.7249
+Spring-Harrison Historic District	d	33.5878	-92.8332
+Warren Commercial Historic District	d	33.6142	-92.064
+Washington Street Historic District	d	33.5872	-92.84
+Adams-Leslie House	b	33.5206	-92.0948
+Amis House	b	33.8111	-92.4157
+Attwood House	b	33.8119	-92.4365
+Attwood, Hopson House	b	33.7597	-92.2411
+Bailey House	b	33.6159	-92.0622
+Bank of Commerce	b	33.2126	-92.6646
+Barnett-Attwood House	b	33.7807	-92.2187
+Barton Library	b	33.2223	-92.6618
+Bearden Waterworks	t	33.7276	-92.617
+Ben Laney Bridge	t	33.5964	-92.8187
+Benjamin T. Powell House	b	33.5812	-92.8332
+Blankinship Motor Company Building	b	33.6141	-92.0644
+Bradley County Courthouse and Clerk's Office	b	33.6148	-92.0636
+Bragg House	b	33.5812	-92.8991
+Calhoun County Courthouse	b	33.5376	-92.4722
+Camden Confederate Monument	o	33.5843	-92.8306
+Capt. Goodgame House	b	33.8197	-92.7147
+Capt. John T. Burkett House	b	33.4409	-92.7945
+Charles H., Sr. Murphy House	b	33.2209	-92.6604
+Cleveland County Clerk's Building	b	33.9535	-92.1919
+Cleveland County Courthouse	b	33.9592	-92.1845
+Cotton Belt Railroad Depot, Fordyce	b	33.8109	-92.412
+D. McDonald House	b	33.3638	-92.726
+Dallas County Courthouse	b	33.8125	-92.4139
+Dallas County Training School High School Building	b	33.817	-92.4021
+Davis, Adams House	b	33.619	-92.0639
+Dr. John Wilson Martin House	b	33.6169	-92.0679
+Dual State Monument	o	33.011	-92.3681
+Dunn House	b	33.5361	-92.5195
+Early View Lodge No. 181	b	33.1953	-92.4255
+Ed Knight House	b	33.8654	-92.7898
+Ederington House	b	33.6103	-92.0646
+El Dorado Apartments	b	33.2063	-92.6603
+El Dorado Confederate Monument	o	33.212	-92.6636
+El Dorado Junior College Building	b	33.2094	-92.6664
+Elliott House	b	33.8115	-92.4172
+Elliott-Meek House	b	33.584	-92.8418
+Emon and Mabel Mahony House	b	33.2305	-92.659
+Exchange Bank	b	33.2131	-92.6639
+Fielder House	b	33.8126	-92.43
+First Presbyterian Church	b	33.8131	-92.4149
+First Presbyterian Church	b	33.2122	-92.6617
+First United Methodist Church	b	33.8143	-92.4123
+Fordyce Home Accident Ins. Co.	b	33.8131	-92.4122
+Fordyce Overpass	t	33.8148	-92.4108
+George W. Mallett House	b	33.9782	-92.6262
+Goodwin Field Administration Building	b	33.2169	-92.8106
+Graham-Gaughan-Betts House	b	33.5848	-92.8402
+Griffin Auto Company Building	b	33.2101	-92.6625
+Gulf Oil Filling Station	b	33.8126	-92.4147
+Hampton Cemetery	s	33.5385	-92.4732
+Hampton Masonic Lodge Building	b	33.5398	-92.4718
+Hampton Waterworks	t	33.5394	-92.4706
+Harvey's Grocery and Texaco Station	b	33.6087	-92.9121
+Henry Crawford McKinney House	b	33.2177	-92.6615
+Hermitage City Hall and Jail	b	33.4509	-92.1735
+Hickman House	b	33.5092	-92.8526
+Hillsboro Street Viaduct	t	33.2075	-92.6621
+J.H. McWilliams House	b	33.2108	-92.6632
+James Johnson Boys Club Building	b	33.1918	-92.651
+Jessie B. Smith House	b	33.8146	-92.4076
+Joel Smith House	b	33.1273	-92.6387
+John Russell House	b	33.819	-92.4082
+Leake-Ingham Building	b	33.5848	-92.8441
+Little Rock Confederate Memorial	o	33.8241	-92.264
+Magnolia Petroleum Company Filling Station	b	33.8586	-92.2958
+Marathon Oil Service Station	b	33.812	-92.4122
+Masonic Temple	b	33.2122	-92.6639
+Matthew Rainey House	b	33.2148	-92.6624
+McCollum-Chidester House	b	33.5848	-92.8424
+Mount Moriah Masonic Lodge No. 18	b	33.2719	-92.827
+Mount Olivet Methodist Church	b	33.9537	-92.1919
+Mt. Carmel Methodist Church	b	33.9037	-92.6376
+Mt. Olive Rosenwald School	b	33.4282	-92.0594
+Municipal Building	b	33.2122	-92.664
+Murphy, J.T., No 1 Crater	s	33.3441	-92.6686
+New Zion AME Zion Church	b	33.6261	-92.0681
+Nutt, Trussell Building	b	33.8123	-92.4116
+Oakland	b	33.2495	-92.6577
+Oakland Cemetery	s	33.5935	-92.8331
+Oakland Cemetery, Confederate Section	s	33.5936	-92.832
+Oakland Farm	b	33.5424	-92.8474
+Old Camden Post Office	b	33.5858	-92.8303
+Old US 79, Kingsland Segment	t	33.8635	-92.3054
+Ouachita County Courthouse	b	33.5846	-92.8303
+Ouachita River Lock and Dam No. 8	t	33.3013	-92.4614
+Pacific Railroad Depot Missouri Camden	b	33.5824	-92.8281
+Princeton Cemetery	s	33.9762	-92.6173
+Prosperity Baptist Church	b	33.8749	-92.5527
+Randolph James House	b	33.2252	-92.6604
+Rialto Theatre	b	33.2108	-92.6632
+Richmond-Tufts House	b	33.607	-92.9088
+Rison Cities Service Station	b	33.9587	-92.1901
+Rison Overpass	t	33.9556	-92.1961
+Rison Texaco Service Station	b	33.9596	-92.1907
+Rock Island Railroad Overpass	t	33.2072	-92.6554
+Rock Island Railway Depot	b	33.8136	-92.4102
+Rowland B. Smith House	b	33.5818	-92.844
+Rumph House	b	33.5843	-92.8405
+Rumph Mortuary	b	33.2135	-92.6669
+Sardis Methodist Church	b	33.895	-92.7694
+Scotland Cemetery	s	33.0498	-92.751
+Shumaker Naval Ammunition Depot (NAD) 500-Man Barracks	b	33.6278	-92.7163
+Shumaker Naval Ammunition Depot (NAD) Administration Building	b	33.6283	-92.7216
+Sidney A. Umsted House	b	33.5851	-92.8346
+Smith, McCurry House	b	33.2212	-92.5905
+St. John's Episcopal Church	b	33.5862	-92.8314
+St. Luke's Catholic Church	b	33.6178	-92.0817
+Standard Oil Company Oil Station Pumphouse	t	33.5892	-92.8241
+Tate's Barn	b	33.5418	-92.8449
+Tennessee, Alabama & Georgia Railway Steam Locomotive #101	t	33.8129	-92.4118
+Thomas Homestead	b	33.9849	-92.855
+Two Bayou Methodist Church and Cemetery	b	33.5451	-92.9625
+Tyson Family Commercial Building	b	33.5845	-92.8293
+Union County Courthouse	b	33.2122	-92.664
+W.F. & Estelle McWilliams House	b	33.2111	-92.6677
+Warren Brick Streets	t	33.6167	-92.0667
+Warren Post Office	b	33.6127	-92.0648
+Warren and Ouachita Valley Railway Station	b	33.6152	-92.0682
+Waters House	b	33.8143	-92.4151
+Willett House	b	33.2693	-92.7929
+Wilson, Martin House	b	33.6205	-92.066
+Wynne House	b	33.8126	-92.4168
+YWCA Building	b	33.2142	-92.6647

@@ -1,0 +1,8 @@
+Prairie Creek Fish Hatchery	d	41.3328	-124.0305
+Trinidad Head Light Station	d	41.0546	-124.1504
+BROTHER JONATHAN (Shipwreck Site)	s	41.7503	-124.2121
+Cresent City Lighthouse	b	41.744	-124.2031
+Holy Trinity Church	b	41.0591	-124.144
+Radar Station B-71	b	41.5222	-124.0809
+Redwood Highway	t	41.6278	-124.114
+St. George Reef Light Station	t	41.837	-124.3766

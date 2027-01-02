@@ -1,0 +1,7 @@
+Hearst San Simeon Estate	B	35.6853	-121.1702
+Piedras Blancas Light Station	d	35.6662	-121.2847
+Dutton Hotel, Stagecoach Station	b	35.9747	-121.1757
+Guthrie House	b	35.5635	-121.082
+Jose Mario Gil Adobe	b	35.962	-121.1884
+Old Santa Rosa Catholic Church and Cemetery	b	35.5661	-121.0809
+Tidball Store	b	35.973	-121.1755

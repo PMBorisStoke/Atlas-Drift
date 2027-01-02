@@ -1,0 +1,67 @@
+Carrollton Historic District	d	33.51	-89.9222
+Downtown Louisville Historic District	d	33.124	-89.0526
+Eupora Historic District	d	33.5412	-89.2718
+Grenada Downtown Historic District	d	33.7837	-89.8028
+Holmes County State Park	d	33.0306	-89.9237
+Kosciusko Historic District	d	33.0698	-89.5822
+Legion State Park	d	33.1522	-89.0442
+Margin St. Historic District	d	33.7829	-89.8075
+South Main Historic District	d	33.7814	-89.8035
+West Historic District	d	33.1995	-89.7804
+Winona Commercial Historic District	d	33.4827	-89.7284
+Winona Historic District	d	33.4836	-89.7334
+Abiaca Creek Bridge	t	33.3327	-89.9493
+Attala County Courthouse and Confederate Monument	b	33.0585	-89.59
+Benjamin Franklin Smyth House	b	33.0981	-89.073
+Carrollton Community House	b	33.5038	-89.9202
+Carrollton Water Tower	t	33.5044	-89.9194
+Col. Chap Anderson House	b	33.0609	-89.5897
+Col. J. K. Coffey House	b	33.0354	-89.7323
+Col. James Drane House	b	33.2955	-89.4006
+Col. John Weir House	b	33.258	-89.2887
+Confederate Earthworks	s	33.7981	-89.7743
+Confederate Redoubt	t	33.7766	-89.8196
+Cotesworth	b	33.5664	-89.2884
+David L. Brown House	b	33.059	-89.5885
+Durant Illinois Central Railroad Depot	b	33.0737	-89.8532
+Evergreen Plantation	b	33.8362	-89.844
+Foster, Fair House	b	33.118	-89.0524
+George Washington Brett House	b	33.2523	-89.5662
+Glenwild Plantation Manager's House	b	33.7198	-89.7804
+Grenada Bank	b	33.7841	-89.8022
+Grenada Masonic Temple	b	33.7829	-89.8026
+Houston Carnegie Library	b	33.8965	-89.0009
+Hull L.V. Home and Studio	b	33.0512	-89.5862
+Illinois Central Depot	b	33.7828	-89.7976
+Immanuel Episcopal Church	b	33.4828	-89.7338
+Jackson, Browne House	b	33.0571	-89.5935
+Jackson-Niles House	b	33.0592	-89.5937
+James C. Purnell House	b	33.4831	-89.7347
+James Z. George Law Office	b	33.5082	-89.9191
+John Copeland Lucas House	b	33.062	-89.5871
+John Kimbrough Hall House	b	33.1926	-89.4912
+Johnson, Sullivant House	b	33.0559	-89.5931
+Judge Bates House	b	33.8963	-89.0003
+Judge Henry C. Niles House	b	33.06	-89.5879
+Lee-Dubard House	b	33.7814	-89.8019
+Merrill's Store	b	33.5073	-89.9193
+Midway Methodist Church and Cemetery	b	33.3046	-89.8583
+New Liberty School	b	33.8858	-89.2251
+Niles House	b	33.062	-89.5901
+Odd Fellows and Confederate Cemetery	s	33.7745	-89.8109
+Old First Presbyterian Church	b	33.0589	-89.5876
+Old Masonic Hall	b	33.1222	-89.0563
+Old Natchez Trace (212-3K 213-3K)	t	33.2129	-89.4531
+Old Natchez Trace (230-3H)	t	33.4757	-89.2012
+Pittman Log House	b	33.6415	-89.2721
+Providence Cemetery	s	33.7148	-89.6178
+Sen. Edward C. Walthall House	b	33.7781	-89.8039
+Simmons Farmhouse	b	33.0123	-89.7632
+Stafford's Wells Hotel	b	33.4411	-89.7287
+Storer House	b	33.0596	-89.5874
+Thompson School	b	33.1162	-89.3778
+U.S. Post Office	b	33.4826	-89.73
+US Post Office, Grenada	b	33.7797	-89.8071
+Vaiden High School	b	33.4028	-89.748
+Wisteria Hotel	b	33.4824	-89.7269
+Wood Home for Boys	b	33.5451	-89.1257

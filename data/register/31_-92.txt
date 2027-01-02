@@ -1,0 +1,201 @@
+Arlington	B	31.553	-91.3929
+Auburn	B	31.5453	-91.3925
+Commercial Bank and Banker's House	B	31.5613	-91.4051
+Dunleith	B	31.5494	-91.4003
+Grand Village of the Natchez Indians	S	31.525	-91.3808
+House on Ellicott's Hill	B	31.5627	-91.4037
+Longwood	B	31.5369	-91.4053
+Melrose	B	31.543	-91.3827
+Monmouth	B	31.5618	-91.3859
+Oakland Chapel	B	31.876	-91.1395
+Port Gibson Battle Site	S	31.9565	-91.0237
+Rosalie	B	31.5591	-91.4085
+Stanton Hall	B	31.5628	-91.4003
+Cemetery Bluff District	d	31.5782	-91.3951
+Centreville Historic District	d	31.0896	-91.0701
+Church Hill Rural Historic District	d	31.7098	-91.2454
+Clifton Heights Historic District	d	31.5694	-91.4005
+Downriver Residential Historic District	d	31.5557	-91.4077
+Ferriday Commercial Historic District	d	31.6292	-91.553
+Holy Family Catholic Church Historic District	d	31.5598	-91.3965
+Natchez Bluffs and Under-the-Hill Historic District	d	31.56	-91.4095
+Rodney Center Historic District	d	31.8637	-91.1949
+St. Joseph Historic District	d	31.9174	-91.236
+Upriver Residential District	d	31.5678	-91.3984
+Woodlawn Historic District	d	31.5684	-91.3911
+Woodville Historic District	d	31.0999	-91.2982
+Woodville Historic District	d	31.1083	-91.2948
+Woodville Historic District	d	31.1029	-91.3001
+Woodville Historic District	d	31.1037	-91.3019
+Adam Ponthieu Store, Big Bend Post Office	b	31.0738	-91.7937
+Airlie	b	31.5693	-91.3945
+Arbuthnot's Grocery and House	b	31.0964	-91.4473
+Assembly Hall	b	31.5795	-91.298
+Battleground Plantation	b	31.8959	-91.6564
+Bedford Plantation	b	31.6177	-91.1986
+Beechland	b	31.3949	-91.3199
+Belles Lettres Hall	b	31.8772	-91.1497
+Belvidere	b	31.551	-91.4004
+Bethel Presbyterian Church	b	31.9061	-91.1291
+Beulah Missionary Baptist Church	b	31.5627	-91.3959
+Bordelonville Floodgate	t	31.0997	-91.8646
+Branch Banking House	b	31.1029	-91.2994
+Brandon Hall	b	31.6154	-91.2533
+Briars	b	31.5521	-91.4199
+Brumfield High School	b	31.5574	-91.3926
+Buie House	b	31.6352	-91.2705
+Calliham Plantation House	b	31.0265	-91.9306
+Canebrake	b	31.6989	-91.4112
+Canemount	b	31.8946	-91.1262
+Carmel Presbyterian Church	b	31.4317	-91.3261
+Catahoula Parish Courthouse	b	31.7716	-91.8212
+Cedar Grove	b	31.4295	-91.2955
+Cedar Grove Place	b	31.7111	-91.2422
+Charles Patterson House	b	31.555	-91.4056
+Cherry Grove Plantation	b	31.4662	-91.3522
+China Grove	b	31.8307	-91.0649
+China Grove Plantation	b	31.4166	-91.3814
+Christ Church	b	31.7153	-91.2382
+Cliffs Plantation	b	31.4609	-91.4156
+Concord Quarters	b	31.4515	-91.3814
+Concordia Parish Courthouse	b	31.568	-91.4285
+Coon Box Fork Bridge	t	31.7904	-91.0937
+Cottage Gardens	b	31.5691	-91.3955
+D'Evereux	b	31.5557	-91.3779
+Desert Plantation	b	31.0284	-91.4753
+Dixon Building	b	31.5594	-91.4022
+Dr. Charles H. Dubs Townhouse	b	31.5625	-91.4008
+Edgewood	b	31.6345	-91.3393
+Elgin	b	31.4842	-91.3832
+Elizabeth Female Academy Site (No. 101-3X)	s	31.5752	-91.2935
+Elmscourt	b	31.532	-91.3953
+Eola Hotel	b	31.5607	-91.4032
+Fair Oaks	b	31.4504	-91.3846
+Fairchild's Creek Bridge	t	31.7255	-91.3137
+First Presbyterian Church of Natchez	b	31.5591	-91.4036
+Forest Home Plantation	b	31.0105	-91.1987
+Fort Adams Site	s	31.08	-91.5471
+Fort Dearborn Site	s	31.5882	-91.2951
+Foster's Mound	b	31.6001	-91.3282
+Frogmore	b	31.5945	-91.6718
+Gerard, IV Brandon House	b	31.5648	-91.3966
+Glen Aubin	b	31.3846	-91.4368
+Glen Mary Plantation and Tenant House	b	31.5951	-91.3276
+Glenburnie	b	31.5356	-91.3926
+Glencannon	b	31.5426	-91.4176
+Gloucester	b	31.5318	-91.4021
+Grayson House	b	31.9779	-91.806
+Green-Lovelace House	b	31.8759	-91.6601
+Hampton Hall	b	31.0947	-91.2917
+Hardin House	b	31.8313	-91.7168
+Harrisonburg Methodist Church	b	31.7708	-91.8211
+Hawthorne Place	b	31.5389	-91.4014
+Hays House	b	31.8178	-91.1026
+Henderson-Britton House	b	31.5584	-91.4043
+Hillside	b	31.4967	-91.282
+Holly Grove	b	31.0413	-91.1035
+Hope Farm	b	31.5449	-91.3981
+Hughes, Clark House	b	31.7112	-91.0601
+Institute Hall	b	31.5597	-91.4036
+Jefferson Chapel A.M.E. Church and Cemetery	s	31.6792	-91.2346
+John Baynton House	b	31.5569	-91.3982
+John Dicks House	b	31.566	-91.3949
+Keyhole House	b	31.562	-91.3963
+Killarney	b	31.7088	-91.4503
+King's Tavern	b	31.5603	-91.3992
+Kingston Methodist Church	b	31.3894	-91.2786
+Kirby House	b	31.6317	-91.8122
+Koontz House	b	31.5561	-91.4021
+Lakewood	b	31.9659	-91.2086
+Lansdowne	b	31.5847	-91.3637
+Laurel Hill Plantation	b	31.423	-91.4108
+Laurietta	b	31.6793	-91.0822
+Linden	b	31.5512	-91.3838
+Lisburn Plantation House	b	31.6553	-91.4752
+Lisle-Shields Town House	b	31.564	-91.3965
+Magnolia Hill	b	31.4453	-91.2785
+Marengo Plantation House	b	31.5917	-91.9225
+Mercer House	b	31.5603	-91.4052
+Mistletoe	b	31.6262	-91.3154
+Monteigne	b	31.551	-91.3792
+Montpellier	b	31.5358	-91.3508
+Moreauville High School	b	31.0353	-91.9732
+Moro Plantation House	b	31.8153	-91.432
+Moss Grove Plantation House	b	31.5491	-91.8023
+Mount Olive	b	31.6207	-91.3409
+Mount Repose	b	31.638	-91.346
+Myrtle Bank	b	31.5634	-91.4006
+Myrtle Grove Plantation	b	31.8132	-91.3688
+Natchez National Cemetery	s	31.5812	-91.3953
+Natchez National Historical Park	s	31.5437	-91.3831
+Neibert-Fisk House	b	31.5634	-91.4022
+Oak Grove	b	31.713	-91.2393
+Oakland	b	31.5502	-91.3751
+Oakland	b	31.4128	-91.4079
+Oakwood	b	31.4172	-91.2746
+Office and Banking House of West Feliciana Railroad	b	31.1029	-91.2984
+Old Hill Place Bridge	t	31.6693	-91.1813
+Pecan Grove	b	31.7352	-91.2311
+Piazza Cotton Gin	b	31.6059	-91.6696
+Pine Ridge Church	b	31.6309	-91.3493
+Pleasant Hill	b	31.0911	-91.2598
+Pleasant Hill	b	31.558	-91.4057
+Poplar Hill Grade School	b	31.764	-91.0937
+Port Gibson Battlefield	s	31.9602	-91.0168
+Prentiss Club	b	31.5618	-91.4018
+Propinquity	b	31.5877	-91.2833
+Ravenna	b	31.5534	-91.4055
+Ravennaside	b	31.5466	-91.4094
+Raymond Hall	b	31.5934	-91.2987
+Richland	b	31.7521	-91.1985
+Richmond	b	31.5466	-91.4094
+Rodney Presbyterian Church	b	31.864	-91.2056
+Roos House	b	31.5692	-91.3992
+Rose Hill Missionary Baptist Church	b	31.5627	-91.397
+Roseland	b	31.6205	-91.5383
+Rosemont	b	31.1023	-91.2745
+Rosswood	b	31.82	-91.0121
+Routhland	b	31.5508	-91.3953
+Salisbury Plantation	b	31.0581	-91.4443
+Saragossa	b	31.4917	-91.4017
+Sargent House	b	31.7719	-91.8195
+Sarto Bridge	t	31.0739	-91.7926
+Selma Plantation House	b	31.6011	-91.27
+Shadyside	b	31.5637	-91.3908
+Shaw-Nosser House	b	31.5666	-91.4008
+Smart-Griffin House	b	31.5562	-91.3875
+Smith-Buntura-Evans House	b	31.5614	-91.4062
+Smithland	b	31.3842	-91.3538
+Spring Ridge Baptist Church	b	31.8342	-91.966
+Springfield Plantation	b	31.7468	-91.1929
+Sunnyslope	b	31.1134	-91.0405
+Tacony Plantation House	b	31.5807	-91.4726
+Tansy Island Hunting Club Camp Site and Clubhouse	s	31.2674	-91.3908
+Tensas Parish Courthouse	b	31.9135	-91.236
+Texada Tavern	b	31.5566	-91.4017
+The Burn	b	31.5654	-91.3962
+The Burn	b	31.8406	-91.3858
+The Elms	b	31.5557	-91.3967
+The Manse	b	31.5559	-91.4025
+The Natchez Institute	b	31.561	-91.4028
+Thomas A. Lemoine House	b	31.0322	-91.9356
+Thomas A. Lemoine House	b	31.0424	-91.9784
+Tillman House	b	31.5619	-91.4001
+Truly House	b	31.7099	-91.0609
+Van Court Town House	b	31.5572	-91.4078
+Van Dorn House	b	31.9401	-91.0376
+Warren-Erwin House	b	31.5578	-91.2984
+Washington Methodist Church	b	31.5782	-91.3023
+Waterproof High School	b	31.8102	-91.3802
+Weymouth Hall	b	31.5751	-91.394
+White Cottage	b	31.5507	-91.3888
+Widow's Creek Bridge	t	31.9419	-91.0509
+Wildwood	b	31.8118	-91.5755
+William Ailes House	b	31.5524	-91.4113
+William Johnson House	b	31.5596	-91.3916
+Winchester House	b	31.557	-91.3988
+Windsor Ruins	s	31.941	-91.1373
+Woodland Plantation	b	31.6686	-91.2327
+Woodstock	b	31.4272	-91.3269
+Wyolah Plantation	b	31.7039	-91.2471
+Zappe Boarding House	b	31.6351	-91.552

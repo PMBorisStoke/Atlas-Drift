@@ -1,0 +1,34 @@
+Ames Monument (NHL)	T	41.1316	-105.3978
+Bath Row	d	41.3131	-105.5892
+Crow Creek, Cole Ranch Headquarters Historic District	d	41.1584	-105.0933
+Dereemer Ranch Historic District	d	41.414	-105.1323
+Diamond Ranch	d	41.7459	-105.0546
+Duncan Grant Ranch Rural Historic Landscape	d	41.9764	-105.1414
+Laramie West Side Historic District	d	41.3137	-105.6004
+McDonald Ranch	d	41.6551	-105.0349
+Remount Ranch	d	41.0905	-105.2447
+Richardson's Overland Trail Ranch	d	41.2416	-105.7023
+Snow Train Rolling Stock	d	41.3073	-105.5964
+St. Matthew's Cathedral Close	d	41.3124	-105.5931
+University Neighborhood Historic District	d	41.3126	-105.5827
+100-102 Ivinson	b	41.3105	-105.5943
+Barn at Oxford Horse Ranch	b	41.1883	-105.5926
+Bath Ranch	b	41.4043	-105.8265
+Charles E. Blair House	b	41.3135	-105.591
+Cooper Mansion	b	41.3106	-105.5777
+DOE Bridge over Laramie River	t	41.5922	-105.657
+Dale Creek Crossing (48AB145)	s	41.1045	-105.4548
+Durlacher House	b	41.3141	-105.5857
+East Side School	b	41.3093	-105.5879
+First National Bank of Rock River	b	41.7433	-105.9786
+Fort Sanders Guardhouse	b	41.2755	-105.5995
+Hynds Lodge	b	41.1961	-105.2563
+Ivinson Mansion and Grounds	b	41.3123	-105.5888
+John D. Conley House	b	41.3115	-105.5878
+Lehman-Tunnell Mansion	b	41.3105	-105.5888
+Lincoln School	b	41.3119	-105.6
+Old Main	b	41.3121	-105.5844
+St. Paulus Kirche	b	41.3098	-105.5895
+Union Pacific Athletic Club	b	41.321	-105.5475
+William Goodale House	b	41.3103	-105.5804
+Wyoming Territorial Penitentiary	b	41.3124	-105.6094

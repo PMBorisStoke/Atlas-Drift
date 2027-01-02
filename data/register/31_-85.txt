@@ -1,0 +1,64 @@
+Kolomoki Mounds	S	31.4675	-84.9304
+Albany Railroad Depot Historic District	d	31.5825	-84.1497
+Baconton Commercial Historic District	d	31.3758	-84.1612
+Blakely Court Square Historic District	d	31.3779	-84.9339
+Boyd Mill Place	d	31.9738	-84.5442
+Camilla Commercial Historic District	d	31.2315	-84.2098
+Colquitt Town Square Historic District	d	31.1718	-84.7344
+Cuthbert Historic District	d	31.7793	-84.8041
+Dawson Historict District	d	31.776	-84.4385
+Donalsonville Historic District	d	31.0431	-84.8831
+Downtown Albany Commercial Historic District	d	31.5778	-84.1517
+Edison Commercial Historic District	d	31.5579	-84.7405
+Morgan Farm	d	31.9951	-84.2829
+Parrott Historic District	d	31.8941	-84.5084
+Pelham Commercial Historic District	d	31.1259	-84.1533
+Pine Bloom Plantation	d	31.4074	-84.3309
+Shellman Historic District	d	31.7604	-84.615
+South Railroad Historic District	d	31.3721	-84.1641
+Tarver Plantation	d	31.4273	-84.344
+Tift Park	d	31.5944	-84.1593
+Walton Street-Church Street Historic District	d	31.3755	-84.1573
+Webb Family Farm	d	31.9397	-84.2664
+Albany District Pecan Growers' Exchange	b	31.5817	-84.1515
+Albany Housefurnishing Company	b	31.5766	-84.1524
+Albany Theatre	b	31.5774	-84.1541
+Arlington Methodist Episcopal Church, South	b	31.4393	-84.7272
+Bacon Family Homestead	b	31.3804	-84.1891
+Baker County Courthouse	b	31.3144	-84.3352
+Bank of Jakin	b	31.0896	-84.9831
+Bridge House	b	31.5779	-84.1489
+Bronwood Calaboose	b	31.832	-84.3627
+Carnegie Library of Albany	b	31.5792	-84.1539
+Davis-Exchange Bank Building	b	31.5771	-84.1511
+Early County Courthouse	b	31.3776	-84.934
+Fletcher Henderson House	b	31.7638	-84.7953
+George W. Jackson House	b	31.3764	-84.1526
+Georgia Williams Nursing Home	b	31.2366	-84.2079
+James And Clara Butler House	b	31.3791	-84.9408
+James Price McRee House	b	31.2307	-84.2019
+Jane Donalson Harrell House	b	31.0838	-84.9962
+John A. Davis House	b	31.5782	-84.1604
+Lee County Courthouse	b	31.7327	-84.1711
+Leesburg Depot	b	31.7328	-84.1723
+Leesburg High School	b	31.7319	-84.1674
+Liberty Hall	b	31.9545	-84.199
+Lustron House at 1200 Fifth Avenue	b	31.5928	-84.1783
+Lustron House at 711 Ninth Avenue	b	31.5984	-84.1667
+Martin Elementary School	b	31.8291	-84.3589
+Mount Enon Church and Cemetery	b	31.3994	-84.1138
+Mount Zion Baptist Church	b	31.572	-84.1556
+Municipal Auditorium	b	31.5788	-84.1543
+New Albany Hotel	b	31.5788	-84.1534
+Notchaway Baptist Church and Cemetery	b	31.1913	-84.5174
+Old St. Teresa's Catholic Church	b	31.5834	-84.1547
+Rosenberg Brothers Department Store	b	31.5783	-84.1509
+Samuel Farkas House	b	31.5768	-84.155
+Seminole County Courthouse	b	31.0419	-84.8847
+Southeastern Holiness Institute	b	31.0509	-84.8806
+St. Nicholas Hotel	b	31.5804	-84.1514
+Terrell County Courthouse	b	31.7734	-84.4458
+U.S. Post Office and Courthouse	b	31.5774	-84.1555
+Union Depot	b	31.5798	-84.0756
+W. E. Smith House	b	31.5797	-84.1601
+Warren Sutton House	b	31.5993	-84.8445

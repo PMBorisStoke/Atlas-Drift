@@ -1,0 +1,99 @@
+First Presbyterian Church	B	40.9977	-72.2938
+Thomas Moran House	B	40.9541	-72.1943
+Beach Road Historic District	d	40.8625	-72.4169
+Bellport Village Historic District	d	40.7576	-72.9377
+Big Duck Ranch	d	40.9092	-72.6206
+Briar Patch Road Historic District	d	40.9431	-72.2276
+Buell's Lane Historic District	d	40.9594	-72.1986
+Daniel and Henry P. Tuthill Farm	d	40.9487	-72.6004
+East Hampton Village District	d	40.9555	-72.1896
+East Hampton Village Historic District	d	40.9524	-72.1956
+Egypt Lane Historic District	d	40.9587	-72.1773
+Jericho Historic District	d	40.9515	-72.2161
+Jones Road Historic District	d	40.9424	-72.2117
+Miller Place Historic District	d	40.9588	-72.9977
+North Main Street Historic District	d	40.9656	-72.1833
+North Main Street Historic District	d	40.8963	-72.3903
+Pantigo Road Historic District	d	40.9668	-72.177
+Quogue Historic District	d	40.817	-72.6055
+Riverhead Main Street Historic District	d	40.9208	-72.6578
+Sag Harbor Hills, Azurest, and Ninevah Beach Subdivisions Historic District	d	40.9986	-72.2759
+Sag Harbor Village District	d	40.9996	-72.2944
+Sag Harbor Village District	d	40.9941	-72.2875
+Sagaponack Historic District	d	40.9269	-72.275
+Second and Ostrander Historic District	d	40.9201	-72.6619
+Southampton Village Historic District	d	40.8824	-72.3947
+Southampton Village Historic District	d	40.887	-72.3822
+Wickapogue Road Historic District	d	40.8861	-72.3677
+Amagansett U.S. Life-Saving and Coast Guard Station	b	40.9704	-72.1253
+Andrew Gildersleeve Octagonal Building	b	40.9913	-72.523
+Balcastle	b	40.884	-72.3839
+Beebe Windmill	b	40.9342	-72.3011
+Bellport Academy	s	40.7541	-72.9375
+Benjamin King Woodhull House	b	40.961	-72.8512
+Bridgehampton Presbyterian Church	b	40.9357	-72.3026
+Capt. C. Goodale House	b	40.8916	-72.3804
+Corwith-Jones Farmhouse	b	40.922	-72.3234
+Crowther House	b	40.8045	-72.6336
+Davis Town Meeting House	b	40.8818	-72.9833
+Downs House and Farm	b	40.9746	-72.598
+Dr. Wesley Bowers House	b	40.8553	-72.4331
+ELVIRA (sloop)	t	40.773	-72.8979
+East Hampton Railroad Station	b	40.9669	-72.1928
+Ellis Jr. Squires House	b	40.8976	-72.5259
+Foster-Meeker House	b	40.8144	-72.6433
+Gravesite, Rev. Paul Cuffee	s	40.8842	-72.5103
+Hallock Homestead	b	40.9841	-72.5862
+Hallock, Bilunas Farmstead	b	40.9785	-72.5913
+Hayground Windmill	b	40.9549	-72.1653
+Homan, Gerard House and Mills	b	40.8362	-72.9154
+Hook Windmill	b	40.9656	-72.1833
+Jagger House	b	40.8169	-72.6768
+James Benjamin Homestead	b	40.9033	-72.6173
+James L. Breese House	b	40.8855	-72.3984
+Jamesport Meeting House	b	40.9519	-72.5806
+Jedediah Hawkins House	b	40.9513	-72.5802
+Jesse and Ira Tuthill House	b	40.9971	-72.5193
+John Steinbeck Cottage	b	40.9935	-72.308
+Josiah Woodhull House	b	40.9605	-72.8697
+Mary E. Bell House	b	40.8033	-72.7902
+Mary Louise Booth Girlhood House	b	40.8366	-72.9157
+Masury Estate Ballroom	b	40.7816	-72.8067
+Middle Island Presbyterian Church	b	40.8804	-72.963
+Miss Amelia's Cottage	b	40.974	-72.1437
+Nathaniel Rogers House	b	40.9375	-72.3006
+New Suffolk School	b	40.9923	-72.475
+Nikola Tesla’s Laboratory	b	40.948	-72.8981
+Noah Hallock House	b	40.9639	-72.9381
+Pleasants House	b	40.9756	-72.1392
+Quogue Cemetery	s	40.8189	-72.6044
+Quogue Life-Saving Station	b	40.8074	-72.5995
+Richard Cox House	b	40.9988	-72.5573
+Robert Hawkins Homestead	b	40.8178	-72.9173
+Rogers Mansion Museum Complex	b	40.8866	-72.388
+Rosemary Lodge	b	40.912	-72.3867
+Saint Thomas' Chapel	b	40.9733	-72.1438
+Shinnecock Hills Golf Club	b	40.8964	-72.4401
+Smith Estate	b	40.8687	-72.9062
+Smith, Rourke House	b	40.762	-72.9785
+Southold Milestone 7	o	40.9696	-72.5614
+St. Andrew's Episcopal Church	b	40.8367	-72.9147
+Stephen Sherrill House	b	40.9728	-72.181
+Suffolk County Almshouse Barn	b	40.8282	-72.9213
+Suffolk County Historical Society Building	b	40.923	-72.668
+Swan River Schoolhouse	b	40.7645	-72.9887
+Terry, Ketcham Inn	b	40.8023	-72.7807
+The Big Duck	b	40.8881	-72.557
+Thomas Strong House	b	40.9369	-72.2516
+Tuthill-Lapham House	b	40.9666	-72.8515
+US Post Office, Riverhead	b	40.9184	-72.6635
+US Post Office, Westhampton Beach	b	40.8103	-72.6407
+Vail-Leavitt Music Hall	b	40.9164	-72.6619
+Wading River Radio Station	b	40.9681	-72.8406
+Wainscott Windmill	b	40.9337	-72.2372
+Water Mill	b	40.9092	-72.3563
+William Cauldwell House	b	40.992	-72.3724
+William Corwith House	b	40.936	-72.3055
+William Floyd House	b	40.7723	-72.8231
+William Merritt Chase Homestead	b	40.8875	-72.4715
+Windmill at Water Mill	b	40.9097	-72.3537

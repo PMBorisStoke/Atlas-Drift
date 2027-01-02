@@ -1,0 +1,24 @@
+Carlsbad Irrigation District	D	32.351	-104.1687
+Artesia Residential Historic District	d	32.8387	-104.4025
+Rattlesnake Springs Historic District	d	32.1106	-104.4697
+The Caverns Historic District	d	32.1835	-104.4186
+The Caverns Historic District	d	32.1774	-104.4429
+Abo Elementary School and Fallout Shelter	b	32.8326	-104.4201
+Armandine	b	32.4407	-104.2325
+Baskin Building	b	32.8426	-104.4008
+Dam, Sitting Bull Falls Recreation Area	s	32.2452	-104.6956
+Dr. Robert M. Ross House	b	32.8316	-104.4001
+Edward R. Gesler House	b	32.8377	-104.4022
+F. L. Lukins House	b	32.8399	-104.4064
+First National Bank of Eddy	b	32.4191	-104.2294
+Group Picnic Shelter, Sitting Bull Falls Recreation Area	s	32.2459	-104.6968
+Hodges-Runyan-Brainard House	b	32.8414	-104.4029
+Hodges-Sipple House	b	32.8382	-104.4066
+John Acord House	b	32.8421	-104.4064
+Mauldin-Hall House	b	32.8378	-104.3995
+Moore-Ward Cobblestone House	b	32.84	-104.403
+Picnic Shelter, Sitting Bull Falls Recreation Area	t	32.245	-104.696
+Rober Weems and Mary E. Tansill House	b	32.4494	-104.2318
+Sallie Chisum Robert House	b	32.8431	-104.4064
+William Baskin House	b	32.841	-104.407
+Willie D. Atkeson House	b	32.8389	-104.3984

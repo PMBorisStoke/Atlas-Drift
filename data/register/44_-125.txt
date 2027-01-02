@@ -1,0 +1,16 @@
+Cape Perpetua Shelter and Parapet	d	44.287	-124.1095
+US Spruce Production Railroad XII, Spur 5	d	44.3164	-124.0555
+Big Creek Bridge No. 01180	t	44.1743	-124.1153
+Cape Creek Bridge No. 01113	t	44.1335	-124.1217
+Charles and Theresa Roper House	b	44.6332	-124.059
+Depoe Bay Bridge No. 01388	t	44.8098	-124.062
+Depoe Bay Ocean Wayside	b	44.8118	-124.0635
+Dorchester House	b	44.9866	-124.0065
+Heceta Head Lighthouse and Keepers Quarters	b	44.1374	-124.1282
+New Cliff House	b	44.6382	-124.0622
+Old Yaquina Bay Lighthouse	b	44.624	-124.0634
+Rocky Creek Bridge No. 01089	t	44.7784	-124.0714
+Ten Mile Creek Bridge No. 01181	t	44.2241	-124.1097
+The Look-Out on Cape Foulweather	b	44.7604	-124.0665
+Yaquina Bay Bridge No. 01820	t	44.6229	-124.0572
+Yaquina Head Lighthouse	b	44.6769	-124.0793

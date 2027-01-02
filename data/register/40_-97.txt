@@ -1,0 +1,181 @@
+Fairview	B	40.7958	-96.6517
+Nebraska State Capitol	B	40.8083	-96.6994
+Beatrice Downtown Historic District	d	40.2666	-96.7476
+Boulevards Historic District	d	40.7849	-96.6805
+Brownbilt Residential Historic District	d	40.8036	-96.6663
+College Hill Historic District	d	40.6244	-96.9543
+Crete Downtown Historic District	d	40.6275	-96.9615
+Eastridge Historic District	d	40.8056	-96.6401
+Gage County Courthouse	d	40.2711	-96.7461
+Greek Row Historic District	d	40.8189	-96.6987
+Herter Farmstead	d	40.7667	-96.5238
+Homestead National Monument of America	d	40.2895	-96.8366
+James and Margaret Greer Farmstead	d	40.8891	-96.4447
+Johnson County Courthouse	d	40.3674	-96.1949
+Lincoln Haymarket Historic District	d	40.8143	-96.7105
+Lincoln Veterans Administration Hospital Historic District	d	40.8104	-96.6231
+Mount Emerald and Capitol Additions Historic Residential District	d	40.8032	-96.6932
+North Eleventh Street Historic District	d	40.2738	-96.7396
+North Seventh Street Historic District	d	40.2752	-96.7457
+Park Manor Residential Historic District	d	40.7963	-96.637
+Pawnee City Historic Business District	d	40.109	-96.1538
+Pawnee County Courthouse	d	40.108	-96.1536
+Pioneers Park	d	40.7789	-96.7627
+Saline County Courthouse	d	40.4819	-96.9659
+South Bottoms Historic District	d	40.8056	-96.7175
+Table Rock Public Square Historic District	d	40.1793	-96.0956
+Tecumseh Historic District	d	40.3725	-96.1916
+Unadilla Main Street Historic District	d	40.6817	-96.2725
+University Place Historic Residential District	d	40.8361	-96.6503
+Weeping Water Historic District	d	40.8712	-96.1423
+Woodsshire Residential Historic District	d	40.7795	-96.6922
+Agricultural Hall	b	40.8315	-96.6926
+Agricultural Society Building (Auditorium)	b	40.8698	-96.1404
+Albert Watkins House	b	40.8019	-96.7108
+Amel H. Koop House	b	40.7989	-96.7
+Anna C. Diller Opera House	b	40.1085	-96.9355
+Antelope Grocery	b	40.8083	-96.6863
+Arthur C. Ziemer House	b	40.7942	-96.6915
+Barr Terrace	b	40.807	-96.7059
+Beatrice Chautauqua Pavilion and Gatehouse	b	40.2523	-96.7399
+Beatrice City Library	b	40.2675	-96.7475
+Beatrice Creamery Company Lincoln Plant	b	40.8097	-96.7129
+Beatrice Municipal Auditorium	b	40.2673	-96.7501
+Big Indian Creek Bridge	t	40.087	-96.7232
+Bloody Run Bridge	t	40.2109	-96.5583
+Bridge	t	40.1517	-96.7845
+Bridge	t	40.9728	-96.0822
+Bridge	t	40.5671	-96.0909
+Burckhardt House	b	40.7974	-96.7017
+Burlington Northern Depot	b	40.2663	-96.7527
+Burr Block	b	40.8139	-96.7038
+Centenary Methodist Episcopal Church	b	40.2682	-96.7471
+Chicago, Burlington & Quincy Steam Locomotive No. 710	t	40.8163	-96.7474
+Christ Church Episcopal	b	40.2715	-96.7477
+Christian Kupke Farmstead	b	40.9635	-96.2494
+Christian Record Building	b	40.7763	-96.6536
+City Hall	b	40.8139	-96.7078
+College View Public Library	b	40.7732	-96.6536
+Colman House	b	40.1082	-96.9368
+DeWitt Flour Mills and King Iron Bridge	b	40.3921	-96.9038
+Doane College Historic Buildings	b	40.6221	-96.9511
+E. F. Hempstead House	b	40.1165	-96.1523
+Eddy-Taylor House	b	40.822	-96.6852
+Edgar A. Burnett House	b	40.8284	-96.6745
+Elijah Filley Stone Barn	b	40.2631	-96.5407
+Farmers State Bank	b	40.4598	-96.5084
+Federal Trust Building	b	40.8128	-96.7016
+First Commercial Bank	b	40.05	-96.8021
+First National Bank Building	b	40.8124	-96.7048
+First State Bank of Bethany	b	40.8287	-96.6322
+First Trinity Lutheran Church	b	40.3066	-96.8792
+First United Methodist Church Lincoln	b	40.8396	-96.6514
+Frank E. and Emma A. Gillen House	b	40.7984	-96.684
+Frank J. Rademacher House	b	40.6263	-96.9542
+Frank M. Spalding House	b	40.7908	-96.6844
+Frank and Nelle Cochrane Woods House	b	40.7869	-96.6819
+George Townsend House	b	40.3649	-96.248
+Germantown State Bank Building	b	40.9444	-96.9869
+Gibson House	b	40.8708	-96.1446
+Gold and Company Store Building	b	40.8043	-96.7065
+Government Square	b	40.8138	-96.7108
+Guy A. Brown House	b	40.8119	-96.683
+Harold Lloyd Birthplace	b	40.1496	-96.3492
+Harris House	b	40.8095	-96.6972
+Hayward School	b	40.8266	-96.7205
+Helmer-Winnett-White Flats	b	40.8095	-96.7062
+Herter Farmstead	b	40.7643	-96.5215
+Hotel Capital	b	40.8144	-96.7058
+Hotel Wilber	b	40.4822	-96.9619
+Hoyt Street Bridge	t	40.2774	-96.7781
+Hurlbut, Aeneas, Yates, Charles, House	b	40.8068	-96.6963
+Institution for Feeble Minded Youth Farm	b	40.2742	-96.6889
+Iowa-Nebraska Light and Power Company Plant	b	40.8095	-96.7091
+J. Schmuck Block	b	40.2664	-96.7485
+James A. Beattie House	b	40.8338	-96.6305
+James D. Calhoun House	b	40.7921	-96.7045
+Jasper Newton Bell House	b	40.8228	-96.6894
+Jesse C. Bickle House	b	40.6267	-96.9679
+John H. and Christina Yost House	b	40.7922	-96.6836
+John M. Thayer House	b	40.795	-96.6937
+Johnson Cabin Museum	b	40.1407	-96.6623
+Johnston-Muff House	b	40.6266	-96.9513
+Lake Bridenthal House	b	40.1218	-96.6651
+Lancaster Block	b	40.8571	-96.6391
+Lewis, Syford House	b	40.8201	-96.6977
+Lewis-Syford House	b	40.8192	-96.6981
+Lincoln Army Air Field Regimental Chapel	b	40.8604	-96.7875
+Lincoln Liberty Life Insurance Building	b	40.8144	-96.7041
+Lincoln YWCA Building	b	40.8127	-96.6989
+Lindsley House	b	40.1782	-96.0974
+Little Nemaha River Bridge	t	40.6827	-96.0453
+Lyman Terrace	b	40.8069	-96.7052
+Manley School	b	40.9205	-96.1678
+Mann-Zwonecek House	b	40.4836	-96.9674
+Masonic Temple	b	40.8091	-96.6986
+Massow, Joachim, Schultz, Charles and Annie, House	b	40.7126	-96.0597
+McWilliams House	b	40.8293	-96.6771
+Mission Creek Bridge	t	40.0042	-96.4637
+Municipal Lighting and Waterworks Plant	b	40.7995	-96.6756
+Nebraska City to Fort Kearny Cutoff Ruts at Spring Creek Prairie	s	40.6904	-96.8484
+Nebraska Governor's Mansion	b	40.8065	-96.7005
+Nebraska State Historical Society Building	b	40.8173	-96.6995
+Nebraska Telephone Company Building	b	40.8128	-96.7025
+Nimrod Ross House	b	40.8077	-96.6773
+Nine-Mile Prairie	s	40.8677	-96.817
+Old Main, Nebraska Wesleyan University	b	40.8389	-96.6496
+Old University Library	b	40.8173	-96.7061
+Paddock Hotel	b	40.266	-96.7473
+Palisade and Regent Apartments	b	40.8026	-96.6972
+Palmyra Pioneer Cemetery	s	40.69	-96.3693
+Park Hill	b	40.7939	-96.6606
+Pawnee City Carnegie Library	b	40.112	-96.1531
+People's State Bank	b	40.1096	-96.9355
+Phi Delta Theta Fraternity House	b	40.8157	-96.7001
+Phi Kappa Tau Fraternity House	b	40.8377	-96.646
+President and Ambassador Apartments	b	40.8083	-96.7018
+Quinn Chapel African Methodist Episcopal Church and Parsonage	b	40.8002	-96.7075
+R. O. Phillips House	b	40.8023	-96.6942
+R.O. Stake House	b	40.8136	-96.6788
+Rachel Kilpatrick Purdy House	b	40.2782	-96.7401
+Rinne Farm	b	40.1286	-96.2614
+Robbers' Cave	t	40.7789	-96.7078
+Rock Island Depot	b	40.8136	-96.6932
+Rose Kirkwood Brothel	b	40.8149	-96.7085
+Royer-Williams House	b	40.817	-96.6841
+Ryons-Alexander House	b	40.7909	-96.6944
+Samuel D. Kilpatrick House	b	40.2728	-96.7457
+Scottish Rite Temple	b	40.8098	-96.7017
+Sheldon Memorial Art Gallery	b	40.8194	-96.7048
+Sky Park Manor	b	40.8077	-96.7022
+Snoke Farmstead	b	40.8139	-96.3945
+Sokol Pavilion	b	40.4806	-96.9618
+Speidel Barn	b	40.7321	-96.6626
+St. Charles Apartments	b	40.8424	-96.6553
+State Arsenal	b	40.8293	-96.6968
+Steinauer Opera House	b	40.2074	-96.2342
+Strode Building	b	40.8139	-96.6978
+Stuart Building	b	40.8145	-96.7023
+Table Rock Opera House	b	40.1787	-96.0965
+Tecumseh Opera House	b	40.3675	-96.1961
+Telocvicna Jednota "T.J." Sokol Hall	b	40.6243	-96.9624
+Temple of Congregation B'nai Jeshurun	b	40.7919	-96.6923
+Terminal Building	b	40.8126	-96.7093
+The Elms	b	40.8442	-96.2918
+Theodore A. Kiesselbach House	b	40.8281	-96.6747
+Thomas P. Kennard House	b	40.8067	-96.6972
+Tifereth Israel Synagogue	b	40.8104	-96.6951
+Trinity Memorial Episcopal Church	b	40.6259	-96.9578
+US Post Office, Pawnee City	b	40.1098	-96.1532
+Veith Building	b	40.815	-96.7091
+W.F. Hitchcok House	b	40.7908	-96.6844
+War and Victory	o	40.7967	-96.6759
+Wesleyan Hospital and Nurses Training School	b	40.8402	-96.6535
+Whitehall	b	40.8363	-96.64
+William H. Charlton House	b	40.637	-96.706
+William H. Ferguson House	b	40.8068	-96.6979
+William H. Tyler House	b	40.8028	-96.7099
+William L. and Sydney V. Murphy House	b	40.8131	-96.6854
+Woods Brothers Building	b	40.8128	-96.7025
+Wyuka Cemetery	t	40.8174	-96.6652
+Yates-Martin House	b	40.7916	-96.6875

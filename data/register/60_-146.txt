@@ -1,0 +1,4 @@
+Red Dragon Historic District	d	60.5415	-145.7579
+Cordova Post Office and Courthouse	b	60.5445	-145.757
+Pioneer Igloo Hall Number 19	b	60.5443	-145.7564
+St. Michael the Archangel Church	b	60.542	-145.7399

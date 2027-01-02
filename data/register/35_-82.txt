@@ -1,0 +1,268 @@
+Abraham Anthony Farm	d	35.5754	-81.3096
+Alexander Manufacturing Company Mill Village Historic District	d	35.3106	-81.8555
+Alexander Moore Farm	d	35.7019	-81.0003
+Avery Avenue Historic District	d	35.7539	-81.6881
+Balls Creek Campground	d	35.63	-81.0973
+Bandy Farms Historic District	d	35.6311	-81.093
+Belmont Abbey Historic District	d	35.2618	-81.0419
+Belmont Historic District	d	35.2453	-81.0392
+Bessemer City Downtown Historic District	d	35.2819	-81.2831
+Bolick Historic District	d	35.6974	-81.2206
+Broughton Hospital Historic District	d	35.7295	-81.6781
+Catawba Historic District	d	35.7082	-81.0739
+Central School Historic District	d	35.2434	-81.3429
+Central Shelby Historic District	d	35.2879	-81.5394
+Central Shelby Historic District	d	35.2895	-81.5444
+Cherryville Downtown Historic District	d	35.3791	-81.3804
+Claremont High School Historic District	d	35.7391	-81.336
+Claremont High School Historic District	d	35.7371	-81.3418
+Clover Downtown Historic District	d	35.1119	-81.2266
+Cowpens National Battlefield	d	35.1364	-81.8129
+Dallas Historic District	d	35.3165	-81.1765
+Downtown Gastonia Historic District	d	35.2625	-81.1834
+Downtown Mount Holly Historic District	d	35.2975	-81.0164
+Downtown Taylorsville Historic District	d	35.9232	-81.1738
+East Main Street Historic District	d	35.3325	-81.8539
+East Marion, Belvedere Park Historic District	d	35.2942	-81.5261
+Gaffney Commercial Historic District	d	35.0738	-81.6469
+Gaffney Residential Historic District	d	35.068	-81.6485
+George Huffman Farm	d	35.7131	-81.2543
+Gilbert Town Historic District	d	35.4085	-81.9436
+Grace Union Church and Cemetery	d	35.5991	-81.3171
+Henry River Mill Village Historic District	d	35.6968	-81.4294
+Hickory Southwest Downtown Historic District	d	35.7312	-81.3411
+Jonesboro Historic District	d	35.7394	-81.6892
+Keever, Cansler Farm	d	35.5802	-81.3256
+Kenworth Historic District	d	35.7279	-81.3291
+Kenworth Historic District	d	35.7271	-81.3299
+Kings Mountain National Military Park	d	35.142	-81.3832
+Kings Mountain State Park Historic District	d	35.1296	-81.3571
+Laboratory Historic District	d	35.44	-81.2564
+Lenoir Downtown Historic District	d	35.9158	-81.5411
+Lenoir High School	d	35.9115	-81.5433
+Limestone Springs Historic District	d	35.0545	-81.6485
+Lincolnton Commercial Historic District	d	35.4728	-81.2558
+Long, McCorkle and Murray Houses	d	35.6765	-81.221
+Loray Mill Historic District	d	35.2631	-81.1976
+Loray Mill Historic District	d	35.2593	-81.1966
+Main Street Historic District	d	35.332	-81.8651
+Main Street Historic District	d	35.3683	-81.9577
+Main Street Historic District	d	35.3333	-81.8653
+Margrace Mill Village Historic District	d	35.2242	-81.3664
+McAdenville Historic District	d	35.2604	-81.0813
+Methodist Church Cemetery	d	35.468	-81.2562
+Morganton Downtown Historic District	d	35.7465	-81.6874
+Murray's Mill Historic District	d	35.6752	-81.0966
+Newton Downtown Historic District	d	35.6632	-81.2208
+North Carolina School for the Deaf Historic District	d	35.7306	-81.6874
+North Green Street, Bouchelle Street Historic District	d	35.749	-81.6922
+North Main Avenue Historic District	d	35.6696	-81.2245
+Oakwood Historic District	d	35.7387	-81.3452
+Old White Church Cemetery	d	35.4698	-81.2555
+Reinhardt, Franklin D., and Harren-Hood Farms	d	35.6192	-81.2392
+Sharpe, Gentry Farm	d	35.6284	-81.3727
+South Aspen Street Historic District	d	35.4657	-81.254
+South King Street Historic District	d	35.7432	-81.6866
+St. Luke's Church and Cemetery	d	35.4743	-81.2533
+Warlick, Huffman Farm	d	35.6184	-81.4125
+Washburn Historic District	d	35.392	-81.8179
+Washburn Historic District	d	35.3961	-81.8175
+Wesley's Chapel Arbor and Cemetery	d	35.6156	-81.348
+West End Historic District	d	35.2386	-81.3512
+West Main Street Historic District	d	35.4706	-81.2597
+West Main Street Historic District	d	35.3398	-81.8721
+West Union Street Historic District	d	35.7412	-81.6932
+West Warren Street Historic District	d	35.2903	-81.5494
+White Street, Valdese Avenue Historic District	d	35.7479	-81.6799
+Wilfong, Wilson Farm	d	35.6455	-81.2943
+York Historic District	d	35.0011	-81.2216
+York, Chester Historic District	d	35.2567	-81.1877
+Zeno Hicks House	d	35.1522	-81.8557
+814 Harper Avenue	b	35.9147	-81.5402
+Albertson Markham Stinson Cottage	b	35.9459	-81.6294
+Allison Plantation	b	35.0025	-81.3754
+Alphonse Calhoun Avery House	b	35.7483	-81.6931
+Andrew Carpenter House	b	35.389	-81.052
+Andrew Seagle Farm	b	35.5195	-81.346
+Avery Avenue School	b	35.748	-81.6871
+Banker's House	b	35.2956	-81.5394
+Beam's Shell Service Station and Office, (Former)	b	35.3798	-81.3799
+Bellevue	b	35.7837	-81.7107
+Belmont Abbey Cathedral	b	35.2621	-81.0431
+Belmont Hosiery Mill	b	35.2376	-81.0482
+Bethel Presbyterian Church	b	35.1114	-81.1528
+Bost, Burris House	b	35.6669	-81.2492
+Bostic Charge Parsonage	b	35.365	-81.8345
+Brown, Henry Seawell, and Mary Jane English, Farmstead	b	35.8646	-81.9524
+Bunker Hill Covered Bridge	t	35.7223	-81.1098
+Burke County Courthouse	b	35.7456	-81.6851
+Caldwell County Courthouse	b	35.9153	-81.5398
+Carnegie Free Library	b	35.0738	-81.6483
+Carolina and Northwestern Railway Freight Station	b	35.908	-81.5478
+Carrier Houses	b	35.3698	-81.9567
+Carson, Andrews Mill and Ben F.W. Andrews House	b	35.41	-81.838
+Catawba County Courthouse	b	35.6632	-81.2219
+Central School	b	35.2849	-81.2765
+City Hospital, Gaston Memorial Hospital	b	35.2696	-81.1951
+Clement Geitner House	b	35.7327	-81.3457
+Cleveland County Courthouse	b	35.2916	-81.5392
+Cleveland County Training School	b	35.2994	-81.5333
+Cliffside Public School	b	35.2472	-81.7698
+Clinchfield Manufacturing Company Mill No. 2	b	35.6947	-81.9929
+Clover Hill	b	35.9971	-81.5279
+Cobb Caldwell Love House	b	35.469	-81.2535
+Cool Springs High School	b	35.3386	-81.8661
+Cowpens Depot	b	35.0156	-81.8026
+Craig Farmstead	b	35.1812	-81.1071
+Creekside	b	35.7354	-81.7084
+Dale's, USB Market	b	35.7259	-81.672
+Dallas Graded and High School	b	35.3147	-81.1792
+David F. Propst House	b	35.5976	-81.1855
+David Jenkins House	b	35.2662	-81.1663
+Davidson Elementary School	b	35.2446	-81.352
+Double Shoals Cotton Mill	b	35.3817	-81.546
+Dr. Glenn R. Frye House	b	35.7401	-81.3382
+Dr. Joseph Bennett Riddle House	b	35.74	-81.6934
+Dr. Victor McBrayer House	b	35.2943	-81.5415
+Dunavant Cotton Manufacturing Company	b	35.7415	-81.6867
+E. B. Hamrick Hall	b	35.2495	-81.6678
+Edgar Allan Poe House	b	35.9183	-81.5408
+Eli Hoyle House	b	35.3272	-81.141
+Elliott-Carnegie Library	b	35.733	-81.3448
+Emanuel United Church of Christ	b	35.4729	-81.2529
+Emmanuel Lutheran Church	b	35.47	-81.2571
+Eureka Manufacturing Company Cotton Mill	b	35.4722	-81.2515
+First Baptist Church	b	35.4734	-81.2522
+First National Bank Building	b	35.2638	-81.183
+First Presbyterian Church	b	35.7354	-81.34
+First Presbyterian Church	b	35.4712	-81.2584
+First United Methodist Church	b	35.4721	-81.2554
+Flint Mill No. 2 - Burlington Industries, Inc. Plant	b	35.2761	-81.152
+Foil, Cline House	b	35.6581	-81.2245
+Forest City Baptist Church	b	35.3344	-81.8691
+Frank Rickert Summers House	b	35.2631	-81.3362
+Franklin Pierce Tate House	b	35.7407	-81.6944
+Franklin, Penland House	b	35.9532	-81.9366
+Gaither House	b	35.7416	-81.6923
+Garrou, Morganton Full-Fashioned Hosiery Mills	b	35.7476	-81.6866
+Gaston Chapel	b	35.7475	-81.687
+Gaston County Courthouse	b	35.2633	-81.1843
+Gastonia High School	b	35.2529	-81.1883
+George Sperling House and Outbuildings	b	35.315	-81.5229
+George W. Logan House	b	35.4175	-81.8995
+Gilboa Methodist Church	b	35.6881	-81.7289
+Grace Reformed Church	b	35.6612	-81.2228
+Harris Arcade	b	35.7332	-81.3407
+Henrietta, Caroleen High School	b	35.2745	-81.7965
+Hickory Municipal Building	b	35.7325	-81.3422
+Highland School	b	35.7427	-81.3163
+Houck's Chapel	b	35.7449	-81.3685
+Hoyle House	b	35.3269	-81.1378
+Hudson Cotton Manufacturing Company	b	35.8501	-81.5071
+Hunting Creek Railroad Bridge	t	35.7516	-81.6584
+Ingleside	b	35.4637	-81.044
+Irene Mill Finishing Plant	b	35.0747	-81.6432
+Irvin-Hamrick Log House	b	35.2765	-81.6257
+J.M. Bernhardt Planing Mill and Box Factory-Steele Cotton Mill	b	35.91	-81.5461
+Jacob S. Mauney Memorial Library and Teacher's Home	b	35.2389	-81.3426
+Jacob, Jr. Forney House	b	35.8004	-81.7192
+James Dexter Ledbetter House	b	35.3534	-81.9016
+James Heyward Hull House	b	35.3003	-81.5392
+Jean-Pierre Auguste Dalmas House	b	35.7587	-81.5636
+Jefferies House	b	35.0712	-81.6529
+John A. Lentz House	b	35.7366	-81.3524
+John Alexander Lackey House	b	35.7681	-81.7185
+John Alfred Moretz House	b	35.7565	-81.3516
+John Lattimore House	b	35.4439	-81.6661
+Joseph Suttle House	b	35.2666	-81.5853
+Joshua Beam House	b	35.3478	-81.483
+King Street Overhead Bridge	t	35.2409	-81.3446
+Laurelwood Cemetery	b	35.0414	-81.0326
+Lee & Helen George House	b	35.7448	-81.3371
+Lenoir Cotton Mill-Blue Bell Inc. Plant	b	35.9085	-81.5466
+Lenoir Grammar School	b	35.9164	-81.5356
+Lincoln County Courthouse	b	35.4782	-81.257
+Lincolnton Recreation Department Youth Center	b	35.4733	-81.2568
+Linville Falls Tavern, (former)	b	35.959	-81.9429
+Loretz House	b	35.5135	-81.2645
+Lucas Mansion	b	35.9072	-81.0916
+Lyerly Full Fashioned Mill	b	35.7338	-81.3329
+Machpelah Presbyterian Church	b	35.4665	-81.0904
+Magness, Humphries House	b	35.136	-81.6735
+Magnolia Grove	b	35.4176	-81.1737
+Magnolia Grove	b	35.4194	-81.1741
+Magnolia Place	b	35.718	-81.6936
+Mary's Grove	b	35.8985	-81.5653
+Masonic Temple Building	b	35.2817	-81.5381
+Mayworth School	b	35.2406	-81.0754
+Melton-Davis House	b	35.4318	-81.8144
+Melton-Fortune Farmstead	b	35.5103	-81.7631
+Memorial Reformed Church	b	35.575	-81.2099
+Miles Alexander Sherrill House	b	35.627	-81.0075
+Miller, Cansler House	b	35.5965	-81.2538
+Mount Holly Cotton Mill	b	35.3007	-81.0148
+Mount Welcome	b	35.4295	-81.0536
+Mountain View	b	35.7399	-81.697
+North Carolina School for the Deaf: Main Building	b	35.73	-81.6903
+Perkins House	b	35.7333	-81.073
+Piedmont Wagon Company	b	35.7323	-81.3544
+Pineburr Hosiery Mill	b	35.7379	-81.5588
+Pleasant Retreat Academy	b	35.4723	-81.2559
+Powell-Trollinger Lime Kilns	t	35.6533	-81.0641
+Propst House	b	35.7379	-81.379
+Quaker Meadows	b	35.7573	-81.7206
+Quaker Meadows Cemetery	s	35.7518	-81.7214
+Ray Wiseman House	b	35.993	-81.9425
+Reinhardt, Craig House, Kiln and Pottery Shop	b	35.5631	-81.4293
+Ridgeview Public Library, (Former)	b	35.7269	-81.3388
+Robinson, Gardner Building	b	35.2636	-81.1832
+Rock Barn Farm	b	35.743	-81.161
+Rock Springs Camp Meeting Ground	s	35.5404	-81.0276
+Rudisill-Wilson House	b	35.6162	-81.2562
+Rutherford County Courthouse	b	35.3677	-81.9575
+Rutherfordton, Spindale Central High School	b	35.3661	-81.9448
+Salem Union Church and Cemetery	b	35.5477	-81.2648
+Seaboard Air Line Railway Depot	b	35.381	-81.3746
+Settlemyer House	b	35.0799	-81.6433
+Seven Gables	b	35.2927	-81.5049
+Shadow Lawn	b	35.4704	-81.2599
+Shelby Cotton Mill	b	35.2851	-81.5429
+Shiloh Presbyterian Church Cemetery	s	35.1679	-81.4337
+Shuford House	b	35.7407	-81.3332
+Shuford, Hoover House	b	35.6235	-81.3208
+Sloan, Throneburg Farm	b	35.8443	-81.6571
+Southern Railway Company Overhead Bridge	t	35.2416	-81.3445
+Southern Railway Freight Station	b	35.7423	-81.681
+St. Joseph's Catholic Church	b	35.3369	-81.0002
+St. Luke's Chapel	b	35.3616	-81.9655
+St. Paul's Church and Cemetery	b	35.6765	-81.2437
+St. Paul's Reformed Church	b	35.6479	-81.2678
+Stamey Company Store	b	35.4281	-81.5011
+Stanley Mills	b	35.3616	-81.0984
+Swan Ponds	b	35.7436	-81.7563
+T. Max Watson House	b	35.3328	-81.859
+Tate House	b	35.7442	-81.6889
+Taylorsville Milling Company Roller Mill	b	35.9243	-81.1728
+The Fountain	b	35.9994	-81.5384
+Third National Bank Building	b	35.2637	-81.1837
+Trenton Cotton Mills	b	35.264	-81.192
+Trinity Lutheran Church	b	35.3726	-81.9551
+Trott Self Bickett House	b	35.659	-81.2225
+Tucker's Grove Camp Meeting Ground	s	35.4676	-81.0831
+US Post Office, Former	b	35.2437	-81.038
+United States Post Office	b	35.2372	-81.3418
+Valdese Elementary School	b	35.745	-81.5667
+Vesuvius Furnace	b	35.492	-81.0833
+Waldensian Presbyterian Church	b	35.743	-81.5622
+Waldensian Swiss Embroidery Company–Valdese Weavers, Inc. Mill	b	35.7439	-81.5662
+Walker Top Baptist Church	b	35.64	-81.7232
+Webbley	b	35.2873	-81.5387
+Weidner Rock House	b	35.6451	-81.3095
+Western North Carolina Insane Asylum	b	35.7307	-81.6748
+Whisnant Hosiery Mills	b	35.7329	-81.3271
+William A., Jr. Graham Farm	b	35.4788	-81.0679
+William J. Wilson House	b	35.1641	-81.22
+William Pinckney Reinhardt House	b	35.6057	-81.2372
+Winnie Davis Hall	b	35.0566	-81.6499
+Woodlawn Mill	b	35.3033	-81.0188
+Woodside	b	35.4543	-81.2781

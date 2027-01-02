@@ -1,0 +1,7 @@
+Birch Lodge Hospital and Summer Resort Sanitarium	b	46.1909	-85.0335
+Grand Marais Harbor of Refuge Inner and Outer Lights	t	46.6787	-85.9713
+Hiawatha Sportsman's Club 1931 Maintenance Building and Commissary	b	46.1363	-85.507
+Luce County Sheriff's House and Jail	b	46.3524	-85.5153
+Manitou Lodge	b	46.1026	-85.4603
+Pickle Barrel House	b	46.6711	-85.9849
+Ten Curves Road, Manistique River Bridge	t	46.247	-85.9247

@@ -1,0 +1,85 @@
+ELISSA	T	29.3351	-94.7776
+East End Historic District	D	29.3055	-94.7841
+The Strand Historic District	D	29.307	-94.7948
+Broadway Cemetery Historic District	d	29.2938	-94.8126
+Cedar Lawn Historic District	d	29.2902	-94.8178
+Denver Court Historic District	d	29.2784	-94.8142
+Fort Travis	d	29.3656	-94.7577
+Lost Bayou Historic District	d	29.2991	-94.784
+Morgan's Point Historic District	d	29.6721	-94.9928
+Parkland Apartments	d	29.2984	-94.8117
+Silk Stocking Residential Historic District	d	29.2961	-94.7918
+The Settlement Historic District	d	29.3843	-94.9773
+American National Insurance Company (ANICO)	b	29.3069	-94.7899
+Ashbel Smith Building	b	29.3134	-94.779
+Ashton Villa	b	29.3003	-94.793
+Bishop's Palace	b	29.3031	-94.7822
+Building at 1921-1921 1/2 Avenue D	b	29.3061	-94.7899
+Building at 1925-1927 Market Street	b	29.3072	-94.7916
+Chambers County Courthouse	b	29.7692	-94.6849
+Chambersea	b	29.7709	-94.6847
+City Hall	b	29.3007	-94.7954
+City National Bank	b	29.3053	-94.7934
+Col. Hugh B. and Helen Moore House	b	29.394	-94.9029
+Congregation Beth Jacob	b	29.2985	-94.793
+Daniel Webster Kempner House	b	29.2934	-94.7929
+E.S. Levy Building	b	29.3051	-94.7934
+Eiband's	b	29.3047	-94.7926
+Falstaff Brewery	b	29.3007	-94.8063
+First Evangelical Lutheran Church	b	29.3022	-94.7944
+First Presbyterian Church	b	29.3045	-94.7888
+Fort Anahuac	s	29.757	-94.6882
+Frank B. Davison House	b	29.3871	-94.8952
+Galveston Causeway	t	29.2991	-94.8899
+Galveston Orphans Home	b	29.2974	-94.7889
+Galveston Seawall	t	29.3027	-94.7744
+Galveston US Post Office, Custom House and Courthouse	b	29.3024	-94.796
+Galveston, Houston & Henderson (GH&H) Freight Depot	b	29.3023	-94.8064
+Galvez Hotel	b	29.2926	-94.7858
+Garten Verein Pavilion	t	29.2929	-94.795
+George Sealy House	b	29.3	-94.7937
+Grace Episcopal Church	b	29.2946	-94.8066
+Grand Opera House	b	29.2967	-94.7907
+Henry Beissner House	b	29.3005	-94.7991
+House at 2017-2023 Avenue I	b	29.3016	-94.7855
+House at 2528 Postoffice St.	b	29.304	-94.7971
+I.O.O.F. Lodge	b	29.3052	-94.7902
+Illies Building, Justine Apartments	b	29.2973	-94.7825
+Jean Lafitte Hotel	b	29.3041	-94.7911
+John Hagemann House	b	29.2947	-94.8132
+K'nesseth Israel Synagogue	b	29.7341	-94.9681
+Lasker Home for Homeless Children	b	29.3008	-94.7838
+M. W. Shaw Building	b	29.3046	-94.7962
+Marschner Building	b	29.3075	-94.7899
+McKinney-McDonald House	b	29.307	-94.7778
+Melrose Apartment Building	b	29.3055	-94.7907
+Merimax Building	b	29.3132	-94.7823
+Michel B. Menard House	b	29.2911	-94.8018
+Model Laundry	b	29.3031	-94.7961
+Mosquito Fleet Berth, Pier 19	t	29.311	-94.7905
+Old Galveston Customhouse	b	29.3053	-94.7899
+Pix Building	b	29.3051	-94.7925
+Point Bolivar Lighthouse	t	29.3668	-94.7669
+Powhatan House	b	29.2902	-94.8033
+Quigg-Baulard House	b	29.2993	-94.7966
+Reedy Chapel-AME Church	b	29.3004	-94.7889
+Robinson Building	b	29.3051	-94.7907
+Rosenberg Library	b	29.3011	-94.793
+Rosewood Cemetery	s	29.2677	-94.8296
+Samuel May Williams House	b	29.2879	-94.8044
+Scottish Rite Cathedral	b	29.3042	-94.7919
+Sealy Hutchings House	b	29.2921	-94.7958
+St. Joseph's Church	b	29.2995	-94.7907
+St. Mary's Cathedral	b	29.3041	-94.7902
+Star Drug Store	b	29.3042	-94.7933
+Steffens, Drewa House Complex	b	29.2924	-94.7946
+Sterling, Ross,S., House	b	29.6689	-94.9952
+Sweeney-Royston House	b	29.2981	-94.7924
+Texas Building	b	29.3049	-94.7928
+Texas Heroes Monument	o	29.2995	-94.7943
+Trinity Protestant Episcopal Church	b	29.3026	-94.7921
+Trueheart-Adriance Building	b	29.307	-94.7928
+U.S. National Bank	b	29.3055	-94.793
+USS CAVALLA (submarine)	t	29.3359	-94.7786
+USS STEWART	o	29.336	-94.7796
+Willis, Moody Mansion	b	29.2995	-94.7962

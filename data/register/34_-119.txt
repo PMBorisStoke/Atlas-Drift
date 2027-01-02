@@ -1,0 +1,490 @@
+Angelus Temple	B	34.0763	-118.2607
+Baldwin Hills Village	D	34.0202	-118.3623
+Bradbury Building	B	34.0505	-118.2479
+Eames House	B	34.0296	-118.5192
+Edwin Hubble House	B	34.1232	-118.1207
+Gamble House	B	34.1518	-118.1609
+Hale Solar Laboratory	B	34.1333	-118.1212
+Hollyhock House	B	34.1005	-118.2946
+Little Tokyo Historic District	D	34.0501	-118.2397
+Los Angeles Memorial Coliseum	T	34.0142	-118.2882
+Rancho Camulos	D	34.4057	-118.7568
+Richard and Dion Neutra VDL Research House II	B	34.0984	-118.2604
+Santa Monica Looff Hippodrome	B	34.0101	-118.4962
+Space Flight Operations Facility	B	34.2009	-118.1743
+The Rose Bowl	T	34.1611	-118.1676
+Twenty-Five Foot Space Simulator	T	34.2026	-118.1739
+US Court House and Post Office	B	34.0553	-118.2414
+Upton Sinclair House	B	34.1622	-118.0009
+Well No. 4, Pico Canyon Oil Field	D	34.3701	-118.632
+27th Street Historic District	d	34.0159	-118.4738
+Alvarado Terrace Historic District	d	34.0451	-118.2815
+Bay Street Beach Historic District	d	34.0046	-118.4938
+Beverly Fairfax Historic District	d	34.0795	-118.357
+Boulevard Heights Historic District	d	34.0609	-118.3201
+Bristol, Cypress Historic District	d	34.1533	-118.1544
+Broadway Theater and Commercial District	d	34.0475	-118.2515
+Broadway Theatre and Commercial District	d	34.0521	-118.2489
+Bungalow Heaven Historic District	d	34.1637	-118.1294
+Carroll Avenue, 1300 Block	d	34.067	-118.4708
+Carthay Neighborhoods Historic District	d	34.0582	-118.3694
+Cedar Avenue Complex	d	34.6994	-118.1397
+Chicano Moratorium March December 20, 1969	d	34.0388	-118.1851
+Citrus Square Historic District	d	34.0763	-118.3409
+Civic Center Financial District	d	34.146	-118.1457
+Court at 1274, 1282 North Raymond Avenue	d	34.1658	-118.1488
+Court at 275 North Chester Avenue	d	34.1507	-118.1247
+Court at 533, 549 North Lincoln Avenue	d	34.1539	-118.1536
+Court at 638, 650 North Mar Vista Avenue	d	34.1552	-118.1263
+Court at 940, 948 North Raymond Avenue	d	34.1622	-118.1487
+Descanso Gardens	d	34.2009	-118.2141
+Doheny Estate/Greystone	d	34.0923	-118.4017
+Exposition Park Rose Garden	d	34.0171	-118.2863
+Ford Place Historic District	d	34.1487	-118.1402
+Fort Tejon	d	34.8741	-118.8939
+Gen. Charles S. Farnsworth County Park	d	34.1998	-118.1325
+Grandma Prisbrey's Bottle Village	d	34.2789	-118.7047
+Harnetiaux Court	d	34.1467	-118.1292
+Henry Weaver House	d	34.0279	-118.5139
+Highland, Camrose Bungalow Village	d	34.1082	-118.3483
+Hollywood Boulevard Commercial and Entertainment District	d	34.1018	-118.3366
+Hollywood Bowl	d	34.1139	-118.3403
+Hollywood Cemetery	d	34.0894	-118.3197
+Hollywood High School Historic District	d	34.099	-118.3397
+House at 1141 North Chester Avenue	d	34.1658	-118.1253
+Joel McCrea Ranch	d	34.2439	-118.856
+John Carlton Pegler House	d	34.1656	-118.0465
+Kosy Knook Court	d	34.1596	-118.1552
+Los Feliz Boulevard Courtyard Apartments Historic District	d	34.0746	-118.3146
+Los Feliz Village Multi-Family Residential Historic District	d	34.109	-118.2915
+Lower Arroyo Seco Historic District	d	34.1345	-118.1623
+Malibu Historic District	d	34.0328	-118.6806
+Marguerita Lane Historic District	d	34.1244	-118.1443
+Mary Louise Court	d	34.1553	-118.131
+Menlo Avenue, West Twenty-ninth Street Historic District	d	34.0305	-118.2901
+Mentor Court	d	34.1362	-118.1312
+National Chicano Moratorium March August 29, 1970	d	34.0249	-118.1682
+New Fair Oaks Historic District	d	34.1545	-118.1525
+North Harper Avenue Historic District	d	34.095	-118.3687
+North University Park Historic District	d	34.0323	-118.285
+Old Pasadena Historic District	d	34.145	-118.1509
+Old Pasadena Historic District	d	34.1468	-118.1516
+Orange Heights, Barnhart Tracts Historic District	d	34.1634	-118.139
+Park Place, Arroyo Terrace Historic District	d	34.1494	-118.1631
+Pasadena Arroyo Parks and Recreation District	d	34.1617	-118.1694
+Pasadena Avenue Historic District	d	34.1278	-118.1555
+Pasadena Civic Center District	d	34.1474	-118.1462
+Pasadena Playhouse Historic District	d	34.1462	-118.1396
+Pegfair Estates Historic District	d	34.1744	-118.1866
+Pioneer Oil Refinery	d	34.3697	-118.5199
+Pisgah Home Historic District	d	34.1104	-118.1875
+Poppy Peak Historic District	d	34.1314	-118.1806
+Prospect Historic District	d	34.16	-118.1613
+Raymond, Summit Historic District	d	34.1537	-118.1482
+Ridgewood Place Historic District	d	34.0746	-118.3146
+Rockhaven Sanitarium Historic District	d	34.2114	-118.2388
+South Bonnie Brae Tract Historic District	d	34.05	-118.2783
+South Marengo Historic District	d	34.1368	-118.146
+South Pasadena Historic District	d	34.1173	-118.1569
+South Serrano Avenue Historic District	d	34.0663	-118.3065
+Southern California Sanitarium Historic District	d	34.1428	-118.0917
+Spring Street Financial District	d	34.0475	-118.2503
+St. Andrews Bungalow Court	d	34.0981	-118.3219
+St. Andrews Square Historic District	d	34.0733	-118.3124
+St. James Park Historic District	d	34.0338	-118.2808
+Twentieth Street Historic District	d	34.0358	-118.2797
+University of Southern California Historic District	d	34.0215	-118.2853
+Van Buren Place Historic District	d	34.032	-118.2968
+Washington Court	d	34.1691	-118.1406
+West Los Angeles Veterans Affairs Historic District	d	34.0606	-118.4583
+Westminster Place Historic District	d	34.0635	-118.3112
+Whitley Heights Historic District	d	34.1079	-118.3353
+Wilshire Vista West Historic District	d	34.0546	-118.3628
+Wilton Historic District	d	34.0714	-118.3143
+Winona Boulevard Mid-Century Modern Historic District	d	34.1039	-118.302
+Yamashiro Historic District	d	34.1056	-118.3532
+Zane Grey Estate	d	34.1907	-118.1416
+A. Quincy Jones Barn	b	34.0585	-118.4218
+Adamson House	b	34.0344	-118.6792
+Adobe Flores	b	34.1197	-118.1456
+Al Malaikah Temple	b	34.0235	-118.2811
+Alexander Theatre	b	34.1491	-118.2543
+Aloha Apartment Hotel	b	34.0969	-118.3378
+Andalusia	b	34.0977	-118.3679
+Anderson, Eddie "Rochester," House	b	34.0209	-118.315
+Anderton Court Shops	b	34.0684	-118.4019
+Andrew McNally House	b	34.189	-118.1358
+Angels Flight Railway	t	34.0514	-118.2501
+Angelus Funeral Home	b	34.012	-118.2579
+Ard Eevin	b	34.1771	-118.2713
+Atchison, Topeka, and Santa Fe Railway Steam Locomotive No. 3751	t	34.0172	-118.2262
+Avenel Cooperative Housing Project	b	34.1102	-118.2683
+Aztec Hotel	b	34.1516	-118.0058
+Bank of Italy Building	b	34.047	-118.2555
+Bardsdale Methodist Episcopal Church	b	34.3714	-118.9329
+Batchelder House	b	34.135	-118.1659
+Bekins Storage Co. Roof Sign	o	34.1371	-118.1509
+Bell Canyon Equestrian Center	b	34.2055	-118.6846
+Benjamin Jarvis House	b	34.1551	-118.1493
+Beverly Hills Women's Club	b	34.0858	-118.4306
+Beverly Wilshire Hotel	b	34.0668	-118.3897
+Board of Trade Building	b	34.0445	-118.2513
+Bob Hope Patriotic Hall	b	34.0352	-118.2711
+Bolton Hall	b	34.2527	-118.2886
+Bonnie Court	b	34.143	-118.1153
+Bowen Court	b	34.1554	-118.1392
+Boyle Hotel, Cummings Block	b	34.0492	-118.2211
+Bradbury House	b	34.0275	-118.5169
+Brockman Building and New York Cloak and Suit House (annex)	b	34.047	-118.2566
+Bryan Court	b	34.1384	-118.1464
+Bryson Apartment Hotel	b	34.0611	-118.2823
+Building at 816 South Grand Avenue	b	34.0473	-118.2591
+Bullock's Pasadena	b	34.1376	-118.1336
+Bullock's Wilshire Building	b	34.0611	-118.2884
+Bungalow Court at 1516 N. Serrano Ave	b	34.0989	-118.3067
+Bungalow Court at 1544 N. Serrano Avenue	b	34.0998	-118.3067
+Bungalow Court at 1554 N. Serrano Avenue	b	34.1004	-118.3067
+Bungalow Court at 1721 N. Kingsley Drive	b	34.1028	-118.3038
+C. E. Toberman Estate	b	34.1056	-118.3501
+Cahuenga Branch	b	34.0912	-118.2889
+Campo de Cahuenga	b	34.1398	-118.3624
+Capitol Tower	b	34.1031	-118.3264
+Casa de Rosas	b	34.0299	-118.283
+Case Study House No. 1	b	34.1503	-118.3525
+Case Study House No. 10	b	34.133	-118.1712
+Case Study House No. 16	b	34.1042	-118.4507
+Case Study House No. 18	b	34.0318	-118.5192
+Case Study House No. 20	b	34.1866	-118.1398
+Case Study House No. 21	b	34.1183	-118.3927
+Case Study House No. 22	b	34.1022	-118.3711
+Case Study House No. 28	b	34.1733	-118.8811
+Case Study House No. 9	b	34.0324	-118.5192
+Catholic-Protestant Chapels, Veterans Administration Center	b	34.055	-118.4563
+Charmont Apartments	b	34.0201	-118.5003
+Chateau Colline	b	34.0699	-118.4276
+Christmas Tree Lane	s	34.1872	-118.1369
+Church of the Epiphany	b	34.0753	-118.2128
+Citizens Publishing Company Building	b	34.0254	-118.394
+City Hall, City of Burbank	b	34.1819	-118.3085
+Clarence and Mary Mello House	b	34.1541	-118.162
+Club Casa Del Mar	b	34.0063	-118.4912
+Colonial Court	b	34.151	-118.145
+Colonial House	b	34.0957	-118.3607
+Colony House	b	34.275	-118.802
+Colorado Street Bridge	t	34.1446	-118.1646
+Commercial Club	b	34.0395	-118.2589
+Commercial Exchange Building	b	34.0448	-118.2566
+Community Clubhouse	b	34.0948	-118.3519
+Congregation B'nai B'rith	b	34.0624	-118.3039
+Congregation Talmud Torah of Los Angeles	b	34.0468	-118.2095
+Cordelia A. Culbertson House	b	34.1277	-118.1332
+Cottage Court	b	34.1345	-118.1457
+Court	b	34.1553	-118.1351
+Court	b	34.1547	-118.1385
+Court	b	34.1327	-118.1455
+Crank House	b	34.1728	-118.1048
+Crossroads of the World	b	34.0985	-118.3357
+Culver Hotel	b	34.0233	-118.3949
+Cypress Court	b	34.1569	-118.1386
+Doctors House	b	34.1837	-118.2774
+Don Carlos Court	b	34.1396	-118.1454
+Douglas and Octavia Walstrom House	b	34.1109	-118.4481
+Dr. W. T. Bolton House	b	34.1406	-118.1585
+Eagle Rock Branch Library	b	34.1486	-118.2151
+Eastern Star Home	b	34.0651	-118.4715
+Ebell of Los Angeles	b	34.0616	-118.3252
+Edmund Blinn House	b	34.1488	-118.1396
+Edward Alexander Kelley Hackett House	b	34.0453	-118.2817
+Edward Roybal House	b	34.0334	-118.2068
+El Cabrillo	b	34.1048	-118.332
+El Greco Apartment	b	34.0863	-118.3631
+El Molino Viejo	b	34.1256	-118.1278
+Emery, Katherine Estate	b	34.1261	-118.1275
+Engine Co. No. 27	b	34.0959	-118.3298
+Engine Company No. 28	b	34.0497	-118.2592
+Engine House No. 18	b	34.0323	-118.3076
+Ennis House	b	34.116	-118.2926
+Episcopal Church of the Ascension	b	34.1661	-118.052
+Euclid Court	b	34.1363	-118.1433
+Eugene W. Britt House	b	34.033	-118.3131
+Eva K. Fudger House	b	34.0711	-118.3292
+Evanston Inn	b	34.1385	-118.1462
+Executive Office Building, Old Warner Brothers Studio	b	34.0979	-118.3172
+Federal Building	b	34.0567	-118.4489
+Federal Building	b	34.054	-118.2397
+Federal Reserve Bank of San Francisco	b	34.0428	-118.2595
+Felipe De Neve Branch	b	34.0627	-118.2714
+Fenyes Estate	b	34.1488	-118.1612
+Filipino Christian Church	b	34.0677	-118.2644
+Fire Station No. 14	b	34.0125	-118.2568
+Fire Station No. 23	b	34.0458	-118.2466
+Fire Station No. 30, Engine Company No. 30	b	34.0284	-118.2473
+First Trust Building and Garage	b	34.1463	-118.1379
+Foothill Boulevard Milestone (Mile 11)	o	34.1459	-118.1228
+Forsythe Memorial School for Girls	b	34.045	-118.1989
+Foster Carling House	b	34.1214	-118.3475
+Founder's Church of Religious Science	b	34.0639	-118.2938
+Fox Wilshire Theatre	b	34.0662	-118.3758
+Franklin Rosborough "Frank" Thomas House	b	34.1868	-118.1929
+Frederick Hastings Rindge House	b	34.0343	-118.3071
+Frederick Mitchell Mooers House	b	34.0535	-118.2756
+Friday Morning Club	b	34.0456	-118.2629
+Friend Lacey House	b	34.1546	-118.1362
+Friendship Baptist Church	b	34.1432	-118.1519
+Garbutt House	b	34.0897	-118.2633
+Garfield Building	b	34.0449	-118.256
+Garfield House	b	34.1206	-118.1568
+Garment Capitol Building	b	34.0416	-118.2515
+Gartz Court	b	34.1508	-118.1379
+General Petroleum Building	b	34.0495	-118.2575
+George B. Post House	b	34.1393	-118.1612
+George R. Kress House	b	34.1132	-118.4357
+Gerry Building	b	34.0409	-118.2539
+Glassell Park Elementary School	b	34.1046	-118.2347
+Glendale Southern Pacific Railroad Depot	b	34.1236	-118.2588
+Glendale Young Men's Christian Association	b	34.1478	-118.2521
+Golden Gate Theater	b	34.0201	-118.1576
+Golden State Mutual Life Insurance Building	b	34.0063	-118.2568
+Grace Nicholson Building	b	34.1465	-118.1411
+Granada Shoppes and Studios	b	34.0606	-118.2834
+Grand Central Air Terminal	b	34.163	-118.2867
+Grand Union Hotel	b	34.1781	-118.9124
+Grether and Grether Building	b	34.0423	-118.2511
+Guaranty Building	b	34.0983	-118.3276
+Hacienda Arms Apartments	b	34.0951	-118.3744
+Hale House	b	34.0884	-118.208
+Halifax Apartments	b	34.1036	-118.3293
+Harrower Laboratory and Clinic	b	34.1458	-118.2434
+Hartwell, John S. House	b	34.1525	-118.1526
+Haskett Court	b	34.1357	-118.133
+Heinsbergen Decorating Company Building	b	34.0765	-118.3518
+Helen Hunt Jackson Branch	b	34.017	-118.2531
+Henry A. Ware House	b	34.1307	-118.1589
+Henry O. Bollman House	b	34.0991	-118.3591
+Hermitage	b	34.1555	-118.1072
+Higgins Building	b	34.051	-118.245
+Highland Park Masonic Temple	b	34.109	-118.1945
+Highland Park Police Station	b	34.1189	-118.1877
+Hillmont	b	34.1621	-118.122
+Hogan House	b	34.1043	-118.3772
+Holly Street Livery Stable	b	34.147	-118.1484
+Hollywood Argyle Apartments	b	34.1075	-118.3257
+Hollywood Masonic Temple	b	34.1016	-118.3417
+Hollywood Melrose Hotel	b	34.0834	-118.3134
+Hollywood Palladium	b	34.0985	-118.3243
+Hollywood Studio Club	b	34.093	-118.3236
+Holmes, Shannon House	b	34.0466	-118.3294
+Home Laundry	b	34.1332	-118.1409
+Horatio West Court	b	34.0035	-118.487
+Hotel Chancellor	b	34.0601	-118.2945
+Hotel Glendale	b	34.1465	-118.2469
+Hotel Green	b	34.1442	-118.1496
+Hotel Mayfair	b	34.0521	-118.2678
+Hotel Rosslyn Annex	b	34.0485	-118.2458
+House at 1011 S. Madison Ave.	b	34.1289	-118.1383
+House at 1015 Prospect Boulevard	b	34.1599	-118.1639
+House at 1050 S. Madison Ave.	b	34.1281	-118.1055
+House at 1111 North Los Robles Avenue	b	34.1667	-118.1428
+House at 1121 North Los Robles Avenue	b	34.1674	-118.1418
+House at 1233 Wentworth Ave.	b	34.1265	-118.1339
+House at 1240 North Los Robles	b	34.1682	-118.1418
+House at 1360 Lida Street	b	34.1712	-118.1792
+House at 1487 Loma Vista Street	b	34.1626	-118.1198
+House at 380 W. Del Mar Blvd.	b	34.1405	-118.1582
+House at 530 S. Marengo Avenue	b	34.0672	-118.1447
+House at 574 Bellefontaine St.	b	34.1315	-118.1613
+House at 674 Elliot Drive	b	34.1252	-118.1369
+Howard Longley House	b	34.1205	-118.1561
+Howard Motor Company Building	b	34.1464	-118.1239
+Hunt House	b	34.0304	-118.7093
+Isaac Milbank House	b	34.0291	-118.5131
+James Daniel Derby House	b	34.1614	-118.2114
+James Fielding Cosby House	b	34.1382	-118.1613
+James Oviatt Building	b	34.0476	-118.2547
+Jardinette Apartments	b	34.0847	-118.3098
+Jefferson Branch	b	34.0222	-118.3172
+John C. Fremont Branch	b	34.0835	-118.334
+John Norton House	b	34.1286	-118.1741
+John Sowden House	b	34.1056	-118.3009
+John and Mary Lautner House	b	34.0971	-118.2705
+Judson Studios	b	34.1136	-118.1795
+Karasik House	b	34.0578	-118.4085
+Kelton Apartments	b	34.0655	-118.4528
+Kenneth Newell Avery Studio	b	34.1513	-118.1616
+Kerckoff Building and Annex	b	34.0182	-118.2488
+Keyes Bungalow	b	34.1824	-118.1229
+Kindel Building	b	34.1462	-118.1278
+King Edward Hotel	b	34.0464	-118.2478
+La Belle Tour	b	34.1052	-118.3242
+La Casa Del Rey	b	34.0987	-118.3051
+La Laguna de San Gabriel	s	34.0835	-118.1043
+La Loma Bridge	t	34.1341	-118.1668
+Lanterman House	b	34.2045	-118.2066
+Las Casitas Court	b	34.1572	-118.1475
+Lasky, DeMille Barn	b	34.1085	-118.3361
+Leo M. Harvey House	b	34.1093	-118.3113
+Leonis Adobe	b	34.1573	-118.6395
+Lincoln Heights Branch	b	34.076	-118.2139
+Lincoln Place Apartments	b	34.0006	-118.4601
+Lincoln Theater	b	34.015	-118.2536
+Lloyd Wright Home and Studio	b	34.0866	-118.3944
+Longfellow-Hastings House	b	34.1445	-118.1133
+Lopez Adobe	b	34.282	-118.4433
+Los Altos Apartments	b	34.0621	-118.3176
+Los Angeles Central Library	b	34.0503	-118.2551
+Los Angeles City Hall	b	34.0538	-118.2429
+Los Angeles County Law Library	b	34.0546	-118.2456
+Los Angeles Nurses' Club	b	34.0604	-118.2067
+Los Angeles Pacific Company Ivy Park Substation	b	34.0262	-118.3932
+Los Angeles Union Passenger Terminal	b	34.0576	-118.2346
+Louise C. Bentz House	b	34.1559	-118.1614
+Lovell House	b	34.1182	-118.288
+Lummis House	b	34.0931	-118.207
+Luther and Adah Blair House	b	34.1467	-118.0011
+Machell, Seaman House	b	34.032	-118.2803
+Malabar Branch	b	34.0506	-118.1972
+Marengo Gardens	b	34.1327	-118.1455
+Mariposa Street Bridge	t	34.1555	-118.3127
+Mary Andrews Clark Memorial Home	b	34.0601	-118.2651
+Mary E. Denham House	b	34.1407	-118.1599
+Maxfield Building	b	34.0411	-118.2523
+McCarty Memorial Christian Church	b	34.035	-118.3297
+Memorial Branch	b	34.0561	-118.3861
+Merwin House	b	34.1178	-118.1559
+Merwyn C. Gill House	b	34.1673	-118.1799
+Michael White Adobe	b	34.1247	-118.0985
+Millard House	b	34.1552	-118.1618
+Miller and Herriott House	b	34.0306	-118.2862
+Million Dollar Theater	b	34.0508	-118.249
+Miltimore House	b	34.1114	-118.1427
+Minnie Hill Palmer House	b	34.261	-118.6155
+Miracle Mile Apartments Historic District	b	34.0658	-118.3484
+Miss Orton's Classical School for Girls (Dormitory)	b	34.1527	-118.1429
+Mission Court	b	34.1558	-118.1404
+Mission San Fernando Rey de Convento Building	b	34.273	-118.462
+Mitchell Camera Corporation-Studio One	b	34.0826	-118.3865
+Moneta Branch	b	34.0059	-118.2798
+Montebello Woman's Club	b	34.0097	-118.1056
+Montecito Apartments	b	34.1051	-118.3349
+Morris Kight House	b	34.0607	-118.2703
+Morris S. and Nadine E. Frankel House	b	34.074	-118.5035
+Mount Lowe Railway	s	34.2193	-118.1194
+Mount Pleasant House	b	34.0881	-118.208
+Mrs. J.H. Hood House	b	34.1409	-118.1607
+Natural History Museum	b	34.0169	-118.2887
+Neutra Office Building	b	34.0999	-118.2591
+Newcomb House	b	34.1574	-118.1371
+North Hollywood Branch	b	34.1661	-118.3792
+Nursery School for Visually Handicapped Children	b	34.0842	-118.2901
+Oaklawn Bridge and Waiting Station	t	34.1189	-118.1531
+Odd Fellows Temple	b	34.149	-118.1418
+Old Farmdale School	b	34.0805	-118.1793
+Old Ridge Route	t	34.6729	-118.7038
+Orange Grove Court	b	34.1579	-118.1352
+Pacific Electric Building	b	34.045	-118.25
+Pacific Electric Railway Company Substation No. 8	b	34.1842	-118.1319
+Palmetto Court	b	34.1369	-118.1527
+Pan American National Bank of East Los Angeles	b	34.0358	-118.1883
+Pasadena Field Archery Range	s	34.1382	-118.1686
+Pasadena Playhouse	b	34.145	-118.1373
+Patio del Moro	b	34.0947	-118.3684
+Pellissier Building	b	34.0612	-118.3086
+Petitfils, Boos House	b	34.0643	-118.3229
+Plaza House	b	34.0573	-118.2388
+Plaza Substation	b	34.0571	-118.238
+Portal of the Folded Wings Shrine to Aviation and Museum	b	34.1903	-118.3615
+Queen Anne Cottage and Coach Barn	b	34.1409	-118.0534
+R. M. Schindler House	b	34.0863	-118.372
+Ralph J. Bunche House	b	34.0102	-118.2534
+Ralphs Grocery Store	b	34.0601	-118.4444
+Ramsay, Durfee Estate	b	34.0334	-118.3103
+Rancho El Encino	b	34.16	-118.4737
+Rialto Theatre	b	34.1139	-118.1506
+Richard Henry Dana Branch	b	34.0909	-118.2225
+Richard and Mary Alice Frank House	b	34.1342	-118.1697
+Robert Louis Stevenson Branch	b	34.0277	-118.1982
+Robert R. Blacker House	b	34.127	-118.1337
+Robert and Barbara Pike House	b	34.1542	-118.1757
+Romulo Pico Adobe	b	34.2688	-118.4683
+Ronda	b	34.0966	-118.3672
+Roosevelt Building	b	34.0174	-118.2574
+Rose Court	b	34.1376	-118.1339
+Rose Graham and James Allen Freeman House	b	34.1245	-118.1315
+Royal Laundry Complex	b	34.138	-118.1492
+Samuel Freeman House	b	34.1059	-118.3382
+Samuel Merrill House	b	34.1703	-118.1488
+San Gabriel Mission	b	34.0979	-118.107
+San Gabriel Mission Playhouse	b	34.098	-118.1084
+San Rafael Rancho	b	34.1803	-118.2327
+Santa Fe Coast Lines Hospital	b	34.0379	-118.2096
+Santa Fe Freight Depot	b	34.0451	-118.2327
+Santa Monica Civic Auditorium	b	34.0093	-118.4894
+Sara-Thel Court	b	34.135	-118.1455
+Schaffer, J.W. House	b	34.2151	-118.2496
+Scripps Hall	b	34.1927	-118.1447
+Sears, Roebuck & Company Mail Order Building	b	34.0238	-118.2222
+Second Baptist Church	b	34.021	-118.2562
+Second Church of Christ, Scientist	b	34.0355	-118.2889
+Security Trust and Savings	b	34.1025	-118.3294
+Security-First National Bank of Los Angeles	b	34.0624	-118.3435
+Simi Adobe-Strathearn House	b	34.275	-118.8013
+Singer Building	b	34.1456	-118.1397
+Smith Estate	b	34.1147	-118.1927
+Somerville Hotel	b	34.0069	-118.2567
+Southern California Gas Company Complex	b	34.0467	-118.2594
+Southwest Museum	b	34.1011	-118.2067
+Sovereign Hotel	b	34.0204	-118.5029
+St. John's Episcopal Church	b	34.0271	-118.2757
+Stevens House	b	34.0318	-118.687
+Stimson House	b	34.0298	-118.2758
+Storer House	b	34.1007	-118.3667
+Storrier, Stearns Japanese Garden	s	34.1276	-118.1558
+Stoutenburgh House	b	34.1411	-118.146
+Strathmore Apartments	b	34.0671	-118.4519
+Streetcar Depot	b	34.0572	-118.4602
+Stuart Company Plant and Office Building	b	34.1493	-118.0813
+Subway Terminal Building	b	34.0499	-118.2512
+Sunset Towers	b	34.0951	-118.3723
+Superior Oil Company Building	b	34.0504	-118.2571
+Susana Machado Bernard House and Barn	b	34.0543	-118.2799
+Textile Center Building	b	34.0409	-118.2511
+The Bricker Building	b	34.1041	-118.3101
+The California Club	b	34.0506	-118.2566
+The Canterbury Apartment Hotel	b	34.103	-118.3344
+The Great Wall of Los Angeles	o	34.1794	-118.4139
+The Hollywood Western Building	b	34.1015	-118.3095
+The Oaks	b	34.1561	-118.0028
+The San Fernando Building	b	34.0479	-118.254
+The Town House	b	34.0622	-118.2856
+Theodore Parker Lukens House	b	34.1506	-118.1373
+Title Guarantee and Trust Company Building	b	34.049	-118.2518
+Toad Hall	b	34.1347	-118.1783
+Twenty-eighth Street YMCA	b	34.0172	-118.2573
+US Post Office, Beverly Hills Main	b	34.0721	-118.4031
+US Post Office, Burbank Downtown Station	b	34.18	-118.3104
+US Post Office, Glendale Main	b	34.1466	-118.2522
+US Post Office, Hollywood Station	b	34.1001	-118.3313
+US Post Office, Los Angeles Terminal Annex	b	34.0599	-118.2363
+University High School Administration Building	b	34.0455	-118.461
+Van Nuys Branch	b	34.1848	-118.4505
+Villa Bonita	b	34.1047	-118.3396
+Villa Carlotta	b	34.1877	-118.1434
+Villa Verde	b	34.1315	-118.1687
+Virginia Robinson Estate	b	34.0864	-118.4177
+Vista del Arroyo Hotel and Bungalows	b	34.1444	-118.1631
+W. Parker Lyon House	b	34.1413	-118.1635
+Walter D. Valentine Cottage B	b	34.1942	-118.1212
+Washington Building	b	34.0218	-118.3966
+Washington Irving Branch	b	34.0396	-118.3179
+Westlake Theatre	b	34.0581	-118.2756
+Whitley Court	b	34.1022	-118.3332
+Will Rogers House	b	34.0563	-118.5139
+Willis Harpel House	b	34.1275	-118.3676
+Wilmington Branch	b	34.0535	-118.2693
+Wilshire Branch	b	34.0745	-118.3118
+Woman's Club of Hollywood	b	34.1029	-118.3457
+Women's Twentieth Century Club of Eagle Rock	b	34.1412	-118.2088
+Woodbury, Story House	b	34.1897	-118.134
+Wynyate	b	34.1108	-118.1587
+Young's Market Company Building	b	34.054	-118.2714
+Ziegler Estate	b	34.0987	-118.2053

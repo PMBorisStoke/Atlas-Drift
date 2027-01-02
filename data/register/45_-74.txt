@@ -1,0 +1,4 @@
+U.S. Inspection Station, Alburg Springs, Vermont	b	45.0128	-73.2126
+U.S. Inspection Station, Mooers, New York	b	45.0079	-73.453
+U.S. Inspection Station, Rouses Point (Overton Corners), New York	b	45.0095	-73.4008
+U.S. Inspection Station, Rouses Point (St. John's Highway), New York	b	45.0007	-73.3676

@@ -1,0 +1,75 @@
+Intermountain Institute	d	44.2662	-116.9818
+Southern Idaho Timber Protective Association (SITPA) Buildings	d	44.3009	-116.09
+A. B. Moss Building	b	44.0768	-116.9353
+Adams County Courthouse	b	44.7296	-116.4322
+Anderson-Elwell House	b	44.2473	-116.9709
+Archie Larsen House	b	44.1954	-116.9358
+B. S. Varian House	b	44.247	-116.9731
+Baptist Church	b	44.2459	-116.956
+Benjamin Watlington House	b	44.248	-116.9721
+Bernard Haas House	b	44.2453	-116.9639
+Butterfield Livestock Company House	b	44.2582	-116.9941
+Cambridge News Office	b	44.5732	-116.6752
+Charles Koski Homestead	b	44.8875	-116.0852
+Col. C. F. Drake House	b	44.2468	-116.9603
+Col. E. M. Heigho House	b	44.9723	-116.281
+Coughanour Apartment Block	b	44.0756	-116.9353
+Council Ranger Station	b	44.7305	-116.4322
+David C. Chase House	b	44.0784	-116.9338
+Dr. J. R. Numbers House	b	44.2473	-116.9728
+Edwards, Gillette Barn	b	44.5936	-116.7025
+Elo School	b	44.8859	-116.0604
+G. V. Nesbit House	b	44.2492	-116.9728
+Grant Whitney House	b	44.0822	-116.9312
+Gust Laituri Homestead	b	44.8611	-116.079
+Herman Haas House	b	44.2463	-116.9738
+Herman Ojala Homestead	b	44.866	-116.0808
+Indian Mountain Fire Lookout	b	44.5983	-116.2492
+Institute Canal Company Pump House	b	44.2567	-116.9698
+J. C. Palumbo Fruit Company Packing Warehouse Building	b	44.0729	-116.9376
+Jacob Maki Homestead	b	44.8218	-116.0989
+Jacob and Herman Mahala Homestead	b	44.7318	-116.046
+James M. Fisher House	b	44.2533	-116.9772
+James Rowley and Mary J. Blackaby House	b	44.0206	-116.9676
+Jewell Building	b	44.5719	-116.6768
+John Korvola Homestead	b	44.7366	-116.0732
+Johnson Flying Service Hangar	b	44.8956	-116.0961
+Johnson, John G., (Rintakangas) Homestead	b	44.8668	-116.0499
+Johnson, John S., (Sampila) Homestead	b	44.861	-116.0602
+Knights of Pythias Lodge Hall	b	44.2463	-116.9691
+Kurtz-Van Sicklin House	b	44.2471	-116.9734
+Long Valley Finnish Church	b	44.8179	-116.047
+Mary Elizabeth Sommercamp House	b	44.2468	-116.9742
+Matt N. Hill Homestead Barn	b	44.8837	-116.0583
+Matt Ruatsale Homestead	b	44.8283	-116.0465
+McCall District Administrative Site	b	44.9097	-116.1066
+Meadows Schoolhouse	b	44.9609	-116.2466
+Morris Sommer House	b	44.2477	-116.9723
+N. A. Jacobsen Building	b	44.0735	-116.9361
+N.A. Jacobsen House	b	44.0762	-116.9301
+Nickolai Wargelin Homestead	b	44.884	-116.0689
+North Fork Payette River Bridge	t	44.3254	-116.0594
+Ola School	b	44.1769	-116.2895
+Oregon Short Line Railroad Depot	b	44.0237	-116.9626
+Pacific and Idaho Northern Railroad Depot	b	44.9705	-116.2876
+Payette City Hall and Courthouse	b	44.0779	-116.9347
+Payette Lakes Club	b	44.924	-116.1276
+Portia Club	b	44.0795	-116.9348
+Rice Meetinghouse	b	44.9293	-116.0649
+Salubria Lodge No. 31	b	44.5729	-116.6766
+Southern Idaho Timber Protective Association (SITPA) Buildings	b	44.9117	-116.1095
+St. Agnes Catholic Church	b	44.248	-116.9666
+St. James Episcopal Church	b	44.0761	-116.9316
+St. John's Church	b	44.0812	-116.9419
+St. Luke's Episcopal Church	b	44.248	-116.9674
+Star Theater	b	44.2451	-116.9704
+Sunnyside School	b	44.2167	-116.939
+Thomas C. Galloway House	b	44.2527	-116.9666
+Thomas Jarvi Homestead	b	44.8328	-116.0814
+US Post Office, Payette Main	b	44.0751	-116.9332
+Upper Brownlee School	b	44.0351	-116.2247
+Washington County Courthouse	b	44.2473	-116.9662
+Weiser Oregon Short Line Railroad Depot	b	44.2457	-116.9721
+Weiser Post Office	b	44.2469	-116.9713
+Wilson House	b	44.5758	-116.6816
+Woodward Building	b	44.0743	-116.9346

@@ -1,0 +1,63 @@
+New Harmony Historic District	D	38.1304	-87.9361
+William Henry Harrison Home	B	38.6855	-87.526
+Amon Clarence Thomas House	d	38.1296	-87.9371
+Boonville Public Square Historic District	d	38.0496	-87.2751
+George Rogers Clark National Historical Park	d	38.6796	-87.5351
+Gregg Park	d	38.6879	-87.5023
+Kimmell Park	d	38.7001	-87.5179
+Maple Grove Campground	d	38.2815	-87.0145
+McCall Family Farmstead	d	38.7752	-87.0748
+New Harmony Historic District	d	38.1308	-87.9337
+Princeton Courthouse Square Historic District	d	38.3562	-87.569
+Princeton Westside Historic District	d	38.3565	-87.574
+Simpson Nursery Historic District	d	38.6882	-87.4769
+Trippett, Glaze, Duncan, Kolb Farm	d	38.4049	-87.5299
+Vincennes Historic District	d	38.6802	-87.5282
+Washington Commercial Historic District	d	38.6579	-87.1733
+Alfred Simonson House	b	38.8117	-87.249
+Andrew Nicholson Farmstead	b	38.6692	-87.317
+Beall, Orr House	b	38.4121	-87.7584
+Beulah A. M. E. Church & Dunbar School	b	38.6585	-87.186
+Bozeman, Waters National Bank	b	38.1699	-87.7837
+Bridge at Thirteenth Street	t	38.5928	-87.6534
+Charles Sweeton House	b	38.0583	-87.5619
+Col. William Jones House	b	38.114	-87.0431
+County Bridge #45	t	38.6796	-87.2722
+Daviess County Courthouse	b	38.6589	-87.1729
+Dr Nelson Wilson House	b	38.6523	-87.174
+Dr. John A. Scudder House	b	38.6572	-87.168
+Enoco Coal Mine	b	38.7355	-87.4174
+George Bentel House	b	38.1307	-87.9315
+Gibson County Courthouse	b	38.3556	-87.5682
+Hack and Simon Office Building	b	38.6843	-87.5203
+Harmony Way Bridge	t	38.1322	-87.9447
+Haubstadt State Bank	b	38.2049	-87.5745
+Hooker-Ensle-Pierce House	b	38.0368	-87.5088
+James Elliott Farm	b	38.129	-87.9233
+Jefferson Elementary School	b	38.6343	-87.1728
+Kixmiller's Store	b	38.8649	-87.3052
+Knox County Poor Asylum	b	38.6466	-87.4873
+Lawrence County Courthouse	b	38.7309	-87.6827
+Lemmon's Church and Cemetery	b	38.4911	-87.0415
+Ludwig Epple House	b	38.1307	-87.934
+Lyles Consolidated School	b	38.3698	-87.6602
+Magnus J. Carnahan House	b	38.6565	-87.1696
+Mattias Scholle House	b	38.1291	-87.933
+McJohnston Chapel and Cemetery	b	38.0641	-87.523
+Mont Clair	b	38.6628	-87.4677
+Old Cathedral Complex	b	38.679	-87.5341
+Old State Bank	b	38.6808	-87.5312
+Old Warrick County Jail	b	38.0502	-87.2732
+Palace Lodge	b	38.3828	-87.2157
+Patoka Church of God in Christ-Patoka Colored School	b	38.4025	-87.5896
+Pike County Courthouse	b	38.4915	-87.2786
+Robert C. Graham House	b	38.6619	-87.1784
+Shadowwood	b	38.7005	-87.4182
+Territorial Capitol of Former Indiana Territory	b	38.6851	-87.5252
+Thomas Faith House	b	38.6605	-87.1612
+Trippett, Glaze, Duncan, Kolb Farm	b	38.4057	-87.5306
+Vincennes Fortnightly Club	b	38.6792	-87.5252
+Welborn, Ross House	b	38.3502	-87.5793
+William M. Cockrum House	b	38.3377	-87.3536
+William W. Gray House	b	38.2585	-87.996
+Zoar Public School, Zoar Methodist Church, Zoar Cemetery	b	38.2692	-87.0722

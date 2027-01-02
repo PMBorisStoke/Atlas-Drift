@@ -1,0 +1,57 @@
+Boulder City Historic District	d	35.9788	-114.8333
+Kingman Commercial Historic District	d	35.1889	-114.0531
+AT & SF Locomotive	t	35.1899	-114.0601
+AT & T Building	b	35.1926	-114.0543
+Armour and Jacobson Building	b	35.1892	-114.0517
+Arthur F. Black House	b	35.1949	-114.059
+Bonelli House	b	35.1912	-114.0511
+Boulder Dam Hotel	b	35.9792	-114.8307
+Building at 218 Spring	b	35.1916	-114.0551
+Charles Ziemer House	b	35.1906	-114.0507
+Desert Power & Water Co., Electric Power Plant	b	35.189	-114.059
+Dr. David S. Livingston House	b	35.1877	-114.0555
+Dr. Toler R. White House	b	35.1916	-114.0505
+Duff T. Brown House	b	35.1904	-114.0492
+Durlin Hotel	b	35.0268	-114.3837
+E. B. Williams House	b	35.1906	-114.0505
+Elk's Lodge No. 468	b	35.1908	-114.0531
+Foster S. Dennis House	b	35.1872	-114.0567
+G. H. Sullivan Lodging House	b	35.1906	-114.0552
+George R. Kayser House	b	35.1897	-114.0488
+Gymnasium	b	35.1915	-114.0584
+Hardyville Cemetery	s	35.1208	-114.5871
+House at 105 Spring St.	b	35.1923	-114.0577
+House at 519 Golconda	b	35.1857	-114.0511
+House at 527 Pine	b	35.192	-114.0495
+House at 536 Park	b	35.186	-114.0501
+House at 809 Grand View	b	35.1961	-114.0615
+Hubbs House	b	35.1856	-114.0529
+IOOF Building	b	35.1896	-114.0509
+J. B. Wright House	b	35.1919	-114.0532
+J. M. Gates House	b	35.1893	-114.047
+Kingman Grammar School	b	35.1929	-114.0508
+Lefever House	b	35.1905	-114.0499
+Little Red School	b	35.1903	-114.0531
+Lovin & Withers Investment House	b	35.1882	-114.0464
+Lovin and Withers Cottages	b	35.1861	-114.0463
+Masonic Temple	b	35.1902	-114.0526
+Max J. Anderson House	b	35.1922	-114.0491
+Mohave County Courthouse and Jail	b	35.192	-114.0527
+Mohave County Hospital	b	35.1906	-114.06
+Mrs. M. P. Sargent House	b	35.1874	-114.0519
+O. E. Walker House	b	35.1844	-114.0441
+Oatman Drug Company Building	b	35.0259	-114.3827
+R. L. Anderson House	b	35.1889	-114.0472
+Raymond Carr House	b	35.1895	-114.0479
+Ross E. Householder House	b	35.1917	-114.0511
+Ross H. Blakely House	b	35.1914	-114.0498
+S. T. Elliott House	b	35.1914	-114.0493
+Saint John's Methodist Episcopal Church	b	35.1912	-114.0507
+Saint Mary's Catholic Church	b	35.1919	-114.0538
+Tyrell House	b	35.1901	-114.0563
+US Post Office	b	35.1903	-114.0525
+Van Marter Building	b	35.1897	-114.0518
+W. A. Gruninger Building	b	35.1892	-114.0519
+W. P. Mahoney House	b	35.1944	-114.0557
+William G. Blakeley House	b	35.1916	-114.0508
+Willow Beach Gauging Station	t	35.8893	-114.6855

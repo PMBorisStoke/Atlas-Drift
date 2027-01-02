@@ -1,0 +1,53 @@
+Anderson Dock Historic District	d	45.162	-87.1724
+Baileys Harbor Range Light	d	45.072	-87.1203
+Escanaba Central Historic District	d	45.7523	-87.0642
+First Street Historic District	d	45.1061	-87.6032
+J.W. Wells State Park	d	45.3925	-87.3664
+Welcker's Resort Historic District	d	45.1286	-87.2492
+Albert Zahn House	b	45.0709	-87.1233
+Alexander Noble House	b	45.1276	-87.2467
+Amberg Town Hall	b	45.5023	-87.9947
+August Zahn Balcksmith Shop and House	b	45.0667	-87.1239
+BOAZ (schooner) Shipwreck	s	45.1442	-87.0729
+Baileys Harbor Town Hall, McArdle Library	b	45.066	-87.1244
+Bijou Theatre Building	b	45.0995	-87.6299
+CHRISTINA NILSSON (shipwreck)	s	45.0564	-87.098
+Cana Island Lighthouse	b	45.0883	-87.0484
+Carnegie Public Library	b	45.7441	-87.0563
+Chambers Island Lighthouse	b	45.2024	-87.3642
+Chicago, Milwaukee, St. Paul and Pacific Railroad Station	b	45.1017	-87.6058
+Church of the Atonement	b	45.1281	-87.2496
+Cupola House	b	45.0516	-87.2801
+Delta Hotel	b	45.746	-87.0563
+Dunlap Square Building	b	45.0995	-87.6321
+EMILIN (schooner) Shipwreck	s	45.0656	-87.1203
+Eagle Bluff Lighthouse	b	45.1597	-87.2364
+Ephraim Moravian Church	b	45.1547	-87.1688
+Ephraim Village Hall	b	45.1562	-87.1712
+F.J. Lauerman House	b	45.0999	-87.6392
+Free Evangelical Lutheran Church, Bethania Scandinavian Evangelical Lutheran Congregation	b	45.1555	-87.1689
+Freeman and Jesse Thorp House and Cottages	b	45.1267	-87.2445
+Gibraltar District School No. 2	b	45.156	-87.1688
+Globe Hotel	b	45.0631	-87.1239
+HANOVER (schooner) Shipwreck	s	45.1465	-87.2702
+Hillside Hotel	b	45.1552	-87.1697
+IRIS (Shipwreck)	s	45.4025	-87.8557
+Independent Order of Odd Fellows, Lodge #189 Building	b	45.0949	-87.6217
+Jischke's Meat Market	b	45.1878	-87.1241
+Lauerman Brothers Department Store	b	45.0993	-87.6309
+Mary and Harry Brown House	b	45.1022	-87.633
+Menominee County Courthouse	b	45.1071	-87.6131
+Menominee Pierhead Light Station	t	45.0972	-87.5859
+Milwaukee Road Depot	b	45.0987	-87.6382
+Murphy Farms Number 1	b	45.0199	-87.3269
+Peshtigo Fire Cemetery	s	45.0563	-87.7542
+Peter Peterson House	b	45.1577	-87.1706
+Richter Brewery	b	45.7463	-87.0708
+SIDNEY O. NEFF Shipwreck (steambarge)	s	45.0933	-87.5804
+Sand Lighthouse	b	45.7445	-87.0445
+St. John the Baptist Catholic Church	b	45.1088	-87.6134
+Sunshine Shipwreck (Scow Schooner)	s	45.1397	-87.0686
+The Clearing	s	45.2635	-87.0748
+Vorous General Store	b	45.1275	-87.2464
+William Zachow Farmstead	b	45.1336	-87.1326
+Wisconsin Land and Lumber Company Office Building	b	45.7092	-87.6079

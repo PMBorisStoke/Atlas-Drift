@@ -1,0 +1,19 @@
+Camas Meadow Camp and Battle Sites	S	44.385	-111.8398
+Bishop Mountain Lookout	d	44.334	-111.5532
+Island Park Land and Cattle Company Home Ranch	d	44.3462	-111.4591
+Rankin Auto Court	d	44.0697	-111.4567
+Watkins Creek Ranch	d	44.8106	-111.2918
+Big Falls Inn	b	44.1878	-111.3277
+Conant Creek Pegram Truss Railroad Bridge	t	44.0144	-111.3648
+Eagle's Store	b	44.6593	-111.0988
+Eleanor Albaugh Cabin	b	44.5013	-111.3279
+Glen and Addie Crabtree Cabin	b	44.4574	-111.4403
+Hutchins Bridge	t	44.8888	-111.5805
+Independent Order of Odd Fellows Hall	b	44.0626	-111.445
+Johnny Sack Cabin	b	44.5002	-111.255
+Joseph Sherwood House and Store	b	44.6659	-111.3863
+Kennedy Building	b	44.6593	-111.1004
+Lonesomehurst Cabin	b	44.7413	-111.2357
+Madison Hotel and Cafe	b	44.6582	-111.1007
+Squirrel Meadows Guard Station	b	44.0633	-111.0214
+Union Pacific Dining Lodge	b	44.6582	-111.1033

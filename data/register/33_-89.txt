@@ -1,0 +1,130 @@
+Charles McLaran House	B	33.4903	-88.4317
+MONTGOMERY (snagboat)	T	33.2256	-88.2599
+Waverley	B	33.5697	-88.5042
+Aberdeen Downtown Historic District	d	33.8262	-88.5464
+Baptist Ville Historic District	d	33.8304	-88.5524
+Brandtown Gin Historic District	d	33.8023	-88.8528
+Buildings at 110, 122 East Commerce Street	d	33.8254	-88.5429
+Clay County Agricultural High School	d	33.5851	-88.9467
+Columbus Central Commercial Historic District	d	33.4971	-88.4285
+Commerce Street Historic District	d	33.6028	-88.6459
+Court Street Historic District	d	33.6027	-88.6492
+Downtown Starkville Historic District	d	33.4656	-88.8154
+East Main Street Historic District	d	33.6075	-88.6406
+Factory Hill-Frog Bottom-Burns Bottom Historic District	d	33.4985	-88.4313
+Greensboro Street Historic District	d	33.4622	-88.8259
+Greensboro Street Historic District	d	33.4614	-88.821
+Harmon Subdivision Historic District	d	33.8252	-88.5603
+Houston Historic District	d	33.8978	-88.9996
+Macon Historic District	d	33.1228	-88.5606
+Mary Holmes Junior College Historic District	d	33.6082	-88.6653
+Nash Street Historic District	d	33.4632	-88.8039
+North Aberdeen Historic District	d	33.8272	-88.5468
+Oktibbeha Gardens Subdivision Historic District	d	33.4679	-88.8084
+Overstreet School Historic District	d	33.4601	-88.8144
+Pheba Historic District	d	33.5812	-88.9501
+South Central Aberdeen Historic District	d	33.8226	-88.5482
+South Central Aberdeen Historic District	d	33.8212	-88.5463
+South Columbus Historic District	d	33.4812	-88.4256
+South Columbus Historic District	d	33.4961	-88.42
+South Division Street Historic District	d	33.6041	-88.5428
+West Commerce Street Historic District	d	33.8261	-88.5556
+West Point School Historic District	d	33.6018	-88.6442
+West Point Unified Historic District	d	33.3637	-88.3906
+West Point Unified Historic District	d	33.5993	-88.6613
+"Prairie Queen"	b	33.7112	-88.7591
+Aberdeen City Hall	b	33.825	-88.5447
+Adams, French House	b	33.8284	-88.5441
+Aliceville Elementary and High School	b	33.1292	-88.1477
+Banks Jones Leigh House	b	33.5036	-88.4265
+Baptist Church of Christ at Sardis	b	33.1466	-88.9117
+Bardwell House	b	33.4481	-88.7823
+Bell House	b	33.4374	-88.8186
+Brownrigg-Harris-Kennebrew House	b	33.5021	-88.4232
+Building at 133 East Commerce Street	b	33.8247	-88.5423
+Buildings at NW Corner of Commerce and Meridian Streets	b	33.8255	-88.5439
+C. C. Day House	b	33.8197	-88.5444
+C. E. Gay House	b	33.4579	-88.8154
+Capt. Thomas Coopwood House	b	33.8238	-88.5616
+Charles R. Jordan House	b	33.5297	-88.6315
+Columbus Bridge	t	33.4937	-88.4341
+Cox-Uithoven House	b	33.6012	-88.4579
+Dewitt Anderson House	b	33.6043	-88.6507
+Dossey A. Outlaw Plantation	b	33.3862	-88.7745
+Emma and Ed Rogers House	b	33.4038	-88.857
+Francis M. Rogers House	b	33.8189	-88.5455
+Friendship Cemetery	s	33.4823	-88.4303
+Gillespie, Jackson House	b	33.4538	-88.8215
+Goodwin-Harrison House	b	33.1133	-88.5603
+Harris-Banks House	b	33.4882	-88.4311
+Hickory Sticks	b	33.509	-88.4252
+Hotel Chester	b	33.4641	-88.8143
+Hugh Wilson Hill House	b	33.2626	-88.0958
+James Greer Bankhead House	b	33.9047	-88.1218
+James Young Thompson House	b	33.9853	-88.5278
+John Holliday House	b	33.8188	-88.5442
+John M. Stone Cotton Mill	b	33.4573	-88.8025
+Johnson, Butler House	b	33.8193	-88.5457
+Kenneth G. Neigh Dormitory Complex	b	33.6088	-88.6674
+Kenneth Gatchell House	b	33.4958	-88.4167
+Lampkin-Owens House	b	33.4656	-88.8106
+Lenoir Plantation House	b	33.7535	-88.6888
+Lindamood Building of Palmer Home for Children	b	33.4846	-88.4214
+Magruder-Newsom House	b	33.4601	-88.8142
+Maudwin	b	33.11	-88.559
+McGeehee, Ames House	b	33.1414	-88.5557
+Meadow Woods Plantation House	b	33.3681	-88.7617
+Mobile and Ohio Railroad Depot	b	33.8261	-88.5515
+Monroe County Courthouse	b	33.8221	-88.5411
+Monroe County Jail	b	33.8716	-88.4425
+Montgomery Hall	b	33.4537	-88.7914
+Montpelier Historic District	b	33.7172	-88.9478
+Moses Jordan House	b	33.6031	-88.6426
+Motley Slough Bridge	t	33.4392	-88.5188
+Mt. Pleasant Methodist Church	b	33.6087	-88.3364
+Nathan Mathews House and Mathews Cotton Gin	b	33.5888	-88.562
+Odd Fellows Cemetery	s	33.4667	-88.821
+Old Fort House	b	33.5002	-88.4262
+Old Homestead	b	33.8248	-88.5489
+Old Noxubee County Jail	b	33.1063	-88.5605
+Old Noxubee County Jail of 1870	b	33.1006	-88.5597
+Old Robinson Road	t	33.2772	-88.8289
+Old Salem School	b	33.0951	-88.6141
+Old St. Paul's Episcopal Church Rectory	b	33.4945	-88.4302
+Parks E. Ball House	b	33.1572	-88.1948
+Pickens County Courthouse	b	33.2619	-88.095
+Police Station (Old Post Office)	b	33.608	-88.6507
+Powell, Vail House	b	33.6044	-88.9287
+Reuben Davis House	b	33.8252	-88.5561
+Richardson Owen Owen House	b	33.4771	-88.4222
+Rosedale	b	33.4806	-88.4212
+Running Water Creek Bridge	t	33.0182	-88.6139
+S. D. Lee House	b	33.4984	-88.4256
+S.D. Lee High School	b	33.5162	-88.4179
+Sadler House	b	33.828	-88.5477
+Sims, Brown House	b	33.4991	-88.4236
+Snowdoun	b	33.4985	-88.4232
+Starkville Colored Cemetery	s	33.4629	-88.8056
+Stewart-Blanton House	b	33.2555	-88.1594
+Sykes-Leigh House	b	33.5025	-88.4278
+Symons House	b	33.4918	-88.4298
+Textile Building	b	33.4523	-88.7917
+The Cedars	b	33.4754	-88.8013
+The Cedars	b	33.5102	-88.4191
+The Saunders-Paine House	b	33.8227	-88.554
+Thomas Battle Carroll House	b	33.4603	-88.8142
+Tibbee Bridge	t	33.5382	-88.6333
+Tibbee School	b	33.5259	-88.6288
+Turnage House	b	33.7219	-88.9115
+U.S. Courthouse and Post Office	b	33.8249	-88.5448
+U.S. Post Office	b	33.495	-88.4271
+US Post Office, Amory	b	33.9859	-88.4884
+Una Consolidated School	b	33.7961	-88.7863
+W. W. Watkins House	b	33.8257	-88.551
+Walker, Critz House	b	33.467	-88.8081
+Waverly Bridge	t	33.5651	-88.4968
+Weaver Place	b	33.4925	-88.4295
+William A. Dunklin House	b	33.819	-88.5461
+William E. Ervin House	b	33.4764	-88.3446
+William Henry Scales House	b	33.1329	-88.5555
+Yates-Flora House	b	33.1103	-88.5579

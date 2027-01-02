@@ -1,0 +1,31 @@
+Clay Center Downtown Historic District	d	39.3766	-97.1263
+Glasco Downtown Historic District	d	39.3612	-97.8401
+Woodland Place Stock Farm	d	39.9031	-97.9193
+Bankers Loan and Trust Company Building	b	39.5718	-97.659
+Belleville High School	b	39.8243	-97.6338
+Brown Grand Opera House	b	39.5713	-97.6632
+Chapman Creek Pratt Truss Bridge	t	39.0087	-97.037
+Charles W. Van De Mark House	b	39.5909	-97.4006
+Clay Center Carnegie Library	b	39.3767	-97.1242
+Clay County Courthouse	b	39.3768	-97.1256
+Clyde School	b	39.5898	-97.403
+Cossaart Barn	b	39.9893	-97.3799
+County Line Bowstring	t	39.6535	-97.5728
+Cuba Blacksmith Shop	b	39.8005	-97.4585
+East Riley Creek Bridge	t	39.7835	-97.6303
+Freeman, Zumbrunn House	b	39.0344	-97.0362
+John F. Wayland House	b	39.8137	-97.0447
+Lowe Center School, District 115	b	39.9605	-97.2016
+Mahaska Rural High School #3	b	39.9851	-97.3518
+Nazareth Convent and Academy	b	39.5637	-97.6608
+Pawnee Indian Village Site	s	39.9082	-97.861
+Pott's Ford Bridge	t	39.3502	-97.8544
+Republic County Courthouse	b	39.8182	-97.6238
+Republican River Pegram Truss	t	39.5961	-97.5713
+Riley Creek Bridge	t	39.7879	-97.6325
+S.T. Stevenson House	b	39.8212	-97.6298
+US Post Office, Belleville	b	39.8243	-97.6327
+Union Pacific Railroad Depot	b	39.5733	-97.6618
+Washington County Courthouse	b	39.8178	-97.0508
+Washington County Jail and Sheriff's Residence	b	39.8195	-97.0519
+Wilson Pratt Truss Bridge	t	39.0605	-97.0727

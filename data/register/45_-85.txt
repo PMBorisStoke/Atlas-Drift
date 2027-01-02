@@ -1,0 +1,76 @@
+Bay View	D	45.384	-84.9314
+Ernest Hemingway Cottage	B	45.2801	-84.9994
+Fort Michilimackinac	S	45.7869	-84.7338
+Grand Hotel	B	45.8509	-84.6259
+St. Ignace Mission	S	45.8716	-84.744
+Camp Black Lake	d	45.482	-84.1137
+East Mitchell Street Historic District	d	45.3741	-84.9499
+Faunce-McMichael Farm	d	45.4432	-84.7137
+Fort Mackinac	d	45.8521	-84.6172
+Onaway State Park	d	45.4357	-84.23
+Petoskey Downtown Historic District	d	45.3753	-84.9549
+St. Helena Island Light Station	d	45.8549	-84.8634
+A. Malin House	b	45.3687	-84.9628
+Bert and John Hobbins House	b	45.3677	-84.9591
+Cheboyan Bascule Bridge	t	45.6458	-84.4728
+Cheboygan County Courthouse	b	45.6395	-84.4822
+Chesapeake & Ohio Railway Station	b	45.3753	-84.9592
+Chief Andrew J. Blackbird House	b	45.4302	-84.9847
+Elias Meyers House	b	45.3689	-84.961
+Forrest J. Stimpson House	b	45.7869	-84.7271
+Fourteen Foot Shoal Light Station	t	45.68	-84.435
+Fourth Ward Polling Place	b	45.3684	-84.9581
+Frank A. and Rae E. Harris Kramer House	b	45.0299	-84.6742
+Frank Lesher House	b	45.365	-84.9601
+Frank Schapler House	b	45.3751	-84.961
+G. W. Olin House	b	45.3714	-84.9457
+Gardner House	b	45.2414	-84.7789
+George McManus House	b	45.372	-84.9591
+George Schantz House and Store	b	45.3719	-84.963
+George and Eugene Markle House	b	45.3706	-84.9452
+Gerhard Fochtman House	b	45.3686	-84.9533
+Grace Methodist Episcopal Church	b	45.3708	-84.969
+Grand Rapids and Indiana Railroad Harbor Springs Depot	b	45.4287	-84.9895
+Gros Cap Cemetery	s	45.8704	-84.7992
+Hosman and Wheeler Meat Market	b	45.3706	-84.9656
+I. N. Debenham House	b	45.3666	-84.9586
+Indian Dormitory	b	45.8512	-84.6152
+Isaac Bartram House	b	45.373	-84.9627
+J. B. Allen House	b	45.3706	-84.9471
+J. M. Wells House	b	45.3748	-84.9627
+Jacob Miller House	b	45.3713	-84.9643
+Jacob VanZolenburg House	b	45.3721	-84.9591
+James A. and Lottie J. (Congdon) Quick House	b	45.0281	-84.6735
+John Chambers House	b	45.8673	-84.7233
+John Kabler House	b	45.3713	-84.967
+John Nyman House	b	45.3687	-84.9587
+Lawrence Andrew Young Cottage	b	45.8517	-84.6204
+Mackinac Point Lighthouse	b	45.7875	-84.7295
+Martin Reef Light Station	t	45.9134	-84.1484
+Mathew Geary House	b	45.8505	-84.6182
+Meyer Fryman House	b	45.3731	-84.958
+Mineral Well Park	t	45.3753	-84.9604
+Mission Church	b	45.85	-84.609
+Mission House	b	45.851	-84.6074
+Newton-Allaire House	b	45.6465	-84.479
+Ocqueoc Falls Highway, Ocqueoc River Bridge	t	45.3892	-84.0592
+Petoskey Grocery Company Building	b	45.3714	-84.9569
+Petoskey Public Works Utility Building	b	45.3756	-84.959
+Phillip Rehkopf House	b	45.3685	-84.9559
+Poe Reef Light Station	t	45.6947	-84.3622
+Presque Isle County Courthouse	b	45.3579	-84.2298
+Robert Stuart House	b	45.8498	-84.6188
+Round Island Lighthouse	b	45.8373	-84.6166
+Round Island Passage Light	t	45.843	-84.6154
+Sacred Heart-Gros Cap Church	b	45.8735	-84.8315
+Sarah Pennington House	b	45.3693	-84.9686
+Seventh Day Adventist Church	b	45.3727	-84.9574
+Shafer's Grocery and Residence	b	45.3679	-84.9592
+Shay Complex	b	45.4304	-84.9841
+Spectacle Reef Light Station	t	45.7733	-84.1367
+St. Francis Solanus Mission	b	45.3755	-84.9675
+Stout House	b	45.3706	-84.9513
+Trinity Evangelical Church	b	45.3706	-84.9559
+W. S. Carmichael House	b	45.3712	-84.9638
+West Mitchell Street Bridge	t	45.374	-84.9609
+Zion Evangelical Lutheran Church	b	45.3697	-84.9576

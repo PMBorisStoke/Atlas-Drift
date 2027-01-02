@@ -1,0 +1,31 @@
+Challis Brewery Historic District	d	44.508	-114.2288
+Idaho Rocky Mountain Club	d	44.0994	-114.8497
+Old Challis Historic District	d	44.5037	-114.2369
+Bayhorse	b	44.4045	-114.3381
+Bill Chivers House	b	44.5059	-114.2362
+Bill Peck House	b	44.5051	-114.239
+Board-and-Batten Commercial Building	b	44.5052	-114.2368
+Building at 247 Pleasant Avenue	b	44.5037	-114.2369
+Buster Meat Market	b	44.5052	-114.2371
+Bux's Place	b	44.5048	-114.2359
+Challis Cold Storage	b	44.5052	-114.2362
+Challis High School	b	44.5047	-114.2321
+Clyde Wilkinson House	b	44.5069	-114.2305
+Custer County Jail	b	44.5049	-114.2312
+Donaldson Rowles House	b	44.5061	-114.2239
+Emmett Hosford House	b	44.5061	-114.2362
+False-Front Commercial Building	b	44.5046	-114.2369
+Henry Smith House	b	44.5036	-114.2341
+I.O.O.F. Hall	b	44.5047	-114.2339
+Idaho Mining and Smelter Company Store	b	44.2595	-114.3972
+Ivan W. Day House	b	44.2683	-114.9522
+McKendrick House	b	44.5034	-114.235
+Niece Brothers' Store	b	44.2163	-114.9391
+Penwell House	b	44.5065	-114.2314
+Stanley Ranger Station	b	44.2257	-114.9299
+Stone Building	b	44.5055	-114.2362
+Stone and Log Building	b	44.5043	-114.2359
+Thomas Chivers Cellar	b	44.5075	-114.227
+Thomas Chivers House	b	44.5074	-114.232
+Twin Peaks Sports	b	44.5054	-114.234
+Yankee Fork Gold Dredge	t	44.3775	-114.7227

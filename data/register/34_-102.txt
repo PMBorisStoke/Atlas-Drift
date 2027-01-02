@@ -1,0 +1,5 @@
+J A Ranch	D	34.8173	-101.1888
+Plainview Commercial Historic District	d	34.1869	-101.7017
+L. T. Lester House	b	34.9812	-101.9373
+Mayfield Dugout	t	34.5083	-101.4243
+Quitaque Railway Tunnel	t	34.2429	-101.1219

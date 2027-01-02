@@ -1,0 +1,10 @@
+Rabbit Ears	D	36.5902	-103.2212
+Capulin Volcano National Monument Historic District	d	36.7812	-103.9765
+Clayton Public Schools Historic District	d	36.4502	-103.1766
+Clayton Public Library	b	36.4509	-103.1829
+Eklund Hotel	b	36.4517	-103.1846
+Folsom Hotel	b	36.8447	-103.9196
+Gate, Fence and Hollow Tree Shelter Designed by Dionicio Rodriguez	t	36.4519	-103.1807
+Goodson Memorial School	b	36.9186	-103.0915
+Luna Theater	b	36.453	-103.1858
+Union County Courthouse	b	36.4494	-103.1874

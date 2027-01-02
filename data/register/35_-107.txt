@@ -1,0 +1,189 @@
+Bandelier CCC Historic District	D	35.7839	-106.2697
+Ernie Pyle House	B	35.0702	-106.6132
+Los Alamos Scientific Laboratory	D	35.8823	-106.2994
+Abenicio Salazar Historic District	d	35.3146	-106.546
+Albuquerque Veterans Administration Medical Center	d	35.0554	-106.5848
+Aldo Leopold Neighborhood Historic District	d	35.0877	-106.6629
+Atchison, Topeka and Santa Fe Railway Locomotive Shops	d	35.0755	-106.6499
+Bandelier National Monument	d	35.8221	-106.2681
+Barelas, South Fourth Street Historic District	d	35.0753	-106.6538
+Broadmoor Addition	d	35.0834	-106.5973
+Cochiti Pueblo	d	35.6095	-106.3459
+Eighth Street-Forrester District	d	35.0941	-106.6558
+El Rancho de las Golondrinas	d	35.571	-106.1077
+Fourth Ward District	d	35.0909	-106.6575
+Granada Heights	d	35.0768	-106.6019
+Huning Highlands Historic District	d	35.0821	-106.643
+Jemez Pueblo	d	35.6143	-106.7277
+La Iglesia de Santa Cruz and Site of the Plaza of Santa Cruz de la Canada	d	35.9905	-106.0478
+La Luz del Oeste	d	35.1406	-106.6933
+Los Griegos Historic District	d	35.1363	-106.6645
+Los Poblanos Historic District	d	35.1475	-106.6681
+Madrid Historic District	d	35.4082	-106.153
+Manzano Court Addition Historic District	d	35.0953	-106.6585
+Menaul School Historic District	d	35.1127	-106.6388
+Monte Vista and College View Historic District	d	35.0861	-106.6082
+Otowi Historic District	d	35.8757	-106.1423
+Parkland Hills Historic District	d	35.0704	-106.5987
+Pueblo of Santo Domingo (Kiua)	d	35.5139	-106.3649
+Route 66 and National Old Trails Road Historic Distric at La Bajada	d	35.5601	-106.2209
+San Ildefonso Pueblo	d	35.8919	-106.119
+Santa Clara Pueblo	d	35.9687	-106.0893
+Silver Hill Historic District	d	35.0799	-106.6276
+Spruce Park Historic District	d	35.0875	-106.6313
+Tamaya	d	35.4285	-106.6183
+University Heights	d	35.0759	-106.6143
+Vista Larga Residential Historic District	d	35.1005	-106.6194
+Whitcomb Springs	d	35.0879	-106.3991
+Zia Pueblo	d	35.5065	-106.7302
+A. W. Hayden House	b	35.0938	-106.6525
+AT & SF Freight Office	b	35.0834	-106.6488
+ATSF Locomotive No. 2926	t	35.1031	-106.6546
+Acequia System of El Rancho de las Golondrinas	s	35.5751	-106.1087
+Adrian Barela House	b	35.1707	-106.64
+Albuquerque Public Library	b	35.0834	-106.6424
+Antonio Vigil House	b	35.0978	-106.6706
+Art Annex	b	35.0814	-106.6248
+Aztec Auto Court	b	35.0796	-106.6014
+Barela-Bledsoe House	b	35.159	-106.6212
+Barelas Community Center	b	35.0778	-106.6558
+Bayo Road	t	35.8993	-106.2982
+Berthold Spitz House	b	35.0887	-106.6583
+Building at 701 Roma NW	b	35.0897	-106.6543
+C. M. Foraker Farmhouse	b	35.1128	-106.654
+Carlisle Gymnasium	b	35.0837	-106.6226
+Castle Apartments	b	35.0881	-106.6643
+Charles A. Bottger House	b	35.0947	-106.6694
+Charles Grande House	b	35.1294	-106.6552
+Charles LeFeber House	b	35.0913	-106.6634
+Charles Zeiger House	b	35.1172	-106.6341
+Chester Carnes House	b	35.0939	-106.6606
+Congregation B'nai Israel	b	35.1026	-106.5946
+Coronado School	b	35.0789	-106.6529
+Cottage Bakery	b	35.0808	-106.6241
+Davis House	b	35.0697	-106.6032
+De Anza Motor Lodge	b	35.0789	-106.5957
+Delfinia Gurule House	b	35.0924	-106.664
+Domingo Tafoya House	b	35.1932	-106.604
+Downtowner Motor Inn	b	35.0857	-106.6559
+E.D. Chimayo Trading Post and Trujillo House	b	35.9912	-106.0685
+El Campo Tourist Courts	b	35.0811	-106.7035
+El Vado Auto Court	b	35.0941	-106.6772
+Eller Apartments	b	35.0844	-106.6567
+Employees' New Dormitory and Club	b	35.1073	-106.6555
+Enchanted Mesa Trading Post	b	35.071	-106.541
+Estufa	t	35.0839	-106.6259
+Federal Building	b	35.084	-106.6527
+Federal Building and U.S. Courthouse	b	35.0835	-106.6534
+Felipe Romero House	b	35.1654	-106.6181
+First Methodist Episcopal Church	b	35.0812	-106.6513
+First National Bank Building	b	35.0847	-106.6499
+Five Points Community Church	b	35.066	-106.6755
+Francisco Lucero y Montoya House	b	35.1922	-106.6161
+Frank Bond House	b	35.991	-106.0832
+Gavino Anaya House	b	35.1089	-106.6832
+Grant Road	t	35.8993	-106.2989
+Greene Evans Garage	b	35.0054	-106.0507
+Harwood School	b	35.0951	-106.6534
+Hendren Building	b	35.0835	-106.6125
+Henry Mann House	b	35.0955	-106.6613
+Hilario Lopez House	b	35.0912	-106.664
+Hilltop Lodge	b	35.0824	-106.6969
+Hodgin Hall	b	35.0816	-106.6253
+Hoffmantown Baptist Church	b	35.1107	-106.5516
+Holy Child Church	b	35.0797	-106.3904
+Hope Building	b	35.0742	-106.65
+Hudson House	b	35.0844	-106.6573
+Huning Highlands Conoco Service Station	b	35.0813	-106.6422
+Ignacio Roybal House	b	35.8909	-106.0416
+Immanuel Presbyterian Church	b	35.079	-106.6045
+J. H. O'Rielly House	b	35.087	-106.6569
+J.B. Jackson House	b	35.5816	-106.1038
+J.R. Willis House and La Miradora Apartments	b	35.0933	-106.6716
+James N. Gladding House	b	35.0882	-106.6311
+Jemez State Monument	s	35.7776	-106.6872
+John Milne House	b	35.0851	-106.6568
+John Pearce House	b	35.0848	-106.6556
+Jones Motor Company	b	35.0772	-106.6197
+Jonson Gallery and House	b	35.0871	-106.6213
+Juan Antonio Garcia House	b	35.1634	-106.6187
+Juan Chavez House	b	35.1629	-106.635
+Juan Cristobal Armijo Homestead	b	35.1284	-106.6337
+Juan de Dios Chavez House	b	35.1284	-106.6335
+Kimo Theater	b	35.0851	-106.6526
+La Glorieta House	b	35.0928	-106.6661
+La Mesa Motel	b	35.0757	-106.5649
+La Puerta Lodge	b	35.0692	-106.5402
+Lembke House	b	35.0883	-106.6678
+Lewis, Charles W. Building	b	35.0716	-106.652
+Los Candelarias Chapel-San Antonio Chapel	b	35.1215	-106.6671
+Los Duranes Chapel	b	35.111	-106.675
+Los Tomases Chapel	b	35.1157	-106.6492
+Lujan Road	t	35.8978	-106.2871
+Lujan, Ortiz House	b	35.8864	-106.0591
+Luna Lodge	b	35.0737	-106.546
+Main Library	b	35.0862	-106.6531
+Maisel's Indian Trading Post	b	35.0846	-106.6533
+McCanna-Hubbell Building	b	35.0845	-106.6525
+Medical Arts Historic District	b	35.0886	-106.633
+Modern Auto Court	b	35.0791	-106.6028
+Monte Vista Fire Station	b	35.0808	-106.6093
+Monte Vista School	b	35.0827	-106.6102
+National Humane Alliance Animal Fountain	o	35.0672	-106.5531
+New Mexico Madonna of the Trail	o	35.0947	-106.6504
+New Mexico-Arizona Wool Warehouse	b	35.0886	-106.6471
+Newlander Apartments	b	35.0827	-106.6561
+Nob Hill Business Center	s	35.0796	-106.6051
+Occidental Life Building	b	35.0835	-106.6509
+Old Albuquerque Municipal Airport Building	b	35.048	-106.6211
+Old Armijo School	b	35.0562	-106.6703
+Old Hilton Hotel	b	35.0851	-106.6495
+Old Post Office	b	35.0836	-106.6527
+Otowi Suspension Bridge	t	35.8747	-106.142
+Our Lady of Mt. Carmel Church	b	35.1688	-106.618
+Our Lady of Sorrows Church	b	35.3154	-106.5473
+Our Lady of the Angels School	b	35.0969	-106.6703
+Pacific Desk Building	b	35.0835	-106.65
+Petroglyph National Monument	s	35.1628	-106.7223
+Pig 'n Calf Lunch	b	35.0808	-106.6232
+President's House	b	35.0864	-106.6213
+Refugio Gomez House	b	35.1704	-106.64
+Rio Puerco Bridge	t	35.0335	-106.9419
+Robert Dietz Farmhouse	b	35.1398	-106.6685
+Robert Nordhaus House	b	35.1632	-106.6506
+Roosevelt Park	s	35.0767	-106.6309
+Roosevelt School	b	35.3044	-106.5516
+Rosenwald Building	b	35.0842	-106.6516
+Route 66, State maintained from Albuquerque to Rio Puerco	t	35.0518	-106.8511
+Rumaldo Chavez House	b	35.1932	-106.6036
+S. H. Kress Building	b	35.0845	-106.6525
+Saint Joseph 1930 Hospital	b	35.0858	-106.639
+Salvador Armijo House	b	35.0994	-106.6701
+Samuel Shalit House	b	35.135	-106.6423
+San Antonito Church and Cemetery	b	35.1639	-106.3467
+San Felipe de Neri Church	b	35.0964	-106.6698
+San Ignacio Church	b	35.0953	-106.6381
+San Ysidro Church	b	35.2336	-106.6154
+Santa Barbara School	b	35.0977	-106.6385
+Santo Domingo Indian Trading Post	b	35.5114	-106.3211
+Sara Raynolds Hall	b	35.0814	-106.624
+Scholes Hall	b	35.0855	-106.6235
+Second United Presbyterian Church	b	35.0906	-106.6397
+Shoup Boardinghouse	b	35.0779	-106.6496
+Simms Building	b	35.0832	-106.6522
+Skinner Building	b	35.085	-106.6561
+Solar Building	b	35.0809	-106.5875
+Southern Union Gas Company Building	b	35.0852	-106.6569
+Southwestern Brewery and Ice Company	b	35.0888	-106.6455
+Springer Building	b	35.0859	-106.6458
+St. John's Cathedral	b	35.0823	-106.6518
+Superintendent's House, Atlantic & Pacific Railroad	b	35.0747	-106.6515
+Tewa Lodge	b	35.0777	-106.582
+Tomasa Griego De Garcia House	b	35.1582	-106.6222
+Tower Courts	b	35.0949	-106.6746
+United States Post Office-Los Alamos, New Mexico	b	35.8817	-106.301
+Washington Apartments	b	35.0864	-106.6592
+Werner-Gilchrist House	b	35.0788	-106.6193
+West San Jose School	b	35.0683	-106.6522
+William J. Leverett House	b	35.0857	-106.6129
+Zimmerman Library	b	35.085	-106.6208

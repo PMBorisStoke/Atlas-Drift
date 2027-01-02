@@ -1,0 +1,8 @@
+GOVERNOR STONE (schooner)	T	29.7234	-84.9821
+Apalachicola Historic District	d	29.7294	-84.9923
+Downtown Carrabelle Historic District	d	29.8506	-84.6643
+Crooked River Lighthouse	t	29.8272	-84.7004
+David G. Raney House	b	29.7285	-84.9855
+Gretna School	b	29.7148	-84.6794
+Saint Paul A.M.E. Church	b	29.7282	-84.9908
+Trinity Episcopal Church	b	29.7252	-84.9852

@@ -1,0 +1,36 @@
+Fort Phil Kearny and Associated Sites	S	44.557	-106.8497
+Sheridan Inn	B	44.8064	-106.954
+Beaver Creek Ranch Headquarters	d	44.0991	-106.0511
+Fort MacKenzie	d	44.8305	-106.9843
+Fort McKinney	d	44.3334	-106.7384
+HF Bar Ranch Historic District	d	44.4591	-106.9012
+Johnson Street Historic District	d	44.6806	-106.9917
+Main Street Historic District	d	44.3471	-106.6987
+Sheridan County Fairgrounds Historic District	d	44.8057	-106.9824
+Sheridan Railroad Historic District	d	44.8058	-106.9537
+TA Ranch Historic District	d	44.1551	-106.6693
+160-166 N. Main	b	44.7993	-106.956
+Big Red Ranch Complex	b	44.5648	-106.5277
+Blue Gables Motel	b	44.3553	-106.6994
+CKW Bridge over Powder River	t	44.6975	-106.1001
+Carnegie Public Library	b	44.348	-106.7
+Clearmont Jail	b	44.639	-106.38
+EAU Arvada Bridge	t	44.6596	-106.1305
+EBF Bridge over Powder River	t	44.8802	-106.0621
+EDL Peloux Bridge	t	44.3629	-106.6544
+Holland House	b	44.3513	-106.6994
+Holy Name Catholic School	b	44.7978	-106.9521
+Johnson County Courthouse	b	44.3478	-106.6995
+Methodist Episcopal Church	b	44.3486	-106.7009
+Mount View	b	44.7916	-106.9619
+Odd Fellows Hall	b	44.6795	-106.9914
+Robinson, Smith House	b	44.7923	-106.9581
+Sheridan County Courthouse	s	44.795	-106.9564
+Sheridan Flouring Mills, Inc.	b	44.7743	-106.9418
+St. Luke's Episcopal Church	b	44.3445	-106.698
+St. Peter's Episcopal Church	b	44.797	-106.958
+Stephen George Homestead	b	44.7749	-106.8976
+The Stone House	b	44.7913	-106.6908
+Trail End	b	44.801	-106.9658
+US Post Office, Buffalo Main	b	44.3449	-106.6975
+Union Congregational Church and Parsonage	b	44.3452	-106.6965

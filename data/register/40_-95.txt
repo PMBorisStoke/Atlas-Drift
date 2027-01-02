@@ -1,0 +1,35 @@
+Bedford Commercial Historic District	d	40.667	-94.7192
+Corning Commercial Historic District	d	40.9936	-94.7345
+Adams County Jail	b	40.9921	-94.7348
+Administration Building	b	40.3552	-94.8838
+Albany Carnegie Public Library	b	40.2464	-94.3296
+Beaconsfield Supply Store	b	40.8097	-94.0507
+Bedford House	b	40.6679	-94.7204
+Bedford Oil Company Station	b	40.6673	-94.7211
+Bedford Public Library	b	40.608	-94.7484
+Big Pump	t	40.3352	-94.8733
+Caleb Burns House	b	40.347	-94.8768
+Corning Opera House	b	40.9901	-94.7338
+Frank House	b	40.3532	-94.8515
+Gentry County Courthouse	b	40.1954	-94.3339
+Grand River Bridge	t	40.9632	-94.0392
+Hamilton House	b	40.2683	-94.0382
+J.F. Roberts Octagonal Barn	b	40.0631	-94.7457
+John and Fannie Fields House	b	40.1746	-94.8221
+Josiah B. and Sara Moore House	b	40.9306	-94.9734
+Lee Shay Farmhouse	b	40.6868	-94.3827
+Lenox Hotel	b	40.8811	-94.5595
+Lenox Round Barn	b	40.6776	-94.7293
+Maryville Post Office	b	40.3501	-94.8726
+McCoy Polygonal Barn	b	40.8653	-94.9862
+Middlefork Methodist Episcopal Church	b	40.5965	-94.3177
+Nodaway County Courthouse	b	40.3486	-94.8733
+Opera Hall Block	b	40.051	-94.5238
+Ringgold County Courthouse	b	40.7127	-94.2409
+Ringgold County Jail	b	40.7119	-94.2362
+Samuel and Pauline Peery House	b	40.2557	-94.331
+Snider Bridge	t	40.991	-94.6107
+Taylor County Courthouse	b	40.667	-94.7192
+Thomas Gaunt House	b	40.35	-94.8822
+Villisca National Guard Armory	b	40.9296	-94.977
+Worth Count Courthouse	b	40.4861	-94.4092

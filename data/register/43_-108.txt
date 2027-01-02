@@ -1,0 +1,5 @@
+Quien Sabe Ranch	d	43.3946	-107.9937
+Ainsworth House	b	43.7967	-107.3152
+Bates Battlefield	s	43.544	-107.6076
+Big Horn Hotel	b	43.1783	-107.2574
+Bridger Immigrant Road, -Waltman Crossing	s	43.0722	-107.212

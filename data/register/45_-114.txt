@@ -1,0 +1,12 @@
+Elkhorn-Coolidge Historic District	d	45.4911	-113.0415
+Big Hole National Battlefield	s	45.649	-113.6533
+Episcopal Church of the Redeemer	b	45.1789	-113.9014
+First Flag Unfurling Site, Lewis and Clark Trail	s	45.0224	-113.5749
+Lars Geertson House	b	45.129	-113.7794
+Lemhi County Courthouse	b	45.1792	-113.9021
+McCart Fire Lookout	t	45.8848	-113.7176
+Odd Fellows Hall	b	45.1755	-113.8931
+Salmon City Hall and Library	b	45.1757	-113.893
+Salmon Odd Fellows Hall	b	45.1755	-113.8932
+Shoup Building	b	45.175	-113.8935
+Socrates A. Myers House	b	45.179	-113.8944

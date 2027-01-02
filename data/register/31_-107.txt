@@ -1,0 +1,55 @@
+Rio Vista Farm Historic District	D	31.6614	-106.2659
+Chamizal National Memorial	d	31.76	-106.4999
+El Paso County Water Improvement District No. 1	d	31.625	-106.2966
+Fort Bliss Main Post Historic District	d	31.8093	-106.4323
+Fort Bliss National Cemetery	d	31.8235	-106.4246
+Magoffin Historic District	d	31.7621	-106.4782
+Manhattan Heights Historic District	d	31.7919	-106.4608
+Montana Avenue Historic District	d	31.7732	-106.4813
+Old San Francisco Historic District	d	31.7595	-106.4943
+Ray Sherman Place	d	31.7651	-106.4366
+Rio Grande Avenue Historic District	d	31.771	-106.4876
+San Elizario Historic District	d	31.5859	-106.2729
+Segundo Barrio Historic District	d	31.754	-106.4797
+Sunset Heights Historic District	d	31.7639	-106.5
+Tays Place	d	31.7692	-106.4644
+Abdou Building	b	31.7588	-106.4872
+El Paso High School	b	31.7729	-106.4901
+El Paso Natural Gas Company (Blue Flame) Building	b	31.7593	-106.486
+El Paso US Courthouse	b	31.7592	-106.4838
+El Paso Union Passenger Station	b	31.7572	-106.4963
+First Mortage Company Building	b	31.7583	-106.4886
+Franklin Canal	t	31.7123	-106.4295
+Henry C. Trost House	b	31.7645	-106.5
+Hotel Cortez	b	31.7598	-106.4879
+Hotel Paso del Norte	b	31.8889	-106.5714
+House at 912 Magoffin Avenue	b	31.7614	-106.4792
+International Boundary Marker No. 1, U.S. and Mexico	o	31.7842	-106.5297
+J. J. Newberry Company	b	31.7593	-106.4865
+Kress Building	b	31.759	-106.488
+Magoffin Homestead	b	31.762	-106.4733
+Martin Building	b	31.7599	-106.487
+Mesa Pump Plant	b	31.8289	-106.429
+Mills Building	b	31.7609	-106.4894
+O. T. Bassett Tower	b	31.8914	-106.5712
+Old Bnai Zion Synagogue	b	31.7604	-106.4899
+Old Fort Bliss	s	31.7651	-106.5094
+Palace Theatre	b	31.7571	-106.4892
+Patterson Apartments	b	31.7667	-106.4943
+Plaza Hotel	b	31.7586	-106.4887
+Plaza Theatre	b	31.759	-106.4896
+Popular Department Store	b	31.7585	-106.4868
+Presidio Chapel of San Elizario	b	31.5847	-106.2732
+Quarters Number 1	b	31.8082	-106.4379
+Richard Caples Building	b	31.7581	-106.4866
+Roberts-Banner Building	b	31.7593	-106.4879
+Silver Dollar Cafe	b	31.7496	-106.4845
+Singer Sewing Company	b	31.7593	-106.4863
+Socorro Mission, Church	b	31.6588	-106.3029
+State National Bank	b	31.7577	-106.4882
+Toltec Club	b	31.7601	-106.4796
+U.S. Post Office	b	31.7602	-106.4874
+W. S. Hills Commercial Structure	b	31.8003	-106.5698
+White House Department Store and Hotel McCoy	b	31.7595	-106.4879
+Women's Club	b	31.7673	-106.4949
+Ysleta Mission	b	31.6911	-106.3277

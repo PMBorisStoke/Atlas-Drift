@@ -1,0 +1,29 @@
+Lucas Gusher, Spindletop Oil Field	S	30.0234	-94.074
+Beaumont Commercial District	d	30.0825	-94.0985
+Beaumont Commercial District	d	30.0828	-94.1001
+Ada Belle Oil Well	b	30.2639	-94.6161
+Andrew Smyth House	b	30.9354	-94.1443
+Beaumont Y.M.C.A.	b	30.086	-94.1268
+Cleveland-Partlow House	b	30.0639	-94.7851
+Col. Randolph C. Doom House	b	30.9239	-94.1243
+French Home Trading Post	b	30.1101	-94.1432
+Hinchee House	b	30.0702	-94.0942
+Holmes Duke House	b	30.0877	-94.1051
+Idle Hours	b	30.0689	-94.0993
+Jefferson County Courthouse	b	30.0789	-94.0931
+Jefferson Theater	b	30.082	-94.0978
+Kirby, Hill House	b	30.3702	-94.3154
+Lamar State College of Technology Administration Building	b	30.0427	-94.0724
+Liberty County Courthouse	b	30.0592	-94.7967
+McFaddin House Complex	b	30.0878	-94.1153
+Mildred Buildings	b	30.0856	-94.1101
+Polk County Courthouse and 1905 Courthouse Annex	b	30.7111	-94.9339
+Sanders House	b	30.0865	-94.0982
+State Highway 3 Bridge at the Trinity River	t	30.0578	-94.8194
+Temple to the Brave	b	30.0741	-94.0921
+Thomas Jefferson Chambers House	b	30.0636	-94.7982
+Tyler County Courthouse	b	30.7749	-94.4156
+US 190 Bridge at the Neches River	t	30.8526	-94.1812
+Warren School	b	30.6138	-94.4108
+William Keenan and Nancy Elizabeth McCardell House	b	30.7137	-94.9403
+Woman's Club of Beaumont Clubhouse	b	30.0865	-94.1045

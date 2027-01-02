@@ -1,0 +1,36 @@
+American Woolen Company Foxcroft Mill	d	45.184	-69.2305
+Kineo Cottage Row Historic District	d	45.6903	-69.7334
+Pittston Farm	d	45.8949	-69.963
+Zions Hill	d	45.0231	-69.2946
+Abbott Memorial Library	b	45.0245	-69.2886
+Bank Block	b	45.0244	-69.2909
+Bingham Free Meetinghouse	b	45.0524	-69.8824
+Brown House	b	45.3056	-69.0413
+Burgess House	b	45.2695	-69.1143
+Canadian Pacific Railway Depot, Greenville Junction, Maine	b	45.4629	-69.6227
+Center Theater	b	45.1842	-69.229
+Chandler, Parsons Blacksmith Shop	b	45.2037	-69.257
+Corinth Town Hall and Corinthian Lodge #59, I.O.O.F.	b	45.0023	-69.0224
+Dexter Grist Mill	b	45.0232	-69.2908
+Dexter Universalist Church	b	45.0249	-69.2889
+Ernest and Louise Genthner House	b	45.1666	-69.3891
+First Universalist Church of Sangerville	b	45.1663	-69.3584
+Garland Grange Hall	b	45.0409	-69.16
+Guilford Memorial Library	b	45.1698	-69.383
+H. Hudson Law Office	b	45.167	-69.3844
+Harriman School	b	45.2347	-69.1465
+Hathaway Barn	b	45.2936	-69.4227
+James Sullivan Wiley House	b	45.1836	-69.2248
+KATAHDIN (Lake Boat)	t	45.4691	-69.6209
+Katahdin Ironworks	t	45.4457	-69.1734
+Monson Community Church	b	45.2874	-69.5012
+Monson Engine House (Former)	b	45.286	-69.4995
+Norton's Corner School	b	45.3059	-69.4089
+Observer Building	b	45.1853	-69.2271
+Robert Carleton House	b	45.1655	-69.3567
+Sangerville Town Hall	b	45.1657	-69.3578
+Slate House	b	45.3151	-69.029
+Swedish Lutheran Church	b	45.2858	-69.5021
+The Breakwater	b	45.6878	-69.7282
+United Baptist Church	b	45.0819	-69.0396
+William M. Shaw House	b	45.4599	-69.587

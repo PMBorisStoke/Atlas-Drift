@@ -1,0 +1,40 @@
+Bellevue Historic District	d	43.4642	-114.2592
+Ketchum Ranger District Administrative Site	d	43.6784	-114.3635
+Alvin Eskelton Barn	b	43.0929	-114.1745
+Bald Mountain Hot Springs	b	43.6788	-114.3625
+Ben Darrah Water Tank and Well House	b	43.0259	-114.4169
+Birdie Boussuet Farm	b	43.0318	-114.1908
+Blaine County Courthouse	b	43.5189	-114.3126
+Cold Springs Pegram Truss Railroad Bridge	t	43.654	-114.3494
+Eben S. and Elizabeth S. Chase House	b	43.5229	-114.3136
+Elmore County Courthouse	b	43.1135	-114.5808
+Emmanuel Episcopal Church	b	43.5203	-114.313
+Fox, Worswick House	b	43.5225	-114.3142
+Gehrig Gottfried Cabin	b	43.0458	-114.3267
+George H. Gaches Cellar and Ice House	b	43.0186	-114.4461
+Gimlet Pegram Truss Railroad Bridge	t	43.5979	-114.3462
+Greenhow and Rumsey Store Building	b	43.68	-114.3639
+Hailey Masonic Lodge	b	43.5224	-114.3133
+Hailey Methodist Episcopal Church	b	43.5196	-114.3118
+Henry Miller House	b	43.4462	-114.2552
+Homer Pound House	b	43.5181	-114.3106
+Hotel Rialto The	b	43.5203	-114.3156
+J. C. Fox Building	b	43.5187	-114.3151
+James H. Laine Barn	b	43.0424	-114.1527
+John G. Turner House	b	43.0055	-114.2406
+John Skillern House	b	43.618	-114.8633
+Kenneth G. Phelphs Barn	b	43.0494	-114.1745
+Lemmon Hardware Store	b	43.0495	-114.1531
+Louis Johnson Barn	b	43.0266	-114.2299
+Louis Johnson Water Tank House	b	43.0249	-114.2446
+Proctor Mountain Ski Lift	o	43.7063	-114.3359
+Quet Johnson Farm	b	43.0986	-114.1702
+Richfield Pump House	b	43.0418	-114.151
+St. Charles of the Valley Catholic Church and Rectory	b	43.5172	-114.3125
+Thomas Gooding Water Tank House	b	43.0256	-114.5162
+Tom Byrne House	b	43.1292	-114.266
+W. H. Watt Building	b	43.5206	-114.3155
+W. S. Kohl Barn	b	43.0735	-114.1326
+Werthheimer Building	b	43.5194	-114.3155
+William M. Ritter House	b	43.0195	-114.3546
+Wood River Center Grange No. 87	b	43.0032	-114.4794

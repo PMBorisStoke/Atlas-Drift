@@ -1,0 +1,3 @@
+Kennecott Mines	D	61.5167	-142.8776
+McCarthy General Store	b	61.4337	-142.9231
+McCarthy Power Plant	b	61.432	-142.9271

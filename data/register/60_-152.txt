@@ -1,0 +1,4 @@
+Church of the Assumption of the Virgin Mary	B	60.5542	-151.2671
+Holy Transfiguration of Our Lord Chapel	b	60.0502	-151.6652
+Soldotna Post Office	b	60.4927	-151.0679
+Victor Holm Cabin	b	60.376	-151.3193

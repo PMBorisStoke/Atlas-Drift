@@ -1,0 +1,22 @@
+Fort Bayard Museum and Education Building	B	32.8008	-108.148
+Chihuahua Hill Historic District	d	32.7676	-108.2794
+Pinos Altos Historic District	d	32.8672	-108.2197
+Shakespeare Ghost Town	d	32.3294	-108.7349
+Silver City Historic District	d	32.7681	-108.2764
+Silver City Historic District North Addition	d	32.7769	-108.2793
+209 W Broadway	b	32.7726	-108.2784
+Bowden Hall	b	32.7758	-108.2825
+Bullard Hotel	b	32.7702	-108.2763
+Fleming Hall	b	32.7769	-108.2825
+Graham Gymnasium	b	32.7767	-108.2857
+H. B. Ailman House	b	32.7701	-108.2784
+Heating Plant	b	32.7758	-108.282
+Hidalgo County Courthouse	b	32.348	-108.708
+L. C. Ranch Headquarters	b	32.9645	-108.581
+Light Hall	b	32.7769	-108.2827
+Lordsburg High School	b	32.3498	-108.7117
+Lordsburg, Hidalgo County Library	b	32.3479	-108.7075
+Ritch Hall	b	32.7766	-108.2819
+Silver City Water Works Building	b	32.7833	-108.2791
+Silver City Woman's Club	b	32.7826	-108.2716
+St. Mary's Academy Historic District	b	32.7841	-108.2835

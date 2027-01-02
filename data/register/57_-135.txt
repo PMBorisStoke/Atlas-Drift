@@ -1,0 +1,17 @@
+Alexander Lake Shelter Cabin	b	57.6626	-134.1435
+Beaver Lake Dam	t	57.6747	-134.2203
+Big Shaheen Cabin	b	57.7016	-134.276
+Davidson Lake Shelter Cabin	b	57.6042	-134.3792
+Distin Lake Shelter Cabin	b	57.4494	-134.4051
+Hasselborg Lake East Shelter Cabin	b	57.6675	-134.2155
+Hasselborg Lake North Shelter Cabin	b	57.7669	-134.3209
+Hasselborg Lake South Shelter Cabin	b	57.6649	-134.0881
+Lake Guerin East Shelter Cabin	b	57.6598	-134.286
+Lake Guerin West Shelter Cabin	b	57.6489	-134.3415
+Mitchell Bay Shelter Cabin	b	57.5643	-134.3982
+Mole Harbor Shelter Cabin	b	57.6596	-134.1
+St. John the Baptist Church	b	57.5035	-134.5858
+Thayer Lake East Shelter Cabin	s	57.6338	-134.4641
+Thayer Lake North Shelter Cabin	b	57.6897	-134.4112
+Thayer Lake South Shelter Cabin	b	57.5974	-134.4696
+Windfall Harbor Shelter Cabin	b	57.836	-134.3078

@@ -1,0 +1,6 @@
+Upper Wade and Curtis Cabin	d	40.7273	-108.8765
+Bromide Charcoal Kilns	t	40.5774	-108.6573
+Hay's Ranch Bridge	t	40.0135	-108.0928
+Mantle's Cave	s	40.4666	-108.9018
+Old Ladore School	b	40.78	-108.893
+Two-Bar Ranch	s	40.7867	-108.8947

@@ -1,0 +1,4 @@
+Fairview Lift Bridge	t	47.929	-103.9658
+Fort Buford State Historic Site	s	47.9852	-103.9905
+Grassy Butte Post Office	b	47.3943	-103.2471
+Sandstone School	b	47.8409	-103.323

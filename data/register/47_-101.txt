@@ -1,0 +1,9 @@
+Clark House	b	47.4762	-100.1273
+Florence Lake School No. 3	b	47.2742	-100.2841
+Holy Trinity Ukrainian Greek Orthodox Church	b	47.1597	-100.7904
+Ingersoll School	b	47.4535	-100.9925
+Liberty Baptist Church	b	47.8566	-100.5252
+Semevolos Farm	b	47.8297	-100.6101
+Sheridan County Courthouse	b	47.4845	-100.4406
+Soo Line Depot	b	47.159	-100.7834
+Urbain Cote Round Barn	b	47.6444	-100.0587

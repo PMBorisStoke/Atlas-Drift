@@ -1,0 +1,794 @@
+Cleveland Arcade	B	41.4996	-81.6931
+Dr. Robert Smith House	B	41.096	-81.5488
+James A. Garfield National Historic Site	B	41.6624	-81.347
+Kirtland Temple	B	41.6254	-81.362
+Ohio and Erie Canal	D	41.3786	-81.6207
+Stan Hywet Hall-Frank A. Seiberling House	B	41.1197	-81.5523
+USS COD (submarine)	T	41.5101	-81.6916
+Zero Gravity Research Facility (B-2)	T	41.4122	-81.864
+Ambler Heights Historic District	d	41.4984	-81.6007
+Anna-Dean Farm	d	41.0072	-81.6052
+Ansel Road Apartment Buildings Historic District	d	41.5148	-81.6206
+Archwood Avenue Historic District	d	41.4528	-81.7072
+Aurora Center Historic District	d	41.3147	-81.3476
+B.F. Goodrich Company Historic District	d	41.0722	-81.5282
+Baldwin, Wallace College North Campus Historic District	d	41.3748	-81.8521
+Baldwin-Wallace College South Campus Historic District	d	41.3684	-81.8514
+Barberton Downtown Historic District	d	41.0141	-81.6116
+Bedford Historic District	d	41.3914	-81.535
+Berkshire Park Historic District	d	41.1436	-81.485
+Birdtown Historic District	d	41.4756	-81.7749
+Boston Mills Historic District	d	41.2654	-81.5588
+Botzum Farm	d	41.1749	-81.5818
+Broadway Avenue Historic District	d	41.4672	-81.6507
+Brooklyn Centre Historic District	d	41.4524	-81.71
+Brown, Bender Farm	d	41.1831	-81.5743
+Buckeye Commercial Historic District	d	41.4807	-81.5986
+Burton Village Historic District	d	41.472	-81.1451
+Camp Crowell Hilaka Historic District	d	41.2495	-81.6769
+Camp Manatoc Foresters Lodge and Kit Carson, Dan Boone Cabins Historic District	d	41.2279	-81.5324
+Carroll, John, University North Quad Historic District	d	41.4916	-81.5306
+Cascade Locks Historic District	d	41.0946	-81.5216
+Chagrin Falls East Side Historic District	d	41.4305	-81.3884
+Chagrin Falls Triangle Park Commercial District	d	41.4323	-81.3918
+Chagrin Falls Triangle Park Commercial District	d	41.431	-81.392
+Chagrin Falls West Side District	d	41.4297	-81.3955
+Chardon Courthouse Square District	d	41.5823	-81.2038
+Cleveland Centre Historic District	d	41.4888	-81.701
+Cleveland Mall	d	41.5045	-81.693
+Cleveland Public Square	d	41.4998	-81.6937
+Cleveland Warehouse District	d	41.5006	-81.7014
+Cleveland Warehouse Historic District	d	41.4977	-81.7014
+Clifton Park Lakefront District	d	41.4911	-81.8286
+Clifton Park South Historic District	d	41.4885	-81.8263
+Col. Simon Perkins Mansion	d	41.0851	-81.5415
+Cole Avenue Housing Project Historic District	d	41.0501	-81.5017
+Cooley Farms	d	41.4513	-81.5101
+Cottage Hill Farm	d	41.1656	-81.1963
+Cuyahoga Falls Downtown Historic District	d	41.1366	-81.4842
+Diamond Match Historic District	d	41.0112	-81.6091
+Downtown Willoughy Historic District	d	41.6398	-81.4071
+E. J. Kulas Estate Historic District	d	41.5338	-81.4177
+East 89th Street Historic District	d	41.5093	-81.6247
+East Boulevard Historic District	d	41.525	-81.6216
+East Fourth Street Historic District	d	41.4991	-81.6899
+East Main Street Historic District	d	41.1574	-81.2344
+Edmund Gleason Farm	d	41.368	-81.6121
+Edward Cranz Farm	d	41.1976	-81.5917
+Elizabeth B. Blossom Subdivision Historic District	d	41.5001	-81.5106
+Erie Street Cemetery Historic District	d	41.4979	-81.682
+Erieview Historic District	d	41.5044	-81.6891
+Euclid Avenue Historic District	d	41.5024	-81.6838
+Euclid Avenue Historic District	d	41.5018	-81.6841
+Euclid Golf Allotment	d	41.4982	-81.5877
+Euclid Heights Historic District	d	41.5076	-81.5918
+Everett Historic District	d	41.2049	-81.5759
+Fairhill Road Village Historic District	d	41.4934	-81.5963
+Fairmount Boulevard District	d	41.4953	-81.5826
+Fairmount Heights Historic District	d	41.4887	-81.5575
+Fairview Community Park Historic District	d	41.4378	-81.8577
+Flora Stone Mather College District	d	41.509	-81.6075
+Forest Hill Historic District	d	41.5284	-81.5702
+Forest Hill Park	d	41.5234	-81.5759
+Fowler's Mills Historic District	d	41.5321	-81.2556
+Fox, Pope Farm	d	41.3853	-81.1662
+Franklin Boulevard Historic District	d	41.4854	-81.7172
+Franklin Boulevard, West Clinton Avenue Historic District	d	41.4831	-81.7284
+Franklin Boulevard, West Clinton Avenue Historic District	d	41.4833	-81.7321
+Gates Mills Historic District	d	41.5323	-81.4124
+Gates Mills Village Historic District	d	41.5184	-81.4039
+Ghent Historic District	d	41.1573	-81.6382
+Glendale Cemetery	d	41.0844	-81.5284
+Gordon Square Historic District	d	41.3812	-81.9017
+Grant Deming's Forest Hill Allotment Historic District	d	41.5064	-81.5716
+Hall Park Allotment Historic District	d	41.0889	-81.533
+Hudson Historic District	d	41.2459	-81.4379
+Hudson Historic District	d	41.2444	-81.4438
+Inglewood Historic District	d	41.525	-81.5475
+Jaite Mill Historic District	d	41.2869	-81.5694
+Jones Home Subdivisions Historic District	d	41.46	-81.7047
+Kenmore Boulevard Historic District	d	41.0437	-81.559
+Kent Industrial District	d	41.1531	-81.36
+Kentway Apartments Historic District	d	41.1491	-81.353
+Lakewood Downtown Historic District	d	41.4854	-81.8034
+Lorain Avenue Commercial Historic District	d	41.4798	-81.7152
+Lorain Station Historic District	d	41.4684	-81.7485
+Lower Prospect, Huron Historic District	d	41.4991	-81.6848
+Lower Prospect, Huron Historic District	d	41.4992	-81.684
+Lyceum Village Square And German Wallace College	d	41.3683	-81.8517
+Magnolia, Wade Park Historic District	d	41.5156	-81.6079
+Main Exchange Historic District	d	41.0766	-81.5221
+Main, Market Historic District	d	41.0872	-81.5143
+Mantua Center District	d	41.3098	-81.2447
+Mantua Station Brick Commercial District	d	41.2818	-81.2238
+Mayfield Heights Historic District	d	41.5083	-81.5732
+Medfair Heights Apartment Historic District	d	41.1416	-81.8795
+Medina Public Square Historic District	d	41.1389	-81.8637
+Mentor Avenue District	d	41.7221	-81.2483
+Michael Duffy Farm	d	41.2046	-81.5162
+Midtown Historic District	d	41.5044	-81.6629
+Miles Park Historic District	d	41.4469	-81.6225
+Myrtle-Highview Historic District	d	41.4271	-81.5669
+N.J. Rich and Co. Building	d	41.5056	-81.6484
+Nela Park	d	41.5418	-81.5601
+Newton Avenue Historic District	d	41.5116	-81.6186
+Oakwood Club Subdivision Historic District	d	41.5162	-81.5422
+Ohio City Preservation District	d	41.4861	-81.7083
+Ohio City Preservation District	d	41.4849	-81.7098
+Old River Road Historic District	d	41.4983	-81.7033
+Olmsted Falls Historic District	d	41.3933	-81.9009
+Overlook Road Carriage House District	d	41.5033	-81.5971
+Peninsula Village Historic District	d	41.2408	-81.5522
+Pennsylvania Railway Ore Dock	d	41.4962	-81.7215
+Prospect Avenue Row House Group	d	41.502	-81.6612
+Rockefeller Park Bridges	d	41.529	-81.6262
+Rockefeller Park and Cleveland Cultural Gardens Historic District	d	41.5279	-81.6244
+Scranton South Side Historic District	d	41.4714	-81.6955
+Shaker Farm Historic District	d	41.4893	-81.5708
+Shaker Square	d	41.484	-81.5907
+Shaker Square Historic District	d	41.4815	-81.5894
+Shaker Village Historic District	d	41.4604	-81.5511
+Shaker Village Historic District	d	41.4792	-81.5602
+Sharon Center Public Square Historic District	d	41.0992	-81.736
+South Brooklyn Commercial District	d	41.4437	-81.7046
+South Main Street Historic District	d	41.0801	-81.5202
+Spring Grove Cemetery	d	41.1397	-81.852
+St. Joseph Convent and Academy Complex	d	41.4207	-81.5974
+Stadium Square Historic District	d	41.5074	-81.5581
+Stewart, Hanson Farm	d	41.1883	-81.405
+Superior Avenue Historic District	d	41.5085	-81.676
+Tallmadge Town Square Historic District	d	41.2814	-81.4426
+Town Center District	d	41.7714	-81.0491
+Tremont Historic District	d	41.4808	-81.6877
+Tuscarawas Avenue, Alexander Square Commercial Historic District	d	41.0132	-81.6108
+Valley Railway Historic District	d	41.2579	-81.5812
+Villa San Bernardo Historic District	d	41.379	-81.5237
+Virginia Kendall State Park Historic District	d	41.2211	-81.5203
+Wade Park District	d	41.5093	-81.6134
+Wadsworth Downtown Historic District	d	41.0245	-81.7304
+Warszawa Neighborhood District	d	41.4582	-81.6446
+West 25th Street, Detroit Avenue Historic District	d	41.4901	-81.7079
+West Main Street District	d	41.154	-81.3649
+Western Reserve Academy	d	41.2468	-81.438
+William Tricker Inc. Historic District	d	41.389	-81.6395
+William and Eugene Cranz Farm	d	41.188	-81.5916
+Wilson's Mills Settlement District	d	41.5511	-81.4331
+Woodland-Larchmere Commercial Historic District	d	41.4857	-81.5951
+1970 May 4 Kent State Shootings Site	s	41.1526	-81.3435
+A. I. And E. R. Root Homestead	b	41.1388	-81.8747
+A. Schrader’s Son, Inc. of Ohio Buildings	b	41.0655	-81.5034
+ASM Headquarters and Geodesic Dome	b	41.4612	-81.2986
+Aaron Aldrich House	b	41.4971	-81.9587
+Aaron Ferrey House	b	41.1273	-81.3651
+Abraham Ulyatt House	b	41.386	-81.6196
+Adams Bag Company Paper Mill and Sack Factory	b	41.4353	-81.3856
+Addison Kimball House	b	41.7708	-81.0563
+Adelbert Hall, Case Western Reserve University	b	41.505	-81.6082
+Administration Building, Lake Erie College	b	41.7176	-81.2514
+Akron Beacon Journal Building	b	41.0754	-81.5203
+Akron Jewish Center	b	41.0865	-81.5344
+Akron Post Office and Federal Building	b	41.0834	-81.5134
+Akron Public Library	b	41.085	-81.5144
+Akron Rural Cemetery Buildings	b	41.0848	-81.5255
+Akron Soap Company	b	41.087	-81.5075
+Akron Temple Israel Synagogue	b	41.0967	-81.5373
+Akron Y.M.C.A. Building	b	41.0804	-81.523
+Akron, Fulton International Airport Administration Building	b	41.042	-81.463
+Alanson Pomeroy House	b	41.3151	-81.8357
+Albert Cofta Farmstead	b	41.2537	-81.6155
+Albert DeHeck House	b	41.7701	-81.057
+Albert W. Henn Mansion	b	41.6155	-81.5215
+Alcazar Hotel	b	41.502	-81.5926
+Alexander B. Griffin House	b	41.1538	-81.2399
+Allen Memorial Medical Library	b	41.5061	-81.6084
+Allen Welton House	b	41.2333	-81.5834
+Alonzo Drake House	b	41.3642	-81.5075
+Alpha Charles Childs House	b	41.7705	-81.0544
+Alta Public Library	b	41.5082	-81.5959
+Andrew Jackson House	b	41.0801	-81.5091
+Archwood Congregational Church	b	41.4531	-81.7029
+Arnold Wooden Ware Co.-Arnold Wholesale Corp. Building	b	41.4855	-81.7229
+Arvin Olin House	b	41.1838	-81.3423
+Atwater Congregational Church	b	41.0224	-81.1366
+Audubon School	b	41.4754	-81.6093
+Aurora Train Station	b	41.3077	-81.3331
+Baker Motor Vehicle Company Building	b	41.5038	-81.6391
+Batavia House	b	41.461	-81.0725
+Bath Township Hall	b	41.169	-81.6364
+Bath Township School	b	41.1371	-81.6691
+Bay View Hospital	b	41.4824	-81.8764
+Bedford Baptist Church	b	41.3899	-81.534
+Bedford Township Hall	b	41.3899	-81.5351
+Beehive School	b	41.441	-81.5636
+Benjamin F. Hopkins Stone Building	b	41.1654	-81.3529
+Benjamin and Mary Young House	b	41.6645	-81.3397
+Berea District 7 School	b	41.3727	-81.8413
+Berea Union Depot	b	41.3813	-81.8543
+Bingham Company Warehouse	b	41.4989	-81.7012
+Body Block	b	41.5128	-81.6523
+Bohemian National Hall	b	41.4722	-81.6563
+Bomante House	b	41.454	-81.7019
+Boyce, Julia F. Country Estate	b	41.6341	-81.4119
+Brecksville Town Hall	b	41.3206	-81.6264
+Brecksville Trailside Museum	b	41.3176	-81.612
+Brick Vernacular House No. 1	b	41.7735	-81.047
+Brick Vernacular House No. 2	b	41.7739	-81.0471
+Brookdale Farm	b	41.167	-81.6373
+Brooklyn Bank Building	b	41.4524	-81.7017
+Brownell School and Annex	b	41.4979	-81.68
+Bruce-Macbeth Engine Company	b	41.4925	-81.7057
+Bryant Building	b	41.5021	-81.6856
+Buehl House	b	41.3661	-81.8496
+Building at 3101 Euclid Avenue	b	41.5009	-81.6667
+Burritt Blakslee House	b	41.1706	-81.8212
+Byron R. Barder House	b	41.0915	-81.55
+Byron W. Robinson House	b	41.077	-81.4953
+C. A. Reed House	b	41.1551	-81.232
+C. R. Howard House	b	41.3177	-81.3308
+Calvary Presbyterian Church	b	41.5035	-81.6338
+Camp Manatoc Concord Lodge and Adirondacks Historic District	b	41.2186	-81.5293
+Camp Manatoc Dining Hall	b	41.2208	-81.5287
+Camp Manatoc Legion Lodge	b	41.2186	-81.5293
+Carl Droppers House	b	41.3589	-81.8599
+Case-Barlow Farm	b	41.2167	-81.425
+Casement House	b	41.7186	-81.211
+Caxton Building	b	41.4984	-81.6859
+Cedar Branch Young Men’s Christian Association (YMCA)	b	41.5005	-81.6352
+Cedar Glen Apartments	b	41.4994	-81.6042
+Central YMCA	b	41.4999	-81.6737
+Cermak Building	b	41.4634	-81.6211
+Chagrin Falls Township Hall	b	41.4317	-81.3926
+Chardon Post Office Building	b	41.5808	-81.2031
+Charles B. Rich House	b	41.3071	-81.6265
+Charles Frank House And Store	b	41.2374	-81.9539
+Charles Olney House and Gallery	b	41.4815	-81.691
+Charles Schweinfurth House	b	41.5051	-81.6359
+Charles Willard Seiberling House	b	41.1017	-81.5511
+Cheese-vat Factory	b	41.7716	-81.0511
+Chester Township District School No. 2	b	41.5227	-81.3628
+Chuckery Race	t	41.1217	-81.4911
+Church of the Holy Spirit-Nazarene Baptist Church	b	41.5161	-81.6289
+Clague House	b	41.4667	-81.8819
+Claridon Congregational Church	b	41.5271	-81.1429
+Claud Foster House	b	41.6391	-81.4767
+Clayton Townes House	b	41.4517	-81.705
+Cleveland And Pittsburgh Railroad Bridge	t	41.3847	-81.5341
+Cleveland Club	b	41.5006	-81.6129
+Cleveland Dental Manufacturing Company Building	b	41.4634	-81.6983
+Cleveland Discount Building	b	41.5029	-81.69
+Cleveland East Pierhead Light	t	41.5102	-81.7152
+Cleveland Grays Armory	b	41.4988	-81.682
+Cleveland Harbor Station, U.S. Coast Guard	b	41.5031	-81.7128
+Cleveland Home For Aged Colored People	b	41.5006	-81.6538
+Cleveland Jewish Center-Cory United Methodist Church	b	41.5265	-81.6152
+Cleveland Masonic Temple	b	41.5036	-81.6622
+Cleveland Municipal Stadium	t	41.5093	-81.697
+Cleveland Packard Building	b	41.5024	-81.653
+Cleveland Public Carnegie Library Hough Branch	b	41.5069	-81.6274
+Cleveland State University-University Tower	b	41.5032	-81.6756
+Cleveland Trust Company	b	41.4999	-81.6857
+Cleveland West Pierhead Light	t	41.5091	-81.7176
+Cleveland Worsted Mills Company	b	41.4642	-81.6489
+Cleveland Worsted Mills Redfern Mill	b	41.1496	-81.2436
+Clinton Apartments	b	41.4871	-81.7138
+Colonial and Euclid Arcades	b	41.499	-81.6891
+Columbia Baptist Church	b	41.313	-81.9255
+Columbia Town Hall	b	41.3128	-81.9249
+Commodore Apartment Building	b	41.4665	-81.5687
+Connecticut Land Company Office	b	41.7795	-81.0085
+Consolidated Fruit Auction Company Building	b	41.4915	-81.6915
+Cook Building	b	41.5022	-81.6549
+Copley Depot	b	41.099	-81.6538
+Copley Township Cemetery Receiving Vault	t	41.0984	-81.6518
+Corlett Building	b	41.5015	-81.678
+Corning-White House	b	41.6662	-81.3417
+Crafts William H., House	b	41.2822	-81.226
+Crawford-Tilden Apartments	b	41.5069	-81.6289
+Crystal Lake Stock Farm	b	41.1374	-81.2262
+Cyrus J. Ingersoll House	b	41.7707	-81.053
+Dall, Andrew, Jr. and James, Houses	b	41.4977	-81.6538
+Daniel Gabel House	b	41.392	-81.6754
+Daniel Tilden House	b	41.2468	-81.588
+David Kittinger Residence	b	41.1872	-81.6366
+David R. Paige House	b	41.7711	-81.0479
+David Smead House	b	41.7734	-81.041
+Detroit Avenue Bridge	t	41.4826	-81.8311
+Detroit, Warren Building	b	41.4849	-81.7995
+Detroit-Superior High Level Bridge	t	41.4942	-81.7024
+Division Avenue Pumping Station	b	41.4901	-81.7164
+Dixon Hall Apartments	b	41.5017	-81.6599
+Doan School	b	41.5205	-81.6159
+Domestic Arts Hall And Flower Hall	b	41.4769	-81.1444
+Dr. Erastus Goodwin House	b	41.4745	-81.145
+Dr. J. C. Winans House	b	41.7685	-81.0493
+Dr. James Bell House	b	41.5159	-81.6242
+Dr. Louis Sisler House	b	41.116	-81.5474
+Dr. Rufus Randall Residence	b	41.1892	-81.6348
+Dr. William A. Knowlton House	b	41.3198	-81.63
+Dr. William Gifford House	b	41.5014	-81.666
+Duncan McFarland House	b	41.4092	-81.4231
+Dunham Tavern	b	41.5047	-81.6385
+Dustin Johnson Residence	b	41.1884	-81.6366
+E.F. Hauserman Co. Administration, Engineering & Research Building	b	41.4393	-81.6484
+Eagles Temple	b	41.0843	-81.513
+East Boulevard Apartment House	b	41.4838	-81.6028
+East Cleveland District 9 School	b	41.5096	-81.5686
+East Market Street Church of Christ	b	41.0727	-81.4919
+East Ohio Gas Company Building	b	41.5024	-81.6912
+Edmund Gleason House	b	41.3674	-81.6103
+Edward Heller Residence	b	41.1609	-81.6503
+Edward P. Werner House	b	41.0889	-81.5259
+Edward W. and Louise C. Moore Estate	b	41.6392	-81.3565
+Edwin H. Merrill House	b	41.0805	-81.5076
+Edwin L. Ware House	b	41.7706	-81.054
+Elijah Hale Residence	b	41.1892	-81.6209
+Ellenwood House	b	41.292	-81.1128
+Elzabeth B. and Dudley S. Blossom Estate Service Compound	b	41.5017	-81.5059
+Emmanuel Baptist Church	b	41.4937	-81.6332
+Empire Junior High School	b	41.5324	-81.6236
+Erastus Day House	b	41.4749	-81.8141
+Erie Railroad Cleveland Powerhouse	b	41.4965	-81.7116
+Erieview Tower	b	41.505	-81.6894
+Etna House	b	41.1574	-81.2437
+Euclid Avenue Christian Church	b	41.5032	-81.6187
+Euclid Avenue Presbyterian Church	b	41.5083	-81.6075
+Euclid Avenue Temple-Liberty Hill Baptist Church	b	41.5031	-81.6307
+Fairmont Creamery Company Ice Cream Building	b	41.4785	-81.6963
+Fairport Harbor West Breakwater Light	t	41.7673	-81.2813
+Fairport Marine Museum	t	41.7569	-81.2775
+Falls River Road	t	41.4499	-81.3985
+Falls Stamping and Welding Building	b	41.126	-81.4852
+Federal Knitting Mills	b	41.4634	-81.6983
+Federal Knitting Mills Building	b	41.489	-81.7136
+Federal Reserve Bank Of Cleveland	b	41.5018	-81.6905
+Fellowship Missionary Baptist Church	b	41.5111	-81.6523
+Fenway Hall	b	41.5021	-81.6135
+Firestone Tire and Rubber Company	b	41.0519	-81.5302
+First Church of Christ in Euclid	b	41.5446	-81.5667
+First Church of Christ, Scientist	b	41.503	-81.5995
+First Congregational Church	b	41.0814	-81.5086
+First Congregational Church of Cuyahoga Falls	b	41.1335	-81.4843
+First Evangelical Church - Greater Friendship Baptist Church	b	41.5342	-81.5999
+First Methodist Church	b	41.5022	-81.6669
+First National Bank Tower	b	41.0823	-81.5187
+First Universalist Church of Olmsted	b	41.4162	-81.929
+Ford Motor Company Cleveland Plant	b	41.5105	-81.6026
+Forest City Bank Building	b	41.491	-81.7074
+Forest City Brewery	b	41.463	-81.6401
+Forest Hill Realty Sales Office	b	41.5181	-81.5697
+Fort Hill	s	41.4093	-81.8864
+Frances Ensign Fuller House	b	41.7697	-81.0657
+Francis D. Alling House	b	41.1017	-81.4284
+Francis Hendry House	b	41.7708	-81.0526
+Francis K. Glidden House	b	41.5111	-81.6081
+Franklin Hotel	b	41.1536	-81.3567
+Franklin Township Hall	b	41.1552	-81.3603
+Frederick Wadsworth House	b	41.1225	-81.1797
+Free Will Baptist Church Of Auburn	b	41.3876	-81.2187
+Freedom Congregational Church	b	41.2352	-81.147
+Fuller, Bramley House	b	41.3586	-81.6347
+Furnace Run Aqueduct	t	41.2017	-81.5726
+Garfield Library	b	41.6719	-81.34
+Garfield Terrace Apartments	b	41.522	-81.59
+Garrett Morgan House	b	41.5149	-81.6531
+Gates Mills Methodist Episcopal Church	b	41.5179	-81.4044
+George Burr House	b	41.0248	-81.997
+George D. Wilson House	b	41.765	-81.0479
+George Damon House	b	41.7691	-81.0649
+George March House	b	41.4297	-81.3871
+George Merwin House	b	41.5016	-81.6643
+George Pease House	b	41.7699	-81.0594
+George Stanford Farm	b	41.2713	-81.5568
+George W. Whitney House	b	41.358	-81.8521
+Gideon Keyt House	b	41.5141	-81.4002
+Glendale Steps	t	41.0858	-81.5232
+Globe Iron Works Building	b	41.4959	-81.7086
+Globe Machine and Stamping Company	b	41.4867	-81.738
+Goodyear Airdock	b	41.032	-81.4707
+Goodyear Hall, Ohio Savings and Trust Company	b	41.0664	-81.4827
+Goodyear Tire and Rubber Company Headquarters	b	41.0667	-81.4848
+Gordon Square Building	b	41.4843	-81.7308
+Grace Goulder Izant House	b	41.2506	-81.438
+Grace Reformed Church	b	41.0802	-81.5243
+Grand Pacific Hotel	b	41.3743	-81.902
+Gray-Coulton House	b	41.6699	-81.3321
+Greater Abyssinia Baptist Church	b	41.5256	-81.6152
+Greenwood Farm	b	41.5711	-81.4965
+Greyhound Bus Station	b	41.5033	-81.6821
+Griffin, A. B.,, O. H. Griffin House	b	41.1544	-81.24
+Grossman Paper Box Company	b	41.5063	-81.6812
+Gwinn Estate	b	41.5602	-81.5992
+H. Black and Company Building	b	41.5066	-81.6789
+H. G. Blake House	b	41.1379	-81.8602
+H. Gill House	b	41.7671	-81.0494
+H. Karl Butler Memorial	o	41.222	-81.5302
+Halle Building	b	41.5	-81.6829
+Halle's Shaker Square	b	41.4835	-81.592
+Halsey Hulburt Homestead	b	41.0115	-81.8869
+Hannes Tiedemann House	b	41.4857	-81.7163
+Harold B. Burdick House	b	41.4935	-81.5713
+Harp Apartments	b	41.4847	-81.7291
+Harry Coulby Mansion	b	41.5954	-81.478
+Harvard School	b	41.4482	-81.6404
+Harvey Hackenberg House	b	41.4794	-81.78
+Harvey Miller Residence	b	41.1409	-81.6706
+Hay-McKinney and Bingham-Hanna House	b	41.5135	-81.6104
+Heights Rockfeller Building	b	41.5162	-81.5688
+Henry P. White House	b	41.5009	-81.6232
+Henry W. Longfellow School	b	41.5633	-81.5861
+Herold Building	b	41.4981	-81.6903
+Hessler Court Wooden Pavement	t	41.511	-81.6055
+Hezekiah Dunham House	b	41.391	-81.5343
+Hilliard Apartment Building	b	41.4638	-81.7014
+Holsey Gates House	b	41.3898	-81.5338
+Holy Rosary Church	b	41.509	-81.5989
+Homeier-Universal Motor Company Building	b	41.0736	-81.4933
+Homestead Theatre Block	b	41.484	-81.7705
+Horace L. Hine House	b	41.2816	-81.2254
+Horace Y. Beebe House	b	41.1687	-81.2552
+Hotel Statler	b	41.5007	-81.6849
+House of Wills	b	41.4907	-81.6514
+Howard M., Jr. Hanna House	b	41.556	-81.6093
+Hower Mansion	b	41.0799	-81.5076
+Hoyt Block	b	41.4998	-81.6987
+Hruby Conservatory of Music	b	41.4681	-81.6517
+Hubbard Cooke Block	b	41.4914	-81.7061
+Hunt, Wilke Farm	b	41.2013	-81.5718
+Independence Presbyterian Church	b	41.382	-81.6416
+Indian Point Fort	s	41.7204	-81.1711
+Isaac and Maria Ozmun Farmstead	b	41.2542	-81.5079
+J. Hershey Residence	b	41.1436	-81.6375
+J. Kent Residence	b	41.1833	-81.6852
+J. Ligget Residence	b	41.1488	-81.6366
+J. Spang Baking Company	b	41.4732	-81.7009
+Jacob Gayer House	b	41.1553	-81.8792
+Jacob Goldsmith House	b	41.4982	-81.6571
+Jacob M. Gayer House	b	41.0725	-81.5142
+Jacob Strong House	b	41.4867	-81.5475
+James A. Garfield House	b	41.313	-81.1454
+James Dayton House	b	41.769	-81.0541
+James Dayton House, II	b	41.7702	-81.0566
+James Hill House	b	41.4818	-81.7264
+James Kirby Mill	b	41.2407	-81.6787
+James Mason House	b	41.6644	-81.3491
+James Nicholson House	b	41.4846	-81.783
+Jane Gilbert House	b	41.771	-81.0516
+Jared Clark House	b	41.3452	-81.6431
+Jay M. Pickands House	b	41.5455	-81.6232
+Jennings Apartments	b	41.4752	-81.6911
+Jeremiah Ensworth House	b	41.5012	-81.6637
+Jeremiah Lambert House and Barn	b	41.1936	-81.6368
+Jim Brown House	b	41.1818	-81.5781
+Jim Brown Tavern	b	41.2633	-81.5585
+John Brown Farmhouse	b	41.2633	-81.4482
+John Davey House	b	41.1588	-81.3651
+John Diver House and Storebuilding	b	41.0249	-81.0498
+John F. Byers House	b	41.1424	-81.2453
+John Froelich House	b	41.3729	-81.6841
+John G. Oliver House	b	41.6613	-81.3248
+John Harshey Residence	b	41.1686	-81.6518
+John Hartness Brown House	b	41.5067	-81.5952
+John Honam House	b	41.4933	-81.7984
+John Huntington Pumping Tower	t	41.4906	-81.9337
+John J. Jones House	b	41.777	-81.0471
+John Johnson Farm	b	41.2968	-81.1679
+John Kellogg House and Barn	b	41.7709	-81.0458
+John M. Annis House	b	41.342	-81.7244
+John Richard Residence	b	41.1875	-81.6604
+John Stoughton Strong House	b	41.3154	-81.8347
+John Wheeler House	b	41.3579	-81.8472
+John William Creswell Corbusier House	b	41.2491	-81.4381
+John and Carrie Yager House	b	41.6643	-81.3402
+Jonas Coonrad House	b	41.2805	-81.5724
+Jonathan Hale Homestead	b	41.1932	-81.5924
+Jones Home for Children	b	41.4584	-81.7015
+Joseph II Kuenzer House	b	41.4036	-81.6718
+Joseph Ireland House	b	41.5008	-81.6626
+Joseph Stoneman House	b	41.433	-81.3922
+Joseph Talcott House	b	41.7651	-81.0485
+Judge Abraham Tappan House	b	41.78	-81.054
+Judge Albert Munson House	b	41.1384	-81.8613
+Julia Carter Northrop House	b	41.3763	-81.9026
+Justus L. Cozad House	b	41.5082	-81.6028
+Jyurovat Farmstead	b	41.232	-81.5181
+Karamu House	b	41.4937	-81.6236
+Kendel Building	b	41.498	-81.6906
+Kennedy Apartments and Commercial Block	b	41.4839	-81.7299
+Kent Jail	b	41.1501	-81.3683
+Kent, Charles House	b	41.1543	-81.3655
+King-Phillips-Deibel House	b	41.1446	-81.8622
+Krause Building, Otto Moser's Cafe	b	41.499	-81.6907
+L.N. Gross Company Building	b	41.1544	-81.3598
+LaSalle Theater Building	b	41.5849	-81.5497
+Ladd's Tavern	b	41.7628	-81.0932
+Lake County National Bank Building	b	41.7235	-81.2442
+Lake Shore Bank and Cleveland Public Library St. Clair Branch	b	41.5199	-81.6523
+Lake Shore and Michigan Southern RR Depot and Freight House	b	41.679	-81.3383
+Lawnfield, James A. Garfield Estate	b	41.6621	-81.351
+League Park	b	41.5118	-81.6441
+Lemuel II Kimball House	b	41.7701	-81.0578
+Leonard C., Jr. Hanna Estate	b	41.641	-81.3177
+Lerner Building	b	41.5006	-81.6919
+Levi Scofield House	b	41.4918	-81.6096
+Lewis Kies House	b	41.5022	-81.6569
+Lewis Miller House	b	41.0846	-81.523
+Lewis Morley House	b	41.7297	-81.2441
+Lilly House	b	41.445	-81.9319
+Lindner Building	b	41.5012	-81.6818
+Lion Knitting Mills	b	41.4656	-81.7004
+Liquid Carbonic Corporation Dry Ice Plant	b	41.4855	-81.7268
+Lock No. 26	t	41.1855	-81.5812
+Lock No. 27	t	41.2031	-81.5707
+Lock No. 28	t	41.2328	-81.5523
+Lock No. 29 and Aqueduct	t	41.2428	-81.5505
+Lock No. 30 and Feeder Dam	t	41.2449	-81.5536
+Lock No. 31	t	41.2518	-81.546
+Lock No. 32	t	41.2662	-81.5588
+Lock No. 33	t	41.2766	-81.5609
+Lock No. 34	t	41.2892	-81.5645
+Lock No. 35	t	41.3106	-81.582
+Lock No. 37 and Spillway	t	41.3568	-81.5971
+Lock No. 38 and Spillway	t	41.3722	-81.6487
+Lock No. 39 and Spillway	t	41.3904	-81.6249
+Lock Tender's House and Inn	b	41.3725	-81.613
+Loew's Theatre	b	41.0807	-81.5204
+Longwood Manor	b	41.3083	-81.4796
+Look About Lodge	b	41.2434	-81.4203
+Lorain-Carnegie Bridge	t	41.4907	-81.6915
+Lot Hathaway House	b	41.5356	-81.1177
+Louis A. Penfield House	b	41.6195	-81.4084
+Lucius Green House	b	41.7588	-81.1392
+Lucius T. Tambling House	b	41.4857	-81.3393
+Luman Nelson House	b	41.2149	-81.2425
+Luther B. Ranney Farm	b	41.243	-81.501
+Lutz's Tavern	b	41.713	-81.26
+Lutz, Martin Farm	b	41.175	-81.5916
+Lyman Stearns Farm	b	41.3753	-81.7298
+Madison Seminary And Home	b	41.7904	-81.0456
+Malio House	b	41.4535	-81.7008
+Mantua Center School	b	41.3115	-81.2451
+Manville Thorp Residence	b	41.1889	-81.684
+Masonic Temple	b	41.1541	-81.3628
+Mathews House	b	41.7193	-81.2496
+Matthew Chandler House	b	41.0866	-81.7361
+May Company	b	41.4987	-81.6917
+McKinley School	b	41.4617	-81.775
+McKinley Terrace	b	41.4808	-81.7413
+Medical Centre Building	b	41.5001	-81.6849
+Medina County Courthouse	b	41.1389	-81.8624
+Medina Farmers Exchange Co.	b	41.1335	-81.8639
+Medina Masonic Temple and Medina Theater	b	41.1396	-81.8656
+Mentor Village Hall	b	41.6646	-81.3407
+Mentor Village School	b	41.6671	-81.3405
+Miller Block	b	41.4822	-81.7088
+Monmouth Building	b	41.5111	-81.6029
+Montana Apartments	b	41.5013	-81.6623
+Moreland Theater Building	b	41.4806	-81.6003
+Moses Warren House	b	41.4633	-81.5551
+Moses and Minerva Roach House	b	41.3118	-81.4421
+Mott Drug Store	b	41.2852	-81.0979
+Mount Auburn School	b	41.4766	-81.6145
+Mr. and Mrs. Karl A. Staley House	b	41.8313	-81.061
+Mueller Electric Company Building	b	41.5076	-81.6681
+Murray Hill School	b	41.5076	-81.5985
+NASA Lewis Research Center-Development Engineering Building & Annex	b	41.4195	-81.8533
+Nathaniel Hawthorne Elementary School	b	41.4569	-81.779
+Nathaniel Point Farm	b	41.2059	-81.5619
+National Town and Country Club	b	41.5024	-81.6721
+Neal Terrace	b	41.4795	-81.7448
+Neff Apartments	b	41.5014	-81.6623
+New England Building	b	41.5002	-81.6888
+Newel K. Whitney Store	b	41.6294	-81.3614
+Norfolk and Western Freight Station	b	41.7747	-81.0465
+North Olmsted Town Hall	b	41.4141	-81.9239
+North Presbyterian Church	b	41.5143	-81.6621
+Northern Ohio Blanket Mills	b	41.466	-81.7065
+Northfield Town Hall	b	41.314	-81.5396
+Notre Dame Academy	b	41.5206	-81.6214
+Notre Dame College of Ohio	b	41.5077	-81.5155
+O'Neil's Department Store	b	41.0795	-81.523
+O. C. Barber Barn No. 1	b	41.0073	-81.5935
+O. C. Barber Colt Barn	b	41.005	-81.5788
+O. C. Barber Creamery	b	41.007	-81.5923
+O. C. Barber Machine Barn	b	41.0062	-81.5782
+O. C. Barber Piggery	b	41.0098	-81.5967
+Oakwood Cemetery Chapel	b	41.1436	-81.4872
+Ohio Bell Henderson-Endicott Exchange Building	b	41.5025	-81.6524
+Ohio State Normal College At Kent	b	41.1517	-81.3478
+Ohio and Erie Canal Deep Lock	t	41.2329	-81.5524
+Old Akron Post Office	b	41.0844	-81.515
+Old Center School	b	41.5399	-81.4391
+Old District 10 Schoolhouse	b	41.3883	-81.8148
+Old Euclid District 4 Schoolhouse	b	41.5182	-81.4979
+Old Federal Building and Post Office	b	41.5125	-81.6927
+Old South Church	b	41.6044	-81.3502
+Old Stone Church	b	41.5004	-81.6949
+Olmsted Falls Depot	b	41.3749	-81.9058
+Oppmann Terrace	b	41.4786	-81.731
+Orin Porter House	b	41.2498	-81.4388
+Orland Selby House	b	41.7741	-81.0345
+Orson Minot Oviatt House	b	41.2381	-81.6385
+Packard-Doubler House	b	41.355	-81.6033
+Painesville City Hall	b	41.7241	-81.2456
+Palmer House	b	41.3155	-81.5394
+Palmyra Center Hotel	b	41.0993	-81.0517
+Panek Block	b	41.4728	-81.6578
+Park Building	b	41.49	-81.6833
+Park Synagogue	b	41.5152	-81.5616
+Parmelee House	b	41.2383	-81.9308
+Pebblebrook Farm House and Gardens	b	41.5293	-81.2943
+Peerless Motor Company Plant No. 1	b	41.4926	-81.621
+Perry-Payne Building	b	41.4992	-81.6983
+Peter Jr. Voris House	b	41.1887	-81.6328
+Phillip Gaensslen House	b	41.501	-81.6659
+Phillip Henninger House	b	41.4062	-81.6908
+Phillis Wheatley Association	b	41.5001	-81.655
+Phoenix Block	b	41.1578	-81.2433
+Pilgrim Congregational Church	b	41.4771	-81.6917
+Playhouse Square Group	b	41.5013	-81.681
+Plaza Apartments	b	41.5012	-81.6645
+Portage Hotel	b	41.0852	-81.5156
+President James A. Garfield Memorial	t	41.5101	-81.5913
+Quad Hall	b	41.5048	-81.6363
+Quaker Oats Cereal Factory	b	41.0812	-81.5148
+R.M. and Elizabeth McDowell House	b	41.1381	-81.8714
+Rauch & Lang Carriage Company Building	b	41.4818	-81.702
+Record Rendezvous	b	41.498	-81.6904
+Reidy Bros. & Flanigan Building	b	41.484	-81.77
+Rev. Harlan Metcalf House	b	41.7706	-81.0536
+Richard Vaughn Farm	b	41.301	-81.5827
+Riddle Block	b	41.1573	-81.243
+Riddle Block #11	b	41.1579	-81.242
+Riddle Block #5	b	41.1578	-81.2415
+Riddle Block #9	b	41.1579	-81.2434
+Riverside Cemetery Building	b	41.4558	-81.7
+Riverside Cemetery Chapel	b	41.4569	-81.6985
+Robert McKisson House	b	41.3229	-81.564
+Robert W. Henry House	b	41.3827	-81.7784
+Robertus W. Childs House	b	41.7706	-81.0542
+Rockefeller Building	b	41.498	-81.6974
+Root and McBride-Bradley Building	b	41.5008	-81.7
+Rose Hill and Community House	b	41.4879	-81.9264
+Roswell Hopkins Residence	b	41.1438	-81.67
+Russ and Holland Snow Houses	b	41.2831	-81.5939
+Samuel Danalds House	b	41.3934	-81.8771
+Samuel Lay House	b	41.3801	-81.9035
+Samuel Shaw Residence	b	41.1808	-81.6662
+Sarah Benedict House	b	41.5022	-81.6604
+Sawyer-Wayside House	b	41.6805	-81.3002
+Selle Gear Company	b	41.0735	-81.522
+Sessions House	b	41.7126	-81.2484
+Seville Inn	b	41.0076	-81.9038
+Seville Jail	b	41.0104	-81.8665
+Shiloh Baptist Church	b	41.4913	-81.6514
+Shore High School	b	41.607	-81.5262
+Sidaway Bridge	t	41.4799	-81.6429
+Smart Building	b	41.6396	-81.4066
+Smead House	b	41.7209	-81.2501
+Society for Savings Building	b	41.5005	-81.6942
+Solomon Kimball House	b	41.7703	-81.0561
+South Leroy Meetinghouse	b	41.6641	-81.1467
+South Newbury Union Chapel	b	41.4379	-81.207
+Southworth House	b	41.5012	-81.6633
+St. Bernard's Church	b	41.0782	-81.5185
+St. Elizabeth's Magyar Roman Catholic Church	b	41.4853	-81.6233
+St. Ignatius High School	b	41.4834	-81.7075
+St. James Episcopal Church	b	41.7281	-81.2432
+St. John's AME Church	b	41.4966	-81.656
+St. John's Episcopal Church	b	41.49	-81.7081
+St. Joseph's Church and Friary	b	41.4931	-81.6727
+St. Luke's Hospital	b	41.485	-81.6057
+St. Mark's Episcopal Church	b	41.0258	-81.7314
+St. Martin's Catholic Church	b	41.225	-81.9549
+St. Michael the Archangel Catholic Church	b	41.4697	-81.6972
+St. Paul's Episcopal Church	b	41.5034	-81.6575
+St. Paul's Episcopal Church	b	41.1394	-81.8604
+St. Paul's Episcopal Church of East Cleveland	b	41.5419	-81.5703
+St. Paul's Sunday School and Parish House	b	41.0809	-81.5067
+St. Stanislaus Church	b	41.4591	-81.6445
+St. Stephen Church	b	41.4789	-81.7241
+St. Theodosius Russian Orthodox Cathedral	b	41.4773	-81.6814
+Stacy G. Carkhuff House	b	41.0945	-81.5539
+Stager-Beckwith House	b	41.5039	-81.6597
+Stan Hywet Poultry Keepers Cottage	b	41.1178	-81.5534
+Stanley Block	b	41.4979	-81.6916
+Station Road Bridge	t	41.3194	-81.5876
+Stebbens Farm	b	41.3388	-81.5952
+Stephen Frazee House	b	41.3529	-81.5926
+Stockbridge Apartment Building	b	41.5027	-81.6613
+Strongsville Town Hall	b	41.3142	-81.8339
+Stumpy Basin	s	41.2526	-81.5458
+Stuyvesant Motor Company Building	b	41.4985	-81.6767
+Summit County Courthouse and Annex	b	41.0803	-81.5169
+Superior Avenue Viaduct	t	41.4946	-81.7043
+Sylvester Shaw Residence	b	41.1858	-81.666
+Tavern Club	b	41.5013	-81.6628
+Taylor Mansion, Lakehurst	b	41.5514	-81.614
+Templar-Farrell Motor Sales Building	b	41.5011	-81.665
+Temple on the Heights	b	41.516	-81.5722
+Templin, Bradley Company	b	41.4857	-81.7255
+The Astrup Company Building	b	41.4721	-81.6989
+The Commodore Hotel	b	41.5068	-81.6062
+The Courtland	b	41.4854	-81.7242
+The East Ohio Building	b	41.5023	-81.6878
+The Eleanor Rainey Institute building	b	41.5175	-81.6515
+The Euclid Seventy-First Street Building	b	41.5043	-81.64
+The Gothic Building	b	41.0838	-81.5157
+The Hangar	b	41.5003	-81.5063
+The Joseph and Feiss Clothcraft Shops	b	41.4733	-81.7217
+The Mayfield Theatre Building	b	41.5085	-81.5974
+The Methodist Episcopal Church of Painesville	b	41.7254	-81.2444
+The Rhodes and Watters Apartment Buildings	b	41.0936	-81.5373
+The Richman Brothers Company	b	41.5156	-81.6528
+The Temple	b	41.5081	-81.616
+Theodor Kundtz Company Building	b	41.4958	-81.7062
+Third Church of Christ Scientist	b	41.4547	-81.7016
+Thomas F. Young House	b	41.3097	-81.1442
+Thornton-Guise Kitchen And House	b	41.1349	-81.4401
+Tinkers Creek Aqueduct	t	41.3648	-81.6089
+Tinnerman Steel Range Company	b	41.4798	-81.711
+Tower East	b	41.4619	-81.534
+Tremaine-Gallagher Residence	b	41.4884	-81.5715
+Trinity Cathedral	b	41.5011	-81.6743
+Trinity Cathedral Church Home	b	41.5005	-81.6739
+Twinsburg Congregational Church	b	41.3121	-81.4421
+Twinsburg Institute	b	41.3105	-81.4407
+Union Club	b	41.5033	-81.6842
+Union Steel Screw Office Building	b	41.514	-81.6594
+Union Terminal Group	b	41.4981	-81.6945
+Unionville District School	b	41.7791	-81.0064
+Unionville Tavern	b	41.7804	-81.0029
+United Motor Service Building	b	41.5025	-81.6567
+United States Post Office	b	41.1393	-81.8658
+Universal Terminal Company Dock and Warehouse	b	41.53	-81.6553
+Universalist Church Of Westfield Center	b	41.0275	-81.9329
+University Club	b	41.0784	-81.5066
+University Hall, Cleveland State University	b	41.5023	-81.6719
+Upson-Walton Company Building	b	41.498	-81.7026
+Uri Seeley House	b	41.7151	-81.208
+Valerius C. Stone House	b	41.2978	-81.8654
+Van Rooy Coffee Company Building	b	41.4899	-81.7113
+Variety Store Building and Theatre	b	41.4612	-81.7705
+Venice Building	b	41.504	-81.6284
+Viall Lodge	b	41.0681	-81.4845
+Vitrolite Building	b	41.4894	-81.7113
+W. A. Thorp House	b	41.5204	-81.4563
+W. H. Kindra Apartments	b	41.4542	-81.7098
+WHK Studio One	b	41.5036	-81.6539
+Wade Memorial Chapel	b	41.5137	-81.5947
+Walker and Weeks Office Building	b	41.4996	-81.6723
+Wallace Farm	b	41.2781	-81.5413
+Walter C. White Estate	b	41.5271	-81.3877
+Ward House	b	41.2607	-81.4625
+Warner & Swasey Company Building	b	41.5021	-81.65
+Waterman Service Building	b	41.5031	-81.6472
+Watterson School	b	41.4819	-81.7377
+Weizer Building	b	41.4813	-81.6003
+Weizer Building	b	41.4855	-81.6233
+Wells E. Merriman House	b	41.0942	-81.5376
+Werner Company Building	b	41.0841	-81.5056
+Wesley Temple AME Church	b	41.0862	-81.5104
+West Side Market	b	41.4846	-81.7028
+West Technical High School	b	41.4719	-81.7465
+Westerly Apartments	b	41.4862	-81.7941
+Western Reserve Building	b	41.4973	-81.6995
+Westlake Hotel	b	41.4839	-81.8316
+Westmont Building	b	41.093	-81.5375
+White Chewing Gum Company Building	b	41.4803	-81.757
+William Barker Residence	b	41.1574	-81.6365
+William Burt House	b	41.3029	-81.6265
+William E. Hurst House	b	41.4534	-81.9852
+William E. Telling House	b	41.5202	-81.5127
+William H. Seymour House	b	41.1854	-81.7946
+William Knapp House	b	41.3724	-81.6116
+William Lyman House	b	41.7699	-81.0633
+Wilson Feed Mill	b	41.3563	-81.5964
+Wolcott House	b	41.2807	-81.5132
+Woodland Avenue and West Side Railroad Powerhouse	b	41.4963	-81.7036
+Woodland Cemetery	t	41.4829	-81.6411
+York United Methodist Church	b	41.1669	-81.9245
+Young Woman's Christian Association	b	41.0812	-81.5174
+Zeno Kent House	b	41.2841	-81.363
+Zimri Cook House	b	41.1812	-81.94
+Zion Lutheran Church	b	41.5007	-81.6674
+Zion Lutheran School	b	41.5004	-81.6672

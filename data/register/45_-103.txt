@@ -1,0 +1,24 @@
+Sittner Farm	d	45.5574	-102.3173
+Anna Carr Homestead	b	45.5266	-102.4699
+Bethany United Methodist Church	b	45.8047	-102.8207
+Bethel Lutheran Church	b	45.0192	-102.0384
+Carr No. 60 School	b	45.7182	-102.5184
+Donald Beckon Ranch	b	45.1342	-102.8931
+Duck Creek Lutheran Church and Cemetery	b	45.7759	-102.7773
+Foster Ranch House	b	45.3357	-102.1093
+G. E. Lemmon House	b	45.9392	-102.1624
+Golden Rule Department Store	b	45.94	-102.156
+Golden Valley Norwegian Lutheran Church	b	45.8851	-102.9428
+Immanuel Lutheran Church	b	45.1938	-102.9181
+L. F. Harriman House	b	45.9441	-102.1625
+Lemmon Petrified Park	s	45.9375	-102.1515
+Minneapolis Brewing Company Beer Warehouse	b	45.0234	-102.0358
+Municipal Building, City Hall	b	45.0238	-102.0385
+Ole Quamman House	b	45.9407	-102.162
+Peace Valley Evangelical Church and Cemetery	b	45.8368	-102.9836
+Richards Cabins	b	45.1612	-102.6709
+Rockford No. 40 School	b	45.8693	-102.3552
+Sorum Cooperative Store	b	45.9062	-102.9214
+Sorum Hotel	b	45.4535	-102.9344
+Spring Creek School	b	45.1935	-102.9016
+Thomas J. Veal Ranch	b	45.4112	-102.2818

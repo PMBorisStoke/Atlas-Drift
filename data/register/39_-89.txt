@@ -1,0 +1,51 @@
+Decatur Downtown Historic District	d	39.8429	-88.9557
+Decatur Historic District	d	39.8406	-88.9645
+Greenup Commercial Historic District	d	39.2468	-88.1644
+Lumpkin Heights and Elm Ridge Subdivision Historic District	d	39.2843	-88.2128
+Robert Allerton Estate	d	39.9999	-88.6518
+Shelbyville Historic District	d	39.4098	-88.796
+West End Historic District	d	39.8432	-88.9881
+Airtight Bridge	t	39.5491	-88.0933
+Alexander Briggs House	b	39.4935	-88.1855
+Arcola Carnegie Public Library	b	39.6862	-88.3032
+Blakeman Bridge	t	39.4496	-88.1502
+Burgess-Osborne Memorial Auditorium	b	39.4802	-88.3755
+Chautauqua Auditorium	b	39.4182	-88.7902
+Civilian Conservation Corps Camp Shiloh Encampment Site	s	39.3833	-88.2094
+Clarksburg Schoolhouse	b	39.3321	-88.7498
+Coles County Courthouse	b	39.4947	-88.1746
+Cumberland County Courthouse	b	39.2727	-88.2448
+Dr. Charles M. Wright House	b	39.066	-88.7482
+Dr. Hiram Rutherford House and Office	b	39.6487	-88.0362
+Effingham County Courthouse	b	39.1217	-88.5412
+Eli Ulery House	b	39.7634	-88.8353
+Fifteenth Street and Oklahoma Avenue Brick Street	t	39.4706	-88.3608
+Francis E. Bryant House	b	39.9233	-88.5721
+Frederick Squires House	b	39.8907	-88.2565
+Garfield School	b	39.8543	-88.9721
+Health Education Building	b	39.4817	-88.1765
+Heart Theater	b	39.1212	-88.5411
+Henry Ahrens House	b	39.8769	-88.2313
+Henson House	b	39.8633	-88.15
+Horace M. Tallman House	b	39.4063	-88.803
+Illinois Central Railroad Depot	b	39.4824	-88.3759
+James Millikin House	b	39.8419	-88.9671
+McFarland House	b	39.4894	-88.1737
+Moultrie County Courthouse	b	39.5991	-88.607
+Old Main	b	39.4842	-88.1753
+Pemberton Hall and Gymnasium	b	39.4763	-88.1849
+Richard Roytek House	b	39.4875	-88.4001
+Roosevelt Junior High School	b	39.8563	-88.9652
+Sixth, Seventh, and Tenth Street Stone Arch Bridges	t	39.4929	-88.1731
+Starr Hotel	b	39.483	-88.3789
+Stone Quarry Bridge	t	39.5131	-88.116
+Thompson Mill Covered Bridge	t	39.2584	-88.8181
+Thornton Ward Estate	b	39.228	-88.2138
+Transfer House	b	39.8445	-88.9541
+U. S. Post Office	b	39.4815	-88.3752
+Union Church	b	39.9202	-88.848
+Unity Church	b	39.4834	-88.3834
+Voorhies Castle	b	39.8668	-88.5802
+Wabash Railroad Station and Railway Express Agency	b	39.8474	-88.9466
+Westervelt Christian Church	b	39.4813	-88.8598
+Will Rogers Theatre and Commercial Block	b	39.4929	-88.2441

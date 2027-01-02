@@ -1,0 +1,17 @@
+Eastwood Park Historic District	d	48.2356	-101.2815
+Minot Commercial Historic District	d	48.2343	-101.2988
+Minot Industrial Historic District	d	48.2385	-101.2896
+Andrew, Sr. Carr House	b	48.2402	-101.302
+Eastwood Park Bridge	t	48.2362	-101.2846
+Levi Glick Round Barn	b	48.2247	-101.1725
+Mckinney Cemetery	s	48.7271	-101.8338
+Minot Carnegie Library	b	48.2346	-101.2911
+Renville County Courthouse	b	48.7638	-101.5092
+Soo Line Passenger Depot	b	48.237	-101.2931
+South Prairie Community Hall	b	48.0548	-101.2997
+State Bank of Antler	b	48.9688	-101.2822
+Tufveson House	b	48.2406	-101.3018
+U.S. Post Office	b	48.2346	-101.2938
+Union National Bank and Annex	b	48.2367	-101.2926
+Ward County Courthouse	b	48.2332	-101.288
+Westland Oil Filling Station	b	48.2364	-101.2853

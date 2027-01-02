@@ -1,0 +1,187 @@
+Advent Historic District	d	42.3307	-85.1962
+Auburn Hills Historic District	d	42.9939	-85.6383
+Battle Creek Sanitarium	d	42.3295	-85.1876
+Booth, Dunham Estate	d	42.2293	-85.6752
+Bronson Park Historic District	d	42.2925	-85.5884
+Camp Custer Veterans Administration Hospital, United States Veterans Hospital No. 100	d	42.3436	-85.2882
+Chief Noonday Group Camp Historic District	d	42.6409	-85.5014
+Downtown Allegan Historic District	d	42.5281	-85.8494
+Downtown Lowell Historic District	d	42.9347	-85.3371
+Fallasburg Historic District	d	42.9826	-85.3222
+Griswold Civic Center Historic District	d	42.5272	-85.8527
+Haymarket Historic District	d	42.292	-85.5825
+Haymarket Historic District	d	42.2924	-85.5803
+Heartside Historic District	d	42.9621	-85.6695
+Henderson Park, West Main Hill Historic District	d	42.292	-85.6067
+Heritage Hill Historic District	d	42.9615	-85.6566
+Ionia Downtown Commercial Historic District	d	42.9827	-85.0662
+Ionia Historic District	d	42.9846	-85.0619
+Island Historic District	d	42.4414	-85.6397
+James and Anne Atmore Bryant Farmstead	d	42.3338	-85.0514
+Ledyard Block Historic District	d	42.9658	-85.6706
+Lee Paper Company Mill Complex	d	42.1169	-85.5384
+Long Lake Group Camp Historic District	d	42.6174	-85.4939
+Maple Street Historic District	d	42.3231	-85.1724
+Marshall Street Historic District	d	42.5221	-85.844
+Merritt Woods Historic District	d	42.3311	-85.1717
+Michigan Paper Company Mill Historic District	d	42.4448	-85.6439
+Mt. Mercy Academy and Convent	d	42.9734	-85.7029
+Parkwyn Village	d	42.2649	-85.6313
+Pine Creek Potawatomi Reservation	d	42.1049	-85.2578
+Pritchard's Outlook Historic District	d	42.5305	-85.8566
+Richland Historic District	d	42.3749	-85.4582
+Rose Place Historic District	d	42.2829	-85.5854
+Saint Joseph Seminary	d	42.5534	-85.389
+Sisters of the Order of Saint Dominic Motherhouse Complex	d	42.965	-85.6199
+South Street Historic District	d	42.2898	-85.5951
+South Street Historic District	d	42.2895	-85.5923
+Stuart Area Historic District	d	42.2954	-85.598
+Stuart Area Historic District	d	42.2948	-85.594
+The Acres	d	42.262	-85.408
+Van Buren Street Historic District	d	42.3232	-85.1814
+Vicksburg Historic District	d	42.1171	-85.5319
+Vine Area Historic District	d	42.2852	-85.5862
+Wayland Downtown Historic District	d	42.6738	-85.643
+West Bridge Street Historic District	d	42.4426	-85.6497
+12 Mile road, Kalamazoo River Bridge	t	42.27	-85.0615
+Abram W. Pike House	b	42.9618	-85.6631
+Ada Covered Bridge	t	42.9522	-85.4861
+Adam C. Arnold Block	b	42.3193	-85.1817
+Aldrich Building	b	42.9652	-85.67
+Alonzo T. Prentice House	b	42.2885	-85.5949
+American Box Board Company Headquarters and Factory	b	42.9542	-85.682
+American Seating Company Factory Complex	b	42.9796	-85.6814
+Andrew J. Stevens House	b	42.2518	-85.6146
+Augustus Lilly House	b	42.5382	-85.8448
+Augustus Paddock House	b	42.9599	-85.6429
+Barry County Courthouse Complex	b	42.6482	-85.29
+Battle Creek City Hall	b	42.3168	-85.1793
+Battle Creek Post Office	b	42.3174	-85.18
+Bellevue Mill	b	42.4459	-85.0161
+Benjamin and Maria (Ogden) Drake Farm	b	42.3002	-85.6527
+Berkey and Gay Furniture Company Factory	b	42.979	-85.6718
+Business Route M-21, Plaster Creek Bridge	t	42.9359	-85.6873
+Carroll and Bessie E. (Caul) Jones House	b	42.0273	-85.8166
+Central Furniture Company, H.E. Shaw Furniture Company Factory	b	42.9557	-85.6696
+Central National Tower	b	42.3215	-85.184
+Charles E. Stuart House	b	42.2953	-85.598
+Cherry DeLefebvre House	b	42.4416	-85.6424
+City Hall Historic District	b	42.3174	-85.1803
+Climax Post Office Building	b	42.2388	-85.3362
+Clipper Belt Lacer Company Complex	b	42.9814	-85.6754
+Daniel Striker House	b	42.6461	-85.2867
+David Lilienfeld House	b	42.2895	-85.5884
+Desenberg Building	b	42.2924	-85.5808
+Division Avenue, Plaster Creek Bridge	t	42.9182	-85.666
+Dr. Nathan M. Thomas House	b	42.1164	-85.6296
+Dwight, Austin H., and Frankie A., Summer House	b	42.5824	-85.5143
+Eastern Avenue School	b	42.9766	-85.649
+Edward D. Born House	b	42.5342	-85.8445
+Engelbert B. Born House	b	42.5332	-85.8447
+Enoch Shaffer House	b	42.306	-85.6033
+Fallasburg Covered Bridge	t	42.9809	-85.3273
+Fanckboner, Nichols Farmstead	b	42.1218	-85.6653
+Federal Center	b	42.3275	-85.1874
+Fine Arts Building	b	42.967	-85.6739
+First (Park) Congregational Church	b	42.9641	-85.6655
+First Congregational Church	b	42.6292	-85.0253
+Frank and Dorothy Ward House	b	42.2869	-85.2176
+Fulton Manor	b	42.9622	-85.6342
+G. W. Jones House	b	42.0273	-85.8172
+George Newton House	b	42.0122	-85.9679
+Gibson, Inc. Factory and Office Building	b	42.3018	-85.5808
+Godfrey Aldrich and White Block	b	42.9648	-85.6702
+Goodspeed Brothers Building	b	42.9667	-85.6719
+Graham House	b	42.9345	-85.342
+Grand Rapids Christian High School	b	42.9489	-85.6586
+Grand Rapids Savings Bank Building	b	42.9646	-85.6687
+Grand Rapids Storage and Van Company Building	b	42.9575	-85.6348
+Grand Rapids, Grand Haven and Muskegon Railway Depot	b	42.045	-85.9356
+Hall-Fowler Memorial Library	b	42.9836	-85.0622
+Henry Franks House	b	42.5238	-85.8593
+Henry Gilbert House	b	42.2885	-85.5878
+Henry Montague House	b	42.2837	-85.5987
+Hickory Lodge No. 345	b	42.4418	-85.3768
+Houppert Winery Complex	b	42.1745	-85.8406
+Hudsonville Christian School	b	42.8724	-85.8649
+Illinois Envelope Co. Building	b	42.2719	-85.5779
+Ionia County Courthouse	b	42.9834	-85.0634
+Irving Andrew and Olive Crane Kendall Dean House	b	42.9861	-85.7214
+Isaac Brown House	b	42.2882	-85.5827
+Isaac Lockwood House	b	42.2923	-85.0229
+J. F. Eesley Milling Co. Flour Mill, Elevator	t	42.4431	-85.6316
+James Noble Sherwood House	b	42.432	-85.6192
+John C. Blanchard House	b	42.9829	-85.0579
+John Carveth House	b	42.7112	-85.4741
+John Gibbs House	b	42.2596	-85.6402
+John W. Blodgett Estate	b	42.9573	-85.6235
+Kalamazoo State Hospital Water Tower	b	42.2771	-85.6078
+Keeler Building	b	42.965	-85.6677
+Kent County Civil War Monument	o	42.9636	-85.6679
+Ladies Library Association Building	b	42.289	-85.5869
+Ladies' Literary Club	b	42.9626	-85.6669
+Lawrence and Chapin Building	b	42.2928	-85.5852
+Lexington School	b	42.9648	-85.6845
+Loraine Building	b	42.963	-85.6657
+Lovell-Webber House	b	42.9836	-85.0647
+Marantette House	b	42.0	-85.4553
+Martin W. Roberts House	b	42.2818	-85.5926
+Masonic Temple Building	b	42.2938	-85.5851
+Mathias. Alten House and Studio	b	42.9629	-85.6301
+Medical Arts Building	b	42.9623	-85.6662
+Metal Office Furniture Company (Steelcase) Plants No. 2 and 3	b	42.9429	-85.678
+Michigan Central Depot	b	42.2955	-85.5841
+Michigan Central Railroad Middleville Depot	b	42.7131	-85.4657
+Michigan Trust Company Building	b	42.9662	-85.6699
+Milk Producers Company Barn	b	42.3235	-85.1939
+Monroe Avenue Water Filtration Plant	b	42.9871	-85.6701
+Oakwood Cemetery Chapel	b	42.5272	-85.8624
+Old Central High School	b	42.2847	-85.5904
+Old Fire House No. 4	b	42.2973	-85.5832
+Old-Merchants National Bank and Trust Co. Building	b	42.3197	-85.1835
+Oshtemo Town Hall	b	42.2886	-85.6874
+Patrick and Sarah Dobbins Shields House	b	42.3552	-85.7462
+Paw Paw City Hall	b	42.2182	-85.8914
+Peck Block	b	42.9641	-85.6687
+Penn Central Railway Station	b	42.3214	-85.1816
+Penniman Castle	b	42.3059	-85.1699
+Peter B. Appeldorn House	b	42.2832	-85.5918
+Portage Street Fire Station	b	42.2796	-85.5699
+President Gerald R., Jr. Ford Boyhood Home	b	42.9507	-85.6543
+Record Printing and Box Company Building	b	42.322	-85.1862
+Richard and Mary Woodward Gregory House	b	42.343	-85.3439
+Rickman Hotel	b	42.2942	-85.5837
+Road Stancer North Coldwater River Bridge	t	42.0215	-85.0908
+Sarah Lowe Stedman House	b	42.533	-85.8349
+Second Street Bridge	t	42.5311	-85.8482
+Second Street, Gun River Bridge	t	42.5155	-85.5629
+Sessions Schoolhouse	b	42.9552	-85.133
+Shriner, Ketcham House	b	42.6364	-85.2847
+Silas W. Kendall House	b	42.2554	-85.6978
+Sixth Street Bridge	t	42.9767	-85.6742
+Sligh Furniture Company Building	b	42.9549	-85.6739
+Sparks, Anderson House	b	42.2973	-85.6991
+St. Cecilia Society Building	b	42.9636	-85.6648
+State Hospital Gatehouse	b	42.2814	-85.6
+State Theatre	b	42.2884	-85.5834
+The Marlborough	b	42.2895	-85.5891
+The Oaklands	b	42.2838	-85.6114
+Third Reformed Church	b	42.9612	-85.6441
+Thornapple River Drive Bridge	t	42.9397	-85.4913
+Turner House	b	42.9765	-85.6766
+U.S. Post Office	b	42.9661	-85.6684
+United States Post Office	b	42.2919	-85.5878
+Upjohn Company Office Building	b	42.2894	-85.581
+Van Buren County Courthouse Complex	b	42.2161	-85.8909
+Vermontville Chapel and Academy	b	42.6217	-85.0252
+Vermontville Opera House	b	42.6271	-85.0245
+Vicksburg Union Depot	b	42.1238	-85.5296
+Villa Maria	b	42.9836	-85.7006
+W.K. Kellogg House	b	42.3253	-85.1889
+Whitney Tavern Stand	b	42.869	-85.4595
+Willard Building	b	42.9628	-85.6645
+William C. Messenger House	b	42.5342	-85.8485
+William H. Brown House	b	42.5193	-85.8653
+William H. VanderHeyden House	b	42.981	-85.0795
+William L. Welsh Terrace	b	42.2849	-85.5833
+William S. Delano House	b	42.3611	-85.5982

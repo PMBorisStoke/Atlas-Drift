@@ -1,0 +1,10 @@
+Desert View Watchtower Historic District	d	36.0452	-111.8268
+Grandview Mine	d	36.0185	-111.9769
+Lee's Ferry and Lonely Dell Ranch	d	36.8748	-111.603
+Lees Ferry	d	36.8689	-111.5838
+Lonely Dell Ranch Historic District	d	36.8714	-111.5964
+Coyote Range	b	36.1326	-111.6629
+Krenz, Kerley Trading Post	b	36.1315	-111.2398
+Navajo Steel Arch Highway Bridge	t	36.8179	-111.6318
+Tuba Trading Post	b	36.1302	-111.2403
+Tusayan Ruins	s	36.0139	-111.8664

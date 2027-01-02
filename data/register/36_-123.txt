@@ -1,0 +1,18 @@
+Looff Carousel and Roller Coaster on the Santa Cruz Beach Boardwalk	T	36.9645	-122.0149
+Cowell Lime Works Historic District	d	36.9804	-122.0534
+Mission Hill Area Historic District	d	36.9779	-122.0294
+Santa Cruz Downtown Historic District	d	36.9714	-122.0411
+A. J. Hinds House	b	36.9736	-122.0312
+Bank of Santa Cruz County	b	36.9752	-122.0263
+Branciforte Adobe	b	36.9896	-122.0109
+Carmelita Court	b	36.9654	-122.0233
+Cope Row Houses	b	36.9722	-122.0313
+Elias H. Robinson House	b	36.9732	-122.0183
+Garfield Park Branch Library	b	36.9579	-122.0388
+Golden Gate Villa	b	36.9671	-122.0228
+Hotel Metropole	b	36.9719	-122.0259
+Live Oak Ranch	b	36.9771	-122.0001
+Neary-Rodriguez Adobe	b	36.9777	-122.0287
+Octagon Building	b	36.9748	-122.0257
+US Post Office, Santa Cruz Main	b	36.9767	-122.027
+Veterans Memorial Building	b	36.976	-122.0259

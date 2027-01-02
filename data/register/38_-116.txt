@@ -1,0 +1,2 @@
+Boulevard Park	d	38.5854	-115.4778
+Lund Grade School	b	38.8578	-115.0091

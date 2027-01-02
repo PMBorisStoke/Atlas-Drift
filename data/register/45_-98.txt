@@ -1,0 +1,36 @@
+Barr Farmstead	d	45.1334	-97.3323
+Charles A. Barber Farmstead	d	45.1823	-97.693
+Fort Sisseton	d	45.6602	-97.5299
+Knapp Ranch	d	45.4779	-97.2057
+Alexander Hoover House	b	45.1127	-97.2687
+Andrew and Mary Stavig House	b	45.6613	-97.0528
+Anton and Mary Agnes Karpen House	b	45.3359	-97.5216
+Beskow Barn	b	45.1091	-97.0873
+Bradley First Lutheran Church	b	45.0641	-97.7172
+Britton Clinic and Hospital	b	45.7944	-97.7504
+Charles A. Barber Farmstead	t	45.1808	-97.692
+Chilson, Chil and Julia House	b	45.3336	-97.5227
+First National Bank Building	b	45.3336	-97.5207
+First Presbyterian Church of Langford	b	45.6027	-97.8325
+Florence Methodist Church	b	45.0555	-97.3297
+Goodhue Lutheran Church	b	45.1297	-97.3928
+Hoover Store	b	45.1126	-97.2715
+James and Wilhelmina Anderson House	b	45.1829	-97.6795
+John and Kittie Williams House	b	45.3374	-97.5209
+Lars J. Fiksdal House	b	45.332	-97.5226
+Lebanon Lutheran Church	b	45.2661	-97.1606
+Marshall County Courthouse	b	45.7927	-97.7546
+Ole Nelson Barn	b	45.2603	-97.1225
+Palestine Evangelical Lutheran Church	b	45.9213	-97.2646
+Roberts County Courthouse	b	45.663	-97.0451
+Roslyn Auditorium	b	45.4965	-97.4915
+Sisseton Agency Headquarters & Wacipi Grounds	s	45.5499	-97.0543
+Sisseton Carnegie Library	b	45.6648	-97.0474
+Sisseton School	b	45.6634	-97.047
+South Dakota Department of Transportation Bridge No. 55-030-418	t	45.3301	-97.1652
+Telemarken Lutheran Church	b	45.1001	-97.4948
+Waddel Mansion	b	45.3312	-97.5125
+Waldorf Hotel	b	45.4119	-97.9039
+William Havens House	b	45.3266	-97.519
+William T. and Rebecca Glendenning House	b	45.7992	-97.7541
+Zoar Norwegian Lutheran Church	b	45.5434	-97.2394

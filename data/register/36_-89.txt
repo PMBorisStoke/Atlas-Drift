@@ -1,0 +1,83 @@
+Barrs Chapel C.M.E. Church	d	36.3053	-88.4864
+Carr Historic District	d	36.506	-88.8811
+Central Hazel Historic District	d	36.5042	-88.3249
+Cherokee State Park	d	36.781	-88.1418
+Dr. David Polk Juett Farmstead	d	36.9581	-88.9552
+Fulton Downtown Historic District	d	36.5038	-88.8754
+Jesse Whitesell Farm	d	36.5031	-88.9027
+Main Street Historic District	d	36.6105	-88.3066
+Mayfield Downtown Commercial District	d	36.7411	-88.6378
+Mayfield Downtown Commercial District	d	36.7415	-88.6361
+Murray Commercial Historic District	d	36.6106	-88.3024
+Murray State University Historic Buildings	d	36.6114	-88.3232
+North Poplar Historic District	d	36.3081	-88.3251
+Paris Commercial Historic District	d	36.3028	-88.3263
+St. Jerome's Catholic Church Complex	d	36.7993	-88.7901
+University Street Historic District	d	36.3431	-88.8565
+West Paris Historic District	d	36.3042	-88.3307
+Whitesell, Jesse Farm	d	36.4959	-88.9048
+Andrew, Jr. Lovelace House	b	36.9664	-88.8364
+Aquone	b	36.327	-88.3675
+Ben F., Jr. Carr House	b	36.5039	-88.88
+Calloway County Courthouse	b	36.6103	-88.3023
+Camp Beauregard Memorial in Water Valley	o	36.5729	-88.7934
+Capt. William Sims House	b	36.2037	-88.7073
+Cary Lawn	b	36.2878	-88.7051
+Charles M. White House	b	36.294	-88.3176
+Confederate Memorial Gates in Mayfield	o	36.7507	-88.6355
+Confederate Memorial in Fulton	o	36.5123	-88.881
+Confederate Memorial in Mayfield	o	36.7424	-88.6353
+Confederate Monument in Murray	o	36.6101	-88.3051
+Court Theatre	b	36.003	-88.4285
+Dr. Robert W. Bandy House	b	36.2124	-88.6133
+E. K. Jernigan House	b	36.3015	-88.3232
+Edwin S. Diuguid House	b	36.6105	-88.3043
+First Baptist Church	b	36.6092	-88.3013
+First Christian Church	b	36.6113	-88.3032
+First Christian Church	b	36.2128	-88.6136
+First Christian Church	b	36.6682	-88.9938
+First Cumberland Presbyterian Church, McKenzie	b	36.1335	-88.5204
+Fort Heiman Site	s	36.5002	-88.0564
+Fort Henry Site	s	36.5067	-88.0317
+George W. Stone House	b	36.7992	-88.8968
+Grove, E. W. Henry County High School	b	36.2929	-88.3293
+Hickman County Courthouse	b	36.6667	-88.994
+Ivandale	b	36.3438	-88.8469
+James R. Lemon House	b	36.8554	-88.3506
+Jesse Whitesell House	b	36.5029	-88.9018
+John L. Hagler House	b	36.2617	-88.1621
+Judge John C. Sweeney House	b	36.3091	-88.303
+Long Rock Methodist Episcopal Church, South	b	36.0492	-88.401
+Marshalldale	b	36.3368	-88.8491
+Martin Downtown Commercial Historic District	b	36.344	-88.8497
+Marvin College Boys Dormitory	b	36.6717	-88.9431
+Mayfield Electric and Water Systems	b	36.7418	-88.633
+McKenzie Depot	b	36.1312	-88.5193
+Meacham Manor	b	36.5056	-88.7259
+Mt. Zion Church and Cemetery	s	36.3717	-88.042
+Mt. Zion Negro School	b	36.0942	-88.8877
+Murray State University Historic Buildings, Addition: Main Library	b	36.612	-88.3222
+National Hotel	b	36.6106	-88.304
+Old Normal School Building	b	36.6109	-88.3237
+Pete Lyles House	b	36.9186	-88.5152
+Porter House	b	36.2989	-88.3231
+Quinn Chapel A.M.E. Church	b	36.3046	-88.3224
+Robert E. Lee School	b	36.306	-88.3301
+Seclusaval	b	36.5774	-88.1547
+Skullbone Store	b	36.0841	-88.7614
+Stilley House	b	36.8593	-88.3468
+The Murray Woman's Club Clubhouse	b	36.6063	-88.3062
+Thomas P. Jernigan House	b	36.2908	-88.3262
+U.S. Post Office	b	36.7415	-88.6385
+US Post Office	b	36.3436	-88.8391
+US Post Office	b	36.0583	-88.0969
+US Post Office, Murray	b	36.6097	-88.3018
+Varsity Theatre	b	36.3452	-88.8515
+W. T. Lawler House	b	36.343	-88.8568
+W. W. Morris House	b	36.4999	-88.8859
+W.G. Swann Tobacco Company	b	36.6084	-88.2993
+Webb Public School	b	36.1309	-88.5312
+Will Linn House	b	36.611	-88.3047
+William Parker Caldwell House	b	36.3654	-88.8937
+William Thompson House	b	36.0401	-88.0938
+Wooldridge Monuments	s	36.7497	-88.6359

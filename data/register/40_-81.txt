@@ -1,0 +1,376 @@
+Alexander Campbell Mansion	B	40.2068	-80.5477
+Beginning Point of the U.S. Public Land Survey	S	40.6425	-80.5192
+Benjamin Lundy House	B	40.1748	-80.8036
+Chatham Village Historic District	D	40.4296	-80.0176
+David Bradford House	B	40.1682	-80.2453
+Emmanuel Episcopal Church	B	40.4529	-80.0191
+F. Julius LeMoyne House	B	40.1683	-80.2432
+Forks of the Ohio	S	40.4411	-80.0084
+Harmony Historic District	D	40.8027	-80.1262
+Matthew S. Quay House	B	40.6937	-80.3038
+Meadowcroft Rockshelter	S	40.2865	-80.491
+Mount Pleasant Historic District	D	40.1752	-80.7975
+Neville House	B	40.3798	-80.0964
+Old Economy	D	40.5966	-80.2317
+Old Main, Bethany College	B	40.2057	-80.5598
+Smithfield Street Bridge	T	40.4341	-80.0026
+West Virginia Independence Hall	B	40.0642	-80.7219
+Wheeling Suspension Bridge	T	40.0703	-80.7267
+Allegheny Second Ward Industrial Historic District	d	40.4548	-80.0169
+Allegheny West Historic District	d	40.4522	-80.0168
+Ambridge Commercial Historic District	d	40.5864	-80.2273
+Beallsville Historic District	d	40.0658	-80.0235
+Beaver Historic District	d	40.6958	-80.3077
+Bethany Historic District	d	40.2072	-80.5536
+Bridgewater Historic District	d	40.7081	-80.2934
+Centre Market Square Historic District	d	40.0604	-80.7234
+Centre Market Square Historic District	d	40.0594	-80.7242
+Chapline Street Row Historic District	d	40.0575	-80.724
+Commercial Street Historic District	d	40.3208	-80.6067
+Concord Hicksite Friends Meeting House	d	40.1249	-80.7952
+Deutschtown Historic District	d	40.4546	-80.0086
+Diamond Historic District	d	40.6206	-80.5799
+Dimmeydale Historic District	d	40.0663	-80.6816
+East Fifth Street Historic District	d	40.6193	-80.5792
+East Liverpool Downtown Historic District	d	40.6194	-80.5796
+East Washington Historic District	d	40.1719	-80.2331
+East Wheeling Historic District	d	40.0449	-80.714
+Economy Historic District	d	40.5967	-80.2318
+Edemar	d	40.0693	-80.6808
+Elm Hill	d	40.0951	-80.6782
+Firstside Historic District	d	40.4383	-80.0028
+Firstside Historic District	d	40.4401	-80.0023
+Fourth Avenue Historic District	d	40.4396	-80.0001
+Fourth Avenue Historic District	d	40.4419	-80.0008
+Frank L. Ross Farm	d	40.1331	-80.1343
+Gaston's Mill-Lock No. 36, Sandy And Beaver Canal District	d	40.7276	-80.6123
+Godwin, Knowles House	d	40.6176	-80.577
+Hanoverton Canal Town District	d	40.7535	-80.935
+Highland Park Historic District	d	40.0522	-80.6641
+Hiram Bell Farmstead	d	40.8175	-80.6753
+James Thome Farm	d	40.1995	-80.1596
+La Belle Iron Works	d	40.0503	-80.722
+Lisbon Historic District	d	40.7735	-80.7675
+Manchester Historic District	d	40.4547	-80.024
+Marianna Historic District	d	40.0245	-80.0983
+Mexican War Streets Historic District	d	40.4579	-80.0351
+Mexican War Streets Historic District	d	40.4597	-80.0123
+Mexican War Streets Historic District,	d	40.4572	-80.0113
+Monroe Street East Historic District	d	40.0705	-80.719
+Mooncrest Historic District	d	40.5261	-80.187
+Mount Saint Mary Convent and Saint Benedict Academy Historic District	d	40.5004	-80.02
+Mt. Lebanon Historic District	d	40.3714	-80.0498
+Mt. Woods Cemetery	d	40.0843	-80.7233
+National Road Corridor Historic District	d	40.0703	-80.6822
+North End Neighborhood Historic District	d	40.3688	-80.6116
+North Hill Historic District	d	40.3267	-80.6101
+North Wheeling Historic District	d	40.0767	-80.7246
+Old Allegheny Rows Historic District	d	40.4592	-80.0184
+Pittsburgh Renaissance Historic District	d	40.4439	-80.0066
+Racoon Creek RDA	d	40.5135	-80.4425
+Riverview Park	d	40.484	-80.0222
+Salem Downtown Historic District	d	40.9006	-80.8252
+Scenery Hill Historic District	d	40.0864	-80.0717
+South Lincoln Avenue Historic District	d	40.8958	-80.8497
+South Wheeling Historic District	d	40.0461	-80.7247
+St. Clairsville Historic District	d	40.0811	-80.9005
+Steubenville Commercial Historic District	d	40.361	-80.6148
+Steubenville Institutional and Ecclesiastical Historic District	d	40.363	-80.6141
+Taylorstown Historic District	d	40.16	-80.3786
+Thornburg Historic District	d	40.4335	-80.0836
+Union Cemetery, Beatty Park	d	40.36	-80.6329
+Vancroft	d	40.2859	-80.5967
+Warwood Historic District	d	40.1102	-80.7024
+Washington Commercial Historic District	d	40.1702	-80.246
+Wellsburg Historic District	d	40.2805	-80.6116
+West Alexander Historic District	d	40.1046	-80.5094
+West Middletown Historic District	d	40.243	-80.4262
+Western State Penitentiary-Riverside Penitentiary	d	40.4709	-80.0417
+Wheeling Country Club	d	40.0913	-80.6821
+Wheeling Island Historic District	d	40.0734	-80.7322
+Wheeling Warehouse Historic District	d	40.062	-80.722
+Woodsdale, Edgewood Neighborhood Historic District	d	40.0782	-80.6865
+"S" Bridge	t	40.1395	-80.3498
+109, 115 Wood Street	b	40.4384	-80.0023
+Administration Building, Washington and Jefferson College	b	40.1704	-80.2412
+Allegheny Commons	s	40.4549	-80.0066
+Allegheny High School	b	40.4531	-80.0087
+Allegheny Observatory	b	40.4826	-80.0196
+Allegheny Post Office	b	40.4527	-80.0069
+Andrew Carnegie Free Library	b	40.4069	-80.0853
+Andrew S. and Elizabeth Miller House	b	40.4943	-80.0523
+Ann E. Lewis Bernhard House	b	40.2185	-80.872
+B & O Railroad Viaduct	t	40.0132	-80.7441
+B. F. Jones Memorial Library	b	40.6132	-80.2513
+Bailey Covered Bridge	t	40.0206	-80.1956
+Bantam Ridge School	b	40.3595	-80.7308
+Beagle Hotel	b	40.0887	-80.5637
+Beallmore	b	40.2784	-80.6064
+Beechwood Elementary School	b	40.4145	-80.0206
+Bell Telephone Company of Pennsylvania Western Headquarters Building	b	40.442	-80.0049
+Belleview Heights	b	40.0282	-80.7434
+Beltzhoover Elementary School	b	40.4181	-80.0017
+Blaine Hill "S" Bridge	t	40.0669	-80.8208
+Boggs Avenue Elementary School	b	40.4172	-80.0133
+Boyce Station	b	40.3183	-80.1137
+Brick Tavern House	b	40.0736	-80.9827
+Bridge in South Beaver Township	t	40.7915	-80.4917
+Brooke Cemetery	t	40.2879	-80.6042
+Buhl Building	b	40.4411	-80.0018
+Burchfield Homestead	b	40.9048	-80.849
+Burke Building	b	40.4401	-80.0024
+Byers-Lyons House	b	40.4499	-80.0158
+Caldwell Tavern	b	40.1399	-80.4772
+Campbell Building	b	40.4357	-80.0652
+Canonsburg Armory	b	40.2606	-80.1878
+Capitol Theater	b	40.0685	-80.7213
+Capt. William Vicary House	b	40.6819	-80.2499
+Carnegie Free Library of Allegheny	b	40.4531	-80.0052
+Carnegie Free Library, Beaver Falls	b	40.753	-80.3194
+Carnegie Library of Steubenville	b	40.3552	-80.6181
+Carnegie Public Library	b	40.6178	-80.5777
+Carter Farm	b	40.086	-80.6569
+Cassius Clark Thompson House	b	40.6165	-80.5759
+Cathedral Parish School	b	40.0664	-80.7193
+Center Wheeling Market	b	40.0596	-80.7242
+Central High School	b	40.3197	-80.6087
+Central Public School	b	40.3197	-80.6081
+Century Building	b	40.4436	-80.0006
+Cerl Wright Covered Bridge	t	40.1591	-80.0487
+Charles Nelson Schmick House	b	40.8798	-80.7598
+Charles W. Russell House	b	40.0676	-80.721
+Cherry Valley Coke Ovens	t	40.8848	-80.7558
+Church Hill Road Covered Bridge	t	40.7872	-80.7246
+City Hall	b	40.6202	-80.5806
+Columbiana County Infirmary	b	40.7777	-80.8282
+Conroy Junior High School	b	40.4608	-80.0242
+Coraopolis Armory	b	40.5196	-80.1687
+Coraopolis Bridge	t	40.5161	-80.1518
+Coraopolis Railroad Station	b	40.519	-80.1635
+Crawford Covered Bridge	t	40.0024	-80.4721
+Dager, Wonsettler Farmstead	b	40.1306	-80.147
+Damascus Grade School	b	40.9025	-80.9545
+Danforth Brown House	b	40.2679	-80.5904
+Daniel Howell Hise House	b	40.8922	-80.8419
+Daniel McBean Farmstead	b	40.6299	-80.7095
+Danley Covered Bridge	t	40.0551	-80.4394
+David Littell House	b	40.5563	-80.4036
+David P. Oliver High School	b	40.4641	-80.0253
+David Shields House	b	40.5571	-80.1998
+David Slusher Farm	b	40.0707	-80.1816
+David Stewart Farm	b	40.0247	-80.5316
+David and Lucy Tarr Fleming Mansion	b	40.2821	-80.6055
+Davis Island Lock and Dam Site	s	40.493	-80.0653
+Day Covered Bridge	t	40.0296	-80.2929
+Delta Tau Delta Founders House	b	40.2053	-80.5572
+Devil's Den, McClurg Covered Bridge	t	40.4248	-80.5066
+Doak, Little House	b	40.1428	-80.1738
+Dollar Savings Bank	b	40.4388	-80.0001
+Dr. George Rigas House	b	40.4041	-80.5902
+Dr. Julius Lemoyne House	b	40.1689	-80.243
+Dunbar Recreation Center	b	40.4125	-80.5845
+Duquesne Incline	t	40.4392	-80.0177
+East Liverpool Post Office	b	40.6183	-80.577
+East Liverpool Pottery	b	40.6166	-80.5808
+Ebenezer Covered Bridge	t	40.1912	-80.0408
+Elks Club	b	40.6198	-80.5815
+Elm Grove Stone Arch Bridge	t	40.0436	-80.6586
+Elmhurst	b	40.2799	-80.606
+Elmridge	b	40.5639	-80.2044
+Enoch Wright House	b	40.2499	-80.0287
+Episcopal Church of the Ascension and Manse	b	40.6022	-80.6506
+Erie Trust Company Building	b	40.3269	-80.1068
+Erskine Covered Bridge	t	40.0664	-80.5162
+Feay Inn	b	40.0487	-80.6433
+Federal Land Office	b	40.3754	-80.6127
+Finney-Darrah House	b	40.1006	-80.7391
+First Methodist Episcopal, Holy Trinity Greek Orthodox Church	b	40.3564	-80.6166
+First National Bank, Graham Building	b	40.4985	-80.6097
+Fischer, Lasch Farmhouse	b	40.0875	-80.6785
+Franklin College Building No. 5	b	40.1875	-80.9962
+Franklin Harris Farmstead	b	40.8491	-80.8578
+Frasier, Thomas T. and Wesley B. Houses	b	40.0709	-80.7594
+Frederick J. Osterling Office and Studio	b	40.4484	-80.0016
+Friends Meetinghouse	b	40.1735	-80.8025
+Fulton Building	b	40.4459	-80.0018
+Fulton Log House	b	40.5569	-80.1998
+Gen. I. H. Duval Mansion	b	40.2742	-80.6072
+George-Caldwell-Grum Farm	b	40.0887	-80.987
+Gilfillan Farm	b	40.3426	-80.0643
+Great Western Schoolhouse	b	40.0729	-80.981
+Greersburg Academy	b	40.8099	-80.4235
+H. C. Ogden House	b	40.0875	-80.6951
+Hamilton-Ickes House	b	40.2299	-80.8665
+Hanna, Kenty House	b	40.7841	-80.764
+Harmony Mennonite Meetinghouse and Cemetery	b	40.8092	-80.1281
+Harrison County Courthouse	b	40.2728	-80.9979
+Harrison National Bank	b	40.2728	-80.9965
+Harry C. and Jessie F. Franzheim House	b	40.0671	-80.7289
+Harry and Louisiana Beall Paull Mansion	b	40.2749	-80.6061
+Hawthorne School	b	40.2608	-80.1961
+Hazlett-Fields House	b	40.0749	-80.7245
+Heathside Cottage	b	40.4606	-80.0039
+Henderson-Metz House	b	40.4603	-80.002
+Henry Covered Bridge	t	40.2024	-80.0167
+Henry K. List House	b	40.073	-80.7247
+Hill's Tavern	b	40.0857	-80.0695
+Hoene-Werle House	b	40.4513	-80.0163
+Homer Laughlin House	b	40.6175	-80.577
+Horn Davis Overholtzer Bridge	t	40.0081	-80.0623
+Hostetter Inn	b	40.7929	-80.8804
+House at 200 West North Avenue	b	40.457	-80.0088
+Houses at 2501-2531 Charles Street	b	40.4616	-80.0185
+Houses at 838-862 Brightridge Street	b	40.4667	-80.0174
+Huffman Distillery and Chopping Mill	b	40.1226	-80.0662
+Hughes Covered Bridge	t	40.0332	-80.16
+IBM Building	b	40.4532	-80.0043
+Ikirt House	b	40.6207	-80.5815
+Imperial Glass Company	b	40.0115	-80.7467
+Independent School District No. 2 Building	b	40.4182	-80.6569
+Inn at Fowlerstown	b	40.2797	-80.5547
+International Harvester Company of America: Pittsburgh Branch House	b	40.4542	-80.0156
+Irish-Townsend House	b	40.7318	-80.307
+Isaac Manchester House	b	40.2548	-80.461
+Jackson's Mill Covered Bridge	t	40.3415	-80.4896
+James Beach Clow House	b	40.8258	-80.2588
+James F. Murray House	b	40.6116	-80.5615
+James Miller House	b	40.32	-80.0064
+John A. Brashear House and Factory	b	40.4649	-80.0128
+John C. Reeves House	b	40.2956	-80.5639
+John Frew House	b	40.4295	-80.0585
+John H. Morgan Surrender Site	s	40.6981	-80.747
+John McLure House	b	40.0689	-80.729
+John Morrow Elementary School	b	40.48	-80.0397
+John Street House	b	40.9048	-80.857
+John White House	b	40.2078	-80.2569
+Johnson Camden McKinley House	b	40.0872	-80.6929
+Johnston, Truax House	b	40.4316	-80.5527
+Jones Hall, Youngstown State University	b	40.9234	-80.6399
+Jones-Bowman House	b	40.8824	-80.6853
+Joseph Kirkwood House	b	40.0689	-80.7439
+Kilgore Union Presbyterian Church	b	40.4604	-80.9997
+Kinder's Mill	b	40.031	-80.0549
+Kirker House	b	40.2787	-80.6053
+Krepps Covered Bridge	t	40.3407	-80.3312
+L. S. Good House	b	40.0663	-80.717
+Lang, Hess House	b	40.0639	-80.7148
+Langley High School	b	40.4543	-80.0549
+Latimer School	b	40.4563	-80.0009
+Lawrence County Courthouse	b	40.9985	-80.3392
+LeMoyne Crematory	b	40.1607	-80.2375
+Leatherman Covered Bridge	t	40.3407	-80.3312
+Lemington Elementary School	b	40.4711	-80.0144
+Levi Wilson Tavern	b	40.1501	-80.3287
+Lewis Hall Mansion	b	40.2752	-80.6073
+Lucy Tarr Mansion	b	40.2777	-80.6066
+Lyle Covered Bridge	t	40.4534	-80.366
+Maple-Dell	b	40.9133	-80.928
+Margaret Derrow House	b	40.1158	-80.4162
+Market Street Bridge	t	40.3574	-80.6065
+Market Street Section, Retaining Wall and Water Trough	t	40.3639	-80.6254
+Marland Heights Park and Margaret Manson Weir Memorial Pool	t	40.404	-80.5996
+Marshall House	b	40.4964	-80.6043
+Martin Farmstead	b	40.1842	-80.1684
+Martin's Mill Covered Bridge	t	40.0137	-80.1314
+Mary A. Patterson Memorial	b	40.6176	-80.5782
+Mauer, Dr. Joseph House	b	40.1691	-80.2475
+Mays, Blaney Covered Bridge	t	40.0882	-80.4874
+McClelland Homestead	b	40.9937	-80.4508
+McConnell's Mill Covered Bridge	t	40.9529	-80.1702
+McKees Rocks Bridge	t	40.4645	-80.0625
+Merrick Art Gallery	b	40.7331	-80.3106
+Merrill Lock No. 6	t	40.6687	-80.3514
+Miller's Tavern	b	40.2693	-80.6137
+Monongahela Incline	t	40.4319	-80.0052
+Montgomery House	b	40.1159	-80.4159
+Moses Little Tavern	b	40.1495	-80.1883
+Mount Saint Joseph	b	40.1163	-80.6573
+Mount de Chantal Visitation Academy	b	40.0695	-80.6937
+Nathan Hellings Apple Barn	b	40.577	-80.6628
+National Road Mile Markers Nos. 8, 9, 10, 11, 13, 14	o	40.0844	-80.576
+Nesbit-Walker Farm	b	40.2403	-80.3043
+New Castle Armory	b	40.9793	-80.3249
+New Castle Hospital	b	40.9888	-80.3459
+New Garden Monthly Meetinghouse	b	40.7969	-80.9261
+Nicholas Eckis House	b	40.8225	-80.6356
+Nicholas Way House	b	40.5476	-80.1883
+Nicholls House and Woolen Mill Site	b	40.2577	-80.6007
+Oakdale Public School	b	40.3987	-80.1793
+Odd Fellows Temple	b	40.6211	-80.5803
+Oglebay Mansion Museum	b	40.1021	-80.6687
+Ohio Valley Clay Company	b	40.3607	-80.6112
+Old Bethany Church	b	40.2065	-80.554
+Old Homestead	b	40.8746	-80.4712
+Passavant House	b	40.793	-80.1367
+Pendleton Heights	b	40.207	-80.5586
+Pennsylvania Railroad Freight Station	b	40.3711	-80.2519
+People's Bank	b	40.4014	-80.5841
+Perry High School	b	40.4888	-80.0186
+Philip Friend House	b	40.0707	-80.125
+Phipps, McElveen Building	b	40.4449	-80.0027
+Pine Bank Covered Bridge	t	40.289	-80.4907
+Pittsburgh & Lake Erie Railroad Station	b	40.4335	-80.0037
+Pittsburgh and Lake Erie Passenger Station, Aliquippa	b	40.6162	-80.2428
+Pittsburgh and Lake Erie Railroad Complex	b	40.436	-80.0086
+Plant's Covered Bridge	t	40.0211	-80.416
+Plantation Plenty	b	40.2512	-80.4582
+Potters National Bank	b	40.617	-80.5775
+Potters Savings and Loan	b	40.6191	-80.578
+Prospect Junior High and Elementary School	b	40.4279	-80.01
+Ralston Freeman Covered Bridge	t	40.4469	-80.507
+Reed Hall	b	40.5159	-80.1125
+Richard L. Cawood Residence	b	40.644	-80.5729
+Ringland Tavern	b	40.0844	-80.0681
+Riverside Iron Works Office Building	b	40.0644	-80.7235
+Robert C. Woods House	b	40.0711	-80.7245
+Robert Parkinson Farm	b	40.0131	-80.3333
+Robert W. Hazlett House	b	40.0622	-80.7245
+Roberts House	b	40.2609	-80.1872
+Rock Hill Presbyterian Church	b	40.0374	-80.7732
+Salem Methodist Episcopal Church	b	40.899	-80.8552
+Samuel Brownlee House	b	40.2067	-80.1279
+Sawhill Covered Bridge	t	40.1802	-80.4161
+Scott Brownlee Covered Bridge	t	40.044	-80.3977
+Seventh Street Bridge	t	40.4477	-80.003
+Shaw Hall, West Liberty State College	b	40.1656	-80.6017
+Shepherd Hall	b	40.0425	-80.6589
+Shotwell Hall, West Liberty State College	b	40.1632	-80.6027
+Sixth Street Bridge	t	40.4453	-80.0031
+Sprowl's Covered Bridge	t	40.0108	-80.4068
+Stephenson, Campbell House	b	40.3424	-80.1948
+Steubenville Pottery Company Buildings	b	40.401	-80.6234
+Steubenville YMCA Building	b	40.3622	-80.6139
+Stone Tavern at Roney's Point	b	40.0736	-80.5991
+Stringer Stone House	b	40.1874	-80.6881
+Teegarden, Centennial Covered Bridge	t	40.8218	-80.8269
+The Hanauer-Rosenberg Residence	b	40.4522	-80.0005
+Thomas Munce House	b	40.187	-80.1797
+Toronto World War I Momument	o	40.4656	-80.5997
+Travelers Hotel	b	40.6182	-80.5799
+Trinity Hall	b	40.1648	-80.2487
+Ulery Mill	b	40.0112	-80.0753
+United States Post Office, Sewickley Branch	b	40.5388	-80.1836
+United Steelworkers Local #1211 Union Hall	b	40.6513	-80.2483
+Virginia Apartments	b	40.0719	-80.7244
+Walker-Ewing Log House	b	40.4107	-80.1586
+Warwood Fire Station	b	40.0633	-80.717
+Washington Armory	b	40.1679	-80.2412
+Washington County Courthouse	b	40.1705	-80.2459
+Washington County Jail	b	40.1702	-80.2463
+Washington Trust Company Building	b	40.1708	-80.2454
+Waterford Park	b	40.5804	-80.661
+Wellsburg Wharf	t	40.2691	-80.6143
+Welsh, Emery House	b	40.0494	-80.001
+West End-North Side Bridge	t	40.448	-80.0262
+West Liberty Presbyterian Church	b	40.1687	-80.5931
+Wheeling Baltimore and Ohio Railroad Passenger Station	b	40.0633	-80.7213
+William B. Dunlap Mansion	b	40.7077	-80.2978
+William E. Wells House	b	40.6152	-80.6019
+William Miles Tiernan House	b	40.0791	-80.686
+William Penn Snyder House	b	40.4504	-80.016
+Wilpen Hall	b	40.5506	-80.1508
+Wilson's Mill Covered Bridge	t	40.2543	-80.3985
+Woodridge	b	40.069	-80.6866
+Wyit Sprowls Covered Bridge	t	40.0114	-80.4626
+YMCA	b	40.6178	-80.5789
+Zweig Building	b	40.0188	-80.742

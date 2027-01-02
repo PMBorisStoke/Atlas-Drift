@@ -1,0 +1,133 @@
+Upper Beaver Hydroelectric Power Plant Historic District	d	38.2679	-112.4764
+Alexander Boyter House	b	38.2818	-112.644
+Alma Crosby House	b	38.276	-112.6387
+Almira Lott Murdock House	b	38.2746	-112.6421
+Ancil Twitchell House	b	38.2719	-112.6369
+Andrew James Morris House	b	38.276	-112.6333
+Atkins and Smith House	b	38.2785	-112.6476
+Beaver City Library	b	38.2732	-112.6421
+Beaver County Courthouse	b	38.2769	-112.6411
+Beaver Opera House	b	38.2746	-112.6404
+Beaver Relief Society Meetinghouse	b	38.2746	-112.6404
+Caleb Baldwin House	b	38.2713	-112.6338
+Caroline Fotheringham House	b	38.2774	-112.6299
+Charles A. Dalten House	b	38.2705	-112.644
+Charles Dennis White House	b	38.2799	-112.6505
+Charles Willden House	b	38.2797	-112.6459
+Cove Fort	b	38.6016	-112.5809
+Daniel Tyler House	b	38.2786	-112.6405
+David L. Frazer House	b	38.277	-112.627
+David Muir House	b	38.2777	-112.647
+David Powell House	b	38.2758	-112.6493
+Dr. George Fennemore House	b	38.273	-112.6438
+Dr. Warren Shepherd House	b	38.2759	-112.6422
+Duckworth Grimshaw House	b	38.2747	-112.6491
+Edward Bird House	b	38.2733	-112.6369
+Edward Fernley House	b	38.2773	-112.637
+Edward Tolton House	b	38.2797	-112.6459
+Edward and Elizabeth Partridge House	b	38.9684	-112.3296
+Ellen Smith House	b	38.2785	-112.6476
+Elliot Willden House	b	38.2674	-112.642
+Elsinore Sugar Factory	b	38.6812	-112.124
+Elsinore White Rock Schoolhouse	b	38.6862	-112.1479
+Enoch E. Cowdell House	b	38.2817	-112.6491
+Ephraim Orvel Puffer House	b	38.2719	-112.6369
+Erickson House	b	38.2772	-112.6459
+Feargus O'Connor Willden House	b	38.2719	-112.6386
+Fillmore American Legion Hall	b	38.9691	-112.325
+Fillmore Armory	b	38.9684	-112.3248
+Fillmore City Cemetery	s	38.9537	-112.3123
+Fort Cameron	b	38.279	-112.6013
+Frances A. Olcott House	b	38.2747	-112.6313
+George Albert Bradshaw House	b	38.2772	-112.6459
+George Hotel	b	38.8016	-112.4377
+Harriet S. Shepherd House	b	38.2766	-112.6376
+Henry C. Gale House	b	38.2816	-112.6406
+Henry C. Gale House	b	38.28	-112.6405
+Henry M. Tanner House	b	38.2787	-112.6351
+Horace A. Skinner House	b	38.2719	-112.6421
+House at 110 S. 3rd West	b	38.2722	-112.6478
+House at 325 S. Main St.	b	38.2676	-112.6408
+J. F. Tolton Grocery	b	38.2746	-112.6421
+Jake Tanner House	b	38.2655	-112.6453
+James Atkin House	b	38.2786	-112.6459
+James Boyter House	b	38.2773	-112.6422
+James Boyter Shop	b	38.2773	-112.6422
+James E. Robinson House	b	38.2796	-112.6339
+James Fennemore House	b	38.276	-112.6387
+James Heber Dean House	b	38.2817	-112.6477
+Jenner-Griffiths House	b	38.2159	-112.9181
+Jens Larson Jenson Lime Kiln	t	38.7924	-112.0906
+Jessie Orwin House	b	38.2824	-112.6477
+John Ashworth House	b	38.2718	-112.6441
+John Black House	b	38.2685	-112.6445
+John Grimshaw House	b	38.2824	-112.6492
+John Ruphard Lee House	b	38.2759	-112.6441
+John Willden House	b	38.2797	-112.6459
+John Yardley House	b	38.2705	-112.644
+John and Ella Morrill House	b	38.2381	-112.2205
+Joseph Bohn House	b	38.2685	-112.6445
+Joseph Huntington House	b	38.2705	-112.644
+Joseph Tattersall House	b	38.2758	-112.6493
+Joseph William Parker Farm	b	38.6549	-112.1948
+Julia Farnsworth House	b	38.2745	-112.6441
+Julia P. M. Farnsworth Barn	b	38.2745	-112.6441
+Kanosh Tithing Office	b	38.8022	-112.437
+Lester Limb House	b	38.2796	-112.6491
+Louis W. Harris Flour Mill	b	38.2771	-112.6233
+Louis W. Harris House	b	38.2774	-112.635
+Low Hotel	b	38.2746	-112.6421
+Maggie Gillies White House	b	38.2772	-112.6156
+Mansfield, Murdock and Co. Store	b	38.2746	-112.6421
+Mary I. Thompson House	b	38.2747	-112.6333
+Mathew McEvan House	b	38.2772	-112.6442
+Meadow Tithing Granary	b	38.8866	-112.4126
+Meeting Hall	b	38.276	-112.637
+Minersville City Hall	b	38.2157	-112.9249
+Mitchell M. Stephens House	b	38.28	-112.6388
+Monroe City Hall	b	38.6328	-112.1217
+Monroe Presbyterian Church	b	38.6337	-112.122
+Murdock, John Riggs and Wolfenden, Mary Ellen, House	b	38.2759	-112.6422
+Odd Fellows Hall	b	38.2746	-112.6421
+Peter and Jessie Huntsman House	b	38.9688	-112.328
+Piute County Courthouse	b	38.2373	-112.2205
+Reinhard Maeser House	b	38.2773	-112.637
+Richfield Carnegie Library	b	38.7683	-112.0833
+Robert Stoney House	b	38.2758	-112.6493
+Robert W. Stoney House	b	38.2785	-112.6476
+Rollins, Eyre House	b	38.213	-112.9287
+Samuel Jackson House	b	38.2706	-112.6369
+Samuel White House	b	38.2786	-112.6405
+Sarah Eliza Harris House	b	38.2774	-112.635
+School House	b	38.2786	-112.6459
+Seth W. Smith House	b	38.2759	-112.6299
+Sevier Ward Church	b	38.5953	-112.2501
+Sidney Tanner House	b	38.2773	-112.6388
+Silas Cox House	b	38.272	-112.6349
+Soren Simonsen House	b	38.6349	-112.1227
+Structure at 490 E. 200 North	t	38.276	-112.6333
+Sylvester H. Reeves House	b	38.2745	-112.6441
+Thomas Clark and Millie Callister House	b	38.9657	-112.3205
+Thomas Frazer House	b	38.2815	-112.6471
+Thomas Jones House	b	38.2824	-112.6492
+US Post Office, Beaver Main	b	38.2739	-112.6417
+US Post Office, Richfield Main	b	38.7692	-112.0851
+Utah Territorial Capitol	b	38.9677	-112.3252
+W. O. Thompson House	b	38.2796	-112.6491
+Walter S. Tolton House	b	38.2797	-112.644
+William Barton House	b	38.2773	-112.637
+William Burt House	b	38.2747	-112.6313
+William Fernley House	b	38.2771	-112.6219
+William Fotheringham House	b	38.2759	-112.6441
+William Greenwood House	b	38.2718	-112.6441
+William H. White House	b	38.2816	-112.6389
+William Morgan House	b	38.2824	-112.644
+William P. Smith House	b	38.2746	-112.6387
+William Robinson House	b	38.277	-112.6119
+William Robinson House	b	38.2745	-112.6475
+William Thompson House	b	38.2733	-112.6387
+William and Eliza Hawkins House	b	38.2773	-112.6405
+William, Jr. Moyes House	b	38.2786	-112.6442
+William, Jr. Thompson House	b	38.28	-112.6422
+Wilson G. Nowers House	b	38.276	-112.6387
+Young Block	b	38.7677	-112.0845

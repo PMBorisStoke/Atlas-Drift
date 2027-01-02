@@ -1,0 +1,35 @@
+Glassier Farmstead	d	39.3799	-107.0908
+Holland, Thompson Property	d	39.3952	-107.2128
+Redstone Coke Oven Historic District	d	39.1818	-107.2413
+Redstone Historic District	d	39.1745	-107.2387
+Canyon (Canon) Creek School, District No. 32	b	39.5819	-107.449
+Cardiff Coke Ovens	t	39.5046	-107.311
+Cayton Guard Station	b	39.3056	-107.5649
+Citizens National Bank Building	b	39.5465	-107.3249
+Crystal Mill	b	39.0588	-107.1045
+Earnest Ranch	b	39.4405	-107.3123
+Edward T. Taylor House	b	39.5452	-107.3218
+Glenwood Springs Hydroelectric Plant	b	39.5504	-107.3212
+Havemeyer-Willcox Canal Pumphouse and Forebay	s	39.5003	-107.9191
+Haxby House	b	39.0727	-107.1885
+Hotel Colorado	b	39.5735	-107.325
+John Herbert Nunns House	b	39.5509	-107.6566
+Marble City State Bank Building	b	39.072	-107.1887
+Marble High School	b	39.0716	-107.1927
+Marble Jailhouse	b	39.0712	-107.185
+Marble Mill Site	s	39.0693	-107.1932
+Marble Town Hall	b	39.0719	-107.1925
+Missouri Heights School	b	39.4323	-107.1379
+Osgood Castle	b	39.1692	-107.2416
+Osgood Gamekeeper's Lodge	b	39.17	-107.2453
+Osgood-Kuhnhausen House	b	39.1869	-107.2347
+Redstone Inn	b	39.1803	-107.2397
+Rifle Bridge	t	39.5282	-107.7815
+Satank Bridge	t	39.4171	-107.2307
+South Canon Bridge	t	39.5616	-107.407
+St. Paul's Church	b	39.0711	-107.1897
+Starr Manor	b	39.5452	-107.3209
+Sumers Lodge	b	39.5134	-107.3152
+US Post Office, Rifle Main	b	39.5326	-107.7844
+Western Hotel	b	39.5473	-107.3233
+William D. Parry House	b	39.072	-107.1892

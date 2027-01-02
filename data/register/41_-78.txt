@@ -1,0 +1,35 @@
+Colton Point State Park	d	41.7049	-77.4651
+Jersey Shore Historic District	d	41.2023	-77.2555
+Millionaire's Row Historic District	d	41.2392	-77.0158
+Ravensburg State Park	d	41.1062	-77.2427
+Rossie Velvet Mill Historic District	d	41.364	-77.9615
+Water Street District	d	41.139	-77.4507
+Wellsboro Historic District	d	41.7499	-77.3028
+Blackwell Methodist Episcopal Church	b	41.5594	-77.38
+Bridge in Brown Township	t	41.4954	-77.4972
+Bridge in Porter Township	t	41.1809	-77.2783
+Buttonwood Covered Bridge	t	41.5098	-77.1302
+Cherry Springs Picnic Pavilion	t	41.6615	-77.8227
+Christian Bechdel II House	b	41.0587	-77.6042
+Cogan House Covered Bridge	t	41.3982	-77.2007
+English Center Suspension Bridge	t	41.4348	-77.2888
+Farrandsville Iron Furnace	t	41.1749	-77.5141
+Hart Building	b	41.2408	-77.0019
+Heisey House	b	41.1376	-77.4397
+Isaac A. Packer Farm	b	41.1662	-77.4698
+James Ford House	b	41.9963	-77.1286
+Jesse Robinson House	b	41.7452	-77.3042
+Judge John Ryon House	b	41.9948	-77.126
+Logan Mills Covered Bridge	t	41.0058	-77.3862
+Logan Mills Gristmill	b	41.0065	-77.3833
+Lycoming Rubber Company	b	41.242	-77.0332
+Mansfield Armory	b	41.8065	-77.0791
+Nathan Harvey House	b	41.1101	-77.4847
+Original Little League Field	t	41.2404	-77.0443
+Parkhurst Memorial Presbyterian Church	b	41.989	-77.3163
+Peter Herdic House	b	41.2398	-77.009
+Rich-McCormick Woolen Factory	b	41.1715	-77.3709
+Robinson House	b	41.7468	-77.3035
+U.S. Post Office	b	41.24	-77.0061
+Wellsboro Armory	b	41.7476	-77.3028
+Williamsport City Hall	b	41.2426	-77.0039

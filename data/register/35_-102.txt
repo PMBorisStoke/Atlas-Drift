@@ -1,0 +1,44 @@
+Alibates Flint Quarries National Monument	d	35.5751	-101.6839
+Atchison, Topeka and Santa Fe Railway Company Depot and Locomotive No. 5000	d	35.2088	-101.8273
+Green Acres Apartments	d	35.2011	-101.8719
+Llano Cemetery Historic District	d	35.1812	-101.8303
+Masonic Widows and Orphans Home Historic District	d	35.1871	-101.8531
+Plemons, Mrs. M. D. Oliver-Eakle Additions Historic District	d	35.1935	-101.8446
+Triangle Motel	d	35.2241	-101.7483
+US Route 66, Sixth Street Historic District	d	35.2115	-101.8756
+Wolflin Historic District	d	35.1871	-101.8531
+Alice Ghormley Curtis House	b	35.1968	-101.8489
+Amarillo Building	b	35.2105	-101.8361
+Amarillo College Administration Building and Gymnasium	b	35.1887	-101.8482
+Amarillo Globe Dream House	b	35.1805	-101.8437
+Amarillo US Post Office and Courthouse	b	35.2087	-101.8347
+American National Bank of Amarillo and SPS Tower	b	35.2074	-101.8389
+Bivins House	b	35.2032	-101.8385
+Carson County Square House Museum	b	35.3455	-101.381
+Central Presbyterian Church	b	35.2029	-101.841
+Charles and Mary Ann (Molly) Goodnight Ranch House	b	35.0313	-101.184
+First Baptist Church	b	35.2011	-101.8399
+Fisk Medical Arts Building	b	35.2075	-101.8383
+Henry B. and Ellen M. Sanborn House	b	35.1999	-101.8409
+Herring Hotel	b	35.2105	-101.833
+Hutchinson County Courthouse	b	35.8293	-101.4429
+Jons, Gilvin House	b	35.1975	-101.834
+Kouns, Jackson House	b	35.202	-101.8409
+Landergin-Harrington House	b	35.197	-101.8394
+Levine's Department Store	b	35.2054	-101.8379
+Louis H. Smith Inc. Firestone Store	b	35.2035	-101.8396
+McBride Ranch House	b	35.5414	-101.7293
+McMillen Apartments	b	35.2011	-101.8368
+Miles and Myda Bivins House	b	35.197	-101.8636
+Northwest Texas Hospital School of Nursing	b	35.209	-101.9279
+Oliver-Eakle-Barfield Building	b	35.2075	-101.8375
+Panhandle Inn	b	35.3437	-101.3799
+Polk Street Methodist Church	b	35.199	-101.8384
+Potter County Courthouse and Library	b	35.2081	-101.8354
+Ranchotel	b	35.2112	-101.8652
+Route 66, TX 207 to I-40	t	35.2226	-101.5009
+Santa Fe Building	b	35.2044	-101.8379
+Shelton-Houghton House	b	35.1952	-101.84
+St. Anthony’s Hospital	b	35.2212	-101.8362
+Topeka and Santa Fe Railway Depot Atchison Panhandle	b	35.3411	-101.3778
+Vineyard Manor	b	35.2012	-101.8381

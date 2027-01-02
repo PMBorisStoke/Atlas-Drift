@@ -1,0 +1,69 @@
+Bois d'Arc Cooperative Dairy Farm Historic District	d	38.8611	-93.1547
+Camp Shawnee Historic District	d	38.7501	-93.62
+Central Cole Camp Historic District	d	38.4604	-93.2371
+Chilhowee Historic District	d	38.5883	-93.8562
+Clinton Square Historic District	d	38.3706	-93.7766
+Grover Street Victorian Historic District	d	38.7615	-93.7363
+Hillview Cooperative Dairy Farm Historic District	d	38.8282	-93.3583
+Holden and Pine Streets Commercial Historic District	d	38.7645	-93.7407
+John A. Adams Farmstead Historic District	d	38.6968	-93.6668
+Missouri State Fairgrounds Historic District	d	38.6947	-93.2589
+Osage Farms Unit No. 1 Historic District	d	38.859	-93.2286
+Osage Farms Unit No. 25 Historic District	d	38.8915	-93.2576
+Osage Farms Unit No. 26 Historic District	d	38.8559	-93.2457
+Osage Farms Unit No. 30 Historic District	d	38.8497	-93.2583
+Osage Farms Unit No. 31	d	38.8497	-93.26
+Osage Farms Unit No. 43 Historic District	d	38.8578	-93.1825
+Osage Farms Units No. 5 and No. 6 Historic District	d	38.9098	-93.2787
+Osage Farms Units No. 8 and No. 9 Historic District	d	38.8632	-93.3594
+Sedalia Commercial Historic District	d	38.7097	-93.229
+Sedalia Commercial Historic District	d	38.7081	-93.2277
+Sweet Springs Historic District	d	38.9653	-93.4184
+Anheuser, Busch Brewing Association Building	b	38.3708	-93.7783
+Augustus Sander House	b	38.4559	-93.2064
+Building at 217 West Main Street	b	38.7108	-93.2409
+C. C. Williams House	b	38.371	-93.7798
+C. M. and Vina Clark House	b	38.2614	-93.9862
+C.C. Hubbard High School	b	38.7163	-93.2275
+First Christian Church	b	38.9628	-93.4194
+G and G Veterinary Hospital	b	38.7138	-93.2348
+Garden of Eden Station	b	38.7913	-93.7421
+Gen. David Thomson House	b	38.781	-93.2724
+Grant School	b	38.555	-93.3325
+Gustave C. Haysler House	b	38.3679	-93.7744
+Harper School	b	38.063	-93.518
+Harris House	b	38.7061	-93.2353
+Henry Jones Farmstead	b	38.8326	-93.1597
+Herbert A. and Bettie E. Cress House	b	38.766	-93.7447
+Homer G. Phillips Hospital	b	38.6913	-93.2247
+Hotel Bothwell	b	38.7081	-93.2276
+Howard School	b	38.7643	-93.7258
+John T. and Lillian Heard House	b	38.7062	-93.2297
+Johnson County Courthouse	b	38.7651	-93.7409
+Johnson County Courthouse	b	38.7656	-93.7516
+Jones Brothers Mule Barn	b	38.7633	-93.7375
+Joseph M. Miller Mausoleum	b	38.7302	-93.9931
+Judge Jerubial Gideon Dorman House	b	38.3707	-93.7798
+Lewis and Sophie Griebel House	b	38.766	-93.7452
+Magnolia Mills	b	38.7632	-93.7432
+Marquette Hotel	b	38.6661	-93.3067
+Masonic Temple	b	38.7652	-93.74
+McVey School	b	38.6996	-93.1901
+Missouri, Kansas and Texas Railroad Depot	b	38.7079	-93.2208
+Missouri/Sedalia Trust Company	b	38.7079	-93.2284
+Montserrat Recreation Demonstration Area Bridge	t	38.7536	-93.5769
+Montserrat Recreation Demonstration Area Dam and Spillway	t	38.7492	-93.5701
+Montserrat Recreation Demonstration Area Entrance Portal	t	38.7745	-93.5675
+Montserrat Recreational Demonstration Area Rock Bath House	b	38.7495	-93.572
+Montserrat Recreational Demonstration Area Warehouse #2 and Workshop	b	38.7531	-93.5789
+Odessa Ice Cream Company Building	b	38.9932	-93.9544
+Osage Farms Type 315:13 Government Farmhouse	b	38.8888	-93.127
+Osage Farms Unit No. 41	b	38.8715	-93.3456
+Osceola Public School Building	b	38.0447	-93.7011
+Quincy Public Hall	b	38.0087	-93.4717
+Sedalia Public Library	b	38.7083	-93.2309
+Thomas and Mildred Yount House	b	38.709	-93.2485
+Upper Bridge	t	38.2443	-93.3881
+Warren Steet Methodist Episcopal Church	b	38.7619	-93.7449
+William F. and Julia Crome House	b	38.3674	-93.7744
+William H. Gentry House	b	38.7438	-93.2589

@@ -1,0 +1,309 @@
+Lightship WLV 539	T	38.7779	-75.1412
+Academy Grove Historic District	d	38.0996	-75.8085
+Berlin Commercial District	d	38.3248	-75.2188
+Bethel Historic District	d	38.5773	-75.6316
+Bridgeville Historic District	d	38.7435	-75.6003
+Carey's Camp Meeting Ground	d	38.5586	-75.3674
+Cullen Homestead Historic District	d	38.0076	-75.8177
+Deal Island Historic District	d	38.1615	-75.9457
+Denton Historic District	d	38.8862	-75.8286
+Downtown Harrington Historic District	d	38.924	-75.5791
+East New Market Historic District	d	38.5986	-75.9246
+Federalsburg West Historic District	d	38.6989	-75.7772
+Fort Miles Historic District	d	38.7834	-75.1963
+Laurel Historic District	d	38.5575	-75.5702
+Leonard House	d	38.9788	-75.8037
+Lewes Historic District	d	38.7756	-75.1425
+Lewes Historic District	d	38.7713	-75.1401
+Manokin Historic District	d	38.1584	-75.7912
+Milton Historic District	d	38.7783	-75.3087
+National Harbor of Refuge and Delaware Breakwater Harbor Historic District	d	38.8026	-75.1099
+North Milford Historic District	d	38.9154	-75.4302
+Pocomoke City Historic District	d	38.0757	-75.5671
+Princess Anne Historic District	d	38.2056	-75.6939
+Richards Historic District	d	38.7892	-75.6412
+Seaford Station Complex	d	38.6384	-75.6144
+South Milford Historic District	d	38.911	-75.4288
+Union Wesley Methodist Episcopal Church Complex	d	38.5449	-75.1454
+Upper Fairmount Historic District	d	38.1075	-75.8004
+Whitehaven Historic District	d	38.2693	-75.7906
+Wilkerson, J. H., & Son Brickworks	d	38.9191	-75.4135
+Abbott's Mill	b	38.8862	-75.4763
+Abbott's Mill	b	38.8873	-75.4762
+Adams Farm	b	38.1979	-75.6876
+Adams Home Farm	b	38.7764	-75.6047
+All Hallows Episcopal Church	b	38.1755	-75.3949
+All Saints Church at Monie	b	38.1943	-75.7647
+All Saints' Episcopal Church	b	38.7188	-75.0781
+Ames Hitchens Chicken Farm	b	38.607	-75.2178
+Arlington	b	38.1285	-75.7342
+Asbury Methodist Episcopal Church	b	38.2905	-75.6903
+Bank House	b	38.9154	-75.4283
+Beauchamp House	b	38.0912	-75.7061
+Beaudley	b	38.3038	-75.8692
+Beckford	b	38.2008	-75.6985
+Bennett's Adventure	b	38.2844	-75.7345
+Bethel Methodist Protestant Church	b	38.8638	-75.6365
+Beverly	b	38.1596	-75.6912
+Beverly	b	38.0087	-75.617
+Blackwater Presbyterian Church	b	38.5457	-75.1617
+Bounds Lott	b	38.309	-75.7486
+Brandywine Shoal Light Station	t	38.9862	-75.1127
+Brentwood Farm	b	38.2665	-75.6896
+Brick Hotel	b	38.6898	-75.3866
+Bridgeville Public Library	b	38.7435	-75.6024
+Building at 200, 202A High Street	b	38.6407	-75.6127
+Building at 218 High Street	b	38.6411	-75.6119
+Building at High and Cannon Streets	b	38.641	-75.6113
+Burley Manor	b	38.3195	-75.2192
+Burton Cannon House	b	38.1517	-75.5936
+Burton Hardware Store	b	38.6415	-75.6105
+Burton-Blackstone-Carey Store	b	38.5921	-75.2915
+CLARENCE CROCKETT	t	38.1282	-75.9481
+Caldicott	b	38.054	-75.6501
+Caleb's Discovery	b	38.3334	-75.2081
+Cannon's Ferry	s	38.6001	-75.6566
+Capt. Ebe Chandler House	b	38.5171	-75.2334
+Captain Robert S. Craig Cottage	b	38.3393	-75.0845
+Carlisle House	b	38.9125	-75.4252
+Catalpa Farm	b	38.1861	-75.679
+Cedar Hill	b	38.1321	-75.7114
+Chambers Park Log Cabin	b	38.6929	-75.7644
+Chanceford	b	38.1729	-75.3962
+Chipman Potato House	b	38.5604	-75.5369
+Chipman's Mill	b	38.5618	-75.5397
+Christ Church	b	38.9156	-75.4315
+Col. David Hall House	b	38.7739	-75.1386
+Coleman House	b	38.7702	-75.1414
+Collins Potato House	b	38.5266	-75.6047
+Cool Spring Presbyterian Church	b	38.7372	-75.2389
+Costen House	b	38.0747	-75.5675
+Coventry Parish Ruins	s	38.0385	-75.6662
+Crisfield Armory	b	38.0082	-75.8423
+Crockett House	b	38.0692	-75.5591
+Daffin House	b	38.8758	-75.9281
+David Robbins Homestead	s	38.7963	-75.2893
+Delaware Breakwater and Lewes Harbor	t	38.8218	-75.1088
+Delmar School	b	38.4519	-75.5605
+Denton Armory	b	38.8839	-75.8309
+Dickerson Potato House	b	38.5501	-75.6741
+Dinker-Irvin Cottage	b	38.5379	-75.0602
+Dodd Homestead	b	38.717	-75.1107
+Dr. Dawson House	b	38.9121	-75.4258
+Dr. John W. Messick House and Office	b	38.6996	-75.3836
+Dr. William B. Pritchard House	b	38.2641	-75.7089
+Draper House	b	38.9102	-75.4328
+Draper-Adkins House	b	38.7768	-75.311
+E. L. Hitch Potato House	b	38.6032	-75.563
+Edgar and Rachel Ross House	b	38.6436	-75.6097
+Egglinton Hall	b	38.9096	-75.4204
+Ellendale State Forest Picnic Facility	b	38.7757	-75.4371
+Eratt House	b	38.756	-75.7108
+Evans-West House	b	38.5469	-75.0883
+Exeter	b	38.7029	-75.7765
+F. C. LEWIS, JR	t	38.1282	-75.9481
+F. Leonard Wailes Law Office	b	38.3655	-75.5997
+FANNIE L. DAUGHERTY	t	38.1282	-75.9481
+Fassitt House	b	38.2859	-75.146
+Fenwick Island Lighthouse Station	b	38.4515	-75.0549
+First Broiler House	b	38.6359	-75.4541
+First National Bank of Seaford	b	38.642	-75.612
+Fisher Homestead	b	38.7892	-75.206
+Fisher's Paradise	b	38.7838	-75.1569
+Friendship Hall	b	38.5948	-75.9241
+Gardiner Wright Mansion	b	38.6857	-75.3833
+Genesar	b	38.2375	-75.1889
+George Maddox Farm	b	38.1003	-75.7501
+George Washington Purnell House	b	38.1779	-75.3922
+Georgetown Coal Gasification Plant	b	38.6947	-75.3881
+Gillis-Grier House	b	38.3707	-75.598
+Glebe House	b	38.1812	-75.6923
+Glen Oak Hotel	b	38.6355	-75.8647
+Godwin School	b	38.6007	-75.3465
+Golden Mine	b	38.9054	-75.4853
+Gov. James Ponder House	b	38.774	-75.3133
+Gov. John Walter Smith House	b	38.1732	-75.3943
+Gov. William H. Ross House	b	38.6557	-75.6183
+Gov. William T. Watson Mansion	b	38.9201	-75.4293
+Grace Episcopal Church	b	38.2436	-75.7689
+Grier House	b	38.909	-75.4348
+Griffith's Chapel	b	38.8959	-75.5081
+HOWARD (Skipjack)	t	38.1282	-75.9481
+Handsell	b	38.511	-75.8118
+Harmon School	b	38.6141	-75.2022
+Harmony Church	b	38.606	-75.2186
+Harrington	b	38.2621	-75.7591
+Hayward's Lott	b	38.0936	-75.5886
+Hazzard House	b	38.7821	-75.3124
+Hearn Potato House	b	38.5857	-75.4594
+Hearn and Rawlins Mill	b	38.679	-75.5938
+Hebron Methodist Protestant Church and Cemetery	b	38.698	-75.4285
+Henry's Grove	b	38.2703	-75.1513
+Highball Signal	o	38.4565	-75.5785
+Honeysuckle Lodge	b	38.3352	-75.6143
+Hopkins' Covered Bridge Farm	b	38.7196	-75.2201
+IDA MAY	t	38.1696	-75.9467
+Indian Mission Church	b	38.6737	-75.2344
+Indian Mission School	b	38.606	-75.2116
+Indian River Life Saving Service Station	b	38.6337	-75.0671
+Isaac Harmon Farmhouse	b	38.5989	-75.1983
+Isaacs & Sons Cold Storage Building	b	38.6933	-75.3869
+J. W. Cox Dry Goods Store	b	38.6409	-75.612
+Jacob and Hannah Leverton House	b	38.7049	-75.8847
+James Martin House	b	38.1709	-75.3943
+James McColley House	b	38.9129	-75.4348
+Jeptha Hayman House	b	38.0689	-75.7069
+Jesse Robinson House	b	38.642	-75.6083
+John T. Williams Hall	b	38.2104	-75.685
+Johnson School	b	38.6038	-75.2302
+Joseph T. Adams House	b	38.6915	-75.3838
+Judge's House and Law Office	b	38.6893	-75.3877
+Kingston Hall	b	38.087	-75.718
+Lankford House	b	38.0515	-75.7056
+Lawrence	b	38.6621	-75.6008
+Lewes Presbyterian Church	b	38.7723	-75.1394
+Liberty Hall	b	38.0934	-75.7295
+Linchester Mill	b	38.6995	-75.8981
+Littleton T. Clarke House	b	38.0713	-75.569
+Long Hill	b	38.3267	-75.8346
+Maddux House	b	38.1332	-75.7952
+Makemie Memorial Presbyterian Church	b	38.1777	-75.3935
+Manokin Presbyterian Church	b	38.2075	-75.695
+Mansion House	b	38.1484	-75.2871
+Maple Leaf Farm Potato House	b	38.4373	-75.6895
+Mar-Va Theater	b	38.076	-75.5689
+Marble Head	b	38.9893	-75.8047
+Maston House	b	38.689	-75.6491
+Maull House	b	38.7814	-75.1536
+McColley's Chapel	b	38.7448	-75.4322
+Melson House	b	38.724	-75.6816
+Memory Lane	b	38.8309	-75.8479
+Merry Sherwood	b	38.306	-75.2227
+Milford New Century Club	b	38.9124	-75.4311
+Milford Railroad Station	b	38.9106	-75.432
+Milford Shipyard Area Historic District	b	38.9132	-75.4231
+Mill House	b	38.9131	-75.4342
+Mispillion Lighthouse and Beacon Tower	b	38.9473	-75.3151
+Moore Potato House	b	38.5209	-75.4999
+Mordington	b	38.9687	-75.4938
+Mt. Zion Memorial Church	b	38.2604	-75.7436
+Nanticoke Lodge No. 172, A.F. and A.M.	b	38.6949	-75.774
+Nassawango Iron Furnace Site	s	38.2052	-75.4676
+Neck Meetinghouse and Yard	b	38.8907	-75.841
+Norwood House	b	38.7464	-75.1796
+Nun's Green	b	38.1305	-75.3822
+Oak Lawn	b	38.9811	-75.8796
+Old Bridgeville Fire House	b	38.7416	-75.6026
+Old Christ Church	b	38.5612	-75.5374
+Old Fire House	b	38.9146	-75.4303
+Old Friendship United Methodist Church	b	38.2236	-75.5866
+Old Sussex County Courthouse	b	38.6893	-75.386
+Pagan Creek Dike	t	38.7712	-75.1643
+Panther's Den	b	38.2041	-75.7904
+Parson Thorne Mansion	b	38.9138	-75.4349
+Pemberton Hall	b	38.3479	-75.6437
+Pepper, Carlton, David, Farm	b	38.6632	-75.3921
+Perry-Cooper House	b	38.3697	-75.5971
+Perry-Shockley House	b	38.5876	-75.2943
+Peter Lofland House	b	38.9175	-75.4284
+Peter Marsh House	b	38.7251	-75.0859
+Peter S. Faucett House	b	38.6902	-75.3879
+Phillips Potato House	b	38.5557	-75.616
+Pocomoke River Bridge	t	38.076	-75.5737
+Pomfret Plantation	b	38.0425	-75.8017
+Poplar Hill Mansion	b	38.3715	-75.5949
+Portsville Lighthouse	b	38.495	-75.6839
+Potter Hall	b	38.8313	-75.8524
+Prince George's Chapel	b	38.5485	-75.2391
+Prospect A.M.E. Church	b	38.6909	-75.3803
+Puncheon Mill House	b	38.0765	-75.607
+Queponco Railway Station	b	38.2515	-75.2924
+Quindocqua United Methodist Church	b	38.0172	-75.749
+Ralph Potato House	b	38.5376	-75.6383
+Redden Forest Lodge, Forester's House, and Stable	b	38.7422	-75.412
+Rehobeth Presbyterian Church	b	38.0392	-75.6643
+Rehoboth	b	38.5876	-75.7963
+Ricards House-Linden Hall	b	38.7709	-75.5927
+Richard Allen School	b	38.69	-75.3758
+Richards Mansion	b	38.6907	-75.3866
+Rider Potato House	b	38.5604	-75.5369
+Robert Davis Farmhouse	b	38.6086	-75.2031
+Rock Clift	b	38.8034	-75.9433
+Rock Creek Methodist Episcopal Church	b	38.1765	-75.9363
+Ross Point School	b	38.5565	-75.4539
+SEA GULL	t	38.1282	-75.9481
+SUSAN MAY	t	38.1282	-75.9481
+Salisbury Plantation	b	38.0896	-75.7365
+Samuel Gunn House	b	38.1757	-75.3958
+San Domingo School	b	38.511	-75.7224
+Schoolhouse, Denton	b	38.8854	-75.8335
+Schoolridge Farm	b	38.0984	-75.8046
+Scott's Store	b	38.7804	-75.6675
+Sen. William P. Jackson House	b	38.3604	-75.605
+Short Homestead	b	38.6818	-75.5008
+Simpson's Grove	b	38.2785	-75.2477
+Snow Hill Drawbridge	t	38.1793	-75.3946
+Spring Banke	b	38.5527	-75.1396
+Spring Garden	b	38.5645	-75.5669
+Spring Hill Church	b	38.4296	-75.6732
+St. Bartholomew's Episcopal Church	b	38.2919	-75.7913
+St. George's Chapel	b	38.6857	-75.2188
+St. Giles	b	38.4147	-75.6984
+St. John's Methodist Church	b	38.6819	-75.3073
+St. John's Methodist Episcopal Church and Joshua Thomas Chapel	b	38.1554	-75.9469
+St. Luke's Protestant Episcopal Church	b	38.6437	-75.6088
+St. Mark's Episcopal Church	b	38.0725	-75.7094
+St. Martins Church	b	38.3928	-75.2047
+St. Paul A.M.E. Church	b	38.922	-75.583
+St. Paul's Episcopal Church	b	38.6907	-75.3824
+St. Paul's Episcopal Church	b	38.9157	-75.9419
+St. Paul's Methodist Episcopal Church	b	38.1232	-75.7069
+St. Paul's Protestant Episcopal Church	b	38.0157	-75.7702
+St. Paul's by-the-sea Protestant Episcopal Church	b	38.3347	-75.0844
+St. Peter's Methodist Episcopal Church	b	38.0171	-75.8199
+St. Stephen's P.E. Church	b	38.9252	-75.5783
+Stanley Potato House	b	38.5179	-75.5427
+Stella Pepper Gyles House	b	38.6621	-75.406
+Sudler House	b	38.7473	-75.5991
+Sudler's Conclusion	b	38.1218	-75.7767
+Sussex County Courthouse and the Circle	b	38.6923	-75.3844
+Sussex National Bank of Seaford	b	38.6407	-75.6132
+THOMAS W. CLYDE	t	38.1282	-75.9481
+Teackle Mansion	b	38.2034	-75.7019
+Teddy's Tavern	b	38.8148	-75.4381
+Tharp House	b	38.8715	-75.576
+Thomas B. Coursey House	b	38.991	-75.5113
+Thomas Maull House	s	38.7816	-75.1533
+Thomas Sipple House	b	38.693	-75.3891
+Todd's Chapel	b	38.8354	-75.6731
+Trinity Methodist Episcopal Church	b	38.7537	-75.6776
+Troth's Fortune	b	38.7647	-75.9954
+Tudor Hall	b	38.098	-75.7748
+Tunnell, West House	b	38.55	-75.0888
+Union Station, WI-150	b	38.3713	-75.5928
+United States Post Office	b	38.3639	-75.6002
+Vincelette Futuro House	b	38.9202	-75.5145
+Vogl House	b	38.9647	-75.6284
+Waddy House	b	38.1936	-75.6479
+Walnut Farm	b	38.9277	-75.4355
+Warren's Mill	b	38.5934	-75.3035
+Waterloo	b	38.2267	-75.7521
+Waters' River	b	38.0992	-75.7643
+West Denton Warehouse, Wharf	b	38.8884	-75.8393
+West Potato House	b	38.4801	-75.5713
+West Woods Methodist Episcopal Church	b	38.5081	-75.3695
+Western Fields	b	38.4354	-75.6897
+White Hall	b	38.2668	-75.7225
+Whitehaven Hotel	b	38.2689	-75.7885
+Wicomico River Bridge	t	38.3653	-75.6042
+William Russell House	b	38.7795	-75.1504
+William S. Smith House	b	38.1728	-75.8152
+William T. Tull House	b	38.1257	-75.7059
+Williams Grove	b	38.2613	-75.1539
+Williams' Conquest	b	38.0734	-75.7612
+Williston Mill Historic District	b	38.8294	-75.847
+Willow Grove	b	38.9264	-75.7739
+Woman's Christian Temperance Union Fountain	o	38.7165	-75.6966
+Wright Potato House	b	38.5326	-75.6094
+Yellow Brick House	b	38.302	-75.84
+Young, Sartorius House	b	38.0737	-75.5656

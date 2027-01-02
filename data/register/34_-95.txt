@@ -1,0 +1,60 @@
+DeQueen Commercial Historic District	d	34.0389	-94.3412
+Janssen Park	d	34.5836	-94.24
+Mena Commercial Historic District	d	34.586	-94.2369
+Old U.S. 71 Ouachita River Bridges	d	34.644	-94.1989
+Peter Conser House	d	34.8409	-94.6925
+Shady Lake Recreation Area Historic District	d	34.3629	-94.0276
+Waldron Commercial Historic District	d	34.9014	-94.0919
+Waldron School Historic District	d	34.8973	-94.0957
+Bard Springs Bathhouse	b	34.3908	-94.0107
+Bard Springs Dam No. 1	t	34.3909	-94.0117
+Bard Springs Dam No. 2	t	34.3908	-94.0101
+Bard Springs Picnic Shelter	b	34.3909	-94.0096
+Bates School	b	34.9067	-94.3816
+Bishop Brookes House	b	34.0399	-94.3443
+Bogg Springs Hotel	b	34.3293	-94.4279
+Buckeye Vista Overlook	t	34.415	-94.034
+C. E. Foster House	b	34.6861	-94.3737
+C.E. Forrester House	b	34.8987	-94.0842
+DeQueen & Eastern Railroad Machine Shop	b	34.0358	-94.3333
+Dooley Dipping Vat	t	34.7668	-94.0197
+Ebenezer Monument	o	34.5845	-94.242
+Edwards Store	b	34.9973	-94.9716
+Edwards-Hardaway Homestead and Cemetery	b	34.998	-94.9749
+Elks Lodge	b	34.5861	-94.2379
+First Presbyterian Church	b	34.04	-94.3429
+Gillham City Jail	b	34.1705	-94.3144
+Goff and Gamble Merchandise Store	b	34.1691	-94.3153
+Hale Creek Bridge	t	34.0799	-94.186
+Hayes Hardware Store	b	34.0379	-94.341
+Heathcliff Cabin	b	34.6849	-94.3645
+Jefferson Gardner House	b	34.0464	-94.6236
+Judge Benjamin Shaver House	b	34.5836	-94.2449
+King Schoolhouse	b	34.1475	-94.2998
+Mena Kansas City, Southern Depot	b	34.5829	-94.2366
+Mount Pleasant Methodist Church	b	34.9229	-94.0242
+Mountain Fork Bridge	t	34.5282	-94.4002
+National Guard Armory	b	34.5843	-94.2382
+Old City Hall, Theater and Masonic Lodge	b	34.8893	-94.6004
+Old Military Road	s	34.7961	-94.9442
+Old Post Office	b	34.5844	-94.2382
+Otis Theodore and Effiegene Locke Wingo House	b	34.0395	-94.3445
+Polk County Courthouse	b	34.5867	-94.2393
+Poteau Work Center	b	34.8944	-94.0686
+Poteau Work Center Residence No. 2	b	34.8948	-94.0692
+Scott City County Jail, (Old)	b	34.8991	-94.0916
+Scott County Courthouse	b	34.8989	-94.0907
+Sebastian County Road 4G Bridge	t	34.9905	-94.4189
+Shady Lake Bathhouse	b	34.3614	-94.0311
+Shady Lake CCC Bridge #1	t	34.3628	-94.0237
+Shady Lake CCC Bridge #2	t	34.3669	-94.0281
+Shady Lake Caretaker's House	b	34.3636	-94.0344
+Shady Lake Dam	t	34.36	-94.0329
+Shady Lake Picnic Pavilion	b	34.3608	-94.0291
+St. Agnes Catholic Church	b	34.5865	-94.2428
+State Line Marker	o	34.694	-94.4555
+Studebaker Showroom	b	34.5839	-94.2369
+Sugar Creek Vista Overlook	t	34.4287	-94.056
+Tall Peak Fire Tower	b	34.3866	-94.0427
+Tiner School	b	34.0401	-94.6345
+Wickes School	b	34.3034	-94.3362

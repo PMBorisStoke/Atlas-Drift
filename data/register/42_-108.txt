@@ -1,0 +1,5 @@
+Independence Rock	S	42.4929	-107.1301
+Tom Sun Ranch	B	42.4485	-107.2265
+Bairoil Town Hall	b	42.2427	-107.5598
+Martin's Cove	s	42.4556	-107.2482
+Split Rock, Twin Peaks	s	42.4808	-107.5296

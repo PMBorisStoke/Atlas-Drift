@@ -1,0 +1,20 @@
+Cooper Landing Historic District	d	60.4887	-149.8347
+Hope Historic District	d	60.9198	-149.6422
+Alaska Central Railroad: Tunnel No. 1	t	60.6541	-149.0577
+Alaska Nellie's Homestead	b	60.401	-149.361
+Ballaine House	b	60.1064	-149.4425
+Brown & Hawkins Store	b	60.1022	-149.4408
+Cooper Landing Post Office	b	60.4899	-149.8348
+Crow Creek Consolidated Gold Mining Company	b	60.9977	-149.0823
+Diversion Tunnel	t	60.1033	-149.4546
+Government Cable Office	b	60.1037	-149.4377
+Harry A. Johnson Trapline Cabin	b	60.7552	-149.9463
+Hirshey Mine	s	60.7937	-149.5202
+Hoben Park	s	60.0937	-149.4408
+Jesse Lee Home for Children	b	60.1264	-149.4455
+Lauritsen Cabin	b	60.6724	-149.4741
+Mt. Alyeska Roundhouse	b	60.9615	-149.0804
+Seward Depot	b	60.0937	-149.4408
+St. Peter's Episcopal Church	b	60.1014	-149.4467
+Swetman House	b	60.1035	-149.4394
+Van Gilder Hotel	b	60.0985	-149.4398

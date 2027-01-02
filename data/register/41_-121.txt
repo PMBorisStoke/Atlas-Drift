@@ -1,0 +1,5 @@
+Adin Supply Company	b	41.1968	-120.9446
+Jess Valley Schoolhouse	b	41.2671	-120.3113
+NCO Railway Depot	b	41.4866	-120.5398
+Nevada-California-Oregon Railway Co. General Office Building	b	41.4898	-120.543
+Sacred Heart Catholic Church	b	41.487	-120.5366

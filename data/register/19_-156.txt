@@ -1,0 +1,46 @@
+Kamakahonu, Residence Of King Kamehameha I	S	19.6388	-155.9977
+Keauhou Holua Slide	T	19.562	-155.9568
+Ahole Holua Complex	d	19.1353	-155.911
+Hilina Pali Road	d	19.3778	-155.2382
+Holualoa 4 Archeological District (State Site No. 50-10-37-23.661)	d	19.6006	-155.9708
+Kealakekua Bay Historical District	d	19.4769	-155.9229
+Mauna Loa Road	d	19.4302	-155.2874
+Pu'uhonua O Honaunau National Historical Park	d	19.6153	-155.9498
+Puna-Ka'u Historic District	d	19.3198	-155.197
+1790 Footprints	s	19.3877	-155.3289
+A. J. Williamson House	b	19.7332	-155.0929
+Ainahou Ranch	b	19.3452	-155.2295
+Ainapo Trail	t	19.466	-155.5737
+Ala Loa	s	19.9092	-155.888
+Daifukuji Soto Zen Mission	b	19.4836	-155.8998
+District Courthouse and Police Station	b	19.7263	-155.0854
+Edward H. and Claire Moses House	b	19.7313	-155.0871
+Francis E. Ii Brown House	b	19.8859	-155.9024
+Greenwell Store	b	19.5123	-155.9207
+Hale Halawai O Holualoa	s	19.6071	-155.9755
+Herbert Austin Truslow House	b	19.731	-155.0881
+Hilo Masonic Lodge Hall, Bishop Trust Building	b	19.7265	-155.0895
+Hulihee Palace	b	19.6391	-155.9948
+James and Catherine Parker House	b	19.7311	-155.088
+Kahikolu Church	b	19.4589	-155.8916
+Kamehameha Hall	b	19.7312	-155.0449
+Kamehameha III's Birthplace	o	19.5637	-155.9613
+Kilauea Crater	s	19.4191	-155.2727
+Levi and Netti Lyman House	b	19.7311	-155.0897
+Mokuaikaua Church	b	19.6411	-155.9938
+Old Volcano House No. 42	b	19.4308	-155.2581
+Palace Theater	b	19.7163	-155.6874
+Pua Akala Cabin	b	19.7872	-155.3319
+Rev. D. B. Lyman House	b	19.7241	-155.0904
+S. Hata Building	b	19.725	-155.0853
+St. Benedict's Catholic Church	b	19.4362	-155.8898
+Thomas Guard House	b	19.7248	-155.0981
+U.S. Post Office and Office Building	b	19.7273	-155.0892
+Uchida Coffee Farm	b	19.4924	-155.914
+Volcano Block Building	b	19.7258	-155.0873
+W. H. Shipman House	b	19.7256	-155.0945
+W.H. Hill House	b	19.7313	-155.0876
+Waiakea Mission Station, Hilo Station	b	19.7238	-155.0892
+Walter Irving and Jean Henderson House	b	19.731	-155.0881
+Whitney Seismograph Vault No. 29	b	19.43	-155.2584
+Wilkes Campsite	s	19.4674	-155.5822

@@ -1,0 +1,31 @@
+Fort Ross	B	38.5142	-123.2437
+Fort Ross Commander's House	B	38.5143	-123.2437
+Pond Farm Pottery	D	38.5506	-123.0021
+Arena Cove Historic District	d	38.915	-123.7096
+Main Street Historic Commercial District	d	38.9097	-123.6926
+Point Arena Light Station	d	38.955	-123.7412
+Annie Palmer House	b	38.9108	-123.6927
+Baker House	b	38.6915	-123.4203
+Billy Ketchum House	b	38.9116	-123.6922
+Buckridge Ranch House	b	38.9263	-123.6269
+Cloverdale Railroad Station	b	38.8038	-123.0126
+Condominium 1	b	38.6791	-123.4288
+E. P. and Clara Gillmore House	b	38.9177	-123.6915
+Gould, Shaw House	b	38.8068	-123.0186
+Hines House	b	38.6921	-123.4252
+Hoyt, Scott House	b	38.9111	-123.6924
+Isaac E. Shaw Building	b	38.8067	-123.0195
+Italian Hotel	b	38.9069	-123.7033
+Iverson House	b	38.9079	-123.6937
+Knipp and Stengel Ranch Barn	b	38.7158	-123.4558
+LeGrand Morse House	b	38.9138	-123.6923
+Manchester Schoolhouse	b	38.9669	-123.6873
+Milano Hotel	b	38.7776	-123.542
+Mini-Mod #3	b	38.6902	-123.4189
+O. W. Getchell House	b	38.7966	-123.5691
+Point Arena High School	b	38.9147	-123.6995
+Point Arena Rancheria Roundhouse	b	38.9504	-123.6626
+SS POMONA (Shipwreck)	s	38.5103	-123.2466
+Sid Groshon House	b	38.9087	-123.6912
+Simon Pinschower House	b	38.8085	-123.0175
+St. Paul's Methodist Episcopal Church	b	38.9138	-123.6934

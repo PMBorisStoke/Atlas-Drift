@@ -1,0 +1,9 @@
+Cape Disappointment Historic District	d	46.2872	-124.0677
+Oysterville Historic District	d	46.5481	-124.0294
+Colbert House	b	46.3084	-124.0363
+Grays Harbor Light Station	b	46.8953	-124.1184
+Klipsan Beach Life Saving Station	b	46.4645	-124.0537
+Peter Schulderman House	b	46.3295	-124.057
+Shelburne Hotel	b	46.3349	-124.0551
+Shogren Cottage	b	46.4626	-124.0542
+The Wreckage	b	46.4878	-124.0509

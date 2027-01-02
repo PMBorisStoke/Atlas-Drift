@@ -1,0 +1,16 @@
+Bradford Farm Historic District	d	45.9998	-68.4496
+Great Northern Paper Company Administration Historic District	d	45.6501	-68.7064
+A. B. Leavitt House	b	45.8728	-68.3887
+Abial Cushman Store	b	45.3601	-68.2855
+Ambajejus Boom House	b	45.7324	-68.8944
+Beth Eden Chapel	b	45.1441	-68.5248
+Congregational Church of Medway	b	45.6057	-68.5269
+District No. 2 School	b	45.1854	-68.6137
+Free Will Baptist Church (Former)	b	45.2531	-68.9838
+George W. Smith Homestead	b	45.5151	-68.3536
+Gordon Fox Ranch	b	45.3413	-68.5619
+John B. Curtis Free Public Library	b	45.0674	-68.9364
+Mallett Hall	b	45.3597	-68.2836
+Milo Public Library	b	45.2626	-68.9861
+Old Tavern	b	45.209	-68.4244
+Springfield Congregational Church	b	45.3958	-68.1373

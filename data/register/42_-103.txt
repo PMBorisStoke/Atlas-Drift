@@ -1,0 +1,13 @@
+Alliance Commercial Historic District	d	42.0982	-102.8707
+Box Butte County Courthouse	d	42.0997	-102.8704
+Sheridan County Courthouse	d	42.7179	-102.4604
+Spade Ranch	d	42.3077	-102.0668
+Bordeaux Trading Post	b	42.8236	-102.9246
+Chadron Public Library	b	42.8263	-103.0
+City of Alliance Central Park Fountain	o	42.1047	-102.8693
+Colclesser Bridge	t	42.5508	-102.4864
+District #119 North School	b	42.06	-102.2776
+Gourley's Opera House	b	42.7184	-102.4617
+Lee and Gottliebe Fritz House	b	42.8043	-102.2049
+Loosveldt Bridge	t	42.5813	-102.3842
+Spade Ranch Store	b	42.0592	-102.269

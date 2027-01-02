@@ -1,0 +1,13 @@
+Colter Ranch Historic District	d	34.1071	-109.3199
+Eagar Townsite Historic District	d	34.1138	-109.2904
+Agate House Pueblo	s	34.805	-109.8618
+Butterfly Lodge	b	34.0189	-109.4497
+Eagar School	b	34.1082	-109.2923
+Isaacson Building	b	34.5062	-109.3638
+Lake Mountain Lookout Complex	t	34.1578	-109.7692
+Lithodendron Wash Bridge	t	34.9917	-109.9504
+Little Lithodendron Wash Bridge	t	34.9909	-109.9082
+Los Burros Ranger Station	b	34.1411	-109.7658
+Quinn Cabin	b	34.1611	-109.9895
+Rattlesnake Point Pueblo	s	34.3522	-109.3534
+Water Canyon Administrative Site	b	34.0656	-109.2935

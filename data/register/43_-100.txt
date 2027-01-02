@@ -1,0 +1,21 @@
+Herrick Elevator	d	43.124	-99.1832
+Ashley Shanty and Privy	b	43.76	-99.0844
+Chamberlain Bridge	t	43.8113	-99.3376
+Chamberlain Rest Stop Tipi	o	43.7871	-99.3405
+Church of Christ in LaRoche Township	b	43.4557	-99.0824
+Dallas Carnegie Library	b	43.236	-99.517
+E. G. Barnum House	b	43.3375	-99.8365
+Edward Morrison House	b	43.7768	-99.1814
+Gregory Buttes Stone Steps	s	43.2423	-99.4363
+Gregory County Courthouse	b	43.1821	-99.2902
+Gregory National Bank	b	43.3241	-99.4322
+Herrick Public School	b	43.115	-99.1879
+Manthey Barn	b	43.2292	-99.776
+Pocahontas Schoolhouse	b	43.4483	-99.4551
+Robert A. Crawford House	b	43.8007	-99.3266
+South Dakota Dept. of Transportation Bridge No. 62-220-512	t	43.0368	-99.8106
+St. Augustine Church	b	43.2357	-99.5173
+St. John's Catholic Church	b	43.2357	-99.5173
+Tackett Underwood Building	b	43.232	-99.4313
+Tripp County Veteran's Memorial	o	43.3776	-99.8546
+Wewela Hall	b	43.0147	-99.7846

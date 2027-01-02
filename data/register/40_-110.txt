@@ -1,0 +1,23 @@
+Quarry Visitor Center	B	40.4407	-109.3013
+Carter Road	d	40.7701	-109.7408
+John Jarvie Historic Ranch District	d	40.9011	-109.1758
+Josie Bassett Morris Ranch Complex	d	40.4256	-109.1769
+Rial Chew Ranch Complex	d	40.4989	-109.0119
+Swett Ranch	d	40.8795	-109.488
+Bank of Vernal	b	40.4554	-109.5289
+Denis Julien Inscription	s	40.5452	-109.0158
+Dine-A-Ville Dinosaur	o	40.456	-109.5115
+Douglass, Earl, Workshop, Laboratory	b	40.4406	-109.3018
+Dr. John Parson Cabin Complex	b	40.866	-109.146
+Fenn, Bullock House	b	40.4571	-109.5359
+Francis 'Frank' and Eunice Smith House	b	40.4733	-109.5872
+Gibson, Sowards House	b	40.5014	-109.5337
+Lewis Curry House	b	40.4441	-109.5282
+Manfred and Ethel Martin House	b	40.4578	-109.5288
+McConkie Ranch Petroglyphs	s	40.5487	-109.6388
+St. Paul's Episcopal Church and Lodge	b	40.4559	-109.5331
+Ute Mountain Fire Tower	t	40.8716	-109.7926
+Vernal Tithing Office	b	40.4531	-109.5384
+Washington School, Vernal LDS Relief Society Hall	b	40.4593	-109.5375
+William and Emily Siddoway House	b	40.4711	-109.5295
+Wong Sing Warehouse	b	40.3025	-109.8637

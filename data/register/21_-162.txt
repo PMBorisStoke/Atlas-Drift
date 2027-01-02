@@ -1,0 +1,3 @@
+Hawaii Shingon Mission	b	21.2816	-161.6965
+Kaimuki Fire Station	b	21.2661	-161.4744
+Makiki Fire Station	b	21.2874	-161.8764

@@ -1,0 +1,10 @@
+Mackinac Island	D	45.8665	-72.635
+Haskell Free Library and Opera House	b	45.0058	-72.0977
+Missisquoi River Bridge	t	45.0136	-72.5874
+Sheldon Boright House	b	45.0003	-72.6785
+U.S. Inspection Station, Beebe Plain, Vermont	b	45.0057	-72.1407
+U.S. Inspection Station, Derby Line, Vermont	b	45.0044	-72.1004
+U.S. Inspection Station, East Richford, Vermont	b	45.0109	-72.588
+U.S. Inspection Station, North Troy, Vermont	b	45.0056	-72.4153
+U.S. Inspection Station, Richford, Vermont	b	45.0137	-72.6629
+U.S. Inspection Station, West Berkshire, Vermont	b	45.0152	-72.8258

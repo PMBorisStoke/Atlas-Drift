@@ -1,0 +1,20 @@
+Kuhrt Ranch	d	39.5152	-101.5688
+A.J. Eicholtz House	b	39.8565	-101.5378
+Cheyenne County Courthouse	b	39.7746	-101.7996
+Colby City Hall	b	39.3989	-101.0453
+Colby Community High School	b	39.3958	-101.0537
+East Topeka Junior High School	b	39.0455	-101.6596
+Fred and Cora Luttjohann House	b	39.0399	-101.6918
+Goodland City Library	b	39.347	-101.7129
+Grant School	b	39.3474	-101.7182
+Hickert, Henry Building	b	39.7499	-101.5332
+Mary Seaman Ennis House	b	39.3463	-101.7135
+Minor Sod House	b	39.6013	-101.394
+Ruleton School	b	39.3417	-101.8878
+Seward Graham House	b	39.8558	-101.5285
+Shirley Opera House	b	39.8078	-101.0404
+St. Francis City Park	s	39.775	-101.7982
+Thomas County Courthouse	b	39.396	-101.0429
+US Post Office, Goodland	b	39.3492	-101.7099
+United Telephone Building	b	39.3489	-101.7115
+Winona Consolidated School	b	39.0652	-101.2458

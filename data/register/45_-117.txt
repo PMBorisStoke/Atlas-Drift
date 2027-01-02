@@ -1,0 +1,12 @@
+College Creek Ranger Station	d	45.4324	-116.7848
+A. O. Huntley Barn	b	45.0697	-116.7202
+Aitken Barn	b	45.408	-116.3298
+Blue Fox Theatre	b	45.9255	-116.1202
+Dr. Wilson Foskett Home and Drugstore	b	45.762	-116.3012
+Jurden Henry Elfers Barn and Field	b	45.5816	-116.291
+Riggins High School	b	45.4228	-116.3149
+Riggins Motel	b	45.418	-116.3181
+Tolo Lake	s	45.9171	-116.238
+White Bird Battlefield	s	45.8068	-116.2822
+White Bird Grade	t	45.8352	-116.235
+Yawwinma Traditional Cultural Property	s	45.3725	-116.3606

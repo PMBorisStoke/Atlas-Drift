@@ -1,0 +1,169 @@
+Alice Paul Birthplace	B	39.9561	-74.9301
+Atlantic City Convention Hall	B	39.3551	-74.4384
+Burlington County Prison	B	39.9966	-74.7893
+Lucy, the Margate Elephant	B	39.3207	-74.5113
+Atsion Village	d	39.7419	-74.7259
+Batsto Village	d	39.6439	-74.6538
+Bay Front Historic District	d	39.312	-74.5944
+Beach Haven Historic District	d	39.561	-74.2402
+Beach Haven Historic District	d	39.5621	-74.239
+Berlin Historic District	d	39.7934	-74.9285
+Dennisville Historic District	d	39.1937	-74.8274
+Double Trouble Historic District	d	39.8989	-74.2277
+Eayres Plantation and Mill Site	d	39.9473	-74.7955
+Estellville Glassworks Historic District	d	39.3961	-74.7476
+Island Heights Historic District	d	39.9429	-74.1484
+John Stafford Historic District	d	39.3433	-74.4664
+Linwood Historic District	d	39.3438	-74.5725
+Marshallville Historic District	d	39.3134	-74.775
+Marven Gardens Historic District	d	39.3337	-74.4949
+Mauricetown Historic District	d	39.2864	-74.9967
+Mays Landing Historic District	d	39.4531	-74.7306
+McClelland-Grimes Farm	d	39.9634	-74.1407
+Moorestown Historic District	d	39.9673	-74.9359
+Mount Holly Historic District	d	39.9952	-74.7891
+Northside Institutional Historic District	d	39.3622	-74.4336
+Ocean City Residential Historic District	d	39.2817	-74.5702
+Pemberton Historic District	d	39.9711	-74.6824
+Port Republic Historic District	d	39.5222	-74.4925
+Smithville Historic District	d	39.9835	-74.75
+South Tuckahoe Historic District	d	39.2898	-74.7527
+Vincentown Historic District	d	39.9353	-74.7512
+Whitesbog Historic District	d	39.9636	-74.4909
+A.A. Brant House	b	39.9513	-74.1949
+Absecon Lighthouse	t	39.3663	-74.4137
+Amanda Blake Store	b	39.5194	-74.4911
+Amos Evans House	b	39.8849	-74.8965
+Atlantic City Engine Company No. 4-Truck Company B	b	39.3552	-74.4444
+Avalon Life Saving Station	b	39.1039	-74.7123
+Barclay Court	b	39.3633	-74.4229
+Barclay Farm House	b	39.903	-74.9958
+Barnegat Light Public School	b	39.7599	-74.1051
+Barnegat Lighthouse	t	39.7643	-74.106
+Belcoville Post Office	b	39.4391	-74.7329
+Benjamin Jones House	b	39.9707	-74.625
+Birmingham School	b	39.9797	-74.7108
+Bishop, Irick Farmstead	b	39.9401	-74.7451
+Breidenhart	b	39.9695	-74.9352
+Buzby's General Store	b	39.8193	-74.5352
+Caesar Hoskins Log Cabin	b	39.2839	-74.9947
+Calvary Baptist Church	b	39.1706	-74.7401
+Capt. Amos  Birdsall House	b	39.9524	-74.1911
+Capt. Francis Babcock House	b	39.4194	-74.4998
+Capt. George W. Giberson House	b	39.951	-74.1956
+Capt. John Jeffries Burial Marker	o	39.3487	-74.6612
+Cavarly Cottage	b	39.6975	-74.255
+Chateau Bleu Motel	b	39.0016	-74.7946
+Church of the Redeemer	b	39.3094	-74.5305
+Colonial Knitting Mills	b	39.0749	-74.8268
+Converse Cottage	b	39.5588	-74.2398
+Crawford House	b	39.951	-74.1958
+Cropwell Friends Meeting House	b	39.8933	-74.9252
+Dr. Edward H. Williams House	b	39.5588	-74.2398
+Dr. James Still Office	b	39.9158	-74.8242
+Dr. Jonathan Pitney House	b	39.4252	-74.4993
+Egg Harbor Commercial Bank	b	39.5295	-74.6464
+Elizabeth Sculthorp Force House	b	39.953	-74.1912
+Evans, Cooper House	b	39.8895	-74.8847
+Evesham Friends Meeting House	b	39.935	-74.8917
+Falkinburg Farmstead	b	39.7842	-74.1928
+Farmer's Hall	b	39.9341	-74.8917
+Fenwick Manor	b	39.9649	-74.6284
+Fishing Creek Schoolhouse	b	39.0143	-74.9386
+Free Library and Reading Room, Williamstown Memorial Library	b	39.6822	-74.991
+Gatehouse at Colestown Cemetery	b	39.9334	-74.9895
+Glendale Methodist Episcopal Church	b	39.8541	-74.9823
+Goshen School	b	39.1374	-74.8536
+Grant A.M.E. Church	b	39.7352	-74.8791
+Great Egg Coast Guard Station	b	39.3136	-74.5277
+Hall Street School	b	39.6861	-74.9911
+Hangar No. 1, United States Naval Air Station Wildwood	b	39.005	-74.9097
+Head of the River Church	b	39.3108	-74.8214
+Henry Ludlam House	b	39.1953	-74.8417
+Hereford Lighthouse	t	39.0067	-74.7917
+Holmhurst Hotel	b	39.3616	-74.4226
+Horner House	b	39.9511	-74.1961
+Hotel Flanders The	b	39.2763	-74.5759
+Iszard Reeves Godfey House	b	39.1972	-74.7112
+Jacob Wills House	b	39.8795	-74.9002
+Jacob's Chapel A.M.E. Church	b	39.9296	-74.8851
+Jacobus Evangelical Lutheran Church	b	39.6069	-74.8465
+Jenkins, Mead House	b	39.8886	-74.477
+Jeremiah II or Edward Risley House	b	39.3756	-74.5392
+John Doughty House	b	39.4266	-74.4983
+John Holmes House	b	39.0962	-74.8129
+John Inskeep Homestead	b	39.8974	-74.9163
+John Lucas House	b	39.8389	-74.9639
+John Wesley Gandy House	b	39.234	-74.7062
+John, Jr. Corson House Site	b	39.2288	-74.6866
+Jonathan Haines House	b	39.9415	-74.7842
+Joseph Falkinburg House	b	39.173	-74.8204
+Judge Nathaniel Foster House	b	39.0204	-74.9352
+Kirby's Mill	b	39.9167	-74.8056
+Liberty Hotel	b	39.3645	-74.4322
+Linwood Borough School No. 1	b	39.3509	-74.5674
+Little Egg Harbor Friends Meeting House	b	39.6034	-74.3409
+Log Cabin Lodge	b	39.8638	-74.8055
+Long-A-Coming Depot	b	39.7941	-74.9256
+Madison Hotel	b	39.358	-74.4299
+Main Street Friends Meeting House	b	39.8973	-74.8233
+Manahawkin Baptist Church	b	39.6987	-74.2575
+Manitou Park School House	b	39.9467	-74.217
+Mary Etta Cox House	b	39.7538	-74.2236
+Mays Landing Presbyterian Church	b	39.4525	-74.7274
+Moorestown Friends School and Meetinghouse	b	39.9642	-74.9413
+Morris Mansion and Mill	b	39.971	-74.6841
+Morton Hotel	b	39.3597	-74.4202
+Neutral Water Health Resort Sanitarium	s	39.5359	-74.6412
+New Asbury Methodist Episcopal Meetinghouse	b	39.1403	-74.769
+North Pemberton Railroad Station	b	39.9769	-74.6813
+Ocean City 34th Street Station	b	39.2519	-74.6131
+Ocean City City Hall	b	39.2788	-74.5757
+Ocean City Tenth Street Station	b	39.279	-74.5783
+Ocean City, NJ Life-Saving Station	b	39.2839	-74.5651
+Ocean County Courthouse	b	39.9529	-74.1944
+Ocean County Jail	b	39.9533	-74.1944
+Old Cape May County Courthouse Building	b	39.0839	-74.8234
+Old Schoolhouse	b	39.997	-74.7858
+Perkins House	b	39.9595	-74.9585
+Pleasant Mills	b	39.637	-74.6605
+Risley School	b	39.3769	-74.8246
+Rockhill Bartlett Bartlett House	b	39.6025	-74.3432
+Rufwud Cottage	b	39.0578	-74.7612
+Samuel Coles House	b	39.9137	-74.9777
+Samuel Richards Hotel	b	39.4513	-74.725
+Santa Rita Apartments	b	39.3612	-74.426
+Seaside Heights Carousel	t	39.9467	-74.0698
+Segal Building	b	39.3629	-74.426
+Shamong Hotel	b	39.8183	-74.5353
+Shelburne Hotel	b	39.3559	-74.4338
+Smith Mansion	b	39.9629	-74.947
+Smithville Apothecary	b	39.4964	-74.4631
+Somers Mansion	b	39.3093	-74.5983
+St. Mary of the Lakes Catholic Church	b	39.8626	-74.8048
+St. Nicholas of Tolentine Church	b	39.3608	-74.4276
+Stewart House	b	39.951	-74.1956
+Stokes, Evans House	b	39.8906	-74.9172
+Stoutenburgh-Minturn House	b	39.9508	-74.1928
+TBM-3E "Avenger" Torpedo Bomber Warplane	t	39.0048	-74.9096
+The Protestant Community Church of Medford Lakes	b	39.8621	-74.8055
+Thomas Hollinshead House	b	39.9132	-74.9234
+Thomas Jr. Ludlam House	b	39.1693	-74.825
+Thomas Leaming House	b	39.1418	-74.7666
+Thomas Smith House	b	39.9191	-74.9156
+Thomas and Mary Evens House	b	39.881	-74.8883
+Thomas, Jr. Beesley House	b	39.0988	-74.8134
+Thomas, Jr. French House	b	39.9582	-74.9663
+Thomas, Sr. Beesley House	b	39.2799	-74.6289
+Tofani, DiMuzio House	b	39.3473	-74.4797
+Town Hall	b	39.9644	-74.9446
+Tuckahoe Station	b	39.2912	-74.7605
+U.S. Life Saving Station Station No. 14	b	39.9338	-74.071
+U.S. Life-Saving Station No. 35	b	39.0416	-74.7686
+Ventnor City Hall	b	39.3377	-74.4798
+Weymouth Road Bridge	t	39.5187	-74.7788
+William L. Black House	b	39.64	-74.7986
+William S. Townsend House	b	39.1933	-74.8318
+William and Susan Evans House	b	39.8736	-74.9031
+Woodbine Brotherhood Synagogue	b	39.2393	-74.8185
+World War I Memorial	o	39.3514	-74.4549

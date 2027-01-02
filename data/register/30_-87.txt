@@ -1,0 +1,13 @@
+Camp Pinchot Historic District	d	30.4708	-86.5939
+Crestview Commercial Historic District	d	30.7598	-86.5715
+DeFuniak Springs Historic District	d	30.7184	-86.1134
+Eglin Field Historic District	d	30.4835	-86.4921
+Gulfview Hotel Historic District	d	30.4036	-86.6126
+Chautauqua Hall of Brotherhood	b	30.7169	-86.1158
+Eden Mansion	b	30.3714	-86.1181
+Florida State Road No. 1	t	30.6318	-86.9928
+Herman Lodge No. 108 Free & Accepted Masons of Florida	b	30.4935	-86.1369
+Lakeside Hospital	b	30.7188	-86.1162
+McKinley Climatic Laboratory	b	30.4759	-86.5075
+Perry L. Biddle House	b	30.7205	-86.1199
+Sun Bright	b	30.7199	-86.1216

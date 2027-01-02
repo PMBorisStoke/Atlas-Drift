@@ -1,0 +1,45 @@
+Eden Springs Park	d	42.1051	-86.4342
+Holland Downtown Historic District	d	42.7901	-86.1079
+Holland Historic District	d	42.787	-86.1128
+Holland Historic District	d	42.7872	-86.1077
+Lakewood Farm	d	42.8049	-86.2098
+Mary's City of David	d	42.1096	-86.4287
+Ottawa Beach Historic District	d	42.7771	-86.2078
+Rock S. Edwards Farmstead	d	42.0536	-86.3726
+Washington Square Historic District	d	42.7807	-86.117
+All Saints' Episcopal Church	b	42.6564	-86.2009
+Bangor Elevator	b	42.3134	-86.1119
+Benjamin Van Raalte House	b	42.7813	-86.0619
+Blossomland Bridge	t	42.1124	-86.4779
+De Zwaan Windmill	s	42.7995	-86.0957
+Dorr E. Felt Mansion	b	42.697	-86.1937
+Douglas Union School	b	42.6441	-86.2037
+Egbert H. Gold Estate	b	42.781	-86.1558
+Fidelity Building	b	42.1145	-86.4543
+Fifty-Seventh Street Bridge	t	42.6516	-86.107
+Francis Metallic Surfboat	t	42.644	-86.2036
+Holland Harbor Lighthouse	b	42.7727	-86.2122
+Holland Old City Hall and Fire Station	b	42.79	-86.1024
+Holland Reformed Protestant Dutch Church	b	42.7888	-86.1047
+Isaac Cappon House	b	42.7891	-86.1178
+Lake Shore Chapel	b	42.6506	-86.2218
+Leiendecker's Inn, Coral Gables	b	42.656	-86.2058
+Liberty Hyde Bailey Birthplace	b	42.392	-86.2638
+Marshall's Store	b	42.219	-86.0511
+Max and Esther De Pree House	b	42.8066	-86.0048
+Navigation Structures at Saugatuck Harbor	t	42.6767	-86.2125
+Navigation Structures at South Haven Harbor, Michigan	t	42.4019	-86.2882
+Nichols Hotel	b	42.4046	-86.2739
+North Watervliet Road, Paw Paw Lake Outlet Bridge	t	42.2078	-86.2501
+Old Wing Mission	b	42.7684	-86.0667
+Olive Township District No. 1 School	b	42.9363	-86.0727
+Saugatuck Gap Filler Annex	t	42.6613	-86.2091
+Saugatuck Pump House	b	42.6607	-86.2071
+Shiloh House	b	42.1009	-86.4325
+St. Joseph North Pier Inner and Outer Lights	t	42.116	-86.493
+Third Reformed Church of Holland	b	42.7853	-86.1125
+Thomas and Anna Morrissey House	b	42.7892	-86.1162
+Warner P. Sutton House	b	42.6536	-86.1963
+Wendell P. and Harriet Rounds Robbins House	b	42.1047	-86.4439
+Whitcomb Hotel	b	42.111	-86.4817
+Zeeland Record Company Building	b	42.8118	-86.0167

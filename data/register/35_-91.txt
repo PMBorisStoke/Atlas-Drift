@@ -1,0 +1,231 @@
+Beale Street Historic District	D	35.1403	-90.0519
+Chucalissa Indian Village	S	35.0638	-90.1281
+Graceland	D	35.0479	-90.0228
+Sun Record Company, Memphis Recording Service	B	35.1393	-90.0377
+Adams Avenue Historic District	d	35.1487	-90.0501
+American Snuff Company Historic District	d	35.1645	-90.0469
+Annesdale Park Historic District	d	35.1311	-90.0198
+Annesdale-Snowden Historic District	d	35.1272	-90.027
+Arkansas State College Historic District	d	35.8428	-90.6792
+Central Gardens Historic District	d	35.1312	-90.0083
+Cotton Row Historic District	d	35.1432	-90.0563
+Court Square Historic District	d	35.1465	-90.0529
+Delmar, Lema Historic District	d	35.1485	-90.0254
+Dyess Colony Center	d	35.5923	-90.2117
+East Hamilton Avenue Historic District	d	35.2277	-90.7809
+Emrich and Beley Cotton Gin	d	35.4933	-90.3612
+Evergreen Historic District	d	35.1466	-90.0073
+Forrest Park Historic District	d	35.1416	-90.0348
+Fountain Court Historic District	d	35.1164	-90.034
+Galloway, Speedway Historic District	d	35.1574	-90.0281
+Gaston Park Historic District	d	35.1192	-90.0542
+Gayoso, Peabody Historic District	d	35.1427	-90.0535
+Gayoso, Peabody Historic District	d	35.144	-90.0538
+Greenlaw Addition Historic District	d	35.1601	-90.0401
+Harrisburg Commercial Historic District	d	35.5652	-90.7175
+Highway A-7, Bridges Historic District	d	35.5171	-90.395
+John H. Johnston Cotton Gin Historic District	d	35.2504	-90.7133
+Lauderdale Courts Public Housing Project	d	35.1529	-90.0454
+Lepanto Commercial Historic District	d	35.6157	-90.331
+Madison-Monroe Historic District	d	35.1445	-90.0528
+Marked Tree Commercial Historic District	d	35.5348	-90.4227
+Marked Tree Lock and Siphons	d	35.5862	-90.4299
+Memphis Parkway System	d	35.1204	-90.0106
+Pinch-North Main Commercial District	d	35.1563	-90.049
+Shadowlawn Historic District	d	35.1069	-90.048
+South Bluffs Warehouse Historic District	d	35.1375	-90.0595
+South Main Street Historic District	d	35.1358	-90.0582
+South Main Street Historic District	d	35.1325	-90.0573
+Southern Railway Industrial Historic District	d	35.1376	-90.0387
+Speedway Terrace Historic District	d	35.1563	-90.0173
+St. Anthony’s Catholic Church Historic District	d	35.6198	-90.9039
+St. Paul Avenue Historic District	d	35.1332	-90.0364
+Stonewall Place Historic District	d	35.1493	-90.0097
+Tyronza Commercial Historic District	d	35.4908	-90.3596
+Victorian Village District	d	35.1458	-90.039
+Vollintine Evergreen Avalon Historic District	d	35.1666	-90.0048
+West Memphis Commercial Historic District	d	35.1484	-90.1744
+West Washington Avenue Historic District	d	35.8372	-90.7106
+Widner, Magers Farm Historic District	d	35.8781	-90.0441
+Wilson Commercial Historic District	d	35.5684	-90.0422
+Wilson Residential Historic District	d	35.5826	-90.0388
+Wynne Commercial Historic District	d	35.2257	-90.7911
+Wynne Wholesale Commercial Historic District	d	35.2266	-90.7946
+Abraham Lowenstein House	b	35.1458	-90.0239
+Anderson, Coward House	b	35.1308	-90.0314
+Annesdale	b	35.1253	-90.0175
+Ashlar Hall	b	35.1263	-90.0158
+B. Lowenstein & Brothers Building	b	35.1444	-90.0532
+Bacon Hotel	b	35.48	-90.7348
+Bank of Commerce and Trust Company Building	b	35.1436	-90.0523
+Bell House	b	35.834	-90.7073
+Berger House	b	35.832	-90.7047
+Berger-Graham House	b	35.8288	-90.7055
+Bradford-Maydwell House	b	35.147	-90.0382
+Bridge Street Bridge	t	35.8433	-90.6995
+Calvary Episcopal Church and Parish House	b	35.1472	-90.0502
+Campbell House	b	35.0137	-90.7842
+Central High School	b	35.1338	-90.0198
+Chapel St. Mary's Cathedral and Diocesan House	b	35.1466	-90.0365
+Cherokee Arms	b	35.1387	-90.0109
+Chickasaw Heritage Park	s	35.1228	-90.075
+Citizens Bank Building	b	35.8386	-90.7052
+Collins Chapel CME Church and Site	b	35.1457	-90.0375
+Columbian Mutual Tower	b	35.1467	-90.0518
+Community Center #1	b	35.8334	-90.703
+Cornelius Lawrence Clancy House	b	35.1066	-90.0327
+Craighead County Courthouse	b	35.8374	-90.705
+Craighead County Road 513C Bridge	t	35.92	-90.423
+Crittenden County Bank and Trust Company	b	35.2143	-90.1956
+Crittenden County Courthouse	b	35.2161	-90.196
+Dabbs Store	b	35.1299	-90.1933
+Delta Valley & Southern Railway Locomotive #50	t	35.5544	-90.0842
+Dermon Building	b	35.1456	-90.0494
+Dixie Greyhound Bus Lines Complex	b	35.1587	-90.0481
+Dr. Christopher M. Roulhac House	b	35.1179	-90.0354
+Dr. D. T. Porter Building	b	35.1454	-90.0523
+Edward L. Westbrooke Building	b	35.838	-90.7058
+Edward Samuel Wildy Barn	b	35.7188	-90.2426
+Eli Rayner House	b	35.1185	-90.0113
+Ellis, William C., and Sons Ironworks and Machine Shop	b	35.14	-90.0571
+Elmwood Cemetery	s	35.1253	-90.0293
+Elmwood Cemetery Office and Entrance Bridge	b	35.1242	-90.0293
+Ernest C. Withers House	b	35.0639	-90.08
+First Baptist Church	b	35.1389	-90.0485
+First Baptist Church	b	35.1389	-90.044
+First Colored Baptist Church	b	35.1288	-90.0444
+First Congregational Church and Parish House	b	35.1353	-90.0152
+First National Bank Building	b	35.8921	-90.3428
+First National Bank Operations Center	b	35.1447	-90.0445
+First Presbyterian Church	b	35.1518	-90.0488
+First United Methodist Church	b	35.0094	-90.7836
+Forrest City City Hall	b	35.0106	-90.7868
+Forrest City Colored Cemetery	s	35.0095	-90.7721
+Forrest City High School	b	35.0165	-90.7892
+Forrest City Public Library	b	35.0063	-90.7836
+Fowlkes-Boyle House	b	35.1472	-90.0474
+Frierson House	b	35.8323	-90.7049
+Fuller-Shannon House	b	35.8167	-90.7251
+Garden Point Cemetery	s	35.7024	-90.2382
+George Berry Washington Memorial	o	35.2973	-90.467
+George Collins Love House	b	35.1594	-90.0395
+Gladys "MaDear" Bennett House	b	35.148	-90.0254
+Grace Episcopal Church	b	35.1363	-90.044
+Grace Episcopal Church	b	35.2278	-90.7867
+Greenstone Apartments	b	35.145	-90.023
+Greenwood	b	35.1267	-90.01
+Griggs Business and Practical Arts College	b	35.1352	-90.0458
+Hamilton Apartments	b	35.1501	-90.1856
+Herman Davis Memorial	s	35.873	-90.166
+Highway A-7, Ditch No. 6 Bridge	t	35.4839	-90.3437
+Highway A-7, Gilmore to Turrell	t	35.4032	-90.2725
+Highway A-7, Tyronza Segment	t	35.5068	-90.379
+Highway B-1, Little Telico Creek Bridge	t	35.0677	-90.8161
+Hotel Claridge	b	35.148	-90.0518
+Hubbard Rice Dryer	t	35.668	-90.7651
+Hunt-Phelan House	b	35.1375	-90.0439
+Idlewild Presbyterian Church	b	35.138	-90.0032
+Isaac Block House	b	35.2264	-90.7887
+James Lee House	b	35.147	-90.0476
+John Alexander Austin House	b	35.1387	-90.0574
+John S. Toof House	b	35.1471	-90.0468
+Johnson-Portis House	b	35.151	-90.1944
+Jonesboro U.S. Post Office and Courthouse	b	35.8377	-90.7039
+Jonesboro, Lake City & Eastern Railroad Depot	b	35.8788	-90.1667
+Jonesboro, Lake City & Eastern Railroad Steam Locomotive #34 and Associated Rolling Stock	t	35.7562	-90.0565
+Judd Hill Cotton Gin	b	35.6034	-90.5185
+Keiser School	b	35.6742	-90.0952
+Keiser Water Tower	t	35.6777	-90.0972
+L.C. Humes High School	b	35.1588	-90.0333
+Lawrie House	b	35.1533	-90.1767
+Leachville and Arkansas Southern Railroad Depot Blytheville Leachville	b	35.9375	-90.2593
+Lee and Fontaine Houses of the James Lee Memorial	b	35.144	-90.0352
+Leslie M. Stratton YMCA	b	35.1436	-90.048
+Lowenstein House	b	35.1429	-90.0355
+Lt. George W. Lee House	b	35.1203	-90.0432
+Magevney House	b	35.1475	-90.0481
+Mann House	b	35.0048	-90.7705
+Marion Colored High School	b	35.2214	-90.2016
+Martin Memorial Temple CME Church	b	35.1077	-90.0643
+Medical Arts Building and Garage	b	35.144	-90.0476
+Memphis Landing	s	35.1431	-90.0581
+Memphis Merchants Exchange	b	35.1451	-90.0517
+Memphis Overland Company	b	35.1412	-90.0429
+Memphis Queen II Floating Vessel	t	35.1463	-90.0568
+Memphis Trust Building	b	35.1447	-90.0526
+Memphis and Arkansas Bridge	t	35.1303	-90.0799
+Memphis to Little Rock Road, Village Creek Segment	t	35.1472	-90.7166
+Mercantile Bank Building	b	35.8404	-90.7051
+Missouri Pacific Depot	b	35.2695	-90.4666
+Missouri Portland Cement Terminal	b	35.1668	-90.0459
+Modern News Building	b	35.5639	-90.7252
+Monette Water Tower	t	35.8939	-90.343
+New Hope School	b	35.2089	-90.732
+Northern Ohio School	b	35.2798	-90.5577
+Old Earle High School	b	35.271	-90.4714
+Old Turrell City Hall	b	35.3785	-90.256
+Omicron Sigma Chapter House of Sigma Gamma Rho Sorority, Incorporated	b	35.1173	-90.0354
+One Hundred North Main Building	b	35.1477	-90.0513
+Orpheum Theatre	b	35.14	-90.0551
+Patteson House	b	35.8116	-90.699
+Patton-Bejach House	b	35.1441	-90.0236
+Peabody Hotel	b	35.1426	-90.0531
+Pinch, North Main Commercial District	b	35.154	-90.0484
+Poinsett Community Club	b	35.672	-90.5127
+Poinsett County Courthouse	b	35.5633	-90.7174
+Poinsett Lumber and Manufacturing Company Manager's House	b	35.6764	-90.517
+Porter, Leath Home	b	35.1651	-90.0315
+Reid Nash Hill House	b	35.8359	-90.7087
+Riverside Speedway	s	35.1461	-90.1351
+Rivervale Inverted Siphons	t	35.6721	-90.3392
+Robert M. Carrier House	b	35.1289	-90.0099
+Robertson Giboney Stewart House	b	35.2258	-90.7848
+Rowland J. Darnell House	b	35.1363	-90.0138
+Rozelle Elementary School	b	35.1189	-90.0096
+Scimitar Building	b	35.1442	-90.05
+Scott Bond Family Plot	s	35.0127	-90.7315
+Sears, Roebuck and Company Catalog Distribution Center and Retail Store	b	35.1501	-90.0144
+Second Congregational Church	b	35.1196	-90.0363
+Second Presbyterian Church	b	35.1354	-90.0512
+Servetus W. Ogan House	b	35.2285	-90.7874
+Shrine Building	b	35.1445	-90.0546
+South Elementary School	b	35.2254	-90.7859
+South Main Street Historic District	b	35.1355	-90.0567
+South Main Street Historic District	b	35.1293	-90.0591
+St. Francis River Bridge	t	35.8206	-90.433
+St. Francis River Bridge	t	35.0355	-90.713
+St. Mary's Catholic Church	b	35.1512	-90.0478
+St. Thomas Catholic Church and Convent	b	35.1145	-90.0434
+Steele Hall	b	35.1192	-90.0358
+Sterick Building	b	35.1447	-90.0498
+Sterick North Garage and Hotel	b	35.1452	-90.0496
+Stuart Springs	s	35.019	-90.7795
+Sweeney Hall	b	35.1191	-90.0341
+Tennessee Brewery	b	35.135	-90.061
+Tennessee Club-Overall Goodbar Building	b	35.1465	-90.0511
+Tennessee Trust Building	b	35.1453	-90.0534
+Toof Building	b	35.1439	-90.0494
+Tri State Iron Works	b	35.1634	-90.0468
+Tri-State Bank	b	35.1395	-90.0482
+Tyronza Methodist Episcopal Church, South	b	35.49	-90.3598
+Tyronza Water Tower	t	35.4902	-90.3583
+U.S. Marine Hospital	b	35.1235	-90.0738
+U.S. Marine Hospital Executive Building and Laundry-Kitchen	b	35.1238	-90.0742
+U.S. Post Office-Front Street Station	b	35.1456	-90.0544
+US Sen. Hattie Caraway Gravesite	s	35.8375	-90.7389
+Universal Life Insurance Company	b	35.1371	-90.0455
+Victor Cicero Kays House	b	35.8423	-90.674
+West J. Crawford House	b	35.1358	-90.0431
+West Memphis City Hall	b	35.1475	-90.1866
+William R. Moore Dry Goods Building	b	35.143	-90.0504
+William Stone House	b	35.1314	-90.8105
+Willie Lamb Post No. 26 American Legion Hut	b	35.6123	-90.3313
+Wilson Community House	b	35.5704	-90.0412
+Wilson High School Gymnasium	b	35.5654	-90.0523
+Wilson Motor Company	b	35.566	-90.0475
+Wilson Power and Light Company Ice Plant	b	35.1488	-90.1835
+Wittsburg Store and Gas Station	b	35.2182	-90.7002
+Woman's Progressive Club	b	35.2238	-90.7893
+Wooten Fallout Shelter	b	35.013	-90.0236
+Wynne Post Office	b	35.2242	-90.7892
+Zion Cemetery	s	35.1136	-90.0139

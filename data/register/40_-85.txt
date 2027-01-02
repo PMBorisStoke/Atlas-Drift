@@ -1,0 +1,202 @@
+Eldean Covered Bridge	T	40.0778	-84.2166
+Miami And Erie Canal, Deep Cut	T	40.6886	-84.3655
+People's Federal Savings and Loan Association	B	40.284	-84.1567
+Spring Grove Cemetery	D	40.9724	-84.4604
+Celina Main Street Commercial Historic District	d	40.5497	-84.571
+Decatur Homesteads	d	40.815	-84.9212
+Elizabeth Township Rural Historic District	d	40.0091	-84.1074
+Geneva Downtown Commercial Historic District	d	40.5924	-84.9591
+Greenville South Broadway Commercial District	d	40.1009	-84.6317
+Hobart Circle Historic District	d	40.0428	-84.2096
+Lockington Locks Historical Area	d	40.1985	-84.2416
+Piqua-Caldwell Historic District	d	40.1432	-84.2427
+Portland Commercial Historic District	d	40.4339	-84.9793
+Sidney Courthouse Square Historic District	d	40.2854	-84.1553
+Sidney Walnut Avenue Historic District	d	40.2868	-84.1603
+Troy Public Square	d	40.0398	-84.203
+Union City Commercial Historic District	d	40.1994	-84.808
+Wapakoneta Commercial Historic District	d	40.5703	-84.1941
+West Market Street Boulevard Historic District	d	40.7402	-84.1346
+Winchester Courthouse Square Historic District	d	40.1744	-84.9725
+Winchester Residential Historic District	d	40.1709	-84.9803
+Adams County Courthouse	b	40.8297	-84.9245
+Adgate Block	b	40.737	-84.1054
+Adolph Boesel House	b	40.4346	-84.3836
+African Jackson Cemetery	s	40.1572	-84.2352
+Allen County Courthouse	b	40.743	-84.1055
+Andrew Sheets House	b	40.0263	-84.0767
+Anna Beir House	b	40.1022	-84.6298
+Anna Town Hall	b	40.395	-84.1757
+Armory-Latisona Building	b	40.7352	-84.1052
+Arrowston	b	40.154	-84.2594
+Auglaize County Courthouse	b	40.5683	-84.1944
+Barr Hotel	b	40.7378	-84.103
+Bear's Mill	b	40.1068	-84.542
+Beck and R. C. Cahill Buildings	b	40.7388	-84.1054
+Ben Colter Polygonal Barn	b	40.7982	-84.8408
+Benjamin Iddings Log House	b	40.0158	-84.3175
+Blume High School	b	40.5662	-84.1971
+Botkins Elementary School	b	40.4691	-84.1826
+Bowers, John S. House	b	40.8344	-84.924
+Bradford Junction Interlocking Tower	b	40.1311	-84.4246
+Bredeick-Lang House	b	40.844	-84.3451
+Broadway Bridge	t	40.1043	-84.6348
+Brown Township Building	b	40.2062	-84.6496
+Brumback Library	b	40.8689	-84.5838
+Callahill and Priscilla Weddle House	b	40.0257	-84.0998
+Calvin E. Riley House	b	40.5486	-84.5694
+Carnegie Library and Henry St. Clair Memorial Hall	b	40.0993	-84.633
+Cassella Catholic Church and Rectory	b	40.4068	-84.5507
+Casstown Lutheran Stone Church	b	40.0508	-84.1288
+Ceylon Covered Bridge	t	40.6141	-84.943
+Charles Dugan House	b	40.8311	-84.9276
+Charles Wintzer Building	b	40.5707	-84.1963
+Chickasaw School and Rectory	b	40.4362	-84.493
+Coldwater Catholic Church Complex	b	40.4803	-84.6284
+Columbus Grove Municipal Pool	t	40.9272	-84.025
+Convoy Opera House-City Hall-Firehouse Building	b	40.9164	-84.7075
+Coppess, Benjamin Franklin House	b	40.0984	-84.6299
+Covington Historic Government Building	b	40.1164	-84.3533
+Darke County Courthouse, Sheriff's House, And Jail	b	40.1005	-84.6315
+Dorsey Building	b	40.7378	-84.1054
+Dr. Donovan Robeson House	b	40.0986	-84.6352
+Dr. Issac Elmer Williams House And Office	b	40.5455	-84.3926
+E. A. Hobart House	b	40.0433	-84.2199
+Egypt Catholic Church and Rectory	b	40.3849	-84.4344
+Elizabeth Sheets Saunders Farm	b	40.038	-84.1216
+Elks Lodge	b	40.7431	-84.1064
+Emanuel Lutheran Church of Montra	b	40.4319	-84.0929
+First National Bank and Trust Building	b	40.7401	-84.1055
+First Presbyterian Church	b	40.0383	-84.203
+First Presbyterian Church of Wapakoneta	b	40.5699	-84.1965
+Floral Hall	b	40.4414	-84.9677
+Fort Amanda Site	s	40.6814	-84.2682
+Fort Jefferson Site	s	40.0254	-84.6456
+Fort Piqua Hotel	b	40.1488	-84.2401
+Fort Recovery Site	s	40.414	-84.7808
+Fulton Farm	b	40.2763	-84.1486
+Garst House	b	40.107	-84.6368
+Gen. Asahel Stone Mansion	b	40.1657	-84.9827
+Gene Stratton Porter Cabin	b	40.5871	-84.9599
+George H. Marsh Homestead and the Marsh Foundation School	b	40.8731	-84.5642
+Glynnwood Catholic Church	b	40.5832	-84.3179
+Grand Lake St. Marys Lighthouse	t	40.5435	-84.4813
+Grand Rapids and Indiana Railroad Depot	b	40.8295	-84.9303
+Greenville Mausoleum	b	40.107	-84.6406
+Griffith Breese Farm	b	40.7034	-84.158
+Grouping of Religious Buildings at Trinity	b	40.5416	-84.8416
+Gruenwald Convent	b	40.4005	-84.5509
+H. E. Fledderjohann House, Doctor's Office and Summer Kitchen	b	40.4935	-84.3154
+Holy Family Catholic Church	b	40.2462	-84.5237
+Holy Rosary Catholic Church	b	40.5451	-84.3827
+Hotel Argonne	b	40.7416	-84.107
+House at 1022 West Main Street	b	40.0451	-84.217
+House at 121 South Ridge	b	40.0447	-84.2175
+House at 129 South Ridge	b	40.0443	-84.2175
+House at 145 South Ridge	b	40.0436	-84.2175
+House at 203 Penn Road	b	40.0427	-84.2155
+Hugh T. Rinehart House	b	40.6007	-84.0324
+Immaculate Conception Catholic Church Complex	b	40.5522	-84.5726
+Immaculate Conception Rectory at Botkins	b	40.4692	-84.1744
+James Haines Farm	b	40.3942	-84.9568
+James and Sophia Clemens Farmstead	b	40.0776	-84.7952
+Jay County Courthouse	b	40.4337	-84.9786
+John H. Nichols House	b	40.5695	-84.1963
+John Minor Dye Stone House	b	40.0303	-84.1348
+Jonas Votaw House	b	40.413	-84.9761
+Judge Henry Williams House	b	40.0394	-84.2047
+Julius Boesel House	b	40.449	-84.3777
+Kauke and McCurdy Block	b	40.8699	-84.5827
+Klaus Block	b	40.7442	-84.1052
+Lambert-Parent House	b	40.201	-84.7992
+Lansdowne House	b	40.1041	-84.6287
+Leftwich House	b	40.0985	-84.6299
+Lenhart Farmhouse	b	40.8465	-84.9201
+Lima Cleaning and Pressing Company	b	40.7354	-84.1051
+Lima Memorial Hall	b	40.7376	-84.1062
+Lima Pennsylvania Railroad Passenger Depot	b	40.745	-84.1019
+Lima Stadium	t	40.7399	-84.0921
+Linneman Building	b	40.7376	-84.1054
+Lockington Covered Bridge	t	40.2011	-84.2161
+MacDonell House	b	40.7403	-84.1159
+Maria Stein Catholic Church and Rectory	b	40.4081	-84.4728
+Maria Stein Convent	b	40.4161	-84.4764
+Marks-Family House	b	40.8444	-84.3371
+Martin Block and Kibby Block	b	40.7388	-84.1054
+Mary Jane Hayner House	b	40.0408	-84.206
+Matthias Gast House and General Store	b	40.4078	-84.4703
+Mendon Town Hall	b	40.6733	-84.5187
+Metropolitan Block	b	40.743	-84.1045
+Miami County Courthouse and Power Station	b	40.041	-84.2051
+Minster Elementary School	b	40.3952	-84.3788
+Morvilius Opera House	b	40.4132	-84.7798
+Neal Clothing	b	40.7407	-84.1046
+Neely-Sieber House	b	40.7388	-84.1144
+Newberry Township School	b	40.0946	-84.4296
+Ohio Theatre	b	40.743	-84.106
+Otis Hospital	b	40.5494	-84.5671
+Overfield Tavern	b	40.0398	-84.2006
+Philothea Catholic Church and Priest House	b	40.4508	-84.655
+Piqua High School	b	40.1489	-84.249
+Piqua Historical Area State Memorial	b	40.1804	-84.2544
+Plainview Farm	b	40.0384	-84.0889
+Pleasant Hill United Church of Christ	b	40.0521	-84.3451
+Port Jefferson School	b	40.33	-84.0932
+Randolph County Infirmary	b	40.1375	-84.9662
+Raphael Kirshbaum Building	b	40.1988	-84.8082
+Renz Block	b	40.7433	-84.1048
+Robert Culbertson House	b	40.037	-84.2013
+Round Barn	b	40.8518	-84.7628
+S. Zollinger Company Building	b	40.1463	-84.2406
+Sacred Heart of Jesus Rectory	b	40.3954	-84.2661
+Sen. Thomas J. Godfrey House	b	40.5489	-84.5804
+Shelby House	b	40.4674	-84.1868
+Sidney Waterworks And Electric Light Building	b	40.2867	-84.1484
+St. Aloysius Catholic Church	b	40.4364	-84.5699
+St. Anthony Catholic Church, Padua	b	40.509	-84.7851
+St. Augustine Catholic Church	b	40.3944	-84.3796
+St. Bernard Catholic Church and Rectory	b	40.3523	-84.6459
+St. Charles Seminary and Chapel	b	40.4331	-84.5671
+St. Francis Catholic Church and Rectory	b	40.3928	-84.5818
+St. Henry Catholic Church	b	40.4167	-84.6375
+St. John Catholic Church	b	40.8432	-84.3361
+St. John Catholic Church and Parish Hall	b	40.5159	-84.1472
+St. Joseph Catholic Church and Rectory	b	40.4282	-84.7385
+St. Joseph Catholic Church and School	b	40.5677	-84.1952
+St. Louis Catholic Church and Rectory	b	40.3248	-84.5702
+St. Michael Catholic Church Complex	b	40.3514	-84.3718
+St. Nicholas Catholic Church and Rectory	b	40.3406	-84.4926
+St. Patrick Catholic Church and Rectory	b	40.3705	-84.2885
+St. Paul's Catholic Church and Rectory	b	40.3673	-84.7114
+St. Peter Catholic Church and Rectory	b	40.4508	-84.7467
+St. Peter Evangelical Lutheran Church	b	40.1958	-84.4648
+St. Remy Catholic Church	b	40.2337	-84.4082
+St. Rose Catholic Church Complex	b	40.4074	-84.5147
+St. Rose de Lima Roman Catholic Church and Rectory	b	40.972	-84.8679
+St. Sebastian Catholic Church and Rectory	b	40.4443	-84.5165
+St. Wendelin Catholic Church, School, and Rectory	b	40.4008	-84.6901
+Studabaker-Scott House and Beehive School	b	40.071	-84.6321
+The Fountain Hotel	b	40.5429	-84.3887
+The J.M. Sealts Company Warehouse Building	b	40.743	-84.1019
+Twin Arch Stone Culvert	t	40.088	-84.2232
+U.S. Post Office	b	40.7416	-84.1087
+Union Block	b	40.7397	-84.1048
+Union City Passenger Depot	b	40.1979	-84.81
+Union City Public Library	b	40.2017	-84.8082
+Union City School	b	40.1993	-84.8136
+Uniopolis Town Hall	b	40.6023	-84.0874
+Van Wert Bandstand	t	40.8564	-84.5861
+Van Wert County Courthouse	b	40.87	-84.5819
+Versailles Town Hall and Wayne Township House	b	40.2222	-84.4849
+Wallischeck Homestead	b	40.4446	-84.8011
+Ward Township District No. 5 School	b	40.2663	-84.9576
+Waring House	b	40.0999	-84.6351
+Whitby Mansion	b	40.2907	-84.157
+William English House	b	40.2515	-84.4595
+William Hobart Vacation House	b	40.0781	-84.1812
+William K. Dunlap House	b	40.038	-84.2034
+William Kerr House	b	40.2023	-84.809
+William Luelleman House	b	40.4389	-84.3821
+Wilson-Lenox House	b	40.2559	-84.2486
+York Rial House	b	40.1564	-84.2366
+Zenas King Bowstring Bridge	t	40.3458	-84.4208

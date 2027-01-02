@@ -1,0 +1,13 @@
+Douglass-Frey Ranch	d	39.3697	-118.7601
+Maine Street Historic District	d	39.4755	-118.7767
+Alpha Tau Omega Fraternity House	b	39.5575	-118.6566
+Churchill County Courthouse	b	39.4751	-118.7817
+Churchill County Jail	b	39.475	-118.7775
+Fallon City Hall	b	39.4745	-118.7778
+Federal Building and Post Office	b	39.4759	-118.7766
+Harmon School	b	39.4907	-118.6892
+Holy Trinity Episcopal Church	b	39.47	-118.7757
+Humboldt Cave	s	39.8819	-118.724
+Oats Park Grammar School	b	39.4735	-118.7685
+Robert L. Douglass House	b	39.4745	-118.7766
+The Cottage Schools	b	39.4716	-118.7734

@@ -1,0 +1,77 @@
+Carroll City-Mount Olivet Cemetery	d	42.0559	-94.8613
+Chautauqua Park Historic District	d	42.422	-94.9853
+Dolliver Memorial State Park, Picnic, Hiking & Maintenance Area (Area B)	d	42.3907	-94.0844
+Fort Dodge Downtown Historic District	d	42.5086	-94.1859
+Graham Park Historic District	d	42.068	-94.8602
+Holy Guardian Angels Church and Cemetery Historic District	d	42.0005	-94.9174
+Jefferson Square Commercial Historic District	d	42.0171	-94.374
+Lincoln Highway, Buttrick's Creek to Grand Junction Segment	d	42.0224	-94.2724
+Lincoln Highway, Grand Junction Segment	d	42.0324	-94.2231
+Lincoln Highway, Raccoon River Rural Segment	d	42.0111	-94.4309
+Lincoln Highway, West Beaver Creek Abandoned Segment	d	42.0331	-94.2138
+Lincoln Highway, West Greene County Rural Segment	d	42.0453	-94.6179
+Oak Hill Historic District	d	42.5059	-94.1864
+Oakland Cemetery	d	42.5159	-94.1811
+Sac City Monument Square Historic District	d	42.4216	-94.9882
+American Express Building, Carroll	b	42.0654	-94.8719
+Beaver Creek Bridge	t	42.0428	-94.1449
+Berkhimer Bridge	t	42.7391	-94.2533
+Calhoun County Courthouse	b	42.3948	-94.6356
+Carnegie Library Building	b	42.0662	-94.8665
+Central School	b	42.266	-94.7342
+Chicago & Northwestern Passenger Depot and Baggage Room, Carroll	b	42.0656	-94.8727
+Chicago and North Western Office Building/Passenger Depot, Lake City	b	42.265	-94.7298
+Chicago, Milwaukee and Pacific Railroad-Albert City Station	b	42.7823	-94.9467
+Corpus Christi Church	b	42.5066	-94.1906
+Corydon Brown House	b	42.7245	-94.1911
+Dolliver Memorial State Park, Entrance Area (Area A)	b	42.4017	-94.0824
+First National Bank Building	b	42.5048	-94.189
+First National Bank of Pomeroy	b	42.5511	-94.685
+First Presbyterian Church	b	42.9613	-94.447
+Fobes Octagon Barn	b	42.1372	-94.7087
+Fort Dodge Junior High School	b	42.4992	-94.1839
+Fort Dodge Senior High School	b	42.5092	-94.185
+Frantz Round Barn	b	42.0387	-94.2014
+Gen. Cass and Belle Smith House	b	42.2676	-94.7388
+George H. Gallup House	b	42.0974	-94.3764
+George and Lola Perkins House	b	42.4222	-94.9928
+Greene County Courthouse	b	42.0158	-94.374
+Grotto of the Redemption	t	42.9638	-94.4458
+Humboldt County Court House	b	42.7224	-94.2164
+Humboldt Free Public Library	b	42.7211	-94.2197
+Kittyhawk Avenue Bridge	t	42.0298	-94.898
+Lake City Community Memorial Building	b	42.2685	-94.7333
+Lake City Public Library	b	42.2682	-94.7322
+Lake City Water Standpipe	t	42.2687	-94.7344
+Laurens Carnegie Free Library	b	42.8483	-94.8492
+Lincoln Highway Marker (2)	o	42.0155	-94.3667
+Lincoln Highway, Buttrick's Creek Abandoned Segment	s	42.0173	-94.2829
+Lincoln Highway, Little Beaver Creek Bridge	t	42.0491	-94.1772
+Lincoln Statue	o	42.0156	-94.3664
+Lorenzo S. Coffin Burial Plot	s	42.5277	-94.2409
+Lu Verne City Jail	b	42.9107	-94.0836
+Maquoketa Company, Clinton Machine Company Administration Building	b	42.0799	-94.2491
+Marsh Rainbow Arch Bridge	t	42.2293	-94.7678
+Milwaukee & St. Paul Depot Chicago Jefferson	b	42.0147	-94.3686
+Oleson Park Music Pavilion	t	42.489	-94.1724
+Olympic Avenue Bridge	t	42.1148	-94.8128
+Park Hotel	b	42.4227	-94.9887
+Perry C. and Mattie Forrest Holdoegel House	b	42.3943	-94.638
+Peter and Mary Smith House	b	42.2676	-94.7365
+Pocahontas County Courthouse	b	42.7371	-94.669
+Quail Avenue Bridge	t	42.0304	-94.7835
+Robin Avenue Bridge	t	42.0974	-94.7643
+Rockwell City Bridge	t	42.399	-94.6073
+Sac City Chicago and North Western Depot	b	42.4227	-94.9994
+Sac County Courthouse	b	42.4226	-94.9888
+Sacred Heart Catholic Church	b	42.5038	-94.1827
+Saints Peter and Paul Catholic Church	b	42.7347	-94.6712
+Seven Oaks	b	42.4211	-94.9926
+Smith Farmhouse	b	42.2652	-94.7464
+St. Patrick's Catholic Church, Cedar	b	42.1593	-94.5516
+Stephen Harris Taft House	b	42.7221	-94.2199
+Storm Creek Bridge	t	42.1021	-94.8034
+Storm Creek Bridge 2	t	42.0784	-94.7805
+Vincent House	b	42.5027	-94.1839
+Wahkonsa Hotel	b	42.5054	-94.1849
+Webster County Courthouse	b	42.5048	-94.1882

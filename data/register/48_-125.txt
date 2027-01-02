@@ -1,0 +1,4 @@
+Peter Roose Homestead	d	48.1622	-124.7072
+Beaver School	b	48.0636	-124.3118
+Sekiu School	b	48.263	-124.302
+Tatoosh Island	b	48.3921	-124.7357

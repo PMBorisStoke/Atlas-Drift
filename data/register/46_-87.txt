@@ -1,0 +1,11 @@
+Camp Delta-Delta Resort	d	46.1575	-86.4914
+Grand Island North Light Station	d	46.5592	-86.6798
+Au Sable Light Station	b	46.6727	-86.1393
+Bay Furnace	t	46.4408	-86.706
+County Road I-39, Rapid River Bridge	t	46.0226	-86.9791
+Grand Island Harbor Rear Range Light	t	46.4367	-86.6911
+Lobb House	b	46.4105	-86.6573
+M-94 (old), Au Train River Bridge	t	46.4331	-86.8364
+Mikulich General Store	b	46.2605	-86.9695
+Paulson House	b	46.4068	-86.8505
+Schoolcraft Furnace Site	s	46.4239	-86.6228

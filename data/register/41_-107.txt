@@ -1,0 +1,35 @@
+Arlington	d	41.595	-106.2099
+Brush Creek Work Center	d	41.3468	-106.5382
+Centennial Work Center	d	41.3078	-106.1574
+Como Bluff	d	41.8897	-106.0684
+Flying Horseshoe Ranch	d	41.2704	-106.116
+Headquarters Park Historic District	d	41.3398	-106.3606
+Jelm-Frank Smith Ranch Historic District	d	41.0605	-106.0133
+Keystone Work Center	d	41.1694	-106.2494
+Ryan Ranch	d	41.3731	-106.7188
+Site 32 SL-O Intermediate Field Historic District	d	41.887	-106.1836
+Brooklyn Lodge	b	41.3559	-106.2332
+Carbon Cemetery	s	41.8539	-106.3792
+Centennial Depot	b	41.2968	-106.1376
+DFU Elk Mountain Bridge	t	41.6866	-106.41
+DMJ Pick Bridge	t	41.5394	-106.8814
+DML-Butler Bridge	t	41.2565	-106.64
+Elk Mountain Hotel	b	41.6876	-106.4118
+Fort Halleck	s	41.698	-106.5159
+Fort Steele	s	41.7776	-106.9486
+Grand Encampment Mining Region: Boston Wyoming Smelter Site	s	41.2097	-106.78
+Hanna Community Hall	b	41.8691	-106.5647
+Hotel Wolf	b	41.4547	-106.8074
+Hugus Hardware	b	41.4547	-106.8065
+Libby Lodge	b	41.3221	-106.1726
+Lora Webb Nichols House	b	41.207	-106.7964
+Medicine Bow Union Pacific Depot	b	41.8952	-106.2004
+Mountain View Hotel	b	41.2977	-106.1407
+N. K. Boswell Ranch	b	41.0142	-106.0301
+Platte River Crossing	s	41.5727	-106.9642
+Saratoga Masonic Hall	b	41.4554	-106.8078
+The Fossil Cabin	b	41.8653	-106.0734
+Vee Bar Ranch Lodge	b	41.297	-106.0122
+Virginian Hotel	b	41.896	-106.2004
+Willis House	b	41.2075	-106.7956
+Woods Landing Dance Hall	b	41.1103	-106.0128

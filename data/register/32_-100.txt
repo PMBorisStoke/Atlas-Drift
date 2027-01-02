@@ -1,0 +1,90 @@
+Abilene Commercial Historic District	d	32.4509	-99.7345
+Bankhead Highway Historic District	d	32.4652	-99.9219
+Parramore Historic District	d	32.4573	-99.7391
+Sayles Boulevard Historic District	d	32.4422	-99.7481
+Shackelford County Courthouse Historic District	d	32.7231	-99.2971
+State Epileptic Colony Historic District	d	32.4127	-99.7164
+1915 Taylor County Courthouse	b	32.4465	-99.7331
+A. J. Jackson House	b	32.9462	-99.8021
+A. J. Swenson House	b	32.948	-99.7972
+A. T. Jones House	b	32.4545	-99.7432
+Abilene Christian College Administration Building	b	32.4672	-99.7105
+Abilene Courts	b	32.437	-99.7308
+Abilene Fire Station No. 2	b	32.445	-99.7372
+Abilene High School	b	32.45	-99.7425
+Abilene Street Railway Company Barn	b	32.4614	-99.7428
+Abilene and Northern Railway Company Depot	b	32.4474	-99.7295
+Albert S. and Ruth Goodloe House	b	32.4334	-99.7484
+Alexander, Campbell House	b	32.4544	-99.7394
+Borden Company	b	32.4477	-99.779
+Boyd, Hall House	b	32.4445	-99.7387
+Buena Vista Hotel	b	32.9426	-99.8001
+C. A. Lanius House	b	32.4533	-99.7451
+Caldwell Hall	b	32.4777	-99.7355
+Charles Motz House	b	32.4545	-99.7436
+D. D. Parramore House	b	32.4439	-99.7387
+David C. and Docia Fritz House	b	32.4699	-99.7355
+David S. Castle House	b	32.4537	-99.7424
+Dodd, Harkrider House	b	32.4533	-99.7466
+Dr. E. P. Bunkley House and Garage	b	32.9405	-99.787
+E. D. Williamson House	b	32.4425	-99.734
+Ed S. Hughes Company Warehouse	b	32.4477	-99.7432
+Eugene L. Finley House	b	32.4518	-99.7434
+Federal Building	b	32.4521	-99.7323
+First Baptist Church	b	32.9474	-99.8027
+First Presbyterian Church	b	32.4535	-99.7379
+Fort Griffin	s	32.9239	-99.2307
+Fort Griffin Brazos River Bridge	s	32.9347	-99.2243
+Fort Phantom Hill	s	32.6443	-99.679
+George R. Davis House	b	32.4574	-99.7458
+George W. and Lavina McDaniel House	b	32.4412	-99.7384
+H. O. Old Wooten Grocery	b	32.9429	-99.802
+Henry Sayles House	b	32.4437	-99.7483
+Hilton Hotel	b	32.4533	-99.7153
+Horace O. Wooten Grocery Company Warehouse	b	32.4496	-99.7313
+Horace O. Wooten House	b	32.4513	-99.7394
+House at 501 North Swenson	b	32.9503	-99.8036
+House at 502 South Orient	b	32.9404	-99.795
+House at 610 East Oliver	b	32.9475	-99.7957
+House at 709 East Reynolds	b	32.9412	-99.7941
+House at 719 East Reynolds	b	32.9412	-99.7935
+House at 815 East Campbell	b	32.9489	-99.7916
+Hubbard Creek Bridge	t	32.6904	-99.165
+J. D. Magee House	b	32.4531	-99.743
+J. G. Higginbotham House	b	32.4735	-99.7406
+J. P. Astin House	b	32.949	-99.8021
+J. W. Evans House	b	32.4527	-99.7447
+Jhules Reading House	b	32.4537	-99.7424
+Jones County Courthouse	b	32.7565	-99.8969
+Luce Hall	b	32.4666	-99.711
+McDonald Hall	b	32.4515	-99.7436
+McMurry College Administration Building	b	32.4292	-99.7515
+Nathan J. and Nancy Roberts House	b	32.4441	-99.7397
+O. D. and Ada Dillingham House	b	32.4291	-99.737
+Old Bryant, Link Building	b	32.9447	-99.8036
+Old Penick, Hughes Company	b	32.944	-99.8029
+Old Taylor County Courthouse and Jail	b	32.2861	-99.8271
+Old West Texas Utilities Company	b	32.9458	-99.8021
+Oscar P. Thomas House	b	32.4518	-99.7449
+Paramount Theater	b	32.4522	-99.7343
+Robert E. Howard House	b	32.1214	-99.1721
+Roland A. D. Green House	b	32.4329	-99.7494
+SMS Building	b	32.9451	-99.8016
+Sacred Heart Catholic Church	b	32.4408	-99.7425
+Saint John's Methodist Church	b	32.944	-99.8001
+Stamford City Hall	b	32.9455	-99.8014
+State Highway 23 Bridge at the Clear Fork of the Brazos River	t	32.9328	-99.2152
+Texas and Pacific Railway Depot	b	32.3927	-99.3952
+Thomas L. Blanton House	b	32.4436	-99.765
+Travis Elementary School and Cafetorium	b	32.439	-99.7368
+U.S. Weather Bureau Building	b	32.4591	-99.739
+US Post Office	b	32.9449	-99.8025
+Universal Manufacturing Company Building	b	32.4476	-99.7302
+W. A. V. Cash House	b	32.4359	-99.7471
+West Texas Utilities Company Power Plant	b	32.4512	-99.7223
+William A. Minter House	b	32.4524	-99.7391
+William J. Fulwiler House	b	32.4377	-99.7491
+William and Evla Stith House	b	32.4528	-99.7404
+William and Mary Ackers House	b	32.4495	-99.7398
+William and Shirley Swenson House	b	32.4695	-99.7414
+Zabloudil, Hendrick House	b	32.458	-99.7379

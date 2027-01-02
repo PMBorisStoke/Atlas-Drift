@@ -1,0 +1,68 @@
+Athens Historic District	d	41.9515	-76.516
+Bloomsburg Historic District	d	41.0045	-76.4576
+Eagles Mere Historic District	d	41.4193	-76.5772
+Eagles Mere Historic District	d	41.4236	-76.5762
+Ellen and Charles F. Welles House	d	41.6611	-76.2617
+Milton Historic District	d	41.0238	-76.8506
+Muncy Historic District	d	41.2051	-76.7849
+Towanda Historic District	d	41.7739	-76.4465
+Worlds End State Park Family Cabin District	d	41.4674	-76.5765
+Wyalusing Borough Historic District	d	41.669	-76.2593
+Allenwood River Bridge	t	41.1078	-76.8899
+Benjamin Evans House	b	41.0436	-76.2216
+Benjamin Griffey House	b	41.1218	-76.9651
+Berwick Armory	b	41.0577	-76.2332
+Bittenbender Covered Bridge	t	41.1809	-76.2246
+Bradford County Courthouse	b	41.7665	-76.4389
+Bridge in Athens Township	t	41.958	-76.514
+Bridge in Fishing Creek Township	t	41.1515	-76.2955
+Bridge in Lewis Township	t	41.4483	-76.9809
+Clemuel Ricketts Mansion	b	41.3526	-76.3199
+Col. James Cameron House	b	41.0024	-76.8616
+Creasyville Covered Bridge	t	41.2121	-76.4612
+Ellen and Charles F. Welles House	b	41.6609	-76.2574
+Factory Bridge	t	41.0737	-76.903
+Forksville Covered Bridge	t	41.4885	-76.5998
+Fowlersville Covered Bridge	t	41.0553	-76.3272
+George W. Search House	b	41.151	-76.1508
+Gottlieb Brown Covered Bridge	t	41.0019	-76.7737
+Hillsgrove Covered Bridge	t	41.4609	-76.6711
+Hopper-Snyder Homestead	b	41.0943	-76.8556
+Houseknecht Farm	b	41.1796	-76.645
+Hower-Slote House	b	41.1019	-76.7958
+Jackson Mansion and Carriage House	b	41.0576	-76.2349
+Josiah Hess Covered Bridge No. 122	t	41.1149	-76.3394
+Jud Christie Covered Bridge No. 95	t	41.196	-76.4729
+Keefer Covered Bridge No. 7	t	41.0331	-76.6915
+Knapp's Covered Bridge	t	41.786	-76.5533
+Kramer Covered Bridge No. 113	t	41.1211	-76.4319
+Lairdsville Covered Bridge	t	41.2073	-76.6357
+Methodist Episcopal Church of Burlington	b	41.7734	-76.6312
+Milton Armory	b	41.017	-76.8493
+Milton Freight Station	b	41.0196	-76.852
+Noxen School	b	41.4265	-76.0552
+Old White Mill	b	41.6141	-76.0464
+Patterson Covered Bridge No. 112	t	41.1095	-76.4172
+Pennsylvania Canal and Limestone Run Aqueduct	t	41.0194	-76.8532
+Phillip Paul Bliss House	b	41.8581	-76.342
+Protection of the Flag Monument	o	41.9509	-76.516
+Reading-Halls Station Bridge	t	41.2359	-76.8325
+Sam Eckman Covered Bridge No. 92	t	41.1776	-76.4903
+Shoemaker Covered Bridge	t	41.1514	-76.536
+Sonestown Covered Bridge	t	41.3464	-76.555
+Spalding Memorial Library, Tioga Point Museum	b	41.9517	-76.5164
+St. James Episcopal Church	b	41.2015	-76.7856
+St. Stanislaus Institute	b	41.1924	-76.016
+Stillwater Covered Bridge No. 134	t	41.1519	-76.3605
+Sullivan County Courthouse	b	41.4236	-76.4938
+Troy Public High School	b	41.7891	-76.7852
+Twin Bridges-East Paden Covered Bridge No. 120	t	41.107	-76.3567
+Twin Bridges-West Paden Covered Bridge No. 121	t	41.107	-76.3567
+Universalist Meeting House of Sheshequin	b	41.8764	-76.4995
+Van Dyne Civic Building	b	41.7864	-76.7859
+Wanich Covered Bridge No. 69	t	41.0399	-76.4832
+Warrior Run Presbyterian Church	b	41.0988	-76.8065
+Watsontown River Bridge	t	41.081	-76.8651
+William Kirk House	b	41.099	-76.8117
+Williamsport Armory	b	41.2543	-76.9921
+Y Covered Bridge No. 156	t	41.2898	-76.3642

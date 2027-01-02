@@ -1,0 +1,3 @@
+Escalante Historic District	d	37.7745	-111.6023
+Boulder Elementary School	b	37.9089	-111.4234
+Coombs Village Site	s	37.9104	-111.4232

@@ -1,0 +1,67 @@
+Eastern Oklahoma Tuberculosis Sanatorium	d	34.7696	-95.0833
+Hugo Historic District	d	34.013	-95.5145
+Jeff Lee Park Bath House and Pool	d	34.9448	-95.7607
+McAlester Downtown Historic District	d	34.9319	-95.7671
+Robbers Cave State Park	d	34.987	-95.3512
+Administration Building	b	34.809	-95.3083
+Albion State Bank	b	34.6634	-95.0999
+Aldridge Hotel	b	34.9323	-95.7668
+Antlers Frisco Depot and Antlers Spring	b	34.23	-95.6209
+Blackburn's Station Site	s	34.6848	-95.7444
+Bowers School	b	34.9139	-95.4215
+Busby Office Building	b	34.9333	-95.7677
+Busby Theatre	b	34.9336	-95.7669
+Cambria School	b	34.8835	-95.5052
+Capt. Charles LeFlore House	b	34.6048	-95.9761
+Chief's House	b	34.0232	-95.1819
+Clayton High School, Auditorium	b	34.5896	-95.3547
+Cole Chapel School	b	34.9055	-95.5424
+Colony Park Pavilion	t	34.8114	-95.3081
+Cupco Church	b	34.6959	-95.3095
+Degnan School	b	34.9471	-95.3526
+Federal Building and US Courthouse	b	34.9325	-95.7652
+Fewell School	b	34.5217	-95.0427
+First Presbyterian Church	b	34.9344	-95.7784
+Frisco Railroad Depot	b	34.588	-95.3521
+Great Western Coal and Coke Company Building	b	34.9168	-95.2939
+Great Western Coal and Coke Company Mine No. 3	s	34.9161	-95.2979
+Hokey's Drugstore	b	34.9273	-95.7155
+Holloway's Station	s	34.9776	-95.0486
+Hugo Armory	b	34.0085	-95.5102
+Hugo Frisco Railroad Depot	b	34.0122	-95.5151
+Hugo Public Library	b	34.0084	-95.5109
+International Temple, Supreme Assembly, Order of the Rainbow for Girls	b	34.9344	-95.765
+Isaac Billy Homestead and Family Cemetery	b	34.546	-95.6959
+James Martin Baggs Log Barn	b	34.4024	-95.0651
+L'Ouverture Gymnasium	b	34.9257	-95.7509
+Mass Grave of the Mexican Miners	s	34.9276	-95.7426
+Mato Kosyk House	b	34.6758	-95.1236
+McAlester Armory	b	34.9434	-95.7607
+McAlester DX	b	34.9323	-95.7642
+McAlester House	b	34.9557	-95.7609
+McAlester Scottish Rite Temple	b	34.9355	-95.7657
+Mine Rescue Station Building	b	34.9262	-95.7684
+Mitchell Hall	b	34.9094	-95.322
+New State School	b	34.7306	-95.6017
+OKLA Theater	b	34.9404	-95.7796
+Panola High School and Gymnasium	b	34.9279	-95.2148
+Perryville	s	34.869	-95.8153
+Pittsburg County Courthouse	b	34.9332	-95.767
+Pittsburg School and Gymnasium	b	34.7155	-95.8543
+Pusley's Station	s	34.6979	-95.4711
+Riddle's Station Site	s	34.9207	-95.257
+Rock Creek Bridge	t	34.6489	-95.7325
+Rosenstein Building	b	34.9201	-95.2993
+Sacred Heart Catholic Church and Rectory	b	34.9167	-95.3125
+Saints Cyril and Methodius Russian Orthodox Greek Catholic Church	b	34.8435	-95.5707
+Snow School	b	34.3967	-95.4126
+Speer School	b	34.1137	-95.5485
+Spencer Academy	s	34.1476	-95.3605
+Spencerville School Campus	b	34.142	-95.3705
+St. Joseph's Catholic Church	b	34.9324	-95.7182
+Tuskahoma	b	34.6415	-95.2811
+United Founders Life Tower	b	34.587	-95.4082
+Valliant School Gymnasium, Auditorium	b	34.0044	-95.0879
+Waddell's Station Site	s	34.567	-95.9342
+Warden's House	b	34.9527	-95.7823
+Willie W. Wilson House	b	34.0119	-95.2651

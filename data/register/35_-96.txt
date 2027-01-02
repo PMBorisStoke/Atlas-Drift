@@ -1,0 +1,116 @@
+Creek National Capitol	B	35.6228	-95.972
+Stone Barracks	B	35.8065	-95.2566
+Bacone College Historic District	d	35.7752	-95.3355
+Checotah Business District	d	35.4702	-95.5231
+Eufaula Business District	d	35.2869	-95.5825
+Founders' Place Historic District	d	35.7588	-95.3836
+Harmon Athletic Field	d	35.6182	-95.9643
+Kendall Place Historic District	d	35.7553	-95.3857
+Moton School Campus Historic District	d	35.7619	-95.5496
+Muskogee Depot and Freight District	d	35.7481	-95.3743
+Nichols Park	d	35.408	-95.9766
+Okmulgee Country Club and Golf Course	d	35.6061	-95.9471
+Okmulgee Downtown Historic District	d	35.6235	-95.9698
+Pre-Statehood Commercial District	d	35.7505	-95.3696
+Rio Grande Ranch Headquarters Historic District	d	35.8487	-95.2585
+"Spirit of the American Doughboy" Statue	o	35.7645	-95.4141
+A. C. Trumbo House	b	35.7538	-95.384
+A. J. Mason Building	b	35.8389	-95.4385
+A. W. Patterson House	b	35.7534	-95.3847
+Administration Building, Post Hospital	b	35.8069	-95.2532
+Amos Parkinson House	b	35.9654	-95.3742
+Andrew W. Robb House	b	35.7454	-95.3854
+Ash Creek School	b	35.0118	-95.3879
+Baccus House	b	35.2122	-95.9265
+Beth Israel Temple	b	35.7487	-95.3807
+C. L. Cooper Building	b	35.2844	-95.58
+Canadian Jail and Livery Stable	b	35.1787	-95.6564
+Central Baptist Church	b	35.7535	-95.3701
+Checotah City Hall	b	35.4711	-95.5225
+Checotah MKT Depot	b	35.4712	-95.5369
+Cherokee National Cemetery	s	35.7974	-95.2295
+Choate Cabin	b	35.1603	-95.7735
+Cobb Building	b	35.9605	-95.3763
+Collin McKinney House	b	35.9515	-95.3624
+Commandant's Quarters	b	35.8091	-95.2524
+Cotton Storage House	t	35.1189	-95.2327
+Dragoon Commandant's Quarters	b	35.7981	-95.2575
+Eastside Baptist Church	b	35.626	-95.9585
+Edmund McCurtain House	b	35.1286	-95.1623
+Escoe Building	b	35.7497	-95.3691
+Eufaula Armory	b	35.2894	-95.5819
+F. B. Fite House and Servant's Quarters	b	35.7582	-95.3862
+First Baptist Central Church	b	35.6277	-95.9701
+First Baptist Church	b	35.7529	-95.3742
+First Church of Christ, Scientist	b	35.753	-95.376
+First Methodist Episcopal Church	b	35.7537	-95.3585
+First National Bank of Wagoner	b	35.9597	-95.3775
+First Presbyterian Church	b	35.4423	-95.9867
+First Presbyterian Church of Coweta	b	35.9497	-95.652
+First Soil Conservation District Dedication Site	s	35.3083	-95.6173
+Fort Davis	s	35.7834	-95.3266
+Fort Gibson National Cemetery	s	35.8042	-95.2292
+Frederick Parkinson House	b	35.9634	-95.3733
+George A. Murphy House	b	35.7533	-95.385
+Grant Foreman House	b	35.7535	-95.3868
+Grayson Jail	b	35.5031	-95.8737
+Green McCurtain House	b	35.1287	-95.1572
+Haskell County Courthouse	b	35.254	-95.0801
+Haygood-Shephard American Legion Post 103	b	35.6297	-95.9532
+Honey Springs Battlefield	s	35.5498	-95.4788
+Hotel Muskogee	b	35.7487	-95.3685
+Hugh Henry House	b	35.4506	-95.9836
+J. C. Welch House	b	35.7537	-95.3863
+Jamison Cemetery	s	35.8395	-95.3576
+John W. Gibson House	b	35.9563	-95.3673
+Kennedy Mansion	b	35.6189	-95.9156
+Kinta High School	b	35.1083	-95.2379
+Koweta Mission Site	s	35.9312	-95.6439
+Manhattan Building	b	35.7494	-95.372
+Manual Training High School for Negroes	b	35.7567	-95.3691
+Masonic Temple	b	35.7497	-95.3766
+McIntosh County Courthouse	b	35.2872	-95.5843
+Methodist Episcopal Church, South	b	35.4708	-95.5247
+Miller-Washington School	b	35.897	-95.5872
+Muskogee County Courthouse	b	35.7503	-95.3833
+Muskogee Municipal Building	b	35.7502	-95.3718
+Nancy Taylor No. 1 Oil Well Site	s	35.8426	-95.7318
+Nash-Swindler House	b	35.7969	-95.2485
+Newport Hotel and Restaurant	b	35.9586	-95.3774
+Officer's Quarters	b	35.8092	-95.2519
+Oklahoma Odd Fellows Home at Checotah	b	35.4812	-95.5216
+Okmulgee Armory	b	35.6271	-95.9767
+Okmulgee Colored Hospital	b	35.6343	-95.9611
+Okmulgee County Courthouse	b	35.6223	-95.9745
+Okmulgee Public Library	b	35.6215	-95.9755
+Okmulgee Stock Pavilion	b	35.6375	-95.9749
+Oktaha School	b	35.5764	-95.4716
+Post Adjutant's Office	b	35.8088	-95.2544
+Post Blacksmith Shop	b	35.8091	-95.254
+Poteau School Gymnasium, Auditorium	b	35.0321	-95.7132
+Railroad Exchange Building	b	35.7498	-95.3698
+Red Bird City Hall	b	35.8946	-95.5896
+Reverend L.W. Thomas Homestead	b	35.6733	-95.4176
+Rock Front	b	35.2141	-95.9265
+Scott Store	b	35.118	-95.2315
+Seawell-Ross-Isom House	b	35.8039	-95.2568
+Severs Block	b	35.6234	-95.9714
+Severs Hotel	b	35.7486	-95.3704
+St James Episcopal Church	b	35.9585	-95.3731
+St. Anthony's Catholic Church	b	35.6186	-95.9726
+St. Philip's Episcopal Church	b	35.7574	-95.3773
+St. Thomas Primitive Baptist Church	b	35.6692	-95.4246
+Stigler School Gymnasium, Auditorium	b	35.2586	-95.128
+Surety Building	b	35.7493	-95.3716
+Tabor House	b	35.4705	-95.5281
+Taft City Hall	b	35.7611	-95.5453
+Tipton Ridge School	b	35.1209	-95.5074
+Union Agency	b	35.7668	-95.4169
+United States Post Office and Courthouse	b	35.7495	-95.3756
+V. R. Coss House	b	35.7531	-95.3846
+Van Tuyl Homeplace	b	35.9302	-95.5425
+W.E.B. DuBois School	b	35.6683	-95.4235
+Wagoner Armory	b	35.96	-95.3712
+Ward Chapel AME Church	b	35.7545	-95.3783
+Way House	b	35.962	-95.3725
+William McAnally House	b	35.9513	-95.3674

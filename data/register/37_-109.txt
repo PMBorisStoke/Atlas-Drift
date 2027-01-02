@@ -1,0 +1,24 @@
+Lowry Ruin	T	37.5864	-108.9122
+Mesa Verde Administrative District	D	37.1831	-108.4913
+Chapin Mesa Village Historic District	d	37.1854	-108.4896
+Hovenweep National Monument	d	37.4432	-108.9824
+Mesa Verde National Park	d	37.2592	-108.3912
+Bauer Bank Block	b	37.345	-108.2895
+Cortez High School	b	37.3466	-108.5833
+Dey Building	b	37.6926	-108.0321
+Entrance Residence, Check Station Residence	b	37.3399	-108.4123
+Ertel Funeral Home	b	37.3494	-108.5849
+Exon & Rush Meat Market and Mercantile	b	37.4723	-108.5041
+Haynie Site	s	37.3791	-108.5043
+Lebanon School	b	37.4579	-108.5921
+Mancos High School	b	37.3455	-108.2929
+Mancos Opera House	b	37.3365	-108.2903
+Montezuma Valley Irrigation Company Flume No. 6	t	37.3479	-108.5028
+Montezuma Valley National Bank and Store Building	b	37.3489	-108.5849
+Park Point Fire Lookout	b	37.2806	-108.4615
+Rico City Hall	b	37.6926	-108.0305
+Rock Springs Ranger Station	b	37.2163	-108.5461
+Southern Hotel	b	37.4763	-108.503
+William Kauffman House	b	37.6932	-108.0298
+Wrightsman House	b	37.3459	-108.2908
+Yucca House National Monument	t	37.2504	-108.6858

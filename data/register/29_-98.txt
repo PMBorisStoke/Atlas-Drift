@@ -1,0 +1,136 @@
+Belvin Street Historic District	d	29.8795	-97.9511
+Caldwell County Courthouse Historic District	d	29.8843	-97.6704
+Cen, Tex Wool Mill Historic District	d	29.901	-97.9167
+City Water Works	d	29.0893	-97.2928
+Cuero Commercial Historic District	d	29.0917	-97.2915
+Dunbar Historic District	d	29.8795	-97.9437
+East Main Street Residential Historic District	d	29.0883	-97.286
+First Shot Monuments Historic District	d	29.4457	-97.5236
+Flatonia Historic District	d	29.6875	-97.1082
+Gonzales Commercial Historic District	d	29.5024	-97.4529
+Hays County Courthouse Historic District	d	29.8829	-97.9404
+King-Woods Farmstead	d	29.5694	-97.9538
+Martindale Central Historic District	d	29.8413	-97.8442
+Seguin Commercial Historic District	d	29.5701	-97.9643
+Seguin Commercial Historic District	d	29.5709	-97.9646
+Terrell, Reuss Streets Historic District	d	29.0967	-97.289
+Yoakum Commercial Historic District	d	29.2885	-97.1508
+Zedler Mill Historic District	d	29.6675	-97.6512
+Albert and Kate Leinhardt House	b	29.0867	-97.284
+Alfred Friar House	b	29.0952	-97.2872
+Arthur Burns House	b	29.0959	-97.2874
+Augusta Hofheinz House	b	29.8766	-97.9527
+Baker House	b	29.2889	-97.1405
+Barber House	b	29.879	-97.9535
+Bates, Sheppard House	b	29.0927	-97.2866
+Belger-Cahill Lime Kiln	t	29.8993	-97.9262
+Billow, Thompson House	b	29.0925	-97.2862
+Braches House	b	29.4761	-97.3093
+Breeden, Runge Wholesale Grocery Company Building	b	29.0926	-97.2954
+Burleson-Knispel House	b	29.9123	-97.9289
+Caldwell House	b	29.8835	-97.9516
+Callaway, Gillette House	b	29.0952	-97.2855
+Cape House	b	29.8831	-97.9445
+Cemetery Chapel, San Marcos Cemetery	t	29.8868	-97.9575
+Charles Cook House	b	29.0959	-97.2884
+Charles J. and Alvina Ott House	b	29.091	-97.2864
+Charles Wittmer House	b	29.0868	-97.2926
+Church of the Blessed Virgin Mary, the Queen of Peace	b	29.3423	-97.0692
+Claiborne Kyle Log House	b	29.9656	-97.9025
+Clement, Nagel House	b	29.0856	-97.2865
+Cock House	b	29.8833	-97.9369
+Colston, Gohmert House	b	29.0957	-97.2853
+Cora Jackman Donalson House	b	29.9901	-97.8801
+Cuero Gin	b	29.0919	-97.2959
+Cuero High School	b	29.0988	-97.2848
+Cuero Hydroelectric Plant	t	29.1298	-97.3115
+Dane Wittenbert House	b	29.0849	-97.2892
+De Witt County Courthouse	b	29.0918	-97.2889
+DeWitt County Monument	o	29.0882	-97.2761
+E. A. Daule House	b	29.0901	-97.2981
+Edward Mugge House	b	29.092	-97.2928
+Edwards High School	b	29.51	-97.4407
+Elisha Stevens House	b	29.0957	-97.2841
+Emil Leonardt House	b	29.0854	-97.2851
+Emmanuel Episcopal Church	b	29.8855	-97.6735
+English-German School	b	29.0861	-97.292
+Episcopalian Rectory	b	29.8828	-97.9434
+Erskine House No. 1	b	29.5673	-97.9646
+Farmers Union Gin Company	b	29.8762	-97.9407
+Fire Station and City Hall	b	29.884	-97.9414
+First Methodist Church	b	29.0911	-97.2883
+First United Methodist Church	b	29.8842	-97.9432
+Fisher Hall	b	29.8766	-97.9546
+Floyd Buchel House	b	29.0918	-97.286
+Fort Street Presbyterian Church	b	29.8819	-97.9467
+Frank Marie House	b	29.0936	-97.2856
+Goforth-Harris House	b	29.8852	-97.9447
+Gonzales County Courthouse	b	29.5009	-97.4521
+Gonzales County Jail	b	29.5013	-97.452
+Gonzales Memorial Museum and Amphitheater Historic District	b	29.5132	-97.4408
+Grace Episcopal Church	b	29.0929	-97.2899
+Green and Faris Buildings	b	29.882	-97.9402
+Hardscramble	b	29.6369	-97.8812
+Hardy-Williams Building	b	29.8835	-97.9406
+Hays County Courthouse	b	29.8826	-97.9407
+Hays County Jail	b	29.8805	-97.9426
+Heard House	b	29.8795	-97.9467
+House at 1002 Stockdale	b	29.0801	-97.2938
+House at 404 Stockdale	b	29.0857	-97.291
+House at 609 East Live Oak	b	29.0903	-97.2842
+Hutchison House	b	29.8858	-97.9403
+J. B. Chaddock House	b	29.0865	-97.2853
+J. B. Farris House	b	29.0936	-97.2886
+J. M. Reuss House	b	29.086	-97.2902
+John W. Burns House	b	29.0921	-97.2872
+John Y. Bell House	b	29.0963	-97.2855
+Johnson House	b	29.8772	-97.9535
+Joseph F. Johnson House	b	29.5637	-97.9742
+Katherine Anne Porter House	b	29.9894	-97.8799
+Keller, Grunder House	b	29.0865	-97.2889
+Kennard House	b	29.5062	-97.4697
+Kone-Cliett House	b	29.8811	-97.9509
+Kyle City Hall	b	29.9885	-97.8772
+Leesville Schoolhouse	b	29.4067	-97.7329
+Leske Bar	b	29.092	-97.295
+Lockhart Vocational High School	b	29.886	-97.6631
+Los Nogales	b	29.5662	-97.9634
+Lynch, Probst House	b	29.0921	-97.2854
+M. A. Withers House	b	29.8711	-97.7273
+M. D. Bennett House	b	29.0903	-97.2868
+Macedonia Baptist Church	b	29.087	-97.2986
+Main Building, Southwest Texas Normal School	b	29.8894	-97.939
+May, Hickey House	b	29.2611	-97.1447
+McKie-Bass Building	b	29.8735	-97.9416
+Meissner, Pleasants House	b	29.0894	-97.287
+Moore Grocery Company	b	29.8819	-97.9381
+Municipal Power Plant	b	29.2859	-97.1514
+O. F. and Mary Prigden House	b	29.093	-97.2858
+Old Beer and Ice Warehouse	b	29.096	-97.2923
+Park Hotel	b	29.5675	-97.9638
+Pettey House	b	29.8832	-97.9511
+Ragsdale-Jackman-Yarbough House	b	29.8793	-97.9463
+Rylander-Kyle House	b	29.8786	-97.9471
+S. I. Ott House	b	29.0909	-97.2866
+Saffold Dam	s	29.5512	-97.9703
+San Marcos Colored School Home Economics Building	b	29.8761	-97.9465
+San Marcos Milling Company	b	29.8761	-97.9387
+San Marcos Telephone Company	b	29.8733	-97.9422
+Sebastopol	b	29.5695	-97.9729
+Simon Building	b	29.8833	-97.9413
+Smith House	b	29.8815	-97.9496
+St. Mary's Church of the Assumption	b	29.6699	-97.0669
+St. Michael's Catholic Church	b	29.0902	-97.2879
+State Highway 27 Bridge at the Guadalupe River	t	29.0654	-97.3225
+State Highway 3-A Bridge at Plum Creek	t	29.6555	-97.601
+Sts. Cyril and Methodius Church	b	29.4234	-97.1658
+Thomas Harrison and Mollie Spooner House	b	29.5031	-97.4559
+Valentine Ley House	b	29.0864	-97.2918
+W. F. Thomson House	b	29.0939	-97.2859
+W. H. Crain House	b	29.0903	-97.2854
+Walter Hofheinz House	b	29.8784	-97.9497
+William Buckner and Sue Houston House	b	29.5036	-97.4497
+William and L. F. Eichholz House	b	29.0933	-97.294
+William, Sr. Frobese House	b	29.0855	-97.2904
+Williams-Tarbutton House	b	29.8828	-97.951
+Wofford, Finney House	b	29.0968	-97.2865

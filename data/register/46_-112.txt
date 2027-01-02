@@ -1,0 +1,18 @@
+Rankin Ranch	B	46.6302	-111.5684
+Mann Gulch Wildfire Historic District	d	46.8901	-111.898
+McMaster Ranch Historic District	d	46.5233	-111.699
+The Grant-Marshall Lime Kiln Historic District	d	46.5685	-111.9963
+Crow Creek Water Ditch	t	46.331	-111.7006
+Eagle Guard Station	b	46.3239	-111.7472
+Fort Logan and Blockhouse	s	46.6799	-111.1683
+Fraternity Hall	b	46.275	-111.9464
+Hall Bungalow	b	46.147	-111.973
+Maudlow School	b	46.1075	-111.1722
+McCormick's Livery and Feed Stable Sign	s	46.3183	-111.6295
+Montana Aeronautics Commission Operations Historic District	b	46.6024	-111.9931
+Spokane Hill Airway Beacon	t	46.5426	-111.7114
+St. Joseph's Catholic Mission Church	b	46.4089	-111.4494
+State Bank of Townsend	b	46.3199	-111.5315
+Toston Bridge	t	46.1719	-111.4436
+Valley Masonic Lodge No. 21	b	46.3192	-111.5178
+W. C. Child Ranch	b	46.568	-111.9126

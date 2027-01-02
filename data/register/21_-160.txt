@@ -1,0 +1,19 @@
+Cook Landing Site	S	21.9521	-159.6661
+Old Sugar Mill of Koloa	S	21.9053	-159.4664
+Russian Fort	T	21.9518	-159.6643
+Grove Farm	d	21.9653	-159.3641
+Grove Farm	d	21.9684	-159.3674
+Lihue Civic Center Historic District	d	21.9767	-159.3668
+Albert Spencer Wilcox Building	b	21.9766	-159.3674
+Bishop National Bank of Hawaii	b	21.9562	-159.6664
+Charles Gay House	b	21.9707	-159.6599
+Grove Farm Company Locomotives	t	21.9651	-159.3943
+Gulick-Rowell House	b	21.9582	-159.6691
+Hanapepe Town Lot No. 18	b	21.9115	-159.5873
+Kikiaola	t	21.972	-159.657
+Lihue Hongwanji Mission	b	21.9925	-159.366
+Menehune Fishpond	s	21.9496	-159.3724
+Sakuichi and Chieko Matsumoto Residence	b	21.8743	-159.4519
+Sueoka Market	b	21.904	-159.4653
+US Post Office, Lihue	b	21.9762	-159.3691
+Yamase Building	b	21.9571	-159.669

@@ -1,0 +1,77 @@
+Bryan Downtown Historic District	d	41.4747	-84.553
+Defiance Downtown Historic District	d	41.2857	-84.3629
+Dennis and State Streets Historic District	d	41.8949	-84.036
+Downtown Adrian Commercial Historic District	d	41.899	-84.0374
+Downtown Butler Historic District	d	41.4202	-84.8734
+East Chicago Street Historic District	d	41.9389	-84.9972
+East Chicago Street Historic District	d	41.9418	-84.9943
+East Chicago Street Historic District	d	41.9395	-84.9959
+Fountain City Historic District	d	41.4713	-84.5541
+Hillsdale Downtown Historic District	d	41.9222	-84.6328
+Holgate Avenue Historic District	d	41.2866	-84.3691
+Hudson Downtown Historic District	d	41.8552	-84.3558
+Paulding Downtown Historic District	d	41.1379	-84.581
+St. Louis, Besancon, Historic District	d	41.0508	-84.9389
+Abram C. Fisk House	b	41.9351	-84.9644
+Adrian Engine House No. 1	b	41.8973	-84.036
+Adrian Public Library	b	41.8971	-84.037
+Antwerp Norfolk and Western Depot	b	41.179	-84.7479
+Butler Community Mausoleum	b	41.4304	-84.8498
+Charles Speaker House	b	41.2827	-84.3743
+Civil War Memorial	o	41.8965	-84.0293
+Clark Memorial Hall	b	41.8989	-84.0383
+Deal, J.J., and Son Carriage Factory	b	41.9825	-84.6625
+Defiance Public Library	b	41.2878	-84.3586
+Dennis and State Streets Historic District	b	41.8966	-84.0272
+Dey Road Bridge	t	41.2904	-84.3856
+Dr. H. Huber Block	b	41.0193	-84.0482
+Dr. Leonard Hall House	b	41.8549	-84.3569
+E. O. Grosvenor House	b	41.982	-84.6597
+East Side Fire Station	b	41.281	-84.3512
+Enos Michael House	b	41.7306	-84.9313
+Erastus and Louise Farnham House and Barn	b	41.7231	-84.9349
+First Presbyterian Church	b	41.3898	-84.1275
+Fort Defiance Park	s	41.2875	-84.3567
+Free Church	b	41.6352	-84.8381
+Fulton County Courthouse	b	41.5455	-84.129
+Fulton Lodge No. 248	b	41.5737	-84.006
+Gamaliel Thompson House	b	41.8516	-84.3538
+George B. and Amanda Bradish Horton Farmstead	b	41.7997	-84.1115
+George S. Clement House	b	41.5493	-84.1431
+Goll Homestead	b	41.5562	-84.3641
+Gov. Charles Croswell House	b	41.8999	-84.0325
+Grace Episcopal Church	b	41.9843	-84.6603
+Heman R. Goodrich House	b	41.8503	-84.3553
+Henry County Courthouse	b	41.3908	-84.1243
+Henry County Sheriff's Residence and Jail	b	41.3914	-84.1236
+Hillsdale County Courthouse	b	41.9206	-84.6316
+James Delos Hill House	b	41.5867	-84.6055
+Judge Alexander Latty House	b	41.2807	-84.3728
+Kunkle Log House	b	41.6359	-84.4821
+Lake Shore and Michigan Southern (LS&MS) Railroad Depot, Wauseon	b	41.5474	-84.1369
+Lenawee County Courthouse	b	41.9021	-84.0351
+Lorenzo and Ruth Wells Palmer House	b	41.8646	-84.3493
+Murray D. Van Wagoner Memorial Bridge	t	41.7124	-84.2117
+New York Chicago and St. Louis Railroad Steam Locomotive No. 765	t	41.0879	-84.9371
+Ottawa Waterworks Building	b	41.0215	-84.0365
+Paulding County Carnegie Library	b	41.1362	-84.579
+Paulding County Courthouse	b	41.1377	-84.5801
+Putnam County Courthouse	b	41.0198	-84.0462
+Raisin Valley Friends Meetinghouse	b	41.9382	-84.0056
+Read Jones Touvelle House	b	41.5433	-84.1394
+Riverside Chapel	b	41.2734	-84.3783
+Spencerville Covered Bridge	b	41.2814	-84.9142
+St. Augustine's Catholic Church	b	41.3925	-84.1236
+St. John The Baptist Roman Catholic Church	b	41.0305	-84.0795
+St. John's Lutheran Church	b	41.8963	-84.0305
+St. Mary of Good Counsel Catholic Church	b	41.8948	-84.0332
+St. Paul's Episcopal Church	b	41.2921	-84.7636
+Steuben County Courthouse	b	41.6343	-84.999
+Steuben County Jail	b	41.6339	-84.9991
+Stryker Depot	b	41.5028	-84.4168
+Trunk Line Bridge No. 237	t	41.7698	-84.5732
+William L. Lords House	b	41.7532	-84.8513
+William R., Sr. Kirby House	b	41.9267	-84.5781
+William Treadwell House	b	41.8631	-84.3647
+Williams County Courthouse	b	41.4741	-84.5624
+Wing House	b	41.9389	-84.9975

@@ -1,0 +1,244 @@
+Colorado Chautauqua	D	39.9981	-105.2807
+Georgetown Schoolhouse	B	39.7055	-105.7091
+William's Stables	B	39.8027	-105.5142
+Winks Panorama	B	39.921	-105.4574
+Annex Trout Creek Settele Ranch	d	39.1706	-105.9209
+Arapaho Hills	d	39.6183	-105.037
+Argo Tunnel and Mill	d	39.7431	-105.5057
+Arvada Downtown	d	39.8014	-105.0804
+Auraria 9th Street Historic District	d	39.7417	-105.0038
+Bear Canon Agricultural District	d	39.4039	-105.965
+Bear Creek Canyon Scenic Mountain Drive	d	39.6569	-105.2271
+Bergen Park	d	39.6895	-105.3629
+Berkeley Lake Park	d	39.7827	-105.0485
+Buckley Ranch	d	39.0152	-105.7304
+Byers Peak Ranch	d	39.9409	-105.8334
+Camp George West Historic District	d	39.7365	-105.1733
+Churches Ranch	d	39.807	-105.2065
+Colorow Point Park	d	39.7319	-105.2491
+Como Cemetery	d	39.3258	-105.9025
+Corwina Park, O'Fallon Park, Pence Park	d	39.6474	-105.2871
+Crown Hill Burial Park	d	39.76	-105.0852
+Dedisse Park	d	39.6316	-105.3319
+Denver, Northwestern and Pacific Railway Historic District	d	39.9181	-105.6937
+Denver, Northwestern and Pacific Railway Historic District, Rollinsville & Middle Park Wagon Road	d	39.9122	-105.7107
+EM Ranch	d	39.0817	-105.8142
+Echo Lake Park	d	39.6614	-105.5989
+Eldora Historic District	d	39.9503	-105.5715
+Estabrook Historic District	d	39.3821	-105.4325
+Evergreen Conference District	d	39.6374	-105.314
+Fillius Park	d	39.6963	-105.3542
+First Presbyterian Church of Golden, Unger House	d	39.7526	-105.2191
+Fort Logan National Cemetery	d	39.6477	-105.0462
+Frontenac and Aduddell Mine Complex	d	39.7698	-105.5204
+Genesee Park	d	39.7163	-105.3082
+Guiraud-McDowell Ranch	d	39.1123	-105.8903
+Highland Park	d	39.7633	-105.0268
+Highland Park Historic District	d	39.7609	-105.0186
+Idaho Springs Downtown Commercial District	d	39.7423	-105.5156
+James H. Baugh House	d	39.7788	-105.1254
+Jewish Consuptives' Relief Society	d	39.7439	-105.0684
+Katherine Craig Park	d	39.7121	-105.2878
+Lariat Trail Scenic Mountain Drive	d	39.7415	-105.239
+Little Park	d	39.6575	-105.2458
+Littleton Main Street	d	39.6137	-105.0167
+Lookout Mountain Park	d	39.7332	-105.2421
+Louviers Village	d	39.4775	-105.0069
+Manitou Experimental Forest Station	d	39.1001	-105.0921
+Metzger Farm	d	39.9185	-105.0292
+Midway House	d	39.5465	-105.2775
+Morrison Historic District	d	39.6547	-105.1923
+North Fork Historic District	d	39.4333	-105.2459
+North Fork Historic District	d	39.4152	-105.2657
+Old Highland Business District	d	39.7582	-105.0112
+Potter Highlands Historic District	d	39.7661	-105.0224
+Queen of Heaven Orphanage Summer Camp	d	39.7038	-105.228
+Red Rocks Park District	d	39.666	-105.2048
+Reno Park Addition Historic District	d	39.8003	-105.0847
+Rock Creek Farm Rural Historic District	d	39.9435	-105.1056
+Rocky Flats Plant	d	39.8925	-105.2036
+Schnell Farm	d	39.6606	-105.0845
+Shawnee	d	39.4203	-105.5546
+Soda Creek Ranch	d	39.5612	-105.9949
+Starbuck Park	d	39.6636	-105.2403
+Staunton Ranch Rural Historic Landscape	d	39.5175	-105.3923
+Stocke, Walter Addition Historic District	d	39.8007	-105.0748
+Stonemen's Row Historic District	d	39.7571	-105.0124
+Summit Lake Park	d	39.6	-105.6451
+Tarryall Rural Historic District	d	39.1957	-105.5791
+Tilden School for Teaching Health	d	39.764	-105.0286
+Twelfth Street Historic Residential District	d	39.7538	-105.2242
+Victor Williams Homestead-Sprague Sand Creek Ranch	d	39.1804	-105.4989
+Wahl Ranch	d	39.3923	-105.7912
+Walker Ranch Historic District	d	39.9609	-105.337
+Walker Ranch Historic District	d	39.9767	-105.3632
+Westside Neighborhood	d	39.7384	-105.0023
+Winks Panorama	d	39.9209	-105.4574
+19th Street Bridge	t	39.7599	-105.004
+All Saints Episcopal Church	b	39.7619	-105.0141
+Alpine Hose Company No. 2	b	39.7054	-105.6972
+Ammunition Igloo	t	39.7424	-105.1733
+Amos H. Root Building	b	39.7568	-105.0093
+Arvada Flour Mill	b	39.7984	-105.0814
+Astor House Hotel	b	39.7554	-105.2221
+Avoca Lodge	b	39.6681	-105.081
+Bain Cabin	b	39.9264	-105.4926
+Barnes, Peery House	b	39.758	-105.2218
+Barney L. Ford Building	b	39.7501	-105.0016
+Berkeley School	b	39.7887	-105.035
+Blue Jay Inn	b	39.388	-105.2737
+Boreas Railroad Station Site	s	39.4114	-105.9692
+Bowles House	b	39.8271	-105.0386
+Bradford House II	s	39.6019	-105.1726
+Brook Forest Inn	b	39.5794	-105.3815
+Bryan Hose House	t	39.7436	-105.5134
+Bryant, Webster Elementary School	b	39.7675	-105.0084
+Buchan Cabin	b	39.9705	-105.6034
+Building 710, Defense Civil Preparedness Agency, Region 6 Operations Center	b	39.7112	-105.1208
+Building at 1389 Stuart Street	b	39.7382	-105.0431
+Building at 1390 Stuart Street	b	39.7382	-105.0427
+Building at 1435 Stuart Street	b	39.7393	-105.0431
+Building at 1444 Stuart Street	b	39.7397	-105.0427
+Building at 1471 Stuart Street	b	39.7397	-105.0431
+Calvary Episcopal Church	b	39.7538	-105.2218
+Central City Opera House	b	39.8011	-105.5136
+Chautauqua Auditorium	b	39.9976	-105.2802
+Colorado Amphitheater	t	39.7435	-105.1763
+Colorado National Guard Armory	b	39.7537	-105.2211
+Como Roundhouse, Railroad Depot and Hotel Complex	b	39.3172	-105.892
+Como School	b	39.3169	-105.8971
+Congregational Church	b	39.9981	-105.0879
+Conifer Junction Schoolhouse	b	39.5369	-105.3086
+Cozens Ranch House	b	39.9323	-105.7906
+Davies' Chuck Wagon Diner	b	39.7406	-105.1035
+Deaton Sculptured House	b	39.7007	-105.2774
+Denver Elevator, Grain Elevator	b	39.9767	-105.1298
+Denver Indian Center	b	39.7026	-105.0455
+Denver Tramway Powerhouse	b	39.7551	-105.0094
+Denver and Intermountain Railroad Interurban No. 25	t	39.7196	-105.1233
+Denver and Rio Grande Western Railroad Caboose No. 0578	t	39.7713	-105.1939
+Devils Head Lookout	s	39.2604	-105.1016
+Dickinson Branch Library	b	39.7412	-105.0285
+Dumont School	b	39.7656	-105.604
+Elitch Theatre	b	39.7683	-105.0464
+Emmanuel Shearith Israel Chapel	b	39.744	-105.0038
+Evans-Elbert Ranch	b	39.6535	-105.4815
+Everhardt Ranch	b	39.6019	-105.2758
+Fourth Church of Christ, Scientist	b	39.761	-105.0274
+Fox Mine Office	b	39.9684	-105.2147
+Fox Stone Barn	b	39.9695	-105.2132
+Frederick W. Neef House	b	39.7497	-105.027
+Fruitdale Grade School	b	39.7788	-105.1191
+Geneva Home	b	39.6179	-105.0152
+George Schmidt House	b	39.7527	-105.0149
+Georgetown Loop Railroad	t	39.7007	-105.7105
+Ginacci House	b	39.981	-105.133
+Glenisle	b	39.4096	-105.5005
+Gold Miner Hotel	b	39.9502	-105.5701
+Golden Cemetery	b	39.7274	-105.1956
+Golden High School	b	39.7582	-105.2231
+Grace Episcopal Church	b	39.7052	-105.6966
+Green Mercantile Store	b	39.3933	-105.2779
+Green Mountain Ranch	b	39.2952	-105.2749
+Hamill House	b	39.7048	-105.699
+Hanigan, Canino Terrace	b	39.7658	-105.0039
+Harris Park School	b	39.8277	-105.0338
+Herman Coors House	b	39.7495	-105.2167
+Highlands Masonic Lodge	b	39.7625	-105.0248
+Hildebrande Ranch	b	39.5513	-105.1014
+Hill Section, Golden Hill Cemetery	s	39.7394	-105.1372
+Hiwan Homestead	b	39.6395	-105.3234
+Hose House No. 2	t	39.7441	-105.5265
+Hotel de Paris	b	39.7056	-105.6913
+Humphrey House	b	39.7038	-105.3653
+Indian Park School	b	39.3802	-105.0818
+Inspiration Point	t	39.7867	-105.0582
+Jacoe Store	b	39.9798	-105.1319
+Jefferson Denver South Park and Pacific Railroad Depot	b	39.3772	-105.8011
+John C. Shaffer Barn	b	39.5836	-105.1599
+John and Nettie Kirtley House	b	39.7789	-105.046
+Knight, Wood House	b	39.6129	-105.01
+Kullgren House	b	39.9975	-105.0886
+La Hacienda	b	39.3943	-105.2724
+LaSalla House	b	39.9813	-105.1316
+Lackner's Tavern	b	39.9752	-105.1296
+Lafayette House	b	39.9981	-105.0842
+Lebanon and Everett Mine Tunnels	t	39.6984	-105.7137
+Lewis House	b	39.9981	-105.0896
+Littleton Post Office	b	39.613	-105.0168
+Littleton Town Hall	b	39.6134	-105.0169
+Loretto Heights Academy	b	39.6617	-105.0277
+Lorraine Lodge	b	39.727	-105.2484
+Louviers Village Club	b	39.4761	-105.0071
+Loveland Building and Coors Building	b	39.7555	-105.2216
+Machebeuf Hall	b	39.6621	-105.0289
+McClellan House	b	39.6992	-105.6958
+Methodist Episcopal Church	b	39.743	-105.5171
+Midwest Steel and Iron Works Company Complex	b	39.7409	-105.0157
+Mill City House	b	39.7661	-105.1791
+Miller House	b	39.9975	-105.0861
+Miner Street Bridge	t	39.661	-105.5132
+Mint Saloon	b	39.7612	-105.6826
+Moffat Station	b	39.7543	-105.0058
+Montezuma Schoolhouse	b	39.5817	-105.8669
+Morrison Schoolhouse	b	39.652	-105.1898
+Mount Vernon House	b	39.6948	-105.2088
+National Fuel Company Store	b	39.969	-105.132
+Niblock, Yacovetta Terrace	b	39.7659	-105.0038
+Office of Civil Defense Emergency Operations Center	b	39.7155	-105.1195
+Ore Processing Mill and Dam	b	39.6983	-105.7128
+Oriental Theater	b	39.7768	-105.0435
+Our Lady of Mount Carmel Church	b	39.7663	-105.0044
+Overland Cotton Mill	b	39.6765	-105.004
+Peck House	b	39.7626	-105.6837
+Peterson House	b	39.6449	-105.1296
+Petrelli, DelPizzo House	b	39.98	-105.1316
+Pioneer Sod House	b	39.7809	-105.1257
+Preston House	b	39.7624	-105.0312
+Pride of the Rockies Flour Mill	b	39.7601	-105.0001
+Quaintance Block	b	39.7542	-105.2208
+Rhoades House	b	39.9802	-105.1356
+Richards Mansion	b	39.7555	-105.0575
+Rio Grande Southern Railroad Engine No. 20	t	39.7722	-105.1938
+Rio Grande Southern Railroad, Motor No. 2	t	39.7713	-105.1939
+Rio Grande Southern Railroad, Motor No. 6	t	39.7714	-105.1938
+Rio Grande Southern Railroad, Motor No. 7	t	39.7715	-105.1937
+Robinson House	b	39.978	-105.1315
+Rockland Community Church and Cemetery	b	39.7096	-105.2727
+Rocky Mountain Hotel	b	39.7523	-105.0146
+Rocky Mountain Lake Park	t	39.7822	-105.0295
+Romeo Block	b	39.7593	-105.0155
+Rooney Ranch	b	39.6869	-105.1945
+Russell Gulch I.O.O.F. Hall No. 47, Wagner and Askew	b	39.7803	-105.5349
+Russell-Graves House	b	39.7997	-105.0829
+Samuel and Albina Romano House	b	39.7343	-105.1815
+Silver Plume Depot	b	39.6955	-105.7239
+South Park Community Church	b	39.2247	-105.9996
+South Platte River Bridges	t	39.7433	-105.0161
+Spratlen-Anderson Wholesale Grocery Company, Davis Brothers Warehouse	b	39.7505	-105.0022
+St. Dominic's Church	b	39.759	-105.0258
+St. Elizabeth's Church	b	39.7428	-105.0022
+St. Elizabeth's Retreat Chapel	b	39.7628	-105.0225
+St. Patrick Mission Church	b	39.7635	-105.0068
+Stolmes House	b	39.9764	-105.1302
+Stone House	b	39.6654	-105.0938
+Sugar Building	b	39.7509	-105.0001
+Sunshine School	b	39.9712	-105.3645
+Tallmadge and Boyer Block	b	39.759	-105.0155
+Tarryall School	b	39.1204	-105.4741
+Tego Brothers Drugstore, State National Bank of Louisville	b	39.977	-105.1315
+Teller House	b	39.8008	-105.5133
+The Fort	b	39.6288	-105.1925
+The Terrace	b	39.9984	-105.0886
+Thiede Ranch	b	39.6971	-105.249
+Thomas House	b	39.9779	-105.1363
+Tivoli Brewery Company	b	39.7453	-105.0052
+Toll House	b	39.7044	-105.7036
+Tower of Memories	b	39.7584	-105.0927
+Union High School	b	39.8276	-105.0328
+West Forty-sixth Avenue Parkway	t	39.7803	-105.0263
+Westminster University	b	39.8473	-105.032
+William J. Dunwoody House	b	39.755	-105.0202
+William J. Gregory House	b	39.8444	-105.0341
+William Norman Bowman House, Yamecila	b	39.7224	-105.0341
+Zeitz Buckhorn Exchange	b	39.7323	-105.0166

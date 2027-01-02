@@ -1,0 +1,283 @@
+59th Avenue Residential Historic District	d	33.548	-112.1872
+Alvarado Historic District	d	33.4714	-112.0708
+Ashland Place Historic District	d	33.4741	-112.0716
+Blount Addition Historic District	d	33.4634	-112.0763
+Brentwood Historic District	d	33.4643	-112.0451
+Camelback 32	d	33.5094	-112.0106
+Campus Vista Historic District	d	33.4866	-112.0881
+Casa Del Northern	d	33.5536	-112.0692
+Cheery Lynn Historic District	d	33.4846	-112.0504
+Chelsea Place Historic District	d	33.4645	-112.0764
+Coffelt-Lamoreaux Homes Historic District	d	33.4342	-112.1021
+Coronado Neighborhood Historic District	d	33.4727	-112.0577
+Coronado Neighborhood Historic District	d	33.4686	-112.0531
+Country Club Park Historic Subdivision	d	33.4785	-112.0616
+Del Norte Place Historic District	d	33.4753	-112.0939
+Dudley and Hope Windes Farmstead	d	33.3653	-112.1155
+Earll Place Historic District	d	33.4838	-112.0458
+East Alvarado Historic District	d	33.4726	-112.0678
+East Evergreen Historic District	d	33.4664	-112.0675
+Encanto Vista Historic District	d	33.4781	-112.0848
+Encanto, Palmcroft Historic District	d	33.4718	-112.0881
+Encanto, Palmcroft Historic District	d	33.4738	-112.0878
+Encanto, Palmcroft Historic District	d	33.466	-112.0913
+Encanto-Palmcroft Historic District	d	33.4805	-112.0998
+F. Q. Story Neighborhood Historic District	d	33.4622	-112.0884
+Fairview Place Historic District	d	33.4702	-112.0938
+Garfield Historic District	d	33.4576	-112.0588
+Glendale Gardens Historic District	d	33.5447	-112.1674
+Glendale Townsite, Catlin Court Historic District	d	33.5436	-112.1844
+Glendale Townsite, Catlin Court Historic District	d	33.5439	-112.1827
+Glendale Tract Historic District	d	33.5522	-112.1678
+Grand Avenue Commercial Historic District	d	33.4594	-112.0918
+Idylwilde Park Historic District	d	33.4911	-112.0571
+Kenilworth Historic District	d	33.4637	-112.0805
+La Hacienda Historic District	d	33.4807	-112.0694
+Los Olivos Historic District	d	33.4733	-112.0682
+Manistee Ranch	d	33.5521	-112.1706
+Margarita Place Historic District	d	33.4796	-112.0927
+Medlock Place Historic District	d	33.5073	-112.0784
+Miracle Mile Historic District	d	33.4657	-112.049
+Myrtle Avenue Residential Historic District	d	33.5417	-112.1971
+North Encanto Historic District	d	33.4827	-112.0965
+North Garfield Historic District	d	33.4623	-112.0556
+Northfield Historic District	d	33.5451	-112.1871
+Oakland Historic District	d	33.4537	-112.0908
+Oakland Historic District	d	33.4537	-112.0913
+Phoenix Homesteads Historic District	d	33.4847	-112.0237
+Phoenix Indian School Historic District	d	33.4979	-112.0704
+Phoenix Townsite	d	33.4499	-112.0657
+Phoenix Union High School Historic District	d	33.453	-112.0649
+Pierson Place	d	33.5063	-112.0788
+Portland Street Historic District	d	33.4598	-112.0805
+Roosevelt Historic District	d	33.4585	-112.0785
+Royale Gardens II	d	33.5116	-112.0402
+Sage Acres Historic District	d	33.5262	-112.1619
+Sahuaro Ranch	d	33.5767	-112.1894
+Sands Estate Historic District	d	33.5475	-112.1823
+Sun-Up Ranch	d	33.8957	-112.1492
+Sutton Place	d	33.4888	-112.0263
+Tal’-Wi-Wi Ranch	d	33.5712	-112.3583
+The Olympus Condominiums	d	33.5313	-112.0751
+Thunderbird Estates and The McDonald Addition Historic District	d	33.5553	-112.1845
+Victoria Place Historic District	d	33.4567	-112.0634
+Villa Verde Plat A and Villa Verde Plat B Historic District	d	33.4721	-112.124
+Westwood Village and Estates Historic District	d	33.4868	-112.1059
+Willo Historic District	d	33.4743	-112.0782
+Willo Historic District	d	33.4743	-112.0791
+Windsor Square Historic District	d	33.5124	-112.0704
+Woodland Historic District	d	33.4506	-112.088
+Woodlea Historic District	d	33.4994	-112.0877
+Yaple Park Historic District	d	33.5038	-112.0803
+6th Avenue Hotel-Windsor Hotel	b	33.4491	-112.0811
+915 E. Pierce Street/Grand Pyramid House	b	33.4464	-112.061
+Adam Diller House	b	33.5638	-112.0828
+Adams School	b	33.4495	-112.0835
+Adobe House, Glendale Historic Entryway	b	33.5433	-112.188
+Anchor Manufacturing Co.	b	33.4424	-112.0734
+Anderson, Johannes House	b	33.4501	-112.0855
+Arizona Academy, North Hall and South Hall	b	33.4637	-112.0515
+Arizona Compress & Warehouse Co. Warehouse	b	33.4458	-112.0538
+Arizona State Capitol Building	b	33.4482	-112.0972
+Arizona State Hospital Building	b	33.4523	-112.0262
+Arvizu's El Fresnal Grocery Store	b	33.4433	-112.0691
+Asbury, Cline R. / Riney B. Salmon House	b	33.5514	-112.0735
+Beet Sugar Factory	b	33.5376	-112.1719
+Bennitt Mansion	b	33.4808	-112.0589
+Bethlehem Baptist Church	b	33.4498	-112.0303
+Bohn, Louis J. and Lee, Gertrude, House	b	33.5529	-112.0648
+Borah House	b	33.4814	-112.0604
+Bragg's Pies Building	b	33.4588	-112.0906
+Brophy College Chapel	b	33.5051	-112.0727
+Brown's Pharmacy	b	33.456	-112.0603
+Buckeye Union High School School A-Wing	b	33.3754	-112.5783
+Buckeye Woman’s Club	b	33.3702	-112.578
+Burgess A. Hadsell House	b	33.4547	-112.0602
+C. A. Larson House	b	33.4408	-112.0751
+C.H. Tinker House	b	33.5383	-112.1881
+C.P. Stephens DeSoto Six Motorcars	b	33.4566	-112.0726
+Cactus Inn	b	33.9683	-112.7345
+Carter W. Gibbes House	b	33.4721	-112.0704
+Cartwright School	b	33.4802	-112.186
+Celebrity Theatre	b	33.4544	-112.0148
+Celora Stoddard/Lon Harmon House	b	33.4568	-112.0746
+Central School	b	33.5786	-112.238
+Chambers Transfer & Storage Co.	b	33.4449	-112.0787
+Chambers Transfer & Storage Co.-Central Warehouse	b	33.4447	-112.0729
+Charles H. Dunlap House	b	33.4565	-112.0751
+City Hall and Jail	b	33.9704	-112.7306
+Colonel Edward Power Conway House	b	33.5475	-112.0607
+Colonel Willard H. McCornack House	b	33.4856	-112.0641
+Concrete Block House	b	33.4556	-112.079
+Concrete Block House	b	33.4561	-112.0815
+Connor-Harold House	b	33.5244	-112.0036
+Copeland & Tracht Service Station	b	33.4516	-112.0959
+Courtney and Hilda Stubbs House	b	33.5344	-112.0541
+Craig Mansion	b	33.48	-112.0576
+Denison Kitchell House	b	33.4901	-112.0184
+Dr. Bertram L. Snyder House	b	33.5556	-112.0861
+Dr. Roland Lee Rosson House	b	33.4497	-112.0662
+Dunbar School	b	33.4421	-112.0851
+Durand Grocery	b	33.4535	-112.0854
+E. Payne Palmer House	b	33.5245	-112.0749
+E. W. Skinner House	b	33.4586	-112.0614
+E.C. Bunch House	b	33.537	-112.1804
+El Zaribah Shrine Auditorium	b	33.4485	-112.0916
+Elder, Moffitt House	b	33.4599	-112.0898
+Eliza and Charles Ainsworth House	b	33.4806	-112.0631
+Elizabeth Seargeant-Emery Oldaker House	b	33.4566	-112.0773
+Ellis-Shackelford House	b	33.4622	-112.0847
+Encanto Manor Historic District	b	33.4815	-112.0887
+England, Abner Elliot, Lawrence, Guy Hidden, House	b	33.5286	-112.0744
+Evans House	b	33.4485	-112.0872
+Executive Towers	b	33.4912	-112.0769
+Eyrich, Kohl House	b	33.4509	-112.0863
+F. Q. Story Neighborhood Historic District	b	33.4632	-112.0907
+F. S. Baird Machine Shop	b	33.4491	-112.0657
+Firestone	b	33.4517	-112.0781
+First Baptist Church	b	33.4505	-112.0782
+First Church of Christ Scientist	b	33.4585	-112.0729
+First Methodist Episcopal Church of Glendale Sanctuary	b	33.5401	-112.1852
+First National Bank of Glendale Building	b	33.5383	-112.185
+First Presbyterian Church	b	33.4506	-112.0794
+First Presbyterian Church of Peoria	b	33.578	-112.2371
+Franklin Hilgeman House	b	33.5535	-112.0801
+Franklin School	b	33.4654	-112.095
+Fred G. Hilvert House	b	33.4814	-112.0592
+Fry Building-Baxter Block	b	33.4485	-112.0714
+Garcia School	b	33.9724	-112.7326
+Garfield Methodist Church	b	33.4592	-112.0538
+General Sales Company Warehouse	b	33.4399	-112.067
+George B. Upton House	b	33.9689	-112.7319
+George E. Cisney House	b	33.4569	-112.0614
+George H. Vradenburg House	b	33.5134	-112.0937
+George Hidden House	b	33.4612	-112.064
+George O. Dowdy Rental Cottage	b	33.5374	-112.1895
+Gerardo's Building	b	33.4433	-112.0696
+Gillespie Dam Highway Bridge	t	33.2272	-112.7693
+Glendale Grammar School One-room Class Building	b	33.5444	-112.1827
+Glendale High School Auditorium	b	33.539	-112.1943
+Glendale Woman's Club Clubhouse	b	33.5398	-112.1813
+Grace Lutheran Church	b	33.461	-112.0698
+H. M. Coe House	b	33.4536	-112.0787
+Halm, George M. and Howard, Mary Alverda, House	b	33.5381	-112.0742
+Hanny's	b	33.4492	-112.0727
+Harry E. Pierce House	b	33.4561	-112.0778
+Hassayampa River Bridge	t	33.3484	-112.7221
+Heard Building	b	33.4498	-112.0739
+Helen Anderson House	b	33.4656	-112.0777
+Henry Wickenburg Pioneer Cemetery	s	33.9666	-112.7292
+Hotel Westward Ho	b	33.455	-112.0745
+House at 160 Apache	b	33.9674	-112.7327
+House at 170 Center	b	33.9667	-112.7323
+House at 185 Washington	b	33.9664	-112.7292
+House at 818 South 1st Avenue	b	33.4395	-112.0751
+Hurley Building	b	33.466	-112.0824
+Immaculate Heart of Mary	b	33.448	-112.0618
+Initial Point of the Gila and Salt River Base Line and Meridian	s	33.3765	-112.316
+J. B. Bayless Store No. 7	b	33.4573	-112.0647
+J. B. Doughterty and C. W. Peterson House	b	33.448	-112.1043
+J. T. Whitney Funeral Home	b	33.4526	-112.0767
+J. W. Walker Building-Central Arizona Light & Power	b	33.4485	-112.0779
+Jacobs House	b	33.9694	-112.7347
+James H. McClintock House	b	33.4637	-112.0663
+Jefferson Hotel	b	33.4468	-112.0736
+Jim Ong's Market	b	33.4486	-112.0584
+John G. Whittier School	b	33.47	-112.048
+John M. Ross House	b	33.5267	-112.0749
+Jonas McNair House	b	33.542	-112.1871
+Jorgine Boomer House	b	33.5226	-112.0172
+Judge Charles Austin Tweed House	b	33.4547	-112.0944
+Judge Fred C. Jacobs House	b	33.5281	-112.0739
+Kenilworth Elementary School	b	33.4623	-112.0809
+King's Rest Hotel Motor Court	b	33.4393	-112.0954
+Knights of Pythias Building	b	33.4575	-112.0747
+Koontz, Kinter K.	b	33.5485	-112.0649
+Laveen School Auditorium	b	33.3626	-112.1682
+Lester D. DeMund House	b	33.4713	-112.0667
+Lewis Douglas House	b	33.5493	-112.0681
+Liberty Methodist Episcopal Church, South	b	33.3786	-112.4874
+Lois Grunow Memorial Clinic	b	33.4661	-112.0611
+Luhrs Building	b	33.4452	-112.0732
+M. J. Sharp House	b	33.4376	-112.0751
+MacLennan House	b	33.1589	-112.7192
+Maricopa County Courthouse	b	33.4481	-112.0755
+Masonic Hall	b	33.9693	-112.7302
+Monroe School	b	33.45	-112.0646
+Morgan, David, Bronson, Earl A., House	b	33.5543	-112.0742
+Morristown Store	b	33.8552	-112.6226
+Municipal Light Plant	b	33.97	-112.7334
+Neil and Louise Cook House	b	33.5209	-112.0375
+Old Barber Shop	b	33.9687	-112.7308
+Old Brick Post Office	b	33.9693	-112.7313
+Olney, George A/Everett E. Ellinwood House	b	33.5371	-112.0741
+Ong Yut Geong Wholesale Market	b	33.443	-112.0702
+Orpheum Theater	b	33.4491	-112.0766
+Palm Lane Gardens	b	33.4682	-112.0705
+Pay'n Takit #13	b	33.4516	-112.0518
+Pay'n Takit #25	b	33.4511	-112.0979
+Pay'n Takit #5	b	33.459	-112.0828
+Peoria High School Old Main	b	33.5873	-112.2389
+Peoria Jail House	b	33.5787	-112.2373
+Phoenix Building and Loan House	b	33.454	-112.0573
+Phoenix Carnegie Library And Library Park	b	33.4476	-112.0868
+Phoenix Elementary School District No. 1 Administration Building	b	33.4523	-112.0743
+Phoenix LDS Second Ward Church	b	33.4656	-112.0777
+Phoenix Motor Company	b	33.4511	-112.0794
+Phoenix Seed & Feed Company	b	33.4439	-112.0705
+Phoenix Towers	b	33.4714	-112.0732
+Phoenix Union Colored High School	b	33.4399	-112.068
+Pieri-Elliot House	b	33.4612	-112.062
+Pioneer Military and Memorial Park	s	33.4462	-112.0901
+Professional Building	b	33.4501	-112.0734
+Ralph Converse House	b	33.5332	-112.0734
+Ralph H. Stoughton Estate	b	33.3702	-112.0868
+Rancho Arroyo	b	33.5361	-112.0382
+Regency House	b	33.4737	-112.0731
+Rehbein Grocery	b	33.4566	-112.0894
+Roman Roads	b	33.5305	-112.0459
+Sacred Heart Church	b	33.4382	-112.0449
+Sacred Heart Home for the Aged	b	33.4625	-112.0485
+Safeway Pay 'n Takit	b	33.9693	-112.7295
+Salim Ackel House	b	33.4701	-112.0698
+Samuel L. Bartlett House	b	33.5532	-112.0807
+San Carlos Hotel	b	33.4506	-112.0738
+Santa Fe Railroad Depot	b	33.9694	-112.7325
+Sarah H. Pemberton House	b	33.4591	-112.0698
+Security Building	b	33.4511	-112.074
+Shell Oil Co.	b	33.443	-112.0927
+Shride House	b	33.9684	-112.7293
+Smurthwaite House	b	33.4468	-112.0898
+St. Mary's Church	b	33.4507	-112.0691
+Storage Warehouse	b	33.4447	-112.0795
+Storms House	b	33.9671	-112.7316
+Sun City DEVCO Model No.1	b	33.6011	-112.2922
+Sun Mercantile Building	b	33.4366	-112.0688
+Sun-Up Ranch	b	33.8963	-112.1496
+Swindall Tourist Inn	b	33.4481	-112.0593
+Temple Beth Israel	b	33.4628	-112.0717
+Title and Trust Building	b	33.4496	-112.0753
+U.S. Courthouse and Federal Office Building	b	33.451	-112.0755
+U.S. Post Office	b	33.4542	-112.0743
+Union Station	b	33.4442	-112.0789
+Valley National Bank Branch No. 10	b	33.4654	-112.0414
+Valley Plumbing & Sheet Metal	b	33.4495	-112.0808
+Verde Park Pumphouse	b	33.4524	-112.0611
+Vernetta Hotel	b	33.9687	-112.7308
+Villa del Coronado	b	33.4686	-112.0701
+W. E. Adams House	b	33.4374	-112.0751
+Walter Lee Smith House	b	33.5422	-112.0827
+Walter Wesley Knorpp House	b	33.4806	-112.06
+Welnick Arcade Market and Liefgreen Seed Company Building	b	33.4493	-112.078
+Western Wholesale Drug Co. Warehouse	b	33.4448	-112.0718
+Wickenburg High School Gymnasium	b	33.9675	-112.7273
+Wickenburg High School and Annex	b	33.9675	-112.7273
+Wickenburg Ice and Cold Storage	b	33.968	-112.7293
+Wickenburg, Boetto House	b	33.9663	-112.7293
+William Edward Cavness House	b	33.4546	-112.0689
+William K. Humbert House	b	33.4726	-112.0713
+William Lewis Osborn House	b	33.4565	-112.0905
+William, Jr. Wrigley Winter Cottage	b	33.5228	-112.0267
+Wisdom House	b	33.9693	-112.7263
+Wranglers Roost	b	33.9237	-112.1139
+Yaun Ah Gim Groceries	b	33.4379	-112.0795

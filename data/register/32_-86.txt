@@ -1,0 +1,104 @@
+Tuskegee Institute National Historic Site	D	32.429	-85.7041
+Alexander City Commercial Historic District	d	32.946	-85.9539
+Auburn University Historic District	d	32.6053	-85.4831
+Avondale Historic District	d	32.941	-85.9399
+Brownville-Summerville Historic District	d	32.4789	-85.0042
+Chambers County Courthouse Square Historic District	d	32.8993	-85.4013
+Dadeville Historic District	d	32.834	-85.7627
+Eastside Historic District	d	32.8739	-85.171
+Fairfax Historic District	d	32.794	-85.1857
+Geneva Street Historic District	d	32.6432	-85.3747
+Girard Historic District	d	32.4628	-85.0013
+Glennville Historic District	d	32.1166	-85.1677
+Green Island Ranch	d	32.5428	-85.0034
+Horseshoe Bend National Military Park	d	32.9738	-85.7231
+Hurtsboro Historic District	d	32.2436	-85.4193
+Kid Alley Residential Historic District	d	32.465	-85.0076
+Langdale Historic District	d	32.8141	-85.1692
+Loachapoka Historic District	d	32.6057	-85.5903
+Long Cane Historic District	d	32.9613	-85.1349
+Lowther House Complex	d	32.5432	-85.0537
+Macon County High School	d	32.5593	-85.6626
+Main Street Historic District	d	32.4234	-85.6892
+North Central Historic District	d	32.9603	-85.9591
+North Main Street Historic District	d	32.4299	-85.6948
+Northside Historic District	d	32.652	-85.3814
+Old Main and Church Street Historic District	d	32.6124	-85.4817
+Pepperell Mill and Mill Village Historic District	d	32.6349	-85.4148
+Railroad Avenue Historic District	d	32.6473	-85.3802
+Riverview Historic District	d	32.7888	-85.1447
+Russell Family Historic District	d	32.944	-85.962
+Samuel R. Pitts Plantation	d	32.1788	-85.1571
+Shawmut Historic District	d	32.8415	-85.1826
+Shiloh Missionary Baptist Church and Rosenwald School	d	32.5277	-85.678
+Smith Residential Historic District	d	32.48	-85.0012
+Snow Valley Residential Historic District	d	32.4681	-85.0078
+South Central Historic District	d	32.938	-85.9515
+St. Paul Baptist Church and Armstrong School	d	32.2406	-85.6743
+Tallassee Commercial Historic District	d	32.5356	-85.8931
+Tallassee Mills	d	32.534	-85.8902
+Trutti Fannin Handley Place	d	32.9931	-85.0299
+Tuskegee Veterans Administration Hospital	d	32.4448	-85.7115
+Upper Twentieth Street Residential Historic District	d	32.4795	-85.0105
+West Point Commercial Historic District	d	32.878	-85.1843
+Westside Historic District	d	32.8831	-85.1832
+A. J. and Emma E. Thomas Coley House	b	32.9476	-85.9484
+Auburn Players Theater	b	32.6048	-85.4808
+Bass-Perry House	b	32.3462	-85.1324
+Bethlehem Baptist Church	b	32.7884	-85.1765
+Brooks-Hughes House	b	32.4594	-85.008
+Bullock County Courthouse	b	32.1461	-85.7162
+Butler Chapel African Methodist Episcopal Zion Church	b	32.4188	-85.6993
+County Line Baptist Church	b	32.918	-85.5898
+Creek Stand A.M.E. Zion Church Cemetery	s	32.2897	-85.4897
+Creekwood	b	32.3002	-85.4794
+Cullars Rotation	s	32.5887	-85.4836
+Dr. Andrew D. McLain Office and Drug Store	b	32.5961	-85.2382
+Dr. J.W. Darden House	b	32.638	-85.3834
+Ebenezer Missionary Baptist Church	b	32.6039	-85.4732
+Ernest McCarty Oliver House	b	32.9362	-85.3977
+Floyd-Newsome House	b	32.4822	-85.0041
+Fort No. 5	t	32.4836	-85.0343
+Foster House	b	32.1449	-85.7213
+Franklin, Jr. Yarbrough Store	b	32.7111	-85.1836
+Girard High School	b	32.4608	-85.0039
+Glenn-Thompson Plantation	b	32.1369	-85.1515
+Grey Columns	b	32.4265	-85.705
+Hawkes Children's Library of West Point	b	32.8766	-85.1817
+Henry and Lura Miller House	b	32.8864	-85.1695
+Jenkins Farmhouse	b	32.4661	-85.3547
+Joel Hurt House	b	32.2403	-85.4106
+Lee County Courthouse	b	32.6451	-85.3805
+Macon County Courthouse	b	32.4247	-85.6909
+Merritt School	b	32.075	-85.5341
+Morgan-Curtis House	b	32.4682	-85.0187
+Mountain Hill District Consolidated School	b	32.6967	-85.025
+New Hope Rosenwald School	b	32.9436	-85.2854
+Noble Hall	b	32.6399	-85.4652
+Old President's Mansion	b	32.6034	-85.4849
+Old Rotation	s	32.5936	-85.4858
+Potts Brothers Store	b	32.9445	-85.1328
+R.M. Jones General Store	b	32.8698	-85.0353
+Reuben Herzfeld House	b	32.9476	-85.948
+Riverside Club-Magnolia Club	b	32.8772	-85.1816
+Robert Wilton Burton House	b	32.6088	-85.6691
+Roods Landing Site	s	32.0293	-85.0418
+Russell County Courthouse at Seale	b	32.2985	-85.1674
+Rutledge House	b	32.9303	-85.0723
+Sardis Baptist Church	b	32.0885	-85.7622
+Scott-Yarbrough House	b	32.6065	-85.4724
+Shapre-Monte House	b	32.4591	-85.0018
+Shiloh Missionary Baptist Church Cemetery	s	32.5187	-85.6817
+Spring Hill Methodist Church	b	32.0802	-85.3395
+Spring Villa	b	32.5878	-85.3116
+Summers Plantation	b	32.6698	-85.2732
+Sunny Slope	b	32.5855	-85.4858
+Tuskegee Airmen National Historic Site	s	32.4572	-85.68
+U.S. Post Office	b	32.6483	-85.3772
+U.S. Post Office	b	32.6039	-85.4916
+Uchee Methodist Church	b	32.3532	-85.3313
+Vines Funeral Home and Ambulance Service	b	32.8918	-85.4038
+West Point Freight Depot	b	32.8742	-85.1843
+West Point Public School	b	32.8745	-85.1743
+White Hall	b	32.8701	-85.174
+Whitesville Methodist Episcopal Church, South, andd Cemetery	b	32.8198	-85.0351

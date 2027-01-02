@@ -1,0 +1,58 @@
+Drake Oil Well	B	41.6108	-79.6579
+Brookville Historic District	d	41.1612	-79.0836
+Clear Creek State Park Day Use District	d	41.3235	-79.0795
+Clear Creek State Park Family Cabin District	d	41.3345	-79.1026
+Cook Forest State Park Indian Cabin District	d	41.334	-79.2088
+Cook Forest State Park River Cabin District	d	41.3275	-79.1917
+Corry Historic District	d	41.9222	-79.6413
+Emlenton Historic District	d	41.1809	-79.7143
+Franklin Historic District	d	41.3952	-79.8303
+Loleta Recreation Area	d	41.4006	-79.081
+Oil City Downtown Commercial Historic District	d	41.436	-79.7086
+Oil City North Side Historic District	d	41.4373	-79.7118
+Oil City South Side Historic District	d	41.4232	-79.7163
+Titusville Historic District	d	41.631	-79.6746
+Titusville Iron Works Historic District	d	41.6247	-79.6768
+Union City Historic District	d	41.8982	-79.8483
+Warren Historic District	d	41.8518	-79.1466
+Waterford Bourough Historic District	d	41.9418	-79.9841
+A. J. Hazeltine House	b	41.8454	-79.1565
+Allegheny Baptist Church	b	41.5972	-79.5806
+Anthony Wayne Cook Mansion	b	41.3315	-79.2056
+Bridge in Cherrytree Township	t	41.6173	-79.6574
+Bridge in Clinton Township	t	41.2382	-79.8541
+Bridge in Oil Creek Township	t	41.6295	-79.7027
+Bridge in Rockdale Township	t	41.8104	-79.984
+Brookville Presbyterian Church and Manse	b	41.1612	-79.0831
+Buchanan Furnace	t	41.1316	-79.5586
+Clarion County Courthouse and Jail	b	41.2156	-79.3856
+Connely, Holeman House	b	41.5948	-79.5968
+Corry Armory	b	41.9228	-79.639
+Eagle Hotel	b	41.9402	-79.9832
+Foxburg Country Club and Golf Course	s	41.1495	-79.6787
+Gray-Taylor House	b	41.1628	-79.0836
+Guy C. Irvine House	b	41.9202	-79.1509
+Irvine United Presbyterian Church	b	41.8382	-79.271
+Jefferson. John P., House	b	41.8449	-79.1456
+Joseph E. Hall House	b	41.1608	-79.0844
+Joseph Knapp Hotel and Store	b	41.1344	-79.1503
+Memorial Church of Our Father	b	41.1446	-79.6801
+National Transit Building	b	41.4351	-79.7088
+Oil City Armory	b	41.4273	-79.709
+Phillip Taylor House	b	41.151	-79.0802
+Pithole City, Site of	s	41.5216	-79.5864
+Pithole Stone Arch	t	41.487	-79.5953
+Rockland Furnace	t	41.2341	-79.7489
+Samuel F. Dale House	b	41.3986	-79.8343
+Struthers Library Building	b	41.8468	-79.1483
+Sutton, Ditz House	b	41.214	-79.3864
+Titusville City Hall	b	41.6275	-79.6738
+U.S. Post Office	b	41.4359	-79.709
+Warren Armory	b	41.8471	-79.1477
+Warren County Courthouse	b	41.8487	-79.147
+Waterford Covered Bridge	t	41.9413	-79.9642
+West Hickory Bridge	t	41.5699	-79.4056
+Wetmore House	b	41.8483	-79.1475
+William and Elisabeth Edwards House	b	41.8225	-79.69
+Witherup Bridge	t	41.255	-79.8407
+Woman's Club of Warren	b	41.8478	-79.146

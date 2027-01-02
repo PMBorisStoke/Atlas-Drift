@@ -1,0 +1,8 @@
+Big Spring Downtown Historic District	d	32.2526	-101.4758
+Big Spring Veterans Administration Hospital	d	32.231	-101.474
+Lamesa Farm Workers Community Historic Ditrict	d	32.7192	-101.9175
+Big Spring Hospital	b	32.2488	-101.4699
+Carmelite Monastery	b	32.134	-101.7896
+Petroleum Building	b	32.2532	-101.4785
+Potton-Hayden House	b	32.2503	-101.4787
+Settles Hotel	b	32.2547	-101.4758

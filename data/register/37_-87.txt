@@ -1,0 +1,127 @@
+Cannelton Cotton Mills	B	37.9115	-86.7451
+Bill Monroe Farm	d	37.4351	-86.7632
+Cannelton Historic District	d	37.9131	-86.7436
+Carson, Annis Ferry Farm	d	37.2884	-86.7572
+Cave Spring Farm	d	37.0622	-86.1972
+Cloverport Historic District	d	37.837	-86.6306
+Colossal Cavern Entrance	d	37.188	-86.0734
+Court Square Historic District	d	37.4812	-86.2942
+Court Square Historic District	d	37.4809	-86.294
+Crystal Cave District	d	37.2115	-86.0546
+Doe Run Creek Historic District	d	37.9535	-86.1253
+Downtown Hartford Historic District	d	37.4515	-86.9101
+Falls of Rough Historic District	d	37.5897	-86.553
+Great Onyx Cave Entrance	d	37.219	-86.078
+Hawesville Historic District	d	37.9019	-86.75
+Horse Shoe Camp	d	37.0479	-86.3188
+Irvington Historic District	d	37.8827	-86.2849
+Joppa Baptist Church and Cemetery	d	37.1629	-86.135
+Maintenance Area District	d	37.1803	-86.0857
+Mammoth Cave Baptist Church and Cemetery	d	37.1979	-86.0731
+Mammoth Cave Historic District	d	37.1739	-86.0878
+Mitchell, Estes Farmstead	d	37.0778	-86.1903
+Oakland, Freeport Historic District	d	37.0404	-86.2511
+Old Town Historic District	d	37.4516	-86.9067
+Residential Area District	d	37.1836	-86.0893
+Smiths Grove District	d	37.0527	-86.208
+Smiths Grove Historic District	d	37.0575	-86.208
+Smiths Grove Historic District	d	37.0538	-86.2083
+St. Joseph's District	d	37.003	-86.4488
+Three Springs Pumphouse	d	37.1958	-86.083
+Andrew James Wardlaw House	b	37.0459	-86.3034
+Aubrey Burnett House	b	37.0416	-86.2477
+Barren River L & N Railroad Bridge	t	37.0029	-86.4322
+Belle's Tavern	s	37.0916	-86.0496
+Blue Ball Church	b	37.7256	-86.0373
+Brandenburg Methodist Episcopal Church	b	37.9997	-86.1691
+Bransford Spring Pumphouse	t	37.2015	-86.0769
+Carson's Landing	b	37.2939	-86.7521
+Carter Allen House	b	37.0797	-86.228
+Chalybeate Springs Hotel Springhouse	b	37.1262	-86.2373
+Clarkson House	b	37.8134	-86.1054
+Confederate, Union Veterans' Monument in Morgantown	o	37.2253	-86.683
+Cub Run Elementary School	b	37.3028	-86.0617
+David C. Campbell House	b	37.0209	-86.4174
+Doe Run Mill	b	37.96	-86.122
+Dr. Clyde Carroll House	b	37.5587	-86.0293
+Dundee Masonic Lodge No. 733	b	37.557	-86.7729
+Edward B. Seeley House	b	37.0125	-86.4256
+Fairview Methodist Church	b	37.038	-86.3435
+Finney Hotel	b	37.1843	-86.6335
+Fisher Homestead	b	37.8344	-86.6134
+Fort Webb	t	37.0217	-86.4336
+Garnett Bryant House	b	37.0397	-86.3042
+Good Spring Baptist Church and Cemetery	b	37.2089	-86.148
+Grayson Springs	s	37.4597	-86.2248
+Hancock County Courthouse	b	37.9008	-86.7494
+Hardin Springs School	b	37.6076	-86.2512
+Hartford Seminary	b	37.4514	-86.9061
+Hatfield Hotel	b	37.5551	-86.0306
+Hercules and Coach No. 2	t	37.1839	-86.0989
+Horace Patterson House	b	37.9374	-86.9033
+Hunter House	b	37.4814	-86.2949
+Ice House on Little Muddy Creek	b	37.1539	-86.6756
+Immaculate Conception Church	b	37.9058	-86.7535
+Ironwood	b	37.0217	-86.4533
+Isaac R. Hayden House	b	37.9356	-86.9051
+J. B. Taylor and Son Feed Store	b	37.9367	-86.9017
+J. L. Wright House	b	37.0529	-86.2091
+Jack Thomas House	b	37.4799	-86.2925
+James Hays House	b	37.0307	-86.141
+James L. Stinnett House	b	37.6828	-86.868
+Jesse Middleton House	b	37.0698	-86.2702
+Jesse and Simon White House	b	37.7806	-86.0122
+Joe Pell Building	b	37.937	-86.9028
+John Carson House	b	37.2244	-86.6851
+John Jackson Ford House	b	37.0687	-86.2274
+Joseph Holt House and Chapel	b	37.9104	-86.5775
+Kinlock	b	37.0135	-86.4541
+Kintner-Withers House	b	37.9742	-86.0594
+Lewisport Masonic Lodge	b	37.9367	-86.9017
+Louisville and Nashville Railroad Station	b	37.0001	-86.4381
+Louisville, Henderson, and St. Louis Railroad Depot	b	37.6365	-86.717
+Maple Springs Ranger Station	b	37.2074	-86.1322
+Mathias Willis Store House	b	37.1789	-86.3596
+McKay-Thornberry House	b	37.7617	-86.9666
+Mill Hole Farm	b	37.1107	-86.1141
+Moses Shobe House	b	37.0822	-86.2239
+Mount Olivet Cumberland Presbyterian Church	b	37.0513	-86.3799
+Nester House	b	37.9946	-86.8052
+Oglesby-Conrad	b	37.8332	-86.6502
+Old Guide Cemetery	s	37.1868	-86.1054
+Old Log Church	b	37.1603	-86.5545
+Old Perry County Courthouse	b	37.9237	-86.5237
+Pendleton House	b	37.4539	-86.9064
+Peyton  Cooke House	b	37.0559	-86.2638
+Reed, Dorsey House	b	37.1932	-86.2699
+Renfro Hotel	b	37.0921	-86.0481
+Richardson Hotel	b	37.5548	-86.031
+Richardsville Road Bridge	t	37.0207	-86.4476
+Riverview	b	37.0125	-86.46
+Robert C. Beauchamp House	b	37.9244	-86.8057
+Rock Cabin Camp	b	37.1353	-86.0383
+Rose, Daughtry Farmstead	b	37.0351	-86.3477
+Rosine General Store and Barn	b	37.4506	-86.7412
+Samuel E. Hill House	b	37.4586	-86.9046
+Samuel Murrell House	b	37.0592	-86.2962
+Samuel Pate House	b	37.9716	-86.8565
+Skillman House	b	37.8416	-86.6233
+Smiths Grove Baptist Church	b	37.0568	-86.2075
+Smiths Grove Presbyterian Church	b	37.0536	-86.2071
+St. Augustine Catholic Church	b	37.4504	-86.2326
+St. Joseph Roman Catholic Church	b	37.0017	-86.4469
+St. Luke's Episcopal Church	b	37.9108	-86.7445
+Sterrett House	b	37.0536	-86.2071
+Superintendent's House	b	37.1841	-86.0863
+Tell City Carnegie Library	b	37.9491	-86.7682
+The Cedars	b	37.4745	-86.2572
+Thomas Allen House	b	37.0806	-86.2327
+Tom Henderson House	b	37.9354	-86.9012
+U.S. Army Corps of Engineers Superintendent's House and Workmen's Office	b	37.185	-86.6324
+Walnut Grove School	b	37.4446	-86.5048
+White Mill	b	37.5555	-86.031
+William Ford House	b	37.0947	-86.2091
+William Gossom House	b	37.0147	-86.3795
+William Skees House	b	37.511	-86.0582
+Willis Ennis House	b	37.0221	-86.4114
+Young's Ferry House	b	37.1529	-86.4676

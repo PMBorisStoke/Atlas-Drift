@@ -1,0 +1,11 @@
+Rocky Island Historic District	d	47.0458	-90.6662
+Apostle Islands Lighthouses	b	47.0294	-90.6569
+Bally Blacksmith Shop	b	47.7503	-90.3337
+Cascade River Wayside	s	47.7098	-90.5193
+Church of St. Francis Xavier, Catholic	b	47.7579	-90.3119
+Cook County Courthouse	b	47.7537	-90.3324
+Hadland Fishing Camp	b	47.0438	-90.6661
+Jim Scott Fishhouse	b	47.7487	-90.3406
+Lightkeeper's House	b	47.749	-90.3327
+Naniboujou Club Lodge	b	47.8163	-90.0484
+Schroeder Lumber Company Bunkhouse	b	47.5429	-90.895

@@ -1,0 +1,28 @@
+Franklin Lake Campground	d	45.9318	-88.9937
+Iron Mountain Central Historic District	d	45.8197	-88.0684
+Iron Mountain Veterans Administration (VA) Hospital	d	45.8102	-88.0627
+Ardis Furnace	s	45.8369	-88.0487
+Armstrong Creek Bridge	t	45.641	-88.4462
+Camp Five Farmstead	b	45.5721	-88.7024
+Chapin Mine Steam Pump Engine	t	45.8249	-88.0702
+Chicago and North-Western Land Office	b	45.4392	-88.661
+Chute Pond Dam	t	45.1309	-88.443
+Connor Lumber and Land Company Store	b	45.5648	-88.6739
+David M. and Lottie Fulmer House	b	45.9201	-88.2452
+Dickinson County Courthouse and Jail	b	45.8173	-88.0626
+Fern School	b	45.8362	-88.3866
+Florence County Courthouse and Jail	b	45.9209	-88.2491
+Florence Town Hall	b	45.9226	-88.2533
+Holt and Balcom Logging Camp No.1	b	45.2983	-88.4956
+Immaculate Conception Church	b	45.8329	-88.0557
+John and Anna Wywialowski Farmstead	b	45.6849	-88.4328
+Lena Road School	b	45.0386	-88.0451
+Minertown, Oneva	s	45.3859	-88.6257
+Motzfeldt Dinesen Hettinger Log House	b	45.4874	-88.9691
+Mountain Fire Lookout Tower	t	45.2155	-88.4647
+Mountain School	b	45.1822	-88.476
+Otter Spring House	b	45.5894	-88.8138
+Robert B. and Estelle J. Webb House	b	45.9206	-88.245
+Smyth Road Bridge	t	45.315	-88.4152
+Upper Twin Falls Bridge	t	45.878	-88.077
+Weber Lake Picnic Ground Shelter	b	45.1602	-88.4496

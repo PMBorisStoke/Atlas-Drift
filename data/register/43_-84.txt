@@ -1,0 +1,129 @@
+Durant-Dort Carriage Company Office	B	43.0172	-83.6961
+Bay City Downtown Historic District	d	43.6007	-83.8886
+Bay Port Historic Commercial Fishing District	d	43.8545	-83.3737
+Bliss Park	d	43.4285	-83.954
+Center Avenue Neighborhood Historic District	d	43.597	-83.8719
+Center Avenue Neighborhood Residential District	d	43.5972	-83.8734
+City of Flint Municipal Center	d	43.0119	-83.6846
+Civic Park Historic District	d	43.0387	-83.7217
+East Saginaw Historic Business District	d	43.4343	-83.9386
+Glenwood Cemetery	d	43.01	-83.7205
+Hart, Jr., Lovira and Esther Maria Parker, Farm	d	43.3354	-83.6777
+Midland Street Commercial District	d	43.602	-83.8996
+North Jefferson Avenue Historic District	d	43.4374	-83.9343
+North Michigan Avenue Historic District	d	43.4232	-83.9561
+Piety Hill Historic District	d	43.0527	-83.3171
+Saginaw Central City Expansion District	d	43.4236	-83.9341
+Saginaw Central City Historic Residential District	d	43.4284	-83.9347
+Saginaw City Historic Business District	d	43.4178	-83.9623
+South Jefferson Avenue Historic District	d	43.4194	-83.9393
+South Michigan Avenue Historic District	d	43.4128	-83.9701
+The Grove	d	43.4168	-83.9509
+West Side Historic Residential District	d	43.4213	-83.968
+Abel Brockway House	b	43.4175	-83.9832
+Abner C. Johnson House	b	43.0172	-83.6827
+Albert E. Sleeper House	b	43.767	-83.0088
+Alexander McClew Farm House	b	43.1948	-83.5764
+Ammi and William Wright House	b	43.4138	-83.9855
+Applewood	b	43.0243	-83.6732
+Bay City Masonic Temple	b	43.5969	-83.8842
+Bay County Building	b	43.5984	-83.8849
+Beach-Garland Street, Flint River Bridge	t	43.0197	-83.6942
+Bearinger Building	b	43.4244	-83.9732
+Benjamin Cushway House	b	43.4096	-83.9754
+Berridge Hotel	b	43.0195	-83.6954
+Calvin Coolidge Elementary School	b	43.0094	-83.7334
+Capitol Theatre Building	b	43.0153	-83.6884
+Castle Station	b	43.4286	-83.9358
+Central Warehouse	b	43.4338	-83.9491
+Charles Palmer House	b	43.0261	-83.0744
+Charles, Sr. Peters House	b	43.4323	-83.9261
+City Hall	b	43.5935	-83.8891
+Clio Depot	b	43.1776	-83.7375
+Columbus Tuttle House	b	43.055	-83.3186
+Daniel O'Sullivan House/Halfway House	b	43.0392	-83.7747
+Davis Carriage House	b	43.4212	-83.9609
+Detroit-Bay City Railroad Company Columbiaville Depot	b	43.1561	-83.4089
+East Genesee Historic Business District	b	43.4304	-83.933
+Elks Lodge Building	b	43.014	-83.6912
+Elm Lawn Cemetery	s	43.589	-83.8588
+Fairweather, James F., Lamb, Jacob C., House	b	43.0185	-83.0776
+First National Bank and Trust Company Building	b	43.0149	-83.6904
+First Presbyterian Church	b	43.6022	-83.1744
+Flint Journal Building	b	43.0183	-83.6894
+Flint and Pere Marquette Railroad East Saginaw Depot	b	43.4407	-83.9327
+Genesee County Courthouse and Jail	b	43.0117	-83.6881
+Genesee County Savings Bank Building	b	43.0168	-83.6924
+Gugel Bridge	t	43.329	-83.7764
+H. Elmer Thayer House	b	43.0069	-83.7299
+Harry C. Tinker House	b	43.1795	-83.6795
+Hotel Columbia	b	43.3711	-83.582
+Hotel Durant	b	43.0204	-83.694
+Hotel Montague	b	43.4888	-83.3973
+House at 10410 Stanley Road	b	43.1038	-83.8883
+House at 1339 Cummings Road	b	43.0298	-83.4889
+House at 1514 N. Michigan Street	b	43.4297	-83.9505
+House at 4344 Frances Road	b	43.1342	-83.7672
+House at 5556 Flushing Road	b	43.0442	-83.7902
+House at 6112 Carpenter Road	b	43.0841	-83.5928
+Indian Mission	b	43.726	-83.4423
+Industrial Savings Bank Building	b	43.02	-83.6929
+James B. Dutton House	b	43.0549	-83.315
+James Clements Airport Administration Building	b	43.5479	-83.8919
+Jay White House	b	43.0506	-83.3205
+John McAra House	b	43.0009	-83.5546
+John Van Buskirk Farm House	b	43.0916	-83.5647
+John and Julia Hevener House	b	43.0509	-83.3227
+John and Rosetta Lee House	b	43.057	-83.3151
+Joseph Armstrong House	b	43.0557	-83.3161
+Lapeer County Courthouse	b	43.054	-83.3107
+Marian Hall	b	43.0208	-83.6952
+Mauk & Hammer/Houghton Elevator	b	43.1769	-83.7377
+McKinley School	b	43.3681	-83.5765
+Mercy Hospital and Elizabeth McDowell Bialy Memorial House	b	43.5864	-83.8927
+Michigan Bell Building	b	43.4307	-83.9401
+Michigan Central Railroad Standish Depot	b	43.9833	-83.9603
+Millington Bank Building	b	43.2804	-83.5301
+Morris A. Knight House	b	43.0092	-83.688
+Morseville Bridge	t	43.2366	-83.8683
+Mower Road, Cole Drain Bridge	t	43.3274	-83.9685
+Odd Fellows Valley Lodge No. 189 Building	b	43.5696	-83.8936
+Parker and Dunstan Hardware/Dr. E. D. Lewis Building	b	43.166	-83.5253
+Passolt House	b	43.4195	-83.9411
+Pere Marquette Railroad Depot, Bay City Station	b	43.6	-83.8851
+Peter Van Dyke House	b	43.0596	-83.3123
+Pioneer State Bank No. 36	b	43.2292	-83.1933
+R. C. Burtis House	b	43.4479	-83.5223
+Randall House	b	43.3395	-83.3221
+Robert Aitkan Farm House	b	43.0196	-83.7725
+Robert J. Whaley House	b	43.0198	-83.6844
+Rodney G. Hart House	b	43.0553	-83.3121
+Roethke Houses	b	43.4166	-83.9871
+Russell Sackett House	b	43.4244	-83.9732
+Sage Library	b	43.6017	-83.9047
+Saginaw Armory	b	43.4314	-83.9404
+Saginaw County Fairgrounds Main Gate	t	43.4073	-83.9171
+Saginaw News Building	b	43.4317	-83.9402
+Saginaw River Light Station	b	43.6355	-83.8502
+Samuel J. Tomlinson House	b	43.0572	-83.3151
+Smith House	b	43.372	-83.5858
+St. John's Episcopal Church	b	43.4185	-83.964
+State Street Bridge	t	43.3582	-83.8825
+Superintendent's Cottage	b	43.0057	-83.7021
+Swayze Apartments	b	43.0108	-83.6906
+Swayze, E. S., Drugstore/Otisville Mason Lodge No. 401	b	43.1666	-83.5241
+Tinlinn Apartments	b	43.0192	-83.6953
+Townsend North House	b	43.3752	-83.5757
+Trinity Episcopal Church	b	43.4878	-83.3967
+Tromble House	b	43.5911	-83.8996
+Tuscola County Courthouse	b	43.4909	-83.393
+United States Post Office	b	43.0151	-83.6922
+Warren Perry House	b	43.0401	-83.3042
+Watrous General Store	b	43.4517	-83.5244
+Wenzel House	b	43.4122	-83.9728
+West Second Street, Swartz Creek Bridge	t	43.0106	-83.6994
+West Vienna United Methodist Church	b	43.1624	-83.7917
+William A. Paterson Factory Complex	b	43.0143	-83.6879
+William Carmer House	b	43.0442	-83.7902
+William H. and Sabrina Watson House	b	43.0551	-83.3123
+William J. and Lovila (Wooley) Moore House	b	43.4906	-83.3976

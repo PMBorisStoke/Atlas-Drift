@@ -1,0 +1,4 @@
+Canon Ranch Railroad Eclipse Windmill	s	30.7459	-101.9753
+Crockett County Courthouse	b	30.7108	-101.2004
+Fort Lancaster	s	30.6669	-101.6971
+Ira and Wilma Carson House	b	30.7105	-101.2007

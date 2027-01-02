@@ -1,0 +1,3 @@
+Hawikuh	S	34.9402	-108.9998
+El Caso Lookout Complex	t	34.1031	-108.4948
+Mangas Mountain Lookout Complex	t	34.0521	-108.3072

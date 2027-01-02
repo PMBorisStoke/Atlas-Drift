@@ -1,0 +1,21 @@
+Comanche Downtown Historic District	d	31.8986	-98.6045
+Lampasas Downtown Historic District	d	31.068	-98.1796
+Brown County Jail	b	31.7238	-98.9807
+Captain James & Susannah Cunningham Homestead	b	31.7448	-98.5226
+Greenleaf Fisk House	b	31.7204	-98.9775
+Hamilton County Courthouse	b	31.7038	-98.1234
+Hardin, R.F.,High School	b	31.7249	-98.9906
+J. A. Walker House and Rogers, R. B., House	b	31.7187	-98.9849
+Lampasas Colored School	b	31.0654	-98.2676
+Lampasas County Courthouse	b	31.1738	-98.1767
+Markward Homestead	b	31.0831	-98.1675
+Mills County Courthouse	b	31.4551	-98.5761
+Mills County Jailhouse	b	31.4495	-98.569
+Phillips and Trosper Buildings	b	31.0656	-98.1787
+Regency Suspension Bridge	t	31.4105	-98.8462
+San Saba County Courthouse	b	31.1953	-98.7169
+Santa Fe Railroad Station	b	31.7158	-98.98
+St. John's Episcopal Church	b	31.7212	-98.9858
+St. Louis and San Francisco Railway Depot (Frisco Depot)	b	31.8949	-98.6034
+US 190 Bridge at the Colorado River	t	31.218	-98.5641
+Weakley-Watson Building	b	31.721	-98.9797

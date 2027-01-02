@@ -1,0 +1,18 @@
+East Ely Depot	B	39.2593	-114.8692
+NNRy Locomotive #40	T	39.26	-114.8655
+Lehman Orchard and Aqueduct	d	39.0061	-114.2189
+American Legion Hall	b	39.4036	-114.7791
+Baker Ranger Station	b	39.0147	-114.1238
+Capital Theater	b	39.2481	-114.8947
+Central Theater	b	39.251	-114.8834
+Ely City Hall and Fire Station	b	39.247	-114.895
+Ely L. D. S. Stake Tabernacle	b	39.2488	-114.8886
+Fort Schellbourne	s	39.7925	-114.6846
+Fort Schellbourne	s	39.791	-114.7125
+McGill Drug Store	b	39.4045	-114.7786
+Nevada Northern Railway, McGill Depot	b	39.4036	-114.7746
+Osceola (East) Ditch	t	39.037	-114.285
+Rhodes Cabin	b	39.0055	-114.22
+US Post Office, Ely, Nevada	b	39.2473	-114.893
+Ward Charcoal Ovens	t	39.0377	-114.8478
+White Pine County Courthouse	b	39.2476	-114.889

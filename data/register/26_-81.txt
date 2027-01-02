@@ -1,0 +1,121 @@
+Henry Morrison Flagler House; Whitehall	B	26.7139	-80.0437
+Mar-A-Lago National Historic Landmark	B	26.6778	-80.0361
+U.S. Car. No. 1	O	26.0815	-80.1514
+Central Park Historic District	d	26.6781	-80.0509
+Clematis Street Historic Commercial District	d	26.7134	-80.056
+College Park Historic District	d	26.6409	-80.0548
+El Cid Historic District	d	26.6933	-80.0509
+Flamingo Park Historic Residential District	d	26.6942	-80.0611
+Grandview Heights Historic District	d	26.7013	-80.0583
+Historic Old Town Commercial District	d	26.6177	-80.0567
+Hollywood Boulevard Historic Business District	d	26.012	-80.1442
+Mango Promenade Historic District	d	26.6983	-80.0535
+Marina Historic District	d	26.46	-80.066
+Northboro Park Historic District	d	26.748	-80.0549
+Northwest Historic District	d	26.7203	-80.0598
+Old Lucerne Historic Residential District	d	26.6206	-80.051
+Old Northwood Historic District	d	26.7423	-80.0549
+Old School Square Historic District	d	26.463	-80.0726
+Pearl City National Register Historic District	d	26.363	-80.0839
+Prospect Park, Southland Park Historic District	d	26.6844	-80.0524
+Royal Poinciana Way Historic District	d	26.7188	-80.0396
+Trapper Nelson Zoo Historic District	d	26.9772	-80.1634
+Vedado Historic District	d	26.6783	-80.065
+Via Mizner	d	26.7014	-80.0402
+Administration Buildings	b	26.3404	-80.0892
+Alfred J. Comeau House	b	26.6965	-80.0587
+Alfred and Olive Thorpe Lustron House	b	26.1264	-80.1329
+American National Bank Building	b	26.712	-80.0532
+Boca Raton Fire Engine No. 1	b	26.3498	-80.0704
+Boca Raton Old City Hall	b	26.3512	-80.0868
+Bonnet House	b	26.1364	-80.1053
+Boynton School	b	26.5276	-80.0631
+Boynton Woman's Club	b	26.519	-80.0582
+Breakers Hotel Complex	b	26.7145	-80.039
+Bryan Building	b	26.1194	-80.1443
+Cap's Place	b	26.2685	-80.0818
+Capt. F. Deane Duff House	b	26.7616	-80.9338
+Clewiston Historic Schools	b	26.7561	-80.9282
+Clewiston Inn	b	26.76	-80.9387
+Clifton Rice House	b	26.6947	-80.0591
+Comeau Building	b	26.7137	-80.0523
+Croissant Park Administration Building	b	26.1035	-80.143
+Cypress Lodge	b	26.9787	-80.6139
+Davie School	b	26.0643	-80.2357
+Davie Woman's Club	b	26.0553	-80.234
+Deerfield School	b	26.3197	-80.0956
+Deerfield School	b	26.3204	-80.0995
+Delray Beach Schools	b	26.4629	-80.0724
+Dixie Crystal Theatre	b	26.7541	-80.9342
+Dr. Willard Van Orsdel King House	b	26.1053	-80.1084
+Eastover	b	26.5683	-80.0406
+Executive House	b	26.7625	-80.9325
+Ferndix Building	b	26.7108	-80.0539
+First Clewiston Post Office	b	26.7537	-80.9334
+Florida East Coast Railway Passenger Station	b	26.3428	-80.0891
+Fort Lauderdale Woman's Club	b	26.1218	-80.1431
+Fred C. Aiken House	b	26.3531	-80.1026
+Guaranty Building	b	26.7125	-80.051
+Gulf Stream Hotel	b	26.6155	-80.0487
+Hammerstein House	b	26.0152	-80.1376
+Hatch's Department Store	b	26.714	-80.0519
+Hillsboro Inlet Light Station	t	26.2592	-80.0807
+Hollywood Garden Club	b	26.0123	-80.168
+Hollywood Woman's Club	b	26.0156	-80.1341
+House at 1240 Cocoanut Road	b	26.3326	-80.0765
+Hurricane of 1928 African American Mass Burial Site	s	26.7363	-80.0614
+J.B. Evans House	b	26.4585	-80.0594
+James D. and Alice Butler House	b	26.3181	-80.0988
+John and Elizabeth Shaw Sundy House	b	26.4595	-80.0735
+Joseph Wesley Young House	b	26.0136	-80.129
+Jupiter Inlet Lighthouse	t	26.9476	-80.0795
+Kelsey City City Hall	b	26.7995	-80.0712
+Lavender House	b	26.3513	-80.1038
+Link Trainer Building	b	26.0716	-80.1591
+Lock No. 1, North New River Canal	t	26.0946	-80.2291
+Lofthus (shipwreck)	s	26.5634	-80.0395
+Loxahatchee Battlefield	s	26.9368	-80.1765
+Mai, Kai Restaurant	b	26.1725	-80.1198
+Mickens House	b	26.7174	-80.0597
+Milton, Myers American Legion Post No. 65	b	26.4661	-80.0678
+New River Inn	b	26.1195	-80.1473
+North Woodlawn Cemetery	s	26.135	-80.168
+Norton House	b	26.6953	-80.0505
+Nyberg, Swanson House	b	26.0526	-80.1447
+Oakland Park Elementary School	b	26.1682	-80.135
+Old Belle Glade Town Hall	b	26.686	-80.6686
+Old Dillard High School	b	26.1257	-80.155
+Old Lake Worth City Hall	b	26.6162	-80.0546
+Old Palm Beach Junior College Building	b	26.7097	-80.0602
+Old Seaboard Air Line Railway Station	b	26.3175	-80.1225
+Old West Palm Beach National Guard Armory	b	26.6985	-80.0611
+Old West Side Grade School	b	26.1205	-80.1588
+Osborne School	b	26.5946	-80.0559
+Pahokee High School	b	26.8252	-80.6631
+Palm Beach Daily News Building	b	26.704	-80.0367
+Palm Beach Hotel	b	26.7204	-80.0388
+Palm Beach Mercantile Company	b	26.7132	-80.0519
+Palm Beach Town Hall	b	26.7028	-80.0366
+Palm Beach Winter Club	b	26.8263	-80.0617
+Paramount Theatre Building	b	26.7196	-80.0369
+Pine Ridge Hospital	b	26.7256	-80.0607
+Pompano Beach Mound	s	26.2219	-80.0924
+Professional Building	b	26.7112	-80.0533
+SS COPENHAGEN (shipwreck)	s	26.2062	-80.0849
+Sam Gilliam House	b	26.1036	-80.1472
+Sample Estate	b	26.2701	-80.1157
+Sample, McDougald House	b	26.2404	-80.1194
+Scharnberg House	b	26.7606	-80.9302
+Seaboard Air Line Dining Car, #6113	t	26.3425	-80.0892
+Seaboard Air Line Lounge Car, 6603	t	26.3425	-80.0893
+Seaboard Airline Railroad Station	b	26.8595	-80.0878
+Seaboard Coastline Railroad Passenger Station	b	26.7097	-80.0624
+South Side School	b	26.0965	-80.1436
+St. Anthony School	b	26.1247	-80.1349
+Stranahan House	b	26.1185	-80.1377
+US Post Office	b	26.7184	-80.038
+Van Valkenburg, Grant House	b	26.7118	-80.0571
+Vineta Hotel	b	26.7032	-80.0409
+West Palm Beach Fishing Club	b	26.7181	-80.0512
+William Gray Warden House	b	26.7217	-80.0352
+Williams House	b	26.1106	-80.1416

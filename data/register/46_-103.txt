@@ -1,0 +1,16 @@
+Dickinson State Normal School Campus District	d	46.8824	-102.7992
+Adams County Courthouse	b	46.0015	-102.6349
+Andrew Erickson Barn	b	46.1517	-102.5167
+Cedar Creek Bridge	t	46.0505	-102.2273
+Dickinson (Carnegie Area) Public Library	b	46.8838	-102.7884
+Dr. S. W. Hill Drug Store	b	46.4222	-102.5554
+Elks Club and Store Building, Dickenson Lodge #1137	b	46.8797	-102.7841
+German Evangelical St. Johns Church, Deutsche Evangelische St. Johannes Kirche	b	46.9038	-102.047
+Hettinger County Courthouse	b	46.3747	-102.329
+John and Fredricka (Roth) Stern Homestead	b	46.3774	-102.2721
+Louis Rehm Barn	b	46.9268	-102.0639
+Neuburg Congregational Church	b	46.5878	-102.1571
+Riverside	b	46.535	-102.8679
+Stark County Courthouse	b	46.8823	-102.7843
+US Post Office, Dickinson	b	46.88	-102.7844
+US Post Office, Hettinger	b	46.0013	-102.6364

@@ -1,0 +1,66 @@
+Taliesin House	B	43.1421	-90.0715
+Bangor Commercial Historic District	d	43.8923	-90.989
+Court Street Commercial Historic District	d	43.336	-90.3857
+Main Street Commercial Historic District	d	43.5325	-90.0072
+Park Street Historic District	d	43.5349	-90.0059
+Tippesaukee Farm Rural Historic District	d	43.212	-90.5761
+Viroqua Downtown Historic District	d	43.5577	-90.8895
+Water Street Commercial Historic District	d	43.9444	-90.8115
+A. D. German Warehouse	b	43.3335	-90.3844
+Abner L. Harris House	b	43.5329	-90.0038
+Albert and Theresa Marx House	b	43.7458	-90.7818
+Bekkedal Leaf Tobacco Warehouse	b	43.5593	-90.8836
+Benjamin Boorman House	b	43.7992	-90.0709
+Bert and Mary Cunningham Round Barn	b	43.5605	-90.8678
+Bloyer Mound Group	s	43.2021	-90.4101
+Boscobel Grand Army of the Republic Hall	b	43.1318	-90.7065
+Boscobel High School	b	43.1332	-90.7032
+Central House Hotel	b	43.1344	-90.7056
+Charles Lord House	b	43.7208	-90.5866
+Chicago and North Western Depot	b	43.5303	-90.0076
+City Hotel	b	43.5326	-90.0093
+Cunningham Lane Bridge	t	43.3945	-90.4126
+Edward M. Hackett House	b	43.5322	-90.0024
+Emanuel D. Adler House	b	43.0138	-90.0998
+George Apfel Round Barn	b	43.6542	-90.69
+George and Mable Harris Round Barn	b	43.6887	-90.4953
+Henry Fiedler House	b	43.2049	-90.4257
+Henry and Barbara Bierbauer House	b	43.8697	-90.1661
+Hillsboro Condensed Milk Company	b	43.6524	-90.3334
+J. W. Corwith Livery	b	43.5318	-90.0095
+John Coumbe Farmstead	b	43.2077	-90.5772
+John Young House	b	43.1826	-90.4432
+Julia B. and Fred P. Bowen House	b	43.3375	-90.3838
+Juneau County Courthouse	b	43.7963	-90.0754
+Kendalls Depot	b	43.7931	-90.3692
+Masonic Temple Building	b	43.5559	-90.8893
+Monroe County Courthouse	b	43.9436	-90.8124
+Norwegian Evangelic Lutheran Church and Cemetery	b	43.6306	-90.8533
+Pulaski Presbyterian Church Complex	b	43.1403	-90.4039
+Ralph P. Perry House	b	43.5307	-90.0028
+Reedsburg Brewery	b	43.5358	-90.0083
+Reedsburg Post Office	b	43.5338	-90.0084
+Reedsburg Woolen Mill Office	b	43.5323	-90.0112
+Rest Haven Motel	b	43.1855	-90.0631
+Richland Center City Auditorium	b	43.3359	-90.3856
+Samuel and Nina Marcus House	b	43.1771	-90.0659
+Shot Tower	t	43.1503	-90.0468
+Sparta Free Library	b	43.9443	-90.8114
+Sparta High School	b	43.9456	-90.8087
+Sparta Masonic Temple	b	43.9447	-90.8128
+Spring Green Restaurant	b	43.1431	-90.0603
+St. John's Episcopal Church	b	43.9468	-90.8435
+St. Lucas Evangelical German Lutheran Church and Cemetery	b	43.7445	-90.3526
+State Bank of Spring Green	b	43.2066	-90.0231
+Tomah Boy Scout Cabin	b	43.9748	-90.5007
+Tomah Post Office	b	43.9784	-90.5051
+Tomah Public Library	b	43.9798	-90.504
+Unity Chapel	b	43.1325	-90.061
+Vernon County Courthouse	b	43.5567	-90.8932
+Vernon County Normal School	b	43.5528	-90.8884
+William G. and Anne Williams House	b	43.9461	-90.8083
+William Riggert House	b	43.5264	-90.0063
+William and Mary Shelton Farmstead	b	43.7271	-90.059
+William, Jr. Stolte House	b	43.5289	-90.0084
+William, Sr. Stolte House	b	43.5287	-90.0084
+Wyoming Valley School	b	43.1173	-90.1146

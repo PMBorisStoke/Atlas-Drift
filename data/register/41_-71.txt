@@ -1,0 +1,283 @@
+Cole's Hill	S	41.9577	-70.6626
+Corson Building	B	41.6356	-70.9237
+ERNESTINA (schooner)	T	41.6341	-70.9202
+Flying Horses	B	41.4574	-70.5572
+Jethro Coffin House	B	41.288	-70.1063
+Kennedy Compound	D	41.6302	-70.3024
+MVCMA Tabernacle	B	41.4546	-70.5613
+Nantucket Historic District	D	41.3054	-70.0742
+Nathan and Mary Johnson Properties	B	41.6331	-70.9287
+U.S. Customhouse	B	41.6354	-70.9244
+William J. Rotch Gothic Cottage	B	41.6306	-70.932
+William Jr. Rotch House	B	41.6304	-70.9284
+Acushnet Heights Historic District	d	41.6478	-70.9311
+Aptucxet Trading Post Museum Historic District	d	41.7419	-70.6053
+Atwood, Higgins Historic Distsrict	d	41.9543	-70.059
+Barn House	d	41.3426	-70.7326
+Bradford-Union Street Historic District	d	41.9552	-70.6602
+Brewster Old King's Highway Historic District	d	41.7592	-70.0861
+Buttonwood Park Historic District	d	41.6309	-70.9517
+Centerville Historic District	d	41.6487	-70.3473
+Central New Bedford Historic District	d	41.6349	-70.9271
+Cotuit Historic District	d	41.6156	-70.4369
+County Street Historic District	d	41.6324	-70.9308
+Craigville Historic District	d	41.642	-70.3324
+East Freetown Historic District	d	41.7734	-70.9625
+East Rochester Church and Cemetery Historic District	d	41.7848	-70.7771
+Edgartown Village Historic District	d	41.3915	-70.5118
+Falmouth Village Green Historic District	d	41.5535	-70.6223
+First Congregational Parish Historic District	d	41.9979	-70.0545
+Fort Taber District	d	41.5929	-70.9028
+Gay Head, Aquinnah Town Center Historic District	d	41.3426	-70.8133
+Gay Head, Aquinnah Town Center Historic District	d	41.343	-70.8123
+Harwich Historic District	d	41.6865	-70.0721
+Head of the River Historic District	d	41.6824	-70.9177
+Hinckley's Corner Historic District	d	41.9173	-70.0021
+Howland Mill Village Historic District	d	41.6151	-70.9337
+Hyannis Port Historic District	d	41.6323	-70.304
+Hyannis Road Historic District	d	41.6993	-70.3006
+Jarvesville Historic District	d	41.7606	-70.4917
+Kingston Center Historic District	d	41.9947	-70.7325
+Manomet Mills	d	41.6639	-70.9196
+Martha's Vineyard Campground	d	41.4538	-70.5618
+Merrill's Wharf Historic District	d	41.6331	-70.9203
+Middleborough Center Historic District	d	41.8923	-70.9111
+Middleborough Waterworks	d	41.8865	-70.8956
+Mill Way Historic District	d	41.7033	-70.2998
+Moreland Terrace Historic District	d	41.6279	-70.9363
+Municipal Group Historic District	d	41.6521	-70.2837
+New Bedford Gas and Edison Light Complex	d	41.6303	-70.9194
+North Bedford Historic District	d	41.6402	-70.9306
+North Falmouth Village Historic District	d	41.6473	-70.6173
+Northside Historic District	d	41.7041	-70.2427
+Old Burial Hill	d	41.9561	-70.6664
+Old King's Highway Historic District	d	41.704	-70.3308
+Padanaram Village Historic District	d	41.5863	-70.942
+Paine Hollow Road South Historic District	d	41.9143	-70.0061
+Pinewoods Camp	d	41.854	-70.6019
+Pleasant, School Street Historic District	d	41.6539	-70.2783
+Plymouth Village Historic District	d	41.9572	-70.6636
+Plympton Village Historic District	d	41.9554	-70.8138
+Santuit Historic District	d	41.6381	-70.4503
+South Chatham Village Historic District	d	41.6791	-70.0248
+South Middleborough Historic District	d	41.8245	-70.8276
+South Yarmouth/Bass River Historic District	d	41.6615	-70.1926
+Spring Hill Historic District	d	41.7474	-70.4616
+Stony Brook, Factory Village Historic District	d	41.7442	-70.1118
+Town Hall Square Historic District	d	41.7582	-70.501
+Tremont Nail Factory District	d	41.7668	-70.7222
+Tucker Farm Historic District	d	41.6301	-70.9818
+Wamsutta Mills	d	41.6504	-70.9262
+Waquoit Historic District	d	41.5874	-70.5199
+Wellfleet Center Historic District	d	41.938	-70.0295
+West Barnstable Village, Meetinghouse Way Historic District	d	41.7024	-70.3796
+West Chop Club Historic District	d	41.4804	-70.606
+West Falmouth Village Historic District	d	41.5998	-70.6343
+Whitman Mills	d	41.6627	-70.9188
+Wianno Historic District	d	41.6186	-70.3713
+William Street Historic District	d	41.4551	-70.6048
+Yarmouth Camp Ground Historic District	d	41.6835	-70.2612
+Ahearn House and Summer House	b	41.9593	-70.0444
+Ancient Burying Ground	s	41.6548	-70.3433
+Apponegansett Meeting House	b	41.5846	-70.9961
+Avant House	b	41.6493	-70.4861
+Barnstable County Courthouse	b	41.7015	-70.3043
+Bartlett-Russell-Hedge House	b	41.9577	-70.6668
+Barzillai Weeks House	b	41.7208	-70.3993
+Baxter Mill	b	41.6605	-70.2612
+Benjamin Nye Homestead	b	41.7287	-70.4313
+Benjamin, Jr. Baker House	b	41.695	-70.3028
+Benomi and Barnabas Crocker House	b	41.705	-70.3855
+Bethel African Methodist Episcopal Church and Parsonage	b	41.9571	-70.6685
+Bird Island Light	t	41.6688	-70.7172
+Blish, Garret House	b	41.6948	-70.3552
+Bourne High School	b	41.7439	-70.5942
+Bourne Town Hall	b	41.75	-70.6012
+Bournedale Village School	b	41.777	-70.5611
+Bradford House	b	41.988	-70.7236
+Bradford Smith Building	b	41.6512	-70.9296
+Brant Point Light Station	t	41.2891	-70.0922
+Building at 237, 239 Main Street	b	41.6546	-70.2797
+Building at 600 Main Street	b	41.6491	-70.2906
+Building at 606 Main Street	b	41.6491	-70.2906
+Building at 614 Main Street	b	41.6491	-70.2906
+Butler Flats Light Station	t	41.602	-70.8978
+C.P. Washburn Grain Mill	b	41.8936	-70.919
+Canary, Hartnett House	b	41.6529	-70.2866
+Cape Poge Light	t	41.4202	-70.4522
+Capt. Alexander Crocker House	b	41.639	-70.2903
+Capt. Allen H. Bearse House	b	41.6571	-70.2753
+Capt. George Lovell House	b	41.6278	-70.379
+Capt. Joseph Hinckley House	b	41.6539	-70.3499
+Capt. Oliver Bearse House	b	41.651	-70.2848
+Capt. Rodney J. Baxter House	b	41.6502	-70.2844
+Capt. Seth, Jr. Baker House	b	41.6563	-70.2723
+Capt. Sylvester Baxter House	b	41.6554	-70.2771
+Capt. Thomas Gray House	b	41.6571	-70.2718
+Capt. William Hallett House	b	41.6499	-70.2896
+Captain James Berry House	b	41.6692	-70.1184
+Cataumet Schoolhouse	b	41.6703	-70.6084
+Central Fire Station	b	41.5517	-70.6074
+Charles L. Baxter House	b	41.6358	-70.45
+Chase Library	b	41.6687	-70.1214
+Cleveland Ledge Light Station	t	41.6303	-70.6982
+Clifford-Warren House	b	41.9391	-70.6172
+Coast Guard Motor Lifeboat CG 36500	t	41.7997	-70.0084
+Cobb Memorial Library	b	41.9969	-70.0502
+Collen C. Campbell House	b	41.6488	-70.2904
+Crocker Adams Fish House	b	41.702	-70.3888
+Crowell, Smith House	b	41.6491	-70.288
+Crowell-Bourne Farm	b	41.6184	-70.626
+Daniel Crosby House	b	41.6289	-70.3878
+Dawson Building	b	41.6502	-70.9295
+Dennis Village Cemetery	s	41.7368	-70.1922
+Dillingham House	b	41.7492	-70.1247
+Dr. Edward Francis Gleason House	b	41.6528	-70.2746
+Dr. Harrison A. Tucker Cottage	b	41.4558	-70.5572
+Dr. Samuel Warren House	b	41.6338	-70.921
+Duxbury Pier Light	t	41.9854	-70.6494
+East Chop Light	t	41.4664	-70.5705
+Ebenezer, Jr. Crocker House	b	41.6215	-70.4336
+Edgartown Harbor Light	t	41.3925	-70.5054
+Edwin DeVries Vanderhoop Homestead	b	41.3456	-70.8353
+Elnathan Nye House	b	41.6358	-70.6193
+Ezekiel Sawin House	b	41.637	-70.9043
+Fairhaven High School and Academy	b	41.6433	-70.9059
+Fairhaven Town Hall	b	41.6364	-70.9034
+Falmouth Pumping Station	b	41.5715	-70.6146
+Fire Station No. 4	b	41.6282	-70.9267
+First Baptist Church	b	41.6351	-70.9283
+First Parish Church of Plymouth	b	41.9555	-70.665
+Forestdale School	b	41.6876	-70.5038
+Fort Phoenix	t	41.624	-70.9026
+Frederic C. Adams Public Library	b	41.9959	-70.7294
+Fuller House	b	41.6951	-70.3665
+Gay Head Light	t	41.3507	-70.8379
+George I. Briggs House	b	41.742	-70.597
+Gideon Hawley House	b	41.6364	-70.4539
+Gifford Farm	b	41.6574	-70.4115
+Goodspeed House	b	41.6591	-70.419
+Griffin Street Cemetery	s	41.6305	-70.9222
+H.R. Reed House	b	41.6965	-70.7635
+Harlow Homestead	b	41.6286	-70.4424
+Harlow Old Fort House	b	41.952	-70.6568
+Hazelwood Park	s	41.607	-70.9133
+Herman Isham House	b	41.641	-70.3921
+Hill School	b	41.5871	-70.9399
+Hillside	b	41.9485	-70.6796
+Hinckley Homestead	b	41.6493	-70.3973
+Hotel Waverly	b	41.6572	-70.9267
+Jabez Howland House	b	41.9546	-70.6625
+Jacob Sears Memorial Library	b	41.7478	-70.1471
+Jenkins, Whelden Farmstead	b	41.6918	-70.3742
+Jewish Cemetery	s	41.6833	-70.9663
+John Jenkins Homestead	b	41.6949	-70.3694
+John Richardson House	b	41.6579	-70.3386
+John and Mary Waterman Jarves House	b	41.7583	-70.4956
+Jonathan Bourne Public Library	b	41.7433	-70.5973
+Joseph Jenkins House	b	41.6916	-70.3703
+Joseph Robbins House	b	41.6289	-70.3878
+Josiah A. Ames House	b	41.6223	-70.3957
+Josiah B. Whitman House	b	41.7088	-70.3886
+Josiah Dennis House	b	41.7404	-70.1989
+Josiah Tobey House	b	41.5782	-70.5752
+Lawrence Academy	b	41.5527	-70.6153
+Lemuel B. Chase House	b	41.6393	-70.3034
+Leonard. Shaw & Dean Shoe Factory	b	41.896	-70.9123
+Liberty Hall	b	41.6543	-70.4123
+Lightship No. 114	t	41.6358	-70.9207
+Lincoln House Club	b	41.6221	-70.3959
+Long Plain Friends Meetinghouse	b	41.7475	-70.9014
+Long Plain School	b	41.7395	-70.8957
+Lot Crocker House	b	41.6387	-70.2902
+MAYFLOWER II (square-rigged sailing ship)	t	41.9598	-70.6619
+Marcel Breuer House and Studio	b	41.9644	-70.0097
+Marstons Mills Hearse House and Cemetery	s	41.6622	-70.4084
+Matthias Smith House	b	41.7065	-70.3928
+Mercelia Evelyn Eldridge Kelley House	b	41.679	-70.0259
+Merrill Estate	b	41.6518	-70.4026
+Methodist Church	b	41.654	-70.4115
+Millicent Library	b	41.6447	-70.9035
+Nathaniel Baker House	b	41.6958	-70.3018
+National Monument to the Forefathers	o	41.9602	-70.676
+Ned Point Light	t	41.6481	-70.7707
+Nehemiah Lovell House	b	41.6274	-70.3803
+Nelson Rhodehouse House	b	41.6341	-70.4493
+New Bedford Whaling National Historical Park	s	41.6356	-70.9243
+Nickerson Mansion	b	41.773	-70.0521
+Nobska Point Light Station	t	41.5165	-70.6569
+North Rochester Congregational Church	b	41.7825	-70.8938
+Nymphus Hinckley House	b	41.6289	-70.3878
+Oak Grove Cemetery	s	41.6449	-70.9433
+Old County Courthouse	b	41.9556	-70.6641
+Old Higgins Farm Windmill	t	41.7522	-70.1207
+Old Indian Meeting House	b	41.6248	-70.4787
+Old Jail	b	41.7001	-70.2984
+Old Mill	b	41.3822	-70.6719
+Old Third District Courthouse	b	41.6359	-70.9242
+Osterville Baptist Church	b	41.6283	-70.3853
+Oxford School	b	41.657	-70.9079
+Palmer Island Light Station	b	41.6261	-70.9093
+Peter Pierce Store	b	41.8933	-70.9074
+Pilgrim Hall	b	41.9592	-70.6683
+Pine Grove Cemetery	s	41.978	-70.0589
+Plymouth Antiquarian House	b	41.9604	-70.6672
+Plymouth Post Office Building	b	41.956	-70.6634
+Plymouth Rock	o	41.9581	-70.6619
+Poor House and Methodist Cemetery	b	41.5533	-70.6151
+Richard Sparrow House	b	41.9542	-70.6645
+Ritter House	b	41.4539	-70.6022
+Rogers Grammar School	b	41.6355	-70.8993
+Round House	b	41.6566	-70.329
+Rowell House	b	41.9556	-70.0126
+Rural Cemetery and Friends Cemetery	s	41.622	-70.9391
+Russell Garrison	s	41.5977	-70.957
+Ruth and Robert Jr. Hatch House	b	41.9539	-70.075
+S. Alexander Hinckley House	b	41.6467	-70.2864
+Sampson's Folly, Josiah Sampson House	b	41.6303	-70.4475
+Santuit Post Office	b	41.6352	-70.4498
+Saunders, Paine House	b	41.9129	-70.0089
+Seth Hallett House	b	41.6563	-70.2749
+Sgt. William H. Carney House	b	41.6375	-70.9325
+Sgt. William Harlow Family Homestead	b	41.9517	-70.6537
+Shubael Baxter House	b	41.6277	-70.3798
+South Harwich Methodist Church	b	41.6778	-70.0464
+Tarpaulin Cove Light	t	41.4686	-70.7574
+Tashmoo Springs Pumping Station	b	41.4471	-70.6224
+Taylor, Bray Farm	b	41.7228	-70.2059
+Teaticket School	b	41.5694	-70.6018
+The Arcade	b	41.4561	-70.5583
+Third Meetinghouse	b	41.662	-70.8198
+Thomas Atwood House	b	41.9565	-70.0588
+Thomas Bray Farm	b	41.7013	-70.2073
+Thomas Donaghy School	b	41.6259	-70.9231
+Thompson Street School	b	41.6216	-70.9265
+Times and Olympia Buildings	b	41.6364	-70.9261
+Tobey Homestead	b	41.7567	-70.7135
+Tom Thumb House	b	41.9213	-70.9182
+Town Boundary Marker	o	41.6865	-70.436
+Town Hall	b	41.8459	-70.9501
+Town Line Boundary Marker	o	41.7221	-70.4005
+Townsend House	b	41.9119	-70.0099
+Travelers Club	b	41.6939	-70.6148
+U.S. Customshouse	b	41.7003	-70.2987
+U.S. Marine Hospital at Vineyard Haven	b	41.4497	-70.5992
+US Post Office-Middleborough Main	b	41.8927	-70.9106
+Union Baptist Church	b	41.6343	-70.9348
+Union Chapel	b	41.4547	-70.5582
+Union Hall	b	41.9983	-70.0535
+Union Street Railway Carbarn, Repair Shop	b	41.6521	-70.9305
+Unitarian Memorial Church	b	41.6337	-70.9021
+WITCH (catboat)	s	41.737	-70.6608
+Warren First Congregational Church, Federated Church	b	41.5249	-70.669
+Weidlinger, Paul and Madeleine	b	41.9592	-70.0057
+West Chop Light Station	t	41.4822	-70.6033
+West Dennis Graded School	b	41.6621	-70.1696
+West Schoolhouse	b	41.7391	-70.1991
+Wianno Club	b	41.6161	-70.3707
+William H. McElwain School	b	41.9981	-70.9811
+William Marston House	b	41.6523	-70.4143
+William Sever House	b	41.9922	-70.7252
+William and Jane Phinney House	b	41.6631	-70.3279
+Wing Fort House	b	41.751	-70.4649
+Wing's Neck Light	t	41.6822	-70.6599

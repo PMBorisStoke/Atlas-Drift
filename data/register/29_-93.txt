@@ -1,0 +1,14 @@
+Abbeville Commercial Historic District	d	29.9739	-92.1361
+Abbeville Residential Historic District	d	29.9796	-92.136
+Beard Congregational Church	b	29.9564	-92.0379
+Caldwell House	b	29.9766	-92.1345
+Chauviere House	b	29.9744	-92.1332
+Frank's Theatre	b	29.9732	-92.1377
+Gordy House	b	29.9736	-92.1311
+James Hugh Williams House	b	29.9794	-92.1339
+Lyons House	b	29.9774	-92.1342
+Ovide Broussard House	b	29.975	-92.1323
+Perry House	b	29.951	-92.1545
+Richard Cattle Auction Barn	b	29.9686	-92.1552
+St. Mary Congregational Church	b	29.9715	-92.1342
+St. Mary Magdalen Church, Rectory, and Cemetery	b	29.9748	-92.1377

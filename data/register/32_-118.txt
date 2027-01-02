@@ -1,0 +1,104 @@
+BERKELEY	T	32.7209	-117.1739
+Botanical Building	B	32.7297	-117.1525
+Chicano Park	S	32.7002	-117.1437
+Estudillo Mansion	B	32.7543	-117.1966
+George H. Scripps Memorial Marine Biological Laboratory	B	32.865	-117.2541
+Hotel Del Coronado	B	32.681	-117.1783
+Hubert H. Bancroft Ranchhouse	B	32.7456	-117.0017
+Mission Beach Roller Coaster	T	32.7713	-117.2515
+Old Mission Dam	T	32.8395	-117.0432
+STAR OF INDIA	T	32.7203	-117.1736
+San Diego Mission Church	B	32.7843	-117.1061
+San Diego Presidio	S	32.7591	-117.1941
+Arnold and Choate’s Addition-North Florence Heights Historic District	d	32.7534	-117.1746
+Cabrillo National Monument	d	32.6721	-117.2427
+El Prado Complex	d	32.7316	-117.154
+Fort Rosecrans National Cemetery	d	32.6898	-117.2445
+Gaslamp Quarter Historic District	d	32.7125	-117.1603
+Heart of Bankers Hill Historic District	d	32.7398	-117.1665
+Heilman Villas	d	32.6901	-117.1778
+Inspiration Heights Historic District	d	32.7504	-117.1859
+La Jolla Park Coastal Historic District	d	32.8485	-117.2747
+Marine Corps Recruit Depot Historic District	d	32.7427	-117.1988
+Naval Air Station, San Diego, Historic District	d	32.7122	-117.195
+Old Town San Diego Historic District	d	32.7544	-117.1972
+Rockwell Field	d	32.697	-117.198
+San Diego Civic Center	d	32.7313	-117.1718
+San Diego State College	d	32.7768	-117.0718
+Talmadge Park Estates Historic District	d	32.7611	-117.0949
+University Heights Water Storage and Pumping Station Historic District	d	32.7557	-117.1355
+Walter and Judith Munk House	d	32.8735	-117.2455
+A. H. Sweet Residence and Adjacent Small House	b	32.7384	-117.1673
+Alfred Haines House	b	32.715	-117.1411
+Balboa Theatre	b	32.714	-117.1613
+Brick Row	b	32.6748	-117.106
+Building 178	b	32.7371	-117.2125
+Burnham, Marston House	b	32.7427	-117.1573
+CABRILLO (Ferry)	t	32.7155	-117.1731
+California Quadrangle	b	32.7314	-117.1524
+Canfield, Wright House	b	32.9642	-117.2639
+Case Study House No. 23C	b	32.8448	-117.2543
+Chaplain's House	b	32.7506	-117.1565
+City of San Diego Police Headquarters, Jails and Courts	b	32.7108	-117.1701
+Coulter House	b	32.7384	-117.1625
+Eagles Hall	b	32.713	-117.1568
+El Cortez Apartment Hotel	b	32.7206	-117.1579
+Ford Building	b	32.7261	-117.1545
+George W. Marston House	b	32.7414	-117.158
+Georgia Street Bridge, Caltrans Bridge	t	32.7486	-117.1454
+Grand-Horton Hotel	b	32.7138	-117.1613
+Granger Hall	b	32.6843	-117.0909
+Grant, U.S. Hotel	b	32.716	-117.1616
+Guy and Margaret Fleming House	b	32.9221	-117.2558
+Hawthorne Inn	b	32.7274	-117.1635
+Holzwasser, Walker Scoot Building and Owl Drug Building	b	32.718	-117.1616
+Independent Order of Odd Fellows Building	b	32.7117	-117.1594
+Initial Point of Boundary Between U.S. and Mexico	s	32.5346	-117.1229
+Institute of Geophysics and Planetary Physics	b	32.8678	-117.2525
+John Ginty House	b	32.7234	-117.1577
+John R. and Florence Porterfield Beardsley House	b	32.7458	-117.2132
+Johnson-Taylor Ranch Headquarters	b	32.9388	-117.1395
+La Jolla Post Office	b	32.8473	-117.2724
+La Jolla Women's Club	b	32.8441	-117.2774
+Lafayette Hotel	b	32.7563	-117.1415
+Lindstrom House	b	32.7642	-117.0993
+Long-Waterman House	b	32.7304	-117.1643
+Maj. Myles Moylan House	b	32.7286	-117.1631
+Martha Kinsey House	b	32.8478	-117.2752
+McClintock Storage Warehouse	b	32.718	-117.1694
+Medico-Dental Building	b	32.7184	-117.1622
+Mission Brewery	b	32.7418	-117.1839
+Mohnike Adobe	b	32.9417	-117.1265
+Old Point Loma Lighthouse	t	32.672	-117.2412
+PCF 816 (patrol craft fast)	t	32.7228	-117.1783
+PILOT (Pilot Boat)	t	32.7209	-117.1735
+Panama Hotel	b	32.7133	-117.164
+Park Place Methodist Episcopal Church South	b	32.735	-117.1599
+Portuguese Chapel of San Diego	b	32.7212	-117.23
+Pythias Lodge Building	b	32.7145	-117.1622
+RENOWN (yacht)	t	32.7097	-117.1694
+Red Rest and Red Roost Cottages	b	32.8499	-117.2724
+Robert E. Lee Hotel	b	32.7138	-117.1617
+Robert O. Peterson Russell Forester House	b	32.7159	-117.2373
+Rosecroft	b	32.6975	-117.2464
+SILVERGATE (FERRY)	t	32.7152	-117.1738
+San Diego Armed Services YMCA	b	32.7182	-117.1688
+San Diego Athletic Club	b	32.7186	-117.1595
+San Diego Fire Department Shops at Station 6	b	32.7216	-117.1671
+San Diego Rowing Club	b	32.7045	-117.163
+San Diego Trust and Savings Bank Building	b	32.7159	-117.1594
+San Diego Veterans' War Memorial Building, Balboa Park	b	32.7388	-117.1481
+Santa Fe Depot	b	32.7169	-117.1695
+Spreckels Theatre Building	b	32.7152	-117.1635
+St. Matthew's Episcopal Church	b	32.6777	-117.1016
+Station and General Office, California Southern Railroad	b	32.6601	-117.1115
+Sunnyslope Lodge	b	32.7456	-117.1654
+Teacher Training School Building, San Diego State Normal School	b	32.7555	-117.1471
+Torrey Pines Gliderport	s	32.8913	-117.2493
+Torrey Pines Lodge	b	32.9208	-117.2518
+Torrey Pines Park Road	t	32.9227	-117.2548
+U.S. Courthouse	b	32.7133	-117.166
+U.S. Inspection Station/U.S. Custom House	b	32.5429	-117.0283
+US Post Office, Downtown Station	b	32.7141	-117.157
+Villa Montezuma	b	32.7083	-117.1464
+Watts Building	b	32.7148	-117.1599

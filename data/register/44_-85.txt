@@ -1,0 +1,5 @@
+Douglas House	b	44.8023	-84.4825
+Edward E. Hartwick Memorial Building	b	44.7402	-84.654
+Eggleston School	b	44.1962	-84.4781
+Johannesburg Manufacturing Company Store	b	44.986	-84.4559
+M-27, Au Sable River Bridge	t	44.6597	-84.7123

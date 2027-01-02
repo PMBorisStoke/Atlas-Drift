@@ -1,0 +1,136 @@
+Burton K. Wheeler House	B	46.0056	-112.521
+Grant-Kohrs Ranch National Historic Site	D	46.4131	-112.7464
+Stewart Mine, Mineyard Headframe	T	46.0193	-112.5426
+Butte, Anaconda and Pacific Railway Historic District	d	46.0673	-112.791
+Butte, Anaconda and Pacific Railway Historic District	d	46.0166	-112.7944
+Charter Oak Mine and Mill	d	46.4902	-112.4182
+Deer Lodge Central Business Historic District	d	46.3985	-112.7353
+Fitzpatrick Ranch Historic District	d	46.7889	-112.778
+Forestvale Cemetery	d	46.6564	-112.0379
+Fort Harrison Veterans' Hospital Historic District	d	46.6186	-112.1014
+Gehring Ranch	d	46.7247	-112.142
+Glenn's Dam Historic District	d	46.1422	-112.9814
+Goosetown Historic District	d	46.1248	-112.943
+Grant, Kohrs Ranch/Warren Ranch	d	46.4171	-112.7466
+Helena Historic District	d	46.5922	-112.0387
+Helena Historic District	d	46.586	-112.0435
+Helena Historic District	d	46.586	-112.0339
+Helena Railroad Depot Historic District	d	46.5997	-112.015
+Helena South-Central Historic District	d	46.5825	-112.0381
+Helena West Main Street Historic District	d	46.5792	-112.0511
+Hilger,Joe and Carrie, Ranch	d	46.8698	-112.0078
+Hillcrest Cemetery	d	46.3959	-112.7565
+Home of Peace	d	46.6149	-112.0514
+Lewis and Clark County Hospital Historic District	d	46.6222	-112.0374
+Montana State Capitol Campus Historic District	d	46.5867	-112.0203
+Montana State Training School Historic District	d	46.228	-112.1181
+Montana Territorial and State Prison	d	46.3924	-112.7363
+Mount Helena Historic District	d	46.5876	-112.0615
+Parrot Mine Shops Complex	d	46.0169	-112.5287
+Prison Brickyard Historic District	d	46.3867	-112.7277
+Ramsay Historic District	d	46.006	-112.6869
+West Side Historic District	d	46.1267	-112.9561
+Western Clay Manufacturing Company	d	46.6144	-112.0826
+Wetzstein/Tipton Ranch	d	46.549	-112.2456
+Algeria Shrine Temple	b	46.5952	-112.04
+Alpine Apartments	b	46.1294	-112.9546
+Anaconda Copper Mining Company Smoke Stack	t	46.1101	-112.914
+Ancient Order of Hibernians Hall	b	46.1293	-112.9491
+Appleton House No. 13	b	46.6067	-112.069
+Appleton House No. 9	b	46.6055	-112.0653
+Barich Block	b	46.1297	-112.9524
+Benton Avenue Cemetery	s	46.6046	-112.043
+Boulder Hot Springs Hotel	b	46.203	-112.093
+Branscombe Automobile Machine Shop	b	46.1322	-112.9548
+Cathedral of Saint Helena	b	46.5901	-112.0334
+Charles A. Broadwater House	b	46.6054	-112.0886
+Charles W. Clark Mansion	b	46.0136	-112.5419
+Childs Carriage House	b	46.5875	-112.0341
+Christmas Gift Evans House	b	46.5907	-112.0415
+City Hall	b	46.1293	-112.9483
+Club Moderne	b	46.1277	-112.9447
+Conley Street Bridge	t	46.3906	-112.7372
+Crump, Howard House	b	46.5885	-112.0236
+D. H. Cuthbert House	b	46.591	-112.0322
+Davidson Building	b	46.1296	-112.9549
+Deer Lodge American Women's League Chapter House	b	46.3984	-112.728
+Deer Lodge County Courthouse	b	46.1232	-112.955
+Donovan, Mayer House	b	46.5873	-112.0446
+Dorsey Grocery and Residence	b	46.5879	-112.0255
+Driver’s Saloon and Café	b	46.1303	-112.9519
+Duncan Matheson House	b	46.1313	-112.9704
+Former Montana Executive Mansion	b	46.5877	-112.035
+Francis and Hannah Pope House	b	46.5877	-112.0328
+George Waddell House	b	46.1295	-112.9592
+Gilpatrick, Root House	b	46.5929	-112.0431
+Glover Cabin	b	46.136	-112.9665
+Granite Apartments	b	46.1298	-112.9519
+Haight-Bridgwater House	b	46.6025	-112.0416
+Hauser Mansion	b	46.5952	-112.0449
+Hearst Free Library	b	46.127	-112.9535
+Herman Kemna House	b	46.5798	-112.0299
+House of the Good Shepherd Historic District	b	46.5874	-112.0262
+Huseby, John H,. House	b	46.5864	-112.0315
+James V. Collins House	b	46.1312	-112.9595
+Jefferson County Courthouse	b	46.2358	-112.122
+John Furst House	b	46.1313	-112.972
+John T. Murphy House	b	46.5912	-112.0412
+Joshua and Martha Armitage House	b	46.5843	-112.021
+Kluge House	b	46.5804	-112.0489
+Lincoln Community Hall	b	46.9554	-112.6873
+Lincoln Lodge	b	46.9563	-112.6815
+Little Blackfoot River Bridge	t	46.5732	-112.6644
+Lorraine Apartments	b	46.1298	-112.9515
+Lyman-Neel Residence	b	46.5872	-112.0331
+MacDonald Pass Airway Beacon	t	46.5563	-112.3093
+Methodist Episcopal Church of Anaconda	b	46.1283	-112.9513
+Methodist-Episcopal Church of Marysville	b	46.7512	-112.3004
+Montana Deaf and Dumb Asylum	b	46.2311	-112.1407
+Montana Hotel	b	46.1297	-112.9504
+Montana State Arsenal, Armory and Drill Hall	b	46.5984	-112.0327
+Montana State Capitol Building	b	46.586	-112.0201
+Montana State Fairgrounds Racetrack	t	46.6215	-112.057
+Montana Veterans and Pioneers Memorial Building	b	46.5863	-112.016
+Morel Bridge	t	46.1578	-112.7719
+Morelli Bridge	t	46.5858	-112.0446
+Morris Silverman House	b	46.5888	-112.032
+Nick J. Bielenberg House	b	46.4006	-112.7271
+Northern Pacific Railroad Completion Site, 1883	s	46.5468	-112.8605
+Olsen House	b	46.5924	-112.0405
+Porter Flats Apartments	b	46.5876	-112.0346
+Rialto Theater	b	46.4004	-112.7364
+Robert and Elizabeth Fisk House	b	46.5874	-112.0329
+Robworth Apartments	b	46.396	-112.735
+Shaffer's Chapel African Methodist Episcopal Church	b	46.0067	-112.5401
+Shaw’s Best Factory	b	46.5912	-112.0463
+Sheehan Boardinghouse	b	46.1282	-112.9491
+Sheep Creek Bridge	t	46.9775	-112.0815
+Silver Bow Airway Beacon	t	46.0519	-112.7125
+Silver Bow Brewery Malt House	b	46.0061	-112.644
+Silver City Cemetery	s	46.7356	-112.181
+Silver Creek School	b	46.6603	-112.0083
+Spalding, Gunn House	b	46.5913	-112.0457
+St. Mark's Episcopal Church	b	46.1247	-112.9547
+Stedman Foundry and Machine Company	b	46.6089	-112.0759
+Summit Lodge	b	46.7973	-112.4538
+T. H. Kleinschmidt House	b	46.5827	-112.0078
+Temple Emanu-El	b	46.5899	-112.0326
+The New Brunswick House	b	46.1321	-112.9492
+Theodore Eck House	b	46.13	-112.9704
+Thomas P. Regan Cabin	b	46.5782	-112.3041
+Trask Hall	b	46.3945	-112.7321
+U. S. Post Office	b	46.0145	-112.5393
+US Post Office, Anaconda Main	b	46.1288	-112.9534
+Unemployment Compensation Commission Building	b	46.5865	-112.018
+W. A. Clark Mansion	b	46.0145	-112.54
+Washoe Theater	b	46.1275	-112.9531
+Wassweiler Hotel and Bath Houses	b	46.5973	-112.106
+Western Life Insurance Company Helena Branch Office	b	46.5935	-112.041
+Whitetail Airway Beacon	t	46.0798	-112.1401
+Wick, Seiler House	b	46.5893	-112.0281
+William C. Crum House	b	46.5859	-112.0313
+William E. Coleman House	b	46.3985	-112.7316
+William K. Kohrs Free Memorial Library	b	46.3989	-112.7192
+Williams Street Bridge	t	46.6052	-112.088
+Young Women's Christian Association (Independent)	b	46.597	-112.0439
+Zion Swedish Evangelical Lutheran Church	b	46.1248	-112.9501

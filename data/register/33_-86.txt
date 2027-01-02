@@ -1,0 +1,101 @@
+Bellevue	B	33.0418	-85.0395
+Bowdon Historic District	d	33.5384	-85.254
+Broad Street Historic District	d	33.0407	-85.0411
+Carrollton Downtown Historic District	d	33.5804	-85.0749
+Dixie Cotton Mills and Mill Village Historic District	d	33.0434	-85.016
+Downtown Anniston Historic District	d	33.6599	-85.8311
+Downtown Jacksonville Historic District	d	33.8135	-85.7593
+East Anniston Residential Historic District	d	33.6658	-85.8225
+Fort McClellan Ammunition Storage Historic District	d	33.728	-85.7772
+Fort McClellan Industrial Historic District	d	33.7185	-85.7906
+Fort McClellan Post Headquarters Historic District	d	33.718	-85.797
+Glenwood Terrace Residential Historic District	d	33.6546	-85.8166
+Lagrange Commercial Historic District	d	33.0387	-85.0297
+Mandeville Mills and Mill Village Historic District	d	33.5806	-85.0871
+McCosh Grist Mill	d	33.1082	-85.2351
+McDaniel, Huie Place	d	33.5433	-85.2763
+North Tallapoosa Residential Historic District	d	33.7513	-85.2887
+Profile Cotton Mills Historic District	d	33.813	-85.7722
+Roanoke Downtown Historic District	d	33.1501	-85.3746
+Rockmart Downtown Historic District	d	33.9971	-85.0543
+South Carrollton Residential Historic District	d	33.5768	-85.0713
+Tallapoosa Commercial Historic District	d	33.7447	-85.2878
+Tyler Hill Residential Historic District	d	33.6516	-85.8234
+Vernon Road Historic District	d	33.0376	-85.0518
+West Fifteenth Street Historic District	d	33.6636	-85.8372
+Aderholdt's Mill	b	33.7782	-85.77
+Alexander Woods House	b	33.8202	-85.7611
+Anniston Cotton Manufacturing Company	b	33.6598	-85.8349
+Anniston Inn Kitchen	b	33.6634	-85.8325
+Anniston Transfer Company	b	33.6562	-85.8281
+Bagley, Cater Building	b	33.7472	-85.8277
+Bank of Anniston	b	33.6571	-85.8294
+Bonner-Sharp-Gunn House	b	33.5715	-85.098
+Caldwell Building	b	33.657	-85.8294
+Calhoun County Courthouse	b	33.6585	-85.8311
+Carroll County Courthouse	b	33.5796	-85.0728
+Charles B. Henry Barn	b	33.7867	-85.7669
+Clay County Courthouse	b	33.2743	-85.8358
+Cleburne County Courthouse	b	33.6497	-85.5881
+Cleburne County High School	b	33.6444	-85.5854
+Coldwater Creek Covered Bridge	t	33.5861	-85.9131
+College Home/Smith Hall	b	33.0395	-85.0425
+Crowan Cottage	b	33.6624	-85.82
+Davis C. Cooper House	b	33.6171	-85.834
+Dr. J. C. Francis Office	b	33.8143	-85.7619
+Dr. James L. Lovvorn House	b	33.5383	-85.2531
+Dudley Snow House	b	33.6151	-85.8239
+Eric Vernon Folds House	b	33.6542	-85.0366
+Ferrell-Holder House	b	33.0359	-85.0535
+First Presbyterian Church	b	33.8146	-85.7819
+Glen Addie Volunteer Hose Company Fire Hall	b	33.6488	-85.8366
+Grace Episcopal Church	b	33.6575	-85.8253
+Greenwood	b	33.773	-85.8801
+Greyhound Bus Station	b	33.6612	-85.8319
+H. Frank Jarrell House	b	33.0456	-85.0187
+Haralson County Courthouse	b	33.8018	-85.1898
+Heard County Jail	b	33.2802	-85.0991
+Heard-Dallis House	b	33.0399	-85.0347
+Henry Burt Glover House	b	33.6589	-85.8246
+Hillside Cemetery	t	33.6576	-85.8177
+Hugo Black House	b	33.2623	-85.8333
+John Morgan House	b	33.6476	-85.5868
+Kilby House	b	33.6601	-85.8203
+Kress Building	b	33.6586	-85.83
+Lansing T. Smith House	b	33.6513	-85.841
+Lawler Hosiery Mill	b	33.578	-85.076
+Liberty Hill	b	33.1107	-85.1277
+Lyric Theatre	b	33.6612	-85.8302
+McCaa Noble Butler House	b	33.6579	-85.8196
+McFarland-Render House	b	33.0385	-85.0198
+McKleroy-Wilson-Kirby House	b	33.6653	-85.8275
+Montgomery Ward, Alabama Power Company Building	b	33.6597	-85.8293
+Mount Zion Baptist Church	b	33.6464	-85.8328
+Noble Cottage	b	33.6557	-85.8253
+Nonnenmacher Bakery	b	33.658	-85.8311
+Nonnenmacher House	b	33.6614	-85.831
+Oak Tree Cottage	b	33.6551	-85.8187
+Old Anniston Electric and Gas Company Plant	b	33.6474	-85.8297
+Oxford Railway Depot	b	33.6142	-85.8361
+Parker Memorial Baptist Church	b	33.66	-85.826
+Parker-Reynolds House	b	33.66	-85.826
+Peerless Saloon	b	33.657	-85.8307
+Richard P. Huger House	b	33.669	-85.8281
+Rockmart Woman's Club	b	33.9995	-85.038
+Saint Paul's Methodist Episcopal Church	b	33.6612	-85.8247
+Samuel Noble Monument	o	33.6582	-85.8268
+Security Bank Building	b	33.6579	-85.8298
+Shoal Creek Church	b	33.7756	-85.5639
+Southern Railway Depot	b	33.9248	-85.6112
+St. Michael and All Angels Episcopal Church	b	33.6667	-85.8433
+Strickland House	b	33.1556	-85.1428
+Temple Beth-El	b	33.6611	-85.8259
+Ten Oaks	b	33.8091	-85.7621
+The Pines	b	33.6498	-85.8224
+Troup County Courthouse, Annex, and Jail	b	33.0404	-85.0306
+U.S. Post Office	b	33.58	-85.0725
+U.S. Post Office	b	33.6593	-85.8292
+Union Depot and Freight House	b	33.6609	-85.8336
+Veal School	b	33.4358	-85.2319
+Wadley Railroad Depot	b	33.1218	-85.5628
+Wikle Drug Company	b	33.6571	-85.8298

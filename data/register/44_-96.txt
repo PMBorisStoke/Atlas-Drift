@@ -1,0 +1,51 @@
+Andrew John Volstead House	B	44.8091	-95.5395
+Camden State Park CCC/WPA/Rustic Style Historic District	d	44.3694	-95.9256
+Lake Shetek State Park WPA/Rustic Style Historic District	d	44.1075	-95.6988
+Olof Swensson Farmstead	d	44.8781	-95.5917
+Bank of Redwood Falls Building	b	44.5405	-95.1189
+Bridge No. 5083, Marshall	t	44.4494	-95.7854
+Bridge No. 5151, Marshall	t	44.443	-95.7998
+Camp Release State Monument	s	44.9364	-95.7475
+Charles H. Budd House	b	44.9474	-95.7231
+Chicago and North Western Railroad Depot	b	44.4108	-95.4097
+Chicago, Milwaukee and St. Paul Depot	b	44.9416	-95.7226
+Chicago, St. Paul, Minneapolis, and Omaha Depot	b	44.0399	-95.4354
+Chicago, St. Paul, Minneapolis, and Omaha Turntable	t	44.0751	-95.6655
+Chippewa County Bank	b	44.9476	-95.7246
+City Blacksmith Shop	b	44.2308	-95.2653
+Clements State Bank Building	b	44.3806	-95.0532
+District No. 8 School	b	44.3899	-95.1514
+First National Bank	b	44.2325	-95.62
+Gimmestad Land and Loan Office	b	44.6058	-95.3298
+H. D. Chollar House	b	44.5386	-95.1208
+Henry Gippe Farmstead	b	44.9941	-95.7735
+Honner-Hosken House	b	44.5641	-95.095
+Hotel Sacred Heart	b	44.7849	-95.3507
+J. A. Anderson House	b	44.2288	-95.2682
+J. S. Anderson House	b	44.5592	-95.983
+Jeffers Petroglyphs Site	s	44.0923	-95.0551
+Joseph Brown House Ruins	s	44.7503	-95.3247
+Julian A. Weaver House	b	44.8087	-95.5375
+Kiel & Morgan Hotel/Lyon County Courthouse	b	44.3935	-95.8919
+Lake Shetak State Park WPA/Rustic Style Group Camp	b	44.1082	-95.6954
+Lars Rudi House	b	44.6718	-95.2938
+Martin Norseth House	b	44.6091	-95.6705
+Masonic Temple Delta Lodge No. 119	b	44.448	-95.7899
+Maynard State Bank	b	44.9055	-95.4694
+Milroy State Bank Building	b	44.419	-95.5538
+Minneapolis and St. Louis Railroad Depot	b	44.6071	-95.3301
+Montevideo Carnegie Library	b	44.9465	-95.7231
+O. G. Anderson & Co. Store	b	44.5613	-95.9871
+Odeon Theater	b	44.6046	-95.329
+Ramsey Park Swayback Bridge	t	44.5505	-95.1247
+Redwood Falls Carnegie Library	b	44.5386	-95.117
+Redwood Falls Retaining Wall Roadside Development Project	s	44.5431	-95.1202
+Revere Fire Hall	b	44.2225	-95.3654
+Sacred Heart Public School	b	44.7814	-95.3503
+Scenic City Cooperative Oil Company	b	44.5399	-95.1195
+Shady Lane Stock Farm	b	44.2383	-95.1175
+St. Paul's Evangelical Lutheran Church & Parsonage	b	44.5583	-95.9824
+Swede Prairie Progressive Farmers' Club	b	44.6594	-95.9037
+Tracy Municipal Building and Armory	b	44.2339	-95.6201
+Walnut Grove Creamery Association	b	44.2228	-95.469
+William F. Gieske House	b	44.4515	-95.7932

@@ -1,0 +1,4 @@
+Carson Roller Mill	b	46.4183	-101.5643
+Evangelisch Lutheraner Dreieinigkeit Gemeinde	b	46.5032	-101.9671
+Hope Lutheran Church	b	46.5002	-101.8622
+Hotel Brown	b	46.4545	-101.2325

@@ -1,0 +1,20 @@
+Downtown Roswell Historic District	d	33.4028	-104.5299
+Downtown Roswell Historic District	d	33.4026	-104.514
+New Mexico Military Institute Historic District	d	33.4114	-104.5259
+Roswell Artist-in-Residence Compound	d	33.4373	-104.5418
+South Spring Ranch	d	33.3474	-104.4692
+Valmora Sanatorium Historic District	d	33.3822	-104.9257
+Chaves County Courthouse	b	33.397	-104.5218
+Diamond A Ranch	b	33.3517	-104.8529
+James Phelps White House	b	33.3945	-104.5293
+Louise Massey House	b	33.3988	-104.5253
+Millhiser, Baker Farm	b	33.3738	-104.5516
+Milne, Bush Ranch	b	33.4386	-104.4992
+Ozark Trails Marker at Lake Arthur	o	33.0	-104.3664
+Patrick Floyd Garrett House	b	33.4039	-104.4385
+Rio Felix Bridge At Hagerman	t	33.131	-104.3363
+Robert H. Goddard House	b	33.4316	-104.5025
+Saunders-Crosby House	b	33.3862	-104.5206
+Slaughter, Hill Ranch	b	33.398	-104.4968
+The Henge	t	33.4412	-104.4989
+Urton Orchards	b	33.4346	-104.4865

@@ -1,0 +1,144 @@
+Fort Churchill	D	39.2928	-119.271
+Fourth Ward School	B	39.3156	-119.6417
+McKeen Motor Car #70	T	39.1484	-119.7686
+Senator Francis G. Newlands House	B	39.5214	-119.8205
+Genoa Historic District	d	39.0063	-119.8449
+Marlette Lake Water System	d	39.2379	-119.7896
+Nevada State Prison	d	39.1598	-119.7356
+Newlands Historic District	d	39.5197	-119.8202
+Twaddle, Pedroli Ranch	d	39.2678	-119.8359
+University of Nevada Reno Historic District	d	39.539	-119.8145
+Walter Cliff Ranch District	d	39.2251	-119.8125
+West Side Historic District	d	39.1676	-119.769
+Whittell Estate	d	39.1743	-119.9229
+20th Century Club	b	39.5247	-119.8182
+Abraham Curry House	b	39.1658	-119.7698
+Adams House	b	39.1692	-119.7708
+Alamo Ranchhouse	b	39.3641	-119.7561
+Bank Saloon	b	39.1611	-119.7671
+Bank of Sparks	b	39.5351	-119.7553
+Belknap House	b	39.1692	-119.7689
+Benson Dillon Billinghurst House	b	39.5309	-119.8147
+Bethel AME Church	b	39.5261	-119.8212
+Bethel AME Parsonage	b	39.5348	-119.8098
+Black Springs Volunteer Firehouse	b	39.6096	-119.8576
+Borland, Clifford House	b	39.5282	-119.8209
+Bowers Mansion	b	39.2845	-119.8415
+Brougher Mansion	b	39.1665	-119.7738
+Buckland Station	b	39.2943	-119.2516
+Burke, Berryman House	b	39.5183	-119.8026
+C. J. Prescott House	b	39.3032	-119.6512
+California Building	b	39.522	-119.8344
+Carson Brewing Company	b	39.1636	-119.7697
+Carson City Civic Auditorium	b	39.1599	-119.7562
+Carson City Post Office	b	39.1665	-119.7667
+Carson City Public Buildings	b	39.1638	-119.7791
+Carson River Diversion Dam	t	39.4971	-119.0001
+Charles H. Burke House	b	39.521	-119.8097
+Chollar Mansion	b	39.3027	-119.6518
+Dat So La Lee House	b	39.1651	-119.7684
+David Smaill House	b	39.1709	-119.7693
+Derby Diversion Dam	t	39.5858	-119.448
+Dr. William Henry Cavell House	b	39.1671	-119.7804
+El Cortez Hotel	b	39.5266	-119.8169
+Federal Building and U.S. Courthouse	b	39.5181	-119.8262
+Fernley Community Church	b	39.6066	-119.2525
+Fernley and Lassen Railway Depot	b	39.6057	-119.2377
+Field Matron's Cottage	b	39.5277	-119.7862
+First Church of Christ, Scientist	b	39.524	-119.8197
+First United Methodist Church	b	39.5253	-119.8158
+Fleischmann Atmospherium Planetarium	b	39.5461	-119.8199
+Francovich House	b	39.528	-119.8204
+Frey Ranch	b	39.4872	-119.8085
+Galena Creek Schoolhouse	b	39.3607	-119.8177
+George L. Sanford House	b	39.1674	-119.7141
+Glendale School	b	39.4829	-119.7912
+Gov. James W. Nye Mansion	b	39.1644	-119.7707
+Gov. Reinhold Sadler House	b	39.1653	-119.7733
+Governor's Mansion	b	39.1677	-119.7731
+Greystone Castle	b	39.5131	-119.8207
+Hawkins House	b	39.522	-119.8195
+Hazen Store	b	39.5665	-119.0441
+Henry Piper House	b	39.3131	-119.651
+Humphrey House	b	39.5298	-119.8213
+Immaculate Conception Church	b	39.5385	-119.7525
+J. Clarence Kind House	b	39.5183	-119.8227
+Johnson Reese Virgin House	b	39.0032	-119.8453
+Joseph Giraud House	b	39.5203	-119.8146
+Joseph H. Gray House	b	39.5227	-119.8188
+King, McBride Mansion	b	39.3104	-119.6519
+Kitzmeyer Furniture Factory	b	39.1661	-119.7551
+Lahontan Dam and Power Station	t	39.4631	-119.0647
+Lake Mansion	b	39.4821	-119.7908
+Lake Shore House	b	39.0882	-119.9393
+Lakeview House	b	39.2079	-119.8046
+Landrum's Hamburger System No. 1	b	39.5115	-119.8058
+Lena N. Gale Cabin	b	39.0033	-119.9498
+Leport-Toupin House	b	39.1659	-119.7626
+Levy House	b	39.5205	-119.8123
+Lew M. Meder House	b	39.1655	-119.7689
+Luella Garvey House	b	39.5204	-119.82
+MacKay School of Mines Building	b	39.5394	-119.8144
+Mary Lee Nichols School	b	39.5372	-119.7523
+McCarthy House	b	39.3079	-119.6505
+McCarthy-Platt House	b	39.5149	-119.8127
+McKinley Park School	b	39.522	-119.8249
+Morrill Hall, University of Nevada/Reno	b	39.5374	-119.8137
+Mount Rose Elementary School	b	39.5154	-119.8158
+Nevada State Capitol	b	39.1638	-119.766
+Nevada State Printing Office	b	39.1637	-119.7649
+Nevada-California-Oregon Railroad Depot	b	39.5309	-119.8099
+Neveda-California-Oregon Railway Locomotive House and Machine Shop	b	39.5314	-119.8086
+Nortonia Boarding House	b	39.522	-119.8138
+Nystrom Guest House	b	39.5279	-119.8207
+Olcovich, Meyers House	b	39.1641	-119.7685
+Old Winters Ranch/Winters Mansion	b	39.3118	-119.8227
+Orion Clemens House	b	39.1666	-119.7696
+Ormsby-Rosser House	b	39.1623	-119.7706
+Parish House	b	39.309	-119.6478
+Patrick Ranch House	b	39.5121	-119.8188
+Pearl Upson House	b	39.5223	-119.8247
+Peavine Ranch	b	39.6294	-119.9214
+Peleg Brown Ranch	b	39.4119	-119.7503
+Pincolini Hotel	b	39.5363	-119.8108
+Pioneer Theater, Auditorium	b	39.5243	-119.8114
+Piper's Opera House	b	39.3111	-119.6504
+Piper, Beebe House	b	39.311	-119.6508
+Rainier Brewing Company Bottling Plant	b	39.5316	-119.8001
+Raycraft Ranch	b	39.1943	-119.7798
+Reno National Bank, First Interstate Bank	b	39.5248	-119.8065
+Reno Southern Pacific Railroad Depot	b	39.5305	-119.8126
+Rinckel Mansion	b	39.164	-119.7681
+Riverside Hotel	b	39.5243	-119.8124
+Roberts Foreman House	b	39.1719	-119.7668
+Robison House	b	39.537	-119.7595
+Rowe Miller Holgate House	b	39.5221	-119.8222
+Sears, Ferris House	b	39.1623	-119.7695
+Second Railroad Car No. 21	t	39.1475	-119.7693
+Southside School	b	39.5222	-119.8089
+St. Charles-Muller's Hotel	b	39.162	-119.7671
+St. Peter's Episcopal Church	b	39.1656	-119.77
+St. Thomas Aquinas Cathedral Complex	b	39.5258	-119.8175
+Stewart Indian School, #1 Administration Building	b	39.1145	-119.7572
+TAHOE (Shipwreck)	t	39.0915	-119.9533
+The Glenbrook	t	39.1685	-119.7327
+Trinity Episcopal Cathedral	b	39.5238	-119.8147
+Twaddle Mansion	b	39.5302	-119.821
+Tyson House	b	39.5209	-119.8148
+U.S. Mint	b	39.1674	-119.7673
+US Post Office, Reno Main	b	39.5247	-119.8117
+Vachina Apartments, California Apartments	b	39.5248	-119.8065
+Veteran's Memorial School	b	39.5133	-119.799
+Veterans of Foreign Wars Building	b	39.4897	-119.7996
+Virginia Street Bridge	t	39.525	-119.8127
+Virginia and Truckee RR. Engines No. 18, The Dayton; and No. 22, The Inyo	t	39.1471	-119.7664
+Virginia and Truckee Railroad Depot, Carson City	b	39.1678	-119.7663
+Virginia and Truckee Railway Locomotive #27	t	39.1494	-119.7677
+W.E. Barnard House	b	39.5131	-119.8203
+Wabuska Railroad Station	b	39.1501	-119.7678
+Wadsworth Union Church	b	39.6352	-119.2843
+Washoe County Courthouse	b	39.5236	-119.8076
+Washoe County Library	b	39.5245	-119.8113
+Washoe County Library, Sparks Branch	b	39.5352	-119.7533
+William J. Graham House	b	39.5199	-119.8185
+William Spence House	b	39.1624	-119.7715

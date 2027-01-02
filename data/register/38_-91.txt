@@ -1,0 +1,771 @@
+Anheuser-Busch Brewery	D	38.598	-90.2129
+Cahokia Mounds	S	38.6536	-90.0713
+Christ Church Cathedral	B	38.6305	-90.1987
+Church of the Holy Family	B	38.57	-90.1884
+Eads Bridge	T	38.6283	-90.1715
+Eugene Field House	B	38.6199	-90.1918
+Fort de Chartres	S	38.0856	-90.1592
+Gateway Arch	T	38.6261	-90.1835
+Jefferson National Expansion Memorial National Historic Site	D	38.6256	-90.1864
+Joseph Erlanger House	B	38.6487	-90.2678
+Lyman Trumbull House	B	38.8972	-90.176
+Missouri Botanical Gardens	D	38.6137	-90.2591
+Nicholas Jarrot Mansion	B	38.57	-90.1876
+Principia College Historic District	D	38.9517	-90.3501
+Scott Joplin House	B	38.6373	-90.2148
+Shelley House	B	38.6668	-90.2441
+Shelter Twenty-Eight: Lily Pond Summer House	T	38.607	-90.2574
+St. Louis Union Station	B	38.6284	-90.2084
+U.S. Customhouse and Post Office	B	38.6289	-90.1929
+Wainwright Building	B	38.6269	-90.1921
+Washington University Hilltop Campus Historic District	D	38.6489	-90.3108
+Aubert Place	d	38.6556	-90.2601
+Ball, Essen Farmstead Historic District	d	38.627	-90.6737
+Barr Branch Library Historic District	d	38.6152	-90.2212
+Barretts Tunnels	d	38.5699	-90.4649
+Bellefontaine Cemetery	d	38.6929	-90.2296
+Bennett Avenue Historic District	d	38.6307	-90.3346
+Benton Park District	d	38.6003	-90.218
+Block Unit #1 Historic District	d	38.6488	-90.2435
+Brentmoor Park, Brentmoor and Forest Ridge District	d	38.6441	-90.3225
+Brussels Historic District	d	38.9518	-90.5886
+Burkhardt Historic District	d	38.6655	-90.5789
+Burkhardt Historic District	d	38.664	-90.5794
+Carrswold Historic District	d	38.6455	-90.3297
+Central Carondelet Historic District	d	38.5571	-90.2538
+Central Carondelet Historic District	d	38.5549	-90.2578
+Central Carondelet Historic District	d	38.5677	-90.2407
+Central Carondelet Historic District	d	38.562	-90.2463
+Central Webster Historic District	d	38.589	-90.3575
+Chouteau's Landing Historic District	d	38.6171	-90.19
+Christian Hill Historic District	d	38.8962	-90.1925
+Church Street Commercial District	d	38.7451	-90.3047
+City Hospital Historic District	d	38.6141	-90.2079
+Claverach Park	d	38.6401	-90.3239
+Clemens House, Columbia Brewery District	d	38.6456	-90.2092
+Clemens House, Columbia Brewery District	d	38.648	-90.2023
+Commons Neighborhood Historic District	d	38.789	-90.4867
+Coral Court Motel	d	38.5725	-90.3354
+Cote Brilliante Avenue in The Ville Historic District	d	38.6581	-90.2397
+Council Plaza	d	38.6342	-90.2335
+Crittenden Historic District	d	38.6036	-90.2404
+Crunden, Martin Manufacturing Company	d	38.6176	-90.1889
+Cupples Warehouse District	d	38.6234	-90.1969
+De Hodiamont Car House Historic District	d	38.6626	-90.296
+Delmar Loop-Parkview Gardens Historic District	d	38.6568	-90.3035
+Downtown East St. Louis Historic District	d	38.627	-90.1588
+Downtown Kirkwood Historic District	d	38.5814	-90.4065
+Downtown Troy Historic District	d	38.9821	-90.9812
+Dr. Edmund A. Babler Memorial State Park Historic District	d	38.6257	-90.6923
+Dr. Leander W. Cape Buildings	d	38.6133	-90.3204
+Dutchtown South Historic District	d	38.576	-90.2454
+East Monroe Historic District	d	38.5802	-90.3998
+Elisha and Lucy Patterson Farmstead Historic District	d	38.8274	-90.3108
+Elsah Historic District	d	38.957	-90.3591
+Forest Park Southeast Historic District	d	38.6263	-90.262
+Forest Park Southeast Historic District	d	38.6282	-90.2519
+Forest Park Southeast Historic District	d	38.6273	-90.2568
+Forest Park Southeast Historic District	d	38.6518	-90.2523
+Forest Park Southeast Historic District	d	38.6289	-90.2611
+French Colonial Historic District	d	38.0488	-90.0615
+Frenchtown Historic District	d	38.7901	-90.48
+Fullerton's Westminster Place	d	38.646	-90.2528
+Glen Echo Historic District	d	38.699	-90.3
+Goodfellow, Julian Concrete Block District	d	38.6646	-90.2837
+Grafton Historic District	d	38.9693	-90.438
+Grand, Bates Suburb Historic District	d	38.5646	-90.2532
+Grand-Dover Park Historic District	d	38.5676	-90.2584
+Gravois, Jefferson Streetcar Suburb Historic District	d	38.5914	-90.2343
+Gravois-Jefferson Streetcar Suburb Historic District	d	38.6039	-90.2248
+Greenwood Historic District	d	38.6069	-90.3208
+Gustave Greystone-Meissner House	d	38.3048	-90.379
+Hamilton Place Historic District	d	38.6575	-90.2932
+Hampton Park	d	38.6359	-90.3322
+Harold, Knoernschild Farmstead Historic District	d	38.5737	-90.8846
+Henry Avenue Historic District	d	38.5955	-90.5155
+Hi-Pointe, De Mun Historic District	d	38.6378	-90.3158
+Hi-Pointe, De Mun Historic District	d	38.6377	-90.3079
+Hickory Street District	d	38.62	-90.2176
+Holly Hills Historic District	d	38.569	-90.2647
+Holly Place Historic District	d	38.6805	-90.2249
+Holy Corners Historic District	d	38.6497	-90.2638
+Holy Cross Parish District	d	38.71	-90.2098
+Jefferson Barracks Historic District	d	38.5092	-90.2798
+Jefferson Barracks VA Hospital	d	38.4921	-90.2802
+Jefferson, Argonne Historic District	d	38.582	-90.3979
+Kimmswick Historic District	d	38.3666	-90.3645
+Kingsbury Place Waterman Place Washington Terrace Historic District	d	38.6506	-90.2769
+Kingshighway Hills Commercial District	d	38.5922	-90.2731
+Koken Barbers' Supply Co. Historic District	d	38.608	-90.2244
+Laclede's Landing	d	38.6308	-90.1838
+Ladue Estates	d	38.6547	-90.4266
+Lafayette Square Historic District	d	38.6177	-90.2162
+Lafayette Square Historic District	d	38.6187	-90.2133
+Lewis Place Historic District	d	38.6549	-90.254
+Liggett & Myers Historic District	d	38.6226	-90.2526
+Lindell Park Subdivision Historic District	d	38.6599	-90.2172
+Lindenwood Neighborhood Historic District	d	38.7883	-90.4962
+Locust Street Automotive District	d	38.6378	-90.2227
+Locust Street Automotive District	d	38.6385	-90.2252
+Lucas Avenue Industrial Historic District	d	38.6367	-90.2084
+Lucas Avenue Industrial Historic District	d	38.6354	-90.2056
+Lutheran Hospital and School of Nursing	d	38.5909	-90.227
+Maeystown Historic District	d	38.2272	-90.2335
+Mansion House Center Historic District	d	38.6284	-90.1869
+Maplewood Commercial Historic District at Manchester and Sutton	d	38.6147	-90.3183
+Maplewood Historic Commercial District	d	38.6146	-90.3134
+Marine Villa Neighborhood Historic District	d	38.5882	-90.2233
+Marshall Place Historic District	d	38.5964	-90.3577
+Marshall School Neighborhood in The Ville Historic District	d	38.6591	-90.2433
+Maryland Terrace Historic District	d	38.6514	-90.3242
+McKinley Fox District	d	38.6102	-90.2182
+Middletown Historic District	d	38.8965	-90.1738
+Middletown Historic District	d	38.8963	-90.1742
+Midtown Historic District	d	38.6396	-90.2351
+Midtown Neighborhood Historic District	d	38.7854	-90.4886
+Moorlands Addition Apartment District	d	38.6406	-90.3313
+Mount Cabanne, Raymond Place Historic District	d	38.6573	-90.2686
+Mt. Pleasant Winery Historic District	d	38.5705	-90.875
+Mullanphy Historic District	d	38.6435	-90.1946
+Murphy-Blair District	d	38.6519	-90.1983
+New Piasa Chautauqua Historic District	d	38.9675	-90.3864
+North Broadway Wholesale and Warehouse District	d	38.6427	-90.1859
+North Riverfront Industrial Historic District	d	38.6388	-90.1818
+North Taylor Avenue Historic District	d	38.5951	-90.4046
+Northampton Commercial Historic District	d	38.5902	-90.2748
+Norwood Hills Country Club	d	38.7236	-90.2845
+Oak Hill Historic District	d	38.6027	-90.2606
+Oakherst Place Concrete Block District	d	38.6674	-90.2888
+Old Ferguson West Historic District	d	38.743	-90.3078
+Old Webster Historic District	d	38.5955	-90.3585
+Olive and Locust Historic Business District	d	38.6354	-90.2117
+Orrville Historic District	d	38.6376	-90.66
+Parkview Historic District	d	38.6529	-90.3037
+Pasadena Hills Historic District	d	38.7086	-90.3081
+Pennsylvania Avenue Historic District	d	38.6287	-90.1445
+Plaza Square Apartments Historic District	d	38.6303	-90.2035
+Portland and Westmoreland Places	d	38.6471	-90.2705
+Reber Place Historic District	d	38.6114	-90.2701
+Robert Koch Hospital	d	38.4833	-90.2852
+Rosalie Tilles Park	d	38.6223	-90.3648
+S.S. Cyril and Methodius Historic District	d	38.6458	-90.1915
+Sancta Maria in Ripa	d	38.524	-90.2722
+Sanford Avenue Historic District	d	38.6309	-90.2951
+Shaw Avenue Place	d	38.616	-90.2417
+Shaw's Garden Historic District	d	38.6168	-90.261
+Soulard Neighborhood Historic District	d	38.6073	-90.2072
+Soulard-Page District	d	38.6076	-90.2059
+South Fourth Street Commercial District	d	38.6198	-90.1922
+Speck District	d	38.6147	-90.2035
+St. Boniface Neighborhood Historic District	d	38.5507	-90.2619
+St. Cecilia Historic District	d	38.5717	-90.2513
+St. Charles Historic District	d	38.7771	-90.4792
+St. Charles Historic District	d	38.777	-90.4814
+St. Charles Historic District	d	38.7823	-90.4808
+St. Charles Historic District	d	38.7808	-90.4818
+St. Ferdinand Avenue in The Ville Historic District	d	38.6609	-90.2392
+St. Ferdinand Central Historic District	d	38.7954	-90.3278
+St. Ferdinand's Shrine Historic District	d	38.7966	-90.3341
+St. Francis de Sales Historic District	d	38.6077	-90.2272
+St. John Nepomuk Parish Historic District	d	38.6125	-90.2048
+St. Liborius Church and Buildings	d	38.6467	-90.1997
+St. Louis Air Force Station	d	38.5885	-90.209
+St. Louis Place Historic District	d	38.6548	-90.205
+St. Luke's Hospital Historic District	d	38.6542	-90.2806
+St. Mary's Institute of O'Fallon	d	38.814	-90.6977
+St. Stanislaus Seminary	d	38.5676	-90.2825
+Steins Street District	d	38.5457	-90.2555
+The Edge of the Ville Integration Historic District	d	38.6612	-90.2352
+Thornhill	d	38.6684	-90.5457
+Tiffany Neighborhood District	d	38.6191	-90.2425
+Tiffany Neighborhood District-Dundee Place)	d	38.6207	-90.2504
+Tiffany Neighborhood Historic District	d	38.6213	-90.2485
+Tiffany Neighborhood Historic District	d	38.6196	-90.2454
+Tower Grove East Historic District	d	38.6064	-90.2214
+Tower Grove Heights Historic District	d	38.601	-90.2469
+Tower Grove Heights Historic District	d	38.6028	-90.2407
+University City Education District	d	38.6652	-90.3313
+University City Plaza	d	38.6576	-90.3096
+University Heights Subdivision Number One	d	38.6599	-90.3119
+Upper Alton Historic District	d	38.9054	-90.1423
+Wagoner Place Historic District	d	38.6639	-90.2517
+Walnut Street Historic District	d	38.5742	-90.8812
+Washington Avenue Historic District	d	38.6325	-90.2014
+Washington Avenue: East of Tucker District	d	38.6313	-90.1953
+Washington State Park CCC Historic District	d	38.0848	-90.6855
+Waterloo Historic District	d	38.3359	-90.1517
+Webster College-Eden Theological Seminary Collegiate District	d	38.6013	-90.3446
+Webster Park Residential Historic District	d	38.5971	-90.3475
+Wellston Loop Commercial Historic District	d	38.675	-90.2812
+West Cabanne Place Historic District	d	38.659	-90.2934
+West Locust and Olive Street Commercial and Industrial District	d	38.639	-90.229
+West Pine, Laclede Historic District	d	38.6403	-90.2546
+William A. Lange Subdivision	d	38.6668	-90.2088
+Wydown, Forsyth District	d	38.6445	-90.3081
+Yakel House and Union Brewery	d	38.8925	-90.1645
+Yeatman Square Historic District	d	38.6505	-90.216
+#1 Fairway	b	38.5342	-90.3891
+138th Infantry Missouri National Guard Armory	b	38.6317	-90.2376
+1907 Dorris Motor Car Company Building	b	38.638	-90.2462
+5882 Cabanne Courtyard Apartment Building	b	38.6587	-90.2893
+A & P Food Stores Building	b	38.6544	-90.2948
+A. D. Brown Building	b	38.6315	-90.1966
+ABC Auto Sales and Investment Company Building	b	38.6477	-90.2265
+Advertising Building	b	38.632	-90.2041
+Affton High School	b	38.5594	-90.3221
+African Church	b	38.7825	-90.4882
+Alligator Oil Clothing Company Building	b	38.5904	-90.2613
+Alswel	b	38.5058	-90.404
+Alton Chapter House	b	38.8955	-90.1901
+Alton Gas & Electric Power House	b	38.8945	-90.196
+Alton National Cemetery	s	38.89	-90.1639
+Ambassador Theater Building	b	38.6294	-90.1914
+American Brake Company Building	b	38.6481	-90.1871
+American Furnace Company	b	38.6261	-90.287
+American Theater	b	38.6301	-90.193
+American Zinc, Lead and Smelting Company Building	b	38.6234	-90.1885
+Antioch Baptist Church	b	38.6597	-90.2383
+Anton Schmitt House	b	38.5464	-90.2594
+Apartments at 5561, 71 Chamberlain	b	38.6614	-90.2788
+Arcade Building	b	38.6301	-90.1929
+Archambault House	b	38.7953	-90.3249
+Arlington School	b	38.6708	-90.2737
+Armando Pacini Restaurant	b	38.6386	-90.2467
+Assumption Greek Orthodox Church	b	38.6562	-90.3115
+August Aubuchon House	b	38.7919	-90.3216
+August Sehrt House	b	38.5714	-90.886
+Augusta Harmonie Verein	b	38.5756	-90.8791
+Autocar Sales and Service Building	b	38.6369	-90.2178
+B'Nai Amoona Synogogue	b	38.6548	-90.3107
+B'nai El Temple	b	38.6067	-90.2323
+Baden School	b	38.7177	-90.2364
+Balmer & Weber Music House Co. Building	b	38.6309	-90.195
+Bank of St. Ann	b	38.7301	-90.3835
+Banneker School	b	38.6368	-90.2188
+Baptiste G. Aubuchon House	b	38.7925	-90.3287
+Barteau House	b	38.7879	-90.3223
+Barton House	b	38.7918	-90.3267
+Beaumont Medical Building	b	38.6401	-90.2347
+Beaumont Telephone Exchange Building	b	38.6361	-90.216
+Beckley-Ralston Company	b	38.6375	-90.2267
+Beethoven Conservatory	b	38.6331	-90.212
+Bel Air Motel	b	38.6429	-90.261
+Bell Telephone Building	b	38.6307	-90.1946
+Bellecourt Apartments	b	38.631	-90.3126
+Ben J. and Sons Selkirk Building	b	38.6458	-90.2464
+Benjamin Godfrey Memorial Chapel	b	38.9515	-90.1905
+Berry Motor Car Service Building	b	38.6367	-90.2113
+Bethalto Village Hall	b	38.9101	-90.0418
+Bethel Church	b	38.5186	-90.879
+Beverly Theater	b	38.672	-90.3375
+Biddle Street Market	b	38.6377	-90.1949
+Big Chief Restaurant	b	38.5811	-90.6599
+Bissel Street Water Tower	t	38.6703	-90.206
+Blackwell-Wielandy Building	b	38.632	-90.2032
+Blind Girls' Home	b	38.6608	-90.2691
+Board of Education Building	b	38.6314	-90.1934
+Boatman's Bank Building	b	38.6281	-90.1889
+Bockwrath-Wiese House	b	38.8035	-90.3246
+Bouas House	b	38.793	-90.3167
+Brahm-Mitchellette Motor Car Company	b	38.5947	-90.2717
+Broadview Hotel	b	38.6276	-90.1604
+Brown Shoe Company's Homes-Take Factory	b	38.6082	-90.2102
+Building at 1009 Olive St.	b	38.6312	-90.1949
+Building at 1121-23 Locust St.	b	38.6323	-90.1964
+Building at 1300 Washington Avenue	b	38.6319	-90.1987
+Building at 3910-12 Laclede Ave.	b	38.6379	-90.2426
+Buildings at 2327-31 and 2333-35 Rutger Street	b	38.6194	-90.2188
+Burgherr's Service Station	b	38.5943	-90.2203
+Buster Brown Blue Ribbon Shoe Factory	b	38.6477	-90.2125
+Butler House	b	38.6402	-90.2579
+Cadillac Automobile Company Building	b	38.6383	-90.2265
+Caldwell Farm	b	38.5092	-90.9836
+Carlin-Rathgeber House	b	38.5426	-90.2621
+Carney, Keightley House	b	38.504	-90.4823
+Carondelet School	b	38.5469	-90.2639
+Carr School	b	38.6391	-90.1984
+Casa Alvarez	b	38.7969	-90.3287
+Cass Bank and Trust Company	b	38.6441	-90.1944
+Castle Ballroom	b	38.6366	-90.2199
+Centenary Methodist Episcopal Church, South	b	38.6302	-90.2036
+Centennial Malt House	b	38.6232	-90.2128
+Central Carondelet Historic District	b	38.5594	-90.249
+Central High School	b	38.6676	-90.2141
+Central Institute for the Deaf Building	b	38.6326	-90.2635
+Central Institute for the Deaf Clinic and Research Building	b	38.6312	-90.2623
+Central School Campus	b	38.1377	-90.5559
+Central States Life Insurance Company Building	b	38.6396	-90.2253
+Century Building and Syndicate Trust Building	b	38.6294	-90.1938
+Century Electric Foundry Complex	b	38.633	-90.2394
+Chain of Rocks Bridge	t	38.7624	-90.1761
+Charbonier Bluff	s	38.8157	-90.3856
+Charles Brainerd House	b	38.9721	-90.4292
+Charles McLee Farris House	b	38.5717	-90.8828
+Charles S. and Mary Warder Rannells House	b	38.6213	-90.3262
+Charles Stockstrom House	b	38.6124	-90.2363
+Charles Sumner High School	b	38.6595	-90.2392
+Charles Turner Open Air School	b	38.663	-90.2386
+Charles W. Ferguson House	b	38.5931	-90.3572
+Chatillon-DeMenil House	b	38.5924	-90.2158
+Chemical Building	b	38.6288	-90.1922
+Chippewa Trust Company Building	b	38.588	-90.2273
+Chouteau Apartments/Parkway Dwellings	b	38.6413	-90.2866
+Chouteau Building	b	38.6296	-90.2491
+Chuck Berry House	b	38.6656	-90.2312
+Church of the Messiah	b	38.6559	-90.2729
+City Club Building	b	38.6297	-90.1952
+Coca-Cola Syrup Plant	b	38.5475	-90.2651
+Colchester Apartments	b	38.641	-90.2647
+Coldwater Cemetery	s	38.8347	-90.2831
+Columbia Oil Company	b	38.6264	-90.2329
+Compton Hill Water Tower	t	38.6142	-90.2387
+Convent of the Sisters of St. Joseph Carondelet	b	38.5568	-90.2499
+Cook Avenue Methodist Episcopal Church, South	b	38.648	-90.2304
+Cook School	b	38.6627	-90.2905
+Cori House	b	38.5986	-90.3765
+Cotton Belt Freight Depot	b	38.641	-90.1827
+Cragwold	b	38.5536	-90.4353
+Creole House	b	38.0862	-90.0946
+Crunden Branch Library	b	38.6433	-90.2058
+Curtiss, Wright Hangars 1 and 2	b	38.5765	-90.1642
+Curtiss-Wright Aeroplane Factory	b	38.7571	-90.3648
+D.L. Parrish Laundry Company Building	b	38.6372	-90.2254
+Daniel Boone Hays House	b	38.6217	-90.8221
+Daniel Boone House	b	38.6517	-90.854
+David Keith House	b	38.5819	-90.397
+DePaul Hospital	b	38.6683	-90.259
+Delaney School	b	38.5623	-90.2501
+Delany Building	b	38.6316	-90.1945
+Des Peres Presbyterian Church	b	38.6228	-90.42
+Des Peres School	b	38.559	-90.25
+Dickmann Building	b	38.604	-90.2427
+Dolman Row	b	38.6158	-90.2102
+Donaldson Court Apartments	b	38.6562	-90.3046
+Dorris Motor Car Company	b	38.6367	-90.247
+Douglas House	b	38.7923	-90.3241
+Downtown YMCA Building	b	38.6315	-90.2025
+Dr. C. L. Gerling House	b	38.5728	-90.8823
+Dr. George Ashe Bronson House	b	38.6376	-90.225
+Dr. Herman S. Dreer House	b	38.66	-90.2433
+Dr. John H. Stumberg House	b	38.7814	-90.4834
+Dr. Samuel A. Bassett Office and Residence	b	38.6312	-90.3191
+Du-Good Chemical Laboratory Building	b	38.6201	-90.2198
+Duncan Smith House and Eastman Barn	b	38.9694	-90.512
+Edward Wyman School	b	38.6191	-90.2369
+Edwin F. Guth Company Complex	b	38.6371	-90.2137
+Egbert W. Halsey Cottage	b	38.5844	-90.405
+Elias Haas Building	b	38.6357	-90.2121
+Elijah J. Unsell House	b	38.5789	-90.3943
+Eliot School	b	38.6664	-90.2088
+Emerson Electric Company Building	b	38.6339	-90.2085
+Emmanuel DeHodiamont House	b	38.6611	-90.2925
+Emmert, Zippel House	b	38.7221	-90.1042
+Employment Security Building	b	38.6304	-90.1884
+Endicott, Johnson Shoe Distribution Plant	b	38.6258	-90.1994
+Engine House No. 32	b	38.6338	-90.2081
+Eugene Field School	b	38.6482	-90.2542
+Eugene and Mary A. Miltenberger House	b	38.5788	-90.2412
+Executive Office Building	b	38.6301	-90.1899
+Fairfax House	b	38.612	-90.3628
+Fairgrounds Hotel	b	38.6631	-90.2182
+Falstaff Brewing Corporation Plant Number 1	b	38.6358	-90.2376
+Famous-Barr Warehouse	b	38.6316	-90.2396
+Farm and Home Savings and Loan Association	b	38.6318	-90.1944
+Farmers State Bank of Chesterfield	b	38.6639	-90.5797
+Fashion Square Building	b	38.6324	-90.1987
+Father Dickson Cemetery	s	38.5662	-90.3857
+Father Dunne's News Boys' Home and Protectorate	b	38.6384	-90.2216
+Federal Cold Storage Company Building	b	38.6459	-90.1861
+Ferguson School Central School	b	38.7428	-90.308
+First Missouri State Capitol Buildings	b	38.7799	-90.4816
+Ford Apartments	b	38.6315	-90.2008
+Forest Park Headquarters Building	b	38.6445	-90.2754
+Forest Park Hotel	b	38.6414	-90.2624
+Forty, Eleven Delmar	b	38.6459	-90.2387
+Fountain Creek Bridge	t	38.3259	-90.1959
+Fox Theater	b	38.6388	-90.2322
+Frank Moellring House	b	38.7951	-90.3203
+Frank P. Blair School	b	38.6508	-90.2052
+Franklin School	b	38.6375	-90.2054
+Frederick Newton Judson House	b	38.6423	-90.2339
+Frisco Building	b	38.6288	-90.1954
+Fulton Bag Company Building	b	38.621	-90.194
+G.W. Tolhurst House	b	38.5814	-90.4004
+Gen. Daniel Bissell House	b	38.7559	-90.2235
+General American Life Insurance Co. Buildings	b	38.632	-90.2016
+General American Life Insurance Company National Headquarters	b	38.6276	-90.1929
+George Cresswell Furnace	t	38.0409	-90.8389
+George M. Park House	b	38.6493	-90.3661
+George R. and Elsie Robinson House	b	38.5814	-90.3979
+George W. and Virginia Fishback House	b	38.581	-90.3981
+Gerhart Block	b	38.6378	-90.242
+Goldbeck House	b	38.7919	-90.3207
+Goodwill Building	b	38.6357	-90.2493
+Gorlock Building	b	38.5933	-90.3593
+Grace Episcopal Church	b	38.5809	-90.4034
+Grafton Bank	b	38.9695	-90.4321
+Grafton Boat Works	b	38.9683	-90.4301
+Grand Avenue Water Tower	t	38.6703	-90.2087
+Grand, Leader (Stix, Baer & Fuller Dry Goods Co.) Building	b	38.6326	-90.1897
+Granite City YMCA	b	38.7019	-90.1489
+Gratiot School	b	38.623	-90.2888
+Greenwood Cemetery	s	38.6892	-90.2883
+Grumke House Staudinger Store	b	38.5743	-90.8799
+Guertler House	b	38.9008	-90.1827
+Gundlach-Grosse House	b	38.4483	-90.2051
+Gustav Grauer Farm	b	38.5659	-90.7392
+Haarstick-Whittemore Houses	b	38.6463	-90.3089
+Haas Building	b	38.6358	-90.2134
+Hadley-Dean Glass Company	b	38.6321	-90.1949
+Hager, C., and Sons Hinge Co.	b	38.5995	-90.2012
+Halsey, Packard Building	b	38.6354	-90.211
+Hamilton Hotel	b	38.6628	-90.2893
+Hamilton, Brown Shoe Factory	b	38.6343	-90.2094
+Hamiltonian Federal Savings and Loan Association Building	b	38.603	-90.2422
+Hanson House	b	38.7916	-90.3262
+Hargadine-McKittrick Dry Goods Building	b	38.6314	-90.1933
+Harris Teachers College	b	38.622	-90.237
+Harrison School	b	38.6747	-90.2239
+Harry Hammerman House	b	38.6568	-90.3726
+Haskell Playhouse	b	38.8989	-90.1759
+Hawken House	b	38.5734	-90.3762
+Hempstead School	b	38.6692	-90.2844
+Henry L. Wolfner Memorial Library for the Blind	b	38.6427	-90.2388
+Heritage House	b	38.6335	-90.2189
+Homer G. Phillips House	b	38.6646	-90.2458
+Horace Mann School	b	38.6023	-90.2545
+Hotel Jefferson	b	38.6327	-90.1974
+Hotel Statler	b	38.6305	-90.1928
+Hotel Stratford	b	38.8908	-90.1852
+Hubecky House	b	38.7961	-90.3233
+IBEW Building	b	38.6149	-90.2856
+Immaculate Conception Church and Rectory	b	38.6179	-90.2424
+Immaculate Conception School	b	38.6153	-90.2283
+International Fur Exchange Building	b	38.6236	-90.1885
+International Shoe Company Building	b	38.3488	-90.9804
+Isaac McCormick House	b	38.6412	-90.8051
+J. F. Schroer House, Store	b	38.5726	-90.8815
+J. Kennard and Sons Carpet Company Building	b	38.6315	-90.1874
+J. Milton Turner School	b	38.5651	-90.4026
+J.C. Penney Co. Warehouse Building	b	38.6244	-90.202
+Jack Rabbit Candy Company Building	b	38.6381	-90.2069
+Jackson School	b	38.6449	-90.2009
+Jacob Steins House	b	38.5454	-90.255
+James H. and Marietta Comfort House	b	38.5825	-90.4029
+James North House	b	38.4378	-90.8567
+James W. and Mary Way House	b	38.5836	-90.4117
+Jarville	b	38.6083	-90.4861
+Jefferson Barracks National Cemetery	s	38.4991	-90.2909
+Jefferson-Cass Health Center	b	38.6447	-90.2134
+Jewel Box	b	38.6359	-90.2792
+John B. Myers House	b	38.7764	-90.3371
+John B. Myers House and Barn	b	38.7766	-90.3368
+John C. and Georgie Atwood House	b	38.7445	-90.2999
+John P. and Dora Blake House	b	38.5887	-90.4049
+John Weisert Tobacco Company	b	38.6178	-90.1949
+John and Amelia McClintock House	b	38.9695	-90.4305
+Joseph Sappington House	b	38.5377	-90.356
+Joseph and Ann Murphy Residence	b	38.6646	-90.3423
+Judge Enos Clarke House	b	38.5792	-90.3972
+Kate Chopin House	b	38.6431	-90.249
+Kellerman Motor Car Company	b	38.6376	-90.2271
+Kiel Opera House	b	38.6294	-90.2023
+Kieselhorst Piano Company Building	b	38.6311	-90.1948
+Kirkwood Missouri Pacific Depot	b	38.5818	-90.4082
+Kramer House	b	38.7925	-90.328
+Kreienkamp Store	b	38.5721	-90.7209
+Kuehn House	b	38.7916	-90.3307
+LaSalle Building	b	38.6297	-90.1892
+Laclede Building	b	38.6275	-90.1882
+Laclede Gas Light Company Pumping Station G	b	38.6303	-90.2587
+Lafayette Garage and Repair Company Building	b	38.6168	-90.2238
+Lambert Building	b	38.6333	-90.2098
+Lambert-Deacon-Hull Printing Company Building	b	38.6332	-90.2098
+Lambskin Temple	b	38.6298	-90.2638
+Lance House	b	38.7961	-90.3255
+LeGear Medicine Company Building	b	38.5915	-90.2595
+Leacock Sporting Goods Company Building	b	38.63	-90.1939
+Lennox Hotel	b	38.631	-90.1926
+Leonardo	b	38.6402	-90.2481
+Lesan, Gould Building	b	38.6322	-90.1993
+Liggett & Myers Tobacco Co. Building	b	38.6308	-90.2079
+Liggett and Myers (Rice-Stix) Building	b	38.6308	-90.2079
+Lincoln Trust Building	b	38.6263	-90.1927
+Lindell Real Estate Company Buidling	b	38.6314	-90.1945
+Lindenwood Hall	b	38.7874	-90.4995
+Lindenwood School	b	38.5979	-90.3106
+Lister Building	b	38.6567	-90.255
+Lizzie McLagan House	b	38.5813	-90.3956
+Louderman Building	b	38.6326	-90.1953
+Louis Auguste Benoist House	b	38.5698	-90.313
+Louis J. and Harriet Rozier House	b	38.1379	-90.5577
+Louisa Garrett House	b	38.7935	-90.332
+Louise Apartments	b	38.6384	-90.2415
+Lowell School	b	38.6772	-90.2091
+Luyties Homeopathic Pharmacy Company Building	b	38.6393	-90.2495
+Majestic Hotel	b	38.6287	-90.1958
+Majestic Manufacturing Company Buildings	b	38.6373	-90.2079
+Majestic Theatre	b	38.6273	-90.1577
+Manchester Methodist Episcopal Church	b	38.5947	-90.5096
+Marcus Laramie House	b	38.7933	-90.3213
+Mark O'Hara House	b	38.5436	-90.9767
+Mark Twain Elementary School	b	38.6927	-90.2427
+Marshall School	b	38.6587	-90.2441
+Marten-Becker House	b	38.7822	-90.4911
+Martin Franklin Hanley House	b	38.6517	-90.3318
+Martin Shaughnessy Building	b	38.6365	-90.2107
+Marvin Tebeau House	b	38.7978	-90.3256
+Maryland Hotel	b	38.6284	-90.1938
+Mavrakos Candy Company	b	38.6516	-90.2581
+May Company Department Store Building	b	38.6306	-90.189
+Mayfair Hotel	b	38.63	-90.192
+McGarry House	b	38.653	-90.3144
+McPherson-Holland House	b	38.5861	-90.3853
+Measuregraph Company Building	b	38.638	-90.2504
+Medart's	b	38.6331	-90.3054
+Meier General Store	b	38.712	-90.8798
+Melrose Apartments	b	38.6407	-90.25
+Memphis Bank and Trust Building	b	38.1478	-90.051
+Meramec River U.S. Bridge - J421	t	38.5075	-90.5929
+Metropolitan Police Garage	b	38.6366	-90.2427
+Meyer House	b	38.796	-90.3233
+Midwest Terminal Building	b	38.6326	-90.1957
+Miles A. Seed Carriage House	b	38.7276	-90.2623
+Mindrup House, Store	b	38.5703	-90.8836
+Mississippi Valley Trust Company Building	b	38.6107	-90.1892
+Missouri Athletic Club Building	b	38.6318	-90.1872
+Missouri Electric Light and Power Co.	b	38.6345	-90.2078
+Missouri Pacifc Building	b	38.6314	-90.1989
+Moller House	b	38.793	-90.3311
+Moloney Electric Company Building	b	38.6175	-90.1966
+Moon Brothers Carraige Company Building	b	38.6362	-90.2031
+More Automobile Company Building	b	38.6337	-90.203
+Moselle Iron Furnace Stack	t	38.38	-90.881
+Mount Hope Cemetery	s	38.5345	-90.2915
+Mount Lookout	b	38.906	-90.1837
+Mount Pleasant School	b	38.5555	-90.2368
+Mudd's Grove	b	38.5813	-90.4109
+Municipal Courts Building	b	38.6287	-90.2009
+Municipal Service Building	b	38.6265	-90.1987
+Narrow Gauge Railroad Station	b	38.7899	-90.3226
+Nathaniel Hawthorne Elementary School	b	38.6753	-90.3315
+National Candy Company Factory	b	38.5892	-90.2582
+National Cash Register Company Sales and Repair Building	b	38.6313	-90.1952
+Negro Masonic Hall	b	38.6472	-90.2269
+Neighborhood Gardens Apartments	b	38.6367	-90.1891
+New Mount Sinai Cemetery	s	38.5577	-90.3052
+Newbill-McElhiney House	b	38.7765	-90.484
+Nicolay House	b	38.7935	-90.3284
+Nims Mansion	b	38.4101	-90.3253
+Nooter Corporation Building	b	38.6145	-90.1957
+North Broadway Glass and Plow Warehouse District	b	38.6538	-90.1899
+Oakview Place Apartments	b	38.6297	-90.285
+Oehler Brick Buildings	b	38.5932	-90.2168
+Old Cahokia Courthouse	b	38.5709	-90.1918
+Old City Hall	b	38.781	-90.4818
+Old Laclede Gas and Light Company Building	b	38.6294	-90.1953
+Old Rock House	b	38.9492	-90.9149
+Old Stone Church	b	38.6496	-90.5239
+Old Weber Implement and Automobile Company	b	38.6343	-90.2072
+Olive Chapel African Methodist Episcopal Church	b	38.5789	-90.411
+One Bell Center	b	38.6279	-90.1946
+Osage Hills School	b	38.5654	-90.4417
+Otto Kulage House	b	38.678	-90.2127
+Otto Ripple Agency	b	38.7925	-90.3246
+Otzenberger House	b	38.5436	-90.2575
+Our Lady of Perpetual Help Parish Hall, School, Convent, and Rectory	b	38.6767	-90.2131
+Page Boulevard Police Station	b	38.6611	-90.2716
+Panhorst Feed Store	b	38.3469	-90.9825
+Pappas, Theodore, A., House	b	38.637	-90.4843
+Paris Mason Building	b	38.9706	-90.4501
+Parkview Towers	b	38.6571	-90.3048
+Patrick and Moire McMullen House	b	38.5789	-90.4091
+Paul Brown Building	b	38.6302	-90.1935
+Payne-Gentry House	b	38.7473	-90.3999
+Peabody Coal Company National Headquarters	b	38.6293	-90.1869
+Pendennis Club Apartment Building	b	38.6427	-90.2346
+Pere Marquette State Park Lodge and Cabins	b	38.972	-90.5411
+Pet Plaza	b	38.6235	-90.1896
+Peters House	b	38.7911	-90.3227
+Peters Shoe Company Building	b	38.6322	-90.1983
+Peterstown House	b	38.3422	-90.1509
+Pevely Dairy Company Buildings	b	38.6221	-90.2331
+Pevely Dairy Company Plant	b	38.6278	-90.2394
+Philip and Louisa Green House	b	38.6487	-90.243
+Phipps, Wallace Store Building	b	38.6307	-90.1922
+Pierre Martin House	b	38.5476	-90.1981
+Pine Lawn Carriage House	b	38.6909	-90.2801
+Plaza Hotel Complex	b	38.6364	-90.2276
+Polar Wave Ice and Fuel Company, Plant No. 6	b	38.6181	-90.1944
+Pond School	b	38.5801	-90.6468
+Post House	b	38.9061	-90.1954
+Price School	b	38.6389	-90.3722
+Principia Page-Park YMCA Gymnasium	b	38.663	-90.2732
+Prof. Frances e. Nipher House	b	38.5855	-90.4115
+Pruitt School	b	38.6406	-90.2079
+Pundt Brothers-Garavaglia Grocery Buildings	b	38.6178	-90.2273
+Quinn Chapel AME Church	b	38.5589	-90.2476
+Railway Exchange Building	b	38.6305	-90.1896
+Ralph Waldo Emerson School	b	38.6644	-90.2776
+Ramsey Accessories Manufacturing Corporation	b	38.636	-90.2373
+Red Cedar Inn	b	38.4816	-90.7175
+Reeb House	b	38.7947	-90.333
+Remington Rand Building	b	38.6397	-90.2461
+Rickelman House	b	38.7911	-90.3274
+Riggio Building	b	38.62	-90.2722
+Robert E. Lee Hotel	b	38.6328	-90.2062
+Robert Ewich Farmstead	b	38.575	-90.878
+Robert G. Campbell House	b	38.6313	-90.2016
+Robert Henry Stockton House	b	38.639	-90.2299
+Robert, Johnson and Rand-International Shoe Company Complex	b	38.6195	-90.2132
+Roberts Chevrolet	b	38.6547	-90.2896
+Rock House, Edgewood Children's Center	b	38.5988	-90.3647
+Rock Spring School	b	38.6307	-90.2463
+Rockwood Court Apartments	b	38.5951	-90.3643
+Romanzo N. Bayley House	b	38.5814	-90.3987
+Rose Fanning Elementary School	b	38.5957	-90.2452
+Rott School	b	38.5362	-90.4222
+Royal Tire Service Inc. Building	b	38.6397	-90.226
+Rudolph and Dorothy C. Czufin House	b	38.654	-90.3756
+Ruebel Hotel	b	38.9695	-90.4323
+Russell and Ruth Goetz Kraus House	b	38.5829	-90.4425
+S. Pfeiffer Manufacturing Company Headquarters	b	38.6386	-90.2439
+Sage Chapel Cemetery	s	38.8	-90.6949
+Saint Louis Provident Association Building	b	38.6355	-90.2115
+Saint Matthew's Parish Complex	b	38.659	-90.2327
+Salem Baptist Church	b	38.9688	-90.1225
+Samuel Cupples House	b	38.6367	-90.2358
+Samuel Plant House	b	38.6444	-90.3724
+Samuel Stewart Watson House	b	38.7943	-90.5045
+Sandy Creek Covered Bridge	t	38.2939	-90.5182
+Sanitol Building	b	38.6378	-90.2512
+Saratoga Lanes Building	b	38.6135	-90.3204
+Savings Trust Company of St. Louis	b	38.6517	-90.2612
+Schlichtig House	b	38.5404	-90.2624
+Schmidt House	b	38.7927	-90.3306
+Schollmeyer Building	b	38.5978	-90.2203
+Schoonover House	b	38.794	-90.3203
+Schroeder, Klein Grocery Company Warehouse	b	38.6395	-90.1876
+Scruggs-Vandervoort-Barney Warehouse	b	38.6298	-90.1942
+Scudder Motor Truck Company Building	b	38.6381	-90.2443
+Second Presbyterian Church	b	38.6477	-90.2558
+Security Building	b	38.6299	-90.1878
+Seven Gables Building	b	38.6513	-90.3394
+Seven-Up Company Headquarters	b	38.635	-90.1972
+Seventh District Police Station	b	38.606	-90.2415
+Shanley Building	b	38.6514	-90.3371
+Shriners' Hospital for Crippled Children	b	38.6335	-90.2629
+Silk Exchange Building	b	38.6315	-90.1971
+Simmons Colored School	b	38.6651	-90.2376
+Slaten, LaMarsh House	b	38.9695	-90.4343
+Sligo Iron Store Co. Buildings	b	38.6395	-90.1876
+Smith Academy and Manual Training School	b	38.6557	-90.2754
+Smith House	b	38.7882	-90.323
+South Side National Bank	b	38.5921	-90.2441
+Spivey Building	b	38.6281	-90.1586
+Spool Cotton Co. Building	b	38.6322	-90.1963
+St. Albans Farms Stone Barn	b	38.5834	-90.7576
+St. Albans General Store	b	38.5799	-90.772
+St. Augustine`s Roman Catholic Church	b	38.6567	-90.2115
+St. Charles Odd Fellows Hall	b	38.7807	-90.4817
+St. Francis de Sales Church	b	38.6043	-90.2259
+St. Joseph's Roman Catholic Church	b	38.6373	-90.1927
+St. Louis Colored Orphans Home	b	38.6612	-90.2365
+St. Louis Globe-Democrat Building	b	38.6347	-90.1951
+St. Louis Mart and Terminal Warehouse	b	38.6242	-90.2005
+St. Louis News Company	b	38.632	-90.1949
+St. Louis Post-Dispatch Building	b	38.6297	-90.1972
+St. Louis Post-Dispatch Printing Building	b	38.6297	-90.1969
+St. Louis Stamping Company Buildings	b	38.6418	-90.1841
+St. Louis Theatre	b	38.6422	-90.2303
+St. Luke's Plaza Apartments	b	38.6551	-90.2828
+St. Mark the Evangelist Catholic Church, Convent and Academy	b	38.6628	-90.2665
+St. Mary of Victories Church	b	38.6174	-90.1909
+St. Mary's Infirmary	b	38.6224	-90.2066
+St. Paul's Church	b	38.7086	-90.8824
+St. Stanislaus Kostka Church	b	38.642	-90.2057
+St. Vincent's Hospital	b	38.6925	-90.3066
+Standard Adding Machine Building	b	38.636	-90.238
+Standard Stamping Company Factory	b	38.6475	-90.1873
+Star Bucket Pump Company Building	b	38.6405	-90.1981
+Steelcote Manufacturing Company Paint Factory	b	38.6286	-90.2341
+Stix, Baer and Fuller Dry Goods Company's "Grand Leader" Relay Station	b	38.6365	-90.2388
+Stone Houses	b	38.5481	-90.259
+Stone Row	b	38.7792	-90.4823
+Stonebrook	b	38.361	-90.4595
+Stork Inn	b	38.5748	-90.2429
+Stowe Teachers College	b	38.6625	-90.24
+Strassberger's Conservatory	b	38.6098	-90.2404
+Stroer House	b	38.7906	-90.318
+Sutter-Meyer House	b	38.664	-90.3114
+Taille de Noyer	b	38.7715	-90.31
+Tandy Community Center	b	38.6616	-90.2371
+Taylor, Olive Building	b	38.6483	-90.2548
+Tebeau House	b	38.7943	-90.3314
+The Home of the Friendless	b	38.5753	-90.2351
+The Lyceum	b	38.5926	-90.5104
+The Olympia	b	38.6371	-90.2298
+The Publicity Building	b	38.629	-90.1969
+The Shell Building	b	38.6309	-90.1985
+The Van Raalte Residence	b	38.6476	-90.5186
+Theodore Link Historic Buildings	b	38.6567	-90.317
+Theodore and Lena Richter House	b	38.5794	-90.4169
+Thiebe, Stierlin Music Company Building	b	38.6309	-90.1953
+Thomas C. Fletcher House	b	38.232	-90.5674
+Thomas J. Sappington House	b	38.5642	-90.3849
+Thurman Station	b	38.6129	-90.2526
+Tower, George F., Jr. and Carrie, House	b	38.6217	-90.2381
+Trinity Episcopal Church	b	38.6504	-90.2603
+Tuxedo Park Christian Church	b	38.6033	-90.3417
+Tuxedo Park Station	b	38.6022	-90.348
+U.S. Army Publications Distribution Center	b	38.683	-90.365
+Union Depot Railroad Co. Building	b	38.6055	-90.2236
+Union Market	b	38.6312	-90.1885
+Union Station Post Office Annex	b	38.6262	-90.2081
+Union Trust Bank Company Building	b	38.627	-90.159
+Union Trust Company Building	b	38.6286	-90.1918
+Unitarian Church of the Messiah	b	38.6359	-90.2214
+United Railways Spring Avenue Substation-Trouble Station	b	38.6528	-90.2257
+United Shoe Machinery Building	b	38.636	-90.2104
+United States Post Office and Courthouse	b	38.625	-90.1547
+Valentine Leight General Store	b	38.4104	-90.5694
+Vashon Community Center	b	38.6314	-90.2267
+Vesper-Buick Auto Company Building	b	38.6372	-90.2418
+Wachter Motor Car Company Building	b	38.6083	-90.2293
+Waggener Dairy Barn	b	38.149	-90.3885
+Wainwright Tomb	t	38.6889	-90.2246
+Walnut Park School	b	38.7043	-90.2534
+Washington Metropolitan African Methodist Episcopal Zion Church	b	38.6393	-90.2214
+Washington University Dental Department Building	b	38.6347	-90.2153
+Weber Implement and Automobile Company Building	b	38.6346	-90.2062
+Welfare Finance Company Building	b	38.6434	-90.2292
+Wellston J.C. Penney Building	b	38.6739	-90.2828
+Wellston Station	b	38.6753	-90.2834
+Wentzville Tobacco Company Factory	b	38.8104	-90.8515
+Western Electric, Southwestern Bell Telephone Distribution House	b	38.6369	-90.2514
+Westhoff Grain and Mercantile Company	b	38.8106	-90.6996
+Wildwood House	b	38.7451	-90.2917
+Wilkinson School	b	38.6093	-90.313
+William A. Gill Building	b	38.6297	-90.1912
+William A. Stickney Cigar Company Building	b	38.6288	-90.1884
+William Bopp House	b	38.5693	-90.4336
+William Buehler House	b	38.6089	-90.2378
+William Cullen McBride Catholic High School	b	38.6659	-90.2598
+William Cuthbert Jones House	b	38.6414	-90.2367
+William Long Log House	b	38.5464	-90.3644
+William T. Vitt House	b	38.5532	-90.9972
+Willys, Overland Building	b	38.6356	-90.2124
+Wilson Larimore House	b	38.7743	-90.2017
+Wilson Price Hunt House	b	38.707	-90.3042
+Wiltshire and Versailles Historic Buildings	b	38.6369	-90.3044
+Windsor Harbor Road Bridge	t	38.364	-90.3624
+Winkelmeyer Building	b	38.6259	-90.1979
+Winston Churchill Apartments	b	38.659	-90.2765
+Withington House	b	38.7902	-90.3304
+Wolf-Ruebeling House	b	38.6689	-90.7317
+Woodward and Tiernan Printing Company Building	b	38.6228	-90.2554
+Wrought Iron Range Company Building	b	38.636	-90.207
+YWCA, Phyllis Weatley Branch	b	38.6347	-90.2164
+Zebediah F. Mary H. Wetzell House	b	38.6423	-90.2339
+Zeiss Houses	b	38.5454	-90.2569
+Zephaniah Sappington House	b	38.5414	-90.3689

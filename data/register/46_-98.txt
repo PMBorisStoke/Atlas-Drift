@@ -1,0 +1,16 @@
+Casselton Commercial Historic District	d	46.9011	-97.2114
+T. J. Walker Historic District	d	46.5217	-97.9307
+1916 Buffalo High School	b	46.9211	-97.5501
+Bradford Hotel	b	46.4428	-97.6826
+Colton's Crossing Bridge	t	46.3839	-97.6332
+Lisbon Bridge	t	46.447	-97.6815
+Lisbon Opera House	b	46.4423	-97.6808
+Mizpah Lodge Building	b	46.589	-97.4921
+Old Stone Church	b	46.9216	-97.5515
+Ransom County Courthouse	b	46.4421	-97.6847
+Robert Lindemann House	b	46.6689	-97.5759
+Sargent County Courthouse	b	46.1063	-97.6372
+St. Alban's Episcopal Church	b	46.0755	-97.1456
+St. Stephen's Episcopal Church	b	46.9028	-97.2098
+US Post Office, Lisbon	b	46.4422	-97.6823
+Watts Free Library	b	46.6532	-97.2462

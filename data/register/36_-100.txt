@@ -1,0 +1,26 @@
+Fort Supply Historic District	d	36.5764	-99.5604
+Laverne's North Main Street District	d	36.7099	-99.8941
+Woodward Crystal Beach Park	d	36.4255	-99.3744
+Bank of Gage	b	36.3205	-99.7573
+Buffalo City Park Pavilion	t	36.8283	-99.6347
+Clover Hotel	b	36.7094	-99.8951
+Ellis County Courthouse	b	36.1342	-99.7707
+Farmers' Co-op Elevator	t	36.8342	-99.6266
+Feuquay Elevator	t	36.8359	-99.6214
+First State Bank	b	36.2745	-99.8813
+Fox Hotel	b	36.7112	-99.8933
+George Carr Ranch House	b	36.0419	-99.3853
+Harper County Courthouse	b	36.833	-99.6286
+I.O.O.F. Building of Buffalo	b	36.8352	-99.6318
+Ingle Brothers Broomcorn Warehouse	b	36.2785	-99.8843
+L. L. Stein House	b	36.4368	-99.3933
+M.K. and T. Depot in Laverne	b	36.7099	-99.8915
+Monhollow Artificial Stone House	b	36.8262	-99.6283
+Old Settler's Irrigation Ditch	s	36.9565	-99.9263
+Page Soddy	b	36.7688	-99.5479
+Sharp Lumberyard	b	36.7105	-99.8939
+Shattuck National Bank Building	b	36.2762	-99.8815
+Stock Exchange Bank	b	36.3849	-99.6239
+The Woodward Theater	b	36.4379	-99.3893
+Vici M-K-T Depot	b	36.1512	-99.2968
+Woodward Federal Courthouse and Post Office	b	36.4362	-99.3923

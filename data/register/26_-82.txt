@@ -1,0 +1,37 @@
+Downtown LaBelle Historic District	d	26.7668	-81.4373
+Fort Myers Downtown Commercial District	d	26.6446	-81.8681
+Koreshan Unity Settlement Historic District	d	26.4349	-81.8117
+Moore Haven Downtown Historic District	d	26.8328	-81.0904
+Moore Haven Residential Historic District	d	26.8312	-81.0944
+Naples Historic District	d	26.1342	-81.8048
+Thomas Edison Winter Estate	d	26.6337	-81.8796
+Alderman House	b	26.6482	-81.8621
+Alva Consolidated Schools	b	26.7164	-81.6099
+Bonita Springs School	b	26.335	-81.775
+Buckingham School	b	26.6721	-81.7322
+Caldwell Home Place	b	26.7674	-81.4411
+Capt. Francis A. Hendry House	b	26.7662	-81.4469
+Casa Rio	b	26.6337	-81.8811
+Dean Park Historic Residential District	b	26.6515	-81.8577
+Edison Park Elementary School	b	26.6329	-81.8749
+Forrey Building and Annex	b	26.7659	-81.4375
+Fort Myers Beach School	b	26.4487	-81.9387
+Gilmer Heitman House	b	26.6489	-81.8625
+Henry Ford Estate	b	26.634	-81.8803
+J. Colin English School	b	26.6826	-81.8878
+Jewett-Thompson House	b	26.6096	-81.8909
+Keewaydin Club	b	26.0906	-81.8002
+Lee County Courthouse	b	26.6423	-81.8702
+McCollum Hall	b	26.6411	-81.858
+Menge-Hansen Marine Ways	b	26.6887	-81.7961
+Mound House	b	26.4461	-81.9279
+Murphy, Burroughs House	b	26.6473	-81.8657
+Old Hendry County Courthouse	b	26.7614	-81.4378
+Olga School	b	26.7179	-81.7128
+Palm Cottage	b	26.1321	-81.8041
+Paul Lawrence Dunbar School	b	26.6432	-81.852
+Roberts Family Home/Main House	b	26.4214	-81.431
+Seaboard Coast Line Railroad Depot	b	26.1428	-81.793
+Terry Park Ballfield	s	26.6574	-81.8419
+Tice Grammer School	b	26.6702	-81.8207
+William H. Towles House	b	26.6402	-81.8737

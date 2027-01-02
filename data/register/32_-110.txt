@@ -1,0 +1,55 @@
+Fort Bowie National Historic Site	D	32.1492	-109.4508
+Bear Spring House, Guardhouse, and Spring	d	32.1396	-109.4267
+Bowie School District No. 14	d	32.325	-109.4897
+Chiricahua National Monument Historic Designed Landscape	d	32.0086	-109.3898
+Faraway Ranch Historic District	d	32.0114	-109.3751
+Railroad Avenue Historic District	d	32.2526	-109.8315
+Alonzo Hamilton Packer House	b	32.8262	-109.7111
+Arizona Bank and Trust	b	32.8332	-109.7124
+Benjamin E. Briscoe House	b	32.2579	-109.8393
+Benjamin F. Billingsley House	b	32.7212	-109.1058
+Black Gap Bridge	t	32.9464	-109.3193
+Bonita Store	b	32.5896	-109.9696
+Buena Vista Hotel	b	32.8333	-109.7111
+Cochise Hotel	b	32.1049	-109.9227
+Columbine Work Station	b	32.7036	-109.9135
+Crowley House	b	32.2506	-109.8308
+Dan Williams House	b	32.8241	-109.7141
+David Ridgeway House	b	32.8294	-109.7118
+David Wickersham House	b	32.8274	-109.7124
+George A. Olney House	b	32.8278	-109.7118
+Gila River Bridge	t	32.9652	-109.3092
+Graham County Courthouse	b	32.8332	-109.7164
+Harry Saxon House	b	32.2503	-109.8344
+Hecker House	b	32.2506	-109.7902
+Heliograph Lookout Complex	t	32.6501	-109.8495
+Hooker Town House	b	32.253	-109.8403
+House at 611 Third Avenue	b	32.8331	-109.7097
+Hugh Talley House	b	32.8266	-109.7104
+J. C. Wilson House	b	32.2511	-109.8263
+J. Mark Wilson House	b	32.8246	-109.7159
+James R. Welker House	b	32.8268	-109.7109
+Joe Horowitz House	b	32.8334	-109.7085
+Joe Mee House	b	32.2549	-109.8337
+John Gung'l House	b	32.2529	-109.8369
+John H. Norton and Company Store	b	32.2531	-109.8308
+Johnson, Tillotson House	b	32.2535	-109.8338
+Kearny Campsite and Trail	s	32.8934	-109.4755
+Mathew O'Brien House	b	32.8329	-109.7073
+Morgan House	b	32.2512	-109.8304
+Oddfellows Home	b	32.8307	-109.7165
+Pablo Soto House	b	32.2535	-109.8316
+Paul Brooks House	b	32.8279	-109.7125
+Richard Bingham House	b	32.8264	-109.7181
+Safford High School	b	32.8282	-109.7138
+Schwertner House	b	32.2531	-109.8302
+Solomonville Road Overpass	t	32.9947	-109.2887
+Solomonville Road Overpass	t	32.9885	-109.2936
+Southern Pacific Railroad Depot	b	32.8311	-109.7122
+Stafford Cabin	b	32.009	-109.3692
+T. D. Cross House	b	32.8295	-109.708
+Webb Peak Lookout Tower	t	32.7115	-109.9227
+Willcox Women's Club	b	32.2547	-109.8346
+William Charles Davis House	b	32.8276	-109.7105
+William Talley House	b	32.8276	-109.7099
+Woman's Club	b	32.8332	-109.7098
