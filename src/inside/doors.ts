@@ -8,6 +8,7 @@ export const DOORS: Door[] = [
   { id: "sistine", name: "Inside the Sistine Chapel", note: "Michelangelo's ceiling and the Last Judgment", lat: 41.90313, lon: 12.45445, reach: 15, load: async () => (await import("./sistine")).SISTINE },
   { id: "sepulchre", name: "Inside the Church of the Holy Sepulchre", note: "The empty tomb, Calvary and the Stone of Unction", lat: 31.77825, lon: 35.2298, reach: 11, load: async () => (await import("./sepulchre")).SEPULCHRE },
   { id: "nativity", name: "Inside the Church of the Nativity", note: "Through the Door of Humility to the cave and the silver star", lat: 31.704356, lon: 35.207068, reach: 9, load: async () => (await import("./nativity")).NATIVITY },
+  { id: "beat", name: "Inside the Church of the Beatitudes", note: "The altar under its alabaster arch, and the golden dome", lat: 32.88085, lon: 35.55591, reach: 7, load: async () => (await import("./beat")).BEAT },
   { id: "hagia", name: "Inside Hagia Sophia", note: "The floating dome, the great names and the galleries", lat: 41.00882, lon: 28.97934, reach: 26, load: async () => (await import("./hagia")).HAGIA },
   { id: "anne", name: "Inside the Anne Frank House", note: "Behind the bookcase to the rooms where Anne wrote her diary", lat: 52.37535, lon: 4.88401, reach: 12, load: async () => (await import("./anne")).ANNE },
   { id: "indhall", name: "Inside Independence Hall", note: "The Assembly Room, the courtroom and the Long Gallery upstairs", lat: 39.94899, lon: -75.150005, reach: 13, load: async () => (await import("./indhall")).INDHALL },
