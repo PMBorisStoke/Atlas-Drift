@@ -1,7 +1,7 @@
 import { EARTH, ground, vector, type Feature } from "./data";
 
 /** Bridges and tunnels are long: they are read from a map square of sixteen kilometres, so that every small square agrees on their course. */
-interface Piece { id: string; line: Float64Array; at: Float64Array; from: number; to: number; level: number; link: boolean; chain?: Chain; start: number; flip: boolean; foot: boolean }
+interface Piece { id: string; line: Float64Array; at: Float64Array; from: number; to: number; level: number; link: boolean; chain?: Chain; start: number; flip: boolean; foot: boolean; /** a small street */ minor: boolean }
 interface Chain { list: Piece[]; len: number; y?: Promise<{ y: Float64Array; step: number }>; open: [boolean, boolean]; /** for walkers only, and not above a street */ foot?: boolean }
 export interface Whole { line: Float64Array; at: Float64Array; pieces: Piece[]; gone: [number, number][] }
 type Mark = { values?: string[]; between?: [number, number] }[];
@@ -33,7 +33,7 @@ export function book(list: { id: string; line: Float64Array; q: Feature }[], k: 
       const last = w.pieces[w.pieces.length - 1];
       if (last && Math.abs(last.to - a * L) < 3) { last.to = b * L; continue; }
       const level = Math.max(1, ...levels.filter((v) => (v.between?.[0] ?? 0) < b - 1e-6 && (v.between?.[1] ?? 1) > a + 1e-6).map((v) => v.value));
-      w.pieces.push({ id, line, at, from: a * L, to: b * L, level: Math.min(4, level), link: q.tags.subclass === "link", start: 0, flip: false, foot: /^(footway|path|steps|pedestrian)$/.test(String(q.tags.class)) });
+      w.pieces.push({ id, line, at, from: a * L, to: b * L, level: Math.min(4, level), link: q.tags.subclass === "link", start: 0, flip: false, foot: /^(footway|path|steps|pedestrian)$/.test(String(q.tags.class)), minor: /^(unclassified|residential|living_street|service|track)$/.test(String(q.tags.class)) });
     }
     if (!w.pieces.length && !w.gone.length) continue;
     all.push(...w.pieces);
@@ -66,6 +66,37 @@ export function book(list: { id: string; line: Float64Array; q: Feature }[], k: 
   return out;
 }
 
+/** The stretches of a line inside a square of the map, in fractions of the square. */
+function inside(p: Float64Array): number[][] {
+  const out: number[][] = []; let run: number[] | null = null;
+  for (let i = 2; i < p.length; i += 2) {
+    const ax = p[i - 2], ay = p[i - 1], dx = p[i] - ax, dy = p[i + 1] - ay; let t0 = 0, t1 = 1;
+    for (const [d, q] of [[-dx, ax], [dx, 1 - ax], [-dy, ay], [dy, 1 - ay]]) { if (Math.abs(d) < 1e-12) { if (q < 0) t1 = -1; } else if (d < 0) t0 = Math.max(t0, q / d); else t1 = Math.min(t1, q / d); }
+    if (t0 > t1) { run = null; continue; }
+    if (!run || t0 > 0) out.push((run = [ax + dx * t0, ay + dy * t0]));
+    run.push(ax + dx * t1, ay + dy * t1); if (t1 < 1) run = null;
+  }
+  return out.filter((r) => r.length >= 4 && r.some((v, i) => i > 1 && Math.abs(v - r[i % 2]) > 1e-9));
+}
+/** A street's whole line, followed from square to square, in fractions of the world: the map says where its bridges are by shares of that. Null where it can't be followed. */
+export async function wholeLine(id: string, z: number, x: number, y: number): Promise<Float64Array | null> {
+  const n = 2 ** z, runs: number[][] = [], seen = new Set<string>(), todo: [number, number][] = [[x, y]], E = 1e-6;
+  while (todo.length) {
+    const [tx, ty] = todo.pop()!, key = `${tx}/${ty}`; if (seen.has(key)) continue; if (seen.size >= 24) return null; seen.add(key);
+    const ls = await vector("transportation", z, tx, ty).catch(() => null); if (!ls) return null;
+    for (const q of ls.find((l) => l.name === "segment")?.list ?? []) if (q.type === 2 && String(q.tags.id) === id) for (const p of q.parts) for (const r of inside(p)) {
+      for (const i of [0, r.length - 2]) { if (r[i] < E) todo.push([tx - 1, ty]); if (r[i] > 1 - E) todo.push([tx + 1, ty]); if (r[i + 1] < E) todo.push([tx, ty - 1]); if (r[i + 1] > 1 - E) todo.push([tx, ty + 1]); }
+      runs.push(r.map((v, i) => (v + (i % 2 ? ty : tx)) / n));
+    }
+  }
+  // Squares round their points to a grid of their own, so ends meet within a metre or so.
+  const near = 1e-3 / n, meet = (a: number[], b: number[]) => Math.hypot(a[a.length - 2] - b[0], a[a.length - 1] - b[1]) < near, first = runs.findIndex((r) => !runs.some((o) => o !== r && meet(o, r)));
+  if (first < 0) return null;
+  const line = runs.splice(first, 1)[0];
+  while (runs.length) { const i = runs.findIndex((r) => meet(line, r)); if (i < 0) return null; line.push(...runs.splice(i, 1)[0].slice(2)); }
+  return Float64Array.from(line);
+}
+
 const books = new Map<string, Promise<Map<string, Whole>>>(), ZB = 11;
 export function bigBook(z: number, x: number, y: number): Promise<Map<string, Whole>> {
   const d = z - ZB, X = x >> d, Y = y >> d, key = `${X}/${Y}`;
@@ -96,7 +127,7 @@ function profile(c: Chain): Promise<{ y: Float64Array; step: number }> {
     const g = await Promise.all(pts.map(([x, y]) => land(x, y, z).catch(() => 0)));
     const y0 = g[0], y1 = g[n - 1], low = [...g].sort((a, b) => a - b)[n >> 1];
     // Long crossings of open water leave room for ships; causeways and viaducts stay low.
-    const ship = !c.foot && c.len > 500 && c.len < 3600 && g.filter((v) => v < low + 1.5 && v > low - 1.5).length > n * 0.4 && Math.min(y0, y1) - Math.min(...g) < 60 ? Math.min(38, c.len * 0.021) : 0;
+    const ship = !c.foot && !c.list.every((p) => p.foot || p.minor) && c.len > 500 && c.len < 3600 && g.filter((v) => v < low + 1.5 && v > low - 1.5).length > n * 0.4 && Math.min(y0, y1) - Math.min(...g) < 60 ? Math.min(38, c.len * 0.021) : 0;
     const y = new Float64Array(n);
     for (let i = 0; i < n; i++) {
       const s = i * step, base = y0 + ((y1 - y0) * s) / c.len, over = c.len > 40 ? (c.foot && c.len < 200 ? 2.2 : 5.4 * pts[i][2]) : 0.15, mid = Math.sin((Math.PI * s) / c.len);

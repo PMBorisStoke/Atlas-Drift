@@ -21,6 +21,7 @@ import { hallStops, openings } from "./halls";
 import { frontFloors, frontStops } from "./fronts";
 import { oldFloors } from "./grounds";
 import { rubble } from "./masada";
+import { span as jettySpan } from "./jetty";
 import { sculpt, shellStops } from "./sculpt";
 import { SHELLS } from "./made";
 import type { Part } from "../world/buildings";
@@ -710,6 +711,8 @@ function spans(country: string, list: Road[], land: (x: number, z: number) => nu
       const P = (q: typeof a, o: number, yy: number): [number, number, number] => [q[0] - q[3] * o, yy, q[1] + q[2] * o];
       const quad = (A: [number, number, number], B: [number, number, number], C: [number, number, number], D: [number, number, number], nn: readonly [number, number, number], kind: number, c: number) => { const v = [A, B, C, D].map((t) => m.v(t[0], t[1], t[2], nn, kind, c, 0, 0)); m.idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); };
       const ya = y[i - 1], yb = y[i];
+      // The wider walkway is on the west.
+      if (r.jetty) { jettySpan([...a], [...b], ya, yb, a[4], b[4], a[3] < 0 ? -1 : 1, land, (v, nn, c) => { const t = v.map((q) => m.v(q[0], q[1], q[2], nn, 2, c[0], c[1], c[2])); m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]); }); for (const s of [-7.75 * (a[3] < 0 ? -1 : 1), 4.75 * (a[3] < 0 ? -1 : 1)]) { const c = P(a, -s, 0), d = P(b, -s, 0); bars.push(c[0], c[2], d[0], d[2], -0.05, Math.max(ya, yb) + 1.1); } continue; }
       quad(P(a, h, ya), P(b, h, yb), P(b, -h, yb), P(a, -h, ya), UP, 0, 0);
       if (r.kind === "rampart") {
         const S = (q: typeof a, o: number, yy: number, w: typeof a, v: number, lo: number, lw: number, nn: readonly [number, number, number], c: readonly number[], flip: boolean) => { const t = [P(q, o, yy), P(w, o, v), P(w, o * (lw === lo ? 1 : 1), lw), P(q, o, lo)].map((e) => m.v(e[0], e[1], e[2], nn, 3, c[0], c[1], c[2])); if (flip) m.idx.push(t[0], t[1], t[2], t[0], t[2], t[3]); else m.idx.push(t[0], t[2], t[1], t[0], t[3], t[2]); };

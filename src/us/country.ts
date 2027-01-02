@@ -553,11 +553,11 @@ export class Country implements Ground {
     return !s.trees.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + 1.5);
   }
   /** The top of what stands at a point, and whether a building hides it from someone at `ax`, `az`. */
-  mark(x: number, z: number, ax: number, az: number): { y: number; clear: boolean } {
+  mark(x: number, z: number, ax: number, az: number): { y: number; foot: number; clear: boolean } {
     const over = (a: number, b: number) => { const s = this.at(a, b); return s?.houses?.over((a - s.ox) / s.k, (b - s.oz) / s.k); };
     const keep = this.last, goal = over(x, z), ground = this.heightAt(x, z, 1e6), d = Math.hypot(ax - x, az - z); this.last = keep;
     let clear = true; for (let t = 3; t < d - 4 && clear; t += 2.5) { const o = over(ax + ((x - ax) * t) / d, az + ((z - az) * t) / d); if (o && o !== goal) clear = !!goal && d - t < 30 && goal.part.r > o.part.r + 3; else if (o) break; }
-    return { y: goal ? Math.max(goal.part.r, ground + 3) : ground + 5, clear };
+    return { y: goal ? Math.max(goal.part.r, ground + 3) : ground + 5, foot: ground, clear };
   }
   /** Where a visitor on foot would stand to look at a place: on a path, with nothing in between, far enough back to take it in. */
   vantage(x: number, z: number): { x: number; z: number; pitch: number } | null {

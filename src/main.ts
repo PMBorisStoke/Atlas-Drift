@@ -516,7 +516,7 @@ let beside: Sight | null = null;
 interface Target extends Sight { /** height of the pin above the ground */ high?: number }
 const HERE = HOME.places.flatMap((a) => a[1]).map((p): Sight => { const [x, z] = p.aim ?? [p.x, p.z]; return { lat: HOME.lat - z / 111030, lon: HOME.lon + x / (111320 * Math.cos((HOME.lat * Math.PI) / 180)), name: p.name, note: p.note }; });
 const spotIn = (s: Sight) => country ? country.local(s.lat, s.lon) : { x: (s.lon - HOME.lon) * 111320 * Math.cos((HOME.lat * Math.PI) / 180), z: (HOME.lat - s.lat) * 111030 };
-const markOf = (s: Target) => { const p = spotIn(s), q = me(); if (s.high !== undefined) return { ...p, y: land().heightAt(p.x, p.z, 1e6) + s.high, clear: true }; return { ...p, ...(country ?? town)!.mark(p.x, p.z, q.x, q.z) }; };
+const markOf = (s: Target) => { const p = spotIn(s), q = me(); if (s.high !== undefined) { const foot = land().heightAt(p.x, p.z, 1e6); return { ...p, y: foot + s.high, foot, clear: true }; } return { ...p, ...(country ?? town)!.mark(p.x, p.z, q.x, q.z) }; };
 function look(): void {
   const q = me(), [lat, lon] = land().latLon(q.x, q.z), way = (!driving && !cave && !hall && DOORS.find((d) => Math.hypot((d.lat - lat) * 111132, (d.lon - lon) * 111320 * Math.cos((lat * Math.PI) / 180)) < d.reach)) || null;
   if (way !== gate) { gate = way; ahead = null; pin.set(way ? `Go ${way.name.replace(/^I/, "i")}` : "", "Go inside (E)", null); if (way) what.setAttribute("aria-label", what.textContent!); }
